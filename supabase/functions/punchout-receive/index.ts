@@ -81,7 +81,7 @@ serve(async (req) => {
     });
   }
 
-  // M-05: rate limit por IP (webhooks anônimos).
+  // M-05: rate limit por IP (webhooks anÃƒÂ´nimos).
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const rl = await checkRateLimit({
     identifier: ip,
@@ -94,7 +94,7 @@ serve(async (req) => {
   const bodyText = await req.text();
   const idempotencyKey = await deriveIdempotencyKey(req, bodyText);
 
-  // M-05: se já processamos este evento, retorna a resposta anterior.
+  // M-05: se jÃƒÂ¡ processamos este evento, retorna a resposta anterior.
   const cached = await getIdempotentResponse(SOURCE, idempotencyKey);
   if (cached) return cached.response(corsHeaders);
 
@@ -105,7 +105,7 @@ serve(async (req) => {
     );
 
     // HIGH-C4: proper XML parse (previously fragile regex + hardcoded mock cart
-    // that ignored the actual PunchOut response — every solicitação was created
+    // that ignored the actual PunchOut response Ã¢â‚¬â€ every solicitaÃƒÂ§ÃƒÂ£o was created
     // with the same fake item regardless of what the supplier returned).
     let parsedMessage: { buyerCookie: string | null; items: PunchOutItem[] };
     try {
@@ -128,9 +128,20 @@ serve(async (req) => {
 
     if (sessionError || !session) throw new Error("Session not found");
 
-    const createdAt = new Date(session.created_at).getTime();
-    const isExpired = !Number.isFinite(createdAt) || Date.now() - createdAt > 30 * 60 * 1000;
-    if (isExpired) throw new Error("Session expired");
+    // Session must be open. Reject reused or expired cookies so a stolen one
+    // can't reopen completed sessions to inject more solicitations.
+    if (session.status !== "open") {
+      return new Response(JSON.stringify({ error: "Session not open" }), {
+        status: 409,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (session.expires_at && new Date(session.expires_at) < new Date()) {
+      return new Response(JSON.stringify({ error: "Session expired" }), {
+        status: 410,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const cart = { items: cartItems };
 
@@ -160,7 +171,7 @@ serve(async (req) => {
 
     const redirectLocation = `${session.return_url}?solicitation_id=${solicitation.id}`;
 
-    // Registra a resposta processada para idempotência (payload cacheado é o location).
+    // Registra a resposta processada para idempotÃƒÂªncia (payload cacheado ÃƒÂ© o location).
     await recordIdempotentResponse(SOURCE, idempotencyKey, {
       solicitation_id: solicitation.id,
       redirect: redirectLocation,
