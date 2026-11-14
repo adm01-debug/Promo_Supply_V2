@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "7b270fb9e56f71e08aee568c57e3ea408799bd26",
+  "sha": "41de0e939621540d545637cfb5d5262f66fcb3a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-14 12:32 UTC",
-  "files_total": 1209,
+  "generated_at": "2026-11-14 13:22 UTC",
+  "files_total": 1210,
   "code_files": 1065,
   "code_lines": 185191,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
@@ -109806,10 +109806,29 @@
   }
  },
  "git": {
-  "sha": "7b270fb9e56f71e08aee568c57e3ea408799bd26",
+  "sha": "41de0e939621540d545637cfb5d5262f66fcb3a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "41de0e9",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): documenta uso de wsl git no clone com hooks de automação (#95)",
+    "files": [
+     "docs/agentes/github-ci.md"
+    ]
+   },
+   {
+    "sha": "77241f6",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): aplica arsenal de 20 dimensões no próprio sistema (#94)",
+    "files": [
+     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
+     "docs/arsenal-auditoria/README.md"
+    ]
+   },
    {
     "sha": "7b270fb",
     "date": "2026-11-14",
@@ -110177,33 +110196,16 @@
      "docs/agentes/secdef-classificacao.md",
      "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql"
     ]
-   },
-   {
-    "sha": "f6c2d75",
-    "date": "2026-11-12",
-    "author": "adm01-debug",
-    "subject": "fix(banco): cadastro preenche a empresa certa quando o app envia vazia ou errada (#64)",
-    "files": [
-     "src/components/compras/ContractModal.tsx",
-     "src/components/compras/contract/__tests__/replaceContractItems.test.ts",
-     "src/components/compras/contract/replaceContractItems.ts",
-     "supabase/migrations/20261112223246_fill_tenant_id_from_profile.sql"
-    ]
-   },
-   {
-    "sha": "9eefca6",
-    "date": "2026-11-12",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): números do dashboard de compras deixam de vir inflados e o período passa a valer (#63)",
-    "files": [
-     "supabase/migrations/20261112222833_compras_dashboard_metrics_numeros.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/prod-readiness.md",
     9
+   ],
+   [
+    "docs/arsenal-auditoria/README.md",
+    2
    ],
    [
     "scripts/ai-context/cenarios.mjs",
@@ -110238,15 +110240,19 @@
     2
    ],
    [
+    "docs/agentes/github-ci.md",
+    1
+   ],
+   [
+    "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
+    1
+   ],
+   [
     "docs/arsenal-auditoria/PROMPT_AUDITORIA_MIGRACAO_DB_v1.md",
     1
    ],
    [
     "docs/arsenal-auditoria/PROMPT_AUDITORIA_SISTEMA_v2.md",
-    1
-   ],
-   [
-    "docs/arsenal-auditoria/README.md",
     1
    ],
    [
@@ -110271,14 +110277,6 @@
    ],
    [
     "src/components/pagamentos/PagamentoDetailModal.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/storageFiles.test.ts",
-    1
-   ],
-   [
-    "src/lib/storageFiles.ts",
     1
    ]
   ]

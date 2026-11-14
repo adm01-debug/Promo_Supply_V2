@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(agentes): documenta uso de wsl git no clone com hooks de automação (#95)",
+   "chore(auditoria): aplica arsenal de 20 dimensões no próprio sistema (#94)",
    "chore: cria arsenal de auditoria tecnica 10/10 com 3 prompts + indice (#93)",
    "chore(docs): registra main final 85a0ee3c e PR #91 em prod-readiness (#92)",
-   "chore(docs): registra main final 738c6259 e PR #90 (#91)",
-   "chore(docs): registra main final 1e80afaa e PR #89 em prod-readiness (#90)",
-   "chore(docs): registra PR #88 e verdes do main 4f1a4cab em prod-readiness (#89)"
+   "chore(docs): registra main final 738c6259 e PR #90 (#91)"
   ]
  },
  "pr_template": null,

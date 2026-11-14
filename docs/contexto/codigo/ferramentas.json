@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (692)",
    "SQL (303)",
-   "Markdown (76)",
+   "Markdown (77)",
    "JavaScript (65)",
    "JSON (23)",
    "YAML (9)",
@@ -467,7 +467,7 @@
   },
   {
    "pasta": "docs/arsenal-auditoria",
-   "arquivos_md": 4
+   "arquivos_md": 5
   },
   {
    "pasta": "docs/contexto",
