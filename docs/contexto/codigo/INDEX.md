@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `361580adc547ebc4611b385b9c2e08d68cd6ab4f` (2026-11-14T00:53:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7b270fb9e56f71e08aee568c57e3ea408799bd26` (2026-11-14T08:46:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (692), SQL (303), Markdown (72), JavaScript (65), JSON (23), YAML (9), Shell (7), CSS (6)
+- linguagens: TypeScript (692), SQL (303), Markdown (76), JavaScript (65), JSON (23), YAML (9), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1203 |
+| arquivos_total | 1207 |
 | arquivos_codigo | 760 |
 | linhas_codigo | 160396 |
 | rotas | 55 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 168 |
 | workflows | 8 |
 | scripts | 47 |
-| docs_md | 72 |
+| docs_md | 76 |
 
 ## Onde ficam as coisas
 - telas: src/pages (53)
@@ -399,10 +399,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `README.md` — Welcome to your Lovable project (59 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (124 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (546 linhas)
-- subpastas de docs/: docs/agentes (8), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1)
+- subpastas de docs/: docs/agentes (8), docs/arsenal-auditoria (4), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1)
 
 
 ## Últimos commits
+- 2026-11-14 `7b270fb9` chore: cria arsenal de auditoria tecnica 10/10 com 3 prompts + indice (#93)
 - 2026-11-14 `361580ad` chore(docs): registra main final 85a0ee3c e PR #91 em prod-readiness (#92)
 - 2026-11-14 `85a0ee3c` chore(docs): registra main final 738c6259 e PR #90 (#91)
 - 2026-11-13 `738c6259` chore(docs): registra main final 1e80afaa e PR #89 em prod-readiness (#90)
@@ -417,7 +418,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-13 `1bb3c107` fix(solicitacoes): kanban e painel de urgências avisam quando a mudança de status é negada (#81)
 - 2026-11-13 `53f69f30` fix(dashboard): card Aguardando volta a mostrar o backlog e textos batem com o período (#73)
 - 2026-11-13 `8a5540cf` security(banco): comprador não altera dados de outros nem troca de organização (#75)
-- 2026-11-13 `83eab056` fix(ci): guard de encoding pega maiúsculas acentuadas e escape JSON; versiona job de limpeza do cron (#74)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

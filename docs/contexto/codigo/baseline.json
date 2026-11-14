@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "361580adc547ebc4611b385b9c2e08d68cd6ab4f",
+  "commit": "7b270fb9e56f71e08aee568c57e3ea408799bd26",
   "branch": "main",
-  "data_commit": "2026-11-14T00:53:09-03:00",
+  "data_commit": "2026-11-14T08:46:23-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "7b270fb9",
+    "data": "2026-11-14",
+    "assunto": "chore: cria arsenal de auditoria tecnica 10/10 com 3 prompts + indice (#93)"
+   },
    {
     "sha": "361580ad",
     "data": "2026-11-14",
@@ -126,14 +131,9 @@
     "sha": "fa24df57",
     "data": "2026-11-13",
     "assunto": "docs(prod): inventário e prontidão para produção com provas (docs/prod-readiness.md) (#45)"
-   },
-   {
-    "sha": "50817a04",
-    "data": "2026-11-13",
-    "assunto": "fix(ci): guard de encoding pega mojibake de acento, seta e U+FFFD (#67)"
    }
   ],
-  "arquivos_mudados_7d": 258,
+  "arquivos_mudados_7d": 262,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 71
+    "commits": 72
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1203,
+  "arquivos_total": 1207,
   "arquivos_codigo": 760,
   "linhas_codigo": 160396,
   "rotas": 55,
@@ -327,7 +327,7 @@
   "testes": 168,
   "workflows": 8,
   "scripts": 47,
-  "docs_md": 72
+  "docs_md": 76
  },
  "por_pasta": {
   "eslint.config.js": {

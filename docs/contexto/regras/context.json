@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "361580adc547ebc4611b385b9c2e08d68cd6ab4f",
+  "sha": "7b270fb9e56f71e08aee568c57e3ea408799bd26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-14 04:13 UTC",
-  "files_total": 1205,
+  "generated_at": "2026-11-14 12:32 UTC",
+  "files_total": 1209,
   "code_files": 1065,
   "code_lines": 185191,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
@@ -109806,10 +109806,22 @@
   }
  },
  "git": {
-  "sha": "361580adc547ebc4611b385b9c2e08d68cd6ab4f",
+  "sha": "7b270fb9e56f71e08aee568c57e3ea408799bd26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "7b270fb",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "chore: cria arsenal de auditoria tecnica 10/10 com 3 prompts + indice (#93)",
+    "files": [
+     "docs/arsenal-auditoria/PROMPT_AUDITORIA_MIGRACAO_DB_v1.md",
+     "docs/arsenal-auditoria/PROMPT_AUDITORIA_SISTEMA_v2.md",
+     "docs/arsenal-auditoria/README.md",
+     "docs/arsenal-auditoria/prompt-auditoria-100-etapas-v2.md"
+    ]
+   },
    {
     "sha": "361580a",
     "date": "2026-11-14",
@@ -110186,15 +110198,6 @@
     "files": [
      "supabase/migrations/20261112222833_compras_dashboard_metrics_numeros.sql"
     ]
-   },
-   {
-    "sha": "2703200",
-    "date": "2026-11-12",
-    "author": "adm01-debug",
-    "subject": "fix(banco): cotação e pedido voltam a ser criados (coluna de moeda com 1 caractere) (#62)",
-    "files": [
-     "supabase/migrations/20261112222817_moeda_char3_cotacao_pedido.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -110235,6 +110238,22 @@
     2
    ],
    [
+    "docs/arsenal-auditoria/PROMPT_AUDITORIA_MIGRACAO_DB_v1.md",
+    1
+   ],
+   [
+    "docs/arsenal-auditoria/PROMPT_AUDITORIA_SISTEMA_v2.md",
+    1
+   ],
+   [
+    "docs/arsenal-auditoria/README.md",
+    1
+   ],
+   [
+    "docs/arsenal-auditoria/prompt-auditoria-100-etapas-v2.md",
+    1
+   ],
+   [
     "scripts/maintenance/maintenance.unit.mjs",
     1
    ],
@@ -110260,22 +110279,6 @@
    ],
    [
     "src/lib/storageFiles.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261113180000_storage_policies_por_bucket.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261113180000_corrige_crons_lgpd_e_mv_kpis.sql",
-    1
-   ],
-   [
-    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
-    1
-   ],
-   [
-    "src/pages/kanban/KanbanWorkflow.tsx",
     1
    ]
   ]
