@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b76df902b8be7cc52915e330bcd2e5425b633450",
+  "sha": "bc6c6ca06d23f90e438866c0712f725b6d13682a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-14 14:07 UTC",
-  "files_total": 1209,
-  "code_files": 1065,
-  "code_lines": 185252,
+  "generated_at": "2026-11-14 14:28 UTC",
+  "files_total": 1210,
+  "code_files": 1066,
+  "code_lines": 185281,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7b2ab6e0d4f4b858",
+ "facts_hash": "15cb7efe1160e175",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -227,7 +227,7 @@
   "languages": {
    ".ts": 346,
    ".tsx": 346,
-   ".sql": 303,
+   ".sql": 304,
    ".mjs": 63,
    ".py": 5,
    ".js": 2
@@ -26438,6 +26438,7 @@
    "supabase/migrations/20261113180000_corrige_crons_lgpd_e_mv_kpis.sql",
    "supabase/migrations/20261113180000_storage_policies_por_bucket.sql",
    "supabase/migrations/20261113180500_gatilhos_duplicados_e_orcamento_do_pedido.sql",
+   "supabase/migrations/20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -34860,8 +34861,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 302,
-   "lines": 24591,
+   "files": 303,
+   "lines": 24620,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -109597,6 +109598,10 @@
    "path": "supabase/migrations/20261113180500_gatilhos_duplicados_e_orcamento_do_pedido.sql",
    "lines": 85
   },
+  "supabase/migrations/20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql": {
+   "path": "supabase/migrations/20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql",
+   "lines": 29
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 74,
@@ -109816,10 +109821,19 @@
   }
  },
  "git": {
-  "sha": "b76df902b8be7cc52915e330bcd2e5425b633450",
+  "sha": "bc6c6ca06d23f90e438866c0712f725b6d13682a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "bc6c6ca",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(db): corrige mojibake em sourcing_event_lots.nome (#97)",
+    "files": [
+     "supabase/migrations/20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql"
+    ]
+   },
    {
     "sha": "b76df90",
     "date": "2026-11-14",
@@ -110130,16 +110144,6 @@
      "src/stores/__tests__/buyerAlertsStore.test.ts",
      "src/stores/buyerAlertsStore.ts"
     ]
-   },
-   {
-    "sha": "975d0f9",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "chore(deps): converge lockfile p/ versoes corretas (OSV -84%) (#68)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -110166,6 +110170,10 @@
    [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql",
+    1
    ],
    [
     "src/components/compras/SolicitacaoKanban.tsx",
@@ -110217,10 +110225,6 @@
    ],
    [
     "scripts/ai-context/gerar.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/actions-kpi.unit.mjs",
     1
    ]
   ]

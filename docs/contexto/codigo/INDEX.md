@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b76df902b8be7cc52915e330bcd2e5425b633450` (2026-11-14T10:53:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bc6c6ca06d23f90e438866c0712f725b6d13682a` (2026-11-14T11:09:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (692), SQL (303), Markdown (76), JavaScript (65), JSON (23), YAML (9), Shell (7), CSS (6)
+- linguagens: TypeScript (692), SQL (304), Markdown (76), JavaScript (65), JSON (23), YAML (9), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1207 |
+| arquivos_total | 1208 |
 | arquivos_codigo | 760 |
 | linhas_codigo | 160457 |
 | rotas | 55 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 89 |
 | edge_functions | 37 |
 | tabelas | 163 |
-| migrations | 302 |
+| migrations | 303 |
 | cron_jobs | 69 |
 | testes | 168 |
 | workflows | 8 |
@@ -403,6 +403,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-14 `bc6c6ca0` fix(db): corrige mojibake em sourcing_event_lots.nome (#97)
 - 2026-11-14 `b76df902` fix(tipos): elimina any nas helpers de segurança das edge functions (#100)
 - 2026-11-14 `9b62151b` fix(edge): mascara stack trace na resposta do dependency-health (#99)
 - 2026-11-14 `2322eeb0` fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)
@@ -417,7 +418,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-13 `1e80afaa` chore(docs): registra PR #88 e verdes do main 4f1a4cab em prod-readiness (#89)
 - 2026-11-13 `4f1a4cab` fix(scripts): troca URL.pathname por fileURLToPath nos testes e cenario do gerador (#88)
 - 2026-11-13 `772cf0ae` docs(prod): registra #83-#85 aplicadas em produção com as provas (#87)
-- 2026-11-13 `96039040` fix(banco): remove gatilhos duplicados e limita orçamento do pedido ao período (#85)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

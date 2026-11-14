@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b76df902b8be7cc52915e330bcd2e5425b633450",
+  "commit": "bc6c6ca06d23f90e438866c0712f725b6d13682a",
   "branch": "main",
-  "data_commit": "2026-11-14T10:53:25-03:00",
+  "data_commit": "2026-11-14T11:09:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "bc6c6ca0",
+    "data": "2026-11-14",
+    "assunto": "fix(db): corrige mojibake em sourcing_event_lots.nome (#97)"
+   },
    {
     "sha": "b76df902",
     "data": "2026-11-14",
@@ -126,14 +131,9 @@
     "sha": "a7263607",
     "data": "2026-11-13",
     "assunto": "fix(banco): pedido e pagamento voltam a funcionar para fornecedores com CNPJ antigo inválido (#72)"
-   },
-   {
-    "sha": "4c5128dc",
-    "data": "2026-11-13",
-    "assunto": "fix(banco): solicitação pequena volta a ser criada, entrega gera 1 pagamento e orçamento deixa de multiplicar (#71)"
    }
   ],
-  "arquivos_mudados_7d": 267,
+  "arquivos_mudados_7d": 268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 79
+    "commits": 80
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1207,
+  "arquivos_total": 1208,
   "arquivos_codigo": 760,
   "linhas_codigo": 160457,
   "rotas": 55,
@@ -322,7 +322,7 @@
   "hooks": 89,
   "edge_functions": 37,
   "tabelas": 163,
-  "migrations": 302,
+  "migrations": 303,
   "cron_jobs": 69,
   "testes": 168,
   "workflows": 8,
