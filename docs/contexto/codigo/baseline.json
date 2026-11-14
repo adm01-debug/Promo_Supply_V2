@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "41de0e939621540d545637cfb5d5262f66fcb3a8",
+  "commit": "2cda1700fb8d103e2ef61fe579aa751414446c89",
   "branch": "main",
-  "data_commit": "2026-11-14T09:27:34-03:00",
+  "data_commit": "2026-11-14T10:52:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "2cda1700",
+    "data": "2026-11-14",
+    "assunto": "fix(edge): cron fail-closed sem CRON_SECRET configurado (#96)"
+   },
+   {
+    "sha": "c07f2f36",
+    "data": "2026-11-14",
+    "assunto": "chore(docs): deduplica pages-directory; mantem docs/conventions como unico path (#101)"
+   },
    {
     "sha": "41de0e93",
     "data": "2026-11-14",
@@ -121,19 +131,9 @@
     "sha": "9c73ed63",
     "data": "2026-11-13",
     "assunto": "docs(prod): fecha relatório de prontidão com o estado de 2026-11-13 (#77)"
-   },
-   {
-    "sha": "c4a54e75",
-    "data": "2026-11-13",
-    "assunto": "fix(types): corrige 12 erros TS2345 do typecheck (supabase) (#76)"
-   },
-   {
-    "sha": "975d0f95",
-    "data": "2026-11-13",
-    "assunto": "chore(deps): converge lockfile p/ versoes corretas (OSV -84%) (#68)"
    }
   ],
-  "arquivos_mudados_7d": 263,
+  "arquivos_mudados_7d": 265,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -152,6 +152,10 @@
     "mudancas": 6
    },
    {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 6
+   },
+   {
     "pasta": ".github/workflows/main.yml",
     "mudancas": 5
    },
@@ -164,15 +168,15 @@
     "mudancas": 5
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 5
-   },
-   {
     "pasta": ".github/workflows/contexto.yml",
     "mudancas": 4
    },
    {
     "pasta": "docs/agentes/github-ci.md",
+    "mudancas": 4
+   },
+   {
+    "pasta": "docs/agentes/mapa-repo.md",
     "mudancas": 4
    },
    {
@@ -185,10 +189,6 @@
    },
    {
     "pasta": "docs/agentes/contexto-ia.md",
-    "mudancas": 3
-   },
-   {
-    "pasta": "docs/agentes/mapa-repo.md",
     "mudancas": 3
    },
    {
@@ -222,15 +222,15 @@
     "mudancas": 4
    },
    {
+    "arquivo": "docs/agentes/mapa-repo.md",
+    "mudancas": 4
+   },
+   {
     "arquivo": "ESTADO_ATUAL.md",
     "mudancas": 3
    },
    {
     "arquivo": "docs/agentes/contexto-ia.md",
-    "mudancas": 3
-   },
-   {
-    "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 3
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 74
+    "commits": 76
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1208,
+  "arquivos_total": 1207,
   "arquivos_codigo": 760,
-  "linhas_codigo": 160396,
+  "linhas_codigo": 160418,
   "rotas": 55,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -327,7 +327,7 @@
   "testes": 168,
   "workflows": 8,
   "scripts": 47,
-  "docs_md": 77
+  "docs_md": 76
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -476,7 +476,7 @@
   },
   "supabase/functions": {
    "arquivos": 70,
-   "linhas": 13052
+   "linhas": 13074
   },
   "tailwind.config.ts": {
    "arquivos": 1,

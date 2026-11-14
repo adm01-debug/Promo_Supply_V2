@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "41de0e939621540d545637cfb5d5262f66fcb3a8",
+  "sha": "2cda1700fb8d103e2ef61fe579aa751414446c89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-14 13:22 UTC",
-  "files_total": 1210,
+  "generated_at": "2026-11-14 13:57 UTC",
+  "files_total": 1209,
   "code_files": 1065,
-  "code_lines": 185191,
+  "code_lines": 185213,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "4505446e34bc0800",
+ "facts_hash": "60d9cf98034f634d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -34697,7 +34697,7 @@
   {
    "module": "supabase/functions",
    "files": 70,
-   "lines": 13052,
+   "lines": 13074,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -104978,7 +104978,7 @@
   },
   "supabase/functions/_shared/security.ts": {
    "path": "supabase/functions/_shared/security.ts",
-   "lines": 357,
+   "lines": 379,
    "exports": [
     "const buildCorsHeaders",
     "const corsHeaders",
@@ -109806,10 +109806,31 @@
   }
  },
  "git": {
-  "sha": "41de0e939621540d545637cfb5d5262f66fcb3a8",
+  "sha": "2cda1700fb8d103e2ef61fe579aa751414446c89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "2cda170",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(edge): cron fail-closed sem CRON_SECRET configurado (#96)",
+    "files": [
+     "supabase/functions/_shared/security.ts"
+    ]
+   },
+   {
+    "sha": "c07f2f3",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "chore(docs): deduplica pages-directory; mantem docs/conventions como unico path (#101)",
+    "files": [
+     "DOCS/ESTADO/L11_CI_TESTES_E_DOCS.md",
+     "DOCS/conventions/pages-directory.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md"
+    ]
+   },
    {
     "sha": "41de0e9",
     "date": "2026-11-14",
@@ -110106,96 +110127,6 @@
     "files": [
      "scripts/ci/encoding-src.unit.mjs"
     ]
-   },
-   {
-    "sha": "3118a1f",
-    "date": "2026-11-12",
-    "author": "adm01-debug",
-    "subject": "fix(scripts): corrige e blinda os scripts operacionais, de CI e de contexto (#31)",
-    "files": [
-     "AGENTS.md",
-     "deploy_edge_functions_promo_supply.sh",
-     "docs/agentes/banco.md",
-     "docs/agentes/deploy.md",
-     "scripts/ai-context/README.md",
-     "scripts/ai-context/cenarios.mjs",
-     "scripts/ai-context/gerar.mjs",
-     "scripts/ai-context/gerar.unit.mjs",
-     "scripts/automation.config.json",
-     "scripts/ci/README.md",
-     "scripts/ci/actions-kpi.mjs",
-     "scripts/ci/actions-kpi.unit.mjs",
-     "scripts/ci/agents-docs-baseline.unit.mjs",
-     "scripts/ci/audit-prod.unit.mjs",
-     "scripts/ci/branch-podaveis.mjs",
-     "scripts/ci/branch-podaveis.unit.mjs",
-     "scripts/ci/bump-toolchain.mjs",
-     "scripts/ci/check-agents-md-integrity.mjs",
-     "scripts/ci/check-bundle-secrets.mjs",
-     "scripts/ci/check-bundle-secrets.unit.mjs",
-     "scripts/ci/check-test-inventory.mjs",
-     "scripts/ci/check-test-inventory.unit.mjs",
-     "scripts/ci/commit-msg-lint.mjs",
-     "scripts/ci/commit-msg-lint.unit.mjs",
-     "scripts/ci/gerar-matriz-edge-tabela.mjs",
-     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
-     "scripts/ci/inventario-types.unit.mjs",
-     "scripts/ci/inventario-types/banco.unit.mjs",
-     "scripts/ci/inventario-types/gates.unit.mjs",
-     "scripts/ci/inventario-types/gentypes.unit.mjs",
-     "scripts/ci/inventario-types/identidade.unit.mjs",
-     "scripts/ci/inventario-types/lib.mjs",
-     "scripts/ci/inventario-types/pg.mjs",
-     "scripts/ci/inventario-types/repo.unit.mjs",
-     "scripts/ci/inventario-types/rotas.unit.mjs",
-     "scripts/ci/regras-negocio.unit.mjs",
-     "scripts/ci/render-workflow-docs.mjs",
-     "scripts/ci/render-workflow-docs.unit.mjs",
-     "scripts/ci/scripts-operacionais.unit.mjs",
-     "scripts/ci/sla-code-scanning.mjs",
-     "scripts/ci/sla-code-scanning.unit.mjs",
-     "scripts/ci/toolchain-schedule.unit.mjs",
-     "scripts/ci/workflow-yaml-guard.mjs",
-     "scripts/ci/workflow-yaml-guard.unit.mjs",
-     "scripts/db-explain-analyze.ts",
-     "scripts/inventario/banco.sql",
-     "scripts/inventario/gerar-banco.mjs",
-     "scripts/inventario/gerar-repo.mjs",
-     "scripts/inventario/gerar-rotas.mjs",
-     "scripts/lib/README.md",
-     "scripts/lib/psql-leitura.mjs",
-     "scripts/lib/psql-leitura.test.mjs",
-     "scripts/lib/seguranca-processo.mjs",
-     "scripts/lib/seguranca-processo.test.mjs",
-     "scripts/realtime-audit.ts",
-     "scripts/regras_negocio/README.md",
-     "scripts/regras_negocio/generate.py",
-     "scripts/regras_negocio/indice.py",
-     "scripts/regras_negocio/publish.sh",
-     "scripts/regras_negocio/test_generate.py",
-     "scripts/rls-audit.allowlist.json",
-     "scripts/rls-audit.ts",
-     "scripts/squash-migrations.sh",
-     "scripts/stress-test.ts",
-     "scripts/supabase_snapshot/README.md",
-     "scripts/supabase_snapshot/snapshot.py",
-     "scripts/supabase_snapshot/test_snapshot.py",
-     "scripts/types-sync/README.md",
-     "scripts/types-sync/check-remocoes-destrutivas.mjs",
-     "scripts/types-sync/gen-types.sh",
-     "scripts/types-sync/typecheck-ratchet.mjs",
-     "scripts/validate-bridge.ts"
-    ]
-   },
-   {
-    "sha": "6c530a0",
-    "date": "2026-11-12",
-    "author": "adm01-debug",
-    "subject": "security(banco): fecha vazamento de papel/empresa e KPIs de outras organizações (#66)",
-    "files": [
-     "docs/agentes/secdef-classificacao.md",
-     "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -110204,31 +110135,15 @@
     9
    ],
    [
+    "supabase/functions/_shared/security.ts",
+    2
+   ],
+   [
+    "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
+    2
+   ],
+   [
     "docs/arsenal-auditoria/README.md",
-    2
-   ],
-   [
-    "scripts/ai-context/cenarios.mjs",
-    2
-   ],
-   [
-    "scripts/ai-context/gerar.unit.mjs",
-    2
-   ],
-   [
-    "scripts/ci/actions-kpi.unit.mjs",
-    2
-   ],
-   [
-    "scripts/ci/branch-podaveis.unit.mjs",
-    2
-   ],
-   [
-    "scripts/ci/sla-code-scanning.unit.mjs",
-    2
-   ],
-   [
-    "scripts/ci/toolchain-schedule.unit.mjs",
     2
    ],
    [
@@ -110240,11 +110155,19 @@
     2
    ],
    [
-    "docs/agentes/github-ci.md",
+    "DOCS/ESTADO/L11_CI_TESTES_E_DOCS.md",
     1
    ],
    [
-    "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
+    "DOCS/conventions/pages-directory.md",
+    1
+   ],
+   [
+    "docs/agentes/mapa-repo.md",
+    1
+   ],
+   [
+    "docs/agentes/github-ci.md",
     1
    ],
    [
@@ -110260,23 +110183,31 @@
     1
    ],
    [
+    "scripts/ai-context/cenarios.mjs",
+    1
+   ],
+   [
+    "scripts/ai-context/gerar.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/actions-kpi.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/branch-podaveis.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/sla-code-scanning.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/toolchain-schedule.unit.mjs",
+    1
+   ],
+   [
     "scripts/maintenance/maintenance.unit.mjs",
-    1
-   ],
-   [
-    "supabase/migrations/20261113180500_gatilhos_duplicados_e_orcamento_do_pedido.sql",
-    1
-   ],
-   [
-    "src/components/compras/ContractDetailsModal.tsx",
-    1
-   ],
-   [
-    "src/components/compras/NovaSolicitacaoModal.tsx",
-    1
-   ],
-   [
-    "src/components/pagamentos/PagamentoDetailModal.tsx",
     1
    ]
   ]
