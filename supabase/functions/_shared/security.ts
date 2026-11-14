@@ -1,3 +1,5 @@
+import { createClient, type SupabaseClient, type User } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+
 /**
  * Centralized security utilities for Edge Functions.
  *
@@ -191,9 +193,8 @@ export const validateTenant = (_req: Request, _resourceTenantId?: string): strin
  * Returns `null` if missing/invalid (callers decide whether to 401).
  */
 export const getAuthUser = async (req: Request) => {
-  const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.4");
   const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
-  if (!token) return { user: null, token: null, client: null as any };
+  if (!token) return { user: null, token: null, client: null as SupabaseClient | null };
   const client = createClient(
     Deno.env.get("SUPABASE_URL")!,
     Deno.env.get("SUPABASE_ANON_KEY")!,
@@ -212,9 +213,9 @@ export const getAuthUser = async (req: Request) => {
  * explicitamente (validado contra as memberships).
  */
 export const getTenantId = async (
-  supabase: any,
-  user: any,
-  preferredTenantId?: string,
+  supabase: SupabaseClient,
+  user: User | null,
+  preferredTenantId?: string | null,
 ): Promise<string> => {
   if (!user) throw new Error("Security error: getTenantId requires an authenticated user");
 
@@ -224,7 +225,7 @@ export const getTenantId = async (
     .eq("user_id", user.id);
   if (error) throw error;
 
-  const allowed = new Set<string>((memberships ?? []).map((m: any) => m.tenant_id));
+  const allowed = new Set<string>((memberships ?? []).map((m: { tenant_id: string }) => m.tenant_id));
   if (allowed.size === 0) {
     throw new Error("Security error: User has no tenant membership");
   }
@@ -236,8 +237,8 @@ export const getTenantId = async (
     return preferredTenantId;
   }
 
-  const defaultTenant = (memberships ?? []).find((m: any) => m.is_default)?.tenant_id;
-  return defaultTenant ?? (memberships![0] as any).tenant_id;
+  const defaultTenant = (memberships ?? []).find((m: { is_default?: boolean }) => m.is_default)?.tenant_id as string | undefined;
+  return defaultTenant ?? (memberships![0] as { tenant_id: string }).tenant_id;
 };
 
 /**
@@ -285,9 +286,8 @@ export const requireAdmin = async (
   req: Request,
 ): Promise<
   | { response: Response; user?: undefined; admin?: undefined }
-  | { response?: undefined; user: any; admin: any }
+  | { response?: undefined; user: User; admin: SupabaseClient }
 > => {
-  const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.4");
   const cors = buildCorsHeaders(req);
   const jsonHeaders = { ...cors, "Content-Type": "application/json" };
 
