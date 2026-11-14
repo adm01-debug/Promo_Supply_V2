@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "bc6c6ca06d23f90e438866c0712f725b6d13682a",
+  "sha": "e1d656bbe39e61ec85a2179710eeedecc02b90db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-14 14:28 UTC",
+  "generated_at": "2026-11-14 15:09 UTC",
   "files_total": 1210,
   "code_files": 1066,
   "code_lines": 185281,
@@ -109821,10 +109821,20 @@
   }
  },
  "git": {
-  "sha": "bc6c6ca06d23f90e438866c0712f725b6d13682a",
+  "sha": "e1d656bbe39e61ec85a2179710eeedecc02b90db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "e1d656b",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(edge): mascara mensagens de erro restantes no dependency-health (#102)",
+    "files": [
+     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
+     "supabase/functions/dependency-health/index.ts"
+    ]
+   },
    {
     "sha": "bc6c6ca",
     "date": "2026-11-14",
@@ -110126,24 +110136,6 @@
     "files": [
      "docs/prod-readiness.md"
     ]
-   },
-   {
-    "sha": "c4a54e7",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(types): corrige 12 erros TS2345 do typecheck (supabase) (#76)",
-    "files": [
-     "src/features/cotacoes/hooks/useCotacoes.ts",
-     "src/features/pedidos/hooks/usePedidos.ts",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "src/hooks/useDevolucoes.ts",
-     "src/hooks/useLicitacoes.ts",
-     "src/hooks/usePagamentos.ts",
-     "src/hooks/useProdutoFornecedores.ts",
-     "src/hooks/usePurchaseHistory.ts",
-     "src/stores/__tests__/buyerAlertsStore.test.ts",
-     "src/stores/buyerAlertsStore.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -110152,23 +110144,19 @@
     8
    ],
    [
-    "supabase/functions/_shared/security.ts",
+    "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
     3
    ],
    [
     "supabase/functions/dependency-health/index.ts",
-    2
+    3
    ],
    [
-    "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
-    2
+    "supabase/functions/_shared/security.ts",
+    3
    ],
    [
     "docs/arsenal-auditoria/README.md",
-    2
-   ],
-   [
-    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     2
    ],
    [
@@ -110225,6 +110213,10 @@
    ],
    [
     "scripts/ai-context/gerar.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/actions-kpi.unit.mjs",
     1
    ]
   ]

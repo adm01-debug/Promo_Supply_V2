@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): mascara mensagens de erro restantes no dependency-health (#102)",
    "fix(db): corrige mojibake em sourcing_event_lots.nome (#97)",
    "fix(tipos): elimina any nas helpers de segurança das edge functions (#100)",
    "fix(edge): mascara stack trace na resposta do dependency-health (#99)",
-   "fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)",
-   "fix(edge): cron fail-closed sem CRON_SECRET configurado (#96)"
+   "fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)"
   ]
  },
  "pr_template": null,

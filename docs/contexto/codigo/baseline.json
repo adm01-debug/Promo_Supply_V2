@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bc6c6ca06d23f90e438866c0712f725b6d13682a",
+  "commit": "e1d656bbe39e61ec85a2179710eeedecc02b90db",
   "branch": "main",
-  "data_commit": "2026-11-14T11:09:05-03:00",
+  "data_commit": "2026-11-14T11:59:03-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "e1d656bb",
+    "data": "2026-11-14",
+    "assunto": "fix(edge): mascara mensagens de erro restantes no dependency-health (#102)"
+   },
    {
     "sha": "bc6c6ca0",
     "data": "2026-11-14",
@@ -126,11 +131,6 @@
     "sha": "83eab056",
     "data": "2026-11-13",
     "assunto": "fix(ci): guard de encoding pega maiúsculas acentuadas e escape JSON; versiona job de limpeza do cron (#74)"
-   },
-   {
-    "sha": "a7263607",
-    "data": "2026-11-13",
-    "assunto": "fix(banco): pedido e pagamento voltam a funcionar para fornecedores com CNPJ antigo inválido (#72)"
    }
   ],
   "arquivos_mudados_7d": 268,
@@ -188,11 +188,11 @@
     "mudancas": 4
    },
    {
-    "pasta": "docs/agentes/contexto-ia.md",
-    "mudancas": 3
+    "pasta": "supabase/functions/dependency-health",
+    "mudancas": 4
    },
    {
-    "pasta": "docs/ci/README.md",
+    "pasta": "docs/agentes/contexto-ia.md",
     "mudancas": 3
    }
   ],
@@ -231,6 +231,10 @@
    },
    {
     "arquivo": "docs/agentes/contexto-ia.md",
+    "mudancas": 3
+   },
+   {
+    "arquivo": "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
     "mudancas": 3
    },
    {
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/pages/dashboard/ComprasDashboard.tsx",
     "mudancas": 3
-   },
-   {
-    "arquivo": "supabase/functions/_shared/security.ts",
-    "mudancas": 3
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 80
+    "commits": 81
    },
    {
     "autor": "copilot-swe-agent[bot]",
