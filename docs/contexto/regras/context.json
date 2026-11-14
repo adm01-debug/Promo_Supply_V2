@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2cda1700fb8d103e2ef61fe579aa751414446c89",
+  "sha": "b76df902b8be7cc52915e330bcd2e5425b633450",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-14 13:57 UTC",
+  "generated_at": "2026-11-14 14:07 UTC",
   "files_total": 1209,
   "code_files": 1065,
-  "code_lines": 185213,
+  "code_lines": 185252,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "60d9cf98034f634d",
+ "facts_hash": "7b2ab6e0d4f4b858",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -34188,7 +34188,7 @@
   {
    "module": "src/lib",
    "files": 48,
-   "lines": 5824,
+   "lines": 5826,
    "tables": [
     "profiles"
    ],
@@ -34297,7 +34297,7 @@
   {
    "module": "src/pages",
    "files": 120,
-   "lines": 27807,
+   "lines": 27808,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -34697,7 +34697,7 @@
   {
    "module": "supabase/functions",
    "files": 70,
-   "lines": 13074,
+   "lines": 13110,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -34763,7 +34763,7 @@
     "logger.ts: LogLevel, LogEntry, EdgeLogger",
     "rate_limit.ts: RateLimitResult, RateLimitOptions, checkRateLimit, rateLimitedResponse",
     "retry.ts: RetryOptions, retry",
-    "security.ts: buildCorsHeaders, corsHeaders, validateAuth, responses, stripHtml, safeErrorMessage",
+    "security.ts: SupabaseClientLike, buildCorsHeaders, corsHeaders, validateAuth, responses, stripHtml",
     "simulation-engine.ts: SimulationEngine",
     "spot_api.ts: SPOT_DAILY_LIMITS, SPOT_QUOTA_RESERVE, QuotaVerdict, evaluateQuota, SpotErrorInfo, describeSpotError",
     "telemetry.ts: supabaseAdmin, logTelemetry, withTelemetry",
@@ -40939,6 +40939,10 @@
    },
    {
     "file": "supabase/functions/_shared/security.ts",
+    "text": "* Contrato estrutural mínimo do client Supabase usado pelas helpers de"
+   },
+   {
+    "file": "supabase/functions/_shared/security.ts",
     "text": "(`user_tenants`) — o header, se presente, é apenas logado como aviso e"
    },
    {
@@ -40956,6 +40960,10 @@
    {
     "file": "supabase/functions/_shared/security.ts",
     "text": "Mantido apenas para não quebrar callers legados durante a migração."
+   },
+   {
+    "file": "supabase/functions/_shared/security.ts",
+    "text": "minimo que usamos. O cast na fronteira evita casar tipos nominais (a classe"
    },
    {
     "file": "supabase/functions/_shared/security.ts",
@@ -54178,7 +54186,7 @@
     "file": "src/lib/utils.ts",
     "name": "generateUniqueKey",
     "params": "",
-    "body": "const c = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto; if (c?.randomUUID) { try { return c.randomUUID(); } catch { /* fall through */ } } return `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;"
+    "body": "const c = globalThis.crypto; if (c?.randomUUID) { try { return c.randomUUID(); } catch { /* fall through */ } } const rand = c?.getRandomValues(new Uint32Array(2)); if (rand) return `k-${Date.now().toString(36)}-${Array.from(rand, (n) => n.toString(36)).join(\"\")}`; return `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;"
    },
    {
     "file": "src/lib/utils.ts",
@@ -98194,7 +98202,7 @@
   },
   "src/lib/utils.ts": {
    "path": "src/lib/utils.ts",
-   "lines": 46,
+   "lines": 48,
    "exports": [
     "function cn",
     "function generateUniqueKey",
@@ -98210,7 +98218,7 @@
     {
      "name": "generateUniqueKey",
      "params": "",
-     "body": "const c = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto; if (c?.randomUUID) { try { return c.randomUUID(); } catch { /* fall through */ } } return `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;"
+     "body": "const c = globalThis.crypto; if (c?.randomUUID) { try { return c.randomUUID(); } catch { /* fall through */ } } const rand = c?.getRandomValues(new Uint32Array(2)); if (rand) return `k-${Date.now().toString(36)}-${Array.from(rand, (n) => n.toString(36)).join(\"\")}`; return `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;"
     },
     {
      "name": "formatCurrency",
@@ -101242,7 +101250,7 @@
   },
   "src/pages/documentos/DocumentosFiscais.tsx": {
    "path": "src/pages/documentos/DocumentosFiscais.tsx",
-   "lines": 351,
+   "lines": 352,
    "exports": [
     "default DocumentosFiscais"
    ],
@@ -104978,8 +104986,9 @@
   },
   "supabase/functions/_shared/security.ts": {
    "path": "supabase/functions/_shared/security.ts",
-   "lines": 379,
+   "lines": 415,
    "exports": [
+    "type SupabaseClientLike",
     "const buildCorsHeaders",
     "const corsHeaders",
     "const validateAuth",
@@ -105035,14 +105044,15 @@
     }
    ],
    "rule_comments": [
+    "* Contrato estrutural mínimo do client Supabase usado pelas helpers de",
     "(`user_tenants`) — o header, se presente, é apenas logado como aviso e",
     "Fallback para `*` apenas em dev/preview quando o env não é definido.",
     "Em produção com ALLOWED_ORIGINS configurado, emite wildcard apenas se a",
     "Production: omit wildcard. callers that need origin-echo must use buildCorsHeaders(req).",
     "Mantido apenas para não quebrar callers legados durante a migração.",
+    "minimo que usamos. O cast na fronteira evita casar tipos nominais (a classe",
     "alternar entre múltiplas empresas do grupo, deve passar `preferredTenantId`"
    ],
-   "doc": "Centralized security utilities for Edge Functions. M-02: o header legado `x-tenant-id` foi **descontinuado**. A resolução de tenant agora é feita exclusivamente a partir do usuário autenticado (`user_tenants`) — o header, se presente, é apenas logado como aviso e ignorado para autorização.",
    "calc_fns": [
     {
      "name": "validateAuth",
@@ -109806,10 +109816,40 @@
   }
  },
  "git": {
-  "sha": "2cda1700fb8d103e2ef61fe579aa751414446c89",
+  "sha": "b76df902b8be7cc52915e330bcd2e5425b633450",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "b76df90",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(tipos): elimina any nas helpers de segurança das edge functions (#100)",
+    "files": [
+     "supabase/functions/_shared/security.ts"
+    ]
+   },
+   {
+    "sha": "9b62151",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(edge): mascara stack trace na resposta do dependency-health (#99)",
+    "files": [
+     "supabase/functions/dependency-health/index.ts"
+    ]
+   },
+   {
+    "sha": "2322eeb",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)",
+    "files": [
+     "src/components/compras/SolicitacaoKanban.tsx",
+     "src/lib/utils.ts",
+     "src/pages/acompanhamento/Acompanhamento.tsx",
+     "src/pages/documentos/DocumentosFiscais.tsx"
+    ]
+   },
    {
     "sha": "2cda170",
     "date": "2026-11-14",
@@ -110100,42 +110140,19 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "e7ff5fb",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(rls): comprador passa a ver contratos (só leitura) para comprar dentro dos acordos (#65)",
-    "files": [
-     "supabase/migrations/20261112223906_comprador_le_contratos.sql"
-    ]
-   },
-   {
-    "sha": "fa24df5",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "docs(prod): inventário e prontidão para produção com provas (docs/prod-readiness.md) (#45)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
-   },
-   {
-    "sha": "50817a0",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guard de encoding pega mojibake de acento, seta e U+FFFD (#67)",
-    "files": [
-     "scripts/ci/encoding-src.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/prod-readiness.md",
-    9
+    8
    ],
    [
     "supabase/functions/_shared/security.ts",
+    3
+   ],
+   [
+    "supabase/functions/dependency-health/index.ts",
     2
    ],
    [
@@ -110151,8 +110168,20 @@
     2
    ],
    [
-    "scripts/ci/encoding-src.unit.mjs",
-    2
+    "src/components/compras/SolicitacaoKanban.tsx",
+    1
+   ],
+   [
+    "src/lib/utils.ts",
+    1
+   ],
+   [
+    "src/pages/acompanhamento/Acompanhamento.tsx",
+    1
+   ],
+   [
+    "src/pages/documentos/DocumentosFiscais.tsx",
+    1
    ],
    [
     "DOCS/ESTADO/L11_CI_TESTES_E_DOCS.md",
@@ -110192,22 +110221,6 @@
    ],
    [
     "scripts/ci/actions-kpi.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/branch-podaveis.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/sla-code-scanning.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/toolchain-schedule.unit.mjs",
-    1
-   ],
-   [
-    "scripts/maintenance/maintenance.unit.mjs",
     1
    ]
   ]

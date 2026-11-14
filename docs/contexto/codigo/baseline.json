@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2cda1700fb8d103e2ef61fe579aa751414446c89",
+  "commit": "b76df902b8be7cc52915e330bcd2e5425b633450",
   "branch": "main",
-  "data_commit": "2026-11-14T10:52:57-03:00",
+  "data_commit": "2026-11-14T10:53:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "b76df902",
+    "data": "2026-11-14",
+    "assunto": "fix(tipos): elimina any nas helpers de segurança das edge functions (#100)"
+   },
+   {
+    "sha": "9b62151b",
+    "data": "2026-11-14",
+    "assunto": "fix(edge): mascara stack trace na resposta do dependency-health (#99)"
+   },
+   {
+    "sha": "2322eeb0",
+    "data": "2026-11-14",
+    "assunto": "fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)"
+   },
    {
     "sha": "2cda1700",
     "data": "2026-11-14",
@@ -116,28 +131,13 @@
     "sha": "4c5128dc",
     "data": "2026-11-13",
     "assunto": "fix(banco): solicitação pequena volta a ser criada, entrega gera 1 pagamento e orçamento deixa de multiplicar (#71)"
-   },
-   {
-    "sha": "b157d5ae",
-    "data": "2026-11-13",
-    "assunto": "fix(banco): compra completa volta a funcionar (notas de cotação e sequência de status) (#70)"
-   },
-   {
-    "sha": "a8c38476",
-    "data": "2026-11-13",
-    "assunto": "fix(sec): fecha 14 alerts CodeQL (XSS spot-proxy, permissions CI, stack-trace) (#69)"
-   },
-   {
-    "sha": "9c73ed63",
-    "data": "2026-11-13",
-    "assunto": "docs(prod): fecha relatório de prontidão com o estado de 2026-11-13 (#77)"
    }
   ],
-  "arquivos_mudados_7d": 265,
+  "arquivos_mudados_7d": 267,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "docs/prod-readiness.md",
@@ -148,11 +148,11 @@
     "mudancas": 8
    },
    {
-    "pasta": "package.json",
-    "mudancas": 6
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 7
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "package.json",
     "mudancas": 6
    },
    {
@@ -294,14 +294,14 @@
     "mudancas": 3
    },
    {
-    "arquivo": ".github/workflows/notifica-falha-main.yml",
-    "mudancas": 2
+    "arquivo": "supabase/functions/_shared/security.ts",
+    "mudancas": 3
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 76
+    "commits": 79
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1207,
   "arquivos_codigo": 760,
-  "linhas_codigo": 160418,
+  "linhas_codigo": 160457,
   "rotas": 55,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/lib": {
    "arquivos": 47,
-   "linhas": 5804
+   "linhas": 5806
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -444,7 +444,7 @@
   },
   "src/pages": {
    "arquivos": 120,
-   "linhas": 27807
+   "linhas": 27808
   },
   "src/routes": {
    "arquivos": 1,
@@ -476,7 +476,7 @@
   },
   "supabase/functions": {
    "arquivos": 70,
-   "linhas": 13074
+   "linhas": 13110
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -638,7 +638,7 @@
   }
  ],
  "qualidade": {
-  "any": 100,
+  "any": 90,
   "console_log": 76,
   "ts_ignore": 0,
   "eslint_disable": 1,

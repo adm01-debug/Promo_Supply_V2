@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2cda1700fb` · branch `main` · 2026-11-14 13:57 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b76df902b8` · branch `main` · 2026-11-14 14:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1440,7 +1440,7 @@ _nenhum item encontrado_
   ```
 - **generateUniqueKey()** — `src/lib/utils.ts`
   ```
-  const c = (globalThis as { crypto?: { randomUUID?: () => string } }).crypto; if (c?.randomUUID) { try { return c.randomUUID(); } catch { /* fall through */ } } return `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  const c = globalThis.crypto; if (c?.randomUUID) { try { return c.randomUUID(); } catch { /* fall through */ } } const rand = c?.getRandomValues(new Uint32Array(2)); if (rand) return `k-${Date.now().toString(36)}-${Array.from(rand, (n) => n.toString(36)).join("")}`; return `k-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
   ```
 - **formatCurrency(value: number | null | undefined)** — `src/lib/utils.ts`
   ```
@@ -2500,11 +2500,13 @@ _nenhum item encontrado_
 | * Trunca uma string em no máximo `maxUnits` UTF-16 code units SEM quebrar | `supabase/functions/_shared/logLevel.ts` |
 | inválida (sem mensagem string não-vazia) — o chamador deve filtrar. | `supabase/functions/_shared/logLevel.ts` |
 | * Rate limit helper compartilhado para edge functions. | `supabase/functions/_shared/rate_limit.ts` |
+| * Contrato estrutural mínimo do client Supabase usado pelas helpers de | `supabase/functions/_shared/security.ts` |
 | (`user_tenants`) — o header, se presente, é apenas logado como aviso e | `supabase/functions/_shared/security.ts` |
 | Fallback para `*` apenas em dev/preview quando o env não é definido. | `supabase/functions/_shared/security.ts` |
 | Em produção com ALLOWED_ORIGINS configurado, emite wildcard apenas se a | `supabase/functions/_shared/security.ts` |
 | Production: omit wildcard. callers that need origin-echo must use buildCorsHeaders(req). | `supabase/functions/_shared/security.ts` |
 | Mantido apenas para não quebrar callers legados durante a migração. | `supabase/functions/_shared/security.ts` |
+| minimo que usamos. O cast na fronteira evita casar tipos nominais (a classe | `supabase/functions/_shared/security.ts` |
 | alternar entre múltiplas empresas do grupo, deve passar `preferredTenantId` | `supabase/functions/_shared/security.ts` |
 | * Enhanced validation utility that automatically logs failures to telemetry. | `supabase/functions/_shared/validation.ts` |
 | Extract validation details if available from Zod error message | `supabase/functions/_shared/validation.ts` |

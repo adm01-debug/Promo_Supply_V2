@@ -2877,7 +2877,7 @@
    "modulo": "lib",
    "arquivos": 22,
    "testes": 0,
-   "linhas": 2057,
+   "linhas": 2059,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5019,7 +5019,7 @@
    "modulo": "pages/documentos",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 351,
+   "linhas": 352,
    "itens_menu": [
     "Docs Fiscais"
    ],

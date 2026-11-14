@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2cda1700fb8d103e2ef61fe579aa751414446c89` (2026-11-14T10:52:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b76df902b8be7cc52915e330bcd2e5425b633450` (2026-11-14T10:53:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1207 |
 | arquivos_codigo | 760 |
-| linhas_codigo | 160418 |
+| linhas_codigo | 160457 |
 | rotas | 55 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -403,6 +403,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-14 `b76df902` fix(tipos): elimina any nas helpers de segurança das edge functions (#100)
+- 2026-11-14 `9b62151b` fix(edge): mascara stack trace na resposta do dependency-health (#99)
+- 2026-11-14 `2322eeb0` fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)
 - 2026-11-14 `2cda1700` fix(edge): cron fail-closed sem CRON_SECRET configurado (#96)
 - 2026-11-14 `c07f2f36` chore(docs): deduplica pages-directory; mantem docs/conventions como unico path (#101)
 - 2026-11-14 `41de0e93` docs(agentes): documenta uso de wsl git no clone com hooks de automação (#95)
@@ -415,9 +418,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-13 `4f1a4cab` fix(scripts): troca URL.pathname por fileURLToPath nos testes e cenario do gerador (#88)
 - 2026-11-13 `772cf0ae` docs(prod): registra #83-#85 aplicadas em produção com as provas (#87)
 - 2026-11-13 `96039040` fix(banco): remove gatilhos duplicados e limita orçamento do pedido ao período (#85)
-- 2026-11-13 `d80b0707` fix(storage): recria policies de storage.objects com tenant pelo cadastro (upload volta a funcionar) (#84)
-- 2026-11-13 `09f253a8` fix(banco): corrige crons de retencao LGPD e refresh da mv_dashboard_kpis (#83)
-- 2026-11-13 `04284c96` docs(prod): registra #81 mergeada, #84 completa e a checagem de produção na Vercel (#86)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
