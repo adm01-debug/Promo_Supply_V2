@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3cbf20c9f0d2f0f039441376acc1acf45f276142` (2026-11-17T13:30:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3ec772f394242ffb74f6902811358da3fafa8cc1` (2026-11-17T13:31:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -333,16 +333,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/main.yml (5)
 - AGENTS.md (5)
 - docs/agentes/github-ci.md (5)
+- docs/ci/README.md (5)
 - scripts/automation.config.json (5)
 - .github/workflows/contexto.yml (4)
 - docs/agentes/mapa-repo.md (4)
-- docs/ci/README.md (4)
 - scripts/realtime-audit.ts (4)
 - supabase/functions/punchout-receive/index.ts (4)
+- .github/workflows/notifica-falha-main.yml (3)
 - docs/agentes/contexto-ia.md (3)
 - docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md (3)
 - scripts/ai-context/README.md (3)
-- scripts/ai-context/cenarios.mjs (3)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -405,6 +405,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-17 `3ec772f` feat: transforma a issue de paridade em aviso por e-mail (#119)
 - 2026-11-17 `3cbf20c` fix(workflow): popula as etapas dos templates de aprovacao (#122)
 - 2026-11-17 `f436bcc` fix(edge): destrava aprovacao e fiscal, que falhavam em 100% das chamadas (#121)
 - 2026-11-17 `beb31ff` feat(ops): guard pega canal Realtime que nao fecha ao sair da tela (#120)
@@ -419,7 +420,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `08eb373` fix(punchout): organization_id da solicitacao vem do perfil do solicitante (#108)
 - 2026-11-17 `1859e20` fix(punchout): corrige insert de solicitacao contra o schema real (#107)
 - 2026-11-17 `6773fbd` fix(punchout): desbloqueia recebimento de carrinho rejeitado por 409 (#106)
-- 2026-11-17 `b279020` chore: remove lixo commitado na raiz e gera .env do CI via secrets (#104)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

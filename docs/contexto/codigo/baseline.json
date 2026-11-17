@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3cbf20c9f0d2f0f039441376acc1acf45f276142",
+  "commit": "3ec772f394242ffb74f6902811358da3fafa8cc1",
   "branch": "main",
-  "data_commit": "2026-11-17T13:30:23-03:00",
+  "data_commit": "2026-11-17T13:31:40-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ec772f",
+    "data": "2026-11-17",
+    "assunto": "feat: transforma a issue de paridade em aviso por e-mail (#119)"
+   },
    {
     "sha": "3cbf20c",
     "data": "2026-11-17",
@@ -126,11 +131,6 @@
     "sha": "c07f2f3",
     "data": "2026-11-14",
     "assunto": "chore(docs): deduplica pages-directory; mantem docs/conventions como unico path (#101)"
-   },
-   {
-    "sha": "41de0e9",
-    "data": "2026-11-14",
-    "assunto": "docs(agentes): documenta uso de wsl git no clone com hooks de automação (#95)"
    }
   ],
   "arquivos_mudados_7d": 264,
@@ -176,6 +176,10 @@
     "mudancas": 5
    },
    {
+    "pasta": "docs/ci/README.md",
+    "mudancas": 5
+   },
+   {
     "pasta": "scripts/automation.config.json",
     "mudancas": 5
    },
@@ -185,10 +189,6 @@
    },
    {
     "pasta": "docs/agentes/mapa-repo.md",
-    "mudancas": 4
-   },
-   {
-    "pasta": "docs/ci/README.md",
     "mudancas": 4
    },
    {
@@ -218,6 +218,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 5
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 5
    },
@@ -230,16 +234,16 @@
     "mudancas": 4
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 4
-   },
-   {
     "arquivo": "scripts/realtime-audit.ts",
     "mudancas": 4
    },
    {
     "arquivo": "supabase/functions/punchout-receive/index.ts",
     "mudancas": 4
+   },
+   {
+    "arquivo": ".github/workflows/notifica-falha-main.yml",
+    "mudancas": 3
    },
    {
     "arquivo": "docs/agentes/contexto-ia.md",
@@ -292,16 +296,12 @@
    {
     "arquivo": "scripts/supabase_snapshot/README.md",
     "mudancas": 3
-   },
-   {
-    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-    "mudancas": 3
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 98
+    "commits": 99
    },
    {
     "autor": "copilot-swe-agent[bot]",

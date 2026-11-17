@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: transforma a issue de paridade em aviso por e-mail (#119)",
    "fix(workflow): popula as etapas dos templates de aprovacao (#122)",
    "fix(edge): destrava aprovacao e fiscal, que falhavam em 100% das chamadas (#121)",
    "feat(ops): guard pega canal Realtime que nao fecha ao sair da tela (#120)",
-   "fix(db): corrige rotinas de alerta e agenda scan de particionamento (#118)",
-   "fix(realtime): impede crash ao reaproveitar canal ja inscrito (#116)"
+   "fix(db): corrige rotinas de alerta e agenda scan de particionamento (#118)"
   ]
  },
  "pr_template": null,

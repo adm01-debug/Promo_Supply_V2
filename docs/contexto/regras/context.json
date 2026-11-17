@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3cbf20c9f0d2f0f039441376acc1acf45f276142",
+  "sha": "3ec772f394242ffb74f6902811358da3fafa8cc1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 16:31 UTC",
+  "generated_at": "2026-11-17 16:32 UTC",
   "files_total": 1223,
   "code_files": 1081,
   "code_lines": 186849,
@@ -110458,10 +110458,21 @@
   }
  },
  "git": {
-  "sha": "3cbf20c9f0d2f0f039441376acc1acf45f276142",
+  "sha": "3ec772f394242ffb74f6902811358da3fafa8cc1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3ec772f",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "feat: transforma a issue de paridade em aviso por e-mail (#119)",
+    "files": [
+     ".github/workflows/notifica-falha-main.yml",
+     ".github/workflows/paridade-banco.yml",
+     "docs/ci/README.md"
+    ]
+   },
    {
     "sha": "3cbf20c",
     "date": "2026-11-17",
@@ -110765,15 +110776,6 @@
     "files": [
      "docs/prod-readiness.md"
     ]
-   },
-   {
-    "sha": "738c625",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registra main final 1e80afaa e PR #89 em prod-readiness (#90)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
    }
   ],
   "hot_files": [
@@ -110786,8 +110788,12 @@
     3
    ],
    [
-    "docs/prod-readiness.md",
-    3
+    ".github/workflows/paridade-banco.yml",
+    2
+   ],
+   [
+    "docs/ci/README.md",
+    2
    ],
    [
     "scripts/automation.config.json",
@@ -110826,6 +110832,14 @@
     2
    ],
    [
+    "docs/prod-readiness.md",
+    2
+   ],
+   [
+    ".github/workflows/notifica-falha-main.yml",
+    1
+   ],
+   [
     "supabase/migrations/20261117180000_popula_etapas_dos_templates_de_workflow.sql",
     1
    ],
@@ -110843,18 +110857,6 @@
    ],
    [
     "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
-    1
-   ],
-   [
-    "src/components/security/RateLimitDashboard.tsx",
-    1
-   ],
-   [
-    "src/features/layout/components/SupplierChat.tsx",
-    1
-   ],
-   [
-    "src/hooks/useApprovalNotifications.ts",
     1
    ]
   ]
