@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2f6d67bb5f` · branch `main` · 2026-11-17 19:17 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ac3956e404` · branch `main` · 2026-11-17 19:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -659,7 +659,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ip_whitelist` | `ip_address` | obrigatório; único |
 | `ip_whitelist` | `created_by` | FK → users.id |
 | `ip_whitelist` | `created_at` | default now() |
-| … +1076 linhas — lista completa em `context.json` | | |
+| … +1079 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -772,6 +772,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_sanitize_audit_metadata | BEFORE INSERT | `audit_logs` | `sanitize_audit_metadata` |  |
 | tr_enforce_audit_integrity | BEFORE INSERT | `audit_logs` | `enforce_audit_integrity` |  |
 | trig_cleanup_telemetry | AFTER INSERT | `query_telemetry` | `cleanup_old_telemetry` |  |
+| z_audit_logs_hash | BEFORE INSERT | `audit_logs` | `audit_logs_encadear_hash` |  |
+| z_audit_logs_append_only | BEFORE UPDATE OR DELETE | `audit_logs` | `audit_logs_bloquear_alteracao` |  |
+| z_audit_logs_no_truncate | BEFORE TRUNCATE | `audit_logs` | `audit_logs_bloquear_truncate` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -802,6 +805,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `guard_solicitacao_escrita` | Solicitação deve ser criada como pendente (recebido: %) | `supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql` |
 | `guard_solicitacao_escrita` | Organização da solicitação não é a do usuário | `supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql` |
 | `guard_solicitacao_escrita` | Sem permissão para alterar esta solicitação | `supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql` |
+| `audit_logs_bloquear_alteracao` | audit_logs e append-only: UPDATE bloqueado (ISO 27001 A.8.15 / LGPD art.16) | `supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql` |
+| `audit_logs_bloquear_alteracao` | audit_logs e append-only: DELETE permitido apenas pela retencao legal de 5 anos (apply_lgpd_retention) | `supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql` |
+| `audit_logs_bloquear_truncate` | audit_logs e append-only: TRUNCATE bloqueado (ISO 27001 A.8.15) | `supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql` |
+| `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql` |
 
 ## E. Estados, máquinas de estado e transições
 

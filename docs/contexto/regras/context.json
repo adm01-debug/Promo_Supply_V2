@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2f6d67bb5f7d5ee4417e5a21e5a8813bdb2125fa",
+  "sha": "ac3956e40404c32a7591d94f2ce1f93a88fd701f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 19:17 UTC",
-  "files_total": 1226,
-  "code_files": 1083,
-  "code_lines": 187108,
+  "generated_at": "2026-11-17 19:22 UTC",
+  "files_total": 1227,
+  "code_files": 1084,
+  "code_lines": 187424,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7ac4971456eee689",
+ "facts_hash": "5ebe1801da5f8bb7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -244,7 +244,7 @@
   "languages": {
    ".ts": 352,
    ".tsx": 346,
-   ".sql": 312,
+   ".sql": 313,
    ".mjs": 66,
    ".py": 5,
    ".js": 2
@@ -12190,6 +12190,27 @@
       "fk": "tenants.id",
       "generated": "",
       "src": "supabase/migrations/20260712223300_6f689f47-2c15-468b-b667-679e47facc11.sql"
+     },
+     {
+      "name": "sequencia",
+      "type": "bigint not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+     },
+     {
+      "name": "hash_anterior",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+     },
+     {
+      "name": "registro_hash",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
      }
     ],
     "constraints": [
@@ -19637,6 +19658,33 @@
     "condition": "",
     "each": "statement",
     "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
+   },
+   {
+    "name": "z_audit_logs_hash",
+    "when": "BEFORE INSERT",
+    "table": "audit_logs",
+    "function": "audit_logs_encadear_hash",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "name": "z_audit_logs_append_only",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "audit_logs",
+    "function": "audit_logs_bloquear_alteracao",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "name": "z_audit_logs_no_truncate",
+    "when": "BEFORE TRUNCATE",
+    "table": "audit_logs",
+    "function": "audit_logs_bloquear_truncate",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
    }
   ],
   "functions": {
@@ -22243,6 +22291,78 @@
     ],
     "tables": [
      "get_user_grupo_id"
+    ]
+   },
+   "audit_log_conteudo_canonico": {
+    "args": "r public.audit_logs",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT concat_ws('|', r.id::text, coalesce(r.user_id::text, ''), coalesce(r.user_email, ''), coalesce(r.user_name, ''), r.action_type::text, r.entity_type::text, coalesce(r.entity_id, ''), coalesce(r.entity_description, ''), coalesce(r.old_values::text, ''), coalesce(r.new_values::text, ''), coalesce(r.metadata::text, ''), coalesce(r.ip_address, ''), coalesce(r.user_agent, ''), to_char(r.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS.US'), coalesce(r.organization_id::text, ''), coalesce(r.tenant_id::text, ''), coalesce(r.sequencia::text, '') )",
+    "raises": [],
+    "tables": []
+   },
+   "audit_logs_encadear_hash": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE anterior text; BEGIN PERFORM pg_advisory_xact_lock(hashtext('public.audit_logs.chain')::bigint); NEW.sequencia := nextval('public.audit_logs_sequencia_seq'); SELECT a.registro_hash INTO anterior FROM public.audit_logs a WHERE a.sequencia IS NOT NULL ORDER BY a.sequencia DESC LIMIT 1; NEW.hash_anterior := coalesce(anterior, 'GENESIS'); NEW.registro_hash := encode( sha256((public.audit_log_conteudo_canonico(NEW) || '|' || NEW.hash_anterior)::bytea), 'hex' ); RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "anterior",
+     "audit_logs"
+    ]
+   },
+   "audit_logs_bloquear_alteracao": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE pilha text; BEGIN IF TG_OP = 'UPDATE' THEN RAISE EXCEPTION 'audit_logs e append-only: UPDATE bloqueado (ISO 27001 A.8.15 / LGPD art.16)' USING ERRCODE = '42501'; END IF; GET DIAGNOSTICS pilha = PG_CONTEXT; IF pilha ~ 'apply_lgpd_retention' OR coalesce(current_setting('app.retencao_legal', true), '') = 'on' THEN RETURN OLD; END IF; RAISE EXCEPTION 'audit_logs e append-only: DELETE permitido apenas pela retencao legal de 5 anos (apply_lgpd_retention)' USING ERRCODE = '42501'; END;",
+    "raises": [
+     "audit_logs e append-only: UPDATE bloqueado (ISO 27001 A.8.15 / LGPD art.16)",
+     "audit_logs e append-only: DELETE permitido apenas pela retencao legal de 5 anos (apply_lgpd_retention)"
+    ],
+    "tables": [
+     "bloqueado"
+    ]
+   },
+   "audit_logs_bloquear_truncate": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN RAISE EXCEPTION 'audit_logs e append-only: TRUNCATE bloqueado (ISO 27001 A.8.15)' USING ERRCODE = '42501'; END;",
+    "raises": [
+     "audit_logs e append-only: TRUNCATE bloqueado (ISO 27001 A.8.15)"
+    ],
+    "tables": []
+   },
+   "verificar_integridade_audit_logs": {
+    "args": "",
+    "returns": "TABLE(\n  situacao             text,\n  total_registros      bigint,\n  verificados_ate      bigint,\n  primeiro_divergente  uuid,\n  sequencia_divergente bigint,\n  detalhe              text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE linha public.audit_logs; anterior text := 'GENESIS'; esperado text; total bigint; contados bigint := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Apenas administradores podem verificar a integridade da auditoria' USING ERRCODE = '42501'; END IF; SELECT count(*) INTO total FROM public.audit_logs; FOR linha IN SELECT * FROM public.audit_logs ORDER BY sequencia LOOP IF linha.hash_anterior IS DISTINCT FROM anterior THEN situacao := 'ADULTERADO'; total_registros := total; verificados_ate := contados; primeiro_divergente := linha.id; sequencia_divergente := linha.sequencia; detalhe := format( 'Elo quebrado: registro aponta para hash …",
+    "raises": [
+     "Apenas administradores podem verificar a integridade da auditoria"
+    ],
+    "tables": [
+     "anterior",
+     "audit_logs",
+     "linha",
+     "total"
     ]
    },
    "Returns": {
@@ -26143,6 +26263,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "audit_logs_sequencia_uidx",
+    "table": "audit_logs",
+    "columns": "sequencia",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
    }
   ],
   "cron_jobs": [
@@ -26737,6 +26865,7 @@
    "supabase/migrations/20261117180000_popula_etapas_dos_templates_de_workflow.sql",
    "supabase/migrations/20261117190000_remove_cleanup_old_audit_logs_quebrado.sql",
    "supabase/migrations/20261117200000_telemetria_retencao_unica_90_dias.sql",
+   "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -30530,6 +30659,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261113123531_compras_dashboard_backlog_rotulos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "audit_logs",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "truncate",
+    "object": "audit_logs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_integridade_audit_logs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_integridade_audit_logs",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
    }
   ],
   "raises": [
@@ -30657,6 +30818,26 @@
     "function": "guard_solicitacao_escrita",
     "msg": "Sem permissão para alterar esta solicitação",
     "src": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
+   },
+   {
+    "function": "audit_logs_bloquear_alteracao",
+    "msg": "audit_logs e append-only: UPDATE bloqueado (ISO 27001 A.8.15 / LGPD art.16)",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "function": "audit_logs_bloquear_alteracao",
+    "msg": "audit_logs e append-only: DELETE permitido apenas pela retencao legal de 5 anos (apply_lgpd_retention)",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "function": "audit_logs_bloquear_truncate",
+    "msg": "audit_logs e append-only: TRUNCATE bloqueado (ISO 27001 A.8.15)",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "function": "verificar_integridade_audit_logs",
+    "msg": "Apenas administradores podem verificar a integridade da auditoria",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
    }
   ],
   "seed": [
@@ -30759,7 +30940,10 @@
    "column:pedido_itens.status_producao": "Status de acompanhamento do time de compras para produção/personalização",
    "table:cron_heartbeats": "Health monitoring for scheduled cron edge functions. Each job upserts a row after each run.",
    "function:maintain_monthly_partitions": "F-033: Idempotent monthly partition management. Creates future partitions and drops partitions older than the retention window. Call via pg_cron or Edge Function cron.",
-   "column:system_alerts.source": "Funcao/rotina que originou o alerta (ex.: scan_toast_bloat). Complementa alert_type."
+   "column:system_alerts.source": "Funcao/rotina que originou o alerta (ex.: scan_toast_bloat). Complementa alert_type.",
+   "column:audit_logs.sequencia": "Ordem total da cadeia de integridade. Preenchida por z_audit_logs_hash.",
+   "column:audit_logs.hash_anterior": "registro_hash do registro anterior na cadeia (GENESIS no primeiro).",
+   "column:audit_logs.registro_hash": "SHA-256 do conteudo canonico do registro + hash_anterior. ISO 27001 A.8.15."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -35182,8 +35366,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 310,
-   "lines": 25213,
+   "files": 311,
+   "lines": 25529,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47369,6 +47553,21 @@
     "table": "audit_logs",
     "column": "tenant_id",
     "rule": "obrigatório; FK → tenants.id"
+   },
+   {
+    "table": "audit_logs",
+    "column": "sequencia",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "audit_logs",
+    "column": "hash_anterior",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "audit_logs",
+    "column": "registro_hash",
+    "rule": "obrigatório"
    },
    {
     "table": "audit_logs",
@@ -70828,6 +71027,33 @@
     "condition": "",
     "each": "statement",
     "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
+   },
+   {
+    "name": "z_audit_logs_hash",
+    "when": "BEFORE INSERT",
+    "table": "audit_logs",
+    "function": "audit_logs_encadear_hash",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "name": "z_audit_logs_append_only",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "audit_logs",
+    "function": "audit_logs_bloquear_alteracao",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "name": "z_audit_logs_no_truncate",
+    "when": "BEFORE TRUNCATE",
+    "table": "audit_logs",
+    "function": "audit_logs_bloquear_truncate",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
    }
   ],
   "db_functions": {
@@ -73436,6 +73662,78 @@
      "get_user_grupo_id"
     ]
    },
+   "audit_log_conteudo_canonico": {
+    "args": "r public.audit_logs",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT concat_ws('|', r.id::text, coalesce(r.user_id::text, ''), coalesce(r.user_email, ''), coalesce(r.user_name, ''), r.action_type::text, r.entity_type::text, coalesce(r.entity_id, ''), coalesce(r.entity_description, ''), coalesce(r.old_values::text, ''), coalesce(r.new_values::text, ''), coalesce(r.metadata::text, ''), coalesce(r.ip_address, ''), coalesce(r.user_agent, ''), to_char(r.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS.US'), coalesce(r.organization_id::text, ''), coalesce(r.tenant_id::text, ''), coalesce(r.sequencia::text, '') )",
+    "raises": [],
+    "tables": []
+   },
+   "audit_logs_encadear_hash": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE anterior text; BEGIN PERFORM pg_advisory_xact_lock(hashtext('public.audit_logs.chain')::bigint); NEW.sequencia := nextval('public.audit_logs_sequencia_seq'); SELECT a.registro_hash INTO anterior FROM public.audit_logs a WHERE a.sequencia IS NOT NULL ORDER BY a.sequencia DESC LIMIT 1; NEW.hash_anterior := coalesce(anterior, 'GENESIS'); NEW.registro_hash := encode( sha256((public.audit_log_conteudo_canonico(NEW) || '|' || NEW.hash_anterior)::bytea), 'hex' ); RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "anterior",
+     "audit_logs"
+    ]
+   },
+   "audit_logs_bloquear_alteracao": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE pilha text; BEGIN IF TG_OP = 'UPDATE' THEN RAISE EXCEPTION 'audit_logs e append-only: UPDATE bloqueado (ISO 27001 A.8.15 / LGPD art.16)' USING ERRCODE = '42501'; END IF; GET DIAGNOSTICS pilha = PG_CONTEXT; IF pilha ~ 'apply_lgpd_retention' OR coalesce(current_setting('app.retencao_legal', true), '') = 'on' THEN RETURN OLD; END IF; RAISE EXCEPTION 'audit_logs e append-only: DELETE permitido apenas pela retencao legal de 5 anos (apply_lgpd_retention)' USING ERRCODE = '42501'; END;",
+    "raises": [
+     "audit_logs e append-only: UPDATE bloqueado (ISO 27001 A.8.15 / LGPD art.16)",
+     "audit_logs e append-only: DELETE permitido apenas pela retencao legal de 5 anos (apply_lgpd_retention)"
+    ],
+    "tables": [
+     "bloqueado"
+    ]
+   },
+   "audit_logs_bloquear_truncate": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN RAISE EXCEPTION 'audit_logs e append-only: TRUNCATE bloqueado (ISO 27001 A.8.15)' USING ERRCODE = '42501'; END;",
+    "raises": [
+     "audit_logs e append-only: TRUNCATE bloqueado (ISO 27001 A.8.15)"
+    ],
+    "tables": []
+   },
+   "verificar_integridade_audit_logs": {
+    "args": "",
+    "returns": "TABLE(\n  situacao             text,\n  total_registros      bigint,\n  verificados_ate      bigint,\n  primeiro_divergente  uuid,\n  sequencia_divergente bigint,\n  detalhe              text\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE linha public.audit_logs; anterior text := 'GENESIS'; esperado text; total bigint; contados bigint := 0; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Apenas administradores podem verificar a integridade da auditoria' USING ERRCODE = '42501'; END IF; SELECT count(*) INTO total FROM public.audit_logs; FOR linha IN SELECT * FROM public.audit_logs ORDER BY sequencia LOOP IF linha.hash_anterior IS DISTINCT FROM anterior THEN situacao := 'ADULTERADO'; total_registros := total; verificados_ate := contados; primeiro_divergente := linha.id; sequencia_divergente := linha.sequencia; detalhe := format( 'Elo quebrado: registro aponta para hash …",
+    "raises": [
+     "Apenas administradores podem verificar a integridade da auditoria"
+    ],
+    "tables": [
+     "anterior",
+     "audit_logs",
+     "linha",
+     "total"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -73787,6 +74085,26 @@
     "function": "guard_solicitacao_escrita",
     "msg": "Sem permissão para alterar esta solicitação",
     "src": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
+   },
+   {
+    "function": "audit_logs_bloquear_alteracao",
+    "msg": "audit_logs e append-only: UPDATE bloqueado (ISO 27001 A.8.15 / LGPD art.16)",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "function": "audit_logs_bloquear_alteracao",
+    "msg": "audit_logs e append-only: DELETE permitido apenas pela retencao legal de 5 anos (apply_lgpd_retention)",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "function": "audit_logs_bloquear_truncate",
+    "msg": "audit_logs e append-only: TRUNCATE bloqueado (ISO 27001 A.8.15)",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "function": "verificar_integridade_audit_logs",
+    "msg": "Apenas administradores podem verificar a integridade da auditoria",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
    }
   ],
   "db_generated": [
@@ -78206,6 +78524,7 @@
    "apply_lgpd_retention",
    "archive_audit_logs_older_than",
    "archive_telemetry_logs_older_than",
+   "audit_logs_encadear_hash",
    "audit_pagamento_changes",
    "audit_user_roles_changes",
    "auto_approve_low_value_solicitacao",
@@ -78339,6 +78658,7 @@
    "update_licitacao_best_bid",
    "upsert_cron_heartbeat",
    "user_belongs_to_tenant",
+   "verificar_integridade_audit_logs",
    "verify_xbz_cron_key",
    "xbz_cron_key_get",
    "xbz_sync_watchdog"
@@ -81987,6 +82307,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261113123531_compras_dashboard_backlog_rotulos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "audit_logs",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "truncate",
+    "object": "audit_logs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_integridade_audit_logs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_integridade_audit_logs",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
    }
   ],
   "guards": [
@@ -110321,6 +110673,10 @@
    "path": "supabase/migrations/20261117200000_telemetria_retencao_unica_90_dias.sql",
    "lines": 19
   },
+  "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql": {
+   "path": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+   "lines": 316
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 74,
@@ -110540,10 +110896,19 @@
   }
  },
  "git": {
-  "sha": "2f6d67bb5f7d5ee4417e5a21e5a8813bdb2125fa",
+  "sha": "ac3956e40404c32a7591d94f2ce1f93a88fd701f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "ac3956e",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): trilha de auditoria append-only com hash encadeado verificavel (#130)",
+    "files": [
+     "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+    ]
+   },
    {
     "sha": "2f6d67b",
     "date": "2026-11-17",
@@ -110847,18 +111212,6 @@
     "files": [
      "supabase/functions/dependency-health/index.ts"
     ]
-   },
-   {
-    "sha": "2322eeb",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)",
-    "files": [
-     "src/components/compras/SolicitacaoKanban.tsx",
-     "src/lib/utils.ts",
-     "src/pages/acompanhamento/Acompanhamento.tsx",
-     "src/pages/documentos/DocumentosFiscais.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -110911,6 +111264,10 @@
     2
    ],
    [
+    "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261117200000_telemetria_retencao_unica_90_dias.sql",
     1
    ],
@@ -110936,10 +111293,6 @@
    ],
    [
     ".gitignore",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     1
    ]
   ]

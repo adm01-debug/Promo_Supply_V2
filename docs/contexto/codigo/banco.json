@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 310,
+ "migrations": 311,
  "seeds": [],
  "avisos": [
   "48 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -172,6 +172,10 @@
   "apply_penalty_escalation",
   "archive_audit_logs_older_than",
   "archive_telemetry_logs_older_than",
+  "audit_log_conteudo_canonico",
+  "audit_logs_bloquear_alteracao",
+  "audit_logs_bloquear_truncate",
+  "audit_logs_encadear_hash",
   "audit_pagamento_changes",
   "audit_user_roles_changes",
   "auth",
@@ -325,6 +329,7 @@
   "validate_pagamento_status_transition",
   "validate_pedido_status_transition",
   "validate_solicitacao_status_transition",
+  "verificar_integridade_audit_logs",
   "verify_xbz_cron_key",
   "xbz_cron_key_get",
   "xbz_sync_watchdog"
@@ -392,6 +397,27 @@
    "evento": "insert",
    "tabela": "audit_logs",
    "funcao": "sanitize_audit_metadata"
+  },
+  {
+   "nome": "z_audit_logs_append_only",
+   "quando": "before",
+   "evento": "update or delete",
+   "tabela": "audit_logs",
+   "funcao": "audit_logs_bloquear_alteracao"
+  },
+  {
+   "nome": "z_audit_logs_hash",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "audit_logs",
+   "funcao": "audit_logs_encadear_hash"
+  },
+  {
+   "nome": "z_audit_logs_no_truncate",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "audit_logs",
+   "funcao": "audit_logs_bloquear_truncate"
   },
   {
    "nome": "on_auth_user_created",
@@ -3333,6 +3359,13 @@
      "default": null,
      "ref": null
     },
+    "hash_anterior": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
@@ -3374,6 +3407,20 @@
      "pk": false,
      "default": null,
      "ref": "organizations"
+    },
+    "registro_hash": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "sequencia": {
+     "tipo": "bigint",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
     },
     "tenant_id": {
      "tipo": "uuid",
@@ -3433,6 +3480,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "audit_logs_sequencia_uidx",
+     "colunas": "sequencia",
+     "unico": true
+    },
     {
      "nome": "idx_audit_logs_action_type",
      "colunas": "action_type",
@@ -3499,7 +3551,11 @@
     "user_name": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "sequencia",
+     "hash_anterior",
+     "registro_hash"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -3509,7 +3565,10 @@
    ],
    "triggers": [
     "tr_enforce_audit_integrity",
-    "trg_sanitize_audit_metadata"
+    "trg_sanitize_audit_metadata",
+    "z_audit_logs_append_only",
+    "z_audit_logs_hash",
+    "z_audit_logs_no_truncate"
    ],
    "sem_rls": false,
    "nao_usada": false

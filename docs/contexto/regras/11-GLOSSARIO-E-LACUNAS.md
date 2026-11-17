@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2f6d67bb5f` · branch `main` · 2026-11-17 19:17 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ac3956e404` · branch `main` · 2026-11-17 19:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -19,7 +19,7 @@
 | `approval_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `approval_workflows` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `auction_bids` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
+| `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `audit_logs_202605` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | types.ts |
 | `audit_logs_202606` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | types.ts |
 | `audit_logs_202607` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | types.ts |
