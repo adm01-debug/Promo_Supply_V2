@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `79214f8561` · branch `main` · 2026-11-17 15:06 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e29c73c8f7` · branch `main` · 2026-11-17 15:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1894,6 +1894,7 @@ _nenhum item encontrado_
 | `DELETE FROM public.wal_rate_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/migrations/20261113180000_corrige_crons_lgpd_e_mv_kpis.sql` |
 | `WHERE created_at < now() - interval '180 days'` | `supabase/migrations/20261113180000_corrige_crons_lgpd_e_mv_kpis.sql` |
 | `WHERE created_at < now() - interval '90 days'` | `supabase/migrations/20261113180000_corrige_crons_lgpd_e_mv_kpis.sql` |
+| `AND created_at > now() - interval '30 days'` | `supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql` |
 | `await page.waitForSelector('input[type="email"]', { timeout: 15_000 });` | `tests-e2e/global-setup.ts` |
 | `await page.waitForURL((url) => !url.pathname.startsWith('/auth'), { timeout: 15_000 });` | `tests-e2e/global-setup.ts` |
 

@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 306,
+ "migrations": 307,
  "seeds": [],
  "avisos": [
-  "47 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "48 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -1323,6 +1323,11 @@
    "nome": "scan-long-running-txn-5min",
    "agenda": "*/5 * * * *",
    "migration": "20260712195030_ff90d369-cac2-4bc6-949e-efc30b3cb9f9.sql"
+  },
+  {
+   "nome": "scan-particoes-semanal",
+   "agenda": "45 4 * * 0",
+   "migration": "20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql"
   },
   {
    "nome": "scan-partition-candidates-weekly",
@@ -18905,6 +18910,13 @@
      "default": null,
      "ref": null
     },
+    "source": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "tenant_id": {
      "tipo": "uuid",
      "nn": false,
@@ -18965,7 +18977,9 @@
     "title": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "source"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 4,

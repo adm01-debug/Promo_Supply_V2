@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): corrige rotinas de alerta e agenda scan de particionamento (#118)",
    "fix(realtime): impede crash ao reaproveitar canal ja inscrito (#116)",
    "feat(ci): verifica semanalmente se as migrations existem no banco real (#115)",
    "fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)",
-   "fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)",
-   "fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)"
+   "fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)"
   ]
  },
  "pr_template": null,

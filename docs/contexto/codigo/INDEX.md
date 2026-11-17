@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `79214f85613fd9e56546580fe88f69e7b81fa2df` (2026-11-17T12:06:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e29c73c8f7863f596c5381d4d2a57e2ba7827a93` (2026-11-17T12:33:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (698), SQL (308), Markdown (76), JavaScript (67), JSON (24), YAML (10), Shell (7), CSS (6)
+- linguagens: TypeScript (698), SQL (309), Markdown (76), JavaScript (67), JSON (24), YAML (10), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1219 |
+| arquivos_total | 1220 |
 | arquivos_codigo | 768 |
 | linhas_codigo | 161237 |
 | rotas | 55 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 89 |
 | edge_functions | 37 |
 | tabelas | 163 |
-| migrations | 306 |
-| cron_jobs | 69 |
+| migrations | 307 |
+| cron_jobs | 70 |
 | testes | 172 |
 | workflows | 9 |
 | scripts | 49 |
@@ -272,6 +272,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `scan-long-running-queries-2m` */2 * * * * (20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql)
 - `scan-long-running-transactions-10min` */10 * * * * (20260712142817_cb94f248-eabf-4053-bdd7-aa03f4bf09f1.sql)
 - `scan-long-running-txn-5min` */5 * * * * (20260712195030_ff90d369-cac2-4bc6-949e-efc30b3cb9f9.sql)
+- `scan-particoes-semanal` 45 4 * * 0 (20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql)
 - `scan-partition-candidates-weekly` 0 6 * * 3 (20260712141935_8b9bcc8b-e10f-4daf-9fff-34edf503ca62.sql)
 - `scan-replication-slots-30m` */30 * * * * (20260712194423_2774c8d2-c16b-490e-baec-5530d857a2d8.sql)
 - `scan-rollback-rate-15m` */15 * * * * (20260713104844_2b93e809-e50c-42b3-8e4d-116073563946.sql)
@@ -313,7 +314,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 1 — ex.: process-solicitacao-neural
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 49 — ex.: active_sessions, approval_delegations, approval_hierarchy
+- tabelas_com_drift_migration_vs_types: 50 — ex.: active_sessions, approval_delegations, approval_hierarchy
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 13 — ex.: src/components/atoms/EliteImage.tsx, src/components/atoms/PreloadLink.tsx, src/components/compras/HistoricoComprasModal.tsx
 - componentes_com_nome_duplicado: 10 — ex.: AnimatedCounter, COLORS, Confetti
@@ -404,6 +405,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-17 `e29c73c` fix(db): corrige rotinas de alerta e agenda scan de particionamento (#118)
 - 2026-11-17 `79214f8` fix(realtime): impede crash ao reaproveitar canal ja inscrito (#116)
 - 2026-11-17 `bfeecff` feat(ci): verifica semanalmente se as migrations existem no banco real (#115)
 - 2026-11-17 `f88f2c5` fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)
@@ -418,7 +420,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `dda1fd3` docs(agentes): registra PATH do node para os hooks de automacao (#105)
 - 2026-11-14 `ba5b85f` fix(docs): alinha .env.example com a chave VITE_SUPABASE_PUBLISHABLE_KEY usada pelo client (#103)
 - 2026-11-14 `e1d656b` fix(edge): mascara mensagens de erro restantes no dependency-health (#102)
-- 2026-11-14 `bc6c6ca` fix(db): corrige mojibake em sourcing_event_lots.nome (#97)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

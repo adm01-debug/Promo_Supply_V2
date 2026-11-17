@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `79214f8561` · branch `main` · 2026-11-17 15:06 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e29c73c8f7` · branch `main` · 2026-11-17 15:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -130,7 +130,7 @@
 | `supplier_bonifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `supplier_documents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | types.ts |
 | `supplier_qualification_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | types.ts |
-| `system_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `system_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `table_size_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `telemetry_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `telemetry_logs_202605` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |

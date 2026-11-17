@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "79214f85613fd9e56546580fe88f69e7b81fa2df",
+  "sha": "e29c73c8f7863f596c5381d4d2a57e2ba7827a93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 15:06 UTC",
-  "files_total": 1220,
-  "code_files": 1078,
-  "code_lines": 186297,
+  "generated_at": "2026-11-17 15:35 UTC",
+  "files_total": 1221,
+  "code_files": 1079,
+  "code_lines": 186546,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "5ff1766eeff047f9",
+ "facts_hash": "8e1e3a4e11204395",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -236,7 +236,7 @@
   "languages": {
    ".ts": 352,
    ".tsx": 346,
-   ".sql": 308,
+   ".sql": 309,
    ".mjs": 65,
    ".py": 5,
    ".js": 2
@@ -10843,6 +10843,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260712195408_36fb0763-69fd-42de-8270-201660eb8fe7.sql"
+     },
+     {
+      "name": "source",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql"
      }
     ],
     "constraints": [],
@@ -21068,9 +21075,9 @@
    },
    "scan_partition_candidates": {
     "args": "min_size_gb numeric DEFAULT 10",
-    "returns": "TABLE(\n  table_name text,\n  size_gb numeric,\n  row_estimate bigint,\n  time_column text,\n  suggested_action text\n)",
+    "returns": "TABLE(table_name text, size_gb numeric, row_estimate bigint, time_column text, suggested_action text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712141935_8b9bcc8b-e10f-4daf-9fff-34edf503ca62.sql",
+    "src": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE r record; v_time_col text; v_size_bytes bigint; v_size_gb numeric; v_rows bigint; v_suggestion text; v_dedup_key text; BEGIN FOR r IN SELECT c.oid, c.relname, n.nspname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' AND NOT EXISTS ( SELECT 1 FROM pg_partitioned_table pt WHERE pt.partrelid = c.oid ) AND NOT EXISTS ( SELECT 1 FROM pg_inherits i WHERE i.inhrelid = c.oid ) LOOP v_size_bytes := pg_total_relation_size(r.oid); v_size_gb := ROUND((v_size_bytes / (1024.0 * 1024 * 1024))::numeric, 2); IF v_size_gb < min_size_gb THEN CONTINUE; END IF; SELECT reltuples::bigint INTO v_rows FROM pg_class WHERE oid = r.oid; SELECT a.attn …",
@@ -22037,10 +22044,10 @@
     ]
    },
    "maintain_monthly_partitions": {
-    "args": "p_parent_table TEXT, p_ahead_months INT DEFAULT 3, p_retain_months INT DEFAULT 24",
-    "returns": "JSONB",
+    "args": "p_parent_table text, p_ahead_months integer DEFAULT 3, p_retain_months integer DEFAULT 24",
+    "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260719000004_partition_maintenance.sql",
+    "src": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_start DATE; v_end DATE; v_part_name TEXT; v_cutoff DATE; v_partition RECORD; v_created INT := 0; v_dropped INT := 0; v_result JSONB; BEGIN FOR i IN 0..p_ahead_months - 1 LOOP v_start := date_trunc('month', now() + (i || ' months')::INTERVAL)::DATE; v_end := (v_start + INTERVAL '1 month')::DATE; v_part_name := p_parent_table || '_' || to_char(v_start, 'YYYY_MM'); IF NOT EXISTS ( SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = v_part_name ) THEN EXECUTE format( 'CREATE TABLE IF NOT EXISTS public.%I PARTITION OF public.%I FOR VALUES FROM (%L) TO (%L)', v_part_name, p_parent_table, v_start::TEXT, v_end::TEXT ); EXECUTE f …",
@@ -26352,6 +26359,12 @@
     "schedule": "17 4 * * 0",
     "body": "delete from cron.job_run_details where end_time < now() - interval '7 days'",
     "src": "supabase/migrations/20261113124508_cron_limpa_historico_semanal.sql"
+   },
+   {
+    "job": "scan-particoes-semanal",
+    "schedule": "45 4 * * 0",
+    "body": "SELECT public.scan_partition_candidates(1.0)",
+    "src": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql"
    }
   ],
   "views": {
@@ -26676,6 +26689,7 @@
    "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
    "supabase/migrations/20261117160000_indices_nunca_aplicados.sql",
    "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
+   "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -30697,7 +30711,8 @@
    "column:produtos.tipo_produto": "Classificação Promobrink: importado (pronta entrega), fabricado (liso), personalizado (direto)",
    "column:pedido_itens.status_producao": "Status de acompanhamento do time de compras para produção/personalização",
    "table:cron_heartbeats": "Health monitoring for scheduled cron edge functions. Each job upserts a row after each run.",
-   "function:maintain_monthly_partitions": "F-033: Idempotent monthly partition management. Creates future partitions and drops partitions older than the retention window. Call via pg_cron or Edge Function cron."
+   "function:maintain_monthly_partitions": "F-033: Idempotent monthly partition management. Creates future partitions and drops partitions older than the retention window. Call via pg_cron or Edge Function cron.",
+   "column:system_alerts.source": "Funcao/rotina que originou o alerta (ex.: scan_toast_bloat). Complementa alert_type."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -35118,8 +35133,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 306,
-   "lines": 24838,
+   "files": 307,
+   "lines": 25087,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -55430,6 +55445,10 @@
     "line": "WHERE created_at < now() - interval '90 days'"
    },
    {
+    "file": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
+    "line": "AND created_at > now() - interval '30 days'"
+   },
+   {
     "file": "tests-e2e/global-setup.ts",
     "line": "await page.waitForSelector('input[type=\"email\"]', { timeout: 15_000 });"
    },
@@ -72213,9 +72232,9 @@
    },
    "scan_partition_candidates": {
     "args": "min_size_gb numeric DEFAULT 10",
-    "returns": "TABLE(\n  table_name text,\n  size_gb numeric,\n  row_estimate bigint,\n  time_column text,\n  suggested_action text\n)",
+    "returns": "TABLE(table_name text, size_gb numeric, row_estimate bigint, time_column text, suggested_action text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712141935_8b9bcc8b-e10f-4daf-9fff-34edf503ca62.sql",
+    "src": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE r record; v_time_col text; v_size_bytes bigint; v_size_gb numeric; v_rows bigint; v_suggestion text; v_dedup_key text; BEGIN FOR r IN SELECT c.oid, c.relname, n.nspname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' AND NOT EXISTS ( SELECT 1 FROM pg_partitioned_table pt WHERE pt.partrelid = c.oid ) AND NOT EXISTS ( SELECT 1 FROM pg_inherits i WHERE i.inhrelid = c.oid ) LOOP v_size_bytes := pg_total_relation_size(r.oid); v_size_gb := ROUND((v_size_bytes / (1024.0 * 1024 * 1024))::numeric, 2); IF v_size_gb < min_size_gb THEN CONTINUE; END IF; SELECT reltuples::bigint INTO v_rows FROM pg_class WHERE oid = r.oid; SELECT a.attn …",
@@ -73182,10 +73201,10 @@
     ]
    },
    "maintain_monthly_partitions": {
-    "args": "p_parent_table TEXT, p_ahead_months INT DEFAULT 3, p_retain_months INT DEFAULT 24",
-    "returns": "JSONB",
+    "args": "p_parent_table text, p_ahead_months integer DEFAULT 3, p_retain_months integer DEFAULT 24",
+    "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260719000004_partition_maintenance.sql",
+    "src": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_start DATE; v_end DATE; v_part_name TEXT; v_cutoff DATE; v_partition RECORD; v_created INT := 0; v_dropped INT := 0; v_result JSONB; BEGIN FOR i IN 0..p_ahead_months - 1 LOOP v_start := date_trunc('month', now() + (i || ' months')::INTERVAL)::DATE; v_end := (v_start + INTERVAL '1 month')::DATE; v_part_name := p_parent_table || '_' || to_char(v_start, 'YYYY_MM'); IF NOT EXISTS ( SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = v_part_name ) THEN EXECUTE format( 'CREATE TABLE IF NOT EXISTS public.%I PARTITION OF public.%I FOR VALUES FROM (%L) TO (%L)', v_part_name, p_parent_table, v_start::TEXT, v_end::TEXT ); EXECUTE f …",
@@ -110191,6 +110210,13 @@
    "path": "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
    "lines": 37
   },
+  "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql": {
+   "path": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
+   "lines": 249,
+   "temporal": [
+    "AND created_at > now() - interval '30 days'"
+   ]
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 74,
@@ -110410,10 +110436,19 @@
   }
  },
  "git": {
-  "sha": "79214f85613fd9e56546580fe88f69e7b81fa2df",
+  "sha": "e29c73c8f7863f596c5381d4d2a57e2ba7827a93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "e29c73c",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(db): corrige rotinas de alerta e agenda scan de particionamento (#118)",
+    "files": [
+     "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql"
+    ]
+   },
    {
     "sha": "79214f8",
     "date": "2026-11-17",
@@ -110719,15 +110754,6 @@
     "files": [
      "docs/prod-readiness.md"
     ]
-   },
-   {
-    "sha": "9603904",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(banco): remove gatilhos duplicados e limita orçamento do pedido ao período (#85)",
-    "files": [
-     "supabase/migrations/20261113180500_gatilhos_duplicados_e_orcamento_do_pedido.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -110768,6 +110794,10 @@
     2
    ],
    [
+    "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
+    1
+   ],
+   [
     "scripts/ci/scripts-operacionais.unit.mjs",
     1
    ],
@@ -110805,10 +110835,6 @@
    ],
    [
     "src/lib/__tests__/realtime.test.ts",
-    1
-   ],
-   [
-    "src/lib/realtime.ts",
     1
    ]
   ]
