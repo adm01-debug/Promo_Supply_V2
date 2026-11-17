@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ebd3fd88223e34a838351b508d68e4749efd7b3b` (2026-11-17T15:06:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7ca6575d3dd4ef95fa5820ab2d6b43c89e41655c` (2026-11-17T16:13:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (698), SQL (310), Markdown (76), JavaScript (68), JSON (24), YAML (11), Shell (7), CSS (6)
+- linguagens: TypeScript (698), SQL (311), Markdown (76), JavaScript (68), JSON (24), YAML (11), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1223 |
+| arquivos_total | 1224 |
 | arquivos_codigo | 769 |
 | linhas_codigo | 161673 |
 | rotas | 55 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 89 |
 | edge_functions | 37 |
 | tabelas | 163 |
-| migrations | 308 |
+| migrations | 309 |
 | cron_jobs | 70 |
 | testes | 173 |
 | workflows | 10 |
@@ -406,6 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-17 `7ca6575` fix(banco): remove cleanup_old_audit_logs orfa e quebrada (#128)
 - 2026-11-17 `ebd3fd8` docs(ci): remove aviso de divergencia de project ref ja resolvida (#127)
 - 2026-11-17 `50b70bd` chore: ignora .env para impedir que credencial volte ao repositorio (#126)
 - 2026-11-17 `c0bdb15` chore(db): sincronizar types.ts com o banco [auto] (#125)
@@ -420,7 +421,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `bfeecff` feat(ci): verifica semanalmente se as migrations existem no banco real (#115)
 - 2026-11-17 `f88f2c5` fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)
 - 2026-11-17 `abc1b65` fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)
-- 2026-11-17 `aaba342` fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ebd3fd88223e34a838351b508d68e4749efd7b3b",
+  "sha": "7ca6575d3dd4ef95fa5820ab2d6b43c89e41655c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 18:07 UTC",
-  "files_total": 1224,
-  "code_files": 1081,
-  "code_lines": 187071,
+  "generated_at": "2026-11-17 19:16 UTC",
+  "files_total": 1225,
+  "code_files": 1082,
+  "code_lines": 187089,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "954df654ef74c0f5",
+ "facts_hash": "1e274742493cacad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -244,7 +244,7 @@
   "languages": {
    ".ts": 352,
    ".tsx": 346,
-   ".sql": 310,
+   ".sql": 311,
    ".mjs": 66,
    ".py": 5,
    ".js": 2
@@ -20752,21 +20752,6 @@
      "v_deleted"
     ]
    },
-   "cleanup_old_audit_logs": {
-    "args": "",
-    "returns": "INTEGER",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260711153129_a4440396-30a3-4ed9-ba97-23a2768e59b5.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_deleted INTEGER; BEGIN WITH deleted AS ( DELETE FROM public.audit_logs WHERE created_at < NOW() - INTERVAL '365 days' AND action_type NOT IN ('delete','role_change','permission_grant','permission_revoke') RETURNING 1 ) SELECT COUNT(*) INTO v_deleted FROM deleted; RETURN v_deleted; END;",
-    "raises": [],
-    "tables": [
-     "audit_logs",
-     "deleted",
-     "v_deleted"
-    ]
-   },
    "_invoke_edge_function": {
     "args": "_name text",
     "returns": "bigint",
@@ -22283,6 +22268,17 @@
     "tables": []
    },
    "calculate_supplier_qualification_score": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "cleanup_old_audit_logs": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -26739,6 +26735,7 @@
    "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
    "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
    "supabase/migrations/20261117180000_popula_etapas_dos_templates_de_workflow.sql",
+   "supabase/migrations/20261117190000_remove_cleanup_old_audit_logs_quebrado.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -35184,8 +35181,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 308,
-   "lines": 25176,
+   "files": 309,
+   "lines": 25194,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -71945,21 +71942,6 @@
      "v_deleted"
     ]
    },
-   "cleanup_old_audit_logs": {
-    "args": "",
-    "returns": "INTEGER",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260711153129_a4440396-30a3-4ed9-ba97-23a2768e59b5.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_deleted INTEGER; BEGIN WITH deleted AS ( DELETE FROM public.audit_logs WHERE created_at < NOW() - INTERVAL '365 days' AND action_type NOT IN ('delete','role_change','permission_grant','permission_revoke') RETURNING 1 ) SELECT COUNT(*) INTO v_deleted FROM deleted; RETURN v_deleted; END;",
-    "raises": [],
-    "tables": [
-     "audit_logs",
-     "deleted",
-     "v_deleted"
-    ]
-   },
    "_invoke_edge_function": {
     "args": "_name text",
     "returns": "bigint",
@@ -73476,6 +73458,17 @@
     "tables": []
    },
    "calculate_supplier_qualification_score": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "cleanup_old_audit_logs": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -78232,7 +78225,6 @@
    "cleanup_expired_challenges",
    "cleanup_expired_password_resets",
    "cleanup_health_scan_runs",
-   "cleanup_old_audit_logs",
    "cleanup_old_geo_access_logs",
    "cleanup_old_integration_outbox",
    "cleanup_old_login_attempts",
@@ -110320,6 +110312,10 @@
    "path": "supabase/migrations/20261117180000_popula_etapas_dos_templates_de_workflow.sql",
    "lines": 89
   },
+  "supabase/migrations/20261117190000_remove_cleanup_old_audit_logs_quebrado.sql": {
+   "path": "supabase/migrations/20261117190000_remove_cleanup_old_audit_logs_quebrado.sql",
+   "lines": 18
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 74,
@@ -110539,10 +110535,20 @@
   }
  },
  "git": {
-  "sha": "ebd3fd88223e34a838351b508d68e4749efd7b3b",
+  "sha": "7ca6575d3dd4ef95fa5820ab2d6b43c89e41655c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "7ca6575",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(banco): remove cleanup_old_audit_logs orfa e quebrada (#128)",
+    "files": [
+     "DOCS/MELHORIAS_PENDENTES.md",
+     "supabase/migrations/20261117190000_remove_cleanup_old_audit_logs_quebrado.sql"
+    ]
+   },
    {
     "sha": "ebd3fd8",
     "date": "2026-11-17",
@@ -110848,18 +110854,6 @@
     "files": [
      "supabase/functions/_shared/security.ts"
     ]
-   },
-   {
-    "sha": "c07f2f3",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "chore(docs): deduplica pages-directory; mantem docs/conventions como unico path (#101)",
-    "files": [
-     "DOCS/ESTADO/L11_CI_TESTES_E_DOCS.md",
-     "DOCS/conventions/pages-directory.md",
-     "docs/agentes/mapa-repo.md",
-     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md"
-    ]
    }
   ],
   "hot_files": [
@@ -110908,16 +110902,20 @@
     2
    ],
    [
-    "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
-    2
-   ],
-   [
     "supabase/functions/dependency-health/index.ts",
     2
    ],
    [
     "supabase/functions/_shared/security.ts",
     2
+   ],
+   [
+    "DOCS/MELHORIAS_PENDENTES.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261117190000_remove_cleanup_old_audit_logs_quebrado.sql",
+    1
    ],
    [
     ".github/workflows/contexto.yml",
@@ -110937,10 +110935,6 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "scripts/ci/inventario-types/identidade.unit.mjs",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ebd3fd8822` · branch `main` · 2026-11-17 18:07 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7ca6575d3d` · branch `main` · 2026-11-17 19:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -270,7 +270,6 @@
 - `cleanup_expired_challenges`
 - `cleanup_expired_password_resets`
 - `cleanup_health_scan_runs`
-- `cleanup_old_audit_logs`
 - `cleanup_old_geo_access_logs`
 - `cleanup_old_integration_outbox`
 - `cleanup_old_login_attempts`

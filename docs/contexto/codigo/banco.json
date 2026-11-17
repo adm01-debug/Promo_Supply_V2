@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 308,
+ "migrations": 309,
  "seeds": [],
  "avisos": [
   "48 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -194,7 +194,6 @@
   "cleanup_expired_challenges",
   "cleanup_expired_password_resets",
   "cleanup_health_scan_runs",
-  "cleanup_old_audit_logs",
   "cleanup_old_geo_access_logs",
   "cleanup_old_integration_outbox",
   "cleanup_old_login_attempts",
