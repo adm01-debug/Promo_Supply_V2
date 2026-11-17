@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7ca6575d3dd4ef95fa5820ab2d6b43c89e41655c",
+  "commit": "2f6d67bb5f7d5ee4417e5a21e5a8813bdb2125fa",
   "branch": "main",
-  "data_commit": "2026-11-17T16:13:24-03:00",
+  "data_commit": "2026-11-17T16:13:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "2f6d67b",
+    "data": "2026-11-17",
+    "assunto": "fix(banco): telemetria passa a ter retencao unica de 90 dias (#129)"
+   },
    {
     "sha": "7ca6575",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "ba5b85f",
     "data": "2026-11-14",
     "assunto": "fix(docs): alinha .env.example com a chave VITE_SUPABASE_PUBLISHABLE_KEY usada pelo client (#103)"
-   },
-   {
-    "sha": "e1d656b",
-    "data": "2026-11-14",
-    "assunto": "fix(edge): mascara mensagens de erro restantes no dependency-health (#102)"
    }
   ],
-  "arquivos_mudados_7d": 270,
+  "arquivos_mudados_7d": 271,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 104
+    "commits": 105
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1224,
+  "arquivos_total": 1225,
   "arquivos_codigo": 769,
   "linhas_codigo": 161673,
   "rotas": 55,
@@ -326,7 +326,7 @@
   "hooks": 89,
   "edge_functions": 37,
   "tabelas": 163,
-  "migrations": 309,
+  "migrations": 310,
   "cron_jobs": 70,
   "testes": 173,
   "workflows": 10,

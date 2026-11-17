@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): telemetria passa a ter retencao unica de 90 dias (#129)",
    "fix(banco): remove cleanup_old_audit_logs orfa e quebrada (#128)",
    "docs(ci): remove aviso de divergencia de project ref ja resolvida (#127)",
    "chore: ignora .env para impedir que credencial volte ao repositorio (#126)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#125)",
-   "fix(ci): aceita usuario dedicado de CI no pooler do Supabase (#124)"
+   "chore(db): sincronizar types.ts com o banco [auto] (#125)"
   ]
  },
  "pr_template": null,
