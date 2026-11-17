@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f436bcc6f0d889062218830e0e71cb2f7718d639",
+  "commit": "3cbf20c9f0d2f0f039441376acc1acf45f276142",
   "branch": "main",
-  "data_commit": "2026-11-17T13:06:22-03:00",
+  "data_commit": "2026-11-17T13:30:23-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3cbf20c",
+    "data": "2026-11-17",
+    "assunto": "fix(workflow): popula as etapas dos templates de aprovacao (#122)"
+   },
    {
     "sha": "f436bcc",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "41de0e9",
     "data": "2026-11-14",
     "assunto": "docs(agentes): documenta uso de wsl git no clone com hooks de automação (#95)"
-   },
-   {
-    "sha": "77241f6",
-    "data": "2026-11-14",
-    "assunto": "chore(auditoria): aplica arsenal de 20 dimensões no próprio sistema (#94)"
    }
   ],
-  "arquivos_mudados_7d": 263,
+  "arquivos_mudados_7d": 264,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 97
+    "commits": 98
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1221,
+  "arquivos_total": 1222,
   "arquivos_codigo": 769,
   "linhas_codigo": 161451,
   "rotas": 55,
@@ -322,7 +322,7 @@
   "hooks": 89,
   "edge_functions": 37,
   "tabelas": 163,
-  "migrations": 307,
+  "migrations": 308,
   "cron_jobs": 70,
   "testes": 173,
   "workflows": 9,

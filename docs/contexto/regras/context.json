@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f436bcc6f0d889062218830e0e71cb2f7718d639",
+  "sha": "3cbf20c9f0d2f0f039441376acc1acf45f276142",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 16:07 UTC",
-  "files_total": 1222,
-  "code_files": 1080,
-  "code_lines": 186760,
+  "generated_at": "2026-11-17 16:31 UTC",
+  "files_total": 1223,
+  "code_files": 1081,
+  "code_lines": 186849,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "da5c46f885161794",
+ "facts_hash": "15734176949d1e27",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -236,7 +236,7 @@
   "languages": {
    ".ts": 352,
    ".tsx": 346,
-   ".sql": 309,
+   ".sql": 310,
    ".mjs": 66,
    ".py": 5,
    ".js": 2
@@ -26690,6 +26690,7 @@
    "supabase/migrations/20261117160000_indices_nunca_aplicados.sql",
    "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
    "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
+   "supabase/migrations/20261117180000_popula_etapas_dos_templates_de_workflow.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -35135,8 +35136,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 307,
-   "lines": 25087,
+   "files": 308,
+   "lines": 25176,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -110234,6 +110235,10 @@
     "AND created_at > now() - interval '30 days'"
    ]
   },
+  "supabase/migrations/20261117180000_popula_etapas_dos_templates_de_workflow.sql": {
+   "path": "supabase/migrations/20261117180000_popula_etapas_dos_templates_de_workflow.sql",
+   "lines": 89
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 74,
@@ -110453,10 +110458,19 @@
   }
  },
  "git": {
-  "sha": "f436bcc6f0d889062218830e0e71cb2f7718d639",
+  "sha": "3cbf20c9f0d2f0f039441376acc1acf45f276142",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3cbf20c",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(workflow): popula as etapas dos templates de aprovacao (#122)",
+    "files": [
+     "supabase/migrations/20261117180000_popula_etapas_dos_templates_de_workflow.sql"
+    ]
+   },
    {
     "sha": "f436bcc",
     "date": "2026-11-17",
@@ -110760,28 +110774,19 @@
     "files": [
      "docs/prod-readiness.md"
     ]
-   },
-   {
-    "sha": "1e80afa",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registra PR #88 e verdes do main 4f1a4cab em prod-readiness (#89)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/prod-readiness.md",
-    4
-   ],
    [
     "supabase/functions/punchout-receive/index.ts",
     3
    ],
    [
     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
+    3
+   ],
+   [
+    "docs/prod-readiness.md",
     3
    ],
    [
@@ -110821,6 +110826,10 @@
     2
    ],
    [
+    "supabase/migrations/20261117180000_popula_etapas_dos_templates_de_workflow.sql",
+    1
+   ],
+   [
     "scripts/ci/edge-tenant-guard.unit.mjs",
     1
    ],
@@ -110846,10 +110855,6 @@
    ],
    [
     "src/hooks/useApprovalNotifications.ts",
-    1
-   ],
-   [
-    "src/hooks/useCriticalAlertsBadge.ts",
     1
    ]
   ]
