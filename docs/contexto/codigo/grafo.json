@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 596,
- "arestas": 2648,
+ "arestas": 2649,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -65,11 +65,11 @@
    "importado_por": 36
   },
   {
-   "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 33
+   "arquivo": "supabase/functions/_shared/security.ts",
+   "importado_por": 34
   },
   {
-   "arquivo": "supabase/functions/_shared/security.ts",
+   "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 33
   },
   {

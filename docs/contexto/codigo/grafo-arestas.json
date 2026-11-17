@@ -3558,6 +3558,7 @@
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logLevel.ts",
    "supabase/functions/_shared/logger.ts",
+   "supabase/functions/_shared/security.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/webauthn-authenticate/index.ts": [

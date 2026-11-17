@@ -1095,7 +1095,7 @@
    "nome": "telemetry",
    "entrada": "supabase/functions/telemetry/index.ts",
    "arquivos": 1,
-   "linhas": 94,
+   "linhas": 108,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1117,6 +1117,7 @@
     "http.ts",
     "logLevel.ts",
     "logger.ts",
+    "security.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [

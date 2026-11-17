@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `dbb16b950c` · branch `main` · 2026-11-17 20:00 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e893ae6ed4` · branch `main` · 2026-11-17 20:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -182,7 +182,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = nenhuma migration do repo liga ou desliga RLS nessa tabela (ex.: tabela conhecida só pelo arquivo de tipos) — NÃO VERIFICADO; política listada numa linha `não encontrado` só vale se o RLS estiver ligado no banco real.
 
-## Onde o RLS é IGNORADO (service_role) — 51 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 52 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -197,6 +197,7 @@
 - `scripts/supabase_snapshot/test_snapshot.py`
 - `src/tests/integration/supabase-db.test.ts`
 - `supabase/functions/_shared/idempotency.ts`
+- `supabase/functions/_shared/logLevel.ts`
 - `supabase/functions/_shared/logger.fuzz.test.ts`
 - `supabase/functions/_shared/logger.ts`
 - `supabase/functions/_shared/rate_limit.ts`

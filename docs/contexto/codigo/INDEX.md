@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dbb16b950c2bd282a8826528102537470f8cbe52` (2026-11-17T16:59:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e893ae6ed437bdcc2ebc4f2b527c91f1d969bc02` (2026-11-17T17:14:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1227 |
 | arquivos_codigo | 769 |
-| linhas_codigo | 161673 |
+| linhas_codigo | 161798 |
 | rotas | 55 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -406,6 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-17 `e893ae6` security(telemetria): tenant do corpo nao sobrepoe o do usuario e limites de payload (#134)
 - 2026-11-17 `dbb16b9` fix(banco): DEFAULT sentinela nas colunas da cadeia de hash de audit_logs (#133)
 - 2026-11-17 `ac3956e` feat(seguranca): trilha de auditoria append-only com hash encadeado verificavel (#130)
 - 2026-11-17 `2f6d67b` fix(banco): telemetria passa a ter retencao unica de 90 dias (#129)
@@ -420,7 +421,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `f436bcc` fix(edge): destrava aprovacao e fiscal, que falhavam em 100% das chamadas (#121)
 - 2026-11-17 `beb31ff` feat(ops): guard pega canal Realtime que nao fecha ao sair da tela (#120)
 - 2026-11-17 `e29c73c` fix(db): corrige rotinas de alerta e agenda scan de particionamento (#118)
-- 2026-11-17 `79214f8` fix(realtime): impede crash ao reaproveitar canal ja inscrito (#116)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

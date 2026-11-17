@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "dbb16b950c2bd282a8826528102537470f8cbe52",
+  "sha": "e893ae6ed437bdcc2ebc4f2b527c91f1d969bc02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 20:00 UTC",
+  "generated_at": "2026-11-17 20:21 UTC",
   "files_total": 1228,
   "code_files": 1085,
-  "code_lines": 187455,
+  "code_lines": 187580,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "6cc6d51c2990cb96",
+ "facts_hash": "af05eb800fd58f46",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35198,7 +35198,7 @@
   {
    "module": "supabase/functions",
    "files": 74,
-   "lines": 13408,
+   "lines": 13533,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -35260,7 +35260,7 @@
     "http.ts: FetchWithTimeoutOptions, FetchTimeoutError, fetchWithTimeout, securityHeaders, buildResponseHeaders",
     "idempotency.ts: CachedResponse, getIdempotentResponse, recordIdempotentResponse, deriveIdempotencyKey, withIdempotency",
     "integrity_test.ts: runIntegrityTests",
-    "logLevel.ts: CanonicalLogLevel, CANONICAL_LEVELS, DEFAULT_LEVEL, normalizeLevel, MAX_MESSAGE_LENGTH, safeTruncate",
+    "logLevel.ts: CanonicalLogLevel, CANONICAL_LEVELS, DEFAULT_LEVEL, normalizeLevel, MAX_MESSAGE_LENGTH, MAX_CONTEXT_BYTES",
     "logger.ts: LogLevel, LogEntry, EdgeLogger",
     "rate_limit.ts: RateLimitResult, RateLimitOptions, checkRateLimit, rateLimitedResponse",
     "retry.ts: RetryOptions, retry",
@@ -41436,11 +41436,31 @@
    },
    {
     "file": "supabase/functions/_shared/logLevel.ts",
+    "text": "Tamanho máximo do `context` serializado em JSON (bytes UTF-8). */"
+   },
+   {
+    "file": "supabase/functions/_shared/logLevel.ts",
+    "text": "Tamanho máximo de `url` (UTF-16 code units). */"
+   },
+   {
+    "file": "supabase/functions/_shared/logLevel.ts",
+    "text": "Tamanho máximo de `user_agent` (UTF-16 code units). */"
+   },
+   {
+    "file": "supabase/functions/_shared/logLevel.ts",
     "text": "* Trunca uma string em no máximo `maxUnits` UTF-16 code units SEM quebrar"
    },
    {
     "file": "supabase/functions/_shared/logLevel.ts",
+    "text": "teto, descarta o conteúdo e grava apenas um marcador — preferimos perder o"
+   },
+   {
+    "file": "supabase/functions/_shared/logLevel.ts",
     "text": "inválida (sem mensagem string não-vazia) — o chamador deve filtrar."
+   },
+   {
+    "file": "supabase/functions/_shared/logLevel.ts",
+    "text": "M-02: o `tenantId` do corpo é apenas uma confirmação. Só é aceito se"
    },
    {
     "file": "supabase/functions/_shared/rate_limit.ts",
@@ -41609,6 +41629,10 @@
    {
     "file": "supabase/functions/spot-proxy/index.ts",
     "text": "M-05: rate limit uniforme por usuário (60 req/min)."
+   },
+   {
+    "file": "supabase/functions/telemetry/index.ts",
+    "text": "versões diferentes da lib; `SupabaseClientLike` é o mínimo usado)."
    },
    {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
@@ -48791,6 +48815,16 @@
     "file": "supabase/functions/_shared/logLevel.ts",
     "name": "MAX_MESSAGE_LENGTH",
     "value": "4000"
+   },
+   {
+    "file": "supabase/functions/_shared/logLevel.ts",
+    "name": "MAX_CONTEXT_BYTES",
+    "value": "8 * 1024"
+   },
+   {
+    "file": "supabase/functions/_shared/logLevel.ts",
+    "name": "MAX_USER_AGENT_LENGTH",
+    "value": "512"
    },
    {
     "file": "supabase/functions/_shared/logger.ts",
@@ -66254,6 +66288,18 @@
     "name": "property: buildTelemetryRow mantém message idempotente sob JSON round-trip para inputs multibyte"
    },
    {
+    "file": "supabase/functions/_shared/logLevel.test.ts",
+    "name": "tenant_id do corpo nao sobrepoe o tenant do usuario autenticado"
+   },
+   {
+    "file": "supabase/functions/_shared/logLevel.test.ts",
+    "name": "context, url e user_agent respeitam os tetos de tamanho"
+   },
+   {
+    "file": "supabase/functions/_shared/logLevel.test.ts",
+    "name": "context circular nao quebra a construcao da linha"
+   },
+   {
     "file": "supabase/functions/_shared/xbz_catalog_cache.test.ts",
     "name": "mapProduto: normaliza campos principais"
    },
@@ -78473,6 +78519,7 @@
    "scripts/supabase_snapshot/test_snapshot.py",
    "src/tests/integration/supabase-db.test.ts",
    "supabase/functions/_shared/idempotency.ts",
+   "supabase/functions/_shared/logLevel.ts",
    "supabase/functions/_shared/logger.fuzz.test.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
@@ -105750,12 +105797,20 @@
   },
   "supabase/functions/_shared/logLevel.test.ts": {
    "path": "supabase/functions/_shared/logLevel.test.ts",
-   "lines": 440,
+   "lines": 517,
    "is_test": true,
    "params": [
     {
      "name": "REPLACEMENT",
      "value": "\"\\uFFFD\""
+    },
+    {
+     "name": "TEST_TENANT",
+     "value": "\"11111111-1111-1111-1111-111111111111\""
+    },
+    {
+     "name": "OTHER_TENANT",
+     "value": "\"22222222-2222-2222-2222-222222222222\""
     }
    ],
    "rule_comments": [
@@ -105764,7 +105819,8 @@
     "Payload com muitos emojis (surrogate pairs) — truncamento perto do limite",
     "deve recuar 1 code unit se cair no meio de um par.",
     "Deve ser par (cada 🚀 = 2 code units), sem lone surrogate final",
-    "Tamanho oscila em torno do limite para exercitar truncagem"
+    "Tamanho oscila em torno do limite para exercitar truncagem",
+    "Dentro do limite: preservado intacto"
    ],
    "tests": [
     "normalizeLevel: matriz de entradas inválidas mapeia para DEFAULT_LEVEL",
@@ -105779,19 +105835,26 @@
     "safeTruncate: preserva encoding UTF-8 e evita lone surrogates",
     "buildTelemetryRow: mensagens multibyte não corrompem payload nem JSON",
     "buildTelemetryRow: payload gigante multibyte é truncado sem quebrar surrogate pair",
-    "property: buildTelemetryRow mantém message idempotente sob JSON round-trip para inputs multibyte"
+    "property: buildTelemetryRow mantém message idempotente sob JSON round-trip para inputs multibyte",
+    "tenant_id do corpo nao sobrepoe o tenant do usuario autenticado",
+    "context, url e user_agent respeitam os tetos de tamanho",
+    "context circular nao quebra a construcao da linha"
    ]
   },
   "supabase/functions/_shared/logLevel.ts": {
    "path": "supabase/functions/_shared/logLevel.ts",
-   "lines": 119,
+   "lines": 153,
    "exports": [
     "type CanonicalLogLevel",
     "const CANONICAL_LEVELS",
     "const DEFAULT_LEVEL",
     "function normalizeLevel",
     "const MAX_MESSAGE_LENGTH",
+    "const MAX_CONTEXT_BYTES",
+    "const MAX_URL_LENGTH",
+    "const MAX_USER_AGENT_LENGTH",
     "function safeTruncate",
+    "function clampContext",
     "interface TelemetryRowInput",
     "interface TelemetryRow",
     "function buildTelemetryRow"
@@ -105810,13 +105873,27 @@
     {
      "name": "MAX_MESSAGE_LENGTH",
      "value": "4000"
+    },
+    {
+     "name": "MAX_CONTEXT_BYTES",
+     "value": "8 * 1024"
+    },
+    {
+     "name": "MAX_USER_AGENT_LENGTH",
+     "value": "512"
     }
    ],
    "rule_comments": [
+    "Tamanho máximo do `context` serializado em JSON (bytes UTF-8). */",
+    "Tamanho máximo de `url` (UTF-16 code units). */",
+    "Tamanho máximo de `user_agent` (UTF-16 code units). */",
     "* Trunca uma string em no máximo `maxUnits` UTF-16 code units SEM quebrar",
-    "inválida (sem mensagem string não-vazia) — o chamador deve filtrar."
+    "teto, descarta o conteúdo e grava apenas um marcador — preferimos perder o",
+    "inválida (sem mensagem string não-vazia) — o chamador deve filtrar.",
+    "M-02: o `tenantId` do corpo é apenas uma confirmação. Só é aceito se"
    ],
-   "doc": "Helpers puros e testáveis para normalização de nível de log e construção do payload persistido em `telemetry_logs`. Extraídos de `telemetry/index.ts` para permitir property tests sem levantar o runtime HTTP do Deno."
+   "doc": "Helpers puros e testáveis para normalização de nível de log e construção do payload persistido em `telemetry_logs`. Extraídos de `telemetry/index.ts` para permitir property tests sem levantar o runtime HTTP do Deno.",
+   "uses_service_role": true
   },
   "supabase/functions/_shared/logger.fuzz.test.ts": {
    "path": "supabase/functions/_shared/logger.fuzz.test.ts",
@@ -108402,7 +108479,7 @@
   },
   "supabase/functions/telemetry/index.ts": {
    "path": "supabase/functions/telemetry/index.ts",
-   "lines": 94,
+   "lines": 108,
    "tables": [
     {
      "table": "telemetry_logs",
@@ -108413,6 +108490,9 @@
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "versões diferentes da lib; `SupabaseClientLike` é o mínimo usado)."
    ],
    "uses_service_role": true
   },
@@ -110901,10 +110981,21 @@
   }
  },
  "git": {
-  "sha": "dbb16b950c2bd282a8826528102537470f8cbe52",
+  "sha": "e893ae6ed437bdcc2ebc4f2b527c91f1d969bc02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "e893ae6",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "security(telemetria): tenant do corpo nao sobrepoe o do usuario e limites de payload (#134)",
+    "files": [
+     "supabase/functions/_shared/logLevel.test.ts",
+     "supabase/functions/_shared/logLevel.ts",
+     "supabase/functions/telemetry/index.ts"
+    ]
+   },
    {
     "sha": "dbb16b9",
     "date": "2026-11-17",
@@ -111208,15 +111299,6 @@
     "files": [
      "supabase/migrations/20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql"
     ]
-   },
-   {
-    "sha": "b76df90",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(tipos): elimina any nas helpers de segurança das edge functions (#100)",
-    "files": [
-     "supabase/functions/_shared/security.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -111265,6 +111347,18 @@
     2
    ],
    [
+    "supabase/functions/_shared/logLevel.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/logLevel.ts",
+    1
+   ],
+   [
+    "supabase/functions/telemetry/index.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261117220000_audit_logs_hash_defaults.sql",
     1
    ],
@@ -111286,18 +111380,6 @@
    ],
    [
     ".github/workflows/contexto.yml",
-    1
-   ],
-   [
-    ".github/workflows/inventario-estado-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/types-sync.yml",
-    1
-   ],
-   [
-    ".gitignore",
     1
    ]
   ]

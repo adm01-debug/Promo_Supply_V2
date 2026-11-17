@@ -1389,12 +1389,12 @@
   {
    "arquivo": "supabase/functions/_shared/logLevel.test.ts",
    "tipo": "unit",
-   "linhas": 440,
+   "linhas": 517,
    "testa": [
     "supabase/functions/_shared/fuzzSeed.ts",
     "supabase/functions/_shared/logLevel.ts"
    ],
-   "casos": 13
+   "casos": 16
   },
   {
    "arquivo": "supabase/functions/_shared/xbz_catalog_cache.test.ts",

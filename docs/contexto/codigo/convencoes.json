@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "security(telemetria): tenant do corpo nao sobrepoe o do usuario e limites de payload (#134)",
    "fix(banco): DEFAULT sentinela nas colunas da cadeia de hash de audit_logs (#133)",
    "feat(seguranca): trilha de auditoria append-only com hash encadeado verificavel (#130)",
    "fix(banco): telemetria passa a ter retencao unica de 90 dias (#129)",
-   "fix(banco): remove cleanup_old_audit_logs orfa e quebrada (#128)",
-   "docs(ci): remove aviso de divergencia de project ref ja resolvida (#127)"
+   "fix(banco): remove cleanup_old_audit_logs orfa e quebrada (#128)"
   ]
  },
  "pr_template": null,
