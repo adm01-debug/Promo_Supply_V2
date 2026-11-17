@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0bdb15a63ed1d191b370e515d1b2d2d9ec10a83` (2026-11-17T14:47:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ebd3fd88223e34a838351b508d68e4749efd7b3b` (2026-11-17T15:06:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -331,18 +331,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/prod-readiness.md (9)
 - docs/ci/README.md (6)
 - package.json (6)
+- .github/workflows/contexto.yml (5)
 - .github/workflows/main.yml (5)
 - AGENTS.md (5)
 - docs/agentes/github-ci.md (5)
 - scripts/automation.config.json (5)
-- .github/workflows/contexto.yml (4)
 - .github/workflows/notifica-falha-main.yml (4)
 - docs/agentes/mapa-repo.md (4)
 - scripts/realtime-audit.ts (4)
 - supabase/functions/punchout-receive/index.ts (4)
+- .github/workflows/types-sync.yml (3)
 - docs/agentes/contexto-ia.md (3)
 - docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md (3)
-- scripts/ai-context/README.md (3)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -406,6 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-17 `ebd3fd8` docs(ci): remove aviso de divergencia de project ref ja resolvida (#127)
+- 2026-11-17 `50b70bd` chore: ignora .env para impedir que credencial volte ao repositorio (#126)
 - 2026-11-17 `c0bdb15` chore(db): sincronizar types.ts com o banco [auto] (#125)
 - 2026-11-17 `1c46b1a` fix(ci): aceita usuario dedicado de CI no pooler do Supabase (#124)
 - 2026-11-17 `8633808` ci(edge): deploya as edge functions automaticamente no merge para main (#123)
@@ -419,8 +421,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `f88f2c5` fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)
 - 2026-11-17 `abc1b65` fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)
 - 2026-11-17 `aaba342` fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)
-- 2026-11-17 `cd9cc65` fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)
-- 2026-11-17 `f56033d` fix(edge): corrige insert em system_alerts e falha silenciosa no upsert de spot_pedidos (#109)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

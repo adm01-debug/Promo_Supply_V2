@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(ci): remove aviso de divergencia de project ref ja resolvida (#127)",
+   "chore: ignora .env para impedir que credencial volte ao repositorio (#126)",
    "chore(db): sincronizar types.ts com o banco [auto] (#125)",
    "fix(ci): aceita usuario dedicado de CI no pooler do Supabase (#124)",
-   "ci(edge): deploya as edge functions automaticamente no merge para main (#123)",
-   "feat: transforma a issue de paridade em aviso por e-mail (#119)",
-   "fix(workflow): popula as etapas dos templates de aprovacao (#122)"
+   "ci(edge): deploya as edge functions automaticamente no merge para main (#123)"
   ]
  },
  "pr_template": null,

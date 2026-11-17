@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c0bdb15a63ed1d191b370e515d1b2d2d9ec10a83",
+  "commit": "ebd3fd88223e34a838351b508d68e4749efd7b3b",
   "branch": "main",
-  "data_commit": "2026-11-17T14:47:11-03:00",
+  "data_commit": "2026-11-17T15:06:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "ebd3fd8",
+    "data": "2026-11-17",
+    "assunto": "docs(ci): remove aviso de divergencia de project ref ja resolvida (#127)"
+   },
+   {
+    "sha": "50b70bd",
+    "data": "2026-11-17",
+    "assunto": "chore: ignora .env para impedir que credencial volte ao repositorio (#126)"
+   },
    {
     "sha": "c0bdb15",
     "data": "2026-11-17",
@@ -121,19 +131,9 @@
     "sha": "bc6c6ca",
     "data": "2026-11-14",
     "assunto": "fix(db): corrige mojibake em sourcing_event_lots.nome (#97)"
-   },
-   {
-    "sha": "b76df90",
-    "data": "2026-11-14",
-    "assunto": "fix(tipos): elimina any nas helpers de segurança das edge functions (#100)"
-   },
-   {
-    "sha": "9b62151",
-    "data": "2026-11-14",
-    "assunto": "fix(edge): mascara stack trace na resposta do dependency-health (#99)"
    }
   ],
-  "arquivos_mudados_7d": 267,
+  "arquivos_mudados_7d": 268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -168,6 +168,10 @@
     "mudancas": 6
    },
    {
+    "pasta": ".github/workflows/contexto.yml",
+    "mudancas": 5
+   },
+   {
     "pasta": ".github/workflows/main.yml",
     "mudancas": 5
    },
@@ -182,10 +186,6 @@
    {
     "pasta": "scripts/automation.config.json",
     "mudancas": 5
-   },
-   {
-    "pasta": ".github/workflows/contexto.yml",
-    "mudancas": 4
    },
    {
     "pasta": ".github/workflows/notifica-falha-main.yml",
@@ -210,6 +210,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": ".github/workflows/contexto.yml",
+    "mudancas": 5
+   },
+   {
     "arquivo": ".github/workflows/main.yml",
     "mudancas": 5
    },
@@ -226,10 +230,6 @@
     "mudancas": 5
    },
    {
-    "arquivo": ".github/workflows/contexto.yml",
-    "mudancas": 4
-   },
-   {
     "arquivo": ".github/workflows/notifica-falha-main.yml",
     "mudancas": 4
    },
@@ -244,6 +244,10 @@
    {
     "arquivo": "supabase/functions/punchout-receive/index.ts",
     "mudancas": 4
+   },
+   {
+    "arquivo": ".github/workflows/types-sync.yml",
+    "mudancas": 3
    },
    {
     "arquivo": "docs/agentes/contexto-ia.md",
@@ -292,16 +296,12 @@
    {
     "arquivo": "scripts/ci/toolchain-schedule.unit.mjs",
     "mudancas": 3
-   },
-   {
-    "arquivo": "scripts/supabase_snapshot/README.md",
-    "mudancas": 3
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 101
+    "commits": 103
    },
    {
     "autor": "copilot-swe-agent[bot]",
