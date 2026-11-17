@@ -1325,7 +1325,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useSecurityLogs.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/realtime.ts"
   ],
   "src/components/security/SecurityLogsPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -1797,6 +1798,7 @@
    "src/hooks/useFuseSearch.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
+   "src/lib/realtime.ts",
    "src/lib/utils.ts"
   ],
   "src/features/layout/components/ThemeToggle.tsx": [
@@ -1913,6 +1915,7 @@
    "src/features/auth/hooks/useAuthContext.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/realtime.ts",
    "src/lib/safeTruncate.ts"
   ],
   "src/hooks/useApprovalRules.ts": [
@@ -1961,7 +1964,8 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/useCriticalAlertsBadge.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/realtime.ts"
   ],
   "src/hooks/useDashboardFilters.ts": [
    "src/features/auth/index.ts",
@@ -2028,7 +2032,8 @@
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/lib/feedbackToast.ts"
+   "src/lib/feedbackToast.ts",
+   "src/lib/realtime.ts"
   ],
   "src/hooks/useMFA.ts": [
    "src/features/auth/index.ts",
@@ -2085,12 +2090,14 @@
    "src/features/auth/index.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/realtime.ts"
   ],
   "src/hooks/useRealtimeSubscription.ts": [
    "src/features/auth/hooks/useAuthContext.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/realtime.ts"
   ],
   "src/hooks/useRecentlyViewed.ts": [
    "src/lib/logger.ts"
@@ -2166,6 +2173,9 @@
   ],
   "src/lib/performance.ts": [
    "src/lib/logger.ts"
+  ],
+  "src/lib/realtime.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/lib/routePrefetch.ts": [
    "src/pages/acompanhamento/Acompanhamento.tsx",
@@ -2321,6 +2331,7 @@
    "src/components/ui/textarea.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/realtime.ts",
    "src/pages/admin/AlertSubscriptionsPanel.tsx",
    "src/pages/admin/ScanRunsSlaCard.tsx"
   ],

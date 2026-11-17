@@ -694,9 +694,7 @@
     "useEffect",
     "useState"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}"
-   ],
+   "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/compras/PendingApprovalsList.tsx"
@@ -941,9 +939,7 @@
     "useEffect",
     "useState"
    ],
-   "canais_realtime": [
-    "critical_alerts_badge"
-   ],
+   "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/features/layout/components/AppSidebar.tsx"
@@ -1384,9 +1380,7 @@
     "useQuery",
     "useQueryClient"
    ],
-   "canais_realtime": [
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/compras/ActiveSourcingWidget.tsx",
@@ -1781,9 +1775,7 @@
     "useState",
     "useToast"
    ],
-   "canais_realtime": [
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "usado_por": 2,
    "usado_por_arquivos": [
     "src/components/notifications/NotificationSettingsPanel.tsx",
@@ -1796,7 +1788,7 @@
    "hooks_exportados": [
     "useRealtimeSubscription"
    ],
-   "linhas": 163,
+   "linhas": 164,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

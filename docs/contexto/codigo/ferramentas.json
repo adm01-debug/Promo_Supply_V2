@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (696)",
+   "TypeScript (698)",
    "SQL (308)",
    "Markdown (76)",
    "JavaScript (67)",
@@ -710,14 +710,7 @@
   "webhooks_recebidos": [
    "migrate-helper"
   ],
-  "realtime": [
-   "approval_notifications_${user.id}",
-   "critical_alerts_badge",
-   "licitacao-bids-${licitacaoId}",
-   "notifications-realtime",
-   "rate-limit-alerts",
-   "system_alerts_admin"
-  ]
+  "realtime": []
  },
  "permissoes": {
   "papeis_no_codigo": [

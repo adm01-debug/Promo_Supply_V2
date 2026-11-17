@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bfeecffc938f557b6a03e3e7b873e55c2c2bbc38` (2026-11-17T11:47:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `79214f85613fd9e56546580fe88f69e7b81fa2df` (2026-11-17T12:06:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (696), SQL (308), Markdown (76), JavaScript (67), JSON (24), YAML (10), Shell (7), CSS (6)
+- linguagens: TypeScript (698), SQL (308), Markdown (76), JavaScript (67), JSON (24), YAML (10), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1217 |
-| arquivos_codigo | 766 |
-| linhas_codigo | 161053 |
+| arquivos_total | 1219 |
+| arquivos_codigo | 768 |
+| linhas_codigo | 161237 |
 | rotas | 55 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 163 |
 | migrations | 306 |
 | cron_jobs | 69 |
-| testes | 171 |
+| testes | 172 |
 | workflows | 9 |
 | scripts | 49 |
 | docs_md | 76 |
@@ -57,13 +57,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (53)
 - componentes: src/components (214), src/pages (78), src/features (33)
 - hooks: src/hooks (60), src/features (11), src/components (10)
-- servicos_logica: src/lib (22), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (102), outro (38), co-localizado (*.test) (21)
+- servicos_logica: src/lib (23), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (103), outro (38), co-localizado (*.test) (21)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (17), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (2)
-- nomenclatura: {"componentes":"PascalCase (84%)","hooks":"use + PascalCase","servicos":"camelCase (94%)","edge_functions":"kebab-case (97%)","tabelas":"snake_case (89%)"}
+- nomenclatura: {"componentes":"PascalCase (84%)","hooks":"use + PascalCase","servicos":"camelCase (95%)","edge_functions":"kebab-case (97%)","tabelas":"snake_case (89%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -79,7 +79,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | features/auth | 0 | 0 | 7 | 1 | 1 | 3 |
 | features/layout | 0 | 0 | 32 | 77 | 6 | 54 |
 | hooks | 0 | 0 | 61 | 56 | 6 | 60 |
-| lib | 0 | 0 | 22 | 53 | 5 | 46 |
+| lib | 0 | 0 | 23 | 53 | 5 | 46 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/acompanhamento | 1 | 1 | 2 | 6 | 1 | 4 |
 | pages/admin | 10 | 11 | 14 | 4 | 9 | 16 |
@@ -404,6 +404,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-17 `79214f8` fix(realtime): impede crash ao reaproveitar canal ja inscrito (#116)
 - 2026-11-17 `bfeecff` feat(ci): verifica semanalmente se as migrations existem no banco real (#115)
 - 2026-11-17 `f88f2c5` fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)
 - 2026-11-17 `abc1b65` fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)
@@ -418,7 +419,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-14 `ba5b85f` fix(docs): alinha .env.example com a chave VITE_SUPABASE_PUBLISHABLE_KEY usada pelo client (#103)
 - 2026-11-14 `e1d656b` fix(edge): mascara mensagens de erro restantes no dependency-health (#102)
 - 2026-11-14 `bc6c6ca` fix(db): corrige mojibake em sourcing_event_lots.nome (#97)
-- 2026-11-14 `b76df90` fix(tipos): elimina any nas helpers de segurança das edge functions (#100)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

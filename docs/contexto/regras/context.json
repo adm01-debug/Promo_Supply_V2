@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "bfeecffc938f557b6a03e3e7b873e55c2c2bbc38",
+  "sha": "79214f85613fd9e56546580fe88f69e7b81fa2df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 14:50 UTC",
-  "files_total": 1218,
-  "code_files": 1076,
-  "code_lines": 186113,
+  "generated_at": "2026-11-17 15:06 UTC",
+  "files_total": 1220,
+  "code_files": 1078,
+  "code_lines": 186297,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "e4cf98abed093bf0",
+ "facts_hash": "5ff1766eeff047f9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -234,7 +234,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 350,
+   ".ts": 352,
    ".tsx": 346,
    ".sql": 308,
    ".mjs": 65,
@@ -33423,7 +33423,7 @@
   {
    "module": "scripts",
    "files": 77,
-   "lines": 28613,
+   "lines": 28622,
    "tables": [
     "a",
     "a_tabela",
@@ -34016,7 +34016,7 @@
   {
    "module": "src/features/layout",
    "files": 36,
-   "lines": 5767,
+   "lines": 5768,
    "tables": [],
    "exports": [
     "AdvancedSearch.tsx: AdvancedSearch",
@@ -34185,7 +34185,7 @@
   {
    "module": "src/hooks",
    "files": 72,
-   "lines": 12253,
+   "lines": 12254,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -34436,8 +34436,8 @@
   },
   {
    "module": "src/lib",
-   "files": 48,
-   "lines": 5826,
+   "files": 50,
+   "lines": 5999,
    "tables": [
     "profiles"
    ],
@@ -34455,6 +34455,7 @@
     "pdfGenerator.ts: OrderPDFCompany, OrderPDFData, generateOrderPDF",
     "performance.ts: performanceMonitor",
     "query-client.ts: DEFAULT_STALE_TIME, REFERENCE_STALE_TIME, STATIC_STALE_TIME, DEFAULT_GC_TIME, queryClient, persister",
+    "realtime.ts: abrirCanalPostgres, abrirCanalCompartilhado",
     "routePrefetch.ts: prefetchRouteChunk, warmTopRoutes",
     "safeDisplay.ts: SafeDisplayOptions, safeDisplay",
     "safeTruncate.ts: safeTruncate",
@@ -34506,6 +34507,7 @@
     "src/lib/pdfGenerator.ts",
     "src/lib/performance.ts",
     "src/lib/query-client.ts",
+    "src/lib/realtime.ts",
     "src/lib/routePrefetch.ts",
     "src/lib/safeDisplay.ts",
     "src/lib/safeTruncate.ts",
@@ -34531,6 +34533,7 @@
     "src/lib/__tests__/performance.test.ts",
     "src/lib/__tests__/queryClient.test.ts",
     "src/lib/__tests__/queryClientConstants.test.ts",
+    "src/lib/__tests__/realtime.test.ts",
     "src/lib/__tests__/routePrefetch.test.ts",
     "src/lib/__tests__/safeDisplay.test.ts",
     "src/lib/__tests__/safeTruncate.test.ts",
@@ -38225,9 +38228,6 @@
    "a": [
     "scripts/ci/scripts-operacionais.unit.mjs"
    ],
-   "approval_notifications_${user.id}": [
-    "src/hooks/useApprovalNotifications.ts"
-   ],
    "b": [
     "scripts/ci/scripts-operacionais.unit.mjs"
    ],
@@ -38235,25 +38235,13 @@
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "critical_alerts_badge": [
-    "src/hooks/useCriticalAlertsBadge.ts"
+    "src/lib/__tests__/realtime.test.ts"
    ],
    "fila_${id}": [
     "scripts/ci/scripts-operacionais.unit.mjs"
    ],
-   "licitacao-bids-${licitacaoId}": [
-    "src/hooks/useLicitacoes.ts"
-   ],
-   "notifications-realtime": [
-    "src/hooks/useRealPushNotifications.ts"
-   ],
    "pedidos": [
     "scripts/ci/scripts-operacionais.unit.mjs"
-   ],
-   "rate-limit-alerts": [
-    "src/components/security/RateLimitDashboard.tsx"
-   ],
-   "system_alerts_admin": [
-    "src/pages/admin/HealthDashboard.tsx"
    ],
    "w": [
     "scripts/ci/scripts-operacionais.unit.mjs"
@@ -41096,6 +41084,10 @@
    {
     "file": "src/lib/paginatedFetch.ts",
     "text": "* Fetch all rows from a Supabase table, bypassing the 1000-row default limit."
+   },
+   {
+    "file": "src/lib/realtime.ts",
+    "text": "* Aqui o topico NAO pode mudar: ele e o endereco que une os participantes"
    },
    {
     "file": "src/lib/safeDisplay.ts",
@@ -61692,6 +61684,42 @@
    {
     "file": "src/lib/__tests__/queryClientConstants.test.ts",
     "name": "STATIC_STALE_TIME is longest among all stale times"
+   },
+   {
+    "file": "src/lib/__tests__/realtime.test.ts",
+    "name": "padrao antigo (controle)"
+   },
+   {
+    "file": "src/lib/__tests__/realtime.test.ts",
+    "name": "supabase.channel com nome fixo quebra na segunda montagem"
+   },
+   {
+    "file": "src/lib/__tests__/realtime.test.ts",
+    "name": "abrirCanalPostgres"
+   },
+   {
+    "file": "src/lib/__tests__/realtime.test.ts",
+    "name": "nao reaproveita canal ja inscrito ao montar duas vezes"
+   },
+   {
+    "file": "src/lib/__tests__/realtime.test.ts",
+    "name": "mantem as duas instancias vivas em paralelo"
+   },
+   {
+    "file": "src/lib/__tests__/realtime.test.ts",
+    "name": "preserva o nome base como prefixo do topico"
+   },
+   {
+    "file": "src/lib/__tests__/realtime.test.ts",
+    "name": "abrirCanalCompartilhado"
+   },
+   {
+    "file": "src/lib/__tests__/realtime.test.ts",
+    "name": "preserva o topico exato, pois presence/broadcast dependem dele"
+   },
+   {
+    "file": "src/lib/__tests__/realtime.test.ts",
+    "name": "descarta o canal anterior em vez de reaproveita-lo inscrito"
    },
    {
     "file": "src/lib/__tests__/routePrefetch.test.ts",
@@ -84683,7 +84711,7 @@
   },
   "scripts/realtime-audit.ts": {
    "path": "scripts/realtime-audit.ts",
-   "lines": 290,
+   "lines": 293,
    "exports": [
     "interface Orfao",
     "function somenteCodigo",
@@ -85876,7 +85904,7 @@
   },
   "scripts/ci/scripts-operacionais.unit.mjs": {
    "path": "scripts/ci/scripts-operacionais.unit.mjs",
-   "lines": 863,
+   "lines": 869,
    "channels": [
     " em uma linha)",
     " na mesma linha)",
@@ -92567,9 +92595,6 @@
    "exports": [
     "const RateLimitDashboard"
    ],
-   "channels": [
-    "rate-limit-alerts"
-   ],
    "rule_comments": [
     "Subscribe to realtime rate limit alerts"
    ]
@@ -94102,7 +94127,7 @@
   },
   "src/features/layout/components/SupplierChat.tsx": {
    "path": "src/features/layout/components/SupplierChat.tsx",
-   "lines": 315,
+   "lines": 316,
    "exports": [
     "function SupplierChat"
    ],
@@ -95075,9 +95100,6 @@
     "interface ApprovalNotification",
     "const useApprovalNotifications"
    ],
-   "channels": [
-    "approval_notifications_${user.id}"
-   ],
    "status_values": [
     {
      "field": "type",
@@ -95684,9 +95706,6 @@
      "severity"
     ]
    },
-   "channels": [
-    "critical_alerts_badge"
-   ],
    "hooks": [
     "useCriticalAlertsBadge"
    ]
@@ -96525,9 +96544,6 @@
    "rpc": [
     "generate_sequential_number"
    ],
-   "channels": [
-    "licitacao-bids-${licitacaoId}"
-   ],
    "errors": [
     "Erro ao enviar lance: ",
     "Erro: ",
@@ -97295,9 +97311,6 @@
      "user_id"
     ]
    },
-   "channels": [
-    "notifications-realtime"
-   ],
    "errors": [
     "Não foi possível salvar as preferências."
    ],
@@ -97317,7 +97330,7 @@
   },
   "src/hooks/useRealtimeSubscription.ts": {
    "path": "src/hooks/useRealtimeSubscription.ts",
-   "lines": 163,
+   "lines": 164,
    "exports": [
     "function useRealtimeSubscription"
    ],
@@ -98465,6 +98478,17 @@
     }
    ]
   },
+  "src/lib/realtime.ts": {
+   "path": "src/lib/realtime.ts",
+   "lines": 53,
+   "exports": [
+    "function abrirCanalPostgres",
+    "function abrirCanalCompartilhado"
+   ],
+   "rule_comments": [
+    "* Aqui o topico NAO pode mudar: ele e o endereco que une os participantes"
+   ]
+  },
   "src/lib/routePrefetch.ts": {
    "path": "src/lib/routePrefetch.ts",
    "lines": 74,
@@ -99217,6 +99241,28 @@
     "all constants are integer milliseconds (no fractional ms)",
     "DEFAULT_GC_TIME > REFERENCE_STALE_TIME (GC outlives stale)",
     "STATIC_STALE_TIME is longest among all stale times"
+   ]
+  },
+  "src/lib/__tests__/realtime.test.ts": {
+   "path": "src/lib/__tests__/realtime.test.ts",
+   "lines": 120,
+   "is_test": true,
+   "channels": [
+    "critical_alerts_badge"
+   ],
+   "errors": [
+    "cannot add "
+   ],
+   "tests": [
+    "padrao antigo (controle)",
+    "supabase.channel com nome fixo quebra na segunda montagem",
+    "abrirCanalPostgres",
+    "nao reaproveita canal ja inscrito ao montar duas vezes",
+    "mantem as duas instancias vivas em paralelo",
+    "preserva o nome base como prefixo do topico",
+    "abrirCanalCompartilhado",
+    "preserva o topico exato, pois presence/broadcast dependem dele",
+    "descarta o canal anterior em vez de reaproveita-lo inscrito"
    ]
   },
   "src/lib/__tests__/routePrefetch.test.ts": {
@@ -100046,9 +100092,6 @@
     "alerts_noisy_scanners",
     "alerts_severity_timeseries",
     "resolve_alert"
-   ],
-   "channels": [
-    "system_alerts_admin"
    ],
    "errors": [
     "Falha ao resolver alerta",
@@ -110367,10 +110410,30 @@
   }
  },
  "git": {
-  "sha": "bfeecffc938f557b6a03e3e7b873e55c2c2bbc38",
+  "sha": "79214f85613fd9e56546580fe88f69e7b81fa2df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "79214f8",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(realtime): impede crash ao reaproveitar canal ja inscrito (#116)",
+    "files": [
+     "scripts/ci/scripts-operacionais.unit.mjs",
+     "scripts/realtime-audit.ts",
+     "src/components/security/RateLimitDashboard.tsx",
+     "src/features/layout/components/SupplierChat.tsx",
+     "src/hooks/useApprovalNotifications.ts",
+     "src/hooks/useCriticalAlertsBadge.ts",
+     "src/hooks/useLicitacoes.ts",
+     "src/hooks/useRealPushNotifications.ts",
+     "src/hooks/useRealtimeSubscription.ts",
+     "src/lib/__tests__/realtime.test.ts",
+     "src/lib/realtime.ts",
+     "src/pages/admin/HealthDashboard.tsx"
+    ]
+   },
    {
     "sha": "bfeecff",
     "date": "2026-11-17",
@@ -110665,20 +110728,6 @@
     "files": [
      "supabase/migrations/20261113180500_gatilhos_duplicados_e_orcamento_do_pedido.sql"
     ]
-   },
-   {
-    "sha": "d80b070",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(storage): recria policies de storage.objects com tenant pelo cadastro (upload volta a funcionar) (#84)",
-    "files": [
-     "src/components/compras/ContractDetailsModal.tsx",
-     "src/components/compras/NovaSolicitacaoModal.tsx",
-     "src/components/pagamentos/PagamentoDetailModal.tsx",
-     "src/lib/__tests__/storageFiles.test.ts",
-     "src/lib/storageFiles.ts",
-     "supabase/migrations/20261113180000_storage_policies_por_bucket.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -110719,47 +110768,47 @@
     2
    ],
    [
-    ".github/workflows/paridade-banco.yml",
+    "scripts/ci/scripts-operacionais.unit.mjs",
     1
    ],
    [
-    "docs/ci/README.md",
+    "scripts/realtime-audit.ts",
     1
    ],
    [
-    "scripts/automation.config.json",
+    "src/components/security/RateLimitDashboard.tsx",
     1
    ],
    [
-    "scripts/ci/paridade-migrations-banco.allowlist.json",
+    "src/features/layout/components/SupplierChat.tsx",
     1
    ],
    [
-    "scripts/ci/paridade-migrations-banco.mjs",
+    "src/hooks/useApprovalNotifications.ts",
     1
    ],
    [
-    "scripts/ci/paridade-migrations-banco.sql",
+    "src/hooks/useCriticalAlertsBadge.ts",
     1
    ],
    [
-    "scripts/ci/paridade-migrations-banco.unit.mjs",
+    "src/hooks/useLicitacoes.ts",
     1
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "src/hooks/useRealPushNotifications.ts",
     1
    ],
    [
-    "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
+    "src/hooks/useRealtimeSubscription.ts",
     1
    ],
    [
-    "supabase/migrations/20261117160000_indices_nunca_aplicados.sql",
+    "src/lib/__tests__/realtime.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
+    "src/lib/realtime.ts",
     1
    ]
   ]

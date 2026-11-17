@@ -16,12 +16,12 @@
    "src/components (10)"
   ],
   "servicos_logica": [
-   "src/lib (22)",
+   "src/lib (23)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (102)",
+   "co-localizado (__tests__) (103)",
    "outro (38)",
    "co-localizado (*.test) (21)"
   ],
@@ -40,7 +40,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (84%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (94%)",
+  "servicos": "camelCase (95%)",
   "edge_functions": "kebab-case (97%)",
   "tabelas": "snake_case (89%)"
  },
@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(realtime): impede crash ao reaproveitar canal ja inscrito (#116)",
    "feat(ci): verifica semanalmente se as migrations existem no banco real (#115)",
    "fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)",
    "fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)",
-   "fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)",
-   "fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)"
+   "fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)"
   ]
  },
  "pr_template": null,

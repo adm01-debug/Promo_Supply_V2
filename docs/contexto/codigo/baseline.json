@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bfeecffc938f557b6a03e3e7b873e55c2c2bbc38",
+  "commit": "79214f85613fd9e56546580fe88f69e7b81fa2df",
   "branch": "main",
-  "data_commit": "2026-11-17T11:47:26-03:00",
+  "data_commit": "2026-11-17T12:06:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "79214f8",
+    "data": "2026-11-17",
+    "assunto": "fix(realtime): impede crash ao reaproveitar canal ja inscrito (#116)"
+   },
    {
     "sha": "bfeecff",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "85a0ee3",
     "data": "2026-11-14",
     "assunto": "chore(docs): registra main final 738c6259 e PR #90 (#91)"
-   },
-   {
-    "sha": "738c625",
-    "data": "2026-11-13",
-    "assunto": "chore(docs): registra main final 1e80afaa e PR #89 em prod-readiness (#90)"
    }
   ],
-  "arquivos_mudados_7d": 251,
+  "arquivos_mudados_7d": 259,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -160,6 +160,10 @@
     "mudancas": 6
    },
    {
+    "pasta": "src/lib/__tests__",
+    "mudancas": 6
+   },
+   {
     "pasta": ".github/workflows/main.yml",
     "mudancas": 5
    },
@@ -169,10 +173,6 @@
    },
    {
     "pasta": "docs/agentes/github-ci.md",
-    "mudancas": 5
-   },
-   {
-    "pasta": "src/lib/__tests__",
     "mudancas": 5
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 3
    },
    {
+    "arquivo": "scripts/realtime-audit.ts",
+    "mudancas": 3
+   },
+   {
     "arquivo": "scripts/supabase_snapshot/README.md",
     "mudancas": 3
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "mudancas": 3
-   },
-   {
-    "arquivo": "src/pages/dashboard/ComprasDashboard.tsx",
-    "mudancas": 3
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 93
+    "commits": 94
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1217,
-  "arquivos_codigo": 766,
-  "linhas_codigo": 161053,
+  "arquivos_total": 1219,
+  "arquivos_codigo": 768,
+  "linhas_codigo": 161237,
   "rotas": 55,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 163,
   "migrations": 306,
   "cron_jobs": 69,
-  "testes": 171,
+  "testes": 172,
   "workflows": 9,
   "scripts": 49,
   "docs_md": 76
@@ -356,7 +356,7 @@
   },
   "scripts/ci": {
    "arquivos": 42,
-   "linhas": 9784
+   "linhas": 9790
   },
   "scripts/db-explain-analyze.ts": {
    "arquivos": 1,
@@ -384,7 +384,7 @@
   },
   "scripts/realtime-audit.ts": {
    "arquivos": 1,
-   "linhas": 290
+   "linhas": 293
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -420,11 +420,11 @@
   },
   "src/features": {
    "arquivos": 64,
-   "linhas": 8458
+   "linhas": 8459
   },
   "src/hooks": {
    "arquivos": 72,
-   "linhas": 12253
+   "linhas": 12254
   },
   "src/i18n": {
    "arquivos": 1,
@@ -435,8 +435,8 @@
    "linhas": 10153
   },
   "src/lib": {
-   "arquivos": 47,
-   "linhas": 5806
+   "arquivos": 49,
+   "linhas": 5979
   },
   "src/main.tsx": {
    "arquivos": 1,

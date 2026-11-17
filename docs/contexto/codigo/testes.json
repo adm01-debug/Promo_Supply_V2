@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 171,
+ "total": 172,
  "por_tipo": {
   "contrato": 5,
   "e2e": 9,
   "pytest": 2,
-  "unit": 155
+  "unit": 156
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 102
+   "arquivos": 103
   },
   {
    "padrao": "outro",
@@ -233,7 +233,7 @@
   {
    "arquivo": "scripts/ci/scripts-operacionais.unit.mjs",
    "tipo": "unit",
-   "linhas": 863,
+   "linhas": 869,
    "testa": [
     "scripts/db-explain-analyze.ts",
     "scripts/realtime-audit.ts",
@@ -241,7 +241,7 @@
     "scripts/stress-test.ts",
     "scripts/validate-bridge.ts"
    ],
-   "casos": 40
+   "casos": 41
   },
   {
    "arquivo": "scripts/ci/sla-code-scanning.unit.mjs",
@@ -897,6 +897,16 @@
     "src/lib/query-client.ts"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "src/lib/__tests__/realtime.test.ts",
+   "tipo": "unit",
+   "linhas": 120,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/lib/realtime.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/lib/__tests__/routePrefetch.test.ts",
@@ -1609,7 +1619,7 @@
   "src/hooks/useRecentlyViewed.ts": 1,
   "src/hooks/useWorkflowDLQ.ts": 1,
   "src/hooks/useXbzIntegration.ts": 1,
-  "src/integrations/supabase/client.ts": 4,
+  "src/integrations/supabase/client.ts": 5,
   "src/lib/clearFiltersShortcut.ts": 1,
   "src/lib/dbMapping.ts": 1,
   "src/lib/exportData.ts": 2,
@@ -1622,6 +1632,7 @@
   "src/lib/pdfGenerator.ts": 1,
   "src/lib/performance.ts": 1,
   "src/lib/query-client.ts": 2,
+  "src/lib/realtime.ts": 1,
   "src/lib/routePrefetch.ts": 1,
   "src/lib/safeDisplay.ts": 1,
   "src/lib/safeTruncate.ts": 1,

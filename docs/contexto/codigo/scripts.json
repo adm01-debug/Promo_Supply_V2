@@ -412,7 +412,7 @@
   {
    "arquivo": "scripts/realtime-audit.ts",
    "descricao": "* OPS-02: Auditoria de canais Realtime — detecta subscribe sem unsubscribe.",
-   "linhas": 290,
+   "linhas": 293,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

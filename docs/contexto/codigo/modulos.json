@@ -142,10 +142,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -548,12 +545,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -841,9 +833,7 @@
     "generate_sequential_number"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -1046,9 +1036,7 @@
     "current_tenant_id"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -1422,9 +1410,7 @@
     "current_tenant_id"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "rate-limit-alerts"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -1895,7 +1881,7 @@
    "modulo": "features/layout",
    "arquivos": 32,
    "testes": 4,
-   "linhas": 5039,
+   "linhas": 5040,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2066,12 +2052,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -2309,7 +2290,7 @@
    "modulo": "hooks",
    "arquivos": 61,
    "testes": 0,
-   "linhas": 10716,
+   "linhas": 10717,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2536,12 +2517,7 @@
     "record_failed_login"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -2875,9 +2851,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 22,
+   "arquivos": 23,
    "testes": 0,
-   "linhas": 2059,
+   "linhas": 2112,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3019,10 +2995,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -3163,7 +3136,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 25,
+   "testes": 26,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3380,9 +3353,7 @@
     "resolve_alert"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "system_alerts_admin"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -3567,9 +3538,7 @@
     "get_solicitacoes_kpis"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "approval_notifications_${user.id}"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -4053,12 +4022,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -4272,12 +4236,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -4548,12 +4507,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -4850,9 +4804,7 @@
     "get_compras_dashboard_metrics"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -5606,12 +5558,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -5891,12 +5838,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -6277,12 +6219,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -6500,12 +6437,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -7015,13 +6947,7 @@
     "documentos",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime",
-    "rate-limit-alerts"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -7206,9 +7132,7 @@
     "generate_sequential_number"
    ],
    "buckets": [],
-   "canais_realtime": [
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -7506,14 +7430,7 @@
     "fiscal-documents",
     "product-images"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime",
-    "rate-limit-alerts",
-    "system_alerts_admin"
-   ],
+   "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"

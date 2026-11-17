@@ -156,7 +156,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -386,14 +386,12 @@
    "edges": [
     "telemetry"
    ],
-   "canais_realtime": [
-    "system_alerts_admin"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -738,14 +736,12 @@
    "edges": [
     "telemetry"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -1267,19 +1263,14 @@
     "spot-proxy",
     "telemetry"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 335
+   "arquivos_puxados": 336
   },
   {
    "protegida": true,
@@ -1562,19 +1553,14 @@
     "telemetry",
     "xbz-proxy"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 339
+   "arquivos_puxados": 340
   },
   {
    "protegida": true,
@@ -1732,14 +1718,12 @@
     "ai-demand-prediction",
     "telemetry"
    ],
-   "canais_realtime": [
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 73
+   "arquivos_puxados": 74
   },
   {
    "protegida": true,
@@ -2017,19 +2001,14 @@
     "process-solicitacao-neural",
     "telemetry"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 331
+   "arquivos_puxados": 332
   },
   {
    "protegida": true,
@@ -2180,7 +2159,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 68
   },
   {
    "protegida": true,
@@ -2272,7 +2251,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 68
   },
   {
    "protegida": true,
@@ -2355,7 +2334,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 65
+   "arquivos_puxados": 66
   },
   {
    "protegida": true,
@@ -2427,7 +2406,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -2604,7 +2583,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -2675,7 +2654,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 36
   },
   {
    "protegida": true,
@@ -3059,19 +3038,14 @@
     "process-solicitacao-neural",
     "telemetry"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 331
+   "arquivos_puxados": 332
   },
   {
    "protegida": true,
@@ -3408,19 +3382,14 @@
     "process-solicitacao-neural",
     "telemetry"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 332
+   "arquivos_puxados": 333
   },
   {
    "protegida": true,
@@ -3500,7 +3469,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 65
   },
   {
    "protegida": true,
@@ -3582,7 +3551,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -3864,19 +3833,14 @@
     "process-solicitacao-neural",
     "telemetry"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 330
+   "arquivos_puxados": 331
   },
   {
    "protegida": true,
@@ -4160,19 +4124,14 @@
     "process-solicitacao-neural",
     "telemetry"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 333
+   "arquivos_puxados": 334
   },
   {
    "protegida": true,
@@ -4700,20 +4659,14 @@
     "webauthn-authenticate",
     "webauthn-register"
    ],
-   "canais_realtime": [
-    "approval_notifications_${user.id}",
-    "critical_alerts_badge",
-    "licitacao-bids-${licitacaoId}",
-    "notifications-realtime",
-    "rate-limit-alerts"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 351
+   "arquivos_puxados": 352
   },
   {
    "protegida": true,
@@ -4822,7 +4775,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 101
   },
   {
    "protegida": true,
@@ -4892,14 +4845,12 @@
    "edges": [
     "telemetry"
    ],
-   "canais_realtime": [
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -4970,14 +4921,12 @@
    "edges": [
     "telemetry"
    ],
-   "canais_realtime": [
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -5048,14 +4997,12 @@
    "edges": [
     "telemetry"
    ],
-   "canais_realtime": [
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -5126,14 +5073,12 @@
    "edges": [
     "telemetry"
    ],
-   "canais_realtime": [
-    "licitacao-bids-${licitacaoId}"
-   ],
+   "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,

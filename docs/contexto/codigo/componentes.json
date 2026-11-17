@@ -4029,7 +4029,7 @@
     "SupplierChat"
    ],
    "export_default": null,
-   "linhas": 315,
+   "linhas": 316,
    "dominio": "features/layout",
    "hooks_locais": [
     "useAuth",
