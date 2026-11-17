@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3ec772f394242ffb74f6902811358da3fafa8cc1",
+  "commit": "8633808ac39b4fae82c1296460505d02c0e6b375",
   "branch": "main",
-  "data_commit": "2026-11-17T13:31:40-03:00",
+  "data_commit": "2026-11-17T14:15:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "8633808",
+    "data": "2026-11-17",
+    "assunto": "ci(edge): deploya as edge functions automaticamente no merge para main (#123)"
+   },
    {
     "sha": "3ec772f",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "2cda170",
     "data": "2026-11-14",
     "assunto": "fix(edge): cron fail-closed sem CRON_SECRET configurado (#96)"
-   },
-   {
-    "sha": "c07f2f3",
-    "data": "2026-11-14",
-    "assunto": "chore(docs): deduplica pages-directory; mantem docs/conventions como unico path (#101)"
    }
   ],
-  "arquivos_mudados_7d": 264,
+  "arquivos_mudados_7d": 265,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -156,6 +156,10 @@
     "mudancas": 7
    },
    {
+    "pasta": "docs/ci/README.md",
+    "mudancas": 6
+   },
+   {
     "pasta": "package.json",
     "mudancas": 6
    },
@@ -176,10 +180,6 @@
     "mudancas": 5
    },
    {
-    "pasta": "docs/ci/README.md",
-    "mudancas": 5
-   },
-   {
     "pasta": "scripts/automation.config.json",
     "mudancas": 5
    },
@@ -188,11 +188,11 @@
     "mudancas": 4
    },
    {
-    "pasta": "docs/agentes/mapa-repo.md",
+    "pasta": ".github/workflows/notifica-falha-main.yml",
     "mudancas": 4
    },
    {
-    "pasta": "scripts/realtime-audit.ts",
+    "pasta": "docs/agentes/mapa-repo.md",
     "mudancas": 4
    }
   ],
@@ -200,6 +200,10 @@
    {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 6
    },
    {
     "arquivo": "package.json",
@@ -218,15 +222,15 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 5
    },
    {
     "arquivo": ".github/workflows/contexto.yml",
+    "mudancas": 4
+   },
+   {
+    "arquivo": ".github/workflows/notifica-falha-main.yml",
     "mudancas": 4
    },
    {
@@ -240,10 +244,6 @@
    {
     "arquivo": "supabase/functions/punchout-receive/index.ts",
     "mudancas": 4
-   },
-   {
-    "arquivo": ".github/workflows/notifica-falha-main.yml",
-    "mudancas": 3
    },
    {
     "arquivo": "docs/agentes/contexto-ia.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 99
+    "commits": 100
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1222,
+  "arquivos_total": 1223,
   "arquivos_codigo": 769,
   "linhas_codigo": 161451,
   "rotas": 55,
@@ -325,7 +325,7 @@
   "migrations": 308,
   "cron_jobs": 70,
   "testes": 173,
-  "workflows": 9,
+  "workflows": 10,
   "scripts": 49,
   "docs_md": 76
  },

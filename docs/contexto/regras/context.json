@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3ec772f394242ffb74f6902811358da3fafa8cc1",
+  "sha": "8633808ac39b4fae82c1296460505d02c0e6b375",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 16:32 UTC",
-  "files_total": 1223,
+  "generated_at": "2026-11-17 17:19 UTC",
+  "files_total": 1224,
   "code_files": 1081,
   "code_lines": 186849,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "15734176949d1e27",
+ "facts_hash": "0af4bdeb54a6d9dd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -180,6 +180,14 @@
     "triggers": [
      "push",
      "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/deploy-edge-functions.yml",
+    "name": "Deploy das edge functions",
+    "triggers": [
+     "push",
      "workflow_dispatch"
     ]
    },
@@ -110458,10 +110466,21 @@
   }
  },
  "git": {
-  "sha": "3ec772f394242ffb74f6902811358da3fafa8cc1",
+  "sha": "8633808ac39b4fae82c1296460505d02c0e6b375",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "8633808",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "ci(edge): deploya as edge functions automaticamente no merge para main (#123)",
+    "files": [
+     ".github/workflows/deploy-edge-functions.yml",
+     ".github/workflows/notifica-falha-main.yml",
+     "docs/ci/README.md"
+    ]
+   },
    {
     "sha": "3ec772f",
     "date": "2026-11-17",
@@ -110767,18 +110786,13 @@
     "files": [
      "docs/prod-readiness.md"
     ]
-   },
-   {
-    "sha": "85a0ee3",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registra main final 738c6259 e PR #90 (#91)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/ci/README.md",
+    3
+   ],
    [
     "supabase/functions/punchout-receive/index.ts",
     3
@@ -110788,11 +110802,11 @@
     3
    ],
    [
-    ".github/workflows/paridade-banco.yml",
+    ".github/workflows/notifica-falha-main.yml",
     2
    ],
    [
-    "docs/ci/README.md",
+    ".github/workflows/paridade-banco.yml",
     2
    ],
    [
@@ -110832,11 +110846,7 @@
     2
    ],
    [
-    "docs/prod-readiness.md",
-    2
-   ],
-   [
-    ".github/workflows/notifica-falha-main.yml",
+    ".github/workflows/deploy-edge-functions.yml",
     1
    ],
    [
