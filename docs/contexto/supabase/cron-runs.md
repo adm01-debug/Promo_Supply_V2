@@ -43,9 +43,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-17 18:45:00 | succeeded | 0.03 | DELETE 0 |
 | 2026-11-17 17:45:00 | succeeded | 0.04 | DELETE 0 |
 | 2026-11-17 16:45:00 | succeeded | 0.04 | DELETE 0 |
-| 2026-11-17 15:45:00 | succeeded | 0.02 | DELETE 0 |
 
 
 ## 6 · cleanup-geo-access-logs
@@ -116,27 +116,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-17 18:15:00 | succeeded | 0.01 | 1 row |
-| 2026-11-17 18:14:00 | succeeded | 0.02 | 1 row |
-| 2026-11-17 18:13:00 | succeeded | 0.01 | 1 row |
+| 2026-11-17 19:10:00 | succeeded | 0.01 | 1 row |
+| 2026-11-17 19:09:00 | succeeded | 0.00 | 1 row |
+| 2026-11-17 19:08:00 | succeeded | 0.02 | 1 row |
 
 
 ## 19 · refresh-mv-dashboard-kpis
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-17 18:15:00 | succeeded | 0.24 | 1 row |
-| 2026-11-17 18:00:00 | succeeded | 0.19 | 1 row |
-| 2026-11-17 17:45:00 | succeeded | 0.23 | 1 row |
+| 2026-11-17 19:00:00 | succeeded | 0.12 | 1 row |
+| 2026-11-17 18:45:00 | succeeded | 0.16 | 1 row |
+| 2026-11-17 18:30:00 | succeeded | 0.20 | 1 row |
 
 
 ## 23 · xbz-sync-pedidos-30min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-17 19:00:00 | succeeded | 0.03 | 1 row |
+| 2026-11-17 18:30:00 | succeeded | 0.01 | 1 row |
 | 2026-11-17 18:00:00 | succeeded | 0.02 | 1 row |
-| 2026-11-17 17:30:00 | succeeded | 0.01 | 1 row |
-| 2026-11-17 17:00:00 | succeeded | 0.02 | 1 row |
 
 
 ## 24 · xbz-sync-watchdog-hourly
@@ -168,9 +168,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-17 18:15:00 | succeeded | 0.02 | 1 row |
-| 2026-11-17 18:00:00 | succeeded | 0.02 | 1 row |
-| 2026-11-17 17:45:00 | succeeded | 0.02 | 1 row |
+| 2026-11-17 19:00:00 | succeeded | 0.02 | 1 row |
+| 2026-11-17 18:45:00 | succeeded | 0.01 | 1 row |
+| 2026-11-17 18:30:00 | succeeded | 0.02 | 1 row |
 
 
 ## 110 · limpa-historico-cron-semanal
