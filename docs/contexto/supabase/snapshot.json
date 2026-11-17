@@ -36150,38 +36150,11 @@
         },
         {
           "active": true,
-          "command": "DELETE FROM public.deadlock_snapshots WHERE captured_at < NOW() - INTERVAL '7 days'",
-          "database": "postgres",
-          "jobid": 4,
-          "jobname": "cleanup-deadlock-snapshots",
-          "schedule": "30 2 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "DELETE FROM public.rate_limit_logs WHERE window_start < NOW() - INTERVAL '24 hours'",
           "database": "postgres",
           "jobid": 5,
           "jobname": "cleanup-rate-limit-logs",
           "schedule": "45 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "DELETE FROM public.geo_access_logs WHERE created_at < NOW() - INTERVAL '30 days'",
-          "database": "postgres",
-          "jobid": 6,
-          "jobname": "cleanup-geo-access-logs",
-          "schedule": "0 3 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "DELETE FROM public.query_telemetry WHERE created_at < NOW() - INTERVAL '7 days'",
-          "database": "postgres",
-          "jobid": 7,
-          "jobname": "cleanup-query-telemetry",
-          "schedule": "10 3 * * *",
           "username": "postgres"
         },
         {
@@ -36209,15 +36182,6 @@
           "jobid": 14,
           "jobname": "cleanup-checkpoint-snapshots",
           "schedule": "30 3 * * 0",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "DELETE FROM public.wal_rate_snapshots WHERE captured_at < NOW() - INTERVAL '30 days'",
-          "database": "postgres",
-          "jobid": 15,
-          "jobname": "cleanup-wal-rate-snapshots",
-          "schedule": "0 3 * * 0",
           "username": "postgres"
         },
         {
@@ -36275,7 +36239,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public._invoke_spot_sync('syncCatalog');",
           "database": "postgres",
           "jobid": 31,
@@ -36284,7 +36248,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public._invoke_spot_sync('syncCustomization');",
           "database": "postgres",
           "jobid": 32,
@@ -36293,7 +36257,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public._invoke_spot_sync('syncStock');",
           "database": "postgres",
           "jobid": 33,
@@ -36795,9 +36759,13 @@
             {
               "file": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
+              "hits": 11
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [
             "17:lgpd_retention_daily"
           ],
@@ -36875,15 +36843,19 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "INATIVA POR DECISAO. Move audit_logs antigos para tabela de arquivo; depende de particionamento, que nao esta ligado. Reavaliar junto com ensure_audit_logs_partition().",
         "config": [
           "search_path=public, archive, pg_temp"
         ],
@@ -36922,7 +36894,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "INATIVA POR DECISAO. Move telemetry_logs antigos para tabela de arquivo; depende de particionamento, que nao esta ligado. Reavaliar junto com ensure_telemetry_logs_partition().",
         "config": [
           "search_path=public, archive, pg_temp"
         ],
@@ -37702,9 +37674,13 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37877,7 +37853,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "NAO AGENDADA. Retencao de deadlock_snapshots e feita por apply_lgpd_retention() (90 dias). Nao agendar.",
         "config": [
           "search_path=public"
         ],
@@ -38029,7 +38005,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "NAO AGENDADA. Retencao de geo_access_logs e feita por apply_lgpd_retention() (180 dias). Nao agendar.",
         "config": [
           "search_path=public"
         ],
@@ -38109,7 +38085,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "NAO AGENDADA. Retencao de login_attempts e feita por apply_lgpd_retention() (180 dias). Nao agendar.",
         "config": [
           "search_path=public"
         ],
@@ -38148,7 +38124,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "NAO AGENDADA. Retencao de query_telemetry e feita por apply_lgpd_retention() (90 dias). Nao agendar: criaria um segundo prazo concorrente.",
         "config": [
           "search_path=public"
         ],
@@ -38187,7 +38163,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "NAO AGENDADA. O expurgo operacional de rate_limit_logs e o cron cleanup-rate-limit-logs (24 h, DELETE inline por window_start); o teto legal e apply_lgpd_retention() (180 dias).",
         "config": [
           "search_path=public"
         ],
@@ -38226,7 +38202,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "NAO AGENDADA. Retencao de security_logs e feita por apply_lgpd_retention() (5 anos, LGPD art.16). Nao agendar: apagaria auditoria antes do prazo legal.",
         "config": [
           "search_path=public"
         ],
@@ -38265,7 +38241,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "NAO AGENDADA. O expurgo de system_alerts e o cron cleanup-system-alerts (30 dias, DELETE inline). Sem regra concorrente em apply_lgpd_retention().",
         "config": [
           "search_path=public"
         ],
@@ -38345,7 +38321,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "NAO AGENDADA. Retencao de telemetry_logs e feita por apply_lgpd_retention() (90 dias). Nao agendar.",
         "config": [
           "search_path=public"
         ],
@@ -38423,7 +38399,7 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "NAO AGENDADA. Retencao de wal_rate_snapshots e feita por apply_lgpd_retention() (90 dias). Nao agendar.",
         "config": [
           "search_path=public"
         ],
@@ -38802,15 +38778,19 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "INATIVA POR DECISAO. Particionamento de audit_logs nao esta ligado (tabela < 1 MB). Reavaliar quando scan_partition_candidates() (cron scan-particoes-semanal) apontar a tabela. Nao remover: faz parte do conjunto com maintain_monthly_partitions() e archive_audit_logs_older_than().",
         "config": [
           "search_path=public"
         ],
@@ -38876,15 +38856,19 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "INATIVA POR DECISAO. Particionamento de telemetry_logs nao esta ligado (tabela < 2 MB). Reavaliar via scan_partition_candidates() (cron scan-particoes-semanal).",
         "config": [
           "search_path=public"
         ],
@@ -39133,10 +39117,6 @@
               "hits": 1
             },
             {
-              "file": "src/components/compras/ReceivingModal.tsx",
-              "hits": 1
-            },
-            {
               "file": "src/features/cotacoes/hooks/useCotacoes.ts",
               "hits": 1
             },
@@ -39166,6 +39146,10 @@
             },
             {
               "file": "src/lib/supabaseRpc.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/pages/recebimento/pedidoComplementar.ts",
               "hits": 1
             },
             {
@@ -40619,15 +40603,19 @@
             {
               "file": "supabase/migrations/20260719000004_partition_maintenance.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "F-033: Idempotent monthly partition management. Creates future partitions and drops partitions older than the retention window. Call via pg_cron or Edge Function cron.",
+        "comment": "INATIVA POR DECISAO. Orquestra ensure_*_partition(); so faz sentido depois que alguma tabela for de fato particionada. Reavaliar via scan_partition_candidates().",
         "config": [
           "search_path=public"
         ],
@@ -41865,9 +41853,13 @@
             {
               "file": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "111:scan-particoes-semanal"
           ],

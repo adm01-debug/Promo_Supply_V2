@@ -6,7 +6,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 61.0 MB |
+| tamanho | 61.1 MB |
 | schema public | 15.5 MB |
 
 
@@ -14,7 +14,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
-| public.telemetry_logs | ~440 | 1.2 MB | 112.0 KB | 1.0 MB | 2 | ~200 | ~860 | 2026-09-07 |
+| public.telemetry_logs | ~440 | 1.2 MB | 112.0 KB | 1.0 MB | 2 | ~210 | ~860 | 2026-09-07 |
 | public.system_alerts | ~420 | 784.0 KB | 88.0 KB | 656.0 KB | 0 | ~3.6k | ~4.7k | 2026-11-17 |
 | public.health_scan_runs | ~380 | 568.0 KB | 72.0 KB | 464.0 KB | ~20 | ~200 | ~3.5k | 2026-11-13 |
 | public.telemetry_logs_202605 | ~560 | 520.0 KB | 320.0 KB | 168.0 KB | 0 | ~20 | ~560 |  |
@@ -22,7 +22,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.pedidos | ~30 | 312.0 KB | 16.0 KB | 256.0 KB | ~40 | ~4.4k | ~11.5k | 2026-11-13 |
 | public.solicitacoes | ~10 | 304.0 KB | 24.0 KB | 240.0 KB | ~30 | ~10.3k | ~18.7k | 2026-11-13 |
 | public.cotacoes | ~60 | 280.0 KB | 32.0 KB | 208.0 KB | ~40 | ~3.9k | ~7.9k | 2026-11-13 |
-| public.fornecedores | ~10 | 280.0 KB | 16.0 KB | 224.0 KB | ~20 | ~12.2k | ~940 | 2026-11-13 |
+| public.fornecedores | ~10 | 280.0 KB | 16.0 KB | 224.0 KB | ~20 | ~12.2k | ~950 | 2026-11-13 |
 | public.pagamentos | 3 | 272.0 KB | 8.0 KB | 224.0 KB | ~50 | ~2.7k | ~5.2k | 2026-11-13 |
 | public.login_attempts | ~310 | 256.0 KB | 72.0 KB | 152.0 KB | ~30 | ~120 | ~90 |  |
 | public.audit_logs | ~30 | 248.0 KB | 48.0 KB | 160.0 KB | ~30 | ~120 | ~500 | 2026-11-17 |
@@ -31,7 +31,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.licitacoes | 7 | 168.0 KB | 16.0 KB | 112.0 KB | 0 | ~140 | ~290 | 2026-11-13 |
 | public.contracts | 0 | 152.0 KB | 24.0 KB | 96.0 KB | ~50 | ~190 | ~240 |  |
 | public.profiles | ~10 | 152.0 KB | 8.0 KB | 104.0 KB | ~30 | ~37.2k | ~70.8k | 2026-11-13 |
-| public.tenants | 1 | 152.0 KB | 8.0 KB | 104.0 KB | ~20 | ~4.8k | ~88.2k | 2026-11-13 |
+| public.tenants | 1 | 152.0 KB | 8.0 KB | 104.0 KB | ~20 | ~4.9k | ~88.2k | 2026-11-13 |
 | public.approval_workflows | 0 | 144.0 KB | 8.0 KB | 112.0 KB | ~10 | ~220 | ~9.3k | 2026-11-13 |
 | public.rate_limit_logs | 0 | 144.0 KB | 8.0 KB | 128.0 KB | 4 | ~2.5k | ~220 |  |
 | public.department_budgets | ~30 | 136.0 KB | 16.0 KB | 80.0 KB | ~20 | ~790 | ~2k | 2026-11-13 |
@@ -47,7 +47,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.approval_steps | 0 | 120.0 KB | 8.0 KB | 88.0 KB | ~40 | ~130 | ~13.6k | 2026-11-13 |
 | public.deadlock_snapshots | 0 | 120.0 KB | 8.0 KB | 88.0 KB | 6 | ~170 | ~880 | 2026-08-02 |
 | public.estoque | ~20 | 120.0 KB | 16.0 KB | 64.0 KB | ~30 | ~90 | ~200 | 2026-11-12 |
-| public.account_lockouts | 4 | 112.0 KB | 8.0 KB | 64.0 KB | ~30 | ~910 | 1 | 2026-11-12 |
+| public.account_lockouts | 4 | 112.0 KB | 8.0 KB | 64.0 KB | ~30 | ~930 | 1 | 2026-11-12 |
 | public.budget_audit_logs | ~30 | 112.0 KB | 24.0 KB | 48.0 KB | 0 | ~40 | ~140 | 2026-11-13 |
 | public.creditos_fornecedor | 0 | 112.0 KB | 8.0 KB | 96.0 KB | ~20 | ~60 | ~70 |  |
 | public.estoque_movimentacoes | ~70 | 112.0 KB | 16.0 KB | 64.0 KB | 0 | ~240 | 6 |  |
@@ -204,21 +204,21 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~2.4k | ~40.9k | 17.35 | `SELECT public._invoke_edge_function($1)` |
-| authenticator | ~50 | ~40.3k | 857.55 | `SELECT name FROM pg_timezone_names` |
-| postgres | ~40 | ~36.6k | 939.75 | `select public.xbz_sync_watchdog()` |
-| postgres | ~160 | ~26.8k | 170.75 | `SELECT public.refresh_mv_dashboard_kpis()` |
-| authenticator | ~50 | ~12.4k | 259.13 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $2), oid) AS base_type FROM pg_type UNIO` |
-| ci_snapshot | 7 | ~5.4k | 768.16 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| service_role | ~160 | ~5.3k | 32.93 | `WITH pgrst_source AS (INSERT INTO "public"."telemetry_logs"("context", "level", "message", "request_id", "url") SELECT "pgrst_body"."context", "pgrst_body"."level", "pgrst_body"."message", "pgrst_body"."request_id", "pgr` |
-| authenticator | ~50 | ~5.1k | 105.43 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $3), oid) AS base_type FROM pg_type UNIO` |
-| postgres | ~160 | ~2.8k | 17.89 | `SELECT public._invoke_spot_sync($1)` |
-| ci_snapshot | 9 | ~2.6k | 287.58 | `with tables as ( SELECT c.oid :: int8 AS id, nc.nspname AS schema, c.relname AS name, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, CASE WHEN c.relreplident = $1 THEN $2 WHEN c.relreplident = $3 T` |
-| ci_snapshot | 7 | ~2.1k | 301.41 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| ci_snapshot | 7 | ~1.5k | 217.88 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| service_role | ~80 | ~1.2k | 15.04 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_key" FROM json_to_record(pgrst_payload.json_data) AS _("_key" text) LIMIT $4) pgrst_body , LATERAL (SELE` |
-| ci_snapshot | 7 | ~1k | 145.87 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
-| postgres | ~80 | ~970 | 12.32 | `select public._invoke_xbz_sync()` |
+| authenticator | ~50 | ~43.9k | 860.06 | `SELECT name FROM pg_timezone_names` |
+| postgres | ~2.4k | ~41.7k | 17.27 | `SELECT public._invoke_edge_function($1)` |
+| postgres | ~40 | ~36.7k | 917.34 | `select public.xbz_sync_watchdog()` |
+| postgres | ~160 | ~27.3k | 169.32 | `SELECT public.refresh_mv_dashboard_kpis()` |
+| authenticator | ~50 | ~13.3k | 261.46 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $2), oid) AS base_type FROM pg_type UNIO` |
+| ci_snapshot | 8 | ~6.3k | 781.70 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| service_role | ~160 | ~5.4k | 32.86 | `WITH pgrst_source AS (INSERT INTO "public"."telemetry_logs"("context", "level", "message", "request_id", "url") SELECT "pgrst_body"."context", "pgrst_body"."level", "pgrst_body"."message", "pgrst_body"."request_id", "pgr` |
+| authenticator | ~50 | ~5.4k | 105.62 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $3), oid) AS base_type FROM pg_type UNIO` |
+| postgres | ~160 | ~2.9k | 18.05 | `SELECT public._invoke_spot_sync($1)` |
+| ci_snapshot | ~10 | ~2.7k | 274.11 | `with tables as ( SELECT c.oid :: int8 AS id, nc.nspname AS schema, c.relname AS name, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, CASE WHEN c.relreplident = $1 THEN $2 WHEN c.relreplident = $3 T` |
+| ci_snapshot | 8 | ~2.4k | 300.73 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| ci_snapshot | 8 | ~1.8k | 224.64 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| service_role | ~80 | ~1.2k | 15.01 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_key" FROM json_to_record(pgrst_payload.json_data) AS _("_key" text) LIMIT $4) pgrst_body , LATERAL (SELE` |
+| ci_snapshot | 8 | ~1.1k | 143.81 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| postgres | ~80 | ~1k | 12.35 | `select public._invoke_xbz_sync()` |
 
 
 ## Conexões
@@ -229,4 +229,3 @@ _nenhum_
 | pgbouncer | idle | 1 |
 | supabase_admin | idle | 3 |
 | supabase_admin |  | 1 |
-| supabase_auth_admin | idle | 1 |

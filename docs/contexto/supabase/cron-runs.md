@@ -21,40 +21,13 @@
 | 2026-11-15 02:10:00 | succeeded | 0.03 | DELETE 0 |
 
 
-## 4 · cleanup-deadlock-snapshots
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-17 02:30:00 | succeeded | 0.03 | DELETE 0 |
-| 2026-11-16 02:30:00 | succeeded | 0.03 | DELETE 0 |
-| 2026-11-15 02:30:00 | succeeded | 0.04 | DELETE 0 |
-
-
 ## 5 · cleanup-rate-limit-logs
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-17 20:45:00 | succeeded | 0.01 | DELETE 0 |
 | 2026-11-17 19:45:00 | succeeded | 0.02 | DELETE 0 |
 | 2026-11-17 18:45:00 | succeeded | 0.03 | DELETE 0 |
-| 2026-11-17 17:45:00 | succeeded | 0.04 | DELETE 0 |
-
-
-## 6 · cleanup-geo-access-logs
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-17 03:00:00 | succeeded | 0.02 | DELETE 0 |
-| 2026-11-16 03:00:00 | succeeded | 0.02 | DELETE 0 |
-| 2026-11-15 03:00:00 | succeeded | 0.02 | DELETE 0 |
-
-
-## 7 · cleanup-query-telemetry
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-17 03:10:00 | succeeded | 0.02 | DELETE 0 |
-| 2026-11-16 03:10:00 | succeeded | 0.03 | DELETE 0 |
-| 2026-11-15 03:10:00 | succeeded | 0.03 | DELETE 0 |
 
 
 ## 10 · weekly-vacuum-analyze
@@ -76,13 +49,6 @@
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
 | 2026-11-15 03:30:00 | succeeded | 0.03 | DELETE 0 |
-
-
-## 15 · cleanup-wal-rate-snapshots
-
-| início (UTC) | status | duração (s) | mensagem |
-|---|---|---|---|
-| 2026-11-15 03:00:00 | succeeded | 0.02 | DELETE 0 |
 
 
 ## 16 · cleanup-integration-outbox-daily
@@ -107,36 +73,36 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-17 20:14:00 | succeeded | 0.01 | 1 row |
-| 2026-11-17 20:13:00 | succeeded | 0.01 | 1 row |
-| 2026-11-17 20:12:00 | succeeded | 0.01 | 1 row |
+| 2026-11-17 21:12:00 | succeeded | 0.02 | 1 row |
+| 2026-11-17 21:11:00 | succeeded | 0.00 | 1 row |
+| 2026-11-17 21:10:00 | succeeded | 0.01 | 1 row |
 
 
 ## 19 · refresh-mv-dashboard-kpis
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-17 20:00:00 | succeeded | 0.09 | 1 row |
-| 2026-11-17 19:45:00 | succeeded | 0.15 | 1 row |
-| 2026-11-17 19:30:00 | succeeded | 0.14 | 1 row |
+| 2026-11-17 21:00:00 | succeeded | 0.14 | 1 row |
+| 2026-11-17 20:45:00 | succeeded | 0.14 | 1 row |
+| 2026-11-17 20:30:00 | succeeded | 0.09 | 1 row |
 
 
 ## 23 · xbz-sync-pedidos-30min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-17 21:00:00 | succeeded | 0.02 | 1 row |
+| 2026-11-17 20:30:00 | succeeded | 0.01 | 1 row |
 | 2026-11-17 20:00:00 | succeeded | 0.03 | 1 row |
-| 2026-11-17 19:30:00 | succeeded | 0.02 | 1 row |
-| 2026-11-17 19:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 24 · xbz-sync-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-17 20:15:00 | succeeded | 0.04 | 1 row |
 | 2026-11-17 19:15:00 | succeeded | 0.92 | 1 row |
 | 2026-11-17 18:15:00 | succeeded | 0.95 | 1 row |
-| 2026-11-17 17:15:00 | succeeded | 0.63 | 1 row |
 
 
 ## 31 · spot-api-sync-catalog
@@ -159,9 +125,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-17 20:00:00 | succeeded | 0.03 | 1 row |
-| 2026-11-17 19:45:00 | succeeded | 0.02 | 1 row |
-| 2026-11-17 19:30:00 | succeeded | 0.02 | 1 row |
+| 2026-11-17 20:45:00 | succeeded | 0.03 | 1 row |
+| 2026-11-17 20:30:00 | succeeded | 0.02 | 1 row |
+| 2026-11-17 20:15:00 | succeeded | 0.04 | 1 row |
 
 
 ## 110 · limpa-historico-cron-semanal
