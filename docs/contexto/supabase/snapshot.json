@@ -20508,6 +20508,19 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "system_alerts",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -36266,6 +36279,15 @@
           "jobname": "limpa-historico-cron-semanal",
           "schedule": "17 4 * * 0",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.scan_partition_candidates(1.0)",
+          "database": "postgres",
+          "jobid": 111,
+          "jobname": "scan-particoes-semanal",
+          "schedule": "45 4 * * 0",
+          "username": "postgres"
         }
       ]
     },
@@ -36727,9 +36749,13 @@
             {
               "file": "supabase/migrations/20261113180000_corrige_crons_lgpd_e_mv_kpis.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "17:lgpd_retention_daily"
           ],
@@ -40453,7 +40479,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f7b873b174bb8424",
+        "definition_sha": "8f94ac93212c3099",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41678,10 +41704,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "111:scan-particoes-semanal"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -41691,7 +41723,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "84dd29a89d659248",
+        "definition_sha": "b402f066ef4e28a5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,

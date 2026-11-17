@@ -80,8 +80,9 @@ BEGIN
 
   -- Insert a maintenance audit row in system_alerts if anything was dropped
   IF v_dropped > 0 THEN
-    INSERT INTO public.system_alerts (severity, source, message, metadata)
+    INSERT INTO public.system_alerts (alert_type, severity, source, message, metadata)
     VALUES (
+      'PARTITION_MAINTENANCE',
       'LOW',
       'partition_maintenance',
       format('Dropped %s old partition(s) from %I (older than %s months)', v_dropped, p_parent_table, p_retain_months),

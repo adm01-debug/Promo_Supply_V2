@@ -43,9 +43,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-17 15:45:00 | succeeded | 0.02 | DELETE 0 |
+| 2026-11-17 14:45:00 | succeeded | 0.02 | DELETE 0 |
 | 2026-11-17 13:45:00 | succeeded | 0.06 | DELETE 0 |
-| 2026-11-17 12:45:00 | succeeded | 0.02 | DELETE 0 |
-| 2026-11-17 11:45:00 | succeeded | 0.02 | DELETE 0 |
 
 
 ## 6 · cleanup-geo-access-logs
@@ -116,36 +116,36 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-17 14:24:00 | succeeded | 0.06 | 1 row |
-| 2026-11-17 14:23:00 | succeeded | 0.02 | 1 row |
-| 2026-11-17 14:22:00 | succeeded | 0.01 | 1 row |
+| 2026-11-17 16:14:00 | succeeded | 0.01 | 1 row |
+| 2026-11-17 16:13:00 | succeeded | 0.02 | 1 row |
+| 2026-11-17 16:12:00 | succeeded | 0.01 | 1 row |
 
 
 ## 19 · refresh-mv-dashboard-kpis
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-17 14:15:00 | succeeded | 0.18 | 1 row |
-| 2026-11-17 14:00:00 | succeeded | 0.10 | 1 row |
-| 2026-11-17 13:45:00 | succeeded | 0.27 | 1 row |
+| 2026-11-17 16:00:00 | succeeded | 0.17 | 1 row |
+| 2026-11-17 15:45:00 | succeeded | 0.10 | 1 row |
+| 2026-11-17 15:30:00 | succeeded | 0.14 | 1 row |
 
 
 ## 23 · xbz-sync-pedidos-30min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-17 14:00:00 | succeeded | 0.01 | 1 row |
-| 2026-11-17 13:30:00 | succeeded | 0.01 | 1 row |
-| 2026-11-17 13:00:00 | succeeded | 0.01 | 1 row |
+| 2026-11-17 16:00:00 | succeeded | 0.01 | 1 row |
+| 2026-11-17 15:30:00 | succeeded | 0.01 | 1 row |
+| 2026-11-17 15:00:00 | succeeded | 0.01 | 1 row |
 
 
 ## 24 · xbz-sync-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-17 15:15:00 | succeeded | 0.06 | 1 row |
 | 2026-11-17 14:15:00 | succeeded | 1.02 | 1 row |
 | 2026-11-17 13:15:00 | succeeded | 1.03 | 1 row |
-| 2026-11-17 12:15:00 | succeeded | 0.90 | 1 row |
 
 
 ## 31 · spot-api-sync-catalog
@@ -168,9 +168,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-17 14:15:00 | succeeded | 0.03 | 1 row |
-| 2026-11-17 14:00:00 | succeeded | 0.02 | 1 row |
-| 2026-11-17 13:45:00 | succeeded | 0.11 | 1 row |
+| 2026-11-17 16:00:00 | succeeded | 0.01 | 1 row |
+| 2026-11-17 15:45:00 | succeeded | 0.03 | 1 row |
+| 2026-11-17 15:30:00 | succeeded | 0.01 | 1 row |
 
 
 ## 110 · limpa-historico-cron-semanal
@@ -178,3 +178,8 @@
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
 | 2026-11-15 04:17:00 | succeeded | 0.32 | DELETE 95718 |
+
+
+## 111 · scan-particoes-semanal
+
+_nenhum_

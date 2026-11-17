@@ -25,3 +25,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 32 | spot-api-sync-customization | `40 3 * * 1` | sim | postgres | postgres | `SELECT public._invoke_spot_sync('syncCustomization');` |
 | 33 | spot-api-sync-stock | `*/15 * * * *` | sim | postgres | postgres | `SELECT public._invoke_spot_sync('syncStock');` |
 | 110 | limpa-historico-cron-semanal | `17 4 * * 0` | sim | postgres | postgres | `delete from cron.job_run_details where end_time < now() - interval '7 days'` |
+| 111 | scan-particoes-semanal | `45 4 * * 0` | sim | postgres | postgres | `SELECT public.scan_partition_candidates(1.0)` |

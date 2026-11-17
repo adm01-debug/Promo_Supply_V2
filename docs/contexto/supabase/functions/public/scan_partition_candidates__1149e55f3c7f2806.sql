@@ -68,8 +68,9 @@ BEGIN
       WHERE metadata->>'dedup_key' = v_dedup_key
         AND created_at > now() - interval '30 days'
     ) THEN
-      INSERT INTO public.system_alerts (severity, source, title, description, metadata)
+      INSERT INTO public.system_alerts (alert_type, severity, source, title, description, metadata)
       VALUES (
+        'PARTITION_CANDIDATE',
         CASE WHEN v_size_gb > 50 THEN 'HIGH' ELSE 'MEDIUM' END,
         'scan_partition_candidates',
         format('Tabela grande candidata a partitioning: %I.%I (%s GB)', r.nspname, r.relname, v_size_gb),
