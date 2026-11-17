@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 47,
+ "total": 49,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -202,6 +202,26 @@
     "INVENTARIO_TEST_PG_BIN",
     "INVENTARIO_TEST_PG_USER"
    ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/paridade-migrations-banco.mjs",
+   "descricao": "Paridade entre o que as migrations DECLARAM e o que o banco de producao TEM. Motivo: em 17/11/2026 uma varredura manual comparando `supabase/migrations/`",
+   "linhas": 207,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "paridade-banco.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/paridade-migrations-banco.sql",
+   "descricao": null,
+   "linhas": 18,
+   "env": [],
    "npm_scripts": [],
    "workflows": [],
    "orfao": false

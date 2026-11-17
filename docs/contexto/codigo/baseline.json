@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "abc1b659daa63f2d69fcd7c9f5c4016fbc32cf78",
+  "commit": "bfeecffc938f557b6a03e3e7b873e55c2c2bbc38",
   "branch": "main",
-  "data_commit": "2026-11-17T11:07:44-03:00",
+  "data_commit": "2026-11-17T11:47:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "bfeecff",
+    "data": "2026-11-17",
+    "assunto": "feat(ci): verifica semanalmente se as migrations existem no banco real (#115)"
+   },
+   {
+    "sha": "f88f2c5",
+    "data": "2026-11-17",
+    "assunto": "fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)"
+   },
    {
     "sha": "abc1b65",
     "data": "2026-11-17",
@@ -121,19 +131,9 @@
     "sha": "738c625",
     "data": "2026-11-13",
     "assunto": "chore(docs): registra main final 1e80afaa e PR #89 em prod-readiness (#90)"
-   },
-   {
-    "sha": "1e80afa",
-    "data": "2026-11-13",
-    "assunto": "chore(docs): registra PR #88 e verdes do main 4f1a4cab em prod-readiness (#89)"
-   },
-   {
-    "sha": "4f1a4ca",
-    "data": "2026-11-13",
-    "assunto": "fix(scripts): troca URL.pathname por fileURLToPath nos testes e cenario do gerador (#88)"
    }
   ],
-  "arquivos_mudados_7d": 245,
+  "arquivos_mudados_7d": 251,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -184,15 +184,15 @@
     "mudancas": 4
    },
    {
+    "pasta": "docs/ci/README.md",
+    "mudancas": 4
+   },
+   {
+    "pasta": "scripts/automation.config.json",
+    "mudancas": 4
+   },
+   {
     "pasta": "src/features/solicitacoes",
-    "mudancas": 4
-   },
-   {
-    "pasta": "src/pages/dashboard",
-    "mudancas": 4
-   },
-   {
-    "pasta": "supabase/functions/dependency-health",
     "mudancas": 4
    }
   ],
@@ -226,6 +226,14 @@
     "mudancas": 4
    },
    {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 4
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 4
+   },
+   {
     "arquivo": "supabase/functions/punchout-receive/index.ts",
     "mudancas": 4
    },
@@ -238,10 +246,6 @@
     "mudancas": 3
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 3
-   },
-   {
     "arquivo": "scripts/ai-context/README.md",
     "mudancas": 3
    },
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "scripts/ai-context/gerar.unit.mjs",
-    "mudancas": 3
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 3
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 91
+    "commits": 93
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1212,
-  "arquivos_codigo": 764,
-  "linhas_codigo": 160755,
+  "arquivos_total": 1217,
+  "arquivos_codigo": 766,
+  "linhas_codigo": 161053,
   "rotas": 55,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,9 +324,9 @@
   "tabelas": 163,
   "migrations": 306,
   "cron_jobs": 69,
-  "testes": 170,
-  "workflows": 8,
-  "scripts": 47,
+  "testes": 171,
+  "workflows": 9,
+  "scripts": 49,
   "docs_md": 76
  },
  "por_pasta": {
@@ -355,8 +355,8 @@
    "linhas": 689
   },
   "scripts/ci": {
-   "arquivos": 40,
-   "linhas": 9486
+   "arquivos": 42,
+   "linhas": 9784
   },
   "scripts/db-explain-analyze.ts": {
    "arquivos": 1,
@@ -639,7 +639,7 @@
  ],
  "qualidade": {
   "any": 90,
-  "console_log": 76,
+  "console_log": 80,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 5,

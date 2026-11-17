@@ -4,11 +4,11 @@
  "stack": {
   "linguagens": [
    "TypeScript (696)",
-   "SQL (307)",
+   "SQL (308)",
    "Markdown (76)",
-   "JavaScript (65)",
-   "JSON (23)",
-   "YAML (9)",
+   "JavaScript (67)",
+   "JSON (24)",
+   "YAML (10)",
    "Shell (7)",
    "CSS (6)"
   ],
@@ -379,6 +379,39 @@
    "secrets": [],
    "actions": [
     "actions/github-script"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/paridade-banco.yml",
+   "nome": "Paridade migrations x banco (semanal)",
+   "gatilhos": [
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "0 9 * * 1"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "paridade"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write"
+   ],
+   "scripts_usados": [
+    "scripts/ci/paridade-migrations-banco.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
    ]
   },
   {

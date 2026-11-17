@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 170,
+ "total": 171,
  "por_tipo": {
   "contrato": 5,
   "e2e": 9,
   "pytest": 2,
-  "unit": 154
+  "unit": 155
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 37
+   "arquivos": 38
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -206,6 +206,15 @@
    "linhas": 3,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "scripts/ci/paridade-migrations-banco.unit.mjs",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [
+    "scripts/ci/paridade-migrations-banco.mjs"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "scripts/ci/regras-negocio.unit.mjs",
@@ -1536,6 +1545,7 @@
   "scripts/ci/gerar-matriz-edge-tabela.mjs": 1,
   "scripts/ci/inventario-types/lib.mjs": 6,
   "scripts/ci/inventario-types/pg.mjs": 2,
+  "scripts/ci/paridade-migrations-banco.mjs": 1,
   "scripts/ci/sla-code-scanning.mjs": 1,
   "scripts/ci/workflow-test-support.mjs": 3,
   "scripts/ci/workflow-yaml-guard.mjs": 1,

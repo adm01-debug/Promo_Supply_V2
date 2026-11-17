@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `abc1b659daa63f2d69fcd7c9f5c4016fbc32cf78` (2026-11-17T11:07:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bfeecffc938f557b6a03e3e7b873e55c2c2bbc38` (2026-11-17T11:47:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (696), SQL (307), Markdown (76), JavaScript (65), JSON (23), YAML (9), Shell (7), CSS (6)
+- linguagens: TypeScript (696), SQL (308), Markdown (76), JavaScript (67), JSON (24), YAML (10), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1212 |
-| arquivos_codigo | 764 |
-| linhas_codigo | 160755 |
+| arquivos_total | 1217 |
+| arquivos_codigo | 766 |
+| linhas_codigo | 161053 |
 | rotas | 55 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,9 +48,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 163 |
 | migrations | 306 |
 | cron_jobs | 69 |
-| testes | 170 |
-| workflows | 8 |
-| scripts | 47 |
+| testes | 171 |
+| workflows | 9 |
+| scripts | 49 |
 | docs_md | 76 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (78), src/features (33)
 - hooks: src/hooks (60), src/features (11), src/components (10)
 - servicos_logica: src/lib (22), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (102), outro (37), co-localizado (*.test) (21)
+- testes: co-localizado (__tests__) (102), outro (38), co-localizado (*.test) (21)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (15), scripts/types-sync (7), scripts/inventario (5)
+- scripts: scripts/ci (17), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (2)
 - nomenclatura: {"componentes":"PascalCase (84%)","hooks":"use + PascalCase","servicos":"camelCase (94%)","edge_functions":"kebab-case (97%)","tabelas":"snake_case (89%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -334,14 +334,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/agentes/github-ci.md (5)
 - .github/workflows/contexto.yml (4)
 - docs/agentes/mapa-repo.md (4)
+- docs/ci/README.md (4)
+- scripts/automation.config.json (4)
 - supabase/functions/punchout-receive/index.ts (4)
 - docs/agentes/contexto-ia.md (3)
 - docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md (3)
-- docs/ci/README.md (3)
 - scripts/ai-context/README.md (3)
 - scripts/ai-context/cenarios.mjs (3)
 - scripts/ai-context/gerar.unit.mjs (3)
-- scripts/automation.config.json (3)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -351,6 +351,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 41 10 * * 1)
 - `main.yml` — Freight Quest CI/CD (pull_request, push)
 - `notifica-falha-main.yml` — Notifica falha na main (workflow_run)
+- `paridade-banco.yml` — Paridade migrations x banco (semanal) (push, schedule, workflow_dispatch; cron 0 9 * * 1)
 - `types-sync.yml` — types-sync (push, schedule, workflow_dispatch; cron 7 * * * *)
 
 ## Scripts npm
@@ -403,6 +404,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-17 `bfeecff` feat(ci): verifica semanalmente se as migrations existem no banco real (#115)
+- 2026-11-17 `f88f2c5` fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)
 - 2026-11-17 `abc1b65` fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)
 - 2026-11-17 `aaba342` fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)
 - 2026-11-17 `cd9cc65` fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)
@@ -416,8 +419,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-14 `e1d656b` fix(edge): mascara mensagens de erro restantes no dependency-health (#102)
 - 2026-11-14 `bc6c6ca` fix(db): corrige mojibake em sourcing_event_lots.nome (#97)
 - 2026-11-14 `b76df90` fix(tipos): elimina any nas helpers de segurança das edge functions (#100)
-- 2026-11-14 `9b62151` fix(edge): mascara stack trace na resposta do dependency-health (#99)
-- 2026-11-14 `2322eeb` fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

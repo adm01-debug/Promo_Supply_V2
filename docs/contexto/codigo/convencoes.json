@@ -22,13 +22,13 @@
   ],
   "testes": [
    "co-localizado (__tests__) (102)",
-   "outro (37)",
+   "outro (38)",
    "co-localizado (*.test) (21)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (15)",
+   "scripts/ci (17)",
    "scripts/types-sync (7)",
    "scripts/inventario (5)"
   ],
@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ci): verifica semanalmente se as migrations existem no banco real (#115)",
+   "fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)",
    "fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)",
    "fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)",
-   "fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)",
-   "fix(edge): corrige insert em system_alerts e falha silenciosa no upsert de spot_pedidos (#109)",
-   "fix(punchout): organization_id da solicitacao vem do perfil do solicitante (#108)"
+   "fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)"
   ]
  },
  "pr_template": null,

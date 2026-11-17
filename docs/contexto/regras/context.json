@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "abc1b659daa63f2d69fcd7c9f5c4016fbc32cf78",
+  "sha": "bfeecffc938f557b6a03e3e7b873e55c2c2bbc38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 14:24 UTC",
-  "files_total": 1213,
-  "code_files": 1073,
-  "code_lines": 185797,
+  "generated_at": "2026-11-17 14:50 UTC",
+  "files_total": 1218,
+  "code_files": 1076,
+  "code_lines": 186113,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "0fa1dec28f6d26bf",
+ "facts_hash": "e4cf98abed093bf0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -214,6 +214,15 @@
     "triggers": []
    },
    {
+    "file": ".github/workflows/paridade-banco.yml",
+    "name": "Paridade migrations x banco (semanal)",
+    "triggers": [
+     "push",
+     "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/types-sync.yml",
     "name": "types-sync",
     "triggers": [
@@ -227,8 +236,8 @@
   "languages": {
    ".ts": 350,
    ".tsx": 346,
-   ".sql": 307,
-   ".mjs": 63,
+   ".sql": 308,
+   ".mjs": 65,
    ".py": 5,
    ".js": 2
   },
@@ -26360,6 +26369,7 @@
    }
   },
   "sources": [
+   "scripts/ci/paridade-migrations-banco.sql",
    "supabase/migrations/20241231000000_saved_filters.sql",
    "supabase/migrations/20241231000001_entity_versions.sql",
    "supabase/migrations/20250102000000_compras_production.sql",
@@ -32794,6 +32804,11 @@
    },
    {
     "kind": "GitHub Actions cron",
+    "detail": "0 9 * * 1",
+    "file": ".github/workflows/paridade-banco.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
     "detail": "7 * * * *",
     "file": ".github/workflows/types-sync.yml"
    }
@@ -33407,8 +33422,8 @@
   },
   {
    "module": "scripts",
-   "files": 74,
-   "lines": 28297,
+   "files": 77,
+   "lines": 28613,
    "tables": [
     "a",
     "a_tabela",
@@ -33479,6 +33494,7 @@
     "check-test-inventory.mjs: RAIZ, ALLOWLIST_NODE, comandoExecutadoNoWorkflow, codigoExecutavelDeWorkflow, semComentarioDeShell, padroesNodeDeWorkflow",
     "commit-msg-lint.mjs: TIPOS, SUBJECT_MIN_LENGTH, cabecalhoDaMensagem, validarMensagem, main",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, tabelasDeShared, montarMatriz, renderizar, main",
+    "paridade-migrations-banco.mjs: TIPOS, limparSql, truncarIdentificador, aplicarMigration, estadoVazio, declaradoPorMigrations",
     "sla-code-scanning.mjs: SLA_DIAS, nivel, avaliarSla, relatorio",
     "workflow-test-support.mjs: jobsOf, jobOf, stepsOf, valueOf, nestedValue, permission",
     "workflow-yaml-guard.mjs: problemasDeEstrutura",
@@ -33581,6 +33597,9 @@
     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
     "scripts/ci/inventario-types.unit.mjs",
     "scripts/ci/maintenance.unit.mjs",
+    "scripts/ci/paridade-migrations-banco.mjs",
+    "scripts/ci/paridade-migrations-banco.sql",
+    "scripts/ci/paridade-migrations-banco.unit.mjs",
     "scripts/ci/regras-negocio.unit.mjs",
     "scripts/ci/render-workflow-docs.mjs",
     "scripts/ci/render-workflow-docs.unit.mjs",
@@ -85787,6 +85806,42 @@
    "lines": 3,
    "doc": "A suíte de manutenção integra o glob Node já executado pelo CI."
   },
+  "scripts/ci/paridade-migrations-banco.mjs": {
+   "path": "scripts/ci/paridade-migrations-banco.mjs",
+   "lines": 207,
+   "exports": [
+    "const TIPOS",
+    "function limparSql",
+    "function truncarIdentificador",
+    "function aplicarMigration",
+    "function estadoVazio",
+    "function declaradoPorMigrations",
+    "function comparar",
+    "function lerMigrations"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_IDENTIFICADOR",
+     "value": "63"
+    }
+   ],
+   "doc": "!/usr/bin/env node Paridade entre o que as migrations DECLARAM e o que o banco de producao TEM. Motivo: em 17/11/2026 uma varredura manual comparando `supabase/migrations/` com o banco real achou 91 objetos declarados que nunca chegaram a producao (indices, triggers de compliance, funcoes de cron). …",
+   "calc_fns": [
+    {
+     "name": "aplicarMigration",
+     "params": "estado, sqlBruto",
+     "body": "const sql = limparSql(sqlBruto); const add = (tipo, nome) => { if (nome) estado[tipo].add(nome); }; const del = (tipo, nome) => { if (nome) estado[tipo].delete(nome); }; for (const m of casar(sql, `create\\\\s+table\\\\s+(?:if\\\\s+not\\\\s+exists\\\\s+)?${PREFIXO}${NOME}`)) { if (ehPublic(m[1])) add('tabelas', nomeDe(m, 2)); } for (const m of casar(sql, `drop\\\\s+table\\\\s+(?:if\\\\s+exists\\\\s+)?${PREFIXO}${NOME}`)) { if (ehPublic(m[1])"
+    }
+   ]
+  },
+  "scripts/ci/paridade-migrations-banco.sql": {
+   "path": "scripts/ci/paridade-migrations-banco.sql",
+   "lines": 18
+  },
+  "scripts/ci/paridade-migrations-banco.unit.mjs": {
+   "path": "scripts/ci/paridade-migrations-banco.unit.mjs",
+   "lines": 91
+  },
   "scripts/ci/regras-negocio.unit.mjs": {
    "path": "scripts/ci/regras-negocio.unit.mjs",
    "lines": 428,
@@ -110312,10 +110367,34 @@
   }
  },
  "git": {
-  "sha": "abc1b659daa63f2d69fcd7c9f5c4016fbc32cf78",
+  "sha": "bfeecffc938f557b6a03e3e7b873e55c2c2bbc38",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "bfeecff",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "feat(ci): verifica semanalmente se as migrations existem no banco real (#115)",
+    "files": [
+     ".github/workflows/paridade-banco.yml",
+     "docs/ci/README.md",
+     "scripts/automation.config.json",
+     "scripts/ci/paridade-migrations-banco.allowlist.json",
+     "scripts/ci/paridade-migrations-banco.mjs",
+     "scripts/ci/paridade-migrations-banco.sql",
+     "scripts/ci/paridade-migrations-banco.unit.mjs"
+    ]
+   },
+   {
+    "sha": "f88f2c5",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md"
+    ]
+   },
    {
     "sha": "abc1b65",
     "date": "2026-11-17",
@@ -110600,30 +110679,12 @@
      "src/lib/storageFiles.ts",
      "supabase/migrations/20261113180000_storage_policies_por_bucket.sql"
     ]
-   },
-   {
-    "sha": "09f253a",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(banco): corrige crons de retencao LGPD e refresh da mv_dashboard_kpis (#83)",
-    "files": [
-     "supabase/migrations/20261113180000_corrige_crons_lgpd_e_mv_kpis.sql"
-    ]
-   },
-   {
-    "sha": "04284c9",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "docs(prod): registra #81 mergeada, #84 completa e a checagem de produção na Vercel (#86)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/prod-readiness.md",
-    6
+    5
    ],
    [
     "supabase/functions/punchout-receive/index.ts",
@@ -110658,6 +110719,38 @@
     2
    ],
    [
+    ".github/workflows/paridade-banco.yml",
+    1
+   ],
+   [
+    "docs/ci/README.md",
+    1
+   ],
+   [
+    "scripts/automation.config.json",
+    1
+   ],
+   [
+    "scripts/ci/paridade-migrations-banco.allowlist.json",
+    1
+   ],
+   [
+    "scripts/ci/paridade-migrations-banco.mjs",
+    1
+   ],
+   [
+    "scripts/ci/paridade-migrations-banco.sql",
+    1
+   ],
+   [
+    "scripts/ci/paridade-migrations-banco.unit.mjs",
+    1
+   ],
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    1
+   ],
+   [
     "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
     1
    ],
@@ -110667,38 +110760,6 @@
    ],
    [
     "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
-    1
-   ],
-   [
-    "supabase/functions/process-outbox/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/spot-api/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/punchout-receive/session.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/punchout-receive/session.ts",
-    1
-   ],
-   [
-    ".env",
-    1
-   ],
-   [
-    ".github/workflows/guards.yml",
-    1
-   ],
-   [
-    "\"C\\357\\200\\272UsersTI-01AppDataLocalTempprofiles_now.txt\"",
-    1
-   ],
-   [
-    "\"C\\357\\200\\272UsersTI-01AppDataLocalTempsols.txt\"",
     1
    ]
   ]
