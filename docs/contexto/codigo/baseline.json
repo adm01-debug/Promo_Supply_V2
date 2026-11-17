@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e29c73c8f7863f596c5381d4d2a57e2ba7827a93",
+  "commit": "f436bcc6f0d889062218830e0e71cb2f7718d639",
   "branch": "main",
-  "data_commit": "2026-11-17T12:33:34-03:00",
+  "data_commit": "2026-11-17T13:06:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "f436bcc",
+    "data": "2026-11-17",
+    "assunto": "fix(edge): destrava aprovacao e fiscal, que falhavam em 100% das chamadas (#121)"
+   },
+   {
+    "sha": "beb31ff",
+    "data": "2026-11-17",
+    "assunto": "feat(ops): guard pega canal Realtime que nao fecha ao sair da tela (#120)"
+   },
    {
     "sha": "e29c73c",
     "data": "2026-11-17",
@@ -121,19 +131,9 @@
     "sha": "77241f6",
     "data": "2026-11-14",
     "assunto": "chore(auditoria): aplica arsenal de 20 dimensões no próprio sistema (#94)"
-   },
-   {
-    "sha": "7b270fb",
-    "data": "2026-11-14",
-    "assunto": "chore: cria arsenal de auditoria tecnica 10/10 com 3 prompts + indice (#93)"
-   },
-   {
-    "sha": "361580a",
-    "data": "2026-11-14",
-    "assunto": "chore(docs): registra main final 85a0ee3c e PR #91 em prod-readiness (#92)"
    }
   ],
-  "arquivos_mudados_7d": 260,
+  "arquivos_mudados_7d": 263,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -176,6 +176,10 @@
     "mudancas": 5
    },
    {
+    "pasta": "scripts/automation.config.json",
+    "mudancas": 5
+   },
+   {
     "pasta": ".github/workflows/contexto.yml",
     "mudancas": 4
    },
@@ -188,11 +192,7 @@
     "mudancas": 4
    },
    {
-    "pasta": "scripts/automation.config.json",
-    "mudancas": 4
-   },
-   {
-    "pasta": "src/features/solicitacoes",
+    "pasta": "scripts/realtime-audit.ts",
     "mudancas": 4
    }
   ],
@@ -218,6 +218,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 5
+   },
+   {
     "arquivo": ".github/workflows/contexto.yml",
     "mudancas": 4
    },
@@ -230,7 +234,7 @@
     "mudancas": 4
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "scripts/realtime-audit.ts",
     "mudancas": 4
    },
    {
@@ -274,15 +278,15 @@
     "mudancas": 3
    },
    {
+    "arquivo": "scripts/ci/scripts-operacionais.unit.mjs",
+    "mudancas": 3
+   },
+   {
     "arquivo": "scripts/ci/sla-code-scanning.unit.mjs",
     "mudancas": 3
    },
    {
     "arquivo": "scripts/ci/toolchain-schedule.unit.mjs",
-    "mudancas": 3
-   },
-   {
-    "arquivo": "scripts/realtime-audit.ts",
     "mudancas": 3
    },
    {
@@ -292,16 +296,12 @@
    {
     "arquivo": "scripts/supabase_snapshot/snapshot.py",
     "mudancas": 3
-   },
-   {
-    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "mudancas": 3
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 95
+    "commits": 97
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1220,
-  "arquivos_codigo": 768,
-  "linhas_codigo": 161237,
+  "arquivos_total": 1221,
+  "arquivos_codigo": 769,
+  "linhas_codigo": 161451,
   "rotas": 55,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 163,
   "migrations": 307,
   "cron_jobs": 70,
-  "testes": 172,
+  "testes": 173,
   "workflows": 9,
   "scripts": 49,
   "docs_md": 76
@@ -355,8 +355,8 @@
    "linhas": 689
   },
   "scripts/ci": {
-   "arquivos": 42,
-   "linhas": 9790
+   "arquivos": 43,
+   "linhas": 9929
   },
   "scripts/db-explain-analyze.ts": {
    "arquivos": 1,
@@ -384,7 +384,7 @@
   },
   "scripts/realtime-audit.ts": {
    "arquivos": 1,
-   "linhas": 293
+   "linhas": 368
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -638,7 +638,7 @@
   }
  ],
  "qualidade": {
-  "any": 90,
+  "any": 92,
   "console_log": 80,
   "ts_ignore": 0,
   "eslint_disable": 1,

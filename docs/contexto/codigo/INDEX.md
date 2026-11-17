@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e29c73c8f7863f596c5381d4d2a57e2ba7827a93` (2026-11-17T12:33:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f436bcc6f0d889062218830e0e71cb2f7718d639` (2026-11-17T13:06:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (698), SQL (309), Markdown (76), JavaScript (67), JSON (24), YAML (10), Shell (7), CSS (6)
+- linguagens: TypeScript (698), SQL (309), Markdown (76), JavaScript (68), JSON (24), YAML (10), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1220 |
-| arquivos_codigo | 768 |
-| linhas_codigo | 161237 |
+| arquivos_total | 1221 |
+| arquivos_codigo | 769 |
+| linhas_codigo | 161451 |
 | rotas | 55 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 163 |
 | migrations | 307 |
 | cron_jobs | 70 |
-| testes | 172 |
+| testes | 173 |
 | workflows | 9 |
 | scripts | 49 |
 | docs_md | 76 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (78), src/features (33)
 - hooks: src/hooks (60), src/features (11), src/components (10)
 - servicos_logica: src/lib (23), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (103), outro (38), co-localizado (*.test) (21)
+- testes: co-localizado (__tests__) (103), outro (39), co-localizado (*.test) (21)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (17), scripts/types-sync (7), scripts/inventario (5)
@@ -333,16 +333,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/main.yml (5)
 - AGENTS.md (5)
 - docs/agentes/github-ci.md (5)
+- scripts/automation.config.json (5)
 - .github/workflows/contexto.yml (4)
 - docs/agentes/mapa-repo.md (4)
 - docs/ci/README.md (4)
-- scripts/automation.config.json (4)
+- scripts/realtime-audit.ts (4)
 - supabase/functions/punchout-receive/index.ts (4)
 - docs/agentes/contexto-ia.md (3)
 - docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md (3)
 - scripts/ai-context/README.md (3)
 - scripts/ai-context/cenarios.mjs (3)
-- scripts/ai-context/gerar.unit.mjs (3)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -405,6 +405,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-17 `f436bcc` fix(edge): destrava aprovacao e fiscal, que falhavam em 100% das chamadas (#121)
+- 2026-11-17 `beb31ff` feat(ops): guard pega canal Realtime que nao fecha ao sair da tela (#120)
 - 2026-11-17 `e29c73c` fix(db): corrige rotinas de alerta e agenda scan de particionamento (#118)
 - 2026-11-17 `79214f8` fix(realtime): impede crash ao reaproveitar canal ja inscrito (#116)
 - 2026-11-17 `bfeecff` feat(ci): verifica semanalmente se as migrations existem no banco real (#115)
@@ -418,8 +420,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `6773fbd` fix(punchout): desbloqueia recebimento de carrinho rejeitado por 409 (#106)
 - 2026-11-17 `b279020` chore: remove lixo commitado na raiz e gera .env do CI via secrets (#104)
 - 2026-11-17 `dda1fd3` docs(agentes): registra PATH do node para os hooks de automacao (#105)
-- 2026-11-14 `ba5b85f` fix(docs): alinha .env.example com a chave VITE_SUPABASE_PUBLISHABLE_KEY usada pelo client (#103)
-- 2026-11-14 `e1d656b` fix(edge): mascara mensagens de erro restantes no dependency-health (#102)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

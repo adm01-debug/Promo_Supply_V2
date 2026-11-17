@@ -22,7 +22,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (103)",
-   "outro (38)",
+   "outro (39)",
    "co-localizado (*.test) (21)"
   ],
   "edge_functions": "supabase/functions",
@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): destrava aprovacao e fiscal, que falhavam em 100% das chamadas (#121)",
+   "feat(ops): guard pega canal Realtime que nao fecha ao sair da tela (#120)",
    "fix(db): corrige rotinas de alerta e agenda scan de particionamento (#118)",
    "fix(realtime): impede crash ao reaproveitar canal ja inscrito (#116)",
-   "feat(ci): verifica semanalmente se as migrations existem no banco real (#115)",
-   "fix(docs): regenera matriz edge/tabela desatualizada pelo fix do PunchOut (#114)",
-   "fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)"
+   "feat(ci): verifica semanalmente se as migrations existem no banco real (#115)"
   ]
  },
  "pr_template": null,

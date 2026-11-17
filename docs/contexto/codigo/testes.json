@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 172,
+ "total": 173,
  "por_tipo": {
   "contrato": 5,
   "e2e": 9,
   "pytest": 2,
-  "unit": 156
+  "unit": 157
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 38
+   "arquivos": 39
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -120,6 +120,13 @@
     "scripts/ci/commit-msg-lint.mjs"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "scripts/ci/edge-tenant-guard.unit.mjs",
+   "tipo": "unit",
+   "linhas": 112,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "scripts/ci/encoding-src.unit.mjs",
@@ -233,7 +240,7 @@
   {
    "arquivo": "scripts/ci/scripts-operacionais.unit.mjs",
    "tipo": "unit",
-   "linhas": 869,
+   "linhas": 896,
    "testa": [
     "scripts/db-explain-analyze.ts",
     "scripts/realtime-audit.ts",
@@ -241,7 +248,7 @@
     "scripts/stress-test.ts",
     "scripts/validate-bridge.ts"
    ],
-   "casos": 41
+   "casos": 42
   },
   {
    "arquivo": "scripts/ci/sla-code-scanning.unit.mjs",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e29c73c8f7863f596c5381d4d2a57e2ba7827a93",
+  "sha": "f436bcc6f0d889062218830e0e71cb2f7718d639",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 15:35 UTC",
-  "files_total": 1221,
-  "code_files": 1079,
-  "code_lines": 186546,
+  "generated_at": "2026-11-17 16:07 UTC",
+  "files_total": 1222,
+  "code_files": 1080,
+  "code_lines": 186760,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "8e1e3a4e11204395",
+ "facts_hash": "da5c46f885161794",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -237,7 +237,7 @@
    ".ts": 352,
    ".tsx": 346,
    ".sql": 309,
-   ".mjs": 65,
+   ".mjs": 66,
    ".py": 5,
    ".js": 2
   },
@@ -33437,8 +33437,8 @@
   },
   {
    "module": "scripts",
-   "files": 77,
-   "lines": 28622,
+   "files": 78,
+   "lines": 28836,
    "tables": [
     "a",
     "a_tabela",
@@ -33496,7 +33496,7 @@
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
     "db-explain-analyze.ts: HotQuery, HOT_QUERIES, extrairTempoMs, mediana, inteiroPositivo, Medicao",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
-    "realtime-audit.ts: Orfao, somenteCodigo, contarCanais, auditarArquivo, listarFontes, lerArgs",
+    "realtime-audit.ts: Orfao, somenteCodigo, contarCanais, auditarArquivo, trechoDeCleanup, efeitosSemCleanup",
     "rls-audit.ts: PolicyRow, TableRow, Snapshot, Excecao, Achado, Resultado",
     "stress-test.ts: Opcoes, Resultado, Classe, ehLoopback, lerArgs, classificar",
     "validate-bridge.ts: Estado, Check, Resposta, Pedir, lerContrato, validar",
@@ -33508,6 +33508,7 @@
     "check-bundle-secrets.mjs: extrairChavesSecretas, extrairTokens, decodificarPayload, ehArquivoVarrido, listarArquivosVarridos, varrer",
     "check-test-inventory.mjs: RAIZ, ALLOWLIST_NODE, comandoExecutadoNoWorkflow, codigoExecutavelDeWorkflow, semComentarioDeShell, padroesNodeDeWorkflow",
     "commit-msg-lint.mjs: TIPOS, SUBJECT_MIN_LENGTH, cabecalhoDaMensagem, validarMensagem, main",
+    "edge-tenant-guard.unit.mjs: listarFontesEdge, chamadasGetTenantId",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, tabelasDeShared, montarMatriz, renderizar, main",
     "paridade-migrations-banco.mjs: TIPOS, limparSql, truncarIdentificador, aplicarMigration, estadoVazio, declaradoPorMigrations",
     "sla-code-scanning.mjs: SLA_DIAS, nivel, avaliarSla, relatorio",
@@ -33607,6 +33608,7 @@
     "scripts/ci/check-test-inventory.unit.mjs",
     "scripts/ci/commit-msg-lint.mjs",
     "scripts/ci/commit-msg-lint.unit.mjs",
+    "scripts/ci/edge-tenant-guard.unit.mjs",
     "scripts/ci/encoding-src.unit.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
@@ -84730,12 +84732,14 @@
   },
   "scripts/realtime-audit.ts": {
    "path": "scripts/realtime-audit.ts",
-   "lines": 293,
+   "lines": 368,
    "exports": [
     "interface Orfao",
     "function somenteCodigo",
     "function contarCanais",
     "function auditarArquivo",
+    "function trechoDeCleanup",
+    "function efeitosSemCleanup",
     "function listarFontes",
     "function lerArgs",
     "function principal"
@@ -84753,7 +84757,8 @@
    "rule_comments": [
     "- Todo `.channel(...)` deve ter `removeChannel`, `removeAllChannels` ou `.unsubscribe`",
     "nunca atravessam a linha, então um apóstrofo solto em texto JSX estraga no máximo aquela linha.",
-    "Regex literal: `/\"/g` não pode abrir string. Termina no `/` fora de classe `[...]`."
+    "Regex literal: `/\"/g` não pode abrir string. Termina no `/` fora de classe `[...]`.",
+    "guard só deve acusar quem claramente não fecha; falso positivo aqui vira ruído e o"
    ],
    "calc_fns": [
     {
@@ -85699,6 +85704,15 @@
    "path": "scripts/ci/commit-msg-lint.unit.mjs",
    "lines": 207
   },
+  "scripts/ci/edge-tenant-guard.unit.mjs": {
+   "path": "scripts/ci/edge-tenant-guard.unit.mjs",
+   "lines": 112,
+   "exports": [
+    "function listarFontesEdge",
+    "function chamadasGetTenantId"
+   ],
+   "doc": "!/usr/bin/env node EDGE-01: `getTenantId(client, user, preferredTenantId?)` espera um UUID de tenant no terceiro argumento. Durante a migracao M-02 (que trocou o header `x-tenant-id` pela resolucao via `user_tenants`) duas edges continuaram passando o proprio `Request`: `workflow-engine` e `fiscal-o …"
+  },
   "scripts/ci/encoding-src.unit.mjs": {
    "path": "scripts/ci/encoding-src.unit.mjs",
    "lines": 128,
@@ -85923,7 +85937,7 @@
   },
   "scripts/ci/scripts-operacionais.unit.mjs": {
    "path": "scripts/ci/scripts-operacionais.unit.mjs",
-   "lines": 869,
+   "lines": 896,
    "channels": [
     " em uma linha)",
     " na mesma linha)",
@@ -85940,6 +85954,9 @@
    ],
    "errors": [
     "relation "
+   ],
+   "rule_comments": [
+    "`return;` antecipado não pode ser confundido com cleanup, nem cegar o guard."
    ],
    "doc": "Suíte dos scripts operacionais da raiz: scripts/{realtime-audit,stress-test,validate-bridge, rls-audit,db-explain-analyze}.ts, scripts/squash-migrations.sh e deploy_edge_functions_promo_supply.sh. Tudo offline: servidor HTTP em 127.0.0.1, `psql`/`supabase`/`curl` de mentira no PATH e repositório git …",
    "percents": [
@@ -110436,10 +110453,32 @@
   }
  },
  "git": {
-  "sha": "e29c73c8f7863f596c5381d4d2a57e2ba7827a93",
+  "sha": "f436bcc6f0d889062218830e0e71cb2f7718d639",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "f436bcc",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(edge): destrava aprovacao e fiscal, que falhavam em 100% das chamadas (#121)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/ci/edge-tenant-guard.unit.mjs",
+     "supabase/functions/fiscal-orchestrator/index.ts",
+     "supabase/functions/workflow-engine/index.ts"
+    ]
+   },
+   {
+    "sha": "beb31ff",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "feat(ops): guard pega canal Realtime que nao fecha ao sair da tela (#120)",
+    "files": [
+     "scripts/ci/scripts-operacionais.unit.mjs",
+     "scripts/realtime-audit.ts"
+    ]
+   },
    {
     "sha": "e29c73c",
     "date": "2026-11-17",
@@ -110730,36 +110769,12 @@
     "files": [
      "docs/prod-readiness.md"
     ]
-   },
-   {
-    "sha": "4f1a4ca",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(scripts): troca URL.pathname por fileURLToPath nos testes e cenario do gerador (#88)",
-    "files": [
-     "scripts/ai-context/cenarios.mjs",
-     "scripts/ai-context/gerar.unit.mjs",
-     "scripts/ci/actions-kpi.unit.mjs",
-     "scripts/ci/branch-podaveis.unit.mjs",
-     "scripts/ci/sla-code-scanning.unit.mjs",
-     "scripts/ci/toolchain-schedule.unit.mjs",
-     "scripts/maintenance/maintenance.unit.mjs"
-    ]
-   },
-   {
-    "sha": "772cf0a",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "docs(prod): registra #83-#85 aplicadas em produção com as provas (#87)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/prod-readiness.md",
-    5
+    4
    ],
    [
     "supabase/functions/punchout-receive/index.ts",
@@ -110768,6 +110783,18 @@
    [
     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
     3
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
+    "scripts/ci/scripts-operacionais.unit.mjs",
+    2
+   ],
+   [
+    "scripts/realtime-audit.ts",
+    2
    ],
    [
     "supabase/functions/punchout-receive/solicitation.test.ts",
@@ -110794,15 +110821,19 @@
     2
    ],
    [
+    "scripts/ci/edge-tenant-guard.unit.mjs",
+    1
+   ],
+   [
+    "supabase/functions/fiscal-orchestrator/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/workflow-engine/index.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
-    1
-   ],
-   [
-    "scripts/ci/scripts-operacionais.unit.mjs",
-    1
-   ],
-   [
-    "scripts/realtime-audit.ts",
     1
    ],
    [
@@ -110819,22 +110850,6 @@
    ],
    [
     "src/hooks/useCriticalAlertsBadge.ts",
-    1
-   ],
-   [
-    "src/hooks/useLicitacoes.ts",
-    1
-   ],
-   [
-    "src/hooks/useRealPushNotifications.ts",
-    1
-   ],
-   [
-    "src/hooks/useRealtimeSubscription.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/realtime.test.ts",
     1
    ]
   ]
