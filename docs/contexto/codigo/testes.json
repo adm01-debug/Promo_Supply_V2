@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 168,
+ "total": 170,
  "por_tipo": {
   "contrato": 5,
   "e2e": 9,
   "pytest": 2,
-  "unit": 152
+  "unit": 154
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 19
+   "arquivos": 21
   },
   {
    "padrao": "tests-e2e/",
@@ -1387,6 +1387,24 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/punchout-receive/session.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "supabase/functions/punchout-receive/session.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/punchout-receive/solicitation.test.ts",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "supabase/functions/punchout-receive/solicitation.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "supabase/functions/run-audit/rls_test.ts",
    "tipo": "unit",
    "linhas": 67,
@@ -1643,7 +1661,9 @@
   "supabase/functions/_shared/logLevel.ts": 1,
   "supabase/functions/_shared/logger.ts": 1,
   "supabase/functions/_shared/spot_api.ts": 1,
-  "supabase/functions/_shared/xbz_catalog_cache.ts": 1
+  "supabase/functions/_shared/xbz_catalog_cache.ts": 1,
+  "supabase/functions/punchout-receive/session.ts": 1,
+  "supabase/functions/punchout-receive/solicitation.ts": 1
  },
  "sem_teste": {
   "telas": [
@@ -1784,7 +1804,6 @@
    "migrate-storage-paths",
    "process-invoice-idp",
    "process-outbox",
-   "punchout-receive",
    "punchout-setup",
    "send-push-notification",
    "spot-api",

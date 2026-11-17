@@ -2,142 +2,146 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1d656bbe39e61ec85a2179710eeedecc02b90db",
+  "commit": "abc1b659daa63f2d69fcd7c9f5c4016fbc32cf78",
   "branch": "main",
-  "data_commit": "2026-11-14T11:59:03-03:00",
+  "data_commit": "2026-11-17T11:07:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
    {
-    "sha": "e1d656bb",
+    "sha": "abc1b65",
+    "data": "2026-11-17",
+    "assunto": "fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)"
+   },
+   {
+    "sha": "aaba342",
+    "data": "2026-11-17",
+    "assunto": "fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)"
+   },
+   {
+    "sha": "cd9cc65",
+    "data": "2026-11-17",
+    "assunto": "fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)"
+   },
+   {
+    "sha": "f56033d",
+    "data": "2026-11-17",
+    "assunto": "fix(edge): corrige insert em system_alerts e falha silenciosa no upsert de spot_pedidos (#109)"
+   },
+   {
+    "sha": "08eb373",
+    "data": "2026-11-17",
+    "assunto": "fix(punchout): organization_id da solicitacao vem do perfil do solicitante (#108)"
+   },
+   {
+    "sha": "1859e20",
+    "data": "2026-11-17",
+    "assunto": "fix(punchout): corrige insert de solicitacao contra o schema real (#107)"
+   },
+   {
+    "sha": "6773fbd",
+    "data": "2026-11-17",
+    "assunto": "fix(punchout): desbloqueia recebimento de carrinho rejeitado por 409 (#106)"
+   },
+   {
+    "sha": "b279020",
+    "data": "2026-11-17",
+    "assunto": "chore: remove lixo commitado na raiz e gera .env do CI via secrets (#104)"
+   },
+   {
+    "sha": "dda1fd3",
+    "data": "2026-11-17",
+    "assunto": "docs(agentes): registra PATH do node para os hooks de automacao (#105)"
+   },
+   {
+    "sha": "ba5b85f",
+    "data": "2026-11-14",
+    "assunto": "fix(docs): alinha .env.example com a chave VITE_SUPABASE_PUBLISHABLE_KEY usada pelo client (#103)"
+   },
+   {
+    "sha": "e1d656b",
     "data": "2026-11-14",
     "assunto": "fix(edge): mascara mensagens de erro restantes no dependency-health (#102)"
    },
    {
-    "sha": "bc6c6ca0",
+    "sha": "bc6c6ca",
     "data": "2026-11-14",
     "assunto": "fix(db): corrige mojibake em sourcing_event_lots.nome (#97)"
    },
    {
-    "sha": "b76df902",
+    "sha": "b76df90",
     "data": "2026-11-14",
     "assunto": "fix(tipos): elimina any nas helpers de segurança das edge functions (#100)"
    },
    {
-    "sha": "9b62151b",
+    "sha": "9b62151",
     "data": "2026-11-14",
     "assunto": "fix(edge): mascara stack trace na resposta do dependency-health (#99)"
    },
    {
-    "sha": "2322eeb0",
+    "sha": "2322eeb",
     "data": "2026-11-14",
     "assunto": "fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)"
    },
    {
-    "sha": "2cda1700",
+    "sha": "2cda170",
     "data": "2026-11-14",
     "assunto": "fix(edge): cron fail-closed sem CRON_SECRET configurado (#96)"
    },
    {
-    "sha": "c07f2f36",
+    "sha": "c07f2f3",
     "data": "2026-11-14",
     "assunto": "chore(docs): deduplica pages-directory; mantem docs/conventions como unico path (#101)"
    },
    {
-    "sha": "41de0e93",
+    "sha": "41de0e9",
     "data": "2026-11-14",
     "assunto": "docs(agentes): documenta uso de wsl git no clone com hooks de automação (#95)"
    },
    {
-    "sha": "77241f6a",
+    "sha": "77241f6",
     "data": "2026-11-14",
     "assunto": "chore(auditoria): aplica arsenal de 20 dimensões no próprio sistema (#94)"
    },
    {
-    "sha": "7b270fb9",
+    "sha": "7b270fb",
     "data": "2026-11-14",
     "assunto": "chore: cria arsenal de auditoria tecnica 10/10 com 3 prompts + indice (#93)"
    },
    {
-    "sha": "361580ad",
+    "sha": "361580a",
     "data": "2026-11-14",
     "assunto": "chore(docs): registra main final 85a0ee3c e PR #91 em prod-readiness (#92)"
    },
    {
-    "sha": "85a0ee3c",
+    "sha": "85a0ee3",
     "data": "2026-11-14",
     "assunto": "chore(docs): registra main final 738c6259 e PR #90 (#91)"
    },
    {
-    "sha": "738c6259",
+    "sha": "738c625",
     "data": "2026-11-13",
     "assunto": "chore(docs): registra main final 1e80afaa e PR #89 em prod-readiness (#90)"
    },
    {
-    "sha": "1e80afaa",
+    "sha": "1e80afa",
     "data": "2026-11-13",
     "assunto": "chore(docs): registra PR #88 e verdes do main 4f1a4cab em prod-readiness (#89)"
    },
    {
-    "sha": "4f1a4cab",
+    "sha": "4f1a4ca",
     "data": "2026-11-13",
     "assunto": "fix(scripts): troca URL.pathname por fileURLToPath nos testes e cenario do gerador (#88)"
-   },
-   {
-    "sha": "772cf0ae",
-    "data": "2026-11-13",
-    "assunto": "docs(prod): registra #83-#85 aplicadas em produção com as provas (#87)"
-   },
-   {
-    "sha": "96039040",
-    "data": "2026-11-13",
-    "assunto": "fix(banco): remove gatilhos duplicados e limita orçamento do pedido ao período (#85)"
-   },
-   {
-    "sha": "d80b0707",
-    "data": "2026-11-13",
-    "assunto": "fix(storage): recria policies de storage.objects com tenant pelo cadastro (upload volta a funcionar) (#84)"
-   },
-   {
-    "sha": "09f253a8",
-    "data": "2026-11-13",
-    "assunto": "fix(banco): corrige crons de retencao LGPD e refresh da mv_dashboard_kpis (#83)"
-   },
-   {
-    "sha": "04284c96",
-    "data": "2026-11-13",
-    "assunto": "docs(prod): registra #81 mergeada, #84 completa e a checagem de produção na Vercel (#86)"
-   },
-   {
-    "sha": "6594ae72",
-    "data": "2026-11-13",
-    "assunto": "docs(prod): registra a aplicação do fluxo de compra e as falhas do re-teste (#82)"
-   },
-   {
-    "sha": "1bb3c107",
-    "data": "2026-11-13",
-    "assunto": "fix(solicitacoes): kanban e painel de urgências avisam quando a mudança de status é negada (#81)"
-   },
-   {
-    "sha": "53f69f30",
-    "data": "2026-11-13",
-    "assunto": "fix(dashboard): card Aguardando volta a mostrar o backlog e textos batem com o período (#73)"
-   },
-   {
-    "sha": "8a5540cf",
-    "data": "2026-11-13",
-    "assunto": "security(banco): comprador não altera dados de outros nem troca de organização (#75)"
-   },
-   {
-    "sha": "83eab056",
-    "data": "2026-11-13",
-    "assunto": "fix(ci): guard de encoding pega maiúsculas acentuadas e escape JSON; versiona job de limpeza do cron (#74)"
    }
   ],
-  "arquivos_mudados_7d": 268,
+  "arquivos_mudados_7d": 245,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
     "mudancas": 22
+   },
+   {
+    "pasta": "supabase/functions/punchout-receive",
+    "mudancas": 10
    },
    {
     "pasta": "docs/prod-readiness.md",
@@ -164,15 +168,15 @@
     "mudancas": 5
    },
    {
+    "pasta": "docs/agentes/github-ci.md",
+    "mudancas": 5
+   },
+   {
     "pasta": "src/lib/__tests__",
     "mudancas": 5
    },
    {
     "pasta": ".github/workflows/contexto.yml",
-    "mudancas": 4
-   },
-   {
-    "pasta": "docs/agentes/github-ci.md",
     "mudancas": 4
    },
    {
@@ -190,20 +194,12 @@
    {
     "pasta": "supabase/functions/dependency-health",
     "mudancas": 4
-   },
-   {
-    "pasta": "docs/agentes/contexto-ia.md",
-    "mudancas": 3
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/prod-readiness.md",
     "mudancas": 9
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 6
    },
    {
     "arquivo": "package.json",
@@ -214,11 +210,15 @@
     "mudancas": 5
    },
    {
-    "arquivo": ".github/workflows/contexto.yml",
-    "mudancas": 4
+    "arquivo": "AGENTS.md",
+    "mudancas": 5
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": ".github/workflows/contexto.yml",
     "mudancas": 4
    },
    {
@@ -226,8 +226,8 @@
     "mudancas": 4
    },
    {
-    "arquivo": "ESTADO_ATUAL.md",
-    "mudancas": 3
+    "arquivo": "supabase/functions/punchout-receive/index.ts",
+    "mudancas": 4
    },
    {
     "arquivo": "docs/agentes/contexto-ia.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 81
+    "commits": 91
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1208,
-  "arquivos_codigo": 760,
-  "linhas_codigo": 160457,
+  "arquivos_total": 1212,
+  "arquivos_codigo": 764,
+  "linhas_codigo": 160755,
   "rotas": 55,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,9 +322,9 @@
   "hooks": 89,
   "edge_functions": 37,
   "tabelas": 163,
-  "migrations": 303,
+  "migrations": 306,
   "cron_jobs": 69,
-  "testes": 168,
+  "testes": 170,
   "workflows": 8,
   "scripts": 47,
   "docs_md": 76
@@ -475,8 +475,8 @@
    "linhas": 344
   },
   "supabase/functions": {
-   "arquivos": 70,
-   "linhas": 13110
+   "arquivos": 74,
+   "linhas": 13408
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -594,7 +594,7 @@
   },
   {
    "arquivo": "supabase/functions/spot-api/index.ts",
-   "linhas": 623
+   "linhas": 633
   },
   {
    "arquivo": "src/hooks/useXbzIntegration.ts",
@@ -780,9 +780,7 @@
   ],
   "scripts_orfaos": [],
   "arquivos_nao_lidos_por_tamanho": [],
-  "env_usadas_nao_declaradas": [
-   "VITE_SUPABASE_PUBLISHABLE_KEY"
-  ],
+  "env_usadas_nao_declaradas": [],
   "ciclos_de_import": 2,
   "possiveis_segredos_no_codigo": [
    "scripts/ci/inventario-types/banco.unit.mjs:18",

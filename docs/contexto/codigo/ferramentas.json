@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (692)",
-   "SQL (304)",
+   "TypeScript (696)",
+   "SQL (307)",
    "Markdown (76)",
    "JavaScript (65)",
    "JSON (23)",
@@ -268,7 +268,11 @@
    "npm_scripts": [
     "build"
    ],
-   "secrets": [],
+   "secrets": [
+    "VITE_SUPABASE_PROJECT_ID",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "actions": [
     "actions/checkout",
     "actions/setup-node",
@@ -494,7 +498,7 @@
    "VITE_BITRIX_WEBHOOK_URL",
    "VITE_ENABLE_ANALYTICS",
    "VITE_ENABLE_DEBUG",
-   "VITE_SUPABASE_ANON_KEY",
+   "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL"
   ],
   "usadas_no_front": [
@@ -512,6 +516,7 @@
    "GITHUB_DISPATCH_TOKEN",
    "GITHUB_REPO_RAW_BASE",
    "LOVABLE_API_KEY",
+   "PUNCHOUT_SESSION_TTL_MINUTES",
    "RESEND_API_KEY",
    "SCIM_BEARER_TOKEN",
    "SEFAZ_API_TOKEN",
@@ -549,9 +554,7 @@
    "SUPABASE_PROJECT_REF",
    "SUPABASE_SNAPSHOT_PUBLICACAO"
   ],
-  "usadas_mas_nao_declaradas": [
-   "VITE_SUPABASE_PUBLISHABLE_KEY"
-  ],
+  "usadas_mas_nao_declaradas": [],
   "secrets_em_workflows": [
    "E2E_TEST_EMAIL",
    "E2E_TEST_PASSWORD",

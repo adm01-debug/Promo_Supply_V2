@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 303,
+ "migrations": 306,
  "seeds": [],
  "avisos": [
   "47 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -806,6 +806,13 @@
    "evento": "update",
    "tabela": "push_subscriptions",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trig_cleanup_telemetry",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "query_telemetry",
+   "funcao": "cleanup_old_telemetry"
   },
   {
    "nome": "trg_calc_checklist_score",
@@ -13175,7 +13182,8 @@
    "usada_no_front": 6,
    "usada_em_edges": [
     "check-cotacao-followup",
-    "migrate-storage-paths"
+    "migrate-storage-paths",
+    "punchout-receive"
    ],
    "triggers": [
     "trg_normalize_phone_profiles",
@@ -13803,7 +13811,9 @@
    "usada_em_edges": [
     "external-db-bridge"
    ],
-   "triggers": [],
+   "triggers": [
+    "trig_cleanup_telemetry"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -23187,7 +23197,7 @@
   {
    "nome": "generate_sequential_number",
    "definida": true,
-   "usada_em": 10
+   "usada_em": 11
   },
   {
    "nome": "get_compras_dashboard_metrics",

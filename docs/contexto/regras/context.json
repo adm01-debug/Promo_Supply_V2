@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e1d656bbe39e61ec85a2179710eeedecc02b90db",
+  "sha": "abc1b659daa63f2d69fcd7c9f5c4016fbc32cf78",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-14 15:09 UTC",
-  "files_total": 1210,
-  "code_files": 1066,
-  "code_lines": 185281,
+  "generated_at": "2026-11-17 14:24 UTC",
+  "files_total": 1213,
+  "code_files": 1073,
+  "code_lines": 185797,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "15cb7efe1160e175",
+ "facts_hash": "0fa1dec28f6d26bf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -225,9 +225,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 346,
+   ".ts": 350,
    ".tsx": 346,
-   ".sql": 304,
+   ".sql": 307,
    ".mjs": 63,
    ".py": 5,
    ".js": 2
@@ -18672,15 +18672,6 @@
     "src": "supabase/migrations/20250102000000_compras_production.sql"
    },
    {
-    "name": "on_auth_user_created",
-    "when": "AFTER INSERT",
-    "table": "auth.users",
-    "function": "handle_new_user",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql"
-   },
-   {
     "name": "update_profiles_updated_at",
     "when": "BEFORE UPDATE",
     "table": "profiles",
@@ -19579,6 +19570,42 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
+   },
+   {
+    "name": "on_auth_user_created",
+    "when": "AFTER INSERT",
+    "table": "auth.users",
+    "function": "handle_new_user",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
+   },
+   {
+    "name": "trg_sanitize_audit_metadata",
+    "when": "BEFORE INSERT",
+    "table": "audit_logs",
+    "function": "sanitize_audit_metadata",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
+   },
+   {
+    "name": "tr_enforce_audit_integrity",
+    "when": "BEFORE INSERT",
+    "table": "audit_logs",
+    "function": "enforce_audit_integrity",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
+   },
+   {
+    "name": "trig_cleanup_telemetry",
+    "when": "AFTER INSERT",
+    "table": "query_telemetry",
+    "function": "cleanup_old_telemetry",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
    }
   ],
   "functions": {
@@ -19633,16 +19660,20 @@
    },
    "handle_new_user": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN INSERT INTO public.profiles (user_id, full_name, email) VALUES ( NEW.id, COALESCE(NEW.raw_user_meta_data ->> 'full_name', NEW.email), NEW.email ); INSERT INTO public.user_roles (user_id, role) VALUES (NEW.id, 'buyer'); RETURN NEW; END;",
+    "body": "DECLARE v_tenant uuid; v_org uuid; BEGIN SELECT id INTO v_tenant FROM public.tenants LIMIT 2; IF (SELECT count(*) FROM public.tenants) <> 1 THEN v_tenant := NULL; END IF; SELECT id INTO v_org FROM public.organizations LIMIT 2; IF (SELECT count(*) FROM public.organizations) <> 1 THEN v_org := NULL; END IF; INSERT INTO public.profiles (user_id, full_name, email, tenant_id, current_organization_id) VALUES ( NEW.id, COALESCE(NEW.raw_user_meta_data ->> 'full_name', NEW.email), NEW.email, v_tenant, v_org ) ON CONFLICT (user_id) DO NOTHING; INSERT INTO public.user_roles (user_id, role) VALUES (NEW.id, 'buyer') ON CONFLICT DO NOTHING; RETURN NEW; END;",
     "raises": [],
     "tables": [
+     "organizations",
      "profiles",
-     "user_roles"
+     "tenants",
+     "user_roles",
+     "v_org",
+     "v_tenant"
     ]
    },
    "update_updated_at_column": {
@@ -20369,12 +20400,12 @@
    },
    "enforce_audit_integrity": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260513135802_c940fbf6-e3eb-494f-bddd-e3785494a5ed.sql",
+    "src": "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE actual_user_id uuid; actual_org_id uuid; BEGIN actual_user_id := auth.uid(); IF actual_user_id IS NOT NULL THEN SELECT current_organization_id INTO actual_org_id FROM public.profiles WHERE user_id = actual_user_id; NEW.user_id := actual_user_id; NEW.organization_id := actual_org_id; IF NEW.user_email IS NULL OR NEW.user_email = 'sistema@promo.supply' THEN SELECT email INTO NEW.user_email FROM auth.users WHERE id = actual_user_id; END IF; ELSE NEW.user_id := NULL; NEW.organization_id := NULL; NEW.user_email := COALESCE(NEW.user_email, 'sistema@promo.supply'); NEW.user_name := COALESCE(NEW.user_name, 'Sistema'); END IF; RETURN NEW; END;",
+    "body": "DECLARE actual_user_id uuid; actual_org_id uuid; BEGIN actual_user_id := auth.uid(); IF actual_user_id IS NOT NULL THEN SELECT current_organization_id INTO actual_org_id FROM public.profiles WHERE user_id = actual_user_id; NEW.user_id := actual_user_id; NEW.organization_id := actual_org_id; IF NEW.user_email IS NULL OR NEW.user_email = 'sistema@promo.supply' THEN SELECT email INTO NEW.user_email FROM auth.users WHERE id = actual_user_id; END IF; ELSE NEW.user_email := COALESCE(NEW.user_email, 'sistema@promo.supply'); NEW.user_name := COALESCE(NEW.user_name, 'Sistema'); END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "NEW",
@@ -20926,7 +20957,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260711194627_205a170b-bb7f-4917-bdf9-338d1894770d.sql",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_actor uuid := auth.uid(); v_actor_email text; v_target_email text; v_tenant uuid; v_action audit_action_type; v_old jsonb; v_new jsonb; v_target uuid; BEGIN IF TG_OP = 'INSERT' THEN v_action := 'create'; v_target := NEW.user_id; v_new := jsonb_build_object('user_id', NEW.user_id, 'role', NEW.role); ELSIF TG_OP = 'UPDATE' THEN v_action := 'update'; v_target := NEW.user_id; v_old := jsonb_build_object('user_id', OLD.user_id, 'role', OLD.role); v_new := jsonb_build_object('user_id', NEW.user_id, 'role', NEW.role); IF OLD.role IS NOT DISTINCT FROM NEW.role AND OLD.user_id IS NOT DISTINCT FROM NEW.user_id THEN RETURN NEW; END IF; ELSE v_action := 'delete'; v_target := OLD.user_id; v_old …",
@@ -20936,6 +20967,7 @@
      "audit_logs",
      "auth",
      "profiles",
+     "tenants",
      "v_actor_email",
      "v_target_email",
      "v_tenant"
@@ -25859,6 +25891,198 @@
     "unique": true,
     "where": "",
     "src": "supabase/migrations/20261113180000_corrige_crons_lgpd_e_mv_kpis.sql"
+   },
+   {
+    "name": "idx_approval_steps_workflow_status_prazo",
+    "table": "approval_steps",
+    "columns": "workflow_id, status, prazo_limite",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_repurchase_suggestions_fornecedor_id",
+    "table": "repurchase_suggestions",
+    "columns": "fornecedor_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_repurchase_suggestions_produto_id",
+    "table": "repurchase_suggestions",
+    "columns": "produto_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_repurchase_suggestions_tenant_status",
+    "table": "repurchase_suggestions",
+    "columns": "tenant_id, status, proxima_compra_estimada",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_repurchase_suggestions_ultimo_pedido_id",
+    "table": "repurchase_suggestions",
+    "columns": "ultimo_pedido_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_spot_custom_default",
+    "table": "spot_customization_options",
+    "columns": "product_reference",
+    "unique": false,
+    "where": "WHERE is_default",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_spot_custom_product_ref",
+    "table": "spot_customization_options",
+    "columns": "product_reference",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_spot_estoque_product_ref",
+    "table": "spot_estoque",
+    "columns": "product_reference",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_spot_produtos_catalogs",
+    "table": "spot_produtos",
+    "columns": "catalogs",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_spot_produtos_name",
+    "table": "spot_produtos",
+    "columns": "to_tsvector('portuguese', name",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_spot_produtos_type_legacy",
+    "table": "spot_produtos",
+    "columns": "type_code_legacy",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_spot_produtos_type_new",
+    "table": "spot_produtos",
+    "columns": "type_code_new",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_spot_skus_product_ref",
+    "table": "spot_skus",
+    "columns": "product_reference",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_spot_sync_log_endpoint_day",
+    "table": "spot_api_sync_log",
+    "columns": "endpoint, called_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_workflow_approvals_instance_node_approver",
+    "table": "workflow_approvals",
+    "columns": "instance_id, node_id, approver_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_workflow_edges_source_target",
+    "table": "workflow_edges",
+    "columns": "source_node_id, target_node_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_workflow_logs_instance_node",
+    "table": "workflow_logs",
+    "columns": "instance_id, node_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_xbz_carrinho_log_tenant",
+    "table": "xbz_carrinho_log",
+    "columns": "tenant_id, created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_xbz_pedidos_emissao",
+    "table": "xbz_pedidos",
+    "columns": "tenant_id, data_emissao DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_xbz_pedidos_pagamento",
+    "table": "xbz_pedidos",
+    "columns": "tenant_id, id_lote_debito_status",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_xbz_produtos_last_synced",
+    "table": "xbz_produtos",
+    "columns": "tenant_id, last_synced_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_xbz_produtos_nome_lower",
+    "table": "xbz_produtos",
+    "columns": "tenant_id, lower(nome",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_xbz_produtos_sku",
+    "table": "xbz_produtos",
+    "columns": "tenant_id, sku",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+   },
+   {
+    "name": "idx_xbz_status_history_pedido",
+    "table": "xbz_pedido_status_history",
+    "columns": "tenant_id, pedido_numero, detectado_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
    }
   ],
   "cron_jobs": [
@@ -26439,6 +26663,9 @@
    "supabase/migrations/20261113180000_storage_policies_por_bucket.sql",
    "supabase/migrations/20261113180500_gatilhos_duplicados_e_orcamento_do_pedido.sql",
    "supabase/migrations/20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql",
+   "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
+   "supabase/migrations/20261117160000_indices_nunca_aplicados.sql",
+   "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -31225,6 +31452,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "profiles",
      "punchout_sessions",
      "solicitacoes",
      "user_tenants",
@@ -31240,6 +31468,7 @@
     "errors": [
      "BuyerCookie missing in response",
      "Error creating solicitation: ",
+     "Error generating solicitation number: ",
      "Invalid PunchOut XML: ",
      "PunchOut cart has no items",
      "Session not found"
@@ -34697,8 +34926,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 70,
-   "lines": 13110,
+   "files": 74,
+   "lines": 13408,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -34772,7 +35001,9 @@
     "xbz_auth.ts: Role, XbzCaller, serviceClient, authenticate, requireRole, XbzCredentialRow",
     "xbz_catalog_cache.ts: XbzProdutoRow, mapProduto, normalizeCatalogo, mirrorCatalogo, readCatalogoCacheWithMeta, readCatalogoCache",
     "xbz_client.ts: XBZ_BASE, XBZ_TIMEOUT_MS, XBZ_NULL_DATE, XbzError, XbzCircuitOpenError, XbzPortalCredentials",
-    "xbz_crypto.ts: encryptSecret, decryptSecret, maskSecret"
+    "xbz_crypto.ts: encryptSecret, decryptSecret, maskSecret",
+    "session.ts: getSessionTtlMinutes, isPunchOutSessionExpired",
+    "solicitation.ts: CartItem, SolicitacaoInsert, buildCartDescription, buildCartTitle, buildSolicitacaoFromCart"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao Lovable AI Gateway com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -34836,6 +35067,10 @@
     "supabase/functions/process-invoice-idp/index.ts",
     "supabase/functions/process-outbox/index.ts",
     "supabase/functions/punchout-receive/index.ts",
+    "supabase/functions/punchout-receive/session.test.ts",
+    "supabase/functions/punchout-receive/session.ts",
+    "supabase/functions/punchout-receive/solicitation.test.ts",
+    "supabase/functions/punchout-receive/solicitation.ts",
     "supabase/functions/punchout-setup/index.ts",
     "supabase/functions/run-audit/index.ts",
     "supabase/functions/run-audit/rls_test.ts",
@@ -34861,8 +35096,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 303,
-   "lines": 24620,
+   "files": 306,
+   "lines": 24838,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35899,7 +36134,8 @@
      "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
      "src/stores/buyerAlertsStore.ts",
      "supabase/functions/check-cotacao-followup/index.ts",
-     "supabase/functions/migrate-storage-paths/index.ts"
+     "supabase/functions/migrate-storage-paths/index.ts",
+     "supabase/functions/punchout-receive/index.ts"
     ]
    },
    "punchout_catalogs": {
@@ -36060,17 +36296,16 @@
      "src/pages/relatorios/Relatorios.tsx",
      "src/tests/integration/supabase-db.test.ts",
      "supabase/functions/check-sla-alerts/index.ts",
-     "supabase/functions/punchout-receive/index.ts",
      "supabase/functions/weekly-report/index.ts",
      "supabase/functions/weekly-summary-report/index.ts"
     ],
     "insert": [
      "src/components/compras/NovaSolicitacaoModal.tsx",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "supabase/functions/punchout-receive/index.ts"
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts"
     ],
     "ref": [
-     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx"
+     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+     "supabase/functions/punchout-receive/index.ts"
     ],
     "update": [
      "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
@@ -37355,6 +37590,10 @@
    "PROD": [
     "src/lib/logger.ts"
    ],
+   "PUNCHOUT_SESSION_TTL_MINUTES": [
+    "supabase/functions/punchout-receive/session.test.ts",
+    "supabase/functions/punchout-receive/session.ts"
+   ],
    "PY": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -37729,7 +37968,8 @@
     "src/hooks/useFornecedores.ts",
     "src/hooks/useLicitacoes.ts",
     "src/hooks/usePagamentos.ts",
-    "src/lib/supabaseRpc.ts"
+    "src/lib/supabaseRpc.ts",
+    "supabase/functions/punchout-receive/index.ts"
    ],
    "get_compras_dashboard_metrics": [
     "src/hooks/useDashboardKPIs.ts",
@@ -40268,6 +40508,10 @@
    },
    {
     "file": "supabase/functions/punchout-receive/index.ts",
+    "msg": "Error generating solicitation number: "
+   },
+   {
+    "file": "supabase/functions/punchout-receive/index.ts",
     "msg": "Invalid PunchOut XML: "
    },
    {
@@ -40277,6 +40521,10 @@
    {
     "file": "supabase/functions/punchout-receive/index.ts",
     "msg": "Session not found"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.ts",
+    "msg": "PunchOut cart has no items"
    },
    {
     "file": "supabase/functions/punchout-setup/index.ts",
@@ -41069,10 +41317,6 @@
    {
     "file": "supabase/functions/punchout-receive/index.ts",
     "text": "M-05: rate limit por IP (webhooks anônimos)."
-   },
-   {
-    "file": "supabase/functions/punchout-receive/index.ts",
-    "text": "Session must be open. Reject reused or expired cookies so a stolen one"
    },
    {
     "file": "supabase/functions/punchout-setup/index.ts",
@@ -48349,6 +48593,21 @@
     "value": "\"punchout\""
    },
    {
+    "file": "supabase/functions/punchout-receive/session.ts",
+    "name": "DEFAULT_TTL_MINUTES",
+    "value": "1440"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.ts",
+    "name": "MAX_TITULO",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.ts",
+    "name": "MAX_DESCRICAO",
+    "value": "2000"
+   },
+   {
     "file": "supabase/functions/spot-api/index.ts",
     "name": "LANG",
     "value": "\"PT\""
@@ -53584,12 +53843,6 @@
    {
     "file": "supabase/functions/punchout-receive/index.ts",
     "field": "status",
-    "value": "rascunho",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/punchout-receive/index.ts",
-    "field": "status",
     "value": "completed",
     "kind": "escreve"
    },
@@ -53602,7 +53855,7 @@
    {
     "file": "supabase/functions/punchout-receive/index.ts",
     "field": "status",
-    "value": "open",
+    "value": "opened",
     "kind": "compara"
    },
    {
@@ -53610,6 +53863,24 @@
     "field": "status",
     "value": "opened",
     "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.ts",
+    "field": "status",
+    "value": "rascunho",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.ts",
+    "field": "tipo",
+    "value": "material",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/punchout-setup/index.ts",
@@ -54326,6 +54597,12 @@
     "name": "computePackageHealth",
     "params": "pkg: any, lockText: string, entry: TrackedEntry",
     "body": "let spec: string = pkg?.[entry.location]?.[entry.npmName] ?? \"\"; if (!spec) { const altLoc: TrackedEntry[\"location\"] = entry.location === \"dependencies\" ? \"devDependencies\" : \"dependencies\"; spec = pkg?.[altLoc]?.[entry.npmName] ?? \"\"; } const locked = resolveLockedVersion(lockText, entry.npmName) ?? \"\"; const installed = locked; /* edge cannot read node_modules */ const exactPinned = /^\\d+\\.\\d+\\.\\d+$/.test(spec); const normalizedSpec = spec.replace(/^[\\^~]/, \"\"); const driftDetected = Boolean(s …"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.ts",
+    "name": "formatMoney",
+    "params": "value: number, currency: string",
+    "body": "return `${currency} ${value.toFixed(2)}`;"
    },
    {
     "file": "supabase/functions/send-push-notification/index.ts",
@@ -65686,6 +65963,74 @@
     "name": "normalizeCatalogo: preserva o payload bruto para auditoria"
    },
    {
+    "file": "supabase/functions/punchout-receive/session.test.ts",
+    "name": "sessao recem-criada nao expira"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/session.test.ts",
+    "name": "sessao dentro do TTL nao expira"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/session.test.ts",
+    "name": "sessao mais velha que o TTL expira"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/session.test.ts",
+    "name": "limite exato do TTL ainda e valido"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/session.test.ts",
+    "name": "created_at ausente ou invalido nao bloqueia o carrinho"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/session.test.ts",
+    "name": "TTL vem da env quando valida, senao usa 1440"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "usa apenas colunas reais de solicitacoes"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "organization_id vem do perfil, nunca do tenant_id"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "status respeita solicitacoes_status_check e o guard de escrita"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "preenche os NOT NULL sem default"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "agrega quantidade e valor de vários itens"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "título de item único é o nome do produto"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "unidade só é preenchida quando todos os itens concordam"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "carrinho sem valor não grava valor_estimado zerado"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "descrição lista os itens recebidos"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "carrinho vazio é rejeitado"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/solicitation.test.ts",
+    "name": "título longo é truncado para caber na coluna"
+   },
+   {
     "file": "supabase/functions/scim-v2/conformance.test.ts",
     "name": "SCIM POST /Users — 201 with SCIM schema and Location header"
    },
@@ -69434,15 +69779,6 @@
     "src": "supabase/migrations/20250102000000_compras_production.sql"
    },
    {
-    "name": "on_auth_user_created",
-    "when": "AFTER INSERT",
-    "table": "auth.users",
-    "function": "handle_new_user",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql"
-   },
-   {
     "name": "update_profiles_updated_at",
     "when": "BEFORE UPDATE",
     "table": "profiles",
@@ -70341,6 +70677,42 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
+   },
+   {
+    "name": "on_auth_user_created",
+    "when": "AFTER INSERT",
+    "table": "auth.users",
+    "function": "handle_new_user",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
+   },
+   {
+    "name": "trg_sanitize_audit_metadata",
+    "when": "BEFORE INSERT",
+    "table": "audit_logs",
+    "function": "sanitize_audit_metadata",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
+   },
+   {
+    "name": "tr_enforce_audit_integrity",
+    "when": "BEFORE INSERT",
+    "table": "audit_logs",
+    "function": "enforce_audit_integrity",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
+   },
+   {
+    "name": "trig_cleanup_telemetry",
+    "when": "AFTER INSERT",
+    "table": "query_telemetry",
+    "function": "cleanup_old_telemetry",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
    }
   ],
   "db_functions": {
@@ -70395,16 +70767,20 @@
    },
    "handle_new_user": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN INSERT INTO public.profiles (user_id, full_name, email) VALUES ( NEW.id, COALESCE(NEW.raw_user_meta_data ->> 'full_name', NEW.email), NEW.email ); INSERT INTO public.user_roles (user_id, role) VALUES (NEW.id, 'buyer'); RETURN NEW; END;",
+    "body": "DECLARE v_tenant uuid; v_org uuid; BEGIN SELECT id INTO v_tenant FROM public.tenants LIMIT 2; IF (SELECT count(*) FROM public.tenants) <> 1 THEN v_tenant := NULL; END IF; SELECT id INTO v_org FROM public.organizations LIMIT 2; IF (SELECT count(*) FROM public.organizations) <> 1 THEN v_org := NULL; END IF; INSERT INTO public.profiles (user_id, full_name, email, tenant_id, current_organization_id) VALUES ( NEW.id, COALESCE(NEW.raw_user_meta_data ->> 'full_name', NEW.email), NEW.email, v_tenant, v_org ) ON CONFLICT (user_id) DO NOTHING; INSERT INTO public.user_roles (user_id, role) VALUES (NEW.id, 'buyer') ON CONFLICT DO NOTHING; RETURN NEW; END;",
     "raises": [],
     "tables": [
+     "organizations",
      "profiles",
-     "user_roles"
+     "tenants",
+     "user_roles",
+     "v_org",
+     "v_tenant"
     ]
    },
    "update_updated_at_column": {
@@ -71131,12 +71507,12 @@
    },
    "enforce_audit_integrity": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260513135802_c940fbf6-e3eb-494f-bddd-e3785494a5ed.sql",
+    "src": "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE actual_user_id uuid; actual_org_id uuid; BEGIN actual_user_id := auth.uid(); IF actual_user_id IS NOT NULL THEN SELECT current_organization_id INTO actual_org_id FROM public.profiles WHERE user_id = actual_user_id; NEW.user_id := actual_user_id; NEW.organization_id := actual_org_id; IF NEW.user_email IS NULL OR NEW.user_email = 'sistema@promo.supply' THEN SELECT email INTO NEW.user_email FROM auth.users WHERE id = actual_user_id; END IF; ELSE NEW.user_id := NULL; NEW.organization_id := NULL; NEW.user_email := COALESCE(NEW.user_email, 'sistema@promo.supply'); NEW.user_name := COALESCE(NEW.user_name, 'Sistema'); END IF; RETURN NEW; END;",
+    "body": "DECLARE actual_user_id uuid; actual_org_id uuid; BEGIN actual_user_id := auth.uid(); IF actual_user_id IS NOT NULL THEN SELECT current_organization_id INTO actual_org_id FROM public.profiles WHERE user_id = actual_user_id; NEW.user_id := actual_user_id; NEW.organization_id := actual_org_id; IF NEW.user_email IS NULL OR NEW.user_email = 'sistema@promo.supply' THEN SELECT email INTO NEW.user_email FROM auth.users WHERE id = actual_user_id; END IF; ELSE NEW.user_email := COALESCE(NEW.user_email, 'sistema@promo.supply'); NEW.user_name := COALESCE(NEW.user_name, 'Sistema'); END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "NEW",
@@ -71688,7 +72064,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260711194627_205a170b-bb7f-4917-bdf9-338d1894770d.sql",
+    "src": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_actor uuid := auth.uid(); v_actor_email text; v_target_email text; v_tenant uuid; v_action audit_action_type; v_old jsonb; v_new jsonb; v_target uuid; BEGIN IF TG_OP = 'INSERT' THEN v_action := 'create'; v_target := NEW.user_id; v_new := jsonb_build_object('user_id', NEW.user_id, 'role', NEW.role); ELSIF TG_OP = 'UPDATE' THEN v_action := 'update'; v_target := NEW.user_id; v_old := jsonb_build_object('user_id', OLD.user_id, 'role', OLD.role); v_new := jsonb_build_object('user_id', NEW.user_id, 'role', NEW.role); IF OLD.role IS NOT DISTINCT FROM NEW.role AND OLD.user_id IS NOT DISTINCT FROM NEW.user_id THEN RETURN NEW; END IF; ELSE v_action := 'delete'; v_target := OLD.user_id; v_old …",
@@ -71698,6 +72074,7 @@
      "audit_logs",
      "auth",
      "profiles",
+     "tenants",
      "v_actor_email",
      "v_target_email",
      "v_tenant"
@@ -74528,6 +74905,7 @@
       "compara:src/pages/portal-fornecedor/PortalFornecedor.tsx",
       "escreve:src/components/pedidos/PedidoMobileCard.tsx",
       "escreve:src/pages/acompanhamento/AcompanhamentoHelpers.ts",
+      "escreve:supabase/functions/punchout-receive/solicitation.ts",
       "filtra:src/components/mobile/BottomNavigation.tsx",
       "filtra:src/hooks/useSidebarBadges.ts",
       "filtra:supabase/functions/check-approval-escalations/index.ts",
@@ -74917,7 +75295,7 @@
      ],
      "rascunho": [
       "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
-      "escreve:supabase/functions/punchout-receive/index.ts"
+      "escreve:supabase/functions/punchout-receive/solicitation.ts"
      ],
      "em_cotacao": [
       "filtra:src/pages/negociacao-ia/NegociacaoIA.tsx"
@@ -74967,10 +75345,8 @@
      "slow": [
       "compara:supabase/functions/external-db-bridge/index.ts"
      ],
-     "open": [
-      "compara:supabase/functions/punchout-receive/index.ts"
-     ],
      "opened": [
+      "compara:supabase/functions/punchout-receive/index.ts",
       "escreve:supabase/functions/punchout-setup/index.ts",
       "filtra:supabase/functions/punchout-receive/index.ts"
      ],
@@ -75050,7 +75426,8 @@
       "escreve:src/pages/licitacoes/Licitacoes.tsx"
      ],
      "material": [
-      "compara:src/pages/solicitacoes/solicitacoesHelpers.ts"
+      "compara:src/pages/solicitacoes/solicitacoesHelpers.ts",
+      "escreve:supabase/functions/punchout-receive/solicitation.ts"
      ],
      "servico": [
       "compara:src/pages/solicitacoes/solicitacoesHelpers.ts"
@@ -83397,7 +83774,7 @@
     "msg": "valor `rascunho` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
-     "escreve:supabase/functions/punchout-receive/index.ts"
+     "escreve:supabase/functions/punchout-receive/solicitation.ts"
     ]
    },
    {
@@ -83434,13 +83811,6 @@
     "msg": "valor `expirado` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/check-approval-escalations/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `open` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/punchout-receive/index.ts"
     ]
    },
    {
@@ -106755,7 +107125,7 @@
   },
   "supabase/functions/process-outbox/index.ts": {
    "path": "supabase/functions/process-outbox/index.ts",
-   "lines": 132,
+   "lines": 134,
    "tables": [
     {
      "table": "integration_outbox",
@@ -106820,15 +107190,19 @@
   },
   "supabase/functions/punchout-receive/index.ts": {
    "path": "supabase/functions/punchout-receive/index.ts",
-   "lines": 193,
+   "lines": 208,
    "tables": [
     {
      "table": "punchout_sessions",
      "op": "select"
     },
     {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
      "table": "solicitacoes",
-     "op": "insert,select"
+     "op": "ref"
     },
     {
      "table": "punchout_sessions",
@@ -106841,8 +107215,15 @@
      "closed_at",
      "id",
      "status"
+    ],
+    "profiles": [
+     "current_organization_id",
+     "user_id"
     ]
    },
+   "rpc": [
+    "generate_sequential_number"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -106850,6 +107231,7 @@
    "errors": [
     "BuyerCookie missing in response",
     "Error creating solicitation: ",
+    "Error generating solicitation number: ",
     "Invalid PunchOut XML: ",
     "PunchOut cart has no items",
     "Session not found"
@@ -106863,11 +107245,6 @@
    "status_values": [
     {
      "field": "status",
-     "value": "rascunho",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
      "value": "completed",
      "kind": "escreve"
     },
@@ -106878,7 +107255,7 @@
     },
     {
      "field": "status",
-     "value": "open",
+     "value": "opened",
      "kind": "compara"
     },
     {
@@ -106888,10 +107265,112 @@
     }
    ],
    "rule_comments": [
-    "M-05: rate limit por IP (webhooks anônimos).",
-    "Session must be open. Reject reused or expired cookies so a stolen one"
+    "M-05: rate limit por IP (webhooks anônimos)."
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/punchout-receive/session.test.ts": {
+   "path": "supabase/functions/punchout-receive/session.test.ts",
+   "lines": 50,
+   "is_test": true,
+   "env": [
+    "PUNCHOUT_SESSION_TTL_MINUTES"
+   ],
+   "doc": "Deno tests para o TTL da sessao PunchOut. Regressao coberta: punchout-receive rejeitava 100% das sessoes legitimas com 409 porque comparava session.status !== \"open\", enquanto punchout-setup grava \"opened\" (CHECK IN ('opened','completed','cancelled','error')). A checagem de expiracao tambem lia sess …",
+   "tests": [
+    "sessao recem-criada nao expira",
+    "sessao dentro do TTL nao expira",
+    "sessao mais velha que o TTL expira",
+    "limite exato do TTL ainda e valido",
+    "created_at ausente ou invalido nao bloqueia o carrinho",
+    "TTL vem da env quando valida, senao usa 1440"
+   ]
+  },
+  "supabase/functions/punchout-receive/session.ts": {
+   "path": "supabase/functions/punchout-receive/session.ts",
+   "lines": 26,
+   "exports": [
+    "function getSessionTtlMinutes",
+    "function isPunchOutSessionExpired"
+   ],
+   "env": [
+    "PUNCHOUT_SESSION_TTL_MINUTES"
+   ],
+   "params": [
+    {
+     "name": "DEFAULT_TTL_MINUTES",
+     "value": "1440"
+    }
+   ],
+   "doc": "TTL da sessao PunchOut. A tabela punchout_sessions nao tem coluna expires_at (ver migration 20260513180103: id, tenant_id, catalog_id, user_id, buyer_cookie, return_url, status, raw_request_xml, raw_response_xml, cart_payload, created_solicitacao_id, created_at, closed_at). A idade da sessao e porta …"
+  },
+  "supabase/functions/punchout-receive/solicitation.test.ts": {
+   "path": "supabase/functions/punchout-receive/solicitation.test.ts",
+   "lines": 95,
+   "is_test": true,
+   "doc": "Testes do contrato de insert em `solicitacoes` a partir do carrinho PunchOut. Regressão coberta: colunas inexistentes (`requester_id`, `items`) e `status: \"rascunho\"` (viola solicitacoes_status_check) faziam todo carrinho recebido falhar no insert.",
+   "tests": [
+    "usa apenas colunas reais de solicitacoes",
+    "organization_id vem do perfil, nunca do tenant_id",
+    "status respeita solicitacoes_status_check e o guard de escrita",
+    "preenche os NOT NULL sem default",
+    "agrega quantidade e valor de vários itens",
+    "título de item único é o nome do produto",
+    "unidade só é preenchida quando todos os itens concordam",
+    "carrinho sem valor não grava valor_estimado zerado",
+    "descrição lista os itens recebidos",
+    "carrinho vazio é rejeitado",
+    "título longo é truncado para caber na coluna"
+   ]
+  },
+  "supabase/functions/punchout-receive/solicitation.ts": {
+   "path": "supabase/functions/punchout-receive/solicitation.ts",
+   "lines": 100,
+   "exports": [
+    "interface CartItem",
+    "interface SolicitacaoInsert",
+    "function buildCartDescription",
+    "function buildCartTitle",
+    "function buildSolicitacaoFromCart"
+   ],
+   "errors": [
+    "PunchOut cart has no items"
+   ],
+   "params": [
+    {
+     "name": "MAX_TITULO",
+     "value": "200"
+    },
+    {
+     "name": "MAX_DESCRICAO",
+     "value": "2000"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "rascunho",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "material",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Monta a solicitação a partir do carrinho PunchOut. Regressão corrigida: o handler inseria em `solicitacoes` as colunas `requester_id` e `items`, que NÃO existem na tabela, com `status: \"rascunho\"`, que viola `solicitacoes_status_check` (pendente|em_cotacao|aprovada|rejeitada|em_andamento|concluida|c …",
+   "calc_fns": [
+    {
+     "name": "formatMoney",
+     "params": "value: number, currency: string",
+     "body": "return `${currency} ${value.toFixed(2)}`;"
+    }
+   ]
   },
   "supabase/functions/punchout-setup/index.ts": {
    "path": "supabase/functions/punchout-setup/index.ts",
@@ -107094,7 +107573,7 @@
   },
   "supabase/functions/spot-api/index.ts": {
    "path": "supabase/functions/spot-api/index.ts",
-   "lines": 623,
+   "lines": 633,
    "tables": [
     {
      "table": "user_roles",
@@ -109602,6 +110081,18 @@
    "path": "supabase/migrations/20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql",
    "lines": 29
   },
+  "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql": {
+   "path": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
+   "lines": 150
+  },
+  "supabase/migrations/20261117160000_indices_nunca_aplicados.sql": {
+   "path": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql",
+   "lines": 31
+  },
+  "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql": {
+   "path": "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
+   "lines": 37
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 74,
@@ -109821,10 +110312,111 @@
   }
  },
  "git": {
-  "sha": "e1d656bbe39e61ec85a2179710eeedecc02b90db",
+  "sha": "abc1b659daa63f2d69fcd7c9f5c4016fbc32cf78",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "abc1b65",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)",
+    "files": [
+     "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql"
+    ]
+   },
+   {
+    "sha": "aaba342",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)",
+    "files": [
+     "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
+    ]
+   },
+   {
+    "sha": "cd9cc65",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)",
+    "files": [
+     "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql"
+    ]
+   },
+   {
+    "sha": "f56033d",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(edge): corrige insert em system_alerts e falha silenciosa no upsert de spot_pedidos (#109)",
+    "files": [
+     "supabase/functions/process-outbox/index.ts",
+     "supabase/functions/spot-api/index.ts"
+    ]
+   },
+   {
+    "sha": "08eb373",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(punchout): organization_id da solicitacao vem do perfil do solicitante (#108)",
+    "files": [
+     "supabase/functions/punchout-receive/index.ts",
+     "supabase/functions/punchout-receive/solicitation.test.ts",
+     "supabase/functions/punchout-receive/solicitation.ts"
+    ]
+   },
+   {
+    "sha": "1859e20",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(punchout): corrige insert de solicitacao contra o schema real (#107)",
+    "files": [
+     "supabase/functions/punchout-receive/index.ts",
+     "supabase/functions/punchout-receive/solicitation.test.ts",
+     "supabase/functions/punchout-receive/solicitation.ts"
+    ]
+   },
+   {
+    "sha": "6773fbd",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(punchout): desbloqueia recebimento de carrinho rejeitado por 409 (#106)",
+    "files": [
+     "supabase/functions/punchout-receive/index.ts",
+     "supabase/functions/punchout-receive/session.test.ts",
+     "supabase/functions/punchout-receive/session.ts"
+    ]
+   },
+   {
+    "sha": "b279020",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "chore: remove lixo commitado na raiz e gera .env do CI via secrets (#104)",
+    "files": [
+     ".env",
+     ".github/workflows/guards.yml",
+     "\"C\\357\\200\\272UsersTI-01AppDataLocalTempprofiles_now.txt\"",
+     "\"C\\357\\200\\272UsersTI-01AppDataLocalTempsols.txt\"",
+     "System.Drawing.Drawing2D.GraphicsPath"
+    ]
+   },
+   {
+    "sha": "dda1fd3",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): registra PATH do node para os hooks de automacao (#105)",
+    "files": [
+     "docs/agentes/github-ci.md"
+    ]
+   },
+   {
+    "sha": "ba5b85f",
+    "date": "2026-11-14",
+    "author": "adm01-debug",
+    "subject": "fix(docs): alinha .env.example com a chave VITE_SUPABASE_PUBLISHABLE_KEY usada pelo client (#103)",
+    "files": [
+     ".env.example"
+    ]
+   },
    {
     "sha": "e1d656b",
     "date": "2026-11-14",
@@ -110026,197 +110618,87 @@
     "files": [
      "docs/prod-readiness.md"
     ]
-   },
-   {
-    "sha": "6594ae7",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "docs(prod): registra a aplicação do fluxo de compra e as falhas do re-teste (#82)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
-   },
-   {
-    "sha": "1bb3c10",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(solicitacoes): kanban e painel de urgências avisam quando a mudança de status é negada (#81)",
-    "files": [
-     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
-     "src/pages/kanban/KanbanWorkflow.tsx"
-    ]
-   },
-   {
-    "sha": "53f69f3",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): card Aguardando volta a mostrar o backlog e textos batem com o período (#73)",
-    "files": [
-     "src/components/compras/DashboardInsights.tsx",
-     "src/components/compras/TrendAnalysisCharts.tsx",
-     "src/components/compras/__tests__/TrendAnalysisCharts.test.tsx",
-     "src/hooks/__tests__/useDashboardKPIs.test.tsx",
-     "src/hooks/useDashboardKPIs.ts",
-     "src/locales/en/translation.json",
-     "src/locales/es/translation.json",
-     "src/locales/pt/translation.json",
-     "src/pages/dashboard/ComprasDashboard.tsx",
-     "supabase/migrations/20261113123531_compras_dashboard_backlog_rotulos.sql"
-    ]
-   },
-   {
-    "sha": "8a5540c",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "security(banco): comprador não altera dados de outros nem troca de organização (#75)",
-    "files": [
-     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
-    ]
-   },
-   {
-    "sha": "83eab05",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guard de encoding pega maiúsculas acentuadas e escape JSON; versiona job de limpeza do cron (#74)",
-    "files": [
-     "scripts/ci/encoding-src.unit.mjs",
-     "supabase/migrations/20261113124508_cron_limpa_historico_semanal.sql"
-    ]
-   },
-   {
-    "sha": "a726360",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(banco): pedido e pagamento voltam a funcionar para fornecedores com CNPJ antigo inválido (#72)",
-    "files": [
-     "supabase/migrations/20261113123212_fornecedores_cnpj_valida_so_no_cadastro.sql"
-    ]
-   },
-   {
-    "sha": "4c5128d",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(banco): solicitação pequena volta a ser criada, entrega gera 1 pagamento e orçamento deixa de multiplicar (#71)",
-    "files": [
-     "supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql"
-    ]
-   },
-   {
-    "sha": "b157d5a",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(banco): compra completa volta a funcionar (notas de cotação e sequência de status) (#70)",
-    "files": [
-     "supabase/migrations/20261113122616_compra_completa_scores_e_status.sql"
-    ]
-   },
-   {
-    "sha": "a8c3847",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "fix(sec): fecha 14 alerts CodeQL (XSS spot-proxy, permissions CI, stack-trace) (#69)",
-    "files": [
-     ".github/workflows/main.yml",
-     "supabase/functions/_shared/idempotency.ts",
-     "supabase/functions/_shared/security.ts",
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/dependency-health/index.ts",
-     "supabase/functions/migrate-helper/index.ts",
-     "supabase/functions/migrate-storage-paths/index.ts",
-     "supabase/functions/spot-proxy/index.ts"
-    ]
-   },
-   {
-    "sha": "9c73ed6",
-    "date": "2026-11-13",
-    "author": "adm01-debug",
-    "subject": "docs(prod): fecha relatório de prontidão com o estado de 2026-11-13 (#77)",
-    "files": [
-     "docs/prod-readiness.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/prod-readiness.md",
-    8
+    6
+   ],
+   [
+    "supabase/functions/punchout-receive/index.ts",
+    3
    ],
    [
     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
     3
    ],
    [
+    "supabase/functions/punchout-receive/solicitation.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/punchout-receive/solicitation.ts",
+    2
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    2
+   ],
+   [
     "supabase/functions/dependency-health/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/_shared/security.ts",
-    3
+    2
    ],
    [
     "docs/arsenal-auditoria/README.md",
     2
    ],
    [
-    "supabase/migrations/20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql",
+    "supabase/migrations/20261117162000_auditoria_preserva_autoria.sql",
     1
    ],
    [
-    "src/components/compras/SolicitacaoKanban.tsx",
+    "supabase/migrations/20261117160000_indices_nunca_aplicados.sql",
     1
    ],
    [
-    "src/lib/utils.ts",
+    "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
     1
    ],
    [
-    "src/pages/acompanhamento/Acompanhamento.tsx",
+    "supabase/functions/process-outbox/index.ts",
     1
    ],
    [
-    "src/pages/documentos/DocumentosFiscais.tsx",
+    "supabase/functions/spot-api/index.ts",
     1
    ],
    [
-    "DOCS/ESTADO/L11_CI_TESTES_E_DOCS.md",
+    "supabase/functions/punchout-receive/session.test.ts",
     1
    ],
    [
-    "DOCS/conventions/pages-directory.md",
+    "supabase/functions/punchout-receive/session.ts",
     1
    ],
    [
-    "docs/agentes/mapa-repo.md",
+    ".env",
     1
    ],
    [
-    "docs/agentes/github-ci.md",
+    ".github/workflows/guards.yml",
     1
    ],
    [
-    "docs/arsenal-auditoria/PROMPT_AUDITORIA_MIGRACAO_DB_v1.md",
+    "\"C\\357\\200\\272UsersTI-01AppDataLocalTempprofiles_now.txt\"",
     1
    ],
    [
-    "docs/arsenal-auditoria/PROMPT_AUDITORIA_SISTEMA_v2.md",
-    1
-   ],
-   [
-    "docs/arsenal-auditoria/prompt-auditoria-100-etapas-v2.md",
-    1
-   ],
-   [
-    "scripts/ai-context/cenarios.mjs",
-    1
-   ],
-   [
-    "scripts/ai-context/gerar.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/actions-kpi.unit.mjs",
+    "\"C\\357\\200\\272UsersTI-01AppDataLocalTempsols.txt\"",
     1
    ]
   ]

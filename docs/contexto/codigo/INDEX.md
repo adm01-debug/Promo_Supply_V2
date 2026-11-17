@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e1d656bbe39e61ec85a2179710eeedecc02b90db` (2026-11-14T11:59:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `abc1b659daa63f2d69fcd7c9f5c4016fbc32cf78` (2026-11-17T11:07:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (692), SQL (304), Markdown (76), JavaScript (65), JSON (23), YAML (9), Shell (7), CSS (6)
+- linguagens: TypeScript (696), SQL (307), Markdown (76), JavaScript (65), JSON (23), YAML (9), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1208 |
-| arquivos_codigo | 760 |
-| linhas_codigo | 160457 |
+| arquivos_total | 1212 |
+| arquivos_codigo | 764 |
+| linhas_codigo | 160755 |
 | rotas | 55 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 89 |
 | edge_functions | 37 |
 | tabelas | 163 |
-| migrations | 303 |
+| migrations | 306 |
 | cron_jobs | 69 |
-| testes | 168 |
+| testes | 170 |
 | workflows | 8 |
 | scripts | 47 |
 | docs_md | 76 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (78), src/features (33)
 - hooks: src/hooks (60), src/features (11), src/components (10)
 - servicos_logica: src/lib (22), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (102), outro (37), co-localizado (*.test) (19)
+- testes: co-localizado (__tests__) (102), outro (37), co-localizado (*.test) (21)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (15), scripts/types-sync (7), scripts/inventario (5)
@@ -205,7 +205,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `migrate-storage-paths` — tabelas: profiles; chamada por 1 arquivo(s) do front
 - `process-invoice-idp` — tabelas: -; chamada por 1 arquivo(s) do front
 - `process-outbox` — tabelas: integration_outbox, system_alerts; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `punchout-receive` — tabelas: punchout_sessions, solicitacoes; chamada por 0 arquivo(s) do front
+- `punchout-receive` — tabelas: profiles, punchout_sessions, solicitacoes; chamada por 0 arquivo(s) do front
 - `punchout-setup` — tabelas: punchout_catalogs, punchout_sessions, user_tenants; chamada por 1 arquivo(s) do front
 - `run-audit` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `scim-v2` — tabelas: sso_configurations; chamada por 1 arquivo(s) do front
@@ -319,7 +319,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_com_nome_duplicado: 10 — ex.: AnimatedCounter, COLORS, Confetti
 - scripts_orfaos: 0
 - arquivos_nao_lidos_por_tamanho: 0
-- env_usadas_nao_declaradas: 1 — ex.: VITE_SUPABASE_PUBLISHABLE_KEY
+- env_usadas_nao_declaradas: 0
 - ciclos_de_import: 2
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ci/inventario-types/banco.unit.mjs:18, scripts/ci/inventario-types/banco.unit.mjs:227, scripts/ci/inventario-types/pg.mjs:51
 
@@ -328,13 +328,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/prod-readiness.md (9)
-- AGENTS.md (6)
 - package.json (6)
 - .github/workflows/main.yml (5)
+- AGENTS.md (5)
+- docs/agentes/github-ci.md (5)
 - .github/workflows/contexto.yml (4)
-- docs/agentes/github-ci.md (4)
 - docs/agentes/mapa-repo.md (4)
-- ESTADO_ATUAL.md (3)
+- supabase/functions/punchout-receive/index.ts (4)
 - docs/agentes/contexto-ia.md (3)
 - docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md (3)
 - docs/ci/README.md (3)
@@ -403,21 +403,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
-- 2026-11-14 `e1d656bb` fix(edge): mascara mensagens de erro restantes no dependency-health (#102)
-- 2026-11-14 `bc6c6ca0` fix(db): corrige mojibake em sourcing_event_lots.nome (#97)
-- 2026-11-14 `b76df902` fix(tipos): elimina any nas helpers de segurança das edge functions (#100)
-- 2026-11-14 `9b62151b` fix(edge): mascara stack trace na resposta do dependency-health (#99)
-- 2026-11-14 `2322eeb0` fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)
-- 2026-11-14 `2cda1700` fix(edge): cron fail-closed sem CRON_SECRET configurado (#96)
-- 2026-11-14 `c07f2f36` chore(docs): deduplica pages-directory; mantem docs/conventions como unico path (#101)
-- 2026-11-14 `41de0e93` docs(agentes): documenta uso de wsl git no clone com hooks de automação (#95)
-- 2026-11-14 `77241f6a` chore(auditoria): aplica arsenal de 20 dimensões no próprio sistema (#94)
-- 2026-11-14 `7b270fb9` chore: cria arsenal de auditoria tecnica 10/10 com 3 prompts + indice (#93)
-- 2026-11-14 `361580ad` chore(docs): registra main final 85a0ee3c e PR #91 em prod-readiness (#92)
-- 2026-11-14 `85a0ee3c` chore(docs): registra main final 738c6259 e PR #90 (#91)
-- 2026-11-13 `738c6259` chore(docs): registra main final 1e80afaa e PR #89 em prod-readiness (#90)
-- 2026-11-13 `1e80afaa` chore(docs): registra PR #88 e verdes do main 4f1a4cab em prod-readiness (#89)
-- 2026-11-13 `4f1a4cab` fix(scripts): troca URL.pathname por fileURLToPath nos testes e cenario do gerador (#88)
+- 2026-11-17 `abc1b65` fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)
+- 2026-11-17 `aaba342` fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)
+- 2026-11-17 `cd9cc65` fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)
+- 2026-11-17 `f56033d` fix(edge): corrige insert em system_alerts e falha silenciosa no upsert de spot_pedidos (#109)
+- 2026-11-17 `08eb373` fix(punchout): organization_id da solicitacao vem do perfil do solicitante (#108)
+- 2026-11-17 `1859e20` fix(punchout): corrige insert de solicitacao contra o schema real (#107)
+- 2026-11-17 `6773fbd` fix(punchout): desbloqueia recebimento de carrinho rejeitado por 409 (#106)
+- 2026-11-17 `b279020` chore: remove lixo commitado na raiz e gera .env do CI via secrets (#104)
+- 2026-11-17 `dda1fd3` docs(agentes): registra PATH do node para os hooks de automacao (#105)
+- 2026-11-14 `ba5b85f` fix(docs): alinha .env.example com a chave VITE_SUPABASE_PUBLISHABLE_KEY usada pelo client (#103)
+- 2026-11-14 `e1d656b` fix(edge): mascara mensagens de erro restantes no dependency-health (#102)
+- 2026-11-14 `bc6c6ca` fix(db): corrige mojibake em sourcing_event_lots.nome (#97)
+- 2026-11-14 `b76df90` fix(tipos): elimina any nas helpers de segurança das edge functions (#100)
+- 2026-11-14 `9b62151` fix(edge): mascara stack trace na resposta do dependency-health (#99)
+- 2026-11-14 `2322eeb` fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

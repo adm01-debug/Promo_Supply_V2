@@ -23,7 +23,7 @@
   "testes": [
    "co-localizado (__tests__) (102)",
    "outro (37)",
-   "co-localizado (*.test) (19)"
+   "co-localizado (*.test) (21)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(edge): mascara mensagens de erro restantes no dependency-health (#102)",
-   "fix(db): corrige mojibake em sourcing_event_lots.nome (#97)",
-   "fix(tipos): elimina any nas helpers de segurança das edge functions (#100)",
-   "fix(edge): mascara stack trace na resposta do dependency-health (#99)",
-   "fix(alerts): elimina XSS na chave NFe, randomness inseguro e no-ops identity-replacement (#98)"
+   "fix(banco): auditoria deixa de apagar a autoria de acoes do service role (#112)",
+   "fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)",
+   "fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)",
+   "fix(edge): corrige insert em system_alerts e falha silenciosa no upsert de spot_pedidos (#109)",
+   "fix(punchout): organization_id da solicitacao vem do perfil do solicitante (#108)"
   ]
  },
  "pr_template": null,
