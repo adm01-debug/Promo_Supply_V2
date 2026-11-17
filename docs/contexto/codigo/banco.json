@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 311,
+ "migrations": 312,
  "seeds": [],
  "avisos": [
   "48 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -3363,7 +3363,7 @@
      "tipo": "text",
      "nn": true,
      "pk": false,
-     "default": null,
+     "default": "'PENDENTE'",
      "ref": null
     },
     "id": {
@@ -3412,14 +3412,14 @@
      "tipo": "text",
      "nn": true,
      "pk": false,
-     "default": null,
+     "default": "'PENDENTE'",
      "ref": null
     },
     "sequencia": {
      "tipo": "bigint",
      "nn": true,
      "pk": false,
-     "default": null,
+     "default": "0",
      "ref": null
     },
     "tenant_id": {

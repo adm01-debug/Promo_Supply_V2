@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ac3956e40404c32a7591d94f2ce1f93a88fd701f",
+  "commit": "dbb16b950c2bd282a8826528102537470f8cbe52",
   "branch": "main",
-  "data_commit": "2026-11-17T16:20:56-03:00",
+  "data_commit": "2026-11-17T16:59:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "dbb16b9",
+    "data": "2026-11-17",
+    "assunto": "fix(banco): DEFAULT sentinela nas colunas da cadeia de hash de audit_logs (#133)"
+   },
    {
     "sha": "ac3956e",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "b279020",
     "data": "2026-11-17",
     "assunto": "chore: remove lixo commitado na raiz e gera .env do CI via secrets (#104)"
-   },
-   {
-    "sha": "dda1fd3",
-    "data": "2026-11-17",
-    "assunto": "docs(agentes): registra PATH do node para os hooks de automacao (#105)"
    }
   ],
-  "arquivos_mudados_7d": 272,
+  "arquivos_mudados_7d": 273,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 106
+    "commits": 107
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1226,
+  "arquivos_total": 1227,
   "arquivos_codigo": 769,
   "linhas_codigo": 161673,
   "rotas": 55,
@@ -326,7 +326,7 @@
   "hooks": 89,
   "edge_functions": 37,
   "tabelas": 163,
-  "migrations": 311,
+  "migrations": 312,
   "cron_jobs": 70,
   "testes": 173,
   "workflows": 10,
