@@ -520,7 +520,7 @@
   {
    "arquivo": "scripts/types-sync/identidade-banco.mjs",
    "descricao": "scripts/types-sync/identidade-banco.mjs Identidade do banco + endurecimento de TLS, sem nunca exibir a credencial.",
-   "linhas": 192,
+   "linhas": 194,
    "env": [],
    "npm_scripts": [],
    "workflows": [

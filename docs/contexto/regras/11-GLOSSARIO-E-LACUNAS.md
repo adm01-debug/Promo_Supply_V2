@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8633808ac3` · branch `main` · 2026-11-17 17:19 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c0bdb15a63` · branch `main` · 2026-11-17 17:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -89,7 +89,7 @@
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `produto_fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `produtos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
-| `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `punchout_catalogs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `punchout_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `push_subscriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |

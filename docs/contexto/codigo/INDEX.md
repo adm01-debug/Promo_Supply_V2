@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8633808ac39b4fae82c1296460505d02c0e6b375` (2026-11-17T14:15:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0bdb15a63ed1d191b370e515d1b2d2d9ec10a83` (2026-11-17T14:47:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1223 |
 | arquivos_codigo | 769 |
-| linhas_codigo | 161451 |
+| linhas_codigo | 161673 |
 | rotas | 55 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -406,6 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-17 `c0bdb15` chore(db): sincronizar types.ts com o banco [auto] (#125)
+- 2026-11-17 `1c46b1a` fix(ci): aceita usuario dedicado de CI no pooler do Supabase (#124)
 - 2026-11-17 `8633808` ci(edge): deploya as edge functions automaticamente no merge para main (#123)
 - 2026-11-17 `3ec772f` feat: transforma a issue de paridade em aviso por e-mail (#119)
 - 2026-11-17 `3cbf20c` fix(workflow): popula as etapas dos templates de aprovacao (#122)
@@ -419,8 +421,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `aaba342` fix(banco): cria 24 indices que nunca foram aplicados em producao (#111)
 - 2026-11-17 `cd9cc65` fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)
 - 2026-11-17 `f56033d` fix(edge): corrige insert em system_alerts e falha silenciosa no upsert de spot_pedidos (#109)
-- 2026-11-17 `08eb373` fix(punchout): organization_id da solicitacao vem do perfil do solicitante (#108)
-- 2026-11-17 `1859e20` fix(punchout): corrige insert de solicitacao contra o schema real (#107)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -6260,6 +6260,20 @@
    "indices": [],
    "fks": [],
    "criada_em": "20260719000002_cron_heartbeats.sql",
+   "colunas_types": {
+    "error_count": "number",
+    "job_name": "string",
+    "last_error": "string | null",
+    "last_run_at": "string",
+    "last_status": "string",
+    "run_count": "number",
+    "success_count": "number",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -7507,6 +7521,20 @@
     "changed_by->auth"
    ],
    "criada_em": "20241231000001_entity_versions.sql",
+   "colunas_types": {
+    "change_summary": "string | null",
+    "changed_at": "string",
+    "changed_by": "string | null",
+    "data": "Json",
+    "entity_id": "string",
+    "entity_type": "string",
+    "id": "string",
+    "version_number": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -13170,6 +13198,7 @@
     "created_at": "string",
     "current_organization_id": "string | null",
     "department": "string | null",
+    "display_name": "string | null",
     "email": "string | null",
     "empresa_default_id": "string | null",
     "full_name": "string | null",
@@ -13182,7 +13211,9 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": []
+    "so_no_types": [
+     "display_name"
+    ]
    },
    "usada_no_front": 6,
    "usada_em_edges": [
@@ -14549,6 +14580,20 @@
     "user_id->auth"
    ],
    "criada_em": "20241231000000_saved_filters.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "entity_type": "string",
+    "filters": "Json",
+    "id": "string",
+    "is_default": "boolean",
+    "name": "string",
+    "updated_at": "string",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
@@ -18973,13 +19018,12 @@
     "resolved_at": "string | null",
     "resolved_by": "string | null",
     "severity": "string",
+    "source": "string | null",
     "tenant_id": "string | null",
     "title": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "source"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 4,

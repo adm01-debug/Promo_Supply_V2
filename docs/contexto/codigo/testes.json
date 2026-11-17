@@ -183,7 +183,7 @@
   {
    "arquivo": "scripts/ci/inventario-types/identidade.unit.mjs",
    "tipo": "unit",
-   "linhas": 322,
+   "linhas": 326,
    "testa": [
     "scripts/ci/inventario-types/lib.mjs"
    ],
