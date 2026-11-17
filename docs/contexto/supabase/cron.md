@@ -6,7 +6,6 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 |---|---|---|---|---|---|---|
 | 1 | cleanup-health-scan-runs | `0 2 * * *` | sim | postgres | postgres | `DELETE FROM public.health_scan_runs WHERE started_at < NOW() - INTERVAL '7 days'` |
 | 2 | cleanup-system-alerts | `10 2 * * *` | sim | postgres | postgres | `DELETE FROM public.system_alerts WHERE created_at < NOW() - INTERVAL '30 days'` |
-| 3 | cleanup-telemetry-logs | `20 2 * * *` | sim | postgres | postgres | `DELETE FROM public.telemetry_logs WHERE created_at < NOW() - INTERVAL '30 days'` |
 | 4 | cleanup-deadlock-snapshots | `30 2 * * *` | sim | postgres | postgres | `DELETE FROM public.deadlock_snapshots WHERE captured_at < NOW() - INTERVAL '7 days'` |
 | 5 | cleanup-rate-limit-logs | `45 * * * *` | sim | postgres | postgres | `DELETE FROM public.rate_limit_logs WHERE window_start < NOW() - INTERVAL '24 hours'` |
 | 6 | cleanup-geo-access-logs | `0 3 * * *` | sim | postgres | postgres | `DELETE FROM public.geo_access_logs WHERE created_at < NOW() - INTERVAL '30 days'` |

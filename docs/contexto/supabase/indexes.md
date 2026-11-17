@@ -60,6 +60,7 @@ Uso e tamanho em `stats.md`.
 | public.auction_bids | idx_auction_bids_lot_id | btree | lot_id | não | sim |  |
 | public.auction_bids | idx_auction_bids_tenant_id | btree | tenant_id | não | sim |  |
 | public.audit_logs | audit_logs_pkey | btree | id, created_at | sim | sim |  |
+| public.audit_logs | audit_logs_sequencia_uidx | btree | sequencia | sim | sim |  |
 | public.audit_logs | idx_audit_logs_action_type | btree | action_type | não | sim |  |
 | public.audit_logs | idx_audit_logs_created_at | btree | created_at | não | sim |  |
 | public.audit_logs | idx_audit_logs_entity_id | btree | entity_id | não | sim |  |

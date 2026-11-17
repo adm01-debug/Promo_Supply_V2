@@ -16,7 +16,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.approval_steps](tables/public/approval_steps.md) | table | sim | 8 | 15 | sim |  |
 | [public.approval_workflows](tables/public/approval_workflows.md) | table | sim | 6 | 15 | sim |  |
 | [public.auction_bids](tables/public/auction_bids.md) | table | sim | 1 | 11 | não |  |
-| [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 16 | não |  |
+| [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 19 | não |  |
 | [public.audit_logs_202605](tables/public/audit_logs_202605.md) | table | sim | 2 | 16 | não |  |
 | [public.audit_logs_202606](tables/public/audit_logs_202606.md) | table | sim | 2 | 16 | não |  |
 | [public.audit_logs_202607](tables/public/audit_logs_202607.md) | table | sim | 2 | 16 | não |  |

@@ -2086,6 +2086,45 @@
         "type": "uuid"
       },
       {
+        "comment": "Posicao na cadeia de integridade. Preenchida pelo trigger z_audit_logs_hash; o DEFAULT 0 e sentinela e nunca persiste.",
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sequencia",
+        "nullable": false,
+        "position": 17,
+        "schema": "public",
+        "table": "audit_logs",
+        "type": "bigint"
+      },
+      {
+        "comment": "Hash do registro anterior da cadeia (GENESIS no primeiro). Preenchida pelo trigger z_audit_logs_hash; o DEFAULT e sentinela e nunca persiste.",
+        "default": "'PENDENTE'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "hash_anterior",
+        "nullable": false,
+        "position": 18,
+        "schema": "public",
+        "table": "audit_logs",
+        "type": "text"
+      },
+      {
+        "comment": "SHA-256 do conteudo canonico + hash_anterior. Preenchida pelo trigger z_audit_logs_hash; o DEFAULT e sentinela e nunca persiste.",
+        "default": "'PENDENTE'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "registro_hash",
+        "nullable": false,
+        "position": 19,
+        "schema": "public",
+        "table": "audit_logs",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -36111,15 +36150,6 @@
         },
         {
           "active": true,
-          "command": "DELETE FROM public.telemetry_logs WHERE created_at < NOW() - INTERVAL '30 days'",
-          "database": "postgres",
-          "jobid": 3,
-          "jobname": "cleanup-telemetry-logs",
-          "schedule": "20 2 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "DELETE FROM public.deadlock_snapshots WHERE captured_at < NOW() - INTERVAL '7 days'",
           "database": "postgres",
           "jobid": 4,
@@ -36753,13 +36783,27 @@
             {
               "file": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117190000_remove_cleanup_old_audit_logs_quebrado.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117200000_telemetria_retencao_unica_90_dias.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 7,
           "cron": [
             "17:lgpd_retention_daily"
           ],
-          "db": [],
+          "db": [
+            "public.audit_logs_bloquear_alteracao"
+          ],
           "triggers": [],
           "views": []
         },
@@ -36893,6 +36937,149 @@
         "name": "archive_telemetry_logs_older_than",
         "owner": "postgres",
         "returns": "TABLE(archived_partition text, moved_rows bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "r audit_logs",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.audit_logs_encadear_hash",
+            "public.verificar_integridade_audit_logs"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Serializacao deterministica de um registro de auditoria, base do hash de integridade.",
+        "config": null,
+        "definition": null,
+        "definition_sha": "27a6b74a6a16486f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "audit_log_conteudo_canonico",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.audit_logs.z_audit_logs_append_only"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": null,
+        "definition": null,
+        "definition_sha": "3ab5b843ca27d4ab",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_logs_bloquear_alteracao",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.audit_logs.z_audit_logs_no_truncate"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": null,
+        "definition": null,
+        "definition_sha": "8b1efa1b1c8e5e16",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_logs_bloquear_truncate",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.audit_logs.z_audit_logs_hash"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2343ab803a15d447",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "audit_logs_encadear_hash",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -37828,45 +38015,6 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20260711153258_f292f3e6-aff3-4382-9b85-99a3edd5224b.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "2ac12cbe3938cce5",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "cleanup_old_audit_logs",
-        "owner": "postgres",
-        "returns": "integer",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
               "file": "supabase/migrations/20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql",
               "hits": 1
             },
@@ -38609,9 +38757,13 @@
             {
               "file": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -40068,14 +40220,15 @@
               "hits": 15
             }
           ],
-          "code_total_files": 74,
+          "code_total_files": 75,
           "cron": [],
           "db": [
             "public.count_legacy_storage_urls",
             "public.get_cron_job_staleness",
             "public.get_db_health_snapshot",
             "public.guard_solicitacao_escrita",
-            "public.resolve_alert"
+            "public.resolve_alert",
+            "public.verificar_integridade_audit_logs"
           ],
           "triggers": [],
           "views": []
@@ -40998,9 +41151,13 @@
             {
               "file": "supabase/migrations/20261117150000_religa_cadastro_de_usuarios.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [
@@ -43924,6 +44081,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Percorre a cadeia de hash de audit_logs e aponta o primeiro registro adulterado. ISO 27001 A.8.15.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "bce3e1d51685736c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "verificar_integridade_audit_logs",
+        "owner": "postgres",
+        "returns": "TABLE(situacao text, total_registros bigint, verificados_ate bigint, primeiro_divergente uuid, sequencia_divergente bigint, detalhe text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_key text",
         "callers": {
           "code": [
@@ -44318,6 +44510,24 @@
           "grantee": "anon",
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
+          "sequence": "audit_logs_sequencia_seq"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "audit_logs_sequencia_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "audit_logs_sequencia_seq"
+        },
+        {
+          "grantee": "anon",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
           "sequence": "checkpoint_snapshots_id_seq"
         },
         {
@@ -44606,19 +44816,19 @@
         },
         {
           "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER",
           "schema": "public",
           "table": "audit_logs"
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER",
           "schema": "public",
           "table": "audit_logs"
         },
         {
           "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "audit_logs"
         },
@@ -48204,6 +48414,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "audit_logs_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "audit_logs"
+      },
+      {
+        "columns": [
+          "sequencia"
+        ],
+        "definition": "CREATE UNIQUE INDEX audit_logs_sequencia_uidx ON public.audit_logs USING btree (sequencia)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "audit_logs_sequencia_uidx",
         "predicate": null,
         "schema": "public",
         "table": "audit_logs"
@@ -63561,6 +63785,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "audit_logs_sequencia_seq",
+        "owned_by": null,
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "checkpoint_snapshots_id_seq",
         "owned_by": null,
         "schema": "public",
@@ -66205,6 +66438,39 @@
         "function": "public.sanitize_audit_metadata",
         "level": "ROW",
         "name": "trg_sanitize_audit_metadata",
+        "schema": "public",
+        "status": "enabled",
+        "table": "audit_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER z_audit_logs_append_only BEFORE DELETE OR UPDATE ON audit_logs FOR EACH ROW EXECUTE FUNCTION audit_logs_bloquear_alteracao()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.audit_logs_bloquear_alteracao",
+        "level": "ROW",
+        "name": "z_audit_logs_append_only",
+        "schema": "public",
+        "status": "enabled",
+        "table": "audit_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER z_audit_logs_hash BEFORE INSERT ON audit_logs FOR EACH ROW EXECUTE FUNCTION audit_logs_encadear_hash()",
+        "events": "INSERT",
+        "function": "public.audit_logs_encadear_hash",
+        "level": "ROW",
+        "name": "z_audit_logs_hash",
+        "schema": "public",
+        "status": "enabled",
+        "table": "audit_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER z_audit_logs_no_truncate BEFORE TRUNCATE ON audit_logs FOR EACH STATEMENT EXECUTE FUNCTION audit_logs_bloquear_truncate()",
+        "events": "TRUNCATE",
+        "function": "public.audit_logs_bloquear_truncate",
+        "level": "STATEMENT",
+        "name": "z_audit_logs_no_truncate",
         "schema": "public",
         "status": "enabled",
         "table": "audit_logs",

@@ -43,9 +43,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.auction_bids | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.auction_bids | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.auction_bids | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.audit_logs | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.audit_logs | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.audit_logs | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.audit_logs | anon | INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER |
+| public.audit_logs | authenticated | INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER |
+| public.audit_logs | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.audit_logs_202605 | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs_202605 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs_202605 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -522,6 +522,9 @@ _nenhum_
 
 | sequence | role | privilégios |
 |---|---|---|
+| public.audit_logs_sequencia_seq | anon | USAGE, SELECT, UPDATE |
+| public.audit_logs_sequencia_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.audit_logs_sequencia_seq | service_role | USAGE, SELECT, UPDATE |
 | public.checkpoint_snapshots_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.checkpoint_snapshots_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.checkpoint_snapshots_id_seq | service_role | USAGE, SELECT, UPDATE |

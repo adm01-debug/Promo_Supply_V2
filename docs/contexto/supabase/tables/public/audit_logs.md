@@ -32,6 +32,9 @@
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `organization_id` | `uuid` | sim |  |  |  |
 | 16 | `tenant_id` | `uuid` | não |  |  |  |
+| 17 | `sequencia` | `bigint` | não | `0` |  | Posicao na cadeia de integridade. Preenchida pelo trigger z_audit_logs_hash; o DEFAULT 0 e sentinela e nunca persiste. |
+| 18 | `hash_anterior` | `text` | não | `'PENDENTE'::text` |  | Hash do registro anterior da cadeia (GENESIS no primeiro). Preenchida pelo trigger z_audit_logs_hash; o DEFAULT e sentinela e nunca persiste. |
+| 19 | `registro_hash` | `text` | não | `'PENDENTE'::text` |  | SHA-256 do conteudo canonico + hash_anterior. Preenchida pelo trigger z_audit_logs_hash; o DEFAULT e sentinela e nunca persiste. |
 
 
 ## Constraints
@@ -49,6 +52,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | audit_logs_pkey | btree | id, created_at | sim | sim |  | `CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id, created_at)` |
+| audit_logs_sequencia_uidx | btree | sequencia | sim | sim |  | `CREATE UNIQUE INDEX audit_logs_sequencia_uidx ON public.audit_logs USING btree (sequencia)` |
 | idx_audit_logs_action_type | btree | action_type | não | sim |  | `CREATE INDEX idx_audit_logs_action_type ON public.audit_logs USING btree (action_type)` |
 | idx_audit_logs_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_audit_logs_created_at ON public.audit_logs USING btree (created_at DESC)` |
 | idx_audit_logs_entity_id | btree | entity_id | não | sim |  | `CREATE INDEX idx_audit_logs_entity_id ON public.audit_logs USING btree (entity_id)` |
@@ -99,12 +103,15 @@
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
 | tr_enforce_audit_integrity | BEFORE | INSERT | ROW | enabled | public.enforce_audit_integrity |
 | trg_sanitize_audit_metadata | BEFORE | INSERT | ROW | enabled | public.sanitize_audit_metadata |
+| z_audit_logs_append_only | BEFORE | DELETE OR UPDATE | ROW | enabled | public.audit_logs_bloquear_alteracao |
+| z_audit_logs_hash | BEFORE | INSERT | ROW | enabled | public.audit_logs_encadear_hash |
+| z_audit_logs_no_truncate | BEFORE | TRUNCATE | STATEMENT | enabled | public.audit_logs_bloquear_truncate |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER |
+| authenticated | INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER |
+| service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
