@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "efc2e5fb5b9e911a03980d81ea47330a43869bc7",
+  "sha": "960f965a1fd93db348246c79639fcd1d2df7ad8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 20:28 UTC",
-  "files_total": 1229,
-  "code_files": 1086,
-  "code_lines": 187480,
+  "generated_at": "2026-11-17 20:38 UTC",
+  "files_total": 1230,
+  "code_files": 1087,
+  "code_lines": 187580,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "b804cf1aba88ee5a",
+ "facts_hash": "63824ee5276e7a11",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -244,7 +244,7 @@
   "languages": {
    ".ts": 354,
    ".tsx": 345,
-   ".sql": 314,
+   ".sql": 315,
    ".mjs": 66,
    ".py": 5,
    ".js": 2
@@ -26867,6 +26867,7 @@
    "supabase/migrations/20261117200000_telemetria_retencao_unica_90_dias.sql",
    "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
    "supabase/migrations/20261117220000_audit_logs_hash_defaults.sql",
+   "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -35367,8 +35368,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 312,
-   "lines": 25560,
+   "files": 313,
+   "lines": 25660,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -110805,6 +110806,10 @@
    "path": "supabase/migrations/20261117220000_audit_logs_hash_defaults.sql",
    "lines": 31
   },
+  "supabase/migrations/20261117230000_retencao_fonte_unica.sql": {
+   "path": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
+   "lines": 100
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 74,
@@ -111024,10 +111029,19 @@
   }
  },
  "git": {
-  "sha": "efc2e5fb5b9e911a03980d81ea47330a43869bc7",
+  "sha": "960f965a1fd93db348246c79639fcd1d2df7ad8f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "960f965",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "fix(banco): fonte unica de retencao e marcacao das funcoes nao agendadas (#135)",
+    "files": [
+     "supabase/migrations/20261117230000_retencao_fonte_unica.sql"
+    ]
+   },
    {
     "sha": "efc2e5f",
     "date": "2026-11-17",
@@ -111337,16 +111351,6 @@
     "files": [
      ".env.example"
     ]
-   },
-   {
-    "sha": "e1d656b",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(edge): mascara mensagens de erro restantes no dependency-health (#102)",
-    "files": [
-     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
-     "supabase/functions/dependency-health/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -111395,6 +111399,10 @@
     2
    ],
    [
+    "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
+    1
+   ],
+   [
     "src/components/compras/ReceivingModal.tsx",
     1
    ],
@@ -111424,10 +111432,6 @@
    ],
    [
     "supabase/functions/_shared/logLevel.ts",
-    1
-   ],
-   [
-    "supabase/functions/telemetry/index.ts",
     1
    ]
   ]

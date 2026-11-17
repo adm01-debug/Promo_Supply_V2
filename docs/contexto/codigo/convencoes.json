@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): fonte unica de retencao e marcacao das funcoes nao agendadas (#135)",
    "feat(recebimento): gera pedido complementar com o saldo do recebimento parcial (#137)",
    "security(telemetria): tenant do corpo nao sobrepoe o do usuario e limites de payload (#134)",
    "fix(banco): DEFAULT sentinela nas colunas da cadeia de hash de audit_logs (#133)",
-   "feat(seguranca): trilha de auditoria append-only com hash encadeado verificavel (#130)",
-   "fix(banco): telemetria passa a ter retencao unica de 90 dias (#129)"
+   "feat(seguranca): trilha de auditoria append-only com hash encadeado verificavel (#130)"
   ]
  },
  "pr_template": null,

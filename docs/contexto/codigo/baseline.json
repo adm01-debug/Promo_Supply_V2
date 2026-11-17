@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "efc2e5fb5b9e911a03980d81ea47330a43869bc7",
+  "commit": "960f965a1fd93db348246c79639fcd1d2df7ad8f",
   "branch": "main",
-  "data_commit": "2026-11-17T17:26:06-03:00",
+  "data_commit": "2026-11-17T17:34:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "960f965",
+    "data": "2026-11-17",
+    "assunto": "fix(banco): fonte unica de retencao e marcacao das funcoes nao agendadas (#135)"
+   },
    {
     "sha": "efc2e5f",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "08eb373",
     "data": "2026-11-17",
     "assunto": "fix(punchout): organization_id da solicitacao vem do perfil do solicitante (#108)"
-   },
-   {
-    "sha": "1859e20",
-    "data": "2026-11-17",
-    "assunto": "fix(punchout): corrige insert de solicitacao contra o schema real (#107)"
    }
   ],
-  "arquivos_mudados_7d": 280,
+  "arquivos_mudados_7d": 281,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 109
+    "commits": 110
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1228,
+  "arquivos_total": 1229,
   "arquivos_codigo": 770,
   "linhas_codigo": 161698,
   "rotas": 55,
@@ -326,7 +326,7 @@
   "hooks": 89,
   "edge_functions": 37,
   "tabelas": 163,
-  "migrations": 312,
+  "migrations": 313,
   "cron_jobs": 70,
   "testes": 174,
   "workflows": 10,
