@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 328,
- "orfaos": 13,
+ "total": 327,
+ "orfaos": 12,
  "nomes_duplicados": {
   "AnimatedCounter": [
    "src/components/animations/MotionComponents.tsx",
@@ -1346,23 +1346,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/compras/ReceivingModal.tsx",
-   "exports": [
-    "ReceivingModal"
-   ],
-   "export_default": null,
-   "linhas": 307,
-   "dominio": "components/compras",
-   "hooks_locais": [],
-   "tabelas": [
-    "pedido_itens",
-    "pedidos"
-   ],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/compras/RiskHeatMap.tsx",
    "exports": [
     "RiskHeatMap"
@@ -2636,7 +2619,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 175,
+   "usado_por": 174,
    "orfao": false
   },
   {
@@ -2671,7 +2654,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 169,
+   "usado_por": 168,
    "orfao": false
   },
   {
@@ -2778,7 +2761,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -2823,7 +2806,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 56,
+   "usado_por": 55,
    "orfao": false
   },
   {
@@ -3094,7 +3077,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 70,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -3137,7 +3120,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 58,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -3200,7 +3183,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -5227,7 +5210,7 @@
     "RecebimentoOffline"
    ],
    "export_default": "RecebimentoOffline",
-   "linhas": 391,
+   "linhas": 408,
    "dominio": "pages/recebimento",
    "hooks_locais": [
     "useAuth"
@@ -5246,7 +5229,7 @@
     "ReceivingFormView"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 204,
    "dominio": "pages/recebimento",
    "hooks_locais": [],
    "tabelas": [],

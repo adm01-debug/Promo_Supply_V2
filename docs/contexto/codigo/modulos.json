@@ -363,13 +363,13 @@
   },
   {
    "modulo": "components/compras",
-   "arquivos": 103,
+   "arquivos": 102,
    "testes": 17,
-   "linhas": 24839,
+   "linhas": 24532,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 89,
+   "componentes": 88,
    "hooks_locais": [
     "useAccessibility",
     "useAccountFilters",
@@ -6470,9 +6470,9 @@
   },
   {
    "modulo": "pages/recebimento",
-   "arquivos": 3,
-   "testes": 1,
-   "linhas": 629,
+   "arquivos": 4,
+   "testes": 2,
+   "linhas": 800,
    "itens_menu": [
     "Recebimento"
    ],
@@ -6498,7 +6498,8 @@
     "user_tenants"
    ],
    "rpcs": [
-    "current_tenant_id"
+    "current_tenant_id",
+    "generate_sequential_number"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -6516,7 +6517,9 @@
      "pedido_itens",
      "pedidos"
     ],
-    "rpcs": []
+    "rpcs": [
+     "generate_sequential_number"
+    ]
    },
    "importado_por_outros_modulos": [
     "routes"

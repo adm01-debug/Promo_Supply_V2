@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e893ae6ed4` · branch `main` · 2026-11-17 20:21 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `efc2e5fb5b` · branch `main` · 2026-11-17 20:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1725,7 +1725,6 @@ _nenhum item encontrado_
 | `await new Promise(r => setTimeout(r, 1000));` | `src/components/compras/NeuralFollowUpMonitor.tsx` |
 | `await new Promise(r => setTimeout(r, 1200));` | `src/components/compras/NeuralFollowUpMonitor.tsx` |
 | `await new Promise(r => setTimeout(r, 1500));` | `src/components/compras/NeuralFollowUpMonitor.tsx` |
-| `data_previsao: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],` | `src/components/compras/ReceivingModal.tsx` |
 | `const daysUntil = Math.ceil((deadline.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));` | `src/components/compras/SLADistributionChart.tsx` |
 | `<Zap className="w-2.5 h-2.5 mr-1" /> Predicted: {new Date(new Date(solicitacao.prazoEntrega).getTime() + 2 * 24 * 60 * 60 * 1000).toLocaleDateString('pt-BR')}` | `src/components/compras/SolicitacaoCard.tsx` |
 | `const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));` | `src/components/compras/dashboard/UrgencyDetailsSheet.tsx` |
@@ -1772,6 +1771,7 @@ _nenhum item encontrado_
 | `case "7d": setDateRange({ from: subDays(today, 7), to: today }); break;` | `src/pages/historico/HistoricoCompras.tsx` |
 | `case "90d": setDateRange({ from: subDays(today, 90), to: today }); break;` | `src/pages/historico/HistoricoCompras.tsx` |
 | `case "lastMonth": { const lm = subMonths(today, 1); setDateRange({ from: startOfMonth(lm), to: endOfMonth(lm) }); break; }` | `src/pages/historico/HistoricoCompras.tsx` |
+| `return new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];` | `src/pages/recebimento/recebimentoHelpers.ts` |
 | `const diff = (new Date(emissao(sorted[i])!).getTime() - new Date(emissao(sorted[i - 1])!).getTime()) / (1000 * 60 * 60 * 24);` | `src/pages/recompra/RecompraInteligente.tsx` |
 | `const nextDate = new Date(lastDate.getTime() + avgInterval * 24 * 60 * 60 * 1000);` | `src/pages/recompra/RecompraInteligente.tsx` |
 | `if (nextDate <= new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)) {` | `src/pages/recompra/RecompraInteligente.tsx` |
@@ -2085,7 +2085,6 @@ _nenhum item encontrado_
 | Erro na comparação | `src/components/compras/PriceComparator.tsx` |
 | Produto necessário | `src/components/compras/PriceComparator.tsx` |
 | Quantidade inválida | `src/components/compras/PriceComparator.tsx` |
-| Erro ao registrar recebimento:  | `src/components/compras/ReceivingModal.tsx` |
 | ; import { cn } from  | `src/components/compras/SavingsGoalPanel.tsx` |
 | Request #${solicitacao.id} rejected | `src/components/compras/SolicitacaoCard.tsx` |
 | Erro ao registrar bonificação | `src/components/compras/SupplierBonificationsPanel.tsx` |
@@ -2265,6 +2264,7 @@ _nenhum item encontrado_
 | Conta temporariamente bloqueada. Aguarde ${formatCountdown(countdown)} | `src/pages/auth/Auth.tsx` |
 | Email ou senha incorretos. ${lockoutResult.remainingAttempts} tentativa(s) restante(s). | `src/pages/auth/Auth.tsx` |
 | Erro ao entrar com Google | `src/pages/auth/Auth.tsx` |
+| Esta senha foi encontrada em vazamentos de dados (Pwned Passwords). Por sua segurança, escolha outra senha. | `src/pages/auth/Auth.tsx` |
 | … +169 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
@@ -2283,7 +2283,7 @@ _nenhum item encontrado_
 | `granted` | `src/hooks/useRealPushNotifications.ts` |
 | `coordinator` | `src/pages/cotacao/Cotacao.tsx` |
 
-## K. Testes como especificação (2672 testes em 128 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2679 testes em 129 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2383,6 +2383,7 @@ _nenhum item encontrado_
 | `supabase/functions/scim-v2/conformance.test.ts` | 8 | SCIM POST /Users — 201 with SCIM schema and Location header · SCIM GET /Users/:id — 200 with full User representation · SCIM GET /Users — ListResponse envelope conforms to RFC 7644 §3.4.2 · SCIM PATCH /Users/:id — updates displayName via Operations array … |
 | `src/lib/__tests__/storageFiles.test.ts` | 7 | storageFiles · monta o caminho {tenant}/{usuário}/... exigido pelas policies · aceita o caminho salvo (formato atual) · extrai o caminho da URL pública antiga do mesmo bucket … |
 | `src/pages/historico/__tests__/historicoColors.test.ts` | 7 | COLORS · is an array · has 5 color entries · every entry is a non-empty string … |
+| `src/pages/recebimento/__tests__/pedidoComplementar.test.ts` | 7 | buildPendingLines · gera uma linha por item com saldo, com a quantidade restante · ignora itens totalmente recebidos · ignora item recebido acima do pedido, sem gerar saldo negativo … |
 | `src/hooks/__tests__/useDashboardKPIs.test.tsx` | 6 | useDashboardKPIs — parâmetro da organização · envia organizationId (grupo) como p_organization_id, nunca o tenantId · não chama a RPC sem organização no perfil · useDashboardKPIs — economia percentual sem arredondar … |
 | `src/hooks/__tests__/useXbzIntegration.cache.test.tsx` | 6 | useXbzIntegration — coalescing e cache · coalesce chamadas idempotentes concorrentes em uma única requisição · serve tabelas estáticas do cache na segunda chamada · não cacheia nem coalesce ações de escrita … |
 | `src/pages/catalogo-xbz/__tests__/xbzNetworkHealth.test.ts` | 6 | evaluateXbzNetworkHealth · permanece neutro sem amostra suficiente · sinaliza crítico abaixo do mínimo · sinaliza atenção entre mínimo e meta … |
@@ -2510,6 +2511,7 @@ _nenhum item encontrado_
 | Mínimo de amostras para classificar tendência (metade cheia de cada lado). */ | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
 | Desconto Editável */} | `src/pages/gerar-ordem/GerarOrdem.tsx` |
 | RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la. | `src/pages/kanban/KanbanWorkflow.tsx` |
+| * A regra foi escrita em `src/components/compras/ReceivingModal.tsx`, um | `src/pages/recebimento/pedidoComplementar.ts` |
 | Rate Limit Tab */} | `src/pages/seguranca/Seguranca.tsx` |
 | Validate: thresholds must be positive | `src/stores/slaSettingsStore.ts` |
 | Warning must be >= critical | `src/stores/slaSettingsStore.ts` |

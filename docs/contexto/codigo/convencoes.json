@@ -6,7 +6,7 @@
    "src/pages (53)"
   ],
   "componentes": [
-   "src/components (214)",
+   "src/components (213)",
    "src/pages (78)",
    "src/features (33)"
   ],
@@ -21,7 +21,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (103)",
+   "co-localizado (__tests__) (104)",
    "outro (39)",
    "co-localizado (*.test) (21)"
   ],
@@ -46,7 +46,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (328)"
+  ".tsx (327)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(recebimento): gera pedido complementar com o saldo do recebimento parcial (#137)",
    "security(telemetria): tenant do corpo nao sobrepoe o do usuario e limites de payload (#134)",
    "fix(banco): DEFAULT sentinela nas colunas da cadeia de hash de audit_logs (#133)",
    "feat(seguranca): trilha de auditoria append-only com hash encadeado verificavel (#130)",
-   "fix(banco): telemetria passa a ter retencao unica de 90 dias (#129)",
-   "fix(banco): remove cleanup_old_audit_logs orfa e quebrada (#128)"
+   "fix(banco): telemetria passa a ter retencao unica de 90 dias (#129)"
   ]
  },
  "pr_template": null,

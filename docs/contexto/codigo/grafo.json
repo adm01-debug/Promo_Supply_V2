@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 596,
- "arestas": 2649,
+ "arestas": 2645,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 175
+   "importado_por": 174
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 169
+   "importado_por": 168
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -26,11 +26,11 @@
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
-   "importado_por": 87
+   "importado_por": 86
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 70
+   "importado_por": 69
   },
   {
    "arquivo": "src/features/auth/index.ts",
@@ -42,11 +42,11 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 58
+   "importado_por": 57
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 56
+   "importado_por": 55
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 36
+   "importado_por": 35
   },
   {
    "arquivo": "supabase/functions/_shared/security.ts",
@@ -129,11 +129,11 @@
    "importado_por": 13
   },
   {
-   "arquivo": "src/components/organisms/ElitePageWrapper.tsx",
-   "importado_por": 11
+   "arquivo": "src/components/ui/checkbox.tsx",
+   "importado_por": 12
   },
   {
-   "arquivo": "src/components/ui/checkbox.tsx",
+   "arquivo": "src/components/organisms/ElitePageWrapper.tsx",
    "importado_por": 11
   },
   {
@@ -190,7 +190,6 @@
   "src/components/compras/HistoricoComprasModal.tsx",
   "src/components/compras/MainLayout.tsx",
   "src/components/compras/OrderPreviewModal.tsx",
-  "src/components/compras/ReceivingModal.tsx",
   "src/components/compras/SourcingHistoryConsole.tsx",
   "src/components/fornecedores/FornecedorMobileCard.tsx",
   "src/components/molecules/EliteFormField.tsx",

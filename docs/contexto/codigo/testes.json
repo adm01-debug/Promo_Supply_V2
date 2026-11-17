@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 173,
+ "total": 174,
  "por_tipo": {
   "contrato": 5,
   "e2e": 9,
   "pytest": 2,
-  "unit": 157
+  "unit": 158
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 103
+   "arquivos": 104
   },
   {
    "padrao": "outro",
@@ -1170,6 +1170,15 @@
    "casos": 22
   },
   {
+   "arquivo": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/pages/recebimento/recebimentoHelpers.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/pages/recebimento/__tests__/recebimentoHelpers.test.ts",
    "tipo": "unit",
    "linhas": 178,
@@ -1670,7 +1679,7 @@
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": 1,
   "src/pages/historico/HistoricoHelpers.tsx": 2,
   "src/pages/portal-fornecedor/portalFornecedorData.ts": 1,
-  "src/pages/recebimento/recebimentoHelpers.ts": 1,
+  "src/pages/recebimento/recebimentoHelpers.ts": 2,
   "src/pages/relatorio-negociacoes/relatorioNegociacoesData.ts": 1,
   "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts": 1,
   "src/pages/solicitacoes/solicitacoesHelpers.ts": 1,

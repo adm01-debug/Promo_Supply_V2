@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e893ae6ed437bdcc2ebc4f2b527c91f1d969bc02",
+  "sha": "efc2e5fb5b9e911a03980d81ea47330a43869bc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 20:21 UTC",
-  "files_total": 1228,
-  "code_files": 1085,
-  "code_lines": 187580,
+  "generated_at": "2026-11-17 20:28 UTC",
+  "files_total": 1229,
+  "code_files": 1086,
+  "code_lines": 187480,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "af05eb800fd58f46",
+ "facts_hash": "b804cf1aba88ee5a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -242,8 +242,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 352,
-   ".tsx": 346,
+   ".ts": 354,
+   ".tsx": 345,
    ".sql": 314,
    ".mjs": 66,
    ".py": 5,
@@ -33060,7 +33060,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 294,
+  "components_count": 293,
   "hooks": [
    {
     "name": "useContacts",
@@ -33930,8 +33930,8 @@
   },
   {
    "module": "src/components",
-   "files": 260,
-   "lines": 48676,
+   "files": 259,
+   "lines": 48369,
    "tables": [
     "approval_workflows",
     "blocked_countries",
@@ -34124,7 +34124,6 @@
     "src/components/compras/PurchaseClimateWidget.tsx",
     "src/components/compras/QualificationHistoryTimeline.tsx",
     "src/components/compras/RankingCotacoes.tsx",
-    "src/components/compras/ReceivingModal.tsx",
     "src/components/compras/RiskHeatMap.tsx",
     "src/components/compras/SLABySupplierAnalysis.tsx",
     "src/components/compras/SLADistributionChart.tsx",
@@ -34133,7 +34132,8 @@
     "src/components/compras/SolicitacaoKanban.tsx",
     "src/components/compras/SourcingHistoryConsole.tsx",
     "src/components/compras/SourcingIntelligenceWidget.tsx",
-    "src/components/compras/SpendAnalytics.tsx"
+    "src/components/compras/SpendAnalytics.tsx",
+    "src/components/compras/StatusTimeline.tsx"
    ]
   },
   {
@@ -34797,8 +34797,8 @@
   },
   {
    "module": "src/pages",
-   "files": 120,
-   "lines": 27808,
+   "files": 122,
+   "lines": 28015,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -36275,14 +36275,6 @@
     ]
    },
    "pedido_itens": {
-    "update": [
-     "src/components/compras/ReceivingModal.tsx",
-     "src/pages/pedidos/PedidoDetailsDialog.tsx",
-     "src/pages/recebimento/RecebimentoOffline.tsx"
-    ],
-    "ref": [
-     "src/components/compras/ReceivingModal.tsx"
-    ],
     "select": [
      "src/components/compras/SpendAnalytics.tsx",
      "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
@@ -36292,6 +36284,13 @@
     ],
     "insert": [
      "src/features/pedidos/hooks/usePedidos.ts"
+    ],
+    "update": [
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
+     "src/pages/recebimento/RecebimentoOffline.tsx"
+    ],
+    "ref": [
+     "src/pages/recebimento/pedidoComplementar.ts"
     ]
    },
    "pedidos": {
@@ -36302,7 +36301,6 @@
      "src/components/compras/CriticalAlertsBar.tsx",
      "src/components/compras/HistoricoComprasModal.tsx",
      "src/components/compras/PurchaseClimateWidget.tsx",
-     "src/components/compras/ReceivingModal.tsx",
      "src/components/compras/SupplierAlertsPanel.tsx",
      "src/components/compras/SupplierRankingPanel.tsx",
      "src/components/compras/SupplierRiskAnalysis.tsx",
@@ -36320,6 +36318,7 @@
      "src/pages/documentos/DocumentosFiscais.tsx",
      "src/pages/portal-fornecedor/portalFornecedorData.ts",
      "src/pages/recebimento/RecebimentoOffline.tsx",
+     "src/pages/recebimento/pedidoComplementar.ts",
      "src/pages/relatorios/Relatorios.tsx",
      "supabase/functions/check-sla-alerts/index.ts",
      "supabase/functions/weekly-report/index.ts",
@@ -36329,11 +36328,11 @@
      "scripts/ci/inventario-types/banco.unit.mjs",
      "scripts/ci/inventario-types/gates.unit.mjs",
      "scripts/ci/inventario-types/repo.unit.mjs",
-     "src/components/compras/ReceivingModal.tsx",
      "src/pages/recebimento/RecebimentoOffline.tsx"
     ],
     "insert": [
      "src/features/pedidos/hooks/usePedidos.ts",
+     "src/pages/recebimento/pedidoComplementar.ts",
      "tests-rls/rls-isolation.test.ts"
     ],
     "update": [
@@ -36341,7 +36340,8 @@
      "src/pages/recebimento/RecebimentoOffline.tsx"
     ],
     "delete": [
-     "src/features/pedidos/hooks/usePedidos.ts"
+     "src/features/pedidos/hooks/usePedidos.ts",
+     "src/pages/recebimento/pedidoComplementar.ts"
     ]
    },
    "penalty_escalation_config": {
@@ -38231,7 +38231,6 @@
    ],
    "generate_sequential_number": [
     "src/components/compras/NovaSolicitacaoModal.tsx",
-    "src/components/compras/ReceivingModal.tsx",
     "src/features/cotacoes/hooks/useCotacoes.ts",
     "src/features/pedidos/hooks/usePedidos.ts",
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -38240,6 +38239,7 @@
     "src/hooks/useLicitacoes.ts",
     "src/hooks/usePagamentos.ts",
     "src/lib/supabaseRpc.ts",
+    "src/pages/recebimento/pedidoComplementar.ts",
     "supabase/functions/punchout-receive/index.ts"
    ],
    "get_compras_dashboard_metrics": [
@@ -39707,10 +39707,6 @@
     "msg": "Quantidade inválida"
    },
    {
-    "file": "src/components/compras/ReceivingModal.tsx",
-    "msg": "Erro ao registrar recebimento: "
-   },
-   {
     "file": "src/components/compras/SavingsGoalPanel.tsx",
     "msg": ";\nimport { cn } from "
    },
@@ -40564,6 +40560,10 @@
    },
    {
     "file": "src/pages/recebimento/RecebimentoOffline.tsx",
+    "msg": "Pedido complementar nao gerado: pedido original sem empresa definida"
+   },
+   {
+    "file": "src/pages/recebimento/RecebimentoOffline.tsx",
     "msg": "Sem conexão — modo offline ativo"
    },
    {
@@ -41393,6 +41393,10 @@
    {
     "file": "src/pages/kanban/KanbanWorkflow.tsx",
     "text": "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la."
+   },
+   {
+    "file": "src/pages/recebimento/pedidoComplementar.ts",
+    "text": "* A regra foi escrita em `src/components/compras/ReceivingModal.tsx`, um"
    },
    {
     "file": "src/pages/seguranca/Seguranca.tsx",
@@ -55016,10 +55020,6 @@
     "line": "await new Promise(r => setTimeout(r, 1500));"
    },
    {
-    "file": "src/components/compras/ReceivingModal.tsx",
-    "line": "data_previsao: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split(\"T\")[0],"
-   },
-   {
     "file": "src/components/compras/SLADistributionChart.tsx",
     "line": "const daysUntil = Math.ceil((deadline.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));"
    },
@@ -55202,6 +55202,10 @@
    {
     "file": "src/pages/historico/HistoricoCompras.tsx",
     "line": "case \"lastMonth\": { const lm = subMonths(today, 1); setDateRange({ from: startOfMonth(lm), to: endOfMonth(lm) }); break; }"
+   },
+   {
+    "file": "src/pages/recebimento/recebimentoHelpers.ts",
+    "line": "return new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split(\"T\")[0];"
    },
    {
     "file": "src/pages/recompra/RecompraInteligente.tsx",
@@ -64354,6 +64358,34 @@
    {
     "file": "src/pages/portal-fornecedor/__tests__/portalFornecedorData.test.ts",
     "name": "all labels are unique across statusCotacao"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    "name": "buildPendingLines"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    "name": "gera uma linha por item com saldo, com a quantidade restante"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    "name": "ignora itens totalmente recebidos"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    "name": "ignora item recebido acima do pedido, sem gerar saldo negativo"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    "name": "usa "
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    "name": "defaultForecastDate"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    "name": "devolve a data de 7 dias a frente em YYYY-MM-DD"
    },
    {
     "file": "src/pages/recebimento/__tests__/recebimentoHelpers.test.ts",
@@ -89841,59 +89873,6 @@
     "Sum must equal 100% for precise calculation."
    ]
   },
-  "src/components/compras/ReceivingModal.tsx": {
-   "path": "src/components/compras/ReceivingModal.tsx",
-   "lines": 307,
-   "exports": [
-    "function ReceivingModal"
-   ],
-   "tables": [
-    {
-     "table": "pedido_itens",
-     "op": "update"
-    },
-    {
-     "table": "pedidos",
-     "op": "ref"
-    },
-    {
-     "table": "pedidos",
-     "op": "select"
-    },
-    {
-     "table": "pedidos",
-     "op": "ref"
-    },
-    {
-     "table": "pedido_itens",
-     "op": "ref"
-    }
-   ],
-   "table_cols": {
-    "pedido_itens": [
-     "id"
-    ],
-    "pedidos": [
-     "condicao_pagamento",
-     "cotacao_id",
-     "endereco_entrega",
-     "fornecedor_id",
-     "id",
-     "observacoes",
-     "solicitacao_id",
-     "tenant_id"
-    ]
-   },
-   "rpc": [
-    "generate_sequential_number"
-   ],
-   "errors": [
-    "Erro ao registrar recebimento: "
-   ],
-   "temporal": [
-    "data_previsao: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split(\"T\")[0],"
-   ]
-  },
   "src/components/compras/RiskHeatMap.tsx": {
    "path": "src/components/compras/RiskHeatMap.tsx",
    "lines": 269,
@@ -103258,7 +103237,7 @@
   },
   "src/pages/recebimento/RecebimentoOffline.tsx": {
    "path": "src/pages/recebimento/RecebimentoOffline.tsx",
-   "lines": 391,
+   "lines": 408,
    "exports": [
     "function RecebimentoOffline"
    ],
@@ -103298,6 +103277,7 @@
    },
    "errors": [
     "Erro ao buscar pedidos",
+    "Pedido complementar nao gerado: pedido original sem empresa definida",
     "Sem conexão — modo offline ativo"
    ],
    "status_values": [
@@ -103315,14 +103295,57 @@
   },
   "src/pages/recebimento/ReceivingFormView.tsx": {
    "path": "src/pages/recebimento/ReceivingFormView.tsx",
-   "lines": 181,
+   "lines": 204,
    "exports": [
     "function ReceivingFormView"
    ]
   },
+  "src/pages/recebimento/pedidoComplementar.ts": {
+   "path": "src/pages/recebimento/pedidoComplementar.ts",
+   "lines": 100,
+   "exports": [
+    "interface ComplementaryResult",
+    "function createComplementaryOrder"
+   ],
+   "tables": [
+    {
+     "table": "pedidos",
+     "op": "select"
+    },
+    {
+     "table": "pedidos",
+     "op": "insert,select"
+    },
+    {
+     "table": "pedido_itens",
+     "op": "ref"
+    },
+    {
+     "table": "pedidos",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "pedidos": [
+     "condicao_pagamento",
+     "cotacao_id",
+     "endereco_entrega",
+     "fornecedor_id",
+     "id",
+     "solicitacao_id",
+     "tenant_id"
+    ]
+   },
+   "rpc": [
+    "generate_sequential_number"
+   ],
+   "rule_comments": [
+    "* A regra foi escrita em `src/components/compras/ReceivingModal.tsx`, um"
+   ]
+  },
   "src/pages/recebimento/recebimentoHelpers.ts": {
    "path": "src/pages/recebimento/recebimentoHelpers.ts",
-   "lines": 57,
+   "lines": 88,
    "exports": [
     "interface PendingOrder",
     "interface OrderItem",
@@ -103332,7 +103355,27 @@
     "function saveOfflineEntries",
     "const ORDERS_CACHE_KEY",
     "function getCachedOrders",
-    "function saveCachedOrders"
+    "function saveCachedOrders",
+    "interface PendingLine",
+    "function buildPendingLines",
+    "function defaultForecastDate"
+   ],
+   "temporal": [
+    "return new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split(\"T\")[0];"
+   ]
+  },
+  "src/pages/recebimento/__tests__/pedidoComplementar.test.ts": {
+   "path": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "buildPendingLines",
+    "gera uma linha por item com saldo, com a quantidade restante",
+    "ignora itens totalmente recebidos",
+    "ignora item recebido acima do pedido, sem gerar saldo negativo",
+    "usa ",
+    "defaultForecastDate",
+    "devolve a data de 7 dias a frente em YYYY-MM-DD"
    ]
   },
   "src/pages/recebimento/__tests__/recebimentoHelpers.test.ts": {
@@ -110981,10 +111024,24 @@
   }
  },
  "git": {
-  "sha": "e893ae6ed437bdcc2ebc4f2b527c91f1d969bc02",
+  "sha": "efc2e5fb5b9e911a03980d81ea47330a43869bc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "efc2e5f",
+    "date": "2026-11-17",
+    "author": "adm01-debug",
+    "subject": "feat(recebimento): gera pedido complementar com o saldo do recebimento parcial (#137)",
+    "files": [
+     "src/components/compras/ReceivingModal.tsx",
+     "src/pages/recebimento/RecebimentoOffline.tsx",
+     "src/pages/recebimento/ReceivingFormView.tsx",
+     "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+     "src/pages/recebimento/pedidoComplementar.ts",
+     "src/pages/recebimento/recebimentoHelpers.ts"
+    ]
+   },
    {
     "sha": "e893ae6",
     "date": "2026-11-17",
@@ -111290,15 +111347,6 @@
      "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
      "supabase/functions/dependency-health/index.ts"
     ]
-   },
-   {
-    "sha": "bc6c6ca",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(db): corrige mojibake em sourcing_event_lots.nome (#97)",
-    "files": [
-     "supabase/migrations/20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -111347,6 +111395,30 @@
     2
    ],
    [
+    "src/components/compras/ReceivingModal.tsx",
+    1
+   ],
+   [
+    "src/pages/recebimento/RecebimentoOffline.tsx",
+    1
+   ],
+   [
+    "src/pages/recebimento/ReceivingFormView.tsx",
+    1
+   ],
+   [
+    "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    1
+   ],
+   [
+    "src/pages/recebimento/pedidoComplementar.ts",
+    1
+   ],
+   [
+    "src/pages/recebimento/recebimentoHelpers.ts",
+    1
+   ],
+   [
     "supabase/functions/_shared/logLevel.test.ts",
     1
    ],
@@ -111356,30 +111428,6 @@
    ],
    [
     "supabase/functions/telemetry/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261117220000_audit_logs_hash_defaults.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261117200000_telemetria_retencao_unica_90_dias.sql",
-    1
-   ],
-   [
-    "DOCS/MELHORIAS_PENDENTES.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261117190000_remove_cleanup_old_audit_logs_quebrado.sql",
-    1
-   ],
-   [
-    ".github/workflows/contexto.yml",
     1
    ]
   ]

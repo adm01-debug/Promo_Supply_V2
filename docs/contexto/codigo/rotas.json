@@ -4175,7 +4175,8 @@
     "user_tenants"
    ],
    "rpcs": [
-    "current_tenant_id"
+    "current_tenant_id",
+    "generate_sequential_number"
    ],
    "edges": [
     "telemetry"
@@ -4185,7 +4186,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,

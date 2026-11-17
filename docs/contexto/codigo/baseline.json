@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e893ae6ed437bdcc2ebc4f2b527c91f1d969bc02",
+  "commit": "efc2e5fb5b9e911a03980d81ea47330a43869bc7",
   "branch": "main",
-  "data_commit": "2026-11-17T17:14:24-03:00",
+  "data_commit": "2026-11-17T17:26:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "efc2e5f",
+    "data": "2026-11-17",
+    "assunto": "feat(recebimento): gera pedido complementar com o saldo do recebimento parcial (#137)"
+   },
    {
     "sha": "e893ae6",
     "data": "2026-11-17",
@@ -126,18 +131,13 @@
     "sha": "1859e20",
     "data": "2026-11-17",
     "assunto": "fix(punchout): corrige insert de solicitacao contra o schema real (#107)"
-   },
-   {
-    "sha": "6773fbd",
-    "data": "2026-11-17",
-    "assunto": "fix(punchout): desbloqueia recebimento de carrinho rejeitado por 409 (#106)"
    }
   ],
-  "arquivos_mudados_7d": 276,
+  "arquivos_mudados_7d": 280,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "supabase/functions/punchout-receive",
@@ -154,6 +154,10 @@
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 9
+   },
+   {
+    "pasta": "src/pages/recebimento",
+    "mudancas": 7
    },
    {
     "pasta": "docs/ci/README.md",
@@ -189,10 +193,6 @@
    },
    {
     "pasta": ".github/workflows/notifica-falha-main.yml",
-    "mudancas": 4
-   },
-   {
-    "pasta": "docs/agentes/mapa-repo.md",
     "mudancas": 4
    }
   ],
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 108
+    "commits": 109
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1227,
-  "arquivos_codigo": 769,
-  "linhas_codigo": 161798,
+  "arquivos_total": 1228,
+  "arquivos_codigo": 770,
+  "linhas_codigo": 161698,
   "rotas": 55,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 48,
   "modulos": 86,
-  "componentes": 328,
+  "componentes": 327,
   "hooks": 89,
   "edge_functions": 37,
   "tabelas": 163,
   "migrations": 312,
   "cron_jobs": 70,
-  "testes": 173,
+  "testes": 174,
   "workflows": 10,
   "scripts": 49,
   "docs_md": 76
@@ -419,8 +419,8 @@
    "linhas": 91
   },
   "src/components": {
-   "arquivos": 260,
-   "linhas": 48676
+   "arquivos": 259,
+   "linhas": 48369
   },
   "src/features": {
    "arquivos": 64,
@@ -447,8 +447,8 @@
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 120,
-   "linhas": 27808
+   "arquivos": 122,
+   "linhas": 28015
   },
   "src/routes": {
    "arquivos": 1,
@@ -762,7 +762,6 @@
    "src/components/atoms/PreloadLink.tsx",
    "src/components/compras/HistoricoComprasModal.tsx",
    "src/components/compras/OrderPreviewModal.tsx",
-   "src/components/compras/ReceivingModal.tsx",
    "src/components/compras/SourcingHistoryConsole.tsx",
    "src/components/fornecedores/FornecedorMobileCard.tsx",
    "src/components/molecules/EliteFormField.tsx",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e893ae6ed437bdcc2ebc4f2b527c91f1d969bc02` (2026-11-17T17:14:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `efc2e5fb5b9e911a03980d81ea47330a43869bc7` (2026-11-17T17:26:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (698), SQL (314), Markdown (76), JavaScript (68), JSON (24), YAML (11), Shell (7), CSS (6)
+- linguagens: TypeScript (699), SQL (314), Markdown (76), JavaScript (68), JSON (24), YAML (11), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1227 |
-| arquivos_codigo | 769 |
-| linhas_codigo | 161798 |
+| arquivos_total | 1228 |
+| arquivos_codigo | 770 |
+| linhas_codigo | 161698 |
 | rotas | 55 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 48 |
 | modulos | 86 |
-| componentes | 328 |
+| componentes | 327 |
 | hooks | 89 |
 | edge_functions | 37 |
 | tabelas | 163 |
 | migrations | 312 |
 | cron_jobs | 70 |
-| testes | 173 |
+| testes | 174 |
 | workflows | 10 |
 | scripts | 49 |
 | docs_md | 76 |
 
 ## Onde ficam as coisas
 - telas: src/pages (53)
-- componentes: src/components (214), src/pages (78), src/features (33)
+- componentes: src/components (213), src/pages (78), src/features (33)
 - hooks: src/hooks (60), src/features (11), src/components (10)
 - servicos_logica: src/lib (23), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (103), outro (39), co-localizado (*.test) (21)
+- testes: co-localizado (__tests__) (104), outro (39), co-localizado (*.test) (21)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (17), scripts/types-sync (7), scripts/inventario (5)
@@ -71,7 +71,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 9 | 5 | 1 | 7 |
-| components/compras | 0 | 0 | 103 | 80 | 6 | 58 |
+| components/compras | 0 | 0 | 102 | 80 | 6 | 58 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 9 | 12 | 1 | 9 |
 | components/security | 0 | 0 | 15 | 9 | 3 | 18 |
@@ -111,7 +111,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/pedidos | 1 | 1 | 3 | 13 | 1 | 8 |
 | pages/portal-fornecedor | 0 | 1 | 2 | 78 | 6 | 55 |
 | pages/qualificacao | 1 | 1 | 1 | 78 | 6 | 58 |
-| pages/recebimento | 1 | 1 | 3 | 3 | 1 | 5 |
+| pages/recebimento | 1 | 1 | 4 | 3 | 1 | 5 |
 | pages/recompra | 1 | 1 | 1 | 3 | 1 | 7 |
 | pages/relatorio-negociacoes | 1 | 1 | 3 | 5 | 1 | 9 |
 | pages/relatorios | 1 | 1 | 2 | 4 | 2 | 5 |
@@ -316,7 +316,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 51 — ex.: active_sessions, approval_delegations, approval_hierarchy
 - rpcs_sem_definicao: 0
-- componentes_orfaos: 13 — ex.: src/components/atoms/EliteImage.tsx, src/components/atoms/PreloadLink.tsx, src/components/compras/HistoricoComprasModal.tsx
+- componentes_orfaos: 12 — ex.: src/components/atoms/EliteImage.tsx, src/components/atoms/PreloadLink.tsx, src/components/compras/HistoricoComprasModal.tsx
 - componentes_com_nome_duplicado: 10 — ex.: AnimatedCounter, COLORS, Confetti
 - scripts_orfaos: 0
 - arquivos_nao_lidos_por_tamanho: 0
@@ -406,6 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-17 `efc2e5f` feat(recebimento): gera pedido complementar com o saldo do recebimento parcial (#137)
 - 2026-11-17 `e893ae6` security(telemetria): tenant do corpo nao sobrepoe o do usuario e limites de payload (#134)
 - 2026-11-17 `dbb16b9` fix(banco): DEFAULT sentinela nas colunas da cadeia de hash de audit_logs (#133)
 - 2026-11-17 `ac3956e` feat(seguranca): trilha de auditoria append-only com hash encadeado verificavel (#130)
@@ -420,7 +421,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `3cbf20c` fix(workflow): popula as etapas dos templates de aprovacao (#122)
 - 2026-11-17 `f436bcc` fix(edge): destrava aprovacao e fiscal, que falhavam em 100% das chamadas (#121)
 - 2026-11-17 `beb31ff` feat(ops): guard pega canal Realtime que nao fecha ao sair da tela (#120)
-- 2026-11-17 `e29c73c` fix(db): corrige rotinas de alerta e agenda scan de particionamento (#118)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
