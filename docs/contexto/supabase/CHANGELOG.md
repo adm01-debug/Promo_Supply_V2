@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-17 22:12 UTC
+
+- **cron jobs** alterado (3): `31:spot-api-sync-catalog`, `32:spot-api-sync-customization`, `33:spot-api-sync-stock`
+
 ## 2026-11-17 21:12 UTC
 
 - **cron jobs** removido (4): `15:cleanup-wal-rate-snapshots`, `4:cleanup-deadlock-snapshots`, `6:cleanup-geo-access-logs`, `7:cleanup-query-telemetry`

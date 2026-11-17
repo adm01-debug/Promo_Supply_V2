@@ -36239,7 +36239,7 @@
           "username": "postgres"
         },
         {
-          "active": false,
+          "active": true,
           "command": "SELECT public._invoke_spot_sync('syncCatalog');",
           "database": "postgres",
           "jobid": 31,
@@ -36248,7 +36248,7 @@
           "username": "postgres"
         },
         {
-          "active": false,
+          "active": true,
           "command": "SELECT public._invoke_spot_sync('syncCustomization');",
           "database": "postgres",
           "jobid": 32,
@@ -36257,7 +36257,7 @@
           "username": "postgres"
         },
         {
-          "active": false,
+          "active": true,
           "command": "SELECT public._invoke_spot_sync('syncStock');",
           "database": "postgres",
           "jobid": 33,
