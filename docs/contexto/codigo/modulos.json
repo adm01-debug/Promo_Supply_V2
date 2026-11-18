@@ -3279,7 +3279,7 @@
    "modulo": "pages/admin",
    "arquivos": 14,
    "testes": 2,
-   "linhas": 5075,
+   "linhas": 5264,
    "itens_menu": [
     "Dep. Health",
     "Documentação",
@@ -3311,6 +3311,9 @@
     "useAuth",
     "useFeedback",
     "useFeedbackPreferences",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useRealtimeSubscription",
     "useToast"
    ],
    "hooks_definidos": [],
@@ -3321,15 +3324,18 @@
     "health-dashboard",
     "migrate-storage-paths",
     "process-solicitacao-neural",
+    "punchout-encrypt",
     "punchout-setup",
     "scim-v2",
     "telemetry"
    ],
    "tabelas": [
     "alert_subscriptions",
+    "audit_logs",
     "erp_connections",
     "erp_sync_log",
     "fiscal_events",
+    "fornecedores",
     "health_scan_runs",
     "profiles",
     "punchout_catalogs",
@@ -3350,6 +3356,8 @@
     "alerts_severity_timeseries",
     "count_legacy_storage_urls",
     "current_tenant_id",
+    "generate_sequential_number",
+    "get_fornecedores_kpis",
     "resolve_alert"
    ],
    "buckets": [],
@@ -3370,6 +3378,7 @@
      "health-dashboard",
      "migrate-storage-paths",
      "process-solicitacao-neural",
+     "punchout-encrypt",
      "punchout-setup",
      "scim-v2"
     ],
@@ -7297,6 +7306,7 @@
     "migrate-storage-paths",
     "process-invoice-idp",
     "process-solicitacao-neural",
+    "punchout-encrypt",
     "punchout-setup",
     "scim-v2",
     "spot-proxy",

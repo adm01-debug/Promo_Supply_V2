@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `960f965a1fd93db348246c79639fcd1d2df7ad8f` (2026-11-17T17:34:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e94b12f0c825db6f79c924ae4901f758f7436d83` (2026-11-18T09:34:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (699), SQL (315), Markdown (76), JavaScript (68), JSON (24), YAML (11), Shell (7), CSS (6)
+- linguagens: TypeScript (700), SQL (315), Markdown (76), JavaScript (68), JSON (24), YAML (11), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1229 |
-| arquivos_codigo | 770 |
-| linhas_codigo | 161698 |
+| arquivos_total | 1230 |
+| arquivos_codigo | 771 |
+| linhas_codigo | 162036 |
 | rotas | 55 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -44,7 +44,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 86 |
 | componentes | 327 |
 | hooks | 89 |
-| edge_functions | 37 |
+| edge_functions | 38 |
 | tabelas | 163 |
 | migrations | 313 |
 | cron_jobs | 70 |
@@ -82,7 +82,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib | 0 | 0 | 23 | 53 | 5 | 46 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/acompanhamento | 1 | 1 | 2 | 6 | 1 | 4 |
-| pages/admin | 10 | 11 | 14 | 4 | 9 | 16 |
+| pages/admin | 10 | 11 | 14 | 7 | 10 | 18 |
 | pages/admin-telemetria | 1 | 1 | 2 | 2 | 2 | 3 |
 | pages/aprovacoes | 1 | 1 | 2 | 10 | 1 | 11 |
 | pages/auditoria | 1 | 1 | 1 | 2 | 1 | 1 |
@@ -205,6 +205,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `migrate-storage-paths` — tabelas: profiles; chamada por 1 arquivo(s) do front
 - `process-invoice-idp` — tabelas: -; chamada por 1 arquivo(s) do front
 - `process-outbox` — tabelas: integration_outbox, system_alerts; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `punchout-encrypt` — tabelas: user_tenants; chamada por 1 arquivo(s) do front
 - `punchout-receive` — tabelas: profiles, punchout_sessions, solicitacoes; chamada por 0 arquivo(s) do front
 - `punchout-setup` — tabelas: punchout_catalogs, punchout_sessions, user_tenants; chamada por 1 arquivo(s) do front
 - `run-audit` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -296,7 +297,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, i18next, react-query, zod
-- hosts mais citados: api.resend.com, wa.me, ws.spotgifts.com.br, www.spotgifts.com.br, ai.gateway.lovable.dev, api.pwnedpasswords.com, example.okta.com, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, raw.githubusercontent.com, xml.cxml.org
+- hosts mais citados: api.resend.com, wa.me, ws.spotgifts.com.br, www.spotgifts.com.br, ai.gateway.lovable.dev, api.pwnedpasswords.com, example.okta.com, fornecedor.com.br, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, raw.githubusercontent.com, xml.cxml.org
 - webhooks recebidos: migrate-helper
 - env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, LOVABLE_API_KEY, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL, VITE_BITRIX_WEBHOOK_URL
 
@@ -406,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-18 `e94b12f` feat(punchout): habilita cadastro e edição de catálogos (#139)
 - 2026-11-17 `960f965` fix(banco): fonte unica de retencao e marcacao das funcoes nao agendadas (#135)
 - 2026-11-17 `efc2e5f` feat(recebimento): gera pedido complementar com o saldo do recebimento parcial (#137)
 - 2026-11-17 `e893ae6` security(telemetria): tenant do corpo nao sobrepoe o do usuario e limites de payload (#134)
@@ -420,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `8633808` ci(edge): deploya as edge functions automaticamente no merge para main (#123)
 - 2026-11-17 `3ec772f` feat: transforma a issue de paridade em aviso por e-mail (#119)
 - 2026-11-17 `3cbf20c` fix(workflow): popula as etapas dos templates de aprovacao (#122)
-- 2026-11-17 `f436bcc` fix(edge): destrava aprovacao e fiscal, que falhavam em 100% das chamadas (#121)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

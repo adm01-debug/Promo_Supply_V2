@@ -441,28 +441,53 @@
    "definida_em": "src/routes/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useCallback",
+    "useContext",
     "useEffect",
     "useFeedback",
     "useFeedbackPreferences",
-    "useQuery"
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useMemo",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeSubscription",
+    "useRef",
+    "useState"
    ],
    "hooks_locais": [
+    "useAuth",
     "useFeedback",
-    "useFeedbackPreferences"
+    "useFeedbackPreferences",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useRealtimeSubscription"
    ],
    "tabelas": [
-    "punchout_catalogs"
+    "audit_logs",
+    "fornecedores",
+    "profiles",
+    "punchout_catalogs",
+    "user_roles",
+    "user_tenants"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number",
+    "get_fornecedores_kpis"
+   ],
    "edges": [
+    "punchout-encrypt",
     "punchout-setup",
     "telemetry"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 9
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,

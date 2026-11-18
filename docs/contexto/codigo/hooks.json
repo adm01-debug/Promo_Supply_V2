@@ -303,7 +303,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/TenantSwitcher.tsx",
@@ -1188,9 +1188,10 @@
     "useRealtimeSubscription"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/features/layout/components/SupplierChat.tsx",
+    "src/pages/admin/PunchOutCatalogs.tsx",
     "src/pages/cotacao/Cotacao.tsx",
     "src/pages/devolucoes/DevolucoesModals.tsx",
     "src/pages/fornecedores/Fornecedores.tsx",

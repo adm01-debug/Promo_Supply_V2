@@ -20395,6 +20395,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [
     "_shared",
+    "punchout-encrypt",
     "punchout-setup"
    ],
    "triggers": [],
@@ -23353,7 +23354,7 @@
   {
    "nome": "has_role",
    "definida": true,
-   "usada_em": 5
+   "usada_em": 6
   },
   {
    "nome": "is_account_locked",

@@ -2806,7 +2806,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "orfao": false
   },
   {
@@ -3077,7 +3077,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 69,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -3120,7 +3120,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "orfao": false
   },
   {
@@ -3221,7 +3221,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 54,
+   "usado_por": 55,
    "orfao": false
   },
   {
@@ -3434,7 +3434,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -4253,13 +4253,17 @@
     "PunchOutCatalogs"
    ],
    "export_default": "PunchOutCatalogs",
-   "linhas": 106,
+   "linhas": 295,
    "dominio": "pages/admin",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth",
+    "useFornecedores"
+   ],
    "tabelas": [
     "punchout_catalogs"
    ],
    "edges": [
+    "punchout-encrypt",
     "punchout-setup"
    ],
    "usado_por": 1,

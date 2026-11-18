@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "960f965a1fd93db348246c79639fcd1d2df7ad8f",
+  "sha": "e94b12f0c825db6f79c924ae4901f758f7436d83",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-17 20:38 UTC",
-  "files_total": 1230,
-  "code_files": 1087,
-  "code_lines": 187580,
+  "generated_at": "2026-11-18 12:35 UTC",
+  "files_total": 1231,
+  "code_files": 1088,
+  "code_lines": 187918,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "63824ee5276e7a11",
+ "facts_hash": "d54bba9a85f8d171",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -242,7 +242,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 354,
+   ".ts": 355,
    ".tsx": 345,
    ".sql": 315,
    ".mjs": 66,
@@ -31703,6 +31703,31 @@
     "idempotency": false
    },
    {
+    "name": "punchout-encrypt",
+    "file": "supabase/functions/punchout-encrypt/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "user_tenants"
+    ],
+    "env": [
+     "PSV2_ENCRYPTION_KEY",
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Cifra o shared_secret do PunchOut com a chave mestra do servidor. O segredo nunca transita em texto claro no banco nem sai cifrado para o browser em formato legivel. O front envia o plaintext (HTTPS) apenas no instante do cadastro/ediÃ§Ã£o; a edge devolve `enc::v1::aesgcm:<payload>` que Ã© o que rea …",
+    "errors": [
+     "PSV2_ENCRYPTION_KEY ausente ou muito curta (mÃ­n. 32 chars)"
+    ],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "punchout-receive",
     "file": "supabase/functions/punchout-receive/index.ts",
     "methods": [
@@ -34799,7 +34824,7 @@
   {
    "module": "src/pages",
    "files": 122,
-   "lines": 28015,
+   "lines": 28204,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -35198,8 +35223,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 74,
-   "lines": 13533,
+   "files": 75,
+   "lines": 13682,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -35338,6 +35363,7 @@
     "supabase/functions/migrate-storage-paths/index.ts",
     "supabase/functions/process-invoice-idp/index.ts",
     "supabase/functions/process-outbox/index.ts",
+    "supabase/functions/punchout-encrypt/index.ts",
     "supabase/functions/punchout-receive/index.ts",
     "supabase/functions/punchout-receive/session.test.ts",
     "supabase/functions/punchout-receive/session.ts",
@@ -36414,6 +36440,12 @@
     "select": [
      "src/pages/admin/PunchOutCatalogs.tsx",
      "supabase/functions/punchout-setup/index.ts"
+    ],
+    "update": [
+     "src/pages/admin/PunchOutCatalogs.tsx"
+    ],
+    "insert": [
+     "src/pages/admin/PunchOutCatalogs.tsx"
     ]
    },
    "punchout_sessions": {
@@ -36848,6 +36880,7 @@
      "src/features/auth/hooks/useAuth.tsx",
      "supabase/functions/_shared/security.ts",
      "supabase/functions/_shared/xbz_auth.ts",
+     "supabase/functions/punchout-encrypt/index.ts",
      "supabase/functions/punchout-setup/index.ts",
      "tests-rls/rls-isolation.test.ts"
     ],
@@ -37862,6 +37895,9 @@
    "PROD": [
     "src/lib/logger.ts"
    ],
+   "PSV2_ENCRYPTION_KEY": [
+    "supabase/functions/punchout-encrypt/index.ts"
+   ],
    "PUNCHOUT_SESSION_TTL_MINUTES": [
     "supabase/functions/punchout-receive/session.test.ts",
     "supabase/functions/punchout-receive/session.ts"
@@ -37986,6 +38022,7 @@
     "supabase/functions/guided-buying-ai/index.ts",
     "supabase/functions/health-dashboard/index.ts",
     "supabase/functions/migrate-storage-paths/index.ts",
+    "supabase/functions/punchout-encrypt/index.ts",
     "supabase/functions/punchout-setup/index.ts",
     "supabase/functions/send-push-notification/index.ts",
     "supabase/functions/spot-proxy/index.ts",
@@ -38078,6 +38115,7 @@
     "supabase/functions/migrate-storage-paths/index.ts",
     "supabase/functions/process-invoice-idp/index.ts",
     "supabase/functions/process-outbox/index.ts",
+    "supabase/functions/punchout-encrypt/index.ts",
     "supabase/functions/punchout-receive/index.ts",
     "supabase/functions/punchout-setup/index.ts",
     "supabase/functions/run-audit/index.ts",
@@ -38281,7 +38319,8 @@
     "supabase/functions/_shared/security.ts",
     "supabase/functions/dependency-health/index.ts",
     "supabase/functions/health-dashboard/index.ts",
-    "supabase/functions/migrate-storage-paths/index.ts"
+    "supabase/functions/migrate-storage-paths/index.ts",
+    "supabase/functions/punchout-encrypt/index.ts"
    ],
    "is_account_locked": [
     "src/hooks/useAccountLockout.ts",
@@ -38387,6 +38426,9 @@
    "process-solicitacao-neural": [
     "src/components/compras/NovaSolicitacaoModal.tsx",
     "src/pages/admin/DeveloperDocs.tsx"
+   ],
+   "punchout-encrypt": [
+    "src/pages/admin/PunchOutCatalogs.tsx"
    ],
    "punchout-setup": [
     "src/pages/admin/PunchOutCatalogs.tsx"
@@ -40376,6 +40418,22 @@
     "msg": "Erro ao iniciar PunchOut: "
    },
    {
+    "file": "src/pages/admin/PunchOutCatalogs.tsx",
+    "msg": "Erro ao salvar catálogo: "
+   },
+   {
+    "file": "src/pages/admin/PunchOutCatalogs.tsx",
+    "msg": "Informe o shared secret do fornecedor"
+   },
+   {
+    "file": "src/pages/admin/PunchOutCatalogs.tsx",
+    "msg": "Preencha fornecedor, setup URL e identidade"
+   },
+   {
+    "file": "src/pages/admin/PunchOutCatalogs.tsx",
+    "msg": "Resposta vazia da edge de cifra"
+   },
+   {
     "file": "src/pages/admin/SSOConfig.tsx",
     "msg": ";\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "
    },
@@ -40754,6 +40812,10 @@
    {
     "file": "supabase/functions/process-outbox/index.ts",
     "msg": "http_${res.status}"
+   },
+   {
+    "file": "supabase/functions/punchout-encrypt/index.ts",
+    "msg": "PSV2_ENCRYPTION_KEY ausente ou muito curta (mÃ­n. 32 chars)"
    },
    {
     "file": "supabase/functions/punchout-receive/index.ts",
@@ -41598,6 +41660,14 @@
    {
     "file": "supabase/functions/process-invoice-idp/index.ts",
     "text": "Prevent path traversal: filePath must be a relative path without .."
+   },
+   {
+    "file": "supabase/functions/punchout-encrypt/index.ts",
+    "text": "browser em formato legivel. O front envia o plaintext (HTTPS) apenas no"
+   },
+   {
+    "file": "supabase/functions/punchout-encrypt/index.ts",
+    "text": "Deve estar no tenant corrente como admin ou coordinator (mesma regra da"
    },
    {
     "file": "supabase/functions/punchout-receive/index.ts",
@@ -48900,6 +48970,21 @@
     "file": "supabase/functions/process-outbox/index.ts",
     "name": "BATCH_SIZE",
     "value": "20"
+   },
+   {
+    "file": "supabase/functions/punchout-encrypt/index.ts",
+    "name": "ENC_LABEL",
+    "value": "\"enc\""
+   },
+   {
+    "file": "supabase/functions/punchout-encrypt/index.ts",
+    "name": "ENC_VERSION",
+    "value": "\"v1\""
+   },
+   {
+    "file": "supabase/functions/punchout-encrypt/index.ts",
+    "name": "KDF_ALGO",
+    "value": "\"aesgcm\""
    },
    {
     "file": "supabase/functions/punchout-receive/index.ts",
@@ -100598,7 +100683,7 @@
   },
   "src/pages/admin/PunchOutCatalogs.tsx": {
    "path": "src/pages/admin/PunchOutCatalogs.tsx",
-   "lines": 106,
+   "lines": 295,
    "exports": [
     "default PunchOutCatalogs"
    ],
@@ -100606,13 +100691,31 @@
     {
      "table": "punchout_catalogs",
      "op": "select"
+    },
+    {
+     "table": "punchout_catalogs",
+     "op": "update"
+    },
+    {
+     "table": "punchout_catalogs",
+     "op": "insert"
     }
    ],
+   "table_cols": {
+    "punchout_catalogs": [
+     "id"
+    ]
+   },
    "invokes": [
+    "punchout-encrypt",
     "punchout-setup"
    ],
    "errors": [
-    "Erro ao iniciar PunchOut: "
+    "Erro ao iniciar PunchOut: ",
+    "Erro ao salvar catálogo: ",
+    "Informe o shared secret do fornecedor",
+    "Preencha fornecedor, setup URL e identidade",
+    "Resposta vazia da edge de cifra"
    ],
    "side_effects": [
     "invoke("
@@ -107871,6 +107974,53 @@
    "doc": "INT-06 / OBS-01 — Outbox Worker Processa `integration_outbox` (padrão outbox para integrações outbound). Chamado periodicamente por cron (pg_net) ou manualmente. Comportamento: - SELECT ... FOR UPDATE SKIP LOCKED (via RPC) para concorrência segura - Backoff exponencial em falha: retries=0..5, next_a …",
    "uses_service_role": true
   },
+  "supabase/functions/punchout-encrypt/index.ts": {
+   "path": "supabase/functions/punchout-encrypt/index.ts",
+   "lines": 149,
+   "tables": [
+    {
+     "table": "user_tenants",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_tenants": [
+     "is_default",
+     "tenant_id",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "has_role"
+   ],
+   "env": [
+    "PSV2_ENCRYPTION_KEY",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "PSV2_ENCRYPTION_KEY ausente ou muito curta (mÃ­n. 32 chars)"
+   ],
+   "params": [
+    {
+     "name": "ENC_LABEL",
+     "value": "\"enc\""
+    },
+    {
+     "name": "ENC_VERSION",
+     "value": "\"v1\""
+    },
+    {
+     "name": "KDF_ALGO",
+     "value": "\"aesgcm\""
+    }
+   ],
+   "rule_comments": [
+    "browser em formato legivel. O front envia o plaintext (HTTPS) apenas no",
+    "Deve estar no tenant corrente como admin ou coordinator (mesma regra da"
+   ],
+   "doc": "Cifra o shared_secret do PunchOut com a chave mestra do servidor. O segredo nunca transita em texto claro no banco nem sai cifrado para o browser em formato legivel. O front envia o plaintext (HTTPS) apenas no instante do cadastro/ediÃ§Ã£o; a edge devolve `enc::v1::aesgcm:<payload>` que Ã© o que rea …"
+  },
   "supabase/functions/punchout-receive/index.ts": {
    "path": "supabase/functions/punchout-receive/index.ts",
    "lines": 208,
@@ -111029,10 +111179,21 @@
   }
  },
  "git": {
-  "sha": "960f965a1fd93db348246c79639fcd1d2df7ad8f",
+  "sha": "e94b12f0c825db6f79c924ae4901f758f7436d83",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "e94b12f",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "feat(punchout): habilita cadastro e edição de catálogos (#139)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "src/pages/admin/PunchOutCatalogs.tsx",
+     "supabase/functions/punchout-encrypt/index.ts"
+    ]
+   },
    {
     "sha": "960f965",
     "date": "2026-11-17",
@@ -111342,15 +111503,6 @@
     "files": [
      "docs/agentes/github-ci.md"
     ]
-   },
-   {
-    "sha": "ba5b85f",
-    "date": "2026-11-14",
-    "author": "adm01-debug",
-    "subject": "fix(docs): alinha .env.example com a chave VITE_SUPABASE_PUBLISHABLE_KEY usada pelo client (#103)",
-    "files": [
-     ".env.example"
-    ]
    }
   ],
   "hot_files": [
@@ -111361,6 +111513,10 @@
    [
     "supabase/functions/punchout-receive/index.ts",
     3
+   ],
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    2
    ],
    [
     ".github/workflows/deploy-edge-functions.yml",
@@ -111399,6 +111555,14 @@
     2
    ],
    [
+    "src/pages/admin/PunchOutCatalogs.tsx",
+    1
+   ],
+   [
+    "supabase/functions/punchout-encrypt/index.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
     1
    ],
@@ -111420,18 +111584,6 @@
    ],
    [
     "src/pages/recebimento/pedidoComplementar.ts",
-    1
-   ],
-   [
-    "src/pages/recebimento/recebimentoHelpers.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/logLevel.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/logLevel.ts",
     1
    ]
   ]

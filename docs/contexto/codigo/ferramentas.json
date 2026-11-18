@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (699)",
+   "TypeScript (700)",
    "SQL (315)",
    "Markdown (76)",
    "JavaScript (68)",
@@ -577,6 +577,7 @@
    "GITHUB_DISPATCH_TOKEN",
    "GITHUB_REPO_RAW_BASE",
    "LOVABLE_API_KEY",
+   "PSV2_ENCRYPTION_KEY",
    "PUNCHOUT_SESSION_TTL_MINUTES",
    "RESEND_API_KEY",
    "SCIM_BEARER_TOKEN",
@@ -701,6 +702,10 @@
    },
    {
     "host": "example.okta.com",
+    "arquivos": 1
+   },
+   {
+    "host": "fornecedor.com.br",
     "arquivos": 1
    },
    {

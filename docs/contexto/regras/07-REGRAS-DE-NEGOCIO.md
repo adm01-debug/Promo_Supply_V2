@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `960f965a1f` · branch `main` · 2026-11-17 20:38 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e94b12f0c8` · branch `main` · 2026-11-18 12:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1688,6 +1688,9 @@ _nenhum item encontrado_
 | `SEFAZ_RETRIES` | `4` | `supabase/functions/fiscal-orchestrator/index.ts` |
 | `MAX_RETRIES` | `5` | `supabase/functions/process-outbox/index.ts` |
 | `BATCH_SIZE` | `20` | `supabase/functions/process-outbox/index.ts` |
+| `ENC_LABEL` | `"enc"` | `supabase/functions/punchout-encrypt/index.ts` |
+| `ENC_VERSION` | `"v1"` | `supabase/functions/punchout-encrypt/index.ts` |
+| `KDF_ALGO` | `"aesgcm"` | `supabase/functions/punchout-encrypt/index.ts` |
 | `SOURCE` | `"punchout"` | `supabase/functions/punchout-receive/index.ts` |
 | `DEFAULT_TTL_MINUTES` | `1440` | `supabase/functions/punchout-receive/session.ts` |
 | `MAX_TITULO` | `200` | `supabase/functions/punchout-receive/solicitation.ts` |
@@ -2252,6 +2255,10 @@ _nenhum item encontrado_
 | Falha ao resolver alerta | `src/pages/admin/HealthDashboard.tsx` |
 | 🚨 ${sev}: ${row.alert_type ??  | `src/pages/admin/HealthDashboard.tsx` |
 | Erro ao iniciar PunchOut:  | `src/pages/admin/PunchOutCatalogs.tsx` |
+| Erro ao salvar catálogo:  | `src/pages/admin/PunchOutCatalogs.tsx` |
+| Informe o shared secret do fornecedor | `src/pages/admin/PunchOutCatalogs.tsx` |
+| Preencha fornecedor, setup URL e identidade | `src/pages/admin/PunchOutCatalogs.tsx` |
+| Resposta vazia da edge de cifra | `src/pages/admin/PunchOutCatalogs.tsx` |
 | ; import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from  | `src/pages/admin/SSOConfig.tsx` |
 | Domínio já adicionado | `src/pages/admin/SSOConfig.tsx` |
 | Erro ao salvar configuração:  | `src/pages/admin/SSOConfig.tsx` |
@@ -2261,11 +2268,7 @@ _nenhum item encontrado_
 | Erro ao gerar PDF | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
 | Nenhum dado para exportar | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
 | ; import { FloatingInput } from  | `src/pages/auth/Auth.tsx` |
-| Conta temporariamente bloqueada. Aguarde ${formatCountdown(countdown)} | `src/pages/auth/Auth.tsx` |
-| Email ou senha incorretos. ${lockoutResult.remainingAttempts} tentativa(s) restante(s). | `src/pages/auth/Auth.tsx` |
-| Erro ao entrar com Google | `src/pages/auth/Auth.tsx` |
-| Esta senha foi encontrada em vazamentos de dados (Pwned Passwords). Por sua segurança, escolha outra senha. | `src/pages/auth/Auth.tsx` |
-| … +169 linhas — lista completa em `context.json` | |
+| … +174 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2562,6 +2565,8 @@ _nenhum item encontrado_
 | // Acesso: somente POST + usuário autenticado com role admin. | `supabase/functions/migrate-storage-paths/index.ts` |
 | Dry-run: passe { dryRun: true } no body para apenas simular. | `supabase/functions/migrate-storage-paths/index.ts` |
 | Prevent path traversal: filePath must be a relative path without .. | `supabase/functions/process-invoice-idp/index.ts` |
+| browser em formato legivel. O front envia o plaintext (HTTPS) apenas no | `supabase/functions/punchout-encrypt/index.ts` |
+| Deve estar no tenant corrente como admin ou coordinator (mesma regra da | `supabase/functions/punchout-encrypt/index.ts` |
 | M-05: rate limit por IP (webhooks anônimos). | `supabase/functions/punchout-receive/index.ts` |
 | The PunchOut shared secret must never be returned to the browser. | `supabase/functions/punchout-setup/index.ts` |
 | without those secrets it would crash with "supabaseUrl is required" or | `supabase/functions/run-audit/rls_test.ts` |

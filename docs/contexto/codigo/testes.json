@@ -1841,6 +1841,7 @@
    "migrate-storage-paths",
    "process-invoice-idp",
    "process-outbox",
+   "punchout-encrypt",
    "punchout-setup",
    "send-push-notification",
    "spot-api",

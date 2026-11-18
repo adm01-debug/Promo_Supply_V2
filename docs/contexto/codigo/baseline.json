@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "960f965a1fd93db348246c79639fcd1d2df7ad8f",
+  "commit": "e94b12f0c825db6f79c924ae4901f758f7436d83",
   "branch": "main",
-  "data_commit": "2026-11-17T17:34:24-03:00",
+  "data_commit": "2026-11-18T09:34:40-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "e94b12f",
+    "data": "2026-11-18",
+    "assunto": "feat(punchout): habilita cadastro e edição de catálogos (#139)"
+   },
    {
     "sha": "960f965",
     "data": "2026-11-17",
@@ -126,14 +131,9 @@
     "sha": "f56033d",
     "data": "2026-11-17",
     "assunto": "fix(edge): corrige insert em system_alerts e falha silenciosa no upsert de spot_pedidos (#109)"
-   },
-   {
-    "sha": "08eb373",
-    "data": "2026-11-17",
-    "assunto": "fix(punchout): organization_id da solicitacao vem do perfil do solicitante (#108)"
    }
   ],
-  "arquivos_mudados_7d": 281,
+  "arquivos_mudados_7d": 283,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -192,8 +192,8 @@
     "mudancas": 5
    },
    {
-    "pasta": ".github/workflows/notifica-falha-main.yml",
-    "mudancas": 4
+    "pasta": "src/pages/admin",
+    "mudancas": 5
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -258,6 +258,10 @@
     "mudancas": 3
    },
    {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 3
+   },
+   {
     "arquivo": "scripts/ai-context/README.md",
     "mudancas": 3
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "scripts/ci/sla-code-scanning.unit.mjs",
     "mudancas": 3
-   },
-   {
-    "arquivo": "scripts/ci/toolchain-schedule.unit.mjs",
-    "mudancas": 3
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 110
+    "commits": 111
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1229,
-  "arquivos_codigo": 770,
-  "linhas_codigo": 161698,
+  "arquivos_total": 1230,
+  "arquivos_codigo": 771,
+  "linhas_codigo": 162036,
   "rotas": 55,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "modulos": 86,
   "componentes": 327,
   "hooks": 89,
-  "edge_functions": 37,
+  "edge_functions": 38,
   "tabelas": 163,
   "migrations": 313,
   "cron_jobs": 70,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 122,
-   "linhas": 28015
+   "linhas": 28204
   },
   "src/routes": {
    "arquivos": 1,
@@ -479,8 +479,8 @@
    "linhas": 344
   },
   "supabase/functions": {
-   "arquivos": 74,
-   "linhas": 13533
+   "arquivos": 75,
+   "linhas": 13682
   },
   "tailwind.config.ts": {
    "arquivos": 1,

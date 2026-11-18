@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 596,
- "arestas": 2645,
+ "nos": 597,
+ "arestas": 2655,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,11 +30,11 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 69
+   "importado_por": 70
   },
   {
    "arquivo": "src/features/auth/index.ts",
-   "importado_por": 65
+   "importado_por": 66
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -42,15 +42,15 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 57
+   "importado_por": 58
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 55
+   "importado_por": 56
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 54
+   "importado_por": 55
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/security.ts",
-   "importado_por": 34
+   "importado_por": 35
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/http.ts",
-   "importado_por": 28
+   "importado_por": 29
   },
   {
    "arquivo": "supabase/functions/_shared/logger.ts",
@@ -98,11 +98,11 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 18
+   "importado_por": 19
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 18
+   "importado_por": 19
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -161,7 +161,7 @@
    "importado_por": 9
   },
   {
-   "arquivo": "src/hooks/usePurchaseHistory.ts",
+   "arquivo": "src/hooks/useFornecedores.ts",
    "importado_por": 9
   }
  ],
