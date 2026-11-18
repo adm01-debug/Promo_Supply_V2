@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e94b12f0c825db6f79c924ae4901f758f7436d83` (2026-11-18T09:34:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bfc3e0e17a83a28e8cf51382a96dd4668f0812e6` (2026-11-18T09:44:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1230 |
 | arquivos_codigo | 771 |
-| linhas_codigo | 162036 |
+| linhas_codigo | 162059 |
 | rotas | 55 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -315,7 +315,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 1 — ex.: process-solicitacao-neural
 - tabelas_sem_rls: 0
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 51 — ex.: active_sessions, approval_delegations, approval_hierarchy
+- tabelas_com_drift_migration_vs_types: 50 — ex.: active_sessions, approval_delegations, approval_hierarchy
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 12 — ex.: src/components/atoms/EliteImage.tsx, src/components/atoms/PreloadLink.tsx, src/components/compras/HistoricoComprasModal.tsx
 - componentes_com_nome_duplicado: 10 — ex.: AnimatedCounter, COLORS, Confetti
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-18 `bfc3e0e` chore(db): sincroniza types.ts com colunas de auditoria do banco (#140)
 - 2026-11-18 `e94b12f` feat(punchout): habilita cadastro e edição de catálogos (#139)
 - 2026-11-17 `960f965` fix(banco): fonte unica de retencao e marcacao das funcoes nao agendadas (#135)
 - 2026-11-17 `efc2e5f` feat(recebimento): gera pedido complementar com o saldo do recebimento parcial (#137)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-17 `1c46b1a` fix(ci): aceita usuario dedicado de CI no pooler do Supabase (#124)
 - 2026-11-17 `8633808` ci(edge): deploya as edge functions automaticamente no merge para main (#123)
 - 2026-11-17 `3ec772f` feat: transforma a issue de paridade em aviso por e-mail (#119)
-- 2026-11-17 `3cbf20c` fix(workflow): popula as etapas dos templates de aprovacao (#122)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

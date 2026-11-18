@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e94b12f0c825db6f79c924ae4901f758f7436d83",
+  "sha": "bfc3e0e17a83a28e8cf51382a96dd4668f0812e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-18 12:35 UTC",
+  "generated_at": "2026-11-18 12:45 UTC",
   "files_total": 1231,
   "code_files": 1088,
-  "code_lines": 187918,
+  "code_lines": 187941,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "d54bba9a85f8d171",
+ "facts_hash": "621b0bdd5eeeffb0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22398,17 +22398,6 @@
     "raises": [],
     "tables": []
    },
-   "cleanup_old_audit_logs": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
    "SetofOptions": {
     "args": "",
     "returns": "?",
@@ -34688,7 +34677,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 10369,
+   "lines": 10392,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -73932,17 +73921,6 @@
     "raises": [],
     "tables": []
    },
-   "cleanup_old_audit_logs": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
    "SetofOptions": {
     "args": "",
     "returns": "?",
@@ -98758,7 +98736,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10310,
+   "lines": 10333,
    "exports": [
     "type Json",
     "type Database",
@@ -111179,10 +111157,19 @@
   }
  },
  "git": {
-  "sha": "e94b12f0c825db6f79c924ae4901f758f7436d83",
+  "sha": "bfc3e0e17a83a28e8cf51382a96dd4668f0812e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "bfc3e0e",
+    "date": "2026-11-18",
+    "author": "adm01-debug",
+    "subject": "chore(db): sincroniza types.ts com colunas de auditoria do banco (#140)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "e94b12f",
     "date": "2026-11-18",
@@ -111494,15 +111481,6 @@
      "\"C\\357\\200\\272UsersTI-01AppDataLocalTempsols.txt\"",
      "System.Drawing.Drawing2D.GraphicsPath"
     ]
-   },
-   {
-    "sha": "dda1fd3",
-    "date": "2026-11-17",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): registra PATH do node para os hooks de automacao (#105)",
-    "files": [
-     "docs/agentes/github-ci.md"
-    ]
    }
   ],
   "hot_files": [
@@ -111513,6 +111491,10 @@
    [
     "supabase/functions/punchout-receive/index.ts",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -111580,10 +111562,6 @@
    ],
    [
     "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
-    1
-   ],
-   [
-    "src/pages/recebimento/pedidoComplementar.ts",
     1
    ]
   ]

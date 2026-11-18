@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e94b12f0c825db6f79c924ae4901f758f7436d83",
+  "commit": "bfc3e0e17a83a28e8cf51382a96dd4668f0812e6",
   "branch": "main",
-  "data_commit": "2026-11-18T09:34:40-03:00",
+  "data_commit": "2026-11-18T09:44:45-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "bfc3e0e",
+    "data": "2026-11-18",
+    "assunto": "chore(db): sincroniza types.ts com colunas de auditoria do banco (#140)"
+   },
    {
     "sha": "e94b12f",
     "data": "2026-11-18",
@@ -126,11 +131,6 @@
     "sha": "cd9cc65",
     "data": "2026-11-17",
     "assunto": "fix(banco): religa cadastro de usuarios e triggers de auditoria perdidos (#110)"
-   },
-   {
-    "sha": "f56033d",
-    "data": "2026-11-17",
-    "assunto": "fix(edge): corrige insert em system_alerts e falha silenciosa no upsert de spot_pedidos (#109)"
    }
   ],
   "arquivos_mudados_7d": 283,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 111
+    "commits": 112
    },
    {
     "autor": "copilot-swe-agent[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1230,
   "arquivos_codigo": 771,
-  "linhas_codigo": 162036,
+  "linhas_codigo": 162059,
   "rotas": 55,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 10369
+   "linhas": 10392
   },
   "src/lib": {
    "arquivos": 49,
@@ -542,7 +542,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 10310
+   "linhas": 10333
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -712,7 +712,6 @@
    "approval_steps",
    "approval_workflows",
    "auction_bids",
-   "audit_logs",
    "budget_transactions",
    "categorias",
    "category_strategies",
