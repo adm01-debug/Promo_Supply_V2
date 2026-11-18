@@ -25,9 +25,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-18 03:45:00 | succeeded | 0.04 | DELETE 0 |
 | 2026-11-18 02:45:00 | succeeded | 0.05 | DELETE 0 |
 | 2026-11-18 01:45:00 | succeeded | 0.04 | DELETE 0 |
-| 2026-11-18 00:45:00 | succeeded | 0.05 | DELETE 0 |
 
 
 ## 10 · weekly-vacuum-analyze
@@ -55,9 +55,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-18 03:30:00 | succeeded | 0.02 | 1 row |
 | 2026-11-17 03:30:00 | succeeded | 0.01 | 1 row |
 | 2026-11-16 03:30:00 | succeeded | 0.02 | 1 row |
-| 2026-11-15 03:30:00 | succeeded | 0.02 | 1 row |
 
 
 ## 17 · lgpd_retention_daily
@@ -73,27 +73,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-18 03:15:00 | succeeded | 0.01 | 1 row |
-| 2026-11-18 03:14:00 | succeeded | 0.04 | 1 row |
-| 2026-11-18 03:13:00 | succeeded | 0.02 | 1 row |
+| 2026-11-18 04:14:00 | succeeded | 0.03 | 1 row |
+| 2026-11-18 04:13:00 | succeeded | 0.02 | 1 row |
+| 2026-11-18 04:12:00 | succeeded | 0.01 | 1 row |
 
 
 ## 19 · refresh-mv-dashboard-kpis
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-18 03:15:00 | succeeded | 0.23 | 1 row |
-| 2026-11-18 03:00:00 | succeeded | 0.20 | 1 row |
-| 2026-11-18 02:45:00 | succeeded | 0.20 | 1 row |
+| 2026-11-18 04:00:00 | succeeded | 0.23 | 1 row |
+| 2026-11-18 03:45:00 | succeeded | 0.23 | 1 row |
+| 2026-11-18 03:30:00 | succeeded | 0.15 | 1 row |
 
 
 ## 23 · xbz-sync-pedidos-30min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-18 04:00:00 | succeeded | 0.01 | 1 row |
+| 2026-11-18 03:30:00 | succeeded | 0.01 | 1 row |
 | 2026-11-18 03:00:00 | succeeded | 0.02 | 1 row |
-| 2026-11-18 02:30:00 | succeeded | 0.02 | 1 row |
-| 2026-11-18 02:00:00 | succeeded | 0.02 | 1 row |
 
 
 ## 24 · xbz-sync-watchdog-hourly
@@ -125,9 +125,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-18 03:15:00 | succeeded | 0.02 | 1 row |
-| 2026-11-18 03:00:00 | succeeded | 0.02 | 1 row |
-| 2026-11-18 02:45:00 | succeeded | 0.01 | 1 row |
+| 2026-11-18 04:00:00 | succeeded | 0.01 | 1 row |
+| 2026-11-18 03:45:00 | succeeded | 0.01 | 1 row |
+| 2026-11-18 03:30:00 | succeeded | 0.01 | 1 row |
 
 
 ## 110 · limpa-historico-cron-semanal
