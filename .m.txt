@@ -1,0 +1,6 @@
+docs(auditoria): marca L03 (spot-api no front) como concluido
+
+A PR #288 adicionou useTriggerSpotSync e o botao Sincronizar no painel de
+cache SPOT, entao a linha L03 da auditoria deixou de ser PARCIAL.
+
+Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
