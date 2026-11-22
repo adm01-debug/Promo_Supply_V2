@@ -1,0 +1,1 @@
+﻿{"query":"select column_name from information_schema.columns where table_schema=\u0027public\u0027 and table_name=\u0027pedidos\u0027 and (column_name ilike \u0027%observ%\u0027 or column_name ilike \u0027%nota%\u0027 or column_name ilike \u0027%entrega%\u0027)"}
