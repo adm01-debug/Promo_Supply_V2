@@ -1,0 +1,13 @@
+feat(spot): permite disparar a sincronizacao do catalogo pela tela
+
+O painel de cache SPOT so tinha "atualizar status" (refetch). Nenhuma tela
+chamava a edge function spot-api, entao o unico caminho para popular o cache
+era esperar o cron, e a auditoria marcava L03 como PARCIAL ("nenhuma tela
+invoca a sincronizacao").
+
+Adiciona useTriggerSpotSync (supabase.functions.invoke('spot-api')) e o botao
+"Sincronizar" no painel, que invalida o status e as queries de catalogo/SKU/
+estoque ao concluir. A chamada e explicita porque a API oficial tem quota
+diaria (22 req/dia para catalogo).
+
+Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
