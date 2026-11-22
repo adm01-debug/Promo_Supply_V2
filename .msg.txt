@@ -1,0 +1,10 @@
+﻿fix(cotacao): analise calculada a partir das cotacoes em vez de texto fixo
+
+handleAiAnalyze exibia sempre 15% savings vs market average, Gold-level
+compliance e zero delivery delays apos 2s de espera, independente dos dados.
+
+Agora buildQuoteAnalysis calcula menor total, media real das cotacoes, economia
+sobre a media e quantas cotacoes estao sem prazo. Risco e historico de entrega
+nao sao inferidos: a analise aponta o SLA por fornecedor dos relatorios.
+
+Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
