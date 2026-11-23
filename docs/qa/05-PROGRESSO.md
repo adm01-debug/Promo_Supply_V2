@@ -128,7 +128,8 @@ _(vazio)_
 - [~] 078 — Ordem de compra é gravada com o valor ESTIMADO da solicitação (ou R$ 12 fixo), ignorando o preço da cotação selecionada, e o total do pedido não bate  — onda 2 — Crítica — UI-02
   - Evidencia: mesma causa raiz da 075 (PR #343) - GerarOrdem.tsx passou a derivar unitario/frete/desconto da cotacao vencedora e a bloquear a geracao sem cotacao com preco > 0, e os fallbacks `|| 12` e `useState(150)` foram removidos. Nao se aplica mais.
 - [ ] 079 — Todo fornecedor cadastrado pela tela nasce sem organização e nunca aparece na lista — onda 2 — Crítica — VAL-12
-- [ ] 080 — O tempo real reinscreve o canal a cada render e perde eventos — onda 2 — Alta — HK-02
+- [x] 080 — O tempo real reinscreve o canal a cada render e perde eventos — onda 2 — Alta — HK-02
+  - Evidencia: src/hooks/useRealtimeSubscription.ts tinha `tables` no array de dependencias do efeito, e praticamente todo consumidor passa um literal (`tables={['fornecedores']}`), isto e, identidade nova a cada render - o canal era removido e reinscrito em toda renderizacao. Passou a memoizar `tableNames` por `tablesKey` e o efeito depende so da chave. Teste novo src/hooks/__tests__/useRealtimeSubscription.channel.test.tsx: 2 passed (array novo com o mesmo conteudo nao reabre canal; lista diferente reabre). Prova de que o teste cobre a regressao: revertendo apenas a dependencia para `tables` o teste falha com "expected 1, got 3". Suite completa: 127 arquivos / 2327 testes passam, 13 skipped. npm run typecheck exit 0, eslint exit 0 nos 2 arquivos.
 - [ ] 081 — Os indicadores da tela de Fornecedores mostram sempre zero — onda 2 — Alta — HK-03
 - [ ] 082 — A escalação de aprovação cria uma etapa invisível para o aprovador escalado — onda 2 — Alta — HK-04
 - [ ] 083 — Recebimento grava a quantidade recebida mas perde o status do pedido: o trigger rejeita aprovado/enviado -> entregue/parcial e o erro nao e checado — onda 2 — Alta — NEG-02
