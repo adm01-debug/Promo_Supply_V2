@@ -9613,6 +9613,13 @@ export type Database = {
         Returns: Json
       }
       get_my_organization: { Args: never; Returns: string }
+      get_my_permissions: {
+        Args: never
+        Returns: {
+          action: string
+          module: string
+        }[]
+      }
       get_pagamentos_kpis: {
         Args: { p_organization_id: string }
         Returns: Json
