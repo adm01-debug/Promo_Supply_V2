@@ -125,7 +125,7 @@ _(vazio)_
 - [ ] 076 — (parte 1/2) Nenhum pagamento pode ser pago pela tela: não existe ação de aprovar e 'pendente → pago' é transição inválida — onda 2 — Crítica — UI-01
 - [ ] 077 — (parte 2/2) Nenhum pagamento pode ser pago pela tela: não existe ação de aprovar e 'pendente → pago' é transição inválida — onda 2 — Crítica — UI-01
 - [ ] 078 — Ordem de compra é gravada com o valor ESTIMADO da solicitação (ou R$ 12 fixo), ignorando o preço da cotação selecionada, e o total do pedido não bate  — onda 2 — Crítica — UI-02
-- [ ] 079 — Todo fornecedor cadastrado pela tela nasce sem organização e nunca aparece na lista — onda 2 — Crítica — VAL-12
+- [x] 079 — Todo fornecedor cadastrado pela tela nasce sem organização e nunca aparece na lista — onda 2 — Crítica — VAL-12
 - [ ] 080 — O tempo real reinscreve o canal a cada render e perde eventos — onda 2 — Alta — HK-02
 - [ ] 081 — Os indicadores da tela de Fornecedores mostram sempre zero — onda 2 — Alta — HK-03
 - [ ] 082 — A escalação de aprovação cria uma etapa invisível para o aprovador escalado — onda 2 — Alta — HK-04
