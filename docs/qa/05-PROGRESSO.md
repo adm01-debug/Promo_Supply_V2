@@ -88,7 +88,7 @@ _(vazio)_
 - [ ] 039 — Portal do Fornecedor cria conta de autenticação para o e-mail do fornecedor (`signInWithOtp` sem `shouldCreateUser: false`), sem papel nem vínculo de  — onda 1 — Alta — SEC-06
 - [ ] 040 — (parte 1/2) A suíte de RLS não roda em nenhum workflow e o bloco cross-tenant se autodesativa em silêncio: 11 testes passam sem executar uma única ass — onda 1 — Alta — TST-05
 - [ ] 041 — (parte 2/2) A suíte de RLS não roda em nenhum workflow e o bloco cross-tenant se autodesativa em silêncio: 11 testes passam sem executar uma única ass — onda 1 — Alta — TST-05
-- [ ] 042 — Nenhuma tela distingue 'sem permissão' de 'sem dados': o papel viewer não tem SELECT em pedidos, cotações, fornecedores, contratos, pagamentos, docume — onda 1 — Média — AUT-07
+- [x] 042 — Nenhuma tela distingue 'sem permissão' de 'sem dados': o papel viewer não tem SELECT em pedidos, cotações, fornecedores, contratos, pagamentos, docume — onda 1 — Média — AUT-07
 - [ ] 043 — Sessão expirada no meio da navegação joga o usuário em /auth sem guardar a rota e sem avisar; depois do login ele sempre volta para /compras e perde a — onda 1 — Média — AUT-08
 - [ ] 044 — O Command Palette anuncia 11 atalhos de teclado que não existem, vários deles colidindo com atalhos destrutivos do navegador (⌘Q, ⌘P, ⌘S, ⌘T), e exibe — onda 1 — Média — AUT-09
 - [ ] 045 — (parte 1/2) A allowlist `ALLOWED_ORIGINS` nao vale para 37 das 40 edges: `corsHeaders` e constante de modulo e nunca olha a Origin da requisicao; o cu — onda 1 — Média — EDGA-06
