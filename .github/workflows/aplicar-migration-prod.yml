@@ -48,14 +48,19 @@ jobs:
             echo "::error::secret SUPABASE_DB_URL ausente"
             exit 1
           fi
-          echo "SONDA_FRONTEIRA"
+          echo "=== VEREDITO"
           psql "${SUPABASE_DB_URL}" -v ON_ERROR_STOP=1 -tAc \
-            "select version || ' | ' || coalesce(name,'') from supabase_migrations.schema_migrations order by version desc limit 25"
-          echo "SONDA_ALVOS"
+            "select '386_ALCADA_TENANT=' || coalesce(bool_or(pg_get_functiondef(oid) like '%tenant_in_my_group%')::text,'sem_funcao') from pg_proc where proname='find_approval_rule'"
           psql "${SUPABASE_DB_URL}" -v ON_ERROR_STOP=1 -tAc \
-            "select version from supabase_migrations.schema_migrations where version in ('20261125150000','20261125160000','20261125162000','20261125170000','20261126120000') order by 1"
-          echo "SONDA_OBJETOS"
+            "select '392_RPC_OVERLOADS=' || count(*)::text from pg_proc where proname='get_cost_center_performance_report'"
           psql "${SUPABASE_DB_URL}" -v ON_ERROR_STOP=1 -tAc \
-            "select 'find_approval_rule=' || count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='find_approval_rule'"
+            "select '391_TRG_DUPLICADO=' || count(*)::text from pg_trigger where tgrelid='public.pedidos'::regclass and tgname='trg_validate_pedido_status'"
+          echo "=== CORPO VALIDATE_PEDIDO"
           psql "${SUPABASE_DB_URL}" -v ON_ERROR_STOP=1 -tAc \
-            "select 'triggers_pedidos=' || coalesce(string_agg(tgname, ',' order by tgname),'(nenhum)') from pg_trigger where tgrelid='public.pedidos'::regclass and not tgisinternal"
+            "select pg_get_functiondef(oid) from pg_proc where proname='validate_pedido_status_transition'"
+          echo "=== CORPO VALIDATE_PAGAMENTO"
+          psql "${SUPABASE_DB_URL}" -v ON_ERROR_STOP=1 -tAc \
+            "select pg_get_functiondef(oid) from pg_proc where proname='validate_pagamento_status_transition'"
+          echo "=== CORPO VALIDATE_COTACAO"
+          psql "${SUPABASE_DB_URL}" -v ON_ERROR_STOP=1 -tAc \
+            "select pg_get_functiondef(oid) from pg_proc where proname='validate_cotacao_status_transition'"
