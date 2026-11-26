@@ -873,7 +873,7 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 - Evidencia (136): a regra do repo afirmava que `supabase_migrations.schema_migrations` estava AUSENTE — a tabela existe e tem 14 linhas (medido em 25/11/2026) contra 336 arquivos versionados. Corrigido em `AGENTS.md` e `docs/agentes/banco.md` (tabela de fatos, resumo do topo e regras 2 e 3 de migration), junto com a afirmacao falsa de que "nenhum workflow aplica DDL" (existe `aplicar-migration-prod.yml`, dispatch manual em transacao unica) e a contagem antiga de 279 arquivos. A reconciliacao do ledger em si e a PR #448 (etapa 135). Apontados como desatualizados e deixados intactos por estarem fora dos arquivos desta etapa: `DOCS/ESTADO/L12_BANCO_E_RUNTIME.md:35` e `ESTADO_ATUAL.md:98`.
 
 - [A] 137 — A trava de orçamento (check_budget_availability) lê colunas de cost_centers que são alimentadas só por um trigger sobre budget_transactions, tabela qu — onda 3 — Alta — FN-03
-
+
 - Evidencia (137): ver o bloco de evidencia da 092 - a migration `20261128230100_check_budget_availability_le_department_budgets.sql` e a mesma mudanca. Alem da prova local (cenarios J, K e L), a leitura de producao mostrou `department_budgets` com 0 linhas para Logistica, Marketing e RH, o que torna o fallback para `cost_centers` obrigatorio para nao bloquear solicitacao nesses centros; e `budget_transactions` com 0 linhas, o que explica `cost_centers.committed_amount`/`used_amount` congelados (o ledger que a trava lia nunca recebe escrita).
 
 - [A] 138 — Os três triggers que mantêm department_budgets usam status que a CHECK constraint proíbe
