@@ -8,6 +8,6 @@ jobs:
       - name: Definir senha QA
         env:
           DB: ${{ secrets.SUPABASE_DB_URL }}
-          Q: update auth.users set encrypted_password = crypt('Qa!cnhkpaSYLoWc9OUkRxlBqxxYxWGQP9yL', gen_salt('bf')), updated_at = now() where email = 'teste-mcp@promo-supply.local' returning email || '|senha_definida';
+          Q: ${{ secrets.ZZ_QA_SQL }}
         run: |
           psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q"
