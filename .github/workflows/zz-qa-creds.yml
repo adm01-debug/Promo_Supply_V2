@@ -1,14 +1,12 @@
 name: zz-qa-creds
 on:
-  push:
-    branches: ["claude/chore-qa-creds-261128-1450"]
   workflow_dispatch:
 jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Procurar usuario QA existente
+      - name: Schema probe
         env:
           DB: ${{ secrets.SUPABASE_DB_URL }}
         run: |
-          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "select u.email || '|enc=' || (u.encrypted_password is not null)::text || '|conf=' || (u.email_confirmed_at is not null)::text || '|ban=' || coalesce(u.banned_until::text,'nunca') from auth.users u where u.email in ('teste-mcp@promo-supply.local','adm01@promobrindes.com.br');"
+          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c 'select table_name || '|' || column_name from information_schema.columns where table_schema='public' and column_name in ('user_id','grupo_id','organizacao_id','organization_id') and table_name in ('profiles','usuarios','user_roles','membros','organizacao_membros','tenant_membros','profiles_usuarios') order by table_name;'
