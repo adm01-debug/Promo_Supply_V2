@@ -5,17 +5,16 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Chamar workflow-engine
+      - name: Sondar validacao da edge
         env:
           U: ${{ secrets.VITE_SUPABASE_URL }}
           K: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
           EM: ${{ secrets.QA_USER_EMAIL }}
           PW: ${{ secrets.QA_USER_PASSWORD }}
         run: |
-          TOKEN=$(curl -sS -X POST "$U/auth/v1/token?grant_type=password" -H "apikey: $K" -H "Content-Type: application/json" \
-            -d "{\"email\":\"$EM\",\"password\":\"$PW\"}" | python3 -c "import json,sys;print(json.load(sys.stdin)['access_token'])")
-          echo "token ok"
-          for P in '{"action":"start_workflow","template_id":"00000000-0000-0000-0000-000000000001","entity_type":"pedido; DROP TABLE x","entity_id":"00000000-0000-0000-0000-000000000002"}'; do
-            echo "== payload: $P"
-            curl -sS -X POST "$U/functions/v1/workflow-engine" -H "apikey: $K" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d "$P" -w '\nhttp=%{http_code}\n'
+          TOKEN=$(curl -sS -X POST "$U/auth/v1/token?grant_type=password" -H "apikey: $K" -H "Content-Type: application/json" -d "{\"email\":\"$EM\",\"password\":\"$PW\"}" | python3 -c "import json,sys;print(json.load(sys.stdin)['access_token'])")
+          for P in '{"action":"start_workflow"}' '{"action":"start_workflow","template_id":"nao-e-uuid","entity_type":"pedido","entity_id":"00000000-0000-0000-0000-000000000002"}' '{"action":"nao_existe"}'; do
+            echo "== $P"
+            curl -sS -X POST "$U/functions/v1/workflow-engine" -H "apikey: $K" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d "$P" -w '\nhttp=%{http_code}\n' | head -c 300
+            echo
           done
