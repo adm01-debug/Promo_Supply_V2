@@ -5,13 +5,21 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Valores
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: bun install --frozen-lockfile
+      - name: Testes de edge
         env:
-          DB: ${{ secrets.SUPABASE_DB_URL }}
-          Q: ${{ secrets.ZZ_QA_SQL }}
-          Q2: ${{ secrets.ZZ_QA_SQL2 }}
-        run: |
-          echo "== entity_type em approval_workflows =="
-          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q" || echo "falhou"
-          echo "== colunas entity =="
-          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q2" || echo "falhou"
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          QA_USER_EMAIL: ${{ secrets.QA_USER_EMAIL }}
+          QA_USER_PASSWORD: ${{ secrets.QA_USER_PASSWORD }}
+          QA_ADMIN_EMAIL: ${{ secrets.QA_ADMIN_EMAIL }}
+          QA_ADMIN_PASSWORD: ${{ secrets.QA_ADMIN_PASSWORD }}
+          NO_COLOR: "1"
+        run: deno test --no-lock --allow-net --allow-env --allow-read supabase/functions/ 2>&1 | tail -40
