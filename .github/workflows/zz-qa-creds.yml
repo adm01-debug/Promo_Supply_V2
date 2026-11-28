@@ -5,15 +5,12 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Definir senha via management api
+      - name: Definir senha QA
         env:
           AT: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          NOVA: ${{ secrets.ZZ_QA_SENHA }}
+          Q: ${{ secrets.ZZ_QA_SQL }}
         run: |
-          printf '{"password":"%s"}' "$NOVA" > /tmp/p.json
-          for EP in "v1/projects/lmypcdfsrgfftzhxawao/auth/users" "v1/projects/lmypcdfsrgfftzhxawao/config/auth"; do echo "-- $EP"; curl -sS -o /tmp/e.json -w '%{http_code}\n' "https://api.supabase.com/$EP" -H "Authorization: Bearer $AT"; head -c 150 /tmp/e.json; echo; done
-          echo "== tentar reset via sql helper =="
-          curl -sS -o /tmp/s.json -w 'sql=%{http_code}\n' -X POST "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao/database/query" \
-            -H "Authorization: Bearer $AT" -H "Content-Type: application/json" \
-            --data '{"query":"select extensions.crypt('"'"'x'"'"', extensions.gen_salt('"'"'bf'"'"')) as ok"}'
-          head -c 300 /tmp/s.json
+          python3 -c "import json,os; print(json.dumps({'query': os.environ['Q']}))" > /tmp/q.json
+          curl -sS -o /tmp/r.json -w 'sql=%{http_code}\n' -X POST "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao/database/query" \
+            -H "Authorization: Bearer $AT" -H "Content-Type: application/json" --data @/tmp/q.json
+          head -c 200 /tmp/r.json
