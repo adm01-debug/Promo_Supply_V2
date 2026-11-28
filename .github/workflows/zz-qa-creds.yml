@@ -8,5 +8,6 @@ jobs:
       - name: Schema probe
         env:
           DB: ${{ secrets.SUPABASE_DB_URL }}
+          Q: select table_name || '|' || column_name from information_schema.columns where table_schema = 'public' and table_name in ('profiles','usuarios','user_roles','membros') order by table_name;
         run: |
-          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c 'select table_name || '|' || column_name from information_schema.columns where table_schema='public' and column_name in ('user_id','grupo_id','organizacao_id','organization_id') and table_name in ('profiles','usuarios','user_roles','membros','organizacao_membros','tenant_membros','profiles_usuarios') order by table_name;'
+          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q"
