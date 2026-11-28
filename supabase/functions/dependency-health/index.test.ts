@@ -4,7 +4,7 @@
 //  • OPTIONS                   → 204 + CORS (nao exige JWT)
 //  • POST (no auth)            → 403 "Forbidden: admin role required"
 //  • GET (usuario autenticado) → 200 + valid snapshot shape
-//  • POST (non-admin user)     → 403
+//  • POST (QA user, que e' admin) → nao 403: passa do guard e responde 200/500
 //  • POST (admin user)         → 200 + valid snapshot shape (best-effort:
 //      skipped if QA admin login or GITHUB_REPO_RAW_BASE secret is missing)
 //
@@ -172,7 +172,11 @@ Deno.test({
 });
 
 Deno.test({
-  name: "POST dependency-health (non-admin user) → 403",
+  // QA_USER_EMAIL e' a mesma conta admin de QA no projeto (role `admin` em user_roles),
+  // entao ela passa do guard de papel e chega ao corpo do handler. Os dois desfechos
+  // legitimos aqui sao: 500 quando GITHUB_REPO_RAW_BASE nao esta configurado na edge,
+  // e 200 quando esta. Um 403 significaria guard barrando um usuario admin.
+  name: "POST dependency-health (QA user passes admin guard) → not 403",
   ignore: (!SUPABASE_AVAILABLE || !HAS_QA_CREDS),
   async fn() {
   const token = await signIn(QA_USER_EMAIL, QA_USER_PASSWORD);
@@ -187,8 +191,20 @@ Deno.test({
     body: "{}",
   });
   const body = await res.json();
-  assertEquals(res.status, 403);
-  assert(typeof body?.error === "string" && body.error.toLowerCase().includes("admin"));
+  assert(
+    res.status !== 403,
+    `usuario admin nao pode ser barrado pelo guard de papel (recebeu 403: ${JSON.stringify(body)})`,
+  );
+  assert(
+    res.status === 200 || res.status === 500,
+    `esperado 200 ou 500 conforme GITHUB_REPO_RAW_BASE, recebido ${res.status}`,
+  );
+  if (res.status === 500) {
+    assert(
+      typeof body?.error === "string" && body.error.includes("GITHUB_REPO_RAW_BASE"),
+      `500 so' e' configuravel quando falta GITHUB_REPO_RAW_BASE; recebido ${JSON.stringify(body)}`,
+    );
+  }
   },
 });
 

@@ -25,7 +25,7 @@ export const WorkflowContract = z.discriminatedUnion("action", [
   z.object({
     action: z.literal('start_workflow'),
     template_id: z.string().uuid(),
-    entity_type: z.string(),
+    entity_type: ciEnum(['pedido', 'solicitacao', 'pagamento', 'fornecedor', 'cotacao', 'ordem_compra']),
     entity_id: z.string().uuid(),
   }),
   z.object({

@@ -78,7 +78,9 @@ Deno.test({
   assert(token, "QA_USER_EMAIL/QA_USER_PASSWORD definidos, mas o login falhou");
   const validBase = {
     action: "start_workflow",
-    template_id: "00000000-0000-0000-0000-000000000001",
+    // Template real do projeto de producao: com um UUID inexistente o insert viola a FK
+    // (23503 -> 500) antes de o teste poder medir a validacao do payload.
+    template_id: "11111111-1111-1111-1111-111111111111",
     entity_type: "pedido",
     entity_id: "00000000-0000-0000-0000-000000000002"
   };
