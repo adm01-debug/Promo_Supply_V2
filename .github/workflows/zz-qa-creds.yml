@@ -5,10 +5,13 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Valores reais de entity_type
+      - name: Valores
         env:
           DB: ${{ secrets.SUPABASE_DB_URL }}
           Q: ${{ secrets.ZZ_QA_SQL }}
+          Q2: ${{ secrets.ZZ_QA_SQL2 }}
         run: |
-          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q"
-          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "select conname, pg_get_constraintdef(oid) from pg_constraint where conrelid='public.workflow_instances'::regclass and contype='c'"
+          echo "== entity_type em approval_workflows =="
+          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q" || echo "falhou"
+          echo "== colunas entity =="
+          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q2" || echo "falhou"
