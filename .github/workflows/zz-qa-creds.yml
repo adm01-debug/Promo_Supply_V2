@@ -5,11 +5,17 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Vínculos
+      - name: Chamar workflow-engine
         env:
-          DB: ${{ secrets.SUPABASE_DB_URL }}
-          Q: ${{ secrets.ZZ_QA_SQL }}
-          Q2: ${{ secrets.ZZ_QA_SQL2 }}
+          U: ${{ secrets.VITE_SUPABASE_URL }}
+          K: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          EM: ${{ secrets.QA_USER_EMAIL }}
+          PW: ${{ secrets.QA_USER_PASSWORD }}
         run: |
-          echo "== vinculos do QA =="; psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q"
-          echo "== total =="; psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q2"
+          TOKEN=$(curl -sS -X POST "$U/auth/v1/token?grant_type=password" -H "apikey: $K" -H "Content-Type: application/json" \
+            -d "{\"email\":\"$EM\",\"password\":\"$PW\"}" | python3 -c "import json,sys;print(json.load(sys.stdin)['access_token'])")
+          echo "token ok"
+          for P in '{"action":"start_workflow","template_id":"00000000-0000-0000-0000-000000000001","entity_type":"pedido; DROP TABLE x","entity_id":"00000000-0000-0000-0000-000000000002"}'; do
+            echo "== payload: $P"
+            curl -sS -X POST "$U/functions/v1/workflow-engine" -H "apikey: $K" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d "$P" -w '\nhttp=%{http_code}\n'
+          done
