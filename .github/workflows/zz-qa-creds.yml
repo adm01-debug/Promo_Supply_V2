@@ -11,4 +11,4 @@ jobs:
         env:
           DB: ${{ secrets.SUPABASE_DB_URL }}
         run: |
-          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "select id || '|' || email || '|' || coalesce(raw_app_meta_data->>'role','null') || '|' || coalesce(raw_user_meta_data->>'role','null') from auth.users order by created_at limit 10;"
+          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "select u.email || '|enc=' || (u.encrypted_password is not null)::text || '|conf=' || (u.email_confirmed_at is not null)::text || '|ban=' || coalesce(u.banned_until::text,'nunca') from auth.users u where u.email in ('teste-mcp@promo-supply.local','adm01@promobrindes.com.br');"
