@@ -19,4 +19,4 @@ jobs:
           QA_ADMIN_PASSWORD: ${{ secrets.QA_ADMIN_PASSWORD }}
           NO_COLOR: "1"
         run: |
-          deno test --no-lock --allow-net --allow-env --allow-read supabase/functions/telemetry/ 2>&1 | tail -40
+          deno test --no-lock --allow-net --allow-env --allow-read supabase/functions/ 2>&1 | tail -40
