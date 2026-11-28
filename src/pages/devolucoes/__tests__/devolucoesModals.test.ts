@@ -3,6 +3,15 @@ import { describe, it, expect, vi } from 'vitest';
 vi.mock('@/hooks/useDevolucoes', () => ({}));
 vi.mock('@/hooks/useFornecedores', () => ({}));
 vi.mock('@/hooks/useFeedback', () => ({ useFeedbackPreferences: { getState: vi.fn(() => ({}) ) } }));
+// O modal consulta itens do pedido e CDs de estoque no cliente Supabase; este teste
+// so' valida os mapas de rotulo, entao o cliente vira um stub sem tocar em env.
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { from: vi.fn(() => ({ select: vi.fn(() => ({ eq: vi.fn(() => ({ data: [], error: null })) })) })) },
+}));
+vi.mock('@tanstack/react-query', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tanstack/react-query')>()),
+  useQuery: vi.fn(() => ({ data: [], isLoading: false })),
+}));
 vi.mock('@/lib/feedbackToast', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/components/ui/dialog', () => ({ Dialog: {}, DialogContent: {}, DialogHeader: {}, DialogTitle: {}, DialogFooter: {} }));
 vi.mock('@/components/ui/button', () => ({ Button: {} }));
