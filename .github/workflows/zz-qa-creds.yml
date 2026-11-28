@@ -5,9 +5,9 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Schema probe
+      - name: Estado do usuario QA
         env:
           DB: ${{ secrets.SUPABASE_DB_URL }}
-          Q: select table_name || '|' || column_name from information_schema.columns where table_schema = 'public' and table_name in ('profiles','usuarios','user_roles','membros') order by table_name;
+          Q: select p.user_id || '|tenant=' || coalesce(p.tenant_id::text,'nulo') || '|org=' || coalesce(p.current_organization_id::text,'nulo') || '|roles=' || coalesce((select string_agg(r.role::text,',') from user_roles r where r.user_id=p.user_id),'nenhum') from profiles p where p.user_id = 'b1255ee0-9637-4d52-a9b5-ab351d292ceb';
         run: |
           psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q"
