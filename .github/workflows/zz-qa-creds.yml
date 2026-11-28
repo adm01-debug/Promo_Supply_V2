@@ -5,16 +5,8 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Mostrar urls
+      - name: Listar projetos e chaves
         env:
-          U1: ${{ secrets.SUPABASE_URL }}
-          U2: ${{ secrets.PROMO_GIFTS_SUPABASE_URL }}
-          U3: ${{ secrets.SINGU_SUPABASE_URL }}
-          P1: ${{ secrets.VITE_SUPABASE_URL }}
-          P2: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+          AT: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          echo "SUPABASE_URL=$U1"
-          echo "PROMO_GIFTS=$U2"
-          echo "SINGU=$U3"
-          echo "VITE=$P1"
-          echo "PROJID=$P2"
+          curl -sS https://api.supabase.com/v1/projects -H "Authorization: Bearer $AT" | python3 -c "import json,sys; [print(p['id'], p['name'], p['status']) for p in json.load(sys.stdin)]"
