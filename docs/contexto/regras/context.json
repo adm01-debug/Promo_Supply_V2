@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2c6facbf040fa7af23613b7718d1d471e17a6af0",
+  "sha": "217180ee1b054b4e8cfdd76bf49e4f05d7765ccb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-28 18:52 UTC",
-  "files_total": 1592,
-  "code_files": 1417,
-  "code_lines": 231000,
+  "generated_at": "2026-11-28 19:21 UTC",
+  "files_total": 1594,
+  "code_files": 1419,
+  "code_lines": 231289,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "69ded7a5c52bf8ba",
+ "facts_hash": "27335ce9f9112da9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 453,
-   ".sql": 445,
+   ".sql": 447,
    ".tsx": 442,
    ".mjs": 69,
    ".py": 5,
@@ -12703,335 +12703,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "xbz_produtos": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "tenant_id",
-      "type": "UUID NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "produto_id",
-      "type": "INTEGER NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "sku",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "codigo_composto",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "codigo_amigavel",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "nome",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "cor_id",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "cor_nome",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "preco",
-      "type": "NUMERIC(14,4)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "preco_ipi",
-      "type": "NUMERIC(14,4)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "quantidade_disponivel",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "disponivel",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "venda_minima",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "multiplos",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "imagem_url",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "raw",
-      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "last_synced_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     }
-    ],
-    "constraints": [
-     "UNIQUE (tenant_id, produto_id)"
-    ],
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "xbz_produto_fiscal": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "tenant_id",
-      "type": "UUID NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "produto_id",
-      "type": "INTEGER NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "sku",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "ncm",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "preco_venda",
-      "type": "NUMERIC(14,4)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "preco_base_calculo",
-      "type": "NUMERIC(14,4)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "percentual_ipi",
-      "type": "NUMERIC(8,4)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "valor_ipi",
-      "type": "NUMERIC(14,4)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "valor_st",
-      "type": "NUMERIC(14,4)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "valor_mva",
-      "type": "NUMERIC(8,4)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "notas_calculo",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "raw",
-      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "last_synced_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     }
-    ],
-    "constraints": [
-     "UNIQUE (tenant_id, produto_id)"
-    ],
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "xbz_cores": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "INTEGER NOT NULL PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "nome",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "sigla",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "descricao",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "last_synced_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql",
-    "comment": "",
-    "origin": "migration"
-   },
    "xbz_carrinho_log": {
     "columns": [
      {
@@ -13100,472 +12771,6 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "spot_produtos": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "reference",
-      "type": "TEXT NOT NULL UNIQUE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "name",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "description",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "type_code_legacy",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "type_code_new",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "category_name",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "catalogs",
-      "type": "TEXT[] NOT NULL DEFAULT '{}'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "brand",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "country_of_origin",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "main_image_url",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "currency",
-      "type": "TEXT NOT NULL DEFAULT 'BRL'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "raw",
-      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "synced_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "spot_skus": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "sku",
-      "type": "TEXT NOT NULL UNIQUE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "product_reference",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "color_code",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "color_name",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "color_hex",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "size",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "capacity",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "your_price",
-      "type": "NUMERIC(14,4)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "handling_costs",
-      "type": "NUMERIC(14,4)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "price_tiers",
-      "type": "JSONB NOT NULL DEFAULT '[]'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "table_codes_options",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "print_area",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "no_replenishment",
-      "type": "BOOLEAN NOT NULL DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "image_url",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "raw",
-      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "synced_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "spot_customization_options": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "service_code",
-      "type": "TEXT NOT NULL UNIQUE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "product_reference",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "component_id",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "location_id",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "table_code_option",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "technique_code",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "technique_name",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "area",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "max_colors",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "allow_full_color",
-      "type": "BOOLEAN NOT NULL DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "is_default",
-      "type": "BOOLEAN NOT NULL DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "hotspot",
-      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "prices",
-      "type": "JSONB NOT NULL DEFAULT '[]'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "raw",
-      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "synced_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "spot_estoque": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "sku",
-      "type": "TEXT NOT NULL UNIQUE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "product_reference",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "quantity",
-      "type": "INTEGER NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "incoming_quantity",
-      "type": "INTEGER",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "incoming_date",
-      "type": "DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "synced_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -13781,6 +12986,801 @@
      "LIKE public.audit_logs INCLUDING ALL"
     ],
     "src": "supabase/rollbacks/20261128231000_revert_remove_tabelas_orfas_de_particionamento.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "spot_produtos": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "reference",
+      "type": "TEXT NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "name",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "description",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "type_code_legacy",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "type_code_new",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "category_name",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "catalogs",
+      "type": "TEXT[] NOT NULL DEFAULT '{}'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "brand",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "country_of_origin",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "main_image_url",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "currency",
+      "type": "TEXT NOT NULL DEFAULT 'BRL'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "raw",
+      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "synced_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "spot_skus": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "sku",
+      "type": "TEXT NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "product_reference",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "color_code",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "color_name",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "color_hex",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "size",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "capacity",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "your_price",
+      "type": "NUMERIC(14,4)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "handling_costs",
+      "type": "NUMERIC(14,4)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "price_tiers",
+      "type": "JSONB NOT NULL DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "table_codes_options",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "print_area",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "no_replenishment",
+      "type": "BOOLEAN NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "image_url",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "raw",
+      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "synced_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "spot_customization_options": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "service_code",
+      "type": "TEXT NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "product_reference",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "component_id",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "location_id",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "table_code_option",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "technique_code",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "technique_name",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "area",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "max_colors",
+      "type": "INTEGER",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "allow_full_color",
+      "type": "BOOLEAN NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "is_default",
+      "type": "BOOLEAN NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "hotspot",
+      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "prices",
+      "type": "JSONB NOT NULL DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "raw",
+      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "synced_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "spot_estoque": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "sku",
+      "type": "TEXT NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "product_reference",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "quantity",
+      "type": "INTEGER NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "incoming_quantity",
+      "type": "INTEGER",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "incoming_date",
+      "type": "DATE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "synced_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "xbz_produtos": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "UUID NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "produto_id",
+      "type": "INTEGER NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "sku",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "codigo_composto",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "codigo_amigavel",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "nome",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "cor_id",
+      "type": "INTEGER",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "cor_nome",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "preco",
+      "type": "NUMERIC(14,4)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "preco_ipi",
+      "type": "NUMERIC(14,4)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "quantidade_disponivel",
+      "type": "INTEGER",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "disponivel",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "venda_minima",
+      "type": "INTEGER",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "multiplos",
+      "type": "INTEGER",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "imagem_url",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "raw",
+      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "last_synced_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     }
+    ],
+    "constraints": [
+     "UNIQUE (tenant_id, produto_id)"
+    ],
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "xbz_produto_fiscal": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "UUID NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "produto_id",
+      "type": "INTEGER NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "sku",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "ncm",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "preco_venda",
+      "type": "NUMERIC(14,4)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "preco_base_calculo",
+      "type": "NUMERIC(14,4)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "percentual_ipi",
+      "type": "NUMERIC(8,4)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "valor_ipi",
+      "type": "NUMERIC(14,4)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "valor_st",
+      "type": "NUMERIC(14,4)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "valor_mva",
+      "type": "NUMERIC(8,4)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "notas_calculo",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "raw",
+      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "last_synced_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     }
+    ],
+    "constraints": [
+     "UNIQUE (tenant_id, produto_id)"
+    ],
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "xbz_cores": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "INTEGER NOT NULL PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "nome",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "sigla",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "descricao",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "last_synced_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -16541,36 +16541,6 @@
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
    },
    {
-    "name": "xbz_produtos_group_read",
-    "table": "xbz_produtos",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "xbz_produto_fiscal_group_read",
-    "table": "xbz_produto_fiscal",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "xbz_cores_read_authenticated",
-    "table": "xbz_cores",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
     "name": "xbz_carrinho_log_group_read",
     "table": "xbz_carrinho_log",
     "cmd": "SELECT",
@@ -16579,46 +16549,6 @@
     "using": "public.tenant_in_my_group(tenant_id)",
     "check": "",
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "Allowed roles can view spot produtos",
-    "table": "spot_produtos",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "Allowed roles can view spot skus",
-    "table": "spot_skus",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "Allowed roles can view spot customization",
-    "table": "spot_customization_options",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "Allowed roles can view spot estoque",
-    "table": "spot_estoque",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
    },
    {
     "name": "Allowed roles can view spot sync log",
@@ -17729,6 +17659,76 @@
     "using": "organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())",
     "check": "",
     "src": "supabase/rollbacks/20261128181000_revert_rls_organizations_spend_forecasts_tenant.sql"
+   },
+   {
+    "name": "Allowed roles can view spot produtos",
+    "table": "spot_produtos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "Allowed roles can view spot skus",
+    "table": "spot_skus",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "Allowed roles can view spot customization",
+    "table": "spot_customization_options",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "Allowed roles can view spot estoque",
+    "table": "spot_estoque",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "xbz_produtos_group_read",
+    "table": "xbz_produtos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "xbz_produto_fiscal_group_read",
+    "table": "xbz_produto_fiscal",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "xbz_cores_read_authenticated",
+    "table": "xbz_cores",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
    }
   ],
   "triggers": [
@@ -18532,69 +18532,6 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "trg_xbz_produtos_updated",
-    "when": "BEFORE UPDATE",
-    "table": "xbz_produtos",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "trg_xbz_produto_fiscal_updated",
-    "when": "BEFORE UPDATE",
-    "table": "xbz_produto_fiscal",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "trg_xbz_cores_updated",
-    "when": "BEFORE UPDATE",
-    "table": "xbz_cores",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "trg_spot_produtos_updated",
-    "when": "BEFORE UPDATE",
-    "table": "spot_produtos",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "trg_spot_skus_updated",
-    "when": "BEFORE UPDATE",
-    "table": "spot_skus",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "trg_spot_custom_updated",
-    "when": "BEFORE UPDATE",
-    "table": "spot_customization_options",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "trg_spot_estoque_updated",
-    "when": "BEFORE UPDATE",
-    "table": "spot_estoque",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
    },
    {
     "name": "trg_pedido_created_status",
@@ -25118,108 +25055,12 @@
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
    },
    {
-    "name": "idx_xbz_produtos_tenant",
-    "table": "xbz_produtos",
-    "columns": "tenant_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "idx_xbz_produtos_sku",
-    "table": "xbz_produtos",
-    "columns": "tenant_id, sku",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
     "name": "idx_xbz_carrinho_log_tenant",
     "table": "xbz_carrinho_log",
     "columns": "tenant_id, created_at DESC",
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "idx_xbz_produtos_last_synced",
-    "table": "xbz_produtos",
-    "columns": "tenant_id, last_synced_at DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726151350_0ea0eb79-cca6-494d-8e97-faa5c5945f2c.sql"
-   },
-   {
-    "name": "idx_xbz_produtos_nome_lower",
-    "table": "xbz_produtos",
-    "columns": "tenant_id, lower(nome",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726151350_0ea0eb79-cca6-494d-8e97-faa5c5945f2c.sql"
-   },
-   {
-    "name": "idx_spot_produtos_type_legacy",
-    "table": "spot_produtos",
-    "columns": "type_code_legacy",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "idx_spot_produtos_type_new",
-    "table": "spot_produtos",
-    "columns": "type_code_new",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "idx_spot_produtos_catalogs",
-    "table": "spot_produtos",
-    "columns": "catalogs",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "idx_spot_produtos_name",
-    "table": "spot_produtos",
-    "columns": "to_tsvector('portuguese', name",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "idx_spot_skus_product_ref",
-    "table": "spot_skus",
-    "columns": "product_reference",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "idx_spot_custom_product_ref",
-    "table": "spot_customization_options",
-    "columns": "product_reference",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "idx_spot_custom_default",
-    "table": "spot_customization_options",
-    "columns": "product_reference",
-    "unique": false,
-    "where": "WHERE is_default",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "idx_spot_estoque_product_ref",
-    "table": "spot_estoque",
-    "columns": "product_reference",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
    },
    {
     "name": "idx_spot_sync_log_endpoint_day",
@@ -25286,70 +25127,6 @@
     "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
    },
    {
-    "name": "idx_spot_custom_default",
-    "table": "spot_customization_options",
-    "columns": "product_reference",
-    "unique": false,
-    "where": "WHERE is_default",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
-    "name": "idx_spot_custom_product_ref",
-    "table": "spot_customization_options",
-    "columns": "product_reference",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
-    "name": "idx_spot_estoque_product_ref",
-    "table": "spot_estoque",
-    "columns": "product_reference",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
-    "name": "idx_spot_produtos_catalogs",
-    "table": "spot_produtos",
-    "columns": "catalogs",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
-    "name": "idx_spot_produtos_name",
-    "table": "spot_produtos",
-    "columns": "to_tsvector('portuguese', name",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
-    "name": "idx_spot_produtos_type_legacy",
-    "table": "spot_produtos",
-    "columns": "type_code_legacy",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
-    "name": "idx_spot_produtos_type_new",
-    "table": "spot_produtos",
-    "columns": "type_code_new",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
-    "name": "idx_spot_skus_product_ref",
-    "table": "spot_skus",
-    "columns": "product_reference",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
     "name": "idx_spot_sync_log_endpoint_day",
     "table": "spot_api_sync_log",
     "columns": "endpoint, called_at DESC",
@@ -25401,30 +25178,6 @@
     "name": "idx_xbz_pedidos_pagamento",
     "table": "xbz_pedidos",
     "columns": "tenant_id, id_lote_debito_status",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
-    "name": "idx_xbz_produtos_last_synced",
-    "table": "xbz_produtos",
-    "columns": "tenant_id, last_synced_at DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
-    "name": "idx_xbz_produtos_nome_lower",
-    "table": "xbz_produtos",
-    "columns": "tenant_id, lower(nome",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
-   },
-   {
-    "name": "idx_xbz_produtos_sku",
-    "table": "xbz_produtos",
-    "columns": "tenant_id, sku",
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261117160000_indices_nunca_aplicados.sql"
@@ -25532,6 +25285,86 @@
     "unique": false,
     "where": "WHERE dispatched_at IS NULL",
     "src": "supabase/migrations/20261128198000_claim_alerts_batch.sql"
+   },
+   {
+    "name": "idx_spot_produtos_type_legacy",
+    "table": "spot_produtos",
+    "columns": "type_code_legacy",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "idx_spot_produtos_type_new",
+    "table": "spot_produtos",
+    "columns": "type_code_new",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "idx_spot_produtos_catalogs",
+    "table": "spot_produtos",
+    "columns": "catalogs",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "idx_spot_produtos_name",
+    "table": "spot_produtos",
+    "columns": "to_tsvector('portuguese', name",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "idx_spot_skus_product_ref",
+    "table": "spot_skus",
+    "columns": "product_reference",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "idx_spot_custom_product_ref",
+    "table": "spot_customization_options",
+    "columns": "product_reference",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "idx_spot_custom_default",
+    "table": "spot_customization_options",
+    "columns": "product_reference",
+    "unique": false,
+    "where": "WHERE is_default",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "idx_spot_estoque_product_ref",
+    "table": "spot_estoque",
+    "columns": "product_reference",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "idx_xbz_produtos_tenant",
+    "table": "xbz_produtos",
+    "columns": "tenant_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "idx_xbz_produtos_sku",
+    "table": "xbz_produtos",
+    "columns": "tenant_id, sku",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
    }
   ],
   "cron_jobs": [
@@ -26299,6 +26132,7 @@
    "supabase/migrations/20261128230000_fix_orcamento_comprometido_utilizado.sql",
    "supabase/migrations/20261128230100_check_budget_availability_le_department_budgets.sql",
    "supabase/migrations/20261128231000_remove_tabelas_orfas_de_particionamento.sql",
+   "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -26338,6 +26172,7 @@
    "supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql",
    "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql",
    "supabase/rollbacks/20261128231000_revert_remove_tabelas_orfas_de_particionamento.sql",
+   "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -26474,16 +26309,16 @@
    "xbz_credentials": "enabled",
    "xbz_pedidos": "enabled",
    "xbz_pedido_status_history": "enabled",
-   "xbz_produtos": "enabled",
-   "xbz_produto_fiscal": "enabled",
-   "xbz_cores": "enabled",
    "xbz_carrinho_log": "enabled",
+   "spot_api_sync_log": "enabled",
+   "cron_watchdog_seen": "enabled",
    "spot_produtos": "enabled",
    "spot_skus": "enabled",
    "spot_customization_options": "enabled",
    "spot_estoque": "enabled",
-   "spot_api_sync_log": "enabled",
-   "cron_watchdog_seen": "enabled"
+   "xbz_produtos": "enabled",
+   "xbz_produto_fiscal": "enabled",
+   "xbz_cores": "enabled"
   },
   "grants": [
    {
@@ -30741,6 +30576,118 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "spot_produtos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "spot_produtos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "spot_skus",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "spot_skus",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "spot_customization_options",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "spot_customization_options",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "spot_estoque",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "spot_estoque",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "xbz_produtos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "xbz_produtos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "xbz_produto_fiscal",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "xbz_produto_fiscal",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "xbz_cores",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "xbz_cores",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
    }
   ],
   "raises": [
@@ -36131,8 +36078,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 386,
-   "lines": 33942,
+   "files": 387,
+   "lines": 34029,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36223,8 +36170,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 39,
-   "lines": 2420,
+   "files": 40,
+   "lines": 2622,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36269,7 +36216,8 @@
     "supabase/rollbacks/20261128201000_revert_lockout_rpc_publica.sql",
     "supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql",
     "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql",
-    "supabase/rollbacks/20261128231000_revert_remove_tabelas_orfas_de_particionamento.sql"
+    "supabase/rollbacks/20261128231000_revert_remove_tabelas_orfas_de_particionamento.sql",
+    "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
    ]
   },
   {
@@ -49655,111 +49603,6 @@
     "rule": "default now()"
    },
    {
-    "table": "xbz_produtos",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "xbz_produtos",
-    "column": "tenant_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "xbz_produtos",
-    "column": "produto_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "xbz_produtos",
-    "column": "raw",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "xbz_produtos",
-    "column": "last_synced_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "xbz_produtos",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "xbz_produtos",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "xbz_produtos",
-    "column": "(tabela)",
-    "rule": "UNIQUE (tenant_id, produto_id)"
-   },
-   {
-    "table": "xbz_produto_fiscal",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "xbz_produto_fiscal",
-    "column": "tenant_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "xbz_produto_fiscal",
-    "column": "produto_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "xbz_produto_fiscal",
-    "column": "raw",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "xbz_produto_fiscal",
-    "column": "last_synced_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "xbz_produto_fiscal",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "xbz_produto_fiscal",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "xbz_produto_fiscal",
-    "column": "(tabela)",
-    "rule": "UNIQUE (tenant_id, produto_id)"
-   },
-   {
-    "table": "xbz_cores",
-    "column": "id",
-    "rule": "PK"
-   },
-   {
-    "table": "xbz_cores",
-    "column": "nome",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "xbz_cores",
-    "column": "last_synced_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "xbz_cores",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "xbz_cores",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
     "table": "xbz_carrinho_log",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -49788,6 +49631,111 @@
     "table": "xbz_carrinho_log",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "spot_api_sync_log",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "spot_api_sync_log",
+    "column": "endpoint",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "spot_api_sync_log",
+    "column": "status",
+    "rule": "default 'success'"
+   },
+   {
+    "table": "spot_api_sync_log",
+    "column": "records_processed",
+    "rule": "default 0"
+   },
+   {
+    "table": "spot_api_sync_log",
+    "column": "called_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "spot_api_sync_log",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "cron_watchdog_seen",
+    "column": "jobid",
+    "rule": "PK"
+   },
+   {
+    "table": "cron_watchdog_seen",
+    "column": "jobname",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cron_watchdog_seen",
+    "column": "first_seen",
+    "rule": "default now()"
+   },
+   {
+    "table": "telemetry_logs_202605",
+    "column": "(tabela)",
+    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+   },
+   {
+    "table": "telemetry_logs_202606",
+    "column": "(tabela)",
+    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+   },
+   {
+    "table": "telemetry_logs_202607",
+    "column": "(tabela)",
+    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+   },
+   {
+    "table": "telemetry_logs_202608",
+    "column": "(tabela)",
+    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+   },
+   {
+    "table": "telemetry_logs_202609",
+    "column": "(tabela)",
+    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+   },
+   {
+    "table": "telemetry_logs_legacy_20260712",
+    "column": "(tabela)",
+    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+   },
+   {
+    "table": "audit_logs_202605",
+    "column": "(tabela)",
+    "rule": "LIKE public.audit_logs INCLUDING ALL"
+   },
+   {
+    "table": "audit_logs_202606",
+    "column": "(tabela)",
+    "rule": "LIKE public.audit_logs INCLUDING ALL"
+   },
+   {
+    "table": "audit_logs_202607",
+    "column": "(tabela)",
+    "rule": "LIKE public.audit_logs INCLUDING ALL"
+   },
+   {
+    "table": "audit_logs_202608",
+    "column": "(tabela)",
+    "rule": "LIKE public.audit_logs INCLUDING ALL"
+   },
+   {
+    "table": "audit_logs_202609",
+    "column": "(tabela)",
+    "rule": "LIKE public.audit_logs INCLUDING ALL"
+   },
+   {
+    "table": "audit_logs_legacy_20260712",
+    "column": "(tabela)",
+    "rule": "LIKE public.audit_logs INCLUDING ALL"
    },
    {
     "table": "spot_produtos",
@@ -49965,109 +49913,109 @@
     "rule": "default now()"
    },
    {
-    "table": "spot_api_sync_log",
+    "table": "xbz_produtos",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
    },
    {
-    "table": "spot_api_sync_log",
-    "column": "endpoint",
+    "table": "xbz_produtos",
+    "column": "tenant_id",
     "rule": "obrigatório"
    },
    {
-    "table": "spot_api_sync_log",
-    "column": "status",
-    "rule": "default 'success'"
+    "table": "xbz_produtos",
+    "column": "produto_id",
+    "rule": "obrigatório"
    },
    {
-    "table": "spot_api_sync_log",
-    "column": "records_processed",
-    "rule": "default 0"
+    "table": "xbz_produtos",
+    "column": "raw",
+    "rule": "default '{}'::jsonb"
    },
    {
-    "table": "spot_api_sync_log",
-    "column": "called_at",
+    "table": "xbz_produtos",
+    "column": "last_synced_at",
     "rule": "default now()"
    },
    {
-    "table": "spot_api_sync_log",
+    "table": "xbz_produtos",
     "column": "created_at",
     "rule": "default now()"
    },
    {
-    "table": "cron_watchdog_seen",
-    "column": "jobid",
-    "rule": "PK"
-   },
-   {
-    "table": "cron_watchdog_seen",
-    "column": "jobname",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "cron_watchdog_seen",
-    "column": "first_seen",
+    "table": "xbz_produtos",
+    "column": "updated_at",
     "rule": "default now()"
    },
    {
-    "table": "telemetry_logs_202605",
+    "table": "xbz_produtos",
     "column": "(tabela)",
-    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+    "rule": "UNIQUE (tenant_id, produto_id)"
    },
    {
-    "table": "telemetry_logs_202606",
-    "column": "(tabela)",
-    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+    "table": "xbz_produto_fiscal",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
    },
    {
-    "table": "telemetry_logs_202607",
-    "column": "(tabela)",
-    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+    "table": "xbz_produto_fiscal",
+    "column": "tenant_id",
+    "rule": "obrigatório"
    },
    {
-    "table": "telemetry_logs_202608",
-    "column": "(tabela)",
-    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+    "table": "xbz_produto_fiscal",
+    "column": "produto_id",
+    "rule": "obrigatório"
    },
    {
-    "table": "telemetry_logs_202609",
-    "column": "(tabela)",
-    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+    "table": "xbz_produto_fiscal",
+    "column": "raw",
+    "rule": "default '{}'::jsonb"
    },
    {
-    "table": "telemetry_logs_legacy_20260712",
-    "column": "(tabela)",
-    "rule": "LIKE public.telemetry_logs INCLUDING ALL"
+    "table": "xbz_produto_fiscal",
+    "column": "last_synced_at",
+    "rule": "default now()"
    },
    {
-    "table": "audit_logs_202605",
-    "column": "(tabela)",
-    "rule": "LIKE public.audit_logs INCLUDING ALL"
+    "table": "xbz_produto_fiscal",
+    "column": "created_at",
+    "rule": "default now()"
    },
    {
-    "table": "audit_logs_202606",
-    "column": "(tabela)",
-    "rule": "LIKE public.audit_logs INCLUDING ALL"
+    "table": "xbz_produto_fiscal",
+    "column": "updated_at",
+    "rule": "default now()"
    },
    {
-    "table": "audit_logs_202607",
+    "table": "xbz_produto_fiscal",
     "column": "(tabela)",
-    "rule": "LIKE public.audit_logs INCLUDING ALL"
+    "rule": "UNIQUE (tenant_id, produto_id)"
    },
    {
-    "table": "audit_logs_202608",
-    "column": "(tabela)",
-    "rule": "LIKE public.audit_logs INCLUDING ALL"
+    "table": "xbz_cores",
+    "column": "id",
+    "rule": "PK"
    },
    {
-    "table": "audit_logs_202609",
-    "column": "(tabela)",
-    "rule": "LIKE public.audit_logs INCLUDING ALL"
+    "table": "xbz_cores",
+    "column": "nome",
+    "rule": "obrigatório"
    },
    {
-    "table": "audit_logs_legacy_20260712",
-    "column": "(tabela)",
-    "rule": "LIKE public.audit_logs INCLUDING ALL"
+    "table": "xbz_cores",
+    "column": "last_synced_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "xbz_cores",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "xbz_cores",
+    "column": "updated_at",
+    "rule": "default now()"
    },
    {
     "table": "audit_logs_ancora",
@@ -75724,36 +75672,6 @@
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
    },
    {
-    "name": "xbz_produtos_group_read",
-    "table": "xbz_produtos",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "xbz_produto_fiscal_group_read",
-    "table": "xbz_produto_fiscal",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "xbz_cores_read_authenticated",
-    "table": "xbz_cores",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
     "name": "xbz_carrinho_log_group_read",
     "table": "xbz_carrinho_log",
     "cmd": "SELECT",
@@ -75762,46 +75680,6 @@
     "using": "public.tenant_in_my_group(tenant_id)",
     "check": "",
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "Allowed roles can view spot produtos",
-    "table": "spot_produtos",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "Allowed roles can view spot skus",
-    "table": "spot_skus",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "Allowed roles can view spot customization",
-    "table": "spot_customization_options",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "Allowed roles can view spot estoque",
-    "table": "spot_estoque",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
    },
    {
     "name": "Allowed roles can view spot sync log",
@@ -76912,6 +76790,76 @@
     "using": "organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())",
     "check": "",
     "src": "supabase/rollbacks/20261128181000_revert_rls_organizations_spend_forecasts_tenant.sql"
+   },
+   {
+    "name": "Allowed roles can view spot produtos",
+    "table": "spot_produtos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "Allowed roles can view spot skus",
+    "table": "spot_skus",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "Allowed roles can view spot customization",
+    "table": "spot_customization_options",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "Allowed roles can view spot estoque",
+    "table": "spot_estoque",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "xbz_produtos_group_read",
+    "table": "xbz_produtos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "xbz_produto_fiscal_group_read",
+    "table": "xbz_produto_fiscal",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "xbz_cores_read_authenticated",
+    "table": "xbz_cores",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
    }
   ],
   "db_triggers": [
@@ -77715,69 +77663,6 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "trg_xbz_produtos_updated",
-    "when": "BEFORE UPDATE",
-    "table": "xbz_produtos",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "trg_xbz_produto_fiscal_updated",
-    "when": "BEFORE UPDATE",
-    "table": "xbz_produto_fiscal",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "trg_xbz_cores_updated",
-    "when": "BEFORE UPDATE",
-    "table": "xbz_cores",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
-   },
-   {
-    "name": "trg_spot_produtos_updated",
-    "when": "BEFORE UPDATE",
-    "table": "spot_produtos",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "trg_spot_skus_updated",
-    "when": "BEFORE UPDATE",
-    "table": "spot_skus",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "trg_spot_custom_updated",
-    "when": "BEFORE UPDATE",
-    "table": "spot_customization_options",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
-   },
-   {
-    "name": "trg_spot_estoque_updated",
-    "when": "BEFORE UPDATE",
-    "table": "spot_estoque",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql"
    },
    {
     "name": "trg_pedido_created_status",
@@ -90207,6 +90092,118 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "spot_produtos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "spot_produtos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "spot_skus",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "spot_skus",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "spot_customization_options",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "spot_customization_options",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "spot_estoque",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "spot_estoque",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "xbz_produtos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "xbz_produtos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "xbz_produto_fiscal",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "xbz_produto_fiscal",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "xbz_cores",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "xbz_cores",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
    }
   ],
   "guards": [
@@ -90921,9 +90918,9 @@
    "xbz_credentials",
    "xbz_pedidos",
    "xbz_pedido_status_history",
+   "xbz_carrinho_log",
    "xbz_produtos",
    "xbz_produto_fiscal",
-   "xbz_carrinho_log",
    "supplier_documents",
    "supplier_qualification_scores"
   ],
@@ -91446,36 +91443,8 @@
    "xbz_pedido_status_history": [
     "created_at"
    ],
-   "xbz_produtos": [
-    "created_at",
-    "updated_at"
-   ],
-   "xbz_produto_fiscal": [
-    "created_at",
-    "updated_at"
-   ],
-   "xbz_cores": [
-    "created_at",
-    "updated_at"
-   ],
    "xbz_carrinho_log": [
     "created_at"
-   ],
-   "spot_produtos": [
-    "created_at",
-    "updated_at"
-   ],
-   "spot_skus": [
-    "created_at",
-    "updated_at"
-   ],
-   "spot_customization_options": [
-    "created_at",
-    "updated_at"
-   ],
-   "spot_estoque": [
-    "created_at",
-    "updated_at"
    ],
    "spot_api_sync_log": [
     "created_at"
@@ -91493,6 +91462,34 @@
    "audit_logs_202608": [],
    "audit_logs_202609": [],
    "audit_logs_legacy_20260712": [],
+   "spot_produtos": [
+    "created_at",
+    "updated_at"
+   ],
+   "spot_skus": [
+    "created_at",
+    "updated_at"
+   ],
+   "spot_customization_options": [
+    "created_at",
+    "updated_at"
+   ],
+   "spot_estoque": [
+    "created_at",
+    "updated_at"
+   ],
+   "xbz_produtos": [
+    "created_at",
+    "updated_at"
+   ],
+   "xbz_produto_fiscal": [
+    "created_at",
+    "updated_at"
+   ],
+   "xbz_cores": [
+    "created_at",
+    "updated_at"
+   ],
    "audit_logs_ancora": [
     "atualizado_em"
    ],
@@ -91947,6 +91944,16 @@
     "TEXT"
    ],
    [
+    "spot_skus",
+    "price_tiers",
+    "JSONB"
+   ],
+   [
+    "spot_customization_options",
+    "prices",
+    "JSONB"
+   ],
+   [
     "xbz_produtos",
     "preco",
     "NUMERIC(14,4)"
@@ -91980,16 +91987,6 @@
     "xbz_produto_fiscal",
     "valor_mva",
     "NUMERIC(8,4)"
-   ],
-   [
-    "spot_skus",
-    "price_tiers",
-    "JSONB"
-   ],
-   [
-    "spot_customization_options",
-    "prices",
-    "JSONB"
    ]
   ]
  },
@@ -124430,6 +124427,10 @@
    "path": "supabase/migrations/20261128231000_remove_tabelas_orfas_de_particionamento.sql",
    "lines": 45
   },
+  "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql": {
+   "path": "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql",
+   "lines": 87
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -124681,6 +124682,10 @@
    "path": "supabase/rollbacks/20261128231000_revert_remove_tabelas_orfas_de_particionamento.sql",
    "lines": 24
   },
+  "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql": {
+   "path": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
+   "lines": 202
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -124917,10 +124922,22 @@
   }
  },
  "git": {
-  "sha": "2c6facbf040fa7af23613b7718d1d471e17a6af0",
+  "sha": "217180ee1b054b4e8cfdd76bf49e4f05d7765ccb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "217180e",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore(db): desagenda crons do catalogo SPOT e remove o espelho local (INT-01, 163-166) (#620)",
+    "files": [
+     "AGENTS.md",
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql",
+     "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+    ]
+   },
    {
     "sha": "2c6facb",
     "date": "2026-11-28",
@@ -125269,17 +125286,6 @@
      "supabase/migrations/20261128201000_lockout_rpc_publica.sql",
      "supabase/rollbacks/20261128201000_revert_lockout_rpc_publica.sql"
     ]
-   },
-   {
-    "sha": "2b1e27a",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): multa e bloqueio de fornecedor notificam so a empresa do evento (#139) (#591)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261128190000_notificacoes_tenant_por_empresa.sql",
-     "supabase/rollbacks/20261128190000_revert_notificacoes_tenant.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -125289,7 +125295,7 @@
    ],
    [
     "AGENTS.md",
-    6
+    7
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -125314,6 +125320,14 @@
    [
     "supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql",
     2
+   ],
+   [
+    "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
+    1
    ],
    [
     "supabase/functions/_shared/contracts.ts",
@@ -125353,14 +125367,6 @@
    ],
    [
     "src/pages/catalogo-spot/__tests__/useSpotCatalog.search.test.tsx",
-    1
-   ],
-   [
-    "src/tests/spot/spotApi.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/xbz_catalog_cache.test.ts",
     1
    ]
   ]

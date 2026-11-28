@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2c6facbf04` · branch `main` · 2026-11-28 18:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `217180ee1b` · branch `main` · 2026-11-28 19:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -478,7 +478,7 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated, service_role | execute | `record_failed_login`, `is_account_locked`, `log_login_attempt` |
 | grant | authenticated | execute | `generate_sequential_number`, `find_approval_rule`, `get_effective_approver`, `is_account_locked`, `record_failed_login`, `clear_login_lockout`, `check_budget_availability`, `log_login_attempt`, `has_role`, `has_permission`, `get_user_role`, `update_estoque_saldo`, `get_pagamentos_kpis`, `get_fornecedores_kpis`, `get_compras_dashboard_metrics` … +55 |
 | grant | authenticated | insert | `telemetry_logs` |
-| grant | authenticated | select | `system_alerts`, `webhook_events`, `wal_rate_snapshots`, `checkpoint_snapshots`, `deadlock_snapshots`, `v_system_health_overview`, `health_scan_runs`, `security_definer_baseline`, `mv_dashboard_kpis`, `audit_logs_legacy_20260712`, `table_size_snapshots`, `xbz_pedidos`, `xbz_pedido_status_history`, `xbz_produtos`, `xbz_produto_fiscal` … +8 |
+| grant | authenticated | select | `system_alerts`, `webhook_events`, `wal_rate_snapshots`, `checkpoint_snapshots`, `deadlock_snapshots`, `v_system_health_overview`, `health_scan_runs`, `security_definer_baseline`, `mv_dashboard_kpis`, `audit_logs_legacy_20260712`, `table_size_snapshots`, `xbz_pedidos`, `xbz_pedido_status_history`, `xbz_produtos`, `xbz_produto_fiscal` … +15 |
 | grant | authenticated | select, insert | `audit_logs`, `audit_logs`, `telemetry_logs`, `audit_logs` |
 | grant | authenticated | select, insert, update | `integration_outbox` |
 | grant | authenticated | select, insert, update, delete | `produto_fornecedores`, `repurchase_suggestions`, `produto_fornecedores`, `repurchase_suggestions`, `erp_connections`, `punchout_catalogs`, `aliquotas_tributarias`, `alert_subscriptions`, `secret_rotation_schedule`, `xbz_credentials` |
@@ -486,7 +486,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated, service_role | select | `cron_job_staleness` |
 | grant | ci_snapshot | execute | `_invoke_edge_function` |
 | grant | postgres | select | `mv_dashboard_kpis` |
-| grant | service_role | all | `telemetry_logs`, `system_alerts`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `erp_connections`, `punchout_catalogs`, `aliquotas_tributarias`, `webhook_events`, `integration_outbox`, `wal_rate_snapshots`, `checkpoint_snapshots` … +25 |
+| grant | service_role | all | `telemetry_logs`, `system_alerts`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `erp_connections`, `punchout_catalogs`, `aliquotas_tributarias`, `webhook_events`, `integration_outbox`, `wal_rate_snapshots`, `checkpoint_snapshots` … +32 |
 | grant | service_role | execute | `update_estoque_saldo`, `exec_sql`, `exec_sql`, `log_security_event`, `log_audit_event`, `count_legacy_storage_urls`, `cleanup_expired_challenges`, `cleanup_old_telemetry`, `grant_tenant_access_on_insert`, `grant_tenant_access_on_insert`, `cleanup_old_security_logs`, `cleanup_old_audit_logs`, `_invoke_edge_function`, `cleanup_old_webhook_events`, `cleanup_old_integration_outbox` … +100 |
 | grant | service_role | select | `v_system_health_overview` |
 | grant | service_role | select, insert, update, delete | `cron_watchdog_seen` |
@@ -530,7 +530,7 @@ Middleware matcher (Next.js): nenhum
 
 ## Multi-tenancy
 
-- Chave de tenant: **`tenant_id`** presente em 87 tabela(s): `solicitacoes`, `cotacoes`, `fornecedores`, `profiles`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts`, `notifications`, `categorias`, `produtos`, `pedidos`, `pedido_itens`, `pagamentos`, `active_sessions`, `contact_notes`, `approval_rules`, `approval_delegations`, `approval_workflows`, `approval_steps`, `approval_history`, `spot_pedidos`, `department_budgets`, `fiscal_documents`, `repurchase_suggestions`, `contract_penalties`, `receiving_checklists`, `penalty_escalation_config`, `supplier_bonifications`, `devolucoes`, `devolucao_itens`, `creditos_fornecedor`, `payment_history`, `licitacoes`, `licitacao_propostas`, `licitacao_lances`, `category_strategies`, `sourcing_pipeline`, `spend_forecasts`, `sourcing_events`, `sourcing_event_lots`, `sourcing_event_questions`, `sourcing_event_criteria`, `sourcing_invitations`, `sourcing_responses`, `sourcing_response_items`, `sourcing_response_answers`, `auction_bids`, `sourcing_awards`, `cost_centers`, `budget_transactions`, `approval_hierarchy`, `user_tenants`, `unspsc_codes`, `sso_configurations`, `scim_provisioning_log`, `punchout_catalogs`, `punchout_sessions`, `erp_connections`, `erp_sync_log`, `fiscal_events`, `sourcing_projects`, `savings_tracker`, `workflow_templates`, `workflow_nodes`, `workflow_edges`, `workflow_instances`, `workflow_approvals`, `workflow_logs`, `workflow_sod_rules`, `workflow_tasks`, `workflow_audit_log`, `fornecedor_categorias`, `produto_fornecedores`, `system_alerts`, `integration_outbox`, `telemetry_logs`, `audit_logs`, `xbz_credentials`, `xbz_pedidos`, `xbz_pedido_status_history`, `xbz_produtos`, `xbz_produto_fiscal`, `xbz_carrinho_log`, `supplier_documents`, `supplier_qualification_scores`
+- Chave de tenant: **`tenant_id`** presente em 87 tabela(s): `solicitacoes`, `cotacoes`, `fornecedores`, `profiles`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts`, `notifications`, `categorias`, `produtos`, `pedidos`, `pedido_itens`, `pagamentos`, `active_sessions`, `contact_notes`, `approval_rules`, `approval_delegations`, `approval_workflows`, `approval_steps`, `approval_history`, `spot_pedidos`, `department_budgets`, `fiscal_documents`, `repurchase_suggestions`, `contract_penalties`, `receiving_checklists`, `penalty_escalation_config`, `supplier_bonifications`, `devolucoes`, `devolucao_itens`, `creditos_fornecedor`, `payment_history`, `licitacoes`, `licitacao_propostas`, `licitacao_lances`, `category_strategies`, `sourcing_pipeline`, `spend_forecasts`, `sourcing_events`, `sourcing_event_lots`, `sourcing_event_questions`, `sourcing_event_criteria`, `sourcing_invitations`, `sourcing_responses`, `sourcing_response_items`, `sourcing_response_answers`, `auction_bids`, `sourcing_awards`, `cost_centers`, `budget_transactions`, `approval_hierarchy`, `user_tenants`, `unspsc_codes`, `sso_configurations`, `scim_provisioning_log`, `punchout_catalogs`, `punchout_sessions`, `erp_connections`, `erp_sync_log`, `fiscal_events`, `sourcing_projects`, `savings_tracker`, `workflow_templates`, `workflow_nodes`, `workflow_edges`, `workflow_instances`, `workflow_approvals`, `workflow_logs`, `workflow_sod_rules`, `workflow_tasks`, `workflow_audit_log`, `fornecedor_categorias`, `produto_fornecedores`, `system_alerts`, `integration_outbox`, `telemetry_logs`, `audit_logs`, `xbz_credentials`, `xbz_pedidos`, `xbz_pedido_status_history`, `xbz_carrinho_log`, `xbz_produtos`, `xbz_produto_fiscal`, `supplier_documents`, `supplier_qualification_scores`
 - Cobertura: 54% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
 
 ## Soft delete (registros 'apagados' continuam na tabela — filtre!)
@@ -677,15 +677,15 @@ Middleware matcher (Next.js): nenhum
 | `xbz_credentials` | `created_at`, `created_by`, `updated_at` |
 | `xbz_pedidos` | `created_at`, `updated_at` |
 | `xbz_pedido_status_history` | `created_at` |
-| `xbz_produtos` | `created_at`, `updated_at` |
-| `xbz_produto_fiscal` | `created_at`, `updated_at` |
-| `xbz_cores` | `created_at`, `updated_at` |
 | `xbz_carrinho_log` | `created_at` |
+| `spot_api_sync_log` | `created_at` |
 | `spot_produtos` | `created_at`, `updated_at` |
 | `spot_skus` | `created_at`, `updated_at` |
 | `spot_customization_options` | `created_at`, `updated_at` |
 | `spot_estoque` | `created_at`, `updated_at` |
-| `spot_api_sync_log` | `created_at` |
+| `xbz_produtos` | `created_at`, `updated_at` |
+| `xbz_produto_fiscal` | `created_at`, `updated_at` |
+| `xbz_cores` | `created_at`, `updated_at` |
 | `audit_logs_ancora` | `atualizado_em` |
 | `geo_access_logs` | `created_at` |
 | `qualification_history` | `created_at` |
@@ -792,6 +792,8 @@ Middleware matcher (Next.js): nenhum
 | `xbz_pedidos` | `valor_total` | `NUMERIC(14,2)` |
 | `xbz_pedido_status_history` | `valor_anterior` | `TEXT` |
 | `xbz_pedido_status_history` | `valor_novo` | `TEXT` |
+| `spot_skus` | `price_tiers` | `JSONB` |
+| `spot_customization_options` | `prices` | `JSONB` |
 | `xbz_produtos` | `preco` | `NUMERIC(14,4)` |
 | `xbz_produtos` | `preco_ipi` | `NUMERIC(14,4)` |
 | `xbz_produto_fiscal` | `preco_venda` | `NUMERIC(14,4)` |
@@ -799,5 +801,3 @@ Middleware matcher (Next.js): nenhum
 | `xbz_produto_fiscal` | `valor_ipi` | `NUMERIC(14,4)` |
 | `xbz_produto_fiscal` | `valor_st` | `NUMERIC(14,4)` |
 | `xbz_produto_fiscal` | `valor_mva` | `NUMERIC(8,4)` |
-| `spot_skus` | `price_tiers` | `JSONB` |
-| `spot_customization_options` | `prices` | `JSONB` |

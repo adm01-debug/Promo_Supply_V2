@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 386,
+ "migrations": 387,
  "seeds": [],
  "avisos": [
   "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -17869,157 +17869,12 @@
    "nao_usada": false
   },
   "spot_customization_options": {
-   "colunas": {
-    "allow_full_color": {
-     "tipo": "boolean",
-     "nn": true,
-     "pk": false,
-     "default": "false",
-     "ref": null
-    },
-    "area": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "component_id": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "hotspot": {
-     "tipo": "jsonb",
-     "nn": true,
-     "pk": false,
-     "default": "'{}'::jsonb",
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "is_default": {
-     "tipo": "boolean",
-     "nn": true,
-     "pk": false,
-     "default": "false",
-     "ref": null
-    },
-    "location_id": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "max_colors": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "prices": {
-     "tipo": "jsonb",
-     "nn": true,
-     "pk": false,
-     "default": "'[]'::jsonb",
-     "ref": null
-    },
-    "product_reference": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "raw": {
-     "tipo": "jsonb",
-     "nn": true,
-     "pk": false,
-     "default": "'{}'::jsonb",
-     "ref": null
-    },
-    "service_code": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "synced_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "table_code_option": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "technique_code": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "technique_name": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Allowed roles can view spot customization",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_spot_custom_default",
-     "colunas": "product_reference",
-     "unico": false
-    },
-    {
-     "nome": "idx_spot_custom_product_ref",
-     "colunas": "product_reference",
-     "unico": false
-    }
-   ],
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
    "fks": [],
-   "criada_em": "20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql",
+   "criada_em": null,
    "colunas_types": {
     "allow_full_color": "boolean",
     "area": "string | null",
@@ -18040,10 +17895,6 @@
     "technique_name": "string | null",
     "updated_at": "string"
    },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
-   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
@@ -18053,89 +17904,12 @@
    "nao_usada": true
   },
   "spot_estoque": {
-   "colunas": {
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "incoming_date": {
-     "tipo": "date",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "incoming_quantity": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "product_reference": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "quantity": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
-    "sku": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "synced_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Allowed roles can view spot estoque",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_spot_estoque_product_ref",
-     "colunas": "product_reference",
-     "unico": false
-    }
-   ],
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
    "fks": [],
-   "criada_em": "20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql",
+   "criada_em": null,
    "colunas_types": {
     "created_at": "string",
     "id": "string",
@@ -18146,10 +17920,6 @@
     "sku": "string",
     "synced_at": "string",
     "updated_at": "string"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
@@ -18359,153 +18129,12 @@
    "nao_usada": false
   },
   "spot_produtos": {
-   "colunas": {
-    "brand": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "catalogs": {
-     "tipo": "text[]",
-     "nn": true,
-     "pk": false,
-     "default": "'{}'",
-     "ref": null
-    },
-    "category_name": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "country_of_origin": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "currency": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": "'BRL'",
-     "ref": null
-    },
-    "description": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "main_image_url": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "name": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "raw": {
-     "tipo": "jsonb",
-     "nn": true,
-     "pk": false,
-     "default": "'{}'::jsonb",
-     "ref": null
-    },
-    "reference": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "synced_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "type_code_legacy": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "type_code_new": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Allowed roles can view spot produtos",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_spot_produtos_catalogs",
-     "colunas": "catalogs",
-     "unico": false
-    },
-    {
-     "nome": "idx_spot_produtos_name",
-     "colunas": "to_tsvector('portuguese', name",
-     "unico": false
-    },
-    {
-     "nome": "idx_spot_produtos_type_legacy",
-     "colunas": "type_code_legacy",
-     "unico": false
-    },
-    {
-     "nome": "idx_spot_produtos_type_new",
-     "colunas": "type_code_new",
-     "unico": false
-    }
-   ],
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
    "fks": [],
-   "criada_em": "20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql",
+   "criada_em": null,
    "colunas_types": {
     "brand": "string | null",
     "catalogs": "string[]",
@@ -18523,10 +18152,6 @@
     "type_code_legacy": "string | null",
     "type_code_new": "string | null",
     "updated_at": "string"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
@@ -18615,159 +18240,12 @@
    "nao_usada": false
   },
   "spot_skus": {
-   "colunas": {
-    "capacity": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "color_code": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "color_hex": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "color_name": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "handling_costs": {
-     "tipo": "numeric(14,4)",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "image_url": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "no_replenishment": {
-     "tipo": "boolean",
-     "nn": true,
-     "pk": false,
-     "default": "false",
-     "ref": null
-    },
-    "price_tiers": {
-     "tipo": "jsonb",
-     "nn": true,
-     "pk": false,
-     "default": "'[]'::jsonb",
-     "ref": null
-    },
-    "print_area": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "product_reference": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "raw": {
-     "tipo": "jsonb",
-     "nn": true,
-     "pk": false,
-     "default": "'{}'::jsonb",
-     "ref": null
-    },
-    "size": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "sku": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "synced_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "table_codes_options": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "your_price": {
-     "tipo": "numeric(14,4)",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Allowed roles can view spot skus",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_spot_skus_product_ref",
-     "colunas": "product_reference",
-     "unico": false
-    }
-   ],
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
    "fks": [],
-   "criada_em": "20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql",
+   "criada_em": null,
    "colunas_types": {
     "capacity": "string | null",
     "color_code": "string | null",
@@ -18788,10 +18266,6 @@
     "table_codes_options": "string | null",
     "updated_at": "string",
     "your_price": "number | null"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
@@ -22464,69 +21938,12 @@
    "nao_usada": false
   },
   "xbz_cores": {
-   "colunas": {
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "descricao": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": true,
-     "default": null,
-     "ref": null
-    },
-    "last_synced_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "nome": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "sigla": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "xbz_cores_read_authenticated",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
+   "colunas": {},
+   "rls": false,
+   "policies": [],
    "indices": [],
    "fks": [],
-   "criada_em": "20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql",
+   "criada_em": null,
    "colunas_types": {
     "created_at": "string",
     "descricao": "string | null",
@@ -22535,10 +21952,6 @@
     "nome": "string",
     "sigla": "string | null",
     "updated_at": "string"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
@@ -23107,132 +22520,12 @@
    "nao_usada": false
   },
   "xbz_produto_fiscal": {
-   "colunas": {
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "last_synced_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "ncm": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "notas_calculo": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "percentual_ipi": {
-     "tipo": "numeric(8,4)",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "preco_base_calculo": {
-     "tipo": "numeric(14,4)",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "preco_venda": {
-     "tipo": "numeric(14,4)",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "produto_id": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "raw": {
-     "tipo": "jsonb",
-     "nn": true,
-     "pk": false,
-     "default": "'{}'::jsonb",
-     "ref": null
-    },
-    "sku": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "tenant_id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "valor_ipi": {
-     "tipo": "numeric(14,4)",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "valor_mva": {
-     "tipo": "numeric(8,4)",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "valor_st": {
-     "tipo": "numeric(14,4)",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "xbz_produto_fiscal_group_read",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
+   "colunas": {},
+   "rls": false,
+   "policies": [],
    "indices": [],
    "fks": [],
-   "criada_em": "20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql",
+   "criada_em": null,
    "colunas_types": {
     "created_at": "string",
     "id": "string",
@@ -23251,10 +22544,6 @@
     "valor_mva": "number | null",
     "valor_st": "number | null"
    },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
-   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
@@ -23264,176 +22553,12 @@
    "nao_usada": true
   },
   "xbz_produtos": {
-   "colunas": {
-    "codigo_amigavel": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "codigo_composto": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "cor_id": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "cor_nome": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "disponivel": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "imagem_url": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "last_synced_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "multiplos": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "nome": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "preco": {
-     "tipo": "numeric(14,4)",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "preco_ipi": {
-     "tipo": "numeric(14,4)",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "produto_id": {
-     "tipo": "integer",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "quantidade_disponivel": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "raw": {
-     "tipo": "jsonb",
-     "nn": true,
-     "pk": false,
-     "default": "'{}'::jsonb",
-     "ref": null
-    },
-    "sku": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "tenant_id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "venda_minima": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    }
-   },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "xbz_produtos_group_read",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    }
-   ],
-   "indices": [
-    {
-     "nome": "idx_xbz_produtos_last_synced",
-     "colunas": "tenant_id, last_synced_at DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_xbz_produtos_nome_lower",
-     "colunas": "tenant_id, lower(nome",
-     "unico": false
-    },
-    {
-     "nome": "idx_xbz_produtos_sku",
-     "colunas": "tenant_id, sku",
-     "unico": false
-    }
-   ],
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
    "fks": [],
-   "criada_em": "20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql",
+   "criada_em": null,
    "colunas_types": {
     "codigo_amigavel": "string | null",
     "codigo_composto": "string | null",
@@ -23455,10 +22580,6 @@
     "tenant_id": "string",
     "updated_at": "string",
     "venda_minima": "number | null"
-   },
-   "drift": {
-    "so_na_migration": [],
-    "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [],

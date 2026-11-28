@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2c6facbf04` · branch `main` · 2026-11-28 18:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `217180ee1b` · branch `main` · 2026-11-28 19:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -231,14 +231,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `xbz_credentials` | xbz_credentials_admin_manage | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id) AND public.has_role(auth.uid(), 'admin'::app_role)` | `public.tenant_in_my_group(tenant_id) AND public.has_role(auth.uid(), 'admin'::app_role)` |
 | `xbz_pedidos` | xbz_pedidos_group_read | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
 | `xbz_pedido_status_history` | xbz_status_history_group_read | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
-| `xbz_produtos` | xbz_produtos_group_read | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
-| `xbz_produto_fiscal` | xbz_produto_fiscal_group_read | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
-| `xbz_cores` | xbz_cores_read_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `xbz_carrinho_log` | xbz_carrinho_log_group_read | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
-| `spot_produtos` | Allowed roles can view spot produtos | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
-| `spot_skus` | Allowed roles can view spot skus | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
-| `spot_customization_options` | Allowed roles can view spot customization | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
-| `spot_estoque` | Allowed roles can view spot estoque | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
 | `spot_api_sync_log` | Allowed roles can view spot sync log | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
 | `active_sessions` | tenant_isolation_active_sessions | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `approval_delegations` | tenant_isolation_approval_delegations | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
@@ -350,6 +343,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `storage.objects` | storage_produtos_leitura_publica | SELECT | anon, authenticated | permissive | `bucket_id = 'product-images'` |  |
 | `organizations` | Users can see their organizations | SELECT | public | permissive | `id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())` |  |
 | `spend_forecasts` | Tenant isolation for spend_forecasts | SELECT | public | permissive | `organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())` |  |
+| `spot_produtos` | Allowed roles can view spot produtos | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
+| `spot_skus` | Allowed roles can view spot skus | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
+| `spot_customization_options` | Allowed roles can view spot customization | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
+| `spot_estoque` | Allowed roles can view spot estoque | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
+| `xbz_produtos` | xbz_produtos_group_read | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
+| `xbz_produto_fiscal` | xbz_produto_fiscal_group_read | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
+| `xbz_cores` | xbz_cores_read_authenticated | SELECT | authenticated | permissive | `true` |  |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -750,13 +750,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trigger_check_telemetry_alerts | AFTER INSERT | `telemetry_logs` | `check_telemetry_alerts` |  |
 | trg_xbz_credentials_updated | BEFORE UPDATE | `xbz_credentials` | `update_updated_at_column` |  |
 | trg_xbz_pedidos_updated | BEFORE UPDATE | `xbz_pedidos` | `update_updated_at_column` |  |
-| trg_xbz_produtos_updated | BEFORE UPDATE | `xbz_produtos` | `update_updated_at_column` |  |
-| trg_xbz_produto_fiscal_updated | BEFORE UPDATE | `xbz_produto_fiscal` | `update_updated_at_column` |  |
-| trg_xbz_cores_updated | BEFORE UPDATE | `xbz_cores` | `update_updated_at_column` |  |
-| trg_spot_produtos_updated | BEFORE UPDATE | `spot_produtos` | `update_updated_at_column` |  |
-| trg_spot_skus_updated | BEFORE UPDATE | `spot_skus` | `update_updated_at_column` |  |
-| trg_spot_custom_updated | BEFORE UPDATE | `spot_customization_options` | `update_updated_at_column` |  |
-| trg_spot_estoque_updated | BEFORE UPDATE | `spot_estoque` | `update_updated_at_column` |  |
 | trg_pedido_created_status | AFTER INSERT | `pedidos` | `auto_transition_solicitacao_on_pedido_created` |  |
 | trg_validate_cnpj | BEFORE INSERT OR UPDATE OF CNPJ | `fornecedores` | `tg_fornecedores_validate_cnpj` |  |
 | a0_guard_profile_org_change | BEFORE INSERT OR UPDATE OF TENANT_ID, CURRENT_ORGANIZATION_ID | `profiles` | `guard_profile_org_change` |  |

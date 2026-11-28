@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): desagenda crons do catalogo SPOT e remove o espelho local (INT-01, 163-166) (#620)",
    "fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)",
    "fix(compras): busca do catalogo SPOT usa o escapeIlike do projeto (#622)",
    "fix(compras): catalogo SPOT acha o fornecedor real e busca por nome no PIM (#621)",
-   "feat(compras): catalogo de Compras le o PIM e o espelho local deixa de ser alimentado (163-166) (#619)",
-   "fix(infra): fronteira publica das edges declarada e isencoes de JWT sem deriva (etapa 184) (#604)"
+   "feat(compras): catalogo de Compras le o PIM e o espelho local deixa de ser alimentado (163-166) (#619)"
   ]
  },
  "pr_template": null,
