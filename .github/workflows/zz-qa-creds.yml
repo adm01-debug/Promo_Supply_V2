@@ -5,13 +5,18 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Testar login QA
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Testes de edge com credenciais QA
         env:
-          AT: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          NOVA: ${{ secrets.ZZ_QA_SENHA }}
-          ANON: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          QA_USER_EMAIL: ${{ secrets.QA_USER_EMAIL }}
+          QA_USER_PASSWORD: ${{ secrets.QA_USER_PASSWORD }}
+          QA_ADMIN_EMAIL: ${{ secrets.QA_ADMIN_EMAIL }}
+          QA_ADMIN_PASSWORD: ${{ secrets.QA_ADMIN_PASSWORD }}
+          NO_COLOR: "1"
         run: |
-          python3 -c "import json,os; print(json.dumps({'email':'teste-mcp@promo-supply.local','password':os.environ['NOVA']}))" > /tmp/l.json
-          curl -sS -o /tmp/lr.json -w 'login=%{http_code}\n' -X POST "https://lmypcdfsrgfftzhxawao.supabase.co/auth/v1/token?grant_type=password" \
-            -H "apikey: $ANON" -H "Content-Type: application/json" --data @/tmp/l.json
-          python3 -c "import json;d=json.load(open('/tmp/lr.json'));print('OK tem_access_token=', bool(d.get('access_token')), 'user=', (d.get('user') or {}).get('email'))" 2>/dev/null || head -c 250 /tmp/lr.json
+          deno test --no-lock --allow-net --allow-env --allow-read supabase/functions/telemetry/ 2>&1 | tail -40
