@@ -9,4 +9,4 @@ jobs:
         env:
           T: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          curl -sS -X POST "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao/database/query" -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"query":"select id,nome,ativo from workflow_templates"}' -w '\nhttp=%{http_code}\n' | head -c 900
+          curl -sS -X POST "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao/database/query" -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"query":"select id,name,is_active from workflow_templates"}' | head -c 900
