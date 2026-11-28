@@ -6,9 +6,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Install
+        run: bun install --frozen-lockfile
       - name: Testes de edge com credenciais QA
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
@@ -19,4 +24,4 @@ jobs:
           QA_ADMIN_PASSWORD: ${{ secrets.QA_ADMIN_PASSWORD }}
           NO_COLOR: "1"
         run: |
-          deno test --no-lock --allow-net --allow-env --allow-read supabase/functions/ 2>&1 | tail -40
+          deno test --no-lock --allow-net --allow-env --allow-read supabase/functions/ 2>&1 | tail -60
