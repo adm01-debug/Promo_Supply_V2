@@ -5,14 +5,18 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Definir senha QA
+      - name: Diagnostico de chaves
         env:
           AT: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          NOVA: ${{ secrets.ZZ_QA_SENHA }}
         run: |
-          SRK=$(curl -sS "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao/api-keys" -H "Authorization: Bearer $AT" \
-            | python3 -c "import json,sys; d=json.load(sys.stdin); ks=d if isinstance(d,list) else d.get('keys',[]); print([k['api_key'] for k in ks if k.get('type')=='secret'][0])")
-          printf '{"password":"%s"}' "$NOVA" > /tmp/p.json
-          curl -sS -o /tmp/r.json -w 'http=%{http_code}\n' -X PUT "https://lmypcdfsrgfftzhxawao.supabase.co/auth/v1/admin/users/b1255ee0-9637-4d52-a9b5-ab351d292ceb" \
-            -H "apikey: $SRK" -H "Authorization: Bearer $SRK" -H "Content-Type: application/json" --data @/tmp/p.json
-          python3 -c "import json;d=json.load(open('/tmp/r.json'));print('ok email=',d.get('email'),'conf=',bool(d.get('email_confirmed_at')))" 2>/dev/null || head -c 200 /tmp/r.json
+          echo "== length do secret service_role (legacy) =="
+          curl -sS "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao/api-keys" -H "Authorization: Bearer $AT" > /tmp/k.json
+          head -c 120 /tmp/k.json; echo
+          echo "== resposta crua do admin PUT sem chave =="
+          curl -sS -o /tmp/a.json -w 'sem_auth=%{http_code}\n' "https://lmypcdfsrgfftzhxawao.supabase.co/auth/v1/admin/users?per_page=1"
+          head -c 200 /tmp/a.json; echo
+          echo "== anon no auth/v1/health =="
+          curl -sS -o /dev/null -w 'health=%{http_code}\n' "https://lmypcdfsrgfftzhxawao.supabase.co/auth/v1/health"
+          echo "== token info =="
+          curl -sS "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao" -H "Authorization: Bearer $AT" -o /tmp/pj.json -w 'proj=%{http_code}\n'
+          head -c 200 /tmp/pj.json
