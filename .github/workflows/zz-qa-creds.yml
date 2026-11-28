@@ -1,0 +1,14 @@
+name: zz-qa-creds
+on:
+  push:
+    branches: ["claude/chore-qa-creds-261128-1450"]
+  workflow_dispatch:
+jobs:
+  criar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Procurar usuario QA existente
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "select id || '|' || email || '|' || coalesce(raw_app_meta_data->>'role','null') || '|' || coalesce(raw_user_meta_data->>'role','null') from auth.users order by created_at limit 10;"
