@@ -159,6 +159,7 @@ Uso e tamanho em `stats.md`.
 | public.devolucao_itens | devolucao_itens_pkey | btree | id | sim | sim |  |
 | public.devolucao_itens | idx_devolucao_itens_devolucao | btree | devolucao_id | não | sim |  |
 | public.devolucao_itens | idx_devolucao_itens_pedido_item_id | btree | pedido_item_id | não | sim |  |
+| public.devolucao_itens | idx_devolucao_itens_produto_id | btree | produto_id | não | sim |  |
 | public.devolucao_itens | idx_devolucao_itens_tenant_id | btree | tenant_id | não | sim |  |
 | public.devolucoes | devolucoes_pkey | btree | id | sim | sim |  |
 | public.devolucoes | idx_devolucoes_fornecedor | btree | fornecedor_id | não | sim |  |
@@ -473,27 +474,11 @@ Uso e tamanho em `stats.md`.
 | public.spot_api_sync_log | idx_spot_sync_log_created | btree | created_at | não | sim |  |
 | public.spot_api_sync_log | idx_spot_sync_log_endpoint_day | btree | endpoint, called_at | não | sim |  |
 | public.spot_api_sync_log | spot_api_sync_log_pkey | btree | id | sim | sim |  |
-| public.spot_customization_options | idx_spot_custom_default | btree | product_reference | não | sim | `is_default` |
-| public.spot_customization_options | idx_spot_custom_product_ref | btree | product_reference | não | sim |  |
-| public.spot_customization_options | spot_customization_options_pkey | btree | id | sim | sim |  |
-| public.spot_customization_options | spot_customization_options_service_code_key | btree | service_code | sim | sim |  |
-| public.spot_estoque | idx_spot_estoque_product_ref | btree | product_reference | não | sim |  |
-| public.spot_estoque | spot_estoque_pkey | btree | id | sim | sim |  |
-| public.spot_estoque | spot_estoque_sku_key | btree | sku | sim | sim |  |
 | public.spot_pedidos | idx_spot_pedidos_internal_ref | btree | internal_reference | sim | sim | `(internal_reference IS NOT NULL)` |
 | public.spot_pedidos | idx_spot_pedidos_tenant | btree | tenant_id | não | sim |  |
 | public.spot_pedidos | spot_pedidos_pkey | btree | id | sim | sim |  |
 | public.spot_pedidos | spot_pedidos_spot_order_id_key | btree | spot_order_id | sim | sim |  |
-| public.spot_produtos | idx_spot_produtos_catalogs | gin | catalogs | não | sim |  |
-| public.spot_produtos | idx_spot_produtos_name | gin |  | não | sim |  |
-| public.spot_produtos | idx_spot_produtos_type_legacy | btree | type_code_legacy | não | sim |  |
-| public.spot_produtos | idx_spot_produtos_type_new | btree | type_code_new | não | sim |  |
-| public.spot_produtos | spot_produtos_pkey | btree | id | sim | sim |  |
-| public.spot_produtos | spot_produtos_reference_key | btree | reference | sim | sim |  |
 | public.spot_sessions | spot_sessions_pkey | btree | id | sim | sim |  |
-| public.spot_skus | idx_spot_skus_product_ref | btree | product_reference | não | sim |  |
-| public.spot_skus | spot_skus_pkey | btree | id | sim | sim |  |
-| public.spot_skus | spot_skus_sku_key | btree | sku | sim | sim |  |
 | public.sso_configurations | idx_sso_email_domains | gin | email_domains | não | sim |  |
 | public.sso_configurations | sso_configurations_pkey | btree | id | sim | sim |  |
 | public.sso_configurations | sso_configurations_tenant_id_protocol_key | btree | tenant_id, protocol | sim | sim |  |
@@ -595,7 +580,6 @@ Uso e tamanho em `stats.md`.
 | public.workflow_templates | workflow_templates_pkey | btree | id | sim | sim |  |
 | public.xbz_carrinho_log | idx_xbz_carrinho_log_tenant | btree | tenant_id, created_at | não | sim |  |
 | public.xbz_carrinho_log | xbz_carrinho_log_pkey | btree | id | sim | sim |  |
-| public.xbz_cores | xbz_cores_pkey | btree | id | sim | sim |  |
 | public.xbz_credentials | xbz_credentials_pkey | btree | id | sim | sim |  |
 | public.xbz_credentials | xbz_credentials_tenant_id_key | btree | tenant_id | sim | sim |  |
 | public.xbz_pedido_status_history | idx_xbz_status_history_pedido | btree | tenant_id, pedido_numero, detectado_em | não | sim |  |
@@ -604,10 +588,3 @@ Uso e tamanho em `stats.md`.
 | public.xbz_pedidos | idx_xbz_pedidos_pagamento | btree | tenant_id, id_lote_debito_status | não | sim |  |
 | public.xbz_pedidos | xbz_pedidos_pkey | btree | id | sim | sim |  |
 | public.xbz_pedidos | xbz_pedidos_tenant_id_pedido_numero_key | btree | tenant_id, pedido_numero | sim | sim |  |
-| public.xbz_produto_fiscal | xbz_produto_fiscal_pkey | btree | id | sim | sim |  |
-| public.xbz_produto_fiscal | xbz_produto_fiscal_tenant_id_produto_id_key | btree | tenant_id, produto_id | sim | sim |  |
-| public.xbz_produtos | idx_xbz_produtos_last_synced | btree | tenant_id, last_synced_at | não | sim |  |
-| public.xbz_produtos | idx_xbz_produtos_nome_lower | btree | tenant_id | não | sim |  |
-| public.xbz_produtos | idx_xbz_produtos_sku | btree | tenant_id, sku | não | sim |  |
-| public.xbz_produtos | xbz_produtos_pkey | btree | id | sim | sim |  |
-| public.xbz_produtos | xbz_produtos_tenant_id_produto_id_key | btree | tenant_id, produto_id | sim | sim |  |

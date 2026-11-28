@@ -58,6 +58,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.devolucao_itens | devolucao_itens_produto_id_fkey | produto_id | SET NULL |
 | public.estoque | estoque_produto_id_fkey | produto_id | CASCADE |
 | public.pedido_itens | pedido_itens_produto_id_fkey | produto_id | NO ACTION |
 | public.produto_fornecedores | produto_fornecedores_produto_id_fkey | produto_id | CASCADE |

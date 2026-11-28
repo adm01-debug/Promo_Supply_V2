@@ -29,6 +29,7 @@
 | 11 | `fotos` | `jsonb` | sim | `'[]'::jsonb` |  |  |
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 13 | `tenant_id` | `uuid` | não |  |  | rollback:default_tenant_zero:20261128195000 |
+| 14 | `produto_id` | `uuid` | sim |  |  | Produto do item devolvido (copiado de pedido_itens.produto_id); usado para lancar a entrada de estoque. |
 
 
 ## Constraints
@@ -38,6 +39,7 @@
 | devolucao_itens_devolucao_id_fkey | FOREIGN KEY | `FOREIGN KEY (devolucao_id) REFERENCES devolucoes(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | devolucao_itens_pedido_item_id_fkey | FOREIGN KEY | `FOREIGN KEY (pedido_item_id) REFERENCES pedido_itens(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | devolucao_itens_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| devolucao_itens_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | devolucao_itens_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
 
 
@@ -48,6 +50,7 @@
 | devolucao_itens_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX devolucao_itens_pkey ON public.devolucao_itens USING btree (id)` |
 | idx_devolucao_itens_devolucao | btree | devolucao_id | não | sim |  | `CREATE INDEX idx_devolucao_itens_devolucao ON public.devolucao_itens USING btree (devolucao_id)` |
 | idx_devolucao_itens_pedido_item_id | btree | pedido_item_id | não | sim |  | `CREATE INDEX idx_devolucao_itens_pedido_item_id ON public.devolucao_itens USING btree (pedido_item_id)` |
+| idx_devolucao_itens_produto_id | btree | produto_id | não | sim |  | `CREATE INDEX idx_devolucao_itens_produto_id ON public.devolucao_itens USING btree (produto_id)` |
 | idx_devolucao_itens_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_devolucao_itens_tenant_id ON public.devolucao_itens USING btree (tenant_id)` |
 
 

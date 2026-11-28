@@ -895,7 +895,20 @@
     },
     "url": "https://lmypcdfsrgfftzhxawao.supabase.co"
   },
-  "carried": [],
+  "carried": [
+    "api.project",
+    "api.edge_functions",
+    "api.secrets",
+    "api.auth_config",
+    "api.postgrest_config",
+    "api.postgres_config",
+    "api.pooler_config",
+    "api.storage_config",
+    "api.network_restrictions",
+    "api.ssl_enforcement",
+    "api.branches",
+    "api.backups"
+  ],
   "db": {
     "columns": [
       {
@@ -6814,6 +6827,19 @@
         "type": "uuid"
       },
       {
+        "comment": "Produto do item devolvido (copiado de pedido_itens.produto_id); usado para lancar a entrada de estoque.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "produto_id",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "devolucao_itens",
+        "type": "uuid"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -7111,6 +7137,19 @@
         "schema": "public",
         "table": "devolucoes",
         "type": "uuid"
+      },
+      {
+        "comment": "CD para onde a mercadoria devolvida volta; a entrada em estoque e lancada nessa localizacao quando o status vira recebida_fornecedor.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "localizacao_estoque",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "devolucoes",
+        "type": "text"
       },
       {
         "comment": null,
@@ -18211,357 +18250,6 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
-        "table": "spot_customization_options",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "service_code",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "product_reference",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "component_id",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "location_id",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "table_code_option",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "technique_code",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "technique_name",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "area",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "max_colors",
-        "nullable": true,
-        "position": 10,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": "false",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "allow_full_color",
-        "nullable": false,
-        "position": 11,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "boolean"
-      },
-      {
-        "comment": null,
-        "default": "false",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "is_default",
-        "nullable": false,
-        "position": 12,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "boolean"
-      },
-      {
-        "comment": null,
-        "default": "'{}'::jsonb",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "hotspot",
-        "nullable": false,
-        "position": 13,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": "'[]'::jsonb",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "prices",
-        "nullable": false,
-        "position": 14,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": "'{}'::jsonb",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "raw",
-        "nullable": false,
-        "position": 15,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "synced_at",
-        "nullable": false,
-        "position": 16,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 17,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 18,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "sku",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "product_reference",
-        "nullable": true,
-        "position": 3,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "quantity",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "incoming_quantity",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "incoming_date",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "date"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "synced_at",
-        "nullable": false,
-        "position": 7,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 8,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 9,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
         "table": "spot_pedidos",
         "type": "uuid"
       },
@@ -18796,214 +18484,6 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
-        "table": "spot_produtos",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "reference",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "name",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "description",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "type_code_legacy",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "type_code_new",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "category_name",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "'{}'::text[]",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "catalogs",
-        "nullable": false,
-        "position": 8,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text[]"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "brand",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "country_of_origin",
-        "nullable": true,
-        "position": 10,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "main_image_url",
-        "nullable": true,
-        "position": 11,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "'BRL'::text",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "currency",
-        "nullable": false,
-        "position": 12,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "'{}'::jsonb",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "raw",
-        "nullable": false,
-        "position": 13,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "synced_at",
-        "nullable": false,
-        "position": 14,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 15,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 16,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
         "table": "spot_sessions",
         "type": "uuid"
       },
@@ -19071,253 +18551,6 @@
         "schema": "public",
         "table": "spot_sessions",
         "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "sku",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "product_reference",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "color_code",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "color_name",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "color_hex",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "size",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "capacity",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "your_price",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "handling_costs",
-        "nullable": true,
-        "position": 10,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": "'[]'::jsonb",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "price_tiers",
-        "nullable": false,
-        "position": 11,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "table_codes_options",
-        "nullable": true,
-        "position": 12,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "print_area",
-        "nullable": true,
-        "position": 13,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "false",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "no_replenishment",
-        "nullable": false,
-        "position": 14,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "boolean"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "image_url",
-        "nullable": true,
-        "position": 15,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "'{}'::jsonb",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "raw",
-        "nullable": false,
-        "position": 16,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "synced_at",
-        "nullable": false,
-        "position": 17,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 18,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 19,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -23338,97 +22571,6 @@
       },
       {
         "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "xbz_cores",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "nome",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "xbz_cores",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "sigla",
-        "nullable": true,
-        "position": 3,
-        "schema": "public",
-        "table": "xbz_cores",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "descricao",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "xbz_cores",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "last_synced_at",
-        "nullable": false,
-        "position": 5,
-        "schema": "public",
-        "table": "xbz_cores",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 6,
-        "schema": "public",
-        "table": "xbz_cores",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 7,
-        "schema": "public",
-        "table": "xbz_cores",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -24153,474 +23295,6 @@
         "position": 30,
         "schema": "public",
         "table": "xbz_pedidos",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "tenant_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "produto_id",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "sku",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "ncm",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "preco_venda",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "preco_base_calculo",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "percentual_ipi",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "valor_ipi",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "valor_st",
-        "nullable": true,
-        "position": 10,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "valor_mva",
-        "nullable": true,
-        "position": 11,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "notas_calculo",
-        "nullable": true,
-        "position": 12,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "'{}'::jsonb",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "raw",
-        "nullable": false,
-        "position": 13,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "last_synced_at",
-        "nullable": false,
-        "position": 14,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 15,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 16,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "tenant_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "produto_id",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "sku",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "codigo_composto",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "codigo_amigavel",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "nome",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "cor_id",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "cor_nome",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "preco",
-        "nullable": true,
-        "position": 10,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "preco_ipi",
-        "nullable": true,
-        "position": 11,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "quantidade_disponivel",
-        "nullable": true,
-        "position": 12,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "disponivel",
-        "nullable": true,
-        "position": 13,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "venda_minima",
-        "nullable": true,
-        "position": 14,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "multiplos",
-        "nullable": true,
-        "position": 15,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "imagem_url",
-        "nullable": true,
-        "position": 16,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "'{}'::jsonb",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "raw",
-        "nullable": false,
-        "position": 17,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "last_synced_at",
-        "nullable": false,
-        "position": 18,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 19,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 20,
-        "schema": "public",
-        "table": "xbz_produtos",
         "type": "timestamp with time zone"
       }
     ],
@@ -27487,6 +26161,25 @@
         "schema": "public",
         "table": "devolucao_itens",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "produto_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE SET NULL",
+        "name": "devolucao_itens_produto_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "produtos",
+        "schema": "public",
+        "table": "devolucao_itens",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -32705,74 +31398,6 @@
         ],
         "deferrable": false,
         "definition": "PRIMARY KEY (id)",
-        "name": "spot_customization_options_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "service_code"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (service_code)",
-        "name": "spot_customization_options_service_code_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "spot_customization_options",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "spot_estoque_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "sku"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (sku)",
-        "name": "spot_estoque_sku_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "spot_estoque",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
         "name": "spot_pedidos_pkey",
         "on_delete": null,
         "on_update": null,
@@ -32826,40 +31451,6 @@
         ],
         "deferrable": false,
         "definition": "PRIMARY KEY (id)",
-        "name": "spot_produtos_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "reference"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (reference)",
-        "name": "spot_produtos_reference_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "spot_produtos",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
         "name": "spot_sessions_pkey",
         "on_delete": null,
         "on_update": null,
@@ -32869,40 +31460,6 @@
         "schema": "public",
         "table": "spot_sessions",
         "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "spot_skus_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "sku"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (sku)",
-        "name": "spot_skus_sku_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "spot_skus",
-        "type": "UNIQUE",
         "validated": true
       },
       {
@@ -34597,23 +33154,6 @@
         ],
         "deferrable": false,
         "definition": "PRIMARY KEY (id)",
-        "name": "xbz_cores_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "xbz_cores",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
         "name": "xbz_credentials_pkey",
         "on_delete": null,
         "on_update": null,
@@ -34691,76 +33231,6 @@
         "ref_table": null,
         "schema": "public",
         "table": "xbz_pedidos",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "xbz_produto_fiscal_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "tenant_id",
-          "produto_id"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (tenant_id, produto_id)",
-        "name": "xbz_produto_fiscal_tenant_id_produto_id_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "xbz_produtos_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "xbz_produtos",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "tenant_id",
-          "produto_id"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (tenant_id, produto_id)",
-        "name": "xbz_produtos_tenant_id_produto_id_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "xbz_produtos",
         "type": "UNIQUE",
         "validated": true
       }
@@ -34865,24 +33335,6 @@
           "jobid": 24,
           "jobname": "xbz-sync-watchdog-hourly",
           "schedule": "15 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "SELECT public._invoke_spot_sync('syncCatalog');",
-          "database": "postgres",
-          "jobid": 31,
-          "jobname": "spot-api-sync-catalog",
-          "schedule": "10 3 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "SELECT public._invoke_spot_sync('syncCustomization');",
-          "database": "postgres",
-          "jobid": 32,
-          "jobname": "spot-api-sync-customization",
-          "schedule": "40 3 * * 1",
           "username": "postgres"
         },
         {
@@ -35009,15 +33461,6 @@
           "jobid": 124,
           "jobname": "cleanup-spot-api-sync-log",
           "schedule": "40 3 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
-          "command": "SELECT public._invoke_spot_sync('syncStock');",
-          "database": "postgres",
-          "jobid": 125,
-          "jobname": "spot-api-sync-stock",
-          "schedule": "*/30 * * * *",
           "username": "postgres"
         }
       ]
@@ -35162,10 +33605,7 @@
           ],
           "code_total_files": 4,
           "cron": [
-            "31:spot-api-sync-catalog",
-            "32:spot-api-sync-customization",
-            "121:spot-api-sync-orders-30min",
-            "125:spot-api-sync-stock"
+            "121:spot-api-sync-orders-30min"
           ],
           "db": [],
           "triggers": [],
@@ -38121,9 +36561,7 @@
             "public.xbz_carrinho_log.a_fill_tenant_id",
             "public.xbz_credentials.a_fill_tenant_id",
             "public.xbz_pedido_status_history.a_fill_tenant_id",
-            "public.xbz_pedidos.a_fill_tenant_id",
-            "public.xbz_produto_fiscal.a_fill_tenant_id",
-            "public.xbz_produtos.a_fill_tenant_id"
+            "public.xbz_pedidos.a_fill_tenant_id"
           ],
           "views": []
         },
@@ -43329,21 +41767,14 @@
             "public.savings_tracker.update_savings_tracker_updated_at",
             "public.solicitacoes.trg_update_solicitacoes_updated_at",
             "public.sourcing_projects.update_sourcing_projects_updated_at",
-            "public.spot_customization_options.trg_spot_custom_updated",
-            "public.spot_estoque.trg_spot_estoque_updated",
-            "public.spot_produtos.trg_spot_produtos_updated",
-            "public.spot_skus.trg_spot_skus_updated",
             "public.sso_configurations.update_sso_configurations_updated_at",
             "public.tenants.update_tenants_updated_at",
             "public.user_filter_preferences.trg_ufp_updated_at",
             "public.user_tour_preferences.update_user_tour_preferences_updated_at",
             "public.webauthn_credentials.update_webauthn_credentials_updated_at",
             "public.webhook_events.trg_webhook_events_updated_at",
-            "public.xbz_cores.trg_xbz_cores_updated",
             "public.xbz_credentials.trg_xbz_credentials_updated",
-            "public.xbz_pedidos.trg_xbz_pedidos_updated",
-            "public.xbz_produto_fiscal.trg_xbz_produto_fiscal_updated",
-            "public.xbz_produtos.trg_xbz_produtos_updated"
+            "public.xbz_pedidos.trg_xbz_pedidos_updated"
           ],
           "views": []
         },
@@ -46108,42 +44539,6 @@
           "grantee": "anon",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
-          "table": "spot_customization_options"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spot_customization_options"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spot_customization_options"
-        },
-        {
-          "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spot_estoque"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spot_estoque"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spot_estoque"
-        },
-        {
-          "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
           "table": "spot_pedidos"
         },
         {
@@ -46162,24 +44557,6 @@
           "grantee": "anon",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
-          "table": "spot_produtos"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spot_produtos"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spot_produtos"
-        },
-        {
-          "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
           "table": "spot_sessions"
         },
         {
@@ -46193,24 +44570,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "spot_sessions"
-        },
-        {
-          "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spot_skus"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spot_skus"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spot_skus"
         },
         {
           "grantee": "anon",
@@ -46768,24 +45127,6 @@
           "grantee": "anon",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
-          "table": "xbz_cores"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "xbz_cores"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "xbz_cores"
-        },
-        {
-          "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
           "table": "xbz_credentials"
         },
         {
@@ -46835,42 +45176,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "xbz_pedidos"
-        },
-        {
-          "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "xbz_produto_fiscal"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "xbz_produto_fiscal"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "xbz_produto_fiscal"
-        },
-        {
-          "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "xbz_produtos"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "xbz_produtos"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "xbz_produtos"
         },
         {
           "grantee": "service_role",
@@ -49202,6 +47507,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_devolucao_itens_pedido_item_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "devolucao_itens"
+      },
+      {
+        "columns": [
+          "produto_id"
+        ],
+        "definition": "CREATE INDEX idx_devolucao_itens_produto_id ON public.devolucao_itens USING btree (produto_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_devolucao_itens_produto_id",
         "predicate": null,
         "schema": "public",
         "table": "devolucao_itens"
@@ -53664,104 +51983,6 @@
       },
       {
         "columns": [
-          "product_reference"
-        ],
-        "definition": "CREATE INDEX idx_spot_custom_default ON public.spot_customization_options USING btree (product_reference) WHERE is_default",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_spot_custom_default",
-        "predicate": "is_default",
-        "schema": "public",
-        "table": "spot_customization_options"
-      },
-      {
-        "columns": [
-          "product_reference"
-        ],
-        "definition": "CREATE INDEX idx_spot_custom_product_ref ON public.spot_customization_options USING btree (product_reference)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_spot_custom_product_ref",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_customization_options"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX spot_customization_options_pkey ON public.spot_customization_options USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "spot_customization_options_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_customization_options"
-      },
-      {
-        "columns": [
-          "service_code"
-        ],
-        "definition": "CREATE UNIQUE INDEX spot_customization_options_service_code_key ON public.spot_customization_options USING btree (service_code)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "spot_customization_options_service_code_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_customization_options"
-      },
-      {
-        "columns": [
-          "product_reference"
-        ],
-        "definition": "CREATE INDEX idx_spot_estoque_product_ref ON public.spot_estoque USING btree (product_reference)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_spot_estoque_product_ref",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_estoque"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX spot_estoque_pkey ON public.spot_estoque USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "spot_estoque_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_estoque"
-      },
-      {
-        "columns": [
-          "sku"
-        ],
-        "definition": "CREATE UNIQUE INDEX spot_estoque_sku_key ON public.spot_estoque USING btree (sku)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "spot_estoque_sku_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_estoque"
-      },
-      {
-        "columns": [
           "internal_reference"
         ],
         "definition": "CREATE UNIQUE INDEX idx_spot_pedidos_internal_ref ON public.spot_pedidos USING btree (internal_reference) WHERE (internal_reference IS NOT NULL)",
@@ -53818,88 +52039,6 @@
       },
       {
         "columns": [
-          "catalogs"
-        ],
-        "definition": "CREATE INDEX idx_spot_produtos_catalogs ON public.spot_produtos USING gin (catalogs)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "gin",
-        "name": "idx_spot_produtos_catalogs",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_produtos"
-      },
-      {
-        "columns": [],
-        "definition": "CREATE INDEX idx_spot_produtos_name ON public.spot_produtos USING gin (to_tsvector('portuguese'::regconfig, name))",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "gin",
-        "name": "idx_spot_produtos_name",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_produtos"
-      },
-      {
-        "columns": [
-          "type_code_legacy"
-        ],
-        "definition": "CREATE INDEX idx_spot_produtos_type_legacy ON public.spot_produtos USING btree (type_code_legacy)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_spot_produtos_type_legacy",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_produtos"
-      },
-      {
-        "columns": [
-          "type_code_new"
-        ],
-        "definition": "CREATE INDEX idx_spot_produtos_type_new ON public.spot_produtos USING btree (type_code_new)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_spot_produtos_type_new",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_produtos"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX spot_produtos_pkey ON public.spot_produtos USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "spot_produtos_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_produtos"
-      },
-      {
-        "columns": [
-          "reference"
-        ],
-        "definition": "CREATE UNIQUE INDEX spot_produtos_reference_key ON public.spot_produtos USING btree (reference)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "spot_produtos_reference_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_produtos"
-      },
-      {
-        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX spot_sessions_pkey ON public.spot_sessions USING btree (id)",
@@ -53911,48 +52050,6 @@
         "predicate": null,
         "schema": "public",
         "table": "spot_sessions"
-      },
-      {
-        "columns": [
-          "product_reference"
-        ],
-        "definition": "CREATE INDEX idx_spot_skus_product_ref ON public.spot_skus USING btree (product_reference)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_spot_skus_product_ref",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_skus"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX spot_skus_pkey ON public.spot_skus USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "spot_skus_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_skus"
-      },
-      {
-        "columns": [
-          "sku"
-        ],
-        "definition": "CREATE UNIQUE INDEX spot_skus_sku_key ON public.spot_skus USING btree (sku)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "spot_skus_sku_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "spot_skus"
       },
       {
         "columns": [
@@ -55391,20 +53488,6 @@
         "columns": [
           "id"
         ],
-        "definition": "CREATE UNIQUE INDEX xbz_cores_pkey ON public.xbz_cores USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "xbz_cores_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "xbz_cores"
-      },
-      {
-        "columns": [
-          "id"
-        ],
         "definition": "CREATE UNIQUE INDEX xbz_credentials_pkey ON public.xbz_credentials USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -55517,108 +53600,6 @@
         "predicate": null,
         "schema": "public",
         "table": "xbz_pedidos"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX xbz_produto_fiscal_pkey ON public.xbz_produto_fiscal USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "xbz_produto_fiscal_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "xbz_produto_fiscal"
-      },
-      {
-        "columns": [
-          "tenant_id",
-          "produto_id"
-        ],
-        "definition": "CREATE UNIQUE INDEX xbz_produto_fiscal_tenant_id_produto_id_key ON public.xbz_produto_fiscal USING btree (tenant_id, produto_id)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "xbz_produto_fiscal_tenant_id_produto_id_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "xbz_produto_fiscal"
-      },
-      {
-        "columns": [
-          "tenant_id",
-          "last_synced_at"
-        ],
-        "definition": "CREATE INDEX idx_xbz_produtos_last_synced ON public.xbz_produtos USING btree (tenant_id, last_synced_at DESC)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_xbz_produtos_last_synced",
-        "predicate": null,
-        "schema": "public",
-        "table": "xbz_produtos"
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "definition": "CREATE INDEX idx_xbz_produtos_nome_lower ON public.xbz_produtos USING btree (tenant_id, lower(nome))",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_xbz_produtos_nome_lower",
-        "predicate": null,
-        "schema": "public",
-        "table": "xbz_produtos"
-      },
-      {
-        "columns": [
-          "tenant_id",
-          "sku"
-        ],
-        "definition": "CREATE INDEX idx_xbz_produtos_sku ON public.xbz_produtos USING btree (tenant_id, sku)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_xbz_produtos_sku",
-        "predicate": null,
-        "schema": "public",
-        "table": "xbz_produtos"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX xbz_produtos_pkey ON public.xbz_produtos USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "xbz_produtos_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "xbz_produtos"
-      },
-      {
-        "columns": [
-          "tenant_id",
-          "produto_id"
-        ],
-        "definition": "CREATE UNIQUE INDEX xbz_produtos_tenant_id_produto_id_key ON public.xbz_produtos USING btree (tenant_id, produto_id)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "xbz_produtos_tenant_id_produto_id_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "xbz_produtos"
       }
     ],
     "lints": [
@@ -56951,18 +54932,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.spot_customization_options.Allowed roles can view spot customization",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.spot_estoque.Allowed roles can view spot estoque",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.spot_pedidos.Allowed roles can view spot orders",
         "severity": "BAIXA"
       },
@@ -56970,18 +54939,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.spot_pedidos.Buyers coordinators admins can manage spot orders",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.spot_produtos.Allowed roles can view spot produtos",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.spot_skus.Allowed roles can view spot skus",
         "severity": "BAIXA"
       },
       {
@@ -59202,6 +57159,16 @@
         "statements": 25,
         "statements_sha": "35e102c5bd3aa21e",
         "version": "20261127190000"
+      },
+      {
+        "name": "int01_remove_espelho_catalogo_spot",
+        "statements": null,
+        "version": "20261128235000"
+      },
+      {
+        "name": "devolucoes_estoque_retorno",
+        "statements": null,
+        "version": "20261128235500"
       }
     ],
     "policies": [
@@ -62783,30 +60750,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Allowed roles can view spot customization",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "spot_customization_options",
-        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Allowed roles can view spot estoque",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "spot_estoque",
-        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "Allowed roles can view spot orders",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -62842,18 +60785,6 @@
         "with_check": "tenant_in_my_group(tenant_id)"
       },
       {
-        "cmd": "SELECT",
-        "name": "Allowed roles can view spot produtos",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "spot_produtos",
-        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))",
-        "with_check": null
-      },
-      {
         "cmd": "ALL",
         "name": "No client access to spot sessions",
         "permissive": "PERMISSIVE",
@@ -62864,18 +60795,6 @@
         "table": "spot_sessions",
         "using": "false",
         "with_check": "false"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Allowed roles can view spot skus",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "spot_skus",
-        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))",
-        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -63706,18 +61625,6 @@
         "with_check": null
       },
       {
-        "cmd": "SELECT",
-        "name": "xbz_cores_read_authenticated",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "xbz_cores",
-        "using": "true",
-        "with_check": null
-      },
-      {
         "cmd": "ALL",
         "name": "xbz_credentials_admin_manage",
         "permissive": "PERMISSIVE",
@@ -63750,30 +61657,6 @@
         ],
         "schema": "public",
         "table": "xbz_pedidos",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "xbz_produto_fiscal_group_read",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "xbz_produto_fiscal",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "xbz_produtos_group_read",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "xbz_produtos",
         "using": "tenant_in_my_group(tenant_id)",
         "with_check": null
       },
@@ -66041,36 +63924,6 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
-        "name": "spot_customization_options",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "spot_estoque",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
         "name": "spot_pedidos",
         "owner": "postgres",
         "parent": null,
@@ -66086,37 +63939,7 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
-        "name": "spot_produtos",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
         "name": "spot_sessions",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "spot_skus",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -66566,21 +64389,6 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
-        "name": "xbz_cores",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
         "name": "xbz_credentials",
         "owner": "postgres",
         "parent": null,
@@ -66612,36 +64420,6 @@
         "is_partition": false,
         "kind": "table",
         "name": "xbz_pedidos",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "xbz_produto_fiscal",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "xbz_produtos",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -68359,28 +66137,6 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER trg_spot_custom_updated BEFORE UPDATE ON spot_customization_options FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "trg_spot_custom_updated",
-        "schema": "public",
-        "status": "enabled",
-        "table": "spot_customization_options",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER trg_spot_estoque_updated BEFORE UPDATE ON spot_estoque FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "trg_spot_estoque_updated",
-        "schema": "public",
-        "status": "enabled",
-        "table": "spot_estoque",
-        "timing": "BEFORE"
-      },
-      {
         "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON spot_pedidos FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
         "events": "INSERT",
         "function": "public.fill_tenant_id_from_profile",
@@ -68389,28 +66145,6 @@
         "schema": "public",
         "status": "enabled",
         "table": "spot_pedidos",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER trg_spot_produtos_updated BEFORE UPDATE ON spot_produtos FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "trg_spot_produtos_updated",
-        "schema": "public",
-        "status": "enabled",
-        "table": "spot_produtos",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER trg_spot_skus_updated BEFORE UPDATE ON spot_skus FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "trg_spot_skus_updated",
-        "schema": "public",
-        "status": "enabled",
-        "table": "spot_skus",
         "timing": "BEFORE"
       },
       {
@@ -68755,17 +66489,6 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER trg_xbz_cores_updated BEFORE UPDATE ON xbz_cores FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "trg_xbz_cores_updated",
-        "schema": "public",
-        "status": "enabled",
-        "table": "xbz_cores",
-        "timing": "BEFORE"
-      },
-      {
         "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON xbz_credentials FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
         "events": "INSERT",
         "function": "public.fill_tenant_id_from_profile",
@@ -68818,50 +66541,6 @@
         "schema": "public",
         "status": "enabled",
         "table": "xbz_pedidos",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON xbz_produto_fiscal FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
-        "events": "INSERT",
-        "function": "public.fill_tenant_id_from_profile",
-        "level": "ROW",
-        "name": "a_fill_tenant_id",
-        "schema": "public",
-        "status": "enabled",
-        "table": "xbz_produto_fiscal",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER trg_xbz_produto_fiscal_updated BEFORE UPDATE ON xbz_produto_fiscal FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "trg_xbz_produto_fiscal_updated",
-        "schema": "public",
-        "status": "enabled",
-        "table": "xbz_produto_fiscal",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON xbz_produtos FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
-        "events": "INSERT",
-        "function": "public.fill_tenant_id_from_profile",
-        "level": "ROW",
-        "name": "a_fill_tenant_id",
-        "schema": "public",
-        "status": "enabled",
-        "table": "xbz_produtos",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER trg_xbz_produtos_updated BEFORE UPDATE ON xbz_produtos FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "trg_xbz_produtos_updated",
-        "schema": "public",
-        "status": "enabled",
-        "table": "xbz_produtos",
         "timing": "BEFORE"
       },
       {
@@ -69303,8 +66982,60 @@
   },
   "errors": [
     {
-      "error": "HTTP 400 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao",
+      "section": "api.project"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/functions",
+      "section": "api.edge_functions"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/secrets",
+      "section": "api.secrets"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/auth",
+      "section": "api.auth_config"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/postgrest",
+      "section": "api.postgrest_config"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/database/postgres",
+      "section": "api.postgres_config"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/database/pooler",
+      "section": "api.pooler_config"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/storage",
+      "section": "api.storage_config"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/network-restrictions",
+      "section": "api.network_restrictions"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement",
+      "section": "api.ssl_enforcement"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
       "section": "api.custom_hostname"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/branches",
+      "section": "api.branches"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/database/backups",
+      "section": "api.backups"
+    },
+    {
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/health?services=auth,db,pooler,realtime,rest,storage",
+      "section": "api.health"
     }
   ],
   "format_version": 2

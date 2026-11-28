@@ -43,8 +43,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.department_budgets](tables/public/department_budgets.md) | table | sim | 5 | 14 | não |  |
 | [public.dependency_health](tables/public/dependency_health.md) | table | sim | 2 | 4 | não |  |
 | [public.dependency_health_history](tables/public/dependency_health_history.md) | table | sim | 2 | 7 | não |  |
-| [public.devolucao_itens](tables/public/devolucao_itens.md) | table | sim | 3 | 13 | não |  |
-| [public.devolucoes](tables/public/devolucoes.md) | table | sim | 3 | 23 | não |  |
+| [public.devolucao_itens](tables/public/devolucao_itens.md) | table | sim | 3 | 14 | não |  |
+| [public.devolucoes](tables/public/devolucoes.md) | table | sim | 3 | 24 | não |  |
 | [public.entity_versions](tables/public/entity_versions.md) | table | sim | 2 | 8 | não |  |
 | [public.erp_connections](tables/public/erp_connections.md) | table | sim | 1 | 11 | não |  |
 | [public.erp_field_mappings](tables/public/erp_field_mappings.md) | table | sim | 1 | 7 | não |  |
@@ -112,12 +112,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sourcing_responses](tables/public/sourcing_responses.md) | table | sim | 3 | 13 | não |  |
 | [public.spend_forecasts](tables/public/spend_forecasts.md) | table | sim | 2 | 9 | não |  |
 | [public.spot_api_sync_log](tables/public/spot_api_sync_log.md) | table | sim | 1 | 10 | não |  |
-| [public.spot_customization_options](tables/public/spot_customization_options.md) | table | sim | 1 | 18 | não |  |
-| [public.spot_estoque](tables/public/spot_estoque.md) | table | sim | 1 | 9 | não |  |
 | [public.spot_pedidos](tables/public/spot_pedidos.md) | table | sim | 3 | 18 | não |  |
-| [public.spot_produtos](tables/public/spot_produtos.md) | table | sim | 1 | 16 | não |  |
 | [public.spot_sessions](tables/public/spot_sessions.md) | table | sim | 1 | 6 | não |  |
-| [public.spot_skus](tables/public/spot_skus.md) | table | sim | 1 | 19 | não |  |
 | [public.sso_configurations](tables/public/sso_configurations.md) | table | sim | 3 | 11 | não |  |
 | [public.supplier_bonifications](tables/public/supplier_bonifications.md) | table | sim | 3 | 16 | não |  |
 | [public.supplier_documents](tables/public/supplier_documents.md) | table | sim | 3 | 17 | não |  |
@@ -147,9 +143,6 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.workflow_tasks](tables/public/workflow_tasks.md) | table | sim | 3 | 15 | não |  |
 | [public.workflow_templates](tables/public/workflow_templates.md) | table | sim | 3 | 10 | não |  |
 | [public.xbz_carrinho_log](tables/public/xbz_carrinho_log.md) | table | sim | 1 | 9 | não |  |
-| [public.xbz_cores](tables/public/xbz_cores.md) | table | sim | 1 | 7 | não |  |
 | [public.xbz_credentials](tables/public/xbz_credentials.md) | table | sim | 1 | 18 | não |  |
 | [public.xbz_pedido_status_history](tables/public/xbz_pedido_status_history.md) | table | sim | 1 | 8 | não |  |
 | [public.xbz_pedidos](tables/public/xbz_pedidos.md) | table | sim | 1 | 30 | não |  |
-| [public.xbz_produto_fiscal](tables/public/xbz_produto_fiscal.md) | table | sim | 1 | 16 | não |  |
-| [public.xbz_produtos](tables/public/xbz_produtos.md) | table | sim | 1 | 20 | não |  |

@@ -97,6 +97,7 @@
 | public.dependency_health_history | created_by | auth.users | id | SET NULL | NO ACTION |
 | public.devolucao_itens | devolucao_id | public.devolucoes | id | CASCADE | NO ACTION |
 | public.devolucao_itens | pedido_item_id | public.pedido_itens | id | SET NULL | NO ACTION |
+| public.devolucao_itens | produto_id | public.produtos | id | SET NULL | NO ACTION |
 | public.devolucao_itens | tenant_id | public.tenants | id | NO ACTION | NO ACTION |
 | public.devolucoes | aprovador_id | auth.users | id | NO ACTION | NO ACTION |
 | public.devolucoes | fornecedor_id | public.fornecedores | id | SET NULL | NO ACTION |

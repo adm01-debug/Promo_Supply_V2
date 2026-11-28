@@ -356,3 +356,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261127170000 | [reduz_frequencia_cron_spot_stock](migrations/20261127170000_reduz_frequencia_cron_spot_stock.sql) | 1 |
 | 20261127180000 | [perf05_indices_system_alerts_e_spot_sync_log](migrations/20261127180000_perf05_indices_system_alerts_e_spot_sync_log.sql) | 8 |
 | 20261127190000 | [perf08_dropa_indices_redundantes](migrations/20261127190000_perf08_dropa_indices_redundantes.sql) | 25 |
+| 20261128235000 | [int01_remove_espelho_catalogo_spot](migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql) | 0 |
+| 20261128235500 | [devolucoes_estoque_retorno](migrations/20261128235500_devolucoes_estoque_retorno.sql) | 0 |

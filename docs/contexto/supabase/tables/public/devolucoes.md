@@ -39,6 +39,7 @@
 | 21 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 22 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 23 | `tenant_id` | `uuid` | não |  |  | rollback:default_tenant_zero:20261128195000 |
+| 24 | `localizacao_estoque` | `text` | sim |  |  | CD para onde a mercadoria devolvida volta; a entrada em estoque e lancada nessa localizacao quando o status vira recebida_fornecedor. |
 
 
 ## Constraints
