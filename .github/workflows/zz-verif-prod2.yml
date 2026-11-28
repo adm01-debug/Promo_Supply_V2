@@ -1,0 +1,19 @@
+name: zz verif prod 2
+on:
+  push:
+    branches: [claude/chore-verif-prod2-261128-1340]
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SQL
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          r() { echo "### $1"; psql "$DB" -v ON_ERROR_STOP=1 -c "$2" 2>&1 || echo FALHOU; }
+          r "devolucoes + itens" "select d.numero, d.status, d.resolucao, d.pedido_id, count(di.id) itens, sum(di.quantidade) qtd from devolucoes d left join devolucao_itens di on di.devolucao_id=d.id group by 1,2,3,4 order by 1;"
+          r "estoque por produto + localizacao" "select e.id, e.produto_id, e.localizacao, e.quantidade_atual from estoque e order by e.produto_id, e.localizacao limit 20;"
+          r "devolucao_itens -> produto" "select di.descricao, di.quantidade, pi.produto_id, count(e.id) estoques from devolucao_itens di left join pedido_itens pi on pi.id=di.pedido_item_id left join estoque e on e.produto_id=pi.produto_id group by 1,2,3;"
+          r "creditos_fornecedor" "select id, fornecedor_id, devolucao_id, tipo, valor, saldo from creditos_fornecedor;"
+          r "pedidos das devolucoes" "select d.numero, d.valor_total dev_valor, p.numero ped_numero, p.valor_total ped_valor from devolucoes d left join pedidos p on p.id=d.pedido_id;"
