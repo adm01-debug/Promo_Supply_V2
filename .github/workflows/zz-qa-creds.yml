@@ -5,9 +5,14 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Chaves do projeto
+      - name: Definir senha QA
         env:
           AT: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          NOVA: ${{ secrets.ZZ_QA_SENHA }}
         run: |
-          curl -sS "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao/api-keys" -H "Authorization: Bearer $AT" \
-            | python3 -c "import json,sys; d=json.load(sys.stdin); [print(k.get('type'), k.get('name')) for k in (d if isinstance(d,list) else d.get('keys',[]))]"
+          SRK=$(curl -sS "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao/api-keys" -H "Authorization: Bearer $AT" \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); ks=d if isinstance(d,list) else d.get('keys',[]); print([k['api_key'] for k in ks if k.get('type')=='secret'][0])")
+          printf '{"password":"%s"}' "$NOVA" > /tmp/p.json
+          curl -sS -o /tmp/r.json -w 'http=%{http_code}\n' -X PUT "https://lmypcdfsrgfftzhxawao.supabase.co/auth/v1/admin/users/b1255ee0-9637-4d52-a9b5-ab351d292ceb" \
+            -H "apikey: $SRK" -H "Authorization: Bearer $SRK" -H "Content-Type: application/json" --data @/tmp/p.json
+          python3 -c "import json;d=json.load(open('/tmp/r.json'));print('ok email=',d.get('email'),'conf=',bool(d.get('email_confirmed_at')))" 2>/dev/null || head -c 200 /tmp/r.json
