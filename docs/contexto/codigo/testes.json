@@ -2712,7 +2712,7 @@
   {
    "arquivo": "supabase/functions/dependency-health/index.test.ts",
    "tipo": "unit",
-   "linhas": 241,
+   "linhas": 257,
    "testa": [],
    "casos": 6
   },
@@ -2876,7 +2876,7 @@
   {
    "arquivo": "supabase/functions/workflow-engine/fuzz.test.ts",
    "tipo": "unit",
-   "linhas": 137,
+   "linhas": 139,
    "testa": [
     "supabase/functions/_shared/contracts.ts",
     "supabase/functions/_shared/fuzzer.ts"

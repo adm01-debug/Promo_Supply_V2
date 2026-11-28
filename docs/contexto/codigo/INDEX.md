@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2e6555b779e400cb1b24a87e7c3300c09d058a49` (2026-11-27T17:51:47-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2c6facbf040fa7af23613b7718d1d471e17a6af0` (2026-11-28T15:45:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1591 |
 | arquivos_codigo | 970 |
-| linhas_codigo | 192674 |
+| linhas_codigo | 192692 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -428,6 +428,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `2c6facb` fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)
 - 2026-11-27 `2e6555b` fix(compras): busca do catalogo SPOT usa o escapeIlike do projeto (#622)
 - 2026-11-27 `936959e` fix(compras): catalogo SPOT acha o fornecedor real e busca por nome no PIM (#621)
 - 2026-11-27 `999a087` feat(compras): catalogo de Compras le o PIM e o espelho local deixa de ser alimentado (163-166) (#619)
@@ -442,7 +443,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `4d59524` docs(ledger): etapas 090/092/137/138 passam a [x] (PR #599 mergeada e migrations aplicadas em producao) (#614)
 - 2026-11-26 `adc4ff7` chore(db): sincronizar types.ts com o banco [auto] (#612)
 - 2026-11-26 `dbfed79` chore(progresso): 21 etapas com PR aberta passam a [A] e citam a PR (#607)
-- 2026-11-26 `e623754` fix(db): neg10 volta a ser idempotente e aplicavel (policy ja existia em prod) (#610)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

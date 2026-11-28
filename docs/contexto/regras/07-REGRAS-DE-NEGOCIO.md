@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2e6555b779` · branch `main` · 2026-11-27 20:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2c6facbf04` · branch `main` · 2026-11-28 18:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1278,7 +1278,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **WorkflowContract** (`supabase/functions/_shared/contracts.ts`, z.discriminatedUnion):
   ```ts
-  "action", [ z.object({ action: z.literal('start_workflow'), template_id: z.string().uuid(), entity_type: z.string(), entity_id: z.string().uuid(), }), z.object({ action: z.literal('approve_step'), instance_id: z.string().uuid(), node_id: z.string().uuid(), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000).optional() }), z.object({ action: z.literal('submit_decision'), instance_id: z.string().uuid(), node_id: z.string().uuid(), decision: ciEnum(['approve', 'reject']), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000).optional() }) ]
+  "action", [ z.object({ action: z.literal('start_workflow'), template_id: z.string().uuid(), entity_type: ciEnum(['pedido', 'solicitacao', 'pagamento', 'fornecedor', 'cotacao', 'ordem_compra']), entity_id: z.string().uuid(), }), z.object({ action: z.literal('approve_step'), instance_id: z.string().uuid(), node_id: z.string().uuid(), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000).optional() }), z.object({ action: z.literal('submit_decision'), instance_id: z.string().uuid(), node_id: z.string().uuid(), decision: ciEnum(['approve', 'reject']), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000) …
   ```
 - **ERPSyncContract** (`supabase/functions/_shared/contracts.ts`, z.object):
   ```ts

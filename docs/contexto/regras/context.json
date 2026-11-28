@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2e6555b779e400cb1b24a87e7c3300c09d058a49",
+  "sha": "2c6facbf040fa7af23613b7718d1d471e17a6af0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-27 20:52 UTC",
+  "generated_at": "2026-11-28 18:52 UTC",
   "files_total": 1592,
   "code_files": 1417,
-  "code_lines": 230982,
+  "code_lines": 231000,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "1c04cffda7c0b414",
+ "facts_hash": "69ded7a5c52bf8ba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35940,7 +35940,7 @@
   {
    "module": "supabase/functions",
    "files": 122,
-   "lines": 20128,
+   "lines": 20146,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -39874,7 +39874,7 @@
     "file": "supabase/functions/_shared/contracts.ts",
     "name": "WorkflowContract",
     "kind": "discriminatedUnion",
-    "body": "\"action\", [ z.object({ action: z.literal('start_workflow'), template_id: z.string().uuid(), entity_type: z.string(), entity_id: z.string().uuid(), }), z.object({ action: z.literal('approve_step'), instance_id: z.string().uuid(), node_id: z.string().uuid(), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000).optional() }), z.object({ action: z.literal('submit_decision'), instance_id: z.string().uuid(), node_id: z.string().uuid(), decision: ciEnum(['approve', 'reject']), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000).optional() }) ]",
+    "body": "\"action\", [ z.object({ action: z.literal('start_workflow'), template_id: z.string().uuid(), entity_type: ciEnum(['pedido', 'solicitacao', 'pagamento', 'fornecedor', 'cotacao', 'ordem_compra']), entity_id: z.string().uuid(), }), z.object({ action: z.literal('approve_step'), instance_id: z.string().uuid(), node_id: z.string().uuid(), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000).optional() }), z.object({ action: z.literal('submit_decision'), instance_id: z.string().uuid(), node_id: z.string().uuid(), decision: ciEnum(['approve', 'reject']), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000) …",
     "refines": [],
     "chain": []
    },
@@ -117325,7 +117325,7 @@
     {
      "name": "WorkflowContract",
      "kind": "discriminatedUnion",
-     "body": "\"action\", [ z.object({ action: z.literal('start_workflow'), template_id: z.string().uuid(), entity_type: z.string(), entity_id: z.string().uuid(), }), z.object({ action: z.literal('approve_step'), instance_id: z.string().uuid(), node_id: z.string().uuid(), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000).optional() }), z.object({ action: z.literal('submit_decision'), instance_id: z.string().uuid(), node_id: z.string().uuid(), decision: ciEnum(['approve', 'reject']), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000).optional() }) ]",
+     "body": "\"action\", [ z.object({ action: z.literal('start_workflow'), template_id: z.string().uuid(), entity_type: ciEnum(['pedido', 'solicitacao', 'pagamento', 'fornecedor', 'cotacao', 'ordem_compra']), entity_id: z.string().uuid(), }), z.object({ action: z.literal('approve_step'), instance_id: z.string().uuid(), node_id: z.string().uuid(), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000).optional() }), z.object({ action: z.literal('submit_decision'), instance_id: z.string().uuid(), node_id: z.string().uuid(), decision: ciEnum(['approve', 'reject']), /* QA-022: approver_id from body is ignored; server uses user.id from JWT. */ approver_id: z.string().uuid().optional(), comment: z.string().max(1000) …",
      "refines": [],
      "chain": []
     },
@@ -119667,7 +119667,7 @@
   },
   "supabase/functions/dependency-health/index.test.ts": {
    "path": "supabase/functions/dependency-health/index.test.ts",
-   "lines": 241,
+   "lines": 257,
    "is_test": true,
    "env": [
     "QA_ADMIN_EMAIL",
@@ -119681,7 +119681,7 @@
     "• POST (no auth)            → 403 \"Forbidden: admin role required\"",
     "POST sem Authorization -> 403 `{\"error\":\"Forbidden: admin role required\"}`."
    ],
-   "doc": "Deno tests for the dependency-health edge function. Coverage: • OPTIONS → 204 + CORS (nao exige JWT) • POST (no auth) → 403 \"Forbidden: admin role required\" • GET (usuario autenticado) → 200 + valid snapshot shape • POST (non-admin user) → 403 • POST (admin user) → 200 + valid snapshot shape (best-e …",
+   "doc": "Deno tests for the dependency-health edge function. Coverage: • OPTIONS → 204 + CORS (nao exige JWT) • POST (no auth) → 403 \"Forbidden: admin role required\" • GET (usuario autenticado) → 200 + valid snapshot shape • POST (QA user, que e' admin) → nao 403: passa do guard e responde 200/500 • POST (ad …",
    "temporal": [
     "const timeoutId = setTimeout(() => controller.abort(), 3000);"
    ]
@@ -122197,7 +122197,7 @@
   },
   "supabase/functions/workflow-engine/fuzz.test.ts": {
    "path": "supabase/functions/workflow-engine/fuzz.test.ts",
-   "lines": 137,
+   "lines": 139,
    "is_test": true,
    "env": [
     "QA_USER_EMAIL",
@@ -122207,6 +122207,7 @@
    ],
    "rule_comments": [
     "autentica usuario nenhum (medido em 2026-11-25: POST com ela -> 401), entao nao pode",
+    "(23503 -> 500) antes de o teste poder medir a validacao do payload.",
     "Devem falhar com 400 (Validation Error)",
     "M-02: sem JWT válido, o tenant não pode ser resolvido → 401."
    ],
@@ -124916,10 +124917,21 @@
   }
  },
  "git": {
-  "sha": "2e6555b779e400cb1b24a87e7c3300c09d058a49",
+  "sha": "2c6facbf040fa7af23613b7718d1d471e17a6af0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "2c6facb",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)",
+    "files": [
+     "supabase/functions/_shared/contracts.ts",
+     "supabase/functions/dependency-health/index.test.ts",
+     "supabase/functions/workflow-engine/fuzz.test.ts"
+    ]
+   },
    {
     "sha": "2e6555b",
     "date": "2026-11-27",
@@ -125268,23 +125280,12 @@
      "supabase/migrations/20261128190000_notificacoes_tenant_por_empresa.sql",
      "supabase/rollbacks/20261128190000_revert_notificacoes_tenant.sql"
     ]
-   },
-   {
-    "sha": "7723079",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(storage): bucket product-images passa a limitar tipo e tamanho de arquivo (etapa 062) (#589)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261128170000_bucket_product_images_config.sql",
-     "supabase/rollbacks/20261128170000_revert_bucket_product_images_config.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    14
    ],
    [
     "AGENTS.md",
@@ -125313,6 +125314,18 @@
    [
     "supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql",
     2
+   ],
+   [
+    "supabase/functions/_shared/contracts.ts",
+    1
+   ],
+   [
+    "supabase/functions/dependency-health/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/workflow-engine/fuzz.test.ts",
+    1
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -125348,18 +125361,6 @@
    ],
    [
     "supabase/functions/_shared/xbz_catalog_cache.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/xbz_catalog_cache.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/xbz_fiscal_cache.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/xbz_fiscal_cache.ts",
     1
    ]
   ]

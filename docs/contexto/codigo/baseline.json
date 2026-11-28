@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2e6555b779e400cb1b24a87e7c3300c09d058a49",
+  "commit": "2c6facbf040fa7af23613b7718d1d471e17a6af0",
   "branch": "main",
-  "data_commit": "2026-11-27T17:51:47-03:00",
+  "data_commit": "2026-11-28T15:45:50-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "2c6facb",
+    "data": "2026-11-28",
+    "assunto": "fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)"
+   },
    {
     "sha": "2e6555b",
     "data": "2026-11-27",
@@ -126,11 +131,6 @@
     "sha": "a498bae",
     "data": "2026-11-26",
     "assunto": "fix(edge): responses deriva o CORS da requisicao e a constante estatica sai do _shared (#605)"
-   },
-   {
-    "sha": "3220347",
-    "data": "2026-11-26",
-    "assunto": "feat(db): alcada de auto-aprovacao configuravel (etapa 114 - NEG-14) (#603)"
    }
   ],
   "arquivos_mudados_7d": 1615,
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/compras",
-    "mudancas": 208
+    "mudancas": 207
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -180,11 +180,11 @@
     "mudancas": 25
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 25
+    "pasta": "src/features/pedidos",
+    "mudancas": 24
    },
    {
-    "pasta": "src/features/pedidos",
+    "pasta": "src/pages/admin",
     "mudancas": 24
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1591,
   "arquivos_codigo": 970,
-  "linhas_codigo": 192674,
+  "linhas_codigo": 192692,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -488,7 +488,7 @@
   },
   "supabase/functions": {
    "arquivos": 122,
-   "linhas": 20128
+   "linhas": 20146
   },
   "tailwind.config.ts": {
    "arquivos": 1,
