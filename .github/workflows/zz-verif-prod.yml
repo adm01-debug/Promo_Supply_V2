@@ -1,0 +1,22 @@
+name: zz verif prod
+on:
+  push:
+    branches: [claude/chore-verif-prod-261128-1310]
+  workflow_dispatch:
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SQL de verificacao
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -e
+          run() { echo "### $1"; psql "$DB" -v ON_ERROR_STOP=1 -c "$2" 2>&1 || echo "FALHOU: $2"; echo; }
+          run "crons spot/xbz" "select jobid, jobname, schedule from cron.job where jobname ilike '%spot%' or jobname ilike '%xbz%' order by jobid;"
+          run "tabelas espelho existem?" "select tablename from pg_tables where schemaname='public' and tablename in ('spot_produtos','spot_skus','spot_estoque','spot_customization_options','xbz_produtos','xbz_cores','xbz_produto_fiscal') order by 1;"
+          run "contagem espelho" "select 'spot_produtos' t, count(*) n from public.spot_produtos union all select 'spot_skus', count(*) from public.spot_skus union all select 'spot_estoque', count(*) from public.spot_estoque;"
+          run "devolucoes por status" "select status, count(*), sum(valor_total) from public.devolucoes group by 1 order by 1;"
+          run "mov estoque devolucao" "select count(*) from public.estoque_movimentacoes where referencia_tipo='devolucao';"
+          run "ultimos erros spot_api_sync_log" "select endpoint, status, error_message, called_at from public.spot_api_sync_log order by called_at desc limit 5;"
