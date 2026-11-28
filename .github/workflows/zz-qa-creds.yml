@@ -5,8 +5,9 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Listar projetos e chaves
+      - name: Chaves do projeto
         env:
           AT: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          curl -sS https://api.supabase.com/v1/projects -H "Authorization: Bearer $AT" | python3 -c "import json,sys; [print(p['id'], p['name'], p['status']) for p in json.load(sys.stdin)]"
+          curl -sS "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao/api-keys" -H "Authorization: Bearer $AT" \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); [print(k.get('type'), k.get('name')) for k in (d if isinstance(d,list) else d.get('keys',[]))]"
