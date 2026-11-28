@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 644,
- "arestas": 2889,
+ "arestas": 2890,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 140
+   "importado_por": 141
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
@@ -229,14 +229,14 @@
    "importado_por": 0
   },
   {
+   "modulo": "integrations/supabase",
+   "depende_de": 0,
+   "importado_por": 38
+  },
+  {
    "modulo": "features/layout",
    "depende_de": 14,
    "importado_por": 23
-  },
-  {
-   "modulo": "integrations/supabase",
-   "depende_de": 0,
-   "importado_por": 37
   },
   {
    "modulo": "components/compras",

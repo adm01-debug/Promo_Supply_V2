@@ -1167,13 +1167,16 @@
     "useDevolucoes",
     "useDevolucoesKPIs"
    ],
-   "linhas": 420,
+   "linhas": 514,
    "dominio": "hooks",
    "tabelas": [
     "creditos_fornecedor",
     "devolucao_itens",
     "devolucoes",
+    "estoque",
+    "estoque_movimentacoes",
     "fornecedores",
+    "pedido_itens",
     "pedidos"
    ],
    "rpcs": [
@@ -1194,7 +1197,7 @@
     "src/pages/devolucoes/Devolucoes.tsx",
     "src/pages/devolucoes/DevolucoesModals.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/useEstoque.ts",

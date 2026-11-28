@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `217180ee1b054b4e8cfdd76bf49e4f05d7765ccb` (2026-11-28T16:09:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d534cc16ae2d2fe590d4253a5d347bdad219522a` (2026-11-28T16:31:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (895), SQL (447), Markdown (101), JavaScript (72), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (896), SQL (449), Markdown (101), JavaScript (72), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1593 |
-| arquivos_codigo | 970 |
-| linhas_codigo | 192692 |
+| arquivos_total | 1596 |
+| arquivos_codigo | 971 |
+| linhas_codigo | 193057 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 95 |
 | edge_functions | 41 |
 | tabelas | 154 |
-| migrations | 387 |
+| migrations | 388 |
 | cron_jobs | 80 |
-| testes | 326 |
+| testes | 327 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 101 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (79), src/features (33)
 - hooks: src/hooks (62), src/features (14), src/components (11)
 - servicos_logica: src/lib (31), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (230), outro (44), co-localizado (*.test) (42)
+- testes: co-localizado (__tests__) (231), outro (44), co-localizado (*.test) (42)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/cotacao | 1 | 2 | 2 | 14 | 2 | 18 |
 | pages/dashboard | 3 | 2 | 2 | 29 | 3 | 27 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
-| pages/devolucoes | 1 | 1 | 3 | 9 | 1 | 11 |
+| pages/devolucoes | 1 | 1 | 3 | 9 | 1 | 14 |
 | pages/documentos | 1 | 1 | 3 | 2 | 2 | 3 |
 | pages/estoque | 1 | 1 | 1 | 5 | 1 | 8 |
 | pages/fornecedores | 3 | 2 | 3 | 14 | 3 | 15 |
@@ -109,7 +109,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/negociacao-ia | 1 | 1 | 1 | 3 | 2 | 8 |
 | pages/orcamentos | 1 | 1 | 1 | 82 | 9 | 56 |
 | pages/pagamentos | 1 | 1 | 1 | 13 | 1 | 10 |
-| pages/pedidos | 1 | 1 | 4 | 17 | 1 | 16 |
+| pages/pedidos | 1 | 1 | 4 | 17 | 1 | 18 |
 | pages/portal-fornecedor | 0 | 1 | 2 | 82 | 9 | 56 |
 | pages/qualificacao | 1 | 1 | 1 | 82 | 9 | 59 |
 | pages/recebimento | 1 | 1 | 4 | 3 | 1 | 6 |
@@ -344,21 +344,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (221)
-- AGENTS.md (43)
-- src/integrations/supabase/types.ts (14)
+- docs/qa/05-PROGRESSO.md (222)
+- AGENTS.md (44)
+- src/integrations/supabase/types.ts (15)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (10)
+- src/hooks/useDevolucoes.ts (10)
 - bun.lock (9)
 - package.json (9)
-- src/features/pedidos/hooks/usePedidos.ts (9)
-- src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
-- src/hooks/useDevolucoes.ts (9)
-- src/hooks/usePagamentos.ts (9)
-- src/pages/pedidos/Pedidos.tsx (9)
+- src/features/pedidos/hooks/usePedidos.ts (8)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (8)
 - src/hooks/useApprovalWorkflow.ts (8)
+- src/hooks/usePagamentos.ts (8)
 - src/pages/catalogo-spot/useSpotCatalog.ts (8)
-- src/pages/solicitacoes/Solicitacoes.tsx (8)
+- src/pages/pedidos/Pedidos.tsx (8)
 - docs/ci/README.md (7)
+- src/hooks/useFornecedores.ts (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -428,6 +428,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-28 `d534cc1` feat(devolucoes): lanca entrada no estoque quando o fornecedor recebe a devolucao (#623)
 - 2026-11-28 `217180e` chore(db): desagenda crons do catalogo SPOT e remove o espelho local (INT-01, 163-166) (#620)
 - 2026-11-28 `2c6facb` fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)
 - 2026-11-27 `2e6555b` fix(compras): busca do catalogo SPOT usa o escapeIlike do projeto (#622)
@@ -442,7 +443,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `0ae3c1d` chore(db): sincronizar types.ts com o banco [auto] (#616)
 - 2026-11-26 `130cb6f` chore(db): remove as 12 tabelas orfas do particionamento abandonado (#615)
 - 2026-11-26 `4d59524` docs(ledger): etapas 090/092/137/138 passam a [x] (PR #599 mergeada e migrations aplicadas em producao) (#614)
-- 2026-11-26 `adc4ff7` chore(db): sincronizar types.ts com o banco [auto] (#612)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

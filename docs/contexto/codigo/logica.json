@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 134,
+   "usado_por": 135,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -301,6 +301,7 @@
     "pages/contratos",
     "pages/cotacao",
     "pages/dashboard",
+    "pages/devolucoes",
     "pages/documentos",
     "pages/gerar-ordem",
     "pages/kanban",
@@ -332,7 +333,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 9868,
+   "linhas": 9874,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `217180ee1b` · branch `main` · 2026-11-28 19:21 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d534cc16ae` · branch `main` · 2026-11-28 19:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1116,7 +1116,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `PE_LISO` | escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/types/legacyTypes.ts` |
 | `tipo` | `credito_devolucao` | compara, escreve | `src/hooks/useDevolucoes.ts`<br>`src/pages/devolucoes/Devolucoes.tsx` |
 | `tipo` | `devolucao` | escreve | `src/pages/devolucoes/DevolucoesModals.tsx` |
-| `tipo` | `entrada` | compara, escreve | `src/hooks/useEstoque.ts`<br>`src/pages/estoque/GestaoEstoque.tsx` |
+| `tipo` | `entrada` | compara, escreve | `src/hooks/useDevolucoes.ts`<br>`src/hooks/useEstoque.ts`<br>`src/pages/estoque/GestaoEstoque.tsx` |
 | `tipo` | `garantia` | compara | `src/pages/devolucoes/Devolucoes.tsx`<br>`src/pages/devolucoes/DevolucoesModals.tsx` |
 | `tipo` | `internacional` | compara | `src/pages/cotacao/cotacaoHelpers.ts`<br>`src/pages/fornecedores/fornecedorHelpers.ts` |
 | `tipo` | `local` | compara | `src/pages/cotacao/cotacaoHelpers.ts`<br>`src/pages/fornecedores/fornecedorHelpers.ts` |
@@ -2475,6 +2475,7 @@ _nenhum item encontrado_
 | Erro ao salvar filtro favorito | `src/hooks/useDashboardFilters.ts` |
 | Você precisa estar logado para salvar filtros | `src/hooks/useDashboardFilters.ts` |
 | Devolucao com credito gerado nao pode ser excluida: o credito do fornecedor ficaria sem origem. | `src/hooks/useDevolucoes.ts` |
+| Devolucao recebida, mas sem entrada no estoque: informe a localizacao de estorno e vincule os itens ao pedido para o estoque ser reposto. | `src/hooks/useDevolucoes.ts` |
 | Devolução não encontrada | `src/hooks/useDevolucoes.ts` |
 | Erro ao criar devolução:  | `src/hooks/useDevolucoes.ts` |
 | Erro:  | `src/hooks/useDevolucoes.ts` |
@@ -2482,9 +2483,14 @@ _nenhum item encontrado_
 | Nada foi gravado: credito inexistente ou sem permissao para utiliza-lo. | `src/hooks/useDevolucoes.ts` |
 | Nada foi gravado: devolucao inexistente ou sem permissao para mudar o status. | `src/hooks/useDevolucoes.ts` |
 | Nao foi possivel conferir o credito da devolucao. Exclusao cancelada. | `src/hooks/useDevolucoes.ts` |
+| Nao foi possivel ler o estoque: ${estoqueErro.message} | `src/hooks/useDevolucoes.ts` |
+| Nao foi possivel ler os itens da devolucao: ${itensErro.message} | `src/hooks/useDevolucoes.ts` |
+| Nao foi possivel ler os itens do pedido: ${pedidoItensErro.message} | `src/hooks/useDevolucoes.ts` |
+| Nenhum item casou com o estoque de  | `src/hooks/useDevolucoes.ts` |
 | Os itens da devolucao ${numero} nao foram gravados (${itensError.message}) e a devolucao foi desfeita. | `src/hooks/useDevolucoes.ts` |
 | Os itens da devolucao ${numero} nao foram gravados (${itensError.message}) e o cabecalho NAO foi removido: ${desfazerError.message} | `src/hooks/useDevolucoes.ts` |
 | Saldo insuficiente | `src/hooks/useDevolucoes.ts` |
+| Status gravado, mas a entrada no estoque falhou: ${movErro.message} | `src/hooks/useDevolucoes.ts` |
 | Transição inválida: ${dev.status} → ${newStatus} | `src/hooks/useDevolucoes.ts` |
 | Você precisa estar logado | `src/hooks/useDevolucoes.ts` |
 | Erro ao registrar movimentação:  | `src/hooks/useEstoque.ts` |
@@ -2507,13 +2513,7 @@ _nenhum item encontrado_
 | Login necessário | `src/hooks/useLicitacoes.ts` |
 | Sua sessão não está vinculada a nenhuma empresa | `src/hooks/useLicitacoes.ts` |
 | Código inválido:  | `src/hooks/useMFA.ts` |
-| Erro ao configurar MFA:  | `src/hooks/useMFA.ts` |
-| Erro ao desativar MFA:  | `src/hooks/useMFA.ts` |
-| No TOTP factor found | `src/hooks/useMFA.ts` |
-| User not authenticated | `src/hooks/useMFA.ts` |
-| ${apagadosCount} de ${ids.length} pagamento(s) excluído(s). Os demais estão sem permissão. | `src/hooks/usePagamentos.ts` |
-| ${atualizadosCount} de ${validIds.length} pagamento(s) atualizado(s). | `src/hooks/usePagamentos.ts` |
-| … +293 linhas — lista completa em `context.json` | |
+| … +299 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2534,7 +2534,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (3601 testes em 274 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3606 testes em 275 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2724,6 +2724,7 @@ _nenhum item encontrado_
 | `src/features/solicitacoes/hooks/__tests__/useNomesDeGestor.test.tsx` | 5 | useNomesDeGestor · resolve o nome do perfil por profiles.user_id · cai no e-mail quando o perfil nao tem nome nem display_name · deduplica ids, descarta vazio e nao consulta sem id … |
 | `src/hooks/__tests__/useApprovalHistory.test.ts` | 5 | useApprovalHistory · fetchHistory returns sorted history for a workflow · fetchHistory returns [] on error · fetchAllHistory populates allHistory state … |
 | `src/hooks/__tests__/useCatalogoPim.erro.test.ts` | 5 | buscarProdutoPorIdEstrito (etapa 169) · propaga o erro da bridge em vez de devolver null · devolve o produto e consulta a view de catalogo filtrada por pim_product_id · devolve null quando o produto nao existe na view, sem erro … |
+| `src/hooks/__tests__/useDevolucoes.estoque.test.tsx` | 5 | useDevolucoes · entrada no estoque da devolucao (NEG-12 / etapa 097) · da entrada no estoque do CD escolhido quando o fornecedor recebe a devolucao · nao da entrada quando a resolucao e reposicao (o item nao volta para a empresa) · avisa em vez de sumir com a entrada quando a devolucao nao tem CD de retorno … |
 | `src/hooks/__tests__/useFornecedores.paginacao.test.tsx` | 5 | useFornecedores · paginacao (PERF-01 / etapa 211) · sem  · com  · tipo  … |
 | `src/hooks/__tests__/useLicitacoes.tenantFallback.test.tsx` | 5 | useLicitacoes - fallback de empresa (etapa 200 / HK-11) · carrega a lista pela empresa quando o claim tenant_id nao vem no JWT · cria licitacao sem acusar login ausente quando so a empresa esta disponivel · prefere o tenant do claim quando ele existe, mesmo com empresa definida … |
 | `src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx` | 5 | usePagamentos · bulkUpdateStatus (UI-01) · nao agenda pagamento pendente: recusa o lote e nao grava nada · agenda apenas os aprovados e reporta os bloqueados · grava a data escolhida quando o agendamento tem data … |
@@ -2906,6 +2907,8 @@ _nenhum item encontrado_
 | Quem congela dado fiscal na OC (NCM, IPI, codigo do fornecedor) nao pode | `src/hooks/useCatalogoPim.ts` |
 | Baseado em deadline absoluto: imune a throttling de aba em background. | `src/hooks/useCooldown.ts` |
 | SLA vem de RPC propria (get_compras_sla_metrics). Falha aqui nao pode | `src/hooks/useDashboardKPIs.ts` |
+| ciclo. `reposicao` (fornecedor manda peca nova) e `reembolso`/`desconto_futuro` (o item | `src/hooks/useDevolucoes.ts` |
+| reposicao/reembolso/desconto: nada volta ao estoque da empresa. | `src/hooks/useDevolucoes.ts` |
 | Devolucao que ja gerou credito nao pode ser apagada: a FK de | `src/hooks/useDevolucoes.ts` |
 | CNPJ validation helper | `src/hooks/useFornecedores.ts` |
 | QA-034: geracao de backup codes removida. Era 8 caracteres com apenas 4 de | `src/hooks/useMFA.ts` |

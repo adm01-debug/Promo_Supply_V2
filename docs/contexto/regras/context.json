@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "217180ee1b054b4e8cfdd76bf49e4f05d7765ccb",
+  "sha": "d534cc16ae2d2fe590d4253a5d347bdad219522a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-28 19:21 UTC",
-  "files_total": 1594,
-  "code_files": 1419,
-  "code_lines": 231289,
+  "generated_at": "2026-11-28 19:40 UTC",
+  "files_total": 1597,
+  "code_files": 1422,
+  "code_lines": 231733,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "27335ce9f9112da9",
+ "facts_hash": "6aea536abe024f1a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,8 +278,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 453,
-   ".sql": 447,
-   ".tsx": 442,
+   ".sql": 449,
+   ".tsx": 443,
    ".mjs": 69,
    ".py": 5,
    ".js": 3
@@ -5878,6 +5878,13 @@
       "fk": "tenants.id",
       "generated": "",
       "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
+     },
+     {
+      "name": "localizacao_estoque",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -5977,6 +5984,13 @@
       "fk": "tenants.id",
       "generated": "",
       "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
+     },
+     {
+      "name": "produto_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -25287,6 +25301,14 @@
     "src": "supabase/migrations/20261128198000_claim_alerts_batch.sql"
    },
    {
+    "name": "idx_devolucao_itens_produto_id",
+    "table": "devolucao_itens",
+    "columns": "produto_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql"
+   },
+   {
     "name": "idx_spot_produtos_type_legacy",
     "table": "spot_produtos",
     "columns": "type_code_legacy",
@@ -26133,6 +26155,7 @@
    "supabase/migrations/20261128230100_check_budget_availability_le_department_budgets.sql",
    "supabase/migrations/20261128231000_remove_tabelas_orfas_de_particionamento.sql",
    "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql",
+   "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -26173,6 +26196,7 @@
    "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql",
    "supabase/rollbacks/20261128231000_revert_remove_tabelas_orfas_de_particionamento.sql",
    "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
+   "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -30963,7 +30987,9 @@
    "column:audit_logs_ancora.registro_hash": "registro_hash do ultimo registro expurgado; e o hash_anterior esperado do primeiro registro remanescente.",
    "column:pagamentos.data_agendamento": "Data escolhida pelo financeiro ao agendar o pagamento (status agendado). data_pagamento continua sendo a data efetiva do pagamento.",
    "column:contracts.supplier_id": "FK para fornecedores(id). Era text sem FK ate a etapa 127 (DB-02).",
-   "column:system_alerts.dispatch_lease_until": "Posse temporaria do alert-dispatcher (claim_alerts_batch). NULL = livre. rollback:dispatch_lease:20261128198000"
+   "column:system_alerts.dispatch_lease_until": "Posse temporaria do alert-dispatcher (claim_alerts_batch). NULL = livre. rollback:dispatch_lease:20261128198000",
+   "column:devolucoes.localizacao_estoque": "CD para onde a mercadoria devolvida volta; a entrada em estoque e lancada nessa localizacao quando o status vira recebida_fornecedor.",
+   "column:devolucao_itens.produto_id": "Produto do item devolvido (copiado de pedido_itens.produto_id); usado para lancar a entrada de estoque."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -35082,8 +35108,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 104,
-   "lines": 17656,
+   "files": 105,
+   "lines": 17942,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -35296,11 +35322,11 @@
     "src/hooks/__tests__/useCotacoesDevolucoes.paginacao.test.tsx",
     "src/hooks/__tests__/useDashboardKPIs.test.tsx",
     "src/hooks/__tests__/useDevolucoes.credito.test.tsx",
+    "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
     "src/hooks/__tests__/useDevolucoes.exclusao.test.tsx",
     "src/hooks/__tests__/useDevolucoes.test.tsx",
     "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
-    "src/hooks/__tests__/useFornecedores.exclusao.test.tsx",
-    "src/hooks/__tests__/useFornecedores.kpisInvalidados.test.tsx"
+    "src/hooks/__tests__/useFornecedores.exclusao.test.tsx"
    ]
   },
   {
@@ -35332,7 +35358,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 9927,
+   "lines": 9933,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -35493,7 +35519,7 @@
   {
    "module": "src/pages",
    "files": 162,
-   "lines": 35930,
+   "lines": 36003,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -35502,6 +35528,7 @@
     "cotacoes",
     "erp_connections",
     "erp_sync_log",
+    "estoque",
     "fiscal_documents",
     "fiscal_events",
     "fornecedor_categorias",
@@ -36078,8 +36105,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 387,
-   "lines": 34029,
+   "files": 388,
+   "lines": 34094,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36170,8 +36197,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 40,
-   "lines": 2622,
+   "files": 41,
+   "lines": 2636,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36217,7 +36244,8 @@
     "supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql",
     "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql",
     "supabase/rollbacks/20261128231000_revert_remove_tabelas_orfas_de_particionamento.sql",
-    "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+    "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
+    "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql"
    ]
   },
   {
@@ -36690,6 +36718,9 @@
    "devolucao_itens": {
     "insert": [
      "src/hooks/useDevolucoes.ts"
+    ],
+    "select": [
+     "src/hooks/useDevolucoes.ts"
     ]
    },
    "devolucoes": {
@@ -36737,7 +36768,9 @@
    },
    "estoque": {
     "select": [
-     "src/hooks/useEstoque.ts"
+     "src/hooks/useDevolucoes.ts",
+     "src/hooks/useEstoque.ts",
+     "src/pages/devolucoes/DevolucoesModals.tsx"
     ],
     "insert": [
      "src/hooks/useEstoque.ts"
@@ -36745,6 +36778,7 @@
    },
    "estoque_movimentacoes": {
     "insert": [
+     "src/hooks/useDevolucoes.ts",
      "src/hooks/useEstoque.ts"
     ],
     "select": [
@@ -37067,7 +37101,9 @@
     "select": [
      "src/components/compras/SpendAnalytics.tsx",
      "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
+     "src/hooks/useDevolucoes.ts",
      "src/hooks/usePurchaseHistory.ts",
+     "src/pages/devolucoes/DevolucoesModals.tsx",
      "src/pages/pedidos/PedidoDetailsDialog.tsx",
      "src/pages/recebimento/RecebimentoOffline.tsx",
      "src/pages/recompra/RecompraInteligente.tsx"
@@ -38002,6 +38038,13 @@
     "id",
     "payload"
    ],
+   "devolucao_itens": [
+    "descricao",
+    "devolucao_id",
+    "id",
+    "pedido_item_id",
+    "quantidade"
+   ],
    "devolucoes": [
     "created_at",
     "fornecedor_id",
@@ -38190,6 +38233,7 @@
     "id",
     "pedido_id",
     "pim_product_id",
+    "produto_id",
     "quantidade",
     "quantidade_recebida",
     "tenant_id",
@@ -41262,6 +41306,10 @@
    },
    {
     "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Devolucao recebida, mas sem entrada no estoque: informe a localizacao de estorno e vincule os itens ao pedido para o estoque ser reposto."
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
     "msg": "Devolução não encontrada"
    },
    {
@@ -41290,6 +41338,22 @@
    },
    {
     "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Nao foi possivel ler o estoque: ${estoqueErro.message}"
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Nao foi possivel ler os itens da devolucao: ${itensErro.message}"
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Nao foi possivel ler os itens do pedido: ${pedidoItensErro.message}"
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Nenhum item casou com o estoque de "
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
     "msg": "Os itens da devolucao ${numero} nao foram gravados (${itensError.message}) e a devolucao foi desfeita."
    },
    {
@@ -41299,6 +41363,10 @@
    {
     "file": "src/hooks/useDevolucoes.ts",
     "msg": "Saldo insuficiente"
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Status gravado, mas a entrada no estoque falhou: ${movErro.message}"
    },
    {
     "file": "src/hooks/useDevolucoes.ts",
@@ -42859,6 +42927,14 @@
    {
     "file": "src/hooks/useDashboardKPIs.ts",
     "text": "SLA vem de RPC propria (get_compras_sla_metrics). Falha aqui nao pode"
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "text": "ciclo. `reposicao` (fornecedor manda peca nova) e `reembolso`/`desconto_futuro` (o item"
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "text": "reposicao/reembolso/desconto: nada volta ao estoque da empresa."
    },
    {
     "file": "src/hooks/useDevolucoes.ts",
@@ -53612,6 +53688,12 @@
    {
     "file": "src/hooks/useDevolucoes.ts",
     "field": "tipo",
+    "value": "entrada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "field": "tipo",
     "value": "credito_devolucao",
     "kind": "escreve"
    },
@@ -64264,6 +64346,26 @@
    {
     "file": "src/hooks/__tests__/useDevolucoes.credito.test.tsx",
     "name": "grava o credito com o valor da devolucao e so entao avisa sucesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
+    "name": "useDevolucoes · entrada no estoque da devolucao (NEG-12 / etapa 097)"
+   },
+   {
+    "file": "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
+    "name": "da entrada no estoque do CD escolhido quando o fornecedor recebe a devolucao"
+   },
+   {
+    "file": "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
+    "name": "nao da entrada quando a resolucao e reposicao (o item nao volta para a empresa)"
+   },
+   {
+    "file": "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
+    "name": "avisa em vez de sumir com a entrada quando a devolucao nao tem CD de retorno"
+   },
+   {
+    "file": "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
+    "name": "reporta o erro real quando o insert da movimentacao falha"
    },
    {
     "file": "src/hooks/__tests__/useDevolucoes.exclusao.test.tsx",
@@ -82955,14 +83057,15 @@
       "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
       "compara:src/hooks/useFornecedores.ts"
      ],
+     "entrada": [
+      "compara:src/pages/estoque/GestaoEstoque.tsx",
+      "escreve:src/hooks/useDevolucoes.ts",
+      "escreve:src/hooks/useEstoque.ts",
+      "escreve:src/pages/estoque/GestaoEstoque.tsx"
+     ],
      "credito_devolucao": [
       "compara:src/pages/devolucoes/Devolucoes.tsx",
       "escreve:src/hooks/useDevolucoes.ts"
-     ],
-     "entrada": [
-      "compara:src/pages/estoque/GestaoEstoque.tsx",
-      "escreve:src/hooks/useEstoque.ts",
-      "escreve:src/pages/estoque/GestaoEstoque.tsx"
      ],
      "nacional": [
       "compara:src/hooks/useFornecedores.ts"
@@ -105765,7 +105868,7 @@
   },
   "src/hooks/useDevolucoes.ts": {
    "path": "src/hooks/useDevolucoes.ts",
-   "lines": 420,
+   "lines": 514,
    "exports": [
     "type Devolucao",
     "type DevolucaoItem",
@@ -105804,6 +105907,22 @@
     {
      "table": "devolucoes",
      "op": "select,update"
+    },
+    {
+     "table": "devolucao_itens",
+     "op": "select"
+    },
+    {
+     "table": "pedido_itens",
+     "op": "select"
+    },
+    {
+     "table": "estoque",
+     "op": "select"
+    },
+    {
+     "table": "estoque_movimentacoes",
+     "op": "insert"
     },
     {
      "table": "creditos_fornecedor",
@@ -105859,6 +105978,22 @@
      "id",
      "numero"
     ],
+    "devolucao_itens": [
+     "descricao",
+     "devolucao_id",
+     "id",
+     "pedido_item_id",
+     "quantidade"
+    ],
+    "pedido_itens": [
+     "id",
+     "produto_id"
+    ],
+    "estoque": [
+     "id",
+     "localizacao",
+     "produto_id"
+    ],
     "creditos_fornecedor": [
      "devolucao_id",
      "id"
@@ -105869,6 +106004,7 @@
    ],
    "errors": [
     "Devolucao com credito gerado nao pode ser excluida: o credito do fornecedor ficaria sem origem.",
+    "Devolucao recebida, mas sem entrada no estoque: informe a localizacao de estorno e vincule os itens ao pedido para o estoque ser reposto.",
     "Devolução não encontrada",
     "Erro ao criar devolução: ",
     "Erro: ",
@@ -105876,9 +106012,14 @@
     "Nada foi gravado: credito inexistente ou sem permissao para utiliza-lo.",
     "Nada foi gravado: devolucao inexistente ou sem permissao para mudar o status.",
     "Nao foi possivel conferir o credito da devolucao. Exclusao cancelada.",
+    "Nao foi possivel ler o estoque: ${estoqueErro.message}",
+    "Nao foi possivel ler os itens da devolucao: ${itensErro.message}",
+    "Nao foi possivel ler os itens do pedido: ${pedidoItensErro.message}",
+    "Nenhum item casou com o estoque de ",
     "Os itens da devolucao ${numero} nao foram gravados (${itensError.message}) e a devolucao foi desfeita.",
     "Os itens da devolucao ${numero} nao foram gravados (${itensError.message}) e o cabecalho NAO foi removido: ${desfazerError.message}",
     "Saldo insuficiente",
+    "Status gravado, mas a entrada no estoque falhou: ${movErro.message}",
     "Transição inválida: ${dev.status} → ${newStatus}",
     "Você precisa estar logado"
    ],
@@ -105892,6 +106033,11 @@
     {
      "field": "status",
      "value": "solicitada",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "entrada",
      "kind": "escreve"
     },
     {
@@ -105926,6 +106072,8 @@
     }
    ],
    "rule_comments": [
+    "ciclo. `reposicao` (fornecedor manda peca nova) e `reembolso`/`desconto_futuro` (o item",
+    "reposicao/reembolso/desconto: nada volta ao estoque da empresa.",
     "Devolucao que ja gerou credito nao pode ser apagada: a FK de"
    ],
    "hooks": [
@@ -108254,6 +108402,18 @@
     "grava o credito com o valor da devolucao e so entao avisa sucesso"
    ]
   },
+  "src/hooks/__tests__/useDevolucoes.estoque.test.tsx": {
+   "path": "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
+   "lines": 192,
+   "is_test": true,
+   "tests": [
+    "useDevolucoes · entrada no estoque da devolucao (NEG-12 / etapa 097)",
+    "da entrada no estoque do CD escolhido quando o fornecedor recebe a devolucao",
+    "nao da entrada quando a resolucao e reposicao (o item nao volta para a empresa)",
+    "avisa em vez de sumir com a entrada quando a devolucao nao tem CD de retorno",
+    "reporta o erro real quando o insert da movimentacao falha"
+   ]
+  },
   "src/hooks/__tests__/useDevolucoes.exclusao.test.tsx": {
    "path": "src/hooks/__tests__/useDevolucoes.exclusao.test.tsx",
    "lines": 135,
@@ -108745,7 +108905,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9868,
+   "lines": 9874,
    "exports": [
     "type Json",
     "type Database",
@@ -113080,13 +113240,36 @@
   },
   "src/pages/devolucoes/DevolucoesModals.tsx": {
    "path": "src/pages/devolucoes/DevolucoesModals.tsx",
-   "lines": 307,
+   "lines": 371,
    "exports": [
     "const MOTIVO_LABELS",
     "const RESOLUCAO_LABELS",
     "function NovaDevolucaoModal",
     "function DevolucaoDetailModal"
    ],
+   "tables": [
+    {
+     "table": "pedido_itens",
+     "op": "select"
+    },
+    {
+     "table": "estoque",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "pedido_itens": [
+     "descricao",
+     "id",
+     "pedido_id",
+     "produto_id",
+     "quantidade",
+     "valor_unitario"
+    ],
+    "estoque": [
+     "localizacao"
+    ]
+   },
    "errors": [
     "Preencha todos os itens",
     "Selecione o fornecedor"
@@ -113224,7 +113407,7 @@
   },
   "src/pages/devolucoes/__tests__/devolucoesModals.test.ts": {
    "path": "src/pages/devolucoes/__tests__/devolucoesModals.test.ts",
-   "lines": 130,
+   "lines": 139,
    "is_test": true,
    "tests": [
     "MOTIVO_LABELS",
@@ -124431,6 +124614,10 @@
    "path": "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql",
    "lines": 87
   },
+  "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql": {
+   "path": "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql",
+   "lines": 65
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -124686,6 +124873,10 @@
    "path": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
    "lines": 202
   },
+  "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql": {
+   "path": "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql",
+   "lines": 14
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -124922,10 +125113,27 @@
   }
  },
  "git": {
-  "sha": "217180ee1b054b4e8cfdd76bf49e4f05d7765ccb",
+  "sha": "d534cc16ae2d2fe590d4253a5d347bdad219522a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "d534cc1",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat(devolucoes): lanca entrada no estoque quando o fornecedor recebe a devolucao (#623)",
+    "files": [
+     "AGENTS.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
+     "src/hooks/useDevolucoes.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/devolucoes/DevolucoesModals.tsx",
+     "src/pages/devolucoes/__tests__/devolucoesModals.test.ts",
+     "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql",
+     "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql"
+    ]
+   },
    {
     "sha": "217180e",
     "date": "2026-11-28",
@@ -125274,18 +125482,6 @@
      "supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql",
      "supabase/rollbacks/20261128150000_revert_neg10_sod_e_policy_approval_steps.sql"
     ]
-   },
-   {
-    "sha": "8383ee7",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(banco): lockout normaliza e-mail e deriva o IP do request (etapa 140) (#597)",
-    "files": [
-     "DOCS/qa/verificacoes/20261128201000_lockout_rpc_publica_validacao.sql",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261128201000_lockout_rpc_publica.sql",
-     "supabase/rollbacks/20261128201000_revert_lockout_rpc_publica.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -125295,15 +125491,19 @@
    ],
    [
     "AGENTS.md",
-    7
+    8
    ],
    [
     "src/integrations/supabase/types.ts",
-    4
+    5
    ],
    [
     "src/pages/catalogo-spot/useSpotCatalog.ts",
     3
+   ],
+   [
+    "src/hooks/useDevolucoes.ts",
+    2
    ],
    [
     "src/pages/catalogo-spot/__tests__/useSpotProducts.pim.test.tsx",
@@ -125320,6 +125520,26 @@
    [
     "supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql",
     2
+   ],
+   [
+    "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
+    1
+   ],
+   [
+    "src/pages/devolucoes/DevolucoesModals.tsx",
+    1
+   ],
+   [
+    "src/pages/devolucoes/__tests__/devolucoesModals.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql",
+    1
    ],
    [
     "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql",
@@ -125343,30 +125563,6 @@
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    1
-   ],
-   [
-    "src/hooks/useCatalogoPim.ts",
-    1
-   ],
-   [
-    "src/pages/catalogo-spot/SpotCatalogTab.tsx",
-    1
-   ],
-   [
-    "src/pages/catalogo-spot/SpotSyncPanel.tsx",
-    1
-   ],
-   [
-    "src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts",
-    1
-   ],
-   [
-    "src/pages/catalogo-spot/__tests__/useSpotCatalog.invalidacao.test.tsx",
-    1
-   ],
-   [
-    "src/pages/catalogo-spot/__tests__/useSpotCatalog.search.test.tsx",
     1
    ]
   ]

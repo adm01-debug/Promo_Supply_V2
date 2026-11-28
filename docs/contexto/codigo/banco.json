@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 387,
+ "migrations": 388,
  "seeds": [],
  "avisos": [
   "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -7182,6 +7182,13 @@
      "default": null,
      "ref": "pedido_itens"
     },
+    "produto_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "quantidade": {
      "tipo": "integer",
      "nn": true,
@@ -7242,11 +7249,17 @@
      "nome": "idx_devolucao_itens_pedido_item_id",
      "colunas": "pedido_item_id",
      "unico": false
+    },
+    {
+     "nome": "idx_devolucao_itens_produto_id",
+     "colunas": "produto_id",
+     "unico": false
     }
    ],
    "fks": [
     "devolucao_id->devolucoes",
-    "pedido_item_id->pedido_itens"
+    "pedido_item_id->pedido_itens",
+    "produto_id->produtos"
    ],
    "criada_em": "20260321004207_7804c1ec-1e9d-4651-85ea-6fdf82dd01ec.sql",
    "colunas_types": {
@@ -7258,6 +7271,7 @@
     "id": "string",
     "motivo": "string",
     "pedido_item_id": "string | null",
+    "produto_id": "string | null",
     "quantidade": "number",
     "quantidade_aceita": "number | null",
     "tenant_id": "string",
@@ -7339,6 +7353,13 @@
      "nn": true,
      "pk": true,
      "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "localizacao_estoque": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "motivo": {
@@ -7486,6 +7507,7 @@
     "data_solicitacao": "string",
     "fornecedor_id": "string | null",
     "id": "string",
+    "localizacao_estoque": "string | null",
     "motivo": "string",
     "motivo_detalhe": "string | null",
     "nf_devolucao": "string | null",
@@ -8149,7 +8171,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "trigger_set_estoque_timestamp"
@@ -8291,7 +8313,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trigger_update_estoque_saldo"
@@ -12241,7 +12263,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 8,
+   "usada_no_front": 10,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,

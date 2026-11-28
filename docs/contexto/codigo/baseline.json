@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "217180ee1b054b4e8cfdd76bf49e4f05d7765ccb",
+  "commit": "d534cc16ae2d2fe590d4253a5d347bdad219522a",
   "branch": "main",
-  "data_commit": "2026-11-28T16:09:48-03:00",
+  "data_commit": "2026-11-28T16:31:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d534cc1",
+    "data": "2026-11-28",
+    "assunto": "feat(devolucoes): lanca entrada no estoque quando o fornecedor recebe a devolucao (#623)"
+   },
    {
     "sha": "217180e",
     "data": "2026-11-28",
@@ -126,18 +131,13 @@
     "sha": "c82a447",
     "data": "2026-11-26",
     "assunto": "docs(agentes): AGENTS.md volta a declarar o numero real de migrations (377) (#611)"
-   },
-   {
-    "sha": "a54eaf5",
-    "data": "2026-11-26",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#587)"
    }
   ],
-  "arquivos_mudados_7d": 1617,
+  "arquivos_mudados_7d": 1620,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 221
+    "mudancas": 222
    },
    {
     "pasta": "src/components/compras",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "src/lib/__tests__",
@@ -173,15 +173,7 @@
    },
    {
     "pasta": "src/features/solicitacoes",
-    "mudancas": 27
-   },
-   {
-    "pasta": "src/features/auth",
-    "mudancas": 24
-   },
-   {
-    "pasta": "src/features/pedidos",
-    "mudancas": 24
+    "mudancas": 26
    },
    {
     "pasta": "src/pages/admin",
@@ -192,25 +184,37 @@
     "mudancas": 23
    },
    {
-    "pasta": "src/pages/pedidos",
-    "mudancas": 21
+    "pasta": "src/features/auth",
+    "mudancas": 23
+   },
+   {
+    "pasta": "src/features/pedidos",
+    "mudancas": 23
+   },
+   {
+    "pasta": "src/pages/historico",
+    "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 221
+    "mudancas": 222
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/hooks/useDevolucoes.ts",
     "mudancas": 10
    },
    {
@@ -223,26 +227,18 @@
    },
    {
     "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/hooks/useDevolucoes.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/hooks/usePagamentos.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/pedidos/Pedidos.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/hooks/useApprovalWorkflow.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/hooks/usePagamentos.ts",
     "mudancas": 8
    },
    {
@@ -250,15 +246,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "arquivo": "src/pages/pedidos/Pedidos.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "docs/ci/README.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/features/auth/hooks/useAuth.tsx",
     "mudancas": 7
    },
    {
@@ -267,6 +259,10 @@
    },
    {
     "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 7
    },
    {
@@ -286,15 +282,19 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/features/auth/hooks/useAuth.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/pagamentos/Pagamentos.tsx",
+    "arquivo": "supabase/functions/check-approval-escalations/index.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/check-approval-escalations/index.ts",
+    "arquivo": "supabase/functions/spot-api/index.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1593,
-  "arquivos_codigo": 970,
-  "linhas_codigo": 192692,
+  "arquivos_total": 1596,
+  "arquivos_codigo": 971,
+  "linhas_codigo": 193057,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 95,
   "edge_functions": 41,
   "tabelas": 154,
-  "migrations": 387,
+  "migrations": 388,
   "cron_jobs": 80,
-  "testes": 326,
+  "testes": 327,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 101
@@ -435,8 +435,8 @@
    "linhas": 12035
   },
   "src/hooks": {
-   "arquivos": 104,
-   "linhas": 17656
+   "arquivos": 105,
+   "linhas": 17942
   },
   "src/i18n": {
    "arquivos": 3,
@@ -444,7 +444,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 9927
+   "linhas": 9933
   },
   "src/lib": {
    "arquivos": 64,
@@ -456,7 +456,7 @@
   },
   "src/pages": {
    "arquivos": 162,
-   "linhas": 35930
+   "linhas": 36003
   },
   "src/routes": {
    "arquivos": 1,
@@ -550,7 +550,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9868
+   "linhas": 9874
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -655,7 +655,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
-  "arquivos_acima_500_linhas": 40
+  "arquivos_acima_500_linhas": 41
  },
  "todos": [
   {

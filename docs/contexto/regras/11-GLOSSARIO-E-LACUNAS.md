@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `217180ee1b` · branch `main` · 2026-11-28 19:21 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d534cc16ae` · branch `main` · 2026-11-28 19:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -52,8 +52,8 @@
 | `department_budgets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `dependency_health` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `dependency_health_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `devolucao_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `devolucoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
+| `devolucao_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `devolucoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `entity_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `erp_connections` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `erp_field_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
