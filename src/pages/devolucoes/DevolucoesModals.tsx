@@ -8,6 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useDevolucoes, type CreateDevolucaoInput, type Devolucao } from "@/hooks/useDevolucoes";
 import { useFornecedores } from "@/hooks/useFornecedores";
+import { supabase } from "@/integrations/supabase/client";
+import { useQuery } from "@tanstack/react-query";
 import { RotateCcw, Plus, X, Clock } from "lucide-react";
 import { format } from "date-fns/format";
 import { toast } from "@/lib/feedbackToast";
@@ -34,7 +36,30 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
   { open: boolean; onClose: () => void; pedidoId?: string; fornecedorId?: string }) {
   const { createDevolucao } = useDevolucoes();
   const { fornecedores } = useFornecedores();
-  const newItem = () => ({ _uid: generateUniqueKey(), descricao: "", quantidade: 1, valor_unitario: 0 });
+  // NEG-12 (etapa 097): a devolucao so repoe estoque se o item apontar para o item do
+  // pedido (que carrega o produto) e o formulario disser para qual CD a mercadoria volta.
+  const { data: itensDoPedido = [] } = useQuery({
+    queryKey: ["pedido_itens_devolucao", pedidoId],
+    enabled: !!pedidoId && open,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("pedido_itens")
+        .select("id, descricao, quantidade, valor_unitario, produto_id")
+        .eq("pedido_id", pedidoId as string);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+  const { data: localizacoesEstoque = [] } = useQuery({
+    queryKey: ["estoque_localizacoes_devolucao"],
+    enabled: open,
+    queryFn: async () => {
+      const { data, error } = await supabase.from("estoque").select("localizacao");
+      if (error) throw error;
+      return Array.from(new Set((data ?? []).map((e) => e.localizacao))).sort();
+    },
+  });
+  const newItem = () => ({ _uid: generateUniqueKey(), pedido_item_id: "", descricao: "", quantidade: 1, valor_unitario: 0 });
   const [form, setForm] = useState({
     fornecedor_id: initialFornecedor || "",
     tipo: "devolucao" as const,
@@ -42,6 +67,7 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
     motivo_detalhe: "",
     resolucao: "credito",
     observacoes: "",
+    localizacao_estoque: "",
     itens: [newItem()],
   });
   const [saving, setSaving] = useState(false);
@@ -63,12 +89,13 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
       motivo_detalhe: form.motivo_detalhe || undefined,
       resolucao: form.resolucao,
       observacoes: form.observacoes || undefined,
-      itens: form.itens.map(({ _uid, ...rest }) => rest),
+      localizacao_estoque: form.localizacao_estoque || undefined,
+      itens: form.itens.map(({ _uid, ...rest }) => ({ ...rest, pedido_item_id: rest.pedido_item_id || undefined })),
     };
     const result = await createDevolucao(input);
     setSaving(false);
     if (result) {
-      setForm({ fornecedor_id: "", tipo: "devolucao", motivo: "defeito", motivo_detalhe: "", resolucao: "credito", observacoes: "", itens: [newItem()] });
+      setForm({ fornecedor_id: "", tipo: "devolucao", motivo: "defeito", motivo_detalhe: "", resolucao: "credito", observacoes: "", localizacao_estoque: "", itens: [newItem()] });
       onClose();
     }
   };
@@ -136,6 +163,21 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
                 </SelectContent>
               </Select>
             </div>
+            <div>
+              <Label>CD de retorno</Label>
+              <Select
+                value={form.localizacao_estoque || "__sem__"}
+                onValueChange={v => setForm(f => ({ ...f, localizacao_estoque: v === "__sem__" ? "" : v }))}
+              >
+                <SelectTrigger><SelectValue placeholder="Onde a mercadoria volta" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="__sem__">Não repor estoque</SelectItem>
+                  {localizacoesEstoque.map((loc) => (
+                    <SelectItem key={loc} value={loc}>{loc}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
           <div>
@@ -153,7 +195,29 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
                 <div key={item._uid} className="grid grid-cols-12 gap-2 items-end">
                   <div className="col-span-5">
                     {idx === 0 && <Label className="text-xs">Descrição</Label>}
-                    <Input value={item.descricao} onChange={e => updateItem(item._uid, 'descricao', e.target.value)} placeholder="Nome do item" />
+                    {itensDoPedido.length > 0 ? (
+                      <Select
+                        value={item.pedido_item_id || "__livre__"}
+                        onValueChange={(v) => {
+                          const pedidoItem = itensDoPedido.find((pi) => pi.id === v);
+                          updateItem(item._uid, 'pedido_item_id', v === "__livre__" ? "" : v);
+                          if (pedidoItem) {
+                            updateItem(item._uid, 'descricao', pedidoItem.descricao);
+                            updateItem(item._uid, 'valor_unitario', Number(pedidoItem.valor_unitario) || 0);
+                          }
+                        }}
+                      >
+                        <SelectTrigger><SelectValue placeholder="Item do pedido" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="__livre__">Outro item (sem vínculo)</SelectItem>
+                          {itensDoPedido.map((pi) => (
+                            <SelectItem key={pi.id} value={pi.id}>{pi.descricao}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    ) : (
+                      <Input value={item.descricao} onChange={e => updateItem(item._uid, 'descricao', e.target.value)} placeholder="Nome do item" />
+                    )}
                   </div>
                   <div className="col-span-2">
                     {idx === 0 && <Label className="text-xs">Qtd</Label>}

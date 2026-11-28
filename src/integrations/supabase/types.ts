@@ -2258,6 +2258,7 @@ export type Database = {
           id: string
           motivo: string
           pedido_item_id: string | null
+          produto_id: string | null
           quantidade: number
           quantidade_aceita: number | null
           tenant_id: string
@@ -2273,6 +2274,7 @@ export type Database = {
           id?: string
           motivo?: string
           pedido_item_id?: string | null
+          produto_id?: string | null
           quantidade?: number
           quantidade_aceita?: number | null
           tenant_id: string
@@ -2288,6 +2290,7 @@ export type Database = {
           id?: string
           motivo?: string
           pedido_item_id?: string | null
+          produto_id?: string | null
           quantidade?: number
           quantidade_aceita?: number | null
           tenant_id?: string
@@ -2329,6 +2332,7 @@ export type Database = {
           data_solicitacao: string
           fornecedor_id: string | null
           id: string
+          localizacao_estoque: string | null
           motivo: string
           motivo_detalhe: string | null
           nf_devolucao: string | null
@@ -2354,6 +2358,7 @@ export type Database = {
           data_solicitacao?: string
           fornecedor_id?: string | null
           id?: string
+          localizacao_estoque?: string | null
           motivo?: string
           motivo_detalhe?: string | null
           nf_devolucao?: string | null
@@ -2379,6 +2384,7 @@ export type Database = {
           data_solicitacao?: string
           fornecedor_id?: string | null
           id?: string
+          localizacao_estoque?: string | null
           motivo?: string
           motivo_detalhe?: string | null
           nf_devolucao?: string | null
