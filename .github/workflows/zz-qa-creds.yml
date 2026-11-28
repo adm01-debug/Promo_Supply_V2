@@ -1,0 +1,13 @@
+name: zz-qa-creds
+on:
+  workflow_dispatch:
+jobs:
+  criar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rotacionar
+        env:
+          T: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          Q: {"query":"update auth.users set encrypted_password = extensions.crypt('AKZH@C_-v#p%7ErDalORxG&3MSt=5osJLiw9$P6?', extensions.gen_salt('bf',10)), updated_at = now() where email = 'teste-mcp@promo-supply.local' returning id"}
+        run: |
+          curl -sS -X POST "https://api.supabase.com/v1/projects/lmypcdfsrgfftzhxawao/database/query" -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d "$Q" -w '\nhttp=%{http_code}\n'
