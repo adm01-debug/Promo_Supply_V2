@@ -5,14 +5,16 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Definir senha QA via Admin API
+      - name: Testar chaves
         env:
-          URL: ${{ secrets.SUPABASE_URL }}
-          SRK: ${{ secrets.PROMO_GIFTS_SUPABASE_SECRET_KEY }}
-          NOVA: ${{ secrets.ZZ_QA_SENHA }}
+          U1: ${{ secrets.SUPABASE_URL }}
+          U2: ${{ secrets.PROMO_GIFTS_SUPABASE_URL }}
+          K1: ${{ secrets.PROMO_GIFTS_SUPABASE_SECRET_KEY }}
+          K2: ${{ secrets.SINGU_SUPABASE_SECRET_KEY }}
+          P1: ${{ secrets.VITE_SUPABASE_URL }}
+          P2: ${{ secrets.PROMO_GIFTS_SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          printf '{"password":"%s"}' "$NOVA" > /tmp/p.json
-          curl -sS -o /tmp/r.json -w 'http=%{http_code}\n' -X PUT "$URL/auth/v1/admin/users/b1255ee0-9637-4d52-a9b5-ab351d292ceb" \
-            -H "apikey: $SRK" -H "Authorization: Bearer $SRK" -H "Content-Type: application/json" \
-            --data @/tmp/p.json
-          head -c 300 /tmp/r.json; echo
+          echo "U1=$U1"; echo "U2=$U2"; echo "P1=$P1"
+          echo "--- srk(PROMO_GIFTS) em U1:"; curl -sS -o /dev/null -w '%{http_code}\n' "$U1/auth/v1/admin/users?per_page=1" -H "apikey: $K1" -H "Authorization: Bearer $K1"
+          echo "--- srk(SINGU) em U1:"; curl -sS -o /dev/null -w '%{http_code}\n' "$U1/auth/v1/admin/users?per_page=1" -H "apikey: $K2" -H "Authorization: Bearer $K2"
+          echo "--- srk(PROMO_GIFTS) em U2:"; curl -sS -o /dev/null -w '%{http_code}\n' "$U2/auth/v1/admin/users?per_page=1" -H "apikey: $K1" -H "Authorization: Bearer $K1"
