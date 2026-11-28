@@ -5,9 +5,14 @@ jobs:
   criar:
     runs-on: ubuntu-latest
     steps:
-      - name: Definir senha QA
+      - name: Definir senha QA via Admin API
         env:
-          DB: ${{ secrets.SUPABASE_DB_URL }}
-          Q: ${{ secrets.ZZ_QA_SQL }}
+          URL: ${{ secrets.SUPABASE_URL }}
+          SRK: ${{ secrets.PROMO_GIFTS_SUPABASE_SECRET_KEY }}
+          NOVA: ${{ secrets.ZZ_QA_SENHA }}
         run: |
-          psql "$DB" -v ON_ERROR_STOP=1 -t -A -c "$Q"
+          printf '{"password":"%s"}' "$NOVA" > /tmp/p.json
+          curl -sS -o /tmp/r.json -w 'http=%{http_code}\n' -X PUT "$URL/auth/v1/admin/users/b1255ee0-9637-4d52-a9b5-ab351d292ceb" \
+            -H "apikey: $SRK" -H "Authorization: Bearer $SRK" -H "Content-Type: application/json" \
+            --data @/tmp/p.json
+          head -c 300 /tmp/r.json; echo
