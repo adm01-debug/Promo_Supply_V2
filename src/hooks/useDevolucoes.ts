@@ -13,6 +13,12 @@ import type { Database } from '@/integrations/supabase/types';
 export type Devolucao = Database['public']['Tables']['devolucoes']['Row'] & {
   fornecedor?: { id: string; razao_social: string; nome_fantasia: string | null } | null;
   pedido?: { id: string; numero: string } | null;
+  /**
+   * NEG-12 (etapa 097): CD para onde a mercadoria devolvida volta. Coluna nasceu no
+   * DDL da migration `devolucoes_localizacao_estoque`; opcional aqui porque a migration
+   * pode ainda nao estar aplicada em todos os ambientes.
+   */
+  localizacao_estoque?: string | null;
 };
 
 export type DevolucaoItem = Database['public']['Tables']['devolucao_itens']['Row'];
@@ -30,14 +36,29 @@ export interface CreateDevolucaoInput {
   motivo_detalhe?: string;
   resolucao?: string;
   observacoes?: string;
+  /** CD para onde a mercadoria volta (NEG-12/etapa 097). */
+  localizacao_estoque?: string;
   itens: {
     pedido_item_id?: string;
+    produto_id?: string;
     descricao: string;
     quantidade: number;
     valor_unitario: number;
     motivo?: string;
   }[];
 }
+
+/**
+ * NEG-12 (etapa 097): devolucao conferida nao dava entrada no estoque — 3 devolucoes em
+ * producao com `estoque_movimentacoes.referencia_tipo='devolucao'` = 0 linhas. Devolucao de
+ * mercadoria defeituosa/trocada volta fisicamente para o CD; repor o saldo e o que fecha o
+ * ciclo. `reposicao` (fornecedor manda peca nova) e `reembolso`/`desconto_futuro` (o item
+ * fica com o fornecedor ou e descartado) NAO dao entrada.
+ */
+const RESOLUCOES_COM_ENTRADA = new Set(['credito', 'reembolso_parcial']);
+
+/** Status em que a mercadoria ja voltou para o CD e pode entrar no estoque. */
+const STATUS_QUE_ESPERAM_ENTRADA = new Set(['aprovada', 'em_transito', 'recebida_fornecedor']);
 
 const VALID_TRANSITIONS: Record<string, string[]> = {
   rascunho: ['solicitada', 'cancelada'],
@@ -146,6 +167,7 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
         valor_total: valorTotal,
         status: 'solicitada',
         tenant_id: tenantId || organizationId,
+        localizacao_estoque: input.localizacao_estoque ?? null,
       } as never).select().single();
       if (error) throw error;
 
@@ -159,6 +181,7 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
           valor_unitario: i.valor_unitario,
           valor_total: i.quantidade * i.valor_unitario,
           motivo: i.motivo || input.motivo,
+          produto_id: i.produto_id ?? null,
         }));
         const { error: itensError } = await supabase.from('devolucao_itens').insert(itens);
         if (itensError) {
@@ -210,6 +233,77 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
       if (!gravadas || gravadas.length === 0) {
         toast.error('Nada foi gravado: devolucao inexistente ou sem permissao para mudar o status.');
         return false;
+      }
+
+      // NEG-12 (etapa 097): a mercadoria voltou ao CD — da entrada no estoque em
+      // `localizacao_estoque` (a que o operador escolheu no formulario). Sem localizacao
+      // nao da para escolher o CD: nada e gravado e o operador e avisado, porque chutar
+      // "CD-Principal" inflaria o saldo de um CD onde a peca nao esta.
+      if (newStatus === 'recebida_fornecedor' && !RESOLUCOES_COM_ENTRADA.has(dev.resolucao ?? 'credito')) {
+        // reposicao/reembolso/desconto: nada volta ao estoque da empresa.
+      } else if (newStatus === 'recebida_fornecedor') {
+        const localizacao = dev.localizacao_estoque;
+        const { data: itensDev, error: itensErro } = await supabase
+          .from('devolucao_itens')
+          .select('id, descricao, quantidade, pedido_item_id')
+          .eq('devolucao_id', id);
+        if (itensErro) throw new Error(`Nao foi possivel ler os itens da devolucao: ${itensErro.message}`);
+
+        const itensComProduto = (itensDev ?? []).filter((i) => i.pedido_item_id);
+        const idPedidoItem = itensComProduto.map((i) => i.pedido_item_id as string);
+        const produtoPorPedidoItem = new Map<string, string>();
+        if (idPedidoItem.length > 0) {
+          const { data: pedidoItens, error: pedidoItensErro } = await supabase
+            .from('pedido_itens')
+            .select(' id, produto_id')
+            .in('id', idPedidoItem);
+          if (pedidoItensErro) throw new Error(`Nao foi possivel ler os itens do pedido: ${pedidoItensErro.message}`);
+          for (const pi of pedidoItens ?? []) {
+            if (pi.produto_id) produtoPorPedidoItem.set(pi.id, pi.produto_id);
+          }
+        }
+
+        const produtos = Array.from(new Set(produtoPorPedidoItem.values()));
+        if (!localizacao || produtos.length === 0) {
+          toast.warning(
+            'Devolucao recebida, mas sem entrada no estoque: informe a localizacao de estorno e vincule os itens ao pedido para o estoque ser reposto.'
+          );
+        } else {
+          const { data: linhasEstoque, error: estoqueErro } = await supabase
+            .from('estoque')
+            .select('id, produto_id, localizacao')
+            .in('produto_id', produtos)
+            .eq('localizacao', localizacao);
+          if (estoqueErro) throw new Error(`Nao foi possivel ler o estoque: ${estoqueErro.message}`);
+          const estoquePorProduto = new Map((linhasEstoque ?? []).map((e) => [e.produto_id, e.id]));
+
+          const movimentos = itensComProduto
+            .map((item) => ({
+              estoque_id: estoquePorProduto.get(produtoPorPedidoItem.get(item.pedido_item_id as string) ?? '') ?? '',
+              organization_id: organizationId ?? '',
+              tipo: 'entrada' as const,
+              quantidade: item.quantidade,
+              motivo: `Devolucao ${dev.numero} recebida`,
+              referencia_tipo: 'devolucao',
+              referencia_id: id,
+              usuario_id: user?.id ?? null,
+            }))
+            .filter((m) => m.estoque_id && m.organization_id);
+
+          if (movimentos.length > 0) {
+            const { error: movErro } = await supabase.from('estoque_movimentacoes').insert(movimentos);
+            if (movErro) {
+              toast.error(`Status gravado, mas a entrada no estoque falhou: ${movErro.message}`);
+            } else {
+              queryClient.invalidateQueries({ queryKey: ['estoque'] });
+              toast.success('Mercadoria devolvida deu entrada no estoque.');
+            }
+          } else {
+            toast.warning(
+              `Nenhum item casou com o estoque de "${localizacao}": a entrada nao foi lancada.`
+            );
+          }
+        }
       }
 
       // Auto-generate credit when status is credito_emitido
