@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#631)",
    "feat(devolucoes): lanca entrada no estoque quando o fornecedor recebe a devolucao (#623)",
    "chore(db): desagenda crons do catalogo SPOT e remove o espelho local (INT-01, 163-166) (#620)",
    "fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)",
-   "fix(compras): busca do catalogo SPOT usa o escapeIlike do projeto (#622)",
-   "fix(compras): catalogo SPOT acha o fornecedor real e busca por nome no PIM (#621)"
+   "fix(compras): busca do catalogo SPOT usa o escapeIlike do projeto (#622)"
   ]
  },
  "pr_template": null,

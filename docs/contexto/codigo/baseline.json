@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d534cc16ae2d2fe590d4253a5d347bdad219522a",
+  "commit": "f2d5ecd641d0057b08451588f9503547d5b5bc61",
   "branch": "main",
-  "data_commit": "2026-11-28T16:31:59-03:00",
+  "data_commit": "2026-11-30T10:29:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "f2d5ecd",
+    "data": "2026-11-30",
+    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#631)"
+   },
    {
     "sha": "d534cc1",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "85e4768",
     "data": "2026-11-26",
     "assunto": "fix(tipos): inserts informam tenant_id e destravam o types-sync (issue #131) (#609)"
-   },
-   {
-    "sha": "c82a447",
-    "data": "2026-11-26",
-    "assunto": "docs(agentes): AGENTS.md volta a declarar o numero real de migrations (377) (#611)"
    }
   ],
   "arquivos_mudados_7d": 1620,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,15 +203,11 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 15
-   },
-   {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 10
    },
    {
     "arquivo": "src/hooks/useDevolucoes.ts",
@@ -219,6 +215,10 @@
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 9
    },
    {
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/send-push-notification/index.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": ".github/workflows/main.yml",
     "mudancas": 6
    },
@@ -291,6 +287,10 @@
    },
    {
     "arquivo": "supabase/functions/check-approval-escalations/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/send-push-notification/index.ts",
     "mudancas": 6
    },
    {

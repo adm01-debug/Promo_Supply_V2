@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d534cc16ae2d2fe590d4253a5d347bdad219522a` (2026-11-28T16:31:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f2d5ecd641d0057b08451588f9503547d5b5bc61` (2026-11-30T10:29:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -345,11 +345,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (222)
-- AGENTS.md (44)
+- AGENTS.md (45)
 - src/integrations/supabase/types.ts (15)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - src/hooks/useDevolucoes.ts (10)
 - bun.lock (9)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - package.json (9)
 - src/features/pedidos/hooks/usePedidos.ts (8)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (8)
@@ -417,7 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `automation:uninstall-hooks`: `node scripts/automation.mjs uninstall-hooks`
 
 ## Documentos (raiz e docs/)
-- `AGENTS.md` — AGENTS.md — Promo Supply V2 (160 linhas)
+- `AGENTS.md` — AGENTS.md — Promo Supply V2 (172 linhas)
 - `CLAUDE.md` (2 linhas)
 - `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Supply V2 (270 linhas)
 - `README.md` — Welcome to your Lovable project (60 linhas)
@@ -428,6 +428,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-11-30 `f2d5ecd` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#631)
 - 2026-11-28 `d534cc1` feat(devolucoes): lanca entrada no estoque quando o fornecedor recebe a devolucao (#623)
 - 2026-11-28 `217180e` chore(db): desagenda crons do catalogo SPOT e remove o espelho local (INT-01, 163-166) (#620)
 - 2026-11-28 `2c6facb` fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)
@@ -442,7 +443,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `a39fb00` docs(ledger): etapa 207 passa a [x] e 163-166 passam a [!] (bloqueio por decisao de negocio em INT-01) (#617)
 - 2026-11-26 `0ae3c1d` chore(db): sincronizar types.ts com o banco [auto] (#616)
 - 2026-11-26 `130cb6f` chore(db): remove as 12 tabelas orfas do particionamento abandonado (#615)
-- 2026-11-26 `4d59524` docs(ledger): etapas 090/092/137/138 passam a [x] (PR #599 mergeada e migrations aplicadas em producao) (#614)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
