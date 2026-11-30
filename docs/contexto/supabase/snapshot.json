@@ -66982,7 +66982,7 @@
   },
   "errors": [
     {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao",
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao",
       "section": "api.project"
     },
     {
@@ -66994,11 +66994,11 @@
       "section": "api.secrets"
     },
     {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/config/auth",
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/auth",
       "section": "api.auth_config"
     },
     {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/postgrest",
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/postgrest",
       "section": "api.postgrest_config"
     },
     {
@@ -67006,11 +67006,11 @@
       "section": "api.postgres_config"
     },
     {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/config/database/pooler",
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/database/pooler",
       "section": "api.pooler_config"
     },
     {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/config/storage",
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/storage",
       "section": "api.storage_config"
     },
     {
@@ -67018,7 +67018,7 @@
       "section": "api.network_restrictions"
     },
     {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement",
+      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement",
       "section": "api.ssl_enforcement"
     },
     {
