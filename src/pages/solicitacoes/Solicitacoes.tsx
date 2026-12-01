@@ -109,7 +109,9 @@ const Solicitacoes = () => {
   // filtro local: filtrar em JS so recortaria a pagina aberta e o contador de
   // paginas passaria a mentir.
   const empresaIdsEfetivos = useMemo(
-    () => resolverEmpresaIds(advancedFilters.empresas, montarEmpresas(availableEmpresas), empresaIds),
+    // `availableEmpresas` pode nao ter chegado ainda (ou vir ausente de um
+    // consumidor que nao preenche o contexto): `montarEmpresas` itera a lista.
+    () => resolverEmpresaIds(advancedFilters.empresas ?? [], montarEmpresas(availableEmpresas ?? []), empresaIds),
     [advancedFilters.empresas, availableEmpresas, empresaIds],
   );
   // Pagina atual, 0-indexada como em Auditoria.tsx.
@@ -177,13 +179,17 @@ const Solicitacoes = () => {
       // ignorados. Ficam locais porque os tres sao recortes sobre a pagina ja
       // carregada (o tipo e o status exibidos sao a forma legada, convertida no
       // adaptador) -- diferente de empresa, que vai ao SQL.
-      const matchesTiposAvancado =
-        advancedFilters.tipos.length === 0 || advancedFilters.tipos.includes(s.tipo);
-      const matchesStatusAvancado =
-        advancedFilters.status.length === 0 || advancedFilters.status.includes(s.status);
+      // `?? []` em todos: `useAccountFilters` hidrata estes filtros de um JSON
+      // gravado no banco, e um registro salvo antes de o campo existir vem sem a
+      // chave -- ler `.length` dele derrubava a pagina inteira.
+      const tiposAvancado = advancedFilters.tipos ?? [];
+      const statusAvancado = advancedFilters.status ?? [];
+      const prioridadesAvancado = advancedFilters.prioridades ?? [];
+      const matchesTiposAvancado = tiposAvancado.length === 0 || tiposAvancado.includes(s.tipo);
+      const matchesStatusAvancado = statusAvancado.length === 0 || statusAvancado.includes(s.status);
       const matchesPrioridade =
-        advancedFilters.prioridades.length === 0 ||
-        (s.prioridade !== null && advancedFilters.prioridades.includes(s.prioridade));
+        prioridadesAvancado.length === 0 ||
+        (s.prioridade !== null && prioridadesAvancado.includes(s.prioridade));
 
         return matchesStatus && matchesTipo && matchesDateFrom && matchesDateTo && matchesValorMin && matchesValorMax
           && matchesTiposAvancado && matchesStatusAvancado && matchesPrioridade;

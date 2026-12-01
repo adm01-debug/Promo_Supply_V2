@@ -346,3 +346,16 @@ describe('resolverEmpresaIds (QA-102)', () => {
     expect(resolverEmpresaIds(['Empresa A'], disponiveis, ['tenant-c'])).toEqual([]);
   });
 });
+
+describe('resolverEmpresaIds tolera filtro salvo sem o campo (QA-102)', () => {
+  const disponiveis = [{ id: 'tenant-a', nome: 'Empresa A' }];
+
+  it('nulo/undefined no lugar da lista nao derruba e cai no recorte global', () => {
+    expect(resolverEmpresaIds(undefined, disponiveis, ['tenant-a'])).toEqual(['tenant-a']);
+    expect(resolverEmpresaIds(null, disponiveis, undefined)).toBeUndefined();
+  });
+
+  it('lista de empresas disponiveis vazia com nome marcado devolve vazio', () => {
+    expect(resolverEmpresaIds(['Empresa A'], [], ['tenant-a'])).toEqual([]);
+  });
+});

@@ -168,11 +168,11 @@ export const statusConfig: Record<string, { label: string; color: string; indica
  * - nome marcado + recorte global → interseção dos dois.
  */
 export const resolverEmpresaIds = (
-  nomesSelecionados: readonly string[],
+  nomesSelecionados: readonly string[] | null | undefined,
   empresasDisponiveis: readonly { id: string; nome: string }[],
   empresaIdsGlobais: readonly string[] | null | undefined,
 ): string[] | undefined => {
-  if (nomesSelecionados.length === 0) {
+  if (!nomesSelecionados || nomesSelecionados.length === 0) {
     return empresaIdsGlobais ? [...empresaIdsGlobais] : undefined;
   }
   const idPorNome = new Map(empresasDisponiveis.map((e) => [e.nome, e.id] as const));

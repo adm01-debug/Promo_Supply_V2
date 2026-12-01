@@ -21,6 +21,13 @@ const h = vi.hoisted(() => ({
 vi.mock('@/features/auth', () => ({
   useAuth: () => ({ user: { id: 'u1', email: 'u@x.com' }, organizationId: 'org-1' }),
 }));
+vi.mock('@/features/empresas/hooks/useEmpresaFilter', () => ({
+  // QA-014: o hook de KPI passou a ler o seletor de empresa. Ele importa
+  // `useAuth` de `@/features/auth/hooks/useAuthContext`, que este teste nao
+  // mocka -- sem este mock o hook real estoura fora do AuthProvider. Visao
+  // consolidada (empresaIds null) e o cenario deste teste.
+  useEmpresaFilter: () => ({ empresaIds: null, queryKeyPart: 'all' }),
+}));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: h.rpc } }));
 vi.mock('@/lib/logger', () => ({ logger: { info: vi.fn(), error: vi.fn(), warn: vi.fn() } }));
 vi.mock('@/lib/feedbackToast', () => ({ toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() } }));

@@ -10,6 +10,8 @@ import { fetchAllRows } from '@/lib/paginatedFetch';
 import { escapeIlike } from '@/lib/supabaseQuery';
 import type { Database } from '@/integrations/supabase/types';
 import { CreateSolicitacaoSchema, type CreateSolicitacaoInput } from '@/features/solicitacoes';
+import { useEmpresaFilter } from '@/features/empresas/hooks/useEmpresaFilter';
+import { chamarRpcComEmpresas, type RespostaRpc } from '@/lib/rpcEmpresaFilter';
 
 const SEM_PERMISSAO = 'sem permissão para alterar esta(s) solicitação(ões)';
 
@@ -436,19 +438,29 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
 
 // Hook for KPIs optimized with RPC
 export function useSolicitacoesKPIs() {
+  // QA-014: o seletor de empresa do topo precisa recortar tambem os cartoes
+  // de indicador, nao so a lista. `queryKeyPart` entra na chave para a troca
+  // de empresa nao servir o numero da anterior do cache.
+  const { empresaIds, queryKeyPart } = useEmpresaFilter();
   const { user, organizationId } = useAuth();
   
   const { data: kpis = { total: 0, pendentes: 0, emCotacao: 0, aprovadas: 0, concluidas: 0, valorTotal: 0 }, isLoading } = useQuery({
     // Chave dentro do namespace `solicitacoes`: as mutações e o realtime invalidam o
     // prefixo `['solicitacoes']` e o match do TanStack é posicional — um namespace irmão
     // (`solicitacoes-kpis`) ficaria fora do alcance e os cartões nunca atualizariam.
-    queryKey: ['solicitacoes', 'kpis', user?.id, organizationId],
+    queryKey: ['solicitacoes', 'kpis', user?.id, organizationId, queryKeyPart],
     queryFn: async () => {
       if (!organizationId) return { total: 0, pendentes: 0, emCotacao: 0, aprovadas: 0, concluidas: 0, valorTotal: 0 };
       
-      const { data, error } = await supabase.rpc('get_solicitacoes_kpis', { 
-        p_organization_id: organizationId 
-      });
+      // QA-014: o seletor de empresa precisa recortar o KPI, nao so a lista.
+      // `types.ts` e gerado pelo types-sync.yml e so ganha `p_empresa_ids`
+      // depois do apply da migration 20261201220000 -- dai o cast; o helper
+      // cuida da janela entre o deploy do front e o apply.
+      const { data, error } = await chamarRpcComEmpresas<unknown, { p_organization_id: string }>(
+        (p) => supabase.rpc('get_solicitacoes_kpis', p as never) as unknown as Promise<RespostaRpc<unknown>>,
+        { p_organization_id: organizationId },
+        empresaIds,
+      );
       
       if (error) {
         logger.error('Error fetching Solicitacoes KPIs via RPC', { error });
