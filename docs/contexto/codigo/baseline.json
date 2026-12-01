@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f2d5ecd641d0057b08451588f9503547d5b5bc61",
+  "commit": "0516faa31051631a779cff283984000b9d6e8e80",
   "branch": "main",
-  "data_commit": "2026-11-30T10:29:39-03:00",
+  "data_commit": "2026-12-01T08:24:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "0516faa",
+    "data": "2026-12-01",
+    "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#632)"
+   },
    {
     "sha": "f2d5ecd",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "3ec8bec",
     "data": "2026-11-26",
     "assunto": "Merge remote-tracking branch 'origin/main' into claude/fix-tenant-id-default-invalido-261126-1650 (#593)"
-   },
-   {
-    "sha": "85e4768",
-    "data": "2026-11-26",
-    "assunto": "fix(tipos): inserts informam tenant_id e destravam o types-sync (issue #131) (#609)"
    }
   ],
-  "arquivos_mudados_7d": 1620,
+  "arquivos_mudados_7d": 477,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -184,12 +184,12 @@
     "mudancas": 23
    },
    {
-    "pasta": "src/features/auth",
+    "pasta": "src/features/pedidos",
     "mudancas": 23
    },
    {
-    "pasta": "src/features/pedidos",
-    "mudancas": 23
+    "pasta": "src/features/auth",
+    "mudancas": 21
    },
    {
     "pasta": "src/pages/historico",
@@ -210,12 +210,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/hooks/useDevolucoes.ts",
+    "arquivo": "bun.lock",
     "mudancas": 10
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 9
+    "arquivo": "src/hooks/useDevolucoes.ts",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/features/auth/hooks/useAuth.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/spot-api/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/aplicar-migration-prod.yml",
+    "mudancas": 5
    }
   ],
   "autores_30d": [

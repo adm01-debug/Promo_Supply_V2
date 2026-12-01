@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f2d5ecd641d0057b08451588f9503547d5b5bc61",
+  "sha": "0516faa31051631a779cff283984000b9d6e8e80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-11-30 14:14 UTC",
+  "generated_at": "2026-12-01 12:25 UTC",
   "files_total": 1597,
   "code_files": 1422,
   "code_lines": 231733,
@@ -125113,10 +125113,20 @@
   }
  },
  "git": {
-  "sha": "f2d5ecd641d0057b08451588f9503547d5b5bc61",
+  "sha": "0516faa31051631a779cff283984000b9d6e8e80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0516faa",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#632)",
+    "files": [
+     "bun.lock",
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "f2d5ecd",
     "date": "2026-11-30",
@@ -125465,27 +125475,12 @@
      "supabase/migrations/20261128200000_alcada_auto_aprovacao_configuravel.sql",
      "supabase/rollbacks/20261128200000_revert_alcada_auto_aprovacao_configuravel.sql"
     ]
-   },
-   {
-    "sha": "2515513",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(db): contratos ligam no fornecedor por uuid com FK e backfill (etapa 127 - DB-02) (#602)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/verificacoes/20261128160000_diag_contracts_supplier_id.sql",
-     "docs/qa/verificacoes/20261128160100_diag_contracts_funcoes.sql",
-     "docs/qa/verificacoes/20261128160200_diag_contracts_tipos.sql",
-     "docs/qa/verificacoes/20261128160300_diag_contracts_funcoes_def.sql",
-     "supabase/migrations/20261128170000_contracts_supplier_id_uuid.sql",
-     "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    12
    ],
    [
     "AGENTS.md",
@@ -125494,6 +125489,10 @@
    [
     "src/integrations/supabase/types.ts",
     5
+   ],
+   [
+    "bun.lock",
+    3
    ],
    [
     "src/pages/catalogo-spot/useSpotCatalog.ts",
@@ -125508,12 +125507,12 @@
     2
    ],
    [
-    "bun.lock",
+    "package.json",
     2
    ],
    [
-    "package.json",
-    2
+    "package-lock.json",
+    1
    ],
    [
     "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
@@ -125557,10 +125556,6 @@
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    1
-   ],
-   [
-    "src/hooks/useCatalogoPim.ts",
     1
    ]
   ]
