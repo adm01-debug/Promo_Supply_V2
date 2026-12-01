@@ -89,7 +89,7 @@ export function useAccountFilters<T extends FiltersRecord>(
             // Upsert into DB and remove legacy key
             await supabase
               .from('user_filter_preferences')
-              .upsert([{ user_id: uid, scope, filters: merged as unknown as Json } satisfies FilterPrefsInsert], { onConflict: 'user_id,scope' });
+              .upsert([{ user_id: uid, scope, filters: merged as unknown as NonNullable<Json> } satisfies FilterPrefsInsert], { onConflict: 'user_id,scope' });
             try {
               localStorage.removeItem(legacyStorageKey);
             } catch {
@@ -221,7 +221,7 @@ async function persist<T extends FiltersRecord>(
   if (userId) {
     await supabase
       .from('user_filter_preferences')
-      .upsert([{ user_id: userId, scope, filters: filters as unknown as Json } satisfies FilterPrefsInsert], { onConflict: 'user_id,scope' });
+      .upsert([{ user_id: userId, scope, filters: filters as unknown as NonNullable<Json> } satisfies FilterPrefsInsert], { onConflict: 'user_id,scope' });
   } else {
     try {
       localStorage.setItem(legacyKey, JSON.stringify(filters));

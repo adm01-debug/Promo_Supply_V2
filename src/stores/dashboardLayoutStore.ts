@@ -127,7 +127,7 @@ export const useDashboardLayoutStore = create<DashboardLayoutState>()(
               await supabase.from('dashboard_layouts').upsert({
                 user_id: user.id,
                 dashboard_id: dashboardId,
-                layout: widgets as unknown as Json,
+                layout: widgets as unknown as NonNullable<Json>,
                 updated_at: localUpdatedAt ?? new Date().toISOString(),
               }, { onConflict: 'user_id,dashboard_id' });
             }
@@ -151,7 +151,7 @@ export const useDashboardLayoutStore = create<DashboardLayoutState>()(
             .upsert({
               user_id: user.id,
               dashboard_id: dashboardId,
-              layout: widgets as unknown as Json,
+              layout: widgets as unknown as NonNullable<Json>,
               updated_at: now,
             }, { onConflict: 'user_id,dashboard_id' });
 
