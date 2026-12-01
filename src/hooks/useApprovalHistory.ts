@@ -5,6 +5,9 @@ import type { ApprovalHistory } from './approvalWorkflowTypes';
 
 export const useApprovalHistory = () => {
   const [allHistory, setAllHistory] = useState<ApprovalHistory[]>([]);
+  // QA-100: sem isto, falha de leitura virava lista vazia e a tela dizia
+  // "Nenhuma decisao de aprovacao registrada ate agora".
+  const [erroHistorico, setErroHistorico] = useState<string | null>(null);
 
   const fetchHistory = useCallback(async (workflowId: string): Promise<ApprovalHistory[]> => {
     try {
@@ -23,8 +26,14 @@ export const useApprovalHistory = () => {
         .limit(100);
       if (error) throw error;
       setAllHistory((data || []) as ApprovalHistory[]);
-    } catch (error) { logger.error('Error fetching all history', { error }); }
+      setErroHistorico(null);
+    } catch (error) {
+      logger.error('Error fetching all history', { error });
+      setErroHistorico(
+        error instanceof Error ? error.message : 'Falha ao ler o histórico de aprovações',
+      );
+    }
   }, []);
 
-  return { allHistory, setAllHistory, fetchHistory, fetchAllHistory };
+  return { allHistory, setAllHistory, fetchHistory, fetchAllHistory, erroHistorico };
 };

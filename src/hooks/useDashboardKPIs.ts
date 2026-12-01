@@ -3,6 +3,7 @@ import { useAuth } from '@/features/auth';
 import { logger } from '@/lib/logger';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresaFilter } from '@/features/empresas/hooks/useEmpresaFilter';
+import { chamarRpcComEmpresas, type RespostaRpc } from '@/lib/rpcEmpresaFilter';
 
 export interface KPIComparison {
   current: number;
@@ -72,7 +73,7 @@ interface RpcDashboardMetrics {
 
 export function useDashboardKPIs(filters?: { category?: string; supplier?: string; period?: string }) {
   const { organizationId, user } = useAuth();
-  const { queryKeyPart } = useEmpresaFilter();
+  const { empresaIds, queryKeyPart } = useEmpresaFilter();
   
   const categoryId = (filters?.category && filters.category !== 'all') ? filters.category : null;
   const supplierId = (filters?.supplier && filters.supplier !== 'all') ? filters.supplier : null;
@@ -83,28 +84,42 @@ export function useDashboardKPIs(filters?: { category?: string; supplier?: strin
     queryFn: async () => {
       if (!organizationId) return null;
       
-      const { data, error } = await supabase.rpc('get_compras_dashboard_metrics', {
+      // QA-014: a queryKey ja' carregava `queryKeyPart` do seletor de empresa,
+      // mas o recorte nunca chegava a' RPC -- os KPIs de /compras somavam o
+      // grupo inteiro embaixo do seletor de UMA empresa. `p_empresa_ids` entra
+      // pelo helper, que tolera a janela entre o deploy do front e o apply da
+      // migration 20261201220000.
+      const paramsDashboard = {
         p_organization_id: organizationId,
         p_period: period,
         p_category_id: (categoryId as string | undefined),
-        p_supplier_id: (supplierId as string | undefined)
-      });
+        p_supplier_id: (supplierId as string | undefined),
+      };
+      const { data, error, recorteAplicado } = await chamarRpcComEmpresas<unknown, typeof paramsDashboard>(
+        (prm) => supabase.rpc('get_compras_dashboard_metrics', prm as never) as unknown as Promise<RespostaRpc<unknown>>,
+        paramsDashboard,
+        empresaIds,
+      );
 
       if (error) {
         logger.error('Error fetching dashboard metrics via RPC', { error });
         throw error;
+      }
+      if (!recorteAplicado) {
+        logger.warn('KPIs de /compras sem recorte por empresa: p_empresa_ids ainda nao existe no banco', {
+          empresaIds,
+        });
       }
 
       const rpcData = data as unknown as RpcDashboardMetrics;
 
       // SLA vem de RPC propria (get_compras_sla_metrics). Falha aqui nao pode
       // derrubar o dashboard inteiro: cai em 0 e registra o erro.
-      const { data: slaData, error: slaError } = await supabase.rpc('get_compras_sla_metrics', {
-        p_organization_id: organizationId,
-        p_period: period,
-        p_category_id: (categoryId as string | undefined),
-        p_supplier_id: (supplierId as string | undefined),
-      });
+      const { data: slaData, error: slaError } = await chamarRpcComEmpresas<unknown, typeof paramsDashboard>(
+        (prm) => supabase.rpc('get_compras_sla_metrics', prm as never) as unknown as Promise<RespostaRpc<unknown>>,
+        paramsDashboard,
+        empresaIds,
+      );
       if (slaError) logger.error('Error fetching SLA metrics', { error: slaError });
       const sla = ((slaError ? null : slaData) ?? {
         avgSla: 0, taxaSlaReal: 0, previousAvgSla: 0, previousTaxaSlaReal: 0, amostra: 0, amostraAnterior: 0,

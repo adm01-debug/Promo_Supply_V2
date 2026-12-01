@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/features/auth";
+import { taxaEntregaNoPrazo } from "@/components/compras/sla-analysis/slaAnalysisData";
 
 type ClimateLevel = 'excellent' | 'good' | 'moderate' | 'warning' | 'critical';
 
@@ -65,7 +66,9 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
     queryFn: async () => {
       const [solRes, pedRes, pagRes] = await Promise.all([
         supabase.from('solicitacoes').select('status'),
-        supabase.from('pedidos').select('status, data_previsao'),
+        // `data_entrega` entra aqui porque o indicador de SLA passou a medir
+        // PRAZO (entrega <= previsao), nao "quantos ja chegaram".
+        supabase.from('pedidos').select('status, data_previsao, data_entrega'),
         supabase.from('pagamentos').select('valor, valor_pago'),
       ]);
 
@@ -89,17 +92,32 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
       const totalValor = pags.reduce((a, p) => a + (p.valor || 0), 0);
       const savings = totalValor > 0 ? ((totalValor - totalPago) / totalValor) * 100 : 0;
 
+      // O indicador "SLA" se chama "Taxa de entrega no prazo", mas o valor era
+      // `entregues / totalPed` -- a fracao de pedidos JA ENTREGUES, que nao tem
+      // relacao com prazo: uma operacao com muitos pedidos em transito pontuava
+      // mal, e uma que entregou tudo atrasado pontuava 100. Agora usa a mesma
+      // regra do painel de SLA e do relatorio (entrega <= previsao), e sem
+      // amostra comparavel devolve `null` em vez de alegar 100%.
+      const taxaEntrega = taxaEntregaNoPrazo(
+        peds.map((p) => ({
+          fornecedor_id: null,
+          status: p.status,
+          data_previsao: p.data_previsao,
+          data_entrega: p.data_entrega,
+        })),
+      );
+
       return {
         totalSol, pendingSol, finalizados, cancelados,
         entregues, totalPed, atrasados,
-        taxaEntrega: totalPed > 0 ? (entregues / totalPed) * 100 : 100,
+        taxaEntrega,
         savings: Math.max(0, savings),
       };
     },
   });
 
   const climateData = useMemo(() => {
-    const s = stats || { totalSol: 0, pendingSol: 0, finalizados: 0, cancelados: 0, entregues: 0, totalPed: 0, atrasados: 0, taxaEntrega: 100, savings: 0 };
+    const s = stats || { totalSol: 0, pendingSol: 0, finalizados: 0, cancelados: 0, entregues: 0, totalPed: 0, atrasados: 0, taxaEntrega: null as number | null, savings: 0 };
 
     const slaScore = s.taxaEntrega;
     const backlogScore = Math.max(0, 100 - (s.pendingSol * 5));
@@ -108,8 +126,20 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
     const completionScore = s.totalSol > 0 ? Math.min(100, (s.finalizados / s.totalSol) * 100) : 100;
     const leadTimeScore = Math.max(0, 100 - (s.atrasados * 15));
 
+    // Sem amostra comparavel (nenhum pedido com entrega E previsao), o SLA sai
+    // da lista: o peso se redistribui sozinho, porque `totalWeight` e somado da
+    // propria lista. Entrar com 100 inflaria o clima com um numero inventado.
     const indicators: ClimateIndicator[] = [
-      { name: 'SLA', value: slaScore, weight: 25, status: getStatusLevel(slaScore), icon: Clock, description: 'Taxa de entrega no prazo' },
+      ...(slaScore === null
+        ? []
+        : [{
+            name: 'SLA',
+            value: slaScore,
+            weight: 25,
+            status: getStatusLevel(slaScore),
+            icon: Clock,
+            description: 'Taxa de entrega no prazo',
+          } as ClimateIndicator]),
       { name: 'Backlog', value: backlogScore, weight: 20, status: getStatusLevel(backlogScore), icon: Activity, description: 'Saúde da fila de pendências' },
       { name: 'Atrasos', value: delayScore, weight: 20, status: getStatusLevel(delayScore), icon: AlertTriangle, description: 'Índice de pedidos em dia' },
       { name: 'Economia', value: savingsScore, weight: 15, status: getStatusLevel(savingsScore), icon: DollarSign, description: 'Eficiência em negociações' },

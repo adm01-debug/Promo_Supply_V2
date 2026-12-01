@@ -5,6 +5,7 @@ import {
   mapDbStatusToLegacy,
   mapLegacyStatusToDb,
   adaptToLegacyFormat,
+  resolverEmpresaIds,
   statusConfig,
   posicoesDaMatriz,
   nomeDoGestor,
@@ -311,5 +312,50 @@ describe('Solicitacoes.tsx resolve o gestor pelo aprovador_id', () => {
     expect(hook).toContain(".from('profiles')");
     expect(hook).toContain('user_id, full_name, display_name, email');
     expect(hook).toContain(".in('user_id', ids)");
+  });
+});
+
+describe('resolverEmpresaIds (QA-102)', () => {
+  const disponiveis = [
+    { id: 'tenant-a', nome: 'Empresa A' },
+    { id: 'tenant-b', nome: 'Empresa B' },
+    { id: 'tenant-c', nome: 'Empresa C' },
+  ];
+
+  it('sem nome marcado, devolve o recorte global intacto', () => {
+    expect(resolverEmpresaIds([], disponiveis, ['tenant-a'])).toEqual(['tenant-a']);
+    expect(resolverEmpresaIds([], disponiveis, undefined)).toBeUndefined();
+    expect(resolverEmpresaIds([], disponiveis, [])).toEqual([]);
+  });
+
+  it('converte nome marcado em id de tenant', () => {
+    expect(resolverEmpresaIds(['Empresa B'], disponiveis, undefined)).toEqual(['tenant-b']);
+    expect(resolverEmpresaIds(['Empresa A', 'Empresa C'], disponiveis, [])).toEqual(['tenant-a', 'tenant-c']);
+  });
+
+  it('faz intersecao com o recorte global do seletor do topo', () => {
+    expect(resolverEmpresaIds(['Empresa A', 'Empresa B'], disponiveis, ['tenant-b', 'tenant-c'])).toEqual(['tenant-b']);
+  });
+
+  it('nome que nao resolve em id nenhum NAO abre a lista inteira', () => {
+    expect(resolverEmpresaIds(['Empresa Que Saiu'], disponiveis, ['tenant-a'])).toEqual([]);
+    expect(resolverEmpresaIds(['Empresa Que Saiu'], disponiveis, undefined)).toEqual([]);
+  });
+
+  it('intersecao vazia devolve vazio, nao o global', () => {
+    expect(resolverEmpresaIds(['Empresa A'], disponiveis, ['tenant-c'])).toEqual([]);
+  });
+});
+
+describe('resolverEmpresaIds tolera filtro salvo sem o campo (QA-102)', () => {
+  const disponiveis = [{ id: 'tenant-a', nome: 'Empresa A' }];
+
+  it('nulo/undefined no lugar da lista nao derruba e cai no recorte global', () => {
+    expect(resolverEmpresaIds(undefined, disponiveis, ['tenant-a'])).toEqual(['tenant-a']);
+    expect(resolverEmpresaIds(null, disponiveis, undefined)).toBeUndefined();
+  });
+
+  it('lista de empresas disponiveis vazia com nome marcado devolve vazio', () => {
+    expect(resolverEmpresaIds(['Empresa A'], [], ['tenant-a'])).toEqual([]);
   });
 });

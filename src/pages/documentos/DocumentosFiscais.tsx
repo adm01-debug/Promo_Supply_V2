@@ -14,6 +14,7 @@ import { formatCurrency, formatDate } from '@/lib/utils';
 import { logger } from "@/lib/logger";
 import { conciliarNotaComPedido, resolverFornecedorPorCnpj } from "./conciliacaoFiscal";
 import { salvarDocumentoFiscal } from "./persistenciaFiscal";
+import { montarChaveNotaFiscal } from "@/features/documentos/nomeArquivoFiscal";
 
 type FiscalDocumentInsert = Database["public"]["Tables"]["fiscal_documents"]["Insert"];
 
@@ -149,8 +150,10 @@ const DocumentosFiscais = () => {
     setIsProcessingPdf(true);
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      const fileName = `${Date.now()}-${file.name}`;
-      const filePath = `uploads/${user?.id}/${fileName}`;
+      if (!user?.id) throw new Error("Sessao expirada: entre novamente para enviar a nota.");
+      // A chave precisa casar com a allowlist da edge `process-invoice-idp`
+      // (uploads/<user>/<arquivo>, sem acento, espaco ou percent).
+      const filePath = montarChaveNotaFiscal(user.id, file.name);
 
       const { error: uploadError } = await supabase.storage
         .from("fiscal-documents")

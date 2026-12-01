@@ -134,7 +134,14 @@ export const useApprovalWorkflow = () => {
         .limit(500);
       if (error) throw error;
       setAllWorkflows((data ?? []) as unknown as ApprovalWorkflowWithRelations[]);
-    } catch (error) { logger.error('Error fetching all workflows', { error }); }
+      setFetchError(null);
+    } catch (error) {
+      // QA-100: engolir o erro aqui fazia a tela de Aprovacoes mostrar 0
+      // aprovadas / 0 rejeitadas / 0 escalacoes e "nenhuma decisao registrada"
+      // como se fosse o estado real da operacao.
+      logger.error('Error fetching all workflows', { error });
+      setFetchError(mensagemDeErro(error));
+    }
   }, [user, organizationId]);
 
   const fetchAllSteps = useCallback(async () => {
@@ -146,7 +153,11 @@ export const useApprovalWorkflow = () => {
         .limit(500);
       if (error) throw error;
       setAllSteps((data || []) as ApprovalStep[]);
-    } catch (error) { logger.error('Error fetching all steps', { error }); }
+      setFetchError(null);
+    } catch (error) {
+      logger.error('Error fetching all steps', { error });
+      setFetchError(mensagemDeErro(error));
+    }
   }, [user, organizationId]);
 
   // ── Workflow creation ────────────────────────────────────────────────────
@@ -173,7 +184,23 @@ export const useApprovalWorkflow = () => {
 
       const ccManagerId = (sol.cost_center as { manager_id: string | null } | null)?.manager_id;
       if (!rule && !ccManagerId) {
-        toast.error('Nenhuma regra de aprovação ou gestor de Centro de Custo encontrado');
+        // QA-073/074: este era o unico caminho de falha que NAO ia para a DLQ --
+        // `return null` seco. E e o caminho mais provavel em producao (nenhuma
+        // `approval_rules` cadastrada e centro de custo sem `manager_id`): a
+        // solicitacao ja foi criada, segue SEM alcada nenhuma, e a falha
+        // desaparecia da tela junto com o toast. Enfileirar deixa o item
+        // recuperavel pelo painel de DLQ em /aprovacoes assim que existir regra
+        // ou gestor, e deixa o rastro de que aquela compra passou sem alcada.
+        const motivo = 'Nenhuma regra de aprovação ou gestor de Centro de Custo encontrado';
+        logger.error('Workflow nao criado: sem regra e sem gestor de centro de custo', {
+          solicitacaoId, valor, categoriaId,
+        });
+        if (!fromDLQ) {
+          pushToDLQ('create_workflow', { solicitacaoId, valor, categoriaId, organizationId, userId: user?.id }, motivo);
+        }
+        toast.error(
+          `${motivo}. A solicitação segue SEM aprovação de alçada — reprocesse em Aprovações depois de cadastrar a regra.`,
+        );
         return null;
       }
 
@@ -541,7 +568,9 @@ export const useApprovalWorkflow = () => {
     allSteps,
     allHistory: historyApi.allHistory,
     loading: loading || rulesApi.loading || fetching,
-    error: fetchError,
+    // QA-100: o erro de leitura do historico vem do hook de historico e precisa
+    // chegar junto, senao a lista de decisoes mente sozinha.
+    error: fetchError ?? historyApi.erroHistorico,
     // Fetches
     fetchRules: rulesApi.fetchRules,
     fetchDelegations: rulesApi.fetchDelegations,

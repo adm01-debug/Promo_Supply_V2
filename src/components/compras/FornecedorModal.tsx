@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { toast } from "sonner";
 import { Fornecedor } from "@/types/legacyTypes";
 
@@ -69,6 +70,8 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
       setFormData({ ...formData, ramos: [...formData.ramos, ramo] });
     }
   };
+
+  const ramosNaoUsados = ramosDisponiveis.filter(r => !formData.ramos.includes(r));
 
   const handleRemoveRamo = (ramo: string) => {
     setFormData({ ...formData, ramos: formData.ramos.filter(r => r !== ramo) });
@@ -180,16 +183,33 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
 
           <div className="space-y-2">
             <Label htmlFor="ramos">Ramos de Atuação</Label>
-            <Select onValueChange={handleAddRamo}>
-              <SelectTrigger id="ramos">
-                <SelectValue placeholder="Adicionar ramo" />
-              </SelectTrigger>
-              <SelectContent>
-                {ramosDisponiveis.filter(r => !formData.ramos.includes(r)).map(ramo => (
-                  <SelectItem key={ramo} value={ramo}>{ramo}</SelectItem>
+            {/* Era um <Select> sem `value`, usado como acao. Dois problemas: o
+                campo anunciava "selecao" para o leitor de tela quando o estado
+                real sao as etiquetas abaixo, e o Radix guarda o valor escolhido
+                internamente -- entao, depois de REMOVER um ramo, escolher o
+                mesmo de novo nao disparava `onValueChange` e ele nao voltava.
+                Menu de comando nao guarda valor: adicionar e sempre adicionar. */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  id="ramos"
+                  type="button"
+                  variant="outline"
+                  className="w-full justify-between font-normal"
+                  disabled={ramosNaoUsados.length === 0}
+                >
+                  {ramosNaoUsados.length === 0 ? "Todos os ramos já adicionados" : "Adicionar ramo"}
+                  <ChevronDown className="w-4 h-4 opacity-50" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-[--radix-dropdown-menu-trigger-width] max-h-72 overflow-y-auto">
+                {ramosNaoUsados.map(ramo => (
+                  <DropdownMenuItem key={ramo} onSelect={() => handleAddRamo(ramo)}>
+                    {ramo}
+                  </DropdownMenuItem>
                 ))}
-              </SelectContent>
-            </Select>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <div className="flex flex-wrap gap-2 mt-2">
               {formData.ramos.map(ramo => (
                 <Badge key={ramo} variant="secondary" className="gap-1">

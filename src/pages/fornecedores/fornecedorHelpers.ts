@@ -18,6 +18,12 @@ export interface LegacyFornecedor {
   rating: number;
   totalMes: number;
   ultimaCompra: string;
+  /**
+   * Status real da linha (`fornecedores_status_check`: ativo | inativo |
+   * bloqueado | pendente). Sobe cru porque o menu de acoes da linha precisa
+   * saber se oferece "Ativar" ou "Desativar" (QA L03).
+   */
+  status: 'ativo' | 'inativo' | 'bloqueado' | 'pendente';
 }
 
 // `Fornecedor` (DB row) uses `field: T | null`; `LegacyFornecedor` (UI) uses
@@ -33,6 +39,7 @@ export const adaptToLegacy = (f: Fornecedor): LegacyFornecedor => ({
   nomeFantasia: nullishStr(f.nome_fantasia, f.razao_social),
   cnpj: nullishStr(f.cnpj),
   tipo: f.tipo === 'internacional' ? 'IMPORTADORA' : f.tipo === 'local' ? 'DISTRIBUIDORA' : 'FABRICANTE',
+  status: (f.status as LegacyFornecedor['status']) ?? 'pendente',
   ramos: f.segmento ? [f.segmento] : [],
   vendeProduto: 'AMBOS',
   email: nullishStr(f.email),

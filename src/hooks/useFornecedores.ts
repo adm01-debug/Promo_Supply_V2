@@ -14,6 +14,8 @@ import {
 } from '@/lib/unicidadeCadastro';
 import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
 import type { Database } from '@/integrations/supabase/types';
+import { useEmpresaFilter } from '@/features/empresas/hooks/useEmpresaFilter';
+import { chamarRpcComEmpresas, type RespostaRpc } from '@/lib/rpcEmpresaFilter';
 
 // SEC-07 (etapa 055): o CNPJ cru nao vai para telemetria; so os 2 ultimos
 // digitos, o suficiente para o operador reconhecer o cadastro no log.
@@ -320,18 +322,28 @@ export function useFornecedores(filters?: FornecedorFilters) {
 
 // Hook for KPIs optimized with RPC and React Query
 export function useFornecedoresKPIs() {
+  // QA-014: o seletor de empresa do topo precisa recortar tambem os cartoes
+  // de indicador, nao so a lista. `queryKeyPart` entra na chave para a troca
+  // de empresa nao servir o numero da anterior do cache.
+  const { empresaIds, queryKeyPart } = useEmpresaFilter();
   const { user, organizationId } = useAuth();
 
   const { data: kpis = { total: 0, ativos: 0, integradosApi: 0, mediaAvaliacao: 0 }, isLoading } = useQuery({
     // Mesma razão da chave de `usePagamentosKPIs`/`useSolicitacoesKPIs`: o prefixo
     // `['fornecedores']` (mutações e realtime) só alcança as chaves que começam por ele.
-    queryKey: ['fornecedores', 'kpis', user?.id, organizationId],
+    queryKey: ['fornecedores', 'kpis', user?.id, organizationId, queryKeyPart],
     queryFn: async () => {
       if (!organizationId) return { total: 0, ativos: 0, integradosApi: 0, mediaAvaliacao: 0 };
       
-      const { data, error } = await supabase.rpc('get_fornecedores_kpis', { 
-        p_organization_id: organizationId 
-      });
+      // QA-014: o seletor de empresa precisa recortar o KPI, nao so a lista.
+      // `types.ts` e gerado pelo types-sync.yml e so ganha `p_empresa_ids`
+      // depois do apply da migration 20261201220000 -- dai o cast; o helper
+      // cuida da janela entre o deploy do front e o apply.
+      const { data, error } = await chamarRpcComEmpresas<unknown, { p_organization_id: string }>(
+        (p) => supabase.rpc('get_fornecedores_kpis', p as never) as unknown as Promise<RespostaRpc<unknown>>,
+        { p_organization_id: organizationId },
+        empresaIds,
+      );
 
       if (error) {
         logger.error('Error fetching Fornecedores KPIs via RPC', { error });

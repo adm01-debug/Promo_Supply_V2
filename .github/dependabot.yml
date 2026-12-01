@@ -2,7 +2,13 @@
 # Docs: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
 version: 2
 updates:
-  # Dependências do app (bun — o mesmo gerenciador da instalação no deploy/CI)
+  # Dependências do app (bun). ATENÇÃO: o dependabot atualiza `package.json` e
+  # `bun.lock`, NÃO o `package-lock.json`. O CI instala com bun, mas a Vercel
+  # instala com `npm ci` (AGENTS.md, seção Stack), que falha fechado quando os
+  # dois divergem — foi assim que as PRs #479 e #481 quebraram o deploy sem
+  # deixar o CI vermelho. Todo bump mergeado aqui exige
+  # `npm install --package-lock-only` + commit do lock no MESMO PR; o guard
+  # `scripts/ci/check-lockfiles-sync.unit.mjs` reprova quando isso falta.
   - package-ecosystem: "bun"
     directory: "/"
     schedule:

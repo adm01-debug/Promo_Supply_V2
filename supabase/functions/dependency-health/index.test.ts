@@ -91,6 +91,33 @@ async function signIn(email: string, password: string): Promise<string | null> {
   return body?.access_token ?? null;
 }
 
+/**
+ * Le o corpo como JSON sem transformar "corpo vazio" em `SyntaxError: Unexpected
+ * end of JSON input`, que nao diz nada sobre o que a edge respondeu.
+ *
+ * Aconteceu de verdade: logo depois de um redeploy, uma chamada apanhou a funcao
+ * em partida a frio e o gateway devolveu corpo vazio; o teste quebrou com erro de
+ * parse em vez de dizer o status e o texto recebidos. A assercao de status
+ * continua valendo -- isto so troca a mensagem por uma que permite diagnosticar.
+ */
+// O retorno e deliberadamente solto, igual ao que `res.json()` dava antes: os
+// testes navegam campos aninhados (`body?.lockfileDrift?.source`) e tipar como
+// Record<string, unknown> quebraria o acesso no segundo nivel.
+// deno-lint-ignore no-explicit-any
+async function corpoJson(res: Response): Promise<any> {
+  const texto = await res.text();
+  if (texto.trim() === "") {
+    throw new Error(
+      `resposta sem corpo (status ${res.status}); edge em partida a frio ou erro do gateway`,
+    );
+  }
+  try {
+    return JSON.parse(texto);
+  } catch {
+    throw new Error(`corpo nao e JSON (status ${res.status}): ${texto.slice(0, 200)}`);
+  }
+}
+
 // O antigo `signUpEphemeral()` (POST /auth/v1/signup com email descartavel) foi removido nesta
 // etapa: ele criava usuario real em PRODUCAO a cada execucao do CI para obter um JWT de usuario
 // comum. O usuario comum agora vem de QA_USER_EMAIL/QA_USER_PASSWORD.
@@ -130,7 +157,7 @@ Deno.test({
     method: "GET",
     headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` },
   });
-  const body = await res.json();
+  const body = await corpoJson(res);
   assertEquals(res.status, 200);
   assertSnapshotShape(body);
   },
@@ -146,7 +173,7 @@ Deno.test({
     method: "GET",
     headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` },
   });
-  const body = await res.json();
+  const body = await corpoJson(res);
   // history endpoint requires service-role internally; if it errors, the
   // function returns 500 — accept either, but if 200, validate shape.
   assert(res.status === 200 || res.status === 500, `unexpected status ${res.status}`);
@@ -165,7 +192,7 @@ Deno.test({
     headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
     body: "{}",
   });
-  const body = await res.json();
+  const body = await corpoJson(res);
   assertEquals(res.status, 403);
   assertEquals(body?.error, "Forbidden: admin role required");
   },
@@ -190,7 +217,7 @@ Deno.test({
     },
     body: "{}",
   });
-  const body = await res.json();
+  const body = await corpoJson(res);
   assert(
     res.status !== 403,
     `usuario admin nao pode ser barrado pelo guard de papel (recebeu 403: ${JSON.stringify(body)})`,
@@ -225,7 +252,7 @@ Deno.test({
     },
     body: "{}",
   });
-  const body = await res.json();
+  const body = await corpoJson(res);
   // Accepted outcomes:
   //  • 200 = success (admin role + GITHUB_REPO_RAW_BASE configured)
   //  • 403 = QA account lacks admin role in this env (still proves auth path)

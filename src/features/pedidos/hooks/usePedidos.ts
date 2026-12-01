@@ -15,6 +15,8 @@ import {
   MOTIVO_EXCLUSAO_COM_CHECKLIST,
 } from '@/features/pedidos/exclusaoPedido';
 import { transicaoDeStatusPermitida } from '../statusTransitions';
+import { useEmpresaFilter } from '@/features/empresas/hooks/useEmpresaFilter';
+import { chamarRpcComEmpresas, type RespostaRpc } from '@/lib/rpcEmpresaFilter';
 
 /**
  * receiving_checklists.pedido_id esta em ON DELETE CASCADE: excluir o pedido
@@ -437,18 +439,28 @@ export function usePedidos(filters?: PedidoFilters) {
 
 // Hook for KPIs optimized with RPC
 export function usePedidosKPIs() {
+  // QA-014: o seletor de empresa do topo precisa recortar tambem os cartoes
+  // de indicador, nao so a lista. `queryKeyPart` entra na chave para a troca
+  // de empresa nao servir o numero da anterior do cache.
+  const { empresaIds, queryKeyPart } = useEmpresaFilter();
   const { user, organizationId } = useAuth();
 
   const { data: kpis = { total: 0, pendentes: 0, emTransito: 0, entregues: 0, valorTotal: 0 }, isLoading } = useQuery({
     // Mesma razão da chave de `usePagamentosKPIs`: o prefixo `['pedidos']` (mutações e
     // realtime) só alcança as chaves que começam por ele.
-    queryKey: ['pedidos', 'kpis', user?.id, organizationId],
+    queryKey: ['pedidos', 'kpis', user?.id, organizationId, queryKeyPart],
     queryFn: async () => {
       if (!organizationId) return { total: 0, pendentes: 0, emTransito: 0, entregues: 0, valorTotal: 0 };
       
-      const { data, error } = await supabase.rpc('get_pedidos_kpis', { 
-        p_organization_id: organizationId 
-      });
+      // QA-014: o seletor de empresa precisa recortar o KPI, nao so a lista.
+      // `types.ts` e gerado pelo types-sync.yml e so ganha `p_empresa_ids`
+      // depois do apply da migration 20261201220000 -- dai o cast; o helper
+      // cuida da janela entre o deploy do front e o apply.
+      const { data, error } = await chamarRpcComEmpresas<unknown, { p_organization_id: string }>(
+        (p) => supabase.rpc('get_pedidos_kpis', p as never) as unknown as Promise<RespostaRpc<unknown>>,
+        { p_organization_id: organizationId },
+        empresaIds,
+      );
 
       if (error) {
         logger.error('Error fetching Pedidos KPIs via RPC', { error });

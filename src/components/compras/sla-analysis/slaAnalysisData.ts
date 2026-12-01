@@ -228,3 +228,30 @@ export function getSLABgColor(value: number): string {
   if (value >= 75) return 'bg-warning';
   return 'bg-destructive';
 }
+
+/**
+ * Taxa de entrega no prazo (%) de um conjunto de pedidos, ou `null` quando não
+ * há amostra comparável.
+ *
+ * A regra é a MESMA de `buildSupplierSLAData`: só entra no cálculo o pedido que
+ * tem `data_entrega` **e** `data_previsao`; está no prazo quando a entrega não
+ * passou da previsão. Pedido sem previsão não vira "no prazo" nem "atrasado" —
+ * ele não tem como ser julgado.
+ *
+ * Existe porque `Relatorios.tsx:142` devolvia `95` fixo (`// Mock for now`) como
+ * taxa de entrega de cada fornecedor do ranking. Mantendo a regra neste módulo,
+ * relatório e painel de SLA não podem divergir.
+ */
+export function taxaEntregaNoPrazo(orders: readonly SlaOrderInput[]): number | null {
+  let comparaveis = 0;
+  let noPrazo = 0;
+  for (const o of orders) {
+    const real = toDate(o.data_entrega);
+    const prev = toDate(o.data_previsao);
+    if (!real || !prev) continue;
+    comparaveis += 1;
+    if (real.getTime() <= prev.getTime()) noPrazo += 1;
+  }
+  if (comparaveis === 0) return null;
+  return Math.round((noPrazo / comparaveis) * 1000) / 10;
+}

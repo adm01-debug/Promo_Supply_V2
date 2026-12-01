@@ -133,6 +133,12 @@ describe("etapa 215 - chave de cache e carga do widget de clima", () => {
     expect(fonte).not.toContain("count: 'exact'");
     // colunas que o componente nao lê nao devem ser baixadas
     expect(fonte).not.toContain("valor_estimado");
-    expect(fonte).not.toContain("data_entrega");
+    // `data_entrega` PASSOU a ser lida: o indicador de SLA se chama "taxa de
+    // entrega no prazo" e media `entregues / total`, que nao tem relacao com
+    // prazo. Agora compara entrega x previsao, entao a coluna e baixada E usada
+    // -- o que a regra deste teste exige e que nada venha sem ser lido.
+    expect(fonte).toContain("data_previsao, data_entrega");
+    expect(fonte).toContain("data_entrega: p.data_entrega");
+    expect(fonte).toContain("taxaEntregaNoPrazo(");
   });
 });

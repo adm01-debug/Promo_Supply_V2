@@ -11,6 +11,7 @@ import {
   parseGatewayContent,
   SYSTEM_PROMPT,
 } from "./extraction.ts";
+import { validarFilePathNota } from "./filePath.ts";
 
 /** Limite de 10 MB por documento — PDF/imagem de NF-e não passa disso. */
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
@@ -36,22 +37,15 @@ serve(async (req) => {
     }
 
     const { filePath } = await req.json();
-    if (!filePath || typeof filePath !== "string") throw new Error("filePath is required");
 
-    // Prevent path traversal: filePath must be a relative path without ..
-    if (filePath.includes("..") || filePath.startsWith("/")) {
-      return new Response(JSON.stringify({ error: "filePath inválido" }), {
-        status: 400,
-        headers: buildResponseHeaders(cors),
-      });
-    }
-
-    // QA-023: Ensure the requested path belongs to this user; rejects cross-user access.
-    // Upload path is always "uploads/{user_id}/{filename}" (see DocumentosFiscais.tsx).
-    const expectedPrefix = `uploads/${user.id}/`;
-    if (!filePath.startsWith(expectedPrefix)) {
-      return new Response(JSON.stringify({ error: "Acesso negado: arquivo nao pertence ao usuario" }), {
-        status: 403,
+    // QA-023: o caminho precisa ser `uploads/<user.id>/<arquivo>` por allowlist.
+    // A checagem anterior (`includes("..")` + prefixo) deixava passar o ponto
+    // codificado em percent, que o storage decodifica depois -- ver filePath.ts.
+    const caminho = validarFilePathNota(filePath, user.id);
+    if (!caminho.ok) {
+      logger.warn("filePath recusado", { motivo: caminho.motivo, userId: user.id });
+      return new Response(JSON.stringify({ error: caminho.error }), {
+        status: caminho.status,
         headers: buildResponseHeaders(cors),
       });
     }
@@ -65,7 +59,7 @@ serve(async (req) => {
 
     const { data: fileData, error: downloadError } = await supabaseAdmin.storage
       .from("fiscal-documents")
-      .download(filePath);
+      .download(caminho.path);
 
     if (downloadError) {
       logger.error("Erro ao baixar arquivo do storage", { error: downloadError, filePath });

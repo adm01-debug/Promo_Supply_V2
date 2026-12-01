@@ -45,7 +45,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
-import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz } from "./solicitacoesHelpers";
+import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds } from "./solicitacoesHelpers";
 import { useNomesDeGestor } from "@/features/solicitacoes/hooks/useNomesDeGestor";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
@@ -62,13 +62,14 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { BulkPlanningConsole } from "@/components/compras/BulkPlanningConsole";
+import { montarEmpresas } from "@/features/solicitacoes/pessoasDaEmpresa";
 
 // Tamanho da pagina da listagem: mantem o default do hook (useSolicitacoes),
 // explicito aqui para o paginador saber quando ha uma proxima pagina.
 const SOLICITACOES_PAGE_SIZE = 100;
 
 const Solicitacoes = () => {
-  const { user } = useAuth();
+  const { user, availableEmpresas } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("todas");
   const [tipoFilter, setTipoFilter] = useState("todos");
@@ -101,6 +102,18 @@ const Solicitacoes = () => {
   }, [searchTerm, statusFilter, tipoFilter, advancedFilters]);
 
   const { empresaIds } = useEmpresaFilter();
+  // QA-102: o painel de filtro avancado coleta EMPRESAS POR NOME
+  // (FiltrosAvancados.tsx:93-96 usa `montarEmpresas(availableEmpresas)`), mas
+  // nada consumia `advancedFilters.empresas` -- marcar uma empresa nao mudava a
+  // lista. Aqui o nome volta a ser id de tenant e entra na consulta, nao num
+  // filtro local: filtrar em JS so recortaria a pagina aberta e o contador de
+  // paginas passaria a mentir.
+  const empresaIdsEfetivos = useMemo(
+    // `availableEmpresas` pode nao ter chegado ainda (ou vir ausente de um
+    // consumidor que nao preenche o contexto): `montarEmpresas` itera a lista.
+    () => resolverEmpresaIds(advancedFilters.empresas ?? [], montarEmpresas(availableEmpresas ?? []), empresaIds),
+    [advancedFilters.empresas, availableEmpresas, empresaIds],
+  );
   // Pagina atual, 0-indexada como em Auditoria.tsx.
   const [page, setPage] = useState(0);
   // "Meus Itens" e um recorte por solicitante, nao um status: mandar 'OWN' em
@@ -110,7 +123,7 @@ const Solicitacoes = () => {
     search: searchTerm || undefined,
     status: statusFilter !== 'todas' && !apenasMeus ? mapLegacyStatusToDb(statusFilter) : undefined,
     solicitanteId: apenasMeus ? user?.id : undefined,
-    empresaIds,
+    empresaIds: empresaIdsEfetivos,
     page,
     pageSize: SOLICITACOES_PAGE_SIZE,
   });
@@ -119,7 +132,7 @@ const Solicitacoes = () => {
   // fatia pedida ao banco nao existe mais depois do recorte.
   useEffect(() => {
     setPage(0);
-  }, [searchTerm, statusFilter, tipoFilter, advancedFilters, apenasMeus, empresaIds]);
+  }, [searchTerm, statusFilter, tipoFilter, advancedFilters, apenasMeus, empresaIdsEfetivos]);
 
   const solicitantePorId = useMemo(
     () => new Map(solicitacoes.map((s) => [s.id, s.solicitante_id])),
@@ -162,7 +175,24 @@ const Solicitacoes = () => {
       const matchesValorMin = solicitacaoValor >= advancedFilters.valorMin;
       const matchesValorMax = solicitacaoValor <= advancedFilters.valorMax || advancedFilters.valorMax === 100000;
 
-        return matchesStatus && matchesTipo && matchesDateFrom && matchesDateTo && matchesValorMin && matchesValorMax;
+      // QA-102: `tipos`, `status` e `prioridades` tambem eram coletados e
+      // ignorados. Ficam locais porque os tres sao recortes sobre a pagina ja
+      // carregada (o tipo e o status exibidos sao a forma legada, convertida no
+      // adaptador) -- diferente de empresa, que vai ao SQL.
+      // `?? []` em todos: `useAccountFilters` hidrata estes filtros de um JSON
+      // gravado no banco, e um registro salvo antes de o campo existir vem sem a
+      // chave -- ler `.length` dele derrubava a pagina inteira.
+      const tiposAvancado = advancedFilters.tipos ?? [];
+      const statusAvancado = advancedFilters.status ?? [];
+      const prioridadesAvancado = advancedFilters.prioridades ?? [];
+      const matchesTiposAvancado = tiposAvancado.length === 0 || tiposAvancado.includes(s.tipo);
+      const matchesStatusAvancado = statusAvancado.length === 0 || statusAvancado.includes(s.status);
+      const matchesPrioridade =
+        prioridadesAvancado.length === 0 ||
+        (s.prioridade !== null && prioridadesAvancado.includes(s.prioridade));
+
+        return matchesStatus && matchesTipo && matchesDateFrom && matchesDateTo && matchesValorMin && matchesValorMax
+          && matchesTiposAvancado && matchesStatusAvancado && matchesPrioridade;
     });
     }, [adaptedSolicitacoes, statusFilter, tipoFilter, advancedFilters, apenasMeus, solicitantePorId, user?.id]);
 
@@ -176,6 +206,7 @@ const Solicitacoes = () => {
     fluxos: fluxosAprovacao,
     historicos: historicosAprovacao,
     loading: fluxosLoading,
+    erro: fluxosErro,
   } = useFluxosAprovacao(idsVisiveis);
 
   const stats = useMemo(() => {
@@ -493,6 +524,7 @@ const Solicitacoes = () => {
                         onSelectChange={(selected) => handleSelectChange(s.id, selected)}
                         fluxo={fluxosAprovacao[s.id] ?? null}
                         fluxoLoading={fluxosLoading}
+                        fluxoErro={fluxosErro}
                         historicoAprovacao={historicosAprovacao[s.id] ?? []}
                       />
                     ))

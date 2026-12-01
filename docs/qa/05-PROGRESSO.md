@@ -272,7 +272,7 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - [x] 001 — Senha de uma conta admin de QA está escrita em claro em dois testes de edge function versionados — onda 1 — Alta — TST-04
 
-  - Evidencia: PR #323 - fallbacks literais 'qa-admin@promobrindes.test'/'QaTest@2026!' removidos de telemetry/index.test.ts e dependency-health/index.test.ts; credenciais so via env, e os testes autenticados usam ignore quando ausentes. grep nos dois arquivos: zero ocorrencias. eslint exit 0. NAO VERIFICADO: papel da conta no banco (exec_sql e /auth/v1/admin/users devolveram 401 sem SUPABASE_DB_URL).
+  - Evidencia: PR #323 - fallbacks literais de e-mail/senha de QA (valores nao reproduzidos aqui por serem credencial de producao em repo publico) removidos de telemetry/index.test.ts e dependency-health/index.test.ts; credenciais so via env, e os testes autenticados usam ignore quando ausentes. grep nos dois arquivos: zero ocorrencias. eslint exit 0. NAO VERIFICADO: papel da conta no banco (exec_sql e /auth/v1/admin/users devolveram 401 sem SUPABASE_DB_URL).
 
 - [x] 002 — (parte 1/2) Testes escrevem em PRODUÇÃO: o E2E cria solicitação real e dispara simulação; a suíte de RLS insere pedido/pagamento e dá UPDATE em massa  — onda 1 — Alta — TST-03
 

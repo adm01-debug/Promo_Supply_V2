@@ -4,6 +4,7 @@ import {
   SUPPLIER_PALETTE,
   averageCompliance,
   buildSupplierSLAData,
+  taxaEntregaNoPrazo,
   getSLAColor,
   getSLABgColor,
   type SlaOrderInput,
@@ -169,5 +170,63 @@ describe('averageCompliance', () => {
   it('returns null when no supplier has sample', () => {
     const rows = buildSupplierSLAData([{ id: 'x', name: 'X' }], [], 180, today);
     expect(averageCompliance(rows)).toBeNull();
+  });
+});
+
+describe('taxaEntregaNoPrazo (relatorio + clima de compras)', () => {
+  const pedido = (data_previsao: string | null, data_entrega: string | null) => ({
+    fornecedor_id: null,
+    status: 'entregue',
+    data_previsao,
+    data_entrega,
+  });
+
+  it('sem pedido comparavel devolve null, nao 100', () => {
+    expect(taxaEntregaNoPrazo([])).toBeNull();
+    // Entregue sem previsao: nao ha como julgar prazo.
+    expect(taxaEntregaNoPrazo([pedido(null, '2026-11-10')])).toBeNull();
+    // Com previsao e sem entrega: ainda nao entregou, nao conta.
+    expect(taxaEntregaNoPrazo([pedido('2026-11-10', null)])).toBeNull();
+  });
+
+  it('conta no prazo quando a entrega nao passou da previsao', () => {
+    expect(taxaEntregaNoPrazo([pedido('2026-11-10', '2026-11-09')])).toBe(100);
+    expect(taxaEntregaNoPrazo([pedido('2026-11-10', '2026-11-10')])).toBe(100);
+    expect(taxaEntregaNoPrazo([pedido('2026-11-10', '2026-11-11')])).toBe(0);
+  });
+
+  it('arredonda para uma casa decimal', () => {
+    const tres = [
+      pedido('2026-11-10', '2026-11-09'),
+      pedido('2026-11-10', '2026-11-09'),
+      pedido('2026-11-10', '2026-11-20'),
+    ];
+    expect(taxaEntregaNoPrazo(tres)).toBe(66.7);
+  });
+
+  it('pedido em transito NAO derruba a taxa (era o defeito do clima de compras)', () => {
+    // 1 entregue no prazo + 8 em transito: a regra antiga (entregues/total)
+    // daria 11%; a regra de prazo da 100% com amostra de 1.
+    const pedidos = [
+      pedido('2026-11-10', '2026-11-09'),
+      ...Array.from({ length: 8 }, () => ({
+        fornecedor_id: null,
+        status: 'em_transito',
+        data_previsao: '2026-12-30',
+        data_entrega: null,
+      })),
+    ];
+    expect(taxaEntregaNoPrazo(pedidos)).toBe(100);
+  });
+
+  it('usa a MESMA regra de buildSupplierSLAData', () => {
+    const orders = [pedido('2026-11-10', '2026-11-09'), pedido('2026-11-10', '2026-11-20')];
+    const [linha] = buildSupplierSLAData(
+      [{ id: 'f1', name: 'F1' }],
+      orders.map((o) => ({ ...o, fornecedor_id: 'f1', data_emissao: '2026-11-01' })),
+      3650,
+      new Date('2026-12-01T00:00:00Z'),
+    );
+    expect(taxaEntregaNoPrazo(orders.map((o) => ({ ...o, fornecedor_id: "f1" })))).toBe(linha.slaCompliance);
   });
 });

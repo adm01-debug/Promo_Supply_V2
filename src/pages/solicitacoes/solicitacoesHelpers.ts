@@ -69,7 +69,11 @@ export const nomeDoGestor = (
 export const adaptToLegacyFormat = (
   sol: Solicitacao,
   nomesDeGestor?: ReadonlyMap<string, string> | null,
-): MockSolicitacao & { organizationName?: string } => ({
+): MockSolicitacao & {
+  organizationName?: string;
+  prioridade: string | null;
+  tenantId: string | null;
+} => ({
   id: sol.id,
   itemNumber: sol.numero || sol.id.slice(0, 8),
   empresa: nullishStr(sol.departamento, 'Empresa'),
@@ -78,6 +82,10 @@ export const adaptToLegacyFormat = (
   quantidadeReal: Math.ceil(sol.quantidade * 1.02),
   tipo: sol.tipo === 'material' ? 'PE_LISO' : sol.tipo === 'servico' ? 'FAB_LISO' : 'FAB_PERSONALIZADO',
   status: mapDbStatusToLegacy(sol.status),
+  // QA-102: `prioridade` e `tenantId` sobem crus para o filtro avancado poder
+  // comparar o que o painel coleta (prioridades, empresas) com a linha real.
+  prioridade: sol.prioridade ?? null,
+  tenantId: sol.tenant_id ?? null,
   vendedor: nomeDoGestor(sol, nomesDeGestor),
   prazoEntrega: nullishStr(sol.data_necessidade, sol.created_at),
   valorTotal: nullishNum(sol.valor_estimado),
@@ -143,4 +151,36 @@ export const statusConfig: Record<string, { label: string; color: string; indica
   ENTREGUE: { label: 'Finalizada', color: 'bg-success', indicatorStatus: 'completed' },
   REJEITADA: { label: 'Rejeitada', color: 'bg-destructive', indicatorStatus: 'error' },
   CANCELADA: { label: 'Cancelada', color: 'bg-muted', indicatorStatus: 'info' },
+};
+
+/**
+ * QA-102: resolve o recorte de empresa que vai para a consulta.
+ *
+ * O painel de filtro avançado guarda empresa por NOME (é o que ele exibe), e a
+ * consulta filtra por `tenant_id`. Esta função faz a ponte e combina com o
+ * recorte global do seletor de empresa do topo.
+ *
+ * Regras:
+ * - sem nome marcado → vale só o recorte global (pode ser vazio/indefinido);
+ * - nome marcado que não resolve em nenhum id → lista vazia, nunca "sem
+ *   filtro": abrir a lista inteira porque o nome sumiu do acesso do usuário
+ *   mostraria dado de outra empresa;
+ * - nome marcado + recorte global → interseção dos dois.
+ */
+export const resolverEmpresaIds = (
+  nomesSelecionados: readonly string[] | null | undefined,
+  empresasDisponiveis: readonly { id: string; nome: string }[],
+  empresaIdsGlobais: readonly string[] | null | undefined,
+): string[] | undefined => {
+  if (!nomesSelecionados || nomesSelecionados.length === 0) {
+    return empresaIdsGlobais ? [...empresaIdsGlobais] : undefined;
+  }
+  const idPorNome = new Map(empresasDisponiveis.map((e) => [e.nome, e.id] as const));
+  const idsDoFiltro = nomesSelecionados
+    .map((nome) => idPorNome.get(nome))
+    .filter((id): id is string => Boolean(id));
+  if (idsDoFiltro.length === 0) return [];
+  if (!empresaIdsGlobais || empresaIdsGlobais.length === 0) return idsDoFiltro;
+  const globais = new Set(empresaIdsGlobais);
+  return idsDoFiltro.filter((id) => globais.has(id));
 };

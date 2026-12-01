@@ -253,7 +253,23 @@ export default function Contratos() {
                         </span>
                       </TableCell>
                       <TableCell className="pr-8">
-                         <EliteButton variant="ghost" size="icon" className="h-10 w-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                         {/* QA L03: este botao nao tinha acao -- e, por estar dentro da linha,
+                             clicar nele abria o detalhe "por acidente", via onClick da <tr>.
+                             Agora ele FAZ explicitamente a unica acao que existe hoje para
+                             contrato (abrir o detalhe) e anuncia isso. Edicao/renovacao de
+                             contrato nao esta implementada em lugar nenhum do codigo: por isso
+                             nao ha menu aqui, em vez de um menu com itens inertes. */}
+                         <EliteButton
+                           variant="ghost"
+                           size="icon"
+                           aria-label={`Ver detalhes do contrato ${contract.contract_number ?? ''}`.trim()}
+                           className="h-10 w-10 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+                           onClick={(e) => {
+                             e.stopPropagation();
+                             setSelectedContract(contract);
+                             setIsDetailsModalOpen(true);
+                           }}
+                         >
                            <MoreHorizontal className="w-4 h-4" />
                          </EliteButton>
                       </TableCell>

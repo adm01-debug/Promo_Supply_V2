@@ -40,6 +40,7 @@ const Aprovacoes = () => {
     allWorkflows,
     workflows,
     loading,
+    error: erroLeitura,
     fetchAllHistory,
     fetchAllWorkflows,
     fetchAllSteps,
@@ -80,6 +81,20 @@ const Aprovacoes = () => {
             Gerencie aprovações pendentes, configure regras e delegações
           </p>
         </div>
+
+        {erroLeitura && (
+          <Card
+            role="alert"
+            className="p-4 border-rose-500/40 bg-rose-500/5 text-sm text-rose-300"
+          >
+            <p className="font-semibold">Não foi possível ler os dados de aprovação.</p>
+            <p className="mt-1 text-rose-200/80">
+              Os números e listas abaixo podem estar incompletos — zero aqui não quer dizer que não
+              existe aprovação. Recarregue a página; se persistir, avise o suporte. Detalhe:{" "}
+              {erroLeitura}
+            </p>
+          </Card>
+        )}
 
         <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-5">
           <Card className="p-3 sm:p-4 border-amber-500/20">
@@ -146,7 +161,9 @@ const Aprovacoes = () => {
                 )}
                 {!loading && historico.length === 0 && (
                   <p className="text-sm text-muted-foreground">
-                    Nenhuma decisão de aprovação registrada até agora.
+                    {erroLeitura
+                      ? "Não foi possível ler as decisões de aprovação (veja o aviso acima)."
+                      : "Nenhuma decisão de aprovação registrada até agora."}
                   </p>
                 )}
                 {historico.map((item) => (
@@ -223,14 +240,18 @@ const Aprovacoes = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {allHistory.length === 0 ? (
                 <Card className="p-6 text-sm text-muted-foreground">
-                  Nenhuma movimentação de aprovação no período selecionado.
+                  {erroLeitura
+                    ? "Histórico indisponível: a leitura falhou (veja o aviso acima)."
+                    : "Nenhuma movimentação de aprovação no período selecionado."}
                 </Card>
               ) : (
                 <ApprovalTrendChart data={tendencia} />
               )}
               {allWorkflows.length === 0 ? (
                 <Card className="p-6 text-sm text-muted-foreground">
-                  Nenhum workflow de aprovação registrado.
+                  {erroLeitura
+                    ? "Workflows indisponíveis: a leitura falhou (veja o aviso acima)."
+                    : "Nenhum workflow de aprovação registrado."}
                 </Card>
               ) : (
                 <StatusDistributionChart data={distribuicao} />

@@ -34,6 +34,8 @@ interface ChatContact {
   company: string;
   avatar?: string;
   online: boolean;
+  /** Telefone cadastrado do fornecedor; alimenta a acao de ligar no cabecalho. */
+  telefone?: string;
   lastMessage?: string;
   lastMessageTime?: Date;
   unreadCount: number;
@@ -62,12 +64,19 @@ export function SupplierChat() {
   } = useContactNotes(undefined, selectedContact?.fornecedorId);
 
   const contacts = useMemo<ChatContact[]>(() => {
-    return fornecedores.slice(0, 15).map((fornecedor, index) => ({
+    return fornecedores.slice(0, 15).map((fornecedor) => ({
       id: fornecedor.id,
       fornecedorId: fornecedor.id,
       name: fornecedor.nome_fantasia || fornecedor.razao_social,
       company: fornecedor.razao_social,
-      online: index % 3 === 0,
+      telefone: fornecedor.telefone ?? undefined,
+      // `online` era `index % 3 === 0`: um em cada tres fornecedores aparecia com
+      // selo "Online" e ponto verde pulsando, decidido pela POSICAO na lista.
+      // Fornecedor nao e usuario deste sistema (o acesso dele e o portal por
+      // magic link), e o canal de presenca daqui so rastreia quem da equipe esta
+      // digitando no chat aberto -- nao existe dado de "fornecedor online".
+      // Falso: o comprador podia achar que o contato estava disponivel agora.
+      online: false,
       lastMessage: undefined,
       lastMessageTime: undefined,
       unreadCount: 0,
@@ -133,7 +142,8 @@ export function SupplierChat() {
           fornecedorId: fornecedor.id,
           name: fornecedor.nome_fantasia || fornecedor.razao_social,
           company: fornecedor.razao_social,
-          online: contacts.some((c) => c.fornecedorId === fornecedor.id && c.online),
+          telefone: fornecedor.telefone ?? undefined,
+          online: false,
           unreadCount: 0,
         });
         setIsOpen(true);
