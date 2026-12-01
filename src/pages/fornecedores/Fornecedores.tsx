@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { FornecedorModal } from "@/components/compras/FornecedorModal";
 import { FornecedorMobileCard } from "@/components/fornecedores/FornecedorMobileCard";
 import { AISupplierSuggestion } from "@/components/compras/AISupplierSuggestion";
@@ -21,6 +22,9 @@ import {
   Users,
   Filter,
   MoreHorizontal,
+  Pencil,
+  Ban,
+  CheckCircle2,
   Building2,
   Network,
   ShieldCheck,
@@ -55,6 +59,7 @@ const Fornecedores = () => {
     : tipoFilter === "FABRICANTE" ? "nacional"
     : undefined;
 
+  const [alternandoId, setAlternandoId] = useState<string | null>(null);
   const { fornecedores: dbFornecedores, totalCount, loading, createFornecedor, updateFornecedor } = useFornecedores({
     search: search || undefined,
     tipo: tipoServidor,
@@ -78,6 +83,22 @@ const Fornecedores = () => {
   const handleOpenModal = (fornecedor?: LegacyFornecedor) => {
     setSelectedFornecedor(fornecedor || null);
     setModalOpen(true);
+  };
+
+  /**
+   * QA L03: alterna ativo <-> inativo pela acao da linha.
+   * `updateFornecedor` ja devolve `false` quando a RLS barra a gravacao (0
+   * linhas) e mostra o toast de erro, entao aqui nao se repete a mensagem.
+   */
+  const handleAlternarStatus = async (fornecedor: LegacyFornecedor) => {
+    setAlternandoId(fornecedor.id);
+    try {
+      await updateFornecedor(fornecedor.id, {
+        status: fornecedor.status === 'ativo' ? 'inativo' : 'ativo',
+      });
+    } finally {
+      setAlternandoId(null);
+    }
   };
 
   const handleSaveFornecedor = async (data: Partial<LegacyFornecedor>) => {
@@ -281,10 +302,42 @@ const Fornecedores = () => {
                              )}
                           </TableCell>
                           <TableCell className="pr-10">
-                             <div className="flex justify-end opacity-0 group-hover:opacity-100 transition-all">
-                               <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-white/5 text-zinc-500 hover:text-white">
-                                 <MoreHorizontal className="w-4 h-4" />
-                               </Button>
+                             {/* QA L03: o botao de 3 pontos nao tinha acao nenhuma -- a tela
+                                 oferecia um menu que nao existia. As duas acoes que o hook ja
+                                 sabe fazer (editar e alternar o status) passam a ficar aqui;
+                                 editar e' o MESMO dialog que o cartao mobile ja abria. */}
+                             <div className="flex justify-end opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-all">
+                               <DropdownMenu>
+                                 <DropdownMenuTrigger asChild>
+                                   <Button
+                                     variant="ghost"
+                                     size="icon"
+                                     aria-label={`Ações de ${fornecedor.razaoSocial}`}
+                                     className="h-10 w-10 rounded-xl hover:bg-white/5 text-zinc-500 hover:text-white"
+                                   >
+                                     <MoreHorizontal className="w-4 h-4" />
+                                   </Button>
+                                 </DropdownMenuTrigger>
+                                 <DropdownMenuContent align="end" className="w-52">
+                                   <DropdownMenuItem onClick={() => handleOpenModal(fornecedor)}>
+                                     <Pencil className="w-3.5 h-3.5 mr-2" /> Editar cadastro
+                                   </DropdownMenuItem>
+                                   <DropdownMenuItem
+                                     onClick={() => handleAlternarStatus(fornecedor)}
+                                     disabled={alternandoId === fornecedor.id}
+                                   >
+                                     {fornecedor.status === 'ativo' ? (
+                                       <>
+                                         <Ban className="w-3.5 h-3.5 mr-2" /> Desativar fornecedor
+                                       </>
+                                     ) : (
+                                       <>
+                                         <CheckCircle2 className="w-3.5 h-3.5 mr-2" /> Ativar fornecedor
+                                       </>
+                                     )}
+                                   </DropdownMenuItem>
+                                 </DropdownMenuContent>
+                               </DropdownMenu>
                              </div>
                           </TableCell>
                         </motion.tr>

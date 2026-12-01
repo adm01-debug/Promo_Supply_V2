@@ -60,6 +60,7 @@ import {
   type BulkOperationsPreviewProps,
   entityConfig,
 } from './bulk-operations/bulkOperationsTypes';
+import { montarSnapshotDeStatus } from './bulk-operations/bulkUndo';
 
 export type { BulkItem, BulkAction, BulkPreviewChange };
 
@@ -184,33 +185,35 @@ export function BulkOperationsPreview({
       setExecutionProgress(100);
 
       if (success) {
-        const snapshot = selectedAction.id === 'change-status' && targetStatus
-          ? affectedItems.reduce<Record<string, string>>((acc, item) => {
-              acc[item.id] = item.status;
-              return acc;
-            }, {})
-          : null;
+        // QA (botoes/mocks 6): mark-paid/mark-shipped/mark-delivered/approve/
+        // deactivate tambem sao mudanca de status (useBulkOperations.ts:33-40
+        // manda as cinco para o mesmo onUpdateStatus), entao as cinco tambem
+        // tem estado anterior para voltar. Antes so `change-status` tinha
+        // snapshot e o "Desfazer" das outras respondia "Nada para desfazer".
+        const snapshot = montarSnapshotDeStatus(selectedAction, targetStatus, affectedItems);
         setUndoSnapshot(snapshot);
         undoSnapshotRef.current = snapshot;
+        // O botao "Desfazer" so aparece quando existe snapshot: oferecer o botao
+        // e responder "Nada para desfazer" no clique e' a mesma promessa falsa
+        // que o item de QA aponta.
         toast.success(
           `${affectedItems.length} ${config.label.toLowerCase()} atualizado(s) com sucesso!`,
           {
-            description: `Ação: ${selectedAction.label}`,
-            action: {
-              label: 'Desfazer',
-              onClick: () => {
-                if (selectedAction.id === 'delete') {
-                  toast.info('A exclusao em massa e definitiva e nao pode ser desfeita.');
-                  return;
+            description: selectedAction.id === 'delete'
+              ? `Ação: ${selectedAction.label} (definitiva, sem desfazer)`
+              : `Ação: ${selectedAction.label}`,
+            ...(snapshot
+              ? {
+                  action: {
+                    label: 'Desfazer',
+                    onClick: () => {
+                      const snap = undoSnapshotRef.current;
+                      if (!snap || Object.keys(snap).length === 0) return;
+                      void handleUndo(snap);
+                    },
+                  },
                 }
-                const snap = undoSnapshotRef.current;
-                if (!snap || Object.keys(snap).length === 0) {
-                  toast.info('Nada para desfazer.');
-                  return;
-                }
-                void handleUndo(snap);
-              },
-            },
+              : {}),
           }
         );
         onClose();
