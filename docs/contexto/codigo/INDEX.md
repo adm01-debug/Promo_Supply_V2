@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee9ccf6c1818ca951012ffbd9fb527de84c33378` (2026-12-01T20:26:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `daae34c12ee0f16500337f3386ce001ffa03b6c4` (2026-12-01T20:28:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1621 |
 | arquivos_codigo | 987 |
-| linhas_codigo | 195101 |
+| linhas_codigo | 195106 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -325,7 +325,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (222)
 - AGENTS.md (46)
-- src/integrations/supabase/types.ts (16)
+- src/integrations/supabase/types.ts (17)
 - bun.lock (11)
 - package.json (10)
 - src/hooks/useDevolucoes.ts (10)
@@ -408,6 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-01 `daae34c` chore(db): sincronizar types.ts derivado do banco [auto] (#640)
 - 2026-12-01 `ee9ccf6` chore(deps): consolida 5 bumps do dependabot com os dois lockfiles em sincronia (#639)
 - 2026-12-01 `1530a92` fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)
 - 2026-12-01 `3dc3b32` chore(db): sincronizar types.ts com o banco [auto] (#636)
@@ -422,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-27 `999a087` feat(compras): catalogo de Compras le o PIM e o espelho local deixa de ser alimentado (163-166) (#619)
 - 2026-11-27 `ac9fdc3` fix(infra): fronteira publica das edges declarada e isencoes de JWT sem deriva (etapa 184) (#604)
 - 2026-11-27 `c54e49f` ci(deploy): apply de producao exige migration na main e aprovacao de environment (#600)
-- 2026-11-27 `6e6213a` chore(deps): bump react-day-picker from 8.10.2 to 10.0.2 (#479)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

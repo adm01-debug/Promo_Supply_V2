@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee9ccf6c1818ca951012ffbd9fb527de84c33378",
+  "commit": "daae34c12ee0f16500337f3386ce001ffa03b6c4",
   "branch": "main",
-  "data_commit": "2026-12-01T20:26:57-03:00",
+  "data_commit": "2026-12-01T20:28:49-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "daae34c",
+    "data": "2026-12-01",
+    "assunto": "chore(db): sincronizar types.ts derivado do banco [auto] (#640)"
+   },
    {
     "sha": "ee9ccf6",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "e623754",
     "data": "2026-11-26",
     "assunto": "fix(db): neg10 volta a ser idempotente e aplicavel (policy ja existia em prod) (#610)"
-   },
-   {
-    "sha": "5068a49",
-    "data": "2026-11-26",
-    "assunto": "fix(orcamento): trava le department_budgets e gatilhos param de perder/duplicar o gasto (090/092/137/138) (#599)"
    }
   ],
   "arquivos_mudados_7d": 441,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 69
+    "mudancas": 68
    },
    {
     "pasta": "src/components/ui",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "bun.lock",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 281
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 12
+    "commits": 13
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1621,
   "arquivos_codigo": 987,
-  "linhas_codigo": 195101,
+  "linhas_codigo": 195106,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 9791
+   "linhas": 9796
   },
   "src/lib": {
    "arquivos": 67,
@@ -550,7 +550,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9732
+   "linhas": 9737
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

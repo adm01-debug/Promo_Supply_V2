@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ee9ccf6c1818ca951012ffbd9fb527de84c33378",
+  "sha": "daae34c12ee0f16500337f3386ce001ffa03b6c4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-01 23:27 UTC",
+  "generated_at": "2026-12-01 23:29 UTC",
   "files_total": 1622,
   "code_files": 1446,
-  "code_lines": 235181,
+  "code_lines": 235186,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "b494ed7940dcd6f0",
+ "facts_hash": "a1f2cd101c6227ff",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35634,7 +35634,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 9791,
+   "lines": 9796,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -110168,7 +110168,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9732,
+   "lines": 9737,
    "exports": [
     "type Json",
     "type Database",
@@ -126579,10 +126579,19 @@
   }
  },
  "git": {
-  "sha": "ee9ccf6c1818ca951012ffbd9fb527de84c33378",
+  "sha": "daae34c12ee0f16500337f3386ce001ffa03b6c4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "daae34c",
+    "date": "2026-12-01",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts derivado do banco [auto] (#640)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "ee9ccf6",
     "date": "2026-12-01",
@@ -126980,33 +126989,6 @@
      "supabase/rollbacks/20261128194000_revert_supplier_qualification_scores_tenant.sql",
      "supabase/rollbacks/20261128195000_revert_tenant_id_sem_default_invalido.sql"
     ]
-   },
-   {
-    "sha": "85e4768",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(tipos): inserts informam tenant_id e destravam o types-sync (issue #131) (#609)",
-    "files": [
-     "src/components/compras/ContractDetailsModal.tsx",
-     "src/components/compras/ContractModal.tsx",
-     "src/components/compras/PenaltyEscalationConfigPanel.tsx",
-     "src/components/compras/SupplierBonificationsPanel.tsx",
-     "src/components/compras/__tests__/contractFornecedorId.test.tsx",
-     "src/components/compras/__tests__/contratoCamposRotulos.test.tsx",
-     "src/components/compras/contract/__tests__/replaceContractItems.test.ts",
-     "src/components/compras/contract/replaceContractItems.ts",
-     "src/components/pagamentos/PagamentoDetailModal.tsx",
-     "src/hooks/useApprovalRules.ts",
-     "src/hooks/useApprovalWorkflow.ts",
-     "src/hooks/useBudgetManagement.ts",
-     "src/hooks/useContactNotes.ts",
-     "src/hooks/useDevolucoes.ts",
-     "src/hooks/useLicitacoes.ts",
-     "src/lib/tenant.ts",
-     "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
-     "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
-     "src/pages/sourcing/RFxCreate.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -127020,7 +127002,7 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    5
+    6
    ],
    [
     "bun.lock",
@@ -127039,15 +127021,7 @@
     3
    ],
    [
-    "src/components/pagamentos/PagamentoDetailModal.tsx",
-    2
-   ],
-   [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    2
-   ],
-   [
-    "src/hooks/useApprovalWorkflow.ts",
     2
    ],
    [
@@ -127056,10 +127030,6 @@
    ],
    [
     "supabase/functions/dependency-health/index.test.ts",
-    2
-   ],
-   [
-    "src/hooks/useDevolucoes.ts",
     2
    ],
    [
@@ -127088,6 +127058,18 @@
    ],
    [
     "src/components/compras/FornecedorModal.tsx",
+    1
+   ],
+   [
+    "src/components/compras/PurchaseClimateWidget.tsx",
+    1
+   ],
+   [
+    "src/components/compras/SolicitacaoCard.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
     1
    ]
   ]

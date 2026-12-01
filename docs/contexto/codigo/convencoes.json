@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): sincronizar types.ts derivado do banco [auto] (#640)",
    "chore(deps): consolida 5 bumps do dependabot com os dois lockfiles em sincronia (#639)",
    "fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)",
    "chore(db): sincronizar types.ts com o banco [auto] (#636)",
-   "fix(types): grava filtros e layout como JSON não nulo (destrava o types-sync) (#635)",
-   "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#632)"
+   "fix(types): grava filtros e layout como JSON não nulo (destrava o types-sync) (#635)"
   ]
  },
  "pr_template": null,
