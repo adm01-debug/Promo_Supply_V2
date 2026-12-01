@@ -2852,7 +2852,7 @@
    ],
    "criada_em": "20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
    "colunas_types": {
-    "aprovadores": "Json",
+    "aprovadores": "NonNullable<Json>",
     "ativo": "boolean",
     "categoria_id": "string | null",
     "cost_center_id": "string | null",
@@ -3653,6 +3653,7 @@
    "criada_em": "20260712223300_6f689f47-2c15-468b-b667-679e47facc11.sql",
    "colunas_types": {
     "action_type": "Database[\"public\"][\"Enums\"][\"audit_action_type\"]",
+    "audit_log_conteudo_canonico": "string | null",
     "created_at": "string",
     "entity_description": "string | null",
     "entity_id": "string | null",
@@ -3674,7 +3675,9 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": []
+    "so_no_types": [
+     "audit_log_conteudo_canonico"
+    ]
    },
    "usada_no_front": 1,
    "usada_em_edges": [
@@ -6658,7 +6661,7 @@
     "created_at": "string",
     "dashboard_id": "string",
     "id": "string",
-    "layout": "Json",
+    "layout": "NonNullable<Json>",
     "updated_at": "string",
     "user_id": "string"
    },
@@ -7002,7 +7005,7 @@
    "criada_em": "20260421160810_7f1de1f2-e63f-48b4-926a-0e5834584e6d.sql",
    "colunas_types": {
     "id": "boolean",
-    "payload": "Json",
+    "payload": "NonNullable<Json>",
     "updated_at": "string",
     "updated_by": "string | null"
    },
@@ -7110,7 +7113,7 @@
     "drift_count": "number",
     "generated_at": "string",
     "id": "string",
-    "payload": "Json"
+    "payload": "NonNullable<Json>"
    },
    "drift": {
     "so_na_migration": [],
@@ -7631,7 +7634,7 @@
     "change_summary": "string | null",
     "changed_at": "string",
     "changed_by": "string | null",
-    "data": "Json",
+    "data": "NonNullable<Json>",
     "entity_id": "string",
     "entity_type": "string",
     "id": "string",
@@ -9701,7 +9704,7 @@
     "finished_at": "string | null",
     "id": "string",
     "ok_count": "number",
-    "results": "Json",
+    "results": "NonNullable<Json>",
     "scan_name": "string | null",
     "scanner_name": "string | null",
     "started_at": "string",
@@ -9923,7 +9926,7 @@
     "id": "string",
     "last_error": "string | null",
     "next_attempt_at": "string",
-    "payload": "Json",
+    "payload": "NonNullable<Json>",
     "retries": "number",
     "status": "string",
     "target": "string",
@@ -14821,7 +14824,7 @@
    "colunas_types": {
     "created_at": "string",
     "entity_type": "string",
-    "filters": "Json",
+    "filters": "NonNullable<Json>",
     "id": "string",
     "is_default": "boolean",
     "name": "string",
@@ -17890,67 +17893,6 @@
    "sem_rls": false,
    "nao_usada": false
   },
-  "spot_customization_options": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "allow_full_color": "boolean",
-    "area": "string | null",
-    "component_id": "string | null",
-    "created_at": "string",
-    "hotspot": "Json",
-    "id": "string",
-    "is_default": "boolean",
-    "location_id": "string | null",
-    "max_colors": "number | null",
-    "prices": "Json",
-    "product_reference": "string",
-    "raw": "Json",
-    "service_code": "string",
-    "synced_at": "string",
-    "table_code_option": "string | null",
-    "technique_code": "string | null",
-    "technique_name": "string | null",
-    "updated_at": "string"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [
-    "trg_spot_custom_updated"
-   ],
-   "sem_rls": false,
-   "nao_usada": true
-  },
-  "spot_estoque": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "created_at": "string",
-    "id": "string",
-    "incoming_date": "string | null",
-    "incoming_quantity": "number | null",
-    "product_reference": "string | null",
-    "quantity": "number",
-    "sku": "string",
-    "synced_at": "string",
-    "updated_at": "string"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [
-    "trg_spot_estoque_updated"
-   ],
-   "sem_rls": false,
-   "nao_usada": true
-  },
   "spot_pedidos": {
    "colunas": {
     "codigo_rastreamento": {
@@ -18150,39 +18092,6 @@
    "sem_rls": false,
    "nao_usada": false
   },
-  "spot_produtos": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "brand": "string | null",
-    "catalogs": "string[]",
-    "category_name": "string | null",
-    "country_of_origin": "string | null",
-    "created_at": "string",
-    "currency": "string",
-    "description": "string | null",
-    "id": "string",
-    "main_image_url": "string | null",
-    "name": "string",
-    "raw": "Json",
-    "reference": "string",
-    "synced_at": "string",
-    "type_code_legacy": "string | null",
-    "type_code_new": "string | null",
-    "updated_at": "string"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [
-    "trg_spot_produtos_updated"
-   ],
-   "sem_rls": false,
-   "nao_usada": true
-  },
   "spot_sessions": {
    "colunas": {
     "created_at": {
@@ -18260,42 +18169,6 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
-  },
-  "spot_skus": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "capacity": "string | null",
-    "color_code": "string | null",
-    "color_hex": "string | null",
-    "color_name": "string | null",
-    "created_at": "string",
-    "handling_costs": "number | null",
-    "id": "string",
-    "image_url": "string | null",
-    "no_replenishment": "boolean",
-    "price_tiers": "Json",
-    "print_area": "string | null",
-    "product_reference": "string",
-    "raw": "Json",
-    "size": "string | null",
-    "sku": "string",
-    "synced_at": "string",
-    "table_codes_options": "string | null",
-    "updated_at": "string",
-    "your_price": "number | null"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [
-    "trg_spot_skus_updated"
-   ],
-   "sem_rls": false,
-   "nao_usada": true
   },
   "sso_configurations": {
    "colunas": {
@@ -19550,7 +19423,7 @@
     "organization_id": "string | null",
     "plan": "string",
     "razao_social": "string | null",
-    "settings": "Json",
+    "settings": "NonNullable<Json>",
     "slug": "string",
     "status": "Database[\"public\"][\"Enums\"][\"tenant_status\"]",
     "uf": "string | null",
@@ -19752,7 +19625,7 @@
    "criada_em": "20260422191619_9240a0f1-728d-427a-a76f-44cf2be7c87d.sql",
    "colunas_types": {
     "created_at": "string",
-    "filters": "Json",
+    "filters": "NonNullable<Json>",
     "id": "string",
     "scope": "string",
     "updated_at": "string",
@@ -21153,7 +21026,7 @@
    "criada_em": "20260513190856_cd1b993a-ef56-42f9-9ee8-ae7fff0e715c.sql",
    "colunas_types": {
     "completed_at": "string | null",
-    "context": "Json",
+    "context": "NonNullable<Json>",
     "current_node_id": "string | null",
     "entity_id": "string",
     "entity_type": "string",
@@ -21406,7 +21279,7 @@
    ],
    "criada_em": "20260513190856_cd1b993a-ef56-42f9-9ee8-ae7fff0e715c.sql",
    "colunas_types": {
-    "config": "Json",
+    "config": "NonNullable<Json>",
     "created_at": "string",
     "id": "string",
     "label": "string",
@@ -21830,7 +21703,7 @@
    ],
    "criada_em": "20260513190856_cd1b993a-ef56-42f9-9ee8-ae7fff0e715c.sql",
    "colunas_types": {
-    "config": "Json",
+    "config": "NonNullable<Json>",
     "created_at": "string",
     "description": "string | null",
     "id": "string",
@@ -21940,7 +21813,7 @@
     "created_at": "string",
     "error_message": "string | null",
     "id": "string",
-    "payload": "Json",
+    "payload": "NonNullable<Json>",
     "response_status": "number | null",
     "success": "boolean",
     "tenant_id": "string",
@@ -21958,30 +21831,6 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
-  },
-  "xbz_cores": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "created_at": "string",
-    "descricao": "string | null",
-    "id": "number",
-    "last_synced_at": "string",
-    "nome": "string",
-    "sigla": "string | null",
-    "updated_at": "string"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [
-    "trg_xbz_cores_updated"
-   ],
-   "sem_rls": false,
-   "nao_usada": true
   },
   "xbz_credentials": {
    "colunas": {
@@ -22136,7 +21985,7 @@
     "last_error": "string | null",
     "last_login_at": "string | null",
     "last_login_ok": "boolean | null",
-    "permissions": "Json",
+    "permissions": "NonNullable<Json>",
     "pessoa_id": "number | null",
     "portal_password_enc": "string | null",
     "portal_user_enc": "string | null",
@@ -22518,7 +22367,7 @@
     "produto_codigo_xbz": "string | null",
     "produto_nome": "string | null",
     "quantidade": "number | null",
-    "raw": "Json",
+    "raw": "NonNullable<Json>",
     "status_logistico": "string | null",
     "tenant_id": "string",
     "transportadora_nome": "string | null",
@@ -22540,76 +22389,6 @@
    ],
    "sem_rls": false,
    "nao_usada": false
-  },
-  "xbz_produto_fiscal": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "created_at": "string",
-    "id": "string",
-    "last_synced_at": "string",
-    "ncm": "string | null",
-    "notas_calculo": "string | null",
-    "percentual_ipi": "number | null",
-    "preco_base_calculo": "number | null",
-    "preco_venda": "number | null",
-    "produto_id": "number",
-    "raw": "Json",
-    "sku": "string | null",
-    "tenant_id": "string",
-    "updated_at": "string",
-    "valor_ipi": "number | null",
-    "valor_mva": "number | null",
-    "valor_st": "number | null"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [
-    "trg_xbz_produto_fiscal_updated"
-   ],
-   "sem_rls": false,
-   "nao_usada": true
-  },
-  "xbz_produtos": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "codigo_amigavel": "string | null",
-    "codigo_composto": "string | null",
-    "cor_id": "number | null",
-    "cor_nome": "string | null",
-    "created_at": "string",
-    "disponivel": "string | null",
-    "id": "string",
-    "imagem_url": "string | null",
-    "last_synced_at": "string",
-    "multiplos": "number | null",
-    "nome": "string | null",
-    "preco": "number | null",
-    "preco_ipi": "number | null",
-    "produto_id": "number",
-    "quantidade_disponivel": "number | null",
-    "raw": "Json",
-    "sku": "string | null",
-    "tenant_id": "string",
-    "updated_at": "string",
-    "venda_minima": "number | null"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [
-    "trg_xbz_produtos_updated"
-   ],
-   "sem_rls": false,
-   "nao_usada": true
   }
  },
  "tabelas_usadas_no_codigo_sem_definicao": [],

@@ -42,7 +42,7 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (96%)",
   "edge_functions": "kebab-case (98%)",
-  "tabelas": "snake_case (88%)"
+  "tabelas": "snake_case (87%)"
  },
  "barrels_index": 4,
  "extensao_componentes": [
@@ -56,11 +56,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): sincronizar types.ts com o banco [auto] (#636)",
    "fix(types): grava filtros e layout como JSON não nulo (destrava o types-sync) (#635)",
    "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#632)",
    "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#631)",
-   "feat(devolucoes): lanca entrada no estoque quando o fornecedor recebe a devolucao (#623)",
-   "chore(db): desagenda crons do catalogo SPOT e remove o espelho local (INT-01, 163-166) (#620)"
+   "feat(devolucoes): lanca entrada no estoque quando o fornecedor recebe a devolucao (#623)"
   ]
  },
  "pr_template": null,

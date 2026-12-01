@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f79706672f51c43564787b97f7f774fe18e592ce",
+  "sha": "3dc3b325e9fabdccb6c59df0b2b998dc21a4f697",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-01 21:14 UTC",
+  "generated_at": "2026-12-01 21:31 UTC",
   "files_total": 1597,
   "code_files": 1422,
-  "code_lines": 231733,
+  "code_lines": 231591,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "6aea536abe024f1a",
+ "facts_hash": "364350f3de41e0b4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -12153,6 +12153,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
+     },
+     {
+      "name": "audit_log_conteudo_canonico",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -35358,7 +35365,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 9933,
+   "lines": 9791,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -108905,7 +108912,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9874,
+   "lines": 9732,
    "exports": [
     "type Json",
     "type Database",
@@ -125113,10 +125120,19 @@
   }
  },
  "git": {
-  "sha": "f79706672f51c43564787b97f7f774fe18e592ce",
+  "sha": "3dc3b325e9fabdccb6c59df0b2b998dc21a4f697",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3dc3b32",
+    "date": "2026-12-01",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#636)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "f797066",
     "date": "2026-12-01",
@@ -125461,23 +125477,12 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "a498bae",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(edge): responses deriva o CORS da requisicao e a constante estatica sai do _shared (#605)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/cors-allowlist.test.ts",
-     "supabase/functions/_shared/security.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
+    10
    ],
    [
     "AGENTS.md",
@@ -125485,7 +125490,7 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    5
+    6
    ],
    [
     "bun.lock",

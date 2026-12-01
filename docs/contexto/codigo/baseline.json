@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f79706672f51c43564787b97f7f774fe18e592ce",
+  "commit": "3dc3b325e9fabdccb6c59df0b2b998dc21a4f697",
   "branch": "main",
-  "data_commit": "2026-12-01T18:13:52-03:00",
+  "data_commit": "2026-12-01T18:31:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3dc3b32",
+    "data": "2026-12-01",
+    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#636)"
+   },
    {
     "sha": "f797066",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "675838c",
     "data": "2026-11-26",
     "assunto": "fix(orcamento): trava de orcamento le department_budgets (#606)"
-   },
-   {
-    "sha": "416e381",
-    "data": "2026-11-26",
-    "assunto": "fix(alertas): claim atomico da fila do alert-dispatcher (#596)"
    }
   ],
   "arquivos_mudados_7d": 400,
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "bun.lock",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 282
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 11
+    "commits": 12
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1596,
   "arquivos_codigo": 971,
-  "linhas_codigo": 193057,
+  "linhas_codigo": 192915,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -325,7 +325,7 @@
   "componentes": 329,
   "hooks": 95,
   "edge_functions": 41,
-  "tabelas": 154,
+  "tabelas": 147,
   "migrations": 388,
   "cron_jobs": 80,
   "testes": 327,
@@ -444,7 +444,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 9933
+   "linhas": 9791
   },
   "src/lib": {
    "arquivos": 64,
@@ -550,7 +550,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9874
+   "linhas": 9732
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -722,6 +722,7 @@
    "approval_steps",
    "approval_workflows",
    "auction_bids",
+   "audit_logs",
    "budget_transactions",
    "categorias",
    "category_strategies",
