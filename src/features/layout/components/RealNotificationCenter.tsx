@@ -1,6 +1,9 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { openExternalUrl } from '@/lib/security';
-import { Bell, BellRing, Check, Trash2, Volume2, VolumeX, Settings, ExternalLink, X } from 'lucide-react';
+import { toast } from '@/lib/feedbackToast';
+import { resolverDestinoNotificacao } from '@/features/layout/destinoNotificacao';
+import { Bell, BellRing, Check, Trash2, Volume2, VolumeX, Settings, ExternalLink, ArrowRight, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -49,9 +52,15 @@ interface NotificationItemProps {
   notification: Notification;
   onMarkAsRead: (id: string) => void;
   onRemove: (id: string) => void;
+  /** Navegacao interna fica com o pai, que e quem fecha o popover. */
+  onAbrirInterno: (path: string) => void;
 }
 
-function NotificationItem({ notification, onMarkAsRead, onRemove }: NotificationItemProps) {
+function NotificationItem({ notification, onMarkAsRead, onRemove, onAbrirInterno }: NotificationItemProps) {
+  const destino = resolverDestinoNotificacao(
+    notification.action_url,
+    typeof window === 'undefined' ? '' : window.location.host,
+  );
   const config = typeConfig[notification.type] || typeConfig["system"];
   const priority = priorityConfig[notification.priority];
 
@@ -88,14 +97,43 @@ function NotificationItem({ notification, onMarkAsRead, onRemove }: Notification
               })}
             </span>
             <div className="flex items-center gap-1">
-              {notification.action_url && (
+              {/* QA-032/033: `action_url` ia direto para `openExternalUrl`, que faz
+                  `new URL(raw)` e portanto ESTOURA para caminho relativo -- o catch
+                  engolia e o botao nao fazia nada. Medido em producao: 149 de 149
+                  action_url sao relativos, ou seja 100% dos links estavam mortos.
+                  Agora caminho do app navega por dentro, host de fora e bloqueado
+                  com aviso (antes qualquer https passava). */}
+              {destino && (
                 <Button
                   variant="ghost"
                   size="icon"
                   className="h-6 w-6"
-                  onClick={() => openExternalUrl(notification.action_url)}
+                  aria-label={
+                    destino.tipo === 'interno'
+                      ? 'Abrir a tela desta notificação'
+                      : destino.tipo === 'externo'
+                        ? 'Abrir o link desta notificação em outra aba'
+                        : 'Link desta notificação bloqueado'
+                  }
+                  onClick={() => {
+                    if (destino.tipo === 'interno') {
+                      onAbrirInterno(destino.path);
+                      return;
+                    }
+                    if (destino.tipo === 'externo') {
+                      openExternalUrl(destino.url);
+                      return;
+                    }
+                    toast.error('Link desta notificação bloqueado por segurança.', {
+                      description: destino.motivo,
+                    });
+                  }}
                 >
-                  <ExternalLink className="h-3 w-3" />
+                  {destino.tipo === 'interno' ? (
+                    <ArrowRight className="h-3 w-3" />
+                  ) : (
+                    <ExternalLink className="h-3 w-3" />
+                  )}
                 </Button>
               )}
               {!notification.read && (
@@ -140,9 +178,18 @@ export function RealNotificationCenter() {
   } = useRealPushNotifications();
 
   const [activeTab, setActiveTab] = useState('notifications');
+  // Popover controlado: ao navegar para a tela da notificacao, o painel precisa
+  // fechar -- com ele aberto por cima, o usuario clica e parece que nada ocorreu.
+  const [painelAberto, setPainelAberto] = useState(false);
+  const navigate = useNavigate();
+
+  const abrirInterno = (path: string) => {
+    setPainelAberto(false);
+    navigate(path);
+  };
 
   return (
-    <Popover>
+    <Popover open={painelAberto} onOpenChange={setPainelAberto}>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" className="relative">
           <span className="inline-flex items-center relative">
@@ -229,6 +276,7 @@ export function RealNotificationCenter() {
                     notification={notification}
                     onMarkAsRead={markAsRead}
                     onRemove={removeNotification}
+                    onAbrirInterno={abrirInterno}
                   />
                 ))
               )}
