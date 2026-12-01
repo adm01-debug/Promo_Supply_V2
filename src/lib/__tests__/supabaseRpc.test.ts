@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   rpcCurrentTenantId,
@@ -47,37 +49,38 @@ describe('supabaseRpc typed wrappers', () => {
   });
 
   it('rpcCheckBudgetAvailability → correct name and params', async () => {
-    const params = { p_valor: 500, p_tenant_id: 'tenant1', p_categoria_id: 'cat1' };
+    // Assinatura real: (p_cost_center_id uuid, p_valor numeric, p_data date).
+    const params = { p_cost_center_id: 'cc1', p_valor: 500, p_data: '2026-12-01' };
     await rpcCheckBudgetAvailability(supabase, params);
     expect(mockRpc).toHaveBeenCalledWith('check_budget_availability', params);
   });
 
   it('rpcGetSolicitacoesKpis → correct name and params', async () => {
-    const params = { p_tenant_id: 't1', p_period: 'monthly' };
+    const params = { p_organization_id: 'org1', p_empresa_ids: ['t1'] };
     await rpcGetSolicitacoesKpis(supabase, params);
     expect(mockRpc).toHaveBeenCalledWith('get_solicitacoes_kpis', params);
   });
 
   it('rpcGetPedidosKpis → correct name and params', async () => {
-    const params = { p_period: '2024-Q1' };
+    const params = { p_organization_id: 'org1' };
     await rpcGetPedidosKpis(supabase, params);
     expect(mockRpc).toHaveBeenCalledWith('get_pedidos_kpis', params);
   });
 
   it('rpcGetComprasDashboardMetrics → correct name and params', async () => {
-    const params = { p_start_date: '2024-01-01', p_end_date: '2024-12-31' };
+    const params = { p_organization_id: 'org1', p_period: '6m', p_empresa_ids: ['t1', 't2'] };
     await rpcGetComprasDashboardMetrics(supabase, params);
     expect(mockRpc).toHaveBeenCalledWith('get_compras_dashboard_metrics', params);
   });
 
   it('rpcGetFornecedoresKpis → correct name and params', async () => {
-    const params = { p_tenant_id: 't1' };
+    const params = { p_organization_id: 'org1' };
     await rpcGetFornecedoresKpis(supabase, params);
     expect(mockRpc).toHaveBeenCalledWith('get_fornecedores_kpis', params);
   });
 
   it('rpcGetPagamentosKpis → correct name and params', async () => {
-    const params = { p_tenant_id: 't2', p_period: 'weekly' };
+    const params = { p_organization_id: 'org1', p_empresa_ids: ['t2'] };
     await rpcGetPagamentosKpis(supabase, params);
     expect(mockRpc).toHaveBeenCalledWith('get_pagamentos_kpis', params);
   });
@@ -167,5 +170,48 @@ describe('supabaseRpc typed wrappers', () => {
     await rpcCurrentTenantId(supabase);
     await rpcHasRole(supabase, { _user_id: 'u', _role: 'r' });
     expect(mockRpc).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('supabaseRpc — assinaturas conferem com o corpo em producao', () => {
+  /**
+   * Os wrappers declaravam `p_tenant_id`/`p_period`/`p_start_date`/`p_end_date`,
+   * que nenhuma dessas funcoes tem no banco. O `.rpc()` e tipado por cast, entao
+   * o TypeScript nao reclamava: quem aceitasse o convite do cabecalho do arquivo
+   * ("call sites can migrate incrementally") trocaria uma chamada que funciona
+   * por uma que o PostgREST recusa em runtime. Este teste le o arquivo e exige o
+   * nome real de cada parametro.
+   */
+  const fonte = readFileSync(resolve(process.cwd(), 'src/lib/supabaseRpc.ts'), 'utf-8');
+
+  it('nenhum wrapper de KPI/orcamento declara p_tenant_id', () => {
+    const inicio = fonte.indexOf('export function rpcCheckBudgetAvailability(');
+    const fim = fonte.indexOf('export function rpcFindApprovalRule(');
+    const bloco = fonte.slice(inicio, fim > inicio ? fim : undefined);
+    expect(bloco).not.toContain('p_tenant_id');
+    expect(bloco).not.toContain('p_start_date');
+    expect(bloco).not.toContain('p_end_date');
+  });
+
+  it('as seis funcoes usam os parametros reais', () => {
+    expect(fonte).toContain('p_cost_center_id: string;');
+    for (const trecho of [
+      'get_solicitacoes_kpis',
+      'get_pedidos_kpis',
+      'get_pagamentos_kpis',
+      'get_fornecedores_kpis',
+      'get_compras_dashboard_metrics',
+    ]) {
+      const i = fonte.indexOf(`supabase.rpc("${trecho}"`);
+      expect(i, trecho).toBeGreaterThan(0);
+      // O bloco da funcao que contem essa chamada tem de declarar p_organization_id.
+      const inicioFn = fonte.lastIndexOf('export function', i);
+      expect(fonte.slice(inicioFn, i), trecho).toContain('p_organization_id: string;');
+    }
+  });
+
+  it('o recorte por empresa esta disponivel nos cinco wrappers de KPI', () => {
+    const ocorrencias = fonte.split('p_empresa_ids?: string[]').length - 1;
+    expect(ocorrencias).toBe(5);
   });
 });

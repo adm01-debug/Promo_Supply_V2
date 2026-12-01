@@ -94,13 +94,36 @@ export function rpcGenerateSequentialNumber(
   return supabase.rpc("generate_sequential_number", params) as unknown as RpcResult<string>;
 }
 
+/**
+ * ATENCAO (corrigido nesta rodada): os seis wrappers abaixo declaravam
+ * `p_tenant_id`/`p_period`/`p_start_date`/`p_end_date`, parametros que NENHUMA
+ * dessas funcoes tem no banco. Como o `.rpc()` e tipado por cast, o TypeScript
+ * nao reclamava: quem aceitasse o convite do cabecalho deste arquivo ("call
+ * sites can migrate incrementally") trocaria uma chamada que funciona por uma
+ * que o PostgREST recusa em runtime (`PGRST202`, sem candidato para a
+ * assinatura). Conferido contra o corpo em producao (snapshot `origin/contexto`,
+ * `docs/contexto/supabase/functions/public/`):
+ *
+ *   check_budget_availability(p_cost_center_id uuid, p_valor numeric, p_data date)
+ *   get_solicitacoes_kpis(p_organization_id uuid, p_empresa_ids uuid[])
+ *   get_pedidos_kpis(p_organization_id uuid, p_empresa_ids uuid[])
+ *   get_pagamentos_kpis(p_organization_id uuid, p_empresa_ids uuid[])
+ *   get_fornecedores_kpis(p_organization_id uuid, p_empresa_ids uuid[])
+ *   get_compras_dashboard_metrics(p_organization_id uuid, p_period text,
+ *                                 p_category_id uuid, p_supplier_id uuid,
+ *                                 p_empresa_ids uuid[])
+ *
+ * `p_empresa_ids` chega com a migration `20261201220000` e tem DEFAULT NULL:
+ * omitir o campo mantem o comportamento de antes dela.
+ */
+
 export function rpcCheckBudgetAvailability(
   supabase: SupabaseClient,
   params: {
-    p_tenant_id?: string;
-    p_categoria_id?: string;
+    p_cost_center_id: string;
     p_valor: number;
-    p_period?: string;
+    /** `YYYY-MM-DD`; omitido usa CURRENT_DATE no banco. */
+    p_data?: string;
   },
 ): RpcResult<BudgetAvailability> {
   return supabase.rpc("check_budget_availability", params) as unknown as RpcResult<BudgetAvailability>;
@@ -108,35 +131,42 @@ export function rpcCheckBudgetAvailability(
 
 export function rpcGetSolicitacoesKpis(
   supabase: SupabaseClient,
-  params: { p_tenant_id?: string; p_period?: string },
+  params: { p_organization_id: string; p_empresa_ids?: string[] },
 ): RpcResult<KpiMetrics> {
   return supabase.rpc("get_solicitacoes_kpis", params) as unknown as RpcResult<KpiMetrics>;
 }
 
 export function rpcGetPedidosKpis(
   supabase: SupabaseClient,
-  params: { p_tenant_id?: string; p_period?: string },
+  params: { p_organization_id: string; p_empresa_ids?: string[] },
 ): RpcResult<KpiMetrics> {
   return supabase.rpc("get_pedidos_kpis", params) as unknown as RpcResult<KpiMetrics>;
 }
 
 export function rpcGetComprasDashboardMetrics(
   supabase: SupabaseClient,
-  params: { p_tenant_id?: string; p_start_date?: string; p_end_date?: string },
+  params: {
+    p_organization_id: string;
+    /** '1m' | '3m' | '6m' | '1y'; omitido usa '6m'. */
+    p_period?: string;
+    p_category_id?: string;
+    p_supplier_id?: string;
+    p_empresa_ids?: string[];
+  },
 ): RpcResult<KpiMetrics> {
   return supabase.rpc("get_compras_dashboard_metrics", params) as unknown as RpcResult<KpiMetrics>;
 }
 
 export function rpcGetFornecedoresKpis(
   supabase: SupabaseClient,
-  params: { p_tenant_id?: string },
+  params: { p_organization_id: string; p_empresa_ids?: string[] },
 ): RpcResult<KpiMetrics> {
   return supabase.rpc("get_fornecedores_kpis", params) as unknown as RpcResult<KpiMetrics>;
 }
 
 export function rpcGetPagamentosKpis(
   supabase: SupabaseClient,
-  params: { p_tenant_id?: string; p_period?: string },
+  params: { p_organization_id: string; p_empresa_ids?: string[] },
 ): RpcResult<KpiMetrics> {
   return supabase.rpc("get_pagamentos_kpis", params) as unknown as RpcResult<KpiMetrics>;
 }
