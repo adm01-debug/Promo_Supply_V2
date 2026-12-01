@@ -111,7 +111,19 @@ interface Props {
       if (uploadError) throw uploadError;
 
       // Bucket privado: grava o caminho; a leitura gera URL assinada (resolveStoredFileUrl).
-      await supabase.from('pagamentos').update({ comprovante_url: path }).eq('id', pagamento.id);
+      // QA-084/124 (mesma classe): sem conferir erro e linhas afetadas, a RLS
+      // barrava o UPDATE em silencio -- o arquivo ficava no storage, o pagamento
+      // nao apontava para ele e a tela dizia "Comprovante enviado!". O anexo
+      // sumia da tela e ninguem sabia por que.
+      const { data: comprovanteAfetado, error: comprovanteError } = await supabase
+        .from('pagamentos')
+        .update({ comprovante_url: path })
+        .eq('id', pagamento.id)
+        .select('id');
+      if (comprovanteError) throw comprovanteError;
+      if (!comprovanteAfetado || comprovanteAfetado.length === 0) {
+        throw new Error('O arquivo subiu, mas o pagamento não foi atualizado: sem permissão para alterá-lo.');
+      }
       
       // Log in payment history
       await supabase.from('payment_history').insert({
@@ -155,21 +167,37 @@ interface Props {
 
     try {
       // Update credit
-      const { error: creditError } = await supabase
+      // QA-084/124: `.select('id')` e obrigatorio nos dois UPDATE. A RLS barra a
+      // linha EM SILENCIO -- 0 linhas e nenhum erro -- entao, sem conferir, o
+      // credito saia da conta do fornecedor (ou o pagamento era abatido) e o
+      // outro lado ficava intacto, com toast de sucesso. Mesmo padrao de
+      // `usePagamentos.ts:198-205` e `useDevolucoes.ts:361-372`.
+      const { data: creditoAfetado, error: creditError } = await supabase
         .from('creditos_fornecedor')
         .update({
           ...calcularAbatimentoCredito({ saldo: creditSaldo, valor_utilizado: valorUtilizadoAtual }, aplicar),
           utilizado_em_pagamento_id: pagamento.id,
         })
-        .eq('id', credito.id);
+        .eq('id', credito.id)
+        .select('id');
       if (creditError) throw creditError;
+      if (!creditoAfetado || creditoAfetado.length === 0) {
+        throw new Error('Nada foi gravado no crédito: registro inexistente ou sem permissão.');
+      }
 
       // Update pagamento
-      const { error: pagamentoError } = await supabase.from('pagamentos').update({
+      const { data: pagamentoAfetado, error: pagamentoErrorBruto } = await supabase.from('pagamentos').update({
         valor_pago: novoValorPago,
         status: novoStatus,
         data_pagamento: novoStatus === 'pago' ? new Date().toISOString().split('T')[0] : pagamento.data_pagamento,
-      }).eq('id', pagamento.id);
+      }).eq('id', pagamento.id).select('id');
+
+      // 0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara.
+      const pagamentoError = pagamentoErrorBruto ?? (
+        !pagamentoAfetado || pagamentoAfetado.length === 0
+          ? { message: 'Nada foi gravado no pagamento: sem permissão para alterá-lo.' }
+          : null
+      );
 
       if (pagamentoError) {
         // Estorna o credito: sem isso ele saia da conta do fornecedor e o

@@ -53,6 +53,7 @@ import { useAuth } from "@/features/auth";
 import type { AppRole } from "@/features/auth";
 import { useCriticalAlertsBadge } from "@/hooks/useCriticalAlertsBadge";
 import { useSidebarBadges } from "@/hooks/useSidebarBadges";
+import { PAPEIS_POR_HREF } from "@/routes/papeisPorRota";
 
 interface NavItemDef {
   title: string;
@@ -309,9 +310,14 @@ const SidebarSection = ({
     badgesUnavailable?: boolean;
   hasRole: (role: AppRole | AppRole[]) => boolean;
 }) => {
-  const visibleItems = section.items.filter(
-    (item) => !item.requiredRole || hasRole(item.requiredRole)
-  );
+  // QA-016/017: o papel exigido vem do mesmo mapa que a rota usa
+  // (`PAPEIS_POR_HREF`), e nao de uma segunda decisao escrita aqui. /aprovacoes
+  // e /auditoria apareciam para todo mundo embora `ProtectedRoute` ja barrasse:
+  // o usuario clicava e batia na tela de acesso negado.
+  const visibleItems = section.items.filter((item) => {
+    const papeis = item.requiredRole ?? PAPEIS_POR_HREF[item.href];
+    return !papeis || hasRole(papeis);
+  });
   if (visibleItems.length === 0) return null;
 
   return (

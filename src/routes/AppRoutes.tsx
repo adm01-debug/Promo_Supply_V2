@@ -1,12 +1,20 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute";
-import type { AppRole } from "@/features/auth/types/authRoles";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 
 import { Shell } from "@/features/layout/components/Shell";
 import { RouteSkeleton } from "@/components/navigation/RouteSkeleton";
 import { PageLoader } from "@/features/layout/components/PageLoader";
+import {
+  ROLES_ADMIN,
+  ROLES_APROVACAO,
+  ROLES_CONTRATO,
+  ROLES_FINANCEIRO,
+  ROLES_LICITACAO,
+  ROLES_ORCAMENTO,
+  ROLES_ORDEM,
+} from "@/routes/papeisPorRota";
 
 // Lazy load all pages
 const ComprasDashboard = lazy(() => import("@/pages/dashboard/ComprasDashboard"));
@@ -71,17 +79,8 @@ const NotFound = lazy(() => import("@/pages/NotFound"));
 /** Harness dev-only usado pelos testes E2E do painel de rede XBZ. */
 const XbzNetworkPanelHarness = lazy(() => import("@/pages/dev/XbzNetworkPanelHarness"));
 
-/**
- * Papéis exigidos por rota, derivados das policies de RLS de `SELECT` vigentes.
- * Rotas sem `requiredRole` continuam acessíveis a qualquer sessão autenticada.
- */
-const ROLES_ORDEM: AppRole[] = ["admin", "coordinator", "buyer", "finance"];
-const ROLES_FINANCEIRO: AppRole[] = ["admin", "coordinator", "finance", "buyer"];
-const ROLES_CONTRATO: AppRole[] = ["admin", "coordinator", "finance", "buyer"];
-const ROLES_APROVACAO: AppRole[] = ["admin", "coordinator", "finance"];
-const ROLES_ORCAMENTO: AppRole[] = ["admin", "coordinator", "finance"];
-const ROLES_ADMIN: AppRole[] = ["admin"];
-const ROLES_LICITACAO: AppRole[] = ["admin", "coordinator"];
+// QA-016/017: as constantes de papel por rota vivem em `papeisPorRota.ts`, para
+// o menu lateral ler a MESMA lista em vez de repetir a decisao a mao.
 
 export const AnimatedRoutes = () => {
   const location = useLocation();
