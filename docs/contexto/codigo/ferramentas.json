@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (896)",
-   "SQL (449)",
-   "Markdown (101)",
-   "JavaScript (72)",
+   "TypeScript (911)",
+   "SQL (457)",
+   "Markdown (102)",
+   "JavaScript (73)",
    "JSON (25)",
    "YAML (17)",
    "Shell (7)",
@@ -649,6 +649,11 @@
    "arquivo": "docs/auditoria-implementacao-261120.md",
    "titulo": "Auditoria: o que foi planejado × o que está implementado — Promo Supply V2",
    "linhas": 1286
+  },
+  {
+   "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
+   "titulo": "Revalidação da auditoria \"planejado × implementado\" — 2026-11-29",
+   "linhas": 1012
   },
   {
    "arquivo": "docs/prod-readiness.md",

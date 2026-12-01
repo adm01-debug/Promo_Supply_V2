@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3dc3b325e9fabdccb6c59df0b2b998dc21a4f697",
+  "sha": "1530a9237d5fd509b08bf164f3159b3994ece45e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-01 21:31 UTC",
-  "files_total": 1597,
-  "code_files": 1422,
-  "code_lines": 231591,
+  "generated_at": "2026-12-01 22:53 UTC",
+  "files_total": 1622,
+  "code_files": 1446,
+  "code_lines": 235181,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "364350f3de41e0b4",
+ "facts_hash": "fa95e74dd7a4cee8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,10 +277,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 453,
-   ".sql": 449,
-   ".tsx": 443,
-   ".mjs": 69,
+   ".ts": 466,
+   ".sql": 457,
+   ".tsx": 445,
+   ".mjs": 70,
    ".py": 5,
    ".js": 3
   },
@@ -19558,106 +19558,6 @@
      "estoque"
     ]
    },
-   "get_pagamentos_kpis": {
-    "args": "p_organization_id uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE result JSONB; v_hoje DATE := CURRENT_DATE; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado', 'agendado')), 'atrasados', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado') AND data_vencimento < v_hoje), 'pagos', COUNT(*) FILTER (WHERE status = 'pago'), 'valorPendente', COALESCE(SUM(valor - COALESCE(valor_pago, 0)) FILTER (WHERE status NOT IN ('pago', 'cancelado')), 0), 'valorPago', COALESCE(SUM(valor) FILTER (WHERE status = 'pago'), 0) ) INTO result FROM pagamentos WHERE organi …",
-    "raises": [
-     "forbidden"
-    ],
-    "tables": [
-     "get_user_grupo_id",
-     "pagamentos",
-     "result"
-    ]
-   },
-   "get_fornecedores_kpis": {
-    "args": "p_organization_id uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'ativos', COUNT(*) FILTER (WHERE status = 'ativo'), 'integradosApi', COUNT(*) FILTER (WHERE integrado_api = true), 'mediaAvaliacao', COALESCE(AVG(avaliacao), 0) ) INTO result FROM fornecedores WHERE organization_id = p_organization_id; RETURN result; END;",
-    "raises": [
-     "forbidden"
-    ],
-    "tables": [
-     "fornecedores",
-     "get_user_grupo_id",
-     "result"
-    ]
-   },
-   "get_compras_dashboard_metrics": {
-    "args": "p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261113123531_compras_dashboard_backlog_rotulos.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_now TIMESTAMP WITH TIME ZONE := NOW(); v_interval INTERVAL; v_start_date TIMESTAMP WITH TIME ZONE; v_prev_start TIMESTAMP WITH TIME ZONE; v_kpis JSONB; v_pipeline JSONB; v_trends JSONB; v_top_categories JSONB; v_urgent_items JSONB; v_cotacao_status JSONB; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '42501'; END IF; IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; v_interval := CASE p_period WHEN '1m' THEN INTERVAL '1 month' WHEN '3m' THEN INTERVAL '3 months' WHEN '1y' THEN INTERVAL '1 year' ELSE INTERVAL '6 months' END; v_start_date := date_trunc('day', v_now) …",
-    "raises": [
-     "not authenticated",
-     "forbidden"
-    ],
-    "tables": [
-     "categorias",
-     "cotacoes",
-     "generate_series",
-     "get_user_grupo_id",
-     "m",
-     "pagamentos",
-     "ped",
-     "pedidos",
-     "sol",
-     "sol_agg",
-     "solicitacoes",
-     "v_cotacao_status",
-     "v_kpis",
-     "v_pipeline",
-     "v_top_categories",
-     "v_trends",
-     "v_urgent_items"
-    ]
-   },
-   "get_pedidos_kpis": {
-    "args": "p_organization_id uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado')), 'emTransito', COUNT(*) FILTER (WHERE status IN ('em_transito', 'enviado')), 'entregues', COUNT(*) FILTER (WHERE status = 'entregue'), 'valorTotal', COALESCE(SUM(valor_total), 0) ) INTO result FROM pedidos WHERE organization_id = p_organization_id; RETURN result; END;",
-    "raises": [
-     "forbidden"
-    ],
-    "tables": [
-     "get_user_grupo_id",
-     "pedidos",
-     "result"
-    ]
-   },
-   "get_solicitacoes_kpis": {
-    "args": "p_organization_id uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status = 'pendente'), 'emCotacao', COUNT(*) FILTER (WHERE status = 'em_cotacao'), 'aprovadas', COUNT(*) FILTER (WHERE status = 'aprovada'), 'concluidas', COUNT(*) FILTER (WHERE status = 'concluida'), 'valorTotal', COALESCE(SUM(valor_estimado), 0) ) INTO result FROM solicitacoes WHERE organization_id = p_organization_id; RETURN result; END;",
-    "raises": [
-     "forbidden"
-    ],
-    "tables": [
-     "get_user_grupo_id",
-     "result",
-     "solicitacoes"
-    ]
-   },
    "check_telemetry_alerts": {
     "args": "",
     "returns": "trigger",
@@ -21353,26 +21253,6 @@
      "v_resolved"
     ]
    },
-   "get_compras_sla_metrics": {
-    "args": "p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261123093000_sla_real_no_dashboard.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_now TIMESTAMPTZ := NOW(); v_interval INTERVAL; v_start_date TIMESTAMPTZ; v_prev_start TIMESTAMPTZ; v_sla JSONB; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '42501'; END IF; IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; v_interval := CASE p_period WHEN '1m' THEN INTERVAL '1 month' WHEN '3m' THEN INTERVAL '3 months' WHEN '1y' THEN INTERVAL '1 year' ELSE INTERVAL '6 months' END; v_start_date := date_trunc('day', v_now) - v_interval; v_prev_start := v_start_date - v_interval; WITH base AS ( SELECT GREATEST(p.data_entrega - s.data_necessidade, 0) AS dias_atraso, …",
-    "raises": [
-     "not authenticated",
-     "forbidden"
-    ],
-    "tables": [
-     "base",
-     "get_user_grupo_id",
-     "pedidos",
-     "solicitacoes",
-     "v_sla"
-    ]
-   },
    "get_my_permissions": {
     "args": "",
     "returns": "TABLE(module TEXT, action TEXT)",
@@ -21439,17 +21319,20 @@
     "tables": []
    },
    "check_budget_availability": {
-    "args": "p_cost_center_id UUID, p_valor DECIMAL",
-    "returns": "JSON",
+    "args": "p_cost_center_id uuid, p_valor numeric, p_data date DEFAULT CURRENT_DATE",
+    "returns": "json",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql",
+    "src": "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_total DECIMAL; v_committed DECIMAL; v_used DECIMAL; v_available DECIMAL; v_cc_name TEXT; BEGIN SELECT name, COALESCE(total_budget, 0), COALESCE(committed_amount, 0), COALESCE(used_amount, 0) INTO v_cc_name, v_total, v_committed, v_used FROM public.cost_centers WHERE id = p_cost_center_id; v_available := v_total - (v_committed + v_used); IF v_available >= p_valor THEN RETURN json_build_object( 'available', true, 'has_budget', v_total > 0, 'budget_total', v_total, 'budget_available', v_available, 'message', 'Saldo disponível no centro de custo ' || v_cc_name ); ELSE RETURN json_build_object( 'available', false, 'has_budget', v_total > 0, 'budget_total', v_total, 'budget_available', v …",
+    "search_path": true,
+    "body": "DECLARE v_ano INTEGER := EXTRACT(YEAR FROM COALESCE(p_data, CURRENT_DATE))::INTEGER; v_cc_name TEXT; v_total NUMERIC; v_committed NUMERIC; v_used NUMERIC; v_available NUMERIC; v_source TEXT; v_valor NUMERIC := COALESCE(p_valor, 0); BEGIN SELECT c.name INTO v_cc_name FROM public.cost_centers c WHERE c.id = p_cost_center_id; SELECT COALESCE(b.valor_total, 0), COALESCE(b.valor_comprometido, 0), COALESCE(b.valor_utilizado, 0) INTO v_total, v_committed, v_used FROM public.department_budgets b WHERE b.cost_center_id = p_cost_center_id AND b.ano = v_ano AND b.mes IS NULL ORDER BY b.updated_at DESC LIMIT 1; IF FOUND THEN v_source := 'department_budgets_ano'; ELSE SELECT COALESCE(c.total_budget, 0), …",
     "raises": [],
     "tables": [
+     "COALESCE",
      "cost_centers",
-     "v_cc_name"
+     "department_budgets",
+     "v_cc_name",
+     "v_total"
     ]
    },
    "execute_read_query": {
@@ -21478,6 +21361,143 @@
     "body": "DECLARE result jsonb; BEGIN EXECUTE 'SELECT jsonb_agg(t) FROM (' || sql_query || ') t' INTO result; RETURN coalesce(result, '[]'::jsonb); END;",
     "raises": [],
     "tables": [
+     "result"
+    ]
+   },
+   "guard_pedido_exige_solicitacao_aprovada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status TEXT; BEGIN IF NEW.solicitacao_id IS NULL THEN RETURN NEW; END IF; IF current_user NOT IN ('authenticated', 'anon') THEN RETURN NEW; END IF; SELECT s.status INTO v_status FROM public.solicitacoes s WHERE s.id = NEW.solicitacao_id; IF v_status IS NULL THEN RAISE EXCEPTION 'Solicitacao % nao encontrada para a ordem de compra', NEW.solicitacao_id USING ERRCODE = '23503'; END IF; IF v_status NOT IN ('aprovada', 'em_andamento') THEN RAISE EXCEPTION 'Ordem de compra exige solicitacao aprovada (solicitacao % esta em %)', NEW.solicitacao_id, v_status USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "raises": [
+     "Solicitacao % nao encontrada para a ordem de compra",
+     "Ordem de compra exige solicitacao aprovada (solicitacao % esta em %)"
+    ],
+    "tables": [
+     "solicitacoes",
+     "v_status"
+    ]
+   },
+   "get_compras_dashboard_metrics": {
+    "args": "p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_now TIMESTAMP WITH TIME ZONE := NOW(); v_interval INTERVAL; v_start_date TIMESTAMP WITH TIME ZONE; v_prev_start TIMESTAMP WITH TIME ZONE; v_kpis JSONB; v_pipeline JSONB; v_trends JSONB; v_top_categories JSONB; v_urgent_items JSONB; v_cotacao_status JSONB; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '42501'; END IF; IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; v_interval := CASE p_period WHEN '1m' THEN INTERVAL '1 month' WHEN '3m' THEN INTERVAL '3 months' WHEN '1y' THEN INTERVAL '1 year' ELSE INTERVAL '6 months' END; v_start_date := date_trunc('day', v_now) …",
+    "raises": [
+     "not authenticated",
+     "forbidden"
+    ],
+    "tables": [
+     "categorias",
+     "cotacoes",
+     "generate_series",
+     "get_user_grupo_id",
+     "m",
+     "pagamentos",
+     "ped",
+     "pedidos",
+     "sol",
+     "sol_agg",
+     "solicitacoes",
+     "v_cotacao_status",
+     "v_kpis",
+     "v_pipeline",
+     "v_top_categories",
+     "v_trends",
+     "v_urgent_items"
+    ]
+   },
+   "get_compras_sla_metrics": {
+    "args": "p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_now TIMESTAMPTZ := NOW(); v_interval INTERVAL; v_start_date TIMESTAMPTZ; v_prev_start TIMESTAMPTZ; v_sla JSONB; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '42501'; END IF; IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; v_interval := CASE p_period WHEN '1m' THEN INTERVAL '1 month' WHEN '3m' THEN INTERVAL '3 months' WHEN '1y' THEN INTERVAL '1 year' ELSE INTERVAL '6 months' END; v_start_date := date_trunc('day', v_now) - v_interval; v_prev_start := v_start_date - v_interval; WITH base AS ( SELECT GREATEST(p.data_entrega - s.data_necessidade, 0) AS dias_atraso, …",
+    "raises": [
+     "not authenticated",
+     "forbidden"
+    ],
+    "tables": [
+     "base",
+     "get_user_grupo_id",
+     "pedidos",
+     "solicitacoes",
+     "v_sla"
+    ]
+   },
+   "get_pedidos_kpis": {
+    "args": "p_organization_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado')), 'emTransito', COUNT(*) FILTER (WHERE status IN ('em_transito', 'enviado')), 'entregues', COUNT(*) FILTER (WHERE status = 'entregue'), 'valorTotal', COALESCE(SUM(valor_total), 0) ) INTO result FROM pedidos WHERE organization_id = p_organization_id; RETURN result; END;",
+    "raises": [
+     "forbidden"
+    ],
+    "tables": [
+     "get_user_grupo_id",
+     "pedidos",
+     "result"
+    ]
+   },
+   "get_solicitacoes_kpis": {
+    "args": "p_organization_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status = 'pendente'), 'emCotacao', COUNT(*) FILTER (WHERE status = 'em_cotacao'), 'aprovadas', COUNT(*) FILTER (WHERE status = 'aprovada'), 'concluidas', COUNT(*) FILTER (WHERE status = 'concluida'), 'valorTotal', COALESCE(SUM(valor_estimado), 0) ) INTO result FROM solicitacoes WHERE organization_id = p_organization_id; RETURN result; END;",
+    "raises": [
+     "forbidden"
+    ],
+    "tables": [
+     "get_user_grupo_id",
+     "result",
+     "solicitacoes"
+    ]
+   },
+   "get_pagamentos_kpis": {
+    "args": "p_organization_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE result JSONB; v_hoje DATE := CURRENT_DATE; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado', 'agendado')), 'atrasados', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado') AND data_vencimento < v_hoje), 'pagos', COUNT(*) FILTER (WHERE status = 'pago'), 'valorPendente', COALESCE(SUM(valor - COALESCE(valor_pago, 0)) FILTER (WHERE status NOT IN ('pago', 'cancelado')), 0), 'valorPago', COALESCE(SUM(valor) FILTER (WHERE status = 'pago'), 0) ) INTO result FROM pagamentos WHERE organi …",
+    "raises": [
+     "forbidden"
+    ],
+    "tables": [
+     "get_user_grupo_id",
+     "pagamentos",
+     "result"
+    ]
+   },
+   "get_fornecedores_kpis": {
+    "args": "p_organization_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'ativos', COUNT(*) FILTER (WHERE status = 'ativo'), 'integradosApi', COUNT(*) FILTER (WHERE integrado_api = true), 'mediaAvaliacao', COALESCE(AVG(avaliacao), 0) ) INTO result FROM fornecedores WHERE organization_id = p_organization_id; RETURN result; END;",
+    "raises": [
+     "forbidden"
+    ],
+    "tables": [
+     "fornecedores",
+     "get_user_grupo_id",
      "result"
     ]
    },
@@ -26163,6 +26183,10 @@
    "supabase/migrations/20261128231000_remove_tabelas_orfas_de_particionamento.sql",
    "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql",
    "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql",
+   "supabase/migrations/20261201210000_guard_pedido_detecta_papel_no_jwt.sql",
+   "supabase/migrations/20261201210100_guard_pedido_exclusao_por_status.sql",
+   "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql",
+   "supabase/migrations/20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -26204,6 +26228,10 @@
    "supabase/rollbacks/20261128231000_revert_remove_tabelas_orfas_de_particionamento.sql",
    "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
    "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql",
+   "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql",
+   "supabase/rollbacks/20261201210100_revert_guard_pedido_exclusao_por_status.sql",
+   "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+   "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -30537,6 +30565,102 @@
     "src": "supabase/migrations/20261128230100_check_budget_availability_le_department_budgets.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_compras_dashboard_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_compras_dashboard_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_compras_sla_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_compras_sla_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_pedidos_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_pedidos_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_solicitacoes_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_solicitacoes_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_pagamentos_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_pagamentos_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_fornecedores_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_fornecedores_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "maintain_monthly_partitions",
@@ -30719,6 +30843,102 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_compras_dashboard_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_compras_dashboard_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_compras_sla_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_compras_sla_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_pedidos_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_pedidos_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_solicitacoes_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_solicitacoes_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_pagamentos_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_pagamentos_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_fornecedores_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_fornecedores_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
    }
   ],
   "raises": [
@@ -30763,39 +30983,9 @@
     "src": "supabase/migrations/20260713110420_3e5900b4-7895-405f-8107-826f60c20a6a.sql"
    },
    {
-    "function": "get_fornecedores_kpis",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql"
-   },
-   {
-    "function": "get_pagamentos_kpis",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql"
-   },
-   {
-    "function": "get_pedidos_kpis",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql"
-   },
-   {
-    "function": "get_solicitacoes_kpis",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql"
-   },
-   {
     "function": "tg_fornecedores_validate_cnpj",
     "msg": "new row for relation \"fornecedores\" violates check constraint \"fornecedores_cnpj_valid\"",
     "src": "supabase/migrations/20261113123212_fornecedores_cnpj_valida_so_no_cadastro.sql"
-   },
-   {
-    "function": "get_compras_dashboard_metrics",
-    "msg": "not authenticated",
-    "src": "supabase/migrations/20261113123531_compras_dashboard_backlog_rotulos.sql"
-   },
-   {
-    "function": "get_compras_dashboard_metrics",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261113123531_compras_dashboard_backlog_rotulos.sql"
    },
    {
     "function": "guard_profile_org_change",
@@ -30838,16 +31028,6 @@
     "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
    },
    {
-    "function": "get_compras_sla_metrics",
-    "msg": "not authenticated",
-    "src": "supabase/migrations/20261123093000_sla_real_no_dashboard.sql"
-   },
-   {
-    "function": "get_compras_sla_metrics",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261123093000_sla_real_no_dashboard.sql"
-   },
-   {
     "function": "validate_cotacao_status_transition",
     "msg": "Transição de status de cotação inválida: % → %",
     "src": "supabase/migrations/20261125170000_matriz_transicoes_alinhada.sql"
@@ -30876,6 +31056,56 @@
     "function": "execute_read_query",
     "msg": "EXPLAIN somente para SELECT/WITH (leitura)",
     "src": "supabase/rollbacks/20261126183000_revert_dropa_sql_arbitrario.sql"
+   },
+   {
+    "function": "guard_pedido_exige_solicitacao_aprovada",
+    "msg": "Solicitacao % nao encontrada para a ordem de compra",
+    "src": "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql"
+   },
+   {
+    "function": "guard_pedido_exige_solicitacao_aprovada",
+    "msg": "Ordem de compra exige solicitacao aprovada (solicitacao % esta em %)",
+    "src": "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql"
+   },
+   {
+    "function": "get_compras_dashboard_metrics",
+    "msg": "not authenticated",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_compras_dashboard_metrics",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_compras_sla_metrics",
+    "msg": "not authenticated",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_compras_sla_metrics",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_pedidos_kpis",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_solicitacoes_kpis",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_pagamentos_kpis",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_fornecedores_kpis",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
    }
   ],
   "seed": [
@@ -31860,7 +32090,6 @@
     "doc": "",
     "errors": [
      "ai_gateway_${response.status}",
-     "filePath is required",
      "resposta_vazia_da_ia"
     ],
     "side_effects": [],
@@ -32552,6 +32781,13 @@
     "guard": "",
     "roles": [],
     "file": "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx"
+   },
+   {
+    "path": "*",
+    "component": "",
+    "guard": "",
+    "roles": [],
+    "file": "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx"
    },
    {
     "path": "/",
@@ -33453,7 +33689,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 324,
+  "components_count": 329,
   "hooks": [
    {
     "name": "useContacts",
@@ -33992,6 +34228,14 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/routes/AppRoutes.tsx"
    },
    {
@@ -34275,8 +34519,8 @@
   },
   {
    "module": "scripts",
-   "files": 82,
-   "lines": 30377,
+   "files": 83,
+   "lines": 30589,
    "tables": [
     "a",
     "a_tabela",
@@ -34345,6 +34589,7 @@
     "bump-toolchain.mjs: partes, maisNova",
     "check-agents-md-integrity.mjs: VISIBILIDADE, ARQUIVOS_DE_VISIBILIDADE, linhaQueAlegaPrivado, linhaDeVisibilidade, problemasDeVisibilidade, WORKFLOWS_DIR",
     "check-bundle-secrets.mjs: extrairChavesSecretas, extrairTokens, decodificarPayload, ehArquivoVarrido, listarArquivosVarridos, varrer",
+    "check-lockfiles-sync.unit.mjs: partes, comparar, satisfaz, versoesNoBunLock",
     "check-orfaos-componentes.mjs: RAIZ, BASELINE, varrer, ehComponente, analisar, comparar",
     "check-test-inventory.mjs: RAIZ, ALLOWLIST_NODE, comandoExecutadoNoWorkflow, codigoExecutavelDeWorkflow, semComentarioDeShell, padroesNodeDeWorkflow",
     "commit-msg-lint.mjs: TIPOS, SUBJECT_MIN_LENGTH, cabecalhoDaMensagem, validarMensagem, main",
@@ -34369,8 +34614,7 @@
     "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, main",
     "test_generate.py: CurrentSqlSourcesTests, EmbeddedDdlTests, CodeExtractionTruthTests, RenderedTruthTests, IndiceTests",
     "snapshot.py: env_int, log, valid_previous_snapshot, prepare_output_directory, mask_dsn, record_error",
-    "test_snapshot.py: OfflineConnection, function, migration, structural_records, SnapshotFixture, SnapshotSQLRecoveryTests",
-    "identidade-banco.mjs: SUPABASE_CA_PATH, SUPABASE_CA_FILE_SHA256, SUPABASE_CA_FINGERPRINT256, validarSupabaseCa, extrairProjectRef, validarDestino"
+    "test_snapshot.py: OfflineConnection, function, migration, structural_records, SnapshotFixture, SnapshotSQLRecoveryTests"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -34444,6 +34688,7 @@
     "scripts/ci/check-agents-md-integrity.mjs",
     "scripts/ci/check-bundle-secrets.mjs",
     "scripts/ci/check-bundle-secrets.unit.mjs",
+    "scripts/ci/check-lockfiles-sync.unit.mjs",
     "scripts/ci/check-orfaos-componentes.mjs",
     "scripts/ci/check-orfaos-componentes.unit.mjs",
     "scripts/ci/check-test-inventory.mjs",
@@ -34498,8 +34743,7 @@
     "scripts/regras_negocio/test_generate.py",
     "scripts/supabase_snapshot/snapshot.py",
     "scripts/supabase_snapshot/test_snapshot.py",
-    "scripts/types-sync/check-remocoes-destrutivas.mjs",
-    "scripts/types-sync/identidade-banco.mjs"
+    "scripts/types-sync/check-remocoes-destrutivas.mjs"
    ]
   },
   {
@@ -34540,8 +34784,8 @@
   },
   {
    "module": "src/components",
-   "files": 288,
-   "lines": 52656,
+   "files": 292,
+   "lines": 53122,
    "tables": [
     "approval_workflows",
     "blocked_countries",
@@ -34858,6 +35102,26 @@
    ]
   },
   {
+   "module": "src/features/documentos",
+   "files": 2,
+   "lines": 101,
+   "tables": [],
+   "exports": [
+    "nomeArquivoFiscal.ts: higienizarNomeArquivoFiscal, montarChaveNotaFiscal"
+   ],
+   "docs": [],
+   "deps": [
+    "node:fs",
+    "node:path",
+    "vitest"
+   ],
+   "imports_modules": [],
+   "file_list": [
+    "src/features/documentos/nomeArquivoFiscal.ts",
+    "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts"
+   ]
+  },
+  {
    "module": "src/features/empresas",
    "files": 4,
    "lines": 269,
@@ -34888,8 +35152,8 @@
   },
   {
    "module": "src/features/layout",
-   "files": 42,
-   "lines": 6326,
+   "files": 44,
+   "lines": 6650,
    "tables": [],
    "exports": [
     "AdvancedSearch.tsx: AdvancedSearch",
@@ -34951,6 +35215,7 @@
     "src/hooks",
     "src/integrations",
     "src/lib",
+    "src/routes",
     "src/stores"
    ],
    "file_list": [
@@ -34958,6 +35223,7 @@
     "src/features/layout/__tests__/AppSidebar.ativo.test.ts",
     "src/features/layout/__tests__/AppSidebar.badgeErro.test.tsx",
     "src/features/layout/__tests__/menuMobile.test.tsx",
+    "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
     "src/features/layout/components/AdvancedSearch.tsx",
     "src/features/layout/components/AppSidebar.tsx",
     "src/features/layout/components/Breadcrumbs.tsx",
@@ -34982,6 +35248,7 @@
     "src/features/layout/components/chat/ChatArea.tsx",
     "src/features/layout/components/chat/MessageBubble.tsx",
     "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
+    "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
     "src/features/layout/components/search/HighlightedText.tsx",
     "src/features/layout/components/search/SearchEmptyState.tsx",
     "src/features/layout/components/search/SearchResultsList.tsx",
@@ -35001,7 +35268,7 @@
   {
    "module": "src/features/pedidos",
    "files": 13,
-   "lines": 1375,
+   "lines": 1394,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -35028,6 +35295,7 @@
    ],
    "imports_modules": [
     "src/features/auth",
+    "src/features/empresas",
     "src/hooks",
     "src/integrations",
     "src/lib",
@@ -35052,7 +35320,7 @@
   {
    "module": "src/features/solicitacoes",
    "files": 19,
-   "lines": 2038,
+   "lines": 2059,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -35086,6 +35354,7 @@
    ],
    "imports_modules": [
     "src/features/auth",
+    "src/features/empresas",
     "src/hooks",
     "src/integrations",
     "src/lib",
@@ -35115,8 +35384,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 105,
-   "lines": 17942,
+   "files": 106,
+   "lines": 18113,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -35388,8 +35657,8 @@
   },
   {
    "module": "src/lib",
-   "files": 65,
-   "lines": 7567,
+   "files": 68,
+   "lines": 7892,
    "tables": [
     "profiles"
    ],
@@ -35413,6 +35682,7 @@
     "query-client.ts: DEFAULT_STALE_TIME, REFERENCE_STALE_TIME, STATIC_STALE_TIME, DEFAULT_GC_TIME, queryClient, persister",
     "realtime.ts: abrirCanalPostgres, abrirCanalCompartilhado",
     "routePrefetch.ts: prefetchRouteChunk, warmTopRoutes",
+    "rpcEmpresaFilter.ts: ERRO_ASSINATURA_RPC, RespostaRpc, ResultadoRpcEmpresa, eErroDeAssinatura, normalizarEmpresaIds, chamarRpcComEmpresas",
     "safeDisplay.ts: SafeDisplayOptions, safeDisplay",
     "safeTruncate.ts: safeTruncate",
     "secureStorage.ts: secureStorage",
@@ -35475,6 +35745,7 @@
     "src/lib/query-client.ts",
     "src/lib/realtime.ts",
     "src/lib/routePrefetch.ts",
+    "src/lib/rpcEmpresaFilter.ts",
     "src/lib/safeDisplay.ts",
     "src/lib/safeTruncate.ts",
     "src/lib/secureStorage.ts",
@@ -35498,6 +35769,7 @@
     "src/lib/__tests__/haptics.test.ts",
     "src/lib/__tests__/imageCompression.test.ts",
     "src/lib/__tests__/invokeEdge.test.ts",
+    "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
     "src/lib/__tests__/logger.fuzz.test.ts",
     "src/lib/__tests__/logger.test.ts",
     "src/lib/__tests__/negotiationOutreach.test.ts",
@@ -35509,6 +35781,7 @@
     "src/lib/__tests__/queryClientConstants.test.ts",
     "src/lib/__tests__/realtime.test.ts",
     "src/lib/__tests__/routePrefetch.test.ts",
+    "src/lib/__tests__/rpcEmpresaFilter.test.ts",
     "src/lib/__tests__/safeDisplay.test.ts",
     "src/lib/__tests__/safeTruncate.test.ts",
     "src/lib/__tests__/secureStorage.test.ts",
@@ -35526,7 +35799,7 @@
   {
    "module": "src/pages",
    "files": 162,
-   "lines": 36003,
+   "lines": 36248,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -35645,6 +35918,7 @@
     "src/features/aprovacoes",
     "src/features/auth",
     "src/features/cotacoes",
+    "src/features/documentos",
     "src/features/empresas",
     "src/features/layout",
     "src/features/pedidos",
@@ -35741,11 +36015,12 @@
   },
   {
    "module": "src/routes",
-   "files": 1,
-   "lines": 181,
+   "files": 2,
+   "lines": 236,
    "tables": [],
    "exports": [
-    "AppRoutes.tsx: AnimatedRoutes"
+    "AppRoutes.tsx: AnimatedRoutes",
+    "papeisPorRota.ts: ROLES_ORDEM, ROLES_FINANCEIRO, ROLES_CONTRATO, ROLES_APROVACAO, ROLES_ORCAMENTO, ROLES_ADMIN"
    ],
    "docs": [],
    "deps": [
@@ -35758,7 +36033,8 @@
     "src/features/layout"
    ],
    "file_list": [
-    "src/routes/AppRoutes.tsx"
+    "src/routes/AppRoutes.tsx",
+    "src/routes/papeisPorRota.ts"
    ]
   },
   {
@@ -35920,8 +36196,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 122,
-   "lines": 20146,
+   "files": 124,
+   "lines": 20393,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36006,14 +36282,14 @@
     "failures.ts: FailureRow, ConsecutiveFailure, countConsecutiveFailures, detectConsecutiveFailures",
     "recipients.ts: AdminClient, EscalationTarget, RecipientContext, diasDeEspera, resolveRecipients, buildMensagem",
     "extraction.ts: ExtractedInvoice, SYSTEM_PROMPT, normalizeExtraction, faltamCamposObrigatorios, parseGatewayContent, extractionUnavailable",
+    "filePath.ts: FilePathOk, FilePathErro, FilePathResultado, MAX_FILE_PATH_LEN, validarFilePathNota, higienizarNomeArquivo",
     "session.ts: getSessionTtlMinutes, isPunchOutSessionExpired",
     "solicitation.ts: CartItem, SolicitacaoInsert, buildCartDescription, buildCartTitle, buildSolicitacaoFromCart",
     "create-solicitacao.ts: createSolicitacao",
     "mapping.ts: OsPayload, OsEventBody, SolicitacaoDraft, OsPayloadError, validateOsPayload, buildSolicitacaoDraft",
     "active.ts: BAN_DURATION_DESATIVADO, estaAtivo, interpretarActive",
     "auth.ts: ScimGateDecision, evaluateScimGate, sha256Hex",
-    "webpush.ts: PushMessagePayload, PushSubscriptionKeys, VapidKeys, b64UrlEncode, b64UrlDecode, rawSignatureToDer",
-    "sessions.ts: PORTAL_SESSION_TAG, PORTAL_SESSION_TTL_MS, SpotSessionRow, PortalSessionPick, isPortalSession, pickPortalSession"
+    "webpush.ts: PushMessagePayload, PushSubscriptionKeys, VapidKeys, b64UrlEncode, b64UrlDecode, rawSignatureToDer"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -36104,16 +36380,16 @@
     "supabase/functions/migrate-storage-paths/index.ts",
     "supabase/functions/process-invoice-idp/extraction.test.ts",
     "supabase/functions/process-invoice-idp/extraction.ts",
+    "supabase/functions/process-invoice-idp/filePath.test.ts",
+    "supabase/functions/process-invoice-idp/filePath.ts",
     "supabase/functions/process-invoice-idp/index.ts",
-    "supabase/functions/process-outbox/index.ts",
-    "supabase/functions/process-solicitacao-neural/index.ts",
-    "supabase/functions/punchout-encrypt/index.ts"
+    "supabase/functions/process-outbox/index.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 388,
-   "lines": 34094,
+   "files": 392,
+   "lines": 34932,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36204,8 +36480,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 41,
-   "lines": 2636,
+   "files": 45,
+   "lines": 3202,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36252,7 +36528,11 @@
     "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql",
     "supabase/rollbacks/20261128231000_revert_remove_tabelas_orfas_de_particionamento.sql",
     "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
-    "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql"
+    "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql",
+    "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql",
+    "supabase/rollbacks/20261201210100_revert_guard_pedido_exclusao_por_status.sql",
+    "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql"
    ]
   },
   {
@@ -36658,6 +36938,9 @@
      "src/components/pagamentos/PagamentoDetailModal.tsx",
      "src/hooks/useDevolucoes.ts"
     ],
+    "ref": [
+     "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts"
+    ],
     "insert": [
      "src/hooks/useDevolucoes.ts"
     ]
@@ -37055,6 +37338,7 @@
      "scripts/regras_negocio/test_generate.py",
      "src/components/compras/PurchaseClimateWidget.tsx",
      "src/components/mobile/BottomNavigation.tsx",
+     "src/components/pagamentos/PagamentoDetailModal.tsx",
      "src/hooks/useFornecedores.ts",
      "src/hooks/usePagamentos.ts",
      "src/hooks/usePrefetch.ts",
@@ -40905,6 +41189,14 @@
    },
    {
     "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "msg": "Nada foi gravado no crédito: registro inexistente ou sem permissão."
+   },
+   {
+    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "msg": "O arquivo subiu, mas o pagamento não foi atualizado: sem permissão para alterá-lo."
+   },
+   {
+    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
     "msg": "Organização não identificada"
    },
    {
@@ -41225,6 +41517,10 @@
    },
    {
     "file": "src/hooks/useApprovalWorkflow.ts",
+    "msg": "${motivo}. A solicitação segue SEM aprovação de alçada — reprocesse em Aprovações depois de cadastrar a regra."
+   },
+   {
+    "file": "src/hooks/useApprovalWorkflow.ts",
     "msg": "Aprovação não gravada: você não tem permissão para aprovar esta etapa."
    },
    {
@@ -41242,10 +41538,6 @@
    {
     "file": "src/hooks/useApprovalWorkflow.ts",
     "msg": "Etapa rejeitada, mas a solicitação não foi marcada como rejeitada: você não tem permissão para alterar esta solicitação."
-   },
-   {
-    "file": "src/hooks/useApprovalWorkflow.ts",
-    "msg": "Nenhuma regra de aprovação ou gestor de Centro de Custo encontrado"
    },
    {
     "file": "src/hooks/useApprovalWorkflow.ts",
@@ -41820,6 +42112,10 @@
     "msg": "Nenhum dado para exportar"
    },
    {
+    "file": "src/pages/aprovacoes/Aprovacoes.tsx",
+    "msg": "\n            className="
+   },
+   {
     "file": "src/pages/auth/Auth.tsx",
     "msg": ";\nimport { FloatingInput } from "
    },
@@ -41962,6 +42258,10 @@
    {
     "file": "src/pages/documentos/DocumentosFiscais.tsx",
     "msg": "Não foi possível ler os campos obrigatórios (número e valor total) da nota. "
+   },
+   {
+    "file": "src/pages/documentos/DocumentosFiscais.tsx",
+    "msg": "Sessao expirada: entre novamente para enviar a nota."
    },
    {
     "file": "src/pages/estoque/GestaoEstoque.tsx",
@@ -42250,10 +42550,6 @@
    {
     "file": "supabase/functions/process-invoice-idp/index.ts",
     "msg": "ai_gateway_${response.status}"
-   },
-   {
-    "file": "supabase/functions/process-invoice-idp/index.ts",
-    "msg": "filePath is required"
    },
    {
     "file": "supabase/functions/process-invoice-idp/index.ts",
@@ -42764,8 +43060,32 @@
     "text": "Anexo que nao sobe nao pode passar em silencio: antes o erro ia so para o"
    },
    {
+    "file": "src/components/compras/PurchaseClimateWidget.tsx",
+    "text": "PRAZO (entrega <= previsao), nao \"quantos ja chegaram\"."
+   },
+   {
+    "file": "src/components/compras/PurchaseClimateWidget.tsx",
+    "text": "O indicador \"SLA\" se chama \"Taxa de entrega no prazo\", mas o valor era"
+   },
+   {
+    "file": "src/components/compras/PurchaseClimateWidget.tsx",
+    "text": "relacao com prazo: uma operacao com muitos pedidos em transito pontuava"
+   },
+   {
+    "file": "src/components/compras/PurchaseClimateWidget.tsx",
+    "text": "regra do painel de SLA e do relatorio (entrega <= previsao), e sem"
+   },
+   {
+    "file": "src/components/compras/SolicitacaoCard.tsx",
+    "text": "`approval_history` nao pode aparecer como \"nenhum fluxo iniciado\" -- a tela"
+   },
+   {
     "file": "src/components/compras/SupplierInteractionLog.tsx",
     "text": "* Mostra apenas interacoes registradas de verdade (follow-up do agendador em"
+   },
+   {
+    "file": "src/components/compras/bulk-operations/bulkUndo.ts",
+    "text": "Item que já estava no destino não precisa (nem deve) voltar: desfazer"
    },
    {
     "file": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
@@ -42820,8 +43140,32 @@
     "text": "Conformidade media apenas dos fornecedores com amostra. */"
    },
    {
+    "file": "src/components/compras/sla-analysis/slaAnalysisData.ts",
+    "text": "* Taxa de entrega no prazo (%) de um conjunto de pedidos, ou `null` quando não"
+   },
+   {
+    "file": "src/components/compras/sla-analysis/slaAnalysisData.ts",
+    "text": "* A regra é a MESMA de `buildSupplierSLAData`: só entra no cálculo o pedido que"
+   },
+   {
+    "file": "src/components/compras/sla-analysis/slaAnalysisData.ts",
+    "text": "tem `data_entrega` **e** `data_previsao`; está no prazo quando a entrega não"
+   },
+   {
+    "file": "src/components/compras/sla-analysis/slaAnalysisData.ts",
+    "text": "passou da previsão. Pedido sem previsão não vira \"no prazo\" nem \"atrasado\" —"
+   },
+   {
+    "file": "src/components/compras/sla-analysis/slaAnalysisData.ts",
+    "text": "taxa de entrega de cada fornecedor do ranking. Mantendo a regra neste módulo,"
+   },
+   {
     "file": "src/components/notifications/NotificationSettingsPanel.tsx",
     "text": "Permission Section */}"
+   },
+   {
+    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "text": "0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara."
    },
    {
     "file": "src/components/pagamentos/PagamentoMobileCard.tsx",
@@ -42854,6 +43198,10 @@
    {
     "file": "src/components/security/RateLimitDashboard.tsx",
     "text": "Subscribe to realtime rate limit alerts"
+   },
+   {
+    "file": "src/features/documentos/nomeArquivoFiscal.ts",
+    "text": "função com a regra da edge lendo o arquivo da edge."
    },
    {
     "file": "src/features/pedidos/exclusaoPedido.ts",
@@ -42906,6 +43254,10 @@
    {
     "file": "src/hooks/useApprovalWorkflow.ts",
     "text": "Falha de leitura nao pode virar \"nada pendente\" (QA 251): os fetches abaixo"
+   },
+   {
+    "file": "src/hooks/useApprovalWorkflow.ts",
+    "text": "recuperavel pelo painel de DLQ em /aprovacoes assim que existir regra"
    },
    {
     "file": "src/hooks/useApprovalWorkflow.ts",
@@ -43056,6 +43408,14 @@
     "text": "* Aqui o topico NAO pode mudar: ele e o endereco que une os participantes"
    },
    {
+    "file": "src/lib/rpcEmpresaFilter.ts",
+    "text": "* Então: tenta com o recorte; se e somente se a resposta for esse erro de"
+   },
+   {
+    "file": "src/lib/rpcEmpresaFilter.ts",
+    "text": "* Qualquer outro erro (permissão, rede, 42501) sobe sem retry: silenciar isso"
+   },
+   {
     "file": "src/lib/safeDisplay.ts",
     "text": "- Acrescenta `ellipsis` (default: \"…\") somente quando houve truncamento."
    },
@@ -43198,6 +43558,14 @@
    {
     "file": "src/pages/recebimento/pedidoComplementar.ts",
     "text": "* A regra foi escrita em `src/components/compras/ReceivingModal.tsx`, um"
+   },
+   {
+    "file": "src/pages/relatorios/Relatorios.tsx",
+    "text": "para todo fornecedor com pedido. Agora usa a MESMA regra do painel de"
+   },
+   {
+    "file": "src/pages/relatorios/RelatoriosCharts.tsx",
+    "text": "como medir prazo, e a celula mostra \"—\" em vez de um numero inventado."
    },
    {
     "file": "src/pages/seguranca/Seguranca.tsx",
@@ -43464,12 +43832,28 @@
     "text": "Campos sem os quais o documento não pode ser dado como conciliável. */"
    },
    {
-    "file": "supabase/functions/process-invoice-idp/index.ts",
-    "text": "Limite de 10 MB por documento — PDF/imagem de NF-e não passa disso. */"
+    "file": "supabase/functions/process-invoice-idp/filePath.ts",
+    "text": "* Validação do caminho do arquivo de nota fiscal no storage."
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.ts",
+    "text": "* A regra aqui é allowlist: o caminho precisa ter exatamente três segmentos"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.ts",
+    "text": "(`uploads/<user.id>/<arquivo>`), não pode conter `%` (nenhum caminho gerado"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.ts",
+    "text": "status HTTP que a edge deve responder (400 = entrada malformada, 403 = o"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.ts",
+    "text": "* O front usa isto no upload; a edge usa a mesma regra na validação. Mantê-las"
    },
    {
     "file": "supabase/functions/process-invoice-idp/index.ts",
-    "text": "Prevent path traversal: filePath must be a relative path without .."
+    "text": "Limite de 10 MB por documento — PDF/imagem de NF-e não passa disso. */"
    },
    {
     "file": "supabase/functions/process-outbox/index.ts",
@@ -50538,6 +50922,11 @@
     "value": "10 * 60_000"
    },
    {
+    "file": "src/lib/rpcEmpresaFilter.ts",
+    "name": "ERRO_ASSINATURA_RPC",
+    "value": "\"PGRST202\""
+   },
+   {
     "file": "src/lib/sourcingAnalytics.ts",
     "name": "DAY_MS",
     "value": "86_400_000"
@@ -50856,6 +51245,11 @@
     "file": "supabase/functions/fiscal-orchestrator/index.ts",
     "name": "SEFAZ_RETRIES",
     "value": "4"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.ts",
+    "name": "PASTA_RAIZ",
+    "value": "\"uploads\""
    },
    {
     "file": "supabase/functions/process-invoice-idp/index.ts",
@@ -55026,14 +55420,8 @@
    },
    {
     "file": "src/pages/fornecedores/Fornecedores.tsx",
-    "field": "tipo",
-    "value": "IMPORTADORA",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/fornecedores/Fornecedores.tsx",
-    "field": "tipo",
-    "value": "DISTRIBUIDORA",
+    "field": "status",
+    "value": "ativo",
     "kind": "compara"
    },
    {
@@ -55046,12 +55434,36 @@
     "file": "src/pages/fornecedores/Fornecedores.tsx",
     "field": "tipo",
     "value": "DISTRIBUIDORA",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/fornecedores/Fornecedores.tsx",
+    "field": "tipo",
+    "value": "IMPORTADORA",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/fornecedores/Fornecedores.tsx",
+    "field": "tipo",
+    "value": "DISTRIBUIDORA",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/fornecedores/Fornecedores.tsx",
+    "field": "status",
+    "value": "ativo",
     "kind": "compara"
    },
    {
     "file": "src/pages/fornecedores/fornecedorHelpers.ts",
     "field": "tipo",
     "value": "IMPORTADORA",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/fornecedores/fornecedorHelpers.ts",
+    "field": "status",
+    "value": "ativo",
     "kind": "escreve"
    },
    {
@@ -57445,6 +57857,12 @@
     "body": "const factor = 10 ** decimals; return Math.round(value * factor) / factor;"
    },
    {
+    "file": "src/components/compras/sla-analysis/slaAnalysisData.ts",
+    "name": "taxaEntregaNoPrazo",
+    "params": "orders: readonly SlaOrderInput[]",
+    "body": "let comparaveis = 0; let noPrazo = 0; for (const o of orders) { const real = toDate(o.data_entrega); const prev = toDate(o.data_previsao); if (!real || !prev) continue; comparaveis += 1; if (real.getTime() <= prev.getTime()) noPrazo += 1; } if (comparaveis === 0) return null; return Math.round((noPrazo / comparaveis) * 1000) / 10;"
+   },
+   {
     "file": "src/components/compras/visual-comparador/ComparadorCharts.tsx",
     "name": "ScoresTab",
     "params": "{ selectedCotacoes, pieData, getScore }: Pick<ChartProps, 'selectedCotacoes' | 'pieData' | 'getScore'>",
@@ -57761,6 +58179,12 @@
     "name": "computePackageHealth",
     "params": "pkg: any, lockText: string, entry: TrackedEntry,",
     "body": "let spec: string = pkg?.[entry.location]?.[entry.npmName] ?? \"\"; if (!spec) { const altLoc: TrackedEntry[\"location\"] = entry.location === \"dependencies\" ? \"devDependencies\" : \"dependencies\"; spec = pkg?.[altLoc]?.[entry.npmName] ?? \"\"; } const locked = resolveLockedVersion(lockText, entry.npmName) ?? \"\"; const installed = locked; /* edge cannot read node_modules */ const exactPinned = /^\\d+\\.\\d+\\.\\d+$/.test(spec); const normalizedSpec = spec.replace(/^[\\^~]/, \"\"); const driftDetected = Boolean(s …"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.ts",
+    "name": "validarFilePathNota",
+    "params": "filePath: unknown, userId: string",
+    "body": "if (typeof filePath !== \"string\" || filePath.length === 0) { return recusa(400, \"filePath inválido\", \"filePath ausente ou não é string\"); } if (filePath.length > MAX_FILE_PATH_LEN) { return recusa(400, \"filePath inválido\", `filePath acima de ${MAX_FILE_PATH_LEN} caracteres`); } /* Sem `%` não existe `%2e`, `%252e`, `%2f` nem qualquer outra camada de */ /* codificação: o caminho que a edge valida é o mesmo que o storage resolve. */ if (filePath.includes(\"%\")) { return recusa(400, \"filePath inváli …"
    },
    {
     "file": "supabase/functions/punchout-receive/solicitation.ts",
@@ -58893,6 +59317,10 @@
     "line": "Confiança da análise: 94%"
    },
    {
+    "file": "src/components/compras/PurchaseClimateWidget.tsx",
+    "line": "// amostra comparavel devolve `null` em vez de alegar 100%."
+   },
+   {
     "file": "src/components/compras/RankingCotacoes.tsx",
     "line": "Sum must equal 100% for precise calculation."
    },
@@ -59039,6 +59467,10 @@
    {
     "file": "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx",
     "line": "<span>Meta: 12%</span>"
+   },
+   {
+    "file": "src/pages/relatorios/Relatorios.tsx",
+    "line": "// Era `relatedPeds.length > 0 ? 95 : 0` com `// Mock for now`: 95% fixo"
    },
    {
     "file": "src/pages/solicitacoes/Solicitacoes.tsx",
@@ -60003,6 +60435,30 @@
     "name": "o botao so-icone de remover ramo tem nome com o ramo em questao"
    },
    {
+    "file": "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
+    "name": "FornecedorModal — ramos de atuacao"
+   },
+   {
+    "file": "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
+    "name": "adiciona um ramo pelo menu e mostra a etiqueta"
+   },
+   {
+    "file": "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
+    "name": "remover e readicionar o MESMO ramo volta a funcionar (era o defeito)"
+   },
+   {
+    "file": "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
+    "name": "o ramo ja adicionado sai da lista de opcoes"
+   },
+   {
+    "file": "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
+    "name": "FornecedorModal — rotulo do gatilho de ramos"
+   },
+   {
+    "file": "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
+    "name": "o gatilho diz o que faz e fica desabilitado quando nao sobra ramo"
+   },
+   {
     "file": "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx",
     "name": "KanbanBoard — entrega só pelo Recebimento"
    },
@@ -60353,6 +60809,42 @@
    {
     "file": "src/components/compras/bulk-operations/__tests__/bulkOperationsTypes.test.ts",
     "name": "all colors use text- prefix"
+   },
+   {
+    "file": "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+    "name": "montarSnapshotDeStatus"
+   },
+   {
+    "file": "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+    "name": "change-status com destino escolhido guarda o status anterior"
+   },
+   {
+    "file": "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+    "name": "change-status sem destino nao gera snapshot (nada mudou)"
+   },
+   {
+    "file": "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+    "name": "as cinco acoes de atalho tambem passam a ter desfazer"
+   },
+   {
+    "file": "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+    "name": "item que ja estava no destino fica fora do snapshot"
+   },
+   {
+    "file": "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+    "name": "exclusao nunca tem desfazer"
+   },
+   {
+    "file": "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+    "name": "acao sem destino nenhum nao promete desfazer"
+   },
+   {
+    "file": "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+    "name": "todos os itens no destino => snapshot nulo, nao objeto vazio"
+   },
+   {
+    "file": "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+    "name": "item sem status nao entra no snapshot (voltaria para vazio)"
    },
    {
     "file": "src/components/compras/contract/__tests__/replaceContractItems.test.ts",
@@ -61367,6 +61859,30 @@
     "name": "returns null when no supplier has sample"
    },
    {
+    "file": "src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts",
+    "name": "taxaEntregaNoPrazo (relatorio + clima de compras)"
+   },
+   {
+    "file": "src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts",
+    "name": "sem pedido comparavel devolve null, nao 100"
+   },
+   {
+    "file": "src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts",
+    "name": "conta no prazo quando a entrega nao passou da previsao"
+   },
+   {
+    "file": "src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts",
+    "name": "arredonda para uma casa decimal"
+   },
+   {
+    "file": "src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts",
+    "name": "pedido em transito NAO derruba a taxa (era o defeito do clima de compras)"
+   },
+   {
+    "file": "src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts",
+    "name": "usa a MESMA regra de buildSupplierSLAData"
+   },
+   {
     "file": "src/components/compras/timeline/__tests__/timelineConfig.test.ts",
     "name": "iconesPorEtapa"
    },
@@ -61569,6 +62085,26 @@
    {
     "file": "src/components/onboarding/__tests__/tourStepDefinitions.test.ts",
     "name": "has steps with all four positions represented"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+    "name": "QA-084/124 — abatimento por crédito confere linhas afetadas"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+    "name": "o UPDATE do credito pede .select("
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+    "name": "o UPDATE do pagamento pede .select("
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+    "name": "0 linhas no pagamento cai no MESMO caminho de estorno do credito"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+    "name": "nao sobrou UPDATE de pagamento/credito sem select no arquivo"
    },
    {
     "file": "src/components/pagamentos/__tests__/applyAdvancedFilters.test.ts",
@@ -62487,6 +63023,42 @@
     "name": "createCotacao com erro do banco retorna null e nao anuncia sucesso"
    },
    {
+    "file": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+    "name": "higienizarNomeArquivoFiscal"
+   },
+   {
+    "file": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+    "name": "troca tudo que a edge recusaria por underscore"
+   },
+   {
+    "file": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+    "name": "nao deixa travessia sobreviver ao nome"
+   },
+   {
+    "file": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+    "name": "nunca devolve nome vazio nem iniciado por ponto"
+   },
+   {
+    "file": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+    "name": "qualquer entrada produz nome que a allowlist da edge aceita"
+   },
+   {
+    "file": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+    "name": "montarChaveNotaFiscal"
+   },
+   {
+    "file": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+    "name": "monta exatamente os 3 segmentos que a edge exige"
+   },
+   {
+    "file": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+    "name": "paridade com a edge"
+   },
+   {
+    "file": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+    "name": "a edge usa a mesma allowlist de nome que este modulo"
+   },
+   {
     "file": "src/features/layout/__tests__/AppSidebar.a11y.test.tsx",
     "name": "AppSidebar acessibilidade (UX-04 1/4)"
    },
@@ -62591,6 +63163,30 @@
     "name": "o conteudo do menu nao foi alterado: o problema era o container"
    },
    {
+    "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
+    "name": "QA-016/017 — menu e rota exigem o mesmo papel"
+   },
+   {
+    "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
+    "name": "AppRoutes.tsx usa as constantes do modulo compartilhado, nao copias locais"
+   },
+   {
+    "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
+    "name": "o menu consome PAPEIS_POR_HREF no filtro de visibilidade"
+   },
+   {
+    "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
+    "name": "toda rota guardada que o menu oferece tem os mesmos papeis no mapa"
+   },
+   {
+    "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
+    "name": "Aprovacoes e Auditoria deixam de aparecer para comprador"
+   },
+   {
+    "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
+    "name": "nenhum href do mapa aponta para rota que nao existe mais"
+   },
+   {
     "file": "src/features/layout/components/__tests__/CommandPalette.atalhos.test.tsx",
     "name": "CommandPalette: atalhos e badges (etapa 044)"
    },
@@ -62625,6 +63221,26 @@
    {
     "file": "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
     "name": "n\\u00e3o deixa nenhum bot\\u00e3o do chat sem nome acess\\u00edvel"
+   },
+   {
+    "file": "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
+    "name": "ChatArea — menu do contato navega de verdade"
+   },
+   {
+    "file": "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
+    "name": "ChatArea — acao de ligar usa o telefone cadastrado"
+   },
+   {
+    "file": "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
+    "name": "sem telefone, o botao fica desabilitado"
+   },
+   {
+    "file": "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
+    "name": "com telefone, o botao habilita e anuncia o numero"
+   },
+   {
+    "file": "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
+    "name": "chamada de video fica sempre desabilitada (nao existe infraestrutura)"
    },
    {
     "file": "src/features/layout/components/search/__tests__/searchConfig.test.ts",
@@ -65091,6 +65707,38 @@
     "name": "contabiliza rede, cache e coalescing na razão de economia"
    },
    {
+    "file": "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
+    "name": "QA-073/074 — falha de alçada fica recuperável"
+   },
+   {
+    "file": "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
+    "name": "sem regra e sem gestor, o item vai para a DLQ em vez de sumir"
+   },
+   {
+    "file": "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
+    "name": "o aviso diz a consequencia, nao so o motivo tecnico"
+   },
+   {
+    "file": "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
+    "name": "o retry pela DLQ nao reenfileira o mesmo item (fromDLQ respeitado)"
+   },
+   {
+    "file": "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
+    "name": "a falha tambem fica no log, com a solicitacao identificada"
+   },
+   {
+    "file": "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
+    "name": "QA-073/074 — criacao de solicitacao sempre audita"
+   },
+   {
+    "file": "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
+    "name": "o log de auditoria saiu de dentro do if do workflow"
+   },
+   {
+    "file": "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
+    "name": "solicitacao auto-aprovada nao cria workflow pendente orfao"
+   },
+   {
     "file": "src/i18n/__tests__/config.test.ts",
     "name": "i18n mantem o atributo lang do documento igual ao idioma ativo"
    },
@@ -66307,6 +66955,22 @@
     "name": "devolve a mensagem de erro comum sem tentar ler o corpo"
    },
    {
+    "file": "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
+    "name": "QA-014 — KPIs recortam por empresa"
+   },
+   {
+    "file": "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
+    "name": "${rpc} passa pelo helper de recorte por empresa"
+   },
+   {
+    "file": "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
+    "name": "os quatro hooks de cartao leem o seletor de empresa e o poem na queryKey"
+   },
+   {
+    "file": "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
+    "name": "a migration que cria p_empresa_ids esta versionada e cobre as seis funcoes"
+   },
+   {
     "file": "src/lib/__tests__/logger.fuzz.test.ts",
     "name": "logger (frontend) — fuzz & property"
    },
@@ -67119,6 +67783,58 @@
     "name": "can be called multiple times consecutively without throwing"
    },
    {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "normalizarEmpresaIds"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "lista vazia e nulo viram undefined (ANY("
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "copia a lista quando ha recorte"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "eErroDeAssinatura"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "reconhece o codigo do PostgREST"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "reconhece as mensagens conhecidas"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "NAO confunde erro real com assinatura ausente"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "chamarRpcComEmpresas"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "sem recorte, chama uma vez e sem p_empresa_ids"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "com recorte, manda p_empresa_ids e nao repete quando da certo"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "migration ainda nao aplicada: repete sem o parametro e avisa"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "erro real NAO vira retry e sobe como erro"
+   },
+   {
+    "file": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+    "name": "se a segunda tentativa tambem falhar, o erro dela e devolvido"
+   },
+   {
     "file": "src/lib/__tests__/safeDisplay.test.ts",
     "name": "safeDisplay"
    },
@@ -67729,6 +68445,22 @@
    {
     "file": "src/lib/__tests__/supabaseRpc.test.ts",
     "name": "each wrapper calls rpc exactly once per invocation"
+   },
+   {
+    "file": "src/lib/__tests__/supabaseRpc.test.ts",
+    "name": "supabaseRpc — assinaturas conferem com o corpo em producao"
+   },
+   {
+    "file": "src/lib/__tests__/supabaseRpc.test.ts",
+    "name": "nenhum wrapper de KPI/orcamento declara p_tenant_id"
+   },
+   {
+    "file": "src/lib/__tests__/supabaseRpc.test.ts",
+    "name": "as seis funcoes usam os parametros reais"
+   },
+   {
+    "file": "src/lib/__tests__/supabaseRpc.test.ts",
+    "name": "o recorte por empresa esta disponivel nos cinco wrappers de KPI"
    },
    {
     "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
@@ -70967,6 +71699,42 @@
     "name": "o mapa sai de profiles.user_id"
    },
    {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "resolverEmpresaIds (QA-102)"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "sem nome marcado, devolve o recorte global intacto"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "converte nome marcado em id de tenant"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "faz intersecao com o recorte global do seletor do topo"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "nome que nao resolve em id nenhum NAO abre a lista inteira"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "intersecao vazia devolve vazio, nao o global"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "resolverEmpresaIds tolera filtro salvo sem o campo (QA-102)"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "nulo/undefined no lugar da lista nao derruba e cai no recorte global"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "lista de empresas disponiveis vazia com nome marcado devolve vazio"
+   },
+   {
     "file": "src/schemas/__tests__/solicitacao.schema.test.ts",
     "name": "solicitacaoSchema"
    },
@@ -73033,6 +73801,42 @@
    {
     "file": "supabase/functions/process-invoice-idp/extraction.test.ts",
     "name": "parseGatewayContent falha quando nao ha JSON"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.test.ts",
+    "name": "aceita o caminho que o front grava"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.test.ts",
+    "name": "QA-023: recusa ponto codificado em percent (o desvio que passava)"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.test.ts",
+    "name": "QA-023: recusa percent em dupla codificacao e barra codificada"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.test.ts",
+    "name": "recusa travessia literal, caminho absoluto e barra invertida"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.test.ts",
+    "name": "caminho bem formado de outro usuario responde 403, nao 400"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.test.ts",
+    "name": "recusa entrada que nao e string, vazia ou gigante"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.test.ts",
+    "name": "recusa caractere de controle e nulo no nome"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.test.ts",
+    "name": "higienizacao do nome casa com o que a validacao aceita"
+   },
+   {
+    "file": "supabase/functions/process-invoice-idp/filePath.test.ts",
+    "name": "higienizacao nunca devolve nome vazio nem iniciado por ponto"
    },
    {
     "file": "supabase/functions/punchout-receive/fail-closed-catalogo.test.ts",
@@ -78777,106 +79581,6 @@
      "estoque"
     ]
    },
-   "get_pagamentos_kpis": {
-    "args": "p_organization_id uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE result JSONB; v_hoje DATE := CURRENT_DATE; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado', 'agendado')), 'atrasados', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado') AND data_vencimento < v_hoje), 'pagos', COUNT(*) FILTER (WHERE status = 'pago'), 'valorPendente', COALESCE(SUM(valor - COALESCE(valor_pago, 0)) FILTER (WHERE status NOT IN ('pago', 'cancelado')), 0), 'valorPago', COALESCE(SUM(valor) FILTER (WHERE status = 'pago'), 0) ) INTO result FROM pagamentos WHERE organi …",
-    "raises": [
-     "forbidden"
-    ],
-    "tables": [
-     "get_user_grupo_id",
-     "pagamentos",
-     "result"
-    ]
-   },
-   "get_fornecedores_kpis": {
-    "args": "p_organization_id uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'ativos', COUNT(*) FILTER (WHERE status = 'ativo'), 'integradosApi', COUNT(*) FILTER (WHERE integrado_api = true), 'mediaAvaliacao', COALESCE(AVG(avaliacao), 0) ) INTO result FROM fornecedores WHERE organization_id = p_organization_id; RETURN result; END;",
-    "raises": [
-     "forbidden"
-    ],
-    "tables": [
-     "fornecedores",
-     "get_user_grupo_id",
-     "result"
-    ]
-   },
-   "get_compras_dashboard_metrics": {
-    "args": "p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261113123531_compras_dashboard_backlog_rotulos.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_now TIMESTAMP WITH TIME ZONE := NOW(); v_interval INTERVAL; v_start_date TIMESTAMP WITH TIME ZONE; v_prev_start TIMESTAMP WITH TIME ZONE; v_kpis JSONB; v_pipeline JSONB; v_trends JSONB; v_top_categories JSONB; v_urgent_items JSONB; v_cotacao_status JSONB; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '42501'; END IF; IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; v_interval := CASE p_period WHEN '1m' THEN INTERVAL '1 month' WHEN '3m' THEN INTERVAL '3 months' WHEN '1y' THEN INTERVAL '1 year' ELSE INTERVAL '6 months' END; v_start_date := date_trunc('day', v_now) …",
-    "raises": [
-     "not authenticated",
-     "forbidden"
-    ],
-    "tables": [
-     "categorias",
-     "cotacoes",
-     "generate_series",
-     "get_user_grupo_id",
-     "m",
-     "pagamentos",
-     "ped",
-     "pedidos",
-     "sol",
-     "sol_agg",
-     "solicitacoes",
-     "v_cotacao_status",
-     "v_kpis",
-     "v_pipeline",
-     "v_top_categories",
-     "v_trends",
-     "v_urgent_items"
-    ]
-   },
-   "get_pedidos_kpis": {
-    "args": "p_organization_id uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado')), 'emTransito', COUNT(*) FILTER (WHERE status IN ('em_transito', 'enviado')), 'entregues', COUNT(*) FILTER (WHERE status = 'entregue'), 'valorTotal', COALESCE(SUM(valor_total), 0) ) INTO result FROM pedidos WHERE organization_id = p_organization_id; RETURN result; END;",
-    "raises": [
-     "forbidden"
-    ],
-    "tables": [
-     "get_user_grupo_id",
-     "pedidos",
-     "result"
-    ]
-   },
-   "get_solicitacoes_kpis": {
-    "args": "p_organization_id uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status = 'pendente'), 'emCotacao', COUNT(*) FILTER (WHERE status = 'em_cotacao'), 'aprovadas', COUNT(*) FILTER (WHERE status = 'aprovada'), 'concluidas', COUNT(*) FILTER (WHERE status = 'concluida'), 'valorTotal', COALESCE(SUM(valor_estimado), 0) ) INTO result FROM solicitacoes WHERE organization_id = p_organization_id; RETURN result; END;",
-    "raises": [
-     "forbidden"
-    ],
-    "tables": [
-     "get_user_grupo_id",
-     "result",
-     "solicitacoes"
-    ]
-   },
    "check_telemetry_alerts": {
     "args": "",
     "returns": "trigger",
@@ -80572,26 +81276,6 @@
      "v_resolved"
     ]
    },
-   "get_compras_sla_metrics": {
-    "args": "p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261123093000_sla_real_no_dashboard.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_now TIMESTAMPTZ := NOW(); v_interval INTERVAL; v_start_date TIMESTAMPTZ; v_prev_start TIMESTAMPTZ; v_sla JSONB; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '42501'; END IF; IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; v_interval := CASE p_period WHEN '1m' THEN INTERVAL '1 month' WHEN '3m' THEN INTERVAL '3 months' WHEN '1y' THEN INTERVAL '1 year' ELSE INTERVAL '6 months' END; v_start_date := date_trunc('day', v_now) - v_interval; v_prev_start := v_start_date - v_interval; WITH base AS ( SELECT GREATEST(p.data_entrega - s.data_necessidade, 0) AS dias_atraso, …",
-    "raises": [
-     "not authenticated",
-     "forbidden"
-    ],
-    "tables": [
-     "base",
-     "get_user_grupo_id",
-     "pedidos",
-     "solicitacoes",
-     "v_sla"
-    ]
-   },
    "get_my_permissions": {
     "args": "",
     "returns": "TABLE(module TEXT, action TEXT)",
@@ -80658,17 +81342,20 @@
     "tables": []
    },
    "check_budget_availability": {
-    "args": "p_cost_center_id UUID, p_valor DECIMAL",
-    "returns": "JSON",
+    "args": "p_cost_center_id uuid, p_valor numeric, p_data date DEFAULT CURRENT_DATE",
+    "returns": "json",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql",
+    "src": "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "DECLARE v_total DECIMAL; v_committed DECIMAL; v_used DECIMAL; v_available DECIMAL; v_cc_name TEXT; BEGIN SELECT name, COALESCE(total_budget, 0), COALESCE(committed_amount, 0), COALESCE(used_amount, 0) INTO v_cc_name, v_total, v_committed, v_used FROM public.cost_centers WHERE id = p_cost_center_id; v_available := v_total - (v_committed + v_used); IF v_available >= p_valor THEN RETURN json_build_object( 'available', true, 'has_budget', v_total > 0, 'budget_total', v_total, 'budget_available', v_available, 'message', 'Saldo disponível no centro de custo ' || v_cc_name ); ELSE RETURN json_build_object( 'available', false, 'has_budget', v_total > 0, 'budget_total', v_total, 'budget_available', v …",
+    "search_path": true,
+    "body": "DECLARE v_ano INTEGER := EXTRACT(YEAR FROM COALESCE(p_data, CURRENT_DATE))::INTEGER; v_cc_name TEXT; v_total NUMERIC; v_committed NUMERIC; v_used NUMERIC; v_available NUMERIC; v_source TEXT; v_valor NUMERIC := COALESCE(p_valor, 0); BEGIN SELECT c.name INTO v_cc_name FROM public.cost_centers c WHERE c.id = p_cost_center_id; SELECT COALESCE(b.valor_total, 0), COALESCE(b.valor_comprometido, 0), COALESCE(b.valor_utilizado, 0) INTO v_total, v_committed, v_used FROM public.department_budgets b WHERE b.cost_center_id = p_cost_center_id AND b.ano = v_ano AND b.mes IS NULL ORDER BY b.updated_at DESC LIMIT 1; IF FOUND THEN v_source := 'department_budgets_ano'; ELSE SELECT COALESCE(c.total_budget, 0), …",
     "raises": [],
     "tables": [
+     "COALESCE",
      "cost_centers",
-     "v_cc_name"
+     "department_budgets",
+     "v_cc_name",
+     "v_total"
     ]
    },
    "execute_read_query": {
@@ -80697,6 +81384,143 @@
     "body": "DECLARE result jsonb; BEGIN EXECUTE 'SELECT jsonb_agg(t) FROM (' || sql_query || ') t' INTO result; RETURN coalesce(result, '[]'::jsonb); END;",
     "raises": [],
     "tables": [
+     "result"
+    ]
+   },
+   "guard_pedido_exige_solicitacao_aprovada": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status TEXT; BEGIN IF NEW.solicitacao_id IS NULL THEN RETURN NEW; END IF; IF current_user NOT IN ('authenticated', 'anon') THEN RETURN NEW; END IF; SELECT s.status INTO v_status FROM public.solicitacoes s WHERE s.id = NEW.solicitacao_id; IF v_status IS NULL THEN RAISE EXCEPTION 'Solicitacao % nao encontrada para a ordem de compra', NEW.solicitacao_id USING ERRCODE = '23503'; END IF; IF v_status NOT IN ('aprovada', 'em_andamento') THEN RAISE EXCEPTION 'Ordem de compra exige solicitacao aprovada (solicitacao % esta em %)', NEW.solicitacao_id, v_status USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "raises": [
+     "Solicitacao % nao encontrada para a ordem de compra",
+     "Ordem de compra exige solicitacao aprovada (solicitacao % esta em %)"
+    ],
+    "tables": [
+     "solicitacoes",
+     "v_status"
+    ]
+   },
+   "get_compras_dashboard_metrics": {
+    "args": "p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_now TIMESTAMP WITH TIME ZONE := NOW(); v_interval INTERVAL; v_start_date TIMESTAMP WITH TIME ZONE; v_prev_start TIMESTAMP WITH TIME ZONE; v_kpis JSONB; v_pipeline JSONB; v_trends JSONB; v_top_categories JSONB; v_urgent_items JSONB; v_cotacao_status JSONB; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '42501'; END IF; IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; v_interval := CASE p_period WHEN '1m' THEN INTERVAL '1 month' WHEN '3m' THEN INTERVAL '3 months' WHEN '1y' THEN INTERVAL '1 year' ELSE INTERVAL '6 months' END; v_start_date := date_trunc('day', v_now) …",
+    "raises": [
+     "not authenticated",
+     "forbidden"
+    ],
+    "tables": [
+     "categorias",
+     "cotacoes",
+     "generate_series",
+     "get_user_grupo_id",
+     "m",
+     "pagamentos",
+     "ped",
+     "pedidos",
+     "sol",
+     "sol_agg",
+     "solicitacoes",
+     "v_cotacao_status",
+     "v_kpis",
+     "v_pipeline",
+     "v_top_categories",
+     "v_trends",
+     "v_urgent_items"
+    ]
+   },
+   "get_compras_sla_metrics": {
+    "args": "p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_now TIMESTAMPTZ := NOW(); v_interval INTERVAL; v_start_date TIMESTAMPTZ; v_prev_start TIMESTAMPTZ; v_sla JSONB; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'not authenticated' USING ERRCODE = '42501'; END IF; IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; v_interval := CASE p_period WHEN '1m' THEN INTERVAL '1 month' WHEN '3m' THEN INTERVAL '3 months' WHEN '1y' THEN INTERVAL '1 year' ELSE INTERVAL '6 months' END; v_start_date := date_trunc('day', v_now) - v_interval; v_prev_start := v_start_date - v_interval; WITH base AS ( SELECT GREATEST(p.data_entrega - s.data_necessidade, 0) AS dias_atraso, …",
+    "raises": [
+     "not authenticated",
+     "forbidden"
+    ],
+    "tables": [
+     "base",
+     "get_user_grupo_id",
+     "pedidos",
+     "solicitacoes",
+     "v_sla"
+    ]
+   },
+   "get_pedidos_kpis": {
+    "args": "p_organization_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado')), 'emTransito', COUNT(*) FILTER (WHERE status IN ('em_transito', 'enviado')), 'entregues', COUNT(*) FILTER (WHERE status = 'entregue'), 'valorTotal', COALESCE(SUM(valor_total), 0) ) INTO result FROM pedidos WHERE organization_id = p_organization_id; RETURN result; END;",
+    "raises": [
+     "forbidden"
+    ],
+    "tables": [
+     "get_user_grupo_id",
+     "pedidos",
+     "result"
+    ]
+   },
+   "get_solicitacoes_kpis": {
+    "args": "p_organization_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status = 'pendente'), 'emCotacao', COUNT(*) FILTER (WHERE status = 'em_cotacao'), 'aprovadas', COUNT(*) FILTER (WHERE status = 'aprovada'), 'concluidas', COUNT(*) FILTER (WHERE status = 'concluida'), 'valorTotal', COALESCE(SUM(valor_estimado), 0) ) INTO result FROM solicitacoes WHERE organization_id = p_organization_id; RETURN result; END;",
+    "raises": [
+     "forbidden"
+    ],
+    "tables": [
+     "get_user_grupo_id",
+     "result",
+     "solicitacoes"
+    ]
+   },
+   "get_pagamentos_kpis": {
+    "args": "p_organization_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE result JSONB; v_hoje DATE := CURRENT_DATE; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'pendentes', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado', 'agendado')), 'atrasados', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado') AND data_vencimento < v_hoje), 'pagos', COUNT(*) FILTER (WHERE status = 'pago'), 'valorPendente', COALESCE(SUM(valor - COALESCE(valor_pago, 0)) FILTER (WHERE status NOT IN ('pago', 'cancelado')), 0), 'valorPago', COALESCE(SUM(valor) FILTER (WHERE status = 'pago'), 0) ) INTO result FROM pagamentos WHERE organi …",
+    "raises": [
+     "forbidden"
+    ],
+    "tables": [
+     "get_user_grupo_id",
+     "pagamentos",
+     "result"
+    ]
+   },
+   "get_fornecedores_kpis": {
+    "args": "p_organization_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE result JSONB; BEGIN IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id() THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; SELECT jsonb_build_object( 'total', COUNT(*), 'ativos', COUNT(*) FILTER (WHERE status = 'ativo'), 'integradosApi', COUNT(*) FILTER (WHERE integrado_api = true), 'mediaAvaliacao', COALESCE(AVG(avaliacao), 0) ) INTO result FROM fornecedores WHERE organization_id = p_organization_id; RETURN result; END;",
+    "raises": [
+     "forbidden"
+    ],
+    "tables": [
+     "fornecedores",
+     "get_user_grupo_id",
      "result"
     ]
    },
@@ -81023,39 +81847,9 @@
     "src": "supabase/migrations/20260713110420_3e5900b4-7895-405f-8107-826f60c20a6a.sql"
    },
    {
-    "function": "get_fornecedores_kpis",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql"
-   },
-   {
-    "function": "get_pagamentos_kpis",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql"
-   },
-   {
-    "function": "get_pedidos_kpis",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql"
-   },
-   {
-    "function": "get_solicitacoes_kpis",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql"
-   },
-   {
     "function": "tg_fornecedores_validate_cnpj",
     "msg": "new row for relation \"fornecedores\" violates check constraint \"fornecedores_cnpj_valid\"",
     "src": "supabase/migrations/20261113123212_fornecedores_cnpj_valida_so_no_cadastro.sql"
-   },
-   {
-    "function": "get_compras_dashboard_metrics",
-    "msg": "not authenticated",
-    "src": "supabase/migrations/20261113123531_compras_dashboard_backlog_rotulos.sql"
-   },
-   {
-    "function": "get_compras_dashboard_metrics",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261113123531_compras_dashboard_backlog_rotulos.sql"
    },
    {
     "function": "guard_profile_org_change",
@@ -81098,16 +81892,6 @@
     "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
    },
    {
-    "function": "get_compras_sla_metrics",
-    "msg": "not authenticated",
-    "src": "supabase/migrations/20261123093000_sla_real_no_dashboard.sql"
-   },
-   {
-    "function": "get_compras_sla_metrics",
-    "msg": "forbidden",
-    "src": "supabase/migrations/20261123093000_sla_real_no_dashboard.sql"
-   },
-   {
     "function": "validate_cotacao_status_transition",
     "msg": "Transição de status de cotação inválida: % → %",
     "src": "supabase/migrations/20261125170000_matriz_transicoes_alinhada.sql"
@@ -81136,6 +81920,56 @@
     "function": "execute_read_query",
     "msg": "EXPLAIN somente para SELECT/WITH (leitura)",
     "src": "supabase/rollbacks/20261126183000_revert_dropa_sql_arbitrario.sql"
+   },
+   {
+    "function": "guard_pedido_exige_solicitacao_aprovada",
+    "msg": "Solicitacao % nao encontrada para a ordem de compra",
+    "src": "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql"
+   },
+   {
+    "function": "guard_pedido_exige_solicitacao_aprovada",
+    "msg": "Ordem de compra exige solicitacao aprovada (solicitacao % esta em %)",
+    "src": "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql"
+   },
+   {
+    "function": "get_compras_dashboard_metrics",
+    "msg": "not authenticated",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_compras_dashboard_metrics",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_compras_sla_metrics",
+    "msg": "not authenticated",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_compras_sla_metrics",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_pedidos_kpis",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_solicitacoes_kpis",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_pagamentos_kpis",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "function": "get_fornecedores_kpis",
+    "msg": "forbidden",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
    }
   ],
   "db_generated": [
@@ -82465,8 +83299,10 @@
       "compara:src/components/compras/scorecard/supplierScorecardData.ts",
       "compara:src/hooks/useDevolucoes.ts",
       "compara:src/hooks/useExecutiveDashboardData.ts",
+      "compara:src/pages/fornecedores/Fornecedores.tsx",
       "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
       "escreve:src/components/pagamentos/PagamentoDetailModal.tsx",
+      "escreve:src/pages/fornecedores/fornecedorHelpers.ts",
       "escreve:supabase/functions/check-expiry-alerts/contractExpiry_test.ts",
       "filtra:src/components/compras/ContractModal.tsx",
       "filtra:src/components/compras/PriceComparator.tsx",
@@ -85856,6 +86692,7 @@
    "get_user_grupo_id",
    "get_user_role",
    "grant_tenant_access_on_insert",
+   "guard_pedido_exige_solicitacao_aprovada",
    "guard_profile_org_change",
    "handle_new_user",
    "handle_pedido_budget_realization",
@@ -90132,6 +90969,102 @@
     "src": "supabase/migrations/20261128230100_check_budget_availability_le_department_budgets.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_compras_dashboard_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_compras_dashboard_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_compras_sla_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_compras_sla_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_pedidos_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_pedidos_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_solicitacoes_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_solicitacoes_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_pagamentos_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_pagamentos_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_fornecedores_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_fornecedores_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "maintain_monthly_partitions",
@@ -90314,6 +91247,102 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_compras_dashboard_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_compras_dashboard_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_compras_sla_metrics",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_compras_sla_metrics",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_pedidos_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_pedidos_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_solicitacoes_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_solicitacoes_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_pagamentos_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_pagamentos_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_fornecedores_kpis",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_fornecedores_kpis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
    }
   ],
   "guards": [
@@ -90392,6 +91421,14 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts"
    },
    {
     "guard": "ProtectedRoute",
@@ -93076,13 +94113,6 @@
     "where": [
      "supabase/rollbacks/20261126154500_revert_rls_estoque_movimentacoes_papel_e_organizacao.sql"
     ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `check_budget_availability` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql"
-    ]
    }
   ],
   "gaps": [
@@ -94368,6 +95398,19 @@
     }
    ],
    "uses_service_role": true
+  },
+  "scripts/ci/check-lockfiles-sync.unit.mjs": {
+   "path": "scripts/ci/check-lockfiles-sync.unit.mjs",
+   "lines": 212,
+   "exports": [
+    "function partes",
+    "function comparar",
+    "function satisfaz",
+    "function versoesNoBunLock"
+   ],
+   "rule_comments": [
+    "Uma forma de range nova nao pode passar batida sem ninguem notar."
+   ]
   },
   "scripts/ci/check-orfaos-componentes.mjs": {
    "path": "scripts/ci/check-orfaos-componentes.mjs",
@@ -96774,7 +97817,7 @@
   },
   "src/components/compras/BulkOperationsPreview.tsx": {
    "path": "src/components/compras/BulkOperationsPreview.tsx",
-   "lines": 568,
+   "lines": 571,
    "exports": [
     "function BulkOperationsPreview"
    ],
@@ -97664,7 +98707,7 @@
   },
   "src/components/compras/FornecedorModal.tsx": {
    "path": "src/components/compras/FornecedorModal.tsx",
-   "lines": 269,
+   "lines": 289,
    "exports": [
     "const FornecedorModal"
    ],
@@ -98206,7 +99249,7 @@
   },
   "src/components/compras/PurchaseClimateWidget.tsx": {
    "path": "src/components/compras/PurchaseClimateWidget.tsx",
-   "lines": 249,
+   "lines": 279,
    "exports": [
     "const PurchaseClimateWidget"
    ],
@@ -98229,6 +99272,7 @@
      "status"
     ],
     "pedidos": [
+     "data_entrega",
      "data_previsao",
      "status"
     ],
@@ -98278,6 +99322,15 @@
      "value": "warning",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "PRAZO (entrega <= previsao), nao \"quantos ja chegaram\".",
+    "O indicador \"SLA\" se chama \"Taxa de entrega no prazo\", mas o valor era",
+    "relacao com prazo: uma operacao com muitos pedidos em transito pontuava",
+    "regra do painel de SLA e do relatorio (entrega <= previsao), e sem"
+   ],
+   "percents": [
+    "// amostra comparavel devolve `null` em vez de alegar 100%."
    ]
   },
   "src/components/compras/QualificationHistoryTimeline.tsx": {
@@ -98426,7 +99479,7 @@
   },
   "src/components/compras/SolicitacaoCard.tsx": {
    "path": "src/components/compras/SolicitacaoCard.tsx",
-   "lines": 380,
+   "lines": 403,
    "exports": [
     "const SolicitacaoCard"
    ],
@@ -98459,6 +99512,9 @@
      "value": "AGUARDANDO_COTACAO",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "`approval_history` nao pode aparecer como \"nenhum fluxo iniciado\" -- a tela"
    ]
   },
   "src/components/compras/SolicitacaoKanban.tsx": {
@@ -99183,6 +100239,19 @@
     "o botao so-icone de remover ramo tem nome com o ramo em questao"
    ]
   },
+  "src/components/compras/__tests__/fornecedorModalRamos.test.tsx": {
+   "path": "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
+   "lines": 95,
+   "is_test": true,
+   "tests": [
+    "FornecedorModal — ramos de atuacao",
+    "adiciona um ramo pelo menu e mostra a etiqueta",
+    "remover e readicionar o MESMO ramo volta a funcionar (era o defeito)",
+    "o ramo ja adicionado sai da lista de opcoes",
+    "FornecedorModal — rotulo do gatilho de ramos",
+    "o gatilho diz o que faz e fica desabilitado quando nao sobra ramo"
+   ]
+  },
   "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx": {
    "path": "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx",
    "lines": 116,
@@ -99259,7 +100328,7 @@
   },
   "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx": {
    "path": "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx",
-   "lines": 98,
+   "lines": 106,
    "is_test": true,
    "errors": [
     ")).not.toBeInTheDocument();\n  });\n\n  it(",
@@ -99430,6 +100499,16 @@
     "const entityConfig"
    ]
   },
+  "src/components/compras/bulk-operations/bulkUndo.ts": {
+   "path": "src/components/compras/bulk-operations/bulkUndo.ts",
+   "lines": 36,
+   "exports": [
+    "function montarSnapshotDeStatus"
+   ],
+   "rule_comments": [
+    "Item que já estava no destino não precisa (nem deve) voltar: desfazer"
+   ]
+  },
   "src/components/compras/bulk-operations/__tests__/bulkOperationsTypes.test.ts": {
    "path": "src/components/compras/bulk-operations/__tests__/bulkOperationsTypes.test.ts",
    "lines": 107,
@@ -99454,6 +100533,22 @@
     "all icons are unique (different references)",
     "each entity config has exactly 3 keys: label, icon, color",
     "all colors use text- prefix"
+   ]
+  },
+  "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts": {
+   "path": "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+   "lines": 65,
+   "is_test": true,
+   "tests": [
+    "montarSnapshotDeStatus",
+    "change-status com destino escolhido guarda o status anterior",
+    "change-status sem destino nao gera snapshot (nada mudou)",
+    "as cinco acoes de atalho tambem passam a ter desfazer",
+    "item que ja estava no destino fica fora do snapshot",
+    "exclusao nunca tem desfazer",
+    "acao sem destino nenhum nao promete desfazer",
+    "todos os itens no destino => snapshot nulo, nao objeto vazio",
+    "item sem status nao entra no snapshot (voltaria para vazio)"
    ]
   },
   "src/components/compras/contract/ContractDetailsTabs.tsx": {
@@ -100538,7 +101633,7 @@
   },
   "src/components/compras/sla-analysis/slaAnalysisData.ts": {
    "path": "src/components/compras/sla-analysis/slaAnalysisData.ts",
-   "lines": 231,
+   "lines": 258,
    "exports": [
     "const SUPPLIER_PALETTE",
     "interface MonthlySlaPoint",
@@ -100548,15 +101643,28 @@
     "function buildSupplierSLAData",
     "function averageCompliance",
     "function getSLAColor",
-    "function getSLABgColor"
+    "function getSLABgColor",
+    "function taxaEntregaNoPrazo"
    ],
    "rule_comments": [
     "Entregues no prazo / entregues (null sem entrega registrada). */",
     "Entregues no prazo / pedidos com previsao ja vencida (null sem amostra). */",
     "Media de dias entre emissao e entrega; cai para o prazo cadastrado. */",
-    "Conformidade media apenas dos fornecedores com amostra. */"
+    "Conformidade media apenas dos fornecedores com amostra. */",
+    "* Taxa de entrega no prazo (%) de um conjunto de pedidos, ou `null` quando não",
+    "* A regra é a MESMA de `buildSupplierSLAData`: só entra no cálculo o pedido que",
+    "tem `data_entrega` **e** `data_previsao`; está no prazo quando a entrega não",
+    "passou da previsão. Pedido sem previsão não vira \"no prazo\" nem \"atrasado\" —",
+    "taxa de entrega de cada fornecedor do ranking. Mantendo a regra neste módulo,"
    ],
    "doc": "SLA por fornecedor calculado a partir dos pedidos reais. Antes este modulo gerava numeros com Math.random() a cada render: pedidos, lead time, atrasos e conformidade nunca refletiam nada do banco. Agora as metricas saem de `pedidos` (data_previsao x data_entrega) e `fornecedores` (prazo_medio_entreg …",
+   "calc_fns": [
+    {
+     "name": "taxaEntregaNoPrazo",
+     "params": "orders: readonly SlaOrderInput[]",
+     "body": "let comparaveis = 0; let noPrazo = 0; for (const o of orders) { const real = toDate(o.data_entrega); const prev = toDate(o.data_previsao); if (!real || !prev) continue; comparaveis += 1; if (real.getTime() <= prev.getTime()) noPrazo += 1; } if (comparaveis === 0) return null; return Math.round((noPrazo / comparaveis) * 1000) / 10;"
+    }
+   ],
    "temporal": [
     "const cutoff = new Date(today.getTime() - periodDays * 24 * 60 * 60 * 1000);"
    ]
@@ -100621,11 +101729,14 @@
   },
   "src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts": {
    "path": "src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts",
-   "lines": 174,
+   "lines": 233,
    "is_test": true,
    "rule_comments": [
     "s1: 3 entregas, todas no prazo",
-    "apenas o pedido emitido 20 dias atrás entra na janela de 30 dias"
+    "apenas o pedido emitido 20 dias atrás entra na janela de 30 dias",
+    "Entregue sem previsao: nao ha como julgar prazo.",
+    "1 entregue no prazo + 8 em transito: a regra antiga (entregues/total)",
+    "daria 11%; a regra de prazo da 100% com amostra de 1."
    ],
    "tests": [
     "SUPPLIER_COLORS",
@@ -100653,7 +101764,13 @@
     "is deterministic across calls (no random values)",
     "averageCompliance",
     "ignores suppliers without sample",
-    "returns null when no supplier has sample"
+    "returns null when no supplier has sample",
+    "taxaEntregaNoPrazo (relatorio + clima de compras)",
+    "sem pedido comparavel devolve null, nao 100",
+    "conta no prazo quando a entrega nao passou da previsao",
+    "arredonda para uma casa decimal",
+    "pedido em transito NAO derruba a taxa (era o defeito do clima de compras)",
+    "usa a MESMA regra de buildSupplierSLAData"
    ]
   },
   "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx": {
@@ -101182,7 +102299,7 @@
   },
   "src/components/pagamentos/PagamentoDetailModal.tsx": {
    "path": "src/components/pagamentos/PagamentoDetailModal.tsx",
-   "lines": 504,
+   "lines": 532,
    "tables": [
     {
      "table": "creditos_fornecedor",
@@ -101194,7 +102311,7 @@
     },
     {
      "table": "pagamentos",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "payment_history",
@@ -101202,11 +102319,11 @@
     },
     {
      "table": "creditos_fornecedor",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "pagamentos",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "creditos_fornecedor",
@@ -101242,6 +102359,8 @@
     "Crédito não aplicado",
     "Erro no upload",
     "Informe um valor entre R$ 0,01 e ${formatCurrency(saldoRestante)}",
+    "Nada foi gravado no crédito: registro inexistente ou sem permissão.",
+    "O arquivo subiu, mas o pagamento não foi atualizado: sem permissão para alterá-lo.",
     "Organização não identificada"
    ],
    "status_values": [
@@ -101270,6 +102389,9 @@
      "value": "ativo",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara."
    ],
    "temporal": [
     "refetchInterval: 50 * 60 * 1000,",
@@ -101384,6 +102506,30 @@
    },
    "pagination": [
     "20"
+   ]
+  },
+  "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts": {
+   "path": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "creditos_fornecedor",
+     "op": "ref"
+    }
+   ],
+   "rule_comments": [
+    "intacto, sem disparar o estorno que o bloco de erro já fazia.",
+    "conferência de linhas afetadas nos dois UPDATE e o estorno no caminho de 0",
+    "`pagamentoError` reune erro e 0-linhas; o bloco de estorno e' o mesmo.",
+    "O estorno e' a excecao documentada: ele roda no caminho de falha e um"
+   ],
+   "tests": [
+    "QA-084/124 — abatimento por crédito confere linhas afetadas",
+    "o UPDATE do credito pede .select(",
+    "o UPDATE do pagamento pede .select(",
+    "0 linhas no pagamento cai no MESMO caminho de estorno do credito",
+    "nao sobrou UPDATE de pagamento/credito sem select no arquivo"
    ]
   },
   "src/components/pagamentos/__tests__/applyAdvancedFilters.test.ts": {
@@ -103201,6 +104347,42 @@
     "createCotacao com erro do banco retorna null e nao anuncia sucesso"
    ]
   },
+  "src/features/documentos/nomeArquivoFiscal.ts": {
+   "path": "src/features/documentos/nomeArquivoFiscal.ts",
+   "lines": 30,
+   "exports": [
+    "function higienizarNomeArquivoFiscal",
+    "function montarChaveNotaFiscal"
+   ],
+   "rule_comments": [
+    "função com a regra da edge lendo o arquivo da edge."
+   ]
+  },
+  "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts": {
+   "path": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+   "lines": 71,
+   "is_test": true,
+   "params": [
+    {
+     "name": "USER",
+     "value": "\"11111111-1111-1111-1111-111111111111\""
+    }
+   ],
+   "rule_comments": [
+    "Se a regra da edge mudar, este teste quebra e obriga a atualizar o front."
+   ],
+   "tests": [
+    "higienizarNomeArquivoFiscal",
+    "troca tudo que a edge recusaria por underscore",
+    "nao deixa travessia sobreviver ao nome",
+    "nunca devolve nome vazio nem iniciado por ponto",
+    "qualquer entrada produz nome que a allowlist da edge aceita",
+    "montarChaveNotaFiscal",
+    "monta exatamente os 3 segmentos que a edge exige",
+    "paridade com a edge",
+    "a edge usa a mesma allowlist de nome que este modulo"
+   ]
+  },
   "src/features/empresas/index.ts": {
    "path": "src/features/empresas/index.ts",
    "lines": 4
@@ -103289,6 +104471,30 @@
     "o conteudo do menu nao foi alterado: o problema era o container"
    ]
   },
+  "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts": {
+   "path": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
+   "lines": 102,
+   "is_test": true,
+   "guards": [
+    "ProtectedRoute",
+    "ProtectedRoute"
+   ],
+   "calc_fns": [
+    {
+     "name": "papeisDasRotas",
+     "params": "",
+     "body": "const fonte = ler(\"src/routes/AppRoutes.tsx\"); const re = /path=\"([^\"]+)\" element=\\{<ProtectedRoute requiredRole=\\{([A-Z_]+)\\}/g; const mapa = new Map<string, string>(); for (const m of fonte.matchAll(re)) mapa.set(m[1], m[2]); return mapa; } /** `href: \"/x\"` de cada item do menu. */ function hrefsDoMenu(): string[] { const fonte = ler(\"src/features/layout/components/AppSidebar.tsx\"); return [...fonte.matchAll(/href: \"([^\"]+)\"/g)].map((m) => m[1]);"
+    }
+   ],
+   "tests": [
+    "QA-016/017 — menu e rota exigem o mesmo papel",
+    "AppRoutes.tsx usa as constantes do modulo compartilhado, nao copias locais",
+    "o menu consome PAPEIS_POR_HREF no filtro de visibilidade",
+    "toda rota guardada que o menu oferece tem os mesmos papeis no mapa",
+    "Aprovacoes e Auditoria deixam de aparecer para comprador",
+    "nenhum href do mapa aponta para rota que nao existe mais"
+   ]
+  },
   "src/features/layout/components/AdvancedSearch.tsx": {
    "path": "src/features/layout/components/AdvancedSearch.tsx",
    "lines": 251,
@@ -103331,7 +104537,7 @@
   },
   "src/features/layout/components/AppSidebar.tsx": {
    "path": "src/features/layout/components/AppSidebar.tsx",
-   "lines": 524,
+   "lines": 530,
    "exports": [
     "function isItemActive",
     "const AppSidebar",
@@ -103545,7 +104751,7 @@
   },
   "src/features/layout/components/SupplierChat.tsx": {
    "path": "src/features/layout/components/SupplierChat.tsx",
-   "lines": 334,
+   "lines": 344,
    "exports": [
     "function SupplierChat"
    ],
@@ -103601,9 +104807,14 @@
   },
   "src/features/layout/components/chat/ChatArea.tsx": {
    "path": "src/features/layout/components/chat/ChatArea.tsx",
-   "lines": 274,
+   "lines": 330,
    "exports": [
     "function ChatArea"
+   ],
+   "navigates": [
+    "/fornecedores?busca=",
+    "/historico-compras?busca=",
+    "/supplier-performance"
    ],
    "status_values": [
     {
@@ -103659,13 +104870,36 @@
   },
   "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx": {
    "path": "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
-   "lines": 56,
+   "lines": 65,
    "is_test": true,
    "tests": [
     "ChatArea - nome acess\\u00edvel dos controles s\\u00f3-\\u00edcone",
     "nomeia as a\\u00e7\\u00f5es do cabe\\u00e7alho do contato",
     "nomeia as a\\u00e7\\u00f5es do compositor de mensagem",
     "n\\u00e3o deixa nenhum bot\\u00e3o do chat sem nome acess\\u00edvel"
+   ]
+  },
+  "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx": {
+   "path": "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
+   "lines": 141,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "*",
+     "component": "",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "rule_comments": [
+    "Clicar num item desabilitado nao pode navegar para lugar nenhum."
+   ],
+   "tests": [
+    "ChatArea — menu do contato navega de verdade",
+    "ChatArea — acao de ligar usa o telefone cadastrado",
+    "sem telefone, o botao fica desabilitado",
+    "com telefone, o botao habilita e anuncia o numero",
+    "chamada de video fica sempre desabilitada (nao existe infraestrutura)"
    ]
   },
   "src/features/layout/components/search/HighlightedText.tsx": {
@@ -104059,7 +105293,7 @@
   },
   "src/features/pedidos/hooks/usePedidos.ts": {
    "path": "src/features/pedidos/hooks/usePedidos.ts",
-   "lines": 472,
+   "lines": 484,
    "exports": [
     "type Pedido",
     "type PedidoItem",
@@ -104256,7 +105490,7 @@
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.kpisInvalidados.test.tsx": {
    "path": "src/features/pedidos/hooks/__tests__/usePedidos.kpisInvalidados.test.tsx",
-   "lines": 51,
+   "lines": 58,
    "is_test": true,
    "doc": "HK-05 (etapa 190): mesma causa de `usePagamentosKPIs`. Os cartoes de pedido viviam em `['pedidos-kpis', ...]` enquanto as mutacoes e o realtime invalidam o prefixo `['pedidos']` (`usePedidos.ts`, `queryKeysToInvalidate: [['pedidos']]`). Chave irma, match posicional: o invalidate nao chegava nos cart …",
    "tests": [
@@ -104541,7 +105775,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 472,
+   "lines": 486,
    "exports": [
     "type CostCenter",
     "type Solicitacao",
@@ -104757,7 +105991,7 @@
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.kpisInvalidados.test.tsx": {
    "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.kpisInvalidados.test.tsx",
-   "lines": 54,
+   "lines": 61,
    "is_test": true,
    "tests": [
     "useSolicitacoesKPIs - alcance do invalidate (etapa 191)",
@@ -105052,7 +106286,7 @@
   },
   "src/hooks/useApprovalHistory.ts": {
    "path": "src/hooks/useApprovalHistory.ts",
-   "lines": 31,
+   "lines": 40,
    "exports": [
     "const useApprovalHistory"
    ],
@@ -105207,7 +106441,7 @@
   },
   "src/hooks/useApprovalWorkflow.ts": {
    "path": "src/hooks/useApprovalWorkflow.ts",
-   "lines": 569,
+   "lines": 598,
    "exports": [
     "const useApprovalWorkflow"
    ],
@@ -105352,12 +106586,12 @@
     ]
    },
    "errors": [
+    "${motivo}. A solicitação segue SEM aprovação de alçada — reprocesse em Aprovações depois de cadastrar a regra.",
     "Aprovação não gravada: você não tem permissão para aprovar esta etapa.",
     "Esta etapa já foi decidida.",
     "Este fluxo de aprovação já foi encerrado.",
     "Etapa fora de ordem: agora é a vez da etapa ${workflow.etapa_atual}.",
     "Etapa rejeitada, mas a solicitação não foi marcada como rejeitada: você não tem permissão para alterar esta solicitação.",
-    "Nenhuma regra de aprovação ou gestor de Centro de Custo encontrado",
     "Rejeição não gravada: você não tem permissão para rejeitar esta etapa.",
     "Segregação de funções: a solicitação não pode ser aprovada por quem a criou."
    ],
@@ -105486,6 +106720,7 @@
    "rule_comments": [
     "Business logic lives in focused sub-hooks:",
     "Falha de leitura nao pode virar \"nada pendente\" (QA 251): os fetches abaixo",
+    "recuperavel pelo painel de DLQ em /aprovacoes assim que existir regra",
     "Rule/delegation mutations"
    ],
    "hooks": [
@@ -105833,7 +107068,7 @@
   },
   "src/hooks/useDashboardKPIs.ts": {
    "path": "src/hooks/useDashboardKPIs.ts",
-   "lines": 226,
+   "lines": 241,
    "exports": [
     "interface KPIComparison",
     "interface PipelineData",
@@ -106342,7 +107577,7 @@
   },
   "src/hooks/useFornecedores.ts": {
    "path": "src/hooks/useFornecedores.ts",
-   "lines": 354,
+   "lines": 366,
    "exports": [
     "type Fornecedor",
     "interface CreateFornecedorInput",
@@ -106946,7 +108181,7 @@
   },
   "src/hooks/usePagamentos.ts": {
    "path": "src/hooks/usePagamentos.ts",
-   "lines": 409,
+   "lines": 421,
    "exports": [
     "type Pagamento",
     "interface CreatePagamentoInput",
@@ -108465,10 +109700,13 @@
   },
   "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx": {
    "path": "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
-   "lines": 139,
+   "lines": 145,
    "is_test": true,
    "rule_comments": [
-    "periodo nulo nao pode ser um item extra: o corte sempre aparece como 3o item"
+    "periodo nulo nao pode ser um item extra: o corte sempre aparece como 3o item",
+    "entrega no prazo\" e media `entregues / total`, que nao tem relacao com",
+    "prazo. Agora compara entrega x previsao, entao a coluna e baixada E usada",
+    "-- o que a regra deste teste exige e que nada venha sem ser lido."
    ],
    "tests": [
     "useExecutiveDashboardData - recorte de periodo no SQL (etapa 215)",
@@ -108494,7 +109732,7 @@
   },
   "src/hooks/__tests__/useFornecedores.kpisInvalidados.test.tsx": {
    "path": "src/hooks/__tests__/useFornecedores.kpisInvalidados.test.tsx",
-   "lines": 48,
+   "lines": 55,
    "is_test": true,
    "doc": "HK-05 / etapa 191: os cartoes de fornecedor viviam em `['fornecedores-kpis', ...]`, namespace IRMAO do `['fornecedores']` que as mutacoes (`useFornecedores.ts:180,205,264`) e o realtime (`:276`, `queryKeysToInvalidate: [['fornecedores']]`) invalidam. Chave irma, match posicional: o invalidate nunca …",
    "tests": [
@@ -108655,7 +109893,7 @@
   },
   "src/hooks/__tests__/usePagamentos.kpisInvalidados.test.tsx": {
    "path": "src/hooks/__tests__/usePagamentos.kpisInvalidados.test.tsx",
-   "lines": 56,
+   "lines": 63,
    "is_test": true,
    "tests": [
     "usePagamentosKPIs - alcance do invalidate (etapa 190)",
@@ -108849,6 +110087,24 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts": {
+   "path": "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "rule_comments": [
+    "teste trava as duas correções que não dependem de decisão de negócio."
+   ],
+   "tests": [
+    "QA-073/074 — falha de alçada fica recuperável",
+    "sem regra e sem gestor, o item vai para a DLQ em vez de sumir",
+    "o aviso diz a consequencia, nao so o motivo tecnico",
+    "o retry pela DLQ nao reenfileira o mesmo item (fromDLQ respeitado)",
+    "a falha tambem fica no log, com a solicitacao identificada",
+    "QA-073/074 — criacao de solicitacao sempre audita",
+    "o log de auditoria saiu de dentro do if do workflow",
+    "solicitacao auto-aprovada nao cria workflow pendente orfao"
    ]
   },
   "src/i18n/config.ts": {
@@ -109313,6 +110569,28 @@
     "}, { timeout: 2000 } as never);"
    ]
   },
+  "src/lib/rpcEmpresaFilter.ts": {
+   "path": "src/lib/rpcEmpresaFilter.ts",
+   "lines": 88,
+   "exports": [
+    "const ERRO_ASSINATURA_RPC",
+    "interface RespostaRpc",
+    "interface ResultadoRpcEmpresa",
+    "const eErroDeAssinatura",
+    "const normalizarEmpresaIds",
+    "function chamarRpcComEmpresas"
+   ],
+   "params": [
+    {
+     "name": "ERRO_ASSINATURA_RPC",
+     "value": "\"PGRST202\""
+    }
+   ],
+   "rule_comments": [
+    "* Então: tenta com o recorte; se e somente se a resposta for esse erro de",
+    "* Qualquer outro erro (permissão, rede, 42501) sobe sem retry: silenciar isso"
+   ]
+  },
   "src/lib/safeDisplay.ts": {
    "path": "src/lib/safeDisplay.ts",
    "lines": 37,
@@ -109457,7 +110735,7 @@
   },
   "src/lib/supabaseRpc.ts": {
    "path": "src/lib/supabaseRpc.ts",
-   "lines": 216,
+   "lines": 246,
    "exports": [
     "interface BudgetAvailability",
     "interface KpiMetrics",
@@ -109981,6 +111259,17 @@
     "devolve a mensagem de erro comum sem tentar ler o corpo"
    ]
   },
+  "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts": {
+   "path": "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "tests": [
+    "QA-014 — KPIs recortam por empresa",
+    "${rpc} passa pelo helper de recorte por empresa",
+    "os quatro hooks de cartao leem o seletor de empresa e o poem na queryKey",
+    "a migration que cria p_empresa_ids esta versionada e cobre as seis funcoes"
+   ]
+  },
   "src/lib/__tests__/logger.fuzz.test.ts": {
    "path": "src/lib/__tests__/logger.fuzz.test.ts",
    "lines": 284,
@@ -110285,6 +111574,26 @@
     "can be called multiple times consecutively without throwing"
    ]
   },
+  "src/lib/__tests__/rpcEmpresaFilter.test.ts": {
+   "path": "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "normalizarEmpresaIds",
+    "lista vazia e nulo viram undefined (ANY(",
+    "copia a lista quando ha recorte",
+    "eErroDeAssinatura",
+    "reconhece o codigo do PostgREST",
+    "reconhece as mensagens conhecidas",
+    "NAO confunde erro real com assinatura ausente",
+    "chamarRpcComEmpresas",
+    "sem recorte, chama uma vez e sem p_empresa_ids",
+    "com recorte, manda p_empresa_ids e nao repete quando da certo",
+    "migration ainda nao aplicada: repete sem o parametro e avisa",
+    "erro real NAO vira retry e sobe como erro",
+    "se a segunda tentativa tambem falhar, o erro dela e devolvido"
+   ]
+  },
   "src/lib/__tests__/safeDisplay.test.ts": {
    "path": "src/lib/__tests__/safeDisplay.test.ts",
    "lines": 115,
@@ -110485,7 +111794,7 @@
   },
   "src/lib/__tests__/supabaseRpc.test.ts": {
    "path": "src/lib/__tests__/supabaseRpc.test.ts",
-   "lines": 172,
+   "lines": 218,
    "is_test": true,
    "errors": [
     ", params);\n  });\n\n  it("
@@ -110513,7 +111822,11 @@
     "rpcHasRole → correct name and params",
     "passes through data from successful rpc call",
     "passes through error from failed rpc call",
-    "each wrapper calls rpc exactly once per invocation"
+    "each wrapper calls rpc exactly once per invocation",
+    "supabaseRpc — assinaturas conferem com o corpo em producao",
+    "nenhum wrapper de KPI/orcamento declara p_tenant_id",
+    "as seis funcoes usam os parametros reais",
+    "o recorte por empresa esta disponivel nos cinco wrappers de KPI"
    ]
   },
   "src/lib/__tests__/unicidadeCadastro.test.ts": {
@@ -111856,9 +113169,12 @@
   },
   "src/pages/aprovacoes/Aprovacoes.tsx": {
    "path": "src/pages/aprovacoes/Aprovacoes.tsx",
-   "lines": 257,
+   "lines": 278,
    "exports": [
     "default Aprovacoes"
+   ],
+   "errors": [
+    "\n            className="
    ]
   },
   "src/pages/aprovacoes/aprovacoesData.ts": {
@@ -112971,7 +114287,7 @@
   },
   "src/pages/contratos/Contratos.tsx": {
    "path": "src/pages/contratos/Contratos.tsx",
-   "lines": 275,
+   "lines": 291,
    "exports": [
     "function Contratos"
    ],
@@ -113442,7 +114758,7 @@
   },
   "src/pages/documentos/DocumentosFiscais.tsx": {
    "path": "src/pages/documentos/DocumentosFiscais.tsx",
-   "lines": 438,
+   "lines": 441,
    "exports": [
     "default DocumentosFiscais"
    ],
@@ -113494,7 +114810,8 @@
     "Fornecedor da nota nao identificado: importe o XML ou vincule manualmente.",
     "IA não retornou dados extraídos",
     "Mais de um pedido do mesmo fornecedor com este valor: escolha manual necessaria.",
-    "Não foi possível ler os campos obrigatórios (número e valor total) da nota. "
+    "Não foi possível ler os campos obrigatórios (número e valor total) da nota. ",
+    "Sessao expirada: entre novamente para enviar a nota."
    ],
    "status_values": [
     {
@@ -113824,19 +115141,14 @@
   },
   "src/pages/fornecedores/Fornecedores.tsx": {
    "path": "src/pages/fornecedores/Fornecedores.tsx",
-   "lines": 339,
+   "lines": 396,
    "exports": [
     "default Fornecedores"
    ],
    "status_values": [
     {
-     "field": "tipo",
-     "value": "IMPORTADORA",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "DISTRIBUIDORA",
+     "field": "status",
+     "value": "ativo",
      "kind": "compara"
     },
     {
@@ -113847,6 +115159,21 @@
     {
      "field": "tipo",
      "value": "DISTRIBUIDORA",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "IMPORTADORA",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "DISTRIBUIDORA",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
      "kind": "compara"
     }
    ]
@@ -113860,7 +115187,7 @@
   },
   "src/pages/fornecedores/fornecedorHelpers.ts": {
    "path": "src/pages/fornecedores/fornecedorHelpers.ts",
-   "lines": 65,
+   "lines": 72,
    "exports": [
     "interface LegacyFornecedor",
     "const adaptToLegacy",
@@ -113872,6 +115199,11 @@
     {
      "field": "tipo",
      "value": "IMPORTADORA",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
      "kind": "escreve"
     },
     {
@@ -114107,7 +115439,7 @@
   },
   "src/pages/historico/HistoricoCompras.tsx": {
    "path": "src/pages/historico/HistoricoCompras.tsx",
-   "lines": 404,
+   "lines": 408,
    "exports": [
     "default HistoricoCompras"
    ],
@@ -115545,7 +116877,7 @@
   },
   "src/pages/relatorios/Relatorios.tsx": {
    "path": "src/pages/relatorios/Relatorios.tsx",
-   "lines": 266,
+   "lines": 271,
    "exports": [
     "default Relatorios"
    ],
@@ -115588,11 +116920,17 @@
      "value": "ativo",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "para todo fornecedor com pedido. Agora usa a MESMA regra do painel de"
+   ],
+   "percents": [
+    "// Era `relatedPeds.length > 0 ? 95 : 0` com `// Mock for now`: 95% fixo"
    ]
   },
   "src/pages/relatorios/RelatoriosCharts.tsx": {
    "path": "src/pages/relatorios/RelatoriosCharts.tsx",
-   "lines": 262,
+   "lines": 276,
    "exports": [
     "const KPICards",
     "const VolumeChart",
@@ -115603,6 +116941,9 @@
    "navigates": [
     "/fornecedores",
     "/supplier-performance"
+   ],
+   "rule_comments": [
+    "como medir prazo, e a celula mostra \"—\" em vez de um numero inventado."
    ]
   },
   "src/pages/seguranca/Seguranca.tsx": {
@@ -115617,7 +116958,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 544,
+   "lines": 576,
    "exports": [
     "default Solicitacoes"
    ],
@@ -115636,7 +116977,7 @@
   },
   "src/pages/solicitacoes/solicitacoesHelpers.ts": {
    "path": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-   "lines": 147,
+   "lines": 187,
    "exports": [
     "const mapDbStatusToLegacy",
     "const mapLegacyStatusToDb",
@@ -115646,7 +116987,8 @@
     "const adaptToLegacyFormat",
     "interface PontoMatriz",
     "const posicoesDaMatriz",
-    "const statusConfig"
+    "const statusConfig",
+    "const resolverEmpresaIds"
    ],
    "params": [
     {
@@ -115701,7 +117043,7 @@
   },
   "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
-   "lines": 316,
+   "lines": 362,
    "is_test": true,
    "tables": [
     {
@@ -115756,7 +117098,16 @@
     "usa posicoesDaMatriz para o eixo X e Y",
     "Solicitacoes.tsx resolve o gestor pelo aprovador_id",
     "passa o mapa de nomes para o adaptador",
-    "o mapa sai de profiles.user_id"
+    "o mapa sai de profiles.user_id",
+    "resolverEmpresaIds (QA-102)",
+    "sem nome marcado, devolve o recorte global intacto",
+    "converte nome marcado em id de tenant",
+    "faz intersecao com o recorte global do seletor do topo",
+    "nome que nao resolve em id nenhum NAO abre a lista inteira",
+    "intersecao vazia devolve vazio, nao o global",
+    "resolverEmpresaIds tolera filtro salvo sem o campo (QA-102)",
+    "nulo/undefined no lugar da lista nao derruba e cai no recorte global",
+    "lista de empresas disponiveis vazia com nome marcado devolve vazio"
    ]
   },
   "src/pages/sourcing/AuctionRoom.tsx": {
@@ -115994,7 +117345,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 181,
+   "lines": 180,
    "exports": [
     "const AnimatedRoutes"
    ],
@@ -116388,6 +117739,20 @@
     "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute"
+   ]
+  },
+  "src/routes/papeisPorRota.ts": {
+   "path": "src/routes/papeisPorRota.ts",
+   "lines": 56,
+   "exports": [
+    "const ROLES_ORDEM",
+    "const ROLES_FINANCEIRO",
+    "const ROLES_CONTRATO",
+    "const ROLES_APROVACAO",
+    "const ROLES_ORCAMENTO",
+    "const ROLES_ADMIN",
+    "const ROLES_LICITACAO",
+    "const PAPEIS_POR_HREF"
    ]
   },
   "src/schemas/solicitacao.schema.ts": {
@@ -119854,7 +121219,7 @@
   },
   "supabase/functions/dependency-health/index.test.ts": {
    "path": "supabase/functions/dependency-health/index.test.ts",
-   "lines": 257,
+   "lines": 284,
    "is_test": true,
    "env": [
     "QA_ADMIN_EMAIL",
@@ -119863,6 +121228,10 @@
     "QA_USER_PASSWORD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
+   ],
+   "errors": [
+    "corpo nao e JSON (status ${res.status}): ${texto.slice(0, 200)}",
+    "resposta sem corpo (status ${res.status}); edge em partida a frio ou erro do gateway"
    ],
    "rule_comments": [
     "• POST (no auth)            → 403 \"Forbidden: admin role required\"",
@@ -120638,9 +122007,69 @@
    ],
    "doc": "Extração de dados de nota fiscal a partir de PDF/imagem. Regra de ouro: nunca inventar valor. Quando o modelo não devolve um campo, o campo sai `null` e `campos_ausentes` lista o que faltou — o front grava o documento como `pendente_revisao` em vez de `validada`."
   },
+  "supabase/functions/process-invoice-idp/filePath.test.ts": {
+   "path": "supabase/functions/process-invoice-idp/filePath.test.ts",
+   "lines": 100,
+   "is_test": true,
+   "errors": [
+    "${msg ?? "
+   ],
+   "params": [
+    {
+     "name": "OUTRO",
+     "value": "\"22222222-2222-2222-2222-222222222222\""
+    }
+   ],
+   "rule_comments": [
+    "O nome higienizado sempre monta um caminho que a validacao aceita."
+   ],
+   "tests": [
+    "aceita o caminho que o front grava",
+    "QA-023: recusa ponto codificado em percent (o desvio que passava)",
+    "QA-023: recusa percent em dupla codificacao e barra codificada",
+    "recusa travessia literal, caminho absoluto e barra invertida",
+    "caminho bem formado de outro usuario responde 403, nao 400",
+    "recusa entrada que nao e string, vazia ou gigante",
+    "recusa caractere de controle e nulo no nome",
+    "higienizacao do nome casa com o que a validacao aceita",
+    "higienizacao nunca devolve nome vazio nem iniciado por ponto"
+   ]
+  },
+  "supabase/functions/process-invoice-idp/filePath.ts": {
+   "path": "supabase/functions/process-invoice-idp/filePath.ts",
+   "lines": 126,
+   "exports": [
+    "interface FilePathOk",
+    "interface FilePathErro",
+    "type FilePathResultado",
+    "const MAX_FILE_PATH_LEN",
+    "function validarFilePathNota",
+    "function higienizarNomeArquivo"
+   ],
+   "params": [
+    {
+     "name": "PASTA_RAIZ",
+     "value": "\"uploads\""
+    }
+   ],
+   "rule_comments": [
+    "* Validação do caminho do arquivo de nota fiscal no storage.",
+    "* A regra aqui é allowlist: o caminho precisa ter exatamente três segmentos",
+    "(`uploads/<user.id>/<arquivo>`), não pode conter `%` (nenhum caminho gerado",
+    "status HTTP que a edge deve responder (400 = entrada malformada, 403 = o",
+    "* O front usa isto no upload; a edge usa a mesma regra na validação. Mantê-las"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarFilePathNota",
+     "params": "filePath: unknown, userId: string",
+     "body": "if (typeof filePath !== \"string\" || filePath.length === 0) { return recusa(400, \"filePath inválido\", \"filePath ausente ou não é string\"); } if (filePath.length > MAX_FILE_PATH_LEN) { return recusa(400, \"filePath inválido\", `filePath acima de ${MAX_FILE_PATH_LEN} caracteres`); } /* Sem `%` não existe `%2e`, `%252e`, `%2f` nem qualquer outra camada de */ /* codificação: o caminho que a edge valida é o mesmo que o storage resolve. */ if (filePath.includes(\"%\")) { return recusa(400, \"filePath inváli …"
+    }
+   ]
+  },
   "supabase/functions/process-invoice-idp/index.ts": {
    "path": "supabase/functions/process-invoice-idp/index.ts",
-   "lines": 198,
+   "lines": 192,
    "storage": [
     "fiscal-documents"
    ],
@@ -120651,7 +122080,6 @@
    ],
    "errors": [
     "ai_gateway_${response.status}",
-    "filePath is required",
     "resposta_vazia_da_ia"
    ],
    "params": [
@@ -120692,8 +122120,7 @@
     }
    ],
    "rule_comments": [
-    "Limite de 10 MB por documento — PDF/imagem de NF-e não passa disso. */",
-    "Prevent path traversal: filePath must be a relative path without .."
+    "Limite de 10 MB por documento — PDF/imagem de NF-e não passa disso. */"
    ],
    "uses_service_role": true
   },
@@ -124625,6 +126052,22 @@
    "path": "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql",
    "lines": 65
   },
+  "supabase/migrations/20261201210000_guard_pedido_detecta_papel_no_jwt.sql": {
+   "path": "supabase/migrations/20261201210000_guard_pedido_detecta_papel_no_jwt.sql",
+   "lines": 85
+  },
+  "supabase/migrations/20261201210100_guard_pedido_exclusao_por_status.sql": {
+   "path": "supabase/migrations/20261201210100_guard_pedido_exclusao_por_status.sql",
+   "lines": 65
+  },
+  "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql": {
+   "path": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql",
+   "lines": 483
+  },
+  "supabase/migrations/20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql": {
+   "path": "supabase/migrations/20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql",
+   "lines": 205
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -124884,6 +126327,22 @@
    "path": "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql",
    "lines": 14
   },
+  "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql": {
+   "path": "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql",
+   "lines": 39
+  },
+  "supabase/rollbacks/20261201210100_revert_guard_pedido_exclusao_por_status.sql": {
+   "path": "supabase/rollbacks/20261201210100_revert_guard_pedido_exclusao_por_status.sql",
+   "lines": 5
+  },
+  "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql": {
+   "path": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+   "lines": 431
+  },
+  "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql": {
+   "path": "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql",
+   "lines": 91
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -125120,10 +126579,88 @@
   }
  },
  "git": {
-  "sha": "3dc3b325e9fabdccb6c59df0b2b998dc21a4f697",
+  "sha": "1530a9237d5fd509b08bf164f3159b3994ece45e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1530a92",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)",
+    "files": [
+     ".github/dependabot.yml",
+     "AGENTS.md",
+     "docs/auditoria-revalidacao-2026-11-29.md",
+     "docs/qa/05-PROGRESSO.md",
+     "package-lock.json",
+     "scripts/automation.config.json",
+     "scripts/ci/check-lockfiles-sync.unit.mjs",
+     "src/components/compras/BulkOperationsPreview.tsx",
+     "src/components/compras/FornecedorModal.tsx",
+     "src/components/compras/PurchaseClimateWidget.tsx",
+     "src/components/compras/SolicitacaoCard.tsx",
+     "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
+     "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx",
+     "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
+     "src/components/compras/bulk-operations/bulkUndo.ts",
+     "src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts",
+     "src/components/compras/sla-analysis/slaAnalysisData.ts",
+     "src/components/pagamentos/PagamentoDetailModal.tsx",
+     "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+     "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
+     "src/features/documentos/nomeArquivoFiscal.ts",
+     "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
+     "src/features/layout/components/AppSidebar.tsx",
+     "src/features/layout/components/SupplierChat.tsx",
+     "src/features/layout/components/chat/ChatArea.tsx",
+     "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
+     "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
+     "src/features/pedidos/hooks/__tests__/usePedidos.kpisInvalidados.test.tsx",
+     "src/features/pedidos/hooks/usePedidos.ts",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.kpisInvalidados.test.tsx",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
+     "src/hooks/__tests__/useFornecedores.kpisInvalidados.test.tsx",
+     "src/hooks/__tests__/usePagamentos.kpisInvalidados.test.tsx",
+     "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
+     "src/hooks/useApprovalHistory.ts",
+     "src/hooks/useApprovalWorkflow.ts",
+     "src/hooks/useDashboardKPIs.ts",
+     "src/hooks/useFornecedores.ts",
+     "src/hooks/usePagamentos.ts",
+     "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
+     "src/lib/__tests__/rpcEmpresaFilter.test.ts",
+     "src/lib/__tests__/supabaseRpc.test.ts",
+     "src/lib/rpcEmpresaFilter.ts",
+     "src/lib/supabaseRpc.ts",
+     "src/pages/aprovacoes/Aprovacoes.tsx",
+     "src/pages/contratos/Contratos.tsx",
+     "src/pages/documentos/DocumentosFiscais.tsx",
+     "src/pages/fornecedores/Fornecedores.tsx",
+     "src/pages/fornecedores/fornecedorHelpers.ts",
+     "src/pages/historico/HistoricoCompras.tsx",
+     "src/pages/relatorios/Relatorios.tsx",
+     "src/pages/relatorios/RelatoriosCharts.tsx",
+     "src/pages/solicitacoes/Solicitacoes.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+     "src/pages/solicitacoes/solicitacoesHelpers.ts",
+     "src/routes/AppRoutes.tsx",
+     "src/routes/papeisPorRota.ts",
+     "supabase/functions/dependency-health/index.test.ts",
+     "supabase/functions/process-invoice-idp/filePath.test.ts",
+     "supabase/functions/process-invoice-idp/filePath.ts",
+     "supabase/functions/process-invoice-idp/index.ts",
+     "supabase/migrations/20261201210000_guard_pedido_detecta_papel_no_jwt.sql",
+     "supabase/migrations/20261201210100_guard_pedido_exclusao_por_status.sql",
+     "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql",
+     "supabase/migrations/20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql",
+     "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql",
+     "supabase/rollbacks/20261201210100_revert_guard_pedido_exclusao_por_status.sql",
+     "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
+     "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql"
+    ]
+   },
    {
     "sha": "3dc3b32",
     "date": "2026-12-01",
@@ -125468,29 +127005,20 @@
     "files": [
      "AGENTS.md"
     ]
-   },
-   {
-    "sha": "a54eaf5",
-    "date": "2026-11-26",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#587)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    11
    ],
    [
     "AGENTS.md",
-    9
+    10
    ],
    [
     "src/integrations/supabase/types.ts",
-    6
+    5
    ],
    [
     "bun.lock",
@@ -125499,6 +127027,30 @@
    [
     "src/pages/catalogo-spot/useSpotCatalog.ts",
     3
+   ],
+   [
+    "package-lock.json",
+    2
+   ],
+   [
+    "src/components/pagamentos/PagamentoDetailModal.tsx",
+    2
+   ],
+   [
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    2
+   ],
+   [
+    "src/hooks/useApprovalWorkflow.ts",
+    2
+   ],
+   [
+    "src/pages/historico/HistoricoCompras.tsx",
+    2
+   ],
+   [
+    "supabase/functions/dependency-health/index.test.ts",
+    2
    ],
    [
     "src/hooks/useDevolucoes.ts",
@@ -125513,51 +127065,27 @@
     2
    ],
    [
-    "src/hooks/useAccountFilters.ts",
+    ".github/dependabot.yml",
     1
    ],
    [
-    "src/stores/dashboardLayoutStore.ts",
+    "docs/auditoria-revalidacao-2026-11-29.md",
     1
    ],
    [
-    "package-lock.json",
+    "scripts/automation.config.json",
     1
    ],
    [
-    "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
+    "scripts/ci/check-lockfiles-sync.unit.mjs",
     1
    ],
    [
-    "src/pages/devolucoes/DevolucoesModals.tsx",
+    "src/components/compras/BulkOperationsPreview.tsx",
     1
    ],
    [
-    "src/pages/devolucoes/__tests__/devolucoesModals.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql",
-    1
-   ],
-   [
-    "supabase/functions/_shared/contracts.ts",
-    1
-   ],
-   [
-    "supabase/functions/dependency-health/index.test.ts",
+    "src/components/compras/FornecedorModal.tsx",
     1
    ]
   ]

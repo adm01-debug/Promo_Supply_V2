@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3dc3b325e9fabdccb6c59df0b2b998dc21a4f697` (2026-12-01T18:31:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1530a9237d5fd509b08bf164f3159b3994ece45e` (2026-12-01T19:52:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (896), SQL (449), Markdown (101), JavaScript (72), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (911), SQL (457), Markdown (102), JavaScript (73), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,35 +34,35 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1596 |
-| arquivos_codigo | 971 |
-| linhas_codigo | 192915 |
+| arquivos_total | 1621 |
+| arquivos_codigo | 987 |
+| linhas_codigo | 195101 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 47 |
-| modulos | 88 |
+| modulos | 89 |
 | componentes | 329 |
 | hooks | 95 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 388 |
+| migrations | 392 |
 | cron_jobs | 80 |
-| testes | 327 |
+| testes | 338 |
 | workflows | 15 |
 | scripts | 52 |
-| docs_md | 101 |
+| docs_md | 102 |
 
 ## Onde ficam as coisas
-- telas: src/pages (53)
+- telas: src/pages (23), src/routes (1)
 - componentes: src/components (214), src/pages (79), src/features (33)
 - hooks: src/hooks (62), src/features (14), src/components (11)
-- servicos_logica: src/lib (31), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (231), outro (44), co-localizado (*.test) (42)
+- servicos_logica: src/lib (32), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (240), outro (45), co-localizado (*.test) (43)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
-- docs: (raiz) (4), docs (3)
+- docs: (raiz) (4), docs (4)
 - nomenclatura: {"componentes":"PascalCase (84%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -71,61 +71,40 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 1 | 6 |
-| components/compras | 0 | 0 | 105 | 84 | 9 | 59 |
+| components/compras | 0 | 0 | 106 | 84 | 9 | 59 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
-| components/pagamentos | 0 | 0 | 9 | 12 | 1 | 10 |
+| components/pagamentos | 0 | 0 | 9 | 13 | 1 | 10 |
 | components/security | 0 | 0 | 16 | 9 | 3 | 18 |
 | components/ui | 0 | 0 | 61 | 12 | 1 | 0 |
 | features/auth | 0 | 0 | 7 | 3 | 1 | 4 |
 | features/layout | 0 | 0 | 32 | 81 | 9 | 55 |
-| features/solicitacoes | 0 | 0 | 8 | 12 | 1 | 13 |
+| features/solicitacoes | 0 | 0 | 8 | 13 | 1 | 13 |
 | hooks | 0 | 0 | 63 | 61 | 7 | 60 |
-| lib | 0 | 0 | 31 | 61 | 8 | 51 |
+| lib | 0 | 0 | 32 | 61 | 8 | 51 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
-| pages/acompanhamento | 1 | 1 | 2 | 6 | 1 | 6 |
-| pages/admin | 10 | 11 | 14 | 7 | 11 | 23 |
+| pages/admin | 10 | 11 | 14 | 8 | 11 | 23 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
-| pages/aprovacoes | 1 | 1 | 2 | 11 | 1 | 15 |
-| pages/auditoria | 1 | 1 | 1 | 3 | 2 | 5 |
 | pages/auth | 0 | 2 | 2 | 5 | 3 | 5 |
-| pages/buyer | 1 | 1 | 3 | 5 | 1 | 9 |
 | pages/catalogo-produtos | 1 | 1 | 1 | 5 | 1 | 8 |
-| pages/catalogo-spot | 1 | 1 | 6 | 88 | 11 | 56 |
-| pages/catalogo-xbz | 1 | 1 | 10 | 83 | 10 | 55 |
-| pages/compliance | 1 | 1 | 2 | 3 | 1 | 8 |
+| pages/catalogo-spot | 0 | 0 | 6 | 88 | 11 | 56 |
+| pages/catalogo-xbz | 0 | 0 | 10 | 83 | 10 | 55 |
 | pages/configuracoes | 1 | 1 | 1 | 81 | 9 | 55 |
-| pages/contratos | 1 | 1 | 1 | 4 | 2 | 11 |
-| pages/cotacao | 1 | 2 | 2 | 14 | 2 | 18 |
-| pages/dashboard | 3 | 2 | 2 | 29 | 3 | 27 |
+| pages/dashboard | 2 | 1 | 2 | 29 | 3 | 27 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
-| pages/devolucoes | 1 | 1 | 3 | 9 | 1 | 14 |
-| pages/documentos | 1 | 1 | 3 | 2 | 2 | 3 |
 | pages/estoque | 1 | 1 | 1 | 5 | 1 | 8 |
-| pages/fornecedores | 3 | 2 | 3 | 14 | 3 | 15 |
-| pages/gerar-ordem | 0 | 1 | 2 | 9 | 2 | 12 |
-| pages/historico | 1 | 1 | 7 | 13 | 1 | 10 |
+| pages/historico | 0 | 0 | 7 | 13 | 1 | 10 |
 | pages/kanban | 1 | 1 | 1 | 2 | 1 | 1 |
-| pages/licitacoes | 1 | 1 | 2 | 81 | 9 | 55 |
-| pages/negociacao-ia | 1 | 1 | 1 | 3 | 2 | 8 |
-| pages/orcamentos | 1 | 1 | 1 | 82 | 9 | 56 |
-| pages/pagamentos | 1 | 1 | 1 | 13 | 1 | 10 |
-| pages/pedidos | 1 | 1 | 4 | 17 | 1 | 18 |
 | pages/portal-fornecedor | 0 | 1 | 2 | 82 | 9 | 56 |
-| pages/qualificacao | 1 | 1 | 1 | 82 | 9 | 59 |
-| pages/recebimento | 1 | 1 | 4 | 3 | 1 | 6 |
-| pages/recompra | 1 | 1 | 1 | 4 | 2 | 7 |
-| pages/relatorio-negociacoes | 1 | 1 | 3 | 5 | 1 | 10 |
-| pages/relatorios | 1 | 1 | 2 | 7 | 2 | 9 |
 | pages/seguranca | 0 | 1 | 1 | 88 | 12 | 69 |
 | pages/solicitacoes | 1 | 1 | 2 | 24 | 2 | 16 |
-| pages/sourcing | 1 | 4 | 4 | 8 | 1 | 16 |
+| routes | 27 | 31 | 2 | 105 | 27 | 94 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
 
 ## Rotas (url → arquivo)
 - `/` [redirect] → **ARQUIVO NÃO RESOLVIDO** (protegida)
 - `/__dev/xbz-network-panel` [tela] → src/pages/dev/XbzNetworkPanelHarness.tsx
 - `/*` [tela] → src/pages/NotFound.tsx
-- `/acompanhamento` [tela] → src/pages/acompanhamento/Acompanhamento.tsx (protegida)
+- `/acompanhamento` [tela] → src/routes/papeisPorRota.ts (protegida)
 - `/admin/dependency-health` [tela] → src/pages/admin/DependencyHealth.tsx (protegida)
 - `/admin/docs` [tela] → src/pages/admin/DeveloperDocs.tsx (protegida)
 - `/admin/erp` [tela] → src/pages/admin/ERPConnections.tsx (protegida)
@@ -138,46 +117,46 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/admin/storage-migration` [tela] → src/pages/admin/StorageMigration.tsx (protegida)
 - `/admin/telemetria` [tela] → src/pages/admin-telemetria/AdminTelemetria.tsx (protegida)
 - `/admin/workflows` [tela] → src/pages/admin/WorkflowAdmin.tsx (protegida)
-- `/aprovacoes` [tela] → src/pages/aprovacoes/Aprovacoes.tsx (protegida)
-- `/auditoria` [tela] → src/pages/auditoria/Auditoria.tsx (protegida)
+- `/aprovacoes` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/auditoria` [tela] → src/routes/papeisPorRota.ts (protegida)
 - `/auth` [tela] → src/pages/auth/Auth.tsx
 - `/auth/nova-senha` [tela] → src/pages/auth/Auth.tsx
-- `/buyer-performance` [tela] → src/pages/buyer/BuyerPerformanceDashboard.tsx (protegida)
+- `/buyer-performance` [tela] → src/routes/papeisPorRota.ts (protegida)
 - `/catalogo-produtos` [tela] → src/pages/catalogo-produtos/CatalogoProdutos.tsx (protegida)
-- `/catalogo-spot` [tela] → src/pages/catalogo-spot/CatalogoSpot.tsx (protegida)
-- `/catalogo-xbz` [tela] → src/pages/catalogo-xbz/CatalogoXbz.tsx (protegida)
-- `/compliance` [tela] → src/pages/compliance/ComplianceDashboard.tsx (protegida)
+- `/catalogo-spot` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/catalogo-xbz` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/compliance` [tela] → src/routes/papeisPorRota.ts (protegida)
 - `/compras` [tela] → src/pages/dashboard/ComprasDashboard.tsx (protegida)
 - `/configuracoes-centro-custo` [tela] → src/pages/configuracoes/ConfiguracoesCentroCusto.tsx (protegida)
-- `/contratos` [tela] → src/pages/contratos/Contratos.tsx (protegida)
-- `/cotacao` [tela] → src/pages/cotacao/Cotacao.tsx (protegida)
-- `/cotacao/:id` [tela] → src/pages/cotacao/Cotacao.tsx (protegida)
-- `/dashboard-executivo` [tela] → src/pages/dashboard/DashboardExecutivo.tsx (protegida)
-- `/devolucoes` [tela] → src/pages/devolucoes/Devolucoes.tsx (protegida)
-- `/documentos-fiscais` [tela] → src/pages/documentos/DocumentosFiscais.tsx (protegida)
+- `/contratos` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/cotacao` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/cotacao/:id` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/dashboard-executivo` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/devolucoes` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/documentos-fiscais` [tela] → src/routes/papeisPorRota.ts (protegida)
 - `/estoque` [tela] → src/pages/estoque/GestaoEstoque.tsx (protegida)
-- `/fornecedores` [tela] → src/pages/fornecedores/Fornecedores.tsx (protegida)
-- `/gerar-ordem` [tela] → src/pages/gerar-ordem/GerarOrdem.tsx (protegida)
-- `/historico-compras` [tela] → src/pages/historico/HistoricoCompras.tsx (protegida)
+- `/fornecedores` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/gerar-ordem` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/historico-compras` [tela] → src/routes/papeisPorRota.ts (protegida)
 - `/kanban` [tela] → src/pages/kanban/KanbanWorkflow.tsx (protegida)
-- `/licitacoes` [tela] → src/pages/licitacoes/Licitacoes.tsx (protegida)
-- `/negociacao-ia` [tela] → src/pages/negociacao-ia/NegociacaoIA.tsx (protegida)
-- `/orcamentos` [tela] → src/pages/orcamentos/Orcamentos.tsx (protegida)
-- `/pagamentos` [tela] → src/pages/pagamentos/Pagamentos.tsx (protegida)
-- `/pedidos` [tela] → src/pages/pedidos/Pedidos.tsx (protegida)
+- `/licitacoes` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/negociacao-ia` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/orcamentos` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/pagamentos` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/pedidos` [tela] → src/routes/papeisPorRota.ts (protegida)
 - `/portal-fornecedor` [tela] → src/pages/portal-fornecedor/PortalFornecedor.tsx (protegida)
-- `/qualificacao-fornecedores` [tela] → src/pages/qualificacao/QualificacaoFornecedores.tsx (protegida)
-- `/recebimento` [tela] → src/pages/recebimento/RecebimentoOffline.tsx (protegida)
-- `/recompra-inteligente` [tela] → src/pages/recompra/RecompraInteligente.tsx (protegida)
-- `/relatorios` [tela] → src/pages/relatorios/Relatorios.tsx (protegida)
-- `/relatorios/negociacoes` [tela] → src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx (protegida)
+- `/qualificacao-fornecedores` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/recebimento` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/recompra-inteligente` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/relatorios` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/relatorios/negociacoes` [tela] → src/routes/papeisPorRota.ts (protegida)
 - `/seguranca` [tela] → src/pages/seguranca/Seguranca.tsx (protegida)
 - `/solicitacoes` [tela] → src/pages/solicitacoes/Solicitacoes.tsx (protegida)
-- `/sourcing` [tela] → src/pages/sourcing/Sourcing.tsx (protegida)
-- `/sourcing/:id` [tela] → src/pages/sourcing/RFxDetails.tsx (protegida)
-- `/sourcing/:id/auction` [tela] → src/pages/sourcing/AuctionRoom.tsx (protegida)
-- `/sourcing/novo` [tela] → src/pages/sourcing/RFxCreate.tsx (protegida)
-- `/supplier-performance` [tela] → src/pages/fornecedores/SupplierPerformance.tsx (protegida)
+- `/sourcing` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/sourcing/:id` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/sourcing/:id/auction` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/sourcing/novo` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/supplier-performance` [tela] → src/routes/papeisPorRota.ts (protegida)
 
 ## Rotas HTTP de backend
 - (nenhum)
@@ -345,20 +324,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (222)
-- AGENTS.md (45)
+- AGENTS.md (46)
 - src/integrations/supabase/types.ts (16)
 - bun.lock (10)
 - src/hooks/useDevolucoes.ts (10)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - package.json (9)
-- src/features/pedidos/hooks/usePedidos.ts (8)
-- src/features/solicitacoes/hooks/useSolicitacoes.ts (8)
-- src/hooks/useApprovalWorkflow.ts (8)
-- src/hooks/usePagamentos.ts (8)
+- src/features/pedidos/hooks/usePedidos.ts (9)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
+- src/hooks/useApprovalWorkflow.ts (9)
+- src/hooks/usePagamentos.ts (9)
+- src/hooks/useFornecedores.ts (8)
 - src/pages/catalogo-spot/useSpotCatalog.ts (8)
 - src/pages/pedidos/Pedidos.tsx (8)
-- docs/ci/README.md (7)
-- src/hooks/useFornecedores.ts (7)
+- src/pages/solicitacoes/Solicitacoes.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -423,11 +402,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `README.md` — Welcome to your Lovable project (60 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (124 linhas)
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
+- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1012 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (546 linhas)
 - subpastas de docs/: docs/agentes (11), docs/pendencias (11), docs/qa (6), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-01 `1530a92` fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)
 - 2026-12-01 `3dc3b32` chore(db): sincronizar types.ts com o banco [auto] (#636)
 - 2026-12-01 `f797066` fix(types): grava filtros e layout como JSON não nulo (destrava o types-sync) (#635)
 - 2026-12-01 `0516faa` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#632)
@@ -442,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-27 `c54e49f` ci(deploy): apply de producao exige migration na main e aprovacao de environment (#600)
 - 2026-11-27 `6e6213a` chore(deps): bump react-day-picker from 8.10.2 to 10.0.2 (#479)
 - 2026-11-27 `130224e` chore(deps): bump i18next from 26.7.2 to 27.2.4 (#481)
-- 2026-11-26 `dd1ca83` chore(ci): baseline de orfaos encolhe - FornecedorMobileCard agora e importado (#618)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

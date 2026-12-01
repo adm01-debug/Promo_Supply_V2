@@ -808,8 +808,8 @@
   {
    "nome": "process-invoice-idp",
    "entrada": "supabase/functions/process-invoice-idp/index.ts",
-   "arquivos": 2,
-   "linhas": 301,
+   "arquivos": 3,
+   "linhas": 421,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -838,7 +838,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "process-outbox",

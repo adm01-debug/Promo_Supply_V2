@@ -179,6 +179,7 @@
   ],
   "src/components/compras/BulkOperationsPreview.tsx": [
    "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
+   "src/components/compras/bulk-operations/bulkUndo.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
@@ -460,6 +461,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -633,6 +635,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/compras/PurchaseClimateWidget.tsx": [
+   "src/components/compras/sla-analysis/slaAnalysisData.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
@@ -895,6 +898,9 @@
    "src/hooks/useApprovalWorkflow.ts",
    "src/hooks/useWorkflowDLQ.ts",
    "src/lib/logger.ts"
+  ],
+  "src/components/compras/bulk-operations/bulkUndo.ts": [
+   "src/components/compras/bulk-operations/bulkOperationsTypes.ts"
   ],
   "src/components/compras/contract/ContractDetailsTabs.tsx": [
    "src/components/ui/badge.tsx",
@@ -1724,7 +1730,8 @@
    "src/features/auth/index.ts",
    "src/hooks/useCriticalAlertsBadge.ts",
    "src/hooks/useSidebarBadges.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/routes/papeisPorRota.ts"
   ],
   "src/features/layout/components/Breadcrumbs.tsx": [
    "src/components/ui/breadcrumb.tsx",
@@ -1940,6 +1947,7 @@
   ],
   "src/features/pedidos/hooks/usePedidos.ts": [
    "src/features/auth/index.ts",
+   "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/features/pedidos/exclusaoPedido.ts",
    "src/features/pedidos/statusTransitions.ts",
    "src/hooks/useRealtimeSubscription.ts",
@@ -1947,6 +1955,7 @@
    "src/integrations/supabase/types.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
+   "src/lib/rpcEmpresaFilter.ts",
    "src/lib/supabaseQuery.ts",
    "src/services/auditService.ts"
   ],
@@ -1970,6 +1979,7 @@
   ],
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": [
    "src/features/auth/index.ts",
+   "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/features/solicitacoes/index.ts",
    "src/hooks/useApprovalWorkflow.ts",
    "src/integrations/supabase/client.ts",
@@ -1977,6 +1987,7 @@
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
    "src/lib/paginatedFetch.ts",
+   "src/lib/rpcEmpresaFilter.ts",
    "src/lib/supabaseQuery.ts",
    "src/services/auditService.ts"
   ],
@@ -2076,7 +2087,8 @@
    "src/features/auth/index.ts",
    "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/rpcEmpresaFilter.ts"
   ],
   "src/hooks/useDevolucoes.ts": [
    "src/features/auth/index.ts",
@@ -2103,11 +2115,13 @@
   ],
   "src/hooks/useFornecedores.ts": [
    "src/features/auth/index.ts",
+   "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/hooks/useRealtimeSubscription.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
+   "src/lib/rpcEmpresaFilter.ts",
    "src/lib/supabaseQuery.ts",
    "src/lib/unicidadeCadastro.ts",
    "src/services/auditService.ts"
@@ -2154,11 +2168,13 @@
   ],
   "src/hooks/usePagamentos.ts": [
    "src/features/auth/index.ts",
+   "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/hooks/useRealtimeSubscription.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
+   "src/lib/rpcEmpresaFilter.ts",
    "src/lib/statusTransitionsBanco.ts",
    "src/lib/supabaseQuery.ts",
    "src/services/auditService.ts"
@@ -2928,6 +2944,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/table.tsx",
+   "src/features/documentos/nomeArquivoFiscal.ts",
    "src/features/layout/components/ModuleErrorBoundary.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
@@ -2970,6 +2987,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/contextual-skeletons.tsx",
+   "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -3355,6 +3373,7 @@
    "src/components/compras/SLABySupplierAnalysis.tsx",
    "src/components/compras/SpendAnalytics.tsx",
    "src/components/compras/executive/KraljicMatrix.tsx",
+   "src/components/compras/sla-analysis/slaAnalysisData.ts",
    "src/components/organisms/ElitePageWrapper.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -3430,6 +3449,7 @@
    "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
    "src/features/solicitacoes/hooks/useNomesDeGestor.ts",
    "src/features/solicitacoes/index.ts",
+   "src/features/solicitacoes/pessoasDaEmpresa.ts",
    "src/hooks/useAccountFilters.ts",
    "src/hooks/useClearFiltersFlow.tsx",
    "src/hooks/useRealtimeSubscription.ts",
@@ -3486,7 +3506,6 @@
   "src/routes/AppRoutes.tsx": [
    "src/components/navigation/RouteSkeleton.tsx",
    "src/features/auth/components/ProtectedRoute.tsx",
-   "src/features/auth/types/authRoles.ts",
    "src/features/layout/components/ModuleErrorBoundary.tsx",
    "src/features/layout/components/PageLoader.tsx",
    "src/features/layout/components/Shell.tsx",
@@ -3542,7 +3561,11 @@
    "src/pages/sourcing/AuctionRoom.tsx",
    "src/pages/sourcing/RFxCreate.tsx",
    "src/pages/sourcing/RFxDetails.tsx",
-   "src/pages/sourcing/Sourcing.tsx"
+   "src/pages/sourcing/Sourcing.tsx",
+   "src/routes/papeisPorRota.ts"
+  ],
+  "src/routes/papeisPorRota.ts": [
+   "src/features/auth/types/authRoles.ts"
   ],
   "src/schemas/solicitacao.schema.ts": [
    "src/lib/utils.ts"
@@ -3745,7 +3768,8 @@
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/security.ts",
-   "supabase/functions/process-invoice-idp/extraction.ts"
+   "supabase/functions/process-invoice-idp/extraction.ts",
+   "supabase/functions/process-invoice-idp/filePath.ts"
   ],
   "supabase/functions/process-outbox/index.ts": [
    "supabase/functions/_shared/cronHealth.ts",

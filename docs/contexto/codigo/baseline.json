@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3dc3b325e9fabdccb6c59df0b2b998dc21a4f697",
+  "commit": "1530a9237d5fd509b08bf164f3159b3994ece45e",
   "branch": "main",
-  "data_commit": "2026-12-01T18:31:05-03:00",
+  "data_commit": "2026-12-01T19:52:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1530a92",
+    "data": "2026-12-01",
+    "assunto": "fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)"
+   },
    {
     "sha": "3dc3b32",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "14f107a",
     "data": "2026-11-26",
     "assunto": "fix(rls): arquivo de auditoria/telemetria e leitura de organizacao passam a filtrar empresa (etapas 066, 067 e 068) (#59"
-   },
-   {
-    "sha": "675838c",
-    "data": "2026-11-26",
-    "assunto": "fix(orcamento): trava de orcamento le department_budgets (#606)"
    }
   ],
-  "arquivos_mudados_7d": 400,
+  "arquivos_mudados_7d": 441,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/compras",
-    "mudancas": 207
+    "mudancas": 217
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,27 +153,31 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 56
+    "mudancas": 62
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 54
+    "mudancas": 58
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 37
+    "mudancas": 40
+   },
+   {
+    "pasta": "src/features/solicitacoes",
+    "mudancas": 28
    },
    {
     "pasta": "src/pages/catalogo-spot",
     "mudancas": 28
    },
    {
-    "pasta": "src/features/solicitacoes",
-    "mudancas": 26
+    "pasta": "src/features/pedidos",
+    "mudancas": 25
    },
    {
     "pasta": "src/pages/admin",
@@ -184,16 +188,12 @@
     "mudancas": 23
    },
    {
-    "pasta": "src/features/pedidos",
-    "mudancas": 23
-   },
-   {
     "pasta": "src/features/auth",
     "mudancas": 21
    },
    {
     "pasta": "src/pages/historico",
-    "mudancas": 20
+    "mudancas": 21
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -227,18 +227,22 @@
    },
    {
     "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/hooks/useApprovalWorkflow.ts",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/hooks/usePagamentos.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/hooks/useFornecedores.ts",
     "mudancas": 8
    },
    {
@@ -250,19 +254,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useFornecedores.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 7
    },
    {
@@ -278,7 +278,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/historico/HistoricoCompras.tsx",
     "mudancas": 6
    },
    {
@@ -288,14 +296,6 @@
    {
     "arquivo": "supabase/functions/send-push-notification/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/spot-api/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/aplicar-migration-prod.yml",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1596,
-  "arquivos_codigo": 971,
-  "linhas_codigo": 192915,
+  "arquivos_total": 1621,
+  "arquivos_codigo": 987,
+  "linhas_codigo": 195101,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 47,
-  "modulos": 88,
+  "modulos": 89,
   "componentes": 329,
   "hooks": 95,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 388,
+  "migrations": 392,
   "cron_jobs": 80,
-  "testes": 327,
+  "testes": 338,
   "workflows": 15,
   "scripts": 52,
-  "docs_md": 101
+  "docs_md": 102
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -363,8 +363,8 @@
    "linhas": 689
   },
   "scripts/ci": {
-   "arquivos": 45,
-   "linhas": 11025
+   "arquivos": 46,
+   "linhas": 11237
   },
   "scripts/db-explain-analyze.ts": {
    "arquivos": 1,
@@ -427,16 +427,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 288,
-   "linhas": 52656
+   "arquivos": 292,
+   "linhas": 53122
   },
   "src/features": {
-   "arquivos": 97,
-   "linhas": 12035
+   "arquivos": 101,
+   "linhas": 12500
   },
   "src/hooks": {
-   "arquivos": 105,
-   "linhas": 17942
+   "arquivos": 106,
+   "linhas": 18113
   },
   "src/i18n": {
    "arquivos": 3,
@@ -447,8 +447,8 @@
    "linhas": 9791
   },
   "src/lib": {
-   "arquivos": 64,
-   "linhas": 7547
+   "arquivos": 67,
+   "linhas": 7872
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -456,11 +456,11 @@
   },
   "src/pages": {
    "arquivos": 162,
-   "linhas": 36003
+   "linhas": 36248
   },
   "src/routes": {
-   "arquivos": 1,
-   "linhas": 181
+   "arquivos": 2,
+   "linhas": 236
   },
   "src/schemas": {
    "arquivos": 2,
@@ -487,8 +487,8 @@
    "linhas": 344
   },
   "supabase/functions": {
-   "arquivos": 122,
-   "linhas": 20146
+   "arquivos": 124,
+   "linhas": 20393
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -633,28 +633,28 @@
    "linhas": 604
   },
   {
+   "arquivo": "src/hooks/useApprovalWorkflow.ts",
+   "linhas": 598
+  },
+  {
    "arquivo": "supabase/functions/spot-api/index.ts",
    "linhas": 598
   },
   {
-   "arquivo": "src/hooks/useApprovalWorkflow.ts",
-   "linhas": 569
+   "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+   "linhas": 576
   },
   {
    "arquivo": "src/components/compras/BulkOperationsPreview.tsx",
-   "linhas": 568
-  },
-  {
-   "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "linhas": 568
+   "linhas": 571
   }
  ],
  "qualidade": {
-  "any": 167,
+  "any": 168,
   "console_log": 99,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 6,
+  "todos": 7,
   "arquivos_acima_500_linhas": 41
  },
  "todos": [
@@ -675,6 +675,12 @@
    "linha": 80,
    "tipo": "TODO",
    "texto": "advisory do relatorio ia para esse"
+  },
+  {
+   "arquivo": "scripts/ci/check-lockfiles-sync.unit.mjs",
+   "linha": 161,
+   "tipo": "TODO",
+   "texto": "commit seguinte falha o deploy (AGENTS.md, secao Stack).',"
   },
   {
    "arquivo": "scripts/ci/check-test-inventory.mjs",

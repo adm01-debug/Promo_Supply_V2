@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 644,
- "arestas": 2890,
+ "nos": 649,
+ "arestas": 2910,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -113,6 +113,10 @@
    "importado_por": 17
   },
   {
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/features/layout/components/ModuleErrorBoundary.tsx",
    "importado_por": 16
   },
@@ -127,10 +131,6 @@
   {
    "arquivo": "supabase/functions/_shared/contracts.ts",
    "importado_por": 15
-  },
-  {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
-   "importado_por": 14
   },
   {
    "arquivo": "src/hooks/usePagamentos.ts",
@@ -226,17 +226,17 @@
   {
    "modulo": "routes",
    "depende_de": 41,
-   "importado_por": 0
+   "importado_por": 1
+  },
+  {
+   "modulo": "features/layout",
+   "depende_de": 15,
+   "importado_por": 23
   },
   {
    "modulo": "integrations/supabase",
    "depende_de": 0,
    "importado_por": 38
-  },
-  {
-   "modulo": "features/layout",
-   "depende_de": 14,
-   "importado_por": 23
   },
   {
    "modulo": "components/compras",
@@ -274,14 +274,19 @@
    "importado_por": 10
   },
   {
+   "modulo": "features/solicitacoes",
+   "depende_de": 6,
+   "importado_por": 6
+  },
+  {
    "modulo": "pages/acompanhamento",
    "depende_de": 9,
    "importado_por": 3
   },
   {
-   "modulo": "features/solicitacoes",
-   "depende_de": 5,
-   "importado_por": 6
+   "modulo": "features/pedidos",
+   "depende_de": 6,
+   "importado_por": 5
   },
   {
    "modulo": "pages/dashboard",
@@ -289,9 +294,9 @@
    "importado_por": 2
   },
   {
-   "modulo": "features/pedidos",
-   "depende_de": 5,
-   "importado_por": 5
+   "modulo": "features/empresas",
+   "depende_de": 3,
+   "importado_por": 7
   },
   {
    "modulo": "pages/contratos",
@@ -300,11 +305,6 @@
   },
   {
    "modulo": "pages/fornecedores",
-   "depende_de": 8,
-   "importado_por": 2
-  },
-  {
-   "modulo": "pages/gerar-ordem",
    "depende_de": 8,
    "importado_por": 2
   }

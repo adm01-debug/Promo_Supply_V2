@@ -410,10 +410,14 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/features/empresas/index.ts",
+    "src/features/pedidos/hooks/usePedidos.ts",
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "src/hooks/useDashboardKPIs.ts",
+    "src/hooks/useFornecedores.ts",
+    "src/hooks/usePagamentos.ts",
     "src/hooks/useSidebarBadges.ts",
     "src/pages/pagamentos/Pagamentos.tsx",
     "src/pages/pedidos/Pedidos.tsx",
@@ -514,7 +518,7 @@
     "usePedidos",
     "usePedidosKPIs"
    ],
-   "linhas": 472,
+   "linhas": 484,
    "dominio": "features/pedidos",
    "tabelas": [
     "pedido_itens",
@@ -530,6 +534,7 @@
    "hooks_internos": [
     "useAuth",
     "useCallback",
+    "useEmpresaFilter",
     "useMemo",
     "useQuery",
     "useQueryClient",
@@ -617,7 +622,7 @@
     "useSolicitacoes",
     "useSolicitacoesKPIs"
    ],
-   "linhas": 472,
+   "linhas": 486,
    "dominio": "features/solicitacoes",
    "tabelas": [
     "approval_history",
@@ -636,6 +641,7 @@
     "useApprovalWorkflow",
     "useAuth",
     "useCallback",
+    "useEmpresaFilter",
     "useMemo",
     "useQuery",
     "useQueryClient"
@@ -773,7 +779,7 @@
    "hooks_exportados": [
     "useApprovalHistory"
    ],
-   "linhas": 31,
+   "linhas": 40,
    "dominio": "hooks",
    "tabelas": [
     "approval_history"
@@ -846,7 +852,7 @@
    "hooks_exportados": [
     "useApprovalWorkflow"
    ],
-   "linhas": 569,
+   "linhas": 598,
    "dominio": "hooks",
    "tabelas": [
     "approval_history",
@@ -1119,7 +1125,7 @@
    "hooks_exportados": [
     "useDashboardKPIs"
    ],
-   "linhas": 226,
+   "linhas": 241,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -1339,7 +1345,7 @@
     "useFornecedores",
     "useFornecedoresKPIs"
    ],
-   "linhas": 354,
+   "linhas": 366,
    "dominio": "hooks",
    "tabelas": [
     "creditos_fornecedor",
@@ -1355,6 +1361,7 @@
    "hooks_internos": [
     "useAuth",
     "useCallback",
+    "useEmpresaFilter",
     "useQuery",
     "useQueryClient",
     "useRealtimeSubscription"
@@ -1702,7 +1709,7 @@
     "usePagamentos",
     "usePagamentosKPIs"
    ],
-   "linhas": 409,
+   "linhas": 421,
    "dominio": "hooks",
    "tabelas": [
     "pagamentos",
@@ -1716,6 +1723,7 @@
    "hooks_internos": [
     "useAuth",
     "useCallback",
+    "useEmpresaFilter",
     "useMemo",
     "useQuery",
     "useQueryClient",

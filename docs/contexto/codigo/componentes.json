@@ -454,7 +454,7 @@
     "BulkOperationsPreview"
    ],
    "export_default": null,
-   "linhas": 568,
+   "linhas": 571,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1060,7 +1060,7 @@
     "FornecedorModal"
    ],
    "export_default": null,
-   "linhas": 269,
+   "linhas": 289,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1342,7 +1342,7 @@
     "PurchaseClimateWidget"
    ],
    "export_default": null,
-   "linhas": 249,
+   "linhas": 279,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -1491,7 +1491,7 @@
     "SolicitacaoCard"
    ],
    "export_default": null,
-   "linhas": 380,
+   "linhas": 403,
    "dominio": "components/compras",
    "hooks_locais": [
     "useHapticFeedback"
@@ -2153,7 +2153,7 @@
     "PagamentoDetailModal"
    ],
    "export_default": null,
-   "linhas": 504,
+   "linhas": 532,
    "dominio": "components/pagamentos",
    "hooks_locais": [
     "useAuth"
@@ -2905,7 +2905,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -3727,7 +3727,7 @@
     "MobileSidebarTrigger"
    ],
    "export_default": null,
-   "linhas": 524,
+   "linhas": 530,
    "dominio": "features/layout",
    "hooks_locais": [
     "useAuth",
@@ -3761,7 +3761,7 @@
     "ChatArea"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 330,
    "dominio": "features/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -4066,7 +4066,7 @@
     "SupplierChat"
    ],
    "export_default": null,
-   "linhas": 334,
+   "linhas": 344,
    "dominio": "features/layout",
    "hooks_locais": [
     "useAuth",
@@ -4423,7 +4423,7 @@
     "Aprovacoes"
    ],
    "export_default": "Aprovacoes",
-   "linhas": 257,
+   "linhas": 278,
    "dominio": "pages/aprovacoes",
    "hooks_locais": [
     "useApprovalWorkflow"
@@ -4769,7 +4769,7 @@
     "Contratos"
    ],
    "export_default": "Contratos",
-   "linhas": 275,
+   "linhas": 291,
    "dominio": "pages/contratos",
    "hooks_locais": [],
    "tabelas": [
@@ -4899,7 +4899,7 @@
     "DocumentosFiscais"
    ],
    "export_default": "DocumentosFiscais",
-   "linhas": 438,
+   "linhas": 441,
    "dominio": "pages/documentos",
    "hooks_locais": [],
    "tabelas": [
@@ -4936,7 +4936,7 @@
     "Fornecedores"
    ],
    "export_default": "Fornecedores",
-   "linhas": 339,
+   "linhas": 396,
    "dominio": "pages/fornecedores",
    "hooks_locais": [
     "useFornecedores",
@@ -4990,7 +4990,7 @@
     "HistoricoCompras"
    ],
    "export_default": "HistoricoCompras",
-   "linhas": 404,
+   "linhas": 408,
    "dominio": "pages/historico",
    "hooks_locais": [
     "useAccountFilters",
@@ -5379,7 +5379,7 @@
     "Relatorios"
    ],
    "export_default": "Relatorios",
-   "linhas": 266,
+   "linhas": 271,
    "dominio": "pages/relatorios",
    "hooks_locais": [],
    "tabelas": [
@@ -5401,7 +5401,7 @@
     "VolumeChart"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 276,
    "dominio": "pages/relatorios",
    "hooks_locais": [],
    "tabelas": [],
@@ -5432,7 +5432,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 544,
+   "linhas": 576,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",
@@ -5527,7 +5527,7 @@
     "AnimatedRoutes"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 180,
    "dominio": "routes",
    "hooks_locais": [],
    "tabelas": [],

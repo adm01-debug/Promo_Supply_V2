@@ -420,9 +420,9 @@
   },
   {
    "modulo": "components/compras",
-   "arquivos": 105,
-   "testes": 34,
-   "linhas": 26224,
+   "arquivos": 106,
+   "testes": 36,
+   "linhas": 26363,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1248,14 +1248,15 @@
   {
    "modulo": "components/pagamentos",
    "arquivos": 9,
-   "testes": 1,
-   "linhas": 1844,
+   "testes": 2,
+   "linhas": 1872,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 9,
    "hooks_locais": [
     "useAuth",
+    "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
     "useHapticFeedback",
@@ -1343,6 +1344,7 @@
    "componentes": 1,
    "hooks_locais": [
     "useAuth",
+    "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
     "useHapticFeedback",
@@ -1931,6 +1933,36 @@
    ]
   },
   {
+   "modulo": "features/documentos",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 30,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/documentos"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "features/empresas",
    "arquivos": 4,
    "testes": 0,
@@ -1962,6 +1994,8 @@
    },
    "importado_por_outros_modulos": [
     "features/layout",
+    "features/pedidos",
+    "features/solicitacoes",
     "hooks",
     "pages/pagamentos",
     "pages/pedidos",
@@ -1979,8 +2013,8 @@
   {
    "modulo": "features/layout",
    "arquivos": 32,
-   "testes": 10,
-   "linhas": 5151,
+   "testes": 12,
+   "linhas": 5223,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2215,6 +2249,7 @@
     "hooks",
     "integrations/supabase",
     "lib",
+    "routes",
     "stores"
    ],
    "pacotes_externos": [
@@ -2234,13 +2269,14 @@
    "modulo": "features/pedidos",
    "arquivos": 4,
    "testes": 9,
-   "linhas": 542,
+   "linhas": 554,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
     "useAuth",
+    "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
     "usePedidos",
@@ -2302,6 +2338,7 @@
    ],
    "depende_de_modulos": [
     "features/auth",
+    "features/empresas",
     "hooks",
     "integrations/supabase",
     "lib",
@@ -2315,7 +2352,7 @@
    "modulo": "features/solicitacoes",
    "arquivos": 8,
    "testes": 11,
-   "linhas": 882,
+   "linhas": 896,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2325,6 +2362,7 @@
     "useApprovalRules",
     "useApprovalWorkflow",
     "useAuth",
+    "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
     "useFluxosAprovacao",
@@ -2404,6 +2442,7 @@
    ],
    "depende_de_modulos": [
     "features/auth",
+    "features/empresas",
     "hooks",
     "integrations/supabase",
     "lib",
@@ -2418,7 +2457,7 @@
    "modulo": "hooks",
    "arquivos": 63,
    "testes": 0,
-   "linhas": 12274,
+   "linhas": 12351,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2825,7 +2864,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 42,
+   "testes": 43,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3025,9 +3064,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 31,
+   "arquivos": 32,
    "testes": 0,
-   "linhas": 2971,
+   "linhas": 3089,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3327,7 +3366,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 33,
+   "testes": 35,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3401,12 +3440,8 @@
    "arquivos": 2,
    "testes": 4,
    "linhas": 967,
-   "itens_menu": [
-    "Acompanhamento"
-   ],
-   "telas": [
-    "/acompanhamento"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -3506,6 +3541,7 @@
    "componentes": 13,
    "hooks_locais": [
     "useAuth",
+    "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
     "useFornecedores",
@@ -3708,13 +3744,9 @@
    "modulo": "pages/aprovacoes",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 463,
-   "itens_menu": [
-    "Aprovações"
-   ],
-   "telas": [
-    "/aprovacoes"
-   ],
+   "linhas": 484,
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -3723,6 +3755,7 @@
     "useApprovalRules",
     "useApprovalWorkflow",
     "useAuth",
+    "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
     "useProdutos",
@@ -3795,12 +3828,8 @@
    "arquivos": 1,
    "testes": 0,
    "linhas": 396,
-   "itens_menu": [
-    "Auditoria"
-   ],
-   "telas": [
-    "/auditoria"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -3933,12 +3962,8 @@
    "arquivos": 3,
    "testes": 1,
    "linhas": 748,
-   "itens_menu": [
-    "Compradores"
-   ],
-   "telas": [
-    "/buyer-performance"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 3,
    "hooks_locais": [
@@ -4068,12 +4093,8 @@
    "arquivos": 6,
    "testes": 6,
    "linhas": 1372,
-   "itens_menu": [
-    "SPOT / Stricker"
-   ],
-   "telas": [
-    "/catalogo-spot"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 4,
    "hooks_locais": [
@@ -4303,12 +4324,8 @@
    "arquivos": 10,
    "testes": 6,
    "linhas": 1468,
-   "itens_menu": [
-    "XBZ Brindes"
-   ],
-   "telas": [
-    "/catalogo-xbz"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 7,
    "hooks_locais": [
@@ -4521,12 +4538,8 @@
    "arquivos": 2,
    "testes": 1,
    "linhas": 448,
-   "itens_menu": [
-    "Compliance"
-   ],
-   "telas": [
-    "/compliance"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -4806,13 +4819,9 @@
    "modulo": "pages/contratos",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 275,
-   "itens_menu": [
-    "Contratos"
-   ],
-   "telas": [
-    "/contratos"
-   ],
+   "linhas": 291,
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -4886,13 +4895,8 @@
    "arquivos": 2,
    "testes": 2,
    "linhas": 657,
-   "itens_menu": [
-    "Cotações"
-   ],
-   "telas": [
-    "/cotacao",
-    "/cotacao/:id"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -4901,6 +4905,7 @@
     "useApprovalWorkflow",
     "useAuth",
     "useCotacoes",
+    "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
     "useFornecedores",
@@ -4993,12 +4998,10 @@
    "linhas": 423,
    "itens_menu": [
     "Início",
-    "Dashboard",
-    "Executivo"
+    "Dashboard"
    ],
    "telas": [
-    "/compras",
-    "/dashboard-executivo"
+    "/compras"
    ],
    "rotas_http": [],
    "componentes": 2,
@@ -5167,12 +5170,8 @@
    "arquivos": 3,
    "testes": 2,
    "linhas": 614,
-   "itens_menu": [
-    "Devoluções"
-   ],
-   "telas": [
-    "/devolucoes"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
@@ -5180,6 +5179,7 @@
     "useCreditosFornecedor",
     "useDevolucoes",
     "useDevolucoesKPIs",
+    "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
     "useFornecedores",
@@ -5252,13 +5252,9 @@
    "modulo": "pages/documentos",
    "arquivos": 3,
    "testes": 3,
-   "linhas": 652,
-   "itens_menu": [
-    "Docs Fiscais"
-   ],
-   "telas": [
-    "/documentos-fiscais"
-   ],
+   "linhas": 655,
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -5302,6 +5298,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "features/documentos",
     "features/layout",
     "integrations/supabase",
     "lib"
@@ -5380,20 +5377,14 @@
    "modulo": "pages/fornecedores",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 503,
-   "itens_menu": [
-    "Fornec.",
-    "Cadastros",
-    "Performance"
-   ],
-   "telas": [
-    "/fornecedores",
-    "/supplier-performance"
-   ],
+   "linhas": 567,
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
     "useAuth",
+    "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
     "useFornecedores",
@@ -5467,7 +5458,8 @@
    ],
    "pacotes_externos": [
     "framer-motion",
-    "lucide-react"
+    "lucide-react",
+    "react-router-dom"
    ]
   },
   {
@@ -5476,15 +5468,14 @@
    "testes": 1,
    "linhas": 858,
    "itens_menu": [],
-   "telas": [
-    "/gerar-ordem"
-   ],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
     "useAuth",
     "useCatalogoPim",
     "useCotacoes",
+    "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
     "usePedidos",
@@ -5559,13 +5550,9 @@
    "modulo": "pages/historico",
    "arquivos": 7,
    "testes": 4,
-   "linhas": 1344,
-   "itens_menu": [
-    "Histórico"
-   ],
-   "telas": [
-    "/historico-compras"
-   ],
+   "linhas": 1348,
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 7,
    "hooks_locais": [
@@ -5631,6 +5618,7 @@
     "date-fns",
     "lucide-react",
     "react-day-picker",
+    "react-router-dom",
     "recharts"
    ]
   },
@@ -5694,12 +5682,8 @@
    "arquivos": 2,
    "testes": 0,
    "linhas": 476,
-   "itens_menu": [
-    "Licitações"
-   ],
-   "telas": [
-    "/licitacoes"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
@@ -5909,12 +5893,8 @@
    "arquivos": 1,
    "testes": 0,
    "linhas": 691,
-   "itens_menu": [
-    "Negociação IA"
-   ],
-   "telas": [
-    "/negociacao-ia"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -5984,12 +5964,8 @@
    "arquivos": 1,
    "testes": 0,
    "linhas": 315,
-   "itens_menu": [
-    "Orçamentos"
-   ],
-   "telas": [
-    "/orcamentos"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -6203,12 +6179,8 @@
    "arquivos": 1,
    "testes": 3,
    "linhas": 326,
-   "itens_menu": [
-    "Pagamentos"
-   ],
-   "telas": [
-    "/pagamentos"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -6289,12 +6261,8 @@
    "arquivos": 4,
    "testes": 6,
    "linhas": 1149,
-   "itens_menu": [
-    "Pedidos"
-   ],
-   "telas": [
-    "/pedidos"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 3,
    "hooks_locais": [
@@ -6620,12 +6588,8 @@
    "arquivos": 1,
    "testes": 0,
    "linhas": 270,
-   "itens_menu": [
-    "Qualificação"
-   ],
-   "telas": [
-    "/qualificacao-fornecedores"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -6840,12 +6804,8 @@
    "arquivos": 4,
    "testes": 3,
    "linhas": 1040,
-   "itens_menu": [
-    "Recebimento"
-   ],
-   "telas": [
-    "/recebimento"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
@@ -6908,12 +6868,8 @@
    "arquivos": 1,
    "testes": 0,
    "linhas": 334,
-   "itens_menu": [
-    "Recompra"
-   ],
-   "telas": [
-    "/recompra-inteligente"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -6978,12 +6934,8 @@
    "arquivos": 3,
    "testes": 2,
    "linhas": 764,
-   "itens_menu": [
-    "Negociações"
-   ],
-   "telas": [
-    "/relatorios/negociacoes"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -7057,13 +7009,9 @@
    "modulo": "pages/relatorios",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 528,
-   "itens_menu": [
-    "Relatórios"
-   ],
-   "telas": [
-    "/relatorios"
-   ],
+   "linhas": 547,
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
@@ -7379,7 +7327,7 @@
    "modulo": "pages/solicitacoes",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 691,
+   "linhas": 763,
    "itens_menu": [
     "Solicitações"
    ],
@@ -7489,15 +7437,8 @@
    "arquivos": 4,
    "testes": 0,
    "linhas": 1288,
-   "itens_menu": [
-    "Sourcing (RFx)"
-   ],
-   "telas": [
-    "/sourcing",
-    "/sourcing/:id",
-    "/sourcing/:id/auction",
-    "/sourcing/novo"
-   ],
+   "itens_menu": [],
+   "telas": [],
    "rotas_http": [],
    "componentes": 4,
    "hooks_locais": [
@@ -7578,11 +7519,71 @@
   },
   {
    "modulo": "routes",
-   "arquivos": 1,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 181,
-   "itens_menu": [],
-   "telas": [],
+   "linhas": 236,
+   "itens_menu": [
+    "Fornec.",
+    "Aprovações",
+    "Auditoria",
+    "Compradores",
+    "Negociações",
+    "Relatórios",
+    "Compliance",
+    "Contratos",
+    "Docs Fiscais",
+    "Licitações",
+    "Orçamentos",
+    "Pagamentos",
+    "Sourcing (RFx)",
+    "Cadastros",
+    "Histórico",
+    "Performance",
+    "Qualificação",
+    "SPOT / Stricker",
+    "XBZ Brindes",
+    "Acompanhamento",
+    "Cotações",
+    "Devoluções",
+    "Negociação IA",
+    "Pedidos",
+    "Recebimento",
+    "Recompra",
+    "Executivo"
+   ],
+   "telas": [
+    "/acompanhamento",
+    "/aprovacoes",
+    "/auditoria",
+    "/buyer-performance",
+    "/catalogo-spot",
+    "/catalogo-xbz",
+    "/compliance",
+    "/contratos",
+    "/cotacao",
+    "/cotacao/:id",
+    "/dashboard-executivo",
+    "/devolucoes",
+    "/documentos-fiscais",
+    "/fornecedores",
+    "/gerar-ordem",
+    "/historico-compras",
+    "/licitacoes",
+    "/negociacao-ia",
+    "/orcamentos",
+    "/pagamentos",
+    "/pedidos",
+    "/qualificacao-fornecedores",
+    "/recebimento",
+    "/recompra-inteligente",
+    "/relatorios",
+    "/relatorios/negociacoes",
+    "/sourcing",
+    "/sourcing/:id",
+    "/sourcing/:id/auction",
+    "/sourcing/novo",
+    "/supplier-performance"
+   ],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -7865,7 +7866,9 @@
     "tabelas": [],
     "rpcs": []
    },
-   "importado_por_outros_modulos": [],
+   "importado_por_outros_modulos": [
+    "features/layout"
+   ],
    "depende_de_modulos": [
     "components/navigation",
     "features/auth",
