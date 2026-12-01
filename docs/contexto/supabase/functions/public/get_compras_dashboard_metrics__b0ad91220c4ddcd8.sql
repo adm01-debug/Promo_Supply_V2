@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.get_compras_dashboard_metrics(p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid)
+CREATE OR REPLACE FUNCTION public.get_compras_dashboard_metrics(p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid, p_empresa_ids uuid[] DEFAULT NULL::uuid[])
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -39,6 +39,7 @@ BEGIN
         SELECT s.status, s.created_at, s.valor_estimado, s.valor_aprovado
         FROM solicitacoes s
         WHERE s.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR s.tenant_id = ANY(p_empresa_ids))
           AND s.created_at >= v_prev_start AND s.created_at <= v_now
           AND (p_category_id IS NULL OR s.categoria_id = p_category_id)
           AND (p_supplier_id IS NULL OR s.fornecedor_id = p_supplier_id)
@@ -52,6 +53,7 @@ BEGIN
                                     OR COALESCE(LEAST(s.data_aprovacao, s.data_conclusao), s.updated_at) >= v_start_date)) AS aguardando_prev
         FROM solicitacoes s
         WHERE s.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR s.tenant_id = ANY(p_empresa_ids))
           AND (p_category_id IS NULL OR s.categoria_id = p_category_id)
           AND (p_supplier_id IS NULL OR s.fornecedor_id = p_supplier_id)
     ),
@@ -59,6 +61,7 @@ BEGIN
         SELECT p.data_emissao, p.valor_total
         FROM pedidos p
         WHERE p.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR p.tenant_id = ANY(p_empresa_ids))
           AND p.data_emissao >= v_prev_start::date AND p.data_emissao <= v_now::date
           AND p.status IS DISTINCT FROM 'cancelado'
           AND (p_supplier_id IS NULL OR p.fornecedor_id = p_supplier_id)
@@ -87,16 +90,19 @@ BEGIN
     -- 2. Pipeline (estado atual, com filtros)
     SELECT jsonb_build_object(
         'solicitacao', (SELECT COUNT(*) FROM solicitacoes s
-                        WHERE s.organization_id = p_organization_id AND s.status IN ('pendente', 'em_cotacao')
+                        WHERE s.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR s.tenant_id = ANY(p_empresa_ids)) AND s.status IN ('pendente', 'em_cotacao')
                           AND (p_category_id IS NULL OR s.categoria_id = p_category_id)
                           AND (p_supplier_id IS NULL OR s.fornecedor_id = p_supplier_id)),
         'cotacao', (SELECT COUNT(*) FROM solicitacoes s
-                    WHERE s.organization_id = p_organization_id AND s.status IN ('em_cotacao', 'aprovada')
+                    WHERE s.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR s.tenant_id = ANY(p_empresa_ids)) AND s.status IN ('em_cotacao', 'aprovada')
                       AND (p_category_id IS NULL OR s.categoria_id = p_category_id)
                       AND (p_supplier_id IS NULL OR s.fornecedor_id = p_supplier_id)),
         'pedido', COUNT(*) FILTER (WHERE p.status IN ('pendente', 'aprovado')),
         'pagamento', (SELECT COUNT(*) FROM pagamentos pg
-                      WHERE pg.organization_id = p_organization_id AND pg.status IN ('pendente', 'aprovado', 'agendado')
+                      WHERE pg.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR pg.tenant_id = ANY(p_empresa_ids)) AND pg.status IN ('pendente', 'aprovado', 'agendado')
                         AND (p_supplier_id IS NULL OR pg.fornecedor_id = p_supplier_id)
                         AND (p_category_id IS NULL OR EXISTS (
                               SELECT 1 FROM pedidos p2 JOIN solicitacoes s ON s.id = p2.solicitacao_id
@@ -106,6 +112,7 @@ BEGIN
     ) INTO v_pipeline
     FROM pedidos p
     WHERE p.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR p.tenant_id = ANY(p_empresa_ids))
       AND (p_supplier_id IS NULL OR p.fornecedor_id = p_supplier_id)
       AND (p_category_id IS NULL OR EXISTS (
             SELECT 1 FROM solicitacoes s WHERE s.id = p.solicitacao_id AND s.categoria_id = p_category_id));
@@ -127,6 +134,7 @@ BEGIN
         SELECT date_trunc('month', p.data_emissao::timestamptz) AS m, COUNT(*) AS n
         FROM pedidos p
         WHERE p.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR p.tenant_id = ANY(p_empresa_ids))
           AND p.data_emissao >= v_start_date::date AND p.data_emissao <= v_now::date
           AND (p_supplier_id IS NULL OR p.fornecedor_id = p_supplier_id)
           AND (p_category_id IS NULL OR EXISTS (
@@ -137,6 +145,7 @@ BEGIN
         SELECT date_trunc('month', c.created_at) AS m, COUNT(*) AS n
         FROM cotacoes c
         WHERE c.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR c.tenant_id = ANY(p_empresa_ids))
           AND c.created_at >= v_start_date AND c.created_at <= v_now
           AND (p_supplier_id IS NULL OR c.fornecedor_id = p_supplier_id)
           AND (p_category_id IS NULL OR EXISTS (
@@ -148,6 +157,7 @@ BEGIN
                SUM(s.valor_estimado - s.valor_aprovado) FILTER (WHERE s.valor_estimado > s.valor_aprovado) AS v
         FROM solicitacoes s
         WHERE s.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR s.tenant_id = ANY(p_empresa_ids))
           AND s.created_at >= v_start_date AND s.created_at <= v_now
           AND (p_category_id IS NULL OR s.categoria_id = p_category_id)
           AND (p_supplier_id IS NULL OR s.fornecedor_id = p_supplier_id)
@@ -165,6 +175,7 @@ BEGIN
         JOIN solicitacoes s ON p.solicitacao_id = s.id
         JOIN categorias cat ON s.categoria_id = cat.id
         WHERE p.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR p.tenant_id = ANY(p_empresa_ids))
           AND p.data_emissao >= v_start_date::date AND p.data_emissao <= v_now::date
           AND p.status IS DISTINCT FROM 'cancelado'
           AND (p_category_id IS NULL OR s.categoria_id = p_category_id)
@@ -186,6 +197,7 @@ BEGIN
             'alto' as urgencia
         FROM solicitacoes
         WHERE organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR tenant_id = ANY(p_empresa_ids))
         AND status IN ('pendente', 'em_cotacao')
         AND (data_necessidade IS NULL OR data_necessidade <= (v_now + INTERVAL '7 days'))
         AND (p_category_id IS NULL OR categoria_id = p_category_id)
@@ -213,6 +225,7 @@ BEGIN
         SELECT c.status, COUNT(*) AS n
         FROM cotacoes c
         WHERE c.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR c.tenant_id = ANY(p_empresa_ids))
           AND c.created_at >= v_start_date AND c.created_at <= v_now
           AND (p_supplier_id IS NULL OR c.fornecedor_id = p_supplier_id)
           AND (p_category_id IS NULL OR EXISTS (

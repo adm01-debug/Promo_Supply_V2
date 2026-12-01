@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 22:57 UTC
+
+- **edge functions** alterado (2): `dependency-health`, `process-invoice-idp`
+- **functions** adicionado (7): `public.get_compras_dashboard_metrics(p_organization_id uuid, p_period text, p_category_id uuid, p_supplier_id uuid, p_empresa_ids uuid[])`, `public.get_compras_sla_metrics(p_organization_id uuid, p_period text, p_category_id uuid, p_supplier_id uuid, p_empresa_ids uuid[])`, `public.get_fornecedores_kpis(p_organization_id uuid, p_empresa_ids uuid[])`, `public.get_pagamentos_kpis(p_organization_id uuid, p_empresa_ids uuid[])`, `public.get_pedidos_kpis(p_organization_id uuid, p_empresa_ids uuid[])`, `public.get_solicitacoes_kpis(p_organization_id uuid, p_empresa_ids uuid[])`, `public.guard_pedido_exclusao_por_status()`
+- **functions** removido (6): `public.get_compras_dashboard_metrics(p_organization_id uuid, p_period text, p_category_id uuid, p_supplier_id uuid)`, `public.get_compras_sla_metrics(p_organization_id uuid, p_period text, p_category_id uuid, p_supplier_id uuid)`, `public.get_fornecedores_kpis(p_organization_id uuid)`, `public.get_pagamentos_kpis(p_organization_id uuid)`, `public.get_pedidos_kpis(p_organization_id uuid)`, `public.get_solicitacoes_kpis(p_organization_id uuid)`
+- **functions** alterado (5): `public.check_budget_availability(p_cost_center_id uuid, p_valor numeric, p_data date)`, `public.cron_watchdog()`, `public.get_user_grupo_id()`, `public.guard_pedido_exige_solicitacao_aprovada()`, `public.recalculate_department_budgets(p_cost_center_id uuid)`
+- **triggers** adicionado (1): `public.pedidos.a1_guard_pedido_exclusao_por_status`
+
 ## 2026-12-01 21:16 UTC
 
 - **config: storage_config** alterado (1): `storage_config`

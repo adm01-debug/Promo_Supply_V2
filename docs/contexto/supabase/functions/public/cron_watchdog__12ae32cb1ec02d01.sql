@@ -15,6 +15,9 @@ DECLARE
   v_janela_seg INT;
   v_min_falhas INT;
   v_alert_type TEXT;
+  v_hb RECORD;
+  v_dispatch_travados INT;
+  v_dead_letter_type CONSTANT TEXT := 'alert_dispatch_dead_letter';
 BEGIN
   PERFORM public.resolve_stale_system_error_alerts();
 
@@ -175,5 +178,151 @@ BEGIN
          AND resolved_at IS NULL;
     END IF;
   END LOOP;
+
+  -- -------------------------------------------------------------------------
+  -- 172: cron_heartbeats -- o lado da edge que cron.job_run_details nao ve.
+  -- O pg_net devolve na hora, entao o job fica 'succeeded' mesmo com a edge em
+  -- 500 ou sem ser chamada. O unico registro duravel e' esta tabela (escrita
+  -- por 9 edges via upsert_cron_heartbeat) e nada a lia.
+  -- run_count > 0 exclui os seeds 'unknown' que nunca rodaram (nao alerta
+  -- fantasma) e o cruzamento com cron.job ativo garante que so' alerta job
+  -- que existe de verdade.
+  -- -------------------------------------------------------------------------
+  FOR v_hb IN
+    SELECT h.job_name, h.last_run_at, h.last_status, h.last_error, h.run_count,
+           lr.last_run
+      FROM public.cron_heartbeats h
+      LEFT JOIN LATERAL (
+        SELECT max(d.start_time) AS last_run
+          FROM cron.job j
+          JOIN cron.job_run_details d ON d.jobid = j.jobid
+         WHERE j.active
+           AND (j.jobname = h.job_name OR j.command ILIKE '%' || h.job_name || '%')
+      ) lr ON TRUE
+     WHERE h.run_count > 0
+     ORDER BY h.job_name
+  LOOP
+    v_alert_type := 'cron_heartbeat.error.' || v_hb.job_name;
+
+    IF v_hb.last_status = 'error' THEN
+      IF NOT EXISTS (
+        SELECT 1 FROM public.system_alerts
+         WHERE alert_type = v_alert_type AND resolved_at IS NULL
+      ) THEN
+        INSERT INTO public.system_alerts (alert_type, severity, message, metadata)
+        VALUES (
+          v_alert_type,
+          'HIGH',
+          format('Edge de cron %s falhou no ultimo run (%s): %s',
+                 v_hb.job_name,
+                 v_hb.last_run_at,
+                 COALESCE(v_hb.last_error, 'sem mensagem')),
+          jsonb_build_object(
+            'job', v_hb.job_name,
+            'source', 'cron_heartbeats',
+            'last_status', v_hb.last_status,
+            'last_run_at', v_hb.last_run_at,
+            'last_error', v_hb.last_error,
+            'run_count', v_hb.run_count
+          )
+        );
+      END IF;
+    ELSE
+      UPDATE public.system_alerts
+         SET resolved_at = now()
+       WHERE alert_type = v_alert_type AND resolved_at IS NULL;
+    END IF;
+
+    -- O job foi disparado pelo pg_cron depois do ultimo heartbeat (folga de
+    -- 1h): a edge nao foi executada ou morreu antes de registrar.
+    v_alert_type := 'cron_heartbeat.stale.' || v_hb.job_name;
+
+    IF v_hb.last_run IS NOT NULL
+       AND v_hb.last_run > v_hb.last_run_at + interval '1 hour' THEN
+      IF NOT EXISTS (
+        SELECT 1 FROM public.system_alerts
+         WHERE alert_type = v_alert_type AND resolved_at IS NULL
+      ) THEN
+        INSERT INTO public.system_alerts (alert_type, severity, message, metadata)
+        VALUES (
+          v_alert_type,
+          'HIGH',
+          format('Job %s foi disparado em %s mas o heartbeat do edge parou em %s: a edge nao executou ou falhou antes de registrar',
+                 v_hb.job_name, v_hb.last_run, v_hb.last_run_at),
+          jsonb_build_object(
+            'job', v_hb.job_name,
+            'source', 'cron_heartbeats',
+            'last_status', v_hb.last_status,
+            'last_heartbeat', v_hb.last_run_at,
+            'last_job_run', v_hb.last_run,
+            'run_count', v_hb.run_count
+          )
+        );
+      ELSE
+        UPDATE public.system_alerts
+           SET metadata = jsonb_build_object(
+                 'job', v_hb.job_name,
+                 'source', 'cron_heartbeats',
+                 'last_status', v_hb.last_status,
+                 'last_heartbeat', v_hb.last_run_at,
+                 'last_job_run', v_hb.last_run,
+                 'run_count', v_hb.run_count
+               )
+         WHERE alert_type = v_alert_type AND resolved_at IS NULL;
+      END IF;
+    ELSE
+      UPDATE public.system_alerts
+         SET resolved_at = now()
+       WHERE alert_type = v_alert_type AND resolved_at IS NULL;
+    END IF;
+  END LOOP;
+
+  -- -------------------------------------------------------------------------
+  -- 171(c): alerta que travou na entrega sem avisar ninguem.
+  -- Depois da 182/188 o dispatcher devolve `failed` para a fila e carimba
+  -- `exhausted` ao esgotar as tentativas -- nos dois casos o alerta morria em
+  -- silencio no banco. A folga de 2h evita alertar em cima de uma falha
+  -- transitoria que o proximo ciclo resolve. O proprio alerta de segundo nivel
+  -- fica fora da contagem para nao se realimentar.
+  -- -------------------------------------------------------------------------
+  SELECT count(*)::int
+    INTO v_dispatch_travados
+    FROM public.system_alerts
+   WHERE resolved_at IS NULL
+     AND alert_type <> v_dead_letter_type
+     AND dispatch_status IN ('failed', 'exhausted')
+     AND created_at < now() - interval '2 hours';
+
+  IF v_dispatch_travados > 0 THEN
+    IF NOT EXISTS (
+      SELECT 1 FROM public.system_alerts
+       WHERE alert_type = v_dead_letter_type AND resolved_at IS NULL
+    ) THEN
+      INSERT INTO public.system_alerts (alert_type, severity, message, metadata)
+      VALUES (
+        v_dead_letter_type,
+        'HIGH',
+        format('%s alertas abertos nao foram entregues a nenhum canal (dispatch_status failed/exhausted ha mais de 2h)',
+               v_dispatch_travados),
+        jsonb_build_object(
+          'pending_alerts', v_dispatch_travados,
+          'checked_at', now(),
+          'source', 'cron_watchdog'
+        )
+      );
+    ELSE
+      UPDATE public.system_alerts
+         SET metadata = jsonb_build_object(
+               'pending_alerts', v_dispatch_travados,
+               'checked_at', now(),
+               'source', 'cron_watchdog'
+             )
+       WHERE alert_type = v_dead_letter_type AND resolved_at IS NULL;
+    END IF;
+  ELSE
+    UPDATE public.system_alerts
+       SET resolved_at = now()
+     WHERE alert_type = v_dead_letter_type AND resolved_at IS NULL;
+  END IF;
 END;
 $function$

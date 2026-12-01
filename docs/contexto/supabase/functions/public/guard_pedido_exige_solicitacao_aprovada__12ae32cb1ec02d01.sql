@@ -6,12 +6,26 @@ CREATE OR REPLACE FUNCTION public.guard_pedido_exige_solicitacao_aprovada()
 AS $function$
 DECLARE
   v_status TEXT;
+  v_papel  TEXT;
 BEGIN
   IF NEW.solicitacao_id IS NULL THEN
     RETURN NEW;
   END IF;
 
-  IF current_user NOT IN ('authenticated', 'anon') THEN
+  -- auth.role() le request.jwt.claims. A definicao oficial do Supabase protege o
+  -- cast com nullif, mas se ela for substituida por uma versao que estoura sem
+  -- JWT, um erro aqui bloquearia TODA escrita em pedidos. O bloco abaixo cai em
+  -- current_user nesse caso -- que para requisicao da API ainda e
+  -- 'authenticated', entao a checagem continua valendo onde importa.
+  BEGIN
+    v_papel := coalesce(auth.role(), current_user);
+  EXCEPTION WHEN others THEN
+    v_papel := current_user;
+  END;
+
+  -- Escrita de sistema (psql, migration, cron, service_role) passa; usuario que
+  -- vem pela API (authenticated/anon) e verificado.
+  IF v_papel NOT IN ('authenticated', 'anon') THEN
     RETURN NEW;
   END IF;
 

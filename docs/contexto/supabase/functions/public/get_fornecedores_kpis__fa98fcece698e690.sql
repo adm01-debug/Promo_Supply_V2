@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.get_fornecedores_kpis(p_organization_id uuid)
+CREATE OR REPLACE FUNCTION public.get_fornecedores_kpis(p_organization_id uuid, p_empresa_ids uuid[] DEFAULT NULL::uuid[])
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -18,7 +18,8 @@ BEGIN
         'mediaAvaliacao', COALESCE(AVG(avaliacao), 0)
     ) INTO result
     FROM fornecedores
-    WHERE organization_id = p_organization_id;
+    WHERE organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR tenant_id = ANY(p_empresa_ids));
 
     RETURN result;
 END;

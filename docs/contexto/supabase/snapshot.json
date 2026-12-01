@@ -407,9 +407,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1795809792320,
+        "updated_at": 1796165577436,
         "verify_jwt": false,
-        "version": 42
+        "version": 43
       },
       {
         "created_at": 1795210713630,
@@ -539,9 +539,9 @@
         "name": "process-invoice-idp",
         "slug": "process-invoice-idp",
         "status": "ACTIVE",
-        "updated_at": 1795809818681,
+        "updated_at": 1796165579634,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1785935883056,
@@ -34997,12 +34997,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "QA-090: consumo do fallback de cost_centers e calculado (as colunas committed_amount/used_amount nao sao alimentadas por gatilho nenhum) e a linha mensal de department_budgets passa a valer como teto.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0ca85df9061c1701",
+        "definition_sha": "139f7d5b531607ed",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -36119,7 +36119,7 @@
           "search_path=public, cron, extensions"
         ],
         "definition": null,
-        "definition_sha": "454e45cbcf022cb7",
+        "definition_sha": "e8bf42d08f7c3fc7",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -36782,7 +36782,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_organization_id uuid, p_period text, p_category_id uuid, p_supplier_id uuid",
+        "args": "p_organization_id uuid, p_period text, p_category_id uuid, p_supplier_id uuid, p_empresa_ids uuid[]",
         "callers": {
           "code": [
             {
@@ -36813,7 +36813,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1971384f9833399e",
+        "definition_sha": "b489f455a77b4654",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -36829,7 +36829,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_organization_id uuid, p_period text, p_category_id uuid, p_supplier_id uuid",
+        "args": "p_organization_id uuid, p_period text, p_category_id uuid, p_supplier_id uuid, p_empresa_ids uuid[]",
         "callers": {
           "code": [
             {
@@ -36848,7 +36848,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "67bfec9adae1e35d",
+        "definition_sha": "716d3d65fb54bcb4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37165,7 +37165,7 @@
         "volatility": "stable"
       },
       {
-        "args": "p_organization_id uuid",
+        "args": "p_organization_id uuid, p_empresa_ids uuid[]",
         "callers": {
           "code": [
             {
@@ -37192,7 +37192,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "246b28d2a846778d",
+        "definition_sha": "9889e12957ab7f06",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37290,7 +37290,7 @@
         "volatility": "stable"
       },
       {
-        "args": "p_organization_id uuid",
+        "args": "p_organization_id uuid, p_empresa_ids uuid[]",
         "callers": {
           "code": [
             {
@@ -37317,7 +37317,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "dc5912b5dff2c7cc",
+        "definition_sha": "e7f89a864320bd4c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37333,7 +37333,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_organization_id uuid",
+        "args": "p_organization_id uuid, p_empresa_ids uuid[]",
         "callers": {
           "code": [
             {
@@ -37360,7 +37360,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4cca520257edefbc",
+        "definition_sha": "881bbbbdf3e66800",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37376,7 +37376,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_organization_id uuid",
+        "args": "p_organization_id uuid, p_empresa_ids uuid[]",
         "callers": {
           "code": [
             {
@@ -37403,7 +37403,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "87bad0da37a56e0f",
+        "definition_sha": "9c70976c64b83bda",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37473,9 +37473,13 @@
             {
               "file": "supabase/migrations/20261128181000_rls_organizations_spend_forecasts_tenant.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.get_compras_dashboard_metrics",
@@ -37602,7 +37606,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261126121047_guard_pedido_exige_solicitacao_aprovada.sql",
+              "file": "supabase/migrations/20261201210100_guard_pedido_exclusao_por_status.sql",
               "hits": 1
             }
           ],
@@ -37610,16 +37614,57 @@
           "cron": [],
           "db": [],
           "triggers": [
-            "public.pedidos.a1_guard_pedido_exige_solicitacao_aprovada"
+            "public.pedidos.a1_guard_pedido_exclusao_por_status"
           ],
           "views": []
         },
-        "comment": null,
+        "comment": "QA-113: recusa DELETE em pedidos com status fora de pendente/cancelado quando a escrita vem da API.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "991f6aa4c1d4598e",
+        "definition_sha": "ffadfc85ee1e696a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_pedido_exclusao_por_status",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261126121047_guard_pedido_exige_solicitacao_aprovada.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261201210000_guard_pedido_detecta_papel_no_jwt.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.pedidos.a1_guard_pedido_exige_solicitacao_aprovada"
+          ],
+          "views": []
+        },
+        "comment": "QA-087: recusa INSERT em pedidos quando a solicitacao nao esta aprovada/em_andamento. O papel vem de auth.role() porque current_user, dentro de SECURITY DEFINER, e sempre o owner.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "ad715929d95f01e7",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -38656,10 +38701,17 @@
       {
         "args": "p_cost_center_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.check_budget_availability"
+          ],
           "triggers": [],
           "views": []
         },
@@ -65505,6 +65557,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "pedido_itens",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER a1_guard_pedido_exclusao_por_status BEFORE DELETE ON pedidos FOR EACH ROW EXECUTE FUNCTION guard_pedido_exclusao_por_status()",
+        "events": "DELETE",
+        "function": "public.guard_pedido_exclusao_por_status",
+        "level": "ROW",
+        "name": "a1_guard_pedido_exclusao_por_status",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pedidos",
         "timing": "BEFORE"
       },
       {

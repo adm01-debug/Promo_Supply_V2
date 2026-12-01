@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.get_compras_sla_metrics(p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid)
+CREATE OR REPLACE FUNCTION public.get_compras_sla_metrics(p_organization_id uuid, p_period text DEFAULT '6m'::text, p_category_id uuid DEFAULT NULL::uuid, p_supplier_id uuid DEFAULT NULL::uuid, p_empresa_ids uuid[] DEFAULT NULL::uuid[])
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -35,6 +35,7 @@ BEGIN
         FROM pedidos p
         JOIN solicitacoes s ON s.id = p.solicitacao_id
         WHERE p.organization_id = p_organization_id
+          AND (p_empresa_ids IS NULL OR p.tenant_id = ANY(p_empresa_ids))
           AND p.status IN ('entregue', 'parcial')
           AND p.data_entrega IS NOT NULL
           AND s.data_necessidade IS NOT NULL
