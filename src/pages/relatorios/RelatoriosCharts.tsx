@@ -66,7 +66,12 @@ interface Stats {
   economiaMensal: Array<{ mes: string; economia: number }>;
   distribuicaoStatus: Array<{ name: string; value: number }>;
   distribuicaoTipo: Array<{ name: string; value: number }>;
-  fornecedorPerformance: Array<{ nome: string; pedidos: number; volumeTotal: number; taxaEntrega: number; rating: number }>;
+  /**
+   * `taxaEntrega` e `number | null`: antes era 95 fixo (`// Mock for now`) para
+   * todo fornecedor com pedido. Sem pedido que tenha entrega E previsao nao ha
+   * como medir prazo, e a celula mostra "—" em vez de um numero inventado.
+   */
+  fornecedorPerformance: Array<{ nome: string; pedidos: number; volumeTotal: number; taxaEntrega: number | null; rating: number }>;
 }
 
 export const KPICards = ({ stats, isLoading }: { stats: Stats; isLoading: boolean }) => {
@@ -242,9 +247,18 @@ export const SupplierPerformanceTable = ({ data }: { data: Stats['fornecedorPerf
                 {formatCurrency(f.volumeTotal)}
               </td>
               <td className="text-center">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-success/10 text-success rounded-full text-[10px] font-black">
-                   {f.taxaEntrega}%
-                </div>
+                {f.taxaEntrega === null ? (
+                  <span
+                    className="text-[10px] font-black text-muted-foreground"
+                    title="Sem pedido com data de entrega e previsão para comparar"
+                  >
+                    —
+                  </span>
+                ) : (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-success/10 text-success rounded-full text-[10px] font-black">
+                     {f.taxaEntrega}%
+                  </div>
+                )}
               </td>
               <td className="text-right px-8">
                  <EliteButton variant="ghost" size="icon" className="opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => navigate("/fornecedores")}>

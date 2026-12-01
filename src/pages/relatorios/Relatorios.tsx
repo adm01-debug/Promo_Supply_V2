@@ -30,6 +30,7 @@ import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { taxaEntregaNoPrazo } from "@/components/compras/sla-analysis/slaAnalysisData";
 
 // Heavy components lazy loading
 const SLABySupplierAnalysis = lazy(() => import("@/components/compras/SLABySupplierAnalysis").then(m => ({ default: m.SLABySupplierAnalysis })));
@@ -139,7 +140,11 @@ const Relatorios = () => {
          nome: f.nome_fantasia || f.razao_social,
          pedidos: relatedPeds.length,
          volumeTotal: relatedPeds.reduce((s, p) => s + Number(p.valor_total || 0), 0),
-         taxaEntrega: relatedPeds.length > 0 ? 95 : 0, // Mock for now
+         // Era `relatedPeds.length > 0 ? 95 : 0` com `// Mock for now`: 95% fixo
+         // para todo fornecedor com pedido. Agora usa a MESMA regra do painel de
+         // SLA (`taxaEntregaNoPrazo`): so entra pedido com entrega E previsao, e
+         // sem amostra o campo e `null` (a tela mostra "—", nao um numero).
+         taxaEntrega: taxaEntregaNoPrazo(relatedPeds),
          rating: Number(f.avaliacao || 0)
        };
     }).filter(f => f.pedidos > 0).sort((a,b) => b.volumeTotal - a.volumeTotal).slice(0, 5);
