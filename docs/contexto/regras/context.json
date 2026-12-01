@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0516faa31051631a779cff283984000b9d6e8e80",
+  "sha": "f79706672f51c43564787b97f7f774fe18e592ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-01 12:25 UTC",
+  "generated_at": "2026-12-01 21:14 UTC",
   "files_total": 1597,
   "code_files": 1422,
   "code_lines": 231733,
@@ -125113,10 +125113,20 @@
   }
  },
  "git": {
-  "sha": "0516faa31051631a779cff283984000b9d6e8e80",
+  "sha": "f79706672f51c43564787b97f7f774fe18e592ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "f797066",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(types): grava filtros e layout como JSON não nulo (destrava o types-sync) (#635)",
+    "files": [
+     "src/hooks/useAccountFilters.ts",
+     "src/stores/dashboardLayoutStore.ts"
+    ]
+   },
    {
     "sha": "0516faa",
     "date": "2026-12-01",
@@ -125462,25 +125472,12 @@
      "supabase/functions/_shared/cors-allowlist.test.ts",
      "supabase/functions/_shared/security.ts"
     ]
-   },
-   {
-    "sha": "3220347",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat(db): alcada de auto-aprovacao configuravel (etapa 114 - NEG-14) (#603)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "docs/qa/verificacoes/20261128180000_diag_alcada_auto_aprovacao.sql",
-     "docs/qa/verificacoes/20261128180500_diag_alcada_fonte_configuravel.sql",
-     "supabase/migrations/20261128200000_alcada_auto_aprovacao_configuravel.sql",
-     "supabase/rollbacks/20261128200000_revert_alcada_auto_aprovacao_configuravel.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
+    11
    ],
    [
     "AGENTS.md",
@@ -125509,6 +125506,14 @@
    [
     "package.json",
     2
+   ],
+   [
+    "src/hooks/useAccountFilters.ts",
+    1
+   ],
+   [
+    "src/stores/dashboardLayoutStore.ts",
+    1
    ],
    [
     "package-lock.json",
@@ -125548,14 +125553,6 @@
    ],
    [
     "supabase/functions/dependency-health/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/workflow-engine/fuzz.test.ts",
-    1
-   ],
-   [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
     1
    ]
   ]
