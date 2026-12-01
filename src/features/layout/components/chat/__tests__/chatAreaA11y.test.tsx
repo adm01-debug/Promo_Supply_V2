@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { ChatArea } from "@/features/layout/components/chat/ChatArea";
 
 const contato = {
@@ -10,9 +11,12 @@ const contato = {
   fornecedorId: "f1",
 };
 
+// O menu do cabecalho navega de verdade (QA botoes/mocks 60-62), entao o
+// componente precisa de Router no teste.
 const renderArea = () =>
   render(
-    <ChatArea
+    <MemoryRouter>
+      <ChatArea
       selectedContact={contato}
       messages={[]}
       loadingNotes={false}
@@ -22,16 +26,21 @@ const renderArea = () =>
       messagesEndRef={{ current: null }}
       onMessageChange={vi.fn()}
       onKeyPress={vi.fn()}
-      onSendMessage={vi.fn()}
-    />,
+        onSendMessage={vi.fn()}
+      />
+    </MemoryRouter>,
   );
 
 describe("ChatArea - nome acess\u00edvel dos controles s\u00f3-\u00edcone", () => {
   it("nomeia as a\u00e7\u00f5es do cabe\u00e7alho do contato", () => {
     renderArea();
 
-    expect(screen.getByRole("button", { name: "Ligar para o contato" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Chamada de v\u00eddeo" })).toBeInTheDocument();
+    // Os dois rotulos passaram a dizer o estado real: o contato deste teste nao
+    // tem telefone cadastrado, e chamada de video nao existe neste sistema.
+    expect(
+      screen.getByRole("button", { name: "Ligar para o contato (sem telefone cadastrado)" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Chamada de v\u00eddeo (n\u00e3o dispon\u00edvel)" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Mais a\u00e7\u00f5es do contato" })).toBeInTheDocument();
   });
 

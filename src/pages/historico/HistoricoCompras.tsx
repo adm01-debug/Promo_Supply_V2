@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { useClearFiltersFlow } from "@/hooks/useClearFiltersFlow";
 import {
@@ -51,7 +52,10 @@ const HistoricoCompras = () => {
   const { undo: undoGlobal, canUndo } = useGlobalUndo();
 
   const [activeTab, setActiveTab] = useState("sourcing");
-  const [searchTerm, setSearchTerm] = useState("");
+  // Deep link: /historico-compras?busca=<nome> (item "Historico de cotacoes" do
+  // menu do chat do fornecedor, que antes nao fazia nada).
+  const [searchParams] = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(() => searchParams.get("busca") ?? "");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);

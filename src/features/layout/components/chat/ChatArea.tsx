@@ -32,6 +32,7 @@ import { format } from "date-fns/format";
 import { ptBR } from "date-fns/locale/pt-BR";
 import React from "react";
 import { MessageBubble } from "./MessageBubble";
+import { useNavigate } from "react-router-dom";
 
 interface Message {
   id: string;
@@ -51,6 +52,8 @@ interface ChatContact {
   company: string;
   avatar?: string;
   online: boolean;
+  /** Telefone cadastrado do fornecedor; sem ele, a acao de ligar fica desabilitada. */
+  telefone?: string;
   fornecedorId: string;
 }
 
@@ -79,6 +82,8 @@ export function ChatArea({
   onKeyPress,
   onSendMessage,
 }: ChatAreaProps) {
+  const navigate = useNavigate();
+
   if (!selectedContact) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center text-muted-foreground">
@@ -129,10 +134,34 @@ export function ChatArea({
             <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
             <span className="text-[10px] font-black uppercase tracking-widest text-primary">IA INSIGHT</span>
           </div>
-          <Button aria-label="Ligar para o contato" variant="ghost" size="icon" className="h-9 w-9 rounded-xl hover:bg-primary/5 hover:text-primary transition-all">
+          {/* QA (botoes/mocks): os dois botoes tinham `aria-label` e nenhum
+              `onClick`. "Ligar" passa a abrir o telefone cadastrado do fornecedor
+              (`tel:`) e fica desabilitado quando nao ha telefone, em vez de
+              parecer clicavel. Chamada de video nao tem nenhuma infraestrutura
+              neste sistema: fica desabilitada e diz isso. */}
+          <Button
+            aria-label={selectedContact.telefone ? `Ligar para ${selectedContact.telefone}` : "Ligar para o contato (sem telefone cadastrado)"}
+            title={selectedContact.telefone ?? "Fornecedor sem telefone cadastrado"}
+            variant="ghost"
+            size="icon"
+            disabled={!selectedContact.telefone}
+            onClick={() => {
+              if (selectedContact.telefone) {
+                window.location.href = `tel:${selectedContact.telefone.replace(/[^\d+]/g, "")}`;
+              }
+            }}
+            className="h-9 w-9 rounded-xl hover:bg-primary/5 hover:text-primary transition-all"
+          >
             <Phone className="w-4 h-4" />
           </Button>
-          <Button aria-label="Chamada de vídeo" variant="ghost" size="icon" className="h-9 w-9 rounded-xl hover:bg-primary/5 hover:text-primary transition-all">
+          <Button
+            aria-label="Chamada de vídeo (não disponível)"
+            title="Chamada de vídeo não está disponível neste sistema"
+            variant="ghost"
+            size="icon"
+            disabled
+            className="h-9 w-9 rounded-xl transition-all"
+          >
             <Video className="w-4 h-4" />
           </Button>
           <DropdownMenu>
@@ -142,11 +171,38 @@ export function ChatArea({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="rounded-xl border-primary/10 shadow-2xl">
-              <DropdownMenuItem className="text-xs font-medium rounded-lg">Ver perfil completo</DropdownMenuItem>
-              <DropdownMenuItem className="text-xs font-medium rounded-lg">Histórico de cotações</DropdownMenuItem>
-              <DropdownMenuItem className="text-xs font-medium rounded-lg">Análise de performance</DropdownMenuItem>
+              {/* QA (botoes/mocks 60-63): os quatro itens nao tinham onClick -- o menu
+                  inteiro era decorativo. Os tres primeiros passam a navegar de verdade,
+                  levando o nome do fornecedor no link (as duas telas de destino leem
+                  `?busca=`). "Bloquear fornecedor" muda o status da linha para
+                  'bloqueado' e e' decisao de negocio do dono: fica desabilitado e diz
+                  isso, em vez de aparecer clicavel e nao fazer nada. */}
+              <DropdownMenuItem
+                className="text-xs font-medium rounded-lg"
+                onClick={() => navigate(`/fornecedores?busca=${encodeURIComponent(selectedContact.company || selectedContact.name)}`)}
+              >
+                Ver perfil completo
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="text-xs font-medium rounded-lg"
+                onClick={() => navigate(`/historico-compras?busca=${encodeURIComponent(selectedContact.company || selectedContact.name)}`)}
+              >
+                Histórico de cotações
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="text-xs font-medium rounded-lg"
+                onClick={() => navigate("/supplier-performance")}
+              >
+                Análise de performance
+              </DropdownMenuItem>
               <div className="h-px bg-border/50 my-1" />
-              <DropdownMenuItem className="text-xs font-medium rounded-lg text-destructive">Bloquear fornecedor</DropdownMenuItem>
+              <DropdownMenuItem
+                disabled
+                className="text-xs font-medium rounded-lg text-destructive"
+                title="Bloqueio de fornecedor ainda não liberado — depende de decisão de negócio"
+              >
+                Bloquear fornecedor (não liberado)
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>

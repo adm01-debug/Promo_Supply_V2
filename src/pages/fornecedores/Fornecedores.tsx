@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { FornecedorModal } from "@/components/compras/FornecedorModal";
 import { FornecedorMobileCard } from "@/components/fornecedores/FornecedorMobileCard";
@@ -45,7 +46,10 @@ import {
 
 const Fornecedores = () => {
   const isMobile = useIsMobile();
-  const [search, setSearch] = useState("");
+  // Deep link: /fornecedores?busca=<nome> (usado pelo menu do chat do
+  // fornecedor, que antes tinha item "Ver perfil completo" sem acao nenhuma).
+  const [searchParams] = useSearchParams();
+  const [search, setSearch] = useState(() => searchParams.get("busca") ?? "");
   const [tipoFilter, setTipoFilter] = useState<string>("todos");
   const [page, setPage] = useState(1);
   const pageSize = 20;
