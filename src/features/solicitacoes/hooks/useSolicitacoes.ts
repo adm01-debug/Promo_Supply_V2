@@ -258,15 +258,17 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
       // aprovação pendente que ninguém consegue concluir, porque
       // auto_transition_solicitacao_on_workflow_approved só age em 'pendente'/'em_cotacao'.
       const autoAprovada = solData?.status === 'aprovada';
-      if (solData && (input.valor_estimado || input.cost_center_id)) {
-        if (!autoAprovada) {
-          await createWorkflow(solData.id, input.valor_estimado || 0, input.categoria_id || undefined);
-        }
-        
-        // Audit Log
+      if (solData && (input.valor_estimado || input.cost_center_id) && !autoAprovada) {
+        await createWorkflow(solData.id, input.valor_estimado || 0, input.categoria_id || undefined);
+      }
+
+      // QA-073/074: o log de auditoria vivia DENTRO do `if` do workflow, entao
+      // solicitacao sem valor e sem centro de custo era criada sem deixar
+      // registro nenhum na auditoria. Criacao sempre e' auditada.
+      if (solData) {
         await auditHelpers.logCreate(
-          'solicitacao', 
-          solData.id, 
+          'solicitacao',
+          solData.id,
           `Solicitação ${solData.numero} criada por ${user.email}`,
           solData
         );

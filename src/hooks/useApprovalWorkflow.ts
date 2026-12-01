@@ -184,7 +184,23 @@ export const useApprovalWorkflow = () => {
 
       const ccManagerId = (sol.cost_center as { manager_id: string | null } | null)?.manager_id;
       if (!rule && !ccManagerId) {
-        toast.error('Nenhuma regra de aprovação ou gestor de Centro de Custo encontrado');
+        // QA-073/074: este era o unico caminho de falha que NAO ia para a DLQ --
+        // `return null` seco. E e o caminho mais provavel em producao (nenhuma
+        // `approval_rules` cadastrada e centro de custo sem `manager_id`): a
+        // solicitacao ja foi criada, segue SEM alcada nenhuma, e a falha
+        // desaparecia da tela junto com o toast. Enfileirar deixa o item
+        // recuperavel pelo painel de DLQ em /aprovacoes assim que existir regra
+        // ou gestor, e deixa o rastro de que aquela compra passou sem alcada.
+        const motivo = 'Nenhuma regra de aprovação ou gestor de Centro de Custo encontrado';
+        logger.error('Workflow nao criado: sem regra e sem gestor de centro de custo', {
+          solicitacaoId, valor, categoriaId,
+        });
+        if (!fromDLQ) {
+          pushToDLQ('create_workflow', { solicitacaoId, valor, categoriaId, organizationId, userId: user?.id }, motivo);
+        }
+        toast.error(
+          `${motivo}. A solicitação segue SEM aprovação de alçada — reprocesse em Aprovações depois de cadastrar a regra.`,
+        );
         return null;
       }
 
