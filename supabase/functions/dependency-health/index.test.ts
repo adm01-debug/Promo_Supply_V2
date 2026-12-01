@@ -100,7 +100,11 @@ async function signIn(email: string, password: string): Promise<string | null> {
  * parse em vez de dizer o status e o texto recebidos. A assercao de status
  * continua valendo -- isto so troca a mensagem por uma que permite diagnosticar.
  */
-async function corpoJson(res: Response): Promise<Record<string, unknown>> {
+// O retorno e deliberadamente solto, igual ao que `res.json()` dava antes: os
+// testes navegam campos aninhados (`body?.lockfileDrift?.source`) e tipar como
+// Record<string, unknown> quebraria o acesso no segundo nivel.
+// deno-lint-ignore no-explicit-any
+async function corpoJson(res: Response): Promise<any> {
   const texto = await res.text();
   if (texto.trim() === "") {
     throw new Error(
@@ -108,7 +112,7 @@ async function corpoJson(res: Response): Promise<Record<string, unknown>> {
     );
   }
   try {
-    return JSON.parse(texto) as Record<string, unknown>;
+    return JSON.parse(texto);
   } catch {
     throw new Error(`corpo nao e JSON (status ${res.status}): ${texto.slice(0, 200)}`);
   }
