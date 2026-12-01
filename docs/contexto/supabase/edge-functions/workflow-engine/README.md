@@ -4,7 +4,7 @@
 |---|---|
 | nome | workflow-engine |
 | status | ACTIVE |
-| versão | 38 |
+| versão | 39 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/workflow-engine/index.ts |
 | import_map |  |

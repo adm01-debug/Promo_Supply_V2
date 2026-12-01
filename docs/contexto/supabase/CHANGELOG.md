@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 21:16 UTC
+
+- **config: storage_config** alterado (1): `storage_config`
+- **edge functions** alterado (1): `workflow-engine`
+
 ## 2026-12-01 14:16 UTC
 
 - **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_27`

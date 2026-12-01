@@ -755,9 +755,9 @@
         "name": "workflow-engine",
         "slug": "workflow-engine",
         "status": "ACTIVE",
-        "updated_at": 1795809862457,
+        "updated_at": 1796158895524,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1794580660511,
@@ -863,7 +863,7 @@
       "capabilities": {
         "iceberg_catalog": true,
         "list_v2": true,
-        "object_versioning": false
+        "object_versioning": true
       },
       "external": {
         "upstreamTarget": "canary"
@@ -895,20 +895,7 @@
     },
     "url": "https://lmypcdfsrgfftzhxawao.supabase.co"
   },
-  "carried": [
-    "api.project",
-    "api.edge_functions",
-    "api.secrets",
-    "api.auth_config",
-    "api.postgrest_config",
-    "api.postgres_config",
-    "api.pooler_config",
-    "api.storage_config",
-    "api.network_restrictions",
-    "api.ssl_enforcement",
-    "api.branches",
-    "api.backups"
-  ],
+  "carried": [],
   "db": {
     "columns": [
       {
@@ -66982,60 +66969,8 @@
   },
   "errors": [
     {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao",
-      "section": "api.project"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/functions",
-      "section": "api.edge_functions"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/secrets",
-      "section": "api.secrets"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/auth",
-      "section": "api.auth_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/postgrest",
-      "section": "api.postgrest_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/database/postgres",
-      "section": "api.postgres_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/database/pooler",
-      "section": "api.pooler_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/storage",
-      "section": "api.storage_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/network-restrictions",
-      "section": "api.network_restrictions"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement",
-      "section": "api.ssl_enforcement"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
+      "error": "HTTP 400 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
       "section": "api.custom_hostname"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/branches",
-      "section": "api.branches"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/database/backups",
-      "section": "api.backups"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/health?services=auth,db,pooler,realtime,rest,storage",
-      "section": "api.health"
     }
   ],
   "format_version": 2
