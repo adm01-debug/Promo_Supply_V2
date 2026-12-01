@@ -134,7 +134,14 @@ export const useApprovalWorkflow = () => {
         .limit(500);
       if (error) throw error;
       setAllWorkflows((data ?? []) as unknown as ApprovalWorkflowWithRelations[]);
-    } catch (error) { logger.error('Error fetching all workflows', { error }); }
+      setFetchError(null);
+    } catch (error) {
+      // QA-100: engolir o erro aqui fazia a tela de Aprovacoes mostrar 0
+      // aprovadas / 0 rejeitadas / 0 escalacoes e "nenhuma decisao registrada"
+      // como se fosse o estado real da operacao.
+      logger.error('Error fetching all workflows', { error });
+      setFetchError(mensagemDeErro(error));
+    }
   }, [user, organizationId]);
 
   const fetchAllSteps = useCallback(async () => {
@@ -146,7 +153,11 @@ export const useApprovalWorkflow = () => {
         .limit(500);
       if (error) throw error;
       setAllSteps((data || []) as ApprovalStep[]);
-    } catch (error) { logger.error('Error fetching all steps', { error }); }
+      setFetchError(null);
+    } catch (error) {
+      logger.error('Error fetching all steps', { error });
+      setFetchError(mensagemDeErro(error));
+    }
   }, [user, organizationId]);
 
   // ── Workflow creation ────────────────────────────────────────────────────
@@ -541,7 +552,9 @@ export const useApprovalWorkflow = () => {
     allSteps,
     allHistory: historyApi.allHistory,
     loading: loading || rulesApi.loading || fetching,
-    error: fetchError,
+    // QA-100: o erro de leitura do historico vem do hook de historico e precisa
+    // chegar junto, senao a lista de decisoes mente sozinha.
+    error: fetchError ?? historyApi.erroHistorico,
     // Fetches
     fetchRules: rulesApi.fetchRules,
     fetchDelegations: rulesApi.fetchDelegations,

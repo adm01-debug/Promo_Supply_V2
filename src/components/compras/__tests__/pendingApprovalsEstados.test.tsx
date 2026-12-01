@@ -89,7 +89,15 @@ describe("PendingApprovalsList - falha e carga nao viram 'tudo processado' (QA 2
   it("o hook de aprovacoes passa a expor erro e a sinalizar fetch em curso", () => {
     const fonte = readFileSync(resolve(process.cwd(), "src/hooks/useApprovalWorkflow.ts"), "utf8");
 
-    expect(fonte).toContain("error: fetchError,");
+    // QA-100: o erro exposto passou a somar o do historico -- antes
+    // `fetchAllWorkflows`/`fetchAllSteps`/`fetchAllHistory` engoliam a falha e a
+    // tela de Aprovacoes mostrava 0 aprovadas / "nenhuma decisao registrada".
+    expect(fonte).toContain("error: fetchError ?? historyApi.erroHistorico,");
+    expect(fonte).toContain("logger.error('Error fetching all workflows', { error });");
+    expect(fonte).toContain("logger.error('Error fetching all steps', { error });");
+    const historico = readFileSync(resolve(process.cwd(), "src/hooks/useApprovalHistory.ts"), "utf8");
+    expect(historico).toContain("setErroHistorico(null);");
+    expect(historico).toContain("erroHistorico");
     expect(fonte).toContain("loading: loading || rulesApi.loading || fetching,");
     expect(fonte).toContain("setFetchError(mensagemDeErro(error));");
     expect(fonte).toContain("const mensagemDeErro = (error: unknown): string =>");

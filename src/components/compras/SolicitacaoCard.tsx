@@ -34,6 +34,12 @@ interface SolicitacaoCardProps {
   /** Etapas reais de aprovacao da solicitacao (`approval_steps`). */
   fluxo?: FluxoAprovacao | null;
   fluxoLoading?: boolean;
+  /**
+   * QA-107: falha de leitura de `approval_workflows`/`approval_steps`/
+   * `approval_history` nao pode aparecer como "nenhum fluxo iniciado" -- a tela
+   * afirmaria que a solicitacao nao tem alcada quando ela pode ter.
+   */
+  fluxoErro?: Error | null;
   /** Historico real de decisoes (`approval_history`). */
   historicoAprovacao?: EventoAprovacao[];
 }
@@ -96,6 +102,7 @@ export const SolicitacaoCard = ({
   onDuplicate,
   fluxo = null,
   fluxoLoading = false,
+  fluxoErro = null,
   historicoAprovacao = [],
 }: SolicitacaoCardProps) => {
   const actions = statusActions[solicitacao.status];
@@ -231,8 +238,17 @@ export const SolicitacaoCard = ({
                         </div>
                       </>
                     ) : (
-                      <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
-                        {fluxoLoading ? 'Carregando fluxo de aprovação...' : 'Nenhum fluxo de aprovação iniciado para esta solicitação.'}
+                      <p
+                        className={cn(
+                          "text-[10px] font-bold uppercase tracking-widest",
+                          fluxoErro ? "text-rose-400" : "text-zinc-500",
+                        )}
+                      >
+                        {fluxoLoading
+                          ? 'Carregando fluxo de aprovação...'
+                          : fluxoErro
+                            ? 'Não foi possível carregar o fluxo de aprovação. Recarregue a página — isto NÃO quer dizer que a solicitação está sem aprovação.'
+                            : 'Nenhum fluxo de aprovação iniciado para esta solicitação.'}
                       </p>
                     )}
                   </PopoverContent>
@@ -311,8 +327,15 @@ export const SolicitacaoCard = ({
                     </div>
                   ))
                 ) : (
-                  <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
-                    Nenhuma decisão de aprovação registrada para esta solicitação.
+                  <p
+                    className={cn(
+                      "text-[10px] font-bold uppercase tracking-widest",
+                      fluxoErro ? "text-rose-400" : "text-zinc-500",
+                    )}
+                  >
+                    {fluxoErro
+                      ? 'Não foi possível carregar o histórico de aprovação desta solicitação.'
+                      : 'Nenhuma decisão de aprovação registrada para esta solicitação.'}
                   </p>
                 )}
               </div>
