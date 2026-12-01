@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1530a9237d5fd509b08bf164f3159b3994ece45e",
+  "sha": "ee9ccf6c1818ca951012ffbd9fb527de84c33378",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-01 22:57 UTC",
+  "generated_at": "2026-12-01 23:27 UTC",
   "files_total": 1622,
   "code_files": 1446,
   "code_lines": 235181,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "fa95e74dd7a4cee8",
+ "facts_hash": "b494ed7940dcd6f0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38,7 +38,7 @@
     "in": "package.json"
    },
    "i18next": {
-    "version": "^27.2.4",
+    "version": "^27.2.10",
     "role": "i18n",
     "in": "package.json"
    },
@@ -48,7 +48,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.77.0",
+    "version": "^1.83.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -93,12 +93,12 @@
     "in": "package.json"
    },
    "vite": {
-    "version": "^8.3.8",
+    "version": "^8.4.0",
     "role": "Bundler Vite",
     "in": "package.json"
    },
    "vitest": {
-    "version": "5.1.1",
+    "version": "5.1.2",
     "role": "Testes Vitest",
     "in": "package.json"
    }
@@ -126579,10 +126579,21 @@
   }
  },
  "git": {
-  "sha": "1530a9237d5fd509b08bf164f3159b3994ece45e",
+  "sha": "ee9ccf6c1818ca951012ffbd9fb527de84c33378",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "ee9ccf6",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "chore(deps): consolida 5 bumps do dependabot com os dois lockfiles em sincronia (#639)",
+    "files": [
+     "bun.lock",
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "1530a92",
     "date": "2026-12-01",
@@ -126996,15 +127007,6 @@
      "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
      "src/pages/sourcing/RFxCreate.tsx"
     ]
-   },
-   {
-    "sha": "c82a447",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): AGENTS.md volta a declarar o numero real de migrations (377) (#611)",
-    "files": [
-     "AGENTS.md"
-    ]
    }
   ],
   "hot_files": [
@@ -127014,7 +127016,7 @@
    ],
    [
     "AGENTS.md",
-    10
+    9
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -127022,15 +127024,19 @@
    ],
    [
     "bun.lock",
+    4
+   ],
+   [
+    "package-lock.json",
+    3
+   ],
+   [
+    "package.json",
     3
    ],
    [
     "src/pages/catalogo-spot/useSpotCatalog.ts",
     3
-   ],
-   [
-    "package-lock.json",
-    2
    ],
    [
     "src/components/pagamentos/PagamentoDetailModal.tsx",
@@ -127058,10 +127064,6 @@
    ],
    [
     "src/pages/catalogo-spot/__tests__/useSpotProducts.pim.test.tsx",
-    2
-   ],
-   [
-    "package.json",
     2
    ],
    [
