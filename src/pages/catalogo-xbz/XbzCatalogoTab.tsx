@@ -1,12 +1,15 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Loader2, RefreshCw, Search, ShoppingCart, WifiOff } from 'lucide-react';
-import { useXbzIntegration, type XbzProdutoRaw } from '@/hooks/useXbzIntegration';
-import { formatBRL, isBuscaValida, produtoView, XBZ_BUSCA_MIN } from './xbzHelpers';
+import { useXbzIntegration } from '@/hooks/useXbzIntegration';
+import { invokeBridgeSelect } from '@/hooks/useCatalogoPim';
+import { formatBRL, isBuscaValida, XBZ_BUSCA_MIN } from './xbzHelpers';
+import { lerCatalogoXbzNoPim, XBZ_PIM_LIMITE, type XbzProdutoPim } from './xbzCatalogoPim';
 
 interface XbzCatalogoTabProps {
   canAddToCart: boolean;
@@ -15,38 +18,38 @@ interface XbzCatalogoTabProps {
 }
 
 export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzCatalogoTabProps) {
-  const { loading, buscarProdutosDetalhado, adicionarItem } = useXbzIntegration();
+  // Etapa 166: o catalogo vem do PIM (view v_compras_catalogo via
+  // external-db-bridge), nao mais dos endpoints de catalogo da XBZ -- o AGENTS.md
+  // proibe raspar catalogo de fornecedor. O que continua na API da XBZ e so
+  // transacao: `adicionarItem` (carrinho), pedido, portador e status.
+  const { loading: carrinhoOcupado, adicionarItem } = useXbzIntegration();
   const [term, setTerm] = useState('');
-  const [produtos, setProdutos] = useState<XbzProdutoRaw[]>([]);
-  const [searched, setSearched] = useState(false);
-  const [isStale, setIsStale] = useState(false);
-  const [syncedAt, setSyncedAt] = useState<string | null>(null);
+  /** Termo efetivamente consultado -- muda so no clique/Enter, nao a cada tecla. */
+  const [termoBuscado, setTermoBuscado] = useState<string | null>(null);
 
   const buscaValida = isBuscaValida(term);
 
-  const handleSearch = useCallback(async () => {
+  const consulta = useQuery({
+    queryKey: ['xbz-catalogo-pim', termoBuscado],
+    enabled: termoBuscado !== null,
+    staleTime: 5 * 60 * 1000,
+    queryFn: () => lerCatalogoXbzNoPim(termoBuscado ?? '', invokeBridgeSelect),
+  });
+
+  const produtos: XbzProdutoPim[] = consulta.data ?? [];
+  const searched = termoBuscado !== null && !consulta.isFetching;
+  const loading = consulta.isFetching;
+  const erroPim = consulta.isError;
+
+  const handleSearch = useCallback(() => {
     if (!isBuscaValida(term)) return;
-    const result = await buscarProdutosDetalhado(term);
-    setSearched(true);
-    setProdutos(result ? result.produtos.slice(0, 200) : []);
-    setIsStale(result?.stale === true);
-    setSyncedAt(result?.syncedAt ?? null);
-  }, [buscarProdutosDetalhado, term]);
+    setTermoBuscado(term.trim());
+    void consulta.refetch();
+  }, [term, consulta]);
 
-  /** Formata o instante da última sincronização de forma legível (pt-BR). */
-  const syncedAtLabel = useMemo(() => {
-    if (!syncedAt) return null;
-    const date = new Date(syncedAt);
-    if (Number.isNaN(date.getTime())) return null;
-    return date.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
-  }, [syncedAt]);
-
-
-
-  const handleAdd = useCallback(async (produto: XbzProdutoRaw) => {
-    const { id, vendaMinima } = produtoView(produto);
-    if (id <= 0) return;
-    const added = await adicionarItem(id, vendaMinima);
+  const handleAdd = useCallback(async (produto: XbzProdutoPim) => {
+    if (!produto.podeComprar) return;
+    const added = await adicionarItem(produto.id, produto.vendaMinima);
     if (added !== null) onCartChanged?.();
   }, [adicionarItem, onCartChanged]);
 
@@ -55,8 +58,9 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
       <CardHeader>
         <CardTitle>Catálogo XBZ</CardTitle>
         <CardDescription>
-          A XBZ exige um termo de busca com ao menos {XBZ_BUSCA_MIN} caracteres
-          (nome ou código amigável; busca por SKU não é suportada). Resultados limitados a 200.
+          Busca com ao menos {XBZ_BUSCA_MIN} caracteres, por nome <strong>ou código</strong>.
+          O catálogo vem do PIM (Promo Gifts V4), não do portal da XBZ. Resultados
+          limitados a {XBZ_PIM_LIMITE}.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -74,7 +78,7 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
           </Button>
         </div>
 
-        {isStale ? (
+        {erroPim ? (
           <div
             role="status"
             className="flex items-start gap-4 rounded-md border border-warning/40 bg-warning/10 p-4"
@@ -82,12 +86,11 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
             <WifiOff className="mt-1 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
             <div className="flex-1 text-sm">
               <Badge variant="outline" className="mr-4 border-warning/50 text-warning">
-                Dados em cache
+                Catálogo indisponível
               </Badge>
               <span className="text-muted-foreground">
-                A XBZ está indisponível no momento. Exibindo o último catálogo sincronizado
-                {syncedAtLabel ? ` em ${syncedAtLabel}` : ''} — preços e estoque podem estar
-                desatualizados.
+                Não foi possível ler o catálogo no PIM agora. Nada é exibido de propósito:
+                preço e estoque vencidos em tela de compras viram pedido errado.
               </span>
             </div>
             <Button
@@ -95,7 +98,7 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
               variant="outline"
               onClick={handleSearch}
               disabled={loading}
-              aria-label="Tentar buscar novamente na XBZ"
+              aria-label="Tentar ler o catálogo novamente"
             >
               <RefreshCw className={loading ? 'mr-2 h-4 w-4 animate-spin' : 'mr-2 h-4 w-4'} aria-hidden="true" />
               Tentar novamente
@@ -108,7 +111,7 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
 
         {searched && produtos.length === 0 && !loading ? (
           <p className="text-sm text-muted-foreground">
-            Nenhum produto encontrado. A busca por SKU não é suportada pela XBZ — use o nome ou o código amigável.
+            Nenhum produto encontrado no catálogo do PIM para este termo — tente o nome ou o código do produto.
           </p>
         ) : null}
 
@@ -126,10 +129,8 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
               </TableRow>
             </TableHeader>
             <TableBody>
-              {produtos.map((p) => {
-                const v = produtoView(p);
-                return (
-                <TableRow key={`${v.id}-${v.sku}`}>
+              {produtos.map((v) => (
+                <TableRow key={`${v.id}-${v.sku}-${v.cor ?? ''}`}>
                   <TableCell>
                     <span className="font-medium">{v.nome}</span>
                     <span className="block text-xs text-muted-foreground">{v.sku}</span>
@@ -154,8 +155,9 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() => handleAdd(p)}
-                        disabled={loading || v.id <= 0}
+                        onClick={() => handleAdd(v)}
+                        disabled={carrinhoOcupado || !v.podeComprar}
+                        title={v.podeComprar ? undefined : 'O PIM não tem o código da XBZ para este item, então o carrinho da XBZ não o aceita'}
                         aria-label={`Adicionar ${v.nome} ao carrinho XBZ`}
                       >
                         <ShoppingCart className="h-4 w-4" aria-hidden="true" />
@@ -163,8 +165,7 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
                     </TableCell>
                   ) : null}
                 </TableRow>
-                );
-              })}
+              ))}
             </TableBody>
           </Table>
         ) : null}

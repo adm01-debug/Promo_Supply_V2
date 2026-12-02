@@ -2,19 +2,6 @@ import { useState, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/lib/feedbackToast';
 
-export interface SpotProduct {
-  id: string;
-  ref: string;
-  name: string;
-  image?: string;
-  slug?: string;
-  price?: number;
-  stock?: number;
-  stockActual?: number;
-  step?: number;
-  colors?: Array<{ id: string; name: string; hex: string }>;
-}
-
 export interface SpotCartItem {
   groupId: string;
   ref: string;
@@ -95,38 +82,6 @@ export function useSpotIntegration() {
     }
   }, []);
 
-  const searchProducts = useCallback(async (query: string) => {
-    return withLoading(async () => {
-      const data = await callSpotProxy('search', { query: query.trim() });
-      return (data?.search || []) as Array<{ line: number; value: string; text: string }>;
-    });
-  }, [withLoading]);
-
-  const browseCatalog = useCallback(async (filters: Record<string, string> = {}) => {
-    return withLoading(async () => {
-      const data = await callSpotProxy('catalog', { filters });
-      return data as { products: SpotProduct[]; total: number };
-    });
-  }, [withLoading]);
-
-  const getProduct = useCallback(async (productId: string) => {
-    return withLoading(async () => {
-      const data = await callSpotProxy('product', { productId });
-      return data as SpotProduct;
-    });
-  }, [withLoading]);
-
-  const checkStock = useCallback(async (productId: string, quantity: number, opcionais: string[] = []) => {
-    return withLoading(async () => {
-      const data = await callSpotProxy('stock', {
-        productId,
-        quantity,
-        opcionais,
-      });
-      return data as { data: { status: string; label: string }; _status: { success: boolean } };
-    });
-  }, [withLoading]);
-
   const addToCart = useCallback(async (productId: string, quantity: number, opcional0: string, opcional1 = '0') => {
     return withLoading(async () => {
       const data = await callSpotProxy('addToCart', {
@@ -193,10 +148,6 @@ export function useSpotIntegration() {
   return {
     loading,
     error,
-    searchProducts,
-    browseCatalog,
-    getProduct,
-    checkStock,
     addToCart,
     getCart,
     removeFromCart,

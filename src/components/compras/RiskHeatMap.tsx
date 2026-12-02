@@ -26,6 +26,7 @@ import { fetchAllRows } from "@/lib/paginatedFetch";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/features/auth";
 import { motion, AnimatePresence } from "framer-motion";
+import { JANELA_ANALITICA_MESES, inicioDaJanelaAnalitica } from '@/lib/janelaAnalitica';
 
 interface RiskData {
   supplierId: string;
@@ -80,9 +81,16 @@ export const RiskHeatMap = () => {
     staleTime: 60_000,
   });
 
+  // Etapa 216: lia `pedidos` SEM filtro de data e agregava tudo no navegador.
+  // Alem da leitura crescer com a tabela, risco calculado sobre TODO o passado
+  // diz a coisa errada: um atraso de dois anos atras nao e o risco de hoje.
   const { data: pedidos, isLoading: loadingPed } = useQuery({
-    queryKey: ['risk-heatmap-pedidos', organizationId],
-    queryFn: () => fetchAllRows<{ fornecedor_id: string; status: string; data_previsao: string; data_entrega: string; valor_total: number }>('pedidos', 'fornecedor_id, status, data_previsao, data_entrega, valor_total'),
+    queryKey: ['risk-heatmap-pedidos', organizationId, JANELA_ANALITICA_MESES],
+    queryFn: () => fetchAllRows<{ fornecedor_id: string; status: string; data_previsao: string; data_entrega: string; valor_total: number }>(
+      'pedidos',
+      'fornecedor_id, status, data_previsao, data_entrega, valor_total',
+      { filters: [{ column: 'data_emissao', operator: 'gte', value: inicioDaJanelaAnalitica() }] },
+    ),
     staleTime: 60_000,
   });
 

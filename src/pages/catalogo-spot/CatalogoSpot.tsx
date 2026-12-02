@@ -13,18 +13,18 @@ import {
 } from '@/components/ui/dialog';
 import { toast } from '@/lib/feedbackToast';
 import {
-  Search, ShoppingCart, Package, FileText, CreditCard, Loader2, Plug, Trash2, RefreshCw,
+  Search, ShoppingCart, Package, FileText, CreditCard, Loader2, Plug, Trash2, RefreshCw, Minus, Plus,
   ExternalLink, AlertTriangle, CheckCircle2
 } from 'lucide-react';
 
-import { STATUS_CONFIG, openExternalSpotUrl } from './spotHelpers';
+import { STATUS_CONFIG, openExternalSpotUrl, proximaQuantidadeCarrinho } from './spotHelpers';
 import { formatCurrency } from "@/lib/utils";
 import { SpotFinancialTab } from './SpotFinancialTab';
 import { SpotCatalogTab } from './SpotCatalogTab';
 import { SpotSyncPanel } from './SpotSyncPanel';
 
 const CatalogoSpot = () => {
-  const { loading, testConnection, getCart, getOrders, getFinancialDocs, addToCart, removeFromCart, getCheckoutInfo } = useSpotIntegration();
+  const { loading, testConnection, getCart, getOrders, getFinancialDocs, addToCart, removeFromCart, updateCartQuantity, getCheckoutInfo } = useSpotIntegration();
   const [activeTab, setActiveTab] = useState('catalogo');
   const [cart, setCart] = useState<{ items: SpotCartItem[]; total: number; itemCount: number } | null>(null);
   const [orders, setOrders] = useState<SpotOrder[]>([]);
@@ -80,6 +80,21 @@ const CatalogoSpot = () => {
     await removeFromCart(groupId);
     if (mountedRef.current) loadCart();
   }, [removeFromCart, loadCart]);
+
+  // QA-165 / L03: `updateCartQuantity` e a acao `updateCartQty` da edge existiam, mas
+  // a aba nao tinha controle nenhum -- para mudar de 1 para 10 era remover e adicionar
+  // de novo. A regra fica em `proximaQuantidadeCarrinho`, testada em separado.
+  const handleAlterarQuantidade = useCallback(async (item: SpotCartItem, delta: number) => {
+    const nova = proximaQuantidadeCarrinho(item.quantity, delta, item.stockAvailable);
+    if (nova === null) return;
+    const ok = await updateCartQuantity(item.groupId, nova);
+    if (!mountedRef.current) return;
+    if (!ok) {
+      toast.error('Nao foi possivel alterar a quantidade no carrinho SPOT');
+      return;
+    }
+    loadCart();
+  }, [updateCartQuantity, loadCart]);
 
   const handleReconnect = useCallback(async () => {
     const d = await testConnection();
@@ -193,6 +208,7 @@ const CatalogoSpot = () => {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Referência</TableHead>
+                        <TableHead className="text-center">Quantidade</TableHead>
                         <TableHead className="text-right">Preço Unit.</TableHead>
                         <TableHead className="text-right">Stock</TableHead>
                         <TableHead className="text-right">Ações</TableHead>
@@ -203,6 +219,31 @@ const CatalogoSpot = () => {
                         <TableRow key={item.groupId || item.ref}>
                           <TableCell>
                             <Badge variant="outline" className="font-mono">{item.ref}</Badge>
+                          </TableCell>
+                          <TableCell className="text-center">
+                            <div className="flex items-center justify-center gap-1">
+                              <Button
+                                size="icon"
+                                variant="outline"
+                                className="h-7 w-7"
+                                aria-label={`Diminuir quantidade de ${item.ref}`}
+                                disabled={loading || proximaQuantidadeCarrinho(item.quantity, -1, item.stockAvailable) === null}
+                                onClick={() => handleAlterarQuantidade(item, -1)}
+                              >
+                                <Minus className="w-3 h-3" />
+                              </Button>
+                              <span className="min-w-8 text-sm font-medium tabular-nums">{item.quantity ?? 1}</span>
+                              <Button
+                                size="icon"
+                                variant="outline"
+                                className="h-7 w-7"
+                                aria-label={`Aumentar quantidade de ${item.ref}`}
+                                disabled={loading || proximaQuantidadeCarrinho(item.quantity, 1, item.stockAvailable) === null}
+                                onClick={() => handleAlterarQuantidade(item, 1)}
+                              >
+                                <Plus className="w-3 h-3" />
+                              </Button>
+                            </div>
                           </TableCell>
                           <TableCell className="text-right font-medium">
                             {formatCurrency(item.unitPrice)}

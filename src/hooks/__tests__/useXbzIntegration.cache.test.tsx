@@ -54,12 +54,12 @@ describe('useXbzIntegration — coalescing e cache', () => {
     let pending: Promise<unknown> | undefined;
     await act(async () => {
       pending = Promise.all([
-        result.current.getCores(),
-        result.current.getCores(),
-        result.current.getCores(),
+        result.current.getEntregaTipos(),
+        result.current.getEntregaTipos(),
+        result.current.getEntregaTipos(),
       ]);
       await Promise.resolve();
-      resolveCall?.({ data: { data: [{ Id: 1, NomeCor: 'Azul', SiglaCor: 'AZ' }] }, error: null });
+      resolveCall?.({ data: { data: [{ id: 1, nome: 'Sedex' }] }, error: null });
       await pending;
     });
 
@@ -113,9 +113,9 @@ describe('useXbzIntegration — coalescing e cache', () => {
     const { result } = renderHook(() => useXbzIntegration());
 
     // 1ª → rede; 2ª e 3ª → cache.
-    await act(async () => { await result.current.getCores(); });
-    await act(async () => { await result.current.getCores(); });
-    await act(async () => { await result.current.getCores(); });
+    await act(async () => { await result.current.getEntregaTipos(); });
+    await act(async () => { await result.current.getEntregaTipos(); });
+    await act(async () => { await result.current.getEntregaTipos(); });
 
     const stats = getXbzNetworkStats();
     expect(stats.network).toBe(1);

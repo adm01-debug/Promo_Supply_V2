@@ -1,9 +1,17 @@
 import { supabase } from '@/integrations/supabase/client';
+import { logger } from '@/lib/logger';
 
 /**
  * Fetch all rows from a Supabase table, bypassing the 1000-row default limit.
  * Uses cursor-based pagination with .range() to fetch in batches.
  * Optimized: pre-allocates array and avoids spread operator in loop.
+ */
+/**
+ * Teto de linhas por leitura. Etapa 216: o teto existia, mas o corte era
+ * SILENCIOSO -- a funcao devolvia o array e quem chamou nao tinha como saber se
+ * recebeu a tabela inteira ou so os primeiros 50.000. Uma tela de relatorio
+ * mostrando um subconjunto com cara de total e pior que uma tela lenta. Agora o
+ * corte sai no log, com a tabela e o teto, para os 11 chamadores.
  */
 const DEFAULT_MAX_ROWS = 50_000;
 
@@ -22,8 +30,12 @@ export async function fetchAllRows<T = Record<string, unknown>>(
   let from = 0;
   let hasMore = true;
 
+  let truncado = false;
   while (hasMore) {
-    if (allData.length >= maxRows) break;
+    if (allData.length >= maxRows) {
+      truncado = true;
+      break;
+    }
     let query = supabase.from(table as never).select(select).range(from, from + pageSize - 1);
 
     if (options?.filters) {
@@ -48,6 +60,16 @@ export async function fetchAllRows<T = Record<string, unknown>>(
     // `data.length < pageSize`, which dropped the rest of the result set when
     // RLS filtered a partial page mid-fetch.
     from += data.length;
+  }
+
+  if (truncado) {
+    // Etapa 216: o chamador recebe um RECORTE. Sem este aviso, uma tela de
+    // relatorio apresentaria o recorte como se fosse o total.
+    logger.warn('fetchAllRows atingiu o teto de linhas: o resultado e um recorte', {
+      table,
+      maxRows,
+      retornadas: allData.length,
+    });
   }
 
   return allData;

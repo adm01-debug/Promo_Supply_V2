@@ -147,6 +147,19 @@ export const PagamentoMobileCard = ({
           "border-l-4",
           vencStatus.borderColor
         )}
+        // UX-05 / etapa 233: o cartao abria so por clique. Sem role/tabIndex/onKeyDown,
+        // quem navega por teclado nao tinha como abrir o pagamento -- mesmo padrao que
+        // PedidoMobileCard.tsx:144-148 ja usa. `onView` opcional: sem ele o cartao nao
+        // e interativo e nao deve entrar na ordem de tabulacao.
+        role={onView ? 'button' : undefined}
+        tabIndex={onView ? 0 : undefined}
+        aria-label={onView ? `Ver detalhes do pagamento ${pagamento.numero}` : undefined}
+        onKeyDown={onView ? (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onView(pagamento);
+          }
+        } : undefined}
         onClick={() => onView?.(pagamento)}
       >
         {/* Gradient Background */}

@@ -30,6 +30,11 @@
 -- 1. cron_heartbeats: metadado de operacao e assunto de quem administra.
 -- ---------------------------------------------------------------------------
 DROP POLICY IF EXISTS "Authenticated users can read cron heartbeats" ON public.cron_heartbeats;
+-- Tambem o nome NOVO: sem isto a segunda execucao morre com 42710 "already exists",
+-- porque o nome antigo ja nao existe para o DROP acima encontrar. Foi o que
+-- aconteceu no apply de 02/12/2026 (run 46786121320): a primeira passada aplicou,
+-- a repeticao falhou. Migration tem de poder rodar duas vezes.
+DROP POLICY IF EXISTS "Admins can read cron heartbeats" ON public.cron_heartbeats;
 CREATE POLICY "Admins can read cron heartbeats" ON public.cron_heartbeats
   FOR SELECT TO authenticated
   USING (public.has_role(auth.uid(), 'admin'::public.app_role));
@@ -41,6 +46,7 @@ CREATE POLICY "Admins can read cron heartbeats" ON public.cron_heartbeats
 --    este predicado por `tenant_in_my_group(tenant_id)`; ate la, isto fecha a porta.
 -- ---------------------------------------------------------------------------
 DROP POLICY IF EXISTS "Authenticated can view versions" ON public.entity_versions;
+DROP POLICY IF EXISTS "Author or admin can view versions" ON public.entity_versions;
 CREATE POLICY "Author or admin can view versions" ON public.entity_versions
   FOR SELECT TO authenticated
   USING (changed_by = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role));
@@ -48,6 +54,7 @@ CREATE POLICY "Author or admin can view versions" ON public.entity_versions
 -- `changed_by` nulo gerava linha sem dono, invisivel para todos menos admin e
 -- impossivel de atribuir. Com a tabela vazia, exigir o autor agora nao migra nada.
 DROP POLICY IF EXISTS "Authenticated can insert versions" ON public.entity_versions;
+DROP POLICY IF EXISTS "Author can insert own version" ON public.entity_versions;
 CREATE POLICY "Author can insert own version" ON public.entity_versions
   FOR INSERT TO authenticated
   WITH CHECK (changed_by = auth.uid());
