@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "488701ee9d0775f42d2748d1584437b8d78ff873",
+  "sha": "059ab448f89a5acf080c882c5b4927eb8ed948b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-02 00:36 UTC",
-  "files_total": 1646,
-  "code_files": 1470,
-  "code_lines": 237760,
+  "generated_at": "2026-12-02 00:58 UTC",
+  "files_total": 1647,
+  "code_files": 1471,
+  "code_lines": 237851,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "8c4b835db010a248",
+ "facts_hash": "2993930a8a801899",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -280,7 +280,7 @@
    ".ts": 477,
    ".sql": 468,
    ".tsx": 447,
-   ".mjs": 70,
+   ".mjs": 71,
    ".py": 5,
    ".js": 3
   },
@@ -17657,7 +17657,7 @@
     "mode": "permissive",
     "using": "bucket_id = 'product-images'",
     "check": "",
-    "src": "supabase/rollbacks/20261128170000_revert_bucket_product_images_config.sql"
+    "src": "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql"
    },
    {
     "name": "Users can see their organizations",
@@ -18676,7 +18676,7 @@
     "function": "validate_solicitacao_status_transition",
     "condition": "",
     "each": "row",
-    "src": "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql"
+    "src": "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql"
    },
    {
     "name": "trg_recalculate_qualification_score",
@@ -18685,7 +18685,7 @@
     "function": "trigger_recalculate_qualification_score",
     "condition": "",
     "each": "row",
-    "src": "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql"
+    "src": "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql"
    }
   ],
   "functions": {
@@ -26132,9 +26132,7 @@
    "supabase/migrations/20261126130000_pedido_cancelado_terminal.sql",
    "supabase/migrations/20261126140000_rls_fase2_notifications_e_category_strategies.sql",
    "supabase/migrations/20261126150000_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
-   "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
    "supabase/migrations/20261126151000_admin_scan_runs_sla_catalogo_real.sql",
-   "supabase/migrations/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql",
    "supabase/migrations/20261126153000_rls_fase2_30_tabelas_por_papel.sql",
    "supabase/migrations/20261126154500_rls_estoque_movimentacoes_papel_e_organizacao.sql",
    "supabase/migrations/20261126160000_current_tenant_id_resolve_por_cadastro.sql",
@@ -26164,8 +26162,8 @@
    "supabase/migrations/20261128140000_spot_pedidos_tenant.sql",
    "supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql",
    "supabase/migrations/20261128160000_lockout_servidor_guarda.sql",
-   "supabase/migrations/20261128170000_bucket_product_images_config.sql",
    "supabase/migrations/20261128170000_contracts_supplier_id_uuid.sql",
+   "supabase/migrations/20261128170500_bucket_product_images_config.sql",
    "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
    "supabase/migrations/20261128181000_rls_organizations_spend_forecasts_tenant.sql",
    "supabase/migrations/20261128190000_notificacoes_tenant_por_empresa.sql",
@@ -26192,6 +26190,8 @@
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
    "supabase/rollbacks/20261126140000_revert_rls_fase2_notifications_e_category_strategies.sql",
+   "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
+   "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql",
    "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql",
    "supabase/rollbacks/20261126154500_revert_rls_estoque_movimentacoes_papel_e_organizacao.sql",
    "supabase/rollbacks/20261126160000_revert_current_tenant_id_resolve_por_cadastro.sql",
@@ -26215,8 +26215,8 @@
    "supabase/rollbacks/20261128140000_revert_spot_pedidos_tenant.sql",
    "supabase/rollbacks/20261128150000_revert_neg10_sod_e_policy_approval_steps.sql",
    "supabase/rollbacks/20261128160000_revert_lockout_servidor_guarda.sql",
-   "supabase/rollbacks/20261128170000_revert_bucket_product_images_config.sql",
    "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql",
+   "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql",
    "supabase/rollbacks/20261128180000_revert_rls_logs_arquivo_tenant.sql",
    "supabase/rollbacks/20261128181000_revert_rls_organizations_spend_forecasts_tenant.sql",
    "supabase/rollbacks/20261128190000_revert_notificacoes_tenant.sql",
@@ -30262,22 +30262,6 @@
    {
     "kind": "revoke",
     "privs": "execute",
-    "object": "admin_scan_runs_sla_status",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "admin_scan_runs_sla_status",
-    "objkind": "function",
-    "roles": "authenticated, service_role",
-    "src": "supabase/migrations/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "execute",
     "object": "maintain_monthly_partitions",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -30722,6 +30706,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql"
    },
    {
     "kind": "grant",
@@ -31498,11 +31498,11 @@
     "stmt": "EXECUTE format( 'ALTER TABLE public.%I ADD CONSTRAINT %I FOREIGN KEY (%I) REFERENCES public.%I(id) ON DELETE RESTRICT%s', r.tabela, v_nome, r.coluna, r.alvo, CASE WHEN v_validada THEN '' ELSE ' NOT VALID' END );"
    },
    {
-    "src": "supabase/migrations/20261128170000_bucket_product_images_config.sql",
+    "src": "supabase/migrations/20261128170500_bucket_product_images_config.sql",
     "stmt": "IF v_fora = 0 THEN DROP POLICY IF EXISTS \"storage_produtos_leitura_publica\" ON storage.objects;"
    },
    {
-    "src": "supabase/migrations/20261128170000_bucket_product_images_config.sql",
+    "src": "supabase/migrations/20261128170500_bucket_product_images_config.sql",
     "stmt": "IF v_fora = 0 THEN CREATE POLICY \"storage_produtos_leitura_publica\" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'product-images' AND name LIKE 'products/%');"
    },
    {
@@ -34599,8 +34599,8 @@
   },
   {
    "module": "scripts",
-   "files": 83,
-   "lines": 30589,
+   "files": 84,
+   "lines": 30680,
    "tables": [
     "a",
     "a_tabela",
@@ -34769,6 +34769,7 @@
     "scripts/ci/check-bundle-secrets.mjs",
     "scripts/ci/check-bundle-secrets.unit.mjs",
     "scripts/ci/check-lockfiles-sync.unit.mjs",
+    "scripts/ci/check-migrations-unicas.unit.mjs",
     "scripts/ci/check-orfaos-componentes.mjs",
     "scripts/ci/check-orfaos-componentes.unit.mjs",
     "scripts/ci/check-test-inventory.mjs",
@@ -34822,8 +34823,7 @@
     "scripts/regras_negocio/indice.py",
     "scripts/regras_negocio/test_generate.py",
     "scripts/supabase_snapshot/snapshot.py",
-    "scripts/supabase_snapshot/test_snapshot.py",
-    "scripts/types-sync/check-remocoes-destrutivas.mjs"
+    "scripts/supabase_snapshot/test_snapshot.py"
    ]
   },
   {
@@ -36477,8 +36477,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 397,
-   "lines": 35717,
+   "files": 395,
+   "lines": 35639,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36569,8 +36569,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 51,
-   "lines": 3551,
+   "files": 53,
+   "lines": 3629,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36581,6 +36581,8 @@
     "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
     "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
     "supabase/rollbacks/20261126140000_revert_rls_fase2_notifications_e_category_strategies.sql",
+    "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
+    "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql",
     "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql",
     "supabase/rollbacks/20261126154500_revert_rls_estoque_movimentacoes_papel_e_organizacao.sql",
     "supabase/rollbacks/20261126160000_revert_current_tenant_id_resolve_por_cadastro.sql",
@@ -36604,8 +36606,8 @@
     "supabase/rollbacks/20261128140000_revert_spot_pedidos_tenant.sql",
     "supabase/rollbacks/20261128150000_revert_neg10_sod_e_policy_approval_steps.sql",
     "supabase/rollbacks/20261128160000_revert_lockout_servidor_guarda.sql",
-    "supabase/rollbacks/20261128170000_revert_bucket_product_images_config.sql",
     "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql",
+    "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql",
     "supabase/rollbacks/20261128180000_revert_rls_logs_arquivo_tenant.sql",
     "supabase/rollbacks/20261128181000_revert_rls_organizations_spend_forecasts_tenant.sql",
     "supabase/rollbacks/20261128190000_revert_notificacoes_tenant.sql",
@@ -78258,7 +78260,7 @@
     "mode": "permissive",
     "using": "bucket_id = 'product-images'",
     "check": "",
-    "src": "supabase/rollbacks/20261128170000_revert_bucket_product_images_config.sql"
+    "src": "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql"
    },
    {
     "name": "Users can see their organizations",
@@ -79277,7 +79279,7 @@
     "function": "validate_solicitacao_status_transition",
     "condition": "",
     "each": "row",
-    "src": "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql"
+    "src": "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql"
    },
    {
     "name": "trg_recalculate_qualification_score",
@@ -79286,7 +79288,7 @@
     "function": "trigger_recalculate_qualification_score",
     "condition": "",
     "each": "row",
-    "src": "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql"
+    "src": "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql"
    }
   ],
   "db_functions": {
@@ -91250,22 +91252,6 @@
    {
     "kind": "revoke",
     "privs": "execute",
-    "object": "admin_scan_runs_sla_status",
-    "objkind": "function",
-    "roles": "PUBLIC",
-    "src": "supabase/migrations/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "admin_scan_runs_sla_status",
-    "objkind": "function",
-    "roles": "authenticated, service_role",
-    "src": "supabase/migrations/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "execute",
     "object": "maintain_monthly_partitions",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -91710,6 +91696,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql"
    },
    {
     "kind": "grant",
@@ -94697,7 +94699,7 @@
     "kind": "ddl dinâmico",
     "msg": "2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `IF v_fora = 0 THEN CREATE POLICY \"storage_produtos_leitura_publica\" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'product-images' AND name LIKE 'products/%');` · `IF v_fora = 0 THEN DROP POLICY IF EXISTS \"storage_produtos_leitura_publica\" ON storage.objects;`",
     "where": [
-     "supabase/migrations/20261128170000_bucket_product_images_config.sql"
+     "supabase/migrations/20261128170500_bucket_product_images_config.sql"
     ]
    },
    {
@@ -96074,6 +96076,10 @@
    "rule_comments": [
     "Uma forma de range nova nao pode passar batida sem ninguem notar."
    ]
+  },
+  "scripts/ci/check-migrations-unicas.unit.mjs": {
+   "path": "scripts/ci/check-migrations-unicas.unit.mjs",
+   "lines": 91
   },
   "scripts/ci/check-orfaos-componentes.mjs": {
    "path": "scripts/ci/check-orfaos-componentes.mjs",
@@ -126841,17 +126847,9 @@
    "path": "supabase/migrations/20261126150000_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
    "lines": 27
   },
-  "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql": {
-   "path": "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
-   "lines": 17
-  },
   "supabase/migrations/20261126151000_admin_scan_runs_sla_catalogo_real.sql": {
    "path": "supabase/migrations/20261126151000_admin_scan_runs_sla_catalogo_real.sql",
    "lines": 74
-  },
-  "supabase/migrations/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql": {
-   "path": "supabase/migrations/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql",
-   "lines": 61
   },
   "supabase/migrations/20261126153000_rls_fase2_30_tabelas_por_papel.sql": {
    "path": "supabase/migrations/20261126153000_rls_fase2_30_tabelas_por_papel.sql",
@@ -127011,10 +127009,6 @@
     "admin"
    ]
   },
-  "supabase/migrations/20261128170000_bucket_product_images_config.sql": {
-   "path": "supabase/migrations/20261128170000_bucket_product_images_config.sql",
-   "lines": 88
-  },
   "supabase/migrations/20261128170000_contracts_supplier_id_uuid.sql": {
    "path": "supabase/migrations/20261128170000_contracts_supplier_id_uuid.sql",
    "lines": 313,
@@ -127025,6 +127019,10 @@
      "kind": "compara"
     }
    ]
+  },
+  "supabase/migrations/20261128170500_bucket_product_images_config.sql": {
+   "path": "supabase/migrations/20261128170500_bucket_product_images_config.sql",
+   "lines": 88
   },
   "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql": {
    "path": "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
@@ -127143,6 +127141,14 @@
    "path": "supabase/rollbacks/20261126140000_revert_rls_fase2_notifications_e_category_strategies.sql",
    "lines": 24
   },
+  "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql": {
+   "path": "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
+   "lines": 17
+  },
+  "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql": {
+   "path": "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql",
+   "lines": 61
+  },
   "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql": {
    "path": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql",
    "lines": 275
@@ -127249,10 +127255,6 @@
    "path": "supabase/rollbacks/20261128160000_revert_lockout_servidor_guarda.sql",
    "lines": 22
   },
-  "supabase/rollbacks/20261128170000_revert_bucket_product_images_config.sql": {
-   "path": "supabase/rollbacks/20261128170000_revert_bucket_product_images_config.sql",
-   "lines": 15
-  },
   "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql": {
    "path": "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql",
    "lines": 216,
@@ -127263,6 +127265,10 @@
      "kind": "compara"
     }
    ]
+  },
+  "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql": {
+   "path": "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql",
+   "lines": 15
   },
   "supabase/rollbacks/20261128180000_revert_rls_logs_arquivo_tenant.sql": {
    "path": "supabase/rollbacks/20261128180000_revert_rls_logs_arquivo_tenant.sql",
@@ -127662,10 +127668,25 @@
   }
  },
  "git": {
-  "sha": "488701ee9d0775f42d2748d1584437b8d78ff873",
+  "sha": "059ab448f89a5acf080c882c5b4927eb8ed948b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "059ab44",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(banco): tira as 3 versoes duplicadas que deixavam o Supabase Preview vermelho (#643)",
+    "files": [
+     "AGENTS.md",
+     "scripts/automation.config.json",
+     "scripts/ci/check-migrations-unicas.unit.mjs",
+     "supabase/migrations/20261128170500_bucket_product_images_config.sql",
+     "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
+     "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql",
+     "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql"
+    ]
+   },
    {
     "sha": "488701e",
     "date": "2026-12-01",
@@ -128094,35 +128115,20 @@
      "supabase/migrations/20261126195500_check_budget_availability_le_department_budgets.sql",
      "supabase/rollbacks/20261126195500_revert_check_budget_availability_le_department_budgets.sql"
     ]
-   },
-   {
-    "sha": "416e381",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): claim atomico da fila do alert-dispatcher (#596)",
-    "files": [
-     "AGENTS.md",
-     "DOCS/qa/verificacoes/20261128198000_claim_alerts_batch_validacao.sql",
-     "docs/qa/05-PROGRESSO.md",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/alert-dispatcher/index.ts",
-     "supabase/migrations/20261128198000_claim_alerts_batch.sql",
-     "supabase/rollbacks/20261128198000_revert_claim_alerts_batch.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/qa/05-PROGRESSO.md",
-    10
-   ],
    [
     "AGENTS.md",
     9
    ],
    [
+    "docs/qa/05-PROGRESSO.md",
+    9
+   ],
+   [
     "src/integrations/supabase/types.ts",
-    6
+    5
    ],
    [
     "bun.lock",
@@ -128139,6 +128145,10 @@
    [
     "src/pages/catalogo-spot/useSpotCatalog.ts",
     3
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -128177,19 +128187,15 @@
     2
    ],
    [
-    "scripts/ci/paridade-migrations-banco.allowlist.json",
+    "scripts/ci/check-migrations-unicas.unit.mjs",
     1
    ],
    [
-    "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "supabase/migrations/20261128170500_bucket_product_images_config.sql",
     1
    ],
    [
-    "src/features/auth/hooks/useAuth.tsx",
-    1
-   ],
-   [
-    "src/features/auth/limparCachesPrivados.ts",
+    "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
     1
    ]
   ]

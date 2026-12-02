@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 397,
+ "migrations": 395,
  "seeds": [],
  "avisos": [
   "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -971,13 +971,6 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "trg_validate_solicitacao_status",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "solicitacoes",
-   "funcao": "validate_solicitacao_status_transition"
-  },
-  {
    "nome": "validate_solicitacao_status",
    "quando": "before",
    "evento": "update of status",
@@ -1025,13 +1018,6 @@
    "evento": "update",
    "tabela": "sso_configurations",
    "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "trg_recalculate_qualification_score",
-   "quando": "after",
-   "evento": "insert or update",
-   "tabela": "supplier_documents",
-   "funcao": "trigger_recalculate_qualification_score"
   },
   {
    "nome": "a_fill_tenant_id_supplier",
@@ -15991,7 +15977,6 @@
     "trg_auto_approve_low_value",
     "trg_update_budget_on_solicitacao",
     "trg_update_solicitacoes_updated_at",
-    "trg_validate_solicitacao_status",
     "validate_solicitacao_status"
    ],
    "sem_rls": false,
@@ -18645,9 +18630,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [
-    "trg_recalculate_qualification_score"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },

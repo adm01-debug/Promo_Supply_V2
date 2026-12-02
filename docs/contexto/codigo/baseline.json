@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "488701ee9d0775f42d2748d1584437b8d78ff873",
+  "commit": "059ab448f89a5acf080c882c5b4927eb8ed948b6",
   "branch": "main",
-  "data_commit": "2026-12-01T21:35:43-03:00",
+  "data_commit": "2026-12-01T21:58:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "059ab44",
+    "data": "2026-12-01",
+    "assunto": "fix(banco): tira as 3 versoes duplicadas que deixavam o Supabase Preview vermelho (#643)"
+   },
    {
     "sha": "488701e",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "adc4ff7",
     "data": "2026-11-26",
     "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#612)"
-   },
-   {
-    "sha": "dbfed79",
-    "data": "2026-11-26",
-    "assunto": "chore(progresso): 21 etapas com PR aberta passam a [A] e citam a PR (#607)"
    }
   ],
-  "arquivos_mudados_7d": 470,
+  "arquivos_mudados_7d": 475,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1645,
-  "arquivos_codigo": 1000,
-  "linhas_codigo": 196546,
+  "arquivos_total": 1646,
+  "arquivos_codigo": 1001,
+  "linhas_codigo": 196637,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 95,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 397,
+  "migrations": 395,
   "cron_jobs": 80,
-  "testes": 346,
+  "testes": 347,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 102
@@ -363,8 +363,8 @@
    "linhas": 689
   },
   "scripts/ci": {
-   "arquivos": 46,
-   "linhas": 11237
+   "arquivos": 47,
+   "linhas": 11328
   },
   "scripts/db-explain-analyze.ts": {
    "arquivos": 1,

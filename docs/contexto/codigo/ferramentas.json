@@ -6,7 +6,7 @@
    "TypeScript (924)",
    "SQL (468)",
    "Markdown (102)",
-   "JavaScript (73)",
+   "JavaScript (74)",
    "JSON (25)",
    "YAML (17)",
    "Shell (7)",
@@ -623,7 +623,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Promo Supply V2",
-   "linhas": 172
+   "linhas": 175
   },
   {
    "arquivo": "CLAUDE.md",

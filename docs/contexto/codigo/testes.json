@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 346,
+ "total": 347,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 328
+  "unit": 329
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 46
+   "arquivos": 47
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -109,6 +109,13 @@
    "linhas": 212,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "scripts/ci/check-migrations-unicas.unit.mjs",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [],
+   "casos": 7
   },
   {
    "arquivo": "scripts/ci/check-orfaos-componentes.unit.mjs",
