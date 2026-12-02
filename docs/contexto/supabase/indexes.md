@@ -586,5 +586,6 @@ Uso e tamanho em `stats.md`.
 | public.xbz_pedido_status_history | xbz_pedido_status_history_pkey | btree | id | sim | sim |  |
 | public.xbz_pedidos | idx_xbz_pedidos_emissao | btree | tenant_id, data_emissao | não | sim |  |
 | public.xbz_pedidos | idx_xbz_pedidos_pagamento | btree | tenant_id, id_lote_debito_status | não | sim |  |
+| public.xbz_pedidos | idx_xbz_pedidos_retirada | btree | tenant_id, status_retirada | não | sim | `(status_retirada IS NOT NULL)` |
 | public.xbz_pedidos | xbz_pedidos_pkey | btree | id | sim | sim |  |
 | public.xbz_pedidos | xbz_pedidos_tenant_id_pedido_numero_key | btree | tenant_id, pedido_numero | sim | sim |  |

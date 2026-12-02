@@ -400,3 +400,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261202020000 | [sla_dos_scanners_vem_do_agendamento](migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql) | 10 |
 | 20261202030000 | [guard_workflow_aprovacao_sem_etapa_pendente](migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql) | 4 |
 | 20261202040000 | [fecha_policies_globais](migrations/20261202040000_fecha_policies_globais.sql) | 7 |
+| 20261202050000 | [concluida_nao_prende_orcamento](migrations/20261202050000_concluida_nao_prende_orcamento.sql) | 3 |
+| 20261202060000 | [xbz_pedidos_retirada](migrations/20261202060000_xbz_pedidos_retirada.sql) | 7 |

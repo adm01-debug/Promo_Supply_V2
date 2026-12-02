@@ -46,6 +46,10 @@
 | 28 | `last_synced_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 29 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 30 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 31 | `status_retirada` | `integer` | sim |  |  | consultaPedidos.statusRetirada — estado da retirada no portal XBZ. |
+| 32 | `pronto_para_retirada` | `boolean` | sim |  |  | consultaPedidos.prontoParaRetirada — NULL quando a XBZ não envia o campo. |
+| 33 | `expedicao_agendamento_id` | `integer` | sim |  |  | consultaPedidos.expedicaoAgendamentoId — 0 da XBZ é gravado como NULL (sem agendamento). |
+| 34 | `status_data` | `timestamp with time zone` | sim |  |  | consultaPedidos.statusData — data do id_status/status_logistico. |
 
 
 ## Constraints
@@ -62,6 +66,7 @@
 |---|---|---|---|---|---|---|
 | idx_xbz_pedidos_emissao | btree | tenant_id, data_emissao | não | sim |  | `CREATE INDEX idx_xbz_pedidos_emissao ON public.xbz_pedidos USING btree (tenant_id, data_emissao DESC)` |
 | idx_xbz_pedidos_pagamento | btree | tenant_id, id_lote_debito_status | não | sim |  | `CREATE INDEX idx_xbz_pedidos_pagamento ON public.xbz_pedidos USING btree (tenant_id, id_lote_debito_status)` |
+| idx_xbz_pedidos_retirada | btree | tenant_id, status_retirada | não | sim | `(status_retirada IS NOT NULL)` | `CREATE INDEX idx_xbz_pedidos_retirada ON public.xbz_pedidos USING btree (tenant_id, status_retirada) WHERE (status_retirada IS NOT NULL)` |
 | xbz_pedidos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX xbz_pedidos_pkey ON public.xbz_pedidos USING btree (id)` |
 | xbz_pedidos_tenant_id_pedido_numero_key | btree | tenant_id, pedido_numero | sim | sim |  | `CREATE UNIQUE INDEX xbz_pedidos_tenant_id_pedido_numero_key ON public.xbz_pedidos USING btree (tenant_id, pedido_numero)` |
 

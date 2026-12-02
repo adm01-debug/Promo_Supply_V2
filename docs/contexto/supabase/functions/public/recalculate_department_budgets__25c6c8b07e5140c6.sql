@@ -39,7 +39,7 @@ BEGIN
           INTO v_comprometido
           FROM public.solicitacoes s
          WHERE s.cost_center_id = r.cost_center_id
-           AND s.status NOT IN ('cancelada', 'rejeitada')
+           AND s.status NOT IN ('cancelada', 'rejeitada', 'concluida')
            AND NOT EXISTS (
                  SELECT 1 FROM public.pedidos p
                   WHERE p.solicitacao_id = s.id

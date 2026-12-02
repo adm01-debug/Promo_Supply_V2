@@ -407,9 +407,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1796174330847,
+        "updated_at": 1796178165853,
         "verify_jwt": false,
-        "version": 45
+        "version": 47
       },
       {
         "created_at": 1795210713630,
@@ -587,9 +587,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1796174330847,
+        "updated_at": 1796178165853,
         "verify_jwt": false,
-        "version": 41
+        "version": 43
       },
       {
         "created_at": 1785935848102,
@@ -605,15 +605,15 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1796174330847,
+        "updated_at": 1796178389058,
         "verify_jwt": false,
-        "version": 23
+        "version": 26
       },
       {
         "created_at": 1785935914012,
@@ -635,9 +635,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1796174330847,
+        "updated_at": 1796178165853,
         "verify_jwt": false,
-        "version": 44
+        "version": 46
       },
       {
         "created_at": 1785935903898,
@@ -659,9 +659,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1796174330847,
+        "updated_at": 1796178165853,
         "verify_jwt": false,
-        "version": 36
+        "version": 38
       },
       {
         "created_at": 1785935930982,
@@ -671,9 +671,9 @@
         "name": "spot-proxy",
         "slug": "spot-proxy",
         "status": "ACTIVE",
-        "updated_at": 1796171875395,
+        "updated_at": 1796176699622,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935919139,
@@ -707,9 +707,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1796174330847,
+        "updated_at": 1796178165853,
         "verify_jwt": false,
-        "version": 36
+        "version": 38
       },
       {
         "created_at": 1785935893295,
@@ -767,9 +767,9 @@
         "name": "xbz-proxy",
         "slug": "xbz-proxy",
         "status": "ACTIVE",
-        "updated_at": 1796171899799,
+        "updated_at": 1796176701409,
         "verify_jwt": true,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1794580663042,
@@ -779,9 +779,9 @@
         "name": "xbz-sync-pedidos",
         "slug": "xbz-sync-pedidos",
         "status": "ACTIVE",
-        "updated_at": 1796171902511,
+        "updated_at": 1796178000124,
         "verify_jwt": true,
-        "version": 35
+        "version": 36
       }
     ],
     "enabled": true,
@@ -23283,6 +23283,58 @@
         "schema": "public",
         "table": "xbz_pedidos",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "consultaPedidos.statusRetirada — estado da retirada no portal XBZ.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status_retirada",
+        "nullable": true,
+        "position": 31,
+        "schema": "public",
+        "table": "xbz_pedidos",
+        "type": "integer"
+      },
+      {
+        "comment": "consultaPedidos.prontoParaRetirada — NULL quando a XBZ não envia o campo.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pronto_para_retirada",
+        "nullable": true,
+        "position": 32,
+        "schema": "public",
+        "table": "xbz_pedidos",
+        "type": "boolean"
+      },
+      {
+        "comment": "consultaPedidos.expedicaoAgendamentoId — 0 da XBZ é gravado como NULL (sem agendamento).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expedicao_agendamento_id",
+        "nullable": true,
+        "position": 33,
+        "schema": "public",
+        "table": "xbz_pedidos",
+        "type": "integer"
+      },
+      {
+        "comment": "consultaPedidos.statusData — data do id_status/status_logistico.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status_data",
+        "nullable": true,
+        "position": 34,
+        "schema": "public",
+        "table": "xbz_pedidos",
+        "type": "timestamp with time zone"
       }
     ],
     "constraints": [
@@ -37931,7 +37983,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4e290b64ea115e61",
+        "definition_sha": "d45a50e432f812fa",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -38865,7 +38917,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "14d2087b28028ea3",
+        "definition_sha": "0c26e12b1c46db1a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -53833,6 +53885,21 @@
       },
       {
         "columns": [
+          "tenant_id",
+          "status_retirada"
+        ],
+        "definition": "CREATE INDEX idx_xbz_pedidos_retirada ON public.xbz_pedidos USING btree (tenant_id, status_retirada) WHERE (status_retirada IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_xbz_pedidos_retirada",
+        "predicate": "(status_retirada IS NOT NULL)",
+        "schema": "public",
+        "table": "xbz_pedidos"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX xbz_pedidos_pkey ON public.xbz_pedidos USING btree (id)",
@@ -57692,6 +57759,18 @@
         "statements": 7,
         "statements_sha": "56ecd8c1758b9f7d",
         "version": "20261202040000"
+      },
+      {
+        "name": "concluida_nao_prende_orcamento",
+        "statements": 3,
+        "statements_sha": "3889d1bbc3815ac3",
+        "version": "20261202050000"
+      },
+      {
+        "name": "xbz_pedidos_retirada",
+        "statements": 7,
+        "statements_sha": "bbcb11167ea191d5",
+        "version": "20261202060000"
       }
     ],
     "policies": [

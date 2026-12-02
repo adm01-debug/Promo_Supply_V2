@@ -29,7 +29,7 @@ BEGIN
     v_new_gasto := COALESCE(NEW.status = ANY (ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']), false);
 
     -- Solicitacao encerrada sem compra: nao devolve comprometido (ela nao retem mais).
-    IF v_sol_status IS NOT NULL AND v_sol_status NOT IN ('cancelada', 'rejeitada') THEN
+    IF v_sol_status IS NOT NULL AND v_sol_status NOT IN ('cancelada', 'rejeitada', 'concluida') THEN
         v_devolve_comprometido := COALESCE(v_valor_solicitado, 0);
     END IF;
 

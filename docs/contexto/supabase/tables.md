@@ -145,4 +145,4 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.xbz_carrinho_log](tables/public/xbz_carrinho_log.md) | table | sim | 1 | 9 | não |  |
 | [public.xbz_credentials](tables/public/xbz_credentials.md) | table | sim | 1 | 18 | não |  |
 | [public.xbz_pedido_status_history](tables/public/xbz_pedido_status_history.md) | table | sim | 1 | 8 | não |  |
-| [public.xbz_pedidos](tables/public/xbz_pedidos.md) | table | sim | 1 | 30 | não |  |
+| [public.xbz_pedidos](tables/public/xbz_pedidos.md) | table | sim | 1 | 34 | não |  |

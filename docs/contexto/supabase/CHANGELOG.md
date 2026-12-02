@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 02:32 UTC
+
+- **colunas** adicionado (4): `public.xbz_pedidos.expedicao_agendamento_id`, `public.xbz_pedidos.pronto_para_retirada`, `public.xbz_pedidos.status_data`, `public.xbz_pedidos.status_retirada`
+- **edge functions** alterado (9): `dependency-health`, `punchout-receive`, `receive-os-sync`, `scim-v2`, `spot-api`, `spot-proxy`, `webauthn-authenticate`, `xbz-proxy`, `xbz-sync-pedidos`
+- **functions** alterado (2): `public.handle_pedido_budget_realization()`, `public.recalculate_department_budgets(p_cost_center_id uuid)`
+- **indexes** adicionado (1): `public.idx_xbz_pedidos_retirada`
+- **migrations** adicionado (2): `20261202050000_concluida_nao_prende_orcamento`, `20261202060000_xbz_pedidos_retirada`
+
 ## 2026-12-02 01:27 UTC
 
 - **edge functions** alterado (6): `dependency-health`, `punchout-receive`, `receive-os-sync`, `scim-v2`, `spot-api`, `webauthn-authenticate`
