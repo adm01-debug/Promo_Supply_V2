@@ -8,6 +8,7 @@ import type { AppRole } from '../types/authRoles';
 import { UserProfileSchema, type UserProfile, type Tenant } from '../schemas/auth.schemas';
 import { AuthContext } from './AuthContext';
 import { getStorageTenantId } from '@/lib/storageFiles';
+import { sessaoExigeSegundoFator } from '@/lib/mfaSessao';
 import { limparCachesPrivados } from '../limparCachesPrivados';
 
 /** Id da linha em `active_sessions` que representa este navegador (lido pelo painel de Seguranca). */
@@ -112,6 +113,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return window.localStorage.getItem('selectedEmpresaId');
   });
   const [loading, setLoading] = useState(true);
+  // Fix MFA: sessao de senha (aal1) de quem tem fator TOTP verificado fica
+  // retida aqui ate o codigo ser confirmado; o app nao renderiza nesse estado.
+  const [mfaPendente, setMfaPendente] = useState(false);
   const fetchedUserIdRef = useRef<string | null>(null);
   const isFetchingRef = useRef(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -211,6 +215,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setUser(session?.user ?? null);
 
       if (session?.user) {
+        // Fix MFA: recarregar a pagina no meio do passo do codigo devolve uma
+        // sessao aal1 valida; sem reavaliar o AAL aqui o app abriria sozinho.
+        const pendente = await sessaoExigeSegundoFator();
+        if (mounted) setMfaPendente(pendente);
         await fetchUserData(session.user.id);
       }
 
@@ -236,12 +244,26 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(session?.user ?? null);
 
         if (session?.user) {
+          // Fix MFA: a sessao subiu para aal2, o passo do codigo acabou.
+          if (event === 'MFA_CHALLENGE_VERIFIED') setMfaPendente(false);
           if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
             if (event === 'SIGNED_IN') setLoading(true);
             if (event === 'SIGNED_IN') void registerActiveSession(session.user.id, session);
             setTimeout(() => {
               if (!mounted) return;
-              fetchUserData(session.user.id).finally(() => {
+              // Fix MFA: cobre tambem o login que nao passa por `signIn` (OAuth),
+              // onde o SIGNED_IN e o unico aviso que chega. O `loading` so cai
+              // depois do AAL: do contrario o app chegaria a montar com a sessao
+              // aal1 na janela entre carregar o perfil e saber do fator.
+              const tarefas: Promise<unknown>[] = [fetchUserData(session.user.id)];
+              if (event === 'SIGNED_IN') {
+                tarefas.push(
+                  sessaoExigeSegundoFator().then((pendente) => {
+                    if (mounted) setMfaPendente(pendente);
+                  })
+                );
+              }
+              Promise.all(tarefas).finally(() => {
                 if (mounted) setLoading(false);
               });
             }, 0);
@@ -255,6 +277,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           setTenantId(null);
           logger.setTenantId(null);
           setAvailableTenants([]);
+          setMfaPendente(false);
           fetchedUserIdRef.current = null;
           if (event === 'SIGNED_OUT') {
             queryClient.clear();
@@ -285,6 +308,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setOrganizationId(null);
         setTenantId(null);
         setAvailableTenants([]);
+        setMfaPendente(false);
         fetchedUserIdRef.current = null;
         // Etapa 019: o logout veio de outra aba, entao `signOut` nao rodou aqui.
         void limparCachesPrivados();
@@ -308,9 +332,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       email: normalizedEmail,
       password,
     });
-    if (error) logger.warn('Sign in failed', { emailHash: hashIdentifier(normalizedEmail), error: error.message });
-        else logger.info('Sign in successful', { emailHash: hashIdentifier(normalizedEmail) });
-    return { error: error as Error | null };
+    if (error) {
+      logger.warn('Sign in failed', { emailHash: hashIdentifier(normalizedEmail), error: error.message });
+      return { error: error as Error, mfaPendente: false };
+    }
+    logger.info('Sign in successful', { emailHash: hashIdentifier(normalizedEmail) });
+
+    // Fix MFA: senha certa entrega uma sessao aal1. Quem tem fator verificado
+    // so entra depois do codigo — antes disso o login nao esta concluido.
+    const pendente = await sessaoExigeSegundoFator();
+    setMfaPendente(pendente);
+    if (pendente) {
+      logger.info('Login aguardando segundo fator', { emailHash: hashIdentifier(normalizedEmail) });
+    }
+    return { error: null, mfaPendente: pendente };
+  }, []);
+
+  /** Rele o AAL depois de o usuario confirmar o codigo do app autenticador. */
+  const revalidarMfa = useCallback(async () => {
+    setMfaPendente(await sessaoExigeSegundoFator());
   }, []);
 
   // Autocadastro desabilitado — contas são criadas pelo administrador.
@@ -342,6 +382,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setOrganizationId(null);
     setTenantId(null);
     setAvailableTenants([]);
+    // Fix MFA: desistir do passo do codigo cai aqui; a sessao aal1 nao fica meio-aberta.
+    setMfaPendente(false);
   }, [user?.id, clearSwCaches]);
 
   const hasRole = useCallback((requiredRole: AppRole | AppRole[]): boolean => {
@@ -372,9 +414,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       availableTenants,
       availableEmpresas: availableTenants,
       loading,
+      mfaPendente,
       signIn,
       signUp,
       signOut,
+      revalidarMfa,
       setSelectedEmpresa,
       hasRole,
       isAdmin,
@@ -389,9 +433,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       selectedEmpresaId,
       availableTenants,
       loading,
+      mfaPendente,
       signIn,
       signUp,
       signOut,
+      revalidarMfa,
       setSelectedEmpresa,
       hasRole,
       isAdmin,

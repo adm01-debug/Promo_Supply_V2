@@ -58,6 +58,16 @@ const MFAEnroll = ({ onSuccess, onCancel }: { onSuccess: () => void; onCancel: (
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Fix MFA: o login passou a exigir o codigo de quem tem fator verificado.
+            Nao existe codigo de recuperacao neste sistema, entao o usuario tem
+            de saber disso ANTES de ativar. */}
+        <Alert variant="destructive" className="bg-destructive/5">
+          <AlertDescription className="text-xs">
+            Depois de ativar, <strong>todo login seu passa a pedir o código do app</strong>. Não
+            existe código de recuperação: se você perder o aparelho, só um administrador do sistema
+            removendo o fator devolve o acesso. Desative aqui antes de trocar de celular.
+          </AlertDescription>
+        </Alert>
         {step === 'enroll' ? (
           <>
             {qrCode ? (
@@ -105,7 +115,7 @@ const MFAEnroll = ({ onSuccess, onCancel }: { onSuccess: () => void; onCancel: (
 };
 
 export const MFASettings = () => {
-  const { mfaSettings, isMFAEnabled, disableMFA, isLoading } = useMFA();
+  const { mfaSettings, isMFAEnabled, disableMFA, isLoading, erroFatores, recarregarFatores } = useMFA();
   const [showEnroll, setShowEnroll] = useState(false);
   const [showDisableConfirm, setShowDisableConfirm] = useState(false);
 
@@ -123,6 +133,31 @@ export const MFASettings = () => {
       <Card>
         <CardContent className="flex items-center justify-center py-8">
           <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  // Fix MFA: erro de leitura nao pode virar "Inativo". Com o portao do login
+  // ligado, mostrar "Configurar" aqui esconderia um 2FA ativo — e com ele o
+  // unico botao que desliga o fator.
+  if (erroFatores) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">Autenticação de Dois Fatores</CardTitle>
+          <CardDescription>Não foi possível ler o estado desta conta</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <Alert variant="destructive">
+            <AlertDescription>
+              Falha ao consultar os fatores de verificação em duas etapas: {erroFatores.message}.
+              Nada foi alterado — recarregue para tentar de novo.
+            </AlertDescription>
+          </Alert>
+          <Button variant="outline" onClick={() => void recarregarFatores()}>
+            Tentar de novo
+          </Button>
         </CardContent>
       </Card>
     );
@@ -172,7 +207,8 @@ export const MFASettings = () => {
               <Alert className="bg-success/5 border-success/20">
                 <ShieldCheck className="h-4 w-4 text-success" />
                 <AlertDescription className="text-success">
-                  Sua conta está protegida com autenticação de dois fatores.
+                  Sua conta está protegida com autenticação de dois fatores: todo login pede o
+                  código do seu app autenticador.
                 </AlertDescription>
               </Alert>
 
@@ -192,6 +228,14 @@ export const MFASettings = () => {
                   Desativar MFA
                 </Button>
               </div>
+
+              {/* Fix MFA: nao existe codigo de recuperacao (QA-034). Desativar
+                  aqui, logado, e a unica saida self-service. */}
+              <p className="text-xs text-muted-foreground">
+                Vai trocar de celular? Desative aqui antes e configure de novo no aparelho novo.
+                Não existe código de recuperação: perder o app sem desativar exige um administrador
+                do sistema para remover o fator.
+              </p>
 
             </>
           ) : (

@@ -4,16 +4,23 @@ import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ProtectedRoute } from '@/features/auth/components/ProtectedRoute';
 import type { AppRole } from '@/features/auth';
 
-const authState: { loading: boolean; user: unknown; role: AppRole | null } = {
+const authState: {
+  loading: boolean;
+  user: unknown;
+  role: AppRole | null;
+  mfaPendente: boolean;
+} = {
   loading: false,
   user: { id: 'u1' },
   role: 'admin',
+  mfaPendente: false,
 };
 
 vi.mock('@/features/auth', () => ({
   useAuth: () => ({
     user: authState.user,
     loading: authState.loading,
+    mfaPendente: authState.mfaPendente,
     isAdmin: authState.role === 'admin',
     hasRole: (required: AppRole | AppRole[]) => {
       if (authState.role === 'admin') return true;
@@ -46,6 +53,7 @@ describe('ProtectedRoute', () => {
     authState.loading = false;
     authState.user = { id: 'u1' };
     authState.role = 'admin';
+    authState.mfaPendente = false;
   });
 
   it('renderiza o conteudo quando o papel tem permissao', () => {
@@ -86,6 +94,15 @@ describe('ProtectedRoute', () => {
       </MemoryRouter>,
     );
     expect(screen.getByText('origem=/auditoria?tab=2')).toBeInTheDocument();
+    expect(screen.queryByText('conteudo')).not.toBeInTheDocument();
+  });
+
+  // Fix MFA: com fator verificado a sessao de senha e aal1; o app nao pode
+  // renderizar antes do codigo, nem se a pagina for recarregada no meio do passo.
+  it('manda para o login quando falta o segundo fator, mesmo com sessao e papel', () => {
+    authState.mfaPendente = true;
+    renderAt('admin');
+    expect(screen.getByText('login')).toBeInTheDocument();
     expect(screen.queryByText('conteudo')).not.toBeInTheDocument();
   });
 
