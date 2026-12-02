@@ -1,7 +1,9 @@
 import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
@@ -23,6 +25,8 @@ import {
 } from "@/components/ui/dialog";
 import { Play, Shield, Settings2, History, AlertTriangle, CheckCircle2, Plus, Pencil } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { formatDistanceToNow } from "date-fns/formatDistanceToNow";
+import { ptBR } from "date-fns/locale/pt-BR";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/features/auth";
@@ -31,6 +35,19 @@ import type { Database } from "@/integrations/supabase/types";
 
 type WorkflowTemplate = Database["public"]["Tables"]["workflow_templates"]["Row"];
 type SodRule = Database["public"]["Tables"]["workflow_sod_rules"]["Row"];
+type WorkflowInstanceRow = Database["public"]["Tables"]["workflow_instances"]["Row"];
+type MonitoringInstance = Pick<
+  WorkflowInstanceRow,
+  "id" | "status" | "entity_type" | "entity_id" | "started_at" | "template_id" | "current_node_id"
+> & {
+  template: { name: string } | null;
+  node: { label: string } | null;
+};
+type MonitoringPage = { linhas: MonitoringInstance[]; total: number | null };
+
+// Recorte: a tela busca as instancias em aberto MAIS ANTIGAS (as travadas) e
+// declara o corte comparando com o count exato devolvido pelo PostgREST.
+const LIMITE_INSTANCIAS = 100;
 
 const WorkflowAdmin = () => {
   const navigate = useNavigate();
@@ -151,6 +168,91 @@ const WorkflowAdmin = () => {
       return data || [];
     },
   });
+
+  // Monitoramento: instancias em aberto de workflow_instances. Escopo de leitura e o
+  // GRUPO DE TENANTS (organizacao), nao o tenant: policy de SELECT
+  // workflow_instances_select_grupo = tenant_in_my_group(tenant_id), e
+  // tenant_in_my_group compara tenants.organization_id com get_user_grupo_id()
+  // (pg_get_functiondef no projeto lmypcdfsrgfftzhxawao, 02/12/2026).
+  const {
+    data: instances,
+    isLoading: loadingInstances,
+    isError: instancesFailed,
+    error: instancesError,
+  } = useQuery({
+    queryKey: ["workflow-instances", "monitoring"],
+    enabled: activeTab === "monitoring",
+    refetchInterval: 30_000,
+    queryFn: async (): Promise<MonitoringPage> => {
+      const { data, error, count } = await supabase
+        .from("workflow_instances")
+        .select(
+          "id, status, entity_type, entity_id, started_at, template_id, current_node_id, template:workflow_templates(name), node:workflow_nodes(label)",
+          { count: "exact" },
+        )
+        .in("status", ["running", "pending"])
+        .order("started_at", { ascending: true })
+        .limit(LIMITE_INSTANCIAS);
+      if (error) throw error;
+      return { linhas: data ?? [], total: count ?? null };
+    },
+  });
+
+  const linhasInstancias = React.useMemo(() => instances?.linhas ?? [], [instances]);
+  const totalAbertas = instances?.total ?? null;
+  const recorteAtivo = totalAbertas !== null && totalAbertas > linhasInstancias.length;
+
+  // Fila atual por etapa: contagem das instancias em aberto por no atual. A chave e
+  // current_node_id (unico por template), nunca node.label - no banco oficial o mesmo
+  // label se repete em varios templates ("Envio pelo solicitante" em 5, "Inicio" em 5,
+  // "Aprovacao - coordinator" em 3), e agrupar por label somaria fluxos diferentes.
+  // Nao ha duracao por ETAPA: o motor so grava node_entry no inicio da instancia
+  // (supabase/functions/workflow-engine/index.ts:91), sem evento de saida de no - por
+  // isso a linha de apoio fala de started_at da INSTANCIA, nao de tempo na etapa.
+  const filaPorEtapa = React.useMemo(() => {
+    const grupos = new Map<
+      string,
+      { chave: string; etapa: string; workflow: string; total: number; maisAntigaIniciada: string }
+    >();
+    for (const inst of linhasInstancias) {
+      const chave = inst.current_node_id ?? `sem-no:${inst.template_id}`;
+      const atual = grupos.get(chave);
+      if (!atual) {
+        grupos.set(chave, {
+          chave,
+          etapa: inst.node?.label ?? "Etapa não definida (sem nó atual)",
+          workflow: inst.template?.name ?? "Workflow não identificado",
+          total: 1,
+          maisAntigaIniciada: inst.started_at,
+        });
+      } else {
+        atual.total += 1;
+        if (inst.started_at < atual.maisAntigaIniciada) atual.maisAntigaIniciada = inst.started_at;
+      }
+    }
+    return [...grupos.values()].sort((a, b) => b.total - a.total).slice(0, 5);
+  }, [linhasInstancias]);
+
+  // PostgrestError nao e instancia de Error: le a mensagem do objeto para nao perder o motivo real.
+  const erroInstancias = instancesError?.message || "Erro desconhecido ao consultar o banco.";
+
+  const instanciasSkeleton = (
+    <div className="space-y-2" data-testid="monitoramento-carregando">
+      <Skeleton className="h-9 w-full" />
+      <Skeleton className="h-9 w-full" />
+      <Skeleton className="h-9 w-5/6" />
+    </div>
+  );
+
+  const alertaErroInstancias = (
+    <Alert variant="destructive">
+      <AlertTriangle className="h-4 w-4" />
+      <AlertTitle>Não foi possível carregar as instâncias</AlertTitle>
+      <AlertDescription>{erroInstancias}</AlertDescription>
+    </Alert>
+  );
+
+  const desde = (iso: string) => formatDistanceToNow(new Date(iso), { addSuffix: true, locale: ptBR });
 
   return (
     
@@ -337,18 +439,115 @@ const WorkflowAdmin = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Card>
               <CardHeader>
-                <CardTitle>Instâncias em Execução</CardTitle>
+                <CardTitle>Instâncias em Aberto</CardTitle>
+                <CardDescription>
+                  Lido de <code className="font-mono">workflow_instances</code> com{" "}
+                  <code className="font-mono">status</code> <code className="font-mono">running</code> ou{" "}
+                  <code className="font-mono">pending</code> — concluídas, falhas e canceladas não entram aqui.
+                  Escopo da RLS: o <strong>grupo de tenants</strong> (organização) da sua conta, não só o seu
+                  tenant. Ordenado da mais antiga para a mais nova. Atualiza a cada 30s.
+                </CardDescription>
               </CardHeader>
-              <CardContent className="h-[300px] flex items-center justify-center text-muted-foreground">
-                <p>Nenhum workflow ativo no momento.</p>
+              <CardContent>
+                {loadingInstances ? (
+                  instanciasSkeleton
+                ) : instancesFailed ? (
+                  alertaErroInstancias
+                ) : linhasInstancias.length === 0 ? (
+                  <p className="py-8 text-center text-sm text-muted-foreground">
+                    Nenhuma instância em aberto no grupo de tenants da sua conta.
+                  </p>
+                ) : (
+                  <div className="max-h-[300px] overflow-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Entidade</TableHead>
+                          <TableHead>Workflow</TableHead>
+                          <TableHead>Etapa atual</TableHead>
+                          <TableHead>Status</TableHead>
+                          <TableHead>Iniciada</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {linhasInstancias.map((inst) => (
+                          <TableRow key={inst.id}>
+                            <TableCell className="font-medium">{inst.entity_type}</TableCell>
+                            <TableCell>{inst.template?.name ?? "—"}</TableCell>
+                            <TableCell>{inst.node?.label ?? "—"}</TableCell>
+                            <TableCell>
+                              <Badge variant={inst.status === "pending" ? "secondary" : "default"}>
+                                {inst.status}
+                              </Badge>
+                            </TableCell>
+                            <TableCell className="text-muted-foreground">{desde(inst.started_at)}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                )}
+                {!loadingInstances && !instancesFailed && totalAbertas !== null && (
+                  <p className="pt-3 text-xs text-muted-foreground" data-testid="recorte-instancias">
+                    {recorteAtivo
+                      ? `Mostrando as ${linhasInstancias.length} mais antigas de ${totalAbertas} instâncias em aberto.`
+                      : `Mostrando todas as ${totalAbertas} instâncias em aberto.`}
+                  </p>
+                )}
               </CardContent>
             </Card>
             <Card>
               <CardHeader>
                 <CardTitle>Top Gargalos de Processo</CardTitle>
+                <CardDescription>
+                  Onde as instâncias em aberto estão agora, agrupadas pelo nó atual (
+                  <code className="font-mono">current_node_id</code>) das mesmas linhas de{" "}
+                  <code className="font-mono">workflow_instances</code> — as 5 maiores filas.
+                </CardDescription>
               </CardHeader>
-              <CardContent className="h-[300px] flex items-center justify-center text-muted-foreground">
-                <p>Aguardando dados de telemetria.</p>
+              <CardContent className="space-y-4">
+                {loadingInstances ? (
+                  instanciasSkeleton
+                ) : instancesFailed ? (
+                  alertaErroInstancias
+                ) : filaPorEtapa.length === 0 ? (
+                  <p className="py-8 text-center text-sm text-muted-foreground">
+                    Nenhuma instância em aberto — sem fila para medir.
+                  </p>
+                ) : (
+                  <>
+                    <ul className="space-y-3">
+                      {filaPorEtapa.map((etapa) => (
+                        <li key={etapa.chave} className="flex items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-medium">{etapa.etapa}</p>
+                            <p className="truncate text-xs text-muted-foreground">{etapa.workflow}</p>
+                            <p className="text-xs text-muted-foreground">
+                              instância mais antiga desta etapa iniciada {desde(etapa.maisAntigaIniciada)}
+                            </p>
+                          </div>
+                          <Badge variant="outline">{etapa.total}</Badge>
+                        </li>
+                      ))}
+                    </ul>
+                    {recorteAtivo && (
+                      <p className="text-xs text-muted-foreground" data-testid="recorte-fila">
+                        Contagem feita sobre as {linhasInstancias.length} instâncias em aberto mais antigas de{" "}
+                        {totalAbertas}: a fila real de cada etapa pode ser maior.
+                      </p>
+                    )}
+                  </>
+                )}
+                <Alert>
+                  <AlertTriangle className="h-4 w-4" />
+                  <AlertTitle>Tempo médio por etapa indisponível</AlertTitle>
+                  <AlertDescription>
+                    O motor só registra a entrada no nó inicial (<code className="font-mono">node_entry</code> em{" "}
+                    <code className="font-mono">workflow_logs</code>) e não grava a saída de cada etapa, então não
+                    existe duração para calcular. Por isso o quadro mostra a fila atual por etapa e a data de
+                    início da <strong>instância</strong> — que não é o tempo parado na etapa.
+                  </AlertDescription>
+                </Alert>
               </CardContent>
             </Card>
           </div>
