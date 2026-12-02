@@ -68,6 +68,26 @@ describe('Central de Seguranca / KPIs so para quem tem acesso aos dados (J15-03)
     expect(screen.getByText('painel de notificacoes')).toBeTruthy();
   });
 
+  // O esperado do cenario J15-03 e "negado ou tela reduzida COM aviso". Sumir com os
+  // cards em silencio esconde tambem o caso do admin legitimo que perdeu o papel por
+  // falha de leitura (useAuth zera `role` quando `user_roles` falha): ele ficaria sem
+  // os numeros e sem nenhuma pista do motivo.
+  it('explica por que os indicadores nao aparecem, em vez de so sumir', () => {
+    mocks.isAdmin = false;
+    render(<Seguranca />);
+
+    expect(screen.getByText('Indicadores de segurança ficam com o administrador')).toBeTruthy();
+    expect(screen.getByText(/zero.*não significa que não houve incidente/i)).toBeTruthy();
+    expect(screen.getByText(/leitura da sua permissão pode ter falhado/i)).toBeTruthy();
+  });
+
+  it('para admin nao aparece o aviso, so os numeros', () => {
+    mocks.isAdmin = true;
+    render(<Seguranca />);
+
+    expect(screen.queryByText('Indicadores de segurança ficam com o administrador')).toBeNull();
+  });
+
   it('mostra os KPIs reais para admin', () => {
     mocks.isAdmin = true;
     render(<Seguranca />);

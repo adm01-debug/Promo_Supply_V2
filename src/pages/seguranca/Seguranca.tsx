@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Shield, Ban, ShieldCheck, Monitor, FileText, LogIn, Activity, Key, Settings, Lock, Fingerprint, Globe, KeyRound, Bell, GraduationCap, ShieldBan, MapPin } from 'lucide-react';
+import { Shield, Ban, ShieldCheck, Monitor, FileText, LogIn, Activity, Key, Settings, Lock, Fingerprint, Globe, KeyRound, Bell, GraduationCap, ShieldBan, MapPin, ShieldAlert } from 'lucide-react';
 import { MainLayout } from '@/features/layout/components/MainLayout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { MFASettings } from '@/components/security/MFASettings';
 import { BlockedIPsPanel } from '@/components/security/BlockedIPsPanel';
 import { IPWhitelistPanel } from '@/components/security/IPWhitelistPanel';
@@ -44,13 +45,34 @@ const Seguranca = () => {
           </div>
         </div>
 
-        {/* Stats Overview — QA J15-03: as quatro queries que alimentam estes numeros
-            rodam com `enabled: !!user && isAdmin` (useSecurityLogs.ts:89,105,120,135),
-            entao para quem nao e admin os cards exibiriam zeros por falta de permissao,
-            nao por ausencia de incidente. Fora do admin o painel nao e mostrado; as abas
+        {/* Stats Overview — QA J15-03: tres dos quatro numeros vem de queries que
+            rodam com `enabled: !!user && isAdmin` — `security-logs`, `login-attempts`
+            e `blocked-ips` (useSecurityLogs.ts:89,105,120). Para quem nao e admin elas
+            nao rodam e os cards exibiriam zero por falta de permissao, nao por ausencia
+            de incidente. (A quarta, `active-sessions`, roda com `enabled: !!user` —
+            useSecurityLogs.ts:167 — e vale para qualquer usuario; sozinha ela nao
+            sustenta o painel.) Fora do admin o painel nao e mostrado, mas COM aviso: o
+            esperado do cenario e "negado ou tela reduzida com aviso", e some-los em
+            silencio esconde tambem o caso do admin legitimo que perdeu o papel por
+            falha de leitura (useAuth.tsx zera `role` quando `user_roles` falha). As abas
             de uso pessoal (notificacoes, passkeys, MFA, sessoes, reset, tours) seguem
             abertas porque /seguranca e o destino de "Meu Perfil" para todo usuario
             (AppSidebar.tsx:460,481 e UserMenu.tsx:77,81). */}
+        {!isAdmin && (
+          <Alert>
+            <ShieldAlert className="h-4 w-4" />
+            <AlertTitle>Indicadores de segurança ficam com o administrador</AlertTitle>
+            <AlertDescription>
+              As contagens de falhas de login, IPs bloqueados e eventos críticos exigem permissão de
+              administrador. Elas não aparecem aqui porque mostrariam zero por falta de acesso — e zero
+              não significa que não houve incidente. Se você é administrador e está vendo este aviso, a
+              leitura da sua permissão pode ter falhado: recarregue a página e, se continuar, avise o
+              responsável pelo sistema. As abas abaixo (notificações, passkeys, MFA, sessões) são suas e
+              continuam disponíveis.
+            </AlertDescription>
+          </Alert>
+        )}
+
         {isAdmin && (
         <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-4">
           <Card>
