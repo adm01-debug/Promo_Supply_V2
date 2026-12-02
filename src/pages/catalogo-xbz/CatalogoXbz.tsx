@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { MainLayout } from '@/features/layout/components/MainLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -44,99 +43,97 @@ const CatalogoXbz = () => {
   }, [testConnection, getDashboard, loadStatus]);
 
   return (
-    <MainLayout>
-      <div className="space-y-4">
-        <header className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Catálogo XBZ</h1>
-            <p className="text-sm text-muted-foreground">
-              Integração direta com o portal MinhaXBZ: catálogo, carrinho, pedidos e status financeiro.
-            </p>
-          </div>
-          <div className="flex items-center gap-4">
-            <Badge variant={configured ? 'default' : 'secondary'}>
-              {configured ? 'Conectado' : 'Não configurado'}
-            </Badge>
-            <Button variant="outline" size="sm" onClick={handleTest} disabled={loading || !configured}>
-              {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> : <Plug className="mr-2 h-4 w-4" aria-hidden="true" />}
-              Testar conexão
-            </Button>
-            <Button size="sm" onClick={() => setDialogOpen(true)}>
-              <KeyRound className="mr-2 h-4 w-4" aria-hidden="true" />
-              Credenciais
-            </Button>
-          </div>
-        </header>
+    <div className="space-y-4">
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Catálogo XBZ</h1>
+          <p className="text-sm text-muted-foreground">
+            Integração direta com o portal MinhaXBZ: catálogo, carrinho, pedidos e status financeiro.
+          </p>
+        </div>
+        <div className="flex items-center gap-4">
+          <Badge variant={configured ? 'default' : 'secondary'}>
+            {configured ? 'Conectado' : 'Não configurado'}
+          </Badge>
+          <Button variant="outline" size="sm" onClick={handleTest} disabled={loading || !configured}>
+            {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> : <Plug className="mr-2 h-4 w-4" aria-hidden="true" />}
+            Testar conexão
+          </Button>
+          <Button size="sm" onClick={() => setDialogOpen(true)}>
+            <KeyRound className="mr-2 h-4 w-4" aria-hidden="true" />
+            Credenciais
+          </Button>
+        </div>
+      </header>
 
-        {status?.last_login_ok === false && status?.last_error ? (
-          <Alert variant="destructive">
-            <AlertDescription>Última tentativa de login falhou: {status.last_error}</AlertDescription>
-          </Alert>
-        ) : null}
+      {status?.last_login_ok === false && status?.last_error ? (
+        <Alert variant="destructive">
+          <AlertDescription>Última tentativa de login falhou: {status.last_error}</AlertDescription>
+        </Alert>
+      ) : null}
 
-        {!configured ? (
-          <Card>
-            <CardHeader>
-              <CardTitle>Configure as credenciais XBZ</CardTitle>
-              <CardDescription>
-                Cada empresa do grupo usa suas próprias credenciais do portal XBZ. Elas são cifradas
-                no backend e nunca trafegam de volta para o navegador.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button onClick={() => setDialogOpen(true)}>Configurar agora</Button>
-            </CardContent>
-          </Card>
-        ) : (
-          <>
-            {dashboard ? (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                {[
-                  ['Aguardando aprovação', dashboard.qtdAguardandoAprovacao],
-                  ['Emitidos', dashboard.qtdEmitidos],
-                  ['Aguardando pagamento', dashboard.qtdAguardandoPagamento],
-                  ['Em produção', dashboard.qtdProducao],
-                  ['Pronto p/ retirada', dashboard.qtdProntoParaRetirada],
-                ].map(([label, value]) => (
-                  <div key={String(label)} className="rounded-lg border border-border p-4">
-                    <p className="text-xs text-muted-foreground">{String(label)}</p>
-                    <p className="text-2xl font-semibold">{Number(value ?? 0)}</p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
+      {!configured ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Configure as credenciais XBZ</CardTitle>
+            <CardDescription>
+              Cada empresa do grupo usa suas próprias credenciais do portal XBZ. Elas são cifradas
+              no backend e nunca trafegam de volta para o navegador.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button onClick={() => setDialogOpen(true)}>Configurar agora</Button>
+          </CardContent>
+        </Card>
+      ) : (
+        <>
+          {dashboard ? (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {[
+                ['Aguardando aprovação', dashboard.qtdAguardandoAprovacao],
+                ['Emitidos', dashboard.qtdEmitidos],
+                ['Aguardando pagamento', dashboard.qtdAguardandoPagamento],
+                ['Em produção', dashboard.qtdProducao],
+                ['Pronto p/ retirada', dashboard.qtdProntoParaRetirada],
+              ].map(([label, value]) => (
+                <div key={String(label)} className="rounded-lg border border-border p-4">
+                  <p className="text-xs text-muted-foreground">{String(label)}</p>
+                  <p className="text-2xl font-semibold">{Number(value ?? 0)}</p>
+                </div>
+              ))}
+            </div>
+          ) : null}
 
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-              <TabsList>
-                <TabsTrigger value="catalogo">Catálogo</TabsTrigger>
-                <TabsTrigger value="carrinho">Carrinho</TabsTrigger>
-                <TabsTrigger value="pedidos">Pedidos</TabsTrigger>
-              </TabsList>
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+            <TabsList>
+              <TabsTrigger value="catalogo">Catálogo</TabsTrigger>
+              <TabsTrigger value="carrinho">Carrinho</TabsTrigger>
+              <TabsTrigger value="pedidos">Pedidos</TabsTrigger>
+            </TabsList>
 
-              <TabsContent value="catalogo">
-                <XbzCatalogoTab
-                  canAddToCart={canWrite}
-                  showPrices={showPrices}
-                  onCartChanged={() => setActiveTab('catalogo')}
-                />
-              </TabsContent>
+            <TabsContent value="catalogo">
+              <XbzCatalogoTab
+                canAddToCart={canWrite}
+                showPrices={showPrices}
+                onCartChanged={() => setActiveTab('catalogo')}
+              />
+            </TabsContent>
 
-              <TabsContent value="carrinho">
-                <XbzCarrinhoTab canGenerateOrders={canGenerateOrders} canWrite={canWrite} />
-              </TabsContent>
+            <TabsContent value="carrinho">
+              <XbzCarrinhoTab canGenerateOrders={canGenerateOrders} canWrite={canWrite} />
+            </TabsContent>
 
-              <TabsContent value="pedidos">
-                <XbzPedidosTab showPrices={showPrices} canManagePortador={canGenerateOrders} />
-              </TabsContent>
-            </Tabs>
+            <TabsContent value="pedidos">
+              <XbzPedidosTab showPrices={showPrices} canManagePortador={canGenerateOrders} />
+            </TabsContent>
+          </Tabs>
 
-            <XbzNetworkPanel />
-          </>
-        )}
+          <XbzNetworkPanel />
+        </>
+      )}
 
-        <XbzCredenciaisDialog open={dialogOpen} onOpenChange={setDialogOpen} onSaved={loadStatus} />
-      </div>
-    </MainLayout>
+      <XbzCredenciaisDialog open={dialogOpen} onOpenChange={setDialogOpen} onSaved={loadStatus} />
+    </div>
   );
 };
 
