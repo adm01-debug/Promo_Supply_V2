@@ -9,9 +9,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn, formatCurrency } from '@/lib/utils';
 import type { Solicitacao } from "@/types/legacyTypes";
 import { getTipoLabel, getStatusColor } from "@/types/legacyTypes";
-import { SwipeableListItem } from "@/components/mobile/SwipeableListItem";
+import { SwipeableListItem, type SwipeAction } from "@/components/mobile/SwipeableListItem";
 import { useHapticFeedback } from "@/hooks/useMobileGestures";
-import { toast } from "@/lib/feedbackToast";
 import { differenceInDays } from "date-fns/differenceInDays";
 import { isPast } from "date-fns/isPast";
 import {
@@ -122,46 +121,55 @@ export const SolicitacaoCard = ({
 
   const urgency = getUrgencyInfo();
 
-  const handleApprove = () => {
-    haptic.success();
-    if (onApprove) {
-      onApprove();
-    } else {
-      toast.success(`Request #${solicitacao.id} approved`);
-    }
-  };
+  // QA J1-29: a pagina de solicitacoes renderizava este card sem
+  // onApprove/onReject/onArchive, e os fallbacks confirmavam ao comprador uma
+  // escrita que nunca acontecia -- no celular, deslizar o card mostrava
+  // "approved" em verde e a solicitacao seguia pendente no banco. Cada acao do
+  // swipe passa a existir somente quando ha handler de verdade por tras dela.
+  const leftActions: SwipeAction[] = onApprove
+    ? [
+        {
+          id: 'approve',
+          icon: <CheckCircle className="w-5 h-5" />,
+          label: 'Aprovar',
+          color: 'bg-emerald-500',
+          onClick: () => {
+            haptic.success();
+            onApprove();
+          },
+        },
+      ]
+    : [];
 
-  const leftActions = [
-    {
-      id: 'approve',
-      icon: <CheckCircle className="w-5 h-5" />,
-      label: 'Aprovar',
-      color: 'bg-emerald-500',
-      onClick: handleApprove,
-    },
-  ];
-
-  const rightActions = [
-    {
-      id: 'archive',
-      icon: <Archive className="w-5 h-5" />,
-      label: 'Arquivar',
-      color: 'bg-zinc-600',
-      onClick: () => {
-        haptic.mediumTap();
-        onArchive ? onArchive() : toast.info(`Request #${solicitacao.id} archived`);
-      },
-    },
-    {
-      id: 'reject',
-      icon: <XCircle className="w-5 h-5" />,
-      label: 'Rejeitar',
-      color: 'bg-rose-500',
-      onClick: () => {
-        haptic.error();
-        onReject ? onReject() : toast.error(`Request #${solicitacao.id} rejected`);
-      },
-    },
+  const rightActions: SwipeAction[] = [
+    ...(onArchive
+      ? [
+          {
+            id: 'archive',
+            icon: <Archive className="w-5 h-5" />,
+            label: 'Arquivar',
+            color: 'bg-zinc-600',
+            onClick: () => {
+              haptic.mediumTap();
+              onArchive();
+            },
+          },
+        ]
+      : []),
+    ...(onReject
+      ? [
+          {
+            id: 'reject',
+            icon: <XCircle className="w-5 h-5" />,
+            label: 'Rejeitar',
+            color: 'bg-rose-500',
+            onClick: () => {
+              haptic.error();
+              onReject();
+            },
+          },
+        ]
+      : []),
   ];
 
   const cardContent = (

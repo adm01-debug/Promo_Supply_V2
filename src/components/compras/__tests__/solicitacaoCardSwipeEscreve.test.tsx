@@ -1,0 +1,64 @@
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { SolicitacaoCard } from "@/components/compras/SolicitacaoCard";
+import type { Solicitacao } from "@/types/legacyTypes";
+
+// QA J1-29: no celular, deslizar o card mostrava "Request #X approved" em verde
+// e nada era gravado -- `Solicitacoes.tsx` renderizava o card sem
+// onApprove/onReject/onArchive e o componente caia num toast de mentira.
+
+const { toastSpy } = vi.hoisted(() => ({
+  toastSpy: { success: vi.fn(), info: vi.fn(), error: vi.fn() },
+}));
+
+vi.mock("@/lib/feedbackToast", () => ({ toast: toastSpy }));
+vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => true }));
+
+const solicitacao = {
+  id: "SOL-1",
+  empresa: "Empresa Alfa",
+  status: "AGUARDANDO_COTACAO",
+  tipo: "COMPRA",
+  prazoEntrega: new Date(Date.now() + 10 * 86400000).toISOString(),
+} as unknown as Solicitacao;
+
+const renderCard = (props: Partial<React.ComponentProps<typeof SolicitacaoCard>> = {}) =>
+  render(
+    <MemoryRouter>
+      <SolicitacaoCard solicitacao={solicitacao} {...props} />
+    </MemoryRouter>,
+  );
+
+describe("SolicitacaoCard - acoes do swipe (QA J1-29)", () => {
+  it("nao oferece Aprovar, Rejeitar ou Arquivar quando nao ha handler que grave", () => {
+    renderCard();
+
+    expect(screen.queryByRole("button", { name: /Aprovar/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Rejeitar/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Arquivar/i })).not.toBeInTheDocument();
+    expect(toastSpy.success).not.toHaveBeenCalled();
+    expect(toastSpy.info).not.toHaveBeenCalled();
+    expect(toastSpy.error).not.toHaveBeenCalled();
+  });
+
+  it("chama o handler real de aprovacao, sem confirmar nada por conta propria", () => {
+    const onApprove = vi.fn();
+    renderCard({ onApprove });
+
+    fireEvent.click(screen.getByRole("button", { name: /Aprovar/i }));
+
+    expect(onApprove).toHaveBeenCalledTimes(1);
+    expect(toastSpy.success).not.toHaveBeenCalled();
+  });
+
+  it("chama o handler real de rejeicao", () => {
+    const onReject = vi.fn();
+    renderCard({ onReject });
+
+    fireEvent.click(screen.getByRole("button", { name: /Rejeitar/i }));
+
+    expect(onReject).toHaveBeenCalledTimes(1);
+    expect(toastSpy.error).not.toHaveBeenCalled();
+  });
+});
