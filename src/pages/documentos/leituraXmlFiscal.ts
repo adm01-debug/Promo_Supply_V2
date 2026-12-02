@@ -45,6 +45,23 @@ const dataEmissao = (dhEmi: string): string | null => {
   return Number.isNaN(data.getTime()) ? null : data.toISOString().split("T")[0];
 };
 
+/**
+ * Normaliza um campo lido do XML para o que ele pode ser numa NF-e.
+ *
+ * O arquivo e escolhido pelo usuario e o conteudo e livre: `<nNF>`, `<serie>` e o
+ * CNPJ entravam no acervo fiscal como vinham, com qualquer caractere. Para a
+ * contabilidade isso e dado sujo; e e tambem o unico ponto em que texto de arquivo
+ * externo atravessa esta leitura (o CodeQL marca o `parseFromString` por isso).
+ * O documento e parseado como `text/xml` e NUNCA entra no DOM da pagina -- so
+ * `textContent`/`getAttribute` sao lidos --, entao nao ha execucao de script aqui;
+ * a trava real e nao deixar campo fiscal com conteudo que nao e fiscal.
+ */
+const somenteDigitos = (valor: string, maximo: number): string =>
+  valor.replace(/\D/g, "").slice(0, maximo);
+
+/** Serie da NF-e: digitos (1 a 3). Qualquer outra coisa nao e serie. */
+const serieValida = (valor: string): string => somenteDigitos(valor, 3);
+
 export const lerNotaFiscalXml = (texto: string): ResultadoLeituraXml => {
   const xml = new DOMParser().parseFromString(texto, "text/xml");
 
@@ -72,7 +89,9 @@ export const lerNotaFiscalXml = (texto: string): ResultadoLeituraXml => {
   const getTotal = (tag: string) =>
     icmsTot?.getElementsByTagName(tag)?.[0]?.textContent?.trim() || "";
 
-  const numeroNf = getTag("nNF");
+  // `nNF` e numerico na NF-e (ate 9 digitos). Sem isso, "12345<algo>" entrava como
+  // numero da nota e a conferencia da contabilidade nunca casava.
+  const numeroNf = somenteDigitos(getTag("nNF"), 9);
   const rawChave =
     getTag("chNFe") || xml.querySelector("[Id]")?.getAttribute("Id")?.replace("NFe", "").trim() || "";
   const chaveAcesso = /^\d{44}$/.test(rawChave) ? rawChave : "";
@@ -96,7 +115,7 @@ export const lerNotaFiscalXml = (texto: string): ResultadoLeituraXml => {
     ok: true,
     nota: {
       numero_nf: numeroNf,
-      serie: getTag("serie"),
+      serie: serieValida(getTag("serie")),
       chave_acesso: chaveAcesso,
       data_emissao: dataEmissao(getTag("dhEmi")),
       valor_total: valorTotal,
@@ -105,7 +124,10 @@ export const lerNotaFiscalXml = (texto: string): ResultadoLeituraXml => {
       valor_desconto: numeroOpcional(getTotal("vDesc")),
       // O emitente e a contraparte da nota: sem ele a conciliacao nao tem como
       // distinguir dois pedidos de mesmo valor.
-      cnpj_emitente: xml.querySelector("emit > CNPJ")?.textContent?.trim() || getTag("CNPJ"),
+      cnpj_emitente: somenteDigitos(
+        xml.querySelector("emit > CNPJ")?.textContent?.trim() || getTag("CNPJ"),
+        14,
+      ),
     },
   };
 };

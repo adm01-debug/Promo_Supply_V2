@@ -185,3 +185,47 @@ describe("lerNotaFiscalXml — totais da nota, nao do primeiro item", () => {
     expect(resultado.camposAusentes).toContain("valor total (vNF)");
   });
 });
+
+/**
+ * O XML e arquivo escolhido pelo usuario e o conteudo e livre. Campo fiscal com
+ * conteudo que nao e fiscal e dado sujo no acervo que a contabilidade confere -- e e
+ * tambem o caminho que o CodeQL aponta no `parseFromString` (alerta 34 da #683).
+ * O documento e parseado como `text/xml` e nunca entra no DOM da pagina, entao nao ha
+ * execucao de script; a trava util e normalizar o que vai para o banco.
+ */
+describe("lerNotaFiscalXml — campo fiscal so aceita conteudo fiscal", () => {
+  const comSujeira = `<?xml version="1.0"?><nfeProc><NFe><infNFe Id="NFe${CHAVE}">`
+    + `<ide><nNF>12345&lt;script&gt;alert(1)&lt;/script&gt;</nNF><serie>1-A/B</serie>`
+    + `<dhEmi>2026-03-10T09:00:00-03:00</dhEmi></ide>`
+    + `<emit><CNPJ>12.345.678/0001-90</CNPJ></emit>`
+    + `<total><ICMSTot><vNF>10.00</vNF><vProd>10.00</vProd></ICMSTot></total>`
+    + `</infNFe></NFe></nfeProc>`;
+
+  it("numero da nota fica so com digitos", () => {
+    const r = lerNotaFiscalXml(comSujeira);
+
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.nota.numero_nf).toBe("123451");
+    expect(r.nota.numero_nf).not.toMatch(/[<>]/);
+  });
+
+  it("serie e CNPJ do emitente ficam so com digitos", () => {
+    const r = lerNotaFiscalXml(comSujeira);
+
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.nota.serie).toBe("1");
+    expect(r.nota.cnpj_emitente).toBe("12345678000190");
+  });
+
+  it("nota sem numero nenhum continua recusada", () => {
+    const semNumero = comSujeira.replace(/<nNF>[\s\S]*?<\/nNF>/, "<nNF>abc</nNF>");
+
+    const r = lerNotaFiscalXml(semNumero);
+
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.camposAusentes).toContain("numero da nota (nNF)");
+  });
+});
