@@ -57,7 +57,7 @@ export const getStatusLabel = (status: string): string => {
     'AGUARDANDO_COTACAO': 'Aguardando Cotação', 'EM_COTACAO': 'Em Cotação',
     'FORNECEDOR_SELECIONADO': 'Fornecedor Selecionado', 'PEDIDO_GERADO': 'Pedido Gerado',
     'AGUARDANDO_PAGAMENTO': 'Aguardando Pagamento', 'PAGO': 'Pago',
-    'EM_TRANSITO': 'Em Trânsito', 'ENTREGUE': 'Entregue',
+    'EM_TRANSITO': 'Em Trânsito', 'PARCIAL': 'Entrega Parcial', 'ENTREGUE': 'Entregue',
   };
   return labels[status] || status;
 };
@@ -101,15 +101,25 @@ export const getStatusBadgeColor = (status: string) => {
     AGUARDANDO_PAGAMENTO: "bg-warning/10 text-warning border-orange-500/20",
     PAGO: "bg-cyan-500/10 text-cyan-500 border-cyan-500/20",
     EM_TRANSITO: "bg-purple-500/10 text-purple-500 border-purple-500/20",
+    PARCIAL: "bg-amber-500/10 text-amber-500 border-amber-500/20",
     ENTREGUE: "bg-success/10 text-success border-success/20",
   };
   return colors[status] || "bg-muted text-muted-foreground";
 };
 
+/**
+ * Status do banco -> status de UI do Kanban.
+ *
+ * `enviado` e `parcial` existem no check de `pedidos.status` e caíam no
+ * `toUpperCase()` ('ENVIADO'/'PARCIAL'), que nao e status de coluna: o card
+ * desaparecia do quadro justamente no meio da entrega. `enviado` (despachado
+ * pelo fornecedor) mora na coluna Em Trânsito; `parcial` tem coluna própria.
+ */
 export const mapPedidoStatus = (status: string): string => {
   const map: Record<string, string> = {
     'pendente': 'PEDIDO_GERADO', 'aprovado': 'PEDIDO_GERADO',
-    'em_transito': 'EM_TRANSITO', 'entregue': 'ENTREGUE', 'cancelado': 'CANCELADO',
+    'enviado': 'EM_TRANSITO', 'em_transito': 'EM_TRANSITO',
+    'parcial': 'PARCIAL', 'entregue': 'ENTREGUE', 'cancelado': 'CANCELADO',
   };
   return map[status] || status.toUpperCase();
 };
@@ -180,7 +190,7 @@ export const gerarEtapasPipeline = (status: string, marcos: MarcosDoPipeline = {
   ];
   const statusOrdem: Record<string, number> = {
     AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2,
-    AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, ENTREGUE: 5,
+    AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, PARCIAL: 4, ENTREGUE: 5,
   };
   const etapaAtual = statusOrdem[status] ?? 0;
   return todasEtapas.map((etapa, index) => {
@@ -199,7 +209,7 @@ export const gerarEtapasPipeline = (status: string, marcos: MarcosDoPipeline = {
 export const gerarEtapasEnhanced = (pedido: AcompanhamentoPedido): TimelineStep[] => {
   const statusOrdem: Record<string, number> = {
     AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2,
-    AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, ENTREGUE: 5,
+    AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, PARCIAL: 4, ENTREGUE: 5,
   };
   const etapaAtual = statusOrdem[pedido.status] ?? 0;
   const dataBase = new Date(pedido.createdAt);

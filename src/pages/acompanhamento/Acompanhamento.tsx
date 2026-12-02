@@ -698,7 +698,7 @@ const Acompanhamento = () => {
             <div>
               <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">Status do Pedido</p>
               <div className="flex flex-wrap gap-2">
-                {['todos', 'PEDIDO_GERADO', 'AGUARDANDO_PAGAMENTO', 'PAGO', 'EM_TRANSITO', 'ENTREGUE', 'CANCELADO'].map(status => (
+                {['todos', 'PEDIDO_GERADO', 'AGUARDANDO_PAGAMENTO', 'EM_TRANSITO', 'PARCIAL', 'ENTREGUE', 'CANCELADO'].map(status => (
                   <EliteButton
                     key={status}
                     variant={filtroStatus === status ? 'default' : 'outline'}
