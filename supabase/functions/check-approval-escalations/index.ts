@@ -41,9 +41,12 @@ Deno.serve(async (req) => {
           valor,
           solicitacao_id,
           tenant_id,
+          organization_id,
+          etapa_atual,
           rule:approval_rules!approval_workflows_rule_id_fkey(
             escalacao_automatica,
-            escalacao_para
+            escalacao_para,
+            tempo_limite_horas
           )
         )
       `)
@@ -91,6 +94,56 @@ Deno.serve(async (req) => {
           continue;
         }
 
+        // `approval_history.tenant_id` e `approval_steps.tenant_id` sao NOT NULL e sem
+        // default: sem tenant o insert falhava com 23503/23502 e a trilha do
+        // escalonamento automatico se perdia (so um console.error). O tenant vem do
+        // proprio workflow e, se faltar, da solicitacao vinculada.
+        let tenantId: string | null = workflow.tenant_id ?? null;
+        if (!tenantId && workflow.solicitacao_id) {
+          const { data: solicitacao } = await supabase
+            .from('solicitacoes')
+            .select('tenant_id')
+            .eq('id', workflow.solicitacao_id)
+            .maybeSingle();
+          tenantId = (solicitacao as { tenant_id?: string | null } | null)?.tenant_id ?? null;
+        }
+
+        // QA J3-17: o escalonamento marcava o workflow como 'escalated', pulava a
+        // etapa vencida e notificava o destinatario -- sem nunca criar a etapa nova.
+        // O avisado abria /aprovacoes e nao tinha nada para decidir: a aprovacao
+        // morria ali, sem pendencia para ninguem. A etapa nova nasce aqui, e se ela
+        // nao nascer o escalonamento e desfeito para a proxima rodada tentar de novo,
+        // em vez de deixar a solicitacao presa.
+        const desfazEscalonamento = async (motivo: string) => {
+          logger.error(`Escalonamento desfeito: ${motivo}`, { workflowId: workflow.id });
+          await supabase
+            .from('approval_workflows')
+            .update({ status: 'pending', escalado_em: null, escalado_para: null, updated_at: now })
+            .eq('id', workflow.id);
+        };
+
+        if (!tenantId) {
+          await desfazEscalonamento('workflow e solicitacao sem tenant_id');
+          continue;
+        }
+
+        const horasDoPrazo = Number(rule.tempo_limite_horas) > 0 ? Number(rule.tempo_limite_horas) : 24;
+        const { error: novaEtapaError } = await supabase
+          .from('approval_steps')
+          .insert({
+            workflow_id: workflow.id,
+            etapa: (workflow.etapa_atual ?? step.etapa ?? 1) + 1,
+            aprovador_id: rule.escalacao_para,
+            organization_id: workflow.organization_id ?? null,
+            tenant_id: tenantId,
+            prazo_limite: new Date(Date.now() + horasDoPrazo * 3600_000).toISOString(),
+          });
+
+        if (novaEtapaError) {
+          await desfazEscalonamento(`etapa do escalonamento nao foi criada: ${novaEtapaError.message}`);
+          continue;
+        }
+
         // Update the step status
         const { error: updateStepError } = await supabase
           .from('approval_steps')
@@ -103,24 +156,7 @@ Deno.serve(async (req) => {
           console.error(`Error updating step ${step.id}:`, updateStepError);
         }
 
-        // Log the escalation in history
-        // `approval_history.tenant_id` e NOT NULL e sem default: sem tenant o insert falhava
-        // com 23503/23502 e a trilha do escalonamento automatico se perdia (so um
-        // console.error). O tenant vem do proprio workflow e, se faltar, da solicitacao
-        // vinculada. Sem tenant nao ha como gravar: registra a perda com severidade.
-        let tenantId: string | null = workflow.tenant_id ?? null;
-        if (!tenantId && workflow.solicitacao_id) {
-          const { data: solicitacao } = await supabase
-            .from('solicitacoes')
-            .select('tenant_id')
-            .eq('id', workflow.solicitacao_id)
-            .maybeSingle();
-          tenantId = (solicitacao as { tenant_id?: string | null } | null)?.tenant_id ?? null;
-        }
-
-        if (!tenantId) {
-          logger.error(`Escalonamento sem tenant: historico nao registrado`, { workflowId: workflow.id });
-        } else {
+        {
           const { error: historyError } = await supabase
             .from('approval_history')
             .insert({

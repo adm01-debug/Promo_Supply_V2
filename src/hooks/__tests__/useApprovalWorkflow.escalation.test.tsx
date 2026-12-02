@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useApprovalWorkflow } from '../useApprovalWorkflow';
@@ -6,8 +8,17 @@ import { useApprovalWorkflow } from '../useApprovalWorkflow';
 // organization_id, e fetchPendingSteps filtra por organization_id — a etapa nascia
 // invisivel para quem deveria aprovar. O UPDATE tambem era cego: dois navegadores
 // com a tela aberta criavam duas etapas para o mesmo workflow.
+//
+// QA J3-17: o escalonamento saiu do navegador. Escrever 'escalated' com o
+// privilegio da aba aberta deixava o workflow escalado e sem etapa nenhuma
+// quando a policy de `approval_steps` recusava o insert (so admin/coordinator),
+// e isso rodava para qualquer papel, em toda aba aberta. Quem escala agora e o
+// cron `approval-escalation-check` com service_role, que cria a etapa com
+// organization_id e tenant_id (a garantia do HK-04 foi para
+// supabase/functions/check-approval-escalations/index.ts) e desfaz o
+// escalonamento se a etapa nao nascer. O que sobrou aqui e a releitura -- e e
+// isso que estes testes guardam: o navegador nao escreve.
 
-const ORG = 'df60b900-ede4-45db-8573-da40d13bf767';
 const APROVADOR = 'u-escalado';
 
 // Referencia estavel: um objeto novo a cada chamada mudaria `fetchPendingWorkflows`
@@ -105,38 +116,63 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-describe('useApprovalWorkflow · checkEscalations (HK-04)', () => {
+describe('useApprovalWorkflow · checkEscalations (HK-04 / QA J3-17)', () => {
   beforeEach(() => {
     stepsInseridos.length = 0;
     workflowsAtualizados.length = 0;
     linhasEscaladas = 1;
   });
 
-  it('grava organization_id na etapa do aprovador escalado', async () => {
-    const { result } = renderHook(() => useApprovalWorkflow());
-
-    act(() => {
-      void result.current.checkEscalations();
-    });
-
-    await vi.waitFor(() => expect(stepsInseridos).toHaveLength(1), { timeout: 3000 });
-    expect(workflowsAtualizados).toHaveLength(1);
-    expect(workflowsAtualizados[0].status).toBe('escalated');
-    expect(stepsInseridos).toHaveLength(1);
-    expect(stepsInseridos[0].organization_id).toBe(ORG);
-    expect(stepsInseridos[0].aprovador_id).toBe(APROVADOR);
-  });
-
-  it('nao cria etapa quando outro navegador ja escalou o mesmo workflow', async () => {
-    linhasEscaladas = 0;
-
+  it('nao marca nenhum workflow como escalado a partir do navegador', async () => {
     const { result } = renderHook(() => useApprovalWorkflow());
 
     await act(async () => {
       await result.current.checkEscalations();
     });
 
-    expect(workflowsAtualizados).toHaveLength(1);
+    expect(workflowsAtualizados.filter((w) => w.status === 'escalated')).toHaveLength(0);
+  });
+
+  it('nao insere etapa de aprovacao a partir do navegador', async () => {
+    const { result } = renderHook(() => useApprovalWorkflow());
+
+    await act(async () => {
+      await result.current.checkEscalations();
+    });
+
     expect(stepsInseridos).toHaveLength(0);
+  });
+
+  it('a chamada resolve sem erro, so relendo o estado do servidor', async () => {
+    const { result } = renderHook(() => useApprovalWorkflow());
+
+    await expect(
+      act(async () => {
+        await result.current.checkEscalations();
+      }),
+    ).resolves.not.toThrow();
+  });
+});
+
+// A garantia do HK-04 -- a etapa do escalonamento nasce com organization_id e
+// tenant_id, e sem ela o escalonamento e desfeito -- agora vive no servidor.
+describe('check-approval-escalations · a etapa do escalonamento nasce no cron (QA J3-17)', () => {
+  const fonte = readFileSync(
+    join(process.cwd(), 'supabase/functions/check-approval-escalations/index.ts'),
+    'utf-8',
+  );
+
+  it('insere a etapa do aprovador escalado', () => {
+    const insert = fonte.slice(fonte.indexOf("from('approval_steps')\n          .insert("));
+
+    expect(insert).toContain('aprovador_id: rule.escalacao_para');
+    expect(insert).toContain('organization_id: workflow.organization_id');
+    expect(insert).toContain('tenant_id: tenantId');
+  });
+
+  it('desfaz o escalonamento quando a etapa nao nasce, em vez de prender a solicitacao', () => {
+    expect(fonte).toContain('const desfazEscalonamento');
+    expect(fonte).toContain("status: 'pending', escalado_em: null, escalado_para: null");
+    expect(fonte).toContain('if (novaEtapaError) {');
   });
 });

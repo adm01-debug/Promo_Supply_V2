@@ -512,45 +512,28 @@ export const useApprovalWorkflow = () => {
     return retryEntry(entryId, handler);
   }, [dlqEntries, retryEntry, approveStep, rejectStep, createWorkflow]);
 
-  // ── Escalation polling (local UX guard — server cron is the real enforcer) ─
+  // ── Escalation polling (leitura: quem escala e o cron do servidor) ────────
 
+  /**
+   * QA J3-17: este polling de 60s ESCREVIA no banco -- marcava o workflow como
+   * 'escalated' com o privilegio do usuario da aba aberta e so depois tentava
+   * criar a etapa do novo aprovador. O INSERT da etapa exige admin/coordinator
+   * pela policy de `approval_steps`, e o INSERT do historico ia sem
+   * `usuario_id`, violando o WITH CHECK: para um comprador comum os dois eram
+   * recusados em silencio e o workflow ficava 'escalated' sem nenhuma etapa
+   * pendente -- a aprovacao morria ali, sem aparecer para ninguem e sem erro na
+   * tela. Rodava em toda aba aberta, para qualquer papel.
+   *
+   * Quem escala e o cron `approval-escalation-check` (a cada 15 min, edge
+   * `check-approval-escalations`), que roda com service_role, cria a etapa nova
+   * e desfaz o escalonamento se ela nao nascer. Aqui ficou so a releitura, que
+   * era o proposito declarado ("local UX guard"): a tela recebe o que o
+   * servidor decidiu, sem decidir nada.
+   */
   const checkEscalations = useCallback(async () => {
-      if (!organizationId) return;
-    try {
-        const { data: overdue, error: overdueError } = await supabase.from('approval_workflows')
-        .select('*, approval_rules(*)')
-        .eq('status', 'pending')
-        .lt('prazo_limite', new Date().toISOString())
-        .is('escalado_em', null);
-        if (overdueError) throw overdueError;
-      if (!overdue?.length) return;
-      for (const wf of overdue) {
-        const rule = wf.approval_rules;
-        if (!rule?.escalacao_automatica || !rule?.escalacao_para) continue;
-          // Só escala quem ainda não foi escalado: dois navegadores abertos rodam este
-          // polling e o UPDATE cego criava duas etapas para o mesmo aprovador.
-          const { data: escalados, error: escalateError } = await supabase.from('approval_workflows').update({
-          status: 'escalated', escalado_em: new Date().toISOString(), escalado_para: rule.escalacao_para,
-          }).eq('id', wf.id).is('escalado_em', null).select('id');
-          if (escalateError) throw escalateError;
-          if (!escalados?.length) continue;
-        await supabase.from('approval_steps').insert({
-          workflow_id: wf.id, etapa: wf.etapa_atual + 1, aprovador_id: rule.escalacao_para,
-            // Sem organization_id a etapa nasce invisível: fetchPendingSteps filtra por ele.
-            organization_id: organizationId,
-            tenant_id: resolverTenantId(tenantId, organizationId),
-          prazo_limite: new Date(Date.now() + rule.tempo_limite_horas * 3600_000).toISOString(),
-        });
-        await supabase.from('approval_history').insert({
-          tenant_id: resolverTenantId(tenantId, organizationId),
-          workflow_id: wf.id, solicitacao_id: wf.solicitacao_id, acao: 'escalated',
-          detalhes: { escalado_para: rule.escalacao_para, motivo: 'Prazo expirado' },
-        });
-      }
-      await fetchPendingWorkflows();
-      await fetchPendingSteps();
-    } catch (error) { logger.error('Error checking escalations', { error }); }
-    }, [fetchPendingWorkflows, fetchPendingSteps, organizationId, tenantId]);
+    if (!organizationId) return;
+    await Promise.all([fetchPendingWorkflows(), fetchPendingSteps()]);
+  }, [fetchPendingWorkflows, fetchPendingSteps, organizationId]);
 
   // ── Bootstrap ────────────────────────────────────────────────────────────
 
