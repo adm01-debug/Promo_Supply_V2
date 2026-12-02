@@ -135,7 +135,9 @@ export const PushNotificationContract = z.object({
     .max(512)
     .optional()
     .nullable()
-    .refine((v) => validarActionUrl(v).ok, {
+    // `v: unknown` explicito: `z` vem de esm.sh sob @ts-ignore, entao para o tsc
+    // o schema e `any` e o parametro cairia em TS7006 (implicit any) no CI.
+    .refine((v: unknown) => validarActionUrl(v).ok, {
       message: "action_url deve ser caminho do app comecando com / (sem //, % ou host externo)",
     }),
   action_label: z.string().trim().max(60).optional(),
