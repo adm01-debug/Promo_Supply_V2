@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1445a84cfbaa8cfe665456a1dc96b6be181d29b8",
+  "commit": "e4204d216749430f8616237c6404ebf9751a9832",
   "branch": "main",
-  "data_commit": "2026-12-01T23:12:38-03:00",
+  "data_commit": "2026-12-01T23:22:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "e4204d2",
+    "data": "2026-12-01",
+    "assunto": "fix(os-sync): solicitacao vinda da OS nasce com dono, nao com NULL (#647)"
+   },
    {
     "sha": "1445a84",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "a39fb00",
     "data": "2026-11-26",
     "assunto": "docs(ledger): etapa 207 passa a [x] e 163-166 passam a [!] (bloqueio por decisao de negocio em INT-01) (#617)"
-   },
-   {
-    "sha": "0ae3c1d",
-    "data": "2026-11-26",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#616)"
    }
   ],
-  "arquivos_mudados_7d": 497,
+  "arquivos_mudados_7d": 501,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1659,
   "arquivos_codigo": 1007,
-  "linhas_codigo": 197122,
+  "linhas_codigo": 197185,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -488,7 +488,7 @@
   },
   "supabase/functions": {
    "arquivos": 129,
-   "linhas": 20766
+   "linhas": 20829
   },
   "tailwind.config.ts": {
    "arquivos": 1,

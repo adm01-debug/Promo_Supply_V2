@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1445a84cfb` · branch `main` · 2026-12-02 02:18 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e4204d2167` · branch `main` · 2026-12-02 02:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2574,7 +2574,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (3819 testes em 296 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3821 testes em 296 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2710,6 +2710,7 @@ _nenhum item encontrado_
 | `src/pages/dashboard/__tests__/ComprasDashboard.vencimento.test.tsx` | 9 | ComprasDashboard — vencimento das urgências · roda no fuso do Brasil (pré-condição do teste) · data_necessidade  · ComprasDashboard — distribuição de SLA … |
 | `src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx` | 9 | Pedidos - falha de carga nao vira lista vazia (QA 250) · mostra o erro da consulta e o botao de nova tentativa no lugar da lista · o botao de nova tentativa chama o refetch do hook · sem erro a lista renderiza normalmente … |
 | `supabase/functions/process-invoice-idp/filePath.test.ts` | 9 | aceita o caminho que o front grava · QA-023: recusa ponto codificado em percent (o desvio que passava) · QA-023: recusa percent em dupla codificacao e barra codificada · recusa travessia literal, caminho absoluto e barra invertida … |
+| `supabase/functions/receive-os-sync/create-solicitacao.test.ts` | 9 | a entrega nao manda numero: quem gera e o trigger do banco · numero em colisao e retentado: a entrega nao morre em 500 · reenvio idempotente devolve a solicitacao existente sem inserir de novo · erro que nao e colisao sobe na primeira tentativa … |
 | `src/components/compras/__tests__/anexosNaoEnviados.test.ts` | 8 | resumoAnexosNaoEnviados · um anexo que falhou sai com nome, quantidade e sem plural · varios anexos somam a quantidade e listam os nomes · sem tenant de upload o motivo e o login, nao o storage … |
 | `src/components/compras/__tests__/formulariosRotulos.test.tsx` | 8 | Campos de formulario com nome acessivel (etapa 237) · o modal de cotacao manual associa cada rotulo ao seu campo · nenhum rotulo do modal sobra sem destino · a etapa 1 nomeia os campos, o combobox de produto e o grupo de prioridade … |
 | `src/components/compras/__tests__/matrizAlcadaListasReais.test.tsx` | 8 | DynamicApprovalMatrix mostra pessoas e categorias reais · resolve aprovador, escalação e categoria pelos dados do banco · id sem perfil aparece como nao encontrado, nao como uuid cru · categoria ausente e dita removida; regra sem categoria vale para todas … |
@@ -2739,7 +2740,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/storageFiles.test.ts` | 7 | storageFiles · monta o caminho {tenant}/{usuário}/... exigido pelas policies · aceita o caminho salvo (formato atual) · extrai o caminho da URL pública antiga do mesmo bucket … |
 | `src/pages/historico/__tests__/historicoColors.test.ts` | 7 | COLORS · is an array · has 5 color entries · every entry is a non-empty string … |
 | `supabase/functions/_shared/security.timing.test.ts` | 7 | timingSafeEqualStr: iguais, diferentes e comprimentos distintos · verifyCronSecret aceita so o CRON_SECRET exato · verifyCronSecret sem CRON_SECRET aceita a service role key exata · verifyCronSecret sem nenhum segredo configurado e fail-closed … |
-| `supabase/functions/receive-os-sync/create-solicitacao.test.ts` | 7 | a entrega nao manda numero: quem gera e o trigger do banco · numero em colisao e retentado: a entrega nao morre em 500 · reenvio idempotente devolve a solicitacao existente sem inserir de novo · erro que nao e colisao sobe na primeira tentativa … |
 | `src/components/compras/__tests__/contractFornecedorId.test.tsx` | 6 | ContractModal grava o fornecedor do cadastro · oferece so os fornecedores ativos, com id real e sem sufixo de status · sem fornecedor escolhido nao salva e avisa · salva supplier_id com o id do cadastro e supplier_name como copia congelada … |
 | `src/components/compras/__tests__/formulariosRotulos2.test.tsx` | 6 | Campos de formulario com nome acessivel (etapa 238) · o modal de rejeicao associa o rotulo ao motivo · o modal de detalhes associa o rotulo ao comentario · o cadastro de fornecedor nomeia os campos, inclusive os dois selects e os ramos … |
 | `src/components/compras/__tests__/fornecedorModalRamos.test.tsx` | 6 | FornecedorModal — ramos de atuacao · adiciona um ramo pelo menu e mostra a etiqueta · remover e readicionar o MESMO ramo volta a funcionar (era o defeito) · o ramo ja adicionado sai da lista de opcoes … |
@@ -3152,6 +3152,7 @@ _nenhum item encontrado_
 | erro transitorio nao pode envenenar a chave, senao o retry do dispatcher | `supabase/functions/receive-os-sync/index.ts` |
 | * Regras de negocio que este arquivo garante: | `supabase/functions/receive-os-sync/mapping.ts` |
 | - `prioridade` = 'alta' para OS ja fechada: o material tem prazo de entrega | `supabase/functions/receive-os-sync/mapping.ts` |
+| quando esse e-mail nao tem perfil neste banco -- a entrega nao pode | `supabase/functions/receive-os-sync/mapping.ts` |
 | without those secrets it would crash with "supabaseUrl is required" or | `supabase/functions/run-audit/rls_test.ts` |
 | NAO habilite esta auditoria apenas cadastrando SUPABASE_SERVICE_ROLE_KEY: a leitura abaixo | `supabase/functions/run-audit/rls_test.ts` |
 | Data ilegivel nao pode virar "desativado": isso trancaria o usuario fora | `supabase/functions/scim-v2/active.ts` |

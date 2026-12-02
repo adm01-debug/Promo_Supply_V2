@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1445a84cfbaa8cfe665456a1dc96b6be181d29b8` (2026-12-01T23:12:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e4204d216749430f8616237c6404ebf9751a9832` (2026-12-01T23:22:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1659 |
 | arquivos_codigo | 1007 |
-| linhas_codigo | 197122 |
+| linhas_codigo | 197185 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -408,6 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-01 `e4204d2` fix(os-sync): solicitacao vinda da OS nasce com dono, nao com NULL (#647)
 - 2026-12-01 `1445a84` feat(xbz): status de retirada do pedido em coluna propria (#646)
 - 2026-12-01 `f7e30a8` fix(sistema): fecha RLS global, guard de workflow, paginacao e janela analitica (#645)
 - 2026-12-01 `85077aa` fix(banco): replay do historico volta a funcionar e as 2 ultimas leituras globais de public sao fechadas (#644)
@@ -422,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-30 `f2d5ecd` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#631)
 - 2026-11-28 `d534cc1` feat(devolucoes): lanca entrada no estoque quando o fornecedor recebe a devolucao (#623)
 - 2026-11-28 `217180e` chore(db): desagenda crons do catalogo SPOT e remove o espelho local (INT-01, 163-166) (#620)
-- 2026-11-28 `2c6facb` fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

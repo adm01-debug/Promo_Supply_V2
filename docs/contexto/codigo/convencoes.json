@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(os-sync): solicitacao vinda da OS nasce com dono, nao com NULL (#647)",
    "feat(xbz): status de retirada do pedido em coluna propria (#646)",
    "fix(sistema): fecha RLS global, guard de workflow, paginacao e janela analitica (#645)",
    "fix(banco): replay do historico volta a funcionar e as 2 ultimas leituras globais de public sao fechadas (#644)",
-   "fix(banco): tira as 3 versoes duplicadas que deixavam o Supabase Preview vermelho (#643)",
-   "fix: fecha escalacao de privilegio na aprovacao, 96 solicitacoes inalcancaveis, bloqueio de login so na tela e action_url livre (#641)"
+   "fix(banco): tira as 3 versoes duplicadas que deixavam o Supabase Preview vermelho (#643)"
   ]
  },
  "pr_template": null,

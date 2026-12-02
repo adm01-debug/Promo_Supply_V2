@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1445a84cfbaa8cfe665456a1dc96b6be181d29b8",
+  "sha": "e4204d216749430f8616237c6404ebf9751a9832",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-02 02:18 UTC",
+  "generated_at": "2026-12-02 02:26 UTC",
   "files_total": 1659,
   "code_files": 1483,
-  "code_lines": 238941,
+  "code_lines": 239004,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f7b8da29e23b6942",
+ "facts_hash": "d537f01d07f4ba82",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36313,7 +36313,7 @@
   {
    "module": "supabase/functions",
    "files": 129,
-   "lines": 20766,
+   "lines": 20829,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -44116,6 +44116,10 @@
    {
     "file": "supabase/functions/receive-os-sync/mapping.ts",
     "text": "- `prioridade` = 'alta' para OS ja fechada: o material tem prazo de entrega"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.ts",
+    "text": "quando esse e-mail nao tem perfil neste banco -- a entrega nao pode"
    },
    {
     "file": "supabase/functions/run-audit/rls_test.ts",
@@ -74777,6 +74781,14 @@
    {
     "file": "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
     "name": "colisao de numero fica no log como evento auditavel"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
+    "name": "solicitante resolvido vai na linha: a solicitacao nasce com dono"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
+    "name": "sem solicitante resolvido grava null, e nao omite a coluna"
    },
    {
     "file": "supabase/functions/receive-os-sync/mapping.test.ts",
@@ -123959,7 +123971,7 @@
   },
   "supabase/functions/receive-os-sync/create-solicitacao.test.ts": {
    "path": "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
-   "lines": 184,
+   "lines": 208,
    "is_test": true,
    "params": [
     {
@@ -123974,12 +123986,14 @@
     "erro que nao e colisao sobe na primeira tentativa",
     "colisao que nao cede desiste depois de 5 tentativas",
     "banco sem o trigger: cai no RPC e entrega mesmo com a migration pendente",
-    "colisao de numero fica no log como evento auditavel"
+    "colisao de numero fica no log como evento auditavel",
+    "solicitante resolvido vai na linha: a solicitacao nasce com dono",
+    "sem solicitante resolvido grava null, e nao omite a coluna"
    ]
   },
   "supabase/functions/receive-os-sync/create-solicitacao.ts": {
    "path": "supabase/functions/receive-os-sync/create-solicitacao.ts",
-   "lines": 90,
+   "lines": 92,
    "exports": [
     "function createSolicitacao"
    ],
@@ -124017,7 +124031,7 @@
   },
   "supabase/functions/receive-os-sync/index.ts": {
    "path": "supabase/functions/receive-os-sync/index.ts",
-   "lines": 207,
+   "lines": 237,
    "tables": [
     {
      "table": "profiles",
@@ -124030,11 +124044,16 @@
     {
      "table": "tenants",
      "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
     }
    ],
    "table_cols": {
     "profiles": [
      "email",
+     "id",
      "tenant_id"
     ],
     "user_tenants": [
@@ -124114,7 +124133,7 @@
   },
   "supabase/functions/receive-os-sync/mapping.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.ts",
-   "lines": 179,
+   "lines": 186,
    "exports": [
     "interface OsPayload",
     "interface OsEventBody",
@@ -124153,7 +124172,8 @@
    ],
    "rule_comments": [
     "* Regras de negocio que este arquivo garante:",
-    "- `prioridade` = 'alta' para OS ja fechada: o material tem prazo de entrega"
+    "- `prioridade` = 'alta' para OS ja fechada: o material tem prazo de entrega",
+    "quando esse e-mail nao tem perfil neste banco -- a entrega nao pode"
    ],
    "calc_fns": [
     {
@@ -128124,10 +128144,22 @@
   }
  },
  "git": {
-  "sha": "1445a84cfbaa8cfe665456a1dc96b6be181d29b8",
+  "sha": "e4204d216749430f8616237c6404ebf9751a9832",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "e4204d2",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(os-sync): solicitacao vinda da OS nasce com dono, nao com NULL (#647)",
+    "files": [
+     "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
+     "supabase/functions/receive-os-sync/create-solicitacao.ts",
+     "supabase/functions/receive-os-sync/index.ts",
+     "supabase/functions/receive-os-sync/mapping.ts"
+    ]
+   },
    {
     "sha": "1445a84",
     "date": "2026-12-01",
@@ -128581,15 +128613,6 @@
     "subject": "chore(progresso): 21 etapas com PR aberta passam a [A] e citam a PR (#607)",
     "files": [
      "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "e623754",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(db): neg10 volta a ser idempotente e aplicavel (policy ja existia em prod) (#610)",
-    "files": [
-     "supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql"
     ]
    }
   ],
