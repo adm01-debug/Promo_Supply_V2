@@ -4,7 +4,7 @@
 |---|---|
 | nome | punchout-receive |
 | status | ACTIVE |
-| versão | 43 |
+| versão | 44 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/punchout-receive/index.ts |
 | import_map |  |

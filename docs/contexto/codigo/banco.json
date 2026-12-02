@@ -12589,7 +12589,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 23,
+   "usada_no_front": 24,
    "usada_em_edges": [
     "check-sla-alerts",
     "escalate-solicitacao",
@@ -13442,7 +13442,7 @@
      "display_name"
     ]
    },
-   "usada_no_front": 12,
+   "usada_no_front": 13,
    "usada_em_edges": [
     "_shared",
     "check-cotacao-followup",

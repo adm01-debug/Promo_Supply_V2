@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (942)",
+   "TypeScript (950)",
    "SQL (476)",
    "Markdown (102)",
    "JavaScript (74)",
@@ -459,7 +459,8 @@
     "main"
    ],
    "jobs": [
-    "notificar"
+    "notificar",
+    "resolver"
    ],
    "permissoes": [],
    "scripts_usados": [],

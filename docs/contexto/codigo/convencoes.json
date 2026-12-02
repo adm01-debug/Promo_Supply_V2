@@ -22,9 +22,9 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (259)",
-   "outro (47)",
-   "co-localizado (*.test) (46)"
+   "co-localizado (__tests__) (266)",
+   "co-localizado (*.test) (47)",
+   "outro (47)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(contratos): nao diz que gerou o PDF quando o navegador bloqueia a janela (#667)",
-   "fix(ordem): bloqueia desconto maior que o subtotal na emissao da ordem (#665)",
-   "fix(spot): tira o toast de erro que aparecia a cada carregamento do catalogo SPOT (#664)",
-   "docs(seguranca): README e SECURITY param de prometer protecao que o projeto nao tem (#662)",
-   "docs(agentes): o apply de migration acontece no merge, nao por dispatch (#661)"
+   "ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)",
+   "test(workflow-engine): fuzz não deixa fluxo real em produção se a edge regredir (#680)",
+   "fix(solicitacao): nao envia solicitacao quando a checagem de saldo falhou (#669)",
+   "fix(aprovacao): card de etapa escalada deixa de mostrar valor zero e numero inventado (#670)",
+   "fix(aprovacao): etapa nao fecha anunciando sucesso sem ter gravado (#673)"
   ]
  },
  "pr_template": null,

@@ -422,8 +422,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 106,
-   "testes": 39,
-   "linhas": 26555,
+   "testes": 42,
+   "linhas": 26617,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1448,7 +1448,7 @@
   {
    "modulo": "components/security",
    "arquivos": 16,
-   "testes": 3,
+   "testes": 4,
    "linhas": 3460,
    "itens_menu": [],
    "telas": [],
@@ -2462,7 +2462,7 @@
    "modulo": "hooks",
    "arquivos": 63,
    "testes": 0,
-   "linhas": 12356,
+   "linhas": 12422,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2869,7 +2869,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 46,
+   "testes": 47,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3516,7 +3516,7 @@
   {
    "modulo": "pages/admin",
    "arquivos": 14,
-   "testes": 5,
+   "testes": 6,
    "linhas": 6315,
    "itens_menu": [
     "Dep. Health",
@@ -4098,7 +4098,7 @@
   {
    "modulo": "pages/catalogo-spot",
    "arquivos": 6,
-   "testes": 7,
+   "testes": 8,
    "linhas": 1448,
    "itens_menu": [],
    "telas": [],
@@ -5330,7 +5330,7 @@
    "modulo": "pages/gerar-ordem",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 896,
+   "linhas": 972,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5385,6 +5385,7 @@
     "edges": [],
     "tabelas": [
      "fornecedores",
+     "pedidos",
      "solicitacoes",
      "tenants"
     ],
@@ -8046,7 +8047,7 @@
   {
    "modulo": "tests",
    "arquivos": 0,
-   "testes": 8,
+   "testes": 9,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

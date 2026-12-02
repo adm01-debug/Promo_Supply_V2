@@ -2,11 +2,46 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cb876d3dc65e5dd41a73a1d76c44e0f816d70493",
+  "commit": "133c238409c56d2e210b4d2c641e768d2468cf2a",
   "branch": "main",
-  "data_commit": "2026-12-02T11:40:18-03:00",
+  "data_commit": "2026-12-02T13:49:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "133c238",
+    "data": "2026-12-02",
+    "assunto": "ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)"
+   },
+   {
+    "sha": "2536bc5",
+    "data": "2026-12-02",
+    "assunto": "test(workflow-engine): fuzz não deixa fluxo real em produção se a edge regredir (#680)"
+   },
+   {
+    "sha": "1cd641e",
+    "data": "2026-12-02",
+    "assunto": "fix(solicitacao): nao envia solicitacao quando a checagem de saldo falhou (#669)"
+   },
+   {
+    "sha": "3b99d12",
+    "data": "2026-12-02",
+    "assunto": "fix(aprovacao): card de etapa escalada deixa de mostrar valor zero e numero inventado (#670)"
+   },
+   {
+    "sha": "1d62c04",
+    "data": "2026-12-02",
+    "assunto": "fix(aprovacao): etapa nao fecha anunciando sucesso sem ter gravado (#673)"
+   },
+   {
+    "sha": "57bf5d5",
+    "data": "2026-12-02",
+    "assunto": "fix(ordem): impede segunda ordem de compra para a mesma solicitacao (#666)"
+   },
+   {
+    "sha": "c7aa3da",
+    "data": "2026-12-02",
+    "assunto": "test(regressao): guarda as quatro correcoes desta sessao que subiram sem teste (#675)"
+   },
    {
     "sha": "cb876d3",
     "data": "2026-12-02",
@@ -96,52 +131,17 @@
     "sha": "f6fb6b1",
     "data": "2026-12-01",
     "assunto": "chore(repo): tira o deno.lock da main e ignora o arquivo gerado (#648)"
-   },
-   {
-    "sha": "e4204d2",
-    "data": "2026-12-01",
-    "assunto": "fix(os-sync): solicitacao vinda da OS nasce com dono, nao com NULL (#647)"
-   },
-   {
-    "sha": "1445a84",
-    "data": "2026-12-01",
-    "assunto": "feat(xbz): status de retirada do pedido em coluna propria (#646)"
-   },
-   {
-    "sha": "f7e30a8",
-    "data": "2026-12-01",
-    "assunto": "fix(sistema): fecha RLS global, guard de workflow, paginacao e janela analitica (#645)"
-   },
-   {
-    "sha": "85077aa",
-    "data": "2026-12-01",
-    "assunto": "fix(banco): replay do historico volta a funcionar e as 2 ultimas leituras globais de public sao fechadas (#644)"
-   },
-   {
-    "sha": "059ab44",
-    "data": "2026-12-01",
-    "assunto": "fix(banco): tira as 3 versoes duplicadas que deixavam o Supabase Preview vermelho (#643)"
-   },
-   {
-    "sha": "488701e",
-    "data": "2026-12-01",
-    "assunto": "fix: fecha escalacao de privilegio na aprovacao, 96 solicitacoes inalcancaveis, bloqueio de login so na tela e action_ur"
-   },
-   {
-    "sha": "daae34c",
-    "data": "2026-12-01",
-    "assunto": "chore(db): sincronizar types.ts derivado do banco [auto] (#640)"
    }
   ],
-  "arquivos_mudados_7d": 531,
+  "arquivos_mudados_7d": 536,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 228
+    "mudancas": 239
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 215
+    "mudancas": 208
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "AGENTS.md",
@@ -169,27 +169,27 @@
    },
    {
     "pasta": "src/pages/catalogo-spot",
-    "mudancas": 32
+    "mudancas": 33
+   },
+   {
+    "pasta": "src/pages/admin",
+    "mudancas": 28
    },
    {
     "pasta": "src/features/solicitacoes",
     "mudancas": 27
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 27
-   },
-   {
-    "pasta": "src/features/auth",
-    "mudancas": 26
-   },
-   {
     "pasta": "src/components/security",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "src/features/pedidos",
     "mudancas": 25
+   },
+   {
+    "pasta": "src/features/auth",
+    "mudancas": 24
    },
    {
     "pasta": "src/pages/historico",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 215
+    "mudancas": 208
    },
    {
     "arquivo": "AGENTS.md",
@@ -222,15 +222,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/hooks/useDevolucoes.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 9
    },
    {
     "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/hooks/useDevolucoes.ts",
     "mudancas": 9
    },
    {
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/historico/HistoricoCompras.tsx",
     "mudancas": 7
    },
@@ -286,15 +290,11 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/compras/PendingApprovalsList.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/features/auth/hooks/useAuth.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1672,
-  "arquivos_codigo": 1019,
-  "linhas_codigo": 199737,
+  "arquivos_total": 1680,
+  "arquivos_codigo": 1027,
+  "linhas_codigo": 200593,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 147,
   "migrations": 399,
   "cron_jobs": 80,
-  "testes": 362,
+  "testes": 370,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 102
@@ -427,16 +427,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 297,
-   "linhas": 54069
+   "arquivos": 301,
+   "linhas": 54467
   },
   "src/features": {
    "arquivos": 106,
    "linhas": 13083
   },
   "src/hooks": {
-   "arquivos": 109,
-   "linhas": 18686
+   "arquivos": 110,
+   "linhas": 18818
   },
   "src/i18n": {
    "arquivos": 3,
@@ -455,8 +455,8 @@
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 169,
-   "linhas": 37758
+   "arquivos": 171,
+   "linhas": 38019
   },
   "src/routes": {
    "arquivos": 2,
@@ -479,8 +479,8 @@
    "linhas": 16
   },
   "src/tests": {
-   "arquivos": 8,
-   "linhas": 1064
+   "arquivos": 9,
+   "linhas": 1110
   },
   "src/types": {
    "arquivos": 3,
@@ -488,7 +488,7 @@
   },
   "supabase/functions": {
    "arquivos": 129,
-   "linhas": 20829
+   "linhas": 20848
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -597,16 +597,16 @@
    "linhas": 830
   },
   {
+   "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+   "linhas": 781
+  },
+  {
    "arquivo": "supabase/functions/spot-proxy/index.ts",
    "linhas": 771
   },
   {
    "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
    "linhas": 745
-  },
-  {
-   "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "linhas": 725
   },
   {
    "arquivo": "src/pages/admin/ERPConnections.tsx",
@@ -625,12 +625,12 @@
    "linhas": 676
   },
   {
-   "arquivo": "src/components/ui/sidebar.tsx",
-   "linhas": 638
+   "arquivo": "src/hooks/useApprovalWorkflow.ts",
+   "linhas": 670
   },
   {
-   "arquivo": "src/hooks/useApprovalWorkflow.ts",
-   "linhas": 625
+   "arquivo": "src/components/ui/sidebar.tsx",
+   "linhas": 638
   },
   {
    "arquivo": "src/components/compras/ComparadorCotacoes.tsx",
@@ -651,7 +651,7 @@
  ],
  "qualidade": {
   "any": 168,
-  "console_log": 99,
+  "console_log": 100,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,

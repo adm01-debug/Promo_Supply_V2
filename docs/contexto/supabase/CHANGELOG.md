@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 17:57 UTC
+
+- **edge functions** alterado (5): `dependency-health`, `punchout-receive`, `scim-v2`, `spot-api`, `webauthn-authenticate`
+- **functions** alterado (1): `public.guard_pedido_item_congelado()`
+
 ## 2026-12-02 13:43 UTC
 
 - **functions** adicionado (1): `public.guard_pedido_item_congelado()`

@@ -407,9 +407,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1796178165853,
+        "updated_at": 1796227907551,
         "verify_jwt": false,
-        "version": 47
+        "version": 50
       },
       {
         "created_at": 1795210713630,
@@ -587,9 +587,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1796178165853,
+        "updated_at": 1796230199068,
         "verify_jwt": false,
-        "version": 43
+        "version": 44
       },
       {
         "created_at": 1785935848102,
@@ -635,9 +635,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1796178165853,
+        "updated_at": 1796230199068,
         "verify_jwt": false,
-        "version": 46
+        "version": 49
       },
       {
         "created_at": 1785935903898,
@@ -659,9 +659,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1796178165853,
+        "updated_at": 1796230199068,
         "verify_jwt": false,
-        "version": 38
+        "version": 41
       },
       {
         "created_at": 1785935930982,
@@ -707,9 +707,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1796178165853,
+        "updated_at": 1796230199068,
         "verify_jwt": false,
-        "version": 38
+        "version": 41
       },
       {
         "created_at": 1785935893295,
@@ -37792,8 +37792,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [

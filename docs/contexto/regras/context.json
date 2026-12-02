@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "cb876d3dc65e5dd41a73a1d76c44e0f816d70493",
+  "sha": "133c238409c56d2e210b4d2c641e768d2468cf2a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-02 17:03 UTC",
-  "files_total": 1673,
-  "code_files": 1497,
-  "code_lines": 241841,
+  "generated_at": "2026-12-02 17:58 UTC",
+  "files_total": 1681,
+  "code_files": 1505,
+  "code_lines": 242697,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ed3583c1451c35d1",
+ "facts_hash": "9f246c7e205ca4e6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 482,
+   ".ts": 485,
    ".sql": 476,
-   ".tsx": 460,
+   ".tsx": 465,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -33877,7 +33877,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 334,
+  "components_count": 338,
   "hooks": [
    {
     "name": "useContacts",
@@ -34972,8 +34972,8 @@
   },
   {
    "module": "src/components",
-   "files": 297,
-   "lines": 54069,
+   "files": 301,
+   "lines": 54467,
    "tables": [
     "approval_workflows",
     "blocked_countries",
@@ -35581,8 +35581,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 109,
-   "lines": 18686,
+   "files": 110,
+   "lines": 18818,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -36003,8 +36003,8 @@
   },
   {
    "module": "src/pages",
-   "files": 169,
-   "lines": 37758,
+   "files": 171,
+   "lines": 38019,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -36163,6 +36163,7 @@
     "src/pages/admin/__tests__/SourcingPipeline.kpis.test.tsx",
     "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
     "src/pages/admin-telemetria/AdminTelemetria.tsx",
     "src/pages/admin-telemetria/telemetriaHelpers.ts",
     "src/pages/admin-telemetria/__tests__/telemetriaHelpers.test.ts",
@@ -36190,6 +36191,7 @@
     "src/pages/catalogo-spot/spotHelpers.ts",
     "src/pages/catalogo-spot/useSpotCatalog.ts",
     "src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts",
+    "src/pages/catalogo-spot/__tests__/catalogoSpotSemLoginNoMount.test.tsx",
     "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
     "src/pages/catalogo-spot/__tests__/spotCatalogTab.debounce.test.tsx",
     "src/pages/catalogo-spot/__tests__/spotCatalogTab.estoqueOrigem.test.tsx",
@@ -36214,9 +36216,7 @@
     "src/pages/catalogo-xbz/__tests__/xbzPagamento.test.ts",
     "src/pages/catalogo-xbz/__tests__/xbzPortador.test.ts",
     "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-    "src/pages/compliance/ComplianceDashboard.tsx",
-    "src/pages/compliance/complianceHelpers.ts",
-    "src/pages/compliance/__tests__/complianceHelpers.test.ts"
+    "src/pages/compliance/ComplianceDashboard.tsx"
    ]
   },
   {
@@ -36346,8 +36346,8 @@
   },
   {
    "module": "src/tests",
-   "files": 8,
-   "lines": 1064,
+   "files": 9,
+   "lines": 1110,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36376,6 +36376,7 @@
     "src/tests/integration/contract-validation.test.ts",
     "src/tests/integration/supabase-db.test.ts",
     "src/tests/regras/comprasNaoEscreveProduto.test.ts",
+    "src/tests/regras/paginaNaoDuplicaLayout.test.ts",
     "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
     "src/tests/spot/spotApi.test.ts"
    ]
@@ -36406,7 +36407,7 @@
   {
    "module": "supabase/functions",
    "files": 129,
-   "lines": 20829,
+   "lines": 20848,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -37655,6 +37656,7 @@
      "src/hooks/usePurchaseHistory.ts",
      "src/pages/acompanhamento/Acompanhamento.tsx",
      "src/pages/documentos/DocumentosFiscais.tsx",
+     "src/pages/gerar-ordem/GerarOrdem.tsx",
      "src/pages/portal-fornecedor/portalFornecedorData.ts",
      "src/pages/recebimento/RecebimentoOffline.tsx",
      "src/pages/recebimento/pedidoComplementar.ts",
@@ -37734,6 +37736,7 @@
      "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
      "src/features/solicitacoes/hooks/useNomesDeGestor.ts",
      "src/features/solicitacoes/hooks/usePessoasDaEmpresa.ts",
+     "src/hooks/useApprovalWorkflow.ts",
      "src/hooks/useBuyerPerformanceData.ts",
      "src/lib/storageFiles.ts",
      "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
@@ -37936,6 +37939,7 @@
      "supabase/functions/receive-os-sync/create-solicitacao.ts"
     ],
     "ref": [
+     "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
      "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
      "supabase/functions/punchout-receive/index.ts"
     ],
@@ -41332,14 +41336,6 @@
     "msg": " className="
    },
    {
-    "file": "src/components/compras/PendingApprovalsList.tsx",
-    "msg": "Erro ao aprovar solicitação"
-   },
-   {
-    "file": "src/components/compras/PendingApprovalsList.tsx",
-    "msg": "Erro ao rejeitar solicitação"
-   },
-   {
     "file": "src/components/compras/PriceComparator.tsx",
     "msg": "Erro na comparação"
    },
@@ -42541,7 +42537,15 @@
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "msg": "\n                    className="
+   },
+   {
+    "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "msg": " className="
+   },
+   {
+    "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "msg": "${lista} — emitir outra consumiria o orçamento de novo. Para comprar o saldo de um recebimento parcial, use o pedido complementar na tela de Recebimento."
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -43581,6 +43585,10 @@
    },
    {
     "file": "src/hooks/useApprovalWorkflow.ts",
+    "text": "O nome e complemento: sem ele o card ainda mostra numero, valor e prazo."
+   },
+   {
+    "file": "src/hooks/useApprovalWorkflow.ts",
     "text": "recuperavel pelo painel de DLQ em /aprovacoes assim que existir regra"
    },
    {
@@ -43938,6 +43946,10 @@
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "text": "Desconto Editável */}"
+   },
+   {
+    "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "text": "* A regra mora aqui, e nao no `.neq()` da consulta, para ficar testavel: era"
    },
    {
     "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
@@ -56180,6 +56192,12 @@
     "kind": "filtra"
    },
    {
+    "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "field": "status",
+    "value": "cancelado",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/historico/HistoricoCompras.tsx",
     "field": "type",
     "value": "month",
@@ -60878,6 +60896,18 @@
     "name": "avisa na tela quantos anexos nao subiram"
    },
    {
+    "file": "src/components/compras/__tests__/aprovacaoNaoFechaSemGravar.test.tsx",
+    "name": "PendingApprovalsList - gravacao recusada (QA J3-12)"
+   },
+   {
+    "file": "src/components/compras/__tests__/aprovacaoNaoFechaSemGravar.test.tsx",
+    "name": "mantem o modal aberto quando a aprovacao nao foi gravada"
+   },
+   {
+    "file": "src/components/compras/__tests__/aprovacaoNaoFechaSemGravar.test.tsx",
+    "name": "fecha o modal quando a aprovacao foi gravada"
+   },
+   {
     "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
     "name": "BulkPlanningConsole - valor em reais so quando ha dado real"
    },
@@ -61370,6 +61400,38 @@
     "name": "regra com aprovador real e salva"
    },
    {
+    "file": "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+    "name": "motivoParaNaoEnviarSolicitacao (QA J1-07)"
+   },
+   {
+    "file": "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+    "name": "recusa quando a consulta de saldo nao devolveu resposta"
+   },
+   {
+    "file": "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+    "name": "recusa quando o centro de custo nao tem saldo"
+   },
+   {
+    "file": "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+    "name": "libera quando o orcamento respondeu que ha saldo"
+   },
+   {
+    "file": "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+    "name": "libera a solicitacao sem centro de custo ou sem valor, que nao passa pelo orcamento"
+   },
+   {
+    "file": "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+    "name": "NovaSolicitacaoModal - a recusa esta ligada na tela (QA J1-07)"
+   },
+   {
+    "file": "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+    "name": "o FINALIZAR fica bloqueado quando a checagem de saldo falhou"
+   },
+   {
+    "file": "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+    "name": "o handleSubmit consulta o orcamento antes do insert, e nao depois"
+   },
+   {
     "file": "src/components/compras/__tests__/pendingApprovalsA11y.test.tsx",
     "name": "PendingApprovalsList acessibilidade (UX-04 1/4)"
    },
@@ -61380,6 +61442,22 @@
    {
     "file": "src/components/compras/__tests__/pendingApprovalsA11y.test.tsx",
     "name": "nao sobra botao so-icone sem nome no cartao da aprovacao"
+   },
+   {
+    "file": "src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx",
+    "name": "PendingApprovalsList - etapa de workflow escalado (QA J3-18/J3-19)"
+   },
+   {
+    "file": "src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx",
+    "name": "mostra o valor real, nao R$ 0,00"
+   },
+   {
+    "file": "src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx",
+    "name": "mostra o numero da solicitacao, nao um pedaco do id do workflow"
+   },
+   {
+    "file": "src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx",
+    "name": "mostra quem pediu e a categoria, em vez de \\"
    },
    {
     "file": "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx",
@@ -63108,6 +63186,22 @@
    {
     "file": "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
     "name": "botao Adicionar Passkey fica desabilitado"
+   },
+   {
+    "file": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
+    "name": "PasskeyManager - o que o usuario ve nao promete login sem senha"
+   },
+   {
+    "file": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
+    "name": "manda usar e-mail/senha e diz que a verificacao no servidor esta pendente"
+   },
+   {
+    "file": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
+    "name": "mantem o registro de passkey desabilitado enquanto o login nao funciona"
+   },
+   {
+    "file": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
+    "name": "nao afirma em nenhum lugar visivel que o usuario podera entrar sem senha"
    },
    {
     "file": "src/components/security/__tests__/permissionChanges.test.ts",
@@ -66658,6 +66752,22 @@
     "name": "anuncia sucesso quando a sessao existe de verdade"
    },
    {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
+    "name": "useWorkflowDLQ - estado compartilhado na pagina (QA J3-12)"
+   },
+   {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
+    "name": "o painel ve na hora a entrada que outra instancia empurrou"
+   },
+   {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
+    "name": "remover por uma instancia tira da outra, sem recarregar"
+   },
+   {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
+    "name": "limpar o DLQ numa instancia limpa em todas"
+   },
+   {
     "file": "src/hooks/__tests__/useWorkflowDLQ.test.ts",
     "name": "useWorkflowDLQ"
    },
@@ -70082,6 +70192,18 @@
     "name": "generic runbook has symptom and impact"
    },
    {
+    "file": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
+    "name": "ERPConnections - stub do erp-sync nao vira sucesso (PR #654)"
+   },
+   {
+    "file": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
+    "name": "resposta 2xx com status "
+   },
+   {
+    "file": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
+    "name": "status de sucesso de verdade continua passando"
+   },
+   {
     "file": "src/pages/admin-telemetria/__tests__/telemetriaHelpers.test.ts",
     "name": "formatDuration"
    },
@@ -70516,6 +70638,14 @@
    {
     "file": "src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts",
     "name": "sem colecao vinda do PIM o produto continua no recorte SPOT da tela"
+   },
+   {
+    "file": "src/pages/catalogo-spot/__tests__/catalogoSpotSemLoginNoMount.test.tsx",
+    "name": "CatalogoSpot - nao tenta login da SPOT ao abrir (PR #664)"
+   },
+   {
+    "file": "src/pages/catalogo-spot/__tests__/catalogoSpotSemLoginNoMount.test.tsx",
+    "name": "nao chama testConnection no mount"
    },
    {
     "file": "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
@@ -71956,6 +72086,26 @@
    {
     "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
     "name": "nao inventa valor unitario quando a cotacao veio zerada"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "ocsQueImpedemNovaOrdem"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "nenhuma ordem: nao impede"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "OC cancelada nao impede (a compra precisa poder ser refeita)"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "qualquer outro status impede"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "mistura: devolve so as que impedem, preservando a ordem"
    },
    {
     "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
@@ -74272,6 +74422,18 @@
    {
     "file": "src/tests/regras/comprasNaoEscreveProduto.test.ts",
     "name": "o detector funciona (nao passa vazio por engano)"
+   },
+   {
+    "file": "src/tests/regras/paginaNaoDuplicaLayout.test.ts",
+    "name": "nenhuma pagina renderiza MainLayout (o Shell ja renderiza)"
+   },
+   {
+    "file": "src/tests/regras/paginaNaoDuplicaLayout.test.ts",
+    "name": "o Shell continua sendo o unico lugar que renderiza o layout"
+   },
+   {
+    "file": "src/tests/regras/paginaNaoDuplicaLayout.test.ts",
+    "name": "nenhum arquivo de src/pages abre a tag <MainLayout"
    },
    {
     "file": "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
@@ -85001,6 +85163,7 @@
      "cancelado": [
       "compara:src/components/pagamentos/PagamentoFinancialDashboard.tsx",
       "compara:src/components/pedidos/PedidoMobileCard.tsx",
+      "compara:src/pages/gerar-ordem/gerarOrdemHelpers.ts",
       "compara:src/pages/pagamentos/Pagamentos.tsx",
       "compara:src/pages/pedidos/PedidoDetailsDialog.tsx",
       "filtra:supabase/functions/weekly-summary-report/index.ts"
@@ -100384,10 +100547,11 @@
   },
   "src/components/compras/NovaSolicitacaoModal.tsx": {
    "path": "src/components/compras/NovaSolicitacaoModal.tsx",
-   "lines": 532,
+   "lines": 576,
    "exports": [
     "interface AvisoAnexosNaoEnviados",
     "const resumoAnexosNaoEnviados",
+    "const motivoParaNaoEnviarSolicitacao",
     "function NovaSolicitacaoModal"
    ],
    "tables": [
@@ -100585,14 +100749,12 @@
   },
   "src/components/compras/PendingApprovalsList.tsx": {
    "path": "src/components/compras/PendingApprovalsList.tsx",
-   "lines": 559,
+   "lines": 567,
    "exports": [
     "const PendingApprovalsList"
    ],
    "errors": [
-    " className=",
-    "Erro ao aprovar solicitação",
-    "Erro ao rejeitar solicitação"
+    " className="
    ],
    "status_values": [
     {
@@ -101704,6 +101866,25 @@
     "avisa na tela quantos anexos nao subiram"
    ]
   },
+  "src/components/compras/__tests__/aprovacaoNaoFechaSemGravar.test.tsx": {
+   "path": "src/components/compras/__tests__/aprovacaoNaoFechaSemGravar.test.tsx",
+   "lines": 100,
+   "is_test": true,
+   "transition_maps": [
+    {
+     "name": "workflow",
+     "body": "id: \"wf-1\", solicitacao_id: \"sol-1\", valor: 1500, created_at: \"2026-03-01T10:00:00.000Z\", prazo_limite: \"2026-03-10T12:00:00.000Z\", total_etapas: 1, solicitacoes: { numero: \"SOL-1\", titulo: \"Compra de uniformes\", prioridade: \"normal\" }, categorias: { nome: \"Uniformes\" },"
+    }
+   ],
+   "rule_comments": [
+    "A decisao nao foi registrada: o modal nao pode se fechar como se tivesse sido."
+   ],
+   "tests": [
+    "PendingApprovalsList - gravacao recusada (QA J3-12)",
+    "mantem o modal aberto quando a aprovacao nao foi gravada",
+    "fecha o modal quando a aprovacao foi gravada"
+   ]
+  },
   "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx": {
    "path": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
    "lines": 312,
@@ -101860,7 +102041,7 @@
   },
   "src/components/compras/__tests__/formulariosRotulos.test.tsx": {
    "path": "src/components/compras/__tests__/formulariosRotulos.test.tsx",
-   "lines": 169,
+   "lines": 170,
    "is_test": true,
    "errors": [
     ").map((a) => a.id)).toEqual(["
@@ -101969,9 +102150,30 @@
     "regra com aprovador real e salva"
    ]
   },
+  "src/components/compras/__tests__/orcamentoNaoChecado.test.ts": {
+   "path": "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "solicitacoes",
+     "op": "ref"
+    }
+   ],
+   "tests": [
+    "motivoParaNaoEnviarSolicitacao (QA J1-07)",
+    "recusa quando a consulta de saldo nao devolveu resposta",
+    "recusa quando o centro de custo nao tem saldo",
+    "libera quando o orcamento respondeu que ha saldo",
+    "libera a solicitacao sem centro de custo ou sem valor, que nao passa pelo orcamento",
+    "NovaSolicitacaoModal - a recusa esta ligada na tela (QA J1-07)",
+    "o FINALIZAR fica bloqueado quando a checagem de saldo falhou",
+    "o handleSubmit consulta o orcamento antes do insert, e nao depois"
+   ]
+  },
   "src/components/compras/__tests__/pendingApprovalsA11y.test.tsx": {
    "path": "src/components/compras/__tests__/pendingApprovalsA11y.test.tsx",
-   "lines": 64,
+   "lines": 65,
    "is_test": true,
    "tests": [
     "PendingApprovalsList acessibilidade (UX-04 1/4)",
@@ -101979,9 +102181,26 @@
     "nao sobra botao so-icone sem nome no cartao da aprovacao"
    ]
   },
+  "src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx": {
+   "path": "src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx",
+   "lines": 91,
+   "is_test": true,
+   "transition_maps": [
+    {
+     "name": "workflowEscalado",
+     "body": "id: \"wf-escalado\", solicitacao_id: \"sol-77\", status: \"escalated\", valor: 48250, created_at: \"2026-03-01T10:00:00.000Z\", prazo_limite: \"2026-03-10T12:00:00.000Z\", total_etapas: 3, solicitacoes: { numero: \"SOL-0077\", titulo: \"Reposicao de mochilas\", prioridade: \"normal\", solicitante_id: \"u-9\", solicitante: { full_name: \"Carla Dias\" }, }, categorias: { nome: \"Mochilas\" },"
+    }
+   ],
+   "tests": [
+    "PendingApprovalsList - etapa de workflow escalado (QA J3-18/J3-19)",
+    "mostra o valor real, nao R$ 0,00",
+    "mostra o numero da solicitacao, nao um pedaco do id do workflow",
+    "mostra quem pediu e a categoria, em vez de \\"
+   ]
+  },
   "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx": {
    "path": "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx",
-   "lines": 106,
+   "lines": 107,
    "is_test": true,
    "errors": [
     ")).not.toBeInTheDocument();\n  });\n\n  it(",
@@ -101998,7 +102217,7 @@
   },
   "src/components/compras/__tests__/pendingApprovalsHistorico.test.tsx": {
    "path": "src/components/compras/__tests__/pendingApprovalsHistorico.test.tsx",
-   "lines": 121,
+   "lines": 122,
    "is_test": true,
    "transition_maps": [
     {
@@ -103435,7 +103654,7 @@
   },
   "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx": {
    "path": "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-   "lines": 486,
+   "lines": 496,
    "exports": [
     "function Step1Identification",
     "function Step2Specifications",
@@ -104660,6 +104879,20 @@
     "PasskeyManager / anuncio honesto (SEC-11)",
     "nao promete login por biometria enquanto o servidor recusa",
     "botao Adicionar Passkey fica desabilitado"
+   ]
+  },
+  "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx": {
+   "path": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "rule_comments": [
+    "escrever: a PR #662 mudou apenas um <li> DENTRO do dialogo de registro, e esse"
+   ],
+   "tests": [
+    "PasskeyManager - o que o usuario ve nao promete login sem senha",
+    "manda usar e-mail/senha e diz que a verificacao no servidor esta pendente",
+    "mantem o registro de passkey desabilitado enquanto o login nao funciona",
+    "nao afirma em nenhum lugar visivel que o usuario podera entrar sem senha"
    ]
   },
   "src/components/security/__tests__/permissionChanges.test.ts": {
@@ -107982,7 +108215,7 @@
   },
   "src/hooks/approvalWorkflowTypes.ts": {
    "path": "src/hooks/approvalWorkflowTypes.ts",
-   "lines": 92,
+   "lines": 93,
    "exports": [
     "interface ApprovalRule",
     "interface ApprovalDelegation",
@@ -108309,11 +108542,15 @@
   },
   "src/hooks/useApprovalWorkflow.ts": {
    "path": "src/hooks/useApprovalWorkflow.ts",
-   "lines": 625,
+   "lines": 670,
    "exports": [
     "const useApprovalWorkflow"
    ],
    "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
     {
      "table": "approval_workflows",
      "op": "select"
@@ -108432,6 +108669,10 @@
     }
    ],
    "table_cols": {
+    "profiles": [
+     "full_name",
+     "id"
+    ],
     "approval_workflows": [
      "escalado_em",
      "id",
@@ -108588,6 +108829,7 @@
    "rule_comments": [
     "Business logic lives in focused sub-hooks:",
     "Falha de leitura nao pode virar \"nada pendente\" (QA 251): os fetches abaixo",
+    "O nome e complemento: sem ele o card ainda mostra numero, valor e prazo.",
     "recuperavel pelo painel de DLQ em /aprovacoes assim que existir regra",
     "Rule/delegation mutations"
    ],
@@ -111130,7 +111372,7 @@
   },
   "src/hooks/useWorkflowDLQ.ts": {
    "path": "src/hooks/useWorkflowDLQ.ts",
-   "lines": 135,
+   "lines": 155,
    "exports": [
     "type WorkflowDLQOperationType",
     "interface WorkflowDLQEntry",
@@ -111976,6 +112218,17 @@
     "nao anuncia sucesso quando o OTP falha",
     "nao anuncia sucesso quando o OTP passa mas nao ha sessao",
     "anuncia sucesso quando a sessao existe de verdade"
+   ]
+  },
+  "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts": {
+   "path": "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
+   "lines": 66,
+   "is_test": true,
+   "tests": [
+    "useWorkflowDLQ - estado compartilhado na pagina (QA J3-12)",
+    "o painel ve na hora a entrada que outra instancia empurrou",
+    "remover por uma instancia tira da outra, sem recarregar",
+    "limpar o DLQ numa instancia limpa em todas"
    ]
   },
   "src/hooks/__tests__/useWorkflowDLQ.test.ts": {
@@ -115130,6 +115383,16 @@
     "generic runbook has symptom and impact"
    ]
   },
+  "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx": {
+   "path": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "ERPConnections - stub do erp-sync nao vira sucesso (PR #654)",
+    "resposta 2xx com status ",
+    "status de sucesso de verdade continua passando"
+   ]
+  },
   "src/pages/admin-telemetria/AdminTelemetria.tsx": {
    "path": "src/pages/admin-telemetria/AdminTelemetria.tsx",
    "lines": 284,
@@ -115908,6 +116171,18 @@
     "linha sem referencia nem sku e descartada em vez de virar produto fantasma",
     "preco e estoque em texto (numeric do PIM) sao lidos como numero",
     "sem colecao vinda do PIM o produto continua no recorte SPOT da tela"
+   ]
+  },
+  "src/pages/catalogo-spot/__tests__/catalogoSpotSemLoginNoMount.test.tsx": {
+   "path": "src/pages/catalogo-spot/__tests__/catalogoSpotSemLoginNoMount.test.tsx",
+   "lines": 62,
+   "is_test": true,
+   "errors": [
+    "Erro SPOT: ..."
+   ],
+   "tests": [
+    "CatalogoSpot - nao tenta login da SPOT ao abrir (PR #664)",
+    "nao chama testConnection no mount"
    ]
   },
   "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts": {
@@ -117512,11 +117787,15 @@
   },
   "src/pages/gerar-ordem/GerarOrdem.tsx": {
    "path": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "lines": 725,
+   "lines": 781,
    "exports": [
     "default GerarOrdem"
    ],
    "tables": [
+    {
+     "table": "pedidos",
+     "op": "select"
+    },
     {
      "table": "solicitacoes",
      "op": "select"
@@ -117535,6 +117814,13 @@
     }
    ],
    "table_cols": {
+    "pedidos": [
+     "created_at",
+     "id",
+     "numero",
+     "solicitacao_id",
+     "status"
+    ],
     "solicitacoes": [
      "id"
     ],
@@ -117560,7 +117846,9 @@
     "/acompanhamento"
    ],
    "errors": [
+    "\n                    className=",
     " className=",
+    "${lista} — emitir outra consumiria o orçamento de novo. Para comprar o saldo de um recebimento parcial, use o pedido complementar na tela de Recebimento.",
     "Catalogo PIM indisponivel",
     "Dados insuficientes para gerar a ordem.",
     "O desconto (${formatCurrency(desconto)}) nao pode superar o subtotal (${formatCurrency(subtotal)}). Corrija o valor antes de emitir a ordem.",
@@ -117630,16 +117918,26 @@
   },
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": {
    "path": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
-   "lines": 171,
+   "lines": 191,
    "exports": [
     "const getTipoLabel",
     "function buildWhatsAppMessage",
     "interface DadosEntrega",
     "function formatarEnderecoEntrega",
     "function buildEmailMessage",
+    "interface OrdemExistente",
+    "const ocsQueImpedemNovaOrdem",
     "const descontoSuperaSubtotal"
    ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "compara"
+    }
+   ],
    "rule_comments": [
+    "* A regra mora aqui, e nao no `.neq()` da consulta, para ficar testavel: era",
     "* QA J4-13: o desconto nao pode superar o subtotal.",
     "* O input de desconto em GerarOrdem e numerico livre -- `min={0}` e dica do",
     "navegador e nao vale para valor digitado ou colado. Sem esta regra, desconto",
@@ -117657,7 +117955,7 @@
   },
   "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts": {
    "path": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
-   "lines": 309,
+   "lines": 341,
    "is_test": true,
    "rule_comments": [
     "O cenario J4-13 de docs/qa/02-CENARIOS.md pede \"bloqueio: desconto nao pode",
@@ -117710,6 +118008,11 @@
     "buildEmailMessage - formato real do dinheiro (sem mock de @/lib/utils)",
     "usa o formatCurrency real, com separador de milhar",
     "nao inventa valor unitario quando a cotacao veio zerada",
+    "ocsQueImpedemNovaOrdem",
+    "nenhuma ordem: nao impede",
+    "OC cancelada nao impede (a compra precisa poder ser refeita)",
+    "qualquer outro status impede",
+    "mistura: devolve so as que impedem, preservando a ordem",
     "descontoSuperaSubtotal",
     "recusa desconto acima do subtotal",
     "aceita desconto igual ao subtotal (brinde com frete a pagar)",
@@ -120931,6 +121234,19 @@
     "compras nao escreve dado de produto",
     "nenhum arquivo de src/ grava em tabela de catalogo",
     "o detector funciona (nao passa vazio por engano)"
+   ]
+  },
+  "src/tests/regras/paginaNaoDuplicaLayout.test.ts": {
+   "path": "src/tests/regras/paginaNaoDuplicaLayout.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "rule_comments": [
+    "// A regra vale para TODAS as paginas, nao so para aquela: o layout e' do Shell."
+   ],
+   "tests": [
+    "nenhuma pagina renderiza MainLayout (o Shell ja renderiza)",
+    "o Shell continua sendo o unico lugar que renderiza o layout",
+    "nenhum arquivo de src/pages abre a tag <MainLayout"
    ]
   },
   "src/tests/security/rls-tenant-isolation-restrictive.test.ts": {
@@ -126233,7 +126549,7 @@
   },
   "supabase/functions/workflow-engine/fuzz.test.ts": {
    "path": "supabase/functions/workflow-engine/fuzz.test.ts",
-   "lines": 139,
+   "lines": 158,
    "is_test": true,
    "env": [
     "QA_USER_EMAIL",
@@ -129077,10 +129393,90 @@
   }
  },
  "git": {
-  "sha": "cb876d3dc65e5dd41a73a1d76c44e0f816d70493",
+  "sha": "133c238409c56d2e210b4d2c641e768d2468cf2a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "133c238",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)",
+    "files": [
+     ".github/workflows/notifica-falha-main.yml"
+    ]
+   },
+   {
+    "sha": "2536bc5",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "test(workflow-engine): fuzz não deixa fluxo real em produção se a edge regredir (#680)",
+    "files": [
+     "supabase/functions/workflow-engine/fuzz.test.ts"
+    ]
+   },
+   {
+    "sha": "1cd641e",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(solicitacao): nao envia solicitacao quando a checagem de saldo falhou (#669)",
+    "files": [
+     "src/components/compras/NovaSolicitacaoModal.tsx",
+     "src/components/compras/__tests__/formulariosRotulos.test.tsx",
+     "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx"
+    ]
+   },
+   {
+    "sha": "3b99d12",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacao): card de etapa escalada deixa de mostrar valor zero e numero inventado (#670)",
+    "files": [
+     "src/components/compras/PendingApprovalsList.tsx",
+     "src/components/compras/__tests__/pendingApprovalsA11y.test.tsx",
+     "src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx",
+     "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx",
+     "src/components/compras/__tests__/pendingApprovalsHistorico.test.tsx",
+     "src/hooks/approvalWorkflowTypes.ts",
+     "src/hooks/useApprovalWorkflow.ts"
+    ]
+   },
+   {
+    "sha": "1d62c04",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacao): etapa nao fecha anunciando sucesso sem ter gravado (#673)",
+    "files": [
+     "src/components/compras/PendingApprovalsList.tsx",
+     "src/components/compras/__tests__/aprovacaoNaoFechaSemGravar.test.tsx",
+     "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
+     "src/hooks/useWorkflowDLQ.ts"
+    ]
+   },
+   {
+    "sha": "57bf5d5",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(ordem): impede segunda ordem de compra para a mesma solicitacao (#666)",
+    "files": [
+     "src/pages/gerar-ordem/GerarOrdem.tsx",
+     "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+     "src/pages/gerar-ordem/gerarOrdemHelpers.ts"
+    ]
+   },
+   {
+    "sha": "c7aa3da",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "test(regressao): guarda as quatro correcoes desta sessao que subiram sem teste (#675)",
+    "files": [
+     "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
+     "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
+     "src/pages/catalogo-spot/__tests__/catalogoSpotSemLoginNoMount.test.tsx",
+     "src/tests/regras/paginaNaoDuplicaLayout.test.ts"
+    ]
+   },
    {
     "sha": "cb876d3",
     "date": "2026-12-02",
@@ -129376,225 +129772,31 @@
      "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql",
      "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql"
     ]
-   },
-   {
-    "sha": "488701e",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: fecha escalacao de privilegio na aprovacao, 96 solicitacoes inalcancaveis, bloqueio de login so na tela e action_url livre (#641)",
-    "files": [
-     "AGENTS.md",
-     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-     "scripts/ci/paridade-migrations-banco.allowlist.json",
-     "src/features/auth/__tests__/limparCachesPrivados.test.ts",
-     "src/features/auth/hooks/useAuth.tsx",
-     "src/features/auth/limparCachesPrivados.ts",
-     "src/features/layout/__tests__/destinoNotificacao.test.ts",
-     "src/features/layout/components/RealNotificationCenter.tsx",
-     "src/features/layout/destinoNotificacao.ts",
-     "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
-     "src/hooks/useApprovalWorkflow.ts",
-     "src/lib/__tests__/paginacao.test.ts",
-     "src/lib/paginacao.ts",
-     "src/pages/aprovacoes/Aprovacoes.tsx",
-     "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
-     "src/pages/aprovacoes/__tests__/aprovacoesData.test.ts",
-     "src/pages/devolucoes/Devolucoes.tsx",
-     "src/pages/pagamentos/Pagamentos.tsx",
-     "src/pages/pedidos/Pedidos.tsx",
-     "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx",
-     "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
-     "supabase/functions/_shared/actionUrl.test.ts",
-     "supabase/functions/_shared/actionUrl.ts",
-     "supabase/functions/_shared/contracts.ts",
-     "supabase/functions/_shared/notifications.test.ts",
-     "supabase/functions/_shared/notifications.ts",
-     "supabase/functions/send-push-notification/contrato.test.ts",
-     "supabase/functions/send-push-notification/index.ts",
-     "supabase/functions/spot-proxy/index.ts",
-     "supabase/functions/spot-proxy/tenantPedido.ts",
-     "supabase/functions/spot-proxy/tenantPedido_test.ts",
-     "supabase/migrations/20261202000000_recalculo_orcamento_nao_zera_sem_fonte.sql",
-     "supabase/migrations/20261202001000_check_budget_availability_checa_tenant.sql",
-     "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql",
-     "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql",
-     "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
-     "supabase/rollbacks/20261127200000_revert_severity_canonica_system_alerts.sql",
-     "supabase/rollbacks/20261202000000_revert_recalculo_orcamento_nao_zera_sem_fonte.sql",
-     "supabase/rollbacks/20261202001000_revert_check_budget_availability_checa_tenant.sql",
-     "supabase/rollbacks/20261202010000_revert_hook_lockout_no_servidor.sql",
-     "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
-     "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql"
-    ]
-   },
-   {
-    "sha": "daae34c",
-    "date": "2026-12-01",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts derivado do banco [auto] (#640)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "ee9ccf6",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "chore(deps): consolida 5 bumps do dependabot com os dois lockfiles em sincronia (#639)",
-    "files": [
-     "bun.lock",
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "1530a92",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)",
-    "files": [
-     ".github/dependabot.yml",
-     "AGENTS.md",
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "docs/qa/05-PROGRESSO.md",
-     "package-lock.json",
-     "scripts/automation.config.json",
-     "scripts/ci/check-lockfiles-sync.unit.mjs",
-     "src/components/compras/BulkOperationsPreview.tsx",
-     "src/components/compras/FornecedorModal.tsx",
-     "src/components/compras/PurchaseClimateWidget.tsx",
-     "src/components/compras/SolicitacaoCard.tsx",
-     "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
-     "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx",
-     "src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts",
-     "src/components/compras/bulk-operations/bulkUndo.ts",
-     "src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts",
-     "src/components/compras/sla-analysis/slaAnalysisData.ts",
-     "src/components/pagamentos/PagamentoDetailModal.tsx",
-     "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
-     "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
-     "src/features/documentos/nomeArquivoFiscal.ts",
-     "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
-     "src/features/layout/components/AppSidebar.tsx",
-     "src/features/layout/components/SupplierChat.tsx",
-     "src/features/layout/components/chat/ChatArea.tsx",
-     "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
-     "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
-     "src/features/pedidos/hooks/__tests__/usePedidos.kpisInvalidados.test.tsx",
-     "src/features/pedidos/hooks/usePedidos.ts",
-     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.kpisInvalidados.test.tsx",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
-     "src/hooks/__tests__/useFornecedores.kpisInvalidados.test.tsx",
-     "src/hooks/__tests__/usePagamentos.kpisInvalidados.test.tsx",
-     "src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts",
-     "src/hooks/useApprovalHistory.ts",
-     "src/hooks/useApprovalWorkflow.ts",
-     "src/hooks/useDashboardKPIs.ts",
-     "src/hooks/useFornecedores.ts",
-     "src/hooks/usePagamentos.ts",
-     "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
-     "src/lib/__tests__/rpcEmpresaFilter.test.ts",
-     "src/lib/__tests__/supabaseRpc.test.ts",
-     "src/lib/rpcEmpresaFilter.ts",
-     "src/lib/supabaseRpc.ts",
-     "src/pages/aprovacoes/Aprovacoes.tsx",
-     "src/pages/contratos/Contratos.tsx",
-     "src/pages/documentos/DocumentosFiscais.tsx",
-     "src/pages/fornecedores/Fornecedores.tsx",
-     "src/pages/fornecedores/fornecedorHelpers.ts",
-     "src/pages/historico/HistoricoCompras.tsx",
-     "src/pages/relatorios/Relatorios.tsx",
-     "src/pages/relatorios/RelatoriosCharts.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx",
-     "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
-     "src/pages/solicitacoes/solicitacoesHelpers.ts",
-     "src/routes/AppRoutes.tsx",
-     "src/routes/papeisPorRota.ts",
-     "supabase/functions/dependency-health/index.test.ts",
-     "supabase/functions/process-invoice-idp/filePath.test.ts",
-     "supabase/functions/process-invoice-idp/filePath.ts",
-     "supabase/functions/process-invoice-idp/index.ts",
-     "supabase/migrations/20261201210000_guard_pedido_detecta_papel_no_jwt.sql",
-     "supabase/migrations/20261201210100_guard_pedido_exclusao_por_status.sql",
-     "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql",
-     "supabase/migrations/20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql",
-     "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql",
-     "supabase/rollbacks/20261201210100_revert_guard_pedido_exclusao_por_status.sql",
-     "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
-     "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql"
-    ]
-   },
-   {
-    "sha": "3dc3b32",
-    "date": "2026-12-01",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#636)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "f797066",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(types): grava filtros e layout como JSON não nulo (destrava o types-sync) (#635)",
-    "files": [
-     "src/hooks/useAccountFilters.ts",
-     "src/stores/dashboardLayoutStore.ts"
-    ]
-   },
-   {
-    "sha": "0516faa",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#632)",
-    "files": [
-     "bun.lock",
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    8
+    6
    ],
    [
-    "package-lock.json",
-    4
+    "src/components/compras/PendingApprovalsList.tsx",
+    2
    ],
    [
-    "bun.lock",
-    3
+    "src/pages/gerar-ordem/GerarOrdem.tsx",
+    2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
+    "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    2
    ],
    [
-    "docs/auditoria-revalidacao-2026-11-29.md",
-    3
+    "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    2
    ],
    [
     "src/pages/catalogo-spot/CatalogoSpot.tsx",
-    2
-   ],
-   [
-    "src/features/auth/hooks/useAuth.tsx",
-    2
-   ],
-   [
-    "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
-    2
-   ],
-   [
-    "src/pages/historico/HistoricoCompras.tsx",
-    2
-   ],
-   [
-    "package.json",
     2
    ],
    [
@@ -129606,7 +129808,7 @@
     2
    ],
    [
-    "supabase/functions/spot-proxy/index.ts",
+    "docs/auditoria-revalidacao-2026-11-29.md",
     2
    ],
    [
@@ -129614,27 +129816,43 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
-    "src/hooks/useApprovalWorkflow.ts",
-    2
-   ],
-   [
-    "src/pages/aprovacoes/Aprovacoes.tsx",
-    2
-   ],
-   [
-    "src/pages/solicitacoes/Solicitacoes.tsx",
-    2
-   ],
-   [
-    "src/components/compras/ContractDetailsModal.tsx",
+    ".github/workflows/notifica-falha-main.yml",
     1
    ],
    [
-    "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx",
+    "supabase/functions/workflow-engine/fuzz.test.ts",
+    1
+   ],
+   [
+    "src/components/compras/NovaSolicitacaoModal.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/formulariosRotulos.test.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+    1
+   ],
+   [
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/pendingApprovalsA11y.test.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/pendingApprovalsHistorico.test.tsx",
     1
    ]
   ]

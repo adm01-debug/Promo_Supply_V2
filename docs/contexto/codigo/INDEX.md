@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cb876d3dc65e5dd41a73a1d76c44e0f816d70493` (2026-12-02T11:40:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `133c238409c56d2e210b4d2c641e768d2468cf2a` (2026-12-02T13:49:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (942), SQL (476), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (950), SQL (476), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1672 |
-| arquivos_codigo | 1019 |
-| linhas_codigo | 199737 |
+| arquivos_total | 1680 |
+| arquivos_codigo | 1027 |
+| linhas_codigo | 200593 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 147 |
 | migrations | 399 |
 | cron_jobs | 80 |
-| testes | 362 |
+| testes | 370 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 102 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (80), src/features (33)
 - hooks: src/hooks (62), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (259), outro (47), co-localizado (*.test) (46)
+- testes: co-localizado (__tests__) (266), co-localizado (*.test) (47), outro (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -323,15 +323,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (215)
+- docs/qa/05-PROGRESSO.md (208)
 - AGENTS.md (53)
 - src/integrations/supabase/types.ts (17)
 - bun.lock (12)
 - package.json (11)
 - src/hooks/useApprovalWorkflow.ts (10)
-- src/hooks/useDevolucoes.ts (10)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/features/pedidos/hooks/usePedidos.ts (9)
+- src/hooks/useDevolucoes.ts (9)
 - src/pages/pedidos/Pedidos.tsx (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (8)
@@ -408,6 +408,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-02 `133c238` ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)
+- 2026-12-02 `2536bc5` test(workflow-engine): fuzz não deixa fluxo real em produção se a edge regredir (#680)
+- 2026-12-02 `1cd641e` fix(solicitacao): nao envia solicitacao quando a checagem de saldo falhou (#669)
+- 2026-12-02 `3b99d12` fix(aprovacao): card de etapa escalada deixa de mostrar valor zero e numero inventado (#670)
+- 2026-12-02 `1d62c04` fix(aprovacao): etapa nao fecha anunciando sucesso sem ter gravado (#673)
+- 2026-12-02 `57bf5d5` fix(ordem): impede segunda ordem de compra para a mesma solicitacao (#666)
+- 2026-12-02 `c7aa3da` test(regressao): guarda as quatro correcoes desta sessao que subiram sem teste (#675)
 - 2026-12-02 `cb876d3` fix(contratos): nao diz que gerou o PDF quando o navegador bloqueia a janela (#667)
 - 2026-12-02 `300e5f3` fix(ordem): bloqueia desconto maior que o subtotal na emissao da ordem (#665)
 - 2026-12-02 `8ea0caa` fix(spot): tira o toast de erro que aparecia a cada carregamento do catalogo SPOT (#664)
@@ -416,13 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `4b1a1d6` feat(auth): o login passa a exigir o segundo fator de quem tem MFA ativo (#658)
 - 2026-12-02 `fbfaafa` fix(compras): Planning Console passa a mostrar valor real, nao numero inventado (#656)
 - 2026-12-02 `c9674bd` fix(catalogo): compras para de gravar preco e codigo de produto, com guard de regressao (#660)
-- 2026-12-02 `4c1272a` fix(historico): matriz de fornecedores para de plotar ausencia de dado como zero (#657)
-- 2026-12-02 `afce574` fix(admin): liga a aba de monitoramento de workflow ao banco (#655)
-- 2026-12-02 `d391dd7` docs(erp): alinha a tela e a documentacao ao ERP Sync que nao existe (#654)
-- 2026-12-02 `9e83ff1` fix(relatorios): conserta a conta de economia e tira os numeros cravados do relatorio de negociacoes (#653)
-- 2026-12-02 `2f9c052` fix(db): torna o congelamento fiscal do item de pedido imutavel de verdade (#652)
-- 2026-12-02 `88d3819` fix(catalogo): tira o MainLayout duplicado da tela do catalogo XBZ (#651)
-- 2026-12-02 `bcfafc5` security(deps): fecha CVE-2026-140006 do minimatch sem quebrar o precache do PWA (#650)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

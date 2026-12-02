@@ -853,12 +853,13 @@
    "hooks_exportados": [
     "useApprovalWorkflow"
    ],
-   "linhas": 625,
+   "linhas": 670,
    "dominio": "hooks",
    "tabelas": [
     "approval_history",
     "approval_steps",
     "approval_workflows",
+    "profiles",
     "solicitacoes"
    ],
    "rpcs": [],
@@ -2281,13 +2282,14 @@
    "hooks_exportados": [
     "useWorkflowDLQ"
    ],
-   "linhas": 135,
+   "linhas": 155,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useCallback"
+    "useCallback",
+    "useEffect"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -2295,7 +2297,7 @@
     "src/components/compras/approval/WorkflowDLQPanel.tsx",
     "src/hooks/useApprovalWorkflow.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useXbzIntegration.ts",

@@ -1159,7 +1159,7 @@
     "NovaSolicitacaoModal"
    ],
    "export_default": null,
-   "linhas": 532,
+   "linhas": 576,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -1243,7 +1243,7 @@
     "PendingApprovalsList"
    ],
    "export_default": null,
-   "linhas": 559,
+   "linhas": 567,
    "dominio": "components/compras",
    "hooks_locais": [
     "useApprovalNotifications",
@@ -1462,7 +1462,7 @@
     "Step3Values"
    ],
    "export_default": null,
-   "linhas": 486,
+   "linhas": 496,
    "dominio": "components/compras",
    "hooks_locais": [
     "useProdutos",
@@ -4987,7 +4987,7 @@
     "GerarOrdem"
    ],
    "export_default": "GerarOrdem",
-   "linhas": 725,
+   "linhas": 781,
    "dominio": "pages/gerar-ordem",
    "hooks_locais": [
     "useAuth",
@@ -4996,6 +4996,7 @@
    ],
    "tabelas": [
     "fornecedores",
+    "pedidos",
     "solicitacoes",
     "tenants"
    ],
