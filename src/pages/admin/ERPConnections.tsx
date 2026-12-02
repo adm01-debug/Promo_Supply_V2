@@ -30,6 +30,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { useState } from "react";
 import type { Database as SupabaseDatabase } from "@/integrations/supabase/types";
 
@@ -269,6 +270,15 @@ const ERPConnections = () => {
         body: { action: 'pull', connectionId, entity },
       });
       if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao iniciar a sincronização."));
+      // A edge `erp-sync` é stub: responde 501 com `status: 'pending'` e, num
+      // reenvio idêntico, o replay de idempotência devolve 200 com o mesmo
+      // payload (`_shared/idempotency.ts:54`). Como `functions-js` só falha em
+      // não-2xx, sem este guard o 2º clique virava toast verde de sucesso sem
+      // nenhuma sincronização ter acontecido.
+      const resultado = data as { status?: string | null; message?: string | null } | null;
+      if (resultado?.status && !['success', 'ok', 'completed'].includes(resultado.status)) {
+        throw new Error(resultado.message || `Sincronização não executada (status '${resultado.status}').`);
+      }
       return data;
     },
     onSuccess: () => {
@@ -289,7 +299,8 @@ const ERPConnections = () => {
             CONECTORES ERP
           </h1>
           <p className="text-muted-foreground mt-1">
-            Integração nativa com SAP S/4HANA, TOTVS (Protheus/Datasul) e Oracle Procurement.
+            Cadastro de conexões e histórico de tentativas. A sincronização com SAP S/4HANA, TOTVS
+            (Protheus/Datasul) e Oracle ainda não está implementada.
           </p>
         </div>
         <Button className="gap-2 bg-primary hover:bg-primary/90" onClick={openCreate}>
@@ -297,16 +308,27 @@ const ERPConnections = () => {
         </Button>
       </div>
 
+      <Alert variant="destructive">
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>Integração de ERP ainda não implementada</AlertTitle>
+        <AlertDescription>
+          Nada é enviado ao ERP e nada é importado dele: a função <code>erp-sync</code> responde 501 (não
+          implementado) e, num reenvio idêntico, repete esse mesmo resultado. Também não há
+          sincronização automática — não existe job agendado. O cadastro de conexões e o log abaixo
+          são gravados para quando a integração existir.
+        </AlertDescription>
+      </Alert>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2 shadow-xl border-primary/10">
           <CardHeader className="border-b border-border/50 bg-muted/20">
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle className="text-xl">Conexões Ativas</CardTitle>
-                <CardDescription>Status em tempo real dos seus conectores enterprise.</CardDescription>
+                <CardDescription>Conexões cadastradas e o resultado da última tentativa de sincronização.</CardDescription>
               </div>
               <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
-                {connections?.length || 0} Integrados
+                {connections?.length || 0} Cadastradas
               </Badge>
             </div>
           </CardHeader>
@@ -441,7 +463,8 @@ const ERPConnections = () => {
               </div>
               <h3 className="font-bold">Mapeamento Dinâmico</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Configure campos customizados e transformações de dados sem escrever uma linha de código.
+                Guarde o mapeamento de campos de cada conexão. A transformação dos dados só acontecerá
+                quando a integração de ERP existir.
               </p>
               <Button size="sm" className="w-full" onClick={() => {
                 const first = connections?.[0];
@@ -511,7 +534,7 @@ const ERPConnections = () => {
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
                 <p className="text-sm font-medium">Conexão ativa</p>
-                <p className="text-xs text-muted-foreground">Habilita sincronizações automáticas</p>
+                <p className="text-xs text-muted-foreground">Marca a conexão como disponível. Não existe sincronização automática hoje.</p>
               </div>
               <Switch checked={form.is_active} onCheckedChange={(v) => setForm({ ...form, is_active: v })} />
             </div>
@@ -545,25 +568,28 @@ const ERPConnections = () => {
               <FileText className="h-5 w-5 text-primary" />
               Documentação de API
             </DialogTitle>
-            <DialogDescription>Conectores suportados e formato da integração.</DialogDescription>
+            <DialogDescription>Formato previsto da integração — especificação, não recurso em operação.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 text-sm">
             {ERP_TYPES.map((t) => (
               <div key={t.value} className="rounded-lg border p-4">
                 <p className="font-bold uppercase text-xs mb-2">{t.label}</p>
                 <p className="text-muted-foreground leading-relaxed text-xs">
-                  Autenticação via Basic Auth no endpoint base. Entidades suportadas:
-                  fornecedores (suppliers), ordem de compra (PO) e nota fiscal (invoice).
+                  Previsto: autenticação via Basic Auth no endpoint base, com as entidades
+                  fornecedores (suppliers), ordem de compra (PO) e nota fiscal (invoice). Nada
+                  disso está implementado — nenhum código deste sistema chama esses endpoints.
                 </p>
-                <code className="block mt-2 bg-muted/40 rounded p-2 text-[10px] text-primary break-all">
-                  https://host/api/v2/supplier
+                <code className="block mt-2 bg-muted/40 rounded p-2 text-[10px] text-muted-foreground break-all">
+                  https://host/api/v2/supplier (exemplo, nunca chamado)
                 </code>
               </div>
             ))}
             <p className="text-xs text-muted-foreground border-l-2 border-primary/30 pl-3">
-              A sincronização usa payload JSON no contrato <code>ERPSyncContract</code> (action{' '}
-              <code>push | pull | sync_po | sync_supplier | sync_invoice</code>). Credenciais trafegam
-              somente via HTTPS e são armazenadas cifradas.
+              O contrato <code>ERPSyncContract</code> (action{' '}
+              <code>push | pull | sync_po | sync_supplier | sync_invoice</code>) já é validado pela função{' '}
+              <code>erp-sync</code>, que hoje apenas registra a tentativa e responde 501 (não implementado).
+              As credenciais cadastradas aqui são armazenadas cifradas e, enquanto a integração não existir,
+              não são enviadas a lugar nenhum.
             </p>
           </div>
           <DialogFooter>
@@ -581,7 +607,7 @@ const ERPConnections = () => {
               <Settings2 className="h-5 w-5 text-primary" />
               Configurar Campos — {settingsConn?.erp_type?.replace('_', ' ').toUpperCase()}
             </DialogTitle>
-            <DialogDescription>Edite o JSON de mapeamento. Salve para aplicar na próxima sincronização.</DialogDescription>
+            <DialogDescription>Edite o JSON de mapeamento. Ele é salvo na conexão, mas só será aplicado quando a integração de ERP existir.</DialogDescription>
           </DialogHeader>
           <Textarea
             className="font-mono text-xs min-h-[300px]"

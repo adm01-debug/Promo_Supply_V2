@@ -38,7 +38,7 @@
 |---|---|---|---|
 | `workflow-engine` | JWT + tenant | `WorkflowContract` (discriminated union) — `start_workflow` / `approve_step` / `submit_decision` | Motor de aprovação; RPC `check_workflow_sod` bloqueia auto-aprovação |
 | `fiscal-orchestrator` | JWT + tenant | `FiscalContract` — `{action, type, document_id?, payload?}` | Insere `fiscal_events` (status pending) |
-| `erp-sync` | JWT · 30 req/min · idempotência | `ERPSyncContract` — `push/pull/sync_po/sync_supplier/sync_invoice` | Valida `erp_connections`, log em `erp_sync_log` |
+| `erp-sync` | JWT · 30 req/min · idempotência | `ERPSyncContract` — `push/pull/sync_po/sync_supplier/sync_invoice` | **Stub** — valida `erp_connections`, grava `erp_sync_log` com `status='pending'` e responde **501** sem falar com ERP nenhum (`:82,110`); reenvio idêntico volta pelo replay de idempotência com **200** e o mesmo payload `pending` (`_shared/idempotency.ts:54`) |
 | `punchout-setup` | JWT + membership | sem Zod — `{catalog_id, return_url}` | Gera cXML `PunchOutSetupRequest`, insere `punchout_sessions` |
 | `punchout-receive` | público (webhook) · 30 req/min por IP · idempotência | cXML `BrowserFormPost` (regex parser) | Cria `solicitacoes` do carrinho; 303 redirect |
 | `process-invoice-idp` | ⚠️ sem JWT explícito | `{filePath}` | **Mockado** hoje — extrai dados fiscais de PDF |
