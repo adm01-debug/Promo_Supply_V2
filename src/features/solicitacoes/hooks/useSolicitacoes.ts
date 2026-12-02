@@ -30,6 +30,12 @@ export type Solicitacao = Database['public']['Tables']['solicitacoes']['Row'] & 
 export type { CreateSolicitacaoInput };
 
 export interface SolicitacaoFilters {
+  /**
+   * Recorte por chave. A tela de cotacao abre UMA solicitacao pelo link
+   * (`/cotacao?id=` ou `/cotacao/:id`): sem este filtro ela so achava a linha
+   * se ela estivesse na primeira pagina (100 linhas mais recentes).
+   */
+  id?: string;
   search?: string;
   status?: string;
   tipo?: string;
@@ -100,7 +106,7 @@ export function solicitacoesQueryKey(
 ) {
   return [
     'solicitacoes', userId, organizationId,
-    filters?.status, filters?.tipo, filters?.prioridade, filters?.solicitanteId, filters?.search,
+    filters?.id, filters?.status, filters?.tipo, filters?.prioridade, filters?.solicitanteId, filters?.search,
     filters?.dateFrom, filters?.dateTo, filters?.valorMin, filters?.valorMax,
     filters?.page, filters?.pageSize,
     filters?.empresaIds ?? 'all',
@@ -131,6 +137,7 @@ export async function fetchSolicitacoesData(userId: string | undefined, organiza
     .eq('organization_id', organizationId)
     .range(from, to);
 
+  if (filters?.id) query = query.eq('id', filters.id);
   if (filters?.status && filters.status !== 'todas') query = query.eq('status', filters.status);
   if (filters?.tipo && filters.tipo !== 'todos') query = query.eq('tipo', filters.tipo);
   if (filters?.prioridade && filters.prioridade !== 'todas') query = query.eq('prioridade', filters.prioridade);
