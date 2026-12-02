@@ -2,6 +2,7 @@ import { useState, useRef, MouseEvent } from 'react';
 import { Pen, FileSignature, Check, X, Download, Send, Loader2, User, Calendar, Shield, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -34,7 +35,6 @@ import { cn } from '@/lib/utils';
 
 import {
   type SignatureRequest,
-  mockSignatureRequests,
   statusConfig,
   documentTypeConfig,
 } from './digital-signature/signatureHelpers';
@@ -43,7 +43,11 @@ export function DigitalSignature() {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('requests');
-  const [requests, setRequests] = useState<SignatureRequest[]>(mockSignatureRequests);
+  // Fix fachada: a lista nasce VAZIA. Nao existe tabela de assinatura no banco
+  // (information_schema: nenhuma `*assinatura*`/`*signature*`), entao qualquer
+  // linha aqui seria inventada -- e `mockSignatureRequests` chegava a afirmar
+  // "Assinado em 16/12/2024" em verde de sucesso, com nome e e-mail ficticios.
+  const [requests, setRequests] = useState<SignatureRequest[]>([]);
   const [loading, setLoading] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
@@ -118,35 +122,14 @@ export function DigitalSignature() {
       return;
     }
 
-    setLoading(true);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    const newReq: SignatureRequest = {
-      id: `sig-${Date.now()}`,
-      documentName: newRequest.documentName,
-      documentType: newRequest.documentType,
-      status: 'pending',
-      requestedBy: 'Você',
-      requestedAt: new Date().toISOString(),
-      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-    };
-
-    setRequests([newReq, ...requests]);
-    setNewRequest({
-      documentName: '',
-      documentType: 'contract',
-      signerEmail: '',
-      signerName: '',
-      message: '',
-    });
-    setLoading(false);
-    setActiveTab('requests');
-
+    // Fix fachada: nao ha backend de assinatura. O codigo antigo esperava 1500ms
+    // e avisava "Email enviado para <x>" sem enviar nada -- o comprador acreditava
+    // que o fornecedor tinha recebido o pedido de assinatura.
     toast({
-      title: 'Solicitação enviada',
-      description: `Email enviado para ${newRequest.signerEmail}`,
+      title: 'Assinatura eletronica nao implementada',
+      description:
+        'Nada foi enviado ao assinante e nada foi gravado: o sistema ainda nao tem registro de assinatura. Use o fluxo de contrato em /contratos.',
+      variant: 'destructive',
     });
   };
 
@@ -160,21 +143,14 @@ export function DigitalSignature() {
       return;
     }
 
-    setLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    setRequests(requests.map(r => 
-      r.id === id 
-        ? { ...r, status: 'signed' as const, signedAt: new Date().toISOString() }
-        : r
-    ));
-
-    clearSignature();
-    setLoading(false);
-
+    // Fix fachada: o codigo antigo esperava 1000ms, mudava o status na memoria e
+    // avisava "A assinatura foi registrada com sucesso" -- nada era gravado, e o
+    // estado morria no recarregamento da pagina.
     toast({
-      title: 'Documento assinado',
-      description: 'A assinatura foi registrada com sucesso.',
+      title: 'Assinatura nao registrada',
+      description:
+        'O desenho nao e gravado em lugar nenhum: nao existe registro de assinatura no sistema. Nada deste documento foi assinado.',
+      variant: 'destructive',
     });
   };
 
@@ -195,7 +171,7 @@ export function DigitalSignature() {
           </span>
         </Button>
       </DialogTrigger>
-      <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+      <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <FileSignature className="h-5 w-5 text-primary" />
@@ -205,6 +181,15 @@ export function DigitalSignature() {
             Solicite e gerencie assinaturas digitais de contratos e documentos
           </DialogDescription>
         </DialogHeader>
+
+        <Alert variant="destructive">
+          <AlertTitle>Assinatura eletrônica não implementada</AlertTitle>
+          <AlertDescription>
+            Nada é enviado ao assinante e nada é gravado: o sistema não tem tabela de assinatura.
+            O desenho, a solicitação e o status vivem só nesta janela e desaparecem ao recarregar
+            a página. Para o fluxo de contrato que existe de verdade, use a tela de Contratos.
+          </AlertDescription>
+        </Alert>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col overflow-hidden">
           <TabsList className="grid w-full grid-cols-3">
@@ -223,6 +208,15 @@ export function DigitalSignature() {
           <TabsContent value="requests" className="flex-1 overflow-hidden mt-4">
             <ScrollArea className="h-[500px]">
               <div className="space-y-3 pr-4">
+                {requests.length === 0 && (
+                  <div className="text-center py-12 text-muted-foreground">
+                    <FileSignature className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                    <p>Nenhuma solicitação de assinatura.</p>
+                    <p className="text-xs mt-1">
+                      O sistema não guarda solicitações de assinatura — não há o que listar.
+                    </p>
+                  </div>
+                )}
                 {requests.map((request) => {
                   const status = statusConfig[request.status];
                   const docType = documentTypeConfig[request.documentType];
@@ -336,10 +330,11 @@ export function DigitalSignature() {
                       <div className="flex items-start gap-3">
                         <Shield className="h-5 w-5 text-primary flex-shrink-0" />
                         <div className="text-sm">
-                          <p className="font-medium">Assinatura Segura</p>
+                          <p className="font-medium">Assinatura ainda não registrada</p>
                           <p className="text-muted-foreground">
-                            Sua assinatura será criptografada e vinculada ao documento com carimbo de tempo.
-                            Válida juridicamente conforme MP 2.200-2/2001.
+                            O desenho abaixo não é criptografado, não recebe carimbo de tempo e não é
+                            gravado: não existe registro de assinatura neste sistema. Nenhuma assinatura
+                            feita aqui tem validade jurídica.
                           </p>
                         </div>
                       </div>
