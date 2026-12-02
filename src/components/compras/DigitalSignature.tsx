@@ -47,6 +47,12 @@ export function DigitalSignature() {
   // (information_schema: nenhuma `*assinatura*`/`*signature*`), entao qualquer
   // linha aqui seria inventada -- e `mockSignatureRequests` chegava a afirmar
   // "Assinado em 16/12/2024" em verde de sucesso, com nome e e-mail ficticios.
+  // `setRequests` nao tem chamador: enquanto a assinatura nao for gravada
+  // (cenario J12-20 da doc de QA, decisao do dono entre banco proprio e provedor
+  // certificado), esta lista fica sempre vazia e TODO o markup abaixo que depende
+  // de `requests` -- linhas, botao de baixar, select da aba de assinar -- nunca
+  // renderiza. O esqueleto fica de proposito, para a persistencia entrar aqui;
+  // nada nele promete ao usuario algo que o codigo nao faz.
   const [requests, setRequests] = useState<SignatureRequest[]>([]);
   const [loading, setLoading] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -265,7 +271,18 @@ export function DigitalSignature() {
                                 Assinar
                               </Button>
                             )}
-                            <Button variant="outline" size="sm">
+                            {/* Nada e persistido nesta tela, logo nao existe documento
+                                assinado para baixar: o botao fica desabilitado e com
+                                nome acessivel em vez de ser um clique que nao faz nada.
+                                Achado do teste do agente anterior (sem onClick e sem
+                                nome, ele passava por controle funcional). */}
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              disabled
+                              aria-label="Baixar documento"
+                              title="Indisponivel: a assinatura ainda nao e gravada"
+                            >
                               <Download className="h-4 w-4" />
                             </Button>
                           </div>
