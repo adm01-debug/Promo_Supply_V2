@@ -59,3 +59,9 @@ __pycache__/
 # .github/toolchain.json); um lockfile parcial, gerado na maquina de quem rodou
 # o teste, contradiz essa escolha.
 deno.lock
+
+# Worktrees que o harness do agente de IA cria para rodar tarefas em paralelo
+# (.claude/worktrees/<run>/). Sao copias completas e transitorias do repo,
+# removidas ao fim da execucao; versiona-las duplicaria a arvore inteira num
+# repo publico. Mesma classe do deno.lock acima: artefato gerado, nao fonte.
+.claude/worktrees/
