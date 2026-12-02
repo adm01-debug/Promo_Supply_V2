@@ -127,3 +127,47 @@ jobs:
               body: corpo,
             });
             core.info(`issue #${existente.number} comentada`);
+
+  # Metade que faltava: a issue [falha-main] de um workflow ficava aberta para sempre depois
+  # que ele voltava a passar (ex.: #221 aberta desde 21/11; as falhas reais de 28-29/11 do
+  # deploy das edge functions caíram nela e passaram despercebidas, porque "issue aberta" já
+  # não significava "problema agora"). Com o workflow verde de novo na main, comenta qual run
+  # resolveu e fecha a issue — aberta passa a querer dizer: está quebrado AGORA.
+  resolver:
+    name: Fechar issue quando voltar a passar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    permissions:
+      issues: write
+    steps:
+      - name: Fechar issue de falha resolvida
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const wf = context.payload.workflow_run;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'falha-main',
+              per_page: 100,
+            });
+            const abertas = issues.filter((i) => i.title.startsWith(`[falha-main] ${wf.name}`));
+            for (const issue of abertas) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body: `Resolvido automaticamente: **${wf.name}** voltou a passar na main em ${wf.html_url} (commit \`${wf.head_sha.slice(0, 8)}\`). Se falhar de novo, uma issue nova é aberta.`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                state: 'closed',
+                state_reason: 'completed',
+              });
+              core.info(`issue #${issue.number} fechada`);
+            }
+            if (abertas.length === 0) core.info('nenhuma issue [falha-main] aberta para este workflow');
