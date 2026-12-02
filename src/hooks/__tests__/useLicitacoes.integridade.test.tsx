@@ -459,3 +459,43 @@ describe('J11-25 - cache de sourcing por empresa', () => {
     expect(result.current.events).toEqual([]);
   });
 });
+
+/**
+ * Costuras entre pacotes, fechadas na integracao do modulo (nenhum agente de pacote
+ * podia resolver sozinho, porque cada uma atravessa dois arquivos de donos diferentes).
+ */
+describe('Integracao J11 - costuras entre hook e telas', () => {
+  it('expoe o erro de leitura, para a lista nao chamar falha de "nenhum evento"', async () => {
+    auth.tenantId = 'tenant-a';
+    cenario.eventos = { 'tenant-a': [] };
+    cenario.erros.push({
+      quando: c => c.tabela === 'sourcing_events' && c.tipo === 'select',
+      erro: { message: 'network error' },
+    });
+    const { wrapper } = envolver();
+    const { result } = renderHook(() => useSourcingEvents(), { wrapper });
+
+    await waitFor(() => expect(result.current.error).not.toBeNull());
+    expect(result.current.error?.message).toContain('network error');
+    expect(result.current.events).toEqual([]);
+    expect(typeof result.current.refetch).toBe('function');
+  });
+
+  it('criar o evento NAO anuncia sucesso: quem fala e o wizard, que sabe o resultado inteiro', async () => {
+    auth.tenantId = 'tenant-a';
+    cenario.eventos = { 'tenant-a': [] };
+    const { wrapper } = envolver();
+    const { result } = renderHook(() => useSourcingEvents(), { wrapper });
+
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    await act(async () => {
+      await result.current.createEvent.mutateAsync({ title: 'RFx de teste', type: 'rfp', status: 'published' });
+    });
+
+    // O RFx sao quatro INSERTs e so o primeiro passa por esta mutation. Com o toast
+    // aqui, uma falha nos lotes/criterios/convites fazia o usuario ler
+    // "Evento de sourcing criado!" e logo depois "nada foi criado".
+    expect(toastSuccess).not.toHaveBeenCalledWith('Evento de sourcing criado!');
+    expect(chamadasDe('sourcing_events', 'insert')).toHaveLength(1);
+  });
+});

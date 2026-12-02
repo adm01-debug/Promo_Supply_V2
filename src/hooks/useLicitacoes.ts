@@ -267,7 +267,7 @@ export function useSourcingEvents() {
   // `useLicitacoes` acima: empresa na chave, fallback para `organizationId` e filtro no select.
   const effectiveTenantId = tenantId ?? organizationId;
 
-  const { data: events = [], isLoading } = useQuery<SourcingEvent[]>({
+  const { data: events = [], isLoading, error, refetch } = useQuery<SourcingEvent[]>({
     queryKey: ['sourcing-events', user?.id, tenantId, organizationId],
     queryFn: async () => {
       if (!effectiveTenantId) return [];
@@ -300,14 +300,22 @@ export function useSourcingEvents() {
       if (error) throw error;
       return data as SourcingEvent;
     },
+    // O sucesso NAO e anunciado aqui. Criar o RFx sao quatro INSERTs (evento, lotes,
+    // criterios, convites) e so o primeiro passa por esta mutation: quando um dos
+    // outros falha, o wizard desfaz o evento e avisa que nada foi criado. Com o toast
+    // aqui, o usuario lia "Evento de sourcing criado!" e em seguida "nada foi criado".
+    // Quem conhece o resultado inteiro e o wizard (src/pages/sourcing/RFxCreate.tsx);
+    // e ele quem fala.
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['sourcing-events'] });
-      toast.success('Evento de sourcing criado!');
     },
     onError: (err: Error) => toast.error('Erro: ' + err.message)
   });
 
-  return { events, isLoading, createEvent };
+  // `error` sai no retorno porque a tela de lista mostrava "Nenhum evento encontrado"
+  // quando a LEITURA falhava (rede, RLS, timeout): falha virava base vazia, e o
+  // comprador ia procurar um evento que podia existir.
+  return { events, isLoading, error: error as Error | null, refetch, createEvent };
 }
 
 export function useSourcingEventDetails(eventId: string | null) {

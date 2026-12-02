@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 
 const Sourcing = () => {
   const navigate = useNavigate();
-  const { events, isLoading } = useSourcingEvents();
+  const { events, isLoading, error: erroDeLeitura, refetch } = useSourcingEvents();
   const [activeTab, setActiveTab] = useState("all");
   const [busca, setBusca] = useState("");
 
@@ -45,8 +45,17 @@ const Sourcing = () => {
   });
   const temFiltro = termo.length > 0 || activeTab !== 'all';
 
+  // Com falha de leitura, `events` fica vazio e o indicador mostraria 0 -- que o
+  // comprador le como "nao ha evento". Zero so pode aparecer quando a leitura
+  // funcionou e o resultado foi zero mesmo.
   const renderKpi = (valor: number) =>
-    isLoading ? <Skeleton className="h-6 w-10" /> : <p className="text-xl font-bold">{valor}</p>;
+    isLoading ? (
+      <Skeleton className="h-6 w-10" />
+    ) : erroDeLeitura ? (
+      <p className="text-xl font-bold" title="Nao foi possivel ler os eventos de sourcing">–</p>
+    ) : (
+      <p className="text-xl font-bold">{valor}</p>
+    );
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -75,6 +84,24 @@ const Sourcing = () => {
       <div className="space-y-4">
         {[1, 2, 3].map(i => <Skeleton key={i} className="h-32 w-full" />)}
       </div>
+    ) : erroDeLeitura ? (
+      // Falha de leitura (rede, RLS, timeout) tambem deixa a lista vazia. Dizer
+      // "Nenhum evento encontrado" nesse caso manda o comprador procurar um evento
+      // que pode existir, e esconde que o sistema nao conseguiu ler.
+      <Card className="p-12 text-center space-y-4 border-dashed border-destructive/40">
+        <div className="mx-auto w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center">
+          <Gavel className="w-6 h-6 text-destructive" />
+        </div>
+        <div className="max-w-sm mx-auto">
+          <h3 className="font-semibold text-lg">Não foi possível carregar os eventos</h3>
+          <p className="text-sm text-muted-foreground">
+            A leitura falhou — isso não significa que não há eventos de sourcing. Tente de novo.
+          </p>
+        </div>
+        <Button variant="outline" className="gap-2" onClick={() => { void refetch(); }}>
+          Tentar de novo
+        </Button>
+      </Card>
     ) : eventosVisiveis.length > 0 ? (
       <div className="grid grid-cols-1 gap-4">
         {eventosVisiveis.map((event) => (
