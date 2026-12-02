@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 397,
+ "migrations": 398,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -22150,6 +22150,13 @@
      "default": null,
      "ref": null
     },
+    "expedicao_agendamento_id": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
@@ -22262,6 +22269,13 @@
      "default": null,
      "ref": null
     },
+    "pronto_para_retirada": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "quantidade": {
      "tipo": "integer",
      "nn": false,
@@ -22276,8 +22290,22 @@
      "default": "'{}'::jsonb",
      "ref": null
     },
+    "status_data": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "status_logistico": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status_retirada": {
+     "tipo": "integer",
      "nn": false,
      "pk": false,
      "default": null,
@@ -22345,6 +22373,11 @@
      "nome": "idx_xbz_pedidos_pagamento",
      "colunas": "tenant_id, id_lote_debito_status",
      "unico": false
+    },
+    {
+     "nome": "idx_xbz_pedidos_retirada",
+     "colunas": "tenant_id, status_retirada",
+     "unico": false
     }
    ],
    "fks": [],
@@ -22382,7 +22415,12 @@
     "valor_total": "number | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "status_retirada",
+     "pronto_para_retirada",
+     "expedicao_agendamento_id",
+     "status_data"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,

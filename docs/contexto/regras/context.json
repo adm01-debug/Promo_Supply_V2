@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f7e30a8f489b66e9bfb9592fe6f3285b03f41e8d",
+  "sha": "1445a84cfbaa8cfe665456a1dc96b6be181d29b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-02 01:59 UTC",
-  "files_total": 1657,
-  "code_files": 1481,
-  "code_lines": 238827,
+  "generated_at": "2026-12-02 02:18 UTC",
+  "files_total": 1659,
+  "code_files": 1483,
+  "code_lines": 238941,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "15b844a3c7f816f9",
+ "facts_hash": "f7b8da29e23b6942",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 482,
-   ".sql": 472,
+   ".sql": 474,
    ".tsx": 448,
    ".mjs": 71,
    ".py": 5,
@@ -25334,6 +25334,14 @@
     "src": "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql"
    },
    {
+    "name": "idx_xbz_pedidos_retirada",
+    "table": "xbz_pedidos",
+    "columns": "tenant_id, status_retirada",
+    "unique": false,
+    "where": "WHERE status_retirada IS NOT NULL",
+    "src": "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql"
+   },
+   {
     "name": "idx_spot_produtos_type_legacy",
     "table": "spot_produtos",
     "columns": "type_code_legacy",
@@ -26190,6 +26198,7 @@
    "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
    "supabase/migrations/20261202040000_fecha_policies_globais.sql",
    "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
+   "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -26245,6 +26254,7 @@
    "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql",
    "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql",
    "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
+   "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -31311,7 +31321,11 @@
    "column:contracts.supplier_id": "FK para fornecedores(id). Era text sem FK ate a etapa 127 (DB-02).",
    "column:system_alerts.dispatch_lease_until": "Posse temporaria do alert-dispatcher (claim_alerts_batch). NULL = livre. rollback:dispatch_lease:20261128198000",
    "column:devolucoes.localizacao_estoque": "CD para onde a mercadoria devolvida volta; a entrada em estoque e lancada nessa localizacao quando o status vira recebida_fornecedor.",
-   "column:devolucao_itens.produto_id": "Produto do item devolvido (copiado de pedido_itens.produto_id); usado para lancar a entrada de estoque."
+   "column:devolucao_itens.produto_id": "Produto do item devolvido (copiado de pedido_itens.produto_id); usado para lancar a entrada de estoque.",
+   "column:xbz_pedidos.status_retirada": "consultaPedidos.statusRetirada — estado da retirada no portal XBZ.",
+   "column:xbz_pedidos.pronto_para_retirada": "consultaPedidos.prontoParaRetirada — NULL quando a XBZ não envia o campo.",
+   "column:xbz_pedidos.expedicao_agendamento_id": "consultaPedidos.expedicaoAgendamentoId — 0 da XBZ é gravado como NULL (sem agendamento).",
+   "column:xbz_pedidos.status_data": "consultaPedidos.statusData — data do id_status/status_logistico."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -36299,7 +36313,7 @@
   {
    "module": "supabase/functions",
    "files": 129,
-   "lines": 20723,
+   "lines": 20766,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36490,8 +36504,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 397,
-   "lines": 35979,
+   "files": 398,
+   "lines": 36033,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36582,8 +36596,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 55,
-   "lines": 3823,
+   "files": 56,
+   "lines": 3840,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36644,7 +36658,8 @@
     "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
     "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql",
     "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql",
-    "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql"
+    "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
+    "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql"
    ]
   },
   {
@@ -74418,6 +74433,14 @@
    {
     "file": "supabase/functions/_shared/xbz_pedido_map.test.ts",
     "name": "mapPedido: lê os nomes reais do consultaPedidos (80 campos)"
+   },
+   {
+    "file": "supabase/functions/_shared/xbz_pedido_map.test.ts",
+    "name": "mapPedido: campos de retirada vao para coluna propria"
+   },
+   {
+    "file": "supabase/functions/_shared/xbz_pedido_map.test.ts",
+    "name": "mapPedido: retirada agendada e pronto=true sobrevivem; ausente nao vira false"
    },
    {
     "file": "supabase/functions/_shared/xbz_pedido_map.test.ts",
@@ -121380,7 +121403,7 @@
   },
   "supabase/functions/_shared/xbz_pedido_map.test.ts": {
    "path": "supabase/functions/_shared/xbz_pedido_map.test.ts",
-   "lines": 145,
+   "lines": 176,
    "is_test": true,
    "params": [
     {
@@ -121391,6 +121414,8 @@
    "doc": "Testes do mapeamento de `consultaPedidos` → `xbz_pedidos` (puro, sem rede/banco). Fixture: forma real observada em 21/11/2026 (DOCS/INTEGRACOES/XBZ.md §4.2). Rodar: deno test supabase/functions/_shared/xbz_pedido_map.test.ts",
    "tests": [
     "mapPedido: lê os nomes reais do consultaPedidos (80 campos)",
+    "mapPedido: campos de retirada vao para coluna propria",
+    "mapPedido: retirada agendada e pronto=true sobrevivem; ausente nao vira false",
     "mapPedido: ",
     "mapPedido: sem pedidoNumero usa o prefixo de ",
     "mapPedido: nota fiscal e transportadora quando preenchidas",
@@ -121400,7 +121425,7 @@
   },
   "supabase/functions/_shared/xbz_pedido_map.ts": {
    "path": "supabase/functions/_shared/xbz_pedido_map.ts",
-   "lines": 105,
+   "lines": 117,
    "exports": [
     "interface XbzPedidoRow",
     "function mapPedido",
@@ -127540,6 +127565,10 @@
    "path": "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
    "lines": 243
   },
+  "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql": {
+   "path": "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql",
+   "lines": 54
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -127855,6 +127884,10 @@
    "path": "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
    "lines": 171
   },
+  "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql": {
+   "path": "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql",
+   "lines": 17
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -128091,10 +128124,25 @@
   }
  },
  "git": {
-  "sha": "f7e30a8f489b66e9bfb9592fe6f3285b03f41e8d",
+  "sha": "1445a84cfbaa8cfe665456a1dc96b6be181d29b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1445a84",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat(xbz): status de retirada do pedido em coluna propria (#646)",
+    "files": [
+     "AGENTS.md",
+     "deno.lock",
+     "docs/auditoria-revalidacao-2026-11-29.md",
+     "supabase/functions/_shared/xbz_pedido_map.test.ts",
+     "supabase/functions/_shared/xbz_pedido_map.ts",
+     "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql",
+     "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql"
+    ]
+   },
    {
     "sha": "f7e30a8",
     "date": "2026-12-01",
@@ -128543,21 +128591,6 @@
     "files": [
      "supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql"
     ]
-   },
-   {
-    "sha": "5068a49",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): trava le department_budgets e gatilhos param de perder/duplicar o gasto (090/092/137/138) (#599)",
-    "files": [
-     "AGENTS.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "supabase/migrations/20261128230000_fix_orcamento_comprometido_utilizado.sql",
-     "supabase/migrations/20261128230100_check_budget_availability_le_department_budgets.sql",
-     "supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql",
-     "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -128567,7 +128600,7 @@
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    6
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -128576,6 +128609,10 @@
    [
     "bun.lock",
     4
+   ],
+   [
+    "docs/auditoria-revalidacao-2026-11-29.md",
+    3
    ],
    [
     "package-lock.json",
@@ -128588,10 +128625,6 @@
    [
     "src/pages/catalogo-spot/useSpotCatalog.ts",
     3
-   ],
-   [
-    "docs/auditoria-revalidacao-2026-11-29.md",
-    2
    ],
    [
     "supabase/functions/spot-proxy/index.ts",
@@ -128630,15 +128663,15 @@
     2
    ],
    [
-    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    2
-   ],
-   [
     "src/pages/historico/HistoricoCompras.tsx",
     2
    ],
    [
     "supabase/functions/dependency-health/index.test.ts",
+    2
+   ],
+   [
+    "src/pages/catalogo-spot/__tests__/useSpotProducts.pim.test.tsx",
     2
    ]
   ]

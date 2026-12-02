@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f7e30a8f489b66e9bfb9592fe6f3285b03f41e8d",
+  "commit": "1445a84cfbaa8cfe665456a1dc96b6be181d29b8",
   "branch": "main",
-  "data_commit": "2026-12-01T22:56:43-03:00",
+  "data_commit": "2026-12-01T23:12:38-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1445a84",
+    "data": "2026-12-01",
+    "assunto": "feat(xbz): status de retirada do pedido em coluna propria (#646)"
+   },
    {
     "sha": "f7e30a8",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "0ae3c1d",
     "data": "2026-11-26",
     "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#616)"
-   },
-   {
-    "sha": "130cb6f",
-    "data": "2026-11-26",
-    "assunto": "chore(db): remove as 12 tabelas orfas do particionamento abandonado (#615)"
    }
   ],
-  "arquivos_mudados_7d": 492,
+  "arquivos_mudados_7d": 497,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 72
+    "mudancas": 74
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1656,
+  "arquivos_total": 1659,
   "arquivos_codigo": 1007,
-  "linhas_codigo": 197079,
+  "linhas_codigo": 197122,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 95,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 397,
+  "migrations": 398,
   "cron_jobs": 80,
   "testes": 351,
   "workflows": 15,
@@ -488,7 +488,7 @@
   },
   "supabase/functions": {
    "arquivos": 129,
-   "linhas": 20723
+   "linhas": 20766
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -776,7 +776,8 @@
    "sourcing_responses",
    "spend_forecasts",
    "supplier_bonifications",
-   "tenants"
+   "tenants",
+   "xbz_pedidos"
   ],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [

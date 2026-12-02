@@ -2840,11 +2840,11 @@
   {
    "arquivo": "supabase/functions/_shared/xbz_pedido_map.test.ts",
    "tipo": "unit",
-   "linhas": 145,
+   "linhas": 176,
    "testa": [
     "supabase/functions/_shared/xbz_pedido_map.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/xbz_portador.test.ts",
