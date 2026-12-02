@@ -236,16 +236,20 @@ export const PendingApprovalsList = () => {
     setDetailsModalOpen(true);
   };
 
+  // QA J3-12: `approveStep`/`rejectStep` nunca lancam -- capturam tudo, empurram
+  // para o DLQ e devolvem `false`. O `catch` que existia aqui era codigo morto, e
+  // o modal fechava e limpava o campo mesmo quando a gravacao tinha sido
+  // recusada: o aprovador achava que havia decidido e a solicitacao ficava
+  // parada. Fechar virou consequencia do booleano, nao do fim da chamada.
   const confirmApprove = async () => {
     if (!selectedApproval) return;
     setLoading(true);
     try {
-      await approveStep(selectedApproval.id, approveComment);
+      const gravou = await approveStep(selectedApproval.id, approveComment);
+      if (!gravou) return;
       setApproveComment("");
       setDetailsModalOpen(false);
       setSelectedApproval(null);
-    } catch (error: unknown) {
-      toast.error("Erro ao aprovar solicitação");
     } finally {
       setLoading(false);
     }
@@ -255,12 +259,11 @@ export const PendingApprovalsList = () => {
     if (!selectedApproval || !rejectReason) return;
     setLoading(true);
     try {
-      await rejectStep(selectedApproval.id, rejectReason);
+      const gravou = await rejectStep(selectedApproval.id, rejectReason);
+      if (!gravou) return;
       setRejectModalOpen(false);
       setSelectedApproval(null);
       setRejectReason("");
-    } catch (error: unknown) {
-      toast.error("Erro ao rejeitar solicitação");
     } finally {
       setLoading(false);
     }
