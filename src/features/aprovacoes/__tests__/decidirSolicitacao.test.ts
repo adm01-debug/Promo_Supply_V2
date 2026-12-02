@@ -12,6 +12,8 @@ const h = vi.hoisted(() => ({
   linhasDoUpdate: [{ id: 'sol-1' }] as Array<{ id: string }>,
   trilhas: [] as Array<Record<string, unknown>>,
   erroNaTrilha: null as null | { message: string },
+  /** Valores recebidos em `.in('status', ...)` na consulta de fluxo aberto. */
+  statusConsultados: [] as string[],
 }));
 
 vi.mock('@/lib/logger', () => ({
@@ -24,6 +26,10 @@ vi.mock('@/integrations/supabase/client', () => {
     Object.assign(api, {
       select: () => api,
       eq: () => api,
+      in: (_coluna: string, valores: readonly string[]) => {
+        h.statusConsultados.push(...valores);
+        return api;
+      },
       limit: () => Promise.resolve({ data: h.fluxosAbertos, error: h.erroNoFluxo }),
       update: () => ({
         eq: () => ({
@@ -55,6 +61,7 @@ const ctx = (extra: Record<string, unknown> = {}) => ({
 
 describe('decidirSolicitacao (QA J3-24)', () => {
   beforeEach(() => {
+    h.statusConsultados = [];
     h.fluxosAbertos = [];
     h.erroNoFluxo = null;
     h.atualizadas.length = 0;
@@ -110,5 +117,21 @@ describe('decidirSolicitacao (QA J3-24)', () => {
     h.erroNoUpdate = { message: 'permission denied', code: '42501' };
 
     expect(await decidirSolicitacao(ctx())).toEqual({ situacao: 'sem_permissao' });
+  });
+
+  // Fluxo escalado continua ESPERANDO decisao: o escalonamento cria uma etapa
+  // pendente para o gestor e deixa o workflow com status 'escalated'
+  // (useApprovalWorkflow.ts, polling e botao "Escalar para gerencia"). Olhar so
+  // 'pending' fazia a tela decidir por cima justamente do caso em que a alcada
+  // subiu de nivel porque o prazo estourou.
+  it('considera fluxo escalado como aberto, nao so pendente', async () => {
+    h.fluxosAbertos = [{ id: 'wf-escalado' }];
+
+    const r = await decidirSolicitacao(ctx());
+
+    expect(r).toEqual({ situacao: 'fluxo_aberto' });
+    expect(h.statusConsultados).toContain('pending');
+    expect(h.statusConsultados).toContain('escalated');
+    expect(h.trilhas).toHaveLength(0);
   });
 });

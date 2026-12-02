@@ -44,16 +44,24 @@ export type ResultadoDaDecisao =
   | { situacao: 'erro'; mensagem: string }
   | { situacao: 'decidida'; trilhaGravada: boolean };
 
+/**
+ * Status de `approval_workflows` em que o fluxo AINDA espera decisao.
+ *
+ * `escalated` entra junto com `pending`: o escalonamento cria uma nova etapa
+ * pendente para o gestor (`useApprovalWorkflow.ts`, tanto o polling do navegador
+ * quanto o botao "Escalar para gerencia") e deixa o fluxo com esse status. Olhar
+ * so `pending` fazia a tela decidir por cima de um fluxo escalado -- justamente o
+ * caso em que a alcada subiu de nivel porque o prazo estourou.
+ */
+const STATUS_DE_FLUXO_ABERTO = ['pending', 'escalated'] as const;
+
 /** Existe fluxo de aprovacao aberto para esta solicitacao? */
 async function temFluxoAberto(solicitacaoId: string): Promise<boolean> {
-  // Depois do fix do escalonamento o status de um fluxo aberto e sempre 'pending'
-  // (o escalonamento passou a registrar em `escalado_em`, nao no status), entao
-  // este filtro cobre tambem o fluxo escalado.
   const { data, error } = await supabase
     .from('approval_workflows')
     .select('id')
     .eq('solicitacao_id', solicitacaoId)
-    .eq('status', 'pending')
+    .in('status', STATUS_DE_FLUXO_ABERTO)
     .limit(1);
   if (error) throw error;
   return Boolean(data?.length);
