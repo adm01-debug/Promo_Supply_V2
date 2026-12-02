@@ -162,7 +162,15 @@ export interface CotacaoDaOrdem {
 export interface ResolucaoCotacao<T extends CotacaoDaOrdem> {
   /** Cotacao que vai precificar a OC: sempre a marcada como vencedora. */
   cotacao: T | undefined;
-  /** `?cotacao=` da URL aponta para outra cotacao (ou para nenhuma). */
+  /**
+   * `?cotacao=` da URL aponta para uma cotacao diferente da vencedora.
+   *
+   * So e verdade quando a vencedora JA e conhecida. `GerarOrdem` consome
+   * `useCotacoes` sem olhar `isLoading`, e o hook devolve `[]` enquanto a query nao
+   * resolve (e tambem quando a leitura falha): sem esta condicao a tela afirmava
+   * "o link aponta para outra cotacao e ela foi ignorada" antes de saber qual e a
+   * vencedora. Sem vencedora, quem fala e o caminho de "nenhuma cotacao vencedora".
+   */
   divergente: boolean;
 }
 
@@ -183,7 +191,7 @@ export function resolverCotacaoVencedora<T extends CotacaoDaOrdem>(
   const vencedora = cotacoes.find((c) => c.selecionada === true);
   return {
     cotacao: vencedora,
-    divergente: !!cotacaoIdUrl && cotacaoIdUrl !== vencedora?.id,
+    divergente: !!cotacaoIdUrl && !!vencedora && cotacaoIdUrl !== vencedora.id,
   };
 }
 
