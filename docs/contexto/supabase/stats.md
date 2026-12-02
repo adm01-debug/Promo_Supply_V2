@@ -15,11 +15,11 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
 | public.telemetry_logs | ~6.2k | 3.9 MB | 2.7 MB | 1.1 MB | 0 | ~230 | ~900 | 2026-12-02 |
-| public.system_alerts | ~470 | 960.0 KB | 312.0 KB | 608.0 KB | ~40 | ~15.8k | ~83.1k | 2026-12-01 |
+| public.system_alerts | ~470 | 960.0 KB | 312.0 KB | 608.0 KB | ~50 | ~15.8k | ~83.6k | 2026-12-01 |
 | public.login_attempts | ~2.1k | 864.0 KB | 448.0 KB | 376.0 KB | 6 | ~120 | ~150 | 2026-11-23 |
 | public.solicitacoes | ~290 | 760.0 KB | 376.0 KB | 344.0 KB | ~70 | ~11k | ~22.2k | 2026-11-13 |
 | public.health_scan_runs | ~140 | 656.0 KB | 152.0 KB | 464.0 KB | ~100 | ~210 | ~3.5k | 2026-12-01 |
-| public.spot_api_sync_log | ~1.3k | 416.0 KB | 144.0 KB | 232.0 KB | 6 | ~1.2k | ~2.2k | 2026-11-30 |
+| public.spot_api_sync_log | ~1.3k | 416.0 KB | 144.0 KB | 232.0 KB | 8 | ~1.2k | ~2.2k | 2026-11-30 |
 | public.webhook_events | ~280 | 352.0 KB | 200.0 KB | 120.0 KB | 3 | ~50 | ~640 |  |
 | public.notifications | ~200 | 328.0 KB | 152.0 KB | 144.0 KB | ~60 | ~310 | ~7.7k |  |
 | public.pedidos | ~30 | 264.0 KB | 16.0 KB | 208.0 KB | ~40 | ~6.9k | ~12.4k | 2026-11-13 |
@@ -56,7 +56,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.security_definer_baseline | ~120 | 112.0 KB | 32.0 KB | 48.0 KB | 0 | ~20 | ~120 |  |
 | public.sourcing_events | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 0 | ~60 | ~70 |  |
 | public.sourcing_pipeline | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 4 | ~50 | 7 |  |
-| public.spot_sessions | ~280 | 112.0 KB | 48.0 KB | 32.0 KB | 4 | ~2k | 1 |  |
+| public.spot_sessions | ~280 | 112.0 KB | 48.0 KB | 32.0 KB | 5 | ~2k | 1 |  |
 | public.supplier_qualification_scores | ~10 | 104.0 KB | 16.0 KB | 48.0 KB | ~10 | ~70 | ~2.3k | 2026-11-12 |
 | public.user_tenants | ~10 | 104.0 KB | 8.0 KB | 64.0 KB | ~10 | ~163.2k | ~50 | 2026-11-13 |
 | public.approval_history | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~10 | ~70 | ~180 |  |
@@ -88,7 +88,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.contract_documents | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 7 | ~80 | ~20 |  |
 | public.contract_history | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | ~40 | ~30 |  |
 | public.contract_items | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~70 | ~40 |  |
-| public.cron_heartbeats | 9 | 64.0 KB | 8.0 KB | 16.0 KB | ~50 | ~30 | ~25.3k | 2026-12-02 |
+| public.cron_heartbeats | 9 | 64.0 KB | 8.0 KB | 16.0 KB | ~20 | ~30 | ~25.4k | 2026-12-02 |
 | public.payment_history | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 5 | ~50 | ~40 |  |
 | public.penalty_escalation_config | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 7 | ~60 | ~30 |  |
 | public.permissions | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~30 | ~630 |  |
@@ -118,7 +118,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.workflow_tasks | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~40 | 9 |  |
 | public.workflow_templates | 3 | 48.0 KB | 8.0 KB | 32.0 KB | ~10 | ~170 | 3 |  |
 | public.xbz_pedidos | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~280 | 0 |  |
-| public.alert_subscriptions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~380 |  |
+| public.alert_subscriptions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~390 |  |
 | public.approval_hierarchy | 0 | 40.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~20 |  |
 | public.budget_transactions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | 7 |  |
 | public.entity_versions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 2 |  |
@@ -132,7 +132,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.user_roles | 0 | 40.0 KB | 8.0 KB | 32.0 KB | ~40 | ~100 | ~140.1k |  |
 | public.allowed_countries | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 8 |  |
 | public.blocked_countries | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 7 |  |
-| public.cron_watchdog_seen | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 6 | 9 | ~51.2k |  |
+| public.cron_watchdog_seen | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 6 | 9 | ~51.4k |  |
 | public.currencies | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~20 | ~3.3k |  |
 | public.dependency_health_history | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~120 |  |
 | public.integration_outbox | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~110 | ~14.3k |  |
@@ -187,21 +187,21 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~200 | ~128.5k | 635.90 | `SELECT public.cron_watchdog()` |
-| ci_snapshot | ~3.3k | ~65.8k | 19.73 | `SELECT public._invoke_edge_function('?')` |
+| postgres | ~210 | ~131.2k | 636.73 | `SELECT public.cron_watchdog()` |
+| ci_snapshot | ~3.4k | ~66.9k | 19.68 | `SELECT public._invoke_edge_function('?')` |
 | authenticator | ~30 | ~28.2k | 910.15 | `SELECT name FROM pg_timezone_names` |
 | authenticated | ~120 | ~27k | 224.82 | `WITH pgrst_source AS ( SELECT "public"."solicitacoes"."id" FROM "public"."solicitacoes" WHERE "public"."solicitacoes"."status" = $1 LIMIT $2 OFFSET $3 ) , pgrst_source_count AS (SELECT $5 FROM "public"."solicitacoes" WHE` |
-| service_role | ~3k | ~18.9k | 6.26 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_batch_size" integer) LIMIT $4) pgrst_body , LAT` |
-| ci_snapshot | ~50 | ~15.8k | 304.76 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| ci_snapshot | ~50 | ~14.4k | 277.36 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| ci_snapshot | ~50 | ~14k | 269.50 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| service_role | ~3.1k | ~19.2k | 6.24 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_batch_size" integer) LIMIT $4) pgrst_body , LAT` |
+| ci_snapshot | ~50 | ~16.2k | 304.87 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| ci_snapshot | ~50 | ~14.8k | 278.82 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| ci_snapshot | ~50 | ~14.5k | 272.79 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
 | ci_snapshot | ~70 | ~9.1k | 131.96 | `SELECT json_build_object( $1, ( SELECT coalesce(json_agg(p ORDER BY p.tablename, p.policyname), $2::json) FROM ( SELECT tablename, policyname, permissive, roles::text[] AS roles, cmd, qual, with_check FROM pg_catalog.pg_` |
 | postgres | 2 | ~8.5k | 4229.73 | `with page as ( select c.oid, c.relname, c.relrowsecurity, c.relforcerowsecurity, c.relreplident, nc.nspname as schema, -- Computed once here so the final select can reference it for both the -- raw byte count and pg_size` |
-| ci_snapshot | ~50 | ~8.2k | 156.91 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
+| ci_snapshot | ~50 | ~8.4k | 157.73 | `SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH` |
 | authenticator | ~30 | ~6.9k | 224.14 | `WITH -- Recursively get the base types of domains base_types AS ( WITH RECURSIVE recurse AS ( SELECT oid, typbasetype, typnamespace AS base_namespace, COALESCE(NULLIF(typbasetype, $2), oid) AS base_type FROM pg_type UNIO` |
-| service_role | ~3.5k | ~6.6k | 1.87 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_job_name", "p_status", "p_error" FROM json_to_record(pgrst_payload.json_data) AS _("p_job_name" text, "` |
-| pgbouncer | ~90 | ~5.5k | 58.91 | `SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.` |
-| ci_snapshot | ~50 | ~4.9k | 95.12 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)` |
+| service_role | ~3.6k | ~6.7k | 1.86 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_job_name", "p_status", "p_error" FROM json_to_record(pgrst_payload.json_data) AS _("p_job_name" text, "` |
+| pgbouncer | ~90 | ~5.5k | 59.00 | `SELECT t.oid, t.typname, t.typsend, t.typreceive, t.typoutput, t.typinput, coalesce(d.typelem, t.typelem), coalesce(r.rngsubtype, $1), ARRAY ( SELECT a.atttypid FROM pg_attribute AS a WHERE a.attrelid = t.typrelid AND a.` |
+| ci_snapshot | ~50 | ~5k | 95.11 | `SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)` |
 
 
 ## Conexões
@@ -243,7 +243,7 @@ _nenhum_
       "connected_cluster": 0,
       "db_connected": false,
       "healthy": true,
-      "node": "realtime@2600:1f1c:c90:ad00:e5ba:365f:7d72:dfea",
+      "node": "realtime@2600:1f1c:c90:ad00:5f2b:61f9:dfd0:da1f",
       "region": "us-west-1",
       "replication_connected": false
     },
