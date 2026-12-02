@@ -62,12 +62,23 @@ const atualizarItem = async (
     .from("pedido_itens")
     .update({ quantidade_recebida: quantidade })
     .eq("id", itemId);
+  // O compare-and-set tem de ser IDEMPOTENTE: a linha que ja esta no valor alvo
+  // tambem casa. Sem isso, a fila offline travava para sempre --
+  // `gravarItensRecebidos` reprocessa a entrada do primeiro item e com a
+  // `quantidade_base` original, entao o item que a propria entrada ja gravou na
+  // tentativa anterior nao casava mais, voltavam 0 linhas, a funcao retornava no
+  // PRIMEIRO item e nunca alcancava o que faltava: a quantidade e as observacoes
+  // do restante nunca chegavam ao banco e o pedido nao avancava de status.
+  // Aceitar o alvo nao reabre a corrida entre conferentes: se outro gravou um
+  // valor DIFERENTE, o filtro continua nao casando.
   const comTrava =
     quantidadeBase === undefined
       ? alvo
       : quantidadeBase === null
-        ? alvo.is("quantidade_recebida", null)
-        : alvo.eq("quantidade_recebida", quantidadeBase);
+        ? alvo.or(`quantidade_recebida.is.null,quantidade_recebida.eq.${quantidade}`)
+        : alvo.or(
+            `quantidade_recebida.eq.${quantidadeBase},quantidade_recebida.eq.${quantidade}`,
+          );
   return await comTrava.select("id");
 };
 

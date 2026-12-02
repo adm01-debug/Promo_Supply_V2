@@ -18,6 +18,12 @@ const estado = vi.hoisted(() => ({
   listaPedidos: [] as Array<Record<string, unknown>>,
   /** Resposta da busca de um pedido so (o sync usa quando `orders` esta vazio). */
   pedidoDetalhe: null as Record<string, unknown> | null,
+  /**
+   * Erro de rede transitorio no UPDATE de um item: falha as N primeiras vezes e
+   * depois passa. Reproduz o caso real desta tela, que auto-sincroniza no instante
+   * em que a rede volta e pode pegar a queda no meio da fila.
+   */
+  falharItem: null as null | { id: string; vezes: number },
 }));
 
 vi.mock("@/integrations/supabase/client", () => {
@@ -34,9 +40,29 @@ vi.mock("@/integrations/supabase/client", () => {
       if (table === "pedido_itens" && ctx.acao === "update") {
         const id = filtroDe("id")[0]?.[2] as string;
         const atual = estado.itens.get(id) ?? null;
-        const casa = filtroDe("quantidade_recebida").every(([, , valor]) => atual === valor);
+        // O compare-and-set virou IDEMPOTENTE e usa `.or(...)`: a linha casa com a
+        // base OU com o valor alvo. Aqui o mock avalia a disjuncao do PostgREST
+        // ("col.op.valor,col.op.valor"), senao o teste mediria a sintaxe e nao o
+        // comportamento.
+        const casaAlternativa = (alternativa: string): boolean => {
+          const [, op, bruto] = alternativa.split(".");
+          if (op === "is") return atual === null;
+          return atual === Number(bruto);
+        };
+        const casa =
+          filtroDe("quantidade_recebida").every(([tipo, , valor]) =>
+            tipo === "or"
+              ? String(valor)
+                  .split(",")
+                  .some((alternativa) => casaAlternativa(alternativa.trim()))
+              : atual === valor,
+          );
         const quantidade = Number(ctx.payload?.quantidade_recebida ?? 0);
         estado.itemUpdates.push({ quantidade, filtros: [...ctx.filtros] });
+        if (estado.falharItem && estado.falharItem.id === id && estado.falharItem.vezes > 0) {
+          estado.falharItem.vezes -= 1;
+          return { data: null, error: { message: "Failed to fetch" } };
+        }
         if (!casa) return { data: [], error: null };
         estado.itens.set(id, quantidade);
         return { data: [{ id }], error: null };
@@ -65,6 +91,12 @@ vi.mock("@/integrations/supabase/client", () => {
       },
       is: (coluna: string, valor: unknown) => {
         ctx.filtros.push(["is", coluna, valor]);
+        return api;
+      },
+      or: (expressao: string) => {
+        // A coluna vem dentro da expressao; registro sob ela para o filtroDe achar.
+        const coluna = expressao.split(".")[0];
+        ctx.filtros.push(["or", coluna, expressao]);
         return api;
       },
       in: () => api,
@@ -157,6 +189,7 @@ const renderTela = () =>
   );
 
 beforeEach(() => {
+  estado.falharItem = null;
   localStorage.clear();
   estado.itens.clear();
   estado.itemUpdates.length = 0;
@@ -223,6 +256,45 @@ describe("J6-16 - sync offline do recebimento", () => {
     await waitFor(() =>
       expect(JSON.parse(localStorage.getItem(OFFLINE_STORAGE_KEY) || "[]")[0].synced).toBe(true),
     );
+  });
+
+  // REGRESSAO pega pela revisao adversarial: com o compare-and-set ligado a APENAS
+  // a `quantidade_base`, o retry da fila deixou de ser idempotente.
+  // `gravarItensRecebidos` reprocessa a entrada do PRIMEIRO item e com a base
+  // original, entao o item que a propria entrada ja gravou nao casava mais, voltavam
+  // 0 linhas e a funcao retornava ali -- o item que faltava nunca gravava, as
+  // observacoes e o status do pedido nunca chegavam ao banco e a entrada ficava presa
+  // em synced:false para sempre. Medido lado a lado: a main se recuperava sozinha.
+  it("retry da fila drena a entrada quando so um item falhou na primeira tentativa", async () => {
+    const entrada = entradaOffline();
+    entrada.items.push({
+      item_id: "it-2",
+      quantidade_recebida: 50,
+      observacao: "ok",
+      quantidade_base: 0,
+    });
+    localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify([entrada]));
+    estado.itens.set("it-1", 0);
+    estado.itens.set("it-2", 0);
+    estado.pedidoDetalhe = {
+      status: "em_transito",
+      observacoes: "OC enviada",
+      pedido_itens: [
+        { id: "it-1", quantidade: 100 },
+        { id: "it-2", quantidade: 50 },
+      ],
+    };
+    // A rede cai no 2o item na primeira passada e volta em seguida.
+    estado.falharItem = { id: "it-2", vezes: 1 };
+
+    renderTela();
+
+    // it-1 grava na 1a tentativa; it-2 so na seguinte -- e e isso que travava antes,
+    // porque it-1 ja nao casava com a base na reprocessagem.
+    await waitFor(() => expect(estado.itens.get("it-2")).toBe(50), { timeout: 4000 });
+    expect(estado.itens.get("it-1")).toBe(100);
+    await waitFor(() => expect(estado.pedidoUpdates.length).toBeGreaterThan(0), { timeout: 4000 });
+    expect(String(estado.pedidoUpdates[0].observacoes)).toContain("caixa amassada");
   });
 
   it("mantem a entrada na fila quando o pedido nao e encontrado", async () => {
