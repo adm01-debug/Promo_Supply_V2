@@ -41,14 +41,15 @@ const CatalogoSpot = () => {
     return () => { mountedRef.current = false; };
   }, []);
 
-  // Test connection on mount
-  useEffect(() => {
-    let cancelled = false;
-    testConnection().then(data => {
-      if (!cancelled && mountedRef.current && data?.success) setConnected(true);
-    });
-    return () => { cancelled = true; };
-  }, [testConnection]);
+  // Sem teste de conexao no mount: a acao `login` do spot-proxy depende dos
+  // secrets SPOT_USERNAME/SPOT_PASSWORD, que NAO existem no projeto oficial
+  // (18 secrets, medidos em 02/12/2026), entao ela lancava "Credenciais SPOT
+  // nao configuradas" e o `withLoading` do hook mostrava
+  // `toast.error('Erro SPOT: ...')` a CADA carregamento desta tela.
+  // O badge nasce "Desconectado", que e a verdade, e quem quiser tentar usa o
+  // botao de reconectar (`handleReconnect`). Desligar a via de login do portal
+  // e trabalho da rodada D-3, que o dono decidiu adiar
+  // (docs/planos/PLANO_PROMO_SUPPLY_SO_COMPRAS_CATALOGO_NO_PROMO_GIFTS.md:156,408).
 
 
   const loadCart = useCallback(async () => {
