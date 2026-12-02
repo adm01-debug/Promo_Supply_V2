@@ -332,7 +332,7 @@ const Acompanhamento = () => {
               { label: 'ATRASADOS', count: atrasados.length, color: 'text-destructive', bg: 'bg-destructive/10', key: 'atrasados' },
               { label: 'CRÍTICOS', count: criticos.length, color: 'text-orange-600', bg: 'bg-orange-500/10', key: 'criticos' },
               { label: 'ATENÇÃO', count: emAtencao.length, color: 'text-amber-600', bg: 'bg-amber-500/10', key: 'atencao' },
-              { label: 'TRÂNSITO', count: pedidosState.filter(p => ['PAGO', 'EM_TRANSITO'].includes(p.status)).length, color: 'text-purple-600', bg: 'bg-purple-500/10', key: 'transito' },
+              { label: 'TRÂNSITO', count: pedidosState.filter(p => p.status === 'EM_TRANSITO').length, color: 'text-purple-600', bg: 'bg-purple-500/10', key: 'transito' },
               { label: 'NO PRAZO', count: noPrazo.length, color: 'text-emerald-600', bg: 'bg-emerald-500/10', key: 'prazo' },
             ].map((stat) => {
               const filtravel = stat.key !== 'transito' && stat.key !== 'prazo';

@@ -115,9 +115,25 @@ export const getStatusBadgeColor = (status: string) => {
  * desaparecia do quadro justamente no meio da entrega. `enviado` (despachado
  * pelo fornecedor) mora na coluna Em Trânsito; `parcial` tem coluna própria.
  */
+/**
+ * Status gravado em `pedidos` -> status de UI das colunas do Kanban.
+ *
+ * `aprovado` mapeava para `PEDIDO_GERADO`, e isso travava o quadro INTEIRO:
+ * a unica transicao que o banco aceita a partir de `pendente` e `aprovado`
+ * (`TRANSICOES_PEDIDO_BANCO`), a coluna "Aguard. Pagamento" grava exatamente
+ * `aprovado` -- e o card voltava para "Processamento" na releitura, porque
+ * `aprovado` era lido como `PEDIDO_GERADO`. Resultado: o toast dizia "atualizado
+ * para Aguardando Pagamento", o banco gravava, o card voltava para a coluna
+ * anterior, a coluna de pagamento (e o filtro `AGUARDANDO_PAGAMENTO` da lista)
+ * ficavam vazios para sempre, e nao havia como avancar um pedido pelo quadro:
+ * `pendente -> em_transito` o banco recusa.
+ *
+ * `aprovado` E "ordem aprovada, aguardando pagamento/despacho" -- e o que a
+ * coluna diz. A ida e a volta agora casam.
+ */
 export const mapPedidoStatus = (status: string): string => {
   const map: Record<string, string> = {
-    'pendente': 'PEDIDO_GERADO', 'aprovado': 'PEDIDO_GERADO',
+    'pendente': 'PEDIDO_GERADO', 'aprovado': 'AGUARDANDO_PAGAMENTO',
     'enviado': 'EM_TRANSITO', 'em_transito': 'EM_TRANSITO',
     'parcial': 'PARCIAL', 'entregue': 'ENTREGUE', 'cancelado': 'CANCELADO',
   };

@@ -118,7 +118,10 @@ const colunas: readonly KanbanColumn[] = [
     id: "transito",
     title: "Em Trânsito",
     color: "bg-purple-500",
-    statuses: ["PAGO", "EM_TRANSITO"],
+    // `PAGO` saiu: nenhum status de `pedidos` mapeia para ele (o check do banco nao
+    // tem 'pago'), entao era ramo inalcancavel -- e pegadinha para quem viesse
+    // depois achando que existe um estado "Pago" no quadro.
+    statuses: ["EM_TRANSITO"],
     statusAoArrastar: "EM_TRANSITO",
   },
   {
