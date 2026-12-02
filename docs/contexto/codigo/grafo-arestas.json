@@ -1659,6 +1659,7 @@
   ],
   "src/features/auth/hooks/useAuth.tsx": [
    "src/features/auth/hooks/AuthContext.ts",
+   "src/features/auth/limparCachesPrivados.ts",
    "src/features/auth/schemas/auth.schemas.ts",
    "src/features/auth/types/authRoles.ts",
    "src/integrations/supabase/client.ts",
@@ -1839,7 +1840,9 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
+   "src/features/layout/destinoNotificacao.ts",
    "src/hooks/useRealPushNotifications.ts",
+   "src/lib/feedbackToast.ts",
    "src/lib/security.ts",
    "src/lib/utils.ts"
   ],
@@ -2920,6 +2923,7 @@
    "src/components/ui/tabs.tsx",
    "src/features/layout/components/ModuleErrorBoundary.tsx",
    "src/hooks/useDevolucoes.ts",
+   "src/lib/paginacao.ts",
    "src/lib/utils.ts",
    "src/pages/devolucoes/DevolucoesModals.tsx",
    "src/pages/devolucoes/devolucoesData.ts"
@@ -3209,6 +3213,7 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/usePagamentos.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/paginacao.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/pedidos/PedidoDetailsDialog.tsx": [
@@ -3253,6 +3258,7 @@
    "src/hooks/useFornecedores.ts",
    "src/lib/exportData.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/paginacao.ts",
    "src/lib/utils.ts",
    "src/pages/pedidos/PedidoDetailsDialog.tsx",
    "src/pages/pedidos/PedidosKPIs.tsx",
@@ -3453,6 +3459,7 @@
    "src/hooks/useAccountFilters.ts",
    "src/hooks/useClearFiltersFlow.tsx",
    "src/hooks/useRealtimeSubscription.ts",
+   "src/lib/paginacao.ts",
    "src/lib/utils.ts",
    "src/pages/solicitacoes/solicitacoesHelpers.ts"
   ],
@@ -3601,11 +3608,17 @@
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/retry.ts"
   ],
+  "supabase/functions/_shared/contracts.ts": [
+   "supabase/functions/_shared/actionUrl.ts"
+  ],
   "supabase/functions/_shared/idempotency.ts": [
    "supabase/functions/_shared/security.ts"
   ],
   "supabase/functions/_shared/logger.ts": [
    "supabase/functions/_shared/logLevel.ts"
+  ],
+  "supabase/functions/_shared/notifications.ts": [
+   "supabase/functions/_shared/actionUrl.ts"
   ],
   "supabase/functions/_shared/validation.ts": [
    "supabase/functions/_shared/logger.ts",
@@ -3829,6 +3842,7 @@
    "supabase/functions/scim-v2/auth.ts"
   ],
   "supabase/functions/send-push-notification/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/notifications.ts",
    "supabase/functions/_shared/rate_limit.ts",
@@ -3852,7 +3866,8 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
-   "supabase/functions/spot-proxy/sessions.ts"
+   "supabase/functions/spot-proxy/sessions.ts",
+   "supabase/functions/spot-proxy/tenantPedido.ts"
   ],
   "supabase/functions/system-simulation/index.ts": [
    "supabase/functions/_shared/contracts.ts",

@@ -17,14 +17,14 @@
    "src/components (11)"
   ],
   "servicos_logica": [
-   "src/lib (32)",
+   "src/lib (33)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (240)",
-   "outro (45)",
-   "co-localizado (*.test) (43)"
+   "co-localizado (__tests__) (245)",
+   "outro (46)",
+   "co-localizado (*.test) (45)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: fecha escalacao de privilegio na aprovacao, 96 solicitacoes inalcancaveis, bloqueio de login so na tela e action_url livre (#641)",
    "chore(db): sincronizar types.ts derivado do banco [auto] (#640)",
    "chore(deps): consolida 5 bumps do dependabot com os dois lockfiles em sincronia (#639)",
    "fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#636)",
-   "fix(types): grava filtros e layout como JSON não nulo (destrava o types-sync) (#635)"
+   "chore(db): sincronizar types.ts com o banco [auto] (#636)"
   ]
  },
  "pr_template": null,

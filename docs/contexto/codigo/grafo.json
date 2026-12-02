@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 649,
- "arestas": 2910,
+ "nos": 654,
+ "arestas": 2921,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
-   "importado_por": 95
+   "importado_por": 96
   },
   {
    "arquivo": "src/features/auth/index.ts",
@@ -113,6 +113,10 @@
    "importado_por": 17
   },
   {
+   "arquivo": "supabase/functions/_shared/contracts.ts",
+   "importado_por": 17
+  },
+  {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
    "importado_por": 16
   },
@@ -129,8 +133,8 @@
    "importado_por": 15
   },
   {
-   "arquivo": "supabase/functions/_shared/contracts.ts",
-   "importado_por": 15
+   "arquivo": "src/hooks/useApprovalWorkflow.ts",
+   "importado_por": 14
   },
   {
    "arquivo": "src/hooks/usePagamentos.ts",
@@ -138,10 +142,6 @@
   },
   {
    "arquivo": "src/components/atoms/EliteButton.tsx",
-   "importado_por": 13
-  },
-  {
-   "arquivo": "src/hooks/useApprovalWorkflow.ts",
    "importado_por": 13
   },
   {

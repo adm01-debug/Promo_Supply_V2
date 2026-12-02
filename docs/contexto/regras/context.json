@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "daae34c12ee0f16500337f3386ce001ffa03b6c4",
+  "sha": "488701ee9d0775f42d2748d1584437b8d78ff873",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-01 23:29 UTC",
-  "files_total": 1622,
-  "code_files": 1446,
-  "code_lines": 235186,
+  "generated_at": "2026-12-02 00:36 UTC",
+  "files_total": 1646,
+  "code_files": 1470,
+  "code_lines": 237760,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "a1f2cd101c6227ff",
+ "facts_hash": "8c4b835db010a248",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 466,
-   ".sql": 457,
-   ".tsx": 445,
+   ".ts": 477,
+   ".sql": 468,
+   ".tsx": 447,
    ".mjs": 70,
    ".py": 5,
    ".js": 3
@@ -11014,9 +11014,7 @@
       "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [
-     "constraint system_alerts_severity_canonica_check CHECK (severity ~ '^[A-Z][A-Z_]*$') NOT VALID"
-    ],
+    "constraints": [],
     "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql",
     "comment": "",
     "origin": "migration"
@@ -18688,15 +18686,6 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql"
-   },
-   {
-    "name": "trg_system_alerts_severity_canonica",
-    "when": "BEFORE INSERT OR UPDATE OF SEVERITY",
-    "table": "system_alerts",
-    "function": "system_alerts_severity_canonica",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261127200000_severity_canonica_system_alerts.sql"
    }
   ],
   "functions": {
@@ -20694,10 +20683,10 @@
     "args": "",
     "returns": "TABLE (\n  scan_name        text,\n  last_run_at      timestamptz,\n  age_minutes      integer,\n  sla_minutes      integer,\n  last_status      text,\n  health           text\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql",
+    "src": "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH sla(scan_name, sla_minutes) AS ( VALUES ('archive_audit_logs', 44640), ('archive_telemetry_logs', 44640), ('cleanup_health_scan_runs',1440), ('secret_rotation_check', 1440), ('ensure_partitions', 44640), ('slack_watchdog', 60), ('security_scan', 1440) ), latest AS ( SELECT DISTINCT ON (h.scan_name) h.scan_name, COALESCE(h.finished_at, h.started_at) AS last_run_at, COALESCE(h.status, CASE WHEN h.failed_count > 0 THEN 'failed' ELSE 'ok' END) AS last_status FROM public.health_scan_runs h WHERE h.scan_name IS NOT NULL ORDER BY h.scan_name, COALESCE(h.finished_at, h.started_at) DESC ) SELECT COALESCE(l.scan_name, sla.scan_name) AS scan_name, l.last_run_at AS last_run_at, CASE WHEN l.last_run …",
+    "body": "WITH sla(scan_name, sla_minutes) AS ( VALUES ('lgpd_retention', 1440), ('refresh_mv_dashboard_kpis', 45) ), latest AS ( SELECT DISTINCT ON (h.scan_name) h.scan_name, COALESCE(h.finished_at, h.started_at) AS last_run_at, COALESCE(h.status, CASE WHEN h.failed_count > 0 THEN 'failed' ELSE 'ok' END) AS last_status FROM public.health_scan_runs h WHERE h.scan_name IS NOT NULL ORDER BY h.scan_name, COALESCE(h.finished_at, h.started_at) DESC ) SELECT COALESCE(l.scan_name, sla.scan_name) AS scan_name, l.last_run_at AS last_run_at, CASE WHEN l.last_run_at IS NULL THEN NULL ELSE EXTRACT(EPOCH FROM (now() - l.last_run_at))::int / 60 END AS age_minutes, sla.sla_minutes AS sla_minutes, l.last_status AS la …",
     "raises": [],
     "tables": [
      "health_scan_runs",
@@ -21307,31 +21296,29 @@
      "v_deleted"
     ]
    },
-   "system_alerts_severity_canonica": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261127200000_severity_canonica_system_alerts.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN IF NEW.severity IS NOT NULL THEN NEW.severity := upper(btrim(NEW.severity)); END IF; RETURN NEW; END;",
-    "raises": [],
-    "tables": []
-   },
    "check_budget_availability": {
     "args": "p_cost_center_id uuid, p_valor numeric, p_data date DEFAULT CURRENT_DATE",
     "returns": "json",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql",
+    "src": "supabase/rollbacks/20261202001000_revert_check_budget_availability_checa_tenant.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_ano INTEGER := EXTRACT(YEAR FROM COALESCE(p_data, CURRENT_DATE))::INTEGER; v_cc_name TEXT; v_total NUMERIC; v_committed NUMERIC; v_used NUMERIC; v_available NUMERIC; v_source TEXT; v_valor NUMERIC := COALESCE(p_valor, 0); BEGIN SELECT c.name INTO v_cc_name FROM public.cost_centers c WHERE c.id = p_cost_center_id; SELECT COALESCE(b.valor_total, 0), COALESCE(b.valor_comprometido, 0), COALESCE(b.valor_utilizado, 0) INTO v_total, v_committed, v_used FROM public.department_budgets b WHERE b.cost_center_id = p_cost_center_id AND b.ano = v_ano AND b.mes IS NULL ORDER BY b.updated_at DESC LIMIT 1; IF FOUND THEN v_source := 'department_budgets_ano'; ELSE SELECT COALESCE(c.total_budget, 0), …",
+    "body": "DECLARE v_ano INTEGER := EXTRACT(YEAR FROM COALESCE(p_data, CURRENT_DATE))::INTEGER; v_mes INTEGER := EXTRACT(MONTH FROM COALESCE(p_data, CURRENT_DATE))::INTEGER; v_cc_name TEXT; v_total NUMERIC; v_committed NUMERIC; v_used NUMERIC; v_available NUMERIC; v_source TEXT; v_valor NUMERIC := COALESCE(p_valor, 0); v_cc_total NUMERIC; v_cc_committed NUMERIC; v_cc_used NUMERIC; v_calc_committed NUMERIC; v_calc_used NUMERIC; v_mes_total NUMERIC; v_mes_committed NUMERIC; v_mes_used NUMERIC; v_mes_available NUMERIC; v_tem_mes BOOLEAN := false; BEGIN SELECT c.name INTO v_cc_name FROM public.cost_centers c WHERE c.id = p_cost_center_id; SELECT COALESCE(b.valor_total, 0), COALESCE(b.valor_comprometido, 0) …",
     "raises": [],
     "tables": [
      "COALESCE",
      "cost_centers",
      "department_budgets",
+     "pagamentos",
+     "pedidos",
+     "pg",
+     "s",
+     "solicitacoes",
+     "v_calc_committed",
+     "v_calc_used",
      "v_cc_name",
+     "v_cc_total",
+     "v_mes_total",
      "v_total"
     ]
    },
@@ -21501,6 +21488,26 @@
      "result"
     ]
    },
+   "recalculate_department_budgets": {
+    "args": "p_cost_center_id uuid DEFAULT NULL::uuid",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261202000000_revert_recalculo_orcamento_nao_zera_sem_fonte.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_afetadas INTEGER := 0; r RECORD; v_comprometido NUMERIC; v_utilizado NUMERIC; BEGIN FOR r IN SELECT b.id, b.cost_center_id, b.ano, b.mes FROM public.department_budgets b WHERE p_cost_center_id IS NULL OR b.cost_center_id = p_cost_center_id LOOP SELECT COALESCE(SUM(s.valor_estimado), 0) INTO v_comprometido FROM public.solicitacoes s WHERE s.cost_center_id = r.cost_center_id AND s.status NOT IN ('cancelada', 'rejeitada') AND NOT EXISTS ( SELECT 1 FROM public.pedidos p WHERE p.solicitacao_id = s.id AND p.status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') ) AND EXTRACT(YEAR FROM s.created_at) = r.ano AND (r.mes IS NULL OR EXTRACT(MONTH FROM s.created_at) = r.mes); …",
+    "raises": [],
+    "tables": [
+     "department_budgets",
+     "pagamentos",
+     "pedidos",
+     "pg",
+     "s",
+     "solicitacoes",
+     "v_comprometido",
+     "v_utilizado"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -21579,17 +21586,6 @@
     "tables": []
    },
    "claim_outbox_batch": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "recalculate_department_budgets": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -26187,6 +26183,11 @@
    "supabase/migrations/20261201210100_guard_pedido_exclusao_por_status.sql",
    "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql",
    "supabase/migrations/20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql",
+   "supabase/migrations/20261202000000_recalculo_orcamento_nao_zera_sem_fonte.sql",
+   "supabase/migrations/20261202001000_check_budget_availability_checa_tenant.sql",
+   "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql",
+   "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql",
+   "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -26208,6 +26209,7 @@
    "supabase/rollbacks/20261127140000_revert_cron_watchdog_falha_por_janela_de_tempo.sql",
    "supabase/rollbacks/20261127150000_revert_outbox_claim_atomico.sql",
    "supabase/rollbacks/20261127160000_revert_versiona_jobs_manutencao_e_watchdog_xbz.sql",
+   "supabase/rollbacks/20261127200000_revert_severity_canonica_system_alerts.sql",
    "supabase/rollbacks/20261128120000_revert_cron_watchdog_le_heartbeats.sql",
    "supabase/rollbacks/20261128130000_revert_on_delete_restrict_historico_financeiro.sql",
    "supabase/rollbacks/20261128140000_revert_spot_pedidos_tenant.sql",
@@ -26232,6 +26234,11 @@
    "supabase/rollbacks/20261201210100_revert_guard_pedido_exclusao_por_status.sql",
    "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
    "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql",
+   "supabase/rollbacks/20261202000000_revert_recalculo_orcamento_nao_zera_sem_fonte.sql",
+   "supabase/rollbacks/20261202001000_revert_check_budget_availability_checa_tenant.sql",
+   "supabase/rollbacks/20261202010000_revert_hook_lockout_no_servidor.sql",
+   "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
+   "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -30661,6 +30668,62 @@
     "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "hook_password_verification_attempt",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "hook_password_verification_attempt",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "hook_password_verification_attempt",
+    "objkind": "function",
+    "roles": "supabase_auth_admin",
+    "src": "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sla_minutos_do_job",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_minutos_do_job",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "maintain_monthly_partitions",
@@ -30939,6 +31002,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql"
    }
   ],
   "raises": [
@@ -32398,6 +32477,7 @@
      "spot_pedidos",
      "spot_sessions",
      "telemetry_logs",
+     "tenants",
      "user_roles",
      "user_tenants"
     ],
@@ -35019,8 +35099,8 @@
   },
   {
    "module": "src/features/auth",
-   "files": 12,
-   "lines": 1240,
+   "files": 14,
+   "lines": 1376,
    "tables": [
     "active_sessions",
     "profiles",
@@ -35028,6 +35108,7 @@
     "user_tenants"
    ],
    "exports": [
+    "limparCachesPrivados.ts: limparCachesPrivados",
     "ProtectedRoute.tsx: ProtectedRoute",
     "AuthContext.ts: AuthContextType, AuthContext",
     "useAuth.tsx: ACTIVE_SESSION_STORAGE_KEY, registerActiveSession, unregisterActiveSession, AuthProvider",
@@ -35055,8 +35136,10 @@
    ],
    "file_list": [
     "src/features/auth/index.ts",
+    "src/features/auth/limparCachesPrivados.ts",
     "src/features/auth/__tests__/ProtectedRoute.test.tsx",
     "src/features/auth/__tests__/activeSession.test.ts",
+    "src/features/auth/__tests__/limparCachesPrivados.test.ts",
     "src/features/auth/__tests__/useAuth.test.tsx",
     "src/features/auth/components/ProtectedRoute.tsx",
     "src/features/auth/hooks/AuthContext.ts",
@@ -35152,10 +35235,11 @@
   },
   {
    "module": "src/features/layout",
-   "files": 44,
-   "lines": 6650,
+   "files": 46,
+   "lines": 6830,
    "tables": [],
    "exports": [
+    "destinoNotificacao.ts: DestinoNotificacao, resolverDestinoNotificacao",
     "AdvancedSearch.tsx: AdvancedSearch",
     "AppSidebar.tsx: isItemActive, AppSidebar, MobileSidebarTrigger",
     "Breadcrumbs.tsx: Breadcrumbs",
@@ -35219,9 +35303,11 @@
     "src/stores"
    ],
    "file_list": [
+    "src/features/layout/destinoNotificacao.ts",
     "src/features/layout/__tests__/AppSidebar.a11y.test.tsx",
     "src/features/layout/__tests__/AppSidebar.ativo.test.ts",
     "src/features/layout/__tests__/AppSidebar.badgeErro.test.tsx",
+    "src/features/layout/__tests__/destinoNotificacao.test.ts",
     "src/features/layout/__tests__/menuMobile.test.tsx",
     "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
     "src/features/layout/components/AdvancedSearch.tsx",
@@ -35384,8 +35470,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 106,
-   "lines": 18113,
+   "files": 107,
+   "lines": 18357,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -35492,8 +35578,8 @@
     "useImageCompression.ts: Hook for image compression with progress and status tracking",
     "useOfflineSync.ts: Hook para sincronização offline Gerencia o estado de conexão e sincronização de dados pendentes",
     "usePrefetch.ts: Hook para prefetch de dados críticos Melhora a percepção de velocidade pré-carregando dados quando o usuário hover em links Prefetch keys must match the live query keys used by feature hooks so that the populated cache is consumed instead of producing a separate entry.",
-    "useApprovalWorkflow.escrita.test.tsx: TST-06 (etapa 281): o caminho de ESCRITA de useApprovalWorkflow nunca era exercitado. O RLS do Postgres filtra a linha em silencio -- o PostgREST devolve 0 linhas e nenhum erro --, entao approveStep/rejectStep anunciavam \"Aprovacao registrada\" e a solicitacao continuava parada na etapa.",
-    "useFornecedores.kpisInvalidados.test.tsx: HK-05 / etapa 191: os cartoes de fornecedor viviam em `['fornecedores-kpis', ...]`, namespace IRMAO do `['fornecedores']` que as mutacoes (`useFornecedores.ts:180,205,264`) e o realtime (`:276`, `queryKeysToInvalidate: [['fornecedores']]`) invalidam. Chave irma, match posicional: o invalidate nunca …"
+    "useApprovalWorkflow.delegacaoEmLote.test.tsx: QA-217: `getEffectiveApprover` era chamada dentro do laco de aprovadores, uma ida ao banco por aprovador, cada uma esperando a anterior (N+1 sequencial). Com 5 aprovadores e 150 ms de ida e volta, criar o workflow custava ~900 ms de espera so em delegacao. Estes testes cobram UMA rodada paralela, se …",
+    "useApprovalWorkflow.escrita.test.tsx: TST-06 (etapa 281): o caminho de ESCRITA de useApprovalWorkflow nunca era exercitado. O RLS do Postgres filtra a linha em silencio -- o PostgREST devolve 0 linhas e nenhum erro --, entao approveStep/rejectStep anunciavam \"Aprovacao registrada\" e a solicitacao continuava parada na etapa."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -35592,6 +35678,7 @@
     "src/hooks/__tests__/useAccountLockout.test.tsx",
     "src/hooks/__tests__/useApprovalHistory.test.ts",
     "src/hooks/__tests__/useApprovalWorkflow.alcadaFonteUnica.test.tsx",
+    "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
     "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
     "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
     "src/hooks/__tests__/useCatalogoPim.erro.test.ts",
@@ -35601,8 +35688,7 @@
     "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
     "src/hooks/__tests__/useDevolucoes.exclusao.test.tsx",
     "src/hooks/__tests__/useDevolucoes.test.tsx",
-    "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
-    "src/hooks/__tests__/useFornecedores.exclusao.test.tsx"
+    "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx"
    ]
   },
   {
@@ -35657,8 +35743,8 @@
   },
   {
    "module": "src/lib",
-   "files": 68,
-   "lines": 7892,
+   "files": 70,
+   "lines": 8109,
    "tables": [
     "profiles"
    ],
@@ -35676,6 +35762,7 @@
     "invokeEdge.ts: MENSAGEM_EDGE_PADRAO, mensagemDeErroDaEdge",
     "logger.ts: hashIdentifier, sanitizeContextDeep, logger",
     "negotiationOutreach.ts: SugestaoNegociacao, ContextoNegociacao, normalizarTelefone, buildWhatsAppText, buildEmailAssunto, buildEmailCorpo",
+    "paginacao.ts: PRIMEIRA_PAGINA, faixaDoBanco, temPaginaAnterior, temProximaPagina, totalDePaginas, mostrarPaginador",
     "paginatedFetch.ts: fetchAllRows",
     "pdfGenerator.ts: OrderPDFCompany, OrderPDFData, generateOrderPDF",
     "performance.ts: performanceMonitor",
@@ -35739,6 +35826,7 @@
     "src/lib/invokeEdge.ts",
     "src/lib/logger.ts",
     "src/lib/negotiationOutreach.ts",
+    "src/lib/paginacao.ts",
     "src/lib/paginatedFetch.ts",
     "src/lib/pdfGenerator.ts",
     "src/lib/performance.ts",
@@ -35773,6 +35861,7 @@
     "src/lib/__tests__/logger.fuzz.test.ts",
     "src/lib/__tests__/logger.test.ts",
     "src/lib/__tests__/negotiationOutreach.test.ts",
+    "src/lib/__tests__/paginacao.test.ts",
     "src/lib/__tests__/paginatedFetch.test.ts",
     "src/lib/__tests__/pdfGenerator.test.ts",
     "src/lib/__tests__/performance.test.ts",
@@ -35798,8 +35887,8 @@
   },
   {
    "module": "src/pages",
-   "files": 162,
-   "lines": 36248,
+   "files": 163,
+   "lines": 36417,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -35887,8 +35976,8 @@
     "AlertSubscriptionsPanel.tsx: Onda 41 — Painel de assinaturas + snooze de alertas.",
     "alertRunbooks.ts: Runbooks operacionais por alert_type. Cada entrada descreve: sintoma, impacto e passos sugeridos de remediação. Mantido como código para versionamento e revisão em PRs.",
     "aprovacoesData.ts: Agregacoes reais da tela de Aprovacoes (QA 099/100). Este modulo era \"Mock data and constants\": os 5 KPIs (3/28/2/4.2h/1), a serie Jul-Dez, a distribuicao 149/15/3/5, os gargalos e o historico SOL-2024-150 eram literais exibidos como se fossem medicao. Agora tudo deriva de approval_history / approva …",
-    "xbzHelpers.ts: Helpers puros da integração XBZ (frontend). Espelham as regras do documento de análise da API XBZ v5.",
-    "xbzNetworkTrend.ts: Onda 146 — detecção de tendência da eficiência de rede XBZ. O nível instantâneo (`xbzNetworkHealth`) só dispara alerta depois que a razão de economia já caiu. Aqui olhamos a série temporal das amostras para detectar degradação **antes** do rompimento do limiar, comparando a média da primeira metade …"
+    "Aprovacoes.erro.test.tsx: QA-095/096/099: com a leitura de approval_history/approval_workflows/ approval_steps falhando, a tela mostrava 0 aprovadas / 0 rejeitadas / 0 escalacoes como se fosse medicao — o aviso de erro em cima dizia o contrario do numero logo ao lado.",
+    "xbzHelpers.ts: Helpers puros da integração XBZ (frontend). Espelham as regras do documento de análise da API XBZ v5."
    ],
    "deps": [
     "@mui/icons-material",
@@ -35961,6 +36050,7 @@
     "src/pages/admin-telemetria/__tests__/telemetriaHelpers.test.ts",
     "src/pages/aprovacoes/Aprovacoes.tsx",
     "src/pages/aprovacoes/aprovacoesData.ts",
+    "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
     "src/pages/aprovacoes/__tests__/aprovacoesData.test.ts",
     "src/pages/auditoria/Auditoria.tsx",
     "src/pages/auth/Auth.tsx",
@@ -36009,8 +36099,7 @@
     "src/pages/cotacao/Cotacao.tsx",
     "src/pages/cotacao/cotacaoHelpers.ts",
     "src/pages/cotacao/__tests__/cotacaoComparadores.test.ts",
-    "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts",
-    "src/pages/dashboard/ComprasDashboard.tsx"
+    "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts"
    ]
   },
   {
@@ -36196,8 +36285,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 124,
-   "lines": 20393,
+   "files": 129,
+   "lines": 20887,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36250,6 +36339,7 @@
     "xbz_pedidos"
    ],
    "exports": [
+    "actionUrl.ts: ActionUrlResultado, validarActionUrl",
     "ai_gateway.ts: AIGatewayCircuitOpenError, CallAIGatewayOptions, callAIGateway, circuitOpenResponse, callAIGatewayWithFallback",
     "circuit_breaker.ts: BreakerOptions, getBreaker",
     "contracts.ts: NegotiationContract, WorkflowContract, ERPSyncContract, FiscalContract, TelemetryContract, DemandPredictionContract",
@@ -36288,8 +36378,7 @@
     "create-solicitacao.ts: createSolicitacao",
     "mapping.ts: OsPayload, OsEventBody, SolicitacaoDraft, OsPayloadError, validateOsPayload, buildSolicitacaoDraft",
     "active.ts: BAN_DURATION_DESATIVADO, estaAtivo, interpretarActive",
-    "auth.ts: ScimGateDecision, evaluateScimGate, sha256Hex",
-    "webpush.ts: PushMessagePayload, PushSubscriptionKeys, VapidKeys, b64UrlEncode, b64UrlDecode, rawSignatureToDer"
+    "auth.ts: ScimGateDecision, evaluateScimGate, sha256Hex"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -36304,6 +36393,8 @@
    ],
    "imports_modules": [],
    "file_list": [
+    "supabase/functions/_shared/actionUrl.test.ts",
+    "supabase/functions/_shared/actionUrl.ts",
     "supabase/functions/_shared/ai_gateway.ts",
     "supabase/functions/_shared/circuit_breaker.ts",
     "supabase/functions/_shared/contracts.ts",
@@ -36381,15 +36472,13 @@
     "supabase/functions/process-invoice-idp/extraction.test.ts",
     "supabase/functions/process-invoice-idp/extraction.ts",
     "supabase/functions/process-invoice-idp/filePath.test.ts",
-    "supabase/functions/process-invoice-idp/filePath.ts",
-    "supabase/functions/process-invoice-idp/index.ts",
-    "supabase/functions/process-outbox/index.ts"
+    "supabase/functions/process-invoice-idp/filePath.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 392,
-   "lines": 34932,
+   "files": 397,
+   "lines": 35717,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36480,8 +36569,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 45,
-   "lines": 3202,
+   "files": 51,
+   "lines": 3551,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36509,6 +36598,7 @@
     "supabase/rollbacks/20261127140000_revert_cron_watchdog_falha_por_janela_de_tempo.sql",
     "supabase/rollbacks/20261127150000_revert_outbox_claim_atomico.sql",
     "supabase/rollbacks/20261127160000_revert_versiona_jobs_manutencao_e_watchdog_xbz.sql",
+    "supabase/rollbacks/20261127200000_revert_severity_canonica_system_alerts.sql",
     "supabase/rollbacks/20261128120000_revert_cron_watchdog_le_heartbeats.sql",
     "supabase/rollbacks/20261128130000_revert_on_delete_restrict_historico_financeiro.sql",
     "supabase/rollbacks/20261128140000_revert_spot_pedidos_tenant.sql",
@@ -36532,7 +36622,12 @@
     "supabase/rollbacks/20261201210000_revert_guard_pedido_detecta_papel_no_jwt.sql",
     "supabase/rollbacks/20261201210100_revert_guard_pedido_exclusao_por_status.sql",
     "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",
-    "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql"
+    "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql",
+    "supabase/rollbacks/20261202000000_revert_recalculo_orcamento_nao_zera_sem_fonte.sql",
+    "supabase/rollbacks/20261202001000_revert_check_budget_availability_checa_tenant.sql",
+    "supabase/rollbacks/20261202010000_revert_hook_lockout_no_servidor.sql",
+    "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
+    "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql"
    ]
   },
   {
@@ -37937,7 +38032,8 @@
     "select": [
      "src/pages/gerar-ordem/GerarOrdem.tsx",
      "supabase/functions/receive-os-sync/index.ts",
-     "supabase/functions/spot-api/index.ts"
+     "supabase/functions/spot-api/index.ts",
+     "supabase/functions/spot-proxy/tenantPedido.ts"
     ]
    },
    "toString": {
@@ -40210,6 +40306,16 @@
     "chain": []
    },
    {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "PushNotificationContract",
+    "kind": "object",
+    "body": "{ title: z.string().trim().min(1, \"title obrigatorio\").max(200), message: z.string().trim().min(1, \"message obrigatorio\").max(2000), type: z.string().trim().min(1, \"type obrigatorio\").max(64), /* Antes qualquer string entrava em `notifications.priority`. */ priority: ciEnum([\"low\", \"medium\", \"high\", \"critical\"]).default(\"medium\"), data: z.record(z.unknown()).optional(), /* Mesma regra do gate de gravacao (`_shared/actionUrl.ts`): so caminho do app. */ action_url: z .string() .max(512) .optional() .nullable() /* `v: unknown` explicito: `z` vem de esm.sh sob @ts-ignore, entao para o tsc */ /* o schema e `any` e o parametro cairia em TS7006 (implicit any) no CI. */ .refine((v: unknown) => validarActionUrl(v).ok, { message: \"action_url deve ser caminho do app comecando com / (sem /* , % ou hos …",
+    "refines": [
+     "action_url deve ser caminho do app comecando com / (sem //, % ou host externo)"
+    ],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/guided-buying-ai/index.ts",
     "name": "requestSchema",
     "kind": "object",
@@ -41386,6 +41492,10 @@
    {
     "file": "src/features/layout/components/ClearFiltersShortcutEditor.tsx",
     "msg": "Combinação inválida"
+   },
+   {
+    "file": "src/features/layout/components/RealNotificationCenter.tsx",
+    "msg": "Link desta notificação bloqueado por segurança."
    },
    {
     "file": "src/features/layout/components/SLASettingsPanel.tsx",
@@ -42672,6 +42782,10 @@
     "msg": "SPOT login falhou com status ${status}"
    },
    {
+    "file": "supabase/functions/spot-proxy/tenantPedido_test.ts",
+    "msg": "conexao caiu"
+   },
+   {
     "file": "supabase/functions/system-simulation/index.ts",
     "msg": "CRITICAL: Unhandled exception on ${item.type} payload"
    },
@@ -43200,8 +43314,16 @@
     "text": "Subscribe to realtime rate limit alerts"
    },
    {
+    "file": "src/features/auth/limparCachesPrivados.ts",
+    "text": "Um cache que não apaga não pode impedir os outros de apagar."
+   },
+   {
     "file": "src/features/documentos/nomeArquivoFiscal.ts",
     "text": "função com a regra da edge lendo o arquivo da edge."
+   },
+   {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "text": "* Decide para onde o botão de link de uma notificação deve levar."
    },
    {
     "file": "src/features/pedidos/exclusaoPedido.ts",
@@ -43400,6 +43522,14 @@
     "text": "\"Edge Function returned a non-2xx status code\". A frase de negócio que a"
    },
    {
+    "file": "src/lib/paginacao.ts",
+    "text": "* Teto de linhas para listagem que NÃO pode paginar."
+   },
+   {
+    "file": "src/lib/paginacao.ts",
+    "text": "é pior que uma consulta grande. Mas deixar a consulta sem limite nenhum faz a"
+   },
+   {
     "file": "src/lib/paginatedFetch.ts",
     "text": "* Fetch all rows from a Supabase table, bypassing the 1000-row default limit."
    },
@@ -43528,6 +43658,10 @@
     "text": "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la."
    },
    {
+    "file": "src/pages/pagamentos/Pagamentos.tsx",
+    "text": "QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria"
+   },
+   {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "text": "* Monta o historico apenas com o que esta gravado: o follow-up do agendador na"
    },
@@ -43590,6 +43724,14 @@
    {
     "file": "src/stores/slaSettingsStore.ts",
     "text": "Warning must be >= critical"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "text": "`priority`, `action_url` e `action_label` sem nenhuma validacao (index.ts"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "text": "Mesma regra do gate de gravacao (`_shared/actionUrl.ts`): so caminho do app."
    },
    {
     "file": "supabase/functions/_shared/contracts.ts",
@@ -43658,6 +43800,10 @@
    {
     "file": "supabase/functions/_shared/logLevel.ts",
     "text": "M-02: o `tenantId` do corpo é apenas uma confirmação. Só é aceito se"
+   },
+   {
+    "file": "supabase/functions/_shared/notifications.ts",
+    "text": "Etapa 021: mesma regra da versao unitaria -- link invalido cai, alerta fica."
    },
    {
     "file": "supabase/functions/_shared/notifications.ts",
@@ -43929,6 +44075,10 @@
    },
    {
     "file": "supabase/functions/send-push-notification/index.ts",
+    "text": "`priority`/`action_url` seguiam sem validacao ate o insert em"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/index.ts",
     "text": "caso esta em `user_tenants` (mesma regra do helper getTenantId)."
    },
    {
@@ -43942,6 +44092,18 @@
    {
     "file": "supabase/functions/spot-proxy/sessions.ts",
     "text": "Linha que deve ter `last_used_at` renovado. */"
+   },
+   {
+    "file": "supabase/functions/spot-proxy/tenantPedido.ts",
+    "text": "o index num teste subiria um servidor. Aqui a regra fica testavel sozinha."
+   },
+   {
+    "file": "supabase/functions/spot-proxy/tenantPedido.ts",
+    "text": "por ele nao traz empresa. Mesma regra de `spot-api/index.ts:103`: so resolve"
+   },
+   {
+    "file": "supabase/functions/spot-proxy/tenantPedido.ts",
+    "text": "Falha ao consultar nao pode derrubar a sincronizacao de pedidos."
    },
    {
     "file": "supabase/functions/telemetry/index.ts",
@@ -49385,11 +49547,6 @@
     "rule": "default '{}'::jsonb"
    },
    {
-    "table": "system_alerts",
-    "column": "(tabela)",
-    "rule": "constraint system_alerts_severity_canonica_check CHECK (severity ~ '^[A-Z][A-Z_]*$') NOT VALID"
-   },
-   {
     "table": "aliquotas_tributarias",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -50897,6 +51054,16 @@
     "value": "5"
    },
    {
+    "file": "src/lib/paginacao.ts",
+    "name": "PRIMEIRA_PAGINA",
+    "value": "1"
+   },
+   {
+    "file": "src/lib/paginacao.ts",
+    "name": "TETO_LISTA_SEM_PAGINACAO",
+    "value": "1000"
+   },
+   {
     "file": "src/lib/paginatedFetch.ts",
     "name": "DEFAULT_MAX_ROWS",
     "value": "50_000"
@@ -51080,6 +51247,11 @@
     "file": "src/stores/undoStore.ts",
     "name": "DEFAULT_TTL_MS",
     "value": "5 * 60_000"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.ts",
+    "name": "TAMANHO_MAX",
+    "value": "512"
    },
    {
     "file": "supabase/functions/_shared/external-bridge-allowlist.ts",
@@ -53517,6 +53689,60 @@
     "kind": "compara"
    },
    {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "field": "tipo",
+    "value": "interno",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "field": "tipo",
+    "value": "externo",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "field": "tipo",
+    "value": "bloqueado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "field": "tipo",
+    "value": "bloqueado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "field": "tipo",
+    "value": "interno",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "field": "tipo",
+    "value": "bloqueado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "field": "tipo",
+    "value": "bloqueado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "field": "tipo",
+    "value": "interno",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "field": "tipo",
+    "value": "bloqueado",
+    "kind": "escreve"
+   },
+   {
     "file": "src/features/layout/components/AdvancedSearch.tsx",
     "field": "type",
     "value": "solicitacoes",
@@ -53569,6 +53795,36 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
+   },
+   {
+    "file": "src/features/layout/components/RealNotificationCenter.tsx",
+    "field": "tipo",
+    "value": "interno",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/layout/components/RealNotificationCenter.tsx",
+    "field": "tipo",
+    "value": "externo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/layout/components/RealNotificationCenter.tsx",
+    "field": "tipo",
+    "value": "interno",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/layout/components/RealNotificationCenter.tsx",
+    "field": "tipo",
+    "value": "externo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/layout/components/RealNotificationCenter.tsx",
+    "field": "tipo",
+    "value": "interno",
+    "kind": "compara"
    },
    {
     "file": "src/features/layout/components/SupplierChat.tsx",
@@ -57244,6 +57500,18 @@
    },
    {
     "file": "supabase/functions/send-push-notification/index.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/index.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/index.ts",
     "field": "role",
     "value": "admin",
     "kind": "filtra"
@@ -57941,6 +58209,12 @@
     "body": "width: number; height: number"
    },
    {
+    "file": "src/lib/paginacao.ts",
+    "name": "totalDePaginas",
+    "params": "pageSize: number, totalCount: number",
+    "body": "if (!Number.isFinite(totalCount) || totalCount <= 0) return 1; return Math.max(1, Math.ceil(totalCount / Math.max(1, pageSize)));"
+   },
+   {
     "file": "src/lib/pdfGenerator.ts",
     "name": "generateOrderPDF",
     "params": "data: OrderPDFData",
@@ -58089,6 +58363,12 @@
     "name": "aplicarStatusRecebimento",
     "params": "atualizarPedido: AtualizarPedido, pedidoId: string, statusAtual: string, alvo: 'entregue' | 'parcial', observacoes: stri",
     "body": "const caminho = caminhoDeStatus(statusAtual, alvo); if (!caminho) return `Transicao de status invalida: ${statusAtual} -> ${alvo}`; /* Sem transicao a aplicar, um UPDATE so para as observacoes do recebimento. */ const passos: (string | null)[] = caminho.length > 0 ? caminho : [null]; for (const [i, status] of passos.entries()) { const campos: CamposStatusPedido = {}; if (status) campos.status = status; if (i === 0 && observacoes !== null) campos.observacoes = observacoes; if (status === 'entregu …"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.ts",
+    "name": "validarActionUrl",
+    "params": "bruto: unknown",
+    "body": "if (bruto === undefined || bruto === null || bruto === \"\") { return { ok: true, valor: null }; } if (typeof bruto !== \"string\") { return { ok: false, motivo: \"action_url deve ser string\" }; } const valor = bruto.trim(); if (valor === \"\") return { ok: true, valor: null }; if (valor.length > TAMANHO_MAX) { return { ok: false, motivo: `action_url maior que ${TAMANHO_MAX} caracteres` }; } if (CONTROLE.test(valor)) { return { ok: false, motivo: \"action_url tem espaco ou caractere de controle\" }; } /* …"
    },
    {
     "file": "supabase/functions/_shared/circuit_breaker.ts",
@@ -59405,8 +59685,16 @@
     "line": "x: 380 + swipeState.deltaX * 0.4,"
    },
    {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "line": "* seja: 100% dos links de notificação do sistema estavam mortos, sem aviso."
+   },
+   {
     "file": "src/features/layout/components/AdvancedSearch.tsx",
     "line": "items.forEach(item => { if (!seenIds.has(item.id)) allResults.push({ ...item, score: weight * 0.3 }); });"
+   },
+   {
+    "file": "src/features/layout/components/RealNotificationCenter.tsx",
+    "line": "action_url sao relativos, ou seja 100% dos links estavam mortos."
    },
    {
     "file": "src/hooks/useExecutiveDashboardData.ts",
@@ -62747,6 +63035,38 @@
     "name": "remove a linha desta sessao antes do signOut do GoTrue"
    },
    {
+    "file": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "name": "limparCachesPrivados (etapa 019)"
+   },
+   {
+    "file": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "name": "apaga supabase-storage-cache, onde ficam nota fiscal e contrato baixados"
+   },
+   {
+    "file": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "name": "nao apaga asset publico nem o shell da SPA (apagar so deixaria o app lento)"
+   },
+   {
+    "file": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "name": "apaga tambem o supabase-rest-cache legado de dispositivos antigos"
+   },
+   {
+    "file": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "name": "um cache que nao apaga nao impede os outros de apagar"
+   },
+   {
+    "file": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "name": "API de cache indisponivel nao estoura — nao pode travar a saida do usuario"
+   },
+   {
+    "file": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "name": "navegador sem a API caches devolve lista vazia, sem acessar nada"
+   },
+   {
+    "file": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "name": "nada para apagar devolve vazio sem chamar delete"
+   },
+   {
     "file": "src/features/auth/__tests__/useAuth.test.tsx",
     "name": "useAuth"
    },
@@ -63121,6 +63441,42 @@
    {
     "file": "src/features/layout/__tests__/AppSidebar.badgeErro.test.tsx",
     "name": "com contagem zero nao mostra marcador nem numero"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "resolverDestinoNotificacao (QA-032/033)"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "caminho relativo vira navegacao interna (era 100% dos links em producao)"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "vazio, nulo e espaco em branco nao viram destino nenhum"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "URL absoluta do proprio host navega por dentro, sem abrir aba"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "host de fora e bloqueado (antes qualquer https passava)"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "protocolo perigoso continua bloqueado"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "URL relativa de protocolo (//host) nao passa por interna"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "texto que nao e caminho nem URL e bloqueado, nao navegado"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "sem host do app, absoluta do mesmo dominio nao e confundida com interna"
    },
    {
     "file": "src/features/layout/__tests__/menuMobile.test.tsx",
@@ -64821,6 +65177,38 @@
    {
     "file": "src/hooks/__tests__/useApprovalWorkflow.alcadaFonteUnica.test.tsx",
     "name": "nao escolhe regra por conta propria quando a RPC nao devolve nada"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+    "name": "useApprovalWorkflow.createWorkflow — delegacao resolvida em lote (QA-217)"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+    "name": "5 aprovadores + gestor: as 6 consultas saem na MESMA rodada, nao em fila"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+    "name": "aprovador repetido na regra nao e consultado duas vezes"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+    "name": "gestor que tambem esta na regra e consultado uma vez so"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+    "name": "as etapas saem na ordem e com os mesmos campos de antes"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+    "name": "delegacao que aponta para o proprio aprovador nao grava efetivo"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+    "name": "so o gestor, sem regra: uma consulta e uma etapa"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+    "name": "sem gestor e sem regra nao consulta delegacao nenhuma (vai para a DLQ)"
    },
    {
     "file": "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
@@ -67203,6 +67591,66 @@
     "name": "gera mailto apenas com e-mail plausivel"
    },
    {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "paginacao — contrato 1-indexado dos hooks de listagem"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "a primeira pagina e 1, e e ela que pede a faixa 0..pageSize-1"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "REGRESSAO: paginas consecutivas nunca pedem a MESMA faixa"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "REGRESSAO: com 296 linhas e pagina de 100, TODAS as linhas sao alcancaveis"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "nao oferece Anterior na primeira pagina nem Proxima na ultima"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "total exatamente multiplo do tamanho nao cria pagina vazia a mais"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "paginador fica escondido quando tudo cabe na primeira pagina"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "nao passa dos limites ao navegar"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "entrada invalida cai na primeira pagina em vez de pedir faixa negativa"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "avisoDeTeto — listagem sem paginador nao esconde linha em silencio"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "nao avisa nada quando tudo veio (caso de producao: 3 de 3)"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "avisa quando bateu no teto e sobrou linha no banco"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "nao avisa se a lista veio menor que o teto por causa de filtro"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "total invalido nao gera aviso"
+   },
+   {
+    "file": "src/lib/__tests__/paginacao.test.ts",
+    "name": "o teto e injetavel, para teste e para tela com volume diferente"
+   },
+   {
     "file": "src/lib/__tests__/paginatedFetch.test.ts",
     "name": "fetchAllRows"
    },
@@ -69055,6 +69503,30 @@
     "name": "handles mixed severities in single call"
    },
    {
+    "file": "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
+    "name": "Aprovacoes — leitura que falha nao pode virar numero (QA-095/096/099)"
+   },
+   {
+    "file": "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
+    "name": "sem erro e sem dado, zero continua sendo zero (a operacao de fato esta vazia)"
+   },
+   {
+    "file": "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
+    "name": "com erro e nenhuma linha, os cartoes mostram — em vez de 0"
+   },
+   {
+    "file": "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
+    "name": "o detalhe do erro aparece para o suporte"
+   },
+   {
+    "file": "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
+    "name": "erro em UMA fonte com dado em outra mantem o numero parcial, nao esconde tudo"
+   },
+   {
+    "file": "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
+    "name": "a lista de historico explica a falha em vez de afirmar que nao ha decisao"
+   },
+   {
     "file": "src/pages/aprovacoes/__tests__/aprovacoesData.test.ts",
     "name": "inicioDaJanela"
    },
@@ -70876,7 +71348,7 @@
    },
    {
     "file": "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
-    "name": "avancar de pagina pede a pagina 1 ao hook"
+    "name": "avancar de pagina pede a pagina SEGUINTE ao hook, nao a mesma de novo"
    },
    {
     "file": "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
@@ -73315,6 +73787,46 @@
     "name": "all colors are unique"
    },
    {
+    "file": "supabase/functions/_shared/actionUrl.test.ts",
+    "name": "os formatos reais de producao passam"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.test.ts",
+    "name": "ausente, nulo e vazio viram null, nao erro"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.test.ts",
+    "name": "URL absoluta de host de fora e recusada na gravacao"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.test.ts",
+    "name": "protocolo perigoso e recusado"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.test.ts",
+    "name": "URL relativa de protocolo nao passa por caminho interno"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.test.ts",
+    "name": "escape percentual e recusado (dupla decodificacao)"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.test.ts",
+    "name": "espaco, newline e caractere de controle sao recusados"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.test.ts",
+    "name": "tipo errado e recusado"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.test.ts",
+    "name": "valor gigante e recusado"
+   },
+   {
+    "file": "supabase/functions/_shared/actionUrl.test.ts",
+    "name": "espaco nas pontas e aparado, nao recusado"
+   },
+   {
     "file": "supabase/functions/_shared/cors-allowlist.test.ts",
     "name": "sem ALLOWED_ORIGINS (dev/preview) libera qualquer origem"
    },
@@ -73549,6 +74061,26 @@
    {
     "file": "supabase/functions/_shared/notifications.test.ts",
     "name": "EDG-07: notificacao criada por push nao redispara (sem laco)"
+   },
+   {
+    "file": "supabase/functions/_shared/notifications.test.ts",
+    "name": "021: action_url de host de fora e descartado, mas a notificacao e gravada"
+   },
+   {
+    "file": "supabase/functions/_shared/notifications.test.ts",
+    "name": "021: caminho relativo legitimo e gravado como veio"
+   },
+   {
+    "file": "supabase/functions/_shared/notifications.test.ts",
+    "name": "021: URL relativa de protocolo (//host) tambem cai"
+   },
+   {
+    "file": "supabase/functions/_shared/notifications.test.ts",
+    "name": "021: notificacao sem action_url continua igual (nenhuma coluna a mais)"
+   },
+   {
+    "file": "supabase/functions/_shared/notifications.test.ts",
+    "name": "021: no lote, o link invalido de um nao derruba os outros"
    },
    {
     "file": "supabase/functions/_shared/security.timing.test.ts",
@@ -74109,6 +74641,50 @@
    {
     "file": "supabase/functions/scim-v2/conformance.test.ts",
     "name": "SCIM unsupported method — returns 405"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: payload real do chamador interno passa"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: priority fora do enum e recusada (antes entrava na tabela)"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: priority ausente assume medium em vez de gravar undefined"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: priority em maiuscula e aceita e normalizada"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: title/message/type vazios ou ausentes sao recusados"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: action_url para host de fora e recusado (open redirect)"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: action_url ausente ou nulo continua valido"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: user_ids tem de ser uuid, e o teto de 500 e respeitado"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: campo desconhecido e erro explicito, nao silencio"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: title e message gigantes sao recusados"
+   },
+   {
+    "file": "supabase/functions/send-push-notification/contrato.test.ts",
+    "name": "021: nao-objeto no corpo e recusado sem estourar"
    },
    {
     "file": "supabase/functions/tests/fuzzing_suite.ts",
@@ -78711,15 +79287,6 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql"
-   },
-   {
-    "name": "trg_system_alerts_severity_canonica",
-    "when": "BEFORE INSERT OR UPDATE OF SEVERITY",
-    "table": "system_alerts",
-    "function": "system_alerts_severity_canonica",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261127200000_severity_canonica_system_alerts.sql"
    }
   ],
   "db_functions": {
@@ -80717,10 +81284,10 @@
     "args": "",
     "returns": "TABLE (\n  scan_name        text,\n  last_run_at      timestamptz,\n  age_minutes      integer,\n  sla_minutes      integer,\n  last_status      text,\n  health           text\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql",
+    "src": "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH sla(scan_name, sla_minutes) AS ( VALUES ('archive_audit_logs', 44640), ('archive_telemetry_logs', 44640), ('cleanup_health_scan_runs',1440), ('secret_rotation_check', 1440), ('ensure_partitions', 44640), ('slack_watchdog', 60), ('security_scan', 1440) ), latest AS ( SELECT DISTINCT ON (h.scan_name) h.scan_name, COALESCE(h.finished_at, h.started_at) AS last_run_at, COALESCE(h.status, CASE WHEN h.failed_count > 0 THEN 'failed' ELSE 'ok' END) AS last_status FROM public.health_scan_runs h WHERE h.scan_name IS NOT NULL ORDER BY h.scan_name, COALESCE(h.finished_at, h.started_at) DESC ) SELECT COALESCE(l.scan_name, sla.scan_name) AS scan_name, l.last_run_at AS last_run_at, CASE WHEN l.last_run …",
+    "body": "WITH sla(scan_name, sla_minutes) AS ( VALUES ('lgpd_retention', 1440), ('refresh_mv_dashboard_kpis', 45) ), latest AS ( SELECT DISTINCT ON (h.scan_name) h.scan_name, COALESCE(h.finished_at, h.started_at) AS last_run_at, COALESCE(h.status, CASE WHEN h.failed_count > 0 THEN 'failed' ELSE 'ok' END) AS last_status FROM public.health_scan_runs h WHERE h.scan_name IS NOT NULL ORDER BY h.scan_name, COALESCE(h.finished_at, h.started_at) DESC ) SELECT COALESCE(l.scan_name, sla.scan_name) AS scan_name, l.last_run_at AS last_run_at, CASE WHEN l.last_run_at IS NULL THEN NULL ELSE EXTRACT(EPOCH FROM (now() - l.last_run_at))::int / 60 END AS age_minutes, sla.sla_minutes AS sla_minutes, l.last_status AS la …",
     "raises": [],
     "tables": [
      "health_scan_runs",
@@ -81330,31 +81897,29 @@
      "v_deleted"
     ]
    },
-   "system_alerts_severity_canonica": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261127200000_severity_canonica_system_alerts.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN IF NEW.severity IS NOT NULL THEN NEW.severity := upper(btrim(NEW.severity)); END IF; RETURN NEW; END;",
-    "raises": [],
-    "tables": []
-   },
    "check_budget_availability": {
     "args": "p_cost_center_id uuid, p_valor numeric, p_data date DEFAULT CURRENT_DATE",
     "returns": "json",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql",
+    "src": "supabase/rollbacks/20261202001000_revert_check_budget_availability_checa_tenant.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_ano INTEGER := EXTRACT(YEAR FROM COALESCE(p_data, CURRENT_DATE))::INTEGER; v_cc_name TEXT; v_total NUMERIC; v_committed NUMERIC; v_used NUMERIC; v_available NUMERIC; v_source TEXT; v_valor NUMERIC := COALESCE(p_valor, 0); BEGIN SELECT c.name INTO v_cc_name FROM public.cost_centers c WHERE c.id = p_cost_center_id; SELECT COALESCE(b.valor_total, 0), COALESCE(b.valor_comprometido, 0), COALESCE(b.valor_utilizado, 0) INTO v_total, v_committed, v_used FROM public.department_budgets b WHERE b.cost_center_id = p_cost_center_id AND b.ano = v_ano AND b.mes IS NULL ORDER BY b.updated_at DESC LIMIT 1; IF FOUND THEN v_source := 'department_budgets_ano'; ELSE SELECT COALESCE(c.total_budget, 0), …",
+    "body": "DECLARE v_ano INTEGER := EXTRACT(YEAR FROM COALESCE(p_data, CURRENT_DATE))::INTEGER; v_mes INTEGER := EXTRACT(MONTH FROM COALESCE(p_data, CURRENT_DATE))::INTEGER; v_cc_name TEXT; v_total NUMERIC; v_committed NUMERIC; v_used NUMERIC; v_available NUMERIC; v_source TEXT; v_valor NUMERIC := COALESCE(p_valor, 0); v_cc_total NUMERIC; v_cc_committed NUMERIC; v_cc_used NUMERIC; v_calc_committed NUMERIC; v_calc_used NUMERIC; v_mes_total NUMERIC; v_mes_committed NUMERIC; v_mes_used NUMERIC; v_mes_available NUMERIC; v_tem_mes BOOLEAN := false; BEGIN SELECT c.name INTO v_cc_name FROM public.cost_centers c WHERE c.id = p_cost_center_id; SELECT COALESCE(b.valor_total, 0), COALESCE(b.valor_comprometido, 0) …",
     "raises": [],
     "tables": [
      "COALESCE",
      "cost_centers",
      "department_budgets",
+     "pagamentos",
+     "pedidos",
+     "pg",
+     "s",
+     "solicitacoes",
+     "v_calc_committed",
+     "v_calc_used",
      "v_cc_name",
+     "v_cc_total",
+     "v_mes_total",
      "v_total"
     ]
    },
@@ -81524,6 +82089,26 @@
      "result"
     ]
    },
+   "recalculate_department_budgets": {
+    "args": "p_cost_center_id uuid DEFAULT NULL::uuid",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261202000000_revert_recalculo_orcamento_nao_zera_sem_fonte.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_afetadas INTEGER := 0; r RECORD; v_comprometido NUMERIC; v_utilizado NUMERIC; BEGIN FOR r IN SELECT b.id, b.cost_center_id, b.ano, b.mes FROM public.department_budgets b WHERE p_cost_center_id IS NULL OR b.cost_center_id = p_cost_center_id LOOP SELECT COALESCE(SUM(s.valor_estimado), 0) INTO v_comprometido FROM public.solicitacoes s WHERE s.cost_center_id = r.cost_center_id AND s.status NOT IN ('cancelada', 'rejeitada') AND NOT EXISTS ( SELECT 1 FROM public.pedidos p WHERE p.solicitacao_id = s.id AND p.status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') ) AND EXTRACT(YEAR FROM s.created_at) = r.ano AND (r.mes IS NULL OR EXTRACT(MONTH FROM s.created_at) = r.mes); …",
+    "raises": [],
+    "tables": [
+     "department_budgets",
+     "pagamentos",
+     "pedidos",
+     "pg",
+     "s",
+     "solicitacoes",
+     "v_comprometido",
+     "v_utilizado"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -81602,17 +82187,6 @@
     "tables": []
    },
    "claim_outbox_batch": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "recalculate_department_budgets": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -82257,6 +82831,10 @@
    {
     "file": "supabase/functions/spot-proxy/index.ts",
     "limit": "10"
+   },
+   {
+    "file": "supabase/functions/spot-proxy/tenantPedido.ts",
+    "limit": "2"
    },
    {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
@@ -83616,6 +84194,7 @@
       "escreve:supabase/functions/_shared/validation.ts",
       "escreve:supabase/functions/check-sla-alerts/failures_test.ts",
       "escreve:supabase/functions/dependency-health/index.ts",
+      "escreve:supabase/functions/send-push-notification/index.ts",
       "escreve:supabase/functions/spot-api/index.ts"
      ],
      "degraded": [
@@ -83895,6 +84474,17 @@
       "escreve:src/pages/cotacao/cotacaoHelpers.ts",
       "escreve:src/pages/fornecedores/fornecedorHelpers.ts",
       "escreve:src/types/legacyTypes.ts"
+     ],
+     "interno": [
+      "compara:src/features/layout/components/RealNotificationCenter.tsx",
+      "escreve:src/features/layout/destinoNotificacao.ts"
+     ],
+     "externo": [
+      "compara:src/features/layout/components/RealNotificationCenter.tsx",
+      "escreve:src/features/layout/destinoNotificacao.ts"
+     ],
+     "bloqueado": [
+      "escreve:src/features/layout/destinoNotificacao.ts"
      ],
      "todos": [
       "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -86710,6 +87300,7 @@
    "maintain_monthly_partitions",
    "pg_activity_watchdog",
    "recalculate_all_solicitacao_cotacoes",
+   "recalculate_department_budgets",
    "recalculate_saldo_comprometido",
    "record_failed_login",
    "refresh_mv_dashboard_kpis",
@@ -91065,6 +91656,62 @@
     "src": "supabase/migrations/20261201220000_kpis_recortam_por_empresa.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "hook_password_verification_attempt",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "hook_password_verification_attempt",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "hook_password_verification_attempt",
+    "objkind": "function",
+    "roles": "supabase_auth_admin",
+    "src": "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sla_minutos_do_job",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sla_minutos_do_job",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "maintain_monthly_partitions",
@@ -91343,6 +91990,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "admin_scan_runs_sla_status",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql"
    }
   ],
   "guards": [
@@ -103912,6 +104575,16 @@
    "path": "src/features/auth/index.ts",
    "lines": 5
   },
+  "src/features/auth/limparCachesPrivados.ts": {
+   "path": "src/features/auth/limparCachesPrivados.ts",
+   "lines": 59,
+   "exports": [
+    "function limparCachesPrivados"
+   ],
+   "rule_comments": [
+    "Um cache que não apaga não pode impedir os outros de apagar."
+   ]
+  },
   "src/features/auth/__tests__/ProtectedRoute.test.tsx": {
    "path": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
    "lines": 97,
@@ -103980,6 +104653,28 @@
     "remove a linha desta sessao antes do signOut do GoTrue"
    ]
   },
+  "src/features/auth/__tests__/limparCachesPrivados.test.ts": {
+   "path": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+   "lines": 80,
+   "is_test": true,
+   "errors": [
+    "caches indisponivel",
+    "falhou ao apagar "
+   ],
+   "rule_comments": [
+    "CacheStorage mínimo: só o que a função usa (`keys` e `delete`). */"
+   ],
+   "tests": [
+    "limparCachesPrivados (etapa 019)",
+    "apaga supabase-storage-cache, onde ficam nota fiscal e contrato baixados",
+    "nao apaga asset publico nem o shell da SPA (apagar so deixaria o app lento)",
+    "apaga tambem o supabase-rest-cache legado de dispositivos antigos",
+    "um cache que nao apaga nao impede os outros de apagar",
+    "API de cache indisponivel nao estoura — nao pode travar a saida do usuario",
+    "navegador sem a API caches devolve lista vazia, sem acessar nada",
+    "nada para apagar devolve vazio sem chamar delete"
+   ]
+  },
   "src/features/auth/__tests__/useAuth.test.tsx": {
    "path": "src/features/auth/__tests__/useAuth.test.tsx",
    "lines": 125,
@@ -104017,7 +104712,7 @@
   },
   "src/features/auth/hooks/useAuth.tsx": {
    "path": "src/features/auth/hooks/useAuth.tsx",
-   "lines": 406,
+   "lines": 403,
    "exports": [
     "const ACTIVE_SESSION_STORAGE_KEY",
     "function registerActiveSession",
@@ -104417,6 +105112,67 @@
     "useEmpresaFilter"
    ]
   },
+  "src/features/layout/destinoNotificacao.ts": {
+   "path": "src/features/layout/destinoNotificacao.ts",
+   "lines": 69,
+   "exports": [
+    "type DestinoNotificacao",
+    "function resolverDestinoNotificacao"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "interno",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "externo",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "bloqueado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "bloqueado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "interno",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "bloqueado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "bloqueado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "interno",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "bloqueado",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Decide para onde o botão de link de uma notificação deve levar."
+   ],
+   "percents": [
+    "* seja: 100% dos links de notificação do sistema estavam mortos, sem aviso."
+   ]
+  },
   "src/features/layout/__tests__/AppSidebar.a11y.test.tsx": {
    "path": "src/features/layout/__tests__/AppSidebar.a11y.test.tsx",
    "lines": 72,
@@ -104452,6 +105208,28 @@
     "AppSidebar - contagem de pendencias indisponivel (HK-09)",
     "mostra marcador de indisponivel em vez de esconder o badge",
     "com contagem zero nao mostra marcador nem numero"
+   ]
+  },
+  "src/features/layout/__tests__/destinoNotificacao.test.ts": {
+   "path": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+   "lines": 63,
+   "is_test": true,
+   "params": [
+    {
+     "name": "HOST",
+     "value": "\"promo-supply-v2.vercel.app\""
+    }
+   ],
+   "tests": [
+    "resolverDestinoNotificacao (QA-032/033)",
+    "caminho relativo vira navegacao interna (era 100% dos links em producao)",
+    "vazio, nulo e espaco em branco nao viram destino nenhum",
+    "URL absoluta do proprio host navega por dentro, sem abrir aba",
+    "host de fora e bloqueado (antes qualquer https passava)",
+    "protocolo perigoso continua bloqueado",
+    "URL relativa de protocolo (//host) nao passa por interna",
+    "texto que nao e caminho nem URL e bloqueado, nao navegado",
+    "sem host do app, absoluta do mesmo dominio nao e confundida com interna"
    ]
   },
   "src/features/layout/__tests__/menuMobile.test.tsx": {
@@ -104706,13 +105484,46 @@
   },
   "src/features/layout/components/RealNotificationCenter.tsx": {
    "path": "src/features/layout/components/RealNotificationCenter.tsx",
-   "lines": 375,
+   "lines": 423,
    "exports": [
     "function RealNotificationCenter"
+   ],
+   "errors": [
+    "Link desta notificação bloqueado por segurança."
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "interno",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "externo",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "interno",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "externo",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "interno",
+     "kind": "compara"
+    }
    ],
    "role_checks": [
     "denied",
     "granted"
+   ],
+   "percents": [
+    "action_url sao relativos, ou seja 100% dos links estavam mortos."
    ]
   },
   "src/features/layout/components/SLASettingsPanel.tsx": {
@@ -106441,7 +107252,7 @@
   },
   "src/hooks/useApprovalWorkflow.ts": {
    "path": "src/hooks/useApprovalWorkflow.ts",
-   "lines": 598,
+   "lines": 625,
    "exports": [
     "const useApprovalWorkflow"
    ],
@@ -109542,6 +110353,22 @@
     "nao escolhe regra por conta propria quando a RPC nao devolve nada"
    ]
   },
+  "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx": {
+   "path": "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+   "lines": 217,
+   "is_test": true,
+   "doc": "QA-217: `getEffectiveApprover` era chamada dentro do laco de aprovadores, uma ida ao banco por aprovador, cada uma esperando a anterior (N+1 sequencial). Com 5 aprovadores e 150 ms de ida e volta, criar o workflow custava ~900 ms de espera so em delegacao. Estes testes cobram UMA rodada paralela, se …",
+   "tests": [
+    "useApprovalWorkflow.createWorkflow — delegacao resolvida em lote (QA-217)",
+    "5 aprovadores + gestor: as 6 consultas saem na MESMA rodada, nao em fila",
+    "aprovador repetido na regra nao e consultado duas vezes",
+    "gestor que tambem esta na regra e consultado uma vez so",
+    "as etapas saem na ordem e com os mesmos campos de antes",
+    "delegacao que aponta para o proprio aprovador nao grava efetivo",
+    "so o gestor, sem regra: uma consulta e uma etapa",
+    "sem gestor e sem regra nao consulta delegacao nenhuma (vai para a DLQ)"
+   ]
+  },
   "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx": {
    "path": "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
    "lines": 142,
@@ -110455,6 +111282,43 @@
    ],
    "doc": "Monta a abordagem ao fornecedor a partir da estrategia sugerida pela IA. Logica pura (sem DOM) para ser testavel e reaproveitada por WhatsApp e e-mail."
   },
+  "src/lib/paginacao.ts": {
+   "path": "src/lib/paginacao.ts",
+   "lines": 93,
+   "exports": [
+    "const PRIMEIRA_PAGINA",
+    "function faixaDoBanco",
+    "function temPaginaAnterior",
+    "function temProximaPagina",
+    "function totalDePaginas",
+    "function mostrarPaginador",
+    "function paginaAnterior",
+    "function proximaPagina",
+    "const TETO_LISTA_SEM_PAGINACAO",
+    "function avisoDeTeto"
+   ],
+   "params": [
+    {
+     "name": "PRIMEIRA_PAGINA",
+     "value": "1"
+    },
+    {
+     "name": "TETO_LISTA_SEM_PAGINACAO",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "* Teto de linhas para listagem que NÃO pode paginar.",
+    "é pior que uma consulta grande. Mas deixar a consulta sem limite nenhum faz a"
+   ],
+   "calc_fns": [
+    {
+     "name": "totalDePaginas",
+     "params": "pageSize: number, totalCount: number",
+     "body": "if (!Number.isFinite(totalCount) || totalCount <= 0) return 1; return Math.max(1, Math.ceil(totalCount / Math.max(1, pageSize)));"
+    }
+   ]
+  },
   "src/lib/paginatedFetch.ts": {
    "path": "src/lib/paginatedFetch.ts",
    "lines": 55,
@@ -111365,6 +112229,28 @@
     "URLs",
     "gera wa.me apenas com telefone valido",
     "gera mailto apenas com e-mail plausivel"
+   ]
+  },
+  "src/lib/__tests__/paginacao.test.ts": {
+   "path": "src/lib/__tests__/paginacao.test.ts",
+   "lines": 124,
+   "is_test": true,
+   "tests": [
+    "paginacao — contrato 1-indexado dos hooks de listagem",
+    "a primeira pagina e 1, e e ela que pede a faixa 0..pageSize-1",
+    "REGRESSAO: paginas consecutivas nunca pedem a MESMA faixa",
+    "REGRESSAO: com 296 linhas e pagina de 100, TODAS as linhas sao alcancaveis",
+    "nao oferece Anterior na primeira pagina nem Proxima na ultima",
+    "total exatamente multiplo do tamanho nao cria pagina vazia a mais",
+    "paginador fica escondido quando tudo cabe na primeira pagina",
+    "nao passa dos limites ao navegar",
+    "entrada invalida cai na primeira pagina em vez de pedir faixa negativa",
+    "avisoDeTeto — listagem sem paginador nao esconde linha em silencio",
+    "nao avisa nada quando tudo veio (caso de producao: 3 de 3)",
+    "avisa quando bateu no teto e sobrou linha no banco",
+    "nao avisa se a lista veio menor que o teto por causa de filtro",
+    "total invalido nao gera aviso",
+    "o teto e injetavel, para teste e para tela com volume diferente"
    ]
   },
   "src/lib/__tests__/paginatedFetch.test.ts": {
@@ -113169,7 +114055,7 @@
   },
   "src/pages/aprovacoes/Aprovacoes.tsx": {
    "path": "src/pages/aprovacoes/Aprovacoes.tsx",
-   "lines": 278,
+   "lines": 295,
    "exports": [
     "default Aprovacoes"
    ],
@@ -113246,9 +114132,29 @@
     }
    ]
   },
+  "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx": {
+   "path": "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "errors": [
+    ")).toBeInTheDocument();\n    // Nenhum cartao pode exibir um zero inventado.\n    expect(screen.queryByText(",
+    ")).toBeInTheDocument();\n    expect(screen.getAllByText(",
+    ")).toBeNull();\n  });\n\n  it(",
+    ").textContent).toContain("
+   ],
+   "doc": "QA-095/096/099: com a leitura de approval_history/approval_workflows/ approval_steps falhando, a tela mostrava 0 aprovadas / 0 rejeitadas / 0 escalacoes como se fosse medicao — o aviso de erro em cima dizia o contrario do numero logo ao lado.",
+   "tests": [
+    "Aprovacoes — leitura que falha nao pode virar numero (QA-095/096/099)",
+    "sem erro e sem dado, zero continua sendo zero (a operacao de fato esta vazia)",
+    "com erro e nenhuma linha, os cartoes mostram — em vez de 0",
+    "o detalhe do erro aparece para o suporte",
+    "erro em UMA fonte com dado em outra mantem o numero parcial, nao esconde tudo",
+    "a lista de historico explica a falha em vez de afirmar que nao ha decisao"
+   ]
+  },
   "src/pages/aprovacoes/__tests__/aprovacoesData.test.ts": {
    "path": "src/pages/aprovacoes/__tests__/aprovacoesData.test.ts",
-   "lines": 197,
+   "lines": 200,
    "is_test": true,
    "tests": [
     "inicioDaJanela",
@@ -114539,7 +115445,7 @@
   },
   "src/pages/devolucoes/Devolucoes.tsx": {
    "path": "src/pages/devolucoes/Devolucoes.tsx",
-   "lines": 221,
+   "lines": 236,
    "exports": [
     "function Devolucoes"
    ],
@@ -115838,7 +116744,7 @@
   },
   "src/pages/pagamentos/Pagamentos.tsx": {
    "path": "src/pages/pagamentos/Pagamentos.tsx",
-   "lines": 326,
+   "lines": 341,
    "exports": [
     "default Pagamentos"
    ],
@@ -115873,6 +116779,9 @@
      "value": "agendado",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria"
    ]
   },
   "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx": {
@@ -116000,7 +116909,7 @@
   },
   "src/pages/pedidos/Pedidos.tsx": {
    "path": "src/pages/pedidos/Pedidos.tsx",
-   "lines": 450,
+   "lines": 453,
    "exports": [
     "default Pedidos"
    ],
@@ -116110,7 +117019,7 @@
   },
   "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx": {
    "path": "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
-   "lines": 144,
+   "lines": 152,
    "is_test": true,
    "tests": [
     "Pedidos - falha de carga nao vira lista vazia (QA 250)",
@@ -116120,7 +117029,7 @@
     "Pedidos - contagem e pagina refletem o total do banco (QA 250)",
     "o badge para de anunciar so a fatia carregada quando ha mais paginas",
     "a primeira pagina desabilita o botao Anterior",
-    "avancar de pagina pede a pagina 1 ao hook",
+    "avancar de pagina pede a pagina SEGUINTE ao hook, nao a mesma de novo",
     "quando tudo cabe numa pagina nao aparece paginador"
    ]
   },
@@ -116958,7 +117867,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 576,
+   "lines": 579,
    "exports": [
     "default Solicitacoes"
    ],
@@ -117030,8 +117939,11 @@
   },
   "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
-   "lines": 144,
+   "lines": 151,
    "is_test": true,
+   "rule_comments": [
+    "A conta de limite saiu do JSX para src/lib/paginacao.ts, onde e testada:"
+   ],
    "tests": [
     "Solicitacoes - falha de carga nao vira lista vazia (QA 250)",
     "mostra o erro da consulta no lugar do ",
@@ -118812,6 +119724,47 @@
     "all colors are unique"
    ]
   },
+  "supabase/functions/_shared/actionUrl.test.ts": {
+   "path": "supabase/functions/_shared/actionUrl.test.ts",
+   "lines": 61,
+   "is_test": true,
+   "errors": [
+    "${msg ?? "
+   ],
+   "tests": [
+    "os formatos reais de producao passam",
+    "ausente, nulo e vazio viram null, nao erro",
+    "URL absoluta de host de fora e recusada na gravacao",
+    "protocolo perigoso e recusado",
+    "URL relativa de protocolo nao passa por caminho interno",
+    "escape percentual e recusado (dupla decodificacao)",
+    "espaco, newline e caractere de controle sao recusados",
+    "tipo errado e recusado",
+    "valor gigante e recusado",
+    "espaco nas pontas e aparado, nao recusado"
+   ]
+  },
+  "supabase/functions/_shared/actionUrl.ts": {
+   "path": "supabase/functions/_shared/actionUrl.ts",
+   "lines": 62,
+   "exports": [
+    "type ActionUrlResultado",
+    "function validarActionUrl"
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_MAX",
+     "value": "512"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "validarActionUrl",
+     "params": "bruto: unknown",
+     "body": "if (bruto === undefined || bruto === null || bruto === \"\") { return { ok: true, valor: null }; } if (typeof bruto !== \"string\") { return { ok: false, motivo: \"action_url deve ser string\" }; } const valor = bruto.trim(); if (valor === \"\") return { ok: true, valor: null }; if (valor.length > TAMANHO_MAX) { return { ok: false, motivo: `action_url maior que ${TAMANHO_MAX} caracteres` }; } if (CONTROLE.test(valor)) { return { ok: false, motivo: \"action_url tem espaco ou caractere de controle\" }; } /* …"
+    }
+   ]
+  },
   "supabase/functions/_shared/ai_gateway.ts": {
    "path": "supabase/functions/_shared/ai_gateway.ts",
    "lines": 111,
@@ -118852,7 +119805,7 @@
   },
   "supabase/functions/_shared/contracts.ts": {
    "path": "supabase/functions/_shared/contracts.ts",
-   "lines": 166,
+   "lines": 206,
    "exports": [
     "const NegotiationContract",
     "const WorkflowContract",
@@ -118862,6 +119815,7 @@
     "const DemandPredictionContract",
     "const SupplierSuggestionContract",
     "const SpotProxyContract",
+    "const PushNotificationContract",
     "class ContractValidator",
     "const FunctionContracts",
     "const FunctionTableAudit"
@@ -118922,9 +119876,20 @@
      "body": "{ action: ciEnum([\"create_session\", \"sync_pedidos\", \"verify_callback\"]), session_id: z.string().uuid().optional(), payload: z.any().optional() }",
      "refines": [],
      "chain": []
+    },
+    {
+     "name": "PushNotificationContract",
+     "kind": "object",
+     "body": "{ title: z.string().trim().min(1, \"title obrigatorio\").max(200), message: z.string().trim().min(1, \"message obrigatorio\").max(2000), type: z.string().trim().min(1, \"type obrigatorio\").max(64), /* Antes qualquer string entrava em `notifications.priority`. */ priority: ciEnum([\"low\", \"medium\", \"high\", \"critical\"]).default(\"medium\"), data: z.record(z.unknown()).optional(), /* Mesma regra do gate de gravacao (`_shared/actionUrl.ts`): so caminho do app. */ action_url: z .string() .max(512) .optional() .nullable() /* `v: unknown` explicito: `z` vem de esm.sh sob @ts-ignore, entao para o tsc */ /* o schema e `any` e o parametro cairia em TS7006 (implicit any) no CI. */ .refine((v: unknown) => validarActionUrl(v).ok, { message: \"action_url deve ser caminho do app comecando com / (sem /* , % ou hos …",
+     "refines": [
+      "action_url deve ser caminho do app comecando com / (sem //, % ou host externo)"
+     ],
+     "chain": []
     }
    ],
    "rule_comments": [
+    "`priority`, `action_url` e `action_label` sem nenhuma validacao (index.ts",
+    "Mesma regra do gate de gravacao (`_shared/actionUrl.ts`): so caminho do app.",
     "* Registry of contracts per function name for automated testing/validation.",
     "Used for automated permission validation."
    ],
@@ -119383,7 +120348,7 @@
   },
   "supabase/functions/_shared/notifications.test.ts": {
    "path": "supabase/functions/_shared/notifications.test.ts",
-   "lines": 219,
+   "lines": 289,
    "is_test": true,
    "errors": [
     ", title: "
@@ -119398,12 +120363,17 @@
     "EDG-07: prioridade medium nao dispara push",
     "EDG-07: preferencia push_notifications=false respeitada",
     "EDG-07: usuario sem inscricao nao gera chamada HTTP",
-    "EDG-07: notificacao criada por push nao redispara (sem laco)"
+    "EDG-07: notificacao criada por push nao redispara (sem laco)",
+    "021: action_url de host de fora e descartado, mas a notificacao e gravada",
+    "021: caminho relativo legitimo e gravado como veio",
+    "021: URL relativa de protocolo (//host) tambem cai",
+    "021: notificacao sem action_url continua igual (nenhuma coluna a mais)",
+    "021: no lote, o link invalido de um nao derruba os outros"
    ]
   },
   "supabase/functions/_shared/notifications.ts": {
    "path": "supabase/functions/_shared/notifications.ts",
-   "lines": 174,
+   "lines": 199,
    "exports": [
     "interface NotificationTarget",
     "interface NotificationResult",
@@ -119466,9 +120436,9 @@
     "SUPABASE_URL"
    ],
    "rule_comments": [
+    "Etapa 021: mesma regra da versao unitaria -- link invalido cai, alerta fica.",
     "* Nunca lanca. Push e um canal secundario: falhar aqui nao pode derrubar a"
    ],
-   "doc": "deno-lint-ignore no-explicit-any",
    "pagination": [
     "1"
    ],
@@ -122916,9 +123886,31 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/send-push-notification/contrato.test.ts": {
+   "path": "supabase/functions/send-push-notification/contrato.test.ts",
+   "lines": 107,
+   "is_test": true,
+   "rule_comments": [
+    "* QA-021: o corpo de `send-push-notification` entrava sem validacao nenhuma e"
+   ],
+   "doc": "QA-021: o corpo de `send-push-notification` entrava sem validacao nenhuma e ia direto para `notifications`. Estes testes exercitam o contrato real (`PushNotificationContract`), nao uma copia. deno test --allow-net --allow-env --allow-read supabase/functions/send-push-notification/contrato.test.ts",
+   "tests": [
+    "021: payload real do chamador interno passa",
+    "021: priority fora do enum e recusada (antes entrava na tabela)",
+    "021: priority ausente assume medium em vez de gravar undefined",
+    "021: priority em maiuscula e aceita e normalizada",
+    "021: title/message/type vazios ou ausentes sao recusados",
+    "021: action_url para host de fora e recusado (open redirect)",
+    "021: action_url ausente ou nulo continua valido",
+    "021: user_ids tem de ser uuid, e o teto de 500 e respeitado",
+    "021: campo desconhecido e erro explicito, nao silencio",
+    "021: title e message gigantes sao recusados",
+    "021: nao-objeto no corpo e recusado sem estourar"
+   ]
+  },
   "supabase/functions/send-push-notification/index.ts": {
    "path": "supabase/functions/send-push-notification/index.ts",
-   "lines": 309,
+   "lines": 331,
    "tables": [
     {
      "table": "user_roles",
@@ -122975,12 +123967,23 @@
    ],
    "status_values": [
     {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    },
+    {
      "field": "role",
      "value": "admin",
      "kind": "filtra"
     }
    ],
    "rule_comments": [
+    "`priority`/`action_url` seguiam sem validacao ate o insert em",
     "caso esta em `user_tenants` (mesma regra do helper getTenantId)."
    ],
    "side_effects": [
@@ -123210,7 +124213,7 @@
   },
   "supabase/functions/spot-proxy/index.ts": {
    "path": "supabase/functions/spot-proxy/index.ts",
-   "lines": 906,
+   "lines": 918,
    "tables": [
     {
      "table": "user_roles",
@@ -123358,6 +124361,42 @@
      "value": "60_000"
     }
    ]
+  },
+  "supabase/functions/spot-proxy/tenantPedido.ts": {
+   "path": "supabase/functions/spot-proxy/tenantPedido.ts",
+   "lines": 39,
+   "exports": [
+    "function resolveTenantDoProjeto",
+    "function chaveEmpresaPedido"
+   ],
+   "tables": [
+    {
+     "table": "tenants",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "tenants": [
+     "id"
+    ]
+   },
+   "rule_comments": [
+    "o index num teste subiria um servidor. Aqui a regra fica testavel sozinha.",
+    "por ele nao traz empresa. Mesma regra de `spot-api/index.ts:103`: so resolve",
+    "Falha ao consultar nao pode derrubar a sincronizacao de pedidos."
+   ],
+   "doc": "QA-051: a empresa dona de um pedido vindo do portal SPOT. Fica em modulo proprio porque `index.ts` chama `Deno.serve` no topo: importar o index num teste subiria um servidor. Aqui a regra fica testavel sozinha.",
+   "pagination": [
+    "2"
+   ]
+  },
+  "supabase/functions/spot-proxy/tenantPedido_test.ts": {
+   "path": "supabase/functions/spot-proxy/tenantPedido_test.ts",
+   "lines": 56,
+   "errors": [
+    "conexao caiu"
+   ],
+   "doc": "QA-051: pedido vindo do portal SPOT ficava com `tenant_id` nulo e invisivel para todos na tela, ate o cron do `spot-api` passar. deno test --allow-net --allow-env --allow-read supabase/functions/spot-proxy/tenantPedido_test.ts"
   },
   "supabase/functions/system-simulation/index.ts": {
    "path": "supabase/functions/system-simulation/index.ts",
@@ -126068,6 +127107,26 @@
    "path": "supabase/migrations/20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql",
    "lines": 205
   },
+  "supabase/migrations/20261202000000_recalculo_orcamento_nao_zera_sem_fonte.sql": {
+   "path": "supabase/migrations/20261202000000_recalculo_orcamento_nao_zera_sem_fonte.sql",
+   "lines": 124
+  },
+  "supabase/migrations/20261202001000_check_budget_availability_checa_tenant.sql": {
+   "path": "supabase/migrations/20261202001000_check_budget_availability_checa_tenant.sql",
+   "lines": 209
+  },
+  "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql": {
+   "path": "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql",
+   "lines": 119
+  },
+  "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql": {
+   "path": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql",
+   "lines": 209
+  },
+  "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql": {
+   "path": "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
+   "lines": 124
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -126165,6 +127224,10 @@
   "supabase/rollbacks/20261127160000_revert_versiona_jobs_manutencao_e_watchdog_xbz.sql": {
    "path": "supabase/rollbacks/20261127160000_revert_versiona_jobs_manutencao_e_watchdog_xbz.sql",
    "lines": 25
+  },
+  "supabase/rollbacks/20261127200000_revert_severity_canonica_system_alerts.sql": {
+   "path": "supabase/rollbacks/20261127200000_revert_severity_canonica_system_alerts.sql",
+   "lines": 17
   },
   "supabase/rollbacks/20261128120000_revert_cron_watchdog_le_heartbeats.sql": {
    "path": "supabase/rollbacks/20261128120000_revert_cron_watchdog_le_heartbeats.sql",
@@ -126342,6 +127405,26 @@
   "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql": {
    "path": "supabase/rollbacks/20261201230000_revert_orcamento_fallback_consumo_real_e_teto_mensal.sql",
    "lines": 91
+  },
+  "supabase/rollbacks/20261202000000_revert_recalculo_orcamento_nao_zera_sem_fonte.sql": {
+   "path": "supabase/rollbacks/20261202000000_revert_recalculo_orcamento_nao_zera_sem_fonte.sql",
+   "lines": 66
+  },
+  "supabase/rollbacks/20261202001000_revert_check_budget_availability_checa_tenant.sql": {
+   "path": "supabase/rollbacks/20261202001000_revert_check_budget_availability_checa_tenant.sql",
+   "lines": 166
+  },
+  "supabase/rollbacks/20261202010000_revert_hook_lockout_no_servidor.sql": {
+   "path": "supabase/rollbacks/20261202010000_revert_hook_lockout_no_servidor.sql",
+   "lines": 22
+  },
+  "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql": {
+   "path": "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
+   "lines": 65
+  },
+  "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql": {
+   "path": "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql",
+   "lines": 13
   },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
@@ -126579,10 +127662,61 @@
   }
  },
  "git": {
-  "sha": "daae34c12ee0f16500337f3386ce001ffa03b6c4",
+  "sha": "488701ee9d0775f42d2748d1584437b8d78ff873",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "488701e",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: fecha escalacao de privilegio na aprovacao, 96 solicitacoes inalcancaveis, bloqueio de login so na tela e action_url livre (#641)",
+    "files": [
+     "AGENTS.md",
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "scripts/ci/paridade-migrations-banco.allowlist.json",
+     "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+     "src/features/auth/hooks/useAuth.tsx",
+     "src/features/auth/limparCachesPrivados.ts",
+     "src/features/layout/__tests__/destinoNotificacao.test.ts",
+     "src/features/layout/components/RealNotificationCenter.tsx",
+     "src/features/layout/destinoNotificacao.ts",
+     "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+     "src/hooks/useApprovalWorkflow.ts",
+     "src/lib/__tests__/paginacao.test.ts",
+     "src/lib/paginacao.ts",
+     "src/pages/aprovacoes/Aprovacoes.tsx",
+     "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
+     "src/pages/aprovacoes/__tests__/aprovacoesData.test.ts",
+     "src/pages/devolucoes/Devolucoes.tsx",
+     "src/pages/pagamentos/Pagamentos.tsx",
+     "src/pages/pedidos/Pedidos.tsx",
+     "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
+     "src/pages/solicitacoes/Solicitacoes.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
+     "supabase/functions/_shared/actionUrl.test.ts",
+     "supabase/functions/_shared/actionUrl.ts",
+     "supabase/functions/_shared/contracts.ts",
+     "supabase/functions/_shared/notifications.test.ts",
+     "supabase/functions/_shared/notifications.ts",
+     "supabase/functions/send-push-notification/contrato.test.ts",
+     "supabase/functions/send-push-notification/index.ts",
+     "supabase/functions/spot-proxy/index.ts",
+     "supabase/functions/spot-proxy/tenantPedido.ts",
+     "supabase/functions/spot-proxy/tenantPedido_test.ts",
+     "supabase/migrations/20261202000000_recalculo_orcamento_nao_zera_sem_fonte.sql",
+     "supabase/migrations/20261202001000_check_budget_availability_checa_tenant.sql",
+     "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql",
+     "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql",
+     "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
+     "supabase/rollbacks/20261127200000_revert_severity_canonica_system_alerts.sql",
+     "supabase/rollbacks/20261202000000_revert_recalculo_orcamento_nao_zera_sem_fonte.sql",
+     "supabase/rollbacks/20261202001000_revert_check_budget_availability_checa_tenant.sql",
+     "supabase/rollbacks/20261202010000_revert_hook_lockout_no_servidor.sql",
+     "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
+     "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql"
+    ]
+   },
    {
     "sha": "daae34c",
     "date": "2026-12-01",
@@ -126975,26 +128109,12 @@
      "supabase/migrations/20261128198000_claim_alerts_batch.sql",
      "supabase/rollbacks/20261128198000_revert_claim_alerts_batch.sql"
     ]
-   },
-   {
-    "sha": "3ec8bec",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "Merge remote-tracking branch 'origin/main' into claude/fix-tenant-id-default-invalido-261126-1650 (#593)",
-    "files": [
-     "AGENTS.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261128194000_supplier_qualification_scores_tenant.sql",
-     "supabase/migrations/20261128195000_tenant_id_sem_default_invalido.sql",
-     "supabase/rollbacks/20261128194000_revert_supplier_qualification_scores_tenant.sql",
-     "supabase/rollbacks/20261128195000_revert_tenant_id_sem_default_invalido.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
+    10
    ],
    [
     "AGENTS.md",
@@ -127021,6 +128141,26 @@
     3
    ],
    [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    2
+   ],
+   [
+    "src/hooks/useApprovalWorkflow.ts",
+    2
+   ],
+   [
+    "src/pages/aprovacoes/Aprovacoes.tsx",
+    2
+   ],
+   [
+    "src/pages/solicitacoes/Solicitacoes.tsx",
+    2
+   ],
+   [
+    "supabase/functions/_shared/contracts.ts",
+    2
+   ],
+   [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     2
    ],
@@ -127037,39 +128177,19 @@
     2
    ],
    [
-    ".github/dependabot.yml",
+    "scripts/ci/paridade-migrations-banco.allowlist.json",
     1
    ],
    [
-    "docs/auditoria-revalidacao-2026-11-29.md",
+    "src/features/auth/__tests__/limparCachesPrivados.test.ts",
     1
    ],
    [
-    "scripts/automation.config.json",
+    "src/features/auth/hooks/useAuth.tsx",
     1
    ],
    [
-    "scripts/ci/check-lockfiles-sync.unit.mjs",
-    1
-   ],
-   [
-    "src/components/compras/BulkOperationsPreview.tsx",
-    1
-   ],
-   [
-    "src/components/compras/FornecedorModal.tsx",
-    1
-   ],
-   [
-    "src/components/compras/PurchaseClimateWidget.tsx",
-    1
-   ],
-   [
-    "src/components/compras/SolicitacaoCard.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
+    "src/features/auth/limparCachesPrivados.ts",
     1
    ]
   ]

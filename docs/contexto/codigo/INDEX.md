@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `daae34c12ee0f16500337f3386ce001ffa03b6c4` (2026-12-01T20:28:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `488701ee9d0775f42d2748d1584437b8d78ff873` (2026-12-01T21:35:43-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (911), SQL (457), Markdown (102), JavaScript (73), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (924), SQL (468), Markdown (102), JavaScript (73), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1621 |
-| arquivos_codigo | 987 |
-| linhas_codigo | 195106 |
+| arquivos_total | 1645 |
+| arquivos_codigo | 1000 |
+| linhas_codigo | 196546 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 95 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 392 |
+| migrations | 397 |
 | cron_jobs | 80 |
-| testes | 338 |
+| testes | 346 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 102 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (23), src/routes (1)
 - componentes: src/components (214), src/pages (79), src/features (33)
 - hooks: src/hooks (62), src/features (14), src/components (11)
-- servicos_logica: src/lib (32), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (240), outro (45), co-localizado (*.test) (43)
+- servicos_logica: src/lib (33), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (245), outro (46), co-localizado (*.test) (45)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -76,11 +76,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/pagamentos | 0 | 0 | 9 | 13 | 1 | 10 |
 | components/security | 0 | 0 | 16 | 9 | 3 | 18 |
 | components/ui | 0 | 0 | 61 | 12 | 1 | 0 |
-| features/auth | 0 | 0 | 7 | 3 | 1 | 4 |
-| features/layout | 0 | 0 | 32 | 81 | 9 | 55 |
+| features/auth | 0 | 0 | 8 | 3 | 1 | 4 |
+| features/layout | 0 | 0 | 33 | 81 | 9 | 55 |
 | features/solicitacoes | 0 | 0 | 8 | 13 | 1 | 13 |
 | hooks | 0 | 0 | 63 | 61 | 7 | 60 |
-| lib | 0 | 0 | 32 | 61 | 8 | 51 |
+| lib | 0 | 0 | 33 | 61 | 8 | 51 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 10 | 11 | 14 | 8 | 11 | 23 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
@@ -196,7 +196,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `scim-v2` (verify_jwt=false) — tabelas: sso_configurations; chamada por 1 arquivo(s) do front
 - `send-push-notification` — tabelas: profiles, push_subscriptions, user_roles, user_tenants; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `spot-api` (verify_jwt=false) — tabelas: spot_api_sync_log, spot_pedidos, spot_sessions, tenants, user_roles, user_tenants; chamada por 1 arquivo(s) do front, por SQL/cron
-- `spot-proxy` — tabelas: spot_pedidos, spot_sessions, user_roles, user_tenants; chamada por 1 arquivo(s) do front
+- `spot-proxy` — tabelas: spot_pedidos, spot_sessions, tenants, user_roles, user_tenants; chamada por 1 arquivo(s) do front
 - `system-simulation` — tabelas: -; chamada por 1 arquivo(s) do front
 - `telemetry` — tabelas: telemetry_logs; chamada por 1 arquivo(s) do front
 - `webauthn-authenticate` (verify_jwt=false) — tabelas: webauthn_challenges, webauthn_credentials; chamada por 1 arquivo(s) do front
@@ -324,20 +324,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (222)
-- AGENTS.md (46)
+- AGENTS.md (47)
 - src/integrations/supabase/types.ts (17)
 - bun.lock (11)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - package.json (10)
+- src/hooks/useApprovalWorkflow.ts (10)
 - src/hooks/useDevolucoes.ts (10)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/features/pedidos/hooks/usePedidos.ts (9)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
-- src/hooks/useApprovalWorkflow.ts (9)
 - src/hooks/usePagamentos.ts (9)
+- src/pages/pedidos/Pedidos.tsx (9)
+- src/pages/solicitacoes/Solicitacoes.tsx (9)
 - src/hooks/useFornecedores.ts (8)
 - src/pages/catalogo-spot/useSpotCatalog.ts (8)
-- src/pages/pedidos/Pedidos.tsx (8)
-- src/pages/solicitacoes/Solicitacoes.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -408,6 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-01 `488701e` fix: fecha escalacao de privilegio na aprovacao, 96 solicitacoes inalcancaveis, bloqueio de login so na tela e action_ur
 - 2026-12-01 `daae34c` chore(db): sincronizar types.ts derivado do banco [auto] (#640)
 - 2026-12-01 `ee9ccf6` chore(deps): consolida 5 bumps do dependabot com os dois lockfiles em sincronia (#639)
 - 2026-12-01 `1530a92` fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)
@@ -422,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-27 `936959e` fix(compras): catalogo SPOT acha o fornecedor real e busca por nome no PIM (#621)
 - 2026-11-27 `999a087` feat(compras): catalogo de Compras le o PIM e o espelho local deixa de ser alimentado (163-166) (#619)
 - 2026-11-27 `ac9fdc3` fix(infra): fronteira publica das edges declarada e isencoes de JWT sem deriva (etapa 184) (#604)
-- 2026-11-27 `c54e49f` ci(deploy): apply de producao exige migration na main e aprovacao de environment (#600)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

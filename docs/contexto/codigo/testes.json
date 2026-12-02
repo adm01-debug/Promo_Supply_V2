@@ -5,25 +5,25 @@
   "vitest",
   "playwright"
  ],
- "total": 338,
+ "total": 346,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 320
+  "unit": 328
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 240
+   "arquivos": 245
   },
   {
    "padrao": "outro",
-   "arquivos": 45
+   "arquivos": 46
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 43
+   "arquivos": 45
   },
   {
    "padrao": "tests-e2e/",
@@ -857,6 +857,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/features/auth/limparCachesPrivados.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
    "tipo": "unit",
    "linhas": 97,
@@ -940,6 +949,15 @@
     "src/features/layout/components/AppSidebar.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/features/layout/destinoNotificacao.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/features/layout/__tests__/menuMobile.test.tsx",
@@ -1258,6 +1276,15 @@
     "src/hooks/useApprovalWorkflow.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
+   "tipo": "unit",
+   "linhas": 217,
+   "testa": [
+    "src/hooks/useApprovalWorkflow.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
@@ -1749,6 +1776,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/lib/__tests__/paginacao.test.ts",
+   "tipo": "unit",
+   "linhas": 124,
+   "testa": [
+    "src/lib/paginacao.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "src/lib/__tests__/paginatedFetch.test.ts",
    "tipo": "unit",
    "linhas": 201,
@@ -2011,9 +2047,18 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/pages/aprovacoes/Aprovacoes.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/pages/aprovacoes/__tests__/aprovacoesData.test.ts",
    "tipo": "unit",
-   "linhas": 197,
+   "linhas": 200,
    "testa": [
     "src/hooks/useApprovalWorkflow.ts",
     "src/pages/aprovacoes/aprovacoesData.ts"
@@ -2369,7 +2414,7 @@
   {
    "arquivo": "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
    "tipo": "unit",
-   "linhas": 144,
+   "linhas": 152,
    "testa": [
     "src/pages/pedidos/Pedidos.tsx"
    ],
@@ -2460,7 +2505,7 @@
   {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
    "tipo": "unit",
-   "linhas": 144,
+   "linhas": 151,
    "testa": [
     "src/pages/solicitacoes/Solicitacoes.tsx"
    ],
@@ -2618,6 +2663,15 @@
    "casos": 22
   },
   {
+   "arquivo": "supabase/functions/_shared/actionUrl.test.ts",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "supabase/functions/_shared/actionUrl.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "supabase/functions/_shared/cors-allowlist.test.ts",
    "tipo": "unit",
    "linhas": 81,
@@ -2688,11 +2742,11 @@
   {
    "arquivo": "supabase/functions/_shared/notifications.test.ts",
    "tipo": "unit",
-   "linhas": 219,
+   "linhas": 289,
    "testa": [
     "supabase/functions/_shared/notifications.ts"
    ],
-   "casos": 9
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/_shared/punchout_crypto.test.ts",
@@ -2932,6 +2986,15 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/send-push-notification/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 107,
+   "testa": [
+    "supabase/functions/_shared/contracts.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "supabase/functions/send-push-notification/webpush.test.ts",
    "tipo": "unit",
    "linhas": 280,
@@ -2948,6 +3011,15 @@
     "supabase/functions/spot-proxy/sessions.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/spot-proxy/tenantPedido_test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "supabase/functions/spot-proxy/tenantPedido.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/telemetry/index.test.ts",
@@ -3136,6 +3208,7 @@
   "src/features/auth/components/ProtectedRoute.tsx": 1,
   "src/features/auth/hooks/useAuth.tsx": 2,
   "src/features/auth/index.ts": 3,
+  "src/features/auth/limparCachesPrivados.ts": 1,
   "src/features/auth/schemas/auth.schemas.ts": 1,
   "src/features/auth/types/authRoles.ts": 1,
   "src/features/cotacoes/hooks/useCotacoes.ts": 2,
@@ -3145,6 +3218,7 @@
   "src/features/layout/components/chat/ChatArea.tsx": 2,
   "src/features/layout/components/search/searchConfig.ts": 1,
   "src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx": 1,
+  "src/features/layout/destinoNotificacao.ts": 1,
   "src/features/layout/transitions/config.ts": 1,
   "src/features/layout/transitions/presets.ts": 1,
   "src/features/pedidos/exclusaoPedido.ts": 1,
@@ -3160,7 +3234,7 @@
   "src/hooks/use-toast.ts": 1,
   "src/hooks/useAccountLockout.ts": 1,
   "src/hooks/useApprovalHistory.ts": 1,
-  "src/hooks/useApprovalWorkflow.ts": 5,
+  "src/hooks/useApprovalWorkflow.ts": 6,
   "src/hooks/useBulkOperations.ts": 1,
   "src/hooks/useCatalogoPim.ts": 1,
   "src/hooks/useDashboardKPIs.ts": 1,
@@ -3200,6 +3274,7 @@
   "src/lib/invokeEdge.ts": 1,
   "src/lib/logger.ts": 4,
   "src/lib/negotiationOutreach.ts": 1,
+  "src/lib/paginacao.ts": 1,
   "src/lib/paginatedFetch.ts": 1,
   "src/lib/pdfGenerator.ts": 1,
   "src/lib/performance.ts": 1,
@@ -3228,6 +3303,7 @@
   "src/pages/admin/HealthDashboard.tsx": 1,
   "src/pages/admin/SourcingPipeline.tsx": 1,
   "src/pages/admin/alertRunbooks.ts": 1,
+  "src/pages/aprovacoes/Aprovacoes.tsx": 1,
   "src/pages/aprovacoes/aprovacoesData.ts": 1,
   "src/pages/auth/Auth.tsx": 2,
   "src/pages/buyer/buyerDashboardHelpers.tsx": 1,
@@ -3275,7 +3351,8 @@
   "src/stores/undoStore.ts": 1,
   "src/types/contract.ts": 2,
   "src/types/legacyTypes.ts": 2,
-  "supabase/functions/_shared/contracts.ts": 7,
+  "supabase/functions/_shared/actionUrl.ts": 1,
+  "supabase/functions/_shared/contracts.ts": 8,
   "supabase/functions/_shared/external-bridge-allowlist.ts": 1,
   "supabase/functions/_shared/fuzzSeed.ts": 2,
   "supabase/functions/_shared/fuzzer.ts": 2,
@@ -3303,7 +3380,8 @@
   "supabase/functions/scim-v2/active.ts": 1,
   "supabase/functions/scim-v2/auth.ts": 1,
   "supabase/functions/send-push-notification/webpush.ts": 1,
-  "supabase/functions/spot-proxy/sessions.ts": 1
+  "supabase/functions/spot-proxy/sessions.ts": 1,
+  "supabase/functions/spot-proxy/tenantPedido.ts": 1
  },
  "sem_teste": {
   "telas": [

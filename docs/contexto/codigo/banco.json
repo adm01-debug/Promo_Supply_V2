@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 392,
+ "migrations": 397,
  "seeds": [],
  "avisos": [
   "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -219,6 +219,7 @@
   "cleanup_old_webhook_events",
   "clear_login_lockout",
   "count_legacy_storage_urls",
+  "cron_intervalo_minutos",
   "cron_watchdog",
   "current_tenant_id",
   "enforce_audit_integrity",
@@ -251,10 +252,12 @@
   "guard_pedido_exige_solicitacao_aprovada",
   "guard_profile_org_change",
   "guard_solicitacao_escrita",
+  "guard_workflow_status_legitimo",
   "handle_new_user",
   "handle_pedido_budget_realization",
   "has_permission",
   "has_role",
+  "hook_password_verification_attempt",
   "is_account_locked",
   "is_ip_blocked",
   "is_ip_whitelisted",
@@ -316,6 +319,7 @@
   "scan_wal_generation_rate",
   "scan_xid_wraparound",
   "simulate_scan_sla_loop",
+  "sla_minutos_do_job",
   "solicitacao_retem_orcamento",
   "suggest_unspsc_code",
   "sync_budget_on_payment",
@@ -398,6 +402,13 @@
    "evento": "update",
    "tabela": "approval_steps",
    "funcao": "validar_decisao_approval_step"
+  },
+  {
+   "nome": "a1_guard_workflow_status_legitimo",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "approval_workflows",
+   "funcao": "guard_workflow_status_legitimo"
   },
   {
    "nome": "trg_workflow_approved_promotes_solicitacao",
@@ -3300,6 +3311,7 @@
     "check-approval-escalations"
    ],
    "triggers": [
+    "a1_guard_workflow_status_legitimo",
     "trg_workflow_approved_promotes_solicitacao",
     "update_approval_workflows_updated_at"
    ],
@@ -19447,7 +19459,8 @@
    "usada_no_front": 1,
    "usada_em_edges": [
     "receive-os-sync",
-    "spot-api"
+    "spot-api",
+    "spot-proxy"
    ],
    "triggers": [
     "grant_tenant_access_on_insert_trigger",

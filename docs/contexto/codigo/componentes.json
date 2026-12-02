@@ -3661,7 +3661,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 406,
+   "linhas": 403,
    "dominio": "features/auth",
    "hooks_locais": [],
    "tabelas": [
@@ -3962,7 +3962,7 @@
     "RealNotificationCenter"
    ],
    "export_default": null,
-   "linhas": 375,
+   "linhas": 423,
    "dominio": "features/layout",
    "hooks_locais": [
     "useRealPushNotifications"
@@ -4423,7 +4423,7 @@
     "Aprovacoes"
    ],
    "export_default": "Aprovacoes",
-   "linhas": 278,
+   "linhas": 295,
    "dominio": "pages/aprovacoes",
    "hooks_locais": [
     "useApprovalWorkflow"
@@ -4858,7 +4858,7 @@
     "Devolucoes"
    ],
    "export_default": "Devolucoes",
-   "linhas": 221,
+   "linhas": 236,
    "dominio": "pages/devolucoes",
    "hooks_locais": [
     "useCreditosFornecedor",
@@ -5199,7 +5199,7 @@
     "Pagamentos"
    ],
    "export_default": "Pagamentos",
-   "linhas": 326,
+   "linhas": 341,
    "dominio": "pages/pagamentos",
    "hooks_locais": [
     "useEmpresaFilter",
@@ -5240,7 +5240,7 @@
     "Pedidos"
    ],
    "export_default": "Pedidos",
-   "linhas": 450,
+   "linhas": 453,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useEmpresaFilter",
@@ -5432,7 +5432,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 576,
+   "linhas": 579,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",
