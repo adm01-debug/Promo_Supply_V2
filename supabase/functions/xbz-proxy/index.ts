@@ -52,7 +52,12 @@ const ORDER_ROLES = ["admin", "coordinator"] as const;
 
 const READ_ACTIONS = new Set([
   "login", "dashboard", "pessoaToken", "vendedor", "creditoLimite", "empresasGrupo",
-  "pedidos", "pedidoDetalhe", "catalogo", "cores", "fiscalSt",
+  // QA-166: "catalogo", "cores" e "fiscalSt" sairam em 02/12/2026. Catalogo,
+  // estoque, cor e dado fiscal (NCM/IPI) nascem no Promo Gifts V4 (PIM) e chegam
+  // por leitura na view v_compras_catalogo, pela edge external-db-bridge -- a
+  // aba XbzCatalogoTab le por ali desde esta etapa. Raspar catalogo de
+  // fornecedor e proibido por AGENTS.md. Sobra aqui so TRANSACAO.
+  "pedidos", "pedidoDetalhe",
   "carrinhoResumo", "carrinhoListar", "entregaTipos", "pagamentoTipos",
   "credentialsStatus", "portadorCarregar",
 ]);
@@ -200,11 +205,6 @@ async function handleAction(
     return json({ data: data ?? null, requestId }, cors);
   }
 
-  if (action === "cores") {
-    requireRole(caller, READ_ROLES);
-    return ok(await xbzCores(), requestId, cors);
-  }
-
   // --- A partir daqui, todas as ações exigem credenciais do tenant ---
   const creds: ResolvedCredentials = await loadCredentials(admin, caller.tenantId);
   const portal = creds.portal;
@@ -274,42 +274,6 @@ async function handleAction(
     return ok(await xbzConsultaPedidos(portal, filters), requestId, cors);
   }
 
-  if (action === "catalogo") {
-    requireRole(caller, READ_ROLES);
-    requirePortalPermission(creds, "WebConsultaProdutos");
-    const busca = String(body.busca ?? "").trim().slice(0, 100);
-    if (busca.length < XBZ_BUSCA_MIN) {
-      throw new XbzError(400, `Informe ao menos ${XBZ_BUSCA_MIN} caracteres para buscar no catálogo XBZ`);
-    }
-    const lista = (v: unknown): number[] | undefined => {
-      const n = num(v, 0);
-      return n > 0 ? [n] : undefined;
-    };
-    // Endpoint atual do portal (nov/2026); resposta normalizada para PascalCase.
-    // INT-01: sem espelho local — o catálogo de compras vem do PIM (`v_compras_catalogo`).
-    const result = await xbzMxbzConsultaEstoque(portal, {
-      busca,
-      filtro_id: num(body.filtroId, 0),
-      quantidade: num(body.quantidade, 0),
-      preco_minimo: num(body.precoMinimo, 0),
-      preco_maximo: num(body.precoMaximo, 0),
-      lista_cores_id: lista(body.corId),
-      lista_tipos_id: lista(body.tipoId),
-      lista_temas_id: lista(body.temaId),
-    });
-    return ok(result, requestId, cors);
-  }
-
-
-  if (action === "fiscalSt") {
-    requireRole(caller, READ_ROLES);
-    const produtoId = num(body.produtoId, 0);
-    if (produtoId <= 0) throw new XbzError(400, "produtoId é obrigatório");
-    const pessoaId = creds.row.pessoa_id ?? 0;
-    if (pessoaId <= 0) throw new XbzError(412, "pessoaId da XBZ desconhecido — execute o teste de conexão");
-    const result = await xbzGetSt(produtoId, pessoaId);
-    return ok(result, requestId, cors);
-  }
 
   // --- Leituras do carrinho ---
   const cartReads: Record<string, string> = {

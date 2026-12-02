@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/lib/feedbackToast';
 import { logger } from '@/lib/logger';
-import { normalizeBusca, type XbzPermissions, type XbzPortador } from '@/pages/catalogo-xbz/xbzHelpers';
+import { type XbzPermissions, type XbzPortador } from '@/pages/catalogo-xbz/xbzHelpers';
 
 /**
  * Tempo máximo (ms) que o cliente espera pelo `xbz-proxy`. O portal da XBZ é
@@ -15,9 +15,6 @@ const XBZ_CLIENT_TIMEOUT_MS = 45_000;
  * uma nova tentativa nunca duplica pedidos, itens de carrinho ou credenciais.
  */
 const IDEMPOTENT_ACTIONS = new Set<string>([
-  'catalogo',
-  'cores',
-  'fiscalSt',
   'pedidos',
   'dashboard',
   'vendedor',
@@ -55,13 +52,6 @@ interface XbzEnvelope<T> {
   source?: string;
   /** ISO da última sincronização do espelho local, quando `stale`. */
   syncedAt?: string | null;
-}
-
-/** Resultado da busca de catálogo com indicação de origem dos dados. */
-export interface XbzCatalogoResult {
-  produtos: XbzProdutoRaw[];
-  stale: boolean;
-  syncedAt: string | null;
 }
 
 
@@ -120,26 +110,6 @@ export interface XbzPedidoRaw {
 }
 
 /** Item do catálogo XBZ (campos reais — DOCS/INTEGRACOES/XBZ.md §4.3; o proxy normaliza para PascalCase). */
-export interface XbzProdutoRaw {
-  IdProduto?: number;
-  CodigoXbz?: string;
-  CodigoComposto?: string;
-  CodigoAmigavel?: string;
-  Nome?: string;
-  CorPredominante?: { Id?: number; NomeCor?: string; SiglaCor?: string; UrlCor?: string } | null;
-  PrecoVenda?: number;
-  PrecoVendaFormatado?: string;
-  IpiTaxa?: number;
-  QtdDisponivel?: number;
-  /** String pt-BR ("8.044"); pode vir preenchida com `QtdDisponivel` = 0. */
-  QtdDisponivelExibicao?: string;
-  Disponivel?: string;
-  VendaMinima?: number;
-  Multiplos?: number;
-  ImageLink?: string;
-  [key: string]: unknown;
-}
-
 export interface XbzCarrinhoResumo {
   itensNoCarrinhoQtd?: number;
   itensNoCarrinhoValor?: number;
@@ -248,7 +218,8 @@ function inFlightKey(action: string, params: Record<string, unknown>): string {
  * uma chamada ao portal e aproximava o rate limit.
  */
 const STATIC_CACHE_TTL_MS = 5 * 60_000;
-const STATIC_ACTIONS = new Set<string>(['cores', 'entregaTipos', 'pagamentoTipos']);
+// QA-166: 'cores' saiu junto com as acoes de catalogo (o PIM traz color_name).
+const STATIC_ACTIONS = new Set<string>(['entregaTipos', 'pagamentoTipos']);
 
 interface CacheEntry { expiresAt: number; envelope: XbzEnvelope<unknown> }
 const staticCache = new Map<string, CacheEntry>();
@@ -545,43 +516,10 @@ export function useXbzIntegration() {
   );
 
   // -------------------------------------------------------------- catálogo
-  const buscarProdutos = useCallback(
-    (busca: string, extras: Record<string, unknown> = {}) =>
-      run<XbzProdutoRaw[]>('catalogo', { busca: normalizeBusca(busca), ...extras }),
-    [run],
-  );
-
   /**
    * Igual a `buscarProdutos`, mas informa se os dados vieram do espelho local
    * (`stale: true`) porque a XBZ estava indisponível.
    */
-  const buscarProdutosDetalhado = useCallback(
-    async (busca: string, extras: Record<string, unknown> = {}): Promise<XbzCatalogoResult | null> => {
-      const envelope = await runEnvelope<XbzProdutoRaw[]>('catalogo', {
-        busca: normalizeBusca(busca),
-        ...extras,
-      });
-      if (!envelope) return null;
-      return {
-        produtos: Array.isArray(envelope.data) ? envelope.data : [],
-        stale: envelope.stale === true,
-        syncedAt: typeof envelope.syncedAt === 'string' ? envelope.syncedAt : null,
-      };
-
-    },
-    [runEnvelope],
-  );
-
-
-  const getCores = useCallback(
-    () => run<Array<{ Id: number; NomeCor: string; SiglaCor: string }>>('cores'),
-    [run],
-  );
-
-  const getFiscal = useCallback(
-    (produtoId: number) => run<Record<string, unknown>>('fiscalSt', { produtoId }),
-    [run],
-  );
 
   // -------------------------------------------------------------- carrinho
   const getCarrinhoResumo = useCallback(() => run<XbzCarrinhoResumo>('carrinhoResumo'), [run]);
@@ -645,11 +583,7 @@ export function useXbzIntegration() {
     getVendedor,
     getPedidos,
     cancelarPedido,
-    buscarProdutos,
-    buscarProdutosDetalhado,
 
-    getCores,
-    getFiscal,
     getCarrinhoResumo,
     getCarrinhoItens,
     adicionarItem,
