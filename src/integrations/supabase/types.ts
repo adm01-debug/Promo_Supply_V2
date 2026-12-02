@@ -8365,6 +8365,7 @@ export type Database = {
           data_pagamento: string | null
           data_status_lote_debito: string | null
           entrega_tipo_nome: string | null
+          expedicao_agendamento_id: number | null
           id: string
           id_lote_debito_status: number | null
           id_status: number | null
@@ -8381,9 +8382,12 @@ export type Database = {
           pessoa_razao_social: string | null
           produto_codigo_xbz: string | null
           produto_nome: string | null
+          pronto_para_retirada: boolean | null
           quantidade: number | null
           raw: NonNullable<Json>
+          status_data: string | null
           status_logistico: string | null
+          status_retirada: number | null
           tenant_id: string
           transportadora_nome: string | null
           updated_at: string
@@ -8398,6 +8402,7 @@ export type Database = {
           data_pagamento?: string | null
           data_status_lote_debito?: string | null
           entrega_tipo_nome?: string | null
+          expedicao_agendamento_id?: number | null
           id?: string
           id_lote_debito_status?: number | null
           id_status?: number | null
@@ -8414,9 +8419,12 @@ export type Database = {
           pessoa_razao_social?: string | null
           produto_codigo_xbz?: string | null
           produto_nome?: string | null
+          pronto_para_retirada?: boolean | null
           quantidade?: number | null
           raw?: NonNullable<Json>
+          status_data?: string | null
           status_logistico?: string | null
+          status_retirada?: number | null
           tenant_id: string
           transportadora_nome?: string | null
           updated_at?: string
@@ -8430,6 +8438,7 @@ export type Database = {
           data_pagamento?: string | null
           data_status_lote_debito?: string | null
           entrega_tipo_nome?: string | null
+          expedicao_agendamento_id?: number | null
           id?: string
           id_lote_debito_status?: number | null
           id_status?: number | null
@@ -8446,9 +8455,12 @@ export type Database = {
           pessoa_razao_social?: string | null
           produto_codigo_xbz?: string | null
           produto_nome?: string | null
+          pronto_para_retirada?: boolean | null
           quantidade?: number | null
           raw?: NonNullable<Json>
+          status_data?: string | null
           status_logistico?: string | null
+          status_retirada?: number | null
           tenant_id?: string
           transportadora_nome?: string | null
           updated_at?: string
@@ -8781,6 +8793,7 @@ export type Database = {
           total_with_url: number
         }[]
       }
+      cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
       ensure_audit_logs_partition: {
@@ -8942,6 +8955,10 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      hook_password_verification_attempt: {
+        Args: { event: Json }
+        Returns: Json
       }
       is_account_locked: { Args: { _email: string }; Returns: Json }
       is_ip_blocked: { Args: { _ip_address: string }; Returns: boolean }
@@ -9357,6 +9374,7 @@ export type Database = {
         Args: { p_scenarios?: number; p_seed?: number }
         Returns: Json
       }
+      sla_minutos_do_job: { Args: { p_jobname: string }; Returns: number }
       solicitacao_retem_orcamento: {
         Args: { p_solicitacao_id: string; p_status: string }
         Returns: boolean
