@@ -66,10 +66,15 @@ export async function createComplementaryOrder(
     // Salvar duas vezes o mesmo recebimento parcial gerava um segundo complementar com
     // o mesmo saldo: a empresa comprava o dobro e o fornecedor recebia duas ordens.
     const marca = complementaryObservation(order.numero);
+    // `cancelado` e apenas um status -- a linha continua na tabela. Sem este filtro,
+    // um complementar cancelado (fornecedor recusou o saldo, por exemplo) bloqueava
+    // para sempre a geracao de um novo para o mesmo pedido, e o aviso apontava um
+    // numero de pedido que ninguem mais ia atender.
     const { data: jaExiste, error: duplicadoError } = await supabase
       .from("pedidos")
       .select("numero")
       .like("observacoes", `${marca}%`)
+      .neq("status", "cancelado")
       .limit(1)
       .maybeSingle();
 

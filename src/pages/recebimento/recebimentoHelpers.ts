@@ -37,6 +37,43 @@ export interface ReceivingEntry {
   observacao_geral: string;
   timestamp: string;
   synced: boolean;
+  /**
+   * Motivo pelo qual esta entrada nao pode mais sincronizar sozinha: conflito com
+   * outra conferencia, pedido nao encontrado (cancelado/excluido) ou transicao de
+   * status recusada. Nos tres casos a base nunca volta a casar, entao "tente
+   * sincronizar de novo" seria promessa falsa e a entrada ficaria na fila para
+   * sempre. Ela continua guardada, visivel e com o motivo, para o conferente
+   * refazer a conferencia na tela e descartar -- nunca e apagada sozinha, porque
+   * conferencia e dado de recebimento, nao cache.
+   */
+  bloqueada?: { motivo: string; em: string };
+}
+
+/**
+ * A falha impede a sincronizacao desta entrada para sempre (true) ou pode ser
+ * transitoria, valendo nova tentativa (false)?
+ *
+ * Rede, timeout e indisponibilidade passam; conflito de conferencia, pedido
+ * ausente e transicao recusada nao, porque dependem de um estado do banco que a
+ * fila nao muda por tentar de novo.
+ */
+export function falhaDefinitiva(mensagem: string): boolean {
+  const m = mensagem.toLowerCase();
+  return (
+    m.includes('mudou no banco') ||
+    m.includes('nenhuma linha atualizada') ||
+    m.includes('nao encontrado para gravar') ||
+    m.includes('transicao de status invalida')
+  );
+}
+
+/** Quantas entradas ainda tentam sincronizar e quantas travaram de vez. */
+export function resumoDaFila(entries: ReceivingEntry[]): { pendentes: number; bloqueadas: number } {
+  const naoSincronizadas = entries.filter((e) => !e.synced);
+  return {
+    pendentes: naoSincronizadas.filter((e) => !e.bloqueada).length,
+    bloqueadas: naoSincronizadas.filter((e) => Boolean(e.bloqueada)).length,
+  };
 }
 
 export const OFFLINE_STORAGE_KEY = "offline-receiving-entries";

@@ -36,6 +36,8 @@ import {
   aplicarStatusRecebimento,
   buildReceivingObservation,
   gravarItensRecebidos,
+  falhaDefinitiva,
+  resumoDaFila,
 } from "./recebimentoHelpers";
 import type { CamposStatusPedido } from "./recebimentoHelpers";
 import { createComplementaryOrder } from "./pedidoComplementar";
@@ -237,10 +239,21 @@ export default function RecebimentoOffline() {
         if (erroItens) {
           // A RLS filtra em silencio e o supabase-js nao lanca: guarda a entrada para
           // o sync tentar de novo em vez de anunciar recebimento registrado.
-          const entries = [...offlineEntries, entry];
+          const definitiva = falhaDefinitiva(erroItens);
+          const entries = [
+            ...offlineEntries,
+            definitiva ? { ...entry, bloqueada: { motivo: erroItens, em: new Date().toISOString() } } : entry,
+          ];
           saveOfflineEntries(entries);
           setOfflineEntries(entries);
           toast.warning(`Recebimento nao registrado: ${erroItens}`);
+          // A mensagem manda recarregar o pedido; fazer isso aqui, senao o
+          // formulario (e o `orders` em memoria) seguem com a base velha e o
+          // proximo clique falha igual -- so um F5 resolvia.
+          if (definitiva) {
+            setSelectedOrder(null);
+            fetchOrders();
+          }
           setSaving(false);
           return;
         }
@@ -327,11 +340,14 @@ export default function RecebimentoOffline() {
 
   // Auto-sync when coming back online
   const syncOfflineEntries = useCallback(async () => {
-    const unsynced = offlineEntries.filter(e => !e.synced);
+    // Entrada bloqueada nao entra na tentativa: a base dela nunca volta a casar,
+    // entao insistir so repetiria o mesmo erro e manteria a fila crescendo.
+    const unsynced = offlineEntries.filter(e => !e.synced && !e.bloqueada);
     if (unsynced.length === 0 || !isOnline) return;
 
     setSyncing(true);
     let syncedCount = 0;
+    let bloqueadasAgora = 0;
 
     for (const entry of unsynced) {
       try {
@@ -375,23 +391,37 @@ export default function RecebimentoOffline() {
         entry.synced = true;
         syncedCount++;
       } catch (err: unknown) {
-        // Will retry next time
+        const motivo = err instanceof Error ? err.message : 'Erro desconhecido';
+        // Falha definitiva marca a entrada: ela sai do laco de tentativas e passa a
+        // aparecer na tela com o motivo, em vez de ficar na fila para sempre
+        // recebendo "tente sincronizar de novo".
+        if (falhaDefinitiva(motivo)) {
+          entry.bloqueada = { motivo, em: new Date().toISOString() };
+          bloqueadasAgora++;
+        }
       }
     }
 
-    // Sem nenhuma entrada sincronizada nada muda: reescrever o array aqui
-    // re-dispararia o efeito de sync em laco enquanto o status falhar.
-    if (syncedCount > 0) {
+    // Sem nada sincronizado NEM bloqueado nada muda: reescrever o array aqui
+    // re-dispararia o efeito de sync em laco enquanto a falha for transitoria.
+    if (syncedCount > 0 || bloqueadasAgora > 0) {
       saveOfflineEntries(offlineEntries);
       setOfflineEntries([...offlineEntries]);
-
+    }
+    if (syncedCount > 0) {
       toast.success(`${syncedCount} recebimento(s) sincronizado(s)!`);
       fetchOrders();
     }
-    // Entrada que nao gravou status/observacoes continua na fila: sem este aviso o
-    // conferente nao sabia que a conferencia ainda nao chegou ao pedido.
-    if (unsynced.length > syncedCount) {
-      toast.warning(`${unsynced.length - syncedCount} recebimento(s) ainda na fila — tente sincronizar de novo`);
+    // Dois grupos, dois avisos: insistir resolve o primeiro e nunca o segundo.
+    const aindaNaFila = unsynced.length - syncedCount - bloqueadasAgora;
+    if (aindaNaFila > 0) {
+      toast.warning(`${aindaNaFila} recebimento(s) ainda na fila — tente sincronizar de novo`);
+    }
+    if (bloqueadasAgora > 0) {
+      toast.error(
+        `${bloqueadasAgora} recebimento(s) nao podem mais sincronizar: a conferencia precisa ser refeita na tela. Veja o motivo na lista abaixo.`,
+      );
+      fetchOrders();
     }
     setSyncing(false);
   }, [offlineEntries, isOnline, fetchOrders, orders, buscarPedidoParaSync]);
@@ -402,7 +432,20 @@ export default function RecebimentoOffline() {
     }
   }, [isOnline, syncOfflineEntries, offlineEntries]);
 
-  const unsyncedCount = offlineEntries.filter(e => !e.synced).length;
+  const { pendentes: unsyncedCount, bloqueadas: bloqueadasCount } = resumoDaFila(offlineEntries);
+  const entradasBloqueadas = offlineEntries.filter(e => !e.synced && e.bloqueada);
+
+  /**
+   * Descarte de entrada travada. So o conferente faz isso, e so depois de ver o
+   * motivo: a entrada guarda uma conferencia que nao chegou ao pedido, logo apagar
+   * sozinho seria perder contagem de material recebido.
+   */
+  const descartarEntrada = useCallback((timestamp: string) => {
+    const restantes = offlineEntries.filter(e => e.timestamp !== timestamp);
+    saveOfflineEntries(restantes);
+    setOfflineEntries(restantes);
+    toast.info("Conferencia descartada da fila. Refaca o recebimento deste pedido na tela.");
+  }, [offlineEntries]);
 
   return (
     
@@ -424,6 +467,11 @@ export default function RecebimentoOffline() {
                 {unsyncedCount} pendente{unsyncedCount > 1 ? "s" : ""}
               </Badge>
             )}
+            {bloqueadasCount > 0 && (
+              <Badge variant="outline" className="text-destructive border-destructive/30">
+                {bloqueadasCount} travada{bloqueadasCount > 1 ? "s" : ""}
+              </Badge>
+            )}
             {isOnline && unsyncedCount > 0 && (
               <Button size="sm" variant="outline" onClick={syncOfflineEntries} disabled={syncing}>
                 {syncing ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
@@ -432,6 +480,39 @@ export default function RecebimentoOffline() {
             )}
           </div>
         </div>
+
+        {entradasBloqueadas.length > 0 && (
+          <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 space-y-2">
+            <p className="text-sm font-medium text-destructive">
+              {entradasBloqueadas.length} conferencia(s) nao podem mais sincronizar
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Tentar de novo nao resolve: o pedido mudou no banco desde a conferencia. Refaca o
+              recebimento na tela e depois descarte a entrada travada.
+            </p>
+            <ul className="space-y-2">
+              {entradasBloqueadas.map(entrada => (
+                <li
+                  key={entrada.timestamp}
+                  className="flex items-start justify-between gap-3 rounded border border-destructive/20 bg-background p-2"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">Pedido {entrada.pedido_numero}</p>
+                    <p className="text-xs text-muted-foreground break-words">{entrada.bloqueada?.motivo}</p>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="shrink-0"
+                    onClick={() => descartarEntrada(entrada.timestamp)}
+                  >
+                    Descartar
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <PageHeader
           title="Recebimento de Materiais"

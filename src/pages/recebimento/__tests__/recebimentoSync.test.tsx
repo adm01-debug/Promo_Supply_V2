@@ -305,8 +305,53 @@ describe("J6-16 - sync offline do recebimento", () => {
     renderTela();
 
     await waitFor(() => expect(estado.itemUpdates.length).toBeGreaterThan(0));
-    await waitFor(() => expect(toastMock.warning).toHaveBeenCalled());
+    // Pedido ausente (cancelado/excluido) e falha DEFINITIVA: insistir repetiria o
+    // mesmo erro para sempre. A entrada continua guardada -- o que esta asserção
+    // sempre cobrou -- mas agora marcada, com o motivo, e anunciada como erro em vez
+    // de "tente sincronizar de novo".
+    await waitFor(() => expect(toastMock.error).toHaveBeenCalled());
     expect(estado.pedidoUpdates).toHaveLength(0);
-    expect(JSON.parse(localStorage.getItem(OFFLINE_STORAGE_KEY) || "[]")[0].synced).toBe(false);
+    const naFila = JSON.parse(localStorage.getItem(OFFLINE_STORAGE_KEY) || "[]")[0];
+    expect(naFila.synced).toBe(false);
+    expect(naFila.bloqueada?.motivo).toContain("nao encontrado para gravar");
+  });
+
+  // A fila precisa ter saida: antes, uma entrada que nao podia sincronizar ficava
+  // para sempre recebendo "tente sincronizar de novo" a cada volta da rede, e nada
+  // no arquivo removia entradas do localStorage.
+  describe("fila travada tem saida", () => {
+    const travada = (): ReceivingEntry => ({
+      ...entradaOffline(),
+      bloqueada: { motivo: "Item it-1: a quantidade recebida mudou no banco desde a abertura do pedido", em: "2026-12-01T11:00:00.000Z" },
+    });
+
+    it("nao tenta sincronizar de novo a entrada travada", async () => {
+      localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify([travada()]));
+      estado.itens.set("it-1", 0);
+
+      renderTela();
+
+      await waitFor(() => expect(screen.getByText(/nao podem mais sincronizar/i)).toBeInTheDocument());
+      expect(estado.itemUpdates).toHaveLength(0);
+      expect(estado.pedidoUpdates).toHaveLength(0);
+      expect(toastMock.warning).not.toHaveBeenCalled();
+    });
+
+    it("mostra o motivo e deixa o conferente descartar", async () => {
+      localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify([travada()]));
+      estado.itens.set("it-1", 0);
+
+      renderTela();
+
+      await waitFor(() => expect(screen.getByText(/mudou no banco desde a abertura/i)).toBeInTheDocument());
+      expect(screen.getByText("Pedido PO-0777")).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: /Descartar/i }));
+
+      await waitFor(() =>
+        expect(JSON.parse(localStorage.getItem(OFFLINE_STORAGE_KEY) || "[]")).toHaveLength(0),
+      );
+      expect(toastMock.info).toHaveBeenCalled();
+    });
   });
 });
