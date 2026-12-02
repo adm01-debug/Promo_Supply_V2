@@ -6,6 +6,8 @@ import { useAuth } from "@/features/auth";
 // ── Types ──
 export interface PurchaseRecord {
   id: string;
+  /** Id do pedido de origem. Um pedido multi-item gera varios registros com o mesmo `pedidoId`. */
+  pedidoId: string;
   orderNumber: string;
   productId: string;
   productName: string;
@@ -51,11 +53,32 @@ export interface SupplierHistory {
   category?: string;
   avgDeliveryDays: number;
   onTimeRate: number;
+  /**
+   * SLA contado por PEDIDO: pedidos entregues que tinham data de previsao E data de entrega
+   * registradas. Sem data de previsao nao da para dizer se atrasou; sem data de entrega nao da
+   * para dizer quando chegou. `null` = nao ha pedido nessa base; nao existe numero para exibir.
+   */
+  onTimeRateMeasured: number | null;
+  /** Quantos PEDIDOS entraram no calculo de `onTimeRateMeasured`. */
+  onTimeSampleSize: number;
+  /**
+   * Pedidos entregues que tinham data de previsao mas estao sem data de entrega: ficaram fora
+   * de `onTimeRateMeasured`. Existe para a tela poder declarar o que foi descartado.
+   */
+  slaDiscardedNoDeliveryDate: number;
   qualityScore: number;
+  /** Linhas de item (um registro por pedido_item). NAO e contagem de pedidos. */
   totalOrders: number;
+  /** Pedidos distintos do fornecedor. */
+  orderCount: number;
   totalSpent: number;
   averageOrderValue: number;
+  /** Media do desconto das LINHAS de item com desconto (campo antigo, usado em outras telas). */
   averageDiscount: number;
+  /** Media do desconto por PEDIDO com desconto; `null` = nenhum pedido teve desconto. */
+  averageDiscountMeasured: number | null;
+  /** PEDIDOS distintos que tiveram desconto (denominador de `averageDiscountMeasured`). */
+  discountedOrders: number;
   bestDiscount: number;
   productCount: number;
   returnRate: number;
@@ -198,6 +221,7 @@ export function usePurchaseHistory() {
 
       const baseRecord = {
         id: ped.id,
+        pedidoId: ped.id,
         orderNumber: ped.numero,
         supplierId: ped.fornecedor_id,
         supplierName: forn?.nome_fantasia || forn?.razao_social || "Desconhecido",
@@ -282,6 +306,22 @@ export function usePurchaseHistory() {
     );
 
     // Build SupplierHistory
+    // Os agregados de SLA e desconto sao contados por PEDIDO, nao por linha de item:
+    // `purchaseRecords` tem um registro por pedido_item, logo contar nele daria a um pedido de
+    // 4 itens o peso de 4 entregas. A fonte de pedido e a propria lista `pedidos`.
+    const pedidosByFornecedor = new Map<string, typeof pedidos>();
+    pedidos.forEach((ped) => {
+      const list = pedidosByFornecedor.get(ped.fornecedor_id) || [];
+      list.push(ped);
+      pedidosByFornecedor.set(ped.fornecedor_id, list);
+    });
+
+    const descontoPctPedido = (ped: (typeof pedidos)[number]) => {
+      const bruto = Number(ped.valor_total) || 0;
+      const desc = Number(ped.desconto) || 0;
+      return bruto > 0 ? Math.round(((desc / (bruto + desc)) * 100) * 10) / 10 : 0;
+    };
+
     const supplierGrouped = new Map<string, PurchaseRecord[]>();
     purchaseRecords.forEach((r) => {
       const list = supplierGrouped.get(r.supplierId) || [];
@@ -296,6 +336,19 @@ export function usePurchaseHistory() {
         const onTimeCount = delivered.filter((r) => r.deliveredOnTime).length;
         const returnedCount = records.filter((r) => r.status === "returned").length;
         const discounts = records.map((r) => r.discount).filter((d) => d > 0);
+
+        // ── Agregados por pedido ──
+        const pedidosDoForn = pedidosByFornecedor.get(suppId) || [];
+        // Base de SLA: pedido entregue que tinha previsao. Sem previsao nao da para dizer se
+        // atrasou, entao fica fora da amostra em vez de contar como atraso.
+        const entreguesComPrevisao = pedidosDoForn.filter(
+          (p) => STATUS_MAP[p.status] === "delivered" && !!p.data_previsao,
+        );
+        // Sem data de entrega tampouco da para dizer quando chegou: tambem fica fora, e o
+        // quanto ficou fora e publicado em `slaDiscardedNoDeliveryDate` para a tela declarar.
+        const slaBase = entreguesComPrevisao.filter((p) => !!p.data_entrega);
+        const slaNoPrazo = slaBase.filter((p) => p.data_entrega! <= p.data_previsao!).length;
+        const descontosPorPedido = pedidosDoForn.map(descontoPctPedido).filter((d) => d > 0);
         const totalSpent = records.reduce((s, r) => s + r.totalPrice, 0);
         const comEntrega = records.filter((r) => r.deliveryDate && r.purchaseDate);
         const avgDeliveryDays = comEntrega.length > 0
@@ -332,11 +385,23 @@ export function usePurchaseHistory() {
           category: forn?.segmento || undefined,
           avgDeliveryDays,
           onTimeRate: delivered.length > 0 ? Math.round((onTimeCount / delivered.length) * 100) : 0,
+          onTimeRateMeasured:
+            slaBase.length > 0 ? Math.round((slaNoPrazo / slaBase.length) * 100) : null,
+          onTimeSampleSize: slaBase.length,
+          slaDiscardedNoDeliveryDate: entreguesComPrevisao.length - slaBase.length,
           qualityScore: Number(forn?.avaliacao) || 0,
           totalOrders: records.length,
+          orderCount: pedidosDoForn.length,
           totalSpent,
           averageOrderValue: records.length > 0 ? Math.round(totalSpent / records.length) : 0,
           averageDiscount: discounts.length > 0 ? Math.round((discounts.reduce((s, d) => s + d, 0) / discounts.length) * 10) / 10 : 0,
+          averageDiscountMeasured:
+            descontosPorPedido.length > 0
+              ? Math.round(
+                  (descontosPorPedido.reduce((s, d) => s + d, 0) / descontosPorPedido.length) * 10,
+                ) / 10
+              : null,
+          discountedOrders: descontosPorPedido.length,
           bestDiscount: discounts.length > 0 ? Math.max(...discounts) : 0,
           productCount: productIds.size,
           returnRate: records.length > 0 ? Math.round((returnedCount / records.length) * 1000) / 10 : 0,
