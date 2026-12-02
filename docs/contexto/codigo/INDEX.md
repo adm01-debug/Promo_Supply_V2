@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `29c9403e957115ed508f23fc3841d470745de06e` (2026-12-01T23:42:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5ec9e2ec772b88e526a037351f040db4a7ef4978` (2026-12-02T01:16:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -408,6 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-02 `5ec9e2e` chore(repo): ignora os worktrees transitorios do agente (#649)
 - 2026-12-01 `29c9403` chore(db): sincronizar types.ts com o banco (#642)
 - 2026-12-01 `f6fb6b1` chore(repo): tira o deno.lock da main e ignora o arquivo gerado (#648)
 - 2026-12-01 `e4204d2` fix(os-sync): solicitacao vinda da OS nasce com dono, nao com NULL (#647)
@@ -422,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `3dc3b32` chore(db): sincronizar types.ts com o banco [auto] (#636)
 - 2026-12-01 `f797066` fix(types): grava filtros e layout como JSON não nulo (destrava o types-sync) (#635)
 - 2026-12-01 `0516faa` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#632)
-- 2026-11-30 `f2d5ecd` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#631)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

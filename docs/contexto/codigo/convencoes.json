@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(repo): ignora os worktrees transitorios do agente (#649)",
    "chore(db): sincronizar types.ts com o banco (#642)",
    "chore(repo): tira o deno.lock da main e ignora o arquivo gerado (#648)",
    "fix(os-sync): solicitacao vinda da OS nasce com dono, nao com NULL (#647)",
-   "feat(xbz): status de retirada do pedido em coluna propria (#646)",
-   "fix(sistema): fecha RLS global, guard de workflow, paginacao e janela analitica (#645)"
+   "feat(xbz): status de retirada do pedido em coluna propria (#646)"
   ]
  },
  "pr_template": null,
