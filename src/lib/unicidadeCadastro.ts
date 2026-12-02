@@ -31,11 +31,21 @@ function textoDoErro(error: unknown): string {
 export const MENSAGEM_CHAVE_DUPLICADA =
   'Este valor já existe em outro registro do sistema. Cada valor só pode ser cadastrado uma vez: informe outro.';
 
+/**
+ * QA J9-04: o texto antigo dizia "Cada CNPJ so pode existir uma vez no sistema",
+ * o que nao e verdade: o indice unico e `uq_fornecedores_tenant_cnpj
+ * (tenant_id, cnpj)`, por EMPRESA. A frase mandava o usuario desistir de um
+ * cadastro que o banco aceita.
+ *
+ * A razao social so entra na mensagem quando o duplicado e da PROPRIA empresa --
+ * quem chama faz o recorte por `tenant_id`. Sem nome, a mensagem nao insinua de
+ * quem e o cadastro.
+ */
 export function mensagemCnpjJaCadastrado(razaoSocial?: string | null): string {
   const nome = (razaoSocial ?? '').trim();
   return nome
-    ? `O CNPJ informado já está no fornecedor "${nome}". Cada CNPJ só pode existir uma vez no sistema.`
-    : 'O CNPJ informado já está cadastrado em outro fornecedor. Cada CNPJ só pode existir uma vez no sistema.';
+    ? `O CNPJ informado já está no fornecedor "${nome}" desta empresa.`
+    : 'O CNPJ informado já está cadastrado em outro fornecedor desta empresa.';
 }
 
 export function mensagemCodigoFornecedorJaCadastrado(): string {

@@ -61,3 +61,21 @@ describe('unicidadeCadastro (VAL-09)', () => {
     expect(msg).not.toContain('duplicate key');
   });
 });
+// QA J9-04: o texto antigo afirmava "Cada CNPJ so pode existir uma vez no
+// sistema". Falso: o indice unico e `uq_fornecedores_tenant_cnpj (tenant_id,
+// cnpj)` -- por EMPRESA (medido em pg_indexes; nao existe fornecedores_cnpj_key).
+// A frase mandava o usuario desistir de um cadastro que o banco aceita, e o
+// pre-check sem filtro de empresa vazava a razao social do fornecedor de outra
+// empresa do grupo (as policies de `fornecedores` sao por grupo).
+describe('mensagemCnpjJaCadastrado - escopo de empresa (QA J9-04)', () => {
+  it('nao afirma que o CNPJ e unico no sistema inteiro', () => {
+    for (const msg of [mensagemCnpjJaCadastrado('Alfa Ltda'), mensagemCnpjJaCadastrado(null)]) {
+      expect(msg).not.toMatch(/uma vez no sistema/i);
+    }
+  });
+
+  it('diz que o limite e desta empresa, nos dois formatos', () => {
+    expect(mensagemCnpjJaCadastrado('Alfa Ltda')).toMatch(/desta empresa/i);
+    expect(mensagemCnpjJaCadastrado(null)).toMatch(/desta empresa/i);
+  });
+});

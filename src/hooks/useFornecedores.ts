@@ -140,15 +140,26 @@ export function useFornecedores(filters?: FornecedorFilters) {
       return null;
     }
 
-        // CNPJ e UNIQUE global no banco (fornecedores_cnpj_key nao inclui a empresa):
-        // o duplicado desta empresa da para pegar antes do insert; o de outra empresa
-        // a RLS esconde, e esse caso cai no 23505 traduzido no catch.
+        // QA J9-04: o comentario anterior aqui afirmava duas coisas que NAO valem mais.
+        // (1) Nao existe UNIQUE global de CNPJ: `pg_constraint` sobre
+        // `public.fornecedores` nao tem `fornecedores_cnpj_key`, e os unicos indices
+        // unicos sao `fornecedores_pkey`, `uq_fornecedores_tenant_cnpj (tenant_id, cnpj)
+        // WHERE cnpj IS NOT NULL` e `uq_fornecedores_tenant_codigo`. Ou seja, o mesmo
+        // CNPJ PODE existir em duas empresas do grupo -- e isso e legitimo.
+        // (2) A RLS nao esconde a empresa irma: as tres policies de `fornecedores` sao
+        // por GRUPO (`tenant_in_my_group(tenant_id)`).
+        //
+        // Com isso, a checagem sem filtro de empresa fazia duas coisas erradas ao mesmo
+        // tempo: VAZAVA a razao social do fornecedor de outra empresa do grupo na
+        // mensagem de erro, e BLOQUEAVA um cadastro que o banco aceita. O pre-check
+        // passa a usar o mesmo recorte do indice unico: (tenant_id, cnpj).
         const cnpjDigitos = somenteDigitos(input.cnpj);
-        if (cnpjDigitos) {
+        if (cnpjDigitos && tenantId) {
           const { data: cnpjExistente, error: erroChecagem } = await supabase
             .from('fornecedores')
             .select('id, razao_social')
             .eq('cnpj', cnpjDigitos)
+            .eq('tenant_id', tenantId)
             .maybeSingle();
           if (erroChecagem) {
             logger.warn('Nao foi possivel checar CNPJ duplicado antes do insert', { error: erroChecagem });
