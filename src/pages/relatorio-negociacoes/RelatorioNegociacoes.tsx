@@ -9,6 +9,7 @@ import {
   Award,
   ArrowUpRight,
   ArrowDownRight,
+  Minus,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -163,7 +164,7 @@ const RelatorioNegociacoes = () => {
                 </p>
                 <div className="flex items-center gap-1 mt-2 text-xs text-emerald-600">
                   <TrendingUp className="h-3 w-3" />
-                  <span>+{mediaPercentual.toFixed(1)}% vs período anterior</span>
+                  <span>{mediaPercentual.toFixed(1)}% de desconto médio no período</span>
                 </div>
               </div>
               <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
@@ -179,7 +180,7 @@ const RelatorioNegociacoes = () => {
                 <p className="text-2xl font-bold mt-1">{mediaPercentual.toFixed(1)}%</p>
                 <div className="flex items-center gap-1 mt-2 text-xs text-primary">
                   <Target className="h-3 w-3" />
-                  <span>Meta: 12%</span>
+                  <span>Meta configurável no painel abaixo</span>
                 </div>
               </div>
               <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -307,13 +308,28 @@ const RelatorioNegociacoes = () => {
                         </p>
                         <div className="flex items-center justify-end gap-1 text-xs">
                           {c.tendencia === "up" ? (
-                            <ArrowUpRight className="h-3 w-3 text-emerald-600" />
+                            <ArrowUpRight
+                              className="h-3 w-3 text-emerald-600"
+                              aria-label="economia em alta vs mês anterior"
+                            />
+                          ) : c.tendencia === "down" ? (
+                            <ArrowDownRight
+                              className="h-3 w-3 text-red-500"
+                              aria-label="economia em queda vs mês anterior"
+                            />
                           ) : (
-                            <ArrowDownRight className="h-3 w-3 text-red-500" />
+                            <Minus
+                              className="h-3 w-3 text-muted-foreground"
+                              aria-label="sem mês anterior para comparar"
+                            />
                           )}
                           <span
                             className={
-                              c.tendencia === "up" ? "text-emerald-600" : "text-red-500"
+                              c.tendencia === "up"
+                                ? "text-emerald-600"
+                                : c.tendencia === "down"
+                                  ? "text-red-500"
+                                  : "text-muted-foreground"
                             }
                           >
                             {c.percentual}%

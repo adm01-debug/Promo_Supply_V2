@@ -18,7 +18,7 @@ export type Comprador = {
   percentual: number;
   cotacoes: number;
   melhorPreco: number;
-  tendencia: "up" | "down";
+  tendencia: "up" | "down" | "flat";
   avatar: string;
 };
 
@@ -139,17 +139,38 @@ export function useRelatorioNegociacoes(periodo: string) {
     const solById = new Map(solicitacoes.map((s) => [s.id, s]));
 
     const iniciadas = cotacoes.filter((c) => c.status !== "aprovada");
+    // Economia = valor do desconto concedido sobre o total da cotacao. `valor_total`
+    // e o bruto (valor_unitario * quantidade) e o desconto so e aplicado na ordem de
+    // compra (GerarOrdem.tsx:190-192: `bruto * pct / 100`), entao a mesma conta vale
+    // aqui. A versao anterior subtraia fracao do preco UNITARIO do valor TOTAL e
+    // devolvia quase o volume comprado como economia.
     const economiaPorCotacao = (c: (typeof cotacoes)[number]) => {
-      const vu = Number(c.valor_unitario) || 0;
+      const total = Number(c.valor_total) || 0;
       const desconto = Number(c.desconto_percentual) || 0;
-      return Number(c.valor_total) - vu * (desconto / 100);
+      return total * (desconto / 100);
+    };
+
+    const mesDe = (iso: string) => {
+      const d = new Date(iso);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    };
+
+    // Tendencia medida: economia do ultimo mes com dado do comprador contra o mes
+    // anterior com dado. Menos de dois meses -> "flat" (a tela nao desenha seta).
+    const tendenciaDe = (porMes: Map<string, number>): Comprador["tendencia"] => {
+      const meses = Array.from(porMes.keys()).sort();
+      if (meses.length < 2) return "flat";
+      const ultimo = porMes.get(meses[meses.length - 1]) ?? 0;
+      const anterior = porMes.get(meses[meses.length - 2]) ?? 0;
+      if (ultimo > anterior) return "up";
+      if (ultimo < anterior) return "down";
+      return "flat";
     };
 
     // 1) Historico mensal
     const byMonth = new Map<string, { volume: number; economia: number; cotacoes: number; desc: number }>();
     for (const c of cotacoes) {
-      const d = new Date(c.created_at);
-      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      const key = mesDe(c.created_at);
       const cur = byMonth.get(key) || { volume: 0, economia: 0, cotacoes: 0, desc: 0 };
       cur.volume += Number(c.valor_total) || 0;
       cur.economia += economiaPorCotacao(c);
@@ -173,14 +194,22 @@ export function useRelatorioNegociacoes(periodo: string) {
       });
 
     // 2) Comparativo compradores (avaliadores)
-    const byAval = new Map<string, { economia: number; cotacoes: number; volume: number; precos: number[] }>();
+    const byAval = new Map<
+      string,
+      { economia: number; cotacoes: number; volume: number; precos: number[]; porMes: Map<string, number> }
+    >();
     for (const c of cotacoes) {
       if (!c.avaliador_id) continue;
-      const cur = byAval.get(c.avaliador_id) || { economia: 0, cotacoes: 0, volume: 0, precos: [] };
-      cur.economia += economiaPorCotacao(c);
+      const cur =
+        byAval.get(c.avaliador_id) ||
+        { economia: 0, cotacoes: 0, volume: 0, precos: [], porMes: new Map<string, number>() };
+      const economia = economiaPorCotacao(c);
+      cur.economia += economia;
       cur.cotacoes += 1;
       cur.volume += Number(c.valor_total) || 0;
       if (c.selecionada) cur.precos.push(Number(c.score_total) || 0);
+      const mes = mesDe(c.created_at);
+      cur.porMes.set(mes, (cur.porMes.get(mes) || 0) + economia);
       byAval.set(c.avaliador_id, cur);
     }
     const comparativoCompradores: Comprador[] = Array.from(byAval.entries())
@@ -203,7 +232,7 @@ export function useRelatorioNegociacoes(periodo: string) {
           melhorPreco: v.precos.length
             ? Math.round(v.precos.reduce((a, b) => a + b, 0) / v.precos.length)
             : Math.round((v.economia / vol) * 100),
-          tendencia: "up" as const,
+          tendencia: tendenciaDe(v.porMes),
           avatar: initials,
         };
       })
