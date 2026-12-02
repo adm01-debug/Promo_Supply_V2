@@ -58,20 +58,31 @@ export function destinatariosDoTenant(
   return mapa.get(tenantId) ?? [];
 }
 
-/** Le `user_roles` + `profiles` e devolve o mapa pronto. */
+/**
+ * Le `user_roles` + `profiles` e devolve o mapa pronto.
+ *
+ * Lanca quando qualquer uma das duas leituras falha, como fazem todas as outras
+ * consultas do `index.ts`. Ignorando o erro, um `profiles` indisponivel devolvia
+ * mapa VAZIO e o cron seguia em silencio: nenhum destinatario para nenhum tenant,
+ * ou seja os CINCO tipos de alerta (cotacao, follow-up, pagamento a vencer, atraso
+ * e contrato vencendo) desapareciam de uma vez, sem nada no retorno dizendo que
+ * houve falha. Alerta que nao chega e pior quando ninguem sabe que nao chegou.
+ */
 export async function carregarDestinatarios(supabase: Db): Promise<DestinatariosPorTenant> {
-  const { data: papeis } = await supabase
+  const { data: papeis, error: erroPapeis } = await supabase
     .from("user_roles")
     .select("user_id, role")
     .in("role", PAPEIS_ALERTA);
+  if (erroPapeis) throw new Error(`Falha ao ler user_roles: ${erroPapeis.message}`);
 
   const userIds = [...new Set(((papeis ?? []) as PapelRow[]).map((p) => p.user_id))];
   if (userIds.length === 0) return new Map();
 
-  const { data: perfis } = await supabase
+  const { data: perfis, error: erroPerfis } = await supabase
     .from("profiles")
     .select("user_id, tenant_id")
     .in("user_id", userIds);
+  if (erroPerfis) throw new Error(`Falha ao ler profiles: ${erroPerfis.message}`);
 
   return montarDestinatarios((papeis ?? []) as PapelRow[], (perfis ?? []) as PerfilRow[]);
 }

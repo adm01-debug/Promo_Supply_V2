@@ -1,6 +1,6 @@
 // J7-34: destinatarios do alerta de vencimento (papel 'finance' e isolamento por tenant).
 // Run: deno test --allow-net --allow-env --allow-read supabase/functions/check-expiry-alerts
-import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { assertEquals, assertRejects } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   carregarDestinatarios,
   destinatariosDoTenant,
@@ -97,4 +97,49 @@ Deno.test("carregarDestinatarios: consulta os 4 papeis e agrupa pelo profile", a
   assertEquals(papeisPedidos, [["admin", "coordinator", "buyer", "finance"]]);
   assertEquals(destinatariosDoTenant(mapa, TENANT_A), ["admin-a", "finance-a"]);
   assertEquals(destinatariosDoTenant(mapa, TENANT_B), ["buyer-b"]);
+});
+
+// Ignorando o erro das duas leituras, um `profiles` ou `user_roles` indisponivel
+// devolvia mapa VAZIO em silencio: os CINCO tipos de alerta desapareciam de uma vez
+// e o retorno do cron nao dizia nada. Agora falha alto, como todas as outras
+// consultas do index.ts.
+Deno.test("carregarDestinatarios lanca quando user_roles falha", async () => {
+  const fake = {
+    from: () => ({
+      select: () => ({
+        in: () => Promise.resolve({ data: null, error: { message: "permission denied" } }),
+      }),
+    }),
+  };
+
+  await assertRejects(
+    () => carregarDestinatarios(fake),
+    Error,
+    "Falha ao ler user_roles",
+  );
+});
+
+Deno.test("carregarDestinatarios lanca quando profiles falha", async () => {
+  const fake = {
+    from: (tabela: string) => {
+      if (tabela === "user_roles") {
+        return {
+          select: () => ({
+            in: () => Promise.resolve({ data: [{ user_id: "admin-a", role: "admin" }], error: null }),
+          }),
+        };
+      }
+      return {
+        select: () => ({
+          in: () => Promise.resolve({ data: null, error: { message: "timeout" } }),
+        }),
+      };
+    },
+  };
+
+  await assertRejects(
+    () => carregarDestinatarios(fake),
+    Error,
+    "Falha ao ler profiles",
+  );
 });
