@@ -34,7 +34,7 @@ import { useCotacoes } from "@/features/cotacoes";
 import { Loader2 } from "lucide-react";
 import { buscarProdutoPorIdEstrito } from "@/hooks/useCatalogoPim";
 
-import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega } from './gerarOrdemHelpers';
+import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, descontoSuperaSubtotal } from './gerarOrdemHelpers';
 import { formatCurrency } from "@/lib/utils";
 import { generateOrderPDF } from "@/lib/pdfGenerator";
 import { LegacyFornecedor } from "@/types/legacyTypes";
@@ -184,6 +184,12 @@ const GerarOrdem = () => {
     // era placeholder de maquete e o frete fixo de 150 inventava valor na OC.
     const subtotal = solicitacao.valorUnitario * solicitacao.quantidadeReal;
   const total = subtotal + frete - desconto;
+  // QA J12/J4-13: o input de desconto nao tinha teto (`min={0}` e so dica do
+  // navegador, e nao vale para valor digitado ou colado). Com desconto acima do
+  // subtotal o total virava NEGATIVO e a ordem era emitida assim, gravando
+  // `valor_total` negativo em `pedidos`. O cenario de QA pede "bloqueio:
+  // desconto nao pode superar o subtotal".
+  const descontoInvalido = descontoSuperaSubtotal(desconto, subtotal);
 
     useEffect(() => {
       if (!selectedCotacao) return;
@@ -276,6 +282,15 @@ const GerarOrdem = () => {
       toast({
         title: "Catalogo PIM indisponivel",
         description: avisoCatalogo ?? "Nao foi possivel congelar NCM, IPI e codigo do fornecedor.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    if (descontoInvalido) {
+      toast({
+        title: "Desconto maior que o subtotal",
+        description: `O desconto (${formatCurrency(desconto)}) nao pode superar o subtotal (${formatCurrency(subtotal)}). Corrija o valor antes de emitir a ordem.`,
         variant: "destructive"
       });
       return;
@@ -625,9 +640,17 @@ const GerarOrdem = () => {
                       onChange={(e) => setDesconto(Number(e.target.value) || 0)}
                       className="pl-10 h-9 text-sm"
                       min={0}
+                      max={subtotal}
                       step={0.01}
+                      aria-invalid={descontoInvalido}
+                      aria-describedby={descontoInvalido ? "desconto-erro" : undefined}
                     />
                   </div>
+                  {descontoInvalido && (
+                    <p id="desconto-erro" role="alert" className="text-xs text-destructive">
+                      O desconto nao pode superar o subtotal ({formatCurrency(subtotal)}).
+                    </p>
+                  )}
                 </div>
 
                 <Separator />
@@ -666,7 +689,7 @@ const GerarOrdem = () => {
                 <Button 
                   onClick={finalizarOrdem} 
                   className="w-full gap-2 gradient-primary h-12 text-lg"
-                  disabled={isSubmitting || !fornecedor.id || !selectedCotacao || !(solicitacao.valorUnitario > 0) || solicitacaoData?.status !== 'aprovada' || pimBloqueia}
+                  disabled={isSubmitting || !fornecedor.id || !selectedCotacao || !(solicitacao.valorUnitario > 0) || solicitacaoData?.status !== 'aprovada' || pimBloqueia || descontoInvalido}
                                     title={pimBloqueia
                                       ? 'Catalogo PIM indisponivel ou produto sem vinculo: sem NCM, IPI e codigo do fornecedor a OC nao e emitida'
                                       : solicitacaoData && solicitacaoData.status !== 'aprovada'

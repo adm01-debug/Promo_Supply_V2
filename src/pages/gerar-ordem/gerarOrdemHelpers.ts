@@ -153,3 +153,18 @@ compras@promosupply.com.br`;
 
   return { assunto, corpo };
 }
+
+/**
+ * QA J4-13: o desconto nao pode superar o subtotal.
+ *
+ * O input de desconto em GerarOrdem e numerico livre -- `min={0}` e dica do
+ * navegador e nao vale para valor digitado ou colado. Sem esta regra, desconto
+ * acima do subtotal fazia `total = subtotal + frete - desconto` ficar NEGATIVO,
+ * e a ordem era emitida assim, gravando `valor_total` negativo em `pedidos`.
+ *
+ * O teto e o subtotal, nao `subtotal + frete`: desconto e abatimento do que foi
+ * comprado, e o frete nao e mercadoria. Desconto IGUAL ao subtotal e valido
+ * (brinde com frete a pagar).
+ */
+export const descontoSuperaSubtotal = (desconto: number, subtotal: number): boolean =>
+  Number(desconto) > Number(subtotal);

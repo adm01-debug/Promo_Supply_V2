@@ -4,6 +4,7 @@ import {
   buildWhatsAppMessage,
   buildEmailMessage,
   formatarEnderecoEntrega,
+  descontoSuperaSubtotal,
 } from '../gerarOrdemHelpers';
 
 const makeSupplier = (overrides = {}) => ({
@@ -277,5 +278,31 @@ describe('buildEmailMessage - formato real do dinheiro (sem mock de @/lib/utils)
     const { corpo } = buildEmailMessage(makeOrder({ valorUnitario: 0 }), 'OC-001', 0, 0, 0, 0, '');
     expect(corpo).not.toContain('R$ 12,00');
     expect(corpo).toContain('0,00');
+  });
+});
+
+// ─── descontoSuperaSubtotal (QA J4-13) ───────────────────────────────────────
+// O cenario J4-13 de docs/qa/02-CENARIOS.md pede "bloqueio: desconto nao pode
+// superar o subtotal". Antes desta regra, GerarOrdem.tsx:186 calculava
+// `total = subtotal + frete - desconto` sem teto nenhum, entao desconto acima
+// do subtotal emitia a ordem com valor_total NEGATIVO.
+describe('descontoSuperaSubtotal', () => {
+  it('recusa desconto acima do subtotal', () => {
+    expect(descontoSuperaSubtotal(1000.01, 1000)).toBe(true);
+    expect(descontoSuperaSubtotal(5000, 1000)).toBe(true);
+  });
+
+  it('aceita desconto igual ao subtotal (brinde com frete a pagar)', () => {
+    expect(descontoSuperaSubtotal(1000, 1000)).toBe(false);
+  });
+
+  it('aceita desconto menor e desconto zero', () => {
+    expect(descontoSuperaSubtotal(999.99, 1000)).toBe(false);
+    expect(descontoSuperaSubtotal(0, 1000)).toBe(false);
+  });
+
+  it('com subtotal zero, qualquer desconto positivo e recusado', () => {
+    expect(descontoSuperaSubtotal(0.01, 0)).toBe(true);
+    expect(descontoSuperaSubtotal(0, 0)).toBe(false);
   });
 });
