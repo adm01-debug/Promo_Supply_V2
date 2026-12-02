@@ -1,5 +1,5 @@
 -- ============================================================================
--- Rollback de 20261203020000_trilha_auditoria_imutavel.sql
+-- Rollback de 20261203040000_trilha_auditoria_imutavel.sql
 --
 -- ATENCAO: isto devolve a `authenticated` e a `anon` o poder de APAGAR a trilha
 -- de auditoria de orcamento e a financeira. Com TRUNCATE concedido, qualquer um
