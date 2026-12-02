@@ -128,7 +128,11 @@ describe("Solicitacoes - falha de carga nao vira lista vazia (QA 250)", () => {
   it("pede a pagina ao hook, em vez de aceitar a fatia padrao", () => {
     renderSolicitacoes();
 
-    expect(estado.ultimaChamada).toMatchObject({ page: 0, pageSize: 100 });
+    // A primeira pagina e 1, nao 0: `useSolicitacoes` calcula a fatia como
+    // `(page - 1) * pageSize` e `page || 1` transformava o 0 em 1 -- com isso as
+    // paginas 0 e 1 pediam a MESMA faixa e as ultimas 96 das 296 solicitacoes de
+    // producao nao abriam por clique nenhum. Ver src/lib/paginacao.ts.
+    expect(estado.ultimaChamada).toMatchObject({ page: 1, pageSize: 100 });
   });
 });
 
@@ -138,7 +142,10 @@ describe("Solicitacoes - paginador ligado ao total (QA 250)", () => {
 
     expect(fonte).toContain("totalCount > filteredSolicitacoes.length");
     expect(fonte).toContain("Mostrando {filteredSolicitacoes.length} de {totalCount}");
-    expect(fonte).toContain("disabled={page === 0}");
-    expect(fonte).toContain("SOLICITACOES_PAGE_SIZE >= totalCount");
+    // A conta de limite saiu do JSX para src/lib/paginacao.ts, onde e testada:
+    // foi dentro do JSX que o off-by-one de pagina passou.
+    expect(fonte).toContain("disabled={!temPaginaAnterior(page)}");
+    expect(fonte).toContain("temProximaPagina(page, SOLICITACOES_PAGE_SIZE, totalCount)");
+    expect(fonte).not.toContain("useState(0)");
   });
 });

@@ -124,15 +124,23 @@ describe("Pedidos - contagem e pagina refletem o total do banco (QA 250)", () =>
     expect(screen.getByRole("button", { name: /^Pr\u00f3xima$/i })).toBeEnabled();
   });
 
-  it("avancar de pagina pede a pagina 1 ao hook", () => {
+  it("avancar de pagina pede a pagina SEGUINTE ao hook, nao a mesma de novo", () => {
     estado.totalCount = 137;
     renderPedidos();
 
-    expect(estado.ultimaChamada).toMatchObject({ page: 0, pageSize: 50 });
+    // 1-indexado: `usePedidos` faz `(page - 1) * pageSize` e `page || 1` fazia o
+    // 0 virar 1, entao "Proxima" no primeiro clique repetia a mesma faixa.
+    expect(estado.ultimaChamada).toMatchObject({ page: 1, pageSize: 50 });
 
     fireEvent.click(screen.getByRole("button", { name: /^Pr\u00f3xima$/i }));
 
-    expect(estado.ultimaChamada).toMatchObject({ page: 1, pageSize: 50 });
+    expect(estado.ultimaChamada).toMatchObject({ page: 2, pageSize: 50 });
+
+    fireEvent.click(screen.getByRole("button", { name: /^Pr\u00f3xima$/i }));
+
+    // 137 linhas, 50 por pagina: a terceira e a ultima e "Proxima" trava nela.
+    expect(estado.ultimaChamada).toMatchObject({ page: 3, pageSize: 50 });
+    expect(screen.getByRole("button", { name: /^Pr\u00f3xima$/i })).toBeDisabled();
   });
 
   it("quando tudo cabe numa pagina nao aparece paginador", () => {

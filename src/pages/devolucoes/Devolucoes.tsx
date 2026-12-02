@@ -20,6 +20,7 @@ import { NovaDevolucaoModal, DevolucaoDetailModal, MOTIVO_LABELS } from "./Devol
 import { STATUS_MAP, CREDITO_STATUS_MAP } from "./devolucoesData";
 import { EnhancedKpiCard } from "@/components/compras/EnhancedKpiCard";
 import { formatCurrency } from "@/lib/utils";
+import { PRIMEIRA_PAGINA, TETO_LISTA_SEM_PAGINACAO, avisoDeTeto } from '@/lib/paginacao';
 
 export default function Devolucoes() {
   const [statusFilter, setStatusFilter] = useState("todos");
@@ -28,7 +29,15 @@ export default function Devolucoes() {
   const [selectedDev, setSelectedDev] = useState<import("@/hooks/useDevolucoes").Devolucao | null>(null);
   const [activeTab, setActiveTab] = useState("devolucoes");
 
-  const { devolucoes, loading } = useDevolucoes({ status: statusFilter, search: searchTerm });
+  // QA-212: mesma situacao de Pagamentos -- as abas e os KPIs derivam da lista
+  // em memoria, entao em vez de paginador vai um teto explicito com aviso.
+  const { devolucoes, totalCount, loading } = useDevolucoes({
+    status: statusFilter,
+    search: searchTerm,
+    page: PRIMEIRA_PAGINA,
+    pageSize: TETO_LISTA_SEM_PAGINACAO,
+  });
+  const avisoLista = avisoDeTeto(devolucoes.length, totalCount);
   const { kpis, loading: kpisLoading } = useDevolucoesKPIs();
   const { creditos, saldoTotal, loading: creditosLoading } = useCreditosFornecedor();
 
@@ -68,6 +77,12 @@ export default function Devolucoes() {
         </div>
 
         {/* Tabs */}
+        {avisoLista && (
+          <p role="status" className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-300">
+            {avisoLista}
+          </p>
+        )}
+
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="bg-muted/50">
             <TabsTrigger value="devolucoes" className="gap-1.5"><RotateCcw className="w-3.5 h-3.5" />Devoluções</TabsTrigger>

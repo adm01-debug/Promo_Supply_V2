@@ -63,6 +63,7 @@ import {
 } from "@/components/ui/sheet";
 import { BulkPlanningConsole } from "@/components/compras/BulkPlanningConsole";
 import { montarEmpresas } from "@/features/solicitacoes/pessoasDaEmpresa";
+import { PRIMEIRA_PAGINA, mostrarPaginador, paginaAnterior, proximaPagina, temPaginaAnterior, temProximaPagina } from '@/lib/paginacao';
 
 // Tamanho da pagina da listagem: mantem o default do hook (useSolicitacoes),
 // explicito aqui para o paginador saber quando ha uma proxima pagina.
@@ -114,8 +115,10 @@ const Solicitacoes = () => {
     () => resolverEmpresaIds(advancedFilters.empresas ?? [], montarEmpresas(availableEmpresas ?? []), empresaIds),
     [advancedFilters.empresas, availableEmpresas, empresaIds],
   );
-  // Pagina atual, 0-indexada como em Auditoria.tsx.
-  const [page, setPage] = useState(0);
+  // Pagina atual, 1-indexada: e o contrato dos hooks de listagem, que calculam
+  // a fatia como `(page - 1) * pageSize`. Comecar em 0 fazia `page || 1` virar 1
+  // e as duas primeiras paginas pediam a MESMA faixa (ver src/lib/paginacao.ts).
+  const [page, setPage] = useState(PRIMEIRA_PAGINA);
   // "Meus Itens" e um recorte por solicitante, nao um status: mandar 'OWN' em
   // `status` fazia a consulta virar status=pendente.
   const apenasMeus = statusFilter === "OWN";
@@ -131,7 +134,7 @@ const Solicitacoes = () => {
   // Trocar de filtro com uma pagina adiante aberta levava a uma tela vazia: a
   // fatia pedida ao banco nao existe mais depois do recorte.
   useEffect(() => {
-    setPage(0);
+    setPage(PRIMEIRA_PAGINA);
   }, [searchTerm, statusFilter, tipoFilter, advancedFilters, apenasMeus, empresaIdsEfetivos]);
 
   const solicitantePorId = useMemo(
@@ -533,20 +536,20 @@ const Solicitacoes = () => {
                   )}
                 </EliteCardGrid>
 
-                {(page > 0 || totalCount > SOLICITACOES_PAGE_SIZE) && (
+                {mostrarPaginador(page, SOLICITACOES_PAGE_SIZE, totalCount) && (
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <p className="text-[10px] text-zinc-500 font-black uppercase tracking-widest">
                       Mostrando {filteredSolicitacoes.length} de {totalCount} solicitações
                     </p>
                     <div className="flex gap-2">
-                      <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage(p => Math.max(0, p - 1))}>
+                      <Button variant="outline" size="sm" disabled={!temPaginaAnterior(page)} onClick={() => setPage(paginaAnterior)}>
                         Anterior
                       </Button>
                       <Button
                         variant="outline"
                         size="sm"
-                        disabled={(page + 1) * SOLICITACOES_PAGE_SIZE >= totalCount}
-                        onClick={() => setPage(p => p + 1)}
+                        disabled={!temProximaPagina(page, SOLICITACOES_PAGE_SIZE, totalCount)}
+                        onClick={() => setPage((p) => proximaPagina(p, SOLICITACOES_PAGE_SIZE, totalCount))}
                       >
                         Próxima
                       </Button>
