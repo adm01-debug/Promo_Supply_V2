@@ -100,6 +100,26 @@ export const resumoAnexosNaoEnviados = (
   };
 };
 
+/**
+ * QA J1-07: a resposta da consulta de orcamento era `null` em dois casos
+ * diferentes -- "ainda nao checado" e "a checagem falhou" -- e o FINALIZAR
+ * ficava liberado nos dois. Sem resposta do orcamento nao se envia nada:
+ * devolve o motivo da recusa, ou `null` quando pode seguir.
+ */
+export const motivoParaNaoEnviarSolicitacao = (
+  exigeOrcamento: boolean,
+  saldo: Pick<BudgetCheckResult, 'available'> | null,
+): string | null => {
+  if (!exigeOrcamento) return null;
+  if (!saldo) {
+    return 'Nao foi possivel conferir o saldo do centro de custo. A solicitacao nao foi enviada -- tente de novo.';
+  }
+  if (!saldo.available) {
+    return 'Saldo insuficiente no centro de custo: a solicitacao nao foi enviada.';
+  }
+  return null;
+};
+
 export function NovaSolicitacaoModal({ onSuccess }: { onSuccess?: () => void }) {
   const { user, organizationId, tenantId, availableEmpresas, selectedEmpresaId } = useAuth();
   const empresas = useMemo(() => montarEmpresas(availableEmpresas), [availableEmpresas]);
@@ -124,6 +144,12 @@ export function NovaSolicitacaoModal({ onSuccess }: { onSuccess?: () => void }) 
   const [errors, setErrors] = useState<Partial<Record<keyof NovaSolicitacaoData, string>>>({});
   const [budgetCheck, setBudgetCheck] = useState<BudgetCheckResult | null>(null);
   const [isCheckingBudget, setIsCheckingBudget] = useState(false);
+  // QA J1-07: quando a consulta de saldo falhava (rede, RLS, timeout) o codigo
+  // fazia setBudgetCheck(null), e `null` significa "nao checado" -- a mesma
+  // coisa que o estado inicial. O FINALIZAR voltava a ficar liberado e a
+  // solicitacao entrava como se houvesse saldo. "Nao deu para checar" tem de
+  // ser um estado proprio, e ele bloqueia.
+  const [checagemDeSaldoFalhou, setChecagemDeSaldoFalhou] = useState(false);
   const [history, setHistory] = useState<NovaSolicitacaoData[]>([]);
   const isInternalUpdate = useRef(false);
 
@@ -206,8 +232,8 @@ export function NovaSolicitacaoModal({ onSuccess }: { onSuccess?: () => void }) 
     return Object.keys(newErrors).length === 0;
   };
 
-  const checkBudget = async () => {
-    if (!formData.costCenterId || formData.valorEstimado <= 0) return;
+  const checkBudget = async (): Promise<BudgetCheckResult | null> => {
+    if (!formData.costCenterId || formData.valorEstimado <= 0) return null;
     setIsCheckingBudget(true);
     try {
       const { data, error } = await supabase.rpc('check_budget_availability', {
@@ -215,10 +241,15 @@ export function NovaSolicitacaoModal({ onSuccess }: { onSuccess?: () => void }) 
         p_valor: formData.valorEstimado,
       });
       if (error) throw error;
-      setBudgetCheck(data as unknown as BudgetCheckResult);
+      const resultado = data as unknown as BudgetCheckResult;
+      setBudgetCheck(resultado);
+      setChecagemDeSaldoFalhou(false);
+      return resultado;
     } catch (error: unknown) {
       logger.error('Budget check error', { error });
       setBudgetCheck(null);
+      setChecagemDeSaldoFalhou(true);
+      return null;
     } finally {
       setIsCheckingBudget(false);
     }
@@ -244,6 +275,18 @@ export function NovaSolicitacaoModal({ onSuccess }: { onSuccess?: () => void }) 
       toast.error('Você precisa estar logado em uma organização');
       return;
     }
+    // A checagem da etapa 3 pode ter falhado, ou o valor pode ter mudado depois
+    // dela: o insert nunca sai sem uma resposta fresca do orcamento.
+    const exigeOrcamento = Boolean(formData.costCenterId) && formData.valorEstimado > 0;
+    const recusa = motivoParaNaoEnviarSolicitacao(
+      exigeOrcamento,
+      exigeOrcamento ? await checkBudget() : null,
+    );
+    if (recusa) {
+      toast.error(recusa);
+      return;
+    }
+
     setIsSubmitting(true);
     
     try {
@@ -485,6 +528,7 @@ export function NovaSolicitacaoModal({ onSuccess }: { onSuccess?: () => void }) 
         {step === 2 && <Step2Specifications formData={formData} errors={errors} updateField={updateField} />}
         {step === 3 && <Step3Values formData={formData} errors={errors} updateField={updateField}
           budgetCheck={budgetCheck} isCheckingBudget={isCheckingBudget} checkBudget={checkBudget}
+          checagemDeSaldoFalhou={checagemDeSaldoFalhou}
           isCompressing={isCompressing} handleFileUpload={handleFileUpload} removeFile={removeFile} />}
 
         {step === 4 && (
@@ -513,7 +557,7 @@ export function NovaSolicitacaoModal({ onSuccess }: { onSuccess?: () => void }) 
           ) : (
             <EliteButton 
               onClick={handleSubmit} 
-              disabled={isSubmitting || (budgetCheck !== null && !budgetCheck.available)}
+              disabled={isSubmitting || isCheckingBudget || checagemDeSaldoFalhou || (budgetCheck !== null && !budgetCheck.available)}
               className="h-12 px-10 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 font-black text-[10px] tracking-widest uppercase border-none shadow-lg shadow-emerald-500/20"
             >
               {isSubmitting ? (

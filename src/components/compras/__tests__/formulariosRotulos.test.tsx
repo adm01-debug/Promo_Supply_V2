@@ -149,7 +149,8 @@ describe('Campos de formulario com nome acessivel (etapa 237)', () => {
         updateField={semAcao}
         budgetCheck={null}
         isCheckingBudget={false}
-        checkBudget={async () => {}}
+        checkBudget={async () => null}
+        checagemDeSaldoFalhou={false}
         isCompressing={false}
         handleFileUpload={semAcao}
         removeFile={semAcao}
