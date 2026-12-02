@@ -4,6 +4,8 @@ import {
   buildWhatsAppMessage,
   buildEmailMessage,
   formatarEnderecoEntrega,
+  ocsQueImpedemNovaOrdem,
+
   descontoSuperaSubtotal,
 } from '../gerarOrdemHelpers';
 
@@ -278,6 +280,36 @@ describe('buildEmailMessage - formato real do dinheiro (sem mock de @/lib/utils)
     const { corpo } = buildEmailMessage(makeOrder({ valorUnitario: 0 }), 'OC-001', 0, 0, 0, 0, '');
     expect(corpo).not.toContain('R$ 12,00');
     expect(corpo).toContain('0,00');
+  });
+});
+
+// ─── ocsQueImpedemNovaOrdem (QA J4-15 / J4-16 / J4-23) ───────────────────────
+// Nada impedia duas ordens de compra para a mesma solicitacao: `isSubmitting`
+// cobre o duplo clique, mas nao duas abas nem reabrir /gerar-ordem depois da OC
+// pronta -- e cada OC nova consome o orcamento outra vez.
+describe('ocsQueImpedemNovaOrdem', () => {
+  it('nenhuma ordem: nao impede', () => {
+    expect(ocsQueImpedemNovaOrdem([])).toEqual([]);
+  });
+
+  it('OC cancelada nao impede (a compra precisa poder ser refeita)', () => {
+    expect(ocsQueImpedemNovaOrdem([{ numero: 'PED-1', status: 'cancelado' }])).toEqual([]);
+  });
+
+  it('qualquer outro status impede', () => {
+    for (const status of ['pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']) {
+      expect(ocsQueImpedemNovaOrdem([{ numero: 'PED-1', status }])).toHaveLength(1);
+    }
+  });
+
+  it('mistura: devolve so as que impedem, preservando a ordem', () => {
+    const ordens = [
+      { numero: 'PED-1', status: 'cancelado' },
+      { numero: 'PED-2', status: 'entregue' },
+      { numero: 'PED-3', status: 'cancelado' },
+      { numero: 'PED-4', status: 'pendente' },
+    ];
+    expect(ocsQueImpedemNovaOrdem(ordens).map((o) => o.numero)).toEqual(['PED-2', 'PED-4']);
   });
 });
 
