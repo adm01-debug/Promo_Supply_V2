@@ -79,7 +79,12 @@ const rotuloHistorico = (acao: string) => ACAO_HISTORICO_LABEL[acao] || acao;
 export const PendingApprovalsList = () => {
   const {
     pendingSteps,
-    workflows,
+    // QA J3-18: `workflows` traz so status 'pending', entao a etapa de um
+    // workflow que subiu por escalonamento nao casava com nada e o card caia
+    // nos fallbacks -- valor R$ 0,00, numero de solicitacao inventado a partir
+    // do id do workflow e links apontando para o id errado. `allWorkflows`
+    // carrega todos os status.
+    allWorkflows,
     allHistory,
     approveStep,
     rejectStep,
@@ -102,7 +107,7 @@ export const PendingApprovalsList = () => {
   // Map pendingSteps to the format expected by the UI
   const approvals: PendingApprovalItem[] = useMemo(() => {
     return pendingSteps.map((step: ApprovalStep) => {
-      const workflow: ApprovalWorkflowWithRelations | undefined = workflows.find(w => w.id === step.workflow_id);
+      const workflow: ApprovalWorkflowWithRelations | undefined = allWorkflows.find(w => w.id === step.workflow_id);
       const history = allHistory.filter(h => h.workflow_id === step.workflow_id && h.acao === 'approved');
       const solicitacao = workflow?.solicitacoes ?? null;
       const categoria = workflow?.categorias ?? null;
@@ -130,7 +135,7 @@ export const PendingApprovalsList = () => {
         aprovadores_anteriores: history.map(h => h.usuario_nome || 'Aprovador')
       };
     });
-  }, [pendingSteps, workflows, allHistory]);
+  }, [pendingSteps, allWorkflows, allHistory]);
   useEffect(() => {
     fetchAllHistory();
   }, [fetchAllHistory]);

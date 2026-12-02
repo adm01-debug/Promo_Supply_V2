@@ -14,6 +14,7 @@ vi.mock("@/hooks/useApprovalWorkflow", () => ({
       },
     ],
     workflows: [],
+    allWorkflows: [],
     allHistory: [],
     approveStep: vi.fn(),
     rejectStep: vi.fn(),
