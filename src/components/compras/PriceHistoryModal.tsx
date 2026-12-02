@@ -25,6 +25,7 @@ import {
   usePriceHistoryAnalysis,
 } from "./price-history/priceHistoryHelpers";
 import { cn, formatCurrencyCompact } from "@/lib/utils";
+import { JANELA_ANALITICA_MESES, inicioDaJanelaAnalitica } from '@/lib/janelaAnalitica';
 
 interface PriceHistoryModalProps {
   open: boolean;
@@ -36,12 +37,16 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
   const [selectedFornecedor, setSelectedFornecedor] = useState<string>("all");
   const [selectedSolicitacao, setSelectedSolicitacao] = useState<string>("all");
 
+  // Etapa 216: lia TODAS as cotacoes para montar historico de preco. Preco de
+  // dois anos atras nao e referencia de negociacao, e a leitura crescia com a
+  // tabela ate bater o teto de fetchAllRows (que ate agora cortava em silencio).
   const { data: cotacoes = [] } = useQuery({
-    queryKey: ["price-history-cotacoes", organizationId],
+    queryKey: ["price-history-cotacoes", organizationId, JANELA_ANALITICA_MESES],
     queryFn: () =>
       fetchAllRows<CotacaoRecord>(
         "cotacoes",
-        "id, numero, valor_unitario, valor_total, quantidade, fornecedor_id, solicitacao_id, created_at, status"
+        "id, numero, valor_unitario, valor_total, quantidade, fornecedor_id, solicitacao_id, created_at, status",
+        { filters: [{ column: "created_at", operator: "gte", value: inicioDaJanelaAnalitica() }] }
       ),
     enabled: open,
   });

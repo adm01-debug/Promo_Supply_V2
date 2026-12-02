@@ -9,6 +9,15 @@ const mockRange = vi.fn();
 const mockSelect = vi.fn();
 const mockFrom = vi.fn();
 
+const mockWarn = vi.fn();
+vi.mock('@/lib/logger', () => ({
+  logger: {
+    warn: (...args: unknown[]) => mockWarn(...args),
+    info: vi.fn(), error: vi.fn(), debug: vi.fn(), setTenantId: vi.fn(),
+  },
+  hashIdentifier: (v: string) => v,
+}));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (...args: unknown[]) => mockFrom(...args),
@@ -196,5 +205,36 @@ describe('fetchAllRows', () => {
     mockFrom.mockReturnValue(makeChain({ data: [], error: null }));
     await fetchAllRows('t', '*');
     expect(mockRange).toHaveBeenCalledWith(0, 999);
+  });
+
+  // ─── etapa 216: o teto nao pode cortar em silencio ─────────────────────────
+
+  it('avisa no log quando o teto de linhas corta o resultado', async () => {
+    mockWarn.mockClear();
+    // Cada pagina devolve 2 linhas; com maxRows=4 o teto e atingido na 3a volta.
+    mockFrom.mockReturnValue(makeChain({ data: [{ a: 1 }, { a: 2 }], error: null }));
+
+    const r = await fetchAllRows('pedidos', '*', { pageSize: 2, maxRows: 4 });
+
+    expect(r).toHaveLength(4);
+    expect(mockWarn).toHaveBeenCalledTimes(1);
+    const [mensagem, contexto] = mockWarn.mock.calls[0];
+    expect(String(mensagem)).toContain('teto de linhas');
+    expect(contexto).toMatchObject({ table: 'pedidos', maxRows: 4, retornadas: 4 });
+  });
+
+  it('NAO avisa quando o resultado veio inteiro', async () => {
+    mockWarn.mockClear();
+    let chamada = 0;
+    mockFrom.mockImplementation(() => {
+      chamada += 1;
+      // 1a pagina parcial, 2a vazia: terminou sem bater o teto.
+      return makeChain({ data: chamada === 1 ? [{ a: 1 }] : [], error: null });
+    });
+
+    const r = await fetchAllRows('pedidos', '*', { pageSize: 10, maxRows: 100 });
+
+    expect(r).toHaveLength(1);
+    expect(mockWarn).not.toHaveBeenCalled();
   });
 });
