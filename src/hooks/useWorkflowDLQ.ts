@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { logger } from '@/lib/logger';
 
 export type WorkflowDLQOperationType = 'create_workflow' | 'approve_step' | 'reject_step' | 'escalate';
@@ -41,8 +41,33 @@ function saveDLQ(entries: WorkflowDLQEntry[]): void {
   }
 }
 
+/**
+ * QA J3-12: cada consumidor do hook tinha o proprio `useState`, e so o que
+ * chamava a acao era atualizado. Na pratica: `useApprovalWorkflow` empurrava a
+ * aprovacao que falhou para o DLQ, e o `WorkflowDLQPanel` -- que tem instancia
+ * propria do hook -- so mostrava a pendencia depois de recarregar a pagina. O
+ * aprovador achava que tinha decidido e a solicitacao ficava parada sem
+ * aparecer em lugar nenhum. O estado do DLQ passa a ser unico na pagina: quem
+ * grava avisa todas as instancias.
+ */
+const assinantes = new Set<(entries: WorkflowDLQEntry[]) => void>();
+
+function publicar(entries: WorkflowDLQEntry[]): void {
+  saveDLQ(entries);
+  for (const avisar of assinantes) avisar(entries);
+}
+
 export function useWorkflowDLQ() {
   const [dlqEntries, setDlqEntries] = useState<WorkflowDLQEntry[]>(() => loadDLQ());
+
+  useEffect(() => {
+    assinantes.add(setDlqEntries);
+    // O localStorage pode ter mudado entre o primeiro render e a assinatura.
+    setDlqEntries(loadDLQ());
+    return () => {
+      assinantes.delete(setDlqEntries);
+    };
+  }, []);
 
   const pushToDLQ = useCallback(
     (type: WorkflowDLQOperationType, payload: Record<string, unknown>, error: string) => {
@@ -56,8 +81,7 @@ export function useWorkflowDLQ() {
         nextRetryAt: Date.now() + backoffDelay(0),
       };
       const updated = [...loadDLQ(), entry];
-      saveDLQ(updated);
-      setDlqEntries(updated);
+      publicar(updated);
       logger.warn('useWorkflowDLQ: operação enviada para DLQ', { type, id: entry.id, error });
     },
     [],
@@ -81,8 +105,7 @@ export function useWorkflowDLQ() {
         const success = await handler(entry.payload);
         if (success) {
           const updated = current.filter(e => e.id !== entryId);
-          saveDLQ(updated);
-          setDlqEntries(updated);
+          publicar(updated);
           logger.info('useWorkflowDLQ: retry bem-sucedido — entrada removida do DLQ', { id: entryId });
           return true;
         }
@@ -99,8 +122,7 @@ export function useWorkflowDLQ() {
               }
             : e,
         );
-        saveDLQ(updated);
-        setDlqEntries(updated);
+        publicar(updated);
         logger.warn('useWorkflowDLQ: retry falhou', { id: entryId, retryCount: entry.retryCount + 1, errMsg });
         return false;
       }
@@ -110,13 +132,11 @@ export function useWorkflowDLQ() {
 
   const removeEntry = useCallback((entryId: string) => {
     const updated = loadDLQ().filter(e => e.id !== entryId);
-    saveDLQ(updated);
-    setDlqEntries(updated);
+    publicar(updated);
   }, []);
 
   const clearDLQ = useCallback(() => {
-    saveDLQ([]);
-    setDlqEntries([]);
+    publicar([]);
   }, []);
 
   const retryableEntries = dlqEntries.filter(
