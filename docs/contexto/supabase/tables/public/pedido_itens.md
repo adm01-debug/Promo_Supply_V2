@@ -104,6 +104,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| a1_guard_pedido_item_congelado | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.guard_pedido_item_congelado |
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
 
 

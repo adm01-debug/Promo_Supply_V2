@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 13:43 UTC
+
+- **functions** adicionado (1): `public.guard_pedido_item_congelado()`
+- **migrations** adicionado (1): `20261203010000_congelamento_fiscal_imutavel`
+- **triggers** adicionado (1): `public.pedido_itens.a1_guard_pedido_item_congelado`
+
 ## 2026-12-02 03:23 UTC
 
 - **edge functions** alterado (1): `receive-os-sync`

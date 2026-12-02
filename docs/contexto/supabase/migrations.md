@@ -402,3 +402,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261202040000 | [fecha_policies_globais](migrations/20261202040000_fecha_policies_globais.sql) | 7 |
 | 20261202050000 | [concluida_nao_prende_orcamento](migrations/20261202050000_concluida_nao_prende_orcamento.sql) | 3 |
 | 20261202060000 | [xbz_pedidos_retirada](migrations/20261202060000_xbz_pedidos_retirada.sql) | 7 |
+| 20261203010000 | [congelamento_fiscal_imutavel](migrations/20261203010000_congelamento_fiscal_imutavel.sql) | 5 |

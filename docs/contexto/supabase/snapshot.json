@@ -37792,6 +37792,38 @@
       {
         "args": "",
         "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.pedido_itens.a1_guard_pedido_item_congelado"
+          ],
+          "views": []
+        },
+        "comment": "Congelamento fiscal de pedido_itens para chamada de usuario (authenticated/anon); service_role/postgres passam. INSERT: item novo so em pedido com status pendente. UPDATE: fora do rascunho nao altera descricao, quantidade, valor_unitario, valor_total, codigo_fornecedor, ncm, ipi_rate, pim_product_id, pim_variant_id; pedido_id e imutavel em qualquer status; quantidade_recebida, status_producao e data_previsao_producao seguem livres. DELETE: so pedido pendente ou cancelado (mesma lista de STATUS_PEDIDO_EXCLUIVEL), o que mantem o CASCADE da exclusao de pedido funcionando e fecha o bypass DELETE+INSERT.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "af86c9da5254e141",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_pedido_item_congelado",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
           "code": [
             {
               "file": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql",
@@ -57771,6 +57803,12 @@
         "statements": 7,
         "statements_sha": "bbcb11167ea191d5",
         "version": "20261202060000"
+      },
+      {
+        "name": "congelamento_fiscal_imutavel",
+        "statements": 5,
+        "statements_sha": "e4319051391e68bd",
+        "version": "20261203010000"
       }
     ],
     "policies": [
@@ -66120,6 +66158,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "payment_history",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER a1_guard_pedido_item_congelado BEFORE INSERT OR DELETE OR UPDATE ON pedido_itens FOR EACH ROW EXECUTE FUNCTION guard_pedido_item_congelado()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.guard_pedido_item_congelado",
+        "level": "ROW",
+        "name": "a1_guard_pedido_item_congelado",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pedido_itens",
         "timing": "BEFORE"
       },
       {
