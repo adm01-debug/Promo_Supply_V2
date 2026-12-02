@@ -82,18 +82,63 @@ export const useApprovalWorkflow = () => {
 
   // ── Workflow / step fetches ──────────────────────────────────────────────
 
+/**
+ * QA J3-19: `approvalWorkflowTypes.ts` declarava `solicitacoes.solicitante` e
+ * `categorias.nome`, mas o select nunca trazia nenhum dos dois -- todo card da
+ * fila de aprovacao mostrava solicitante "Sistema" e categoria "Geral", e a
+ * busca por nome de solicitante nao achava ninguem.
+ */
+const SELECT_WORKFLOW_COM_RELACOES =
+  '*, solicitacoes:solicitacoes(numero, titulo, prioridade, solicitante_id), categorias:categorias(nome)';
+
+/**
+ * `solicitacoes.solicitante_id` nao tem chave estrangeira para `profiles`
+ * (conferido em information_schema), entao o PostgREST nao consegue embutir o
+ * nome: ele vem numa segunda consulta e e anexado na forma que a UI ja espera.
+ */
+async function anexarSolicitantes(
+  linhas: ApprovalWorkflowWithRelations[],
+): Promise<ApprovalWorkflowWithRelations[]> {
+  const ids = [
+    ...new Set(
+      linhas
+        .map((linha) => linha.solicitacoes?.solicitante_id)
+        .filter((id): id is string => Boolean(id)),
+    ),
+  ];
+  if (ids.length === 0) return linhas;
+
+  const { data, error } = await supabase.from('profiles').select('id, full_name').in('id', ids);
+  if (error) {
+    // O nome e complemento: sem ele o card ainda mostra numero, valor e prazo.
+    logger.warn('Nao foi possivel resolver o nome dos solicitantes da fila', { error });
+    return linhas;
+  }
+
+  const nomePorId = new Map((data ?? []).map((perfil) => [perfil.id, perfil.full_name]));
+  return linhas.map((linha) => {
+    const id = linha.solicitacoes?.solicitante_id;
+    if (!id || !linha.solicitacoes) return linha;
+    return {
+      ...linha,
+      solicitacoes: { ...linha.solicitacoes, solicitante: { full_name: nomePorId.get(id) ?? null } },
+    };
+  });
+}
+
+
   const fetchPendingWorkflows = useCallback(async () => {
     if (!user || !organizationId) return;
     iniciarFetch();
     try {
       const { data, error } = await supabase
         .from('approval_workflows')
-        .select('*, solicitacoes:solicitacoes(numero, titulo, prioridade)')
+        .select(SELECT_WORKFLOW_COM_RELACOES)
         .eq('status', 'pending')
         .eq('organization_id', organizationId)
         .order('created_at', { ascending: false });
       if (error) throw error;
-      setWorkflows((data ?? []) as unknown as ApprovalWorkflowWithRelations[]);
+      setWorkflows(await anexarSolicitantes((data ?? []) as unknown as ApprovalWorkflowWithRelations[]));
       setFetchError(null);
     } catch (error) {
       logger.error('Error fetching workflows', { error });
@@ -128,12 +173,12 @@ export const useApprovalWorkflow = () => {
     try {
       const { data, error } = await supabase
         .from('approval_workflows')
-        .select('*, solicitacoes:solicitacoes(numero, titulo, prioridade)')
+        .select(SELECT_WORKFLOW_COM_RELACOES)
         .eq('organization_id', organizationId)
         .order('created_at', { ascending: false })
         .limit(500);
       if (error) throw error;
-      setAllWorkflows((data ?? []) as unknown as ApprovalWorkflowWithRelations[]);
+      setAllWorkflows(await anexarSolicitantes((data ?? []) as unknown as ApprovalWorkflowWithRelations[]));
       setFetchError(null);
     } catch (error) {
       // QA-100: engolir o erro aqui fazia a tela de Aprovacoes mostrar 0

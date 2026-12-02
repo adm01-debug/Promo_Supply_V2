@@ -54,6 +54,7 @@ export interface ApprovalWorkflowRelations {
     numero?: string | null;
     titulo?: string | null;
     prioridade?: string | null;
+    solicitante_id?: string | null;
     solicitante?: { full_name?: string | null } | null;
   } | null;
   categorias?: { nome?: string | null } | null;
