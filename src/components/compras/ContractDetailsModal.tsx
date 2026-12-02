@@ -174,10 +174,15 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
           printWindow.print();
           URL.revokeObjectURL(blobUrl);
         }, 500);
+        toast.success("PDF gerado com sucesso!");
       } else {
+        // QA J12-16: o toast de sucesso estava FORA deste if, entao com o
+        // bloqueador de pop-up ativo `window.open` devolvia null, nada abria e o
+        // usuario lia "PDF gerado com sucesso!" -- achava que tinha impresso o
+        // contrato. O HTML foi gerado de verdade pela edge, mas a janela nao.
         URL.revokeObjectURL(blobUrl);
+        toast.error("O navegador bloqueou a janela do PDF. Libere o pop-up para este site e gere de novo.");
       }
-      toast.success("PDF gerado com sucesso!");
     } catch (err: unknown) {
       logger.error('Error generating PDF', { error: err });
       toast.error("Erro ao gerar PDF do contrato");
