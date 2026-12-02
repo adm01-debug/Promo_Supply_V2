@@ -50,3 +50,12 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# deno.lock e gerado por qualquer `deno test`/`deno check` rodado no repo e nao
+# deve ser versionado: a auditoria forense de 18/11/2026 ja classificou o
+# arquivo como transiente, 9 vezes ("fora da main correto",
+# docs/agentes/auditoria-forense-descartes-261118.md:24). O repo tambem nao fixa
+# a versao do Deno de proposito (main.yml usa a faixa `v2.x` e deno nao esta em
+# .github/toolchain.json); um lockfile parcial, gerado na maquina de quem rodou
+# o teste, contradiz essa escolha.
+deno.lock
