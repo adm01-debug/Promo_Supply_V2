@@ -70,3 +70,37 @@ export const extractSpotProductId = (rawValue: string, fallback = '') => {
     return fallback;
   }
 };
+
+/**
+ * QA-165 / L03: regra de quantidade do carrinho SPOT.
+ *
+ * `updateCartQuantity` existia no hook e a acao `updateCartQty` existia na edge,
+ * mas a aba Carrinho nao mostrava nem a quantidade nem controle para troca-la --
+ * so dava para adicionar e remover. Quem quisesse 10 em vez de 1 tinha de remover
+ * e adicionar de novo. Esta funcao e a regra, separada da tela para ser testavel.
+ *
+ * @param atual     quantidade no carrinho; `undefined` quando o portal nao informa
+ * @param delta     +1 ou -1
+ * @param estoque   `stockAvailable` do item; 0 ou negativo = desconhecido, nao limita
+ * @returns a nova quantidade, ou `null` quando a mudanca nao e permitida (a tela
+ *          desabilita o botao em vez de chamar o fornecedor sem efeito).
+ */
+export const proximaQuantidadeCarrinho = (
+  atual: number | undefined,
+  delta: number,
+  estoque: number,
+): number | null => {
+  const base = Number.isFinite(atual) && (atual as number) > 0 ? Math.floor(atual as number) : 1;
+  const alvo = base + Math.trunc(delta);
+
+  // Abaixo de 1 e remocao, nao atualizacao: a tela tem o botao de lixeira para isso.
+  if (alvo < 1) return null;
+
+  // Estoque desconhecido (0 ou negativo) nao impede aumentar: o portal e a fonte
+  // final da verdade e recusa o que nao tem. Travar aqui esconderia item valido.
+  const teto = estoque > 0 ? Math.floor(estoque) : Number.POSITIVE_INFINITY;
+  if (alvo > teto) return null;
+
+  if (alvo === base) return null;
+  return alvo;
+};
