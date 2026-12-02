@@ -44,7 +44,14 @@ const Seguranca = () => {
           </div>
         </div>
 
-        {/* Stats Overview */}
+        {/* Stats Overview — QA J15-03: as quatro queries que alimentam estes numeros
+            rodam com `enabled: !!user && isAdmin` (useSecurityLogs.ts:89,105,120,135),
+            entao para quem nao e admin os cards exibiriam zeros por falta de permissao,
+            nao por ausencia de incidente. Fora do admin o painel nao e mostrado; as abas
+            de uso pessoal (notificacoes, passkeys, MFA, sessoes, reset, tours) seguem
+            abertas porque /seguranca e o destino de "Meu Perfil" para todo usuario
+            (AppSidebar.tsx:460,481 e UserMenu.tsx:77,81). */}
+        {isAdmin && (
         <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-4">
           <Card>
             <CardContent className="p-3 sm:pt-6 sm:px-4">
@@ -102,6 +109,7 @@ const Seguranca = () => {
             </CardContent>
           </Card>
         </div>
+        )}
 
         {/* Main Content Tabs */}
         <Tabs defaultValue="notifications" className="space-y-6">
