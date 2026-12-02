@@ -18,10 +18,6 @@ const SPOT_BASE = "https://www.spotgifts.com.br";
 const LANG = "pt";
 const SPOT_REQUEST_TIMEOUT_MS = 15000;
 type SpotAction =
-  | "search"
-  | "catalog"
-  | "product"
-  | "stock"
   | "addToCart"
   | "getCart"
   | "removeFromCart"
@@ -31,9 +27,15 @@ type SpotAction =
   | "checkout"
   | "login";
 
+// QA-165: `search`, `catalog`, `product` e `stock` sairam em 02/12/2026. Catalogo,
+// estoque e preco nascem no Promo Gifts V4 (PIM) e chegam aqui pela edge
+// `external-db-bridge` -> views v_compras_catalogo / v_compras_precos_faixa; a tela
+// `catalogo-spot` ja le por ali (src/pages/catalogo-spot/useSpotCatalog.ts). Raspar o
+// site do fornecedor para catalogo e proibido por AGENTS.md, e os 4 metodos do front
+// que usavam estas acoes nao tinham mais nenhum chamador. A API do fornecedor, aqui,
+// serve so para TRANSACAO: carrinho, pedido, financeiro, checkout e login.
 const VALID_ACTIONS: ReadonlySet<SpotAction> = new Set([
-  "search", "catalog", "product", "stock", "addToCart",
-  "getCart", "removeFromCart", "updateCartQty", "orders",
+  "addToCart", "getCart", "removeFromCart", "updateCartQty", "orders",
   "financial", "checkout", "login",
 ]);
 
@@ -391,138 +393,6 @@ async function readJsonBody(req: Request): Promise<Record<string, unknown>> {
 
 // HANDLERS
 
-async function handleSearch(supabase: ReturnType<typeof getSupabaseAdmin>, query: string) {
-  if (!query || typeof query !== "string" || query.trim().length === 0) {
-    throw new Error("Parâmetro 'query' é obrigatório para pesquisa");
-  }
-  const sanitized = query.trim().substring(0, 200);
-  const url = `${SPOT_BASE}/${LANG}/catalogo/ajax/pesquisar.php?ajax=1&q=${encodeURIComponent(sanitized)}`;
-  const res = await spotFetch(supabase, url);
-  return await res.json();
-}
-
-async function handleCatalog(supabase: ReturnType<typeof getSupabaseAdmin>, params: Record<string, string>) {
-  const searchParams = new URLSearchParams(params);
-  const url = `${SPOT_BASE}/${LANG}/catalogo/?${searchParams.toString()}`;
-  const res = await spotFetch(supabase, url);
-  const html = await res.text();
-  const products = parseProductsFromHTML(html);
-  return { products, total: products.length };
-}
-
-function parseProductsFromHTML(html: string): Array<Record<string, unknown>> {
-  const products: Array<Record<string, unknown>> = [];
-  const productPattern = /data-prod="(\d+)".*?data-iderp="(\d+)".*?<img[^>]*src="([^"]*)".*?class="product-name"[^>]*>([^<]*)</gs;
-
-  let match;
-  while ((match = productPattern.exec(html)) !== null) {
-    products.push({
-      id: match[1],
-      ref: match[2],
-      image: match[3].startsWith("http") ? match[3] : `${SPOT_BASE}${match[3]}`,
-      name: match[4].trim(),
-    });
-  }
-
-  if (products.length === 0) {
-    const simplePattern = /href="\/pt\/catalogo\/([^/]+)\/(\d+)\/"[^>]*>.*?<img[^>]*src="([^"]*)"[^>]*alt="([^"]*)"/gs;
-    while ((match = simplePattern.exec(html)) !== null) {
-      products.push({
-        id: match[2],
-        ref: match[2],
-        slug: match[1],
-        image: match[3].startsWith("http") ? match[3] : `${SPOT_BASE}${match[3]}`,
-        name: match[4].trim(),
-      });
-    }
-  }
-
-  return products;
-}
-
-async function handleProductDetail(supabase: ReturnType<typeof getSupabaseAdmin>, productId: string) {
-  if (!productId || typeof productId !== "string") {
-    throw new Error("Parâmetro 'productId' é obrigatório");
-  }
-
-  const searchRes = await handleSearch(supabase, productId);
-  let productUrl = "";
-
-  if (searchRes.search && searchRes.search.length > 0) {
-    productUrl = `${SPOT_BASE}${searchRes.search[0].value}`;
-  } else {
-    productUrl = `${SPOT_BASE}/${LANG}/catalogo/produto/${encodeURIComponent(productId)}/`;
-  }
-
-  const res = await spotFetch(supabase, productUrl);
-  const html = await res.text();
-  return parseProductDetailFromHTML(html, productId);
-}
-
-function parseProductDetailFromHTML(html: string, productId: string): Record<string, unknown> {
-  const detail: Record<string, unknown> = { id: productId };
-
-  const nameMatch = html.match(/<h1[^>]*class="[^"]*product-name[^"]*"[^>]*>([\s\S]*?)<\/h1>/i)
-    || html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-  if (nameMatch) detail.name = stripHtml(nameMatch[1]);
-
-  const refMatch = html.match(/data-iderp="(\d+)"/);
-  if (refMatch) detail.ref = refMatch[1];
-
-  const priceMatch = html.match(/data-original="([\d.]+)"/);
-  if (priceMatch) detail.price = parseFloat(priceMatch[1]);
-
-  const stockMatch = html.match(/data-stock-total="(\d+)"/);
-  if (stockMatch) detail.stock = parseInt(stockMatch[1]);
-
-  const stockActualMatch = html.match(/data-stock-actual="(\d+)"/);
-  if (stockActualMatch) detail.stockActual = parseInt(stockActualMatch[1]);
-
-  const stepMatch = html.match(/data-step="(\d+)"/);
-  if (stepMatch) detail.step = parseInt(stepMatch[1]);
-
-  const imgMatch = html.match(/<img[^>]*class="[^"]*product-image[^"]*"[^>]*src="([^"]*)"/i)
-    || html.match(/<img[^>]*id="[^"]*main[^"]*"[^>]*src="([^"]*)"/i);
-  if (imgMatch) detail.image = imgMatch[1].startsWith("http") ? imgMatch[1] : `${SPOT_BASE}${imgMatch[1]}`;
-
-  const colors: Array<{id: string; name: string; hex: string}> = [];
-  const colorPattern = /data-cor-id="(\d+)"[^>]*data-cor-hex="([^"]*)"[^>]*title="([^"]*)"/g;
-  let colorMatch;
-  while ((colorMatch = colorPattern.exec(html)) !== null) {
-    colors.push({ id: colorMatch[1], name: colorMatch[3], hex: colorMatch[2] });
-  }
-  if (colors.length > 0) detail.colors = colors;
-
-  return detail;
-}
-
-async function handleStockCheck(
-  supabase: ReturnType<typeof getSupabaseAdmin>,
-  productId: string,
-  quantity: number,
-  opcionais: string[]
-) {
-  if (!productId) throw new Error("Parâmetro 'productId' é obrigatório");
-  if (!quantity || quantity < 1) throw new Error("Quantidade deve ser >= 1");
-
-  const url = `${SPOT_BASE}/${LANG}/catalogo/catalogo.ajax.php`;
-  const formData = new URLSearchParams();
-  formData.append("method", "getSemaforo");
-  formData.append("params[qtd]", quantity.toString());
-  formData.append("params[prod]", productId);
-  if (opcionais.length > 0) {
-    opcionais.forEach((op, i) => formData.append(`params[opcionais][${i}]`, op));
-  }
-
-  const res = await spotFetch(supabase, url, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: formData.toString(),
-  });
-
-  return await res.json();
-}
-
 async function handleAddToCart(
   supabase: ReturnType<typeof getSupabaseAdmin>,
   productId: string,
@@ -841,23 +711,6 @@ Deno.serve(async (req) => {
     let result: unknown;
 
     switch (action) {
-      case "search":
-        result = await handleSearch(supabase, readRequiredString(body.query, "query", 200));
-        break;
-      case "catalog":
-        result = await handleCatalog(supabase, readCatalogFilters(body.filters));
-        break;
-      case "product":
-        result = await handleProductDetail(supabase, readRequiredString(body.productId, "productId", 120));
-        break;
-      case "stock":
-        result = await handleStockCheck(
-          supabase,
-          readRequiredString(body.productId, "productId", 120),
-          readPositiveInteger(body.quantity, "quantity"),
-          readStringArray(body.opcionais, "opcionais")
-        );
-        break;
       case "addToCart":
         result = await handleAddToCart(
           supabase,
