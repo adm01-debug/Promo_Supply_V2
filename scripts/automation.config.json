@@ -191,6 +191,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/guards.yml (glob scripts/ci/*.unit.mjs). O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-5cceeb19c3559817",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/check-migrations-unicas.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/check-migrations-unicas.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/guards.yml (glob scripts/ci/*.unit.mjs). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-paridade-banco",
       "kind": "legacy",
       "files": [

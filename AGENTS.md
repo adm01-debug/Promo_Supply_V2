@@ -106,12 +106,15 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   registra no ledger as 322 versões já aplicadas; **NÃO VERIFICADO** se esse arquivo já rodou no banco oficial.
   O canal oficial de apply é o workflow `aplicar-migration-prod.yml` (dispatch manual, 1 arquivo, transação
   única), que **não grava no ledger**. Enquanto ledger e banco divergirem, `supabase db push` tentaria reexecutar
-  arquivos destrutivos (397 migrations hoje: 94 `CREATE TABLE` sem `IF NOT EXISTS`, 51 `DELETE FROM`, 8 `DROP
+  arquivos destrutivos (395 migrations hoje: 94 `CREATE TABLE` sem `IF NOT EXISTS`, 51 `DELETE FROM`, 8 `DROP
   TABLE`). Ordem obrigatória: arquivo → PR → merge → deploy do código → apply, e **pergunte ao dono qual é o  caminho do apply** antes do primeiro DDL. Destrutivo, segredos e rotação: só com o dono.
 - `src/integrations/supabase/types.ts` é gerado pelo `types-sync.yml` — nunca editar à mão.## Serviços- **Deploy** — ler `docs/agentes/deploy.md` ao confirmar deploy ou mexer em env/domínio. Front na **Vercel**  (projeto `promo-supply-v2`, team `juca1`): merge em `main` = produção. **Edge: o workflow  `deploy-edge-functions.yml` publica** no push da `main` que toque `supabase/functions/**` (e no dispatch manual,
-  por função, lista ou todas); o script `deploy_edge_functions_promo_supply.sh` publica à mão as **31** funções
-  da lista `FUNCTIONS=(`. São **43** pastas em `supabase/functions/` (41 com `index.ts`), então nenhum dos dois
-  caminhos publica tudo. Nunca segredo de servidor na Vercel; `VITE_*` é público.
+  por função, lista ou todas); o script `deploy_edge_functions_promo_supply.sh` publica à mão as **41** funções
+  da lista `FUNCTIONS=(`. São **43** pastas em `supabase/functions/`, das quais 41 são função (`_shared` e
+  `tests` não têm `index.ts`), então a lista do script cobre **todas** — medido em 02/12/2026, junto com as
+  **41 funções ACTIVE** no projeto pela Management API: repo, script e produção estão em paridade. As 6 entradas
+  `[functions.*]` de `supabase/config.toml` são só as isenções de `verify_jwt`, não um catálogo de deploy.
+  Nunca segredo de servidor na Vercel; `VITE_*` é público.
 - **Serviços externos** — ler `docs/agentes/servicos-externos.md` ao mexer em edge que fale com fora (XBZ,
   Spot Gifts, AI Gateway da Lovable, SEFAZ, Resend/Slack, `external-db-bridge`, punchout, `erp-sync`, SCIM,
   WebAuthn). CORS/auth/tenant vêm de `supabase/functions/_shared/security.ts`.
