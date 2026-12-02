@@ -34,6 +34,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { toast } from "@/lib/feedbackToast";
+import { useAuth } from "@/features/auth";
+import { resolverTenantId } from "@/lib/tenant";
 
 interface UrgencyDetailsSheetProps {
   itemId: string | null;
@@ -50,6 +52,7 @@ export const UrgencyDetailsSheet = ({
 }: UrgencyDetailsSheetProps) => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { user, organizationId, tenantId } = useAuth();
   const [activeTab, setActiveTab] = useState<'details' | 'history'>('details');
   const [escalando, setEscalando] = useState<'gerencia' | 'comprador' | null>(null);
 
@@ -125,16 +128,47 @@ export const UrgencyDetailsSheet = ({
     };
   }, [item]);
 
-  const handleUpdateStatus = async (newStatus: string) => {
+  /**
+   * O atalho do painel gravava `solicitacoes.status` direto: passava por cima do
+   * fluxo de aprovação aberto (alçada e etapas de `approval_steps` ignoradas) e
+   * não deixava registro de quem decidiu nem de qual valor foi autorizado.
+   * Agora a decisão fica com o fluxo quando existe um pendente, e sem fluxo a
+   * decisão é gravada com data e trilha em `approval_history`.
+   */
+  const handleUpdateStatus = async (newStatus: 'aprovada' | 'rejeitada') => {
     if (!itemId) return;
-    
+
     try {
+      const { data: fluxoAberto, error: erroFluxo } = await supabase
+        .from('approval_workflows')
+        .select('id')
+        .eq('solicitacao_id', itemId)
+        .eq('status', 'pending')
+        .limit(1);
+      if (erroFluxo) throw erroFluxo;
+      if (fluxoAberto?.length) {
+        toast.error("Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações.");
+        onClose();
+        navigate('/aprovacoes');
+        return;
+      }
+
+      const decididoEm = new Date().toISOString();
       const { data, error } = await supabase
         .from('solicitacoes')
-        .update({ status: newStatus })
+        .update(
+          newStatus === 'aprovada'
+            ? { status: newStatus, data_aprovacao: decididoEm }
+            : { status: newStatus }
+        )
         .eq('id', itemId)
         .select('id');
 
+      // `guard_solicitacao_escrita` recusa com 42501 quem não pode alterar a linha.
+      if (error && (error as { code?: string }).code === '42501') {
+        toast.error("Sem permissão para alterar esta solicitação.");
+        return;
+      }
       if (error) throw error;
       // RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la.
       if (!data?.length) {
@@ -142,7 +176,22 @@ export const UrgencyDetailsSheet = ({
         return;
       }
 
-      toast.success("Status atualizado com sucesso!");
+      try {
+        const { error: erroTrilha } = await supabase.from('approval_history').insert({
+          tenant_id: resolverTenantId(tenantId, organizationId),
+          solicitacao_id: itemId,
+          acao: newStatus === 'aprovada' ? 'approved' : 'rejected',
+          usuario_id: user?.id,
+          usuario_nome: user?.email,
+          detalhes: { origem: 'painel_urgencia', valor_estimado: item?.valor_estimado ?? null },
+        });
+        if (erroTrilha) throw erroTrilha;
+        toast.success("Status atualizado com sucesso!");
+      } catch (erroTrilha) {
+        logger.error('Decisao gravada sem trilha em approval_history', { error: erroTrilha, itemId });
+        toast.warning("Status atualizado, mas a trilha de auditoria não foi gravada.");
+      }
+
       onStatusUpdate?.(itemId, newStatus);
     } catch (error) {
       logger.error('Unexpected error', { error });
