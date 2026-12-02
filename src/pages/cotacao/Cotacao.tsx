@@ -383,12 +383,17 @@ const Cotacao = () => {
         open={showManualModal} 
         onOpenChange={setShowManualModal} 
         fornecedores={adaptFornecedoresToLegacy(fornecedores)}
+        quantidadeSolicitada={solicitacao.quantidade}
         onSave={async (data) => {
           const criada = await createCotacao({
             solicitacao_id: solicitacao.id,
             fornecedor_id: data.fornecedor_id,
             valor_unitario: data.valorUnitario,
-            quantidade: solicitacao.quantidade,
+            // A quantidade cotada e a que o fornecedor ofertou, nao a da
+            // solicitacao: usar a da solicitacao inflava o valor_total quando
+            // a oferta era parcial (saldo/lote minimo) e o comparativo passava
+            // a escolher por um total que o fornecedor nunca ofertou.
+            quantidade: data.quantidadeDisponivel,
             valor_frete: data.frete || 0,
             prazo_entrega: data.prazoEntrega || 7,
             condicao_pagamento: data.condicaoPagamento,
