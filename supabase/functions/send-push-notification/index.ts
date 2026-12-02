@@ -5,6 +5,7 @@ import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { insertNotification } from "../_shared/notifications.ts";
 
 import { sendPushToSubscription, isSubscriptionGone, type WebPushResult } from "./webpush.ts";
+import { ContractValidator, PushNotificationContract } from "../_shared/contracts.ts";
 interface PushPayload {
   title: string;
   message: string;
@@ -50,7 +51,28 @@ Deno.serve(async (req) => {
         // depois de gravar uma notificacao HIGH/CRITICAL). Nesse caminho nao existe JWT de
         // usuario -- o token e o CRON_SECRET/service role -- e a autorizacao e o `user_ids`
         // explicito: chamada interna sem destinatario e recusada, para nunca virar broadcast.
-        const body: PushPayload = await req.json();
+        // QA-021: antes era `await req.json()` direto, e `title`/`message`/`type`/
+        // `priority`/`action_url` seguiam sem validacao ate o insert em
+        // `notifications`. JSON malformado virava 500 (o catch generico no fim) em
+        // vez de 400, e `priority` fora do enum entrava na tabela.
+        let bruto: unknown;
+        try {
+          bruto = await req.json();
+        } catch {
+          return new Response(
+            JSON.stringify({ status: 'error', requestId, error: 'Bad Request: corpo nao e JSON valido' }),
+            { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }
+          );
+        }
+        const validacao = ContractValidator.validate(PushNotificationContract, bruto);
+        if (!validacao.isValid) {
+          logger.warn('Payload recusado pelo contrato', { errors: validacao.errors });
+          return new Response(
+            JSON.stringify({ status: 'error', requestId, error: 'Bad Request: payload invalido', details: validacao.errors }),
+            { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } }
+          );
+        }
+        const body: PushPayload = validacao.data as PushPayload;
         const chamadaInterna = verifyCronSecret(req) === null;
         if (chamadaInterna && (!body.user_ids || body.user_ids.length === 0)) {
           return new Response(
