@@ -43,7 +43,7 @@
 | `scim-v2` | `sso_configurations` |
 | `send-push-notification` | `profiles`, `push_subscriptions`, `user_roles`, `user_tenants` |
 | `spot-api` | `spot_api_sync_log`, `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
-| `spot-proxy` | `spot_pedidos`, `spot_sessions`, `user_roles`, `user_tenants` |
+| `spot-proxy` | `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
 | `system-simulation` | — |
 | `telemetry` | `telemetry_logs` |
 | `tests` | — |
@@ -91,7 +91,7 @@
 | `sso_configurations` | `scim-v2` |
 | `system_alerts` | `alert-dispatcher`, `health-dashboard`, `xbz-sync-pedidos` |
 | `telemetry_logs` | `telemetry` |
-| `tenants` | `receive-os-sync`, `spot-api` |
+| `tenants` | `receive-os-sync`, `spot-api`, `spot-proxy` |
 | `user_roles` | `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
 | `user_tenants` | `erp-credential-encrypt`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `send-push-notification`, `spot-api`, `spot-proxy` |
 | `v_system_health_overview` | `health-dashboard` |
