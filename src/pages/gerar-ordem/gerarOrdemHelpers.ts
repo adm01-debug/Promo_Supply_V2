@@ -17,6 +17,23 @@ interface OrderData {
   tipo: string;
 }
 
+/**
+ * QA J4-12: a condicao de pagamento ia CRAVADA nos dois documentos que saem para
+ * o fornecedor -- a mensagem de WhatsApp e o corpo do e-mail -- como clausula
+ * comercial da ordem. Em producao nenhuma cotacao ou pedido e a vista: as 61
+ * cotacoes e os 34 pedidos sao 30 DDL ou 28 DDL
+ * (`select condicao_pagamento, count(*) ... group by 1`). A OC afirmava ao
+ * fornecedor uma condicao que a empresa nao praticava.
+ *
+ * O valor real vem de `cotacoes.condicao_pagamento`, que a consulta do hook de
+ * cotacoes ja traz. Sem valor, o documento DIZ que nao foi informada, em vez de
+ * inventar uma condicao: clausula errada e pior do que clausula ausente.
+ */
+export const rotuloCondicaoPagamento = (valor?: string | null): string => {
+  const limpo = (valor ?? '').trim();
+  return limpo.length > 0 ? limpo : 'nao informada na cotacao';
+};
+
 interface SupplierData {
   nome_fantasia: string;
   razao_social: string;
@@ -30,6 +47,7 @@ export function buildWhatsAppMessage(
   frete: number,
   desconto: number,
   observacoes: string,
+  condicaoPagamento?: string | null,
 ): string {
   return `Olá ${fornecedor.nome_fantasia || fornecedor.razao_social}!
 
@@ -45,7 +63,7 @@ ${desconto > 0 ? `🎁 *Desconto:* ${formatCurrency(desconto)}` : ''}
 💵 *TOTAL:* ${formatCurrency(total)}
 
 📅 *Prazo de Entrega:* ${new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}
-💳 *Condição:* À vista via PIX
+💳 *Condição de pagamento:* ${rotuloCondicaoPagamento(condicaoPagamento)}
 ${observacoes ? `\n📝 *Observações:* ${observacoes}` : ''}
 Por favor, confirme o recebimento e disponibilidade.
 
@@ -110,6 +128,7 @@ export function buildEmailMessage(
   desconto: number,
   observacoes: string,
   entrega?: DadosEntrega | null,
+  condicaoPagamento?: string | null,
 ): { assunto: string; corpo: string } {
   const nomeEntrega = entrega?.empresa?.trim() || "Promo Supply";
   const enderecoEntrega = entrega?.endereco?.trim() || null;
@@ -138,7 +157,7 @@ ${desconto > 0 ? `• Desconto: ${formatCurrency(desconto)}` : ''}
 • Total: ${formatCurrency(total)}
 
 CONDIÇÕES:
-• Pagamento: À vista via PIX
+• Pagamento: ${rotuloCondicaoPagamento(condicaoPagamento)}
 • Prazo de Entrega: ${new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}
 ${observacoes ? `\nOBSERVAÇÕES:\n${observacoes}` : ''}${blocoEntrega}
 
