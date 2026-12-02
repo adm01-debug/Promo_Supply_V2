@@ -14,6 +14,10 @@ export interface XbzPedidoRow {
   data_emissao: string | null;
   id_status: number | null;
   status_logistico: string | null;
+  status_data: string | null;
+  status_retirada: number | null;
+  pronto_para_retirada: boolean | null;
+  expedicao_agendamento_id: number | null;
   id_lote_debito_status: number | null;
   lote_debito_status_cliente: string | null;
   pago: boolean;
@@ -45,6 +49,8 @@ export function mapPedido(
   // `pago` (boolean) chegou em nov/2026; o fallback por idLoteDebitoStatus 2/3 continua válido.
   const pago = typeof raw.pago === "boolean" ? raw.pago : isPago(idLote);
 
+  const agendamentoId = toInt(raw.expedicaoAgendamentoId);
+
   const ipi = toNumber(raw.valorIpiTotal);
   const st = toNumber(raw.valorStTotal);
   const impostos = ipi === null && st === null ? null : (ipi ?? 0) + (st ?? 0);
@@ -59,6 +65,12 @@ export function mapPedido(
     data_emissao: parseXbzDate(raw.dataEmissao),
     id_status: toInt(raw.idStatus),
     status_logistico: toText(raw.statusLogistico),
+    status_data: parseXbzDate(raw.statusData),
+    status_retirada: toInt(raw.statusRetirada),
+    // ausente != "nao esta pronto": so grava quando a XBZ manda o boolean.
+    pronto_para_retirada: typeof raw.prontoParaRetirada === "boolean" ? raw.prontoParaRetirada : null,
+    // 0 e a sentinela de "sem agendamento" da XBZ; vira NULL para o filtro ficar honesto.
+    expedicao_agendamento_id: agendamentoId === 0 ? null : agendamentoId,
     id_lote_debito_status: idLote,
     lote_debito_status_cliente: label,
     pago,

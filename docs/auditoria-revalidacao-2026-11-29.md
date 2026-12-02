@@ -1050,3 +1050,26 @@ verificação ponta a ponta, está escrito `NÃO VERIFICADO` com o motivo.
 | **`SUPABASE_ACCESS_TOKEN` inválido** deixou `deploy-edge-functions.yml` falhando e nenhuma edge publicada desde 27/11 — o contrato `entity_type` da PR #624 nunca chegou à produção. | **FECHADO**: token rotacionado, edges republicadas, `main` verde. |
 | **Plano Supabase é Free, não pago.** Provado por 4 recusas independentes: `vanity_subdomain`, `custom_domain`, `auth.user_sessions` e `auth.leaked_password_protection`, todas `entitlement_required`, mais `selected_addons = []`. Teto de edge functions: **41 de 100** (41% usado). | **MEDIDO**. Endurecido o que o Free permite: senha mínima 6→**12**, exigência de maiúscula+dígito, aviso de troca de senha por e-mail, troca exigindo senha atual. |
 | **Riscos abertos que não são limite de plano** (configuração, de graça): o banco de produção aceita conexão de **qualquer IP** (`0.0.0.0/0`) e **não exige SSL**; **zero** usuários com segundo fator, embora as rotas de admin exijam MFA; **2 usuários provadamente sem acesso** (só provider Google, que está desligado, e sem senha — os dois já usavam o sistema); 17% do banco é log de rotina (`cron.job_run_details`, 8,51 MB de 50,25 MB). | **ABERTO** — decisão do dono em cada um. |
+
+## Anexo G — Fechamento das linhas XBZ/SPOT de "promessa de documentação" (02/12/2026)
+
+Este anexo **substitui** as linhas 1006, 1008 e 1009 do corpo deste documento. A regra de arquitetura
+do dono (`AGENTS.md`, seção "Catálogo e fornecedores") decide três delas sem escrever código — e
+decidir pelo "não" é tão obrigatório quanto implementar:
+
+| Linha | Veredito agora | Evidência |
+|---|---|---|
+| **1009** — `xbzFavoritos`, `xbzFotos`, `xbzAfinidade`, `xbzTaxonomia(produtotipo\|produtomaterial\|produtotema)` | **OBSOLETO, não implementar** | São todos endpoints de **catálogo** da XBZ (foto, taxonomia, afinidade e favorito de *produto*). `AGENTS.md` manda **parar**: "Pare se for ... chamar endpoint de catálogo de fornecedor". Produto, estoque e preço nascem no **Promo Gifts V4** (PIM, `doufsxqlfjyuvxuezpln`); Compras consome por leitura via `external-db-bridge`. Implementar esses clientes aqui seria cópia de catálogo, que é proibida. A promessa está em `DOCS/INTEGRACOES/XBZ.md:214,216`, documento **anterior** à regra — e `AGENTS.md` vence `DOCS/`. |
+| **1006** — D-9 / `getStockWarehouses` da SPOT | **OBSOLETO, não implementar** | Checagem de estoque no fornecedor. Mesma regra: `ws_products`/`ws_stocks` estão na lista explícita de "pare". Estoque, aqui, se lê das views `v_compras_catalogo` / `v_compras_precos_faixa` no PIM. |
+| **1008** — `statusRetirada`, `prontoParaRetirada`, `expedicaoAgendamentoId`, `statusData` sem coluna própria | **FECHADO** (esta PR) | É **transação de pedido**, não catálogo — `AGENTS.md`: "A API do fornecedor, aqui, serve só para transação: ... portador/retirada e status do pedido". Era real: `xbz_pedidos` tinha **30 colunas** e nenhuma delas; os 4 campos caíam só dentro do jsonb `raw`, sem índice nem filtro. Agora `20261202060000_xbz_pedidos_retirada.sql` cria as 4 colunas + índice parcial `(tenant_id, status_retirada)`, e `xbz_pedido_map.ts` as normaliza. 3 decisões registradas: `expedicaoAgendamentoId = 0` (sentinela da XBZ para "sem agendamento") grava **NULL**; `prontoParaRetirada` ausente grava **NULL**, não `false` (ausente ≠ "não está pronto"); `statusData` passa pelo `parseXbzDate`, que já descarta a sentinela `2000-01-01`. 8 testes Deno, 3 deles novos. |
+| **1007** — D-7/D-8 (MCP respeita ledger do PIM; Stocks × StocksByCountry) | **NÃO VERIFICÁVEL daqui, sem mudança** | O worker Cloudflare `spot-mcp.adm01.workers.dev` e o teste comparativo no PIM estão fora de todo repositório desta sessão. |
+
+### Medições de contexto feitas para decidir (02/12/2026)
+
+- **`public.xbz_pedidos` tem 0 linhas.** O cron `xbz-sync-pedidos-30min` (`*/30 * * * *`) está **ativo** e
+  saudável: a resposta real da edge é `{"success":true,"action":"getOrders","orders":0}` (`net._http_response`
+  id 133491, 01:30 UTC). Ou seja, não há pedido nenhum na XBZ ainda — a tabela vazia **não** é defeito. As
+  colunas entram antes de o primeiro pedido chegar, para não haver janela de dado perdido.
+- **`notifications_skipped: 11` a cada rodada do `check-sla-alerts` não é alerta perdido.** É a
+  deduplicação diária: `insertIfNotDuplicate` chama `insertNotification` com `{ dedupeSince: today }`
+  (`check-sla-alerts/index.ts:24-31`). Os 10 pedidos com SLA crítico já foram notificados hoje.
