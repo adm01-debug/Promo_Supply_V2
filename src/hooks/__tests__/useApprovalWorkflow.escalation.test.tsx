@@ -172,7 +172,27 @@ describe('check-approval-escalations · a etapa do escalonamento nasce no cron (
 
   it('desfaz o escalonamento quando a etapa nao nasce, em vez de prender a solicitacao', () => {
     expect(fonte).toContain('const desfazEscalonamento');
-    expect(fonte).toContain("status: 'pending', escalado_em: null, escalado_para: null");
+    expect(fonte).toContain('escalado_em: null');
     expect(fonte).toContain('if (novaEtapaError) {');
+  });
+
+  // A etapa criada tem de ser DECIDIVEL. `approveStep` recusa quando o status do
+  // workflow nao e 'pending' ("Este fluxo de aprovacao ja foi encerrado") e quando
+  // `step.etapa !== workflow.etapa_atual` ("Etapa fora de ordem"). Marcar
+  // 'escalated' sem avancar `etapa_atual` deixava a etapa visivel na fila do novo
+  // aprovador e impossivel de aprovar.
+  it('nao fecha o workflow ao escalonar: o status nao e trocado para escalated', () => {
+    const bloco = fonte.slice(
+      fonte.indexOf('.from(\'approval_workflows\')'),
+      fonte.indexOf('const desfazEscalonamento'),
+    );
+
+    expect(bloco).not.toContain("status: 'escalated'");
+  });
+
+  it('avanca etapa_atual junto com a etapa criada, para a ordem bater', () => {
+    expect(fonte).toContain('const etapaEscalada');
+    expect(fonte).toContain('etapa_atual: etapaEscalada');
+    expect(fonte).toContain('etapa: etapaEscalada');
   });
 });

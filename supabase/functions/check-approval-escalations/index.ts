@@ -78,13 +78,25 @@ Deno.serve(async (req) => {
       if (rule?.escalacao_automatica && rule?.escalacao_para) {
         logger.info(`Escalating workflow`, { workflowId: workflow.id, escalateTo: rule.escalacao_para });
         
-        // Update workflow with escalation
+        // A etapa nova precisa ser DECIDIVEL, e e isso que o `status` governa.
+        // `approveStep` (src/hooks/useApprovalWorkflow.ts:327) recusa com "Este fluxo
+        // de aprovacao ja foi encerrado" quando o status nao e 'pending', e :335 com
+        // "Etapa fora de ordem" quando `step.etapa !== workflow.etapa_atual`. Marcar
+        // 'escalated' sem avancar `etapa_atual` produzia uma etapa VISIVEL na fila do
+        // novo aprovador e impossivel de aprovar -- pior do que nao criar nenhuma,
+        // porque ele tenta e nao entende por que nao vai.
+        //
+        // O escalonamento, entao, nao muda o status: fica registrado em `escalado_em`
+        // / `escalado_para` (que e o que o filtro de reescalonamento le, nao o status)
+        // e no historico com `acao: 'escalated'`. `etapa_atual` avanca junto com a
+        // etapa criada logo abaixo, para a ordem bater.
+        const etapaEscalada = (workflow.etapa_atual ?? step.etapa ?? 1) + 1;
         const { error: updateWorkflowError } = await supabase
           .from('approval_workflows')
           .update({
-            status: 'escalated',
             escalado_em: now,
             escalado_para: rule.escalacao_para,
+            etapa_atual: etapaEscalada,
             updated_at: now
           })
           .eq('id', workflow.id);
@@ -118,7 +130,12 @@ Deno.serve(async (req) => {
           logger.error(`Escalonamento desfeito: ${motivo}`, { workflowId: workflow.id });
           await supabase
             .from('approval_workflows')
-            .update({ status: 'pending', escalado_em: null, escalado_para: null, updated_at: now })
+            .update({
+              escalado_em: null,
+              escalado_para: null,
+              etapa_atual: workflow.etapa_atual,
+              updated_at: now,
+            })
             .eq('id', workflow.id);
         };
 
@@ -132,7 +149,7 @@ Deno.serve(async (req) => {
           .from('approval_steps')
           .insert({
             workflow_id: workflow.id,
-            etapa: (workflow.etapa_atual ?? step.etapa ?? 1) + 1,
+            etapa: etapaEscalada,
             aprovador_id: rule.escalacao_para,
             organization_id: workflow.organization_id ?? null,
             tenant_id: tenantId,
