@@ -47,7 +47,7 @@
 
 ## Policies (RLS)
 
-### `Authenticated can insert versions`
+### `Author can insert own version`
 
 | campo | valor |
 |---|---|
@@ -55,16 +55,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `((changed_by IS NULL) OR (auth.uid() = changed_by))` |
+| WITH CHECK | `(changed_by = auth.uid())` |
 
-### `Authenticated can view versions`
+### `Author or admin can view versions`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `true` |
+| USING | `((changed_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
 

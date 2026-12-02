@@ -106,7 +106,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.cotacoes | tenant_isolation_cotacoes | ALL | RESTRICTIVE | authenticated | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | public.creditos_fornecedor | Authorized roles can manage credits | ALL | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))` | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))` |
 | public.creditos_fornecedor | tenant_isolation_creditos_fornecedor | ALL | RESTRICTIVE | authenticated | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
-| public.cron_heartbeats | Authenticated users can read cron heartbeats | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.cron_heartbeats | Admins can read cron heartbeats | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.cron_heartbeats | Service role manages cron heartbeats | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.currencies | currencies_authenticated_read | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.dashboard_filter_favorites | Users can create their own filter favorites | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
@@ -132,8 +132,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.devolucoes | Buyers coordinators admins can manage returns | ALL | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))` | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))` |
 | public.devolucoes | Finance can view returns | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'finance'::app_role)` |  |
 | public.devolucoes | tenant_isolation_devolucoes | ALL | RESTRICTIVE | authenticated | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
-| public.entity_versions | Authenticated can insert versions | INSERT | PERMISSIVE | authenticated |  | `((changed_by IS NULL) OR (auth.uid() = changed_by))` |
-| public.entity_versions | Authenticated can view versions | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.entity_versions | Author can insert own version | INSERT | PERMISSIVE | authenticated |  | `(changed_by = auth.uid())` |
+| public.entity_versions | Author or admin can view versions | SELECT | PERMISSIVE | authenticated | `((changed_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.erp_connections | Admins and coordinators manage ERP connections within tenant | ALL | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` |
 | public.erp_field_mappings | ERP field mappings are visible to tenant admins | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM erp_connections c   WHERE ((c.id = erp_field_mappings.connection_id) AND (c.tenant_id = current_tenant_id()))))` |  |
 | public.erp_sync_log | erp_sync_log_escrita_gestao | ALL | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` |

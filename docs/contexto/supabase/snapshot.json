@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -401,15 +401,15 @@
       },
       {
         "created_at": 1785935910356,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/dependency-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1796171809135,
+        "updated_at": 1796174330847,
         "verify_jwt": false,
-        "version": 44
+        "version": 45
       },
       {
         "created_at": 1795210713630,
@@ -581,15 +581,15 @@
       },
       {
         "created_at": 1785935851193,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-receive/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/punchout-receive/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1796171854183,
+        "updated_at": 1796174330847,
         "verify_jwt": false,
-        "version": 40
+        "version": 41
       },
       {
         "created_at": 1785935848102,
@@ -605,15 +605,15 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1795809833159,
+        "updated_at": 1796174330847,
         "verify_jwt": false,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785935914012,
@@ -629,15 +629,15 @@
       },
       {
         "created_at": 1785935900512,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/scim-v2/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/scim-v2/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1796171866188,
+        "updated_at": 1796174330847,
         "verify_jwt": false,
-        "version": 43
+        "version": 44
       },
       {
         "created_at": 1785935903898,
@@ -653,15 +653,15 @@
       },
       {
         "created_at": 1794580657952,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/spot-api/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1796171872243,
+        "updated_at": 1796174330847,
         "verify_jwt": false,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935930982,
@@ -701,15 +701,15 @@
       },
       {
         "created_at": 1785935896372,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-authenticate/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/webauthn-authenticate/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1796171884751,
+        "updated_at": 1796174330847,
         "verify_jwt": false,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935893295,
@@ -37526,7 +37526,7 @@
             },
             {
               "file": "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
-              "hits": 26
+              "hits": 4
             },
             {
               "file": "supabase/migrations/20261128181000_rls_organizations_spend_forecasts_tenant.sql",
@@ -38106,7 +38106,7 @@
               "hits": 37
             }
           ],
-          "code_total_files": 85,
+          "code_total_files": 86,
           "cron": [],
           "db": [
             "public.aprovador_pode_decidir_etapa",
@@ -38142,6 +38142,36 @@
         "volatility": "stable"
       },
       {
+        "args": "event jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Hook de verificacao de senha do GoTrue (etapa 058): recusa login de conta bloqueada e registra a falha no servidor, para o bloqueio nao depender do front. Fail-open: qualquer erro devolve decision=continue.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d680f5caee739ab4",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "hook_password_verification_attempt",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_email text",
         "callers": {
           "code": [
@@ -38164,7 +38194,9 @@
           ],
           "code_total_files": 4,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.hook_password_verification_attempt"
+          ],
           "triggers": [],
           "views": []
         },
@@ -38453,7 +38485,9 @@
           ],
           "code_total_files": 5,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.hook_password_verification_attempt"
+          ],
           "triggers": [],
           "views": []
         },
@@ -41078,7 +41112,7 @@
             },
             {
               "file": "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
-              "hits": 26
+              "hits": 4
             },
             {
               "file": "supabase/migrations/20261128181000_rls_organizations_spend_forecasts_tenant.sql",
@@ -41087,9 +41121,13 @@
             {
               "file": "supabase/migrations/20261202001000_check_budget_availability_checa_tenant.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261202040000_fecha_policies_globais.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 22,
+          "code_total_files": 23,
           "cron": [],
           "db": [
             "public.check_budget_availability",
@@ -41465,13 +41503,9 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -42284,13 +42318,9 @@
             {
               "file": "supabase/migrations/20260317200943_0aa56f87-1df6-402d-8e21-1621b37baeb0.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -54363,6 +54393,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.cron_heartbeats.Admins can read cron heartbeats",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.dashboard_filter_favorites.Users can create their own filter favorites",
         "severity": "BAIXA"
       },
@@ -54483,7 +54519,13 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.entity_versions.Authenticated can insert versions",
+        "object": "public.entity_versions.Author can insert own version",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.entity_versions.Author or admin can view versions",
         "severity": "BAIXA"
       },
       {
@@ -57337,6 +57379,72 @@
         "version": "20261126153000"
       },
       {
+        "name": "rls_estoque_movimentacoes_papel_e_organizacao",
+        "statements": 6,
+        "statements_sha": "a9198b5b4332a571",
+        "version": "20261126154500"
+      },
+      {
+        "name": "current_tenant_id_resolve_por_cadastro",
+        "statements": 3,
+        "statements_sha": "a8572041ecf5242f",
+        "version": "20261126160000"
+      },
+      {
+        "name": "secdef_revoga_authenticated_manutencao",
+        "statements": 7,
+        "statements_sha": "272954e8c23141ff",
+        "version": "20261126161500"
+      },
+      {
+        "name": "fks_aprovador_auth_users",
+        "statements": 4,
+        "statements_sha": "525b6c961d9d5f8f",
+        "version": "20261126164500"
+      },
+      {
+        "name": "ancora_cadeia_audit_logs",
+        "statements": 9,
+        "statements_sha": "00eafd560f0dbdfd",
+        "version": "20261126170000"
+      },
+      {
+        "name": "devolucoes_numero_unique",
+        "statements": 4,
+        "statements_sha": "445f6be7925979a3",
+        "version": "20261126173000"
+      },
+      {
+        "name": "log_orfas_grants_e_escopo",
+        "statements": 3,
+        "statements_sha": "7e27a5efc0dee3e2",
+        "version": "20261126174500"
+      },
+      {
+        "name": "unicidade_por_tenant",
+        "statements": 3,
+        "statements_sha": "13e52aa851618fb2",
+        "version": "20261126180000"
+      },
+      {
+        "name": "fiscal_documents_unicidade_nf",
+        "statements": 5,
+        "statements_sha": "410493f47d19e323",
+        "version": "20261126181500"
+      },
+      {
+        "name": "dropa_sql_arbitrario_e_audit_rls",
+        "statements": 7,
+        "statements_sha": "1e89764cc015dff5",
+        "version": "20261126183000"
+      },
+      {
+        "name": "check_budget_availability_le_department_budgets",
+        "statements": 1,
+        "statements_sha": "d752a06dc07d8220",
+        "version": "20261126195500"
+      },
+      {
         "name": "reconcilia_ledger_migrations",
         "statements": null,
         "version": "20261127000000"
@@ -57390,6 +57498,132 @@
         "version": "20261127190000"
       },
       {
+        "name": "perf08_mv_dashboard_kpis_refresh_diario",
+        "statements": 2,
+        "statements_sha": "4fc13df2907b85ba",
+        "version": "20261127193000"
+      },
+      {
+        "name": "severity_canonica_system_alerts",
+        "statements": 7,
+        "statements_sha": "5387471398f636cb",
+        "version": "20261127200000"
+      },
+      {
+        "name": "grant_get_dashboard_kpis_authenticated",
+        "statements": 1,
+        "statements_sha": "cb9d96f5ae682ee4",
+        "version": "20261128090000"
+      },
+      {
+        "name": "cron_watchdog_le_heartbeats",
+        "statements": 1,
+        "statements_sha": "94f586cff6df4364",
+        "version": "20261128120000"
+      },
+      {
+        "name": "on_delete_restrict_historico_financeiro",
+        "statements": 5,
+        "statements_sha": "d43c3475c254d405",
+        "version": "20261128130000"
+      },
+      {
+        "name": "spot_pedidos_tenant",
+        "statements": 9,
+        "statements_sha": "65c202393f7d5126",
+        "version": "20261128140000"
+      },
+      {
+        "name": "neg10_sod_e_policy_approval_steps",
+        "statements": 11,
+        "statements_sha": "54648df375d5703c",
+        "version": "20261128150000"
+      },
+      {
+        "name": "lockout_servidor_guarda",
+        "statements": 4,
+        "statements_sha": "83c9a8a49781c69d",
+        "version": "20261128160000"
+      },
+      {
+        "name": "contracts_supplier_id_uuid",
+        "statements": 12,
+        "statements_sha": "649497f3463748e3",
+        "version": "20261128170000"
+      },
+      {
+        "name": "bucket_product_images_config",
+        "statements": 2,
+        "statements_sha": "406ec014178defde",
+        "version": "20261128170500"
+      },
+      {
+        "name": "rls_logs_arquivo_tenant",
+        "statements": 4,
+        "statements_sha": "1d18bf2af511b04c",
+        "version": "20261128180000"
+      },
+      {
+        "name": "rls_organizations_spend_forecasts_tenant",
+        "statements": 5,
+        "statements_sha": "43b6b27943c6b414",
+        "version": "20261128181000"
+      },
+      {
+        "name": "notificacoes_tenant_por_empresa",
+        "statements": 3,
+        "statements_sha": "97ff7b077d6d3347",
+        "version": "20261128190000"
+      },
+      {
+        "name": "supplier_qualification_scores_tenant",
+        "statements": 5,
+        "statements_sha": "9c4aa90395bfe0e1",
+        "version": "20261128194000"
+      },
+      {
+        "name": "tenant_id_sem_default_invalido",
+        "statements": 3,
+        "statements_sha": "1615fd416e75d3e0",
+        "version": "20261128195000"
+      },
+      {
+        "name": "claim_alerts_batch",
+        "statements": 9,
+        "statements_sha": "7beda7c42adc6831",
+        "version": "20261128198000"
+      },
+      {
+        "name": "alcada_auto_aprovacao_configuravel",
+        "statements": 2,
+        "statements_sha": "a390887d418e1501",
+        "version": "20261128200000"
+      },
+      {
+        "name": "lockout_rpc_publica",
+        "statements": 10,
+        "statements_sha": "82c1cd86331fdbfb",
+        "version": "20261128201000"
+      },
+      {
+        "name": "fix_orcamento_comprometido_utilizado",
+        "statements": 11,
+        "statements_sha": "d8b5c78b8bc3cd1d",
+        "version": "20261128230000"
+      },
+      {
+        "name": "check_budget_availability_le_department_budgets",
+        "statements": 7,
+        "statements_sha": "ae81309e6ef0be1d",
+        "version": "20261128230100"
+      },
+      {
+        "name": "remove_tabelas_orfas_de_particionamento",
+        "statements": 12,
+        "statements_sha": "e73c129636966388",
+        "version": "20261128231000"
+      },
+      {
         "name": "int01_remove_espelho_catalogo_spot",
         "statements": null,
         "version": "20261128235000"
@@ -57398,6 +57632,66 @@
         "name": "devolucoes_estoque_retorno",
         "statements": null,
         "version": "20261128235500"
+      },
+      {
+        "name": "guard_pedido_detecta_papel_no_jwt",
+        "statements": 2,
+        "statements_sha": "685e14299844f047",
+        "version": "20261201210000"
+      },
+      {
+        "name": "guard_pedido_exclusao_por_status",
+        "statements": 4,
+        "statements_sha": "86ab9ad364d1f9d3",
+        "version": "20261201210100"
+      },
+      {
+        "name": "kpis_recortam_por_empresa",
+        "statements": 24,
+        "statements_sha": "43cd1a477f1f5fa9",
+        "version": "20261201220000"
+      },
+      {
+        "name": "orcamento_fallback_consumo_real_e_teto_mensal",
+        "statements": 2,
+        "statements_sha": "649b040c3675bc81",
+        "version": "20261201230000"
+      },
+      {
+        "name": "recalculo_orcamento_nao_zera_sem_fonte",
+        "statements": 2,
+        "statements_sha": "34aa81f21758e0ee",
+        "version": "20261202000000"
+      },
+      {
+        "name": "check_budget_availability_checa_tenant",
+        "statements": 2,
+        "statements_sha": "b2ef1f71a30820f2",
+        "version": "20261202001000"
+      },
+      {
+        "name": "hook_lockout_no_servidor",
+        "statements": 6,
+        "statements_sha": "d07c0c5048f51bcf",
+        "version": "20261202010000"
+      },
+      {
+        "name": "sla_dos_scanners_vem_do_agendamento",
+        "statements": 10,
+        "statements_sha": "e8091230fcd936b7",
+        "version": "20261202020000"
+      },
+      {
+        "name": "guard_workflow_aprovacao_sem_etapa_pendente",
+        "statements": 4,
+        "statements_sha": "0770fa62b88edd7c",
+        "version": "20261202030000"
+      },
+      {
+        "name": "fecha_policies_globais",
+        "statements": 7,
+        "statements_sha": "56ecd8c1758b9f7d",
+        "version": "20261202040000"
       }
     ],
     "policies": [
@@ -58615,14 +58909,14 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Authenticated users can read cron heartbeats",
+        "name": "Admins can read cron heartbeats",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "cron_heartbeats",
-        "using": "true",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -58927,7 +59221,7 @@
       },
       {
         "cmd": "INSERT",
-        "name": "Authenticated can insert versions",
+        "name": "Author can insert own version",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -58935,18 +59229,18 @@
         "schema": "public",
         "table": "entity_versions",
         "using": null,
-        "with_check": "((changed_by IS NULL) OR (auth.uid() = changed_by))"
+        "with_check": "(changed_by = auth.uid())"
       },
       {
         "cmd": "SELECT",
-        "name": "Authenticated can view versions",
+        "name": "Author or admin can view versions",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "entity_versions",
-        "using": "true",
+        "using": "((changed_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))",
         "with_check": null
       },
       {

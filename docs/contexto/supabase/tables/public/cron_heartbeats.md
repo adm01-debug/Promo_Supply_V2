@@ -45,14 +45,14 @@
 
 ## Policies (RLS)
 
-### `Authenticated users can read cron heartbeats`
+### `Admins can read cron heartbeats`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `true` |
+| USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
 ### `Service role manages cron heartbeats`
