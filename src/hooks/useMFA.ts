@@ -3,6 +3,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/features/auth';
 import { toast } from '@/lib/feedbackToast';
+import { logger } from '@/lib/logger';
+import { sessaoExigeSegundoFator } from '@/lib/mfaSessao';
 
 export interface MFASettings {
   id: string;
@@ -36,6 +38,31 @@ export const useMFA = () => {
       return data as MFASettings | null;
     },
     enabled: !!user,
+  });
+
+  // Fix MFA: fonte unica do "2FA esta ativo?". Sao os fatores verificados em
+  // `auth.mfa_factors` — os MESMOS que ligam o portao do login, porque o
+  // `nextLevel` do AAL vira 'aal2' justamente quando existe fator verificado
+  // (@supabase/auth-js GoTrueClient.js:5124-5127). O espelho em
+  // `public.mfa_settings` ficou so para historico (`last_verified_at`): se os
+  // dois divergirem, quem manda e o fator, senao o usuario fica com o portao
+  // ligado e sem o botao de desativar.
+  const {
+    data: fatoresVerificados,
+    isLoading: carregandoFatores,
+    error: erroFatores,
+    refetch: recarregarFatores,
+  } = useQuery({
+    queryKey: ['mfa-fatores', user?.id],
+    queryFn: async () => {
+      const { data, error } = await supabase.auth.mfa.listFactors();
+      if (error) throw error;
+      // Mesmo filtro do gotrue: qualquer tipo de fator verificado (totp,
+      // webauthn, phone) sobe o AAL e liga o portao, nao so o TOTP.
+      return (data?.all ?? []).filter((fator) => fator.status === 'verified');
+    },
+    enabled: !!user,
+    retry: false,
   });
 
   // Enroll in MFA
@@ -81,12 +108,26 @@ export const useMFA = () => {
 
       // Update local MFA settings
       if (user) {
-        await supabase.from('mfa_settings').upsert({
-          user_id: user.id,
-          mfa_enabled: true,
-          mfa_method: 'totp',
-          last_verified_at: new Date().toISOString(),
-        });
+        // Fix MFA: sem `onConflict` o PostgREST resolve o upsert pela PK (`id`,
+        // que tem default), entao o 2o cadastro insere id novo, bate na
+        // UNIQUE(user_id) e volta 23505 — era esse erro engolido que deixava o
+        // fator verificado com o espelho em `false`.
+        const { error: espelhoError } = await supabase.from('mfa_settings').upsert(
+          {
+            user_id: user.id,
+            mfa_enabled: true,
+            mfa_method: 'totp',
+            last_verified_at: new Date().toISOString(),
+          },
+          { onConflict: 'user_id' }
+        );
+        // O fator ja esta verificado no auth: o espelho e historico e nao pode
+        // derrubar o cadastro — mas tambem nao pode sumir em silencio.
+        if (espelhoError) {
+          logger.warn('Fator TOTP verificado, mas o espelho em mfa_settings nao gravou', {
+            error: espelhoError.message,
+          });
+        }
       }
 
       return data;
@@ -94,6 +135,7 @@ export const useMFA = () => {
     onSuccess: () => {
       setVerifying(false);
       queryClient.invalidateQueries({ queryKey: ['mfa-settings'] });
+      queryClient.invalidateQueries({ queryKey: ['mfa-fatores'] });
       toast.success('MFA configurado com sucesso!');
     },
     onError: (error) => {
@@ -155,18 +197,31 @@ export const useMFA = () => {
       const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
       if (factorsError) throw factorsError;
 
-      for (const factor of factors.totp) {
-        await supabase.auth.mfa.unenroll({ factorId: factor.id });
+      // Fix MFA: remove TODOS os fatores, nao so `factors.totp` (que o gotrue
+      // ja filtra por verificado/totp): basta um fator verificado de outro tipo
+      // sobrar para o portao do login continuar pedindo codigo. E o erro do
+      // unenroll e propagado — antes era ignorado, e o espelho ia para `false`
+      // anunciando "desativado" com o fator ainda de pe, o que trancaria a conta.
+      for (const factor of factors?.all ?? []) {
+        const { error: unenrollError } = await supabase.auth.mfa.unenroll({ factorId: factor.id });
+        if (unenrollError) throw unenrollError;
       }
 
       // Update local settings
-      await supabase.from('mfa_settings').update({
+      const { error: espelhoError } = await supabase.from('mfa_settings').update({
         mfa_enabled: false,
         backup_codes: null,
       }).eq('user_id', user.id);
+      // O fator ja caiu: falha no espelho (ou linha inexistente) nao desfaz isso.
+      if (espelhoError) {
+        logger.warn('MFA desativado, mas o espelho em mfa_settings nao atualizou', {
+          error: espelhoError.message,
+        });
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['mfa-settings'] });
+      queryClient.invalidateQueries({ queryKey: ['mfa-fatores'] });
       toast.success('MFA desativado com sucesso');
     },
     onError: (error) => {
@@ -181,18 +236,20 @@ export const useMFA = () => {
   // Para reativar: hash com crypto.subtle e uma edge que consuma o codigo.
 
   // Check if MFA is required for this session
-  const checkMFARequired = async (): Promise<boolean> => {
-    const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (error) return false;
-    
-    return data.currentLevel !== data.nextLevel;
-  };
+  // A leitura do AAL vive em @/lib/mfaSessao porque o AuthProvider usa a mesma
+  // checagem no login e nao pode chamar este hook (ele depende de useAuth).
+  const checkMFARequired = (): Promise<boolean> => sessaoExigeSegundoFator();
 
   return {
     mfaSettings,
-    isLoading,
+    isLoading: isLoading || carregandoFatores,
     verifying,
-    isMFAEnabled: mfaSettings?.mfa_enabled ?? false,
+    /** Fatores verificados em `auth.mfa_factors` — a fonte do portao do login. */
+    fatoresVerificados: fatoresVerificados ?? [],
+    /** Leitura dos fatores falhou: a tela precisa dizer isso, nao "Inativo". */
+    erroFatores: (erroFatores as Error | null) ?? null,
+    recarregarFatores,
+    isMFAEnabled: (fatoresVerificados?.length ?? 0) > 0,
     enrollMFA,
     verifyEnrollment,
     verifyMFA,

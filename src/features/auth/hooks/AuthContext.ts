@@ -19,10 +19,20 @@ export interface AuthContextType {
   /** Alias semântico — todas as empresas do grupo às quais o usuário tem acesso. */
   availableEmpresas: Empresa[];
   loading: boolean;
-  signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
+  /**
+   * Sessao autenticada so com senha (aal1) enquanto o usuario tem fator TOTP
+   * verificado: o login ainda nao terminou e o app nao deve renderizar.
+   */
+  mfaPendente: boolean;
+  signIn: (
+    email: string,
+    password: string
+  ) => Promise<{ error: Error | null; mfaPendente: boolean }>;
   /** @deprecated Autocadastro desabilitado — contas são criadas pelo administrador. */
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
+  /** Rele o AAL da sessao atual (usado apos verificar o codigo do segundo fator). */
+  revalidarMfa: () => Promise<void>;
   /** Troca a empresa em foco (null = visão consolidada de todas). */
   setSelectedEmpresa: (empresaId: string | null) => void;
   hasRole: (requiredRole: AppRole | AppRole[]) => boolean;

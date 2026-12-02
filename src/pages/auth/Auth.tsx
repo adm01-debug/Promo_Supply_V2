@@ -31,6 +31,7 @@ const novaSenhaSchema = z.object({
 
 
 import { AuthBackground, AuthBrandingPanel } from './AuthBranding';
+import { MfaDesafio } from './MfaDesafio';
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -41,7 +42,7 @@ const Auth = () => {
   const destinoPosLogin = from && from.startsWith('/') && !from.startsWith('//') && !from.startsWith('/auth')
     ? from
     : '/';
-  const { user, loading, signIn } = useAuth();
+  const { user, loading, signIn, mfaPendente, revalidarMfa, signOut } = useAuth();
   const { isSupported, isLoading: isPasskeyLoading, authenticateWithPasskey } = useWebAuthn();
   const { isLocked, countdown, formatCountdown, checkLockout, recordFailedAttempt, clearLockout } = useAccountLockout();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -57,11 +58,13 @@ const Auth = () => {
   const [resetSent, setResetSent] = useState(false);
 
   // Redirect if already logged in
+  // Fix MFA: sessao em aal1 com fator pendente nao e login concluido — fica
+  // nesta tela, no passo do codigo, mesmo apos recarregar a pagina.
   useEffect(() => {
-    if (user && !loading) {
+    if (user && !loading && !mfaPendente) {
       navigate(destinoPosLogin, { replace: true });
     }
-  }, [user, loading, navigate, destinoPosLogin]);
+  }, [user, loading, mfaPendente, navigate, destinoPosLogin]);
 
   // Check lockout status when email changes
   useEffect(() => {
@@ -126,7 +129,7 @@ const Auth = () => {
     // Check if IP is blocked before attempting login
     const userAgent = navigator.userAgent;
     
-    const { error } = await signIn(loginEmail, loginPassword);
+    const { error, mfaPendente: exigeCodigo } = await signIn(loginEmail, loginPassword);
     setIsSubmitting(false);
 
     // Log the login attempt (IP-based rate limiting handled server-side)
@@ -161,6 +164,12 @@ const Auth = () => {
       logAttempt(true);
       await clearLockout(loginEmail);
       setRemainingAttempts(null);
+      // Fix MFA: a senha estava certa, mas quem tem fator verificado so entra
+      // depois do codigo. O passo abaixo troca o formulario, sem navegar.
+      if (exigeCodigo) {
+        toast.info('Confirme o código do seu app autenticador para concluir o acesso.');
+        return;
+      }
       toast.success('Login realizado com sucesso!');
       navigate(destinoPosLogin, { replace: true });
     }
@@ -223,6 +232,19 @@ const Auth = () => {
             className="bg-white/[0.03] border border-white/10 backdrop-blur-2xl rounded-[28px] p-7 sm:p-8 shadow-2xl"
             style={{ boxShadow: '0 30px 80px -20px rgba(124, 58, 237, 0.25), 0 0 0 1px rgba(255,255,255,0.04)' }}
           >
+            {/* Fix MFA: segundo fator pendente substitui o formulario de senha. */}
+            {mfaPendente && (
+              <MfaDesafio
+                onVerificado={async () => {
+                  await revalidarMfa();
+                }}
+                onCancelar={async () => {
+                  await signOut();
+                }}
+              />
+            )}
+
+            {!mfaPendente && (
             <div className="w-full space-y-4 animate-fade-in">
                 {isLocked && (
                   <Alert variant="destructive" className="animate-scale-in">
@@ -361,6 +383,7 @@ const Auth = () => {
                   </div>
                 </form>
             </div>
+            )}
           </div>
 
           <p className="mt-8 text-[11px] leading-relaxed text-zinc-600 text-center max-w-[380px] mx-auto">
