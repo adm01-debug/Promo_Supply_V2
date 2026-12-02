@@ -183,14 +183,28 @@ const HistoricoCompras = () => {
 
   const summaryStats = useMemo(() => {
     const records = filteredPurchaseRecords;
-    const deliveredRecords = records.filter((r) => r.status === "delivered");
+    // SLA so pode ser medido em PEDIDO ENTREGUE que tinha data de previsao: `deliveredOnTime`
+    // fica undefined sem previsao (ou sem data de entrega). Antes o denominador era toda
+    // entrega, e entrega sem previsao contava como atraso (numero inventado para baixo).
+    // O filtro de status continua valendo: `deliveredOnTime` existe para qualquer pedido com as
+    // duas datas, inclusive cancelado, e cancelado nao e entrega.
+    // Contagem por PEDIDO: `records` tem um registro por linha de item, logo um pedido de
+    // 4 itens valeria 4 entregas.
+    const slaPorPedido = new Map<string, boolean>();
+    records.forEach((r) => {
+      if (r.status !== "delivered" || r.deliveredOnTime === undefined) return;
+      slaPorPedido.set(r.pedidoId, r.deliveredOnTime);
+    });
+    const slaSample = slaPorPedido.size;
+    const slaNoPrazo = Array.from(slaPorPedido.values()).filter(Boolean).length;
     return {
       totalProducts: new Set(records.map((r) => r.productId)).size,
       totalSuppliers: new Set(records.map((r) => r.supplierId)).size,
       totalOrders: records.length,
       totalSpent: records.reduce((sum, r) => sum + r.totalPrice, 0),
       avgDiscount: records.length > 0 ? records.reduce((sum, r) => sum + r.discount, 0) / records.length : 0,
-      onTimeRate: deliveredRecords.length > 0 ? (deliveredRecords.filter((r) => r.deliveredOnTime).length / deliveredRecords.length) * 100 : 0,
+      slaSample,
+      onTimeRate: slaSample > 0 ? (slaNoPrazo / slaSample) * 100 : null,
     };
   }, [filteredPurchaseRecords]);
 
@@ -231,8 +245,8 @@ const HistoricoCompras = () => {
           </h1>
           <p className="text-muted-foreground flex items-center gap-2">
             Análise estratégica de compras por fornecedor e rastreabilidade de sourcing por cliente.
-            <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20 animate-pulse">
-              <Sparkles className="w-3 h-3 mr-1" /> IA Ativa
+            <Badge variant="secondary" className="bg-muted text-muted-foreground border-border">
+              Calculado dos pedidos registrados
             </Badge>
           </p>
         </div>
@@ -282,7 +296,12 @@ const HistoricoCompras = () => {
         <Card className="p-4 flex flex-col items-center justify-center border-l-4 border-l-rose-500 shadow-sm hover:shadow-md transition-shadow cursor-default">
           <Truck className="w-5 h-5 text-rose-500 mb-1" />
           <p className="text-xs text-muted-foreground uppercase font-semibold">SLA On-Time</p>
-          <p className="text-2xl font-bold">{summaryStats.onTimeRate.toFixed(1)}%</p>
+          <p className="text-2xl font-bold">{summaryStats.onTimeRate === null ? "—" : `${summaryStats.onTimeRate.toFixed(1)}%`}</p>
+          <p className="text-[10px] text-muted-foreground mt-1 text-center">
+            {summaryStats.slaSample > 0
+              ? `${summaryStats.slaSample} pedido(s) entregue(s) com previsão e data de entrega`
+              : "sem pedido entregue com previsão e data de entrega"}
+          </p>
         </Card>
       </div>
 
@@ -388,7 +407,7 @@ const HistoricoCompras = () => {
           <Card className="p-12 text-center text-muted-foreground border-dashed">
             <div className="flex flex-col items-center">
               <BarChart3 className="w-12 h-12 mb-4 opacity-20" />
-              <p>Previsões neurais de demanda futura em desenvolvimento...</p>
+              <p>Previsão de demanda indisponível: não há modelo de previsão neste sistema.</p>
               <Button variant="link" onClick={() => setActiveTab("produtos")}>Ver evolução detalhada por produto</Button>
             </div>
           </Card>
