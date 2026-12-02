@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5ec9e2ec772b88e526a037351f040db4a7ef4978` (2026-12-02T01:16:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bcfafc568a5838379ad41b5e503e7bf9fad713ea` (2026-12-02T01:49:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -326,9 +326,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (221)
 - AGENTS.md (51)
 - src/integrations/supabase/types.ts (18)
-- bun.lock (11)
+- bun.lock (12)
+- package.json (11)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (10)
-- package.json (10)
 - src/hooks/useApprovalWorkflow.ts (10)
 - src/hooks/useDevolucoes.ts (10)
 - src/features/pedidos/hooks/usePedidos.ts (9)
@@ -408,6 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-02 `bcfafc5` security(deps): fecha CVE-2026-140006 do minimatch sem quebrar o precache do PWA (#650)
 - 2026-12-02 `5ec9e2e` chore(repo): ignora os worktrees transitorios do agente (#649)
 - 2026-12-01 `29c9403` chore(db): sincronizar types.ts com o banco (#642)
 - 2026-12-01 `f6fb6b1` chore(repo): tira o deno.lock da main e ignora o arquivo gerado (#648)
@@ -422,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `1530a92` fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)
 - 2026-12-01 `3dc3b32` chore(db): sincronizar types.ts com o banco [auto] (#636)
 - 2026-12-01 `f797066` fix(types): grava filtros e layout como JSON não nulo (destrava o types-sync) (#635)
-- 2026-12-01 `0516faa` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#632)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
