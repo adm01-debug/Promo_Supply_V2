@@ -30,7 +30,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | punchout-encrypt | punchout-encrypt | ACTIVE | 24 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-encrypt/index.ts |
 | punchout-receive | punchout-receive | ACTIVE | 43 | não | file:///app/supabase/functions/punchout-receive/index.ts |
 | punchout-setup | punchout-setup | ACTIVE | 29 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-setup/index.ts |
-| receive-os-sync | receive-os-sync | ACTIVE | 26 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts |
+| receive-os-sync | receive-os-sync | ACTIVE | 27 | não | file:///app/supabase/functions/receive-os-sync/index.ts |
 | run-audit | run-audit | ACTIVE | 31 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts |
 | scim-v2 | scim-v2 | ACTIVE | 46 | não | file:///app/supabase/functions/scim-v2/index.ts |
 | send-push-notification | send-push-notification | ACTIVE | 38 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/send-push-notification/index.ts |

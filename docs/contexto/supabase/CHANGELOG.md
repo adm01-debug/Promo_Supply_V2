@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 03:23 UTC
+
+- **edge functions** alterado (1): `receive-os-sync`
+
 ## 2026-12-02 02:32 UTC
 
 - **colunas** adicionado (4): `public.xbz_pedidos.expedicao_agendamento_id`, `public.xbz_pedidos.pronto_para_retirada`, `public.xbz_pedidos.status_data`, `public.xbz_pedidos.status_retirada`
