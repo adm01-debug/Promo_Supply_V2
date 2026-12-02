@@ -153,3 +153,23 @@ compras@promosupply.com.br`;
 
   return { assunto, corpo };
 }
+
+/** Ordem de compra ja emitida para a solicitacao, do ponto de vista do bloqueio. */
+export interface OrdemExistente {
+  numero: string;
+  status: string;
+}
+
+/**
+ * QA J4-15 / J4-16 / J4-23: quais OCs ja emitidas impedem emitir outra para a
+ * mesma solicitacao.
+ *
+ * `cancelado` NAO impede: OC cancelada nao consumiu nada e a compra precisa
+ * poder ser refeita. Todo o resto impede, porque cada OC nova consome o
+ * orcamento outra vez (trg_pedido_budget_sync em `pedidos`).
+ *
+ * A regra mora aqui, e nao no `.neq()` da consulta, para ficar testavel: era
+ * ela que faltava, nao a consulta.
+ */
+export const ocsQueImpedemNovaOrdem = <T extends OrdemExistente>(ordens: T[]): T[] =>
+  (ordens ?? []).filter((o) => o.status !== 'cancelado');

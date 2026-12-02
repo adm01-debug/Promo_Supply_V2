@@ -34,7 +34,7 @@ import { useCotacoes } from "@/features/cotacoes";
 import { Loader2 } from "lucide-react";
 import { buscarProdutoPorIdEstrito } from "@/hooks/useCatalogoPim";
 
-import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega } from './gerarOrdemHelpers';
+import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, ocsQueImpedemNovaOrdem } from './gerarOrdemHelpers';
 import { formatCurrency } from "@/lib/utils";
 import { generateOrderPDF } from "@/lib/pdfGenerator";
 import { LegacyFornecedor } from "@/types/legacyTypes";
@@ -58,6 +58,37 @@ const GerarOrdem = () => {
 
   const { createPedido } = usePedidos();
   const { cotacoes } = useCotacoes({ solicitacao_id: solicitacaoId || undefined });
+
+  /**
+   * QA J4-15 / J4-16 / J4-23: nada impedia DUAS ordens de compra para a mesma
+   * solicitacao. O `isSubmitting` cobre o duplo clique, mas nao cobre duas abas,
+   * nem reabrir /gerar-ordem?solicitacao=<id> depois da OC pronta -- e cada OC
+   * nova consome o orcamento outra vez (trg_pedido_budget_sync).
+   *
+   * Indice unico em `pedidos.solicitacao_id` NAO serve: o pedido complementar do
+   * recebimento parcial reusa a mesma solicitacao de proposito
+   * (src/pages/recebimento/pedidoComplementar.ts:70), e producao ja tem 34
+   * pedidos para 8 solicitacoes distintas -- o indice nem poderia ser criado.
+   * Por isso a trava e aqui, no caminho que emite a OC.
+   *
+   * 'cancelado' nao conta: OC cancelada nao bloqueia emitir outra.
+   */
+  const { data: ocsExistentes = [] } = useQuery({
+    queryKey: ['gerar-ordem-ocs-existentes', solicitacaoId],
+    queryFn: async () => {
+      if (!solicitacaoId) return [];
+      const { data, error } = await supabase
+        .from('pedidos')
+        .select('id, numero, status, created_at')
+        .eq('solicitacao_id', solicitacaoId)
+        .order('created_at', { ascending: true });
+      if (error) throw error;
+      return ocsQueImpedemNovaOrdem(data ?? []);
+    },
+    enabled: !!solicitacaoId,
+    staleTime: 0,
+  });
+  const jaTemOC = ocsExistentes.length > 0;
 
   // Fetch solicitacao from Supabase
   const { data: solicitacaoData } = useQuery({
@@ -269,6 +300,16 @@ const GerarOrdem = () => {
           });
           return;
         }
+
+    if (jaTemOC) {
+      const lista = ocsExistentes.map((p) => p.numero).join(', ');
+      toast({
+        title: ocsExistentes.length > 1 ? "Esta solicitação já tem ordens de compra" : "Esta solicitação já tem ordem de compra",
+        description: `${lista} — emitir outra consumiria o orçamento de novo. Para comprar o saldo de um recebimento parcial, use o pedido complementar na tela de Recebimento.`,
+        variant: "destructive"
+      });
+      return;
+    }
 
     // Etapa 169: sem NCM/IPI/codigo do fornecedor a OC nasce incompleta e ainda
     // exibia "Ordem Gerada!". Bloqueia quando o PIM falhou ou nao tem o produto.
@@ -655,6 +696,21 @@ const GerarOrdem = () => {
               <Separator className="my-4" />
 
               <div className="space-y-3">
+                {jaTemOC && (
+                  <div
+                    role="alert"
+                    className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+                  >
+                    {ocsExistentes.length > 1
+                      ? `Esta solicitação já tem ${ocsExistentes.length} ordens de compra: `
+                      : 'Esta solicitação já tem ordem de compra: '}
+                    <span className="font-mono font-medium">
+                      {ocsExistentes.map((p) => p.numero).join(', ')}
+                    </span>
+                    . Emitir outra consumiria o orçamento de novo. Para comprar o saldo de um
+                    recebimento parcial, use o pedido complementar na tela de Recebimento.
+                  </div>
+                )}
                 {avisoCatalogo && (
                   <div
                     role={pimBloqueia ? "alert" : "status"}
@@ -666,7 +722,7 @@ const GerarOrdem = () => {
                 <Button 
                   onClick={finalizarOrdem} 
                   className="w-full gap-2 gradient-primary h-12 text-lg"
-                  disabled={isSubmitting || !fornecedor.id || !selectedCotacao || !(solicitacao.valorUnitario > 0) || solicitacaoData?.status !== 'aprovada' || pimBloqueia}
+                  disabled={isSubmitting || !fornecedor.id || !selectedCotacao || !(solicitacao.valorUnitario > 0) || solicitacaoData?.status !== 'aprovada' || pimBloqueia || jaTemOC}
                                     title={pimBloqueia
                                       ? 'Catalogo PIM indisponivel ou produto sem vinculo: sem NCM, IPI e codigo do fornecedor a OC nao e emitida'
                                       : solicitacaoData && solicitacaoData.status !== 'aprovada'
