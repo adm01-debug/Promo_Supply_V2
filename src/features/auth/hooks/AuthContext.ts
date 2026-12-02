@@ -32,6 +32,8 @@ export interface AuthContextType {
    * usuario legitimo fora do sistema.
    */
   erroDadosDaConta: string | null;
+  /** Leitura dos dados da conta em voo (inclusive a nova tentativa). */
+  carregandoDadosDaConta: boolean;
   /** Tenta ler de novo os dados da conta depois de uma falha de leitura. */
   recarregarDadosDaConta: () => void;
   signIn: (

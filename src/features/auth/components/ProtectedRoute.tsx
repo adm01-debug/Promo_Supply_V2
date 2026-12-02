@@ -78,10 +78,13 @@ const FalhaAoLerConta = ({ mensagem }: { mensagem: string }) => {
 };
 
 export const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
-  const { user, loading, hasRole, mfaPendente, profile, tenantId, erroDadosDaConta } = useAuth();
+  const { user, loading, hasRole, mfaPendente, profile, tenantId, erroDadosDaConta, carregandoDadosDaConta } = useAuth();
   const location = useLocation();
 
-  if (loading) {
+  // J13-09: `carregandoDadosDaConta` entra junto com `loading` porque a nova
+  // tentativa do botao "Tentar de novo" roda com a sessao ja carregada: sem isso,
+  // o intervalo entre limpar o erro e a resposta cai em "sem empresa vinculada".
+  if (loading || carregandoDadosDaConta) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">

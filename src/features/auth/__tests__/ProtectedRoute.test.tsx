@@ -14,6 +14,7 @@ const authState: {
   profile: unknown;
   tenantId: string | null;
   erroDadosDaConta: string | null;
+  carregandoDadosDaConta: boolean;
 } = {
   loading: false,
   user: { id: 'u1' },
@@ -22,6 +23,7 @@ const authState: {
   profile: { user_id: 'u1' },
   tenantId: 't1',
   erroDadosDaConta: null,
+  carregandoDadosDaConta: false,
 };
 
 const recarregarDadosDaConta = vi.fn();
@@ -34,6 +36,7 @@ vi.mock('@/features/auth', () => ({
     profile: authState.profile,
     tenantId: authState.tenantId,
     erroDadosDaConta: authState.erroDadosDaConta,
+    carregandoDadosDaConta: authState.carregandoDadosDaConta,
     recarregarDadosDaConta,
     signOut,
     isAdmin: authState.role === 'admin',
@@ -72,6 +75,7 @@ describe('ProtectedRoute', () => {
     authState.profile = { user_id: 'u1' };
     authState.tenantId = 't1';
     authState.erroDadosDaConta = null;
+    authState.carregandoDadosDaConta = false;
     signOut.mockClear();
     recarregarDadosDaConta.mockClear();
   });
@@ -105,6 +109,23 @@ describe('ProtectedRoute', () => {
 
       expect(recarregarDadosDaConta).toHaveBeenCalledTimes(1);
       expect(signOut).not.toHaveBeenCalled();
+    });
+
+    // O botao limpa o erro e dispara a leitura; no intervalo ate a resposta,
+    // `profile` e `tenantId` seguem nulos e `loading` segue false. Sem marcar a
+    // leitura em voo, a tela que aparece nesse intervalo e justamente
+    // "Conta sem empresa vinculada" -- a afirmacao falsa que este fix combate.
+    it('durante a nova tentativa mostra carregando, nao "sem empresa vinculada"', () => {
+      authState.erroDadosDaConta = null;
+      authState.carregandoDadosDaConta = true;
+      authState.profile = null;
+      authState.tenantId = null;
+
+      renderAt();
+
+      expect(screen.queryByText('Conta sem empresa vinculada')).not.toBeInTheDocument();
+      expect(screen.queryByText('Nao foi possivel carregar sua conta')).not.toBeInTheDocument();
+      expect(screen.getByText('Carregando...')).toBeInTheDocument();
     });
 
     it('sem erro de leitura e sem vinculo, continua barrando por falta de empresa', () => {

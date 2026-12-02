@@ -112,6 +112,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   // conta sem empresa vinculada. A tela que barra por falta de vinculo precisa
   // dessa diferenca, senao uma falha transitoria tranca o usuario legitimo.
   const [erroDadosDaConta, setErroDadosDaConta] = useState<string | null>(null);
+  // J13-09: a leitura dos dados da conta esta em voo. Sem isso, o botao "Tentar
+  // de novo" limpava o erro e, no intervalo ate a resposta, `profile`/`tenantId`
+  // seguiam nulos: a ProtectedRoute mostrava "sem empresa vinculada" -- exatamente
+  // a tela falsa que esta correcao existe para evitar.
+  const [carregandoDadosDaConta, setCarregandoDadosDaConta] = useState(false);
   const [availableTenants, setAvailableTenants] = useState<Tenant[]>([]);
   const [selectedEmpresaId, setSelectedEmpresaIdState] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
@@ -146,6 +151,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     // Deduplicate: skip if already fetched for this user or currently fetching
     if (fetchedUserIdRef.current === userId || isFetchingRef.current) return;
     isFetchingRef.current = true;
+    setCarregandoDadosDaConta(true);
     // CRIT-C1/C8: snapshot generation at start; any signOut / user-switch
     // increments fetchGenerationRef and we discard the result silently.
     const gen = fetchGenerationRef.current;
@@ -165,13 +171,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return;
       }
 
-      // J13-09: os quatro erros ja eram logados um a um; agora tambem viram
-      // estado, para a UI poder dizer "nao deu para ler" em vez de "sem empresa".
+      // J13-09: o erro de leitura vira estado, para a UI poder dizer "nao deu para
+      // ler" em vez de "sem empresa".
+      //
+      // Só as duas leituras que DEFINEM o vinculo entram aqui: `profiles` e
+      // `current_tenant_id()`. Erro em `user_roles` ou em `user_tenants` continua
+      // degradando como sempre degradou (papel nulo barra apenas as rotas com
+      // papel exigido; lista de empresas vazia some do seletor do topo). Jogar as
+      // quatro no mesmo estado trancava o usuario fora de TODAS as rotas por uma
+      // falha que nao tem nada a ver com empresa.
       const falhas = [
         profileRes.error && 'perfil',
-        roleRes.error && 'papel',
         tenantIdRes.error && 'empresa',
-        availableTenantsRes.error && 'empresas disponiveis',
       ].filter(Boolean) as string[];
 
       if (profileRes.error) {
@@ -216,9 +227,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         );
       } else {
         setErroDadosDaConta(null);
-        // Marca como lido SO quando as quatro consultas responderam: com falha
-        // parcial, marcar aqui impediria qualquer nova tentativa (a deduplicacao
-        // no topo da funcao desiste quando o id ja consta).
+        // Marca como lido quando as duas leituras do vinculo responderam. Com
+        // falha nelas, NAO marcar aqui e o que permite uma nova tentativa (a
+        // deduplicacao no topo da funcao desiste quando o id ja consta). Falha em
+        // papel ou em empresas disponiveis nao impede marcar: elas degradam, e
+        // segurar a marca por causa delas faria o app reler os dados da conta a
+        // cada render.
         fetchedUserIdRef.current = userId;
       }
       logger.info('Auth user data loaded', { userId, role: roleRes.data?.role, tenantId: tenantIdRes.data, falhas: falhas.length });
@@ -227,6 +241,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setErroDadosDaConta('Nao foi possivel carregar os dados da sua conta.');
     } finally {
       isFetchingRef.current = false;
+      setCarregandoDadosDaConta(false);
     }
   }, []);
 
@@ -431,6 +446,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const userId = user?.id;
     if (!userId) return;
     fetchedUserIdRef.current = null;
+    // Ordem importa: marcar a leitura em voo ANTES de limpar o erro, senao o
+    // intervalo entre os dois estados renderiza "sem empresa vinculada".
+    setCarregandoDadosDaConta(true);
     setErroDadosDaConta(null);
     void fetchUserData(userId);
   }, [user?.id, fetchUserData]);
@@ -452,6 +470,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       loading,
       mfaPendente,
       erroDadosDaConta,
+      carregandoDadosDaConta,
       recarregarDadosDaConta,
       signIn,
       signUp,
@@ -473,6 +492,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       loading,
       mfaPendente,
       erroDadosDaConta,
+      carregandoDadosDaConta,
       recarregarDadosDaConta,
       signIn,
       signUp,
