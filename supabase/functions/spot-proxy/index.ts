@@ -6,6 +6,7 @@ import {
   pickPortalSession,
   type SpotSessionRow,
 } from "./sessions.ts";
+import { chaveEmpresaPedido, resolveTenantDoProjeto } from "./tenantPedido.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { getBreaker } from "../_shared/circuit_breaker.ts";
@@ -606,7 +607,12 @@ async function handleUpdateCartQty(supabase: ReturnType<typeof getSupabaseAdmin>
   return { success: res.status === 200 || res.status === 302 };
 }
 
-async function handleGetOrders(supabase: ReturnType<typeof getSupabaseAdmin>, year?: string, page?: string) {
+async function handleGetOrders(
+  supabase: ReturnType<typeof getSupabaseAdmin>,
+  tenantId: string | null,
+  year?: string,
+  page?: string,
+) {
   let url = `${SPOT_BASE}/${LANG}/clientes/encomendas/`;
   const params = new URLSearchParams();
   if (year) params.append("ano", year);
@@ -618,6 +624,11 @@ async function handleGetOrders(supabase: ReturnType<typeof getSupabaseAdmin>, ye
   const orders = parseOrdersFromHTML(html);
 
   if (orders.length > 0) {
+    // QA-051: sem esta chave, todo pedido que chegava primeiro pelo portal ficava
+    // com `tenant_id` nulo e invisivel para TODOS na tela, ate o cron do
+    // `spot-api` passar e atribuir. A empresa e a do chamador; se ele nao tem
+    // vinculo, cai na empresa unica do projeto.
+    const empresa = tenantId ?? (await resolveTenantDoProjeto(supabase));
     const cacheResults = await Promise.allSettled(
       orders.map((order) =>
         supabase.from("spot_pedidos").upsert(
@@ -632,6 +643,7 @@ async function handleGetOrders(supabase: ReturnType<typeof getSupabaseAdmin>, ye
             codigo_rastreamento: (order.tracking as string) || null,
             detalhes_url: (order.detailsUrl as string) || null,
             last_synced_at: new Date().toISOString(),
+            ...chaveEmpresaPedido(empresa),
           },
           { onConflict: "spot_order_id" }
         )
@@ -869,7 +881,7 @@ Deno.serve(async (req) => {
         );
         break;
       case "orders":
-        result = await handleGetOrders(supabase, readOrderYear(body.year), readOrderPage(body.page));
+        result = await handleGetOrders(supabase, tenantId, readOrderYear(body.year), readOrderPage(body.page));
         break;
       case "financial":
         result = await handleGetFinancialDocs(supabase);
