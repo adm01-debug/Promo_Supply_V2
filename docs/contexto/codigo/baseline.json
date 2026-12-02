@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e4204d216749430f8616237c6404ebf9751a9832",
+  "commit": "29c9403e957115ed508f23fc3841d470745de06e",
   "branch": "main",
-  "data_commit": "2026-12-01T23:22:06-03:00",
+  "data_commit": "2026-12-01T23:42:07-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "29c9403",
+    "data": "2026-12-01",
+    "assunto": "chore(db): sincronizar types.ts com o banco (#642)"
+   },
+   {
+    "sha": "f6fb6b1",
+    "data": "2026-12-01",
+    "assunto": "chore(repo): tira o deno.lock da main e ignora o arquivo gerado (#648)"
+   },
    {
     "sha": "e4204d2",
     "data": "2026-12-01",
@@ -121,23 +131,13 @@
     "sha": "130224e",
     "data": "2026-11-27",
     "assunto": "chore(deps): bump i18next from 26.7.2 to 27.2.4 (#481)"
-   },
-   {
-    "sha": "dd1ca83",
-    "data": "2026-11-26",
-    "assunto": "chore(ci): baseline de orfaos encolhe - FornecedorMobileCard agora e importado (#618)"
-   },
-   {
-    "sha": "a39fb00",
-    "data": "2026-11-26",
-    "assunto": "docs(ledger): etapa 207 passa a [x] e 163-166 passam a [!] (bloqueio por decisao de negocio em INT-01) (#617)"
    }
   ],
-  "arquivos_mudados_7d": 501,
+  "arquivos_mudados_7d": 502,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 222
+    "mudancas": 221
    },
    {
     "pasta": "src/components/compras",
@@ -180,10 +180,6 @@
     "mudancas": 25
    },
    {
-    "pasta": "src/features/auth",
-    "mudancas": 24
-   },
-   {
     "pasta": "src/pages/admin",
     "mudancas": 24
    },
@@ -194,12 +190,16 @@
    {
     "pasta": "src/components/security",
     "mudancas": 22
+   },
+   {
+    "pasta": "src/features/auth",
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 222
+    "mudancas": 221
    },
    {
     "arquivo": "AGENTS.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "bun.lock",
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/features/auth/hooks/useAuth.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
     "mudancas": 6
    },
@@ -296,16 +292,20 @@
    {
     "arquivo": "src/pages/historico/HistoricoCompras.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/pagamentos/Pagamentos.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 281
+    "commits": 280
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 13
+    "commits": 14
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1659,
+  "arquivos_total": 1658,
   "arquivos_codigo": 1007,
-  "linhas_codigo": 197185,
+  "linhas_codigo": 197203,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 9796
+   "linhas": 9814
   },
   "src/lib": {
    "arquivos": 71,
@@ -550,7 +550,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9737
+   "linhas": 9755
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -776,8 +776,7 @@
    "sourcing_responses",
    "spend_forecasts",
    "supplier_bonifications",
-   "tenants",
-   "xbz_pedidos"
+   "tenants"
   ],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [

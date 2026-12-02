@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e4204d2167` · branch `main` · 2026-12-02 02:26 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `29c9403e95` · branch `main` · 2026-12-02 02:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -166,7 +166,7 @@
 | `xbz_cores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `xbz_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `xbz_pedido_status_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `xbz_pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
+| `xbz_pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 34 colunas | migration |
 | `xbz_produto_fiscal` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `xbz_produtos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `audit_action_type` (enum) | create, update, delete, view, export, login, logout, approve, reject, cancel |  | banco |
@@ -417,6 +417,8 @@
 - `xbz_pedidos.status_logistico` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `xbz_pedidos.id_lote_debito_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `xbz_pedidos.lote_debito_status_cliente` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `xbz_pedidos.status_data` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `xbz_pedidos.status_retirada` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `xbz_carrinho_log.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `spot_api_sync_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.

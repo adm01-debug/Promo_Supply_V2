@@ -22388,6 +22388,7 @@
     "data_pagamento": "string | null",
     "data_status_lote_debito": "string | null",
     "entrega_tipo_nome": "string | null",
+    "expedicao_agendamento_id": "number | null",
     "id": "string",
     "id_lote_debito_status": "number | null",
     "id_status": "number | null",
@@ -22404,9 +22405,12 @@
     "pessoa_razao_social": "string | null",
     "produto_codigo_xbz": "string | null",
     "produto_nome": "string | null",
+    "pronto_para_retirada": "boolean | null",
     "quantidade": "number | null",
     "raw": "NonNullable<Json>",
+    "status_data": "string | null",
     "status_logistico": "string | null",
+    "status_retirada": "number | null",
     "tenant_id": "string",
     "transportadora_nome": "string | null",
     "updated_at": "string",
@@ -22415,12 +22419,7 @@
     "valor_total": "number | null"
    },
    "drift": {
-    "so_na_migration": [
-     "status_retirada",
-     "pronto_para_retirada",
-     "expedicao_agendamento_id",
-     "status_data"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 0,

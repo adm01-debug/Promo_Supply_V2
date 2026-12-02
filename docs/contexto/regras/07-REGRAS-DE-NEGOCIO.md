@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e4204d2167` · branch `main` · 2026-12-02 02:26 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `29c9403e95` · branch `main` · 2026-12-02 02:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -859,6 +859,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `xbz_pedidos` | `status_logistico` | **livre (sem enum/CHECK)** |  |
 | `xbz_pedidos` | `id_lote_debito_status` | **livre (sem enum/CHECK)** |  |
 | `xbz_pedidos` | `lote_debito_status_cliente` | **livre (sem enum/CHECK)** |  |
+| `xbz_pedidos` | `status_data` | **livre (sem enum/CHECK)** |  |
+| `xbz_pedidos` | `status_retirada` | **livre (sem enum/CHECK)** |  |
 | `xbz_carrinho_log` | `response_status` | **livre (sem enum/CHECK)** |  |
 | `spot_api_sync_log` | `status` | **livre (sem enum/CHECK)** | `success` |
 | `supplier_documents` | `status` | **livre (sem enum/CHECK)** |  |
