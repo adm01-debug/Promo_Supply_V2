@@ -48,6 +48,18 @@
 -- obrigatoria para cada tabela existente. O resultado de seguranca e identico.
 -- ----------------------------------------------------------------------------
 
+-- `telemetry_logs` e tabela PERMANENTE (criada pelas migrations de 07/2026 e viva em
+-- producao), nao tabela de arquivo com nome de mes. Por isso ela fica LITERAL aqui: o
+-- guard src/tests/security/rls-tenant-isolation-restrictive.test.ts le o TEXTO das
+-- migrations para provar que a policy e RESTRICTIVE, e texto gerado por format() ele nao ve.
+DROP POLICY IF EXISTS tenant_isolation_telemetry_logs ON public.telemetry_logs;
+CREATE POLICY tenant_isolation_telemetry_logs ON public.telemetry_logs AS RESTRICTIVE FOR ALL TO authenticated
+  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
+  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
+
+-- As 12 abaixo sao tabelas de ARQUIVO com nome derivado de mes. Elas nascem com nome
+-- dependente da data (20260712222955) e a migration posterior 20261128231000 as APAGA,
+-- entao exigi-las por nome fixo era o que travava o replay. Aqui, inexistente e pulada.
 DO $aplica$
 DECLARE
   v_tabela   text;
@@ -58,7 +70,7 @@ DECLARE
 BEGIN
   FOREACH v_tabela IN ARRAY ARRAY[
     'audit_logs_202605', 'audit_logs_202606', 'audit_logs_202607', 'audit_logs_202608',
-    'audit_logs_202609', 'audit_logs_legacy_20260712', 'telemetry_logs',
+    'audit_logs_202609', 'audit_logs_legacy_20260712',
     'telemetry_logs_202605', 'telemetry_logs_202606', 'telemetry_logs_202607',
     'telemetry_logs_202608', 'telemetry_logs_202609', 'telemetry_logs_legacy_20260712'
   ] LOOP
@@ -94,7 +106,7 @@ DECLARE
 BEGIN
   FOREACH v_tabela IN ARRAY ARRAY[
     'audit_logs_202605', 'audit_logs_202606', 'audit_logs_202607', 'audit_logs_202608',
-    'audit_logs_202609', 'audit_logs_legacy_20260712', 'telemetry_logs',
+    'audit_logs_202609', 'audit_logs_legacy_20260712',
     'telemetry_logs_202605', 'telemetry_logs_202606', 'telemetry_logs_202607',
     'telemetry_logs_202608', 'telemetry_logs_202609', 'telemetry_logs_legacy_20260712'
   ] LOOP

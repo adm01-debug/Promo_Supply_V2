@@ -14,6 +14,15 @@ import { join, resolve } from "node:path";
 
 const MIGRATIONS_DIR = resolve(process.cwd(), "supabase/migrations");
 
+// As 12 tabelas de ARQUIVO de auditoria/telemetria (audit_logs_2026xx,
+// telemetry_logs_2026xx e as *_legacy_20260712) sairam desta lista em 02/12/2026: a
+// migration 20261128231000_remove_tabelas_orfas_de_particionamento APAGOU todas elas
+// (eram orfas, de 0 a 560 linhas), e medido em producao na mesma data nenhuma existe.
+// Exigir policy RESTRICTIVE para tabela que nao existe e cobrar codigo morto -- e era
+// justamente a lista fixa de nomes de mes que travava o replay do historico
+// (ver o cabecalho de 20261128180000_rls_logs_arquivo_tenant.sql).
+// `telemetry_logs` CONTINUA na lista: e tabela permanente, existe, e a policy dela segue
+// declarada LITERALMENTE naquela migration para este guard poder ler.
 const TABELAS_RESTRICTIVE = [
   "active_sessions",
   "approval_delegations",
@@ -23,12 +32,6 @@ const TABELAS_RESTRICTIVE = [
   "approval_workflows",
   "auction_bids",
   "audit_logs",
-    "audit_logs_202605",
-    "audit_logs_202606",
-    "audit_logs_202607",
-    "audit_logs_202608",
-    "audit_logs_202609",
-    "audit_logs_legacy_20260712",
   "budget_transactions",
   "categorias",
   "category_strategies",
@@ -79,12 +82,6 @@ const TABELAS_RESTRICTIVE = [
   "supplier_documents",
   "supplier_qualification_scores",
     "telemetry_logs",
-    "telemetry_logs_202605",
-    "telemetry_logs_202606",
-    "telemetry_logs_202607",
-    "telemetry_logs_202608",
-    "telemetry_logs_202609",
-    "telemetry_logs_legacy_20260712",
   "workflow_approvals",
   "workflow_audit_log",
   "workflow_edges",
