@@ -21,7 +21,7 @@ import { ReverseAuctionRoom } from '@/components/licitacoes/ReverseAuctionRoom';
 
 export default function Licitacoes() {
   const { licitacoes, isLoading, createLicitacao, updateLicitacao, deleteLicitacao } = useLicitacoes();
-  const { fornecedores } = useFornecedores();
+  const { fornecedores, loading: fornecedoresLoading, error: fornecedoresError } = useFornecedores();
   const [search, setSearch] = useState('');
   const [filterStatus, setFilterStatus] = useState('todos');
   const [createOpen, setCreateOpen] = useState(false);
@@ -83,9 +83,13 @@ export default function Licitacoes() {
       />
 
       {activeAuctionId && licitacoes.find(l => l.id === activeAuctionId) ? (
-        <ReverseAuctionRoom 
-          licitacao={licitacoes.find(l => l.id === activeAuctionId)!} 
-          userFornecedorId={fornecedores[0]?.id} // For demo purposes, use first supplier
+        <ReverseAuctionRoom
+          licitacao={licitacoes.find(l => l.id === activeAuctionId)!}
+          // J11-16: nao existe vinculo usuario->fornecedor no banco, logo a sala
+          // exige escolha explicita de quem esta lancando (sem padrao silencioso).
+          fornecedores={fornecedores}
+          fornecedoresLoading={fornecedoresLoading}
+          fornecedoresErro={!!fornecedoresError}
         />
       ) : (
         <>
