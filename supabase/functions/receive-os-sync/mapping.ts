@@ -92,6 +92,12 @@ export interface SolicitacaoDraft {
   observacoes: string;
   tenant_id: string;
   external_ref: string;
+  /**
+   * Quem pediu. `null` quando o payload nao trouxe `solicitante_email` ou
+   * quando esse e-mail nao tem perfil neste banco -- a entrega nao pode
+   * parar por isso, mas a solicitacao fica sem dono e sem notificacao.
+   */
+  solicitante_id: string | null;
 }
 
 export class OsPayloadError extends Error {
@@ -125,7 +131,7 @@ export function validateOsPayload(payload: OsPayload): { osId: string; quantidad
 
 export function buildSolicitacaoDraft(
   payload: OsPayload,
-  opts: { numero?: string | null; tenantId: string },
+  opts: { numero?: string | null; tenantId: string; solicitanteId?: string | null },
 ): SolicitacaoDraft {
   const { osId, quantidade: qtd } = validateOsPayload(payload);
   const osNumber = text(payload.os_number, 120)!;
@@ -171,6 +177,7 @@ export function buildSolicitacaoDraft(
     observacoes: observacoesPartes.join(" | ").slice(0, 2000),
     tenant_id: opts.tenantId,
     external_ref: osId,
+    solicitante_id: opts.solicitanteId ?? null,
   };
 }
 /** Linha pronta para `.insert()`; o Record evita cast no handler. */

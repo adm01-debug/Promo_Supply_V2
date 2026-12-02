@@ -110,6 +110,35 @@ async function resolveTenantId(
   return null;
 }
 
+/**
+ * Quem pediu. O payload traz `solicitante_email`, mas ate aqui ele servia so
+ * para descobrir o tenant: toda solicitacao criada por este receptor nascia com
+ * `solicitante_id` NULL -- sem dono, sem aparecer em "minhas solicitacoes" e
+ * sem destinatario para as notificacoes de SLA/aprovacao. A busca e
+ * independente da resolucao de tenant porque quando o payload manda
+ * `tenant_id` explicito aquela busca nem acontece.
+ *
+ * Fail-open: e-mail ausente ou sem perfil devolve null e a entrega segue --
+ * recusar o webhook por causa do dono seria perder a demanda de compra.
+ */
+async function resolveSolicitanteId(
+  admin: SupabaseClient,
+  payload: OsPayload,
+): Promise<string | null> {
+  const email = typeof payload.solicitante_email === "string" ? payload.solicitante_email.trim() : "";
+  if (!email) return null;
+  const { data, error } = await admin
+    .from("profiles")
+    .select("id")
+    .eq("email", email)
+    .maybeSingle();
+  if (error) {
+    console.error("receive-os-sync: falha ao resolver solicitante por e-mail", error.message);
+    return null;
+  }
+  return (data?.id as string | undefined) ?? null;
+}
+
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
 
@@ -185,7 +214,8 @@ serve(async (req) => {
       );
     }
 
-    const { id, numero } = await createSolicitacao(admin, payload, tenantId);
+    const solicitanteId = await resolveSolicitanteId(admin, payload);
+    const { id, numero } = await createSolicitacao(admin, payload, tenantId, solicitanteId);
 
     const response = {
       ok: true,
