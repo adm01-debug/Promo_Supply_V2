@@ -345,13 +345,16 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
 interface Step3Props extends StepProps {
   budgetCheck: BudgetCheckResult | null;
   isCheckingBudget: boolean;
-  checkBudget: () => Promise<void>;
+  /** Devolve o saldo para quem precisa decidir na hora; `null` = nao deu para checar. */
+  checkBudget: () => Promise<BudgetCheckResult | null>;
+  /** QA J1-07: a ultima consulta de saldo falhou. Diferente de "nao checado". */
+  checagemDeSaldoFalhou: boolean;
   isCompressing: boolean;
   handleFileUpload: (e: React.ChangeEvent<HTMLInputElement>) => void;
   removeFile: (index: number) => void;
 }
 
-export function Step3Values({ formData, errors, updateField, budgetCheck, isCheckingBudget, checkBudget, isCompressing, handleFileUpload, removeFile }: Step3Props) {
+export function Step3Values({ formData, errors, updateField, budgetCheck, isCheckingBudget, checkBudget, checagemDeSaldoFalhou, isCompressing, handleFileUpload, removeFile }: Step3Props) {
   const { costCenters, loadingCostCenters } = useSolicitacoes();
 
   return (
@@ -391,9 +394,16 @@ export function Step3Values({ formData, errors, updateField, budgetCheck, isChec
           
           {formData.costCenterId && formData.valorEstimado > 0 && (
             <div className="space-y-4">
-              <Button type="button" variant="outline" size="sm" onClick={checkBudget} disabled={isCheckingBudget} className="w-full mt-1 border-violet-500/20 hover:bg-violet-500/5">
+              <Button type="button" variant="outline" size="sm" onClick={() => { void checkBudget(); }} disabled={isCheckingBudget} className="w-full mt-1 border-violet-500/20 hover:bg-violet-500/5">
                 {isCheckingBudget ? <><Loader2 className="w-3 h-3 mr-1 animate-spin" /> Verificando...</> : <><ShieldCheck className="w-3 h-3 mr-1" /> Verificar Orçamento Neural</>}
               </Button>
+
+              {checagemDeSaldoFalhou && (
+                <p role="alert" className="text-xs text-destructive flex items-start gap-1">
+                  <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" />
+                  Não foi possível conferir o saldo deste centro de custo. Tente de novo: a solicitação não pode ser enviada sem essa conferência.
+                </p>
+              )}
 
               {budgetCheck && (
                 <div className="space-y-3 animate-in fade-in slide-in-from-bottom-2 duration-500">
