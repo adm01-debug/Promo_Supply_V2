@@ -148,7 +148,10 @@ export function PasskeyManager() {
                   <ul className="list-disc list-inside space-y-1 text-muted-foreground">
                     <li>Seu dispositivo solicitará autenticação biométrica</li>
                     <li>Uma chave segura será criada e armazenada no dispositivo</li>
-                    <li>Você poderá fazer login sem senha usando esta passkey</li>
+                    <li>
+                      O login por passkey <strong>ainda não funciona</strong>: a chave fica registrada para
+                      quando a verificação de assinatura no servidor entrar. Continue entrando com e-mail/senha.
+                    </li>
                   </ul>
                 </div>
               </div>
