@@ -33,7 +33,7 @@ const AccessDenied = ({ to }: { to: string }) => {
 };
 
 export const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
-  const { user, loading, hasRole } = useAuth();
+  const { user, loading, hasRole, mfaPendente } = useAuth();
   const location = useLocation();
 
   if (loading) {
@@ -47,7 +47,10 @@ export const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) 
     );
   }
 
-  if (!user) {
+  // Fix MFA: `mfaPendente` e sessao autenticada so com senha (aal1) de quem tem
+  // fator verificado. Vale como "sem sessao" aqui: o app nao renderiza antes do
+  // codigo, inclusive se a pagina for recarregada no meio do passo.
+  if (!user || mfaPendente) {
     // QA-043: guarda a rota de origem para o login devolver o usuario ao lugar
     // onde ele estava. Vai no state do router, nao em localStorage - morre com
     // a navegacao e nao vaza entre contas na mesma maquina.

@@ -32,6 +32,19 @@ depois da ação), não na UI — o sintoma original era a interface confirmar o
 - **Passkey** (`webauthn-*`): a auditoria de 16/08/2026 dizia que o bypass "se arma sozinho no primeiro
   registro"; hoje a autenticação é fail-closed explícito
   (`supabase/functions/webauthn-authenticate/index.ts:178`). Mexeu em login/MFA → releia esse trecho antes.
+- **Portão de MFA no login** (`src/lib/mfaSessao.ts`, `src/features/auth/hooks/useAuth.tsx`,
+  `ProtectedRoute.tsx`): quem tem **fator verificado em `auth.mfa_factors`** só entra depois do código
+  de 6 dígitos — a decisão vem do AAL (`nextLevel === 'aal2' && currentLevel !== 'aal2'`), nunca do
+  espelho `public.mfa_settings`. A tela de Segurança lê a **mesma** fonte (`mfa.listFactors()`, só
+  `status = 'verified'`), então o botão "Desativar MFA" existe sempre que o portão estiver ligado.
+  Espelho desatualizado não prende ninguém; só o fator decide.
+  **Não há código de recuperação** (removido na QA-034) e **nenhuma edge trata MFA**
+  (`grep -rn mfa supabase/functions/` = 0). Usuário que perde o autenticador sem desativar antes só
+  volta pela remoção manual do fator: no painel do Supabase `lmypcdfsrgfftzhxawao`, Authentication →
+  Users → o usuário → remover o fator MFA (ou `delete from auth.mfa_factors where user_id = '<uuid>'`
+  com `service_role`). É ação do dono, destrutiva e sem volta — e, enquanto isso, a tela de login diz
+  exatamente isso ao usuário, sem prometer admin que não existe. Fator verificado em produção hoje: **0**
+  (12 usuários, medido em 02/12/2026).
 - **KPIs do Dashboard** deixaram de ser literais: `src/hooks/useDashboardKPIs.ts:141` usa
   `Number(sla.avgSla ?? 0)` da RPC de SLA (migration `20261123093000_sla_real_no_dashboard.sql`). A regra
   geral continua: número na tela não prova query — confira a origem antes de "corrigir" um KPI.
