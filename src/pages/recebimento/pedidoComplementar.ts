@@ -26,8 +26,17 @@ export interface ComplementaryResult {
   created: boolean;
   numero?: string;
   itemCount?: number;
-  reason?: "no-pending" | "no-tenant" | "error";
+  reason?: "no-pending" | "no-tenant" | "duplicate" | "error";
   error?: string;
+}
+
+/**
+ * Marca do pedido complementar em `pedidos.observacoes`. E o unico vinculo com o
+ * pedido original (nao existe coluna `pedido_origem_id`), entao a mesma string
+ * serve para gravar e para procurar um complementar ja existente.
+ */
+export function complementaryObservation(numeroOriginal: string): string {
+  return `Pedido complementar ref. ${numeroOriginal} - saldo de recebimento parcial`;
 }
 
 export async function createComplementaryOrder(
@@ -54,6 +63,24 @@ export async function createComplementaryOrder(
       return { created: false, reason: "no-tenant" };
     }
 
+    // Salvar duas vezes o mesmo recebimento parcial gerava um segundo complementar com
+    // o mesmo saldo: a empresa comprava o dobro e o fornecedor recebia duas ordens.
+    const marca = complementaryObservation(order.numero);
+    const { data: jaExiste, error: duplicadoError } = await supabase
+      .from("pedidos")
+      .select("numero")
+      .like("observacoes", `${marca}%`)
+      .limit(1)
+      .maybeSingle();
+
+    // Falha na checagem aborta: comprar em dobro e pior do que nao gerar o complementar.
+    if (duplicadoError) {
+      return { created: false, reason: "error", error: duplicadoError.message };
+    }
+    if (jaExiste) {
+      return { created: false, reason: "duplicate", numero: jaExiste.numero ?? undefined };
+    }
+
     const total = lines.reduce((sum, line) => sum + line.valor_total, 0);
 
     const { data: numData } = await supabase.rpc("generate_sequential_number", {
@@ -72,7 +99,7 @@ export async function createComplementaryOrder(
         valor_total: total,
         condicao_pagamento: original.condicao_pagamento,
         endereco_entrega: original.endereco_entrega,
-        observacoes: `Pedido complementar ref. ${order.numero} - saldo de recebimento parcial`,
+        observacoes: marca,
         data_previsao: defaultForecastDate(),
         tenant_id: original.tenant_id,
         organization_id: original.organization_id,

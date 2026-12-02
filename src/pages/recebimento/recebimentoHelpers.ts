@@ -27,7 +27,13 @@ export interface OrderItem {
 export interface ReceivingEntry {
   pedido_id: string;
   pedido_numero: string;
-  items: { item_id: string; quantidade_recebida: number; observacao: string }[];
+  /**
+   * `quantidade_base` e a quantidade que estava no banco quando o formulario abriu:
+   * o UPDATE compara contra ela (compare-and-set) para nao sobrescrever a conferencia
+   * de outro recebedor. Entradas gravadas antes desta versao nao tem o campo
+   * (`undefined`) e seguem sem comparacao, para nao travar a fila ja no localStorage.
+   */
+  items: { item_id: string; quantidade_recebida: number; observacao: string; quantidade_base?: number | null }[];
   observacao_geral: string;
   timestamp: string;
   synced: boolean;
@@ -206,6 +212,7 @@ export async function aplicarStatusRecebimento(
 export type AtualizarItem = (
   itemId: string,
   quantidade: number,
+  quantidadeBase?: number | null,
 ) => Promise<{ data: unknown[] | null; error: { message: string } | null }>;
 
 /**
@@ -215,14 +222,23 @@ export type AtualizarItem = (
  * mensagem do primeiro item que nao gravou, ou null quando todos gravaram.
  */
 export async function gravarItensRecebidos(
-  items: { item_id: string; quantidade_recebida: number }[],
+  items: { item_id: string; quantidade_recebida: number; quantidade_base?: number | null }[],
   atualizarItem: AtualizarItem,
 ): Promise<string | null> {
   for (const item of items) {
-    const { data, error } = await atualizarItem(item.item_id, item.quantidade_recebida);
+    const { data, error } = await atualizarItem(
+      item.item_id,
+      item.quantidade_recebida,
+      item.quantidade_base,
+    );
     if (error) return `Item ${item.item_id}: ${error.message}`;
     if (!data || data.length === 0) {
-      return `Item ${item.item_id}: nenhuma linha atualizada (sem permissao ou fora da empresa)`;
+      // Com `quantidade_base` o UPDATE tambem casa 0 linhas quando outro recebedor
+      // gravou no meio da conferencia: a quantidade dele fica no banco e esta entrada
+      // volta para a fila em vez de sobrescrever a contagem alheia.
+      return item.quantidade_base === undefined
+        ? `Item ${item.item_id}: nenhuma linha atualizada (sem permissao ou fora da empresa)`
+        : `Item ${item.item_id}: a quantidade recebida mudou no banco desde a abertura do pedido (outra conferencia) ou a linha esta fora da sua empresa — recarregue o pedido`;
     }
   }
   return null;

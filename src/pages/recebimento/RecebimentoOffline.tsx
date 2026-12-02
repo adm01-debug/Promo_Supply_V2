@@ -43,13 +43,33 @@ import { createComplementaryOrder } from "./pedidoComplementar";
 const atualizarPedido = async (pedidoId: string, campos: CamposStatusPedido) =>
   await supabase.from("pedidos").update(campos).eq("id", pedidoId);
 
-/** `.select("id")` devolve as linhas afetadas: 0 linhas = a RLS filtrou em silencio. */
-const atualizarItem = async (itemId: string, quantidade: number) =>
-  await supabase
+/**
+ * `.select("id")` devolve as linhas afetadas: 0 linhas = a RLS filtrou em silencio.
+ *
+ * `quantidadeBase` e a quantidade que estava no banco quando a conferencia abriu. Com
+ * ela o UPDATE vira compare-and-set: se outro recebedor gravou nesse meio tempo, o
+ * filtro nao casa, 0 linhas voltam e a contagem dele fica no banco. Sem a trava, o
+ * valor absoluto da tela apagava a quantidade do outro conferente (o ultimo a salvar
+ * vencia) e `pedido_itens` nao esta na publication do realtime, entao nenhuma das duas
+ * telas via a gravacao da outra.
+ */
+const atualizarItem = async (
+  itemId: string,
+  quantidade: number,
+  quantidadeBase?: number | null,
+) => {
+  const alvo = supabase
     .from("pedido_itens")
     .update({ quantidade_recebida: quantidade })
-    .eq("id", itemId)
-    .select("id");
+    .eq("id", itemId);
+  const comTrava =
+    quantidadeBase === undefined
+      ? alvo
+      : quantidadeBase === null
+        ? alvo.is("quantidade_recebida", null)
+        : alvo.eq("quantidade_recebida", quantidadeBase);
+  return await comTrava.select("id");
+};
 
 export default function RecebimentoOffline() {
   const { user } = useAuth();
@@ -192,6 +212,8 @@ export default function RecebimentoOffline() {
         item_id: item.id,
         quantidade_recebida: receivedQty[item.id] || 0,
         observacao: itemNotes[item.id] || "",
+        // Base do compare-and-set: o que o banco tinha quando este pedido foi aberto.
+        quantidade_base: item.quantidade_recebida ?? null,
       })),
       observacao_geral: generalNote,
       timestamp: new Date().toISOString(),
@@ -240,6 +262,10 @@ export default function RecebimentoOffline() {
           const result = await createComplementaryOrder(selectedOrder, receivedQty);
           if (result.created) {
             toast.info(`Pedido complementar ${result.numero} criado com ${result.itemCount} item(ns) pendente(s)`);
+          } else if (result.reason === "duplicate") {
+            toast.warning(
+              `Pedido complementar nao gerado: o saldo deste pedido ja virou o complementar ${result.numero ?? "existente"}`,
+            );
           } else if (result.reason === "no-tenant") {
             toast.warning("Pedido complementar nao gerado: pedido original sem empresa definida");
           } else if (result.reason === "error") {
@@ -267,6 +293,27 @@ export default function RecebimentoOffline() {
     setSaving(false);
   }, [selectedOrder, receivedQty, itemNotes, generalNote, isOnline, isComplete, totalReceived, offlineEntries, fetchOrders, generateComplementary]);
 
+  /**
+   * Dados minimos do pedido para o sync: quantidade pedida (para decidir o status) e
+   * observacoes atuais (o recebimento acrescenta em vez de substituir).
+   */
+  const buscarPedidoParaSync = useCallback(async (pedidoId: string) => {
+    const { data, error } = await supabase
+      .from("pedidos")
+      .select("status, observacoes, pedido_itens(id, quantidade)")
+      .eq("id", pedidoId)
+      .maybeSingle();
+    if (error || !data) return null;
+    return {
+      status: data.status as string,
+      observacoes: (data.observacoes as string | null) ?? null,
+      itens: ((data.pedido_itens || []) as Array<{ id: string; quantidade: number }>).map(i => ({
+        id: i.id,
+        quantidade: i.quantidade,
+      })),
+    };
+  }, []);
+
   // Auto-sync when coming back online
   const syncOfflineEntries = useCallback(async () => {
     const unsynced = offlineEntries.filter(e => !e.synced);
@@ -280,22 +327,35 @@ export default function RecebimentoOffline() {
         const erroItens = await gravarItensRecebidos(entry.items, atualizarItem);
         if (erroItens) throw new Error(erroItens);
 
-        const order = orders.find(o => o.id === entry.pedido_id);
-        // Sem o pedido em memoria nao da para comparar quantidade pedida x recebida:
-        // nesse caso o status fica como esta em vez de arriscar um "entregue".
-        const newStatus = order
-          ? statusFromReceived(order.itens, Object.fromEntries(entry.items.map(i => [i.item_id, i.quantidade_recebida])))
-          : undefined;
+        const emMemoria = orders.find(o => o.id === entry.pedido_id);
+        // O sync roda na montagem, quando `orders` ainda esta vazio (fetchOrders e
+        // assincrono): sem buscar o pedido no banco o bloco abaixo era pulado e a
+        // entrada era marcada como sincronizada com as observacoes e o status perdidos.
+        const pedido = emMemoria
+          ? {
+              status: emMemoria.status,
+              observacoes: emMemoria.observacoes ?? null,
+              itens: emMemoria.itens as Array<{ id: string; quantidade: number }>,
+            }
+          : await buscarPedidoParaSync(entry.pedido_id);
+        if (!pedido) {
+          throw new Error(`Pedido ${entry.pedido_numero} nao encontrado para gravar status e observacoes`);
+        }
+
+        const newStatus = statusFromReceived(
+          pedido.itens,
+          Object.fromEntries(entry.items.map(i => [i.item_id, i.quantidade_recebida])),
+        );
         if (newStatus) {
           const erroStatus = await aplicarStatusRecebimento(
             atualizarPedido,
             entry.pedido_id,
-            (order as PendingOrder).status,
+            pedido.status,
             newStatus,
             buildReceivingObservation(
               Object.fromEntries(entry.items.map(i => [i.item_id, i.observacao])),
               entry.observacao_geral,
-              order?.observacoes ?? null,
+              pedido.observacoes,
             ),
           );
           if (erroStatus) throw new Error(erroStatus);
@@ -317,8 +377,13 @@ export default function RecebimentoOffline() {
       toast.success(`${syncedCount} recebimento(s) sincronizado(s)!`);
       fetchOrders();
     }
+    // Entrada que nao gravou status/observacoes continua na fila: sem este aviso o
+    // conferente nao sabia que a conferencia ainda nao chegou ao pedido.
+    if (unsynced.length > syncedCount) {
+      toast.warning(`${unsynced.length - syncedCount} recebimento(s) ainda na fila — tente sincronizar de novo`);
+    }
     setSyncing(false);
-  }, [offlineEntries, isOnline, fetchOrders, orders]);
+  }, [offlineEntries, isOnline, fetchOrders, orders, buscarPedidoParaSync]);
 
   useEffect(() => {
     if (isOnline && offlineEntries.some(e => !e.synced)) {
