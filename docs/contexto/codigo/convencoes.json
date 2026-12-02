@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(catalogo): tira o MainLayout duplicado da tela do catalogo XBZ (#651)",
    "security(deps): fecha CVE-2026-140006 do minimatch sem quebrar o precache do PWA (#650)",
    "chore(repo): ignora os worktrees transitorios do agente (#649)",
    "chore(db): sincronizar types.ts com o banco (#642)",
-   "chore(repo): tira o deno.lock da main e ignora o arquivo gerado (#648)",
-   "fix(os-sync): solicitacao vinda da OS nasce com dono, nao com NULL (#647)"
+   "chore(repo): tira o deno.lock da main e ignora o arquivo gerado (#648)"
   ]
  },
  "pr_template": null,

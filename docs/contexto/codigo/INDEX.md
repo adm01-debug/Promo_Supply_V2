@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bcfafc568a5838379ad41b5e503e7bf9fad713ea` (2026-12-02T01:49:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `88d38191c8eb01b20b4550ba2880092942470cd0` (2026-12-02T02:06:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1658 |
 | arquivos_codigo | 1007 |
-| linhas_codigo | 197203 |
+| linhas_codigo | 197200 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -87,7 +87,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/auth | 0 | 2 | 2 | 5 | 3 | 5 |
 | pages/catalogo-produtos | 1 | 1 | 1 | 5 | 1 | 8 |
 | pages/catalogo-spot | 0 | 0 | 6 | 88 | 11 | 56 |
-| pages/catalogo-xbz | 0 | 0 | 11 | 83 | 10 | 55 |
+| pages/catalogo-xbz | 0 | 0 | 11 | 5 | 3 | 0 |
 | pages/configuracoes | 1 | 1 | 1 | 81 | 9 | 55 |
 | pages/dashboard | 2 | 1 | 2 | 29 | 3 | 27 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
@@ -408,6 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-02 `88d3819` fix(catalogo): tira o MainLayout duplicado da tela do catalogo XBZ (#651)
 - 2026-12-02 `bcfafc5` security(deps): fecha CVE-2026-140006 do minimatch sem quebrar o precache do PWA (#650)
 - 2026-12-02 `5ec9e2e` chore(repo): ignora os worktrees transitorios do agente (#649)
 - 2026-12-01 `29c9403` chore(db): sincronizar types.ts com o banco (#642)
@@ -422,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `ee9ccf6` chore(deps): consolida 5 bumps do dependabot com os dois lockfiles em sincronia (#639)
 - 2026-12-01 `1530a92` fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)
 - 2026-12-01 `3dc3b32` chore(db): sincronizar types.ts com o banco [auto] (#636)
-- 2026-12-01 `f797066` fix(types): grava filtros e layout como JSON não nulo (destrava o types-sync) (#635)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

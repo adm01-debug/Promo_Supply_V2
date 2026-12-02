@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 656,
- "arestas": 2926,
+ "arestas": 2925,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -229,14 +229,14 @@
    "importado_por": 1
   },
   {
-   "modulo": "features/layout",
-   "depende_de": 15,
-   "importado_por": 23
-  },
-  {
    "modulo": "integrations/supabase",
    "depende_de": 0,
    "importado_por": 38
+  },
+  {
+   "modulo": "features/layout",
+   "depende_de": 15,
+   "importado_por": 22
   },
   {
    "modulo": "components/compras",

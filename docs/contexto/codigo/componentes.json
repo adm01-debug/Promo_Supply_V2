@@ -3892,7 +3892,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 10,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -4620,7 +4620,7 @@
     "CatalogoXbz"
    ],
    "export_default": "CatalogoXbz",
-   "linhas": 144,
+   "linhas": 141,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useXbzIntegration"

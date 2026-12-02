@@ -2707,7 +2707,6 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/tabs.tsx",
-   "src/features/layout/components/MainLayout.tsx",
    "src/hooks/useXbzIntegration.ts",
    "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
