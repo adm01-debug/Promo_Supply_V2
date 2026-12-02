@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "85077aa9db38532628ceed55a76c81cf303905e8",
+  "commit": "f7e30a8f489b66e9bfb9592fe6f3285b03f41e8d",
   "branch": "main",
-  "data_commit": "2026-12-01T22:18:09-03:00",
+  "data_commit": "2026-12-01T22:56:43-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "f7e30a8",
+    "data": "2026-12-01",
+    "assunto": "fix(sistema): fecha RLS global, guard de workflow, paginacao e janela analitica (#645)"
+   },
    {
     "sha": "85077aa",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "130cb6f",
     "data": "2026-11-26",
     "assunto": "chore(db): remove as 12 tabelas orfas do particionamento abandonado (#615)"
-   },
-   {
-    "sha": "4d59524",
-    "data": "2026-11-26",
-    "assunto": "docs(ledger): etapas 090/092/137/138 passam a [x] (PR #599 mergeada e migrations aplicadas em producao) (#614)"
    }
   ],
-  "arquivos_mudados_7d": 477,
+  "arquivos_mudados_7d": 492,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/compras",
-    "mudancas": 217
+    "mudancas": 219
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,26 +153,26 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 41
-   },
-   {
-    "pasta": "src/features/solicitacoes",
-    "mudancas": 28
+    "mudancas": 43
    },
    {
     "pasta": "src/pages/catalogo-spot",
+    "mudancas": 31
+   },
+   {
+    "pasta": "src/features/solicitacoes",
     "mudancas": 28
    },
    {
@@ -188,11 +188,11 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/components/security",
+    "pasta": "src/components/pagamentos",
     "mudancas": 22
    },
    {
-    "pasta": "src/pages/pedidos",
+    "pasta": "src/components/security",
     "mudancas": 22
    }
   ],
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1648,
-  "arquivos_codigo": 1001,
-  "linhas_codigo": 196653,
+  "arquivos_total": 1656,
+  "arquivos_codigo": 1007,
+  "linhas_codigo": 197079,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 95,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 396,
+  "migrations": 397,
   "cron_jobs": 80,
-  "testes": 347,
+  "testes": 351,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 102
@@ -427,8 +427,8 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 292,
-   "linhas": 53122
+   "arquivos": 293,
+   "linhas": 53227
   },
   "src/features": {
    "arquivos": 105,
@@ -436,7 +436,7 @@
   },
   "src/hooks": {
    "arquivos": 107,
-   "linhas": 18357
+   "linhas": 18242
   },
   "src/i18n": {
    "arquivos": 3,
@@ -447,16 +447,16 @@
    "linhas": 9796
   },
   "src/lib": {
-   "arquivos": 69,
-   "linhas": 8089
+   "arquivos": 71,
+   "linhas": 8216
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 163,
-   "linhas": 36417
+   "arquivos": 166,
+   "linhas": 36909
   },
   "src/routes": {
    "arquivos": 2,
@@ -488,7 +488,7 @@
   },
   "supabase/functions": {
    "arquivos": 129,
-   "linhas": 20906
+   "linhas": 20723
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -585,10 +585,6 @@
    "linhas": 937
   },
   {
-   "arquivo": "supabase/functions/spot-proxy/index.ts",
-   "linhas": 918
-  },
-  {
    "arquivo": "scripts/maintenance/run.mjs",
    "linhas": 899
   },
@@ -599,6 +595,10 @@
   {
    "arquivo": "supabase/functions/dependency-health/index.ts",
    "linhas": 830
+  },
+  {
+   "arquivo": "supabase/functions/spot-proxy/index.ts",
+   "linhas": 771
   },
   {
    "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
@@ -621,10 +621,6 @@
    "linhas": 665
   },
   {
-   "arquivo": "src/hooks/useXbzIntegration.ts",
-   "linhas": 663
-  },
-  {
    "arquivo": "src/components/ui/sidebar.tsx",
    "linhas": 638
   },
@@ -641,6 +637,10 @@
    "linhas": 598
   },
   {
+   "arquivo": "src/hooks/useXbzIntegration.ts",
+   "linhas": 597
+  },
+  {
    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
    "linhas": 579
   },
@@ -654,7 +654,7 @@
   "console_log": 99,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 7,
+  "todos": 8,
   "arquivos_acima_500_linhas": 41
  },
  "todos": [
@@ -693,6 +693,12 @@
    "linha": 158,
    "tipo": "TODO",
    "texto": "deno test supabase/functions/ depois']), COMANDO_EDGES), false);"
+  },
+  {
+   "arquivo": "src/components/compras/RiskHeatMap.tsx",
+   "linha": 85,
+   "tipo": "TODO",
+   "texto": "o passado"
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

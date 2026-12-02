@@ -1169,7 +1169,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 80
+   "arquivos_puxados": 81
   },
   {
    "protegida": true,
@@ -1467,7 +1467,7 @@
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 358
+   "arquivos_puxados": 359
   },
   {
    "protegida": true,
@@ -2251,7 +2251,7 @@
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 357
+   "arquivos_puxados": 358
   },
   {
    "protegida": true,
@@ -2716,7 +2716,7 @@
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 380
+   "arquivos_puxados": 381
   },
   {
    "protegida": true,

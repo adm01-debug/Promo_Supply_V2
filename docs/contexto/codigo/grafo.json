@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 654,
- "arestas": 2921,
+ "nos": 656,
+ "arestas": 2926,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 66
+   "importado_por": 67
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -133,11 +133,11 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/hooks/useApprovalWorkflow.ts",
-   "importado_por": 14
+   "arquivo": "src/hooks/usePagamentos.ts",
+   "importado_por": 15
   },
   {
-   "arquivo": "src/hooks/usePagamentos.ts",
+   "arquivo": "src/hooks/useApprovalWorkflow.ts",
    "importado_por": 14
   },
   {

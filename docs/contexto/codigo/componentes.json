@@ -1291,7 +1291,7 @@
     "PriceHistoryModal"
    ],
    "export_default": null,
-   "linhas": 441,
+   "linhas": 446,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -1392,7 +1392,7 @@
     "RiskHeatMap"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 282,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -2201,7 +2201,7 @@
     "PagamentoMobileCard"
    ],
    "export_default": null,
-   "linhas": 284,
+   "linhas": 297,
    "dominio": "components/pagamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -4554,7 +4554,7 @@
     "CatalogoSpot"
    ],
    "export_default": "CatalogoSpot",
-   "linhas": 431,
+   "linhas": 472,
    "dominio": "pages/catalogo-spot",
    "hooks_locais": [
     "useSpotIntegration"
@@ -4653,7 +4653,7 @@
     "XbzCatalogoTab"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 176,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useXbzIntegration"

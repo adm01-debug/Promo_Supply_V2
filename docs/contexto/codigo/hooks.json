@@ -984,9 +984,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/pages/catalogo-spot/useSpotCatalog.ts",
+    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
     "src/pages/gerar-ordem/GerarOrdem.tsx",
     "src/pages/recompra/RecompraInteligente.tsx"
    ],
@@ -1743,7 +1744,7 @@
     "src/components/pagamentos/ThreeWayMatchPanel.tsx",
     "src/pages/pagamentos/Pagamentos.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/usePasswordResetRequests.ts",
@@ -2155,7 +2156,7 @@
    "hooks_exportados": [
     "useSpotIntegration"
    ],
-   "linhas": 210,
+   "linhas": 161,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2301,7 +2302,7 @@
    "hooks_exportados": [
     "useXbzIntegration"
    ],
-   "linhas": 663,
+   "linhas": 597,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

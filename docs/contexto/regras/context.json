@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "85077aa9db38532628ceed55a76c81cf303905e8",
+  "sha": "f7e30a8f489b66e9bfb9592fe6f3285b03f41e8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-02 01:18 UTC",
-  "files_total": 1649,
-  "code_files": 1473,
-  "code_lines": 237980,
+  "generated_at": "2026-12-02 01:59 UTC",
+  "files_total": 1657,
+  "code_files": 1481,
+  "code_lines": 238827,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "81066220895e2ecd",
+ "facts_hash": "15b844a3c7f816f9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 477,
-   ".sql": 470,
-   ".tsx": 447,
+   ".ts": 482,
+   ".sql": 472,
+   ".tsx": 448,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -19308,16 +19308,17 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql",
+    "src": "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_solicitacao_id UUID; v_cost_center_id UUID; v_valor_solicitado NUMERIC; v_sol_created_at TIMESTAMPTZ; BEGIN SELECT id, cost_center_id, valor_estimado, created_at INTO v_solicitacao_id, v_cost_center_id, v_valor_solicitado, v_sol_created_at FROM public.solicitacoes WHERE id = NEW.solicitacao_id; IF v_cost_center_id IS NOT NULL THEN IF (NEW.status IN ('aprovado', 'concluido', 'recebido') AND (OLD.status IS NULL OR OLD.status NOT IN ('aprovado', 'concluido', 'recebido'))) THEN UPDATE public.department_budgets SET valor_comprometido = valor_comprometido - COALESCE(v_valor_solicitado, 0), valor_utilizado = valor_utilizado + COALESCE(NEW.valor_total, 0) WHERE cost_center_id = v_cost_cent …",
+    "body": "DECLARE v_sol_id UUID; v_cost_center_id UUID; v_valor_solicitado NUMERIC; v_sol_created_at TIMESTAMPTZ; v_sol_status TEXT; v_old_gasto BOOLEAN := false; v_new_gasto BOOLEAN := false; v_devolve_comprometido NUMERIC := 0; BEGIN SELECT s.id, s.cost_center_id, s.valor_estimado, s.created_at, s.status INTO v_sol_id, v_cost_center_id, v_valor_solicitado, v_sol_created_at, v_sol_status FROM public.solicitacoes s WHERE s.id = NEW.solicitacao_id; IF v_cost_center_id IS NULL THEN RETURN NEW; END IF; IF (TG_OP = 'UPDATE') THEN v_old_gasto := COALESCE(OLD.status = ANY (ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']), false); END IF; v_new_gasto := COALESCE(NEW.status = ANY (ARRAY['ap …",
     "raises": [],
     "tables": [
+     "COALESCE",
      "department_budgets",
      "solicitacoes",
      "v_sol_created_at",
-     "v_solicitacao_id"
+     "v_sol_id"
     ]
    },
    "audit_pagamento_changes": {
@@ -21492,10 +21493,10 @@
     "args": "p_cost_center_id uuid DEFAULT NULL::uuid",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261202000000_revert_recalculo_orcamento_nao_zera_sem_fonte.sql",
+    "src": "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_afetadas INTEGER := 0; r RECORD; v_comprometido NUMERIC; v_utilizado NUMERIC; BEGIN FOR r IN SELECT b.id, b.cost_center_id, b.ano, b.mes FROM public.department_budgets b WHERE p_cost_center_id IS NULL OR b.cost_center_id = p_cost_center_id LOOP SELECT COALESCE(SUM(s.valor_estimado), 0) INTO v_comprometido FROM public.solicitacoes s WHERE s.cost_center_id = r.cost_center_id AND s.status NOT IN ('cancelada', 'rejeitada') AND NOT EXISTS ( SELECT 1 FROM public.pedidos p WHERE p.solicitacao_id = s.id AND p.status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') ) AND EXTRACT(YEAR FROM s.created_at) = r.ano AND (r.mes IS NULL OR EXTRACT(MONTH FROM s.created_at) = r.mes); …",
+    "body": "DECLARE v_afetadas INTEGER := 0; v_puladas INTEGER := 0; r RECORD; v_comprometido NUMERIC; v_utilizado NUMERIC; v_tem_fonte BOOLEAN; BEGIN FOR r IN SELECT b.id, b.cost_center_id, b.ano, b.mes FROM public.department_budgets b WHERE p_cost_center_id IS NULL OR b.cost_center_id = p_cost_center_id LOOP SELECT EXISTS ( SELECT 1 FROM public.solicitacoes s WHERE s.cost_center_id = r.cost_center_id ) OR EXISTS ( SELECT 1 FROM public.pagamentos pg WHERE pg.cost_center_id = r.cost_center_id ) INTO v_tem_fonte; IF NOT v_tem_fonte THEN v_puladas := v_puladas + 1; RAISE NOTICE 'recalculate_department_budgets: linha % (centro %, ano %, mes %) PULADA -- nenhuma solicitacao nem pagamento com cost_center_id …",
     "raises": [],
     "tables": [
      "department_budgets",
@@ -21505,6 +21506,7 @@
      "s",
      "solicitacoes",
      "v_comprometido",
+     "v_tem_fonte",
      "v_utilizado"
     ]
    },
@@ -26187,6 +26189,7 @@
    "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql",
    "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
    "supabase/migrations/20261202040000_fecha_policies_globais.sql",
+   "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -26241,6 +26244,7 @@
    "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
    "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql",
    "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql",
+   "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -33775,7 +33779,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 329,
+  "components_count": 330,
   "hooks": [
    {
     "name": "useContacts",
@@ -34870,8 +34874,8 @@
   },
   {
    "module": "src/components",
-   "files": 292,
-   "lines": 53122,
+   "files": 293,
+   "lines": 53227,
    "tables": [
     "approval_workflows",
     "blocked_countries",
@@ -34952,7 +34956,7 @@
     "deadlineFallback.ts: Resolves the effective deadline for a pending approval step. Priority: 1. `stepPrazoLimite` — deadline set directly on the step 2. `workflowPrazoLimite` — deadline inherited from the parent workflow 3. `(workflowCreatedAt ?? stepCreatedAt) + 24h` — safe fallback Never returns \"now\", which would fals …",
     "slaAnalysisData.ts: SLA por fornecedor calculado a partir dos pedidos reais. Antes este modulo gerava numeros com Math.random() a cada render: pedidos, lead time, atrasos e conformidade nunca refletiam nada do banco. Agora as metricas saem de `pedidos` (data_previsao x data_entrega) e `fornecedores` (prazo_medio_entreg …",
     "tourStepDefinitions.ts: Predefined tour step definitions for each page/feature. Extracted from OnboardingTour to keep that component focused on rendering.",
-    "contextual-skeletons.tsx: Re-export all skeleton components from modular files Base primitives"
+    "PagamentoMobileCard.teclado.test.tsx: UX-05 / etapa 233: o cartao de pagamento no mobile abria SO por clique. Sem `role`/`tabIndex`/`onKeyDown`, quem navega por teclado nao tinha como abrir o pagamento -- o mesmo defeito que `PedidoMobileCard.tsx:144-148` ja havia corrigido. Estes testes travam o comportamento nos dois sentidos: com `on …"
    ],
    "deps": [
     "@dnd-kit/core",
@@ -35477,7 +35481,7 @@
   {
    "module": "src/hooks",
    "files": 107,
-   "lines": 18357,
+   "lines": 18242,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -35749,8 +35753,8 @@
   },
   {
    "module": "src/lib",
-   "files": 70,
-   "lines": 8109,
+   "files": 72,
+   "lines": 8236,
    "tables": [
     "profiles"
    ],
@@ -35766,6 +35770,7 @@
     "hubEvents.ts: HubEvent, emitHubEvent, onHubEvent",
     "imageCompression.ts: CompressionOptions, CompressedImage, supportsWebP, compressImage, compressImages, getCompressedPreviewUrl",
     "invokeEdge.ts: MENSAGEM_EDGE_PADRAO, mensagemDeErroDaEdge",
+    "janelaAnalitica.ts: JANELA_ANALITICA_MESES, inicioDaJanelaAnalitica",
     "logger.ts: hashIdentifier, sanitizeContextDeep, logger",
     "negotiationOutreach.ts: SugestaoNegociacao, ContextoNegociacao, normalizarTelefone, buildWhatsAppText, buildEmailAssunto, buildEmailCorpo",
     "paginacao.ts: PRIMEIRA_PAGINA, faixaDoBanco, temPaginaAnterior, temProximaPagina, totalDePaginas, mostrarPaginador",
@@ -35830,6 +35835,7 @@
     "src/lib/hubEvents.ts",
     "src/lib/imageCompression.ts",
     "src/lib/invokeEdge.ts",
+    "src/lib/janelaAnalitica.ts",
     "src/lib/logger.ts",
     "src/lib/negotiationOutreach.ts",
     "src/lib/paginacao.ts",
@@ -35863,6 +35869,7 @@
     "src/lib/__tests__/haptics.test.ts",
     "src/lib/__tests__/imageCompression.test.ts",
     "src/lib/__tests__/invokeEdge.test.ts",
+    "src/lib/__tests__/janelaAnalitica.test.ts",
     "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
     "src/lib/__tests__/logger.fuzz.test.ts",
     "src/lib/__tests__/logger.test.ts",
@@ -35893,8 +35900,8 @@
   },
   {
    "module": "src/pages",
-   "files": 163,
-   "lines": 36417,
+   "files": 166,
+   "lines": 36909,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -36075,6 +36082,7 @@
     "src/pages/catalogo-spot/spotHelpers.ts",
     "src/pages/catalogo-spot/useSpotCatalog.ts",
     "src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts",
+    "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
     "src/pages/catalogo-spot/__tests__/spotCatalogTab.debounce.test.tsx",
     "src/pages/catalogo-spot/__tests__/spotCatalogTab.estoqueOrigem.test.tsx",
     "src/pages/catalogo-spot/__tests__/spotHelpers.test.ts",
@@ -36087,10 +36095,12 @@
     "src/pages/catalogo-xbz/XbzNetworkPanel.tsx",
     "src/pages/catalogo-xbz/XbzPedidosTab.tsx",
     "src/pages/catalogo-xbz/XbzPortadorDialog.tsx",
+    "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
     "src/pages/catalogo-xbz/xbzHelpers.ts",
     "src/pages/catalogo-xbz/xbzNetworkHealth.ts",
     "src/pages/catalogo-xbz/xbzNetworkTrend.ts",
     "src/pages/catalogo-xbz/__tests__/xbzBusca.test.ts",
+    "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
     "src/pages/catalogo-xbz/__tests__/xbzNetworkHealth.test.ts",
     "src/pages/catalogo-xbz/__tests__/xbzNetworkTrend.test.ts",
     "src/pages/catalogo-xbz/__tests__/xbzPagamento.test.ts",
@@ -36102,10 +36112,7 @@
     "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
     "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
     "src/pages/contratos/Contratos.tsx",
-    "src/pages/cotacao/Cotacao.tsx",
-    "src/pages/cotacao/cotacaoHelpers.ts",
-    "src/pages/cotacao/__tests__/cotacaoComparadores.test.ts",
-    "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts"
+    "src/pages/cotacao/Cotacao.tsx"
    ]
   },
   {
@@ -36292,7 +36299,7 @@
   {
    "module": "supabase/functions",
    "files": 129,
-   "lines": 20906,
+   "lines": 20723,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36483,8 +36490,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 396,
-   "lines": 35729,
+   "files": 397,
+   "lines": 35979,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36575,8 +36582,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 54,
-   "lines": 3652,
+   "files": 55,
+   "lines": 3823,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36636,7 +36643,8 @@
     "supabase/rollbacks/20261202010000_revert_hook_lockout_no_servidor.sql",
     "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
     "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql",
-    "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
+    "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql",
+    "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql"
    ]
   },
   {
@@ -42268,6 +42276,10 @@
    },
    {
     "file": "src/pages/catalogo-spot/CatalogoSpot.tsx",
+    "msg": "Nao foi possivel alterar a quantidade no carrinho SPOT"
+   },
+   {
+    "file": "src/pages/catalogo-spot/CatalogoSpot.tsx",
     "msg": "Não foi possível identificar o produto SPOT para adicionar ao carrinho"
    },
    {
@@ -43292,6 +43304,10 @@
    },
    {
     "file": "src/components/pagamentos/PagamentoMobileCard.tsx",
+    "text": "e interativo e nao deve entrar na ordem de tabulacao."
+   },
+   {
+    "file": "src/components/pagamentos/PagamentoMobileCard.tsx",
     "text": "Vencimento/Pagamento e Valor */}"
    },
    {
@@ -43531,6 +43547,10 @@
     "text": "\"Edge Function returned a non-2xx status code\". A frase de negócio que a"
    },
    {
+    "file": "src/lib/janelaAnalitica.ts",
+    "text": "2. Pior, e é correção de negócio: risco de fornecedor e histórico de preço"
+   },
+   {
     "file": "src/lib/paginacao.ts",
     "text": "* Teto de linhas para listagem que NÃO pode paginar."
    },
@@ -43603,12 +43623,36 @@
     "text": "Validation schemas"
    },
    {
+    "file": "src/pages/catalogo-spot/CatalogoSpot.tsx",
+    "text": "de novo. A regra fica em `proximaQuantidadeCarrinho`, testada em separado."
+   },
+   {
+    "file": "src/pages/catalogo-spot/spotHelpers.ts",
+    "text": "* QA-165 / L03: regra de quantidade do carrinho SPOT."
+   },
+   {
+    "file": "src/pages/catalogo-spot/spotHelpers.ts",
+    "text": "e adicionar de novo. Esta funcao e a regra, separada da tela para ser testavel."
+   },
+   {
     "file": "src/pages/catalogo-spot/useSpotCatalog.ts",
     "text": "* Teto de leitura da tela; acima disso a busca é que deve recortar."
    },
    {
     "file": "src/pages/catalogo-spot/useSpotCatalog.ts",
     "text": "Agrupa as linhas da view por produto: preço mínimo e estoque somado das variantes. */"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+    "text": "Teto de linhas por busca — espelha o limite que a aba já anunciava. */"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+    "text": "desabilita o botão — antes a tela apenas não fazia nada no clique."
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+    "text": "Mesmo campo do mínimo: o PIM não tem múltiplo separado (ver nota acima)."
    },
    {
     "file": "src/pages/catalogo-xbz/xbzHelpers.ts",
@@ -51038,6 +51082,11 @@
     "value": "'Não foi possível concluir a operação.'"
    },
    {
+    "file": "src/lib/janelaAnalitica.ts",
+    "name": "JANELA_ANALITICA_MESES",
+    "value": "12"
+   },
+   {
     "file": "src/lib/logger.ts",
     "name": "TELEMETRY_BATCH_INTERVAL_MS",
     "value": "5_000"
@@ -51171,6 +51220,21 @@
     "file": "src/pages/catalogo-xbz/XbzNetworkPanel.tsx",
     "name": "REFRESH_MS",
     "value": "5_000"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+    "name": "XBZ_SUPPLIER_CODE",
+    "value": "'XBZ'"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+    "name": "XBZ_PIM_LIMITE",
+    "value": "200"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+    "name": "XBZ_PIM_PAGINA",
+    "value": "200"
    },
    {
     "file": "src/pages/catalogo-xbz/xbzHelpers.ts",
@@ -58083,7 +58147,7 @@
     "file": "src/components/compras/PriceHistoryModal.tsx",
     "name": "PriceHistoryModal",
     "params": "{ open, onOpenChange }: PriceHistoryModalProps",
-    "body": "const { organizationId } = useAuth(); const [selectedFornecedor, setSelectedFornecedor] = useState<string>(\"all\"); const [selectedSolicitacao, setSelectedSolicitacao] = useState<string>(\"all\"); const { data: cotacoes = [] } = useQuery({ queryKey: [\"price-history-cotacoes\", organizationId], queryFn: () => fetchAllRows<CotacaoRecord>( \"cotacoes\", \"id, numero, valor_unitario, valor_total, quantidade, fornecedor_id, solicitacao_id, created_at, status\" ), enabled: open, }); const { data: fornecedores …"
+    "body": "const { organizationId } = useAuth(); const [selectedFornecedor, setSelectedFornecedor] = useState<string>(\"all\"); const [selectedSolicitacao, setSelectedSolicitacao] = useState<string>(\"all\"); /* Etapa 216: lia TODAS as cotacoes para montar historico de preco. Preco de */ /* dois anos atras nao e referencia de negociacao, e a leitura crescia com a */ /* tabela ate bater o teto de fetchAllRows (que ate agora cortava em silencio). */ const { data: cotacoes = [] } = useQuery({ queryKey: [\"price-hi …"
    },
    {
     "file": "src/components/compras/ProductSupplierManager.tsx",
@@ -58825,6 +58889,10 @@
    },
    {
     "file": "src/pages/catalogo-spot/useSpotCatalog.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
@@ -62382,6 +62450,34 @@
    {
     "file": "src/components/onboarding/__tests__/tourStepDefinitions.test.ts",
     "name": "has steps with all four positions represented"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
+    "name": "PagamentoMobileCard — teclado (UX-05 / etapa 233)"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
+    "name": "com onView, o cartao e um botao focavel e rotulado"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
+    "name": "Enter abre o pagamento"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
+    "name": "Espaco abre o pagamento (e nao rola a pagina)"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
+    "name": "outra tecla nao abre nada"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
+    "name": "o clique continua funcionando"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
+    "name": "sem onView o cartao NAO entra na ordem de tabulacao"
    },
    {
     "file": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
@@ -67352,6 +67448,34 @@
     "name": "devolve a mensagem de erro comum sem tentar ler o corpo"
    },
    {
+    "file": "src/lib/__tests__/janelaAnalitica.test.ts",
+    "name": "inicioDaJanelaAnalitica (etapa 216)"
+   },
+   {
+    "file": "src/lib/__tests__/janelaAnalitica.test.ts",
+    "name": "a janela e de 12 meses"
+   },
+   {
+    "file": "src/lib/__tests__/janelaAnalitica.test.ts",
+    "name": "volta exatamente 12 meses"
+   },
+   {
+    "file": "src/lib/__tests__/janelaAnalitica.test.ts",
+    "name": "atravessa a virada do ano"
+   },
+   {
+    "file": "src/lib/__tests__/janelaAnalitica.test.ts",
+    "name": "nao estoura em 29 de fevereiro de ano bissexto"
+   },
+   {
+    "file": "src/lib/__tests__/janelaAnalitica.test.ts",
+    "name": "nao altera a data recebida"
+   },
+   {
+    "file": "src/lib/__tests__/janelaAnalitica.test.ts",
+    "name": "devolve ISO, que e o formato que o filtro gte do Supabase espera"
+   },
+   {
     "file": "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
     "name": "QA-014 — KPIs recortam por empresa"
    },
@@ -67734,6 +67858,14 @@
    {
     "file": "src/lib/__tests__/paginatedFetch.test.ts",
     "name": "default pageSize uses range(0, 999) for first page"
+   },
+   {
+    "file": "src/lib/__tests__/paginatedFetch.test.ts",
+    "name": "avisa no log quando o teto de linhas corta o resultado"
+   },
+   {
+    "file": "src/lib/__tests__/paginatedFetch.test.ts",
+    "name": "NAO avisa quando o resultado veio inteiro"
    },
    {
     "file": "src/lib/__tests__/pdfGenerator.test.ts",
@@ -69792,6 +69924,38 @@
     "name": "sem colecao vinda do PIM o produto continua no recorte SPOT da tela"
    },
    {
+    "file": "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
+    "name": "proximaQuantidadeCarrinho (QA-165 / L03)"
+   },
+   {
+    "file": "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
+    "name": "soma e subtrai um a um"
+   },
+   {
+    "file": "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
+    "name": "quantidade ausente conta como 1 (o portal nem sempre informa)"
+   },
+   {
+    "file": "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
+    "name": "nao desce abaixo de 1 — para zerar existe o botao de remover"
+   },
+   {
+    "file": "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
+    "name": "respeita o estoque disponivel como teto"
+   },
+   {
+    "file": "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
+    "name": "estoque desconhecido (0 ou negativo) NAO impede aumentar"
+   },
+   {
+    "file": "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
+    "name": "valor fracionario ou invalido cai para 1 antes de somar"
+   },
+   {
+    "file": "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
+    "name": "delta zero nao chama o fornecedor"
+   },
+   {
     "file": "src/pages/catalogo-spot/__tests__/spotCatalogTab.debounce.test.tsx",
     "name": "SpotCatalogTab / espera antes de buscar (PERF-06)"
    },
@@ -69962,6 +70126,94 @@
    {
     "file": "src/pages/catalogo-xbz/__tests__/xbzBusca.test.ts",
     "name": "exige ao menos ${XBZ_BUSCA_MIN} caracteres após aparar"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "mapearProdutoPim (etapa 166)"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "o codigo do fornecedor e o teto de linhas sao os esperados"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "mapeia a linha real do PIM para o produto da tela"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "preco vem de cost_price (compras paga o fornecedor), nunca de sale_price"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "sem supplier_external_id o item NAO pode ir ao carrinho"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "external_id nao numerico tambem nao pode comprar (o carrinho espera inteiro)"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "sku cai para o sku interno e depois para travessao"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "sem texto de confiabilidade, a disponibilidade sai do estoque e do is_stockout"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "estoque ausente nao vira zero: fica nulo, porque desconhecido nao e esgotado"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "minimo invalido cai para 1, nunca para 0 (pedido de zero peca nao existe)"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "min_order_quantity tem precedencia sobre min_quantity no minimo de venda"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "min_order_quantity ausente usa min_quantity"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "preco e imagem ausentes ficam nulos, nao zero nem string vazia"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "numero vindo como texto com virgula e lido (o PIM devolve numeric como string)"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "lerCatalogoXbzNoPim (etapa 166)"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "filtra sempre por supplier_code = XBZ"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "com termo, busca por nome E por codigo — duas leituras"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "o termo vai como filtro estruturado ilike, nunca interpolado"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "deduplica o que as duas buscas trouxerem em comum"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "cores diferentes do mesmo produto NAO sao deduplicadas"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "respeita o teto de 200 produtos"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+    "name": "pagina enquanto a pagina vem cheia e para quando vem parcial"
    },
    {
     "file": "src/pages/catalogo-xbz/__tests__/xbzNetworkHealth.test.ts",
@@ -79918,16 +80170,17 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql",
+    "src": "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_solicitacao_id UUID; v_cost_center_id UUID; v_valor_solicitado NUMERIC; v_sol_created_at TIMESTAMPTZ; BEGIN SELECT id, cost_center_id, valor_estimado, created_at INTO v_solicitacao_id, v_cost_center_id, v_valor_solicitado, v_sol_created_at FROM public.solicitacoes WHERE id = NEW.solicitacao_id; IF v_cost_center_id IS NOT NULL THEN IF (NEW.status IN ('aprovado', 'concluido', 'recebido') AND (OLD.status IS NULL OR OLD.status NOT IN ('aprovado', 'concluido', 'recebido'))) THEN UPDATE public.department_budgets SET valor_comprometido = valor_comprometido - COALESCE(v_valor_solicitado, 0), valor_utilizado = valor_utilizado + COALESCE(NEW.valor_total, 0) WHERE cost_center_id = v_cost_cent …",
+    "body": "DECLARE v_sol_id UUID; v_cost_center_id UUID; v_valor_solicitado NUMERIC; v_sol_created_at TIMESTAMPTZ; v_sol_status TEXT; v_old_gasto BOOLEAN := false; v_new_gasto BOOLEAN := false; v_devolve_comprometido NUMERIC := 0; BEGIN SELECT s.id, s.cost_center_id, s.valor_estimado, s.created_at, s.status INTO v_sol_id, v_cost_center_id, v_valor_solicitado, v_sol_created_at, v_sol_status FROM public.solicitacoes s WHERE s.id = NEW.solicitacao_id; IF v_cost_center_id IS NULL THEN RETURN NEW; END IF; IF (TG_OP = 'UPDATE') THEN v_old_gasto := COALESCE(OLD.status = ANY (ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']), false); END IF; v_new_gasto := COALESCE(NEW.status = ANY (ARRAY['ap …",
     "raises": [],
     "tables": [
+     "COALESCE",
      "department_budgets",
      "solicitacoes",
      "v_sol_created_at",
-     "v_solicitacao_id"
+     "v_sol_id"
     ]
    },
    "audit_pagamento_changes": {
@@ -82102,10 +82355,10 @@
     "args": "p_cost_center_id uuid DEFAULT NULL::uuid",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261202000000_revert_recalculo_orcamento_nao_zera_sem_fonte.sql",
+    "src": "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_afetadas INTEGER := 0; r RECORD; v_comprometido NUMERIC; v_utilizado NUMERIC; BEGIN FOR r IN SELECT b.id, b.cost_center_id, b.ano, b.mes FROM public.department_budgets b WHERE p_cost_center_id IS NULL OR b.cost_center_id = p_cost_center_id LOOP SELECT COALESCE(SUM(s.valor_estimado), 0) INTO v_comprometido FROM public.solicitacoes s WHERE s.cost_center_id = r.cost_center_id AND s.status NOT IN ('cancelada', 'rejeitada') AND NOT EXISTS ( SELECT 1 FROM public.pedidos p WHERE p.solicitacao_id = s.id AND p.status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') ) AND EXTRACT(YEAR FROM s.created_at) = r.ano AND (r.mes IS NULL OR EXTRACT(MONTH FROM s.created_at) = r.mes); …",
+    "body": "DECLARE v_afetadas INTEGER := 0; v_puladas INTEGER := 0; r RECORD; v_comprometido NUMERIC; v_utilizado NUMERIC; v_tem_fonte BOOLEAN; BEGIN FOR r IN SELECT b.id, b.cost_center_id, b.ano, b.mes FROM public.department_budgets b WHERE p_cost_center_id IS NULL OR b.cost_center_id = p_cost_center_id LOOP SELECT EXISTS ( SELECT 1 FROM public.solicitacoes s WHERE s.cost_center_id = r.cost_center_id ) OR EXISTS ( SELECT 1 FROM public.pagamentos pg WHERE pg.cost_center_id = r.cost_center_id ) INTO v_tem_fonte; IF NOT v_tem_fonte THEN v_puladas := v_puladas + 1; RAISE NOTICE 'recalculate_department_budgets: linha % (centro %, ano %, mes %) PULADA -- nenhuma solicitacao nem pagamento com cost_center_id …",
     "raises": [],
     "tables": [
      "department_budgets",
@@ -82115,6 +82368,7 @@
      "s",
      "solicitacoes",
      "v_comprometido",
+     "v_tem_fonte",
      "v_utilizado"
     ]
    },
@@ -99810,7 +100064,7 @@
   },
   "src/components/compras/PriceHistoryModal.tsx": {
    "path": "src/components/compras/PriceHistoryModal.tsx",
-   "lines": 441,
+   "lines": 446,
    "exports": [
     "function PriceHistoryModal"
    ],
@@ -99818,7 +100072,7 @@
     {
      "name": "PriceHistoryModal",
      "params": "{ open, onOpenChange }: PriceHistoryModalProps",
-     "body": "const { organizationId } = useAuth(); const [selectedFornecedor, setSelectedFornecedor] = useState<string>(\"all\"); const [selectedSolicitacao, setSelectedSolicitacao] = useState<string>(\"all\"); const { data: cotacoes = [] } = useQuery({ queryKey: [\"price-history-cotacoes\", organizationId], queryFn: () => fetchAllRows<CotacaoRecord>( \"cotacoes\", \"id, numero, valor_unitario, valor_total, quantidade, fornecedor_id, solicitacao_id, created_at, status\" ), enabled: open, }); const { data: fornecedores …"
+     "body": "const { organizationId } = useAuth(); const [selectedFornecedor, setSelectedFornecedor] = useState<string>(\"all\"); const [selectedSolicitacao, setSelectedSolicitacao] = useState<string>(\"all\"); /* Etapa 216: lia TODAS as cotacoes para montar historico de preco. Preco de */ /* dois anos atras nao e referencia de negociacao, e a leitura crescia com a */ /* tabela ate bater o teto de fetchAllRows (que ate agora cortava em silencio). */ const { data: cotacoes = [] } = useQuery({ queryKey: [\"price-hi …"
     }
    ],
    "percents": [
@@ -100051,7 +100305,7 @@
   },
   "src/components/compras/RiskHeatMap.tsx": {
    "path": "src/components/compras/RiskHeatMap.tsx",
-   "lines": 274,
+   "lines": 282,
    "exports": [
     "const RiskHeatMap"
    ],
@@ -103107,7 +103361,7 @@
   },
   "src/components/pagamentos/PagamentoMobileCard.tsx": {
    "path": "src/components/pagamentos/PagamentoMobileCard.tsx",
-   "lines": 284,
+   "lines": 297,
    "exports": [
     "const PagamentoMobileCard"
    ],
@@ -103139,6 +103393,7 @@
     }
    ],
    "rule_comments": [
+    "e interativo e nao deve entrar na ordem de tabulacao.",
     "Vencimento/Pagamento e Valor */}"
    ]
   },
@@ -103189,6 +103444,24 @@
    },
    "pagination": [
     "20"
+   ]
+  },
+  "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx": {
+   "path": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "rule_comments": [
+    "tabulacao (um cartao que nao faz nada nao deve receber foco)."
+   ],
+   "doc": "UX-05 / etapa 233: o cartao de pagamento no mobile abria SO por clique. Sem `role`/`tabIndex`/`onKeyDown`, quem navega por teclado nao tinha como abrir o pagamento -- o mesmo defeito que `PedidoMobileCard.tsx:144-148` ja havia corrigido. Estes testes travam o comportamento nos dois sentidos: com `on …",
+   "tests": [
+    "PagamentoMobileCard — teclado (UX-05 / etapa 233)",
+    "com onView, o cartao e um botao focavel e rotulado",
+    "Enter abre o pagamento",
+    "Espaco abre o pagamento (e nao rola a pagina)",
+    "outra tecla nao abre nada",
+    "o clique continua funcionando",
+    "sem onView o cartao NAO entra na ordem de tabulacao"
    ]
   },
   "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts": {
@@ -109881,9 +110154,8 @@
   },
   "src/hooks/useSpotIntegration.ts": {
    "path": "src/hooks/useSpotIntegration.ts",
-   "lines": 210,
+   "lines": 161,
    "exports": [
-    "interface SpotProduct",
     "interface SpotCartItem",
     "interface SpotAddress",
     "interface SpotCheckoutInfo",
@@ -110121,14 +110393,12 @@
   },
   "src/hooks/useXbzIntegration.ts": {
    "path": "src/hooks/useXbzIntegration.ts",
-   "lines": 663,
+   "lines": 597,
    "exports": [
-    "interface XbzCatalogoResult",
     "interface XbzLoginInfo",
     "interface XbzCredentialStatus",
     "interface XbzDashboard",
     "interface XbzPedidoRaw",
-    "interface XbzProdutoRaw",
     "interface XbzCarrinhoResumo",
     "interface XbzCarrinhoItem",
     "interface XbzPedidosFilters",
@@ -111246,6 +111516,23 @@
    ],
    "doc": "Mensagens de erro das edge functions (achado EDG-02). Em resposta não-2xx o `@supabase/functions-js` descarta o corpo JSON: o `invoke` devolve `data: null` e um erro com a mensagem fixa \"Edge Function returned a non-2xx status code\". A frase de negócio que a edge escreveu em português continua no co …"
   },
+  "src/lib/janelaAnalitica.ts": {
+   "path": "src/lib/janelaAnalitica.ts",
+   "lines": 29,
+   "exports": [
+    "const JANELA_ANALITICA_MESES",
+    "function inicioDaJanelaAnalitica"
+   ],
+   "params": [
+    {
+     "name": "JANELA_ANALITICA_MESES",
+     "value": "12"
+    }
+   ],
+   "rule_comments": [
+    "2. Pior, e é correção de negócio: risco de fornecedor e histórico de preço"
+   ]
+  },
   "src/lib/logger.ts": {
    "path": "src/lib/logger.ts",
    "lines": 213,
@@ -111341,7 +111628,7 @@
   },
   "src/lib/paginatedFetch.ts": {
    "path": "src/lib/paginatedFetch.ts",
-   "lines": 55,
+   "lines": 77,
    "exports": [
     "function fetchAllRows"
    ],
@@ -112143,6 +112430,20 @@
     "devolve a mensagem de erro comum sem tentar ler o corpo"
    ]
   },
+  "src/lib/__tests__/janelaAnalitica.test.ts": {
+   "path": "src/lib/__tests__/janelaAnalitica.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "tests": [
+    "inicioDaJanelaAnalitica (etapa 216)",
+    "a janela e de 12 meses",
+    "volta exatamente 12 meses",
+    "atravessa a virada do ano",
+    "nao estoura em 29 de fevereiro de ano bissexto",
+    "nao altera a data recebida",
+    "devolve ISO, que e o formato que o filtro gte do Supabase espera"
+   ]
+  },
   "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts": {
    "path": "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
    "lines": 67,
@@ -112275,8 +112576,11 @@
   },
   "src/lib/__tests__/paginatedFetch.test.ts": {
    "path": "src/lib/__tests__/paginatedFetch.test.ts",
-   "lines": 201,
+   "lines": 240,
    "is_test": true,
+   "rule_comments": [
+    "─── etapa 216: o teto nao pode cortar em silencio ─────────────────────────"
+   ],
    "tests": [
     "fetchAllRows",
     "returns all rows from a single page",
@@ -112296,7 +112600,9 @@
     "concatenates rows from multiple pages in order",
     "calls from() once per page fetch",
     "result is always an array",
-    "default pageSize uses range(0, 999) for first page"
+    "default pageSize uses range(0, 999) for first page",
+    "avisa no log quando o teto de linhas corta o resultado",
+    "NAO avisa quando o resultado veio inteiro"
    ]
   },
   "src/lib/__tests__/pdfGenerator.test.ts": {
@@ -114490,13 +114796,17 @@
   },
   "src/pages/catalogo-spot/CatalogoSpot.tsx": {
    "path": "src/pages/catalogo-spot/CatalogoSpot.tsx",
-   "lines": 431,
+   "lines": 472,
    "exports": [
     "default CatalogoSpot"
    ],
    "errors": [
+    "Nao foi possivel alterar a quantidade no carrinho SPOT",
     "Não foi possível identificar o produto SPOT para adicionar ao carrinho",
     "SPOT não retornou a página de finalização do pedido"
+   ],
+   "rule_comments": [
+    "de novo. A regra fica em `proximaQuantidadeCarrinho`, testada em separado."
    ]
   },
   "src/pages/catalogo-spot/SpotCatalogTab.tsx": {
@@ -114533,18 +114843,23 @@
   },
   "src/pages/catalogo-spot/spotHelpers.ts": {
    "path": "src/pages/catalogo-spot/spotHelpers.ts",
-   "lines": 73,
+   "lines": 107,
    "exports": [
     "const SPOT_COLLECTIONS",
     "interface SpotCategoryFilter",
     "const SPOT_CATEGORY_FILTERS",
     "const STATUS_CONFIG",
     "const openExternalSpotUrl",
-    "const extractSpotProductId"
+    "const extractSpotProductId",
+    "const proximaQuantidadeCarrinho"
    ],
    "errors": [
     "Não foi possível abrir o link",
     "URL externa inválida bloqueada por segurança"
+   ],
+   "rule_comments": [
+    "* QA-165 / L03: regra de quantidade do carrinho SPOT.",
+    "e adicionar de novo. Esta funcao e a regra, separada da tela para ser testavel."
    ]
   },
   "src/pages/catalogo-spot/useSpotCatalog.ts": {
@@ -114665,6 +114980,21 @@
     "sem colecao vinda do PIM o produto continua no recorte SPOT da tela"
    ]
   },
+  "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts": {
+   "path": "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "proximaQuantidadeCarrinho (QA-165 / L03)",
+    "soma e subtrai um a um",
+    "quantidade ausente conta como 1 (o portal nem sempre informa)",
+    "nao desce abaixo de 1 — para zerar existe o botao de remover",
+    "respeita o estoque disponivel como teto",
+    "estoque desconhecido (0 ou negativo) NAO impede aumentar",
+    "valor fracionario ou invalido cai para 1 antes de somar",
+    "delta zero nao chama o fornecedor"
+   ]
+  },
   "src/pages/catalogo-spot/__tests__/spotCatalogTab.debounce.test.tsx": {
    "path": "src/pages/catalogo-spot/__tests__/spotCatalogTab.debounce.test.tsx",
    "lines": 61,
@@ -114768,9 +115098,12 @@
   },
   "src/pages/catalogo-xbz/XbzCatalogoTab.tsx": {
    "path": "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
-   "lines": 175,
+   "lines": 176,
    "exports": [
     "function XbzCatalogoTab"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/pages/catalogo-xbz/XbzCredenciaisDialog.tsx": {
@@ -114839,6 +115172,37 @@
    ],
    "errors": [
     ";\nimport { Loader2, Truck, UserX } from "
+   ]
+  },
+  "src/pages/catalogo-xbz/xbzCatalogoPim.ts": {
+   "path": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+   "lines": 191,
+   "exports": [
+    "const XBZ_SUPPLIER_CODE",
+    "const XBZ_PIM_LIMITE",
+    "interface XbzPimRow",
+    "interface XbzProdutoPim",
+    "function mapearProdutoPim",
+    "function lerCatalogoXbzNoPim"
+   ],
+   "params": [
+    {
+     "name": "XBZ_SUPPLIER_CODE",
+     "value": "'XBZ'"
+    },
+    {
+     "name": "XBZ_PIM_LIMITE",
+     "value": "200"
+    },
+    {
+     "name": "XBZ_PIM_PAGINA",
+     "value": "200"
+    }
+   ],
+   "rule_comments": [
+    "Teto de linhas por busca — espelha o limite que a aba já anunciava. */",
+    "desabilita o botão — antes a tela apenas não fazia nada no clique.",
+    "Mesmo campo do mínimo: o PIM não tem múltiplo separado (ver nota acima)."
    ]
   },
   "src/pages/catalogo-xbz/xbzHelpers.ts": {
@@ -114996,6 +115360,35 @@
     "não substitui termo vazio pelo antigo hack ",
     "apara espaços e limita a 100 caracteres",
     "exige ao menos ${XBZ_BUSCA_MIN} caracteres após aparar"
+   ]
+  },
+  "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts": {
+   "path": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+   "lines": 181,
+   "is_test": true,
+   "tests": [
+    "mapearProdutoPim (etapa 166)",
+    "o codigo do fornecedor e o teto de linhas sao os esperados",
+    "mapeia a linha real do PIM para o produto da tela",
+    "preco vem de cost_price (compras paga o fornecedor), nunca de sale_price",
+    "sem supplier_external_id o item NAO pode ir ao carrinho",
+    "external_id nao numerico tambem nao pode comprar (o carrinho espera inteiro)",
+    "sku cai para o sku interno e depois para travessao",
+    "sem texto de confiabilidade, a disponibilidade sai do estoque e do is_stockout",
+    "estoque ausente nao vira zero: fica nulo, porque desconhecido nao e esgotado",
+    "minimo invalido cai para 1, nunca para 0 (pedido de zero peca nao existe)",
+    "min_order_quantity tem precedencia sobre min_quantity no minimo de venda",
+    "min_order_quantity ausente usa min_quantity",
+    "preco e imagem ausentes ficam nulos, nao zero nem string vazia",
+    "numero vindo como texto com virgula e lido (o PIM devolve numeric como string)",
+    "lerCatalogoXbzNoPim (etapa 166)",
+    "filtra sempre por supplier_code = XBZ",
+    "com termo, busca por nome E por codigo — duas leituras",
+    "o termo vai como filtro estruturado ilike, nunca interpolado",
+    "deduplica o que as duas buscas trouxerem em comum",
+    "cores diferentes do mesmo produto NAO sao deduplicadas",
+    "respeita o teto de 200 produtos",
+    "pagina enquanto a pagina vem cheia e para quando vem parcial"
    ]
   },
   "src/pages/catalogo-xbz/__tests__/xbzNetworkHealth.test.ts": {
@@ -124233,7 +124626,7 @@
   },
   "supabase/functions/spot-proxy/index.ts": {
    "path": "supabase/functions/spot-proxy/index.ts",
-   "lines": 918,
+   "lines": 771,
    "tables": [
     {
      "table": "user_roles",
@@ -124985,7 +125378,7 @@
   },
   "supabase/functions/xbz-proxy/index.ts": {
    "path": "supabase/functions/xbz-proxy/index.ts",
-   "lines": 494,
+   "lines": 458,
    "tables": [
     {
      "table": "xbz_credentials",
@@ -127141,7 +127534,11 @@
   },
   "supabase/migrations/20261202040000_fecha_policies_globais.sql": {
    "path": "supabase/migrations/20261202040000_fecha_policies_globais.sql",
-   "lines": 81
+   "lines": 88
+  },
+  "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql": {
+   "path": "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
+   "lines": 243
   },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
@@ -127454,6 +127851,10 @@
    "path": "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql",
    "lines": 23
   },
+  "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql": {
+   "path": "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
+   "lines": 171
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -127690,10 +128091,42 @@
   }
  },
  "git": {
-  "sha": "85077aa9db38532628ceed55a76c81cf303905e8",
+  "sha": "f7e30a8f489b66e9bfb9592fe6f3285b03f41e8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "f7e30a8",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(sistema): fecha RLS global, guard de workflow, paginacao e janela analitica (#645)",
+    "files": [
+     "AGENTS.md",
+     "docs/auditoria-revalidacao-2026-11-29.md",
+     "src/components/compras/PriceHistoryModal.tsx",
+     "src/components/compras/RiskHeatMap.tsx",
+     "src/components/pagamentos/PagamentoMobileCard.tsx",
+     "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
+     "src/hooks/__tests__/useXbzIntegration.cache.test.tsx",
+     "src/hooks/useSpotIntegration.ts",
+     "src/hooks/useXbzIntegration.ts",
+     "src/lib/__tests__/janelaAnalitica.test.ts",
+     "src/lib/__tests__/paginatedFetch.test.ts",
+     "src/lib/janelaAnalitica.ts",
+     "src/lib/paginatedFetch.ts",
+     "src/pages/catalogo-spot/CatalogoSpot.tsx",
+     "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
+     "src/pages/catalogo-spot/spotHelpers.ts",
+     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+     "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+     "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+     "supabase/functions/spot-proxy/index.ts",
+     "supabase/functions/xbz-proxy/index.ts",
+     "supabase/migrations/20261202040000_fecha_policies_globais.sql",
+     "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
+     "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql"
+    ]
+   },
    {
     "sha": "85077aa",
     "date": "2026-12-01",
@@ -128125,21 +128558,6 @@
      "supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql",
      "supabase/rollbacks/20261128230100_revert_check_budget_availability_le_department_budgets.sql"
     ]
-   },
-   {
-    "sha": "14f107a",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(rls): arquivo de auditoria/telemetria e leitura de organizacao passam a filtrar empresa (etapas 066, 067 e 068) (#590)",
-    "files": [
-     "AGENTS.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
-     "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
-     "supabase/migrations/20261128181000_rls_organizations_spend_forecasts_tenant.sql",
-     "supabase/rollbacks/20261128180000_revert_rls_logs_arquivo_tenant.sql",
-     "supabase/rollbacks/20261128181000_revert_rls_organizations_spend_forecasts_tenant.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -128149,7 +128567,7 @@
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    8
+    7
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -128172,11 +128590,19 @@
     3
    ],
    [
-    "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
+    "docs/auditoria-revalidacao-2026-11-29.md",
     2
    ],
    [
-    "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
+    "supabase/functions/spot-proxy/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/xbz-proxy/index.ts",
+    2
+   ],
+   [
+    "supabase/migrations/20261202040000_fecha_policies_globais.sql",
     2
    ],
    [
@@ -128214,14 +128640,6 @@
    [
     "supabase/functions/dependency-health/index.test.ts",
     2
-   ],
-   [
-    "src/pages/catalogo-spot/__tests__/useSpotProducts.pim.test.tsx",
-    2
-   ],
-   [
-    "supabase/functions/run-audit/rls_test.ts",
-    1
    ]
   ]
  }

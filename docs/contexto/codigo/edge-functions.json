@@ -1232,7 +1232,7 @@
    "nome": "spot-proxy",
    "entrada": "supabase/functions/spot-proxy/index.ts",
    "arquivos": 3,
-   "linhas": 1029,
+   "linhas": 882,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1532,7 +1532,7 @@
    "nome": "xbz-proxy",
    "entrada": "supabase/functions/xbz-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 494,
+   "linhas": 458,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

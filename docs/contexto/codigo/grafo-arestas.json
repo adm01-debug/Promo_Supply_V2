@@ -612,6 +612,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
    "src/features/auth/index.ts",
+   "src/lib/janelaAnalitica.ts",
    "src/lib/paginatedFetch.ts",
    "src/lib/utils.ts"
   ],
@@ -666,6 +667,7 @@
    "src/components/ui/tooltip.tsx",
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/janelaAnalitica.ts",
    "src/lib/paginatedFetch.ts",
    "src/lib/utils.ts"
   ],
@@ -2296,7 +2298,8 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/lib/paginatedFetch.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/lib/pdfGenerator.ts": [
    "src/lib/utils.ts",
@@ -2728,7 +2731,9 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/table.tsx",
+   "src/hooks/useCatalogoPim.ts",
    "src/hooks/useXbzIntegration.ts",
+   "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
    "src/pages/catalogo-xbz/xbzHelpers.ts"
   ],
   "src/pages/catalogo-xbz/XbzCredenciaisDialog.tsx": [

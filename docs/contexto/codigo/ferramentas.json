@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (924)",
-   "SQL (470)",
+   "TypeScript (930)",
+   "SQL (472)",
    "Markdown (102)",
    "JavaScript (74)",
    "JSON (25)",
@@ -653,7 +653,7 @@
   {
    "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
    "titulo": "Revalidação da auditoria \"planejado × implementado\" — 2026-11-29",
-   "linhas": 1012
+   "linhas": 1053
   },
   {
    "arquivo": "docs/prod-readiness.md",

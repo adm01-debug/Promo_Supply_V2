@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `85077aa9db` · branch `main` · 2026-12-02 01:18 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f7e30a8f48` · branch `main` · 2026-12-02 01:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1402,7 +1402,7 @@ _nenhum item encontrado_
   ```
 - **PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps)** — `src/components/compras/PriceHistoryModal.tsx`
   ```
-  const { organizationId } = useAuth(); const [selectedFornecedor, setSelectedFornecedor] = useState<string>("all"); const [selectedSolicitacao, setSelectedSolicitacao] = useState<string>("all"); const { data: cotacoes = [] } = useQuery({ queryKey: ["price-history-cotacoes", organizationId], queryFn: () => fetchAllRows<CotacaoRecord>( "cotacoes", "id, numero, valor_unitario, valor_total, quantidade, fornecedor_id, solicitacao_id, created_at, status" ), enabled: open, }); const { data: fornecedores …
+  const { organizationId } = useAuth(); const [selectedFornecedor, setSelectedFornecedor] = useState<string>("all"); const [selectedSolicitacao, setSelectedSolicitacao] = useState<string>("all"); /* Etapa 216: lia TODAS as cotacoes para montar historico de preco. Preco de */ /* dois anos atras nao e referencia de negociacao, e a leitura crescia com a */ /* tabela ate bater o teto de fetchAllRows (que ate agora cortava em silencio). */ const { data: cotacoes = [] } = useQuery({ queryKey: ["price-hi …
   ```
 - **formatCurrency(v: number | null)** — `src/components/compras/ProductSupplierManager.tsx`
   ```
@@ -1795,6 +1795,7 @@ _nenhum item encontrado_
 | `CHANGE_EVENT` | `'clear-filters-shortcut-changed'` | `src/lib/clearFiltersShortcut.ts` |
 | `BOM` | `'\uFEFF'` | `src/lib/exportData.ts` |
 | `MENSAGEM_EDGE_PADRAO` | `'Não foi possível concluir a operação.'` | `src/lib/invokeEdge.ts` |
+| `JANELA_ANALITICA_MESES` | `12` | `src/lib/janelaAnalitica.ts` |
 | `TELEMETRY_BATCH_INTERVAL_MS` | `5_000` | `src/lib/logger.ts` |
 | `TELEMETRY_MAX_BATCH` | `20` | `src/lib/logger.ts` |
 | `TELEMETRY_RATE_WINDOW_MS` | `60_000` | `src/lib/logger.ts` |
@@ -1822,6 +1823,9 @@ _nenhum item encontrado_
 | `SPOT_BRIDGE_PAGE` | `500` | `src/pages/catalogo-spot/useSpotCatalog.ts` |
 | `SPOT_BRIDGE_MAX_ROWS` | `6000` | `src/pages/catalogo-spot/useSpotCatalog.ts` |
 | `REFRESH_MS` | `5_000` | `src/pages/catalogo-xbz/XbzNetworkPanel.tsx` |
+| `XBZ_SUPPLIER_CODE` | `'XBZ'` | `src/pages/catalogo-xbz/xbzCatalogoPim.ts` |
+| `XBZ_PIM_LIMITE` | `200` | `src/pages/catalogo-xbz/xbzCatalogoPim.ts` |
+| `XBZ_PIM_PAGINA` | `200` | `src/pages/catalogo-xbz/xbzCatalogoPim.ts` |
 | `XBZ_BUSCA_MIN` | `3` | `src/pages/catalogo-xbz/xbzHelpers.ts` |
 | `MIN_SAMPLE` | `10` | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |
 | `WARN_RATIO` | `0.3` | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |
@@ -1982,6 +1986,7 @@ _nenhum item encontrado_
 | `const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin-telemetria/AdminTelemetria.tsx` |
 | `const timer = setTimeout(async () => { const { data } = await supabase.auth.getSession(); if (!ativo) return; setEstadoSessao(data.session ? 'ok' : 'invalida'); …` | `src/pages/auth/Auth.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/pages/catalogo-spot/useSpotCatalog.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/pages/catalogo-xbz/XbzCatalogoTab.tsx` |
 | `setTimeout(() => setCopiado(null), 2000);` | `src/pages/gerar-ordem/GerarOrdem.tsx` |
 | `case "30d": setDateRange({ from: subDays(today, 30), to: today }); break;` | `src/pages/historico/HistoricoCompras.tsx` |
 | `case "7d": setDateRange({ from: subDays(today, 7), to: today }); break;` | `src/pages/historico/HistoricoCompras.tsx` |
@@ -2548,7 +2553,7 @@ _nenhum item encontrado_
 | Resposta inválida do assistente | `src/hooks/useGuidedBuying.ts` |
 | Erro ao enviar lance:  | `src/hooks/useLicitacoes.ts` |
 | Erro:  | `src/hooks/useLicitacoes.ts` |
-| … +304 linhas — lista completa em `context.json` | |
+| … +305 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2569,7 +2574,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (3771 testes em 292 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3817 testes em 296 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2631,9 +2636,11 @@ _nenhum item encontrado_
 | `src/lib/__tests__/imageCompression.test.ts` | 22 | formatBytes · returns  · formats bytes under 1 KB as  · formats exactly 1 KB … |
 | `src/lib/__tests__/queryClient.test.ts` | 22 | stale-time constants · DEFAULT_STALE_TIME is 30 seconds (30_000 ms) · REFERENCE_STALE_TIME is 5 minutes (300_000 ms) · STATIC_STALE_TIME is 30 minutes (1_800_000 ms) … |
 | `src/pages/buyer/__tests__/buyerDashboardHelpers.test.ts` | 22 | COLORS · has 4 color values · all values are non-empty strings · first color is the CSS variable primary … |
+| `src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts` | 22 | mapearProdutoPim (etapa 166) · o codigo do fornecedor e o teto de linhas sao os esperados · mapeia a linha real do PIM para o produto da tela · preco vem de cost_price (compras paga o fornecedor), nunca de sale_price … |
 | `src/components/compras/procurement-kpis/__tests__/deriveKpiSnapshot.test.ts` | 21 | deriveKpiSnapshot - sem dados · nao inventa valores quando o banco esta vazio · usa as metas do modulo, nao numeros fixos de tela · deriveKpiSnapshot - ROI … |
 | `src/features/auth/types/__tests__/authRoles.test.ts` | 21 | roleLabels · covers all 6 roles · has exactly 6 entries · all labels are non-empty strings … |
 | `src/hooks/__tests__/useDevolucoes.test.tsx` | 21 | useDevolucoes · regra de transicao de status · recusa transicao fora da maquina de estados e nao grava nada · carimba a data de aprovacao ao aprovar · nao anuncia status atualizado quando o RLS barra o UPDATE … |
+| `src/lib/__tests__/paginatedFetch.test.ts` | 21 | fetchAllRows · returns all rows from a single page · calls from() with the table name · calls select() with the select string … |
 | `src/lib/__tests__/pdfGenerator.test.ts` | 21 | generateOrderPDF · is a function · returns a jsPDF document instance · does not throw with valid data … |
 | `src/pages/devolucoes/__tests__/devolucoesModals.test.ts` | 21 | MOTIVO_LABELS · has 7 motivo entries · covers all expected motivo keys · every label is a non-empty string … |
 | `src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts` | 20 | CHART_COLORS · has 6 color entries · all entries are non-empty strings · first color uses CSS variable syntax … |
@@ -2644,7 +2651,6 @@ _nenhum item encontrado_
 | `src/components/compras/executive/__tests__/executiveDashboardData.test.ts` | 19 | calculateChange · returns positive value when current > previous · returns negative value when current < previous · returns 0 when current equals previous … |
 | `src/components/compras/pending-approvals/__tests__/deadlineFallback.test.ts` | 19 | resolveApprovalDeadline · prioriza step.prazo_limite quando presente · cai para workflow.prazo_limite quando step é nulo · usa workflow.created_at + 24h quando ambos prazos são nulos … |
 | `src/components/ui/__tests__/celebrationConfigs.test.ts` | 19 | celebrationConfigs · has 9 celebration type entries · covers all expected CelebrationType values · every entry has a defined icon … |
-| `src/lib/__tests__/paginatedFetch.test.ts` | 19 | fetchAllRows · returns all rows from a single page · calls from() with the table name · calls select() with the select string … |
 | `src/lib/__tests__/routePrefetch.test.ts` | 19 | prefetchRouteChunk · is a function · does not throw for a known route · does not throw for an unknown route … |
 | `src/lib/__tests__/supabaseQuery.test.ts` | 19 | escapeIlike · returns empty string for empty string input · returns empty string for null-like falsy input · returns plain string unchanged … |
 | `src/pages/admin/__tests__/alertRunbooks.test.ts` | 19 | getRunbook · returns generic runbook for null · returns generic runbook for undefined · returns generic runbook for empty string … |
@@ -2718,14 +2724,17 @@ _nenhum item encontrado_
 | `src/lib/__tests__/invokeEdge.test.ts` | 8 | mensagemDeErroDaEdge · devolve o campo error do corpo da edge, nao a mensagem fixa em ingles · aceita corpo com a chave message quando nao ha error · cai na mensagem do proprio erro quando o corpo nao tem frase util … |
 | `src/lib/__tests__/unicidadeCadastro.test.ts` | 8 | unicidadeCadastro (VAL-09) · normaliza CNPJ mascarado para digitos · cita o fornecedor dono do CNPJ quando o nome e conhecido · explica o codigo de centro de custo com e sem o nome do dono … |
 | `src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts` | 8 | agruparProdutosPim · junta as variantes em um produto com o menor preco e o estoque somado · produto sem estoque em nenhuma variante sai como sem estoque · uma variante com estoque basta para o produto estar em estoque … |
+| `src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts` | 8 | proximaQuantidadeCarrinho (QA-165 / L03) · soma e subtrai um a um · quantidade ausente conta como 1 (o portal nem sempre informa) · nao desce abaixo de 1 — para zerar existe o botao de remover … |
 | `src/pages/documentos/__tests__/conciliacaoFiscal.test.ts` | 8 | conciliacao de NF-e com pedido · nao casa a nota com pedido de outro fornecedor so porque o valor e igual · deixa sem vinculo quando o valor so existe em pedido de outro fornecedor · nao escolhe quando dois pedidos do mesmo fornecedor tem o mesmo valor … |
 | `supabase/functions/escalate-solicitacao/recipients.test.ts` | 8 | gerencia: notifica admin e coordinator do tenant, sem vazar outro tenant · gerencia: o proprio autor da acao nao recebe a notificacao · comprador: usa o comprador do pedido quando existe · comprador: sem pedido cai nos buyers do tenant, ignorando outro tenant … |
 | `supabase/functions/scim-v2/conformance.test.ts` | 8 | SCIM POST /Users — 201 with SCIM schema and Location header · SCIM GET /Users/:id — 200 with full User representation · SCIM GET /Users — ListResponse envelope conforms to RFC 7644 §3.4.2 · SCIM PATCH /Users/:id — updates displayName via Operations array … |
 | `tests-rls/rls-isolation.test.ts` | 8 | RLS · anon isolation (tabelas críticas) · anon não consegue ler linhas de public.%s · anon não consegue inserir em audit_logs · anon não consegue chamar RPC administrativa count_legacy_storage_urls … |
+| `src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx` | 7 | PagamentoMobileCard — teclado (UX-05 / etapa 233) · com onView, o cartao e um botao focavel e rotulado · Enter abre o pagamento · Espaco abre o pagamento (e nao rola a pagina) … |
 | `src/features/auth/__tests__/useAuth.test.tsx` | 7 | useAuth · should throw error when used outside AuthProvider · should provide initial loading state · should sign in successfully … |
 | `src/features/pedidos/hooks/__tests__/transicaoDeStatus.test.ts` | 7 | transicaoDeStatusPermitida · usa a matriz do banco, sem copia propria · recusa pular etapas do fluxo de compra · aceita o caminho normal do pedido … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts` | 7 | busca de solicitacoes no servidor (etapa 213) · procura por titulo, numero, descricao e departamento · sem termo de busca nao monta o or · escapa curingas do termo para nao virar coringa do ilike … |
 | `src/hooks/__tests__/useRealtimeSubscription.channel.test.tsx` | 7 | useRealtimeSubscription (HK-02) · nao reinscreve o canal quando o consumidor repassa um array novo com o mesmo conteudo · reinscreve quando a lista de tabelas muda de verdade · useRealtimeSubscription - fallback de empresa (HK-11) … |
+| `src/lib/__tests__/janelaAnalitica.test.ts` | 7 | inicioDaJanelaAnalitica (etapa 216) · a janela e de 12 meses · volta exatamente 12 meses · atravessa a virada do ano … |
 | `src/lib/__tests__/storageFiles.test.ts` | 7 | storageFiles · monta o caminho {tenant}/{usuário}/... exigido pelas policies · aceita o caminho salvo (formato atual) · extrai o caminho da URL pública antiga do mesmo bucket … |
 | `src/pages/historico/__tests__/historicoColors.test.ts` | 7 | COLORS · is an array · has 5 color entries · every entry is a non-empty string … |
 | `supabase/functions/_shared/security.timing.test.ts` | 7 | timingSafeEqualStr: iguais, diferentes e comprimentos distintos · verifyCronSecret aceita so o CRON_SECRET exato · verifyCronSecret sem CRON_SECRET aceita a service role key exata · verifyCronSecret sem nenhum segredo configurado e fail-closed … |
@@ -2943,6 +2952,7 @@ _nenhum item encontrado_
 | taxa de entrega de cada fornecedor do ranking. Mantendo a regra neste módulo, | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
 | Permission Section */} | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | 0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara. | `src/components/pagamentos/PagamentoDetailModal.tsx` |
+| e interativo e nao deve entrar na ordem de tabulacao. | `src/components/pagamentos/PagamentoMobileCard.tsx` |
 | Vencimento/Pagamento e Valor */} | `src/components/pagamentos/PagamentoMobileCard.tsx` |
 | Prazo e Valor */} | `src/components/pedidos/PedidoMobileCard.tsx` |
 | Basic IP validation | `src/components/security/BlockedIPsPanel.tsx` |
@@ -3003,6 +3013,7 @@ _nenhum item encontrado_
 | Somente transicoes diretas: quitar um pagamento `pendente` passa pela | `src/lib/creditoFornecedor.ts` |
 | aprovacao, que e uma decisao de alcada e nao pode ser pulada aqui. | `src/lib/creditoFornecedor.ts` |
 | "Edge Function returned a non-2xx status code". A frase de negócio que a | `src/lib/invokeEdge.ts` |
+| 2. Pior, e é correção de negócio: risco de fornecedor e histórico de preço | `src/lib/janelaAnalitica.ts` |
 | * Teto de linhas para listagem que NÃO pode paginar. | `src/lib/paginacao.ts` |
 | é pior que uma consulta grande. Mas deixar a consulta sem limite nenhum faz a | `src/lib/paginacao.ts` |
 | * Fetch all rows from a Supabase table, bypassing the 1000-row default limit. | `src/lib/paginatedFetch.ts` |
@@ -3021,8 +3032,14 @@ _nenhum item encontrado_
 | Dialog Adicionar/Editar Regra SoD */} | `src/pages/admin/WorkflowAdmin.tsx` |
 | Registra a visualização apenas para quem realmente enxerga a trilha (admin), | `src/pages/auditoria/Auditoria.tsx` |
 | Validation schemas | `src/pages/auth/Auth.tsx` |
+| de novo. A regra fica em `proximaQuantidadeCarrinho`, testada em separado. | `src/pages/catalogo-spot/CatalogoSpot.tsx` |
+| * QA-165 / L03: regra de quantidade do carrinho SPOT. | `src/pages/catalogo-spot/spotHelpers.ts` |
+| e adicionar de novo. Esta funcao e a regra, separada da tela para ser testavel. | `src/pages/catalogo-spot/spotHelpers.ts` |
 | * Teto de leitura da tela; acima disso a busca é que deve recortar. | `src/pages/catalogo-spot/useSpotCatalog.ts` |
 | Agrupa as linhas da view por produto: preço mínimo e estoque somado das variantes. */ | `src/pages/catalogo-spot/useSpotCatalog.ts` |
+| Teto de linhas por busca — espelha o limite que a aba já anunciava. */ | `src/pages/catalogo-xbz/xbzCatalogoPim.ts` |
+| desabilita o botão — antes a tela apenas não fazia nada no clique. | `src/pages/catalogo-xbz/xbzCatalogoPim.ts` |
+| Mesmo campo do mínimo: o PIM não tem múltiplo separado (ver nota acima). | `src/pages/catalogo-xbz/xbzCatalogoPim.ts` |
 | Tamanho mínimo de `busca` aceito pela XBZ (abaixo disso `consultaEstoque` devolve []). */ | `src/pages/catalogo-xbz/xbzHelpers.ts` |
 | partir de um volume mínimo de chamadas; abaixo disso o painel exibe estado | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |
 | Volume mínimo de chamadas antes de classificar a eficiência. */ | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |

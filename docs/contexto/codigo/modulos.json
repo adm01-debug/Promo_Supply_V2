@@ -422,7 +422,7 @@
    "modulo": "components/compras",
    "arquivos": 106,
    "testes": 36,
-   "linhas": 26363,
+   "linhas": 26376,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1248,8 +1248,8 @@
   {
    "modulo": "components/pagamentos",
    "arquivos": 9,
-   "testes": 2,
-   "linhas": 1872,
+   "testes": 3,
+   "linhas": 1885,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2457,7 +2457,7 @@
    "modulo": "hooks",
    "arquivos": 63,
    "testes": 0,
-   "linhas": 12378,
+   "linhas": 12263,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3064,9 +3064,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 33,
+   "arquivos": 34,
    "testes": 0,
-   "linhas": 3182,
+   "linhas": 3233,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3366,7 +3366,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 36,
+   "testes": 37,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -4091,8 +4091,8 @@
   {
    "modulo": "pages/catalogo-spot",
    "arquivos": 6,
-   "testes": 6,
-   "linhas": 1372,
+   "testes": 7,
+   "linhas": 1447,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4321,9 +4321,9 @@
   },
   {
    "modulo": "pages/catalogo-xbz",
-   "arquivos": 10,
-   "testes": 6,
-   "linhas": 1468,
+   "arquivos": 11,
+   "testes": 7,
+   "linhas": 1660,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4530,6 +4530,7 @@
     "lib"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "lucide-react"
    ]
   },

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `85077aa9db38532628ceed55a76c81cf303905e8` (2026-12-01T22:18:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f7e30a8f489b66e9bfb9592fe6f3285b03f41e8d` (2026-12-01T22:56:43-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (924), SQL (470), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (930), SQL (472), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1648 |
-| arquivos_codigo | 1001 |
-| linhas_codigo | 196653 |
+| arquivos_total | 1656 |
+| arquivos_codigo | 1007 |
+| linhas_codigo | 197079 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 95 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 396 |
+| migrations | 397 |
 | cron_jobs | 80 |
-| testes | 347 |
+| testes | 351 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 102 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (23), src/routes (1)
 - componentes: src/components (214), src/pages (79), src/features (33)
 - hooks: src/hooks (62), src/features (14), src/components (11)
-- servicos_logica: src/lib (33), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (245), outro (47), co-localizado (*.test) (45)
+- servicos_logica: src/lib (34), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (249), outro (47), co-localizado (*.test) (45)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -80,14 +80,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | features/layout | 0 | 0 | 33 | 81 | 9 | 55 |
 | features/solicitacoes | 0 | 0 | 8 | 13 | 1 | 13 |
 | hooks | 0 | 0 | 63 | 61 | 7 | 60 |
-| lib | 0 | 0 | 33 | 61 | 8 | 51 |
+| lib | 0 | 0 | 34 | 61 | 8 | 51 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 10 | 11 | 14 | 8 | 11 | 23 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
 | pages/auth | 0 | 2 | 2 | 5 | 3 | 5 |
 | pages/catalogo-produtos | 1 | 1 | 1 | 5 | 1 | 8 |
 | pages/catalogo-spot | 0 | 0 | 6 | 88 | 11 | 56 |
-| pages/catalogo-xbz | 0 | 0 | 10 | 83 | 10 | 55 |
+| pages/catalogo-xbz | 0 | 0 | 11 | 83 | 10 | 55 |
 | pages/configuracoes | 1 | 1 | 1 | 81 | 9 | 55 |
 | pages/dashboard | 2 | 1 | 2 | 29 | 3 | 27 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
@@ -324,7 +324,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (222)
-- AGENTS.md (49)
+- AGENTS.md (50)
 - src/integrations/supabase/types.ts (17)
 - bun.lock (11)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (10)
@@ -402,12 +402,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `README.md` — Welcome to your Lovable project (60 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (124 linhas)
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
-- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1012 linhas)
+- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1053 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (546 linhas)
 - subpastas de docs/: docs/agentes (11), docs/pendencias (11), docs/qa (6), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-01 `f7e30a8` fix(sistema): fecha RLS global, guard de workflow, paginacao e janela analitica (#645)
 - 2026-12-01 `85077aa` fix(banco): replay do historico volta a funcionar e as 2 ultimas leituras globais de public sao fechadas (#644)
 - 2026-12-01 `059ab44` fix(banco): tira as 3 versoes duplicadas que deixavam o Supabase Preview vermelho (#643)
 - 2026-12-01 `488701e` fix: fecha escalacao de privilegio na aprovacao, 96 solicitacoes inalcancaveis, bloqueio de login so na tela e action_ur
@@ -422,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `217180e` chore(db): desagenda crons do catalogo SPOT e remove o espelho local (INT-01, 163-166) (#620)
 - 2026-11-28 `2c6facb` fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)
 - 2026-11-27 `2e6555b` fix(compras): busca do catalogo SPOT usa o escapeIlike do projeto (#622)
-- 2026-11-27 `936959e` fix(compras): catalogo SPOT acha o fornecedor real e busca por nome no PIM (#621)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
