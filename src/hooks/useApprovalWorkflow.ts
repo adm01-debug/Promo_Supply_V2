@@ -225,13 +225,40 @@ export const useApprovalWorkflow = () => {
       const steps: ApprovalStepInsert[] = [];
       let stepCounter = 1;
 
+      // QA-217: `getEffectiveApprover` era chamada dentro do laco, uma ida ao
+      // banco por aprovador, cada uma esperando a anterior (N+1 sequencial). Com
+      // 5 aprovadores e 150 ms de ida e volta, criar o workflow custava ~900 ms
+      // de espera so em delegacao. Agora os aprovadores distintos sao resolvidos
+      // de uma vez, em paralelo, e as etapas sao montadas a partir do mapa:
+      // N idas sequenciais viram UMA rodada, e aprovador repetido nao e
+      // consultado duas vezes.
+      const idsParaResolver = [
+        ...new Set(
+          [ccManagerId, ...(rule?.aprovadores ?? []).map((a) => a.user_id)].filter(
+            (id): id is string => Boolean(id),
+          ),
+        ),
+      ];
+      const delegacaoPorAprovador = new Map<string, { approver_id: string; delegation_id: string | null } | null>();
+      if (idsParaResolver.length > 0) {
+        const resolvidos = await Promise.all(
+          idsParaResolver.map(async (id) => {
+            const efetivo = await rulesApi.getEffectiveApprover(id, categoriaId, valor);
+            return [id, efetivo?.[0] ?? null] as const;
+          }),
+        );
+        for (const [id, efetivo] of resolvidos) delegacaoPorAprovador.set(id, efetivo);
+      }
+      /** Delegacao vigente do aprovador; ausente = ele mesmo aprova. */
+      const delegacaoDe = (id: string) => delegacaoPorAprovador.get(id) ?? null;
+
       if (ccManagerId) {
-        const effective = await rulesApi.getEffectiveApprover(ccManagerId, categoriaId, valor);
-        const effectiveId = effective?.[0]?.approver_id || ccManagerId;
+        const effective = delegacaoDe(ccManagerId);
+        const effectiveId = effective?.approver_id || ccManagerId;
         steps.push({
           workflow_id: typedWorkflow.id, etapa: stepCounter++, aprovador_id: ccManagerId,
           aprovador_efetivo_id: effectiveId !== ccManagerId ? effectiveId : null,
-          delegacao_id: effective?.[0]?.delegation_id || null,
+          delegacao_id: effective?.delegation_id || null,
           prazo_limite: new Date(Date.now() + (rule?.tempo_limite_horas || 24) * 3600_000).toISOString(),
           organization_id: organizationId,
           tenant_id: resolverTenantId(tenantId, organizationId),
@@ -242,12 +269,12 @@ export const useApprovalWorkflow = () => {
         for (let i = 0; i < rule.aprovadores.length; i++) {
           const aprovador = rule.aprovadores[i];
           if (aprovador.user_id === ccManagerId) continue;
-          const effective = await rulesApi.getEffectiveApprover(aprovador.user_id, categoriaId, valor);
-          const effectiveId = effective?.[0]?.approver_id || aprovador.user_id;
+          const effective = delegacaoDe(aprovador.user_id);
+          const effectiveId = effective?.approver_id || aprovador.user_id;
           steps.push({
             workflow_id: typedWorkflow.id, etapa: stepCounter++, aprovador_id: aprovador.user_id,
             aprovador_efetivo_id: effectiveId !== aprovador.user_id ? effectiveId : null,
-            delegacao_id: effective?.[0]?.delegation_id || null,
+            delegacao_id: effective?.delegation_id || null,
             prazo_limite: new Date(Date.now() + (i + 2) * rule.tempo_limite_horas * 3600_000).toISOString(),
             organization_id: organizationId,
             tenant_id: resolverTenantId(tenantId, organizationId),

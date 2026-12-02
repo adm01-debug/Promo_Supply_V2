@@ -1,5 +1,6 @@
 // @ts-ignore - Deno remote import
 import { z } from "https://esm.sh/zod@3.22.4";
+import { validarActionUrl } from "./actionUrl.ts";
 
 // Contract definitions for core Edge Functions
 export const NegotiationContract = z.object({
@@ -107,6 +108,44 @@ export const SpotProxyContract = z.object({
   payload: z.any().optional()
 });
 
+/**
+ * Etapa 021: `send-push-notification` aceitava `title`, `message`, `type`,
+ * `priority`, `action_url` e `action_label` sem nenhuma validacao (index.ts
+ * fazia `await req.json()` e usava direto), e gravava `notifications` com esses
+ * valores. JSON invalido virava 500 em vez de 400, e `priority` fora do enum
+ * entrava na tabela.
+ *
+ * Limites vindos do uso real (medido em producao em 2026-12-01): titulo mais
+ * longo tem 62 caracteres, mensagem mais longa 180, `action_url` mais longo 48.
+ * Os tetos aqui sao folgados em relacao a isso.
+ *
+ * `.strict()` e seguro: o unico chamador da edge e `_shared/notifications.ts:179`,
+ * que envia exatamente estes 9 campos. Campo a mais passa a ser erro explicito.
+ */
+export const PushNotificationContract = z.object({
+  title: z.string().trim().min(1, "title obrigatorio").max(200),
+  message: z.string().trim().min(1, "message obrigatorio").max(2000),
+  type: z.string().trim().min(1, "type obrigatorio").max(64),
+  // Antes qualquer string entrava em `notifications.priority`.
+  priority: ciEnum(["low", "medium", "high", "critical"]).default("medium"),
+  data: z.record(z.unknown()).optional(),
+  // Mesma regra do gate de gravacao (`_shared/actionUrl.ts`): so caminho do app.
+  action_url: z
+    .string()
+    .max(512)
+    .optional()
+    .nullable()
+    // `v: unknown` explicito: `z` vem de esm.sh sob @ts-ignore, entao para o tsc
+    // o schema e `any` e o parametro cairia em TS7006 (implicit any) no CI.
+    .refine((v: unknown) => validarActionUrl(v).ok, {
+      message: "action_url deve ser caminho do app comecando com / (sem //, % ou host externo)",
+    }),
+  action_label: z.string().trim().max(60).optional(),
+  // Teto de destinatarios: evita um unico POST virar broadcast caro.
+  user_ids: z.array(z.string().uuid("user_ids deve conter uuid")).max(500).optional(),
+  skip_in_app: z.boolean().optional(),
+}).strict();
+
 export class ContractValidator {
   static validate(schema: z.ZodSchema, payload: any) {
     const result = schema.safeParse(payload);
@@ -131,7 +170,8 @@ export const FunctionContracts: Record<string, z.ZodSchema> = {
   "telemetry": TelemetryContract,
   "ai-demand-prediction": DemandPredictionContract,
   "ai-supplier-suggestion": SupplierSuggestionContract,
-  "spot-proxy": SpotProxyContract
+  "spot-proxy": SpotProxyContract,
+  "send-push-notification": PushNotificationContract
 };
 
 

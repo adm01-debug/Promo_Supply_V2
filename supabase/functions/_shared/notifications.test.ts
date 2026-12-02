@@ -217,3 +217,72 @@ Deno.test("EDG-07: notificacao criada por push nao redispara (sem laco)", async 
     assertEquals(chamadas.length, 0);
   });
 });
+// ===========================================================================
+// Etapa 021: `action_url` chega livre de 11 edges e era gravado sem conferencia.
+// O gate fica aqui, no unico ponto por onde todas gravam.
+// ===========================================================================
+
+Deno.test("021: action_url de host de fora e descartado, mas a notificacao e gravada", async () => {
+  const { client, inserted } = fakeClient([{ user_id: "u1", tenant_id: "t1" }]);
+  const r = await insertNotification(client, {
+    user_id: "u1",
+    type: "alerta",
+    title: "t",
+    message: "m",
+    action_url: "https://evil.example.com/pix",
+  });
+  assertEquals(r.ok, true);
+  assertEquals(inserted.length, 1, "o alerta nao pode ser perdido junto com o link");
+  assertEquals("action_url" in inserted[0], false, "o link invalido nao vai para a tabela");
+  assertEquals(typeof r.action_url_invalido, "string", "o chamador recebe o motivo");
+});
+
+Deno.test("021: caminho relativo legitimo e gravado como veio", async () => {
+  const { client, inserted } = fakeClient([{ user_id: "u1", tenant_id: "t1" }]);
+  const r = await insertNotification(client, {
+    user_id: "u1",
+    type: "alerta",
+    title: "t",
+    message: "m",
+    action_url: "/pedidos/8b1f?aba=itens",
+  });
+  assertEquals(r.ok, true);
+  assertEquals(r.action_url_invalido, undefined);
+  assertEquals(inserted[0].action_url, "/pedidos/8b1f?aba=itens");
+});
+
+Deno.test("021: URL relativa de protocolo (//host) tambem cai", async () => {
+  const { client, inserted } = fakeClient([{ user_id: "u1", tenant_id: "t1" }]);
+  const r = await insertNotification(client, {
+    user_id: "u1",
+    type: "alerta",
+    title: "t",
+    message: "m",
+    action_url: "//evil.example.com/x",
+  });
+  assertEquals(r.ok, true);
+  assertEquals("action_url" in inserted[0], false);
+});
+
+Deno.test("021: notificacao sem action_url continua igual (nenhuma coluna a mais)", async () => {
+  const { client, inserted } = fakeClient([{ user_id: "u1", tenant_id: "t1" }]);
+  const r = await insertNotification(client, { user_id: "u1", type: "alerta", title: "t", message: "m" });
+  assertEquals(r.ok, true);
+  assertEquals(r.action_url_invalido, undefined);
+  assertEquals("action_url" in inserted[0], false);
+});
+
+Deno.test("021: no lote, o link invalido de um nao derruba os outros", async () => {
+  const { client, inserted } = fakeClient([
+    { user_id: "u1", tenant_id: "t1" },
+    { user_id: "u2", tenant_id: "t2" },
+  ]);
+  const r = await insertNotificationsBatch(client, [
+    { user_id: "u1", type: "a", title: "t1", message: "m", action_url: "javascript:alert(1)" },
+    { user_id: "u2", type: "a", title: "t2", message: "m", action_url: "/aprovacoes" },
+  ]);
+  assertEquals(r.inserted, 2);
+  // O cliente falso achata o insert em lote, entao as duas linhas vem direto.
+  assertEquals("action_url" in inserted[0], false, "o link javascript: nao e gravado");
+  assertEquals(inserted[1].action_url, "/aprovacoes", "o link bom do outro destinatario fica");
+});

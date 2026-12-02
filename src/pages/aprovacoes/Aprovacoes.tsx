@@ -72,6 +72,23 @@ const Aprovacoes = () => {
 
   const historico = useMemo(() => historicoDaLista(allHistory), [allHistory]);
 
+  /**
+   * QA-095/096/099: com a leitura falhando e nenhuma linha carregada, os cartoes
+   * mostravam 0 aprovadas / 0 rejeitadas / 0 escalacoes como se fosse medicao.
+   * O aviso em cima dizia o contrario do numero ao lado. Aqui o numero vira "—",
+   * que e o mesmo sinal que o cartao de Tempo Medio ja usava para "sem amostra".
+   *
+   * Exige as tres fontes vazias de proposito: se alguma consulta trouxe dado e
+   * so a outra falhou, o numero parcial e melhor que esconder tudo (e o aviso
+   * acima ja diz que pode estar incompleto).
+   */
+  const semMedicao =
+    Boolean(erroLeitura) &&
+    allHistory.length === 0 &&
+    allWorkflows.length === 0 &&
+    allSteps.length === 0;
+  const numero = (valor: number) => (semMedicao ? "—" : String(valor));
+
   return (
     <ModuleErrorBoundary module="aprovacoes">
       <div className="space-y-6">
@@ -99,23 +116,23 @@ const Aprovacoes = () => {
         <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-5">
           <Card className="p-3 sm:p-4 border-amber-500/20">
             <p className="text-xs text-muted-foreground truncate">Pendentes</p>
-            <p className="text-xl sm:text-2xl font-bold text-warning">{resumo.pendentes}</p>
+            <p className="text-xl sm:text-2xl font-bold text-warning">{numero(resumo.pendentes)}</p>
           </Card>
           <Card className="p-3 sm:p-4 border-emerald-500/20">
             <p className="text-xs text-muted-foreground truncate">Aprovadas</p>
-            <p className="text-xl sm:text-2xl font-bold text-success">{resumo.aprovadas}</p>
+            <p className="text-xl sm:text-2xl font-bold text-success">{numero(resumo.aprovadas)}</p>
           </Card>
           <Card className="p-3 sm:p-4 border-red-500/20">
             <p className="text-xs text-muted-foreground truncate">Rejeitadas</p>
-            <p className="text-xl sm:text-2xl font-bold text-destructive">{resumo.rejeitadas}</p>
+            <p className="text-xl sm:text-2xl font-bold text-destructive">{numero(resumo.rejeitadas)}</p>
           </Card>
           <Card className="p-3 sm:p-4 border-blue-500/20">
             <p className="text-xs text-muted-foreground truncate">Tempo Médio</p>
-            <p className="text-xl sm:text-2xl font-bold text-info">{resumo.tempoMedioHoras === null ? "—" : `${resumo.tempoMedioHoras.toFixed(1)}h`}</p>
+            <p className="text-xl sm:text-2xl font-bold text-info">{semMedicao || resumo.tempoMedioHoras === null ? "—" : `${resumo.tempoMedioHoras.toFixed(1)}h`}</p>
           </Card>
           <Card className="p-3 sm:p-4 border-purple-500/20 col-span-2 md:col-span-1">
             <p className="text-xs text-muted-foreground truncate">Escalações</p>
-            <p className="text-xl sm:text-2xl font-bold text-purple-600">{resumo.escalacoes}</p>
+            <p className="text-xl sm:text-2xl font-bold text-purple-600">{numero(resumo.escalacoes)}</p>
           </Card>
         </div>
 
@@ -124,7 +141,7 @@ const Aprovacoes = () => {
             <TabsTrigger value="pendentes" className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm py-2">
               <ClipboardCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               <span className="hidden xs:inline">Pendentes</span>
-              <Badge variant="secondary" className="ml-1 text-xs">{resumo.pendentes}</Badge>
+              <Badge variant="secondary" className="ml-1 text-xs">{numero(resumo.pendentes)}</Badge>
             </TabsTrigger>
             <TabsTrigger value="config" className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm py-2">
               <Settings className="w-3.5 h-3.5 sm:w-4 sm:h-4" />

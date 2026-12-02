@@ -1,3 +1,5 @@
+import { validarActionUrl } from "./actionUrl.ts";
+
 // deno-lint-ignore no-explicit-any
 type Db = any;
 
@@ -29,6 +31,12 @@ export interface NotificationResult {
   ok: boolean;
   skipped?: "sem_destinatario" | "sem_tenant" | "duplicada";
   error?: unknown;
+  /**
+   * Etapa 021: o `action_url` recebido nao era um caminho do app e foi
+   * descartado; a notificacao foi gravada SEM link. Descartar o link e de
+   * proposito: perder o alerta inteiro seria pior que perder o botao dele.
+   */
+  action_url_invalido?: string;
 }
 
 /**
@@ -68,10 +76,18 @@ export async function insertNotification(
     if (existing && existing.length > 0) return { ok: false, skipped: "duplicada" };
   }
 
-  const { error } = await supabase.from("notifications").insert({ ...notif, tenant_id: tenantId });
-    if (error) return { ok: false, error };
+  // Etapa 021: unico ponto por onde todas as 11 edges gravam notificacao, entao
+  // e aqui que o `action_url` e barrado. Valor invalido nao vai para a tabela,
+  // mas a notificacao continua sendo gravada (sem link) para o alerta nao sumir.
+  const url = validarActionUrl(notif.action_url);
+  const motivoUrl = url.ok ? undefined : url.motivo;
+  const paraGravar = { ...notif, tenant_id: tenantId, action_url: url.ok ? url.valor : null };
+  if (paraGravar.action_url === null) delete (paraGravar as { action_url?: unknown }).action_url;
+
+  const { error } = await supabase.from("notifications").insert(paraGravar);
+    if (error) return { ok: false, error, action_url_invalido: motivoUrl };
     await maybeSendPush(supabase, notif, tenantId);
-    return { ok: true };
+    return { ok: true, action_url_invalido: motivoUrl };
 }
 
 /** Versão em lote: ignora destinos sem tenant para não derrubar o insert inteiro. */
@@ -98,7 +114,16 @@ export async function insertNotificationsBatch(
       skipped++;
       continue;
     }
-    resolvidos.push({ ...n, tenant_id: tenantId });
+    // Etapa 021: mesma regra da versao unitaria -- link invalido cai, alerta fica.
+    const url = validarActionUrl(n.action_url);
+    const item: NotificationTarget & { tenant_id: string } = { ...n, tenant_id: tenantId };
+    if (url.ok) {
+      if (url.valor === null) delete (item as { action_url?: unknown }).action_url;
+      else item.action_url = url.valor;
+    } else {
+      delete (item as { action_url?: unknown }).action_url;
+    }
+    resolvidos.push(item);
   }
   if (resolvidos.length === 0) return { inserted: 0, skipped };
 

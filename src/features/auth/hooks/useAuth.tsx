@@ -8,6 +8,7 @@ import type { AppRole } from '../types/authRoles';
 import { UserProfileSchema, type UserProfile, type Tenant } from '../schemas/auth.schemas';
 import { AuthContext } from './AuthContext';
 import { getStorageTenantId } from '@/lib/storageFiles';
+import { limparCachesPrivados } from '../limparCachesPrivados';
 
 /** Id da linha em `active_sessions` que representa este navegador (lido pelo painel de Seguranca). */
 export const ACTIVE_SESSION_STORAGE_KEY = 'promo-supply:active-session-id';
@@ -259,6 +260,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             queryClient.clear();
             setLoading(false);
             if (!logoutVoluntarioRef.current) {
+              // Etapa 019: sessao expirada/revogada tambem precisa apagar os
+              // arquivos privados de `supabase-storage-cache`. O `signOut`
+              // voluntario ja limpava; esta saida nao.
+              void limparCachesPrivados();
               toast.warning('Sua sessao expirou. Entre novamente para continuar.', { id: 'sessao-expirada' });
             }
             logoutVoluntarioRef.current = false;
@@ -281,6 +286,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setTenantId(null);
         setAvailableTenants([]);
         fetchedUserIdRef.current = null;
+        // Etapa 019: o logout veio de outra aba, entao `signOut` nao rodou aqui.
+        void limparCachesPrivados();
         toast.warning('Sua sessao foi encerrada em outra aba.', { id: 'sessao-expirada' });
       }
     };
@@ -312,19 +319,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   // Limpa caches do service worker para evitar vazamento de dados entre usuarios/tenants.
-  const clearSwCaches = useCallback(async () => {
-    if (!('caches' in window)) return;
-    try {
-      const names = await caches.keys();
-      await Promise.all(
-        names
-          .filter((n) => n.startsWith('supabase-'))
-          .map((n) => caches.delete(n))
-      );
-    } catch {
-      // nao bloqueia o logout se a API de cache falhar
-    }
-  }, []);
+  // Implementacao em ../limparCachesPrivados (modulo proprio: o mesmo codigo e
+  // usado pelas saidas involuntarias, dentro do useEffect acima).
+  const clearSwCaches = useCallback(() => limparCachesPrivados().then(() => undefined), []);
   const signOut = useCallback(async () => {
     logoutVoluntarioRef.current = true;
     const userId = user?.id;

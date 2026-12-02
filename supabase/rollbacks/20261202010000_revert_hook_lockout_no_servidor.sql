@@ -1,0 +1,21 @@
+-- ============================================================================
+-- Rollback de 20261202010000_hook_lockout_no_servidor.sql
+--
+-- ORDEM OBRIGATORIA: antes de rodar este arquivo, DESLIGUE o hook na
+-- configuracao do Auth. Se o hook continuar apontado para uma funcao que nao
+-- existe mais, o GoTrue pode falhar a verificacao de senha:
+--   PATCH /v1/projects/<ref>/config/auth
+--   { "hook_password_verification_attempt_enabled": false }
+--
+-- A funcao foi CRIADA por aquela migration (nao existia antes: medido em
+-- 2026-12-01, `hook_password_verification_attempt_enabled = FALSE` e nenhuma
+-- funcao de hook no schema), portanto o reverso e DROP, nao CREATE OR REPLACE.
+--
+-- Nada mais e tocado: `is_account_locked`, `log_login_attempt`,
+-- `account_lockouts` e `login_attempts` sao anteriores e seguem como estao. O
+-- GRANT USAGE ON SCHEMA public TO supabase_auth_admin tambem fica: e pre-
+-- requisito de qualquer hook do Auth e remover poderia quebrar outro hook.
+-- Efeito do rollback: o bloqueio volta a valer somente na tela, como antes.
+-- ============================================================================
+
+DROP FUNCTION IF EXISTS public.hook_password_verification_attempt(jsonb);

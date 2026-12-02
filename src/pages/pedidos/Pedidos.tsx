@@ -34,6 +34,7 @@ import { exportToCSV, pedidoColumns } from "@/lib/exportData";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
+import { PRIMEIRA_PAGINA, mostrarPaginador, paginaAnterior, proximaPagina, temPaginaAnterior, temProximaPagina } from '@/lib/paginacao';
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pendente: { label: 'PENDENTE', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20', icon: Clock },
@@ -58,8 +59,10 @@ const Pedidos = () => {
   const [selectedPedido, setSelectedPedido] = useState<Pedido | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  // Pagina atual, 0-indexada como em Auditoria.tsx.
-  const [page, setPage] = useState(0);
+  // Pagina atual, 1-indexada: e o contrato dos hooks de listagem, que calculam
+  // a fatia como `(page - 1) * pageSize`. Comecar em 0 fazia `page || 1` virar 1
+  // e as duas primeiras paginas pediam a MESMA faixa (ver src/lib/paginacao.ts).
+  const [page, setPage] = useState(PRIMEIRA_PAGINA);
 
   const isMobile = useIsMobile();
   const { empresaIds } = useEmpresaFilter();
@@ -79,7 +82,7 @@ const Pedidos = () => {
   // Trocar de filtro com uma pagina adiante aberta levava a uma tela vazia: a
   // fatia pedida ao banco nao existe mais depois do recorte.
   useEffect(() => {
-    setPage(0);
+    setPage(PRIMEIRA_PAGINA);
   }, [search, statusFilter, fornecedorFilter, empresaIds]);
   const { kpis } = usePedidosKPIs();
   const { fornecedores } = useFornecedores();
@@ -402,20 +405,20 @@ const Pedidos = () => {
             </CardContent>
           </Card>
 
-          {(page > 0 || totalCount > PEDIDOS_PAGE_SIZE) && (
+          {mostrarPaginador(page, PEDIDOS_PAGE_SIZE, totalCount) && (
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <p className="text-[10px] text-zinc-500 font-black uppercase tracking-widest">
                 Mostrando {filteredPedidos.length} de {totalCount} pedidos
               </p>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage(p => Math.max(0, p - 1))}>
+                <Button variant="outline" size="sm" disabled={!temPaginaAnterior(page)} onClick={() => setPage(paginaAnterior)}>
                   Anterior
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
-                  disabled={(page + 1) * PEDIDOS_PAGE_SIZE >= totalCount}
-                  onClick={() => setPage(p => p + 1)}
+                  disabled={!temProximaPagina(page, PEDIDOS_PAGE_SIZE, totalCount)}
+                  onClick={() => setPage((p) => proximaPagina(p, PEDIDOS_PAGE_SIZE, totalCount))}
                 >
                   Próxima
                 </Button>

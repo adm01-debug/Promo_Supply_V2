@@ -39,6 +39,7 @@ import { cn, formatCurrency, formatDate } from "@/lib/utils";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
+import { PRIMEIRA_PAGINA, TETO_LISTA_SEM_PAGINACAO, avisoDeTeto } from '@/lib/paginacao';
 
 const Pagamentos = () => {
   const [filters, setFilters] = useState<PagamentoFiltersState>(INITIAL_FILTERS);
@@ -55,7 +56,15 @@ const Pagamentos = () => {
 
   const isMobile = useIsMobile();
   const { empresaIds } = useEmpresaFilter();
-  const { pagamentos, loading, refetch, markAsPaid, approvePagamento, bulkUpdateStatus } = usePagamentos({ empresaIds });
+  // QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria
+  // (usePagamentos.ts:60-62), entao paginar tornaria os contadores errados; o teto
+  // explicito limita a consulta e `avisoDeTeto` avisa se alguma linha ficou fora.
+  const { pagamentos, totalCount, loading, refetch, markAsPaid, approvePagamento, bulkUpdateStatus } = usePagamentos({
+    empresaIds,
+    page: PRIMEIRA_PAGINA,
+    pageSize: TETO_LISTA_SEM_PAGINACAO,
+  });
+  const avisoLista = avisoDeTeto(pagamentos.length, totalCount);
   const { kpis } = usePagamentosKPIs();
 
   const pagamentosPendentes = useMemo(() =>
@@ -188,6 +197,12 @@ const Pagamentos = () => {
               <PagamentoAdvancedFilters pagamentos={pagamentos} filters={filters} onFiltersChange={setFilters} />
             </div>
           </motion.div>
+
+          {avisoLista && (
+            <p role="status" className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-300">
+              {avisoLista}
+            </p>
+          )}
 
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <div className="flex items-center justify-between">
