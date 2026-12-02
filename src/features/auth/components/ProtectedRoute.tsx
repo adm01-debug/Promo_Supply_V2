@@ -55,8 +55,30 @@ const SemEmpresaVinculada = () => {
   );
 };
 
+/**
+ * J13-09: a LEITURA dos dados da conta falhou (rede, RLS, timeout). Isso NAO e
+ * "sem empresa vinculada": tratar os dois como a mesma coisa trancaria o usuario
+ * legitimo fora do sistema a cada falha transitoria, e a unica saida oferecida
+ * seria Sair. Aqui ele ve a causa e um botao para tentar de novo.
+ */
+const FalhaAoLerConta = ({ mensagem }: { mensagem: string }) => {
+  const { recarregarDadosDaConta } = useAuth();
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center p-6">
+      <IllustratedEmptyState
+        type="custom"
+        icon={ShieldOff}
+        title="Nao foi possivel carregar sua conta"
+        description={`${mensagem} Isso nao significa que falta vinculo de empresa nem que algum dado foi perdido: a leitura falhou. Tente de novo.`}
+        action={{ label: 'Tentar de novo', onClick: recarregarDadosDaConta }}
+        className="max-w-xl w-full"
+      />
+    </div>
+  );
+};
+
 export const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
-  const { user, loading, hasRole, mfaPendente, profile, tenantId } = useAuth();
+  const { user, loading, hasRole, mfaPendente, profile, tenantId, erroDadosDaConta } = useAuth();
   const location = useLocation();
 
   if (loading) {
@@ -84,6 +106,12 @@ export const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) 
         state={{ from: location.pathname + location.search }}
       />
     );
+  }
+
+  // J13-09: a falha de LEITURA vem antes de tudo. `profile`/`tenantId` nulos por
+  // erro de rede ou RLS sao indistinguiveis de "sem empresa" olhando so o valor.
+  if (erroDadosDaConta) {
+    return <FalhaAoLerConta mensagem={erroDadosDaConta} />;
   }
 
   // J13-09: vinculo de empresa ausente vem antes do papel — sem empresa o papel

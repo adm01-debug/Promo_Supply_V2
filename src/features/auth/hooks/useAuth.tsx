@@ -107,6 +107,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [role, setRole] = useState<AppRole | null>(null);
   const [organizationId, setOrganizationId] = useState<string | null>(null);
   const [tenantId, setTenantId] = useState<string | null>(null);
+  // J13-09: a leitura dos dados da conta falhando (rede, RLS, timeout) zerava
+  // `profile`/`tenantId` com um logger.error e nada mais -- indistinguivel de
+  // conta sem empresa vinculada. A tela que barra por falta de vinculo precisa
+  // dessa diferenca, senao uma falha transitoria tranca o usuario legitimo.
+  const [erroDadosDaConta, setErroDadosDaConta] = useState<string | null>(null);
   const [availableTenants, setAvailableTenants] = useState<Tenant[]>([]);
   const [selectedEmpresaId, setSelectedEmpresaIdState] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
@@ -160,6 +165,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return;
       }
 
+      // J13-09: os quatro erros ja eram logados um a um; agora tambem viram
+      // estado, para a UI poder dizer "nao deu para ler" em vez de "sem empresa".
+      const falhas = [
+        profileRes.error && 'perfil',
+        roleRes.error && 'papel',
+        tenantIdRes.error && 'empresa',
+        availableTenantsRes.error && 'empresas disponiveis',
+      ].filter(Boolean) as string[];
+
       if (profileRes.error) {
         logger.error('Error fetching profile', { error: profileRes.error, userId });
       }
@@ -196,10 +210,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setAvailableTenants(tenants);
       }
 
-      fetchedUserIdRef.current = userId;
-      logger.info('Auth user data loaded successfully', { userId, role: roleRes.data?.role, tenantId: tenantIdRes.data });
+      if (falhas.length > 0) {
+        setErroDadosDaConta(
+          'Nao foi possivel carregar os dados da sua conta (' + falhas.join(', ') + ').',
+        );
+      } else {
+        setErroDadosDaConta(null);
+        // Marca como lido SO quando as quatro consultas responderam: com falha
+        // parcial, marcar aqui impediria qualquer nova tentativa (a deduplicacao
+        // no topo da funcao desiste quando o id ja consta).
+        fetchedUserIdRef.current = userId;
+      }
+      logger.info('Auth user data loaded', { userId, role: roleRes.data?.role, tenantId: tenantIdRes.data, falhas: falhas.length });
     } catch (error) {
       logger.error('Error fetching user data', { error, userId });
+      setErroDadosDaConta('Nao foi possivel carregar os dados da sua conta.');
     } finally {
       isFetchingRef.current = false;
     }
@@ -382,6 +407,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setOrganizationId(null);
     setTenantId(null);
     setAvailableTenants([]);
+    setErroDadosDaConta(null);
     // Fix MFA: desistir do passo do codigo cai aqui; a sessao aal1 nao fica meio-aberta.
     setMfaPendente(false);
   }, [user?.id, clearSwCaches]);
@@ -399,6 +425,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return role === requiredRole;
   }, [role]);
 
+  // J13-09: nova tentativa de leitura dos dados da conta. Limpa a deduplicacao
+  // antes, senao `fetchUserData` desiste no primeiro `if`.
+  const recarregarDadosDaConta = useCallback(() => {
+    const userId = user?.id;
+    if (!userId) return;
+    fetchedUserIdRef.current = null;
+    setErroDadosDaConta(null);
+    void fetchUserData(userId);
+  }, [user?.id, fetchUserData]);
+
   const isAdmin = useMemo(() => role === 'admin', [role]);
 
   const ctxValue = useMemo(
@@ -415,6 +451,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       availableEmpresas: availableTenants,
       loading,
       mfaPendente,
+      erroDadosDaConta,
+      recarregarDadosDaConta,
       signIn,
       signUp,
       signOut,
@@ -434,6 +472,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       availableTenants,
       loading,
       mfaPendente,
+      erroDadosDaConta,
+      recarregarDadosDaConta,
       signIn,
       signUp,
       signOut,

@@ -13,6 +13,7 @@ const authState: {
   mfaPendente: boolean;
   profile: unknown;
   tenantId: string | null;
+  erroDadosDaConta: string | null;
 } = {
   loading: false,
   user: { id: 'u1' },
@@ -20,7 +21,10 @@ const authState: {
   mfaPendente: false,
   profile: { user_id: 'u1' },
   tenantId: 't1',
+  erroDadosDaConta: null,
 };
+
+const recarregarDadosDaConta = vi.fn();
 
 vi.mock('@/features/auth', () => ({
   useAuth: () => ({
@@ -29,6 +33,8 @@ vi.mock('@/features/auth', () => ({
     mfaPendente: authState.mfaPendente,
     profile: authState.profile,
     tenantId: authState.tenantId,
+    erroDadosDaConta: authState.erroDadosDaConta,
+    recarregarDadosDaConta,
     signOut,
     isAdmin: authState.role === 'admin',
     hasRole: (required: AppRole | AppRole[]) => {
@@ -65,7 +71,52 @@ describe('ProtectedRoute', () => {
     authState.mfaPendente = false;
     authState.profile = { user_id: 'u1' };
     authState.tenantId = 't1';
+    authState.erroDadosDaConta = null;
     signOut.mockClear();
+    recarregarDadosDaConta.mockClear();
+  });
+
+  // J13-09: `profile`/`tenantId` nulos tem DUAS causas -- conta realmente sem
+  // empresa vinculada, e falha de LEITURA (rede, RLS, timeout). No fetch de
+  // `useAuth` a falha so loga e deixa os dois nulos com loading=false, igual ao
+  // primeiro caso. Tratar os dois como o mesmo trancaria o usuario legitimo fora
+  // do sistema a cada falha transitoria, oferecendo apenas "Sair".
+  describe('falha de leitura dos dados da conta nao e "sem empresa"', () => {
+    it('com erro de leitura, nao diz que a conta esta sem empresa vinculada', () => {
+      authState.erroDadosDaConta = 'Nao foi possivel carregar os dados da sua conta (perfil).';
+      authState.profile = null;
+      authState.tenantId = null;
+
+      renderAt();
+
+      expect(screen.queryByText('Conta sem empresa vinculada')).not.toBeInTheDocument();
+      expect(screen.getByText('Nao foi possivel carregar sua conta')).toBeInTheDocument();
+    });
+
+    it('oferece tentar de novo em vez de so Sair', () => {
+      authState.erroDadosDaConta = 'Nao foi possivel carregar os dados da sua conta (empresa).';
+      authState.profile = null;
+      authState.tenantId = null;
+
+      renderAt();
+
+      const botao = screen.getByRole('button', { name: /Tentar de novo/i });
+      botao.click();
+
+      expect(recarregarDadosDaConta).toHaveBeenCalledTimes(1);
+      expect(signOut).not.toHaveBeenCalled();
+    });
+
+    it('sem erro de leitura e sem vinculo, continua barrando por falta de empresa', () => {
+      authState.erroDadosDaConta = null;
+      authState.profile = null;
+      authState.tenantId = null;
+
+      renderAt();
+
+      expect(screen.getByText('Conta sem empresa vinculada')).toBeInTheDocument();
+      expect(screen.queryByText('conteudo')).not.toBeInTheDocument();
+    });
   });
 
   it('renderiza o conteudo quando o papel tem permissao', () => {

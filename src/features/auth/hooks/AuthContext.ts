@@ -24,6 +24,16 @@ export interface AuthContextType {
    * verificado: o login ainda nao terminou e o app nao deve renderizar.
    */
   mfaPendente: boolean;
+  /**
+   * J13-09: mensagem quando a LEITURA dos dados da conta falhou (rede, RLS,
+   * timeout). Diferente de `profile`/`tenantId` nulos com leitura bem-sucedida,
+   * que significa conta realmente sem empresa vinculada. Sem essa separacao, uma
+   * falha transitoria seria indistinguivel de "sem empresa" e trancaria o
+   * usuario legitimo fora do sistema.
+   */
+  erroDadosDaConta: string | null;
+  /** Tenta ler de novo os dados da conta depois de uma falha de leitura. */
+  recarregarDadosDaConta: () => void;
   signIn: (
     email: string,
     password: string
