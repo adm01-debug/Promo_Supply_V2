@@ -97,7 +97,26 @@ Deno.test({
     });
 
     const body = await res.json();
-    
+
+    // A edge chamada e' a de PRODUCAO: payload malicioso aceito = fluxo REAL gravado no banco
+    // (28/11 a 01/12 a edge publicada estava desatualizada e o CI deixou 16 fluxos 'running';
+    // migration 20261203020000). Por isso: tenta cancelar o que foi criado (nunca apaga) e
+    // reprova JA na primeira aceitacao, em vez de gravar um fluxo por mutacao.
+    if (res.status !== 400) {
+      const criado: string | undefined = body?.data?.instance_id ?? body?.instance_id;
+      let limpeza = "nenhum fluxo criado";
+      if (criado) {
+        const cancel = await fetch(`${SUPABASE_URL}/rest/v1/workflow_instances?id=eq.${criado}`, {
+          method: "PATCH",
+          headers: { ...baseHeaders, Authorization: `Bearer ${token}`, Prefer: "return=minimal" },
+          body: JSON.stringify({ status: "cancelled", completed_at: new Date().toISOString() }),
+        }).catch(() => null);
+        limpeza = cancel?.ok
+          ? `fluxo ${criado} cancelado pelo teste`
+          : `ATENCAO: fluxo ${criado} criado em producao e NAO cancelado (HTTP ${cancel?.status ?? "erro"}) -- cancelar manualmente`;
+      }
+      console.log(`::error::workflow-engine aceitou payload malicioso (${mutation.type}): ${limpeza}`);
+    }
     // Devem falhar com 400 (Validation Error)
     assertEquals(res.status, 400, `Mutation ${mutation.type} should fail with 400`);
     assert(body.error.startsWith("Validation error"), `Error message for ${mutation.type} should be validation error`);
