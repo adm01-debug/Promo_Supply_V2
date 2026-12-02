@@ -44,7 +44,7 @@ Sistema de **procurement corporativo multi-tenant** para um grupo empresarial co
 │  └─ pg_cron (limpeza, scanners, watchdogs)                   │
 ├──────────────────────────────────────────────────────────────┤
 │  Integrações externas                                        │
-│  ├─ ERPs (via erp-sync), SPOT Gifts (spot-proxy scraping)   │
+│  ├─ ERPs (erp-sync: stub), SPOT Gifts (spot-proxy scraping)  │
 │  ├─ PunchOut cXML, Bitrix24, Banco Inter, WhatsApp           │
 │  └─ Slack (alert-dispatcher), Resend (email)                │
 └──────────────────────────────────────────────────────────────┘
