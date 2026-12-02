@@ -48,7 +48,26 @@ const TABELAS_MESTRAS = new Set([
   "cities",
 ]);
 
+/**
+ * Papeis que IGNORAM RLS por definicao (BYPASSRLS no Postgres). Uma policy
+ * permissiva concedida so a eles nao abre nada: o papel ja passaria por cima de
+ * qualquer policy. Antes desta exclusao o teste apontava
+ * `Service role manages cron heartbeats` e `outbox_service_role_all` -- medido em
+ * producao em 02/12/2026 --, ou seja, ele NUNCA poderia passar, nem com o
+ * isolamento perfeito. Como o teste esta `ignored` no CI por falta de
+ * SUPABASE_SERVICE_ROLE_KEY, esse defeito nunca apareceu.
+ */
+const PAPEIS_QUE_IGNORAM_RLS = new Set(["service_role", "postgres", "supabase_admin"]);
+
+/** Uma policy so conta se algum papel sujeito a RLS a recebe. */
+function alcancaPapelSujeitoARls(p: PolicyRow): boolean {
+  const papeis = p.roles ?? [];
+  if (papeis.length === 0) return true; // sem papel declarado = PUBLIC
+  return papeis.some((r) => !PAPEIS_QUE_IGNORAM_RLS.has(r));
+}
+
 function permissivaSemTenant(p: PolicyRow): boolean {
+  if (!alcancaPapelSujeitoARls(p)) return false;
   const using = p.using_expression ?? "";
   const check = p.check_expression ?? "";
   return [using, check].some(
