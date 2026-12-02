@@ -171,7 +171,7 @@ export function DigitalSignature() {
           </span>
         </Button>
       </DialogTrigger>
-      <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col">
+      <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <FileSignature className="h-5 w-5 text-primary" />
@@ -182,7 +182,8 @@ export function DigitalSignature() {
           </DialogDescription>
         </DialogHeader>
 
-        <Alert variant="destructive">
+        {/* flex-shrink-0: o aviso fica fixo no topo e nao e comprimido pelas abas. */}
+        <Alert variant="destructive" className="flex-shrink-0">
           <AlertTitle>Assinatura eletrônica não implementada</AlertTitle>
           <AlertDescription>
             Nada é enviado ao assinante e nada é gravado: o sistema não tem tabela de assinatura.
@@ -206,7 +207,7 @@ export function DigitalSignature() {
           </TabsList>
 
           <TabsContent value="requests" className="flex-1 overflow-hidden mt-4">
-            <ScrollArea className="h-[500px]">
+            <ScrollArea className="h-full">
               <div className="space-y-3 pr-4">
                 {requests.length === 0 && (
                   <div className="text-center py-12 text-muted-foreground">
@@ -277,8 +278,9 @@ export function DigitalSignature() {
             </ScrollArea>
           </TabsContent>
 
-          <TabsContent value="sign" className="flex-1 mt-4">
-            <div className="space-y-4">
+          <TabsContent value="sign" className="flex-1 overflow-hidden mt-4">
+            <ScrollArea className="h-full">
+            <div className="space-y-4 pr-4">
               {/* Document to sign */}
               {requests.filter(r => r.status === 'pending').length > 0 ? (
                 <>
@@ -365,10 +367,11 @@ export function DigitalSignature() {
                 </div>
               )}
             </div>
+            </ScrollArea>
           </TabsContent>
 
-          <TabsContent value="new" className="flex-1 mt-4">
-            <ScrollArea className="h-[500px]">
+          <TabsContent value="new" className="flex-1 overflow-hidden mt-4">
+            <ScrollArea className="h-full">
               <div className="space-y-4 pr-4">
                 <div>
                   <Label htmlFor="docName">Nome do Documento *</Label>

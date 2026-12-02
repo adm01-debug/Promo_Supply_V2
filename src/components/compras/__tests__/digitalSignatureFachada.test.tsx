@@ -60,6 +60,19 @@ describe('DigitalSignature — fachada removida', () => {
     expect(screen.getAllByText(/n[ãa]o implementada/i).length).toBeGreaterThan(0);
   });
 
+  /**
+   * Caso aproveitado do agente da rodada de reparo que morreu no limite semanal
+   * (worktree wf_aed6b547-e1e-8): o badge de pendencias fica no gatilho do
+   * dialogo, FORA do alcance de qualquer aviso que esteja dentro dele. Com a
+   * lista vazia o `pendingCount` e 0 e o badge nao renderiza -- este teste trava
+   * isso, para o numero nao voltar sem aviso.
+   */
+  it('nao exibe contagem de pendencias no botao do header', () => {
+    render(<DigitalSignature />);
+    const gatilho = screen.getByRole('button', { name: /Assinatura Digital/i });
+    expect(gatilho.textContent ?? '').not.toMatch(/\d/);
+  });
+
   it('nao lista nenhuma solicitacao inventada', () => {
     render(<DigitalSignature />);
     expect(screen.queryByText(/XBZ Brindes/i)).toBeNull();
