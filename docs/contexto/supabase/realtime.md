@@ -20,13 +20,13 @@
 | supabase_realtime | public.pedidos | default |
 | supabase_realtime | public.solicitacoes | default |
 | supabase_realtime | public.system_alerts | default |
-| supabase_realtime_messages_publication | realtime.messages_2026_11_28 |  |
 | supabase_realtime_messages_publication | realtime.messages_2026_11_29 |  |
 | supabase_realtime_messages_publication | realtime.messages_2026_11_30 |  |
 | supabase_realtime_messages_publication | realtime.messages_2026_12_01 |  |
 | supabase_realtime_messages_publication | realtime.messages_2026_12_02 |  |
 | supabase_realtime_messages_publication | realtime.messages_2026_12_03 |  |
 | supabase_realtime_messages_publication | realtime.messages_2026_12_04 |  |
+| supabase_realtime_messages_publication | realtime.messages_2026_12_05 |  |
 
 ## Broadcast / Presence (policies em realtime.messages)
 

@@ -22,8 +22,8 @@ Gerado automaticamente a cada hora pelo workflow `contexto` (job `banco`). **Nã
 | tabelas | 142 |
 | colunas | 1722 |
 | views | 3 |
-| functions | 197 |
-| triggers | 204 |
+| functions | 201 |
+| triggers | 206 |
 | policies (RLS) | 386 |
 | índices | 584 |
 | tipos/enums | 18 |

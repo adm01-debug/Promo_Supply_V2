@@ -40,6 +40,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | system_alerts_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| system_alerts_severity_canonica_check | CHECK | `CHECK (severity ~ '^[A-Z][A-Z_]*$'::text)` |  |  | sim |
 
 
 ## Índices
@@ -72,6 +73,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
+| trg_system_alerts_severity_canonica | BEFORE | INSERT OR UPDATE | ROW | enabled | public.system_alerts_severity_canonica |
 
 
 ## Grants

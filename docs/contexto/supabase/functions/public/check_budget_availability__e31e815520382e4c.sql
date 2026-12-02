@@ -8,6 +8,8 @@ DECLARE
     v_ano INTEGER := EXTRACT(YEAR FROM COALESCE(p_data, CURRENT_DATE))::INTEGER;
     v_mes INTEGER := EXTRACT(MONTH FROM COALESCE(p_data, CURRENT_DATE))::INTEGER;
     v_cc_name TEXT;
+    v_cc_tenant UUID;
+    v_papel TEXT;
     v_total NUMERIC;
     v_committed NUMERIC;
     v_used NUMERIC;
@@ -25,9 +27,27 @@ DECLARE
     v_mes_available NUMERIC;
     v_tem_mes BOOLEAN := false;
 BEGIN
-    SELECT c.name INTO v_cc_name
+    SELECT c.name, c.tenant_id INTO v_cc_name, v_cc_tenant
       FROM public.cost_centers c
      WHERE c.id = p_cost_center_id;
+
+    -- FN-11: esta funcao e SECURITY DEFINER (ignora RLS) e tem EXECUTE para
+    -- `authenticated`. Sem a checagem abaixo, qualquer usuario logado de
+    -- qualquer empresa podia mandar o `p_cost_center_id` de outra e receber de
+    -- volta o NOME do centro de custo, o teto, o comprometido e o utilizado.
+    -- A guarda so vale para quem vem pela API: escrita de sistema (psql,
+    -- migration, cron, service_role) passa, como nos outros guards desta base.
+    BEGIN
+      v_papel := coalesce(auth.role(), current_user);
+    EXCEPTION WHEN others THEN
+      v_papel := current_user;
+    END;
+
+    IF v_papel IN ('authenticated', 'anon')
+       AND v_cc_tenant IS NOT NULL
+       AND NOT public.tenant_in_my_group(v_cc_tenant) THEN
+      RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501';
+    END IF;
 
     -- Fonte principal: orcamento anual do centro de custo (o que os gatilhos alimentam).
     SELECT COALESCE(b.valor_total, 0), COALESCE(b.valor_comprometido, 0), COALESCE(b.valor_utilizado, 0)

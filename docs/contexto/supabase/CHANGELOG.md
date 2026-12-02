@@ -2,6 +2,17 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 00:40 UTC
+
+- **config: auth_config** alterado (1): `auth_config`
+- **constraints** adicionado (1): `public.system_alerts.system_alerts_severity_canonica_check`
+- **edge functions** alterado (38): `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `maintain-partitions`, `migrate-storage-paths`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `run-audit`, `scim-v2`, `send-push-notification`, `spot-api`, `spot-proxy`, `system-simulation`, `telemetry`, `webauthn-authenticate`, `webauthn-register`, `weekly-report`, `weekly-summary-report`, `workflow-engine`, `xbz-proxy`, `xbz-sync-pedidos`
+- **functions** adicionado (4): `public.cron_intervalo_minutos(p_schedule text)`, `public.guard_workflow_status_legitimo()`, `public.sla_minutos_do_job(p_jobname text)`, `public.system_alerts_severity_canonica()`
+- **functions** alterado (6): `public.admin_scan_runs_sla_status()`, `public.check_budget_availability(p_cost_center_id uuid, p_valor numeric, p_data date)`, `public.is_account_locked(_email text)`, `public.log_login_attempt(_email text, _ip_address text, _user_agent text, _success boolean, _failure_reason text)`, `public.recalculate_department_budgets(p_cost_center_id uuid)`, `public.tenant_in_my_group(_tenant_id uuid)`
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_05`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_28`
+- **triggers** adicionado (2): `public.approval_workflows.a1_guard_workflow_status_legitimo`, `public.system_alerts.trg_system_alerts_severity_canonica`
+
 ## 2026-12-01 22:57 UTC
 
 - **edge functions** alterado (2): `dependency-health`, `process-invoice-idp`

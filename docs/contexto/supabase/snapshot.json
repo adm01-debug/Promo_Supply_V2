@@ -7,7 +7,7 @@
       "custom_oauth_max_providers": 3,
       "db_max_pool_size": 10,
       "db_max_pool_size_unit": "connections",
-      "disable_signup": false,
+      "disable_signup": true,
       "external_anonymous_users_enabled": false,
       "external_apple_additional_client_ids": null,
       "external_apple_client_id": null,
@@ -299,9 +299,9 @@
         "name": "ai-demand-prediction",
         "slug": "ai-demand-prediction",
         "status": "ACTIVE",
-        "updated_at": 1795809770347,
+        "updated_at": 1796171780540,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1785935824160,
@@ -311,9 +311,9 @@
         "name": "ai-negotiation",
         "slug": "ai-negotiation",
         "status": "ACTIVE",
-        "updated_at": 1795809773105,
+        "updated_at": 1796171784157,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1785935827299,
@@ -323,9 +323,9 @@
         "name": "ai-supplier-risk",
         "slug": "ai-supplier-risk",
         "status": "ACTIVE",
-        "updated_at": 1795809775506,
+        "updated_at": 1796171787265,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935830982,
@@ -335,9 +335,9 @@
         "name": "ai-supplier-suggestion",
         "slug": "ai-supplier-suggestion",
         "status": "ACTIVE",
-        "updated_at": 1795809778065,
+        "updated_at": 1796171790392,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1785935866015,
@@ -347,9 +347,9 @@
         "name": "alert-dispatcher",
         "slug": "alert-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1795809780433,
+        "updated_at": 1796171794004,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1785935869432,
@@ -359,9 +359,9 @@
         "name": "check-approval-escalations",
         "slug": "check-approval-escalations",
         "status": "ACTIVE",
-        "updated_at": 1795809782790,
+        "updated_at": 1796171797071,
         "verify_jwt": true,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1785935872814,
@@ -371,9 +371,9 @@
         "name": "check-cotacao-followup",
         "slug": "check-cotacao-followup",
         "status": "ACTIVE",
-        "updated_at": 1795809785079,
+        "updated_at": 1796171800029,
         "verify_jwt": true,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1785935876556,
@@ -383,9 +383,9 @@
         "name": "check-expiry-alerts",
         "slug": "check-expiry-alerts",
         "status": "ACTIVE",
-        "updated_at": 1795809787534,
+        "updated_at": 1796171803145,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935879464,
@@ -395,9 +395,9 @@
         "name": "check-sla-alerts",
         "slug": "check-sla-alerts",
         "status": "ACTIVE",
-        "updated_at": 1795809790030,
+        "updated_at": 1796171806050,
         "verify_jwt": true,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1785935910356,
@@ -407,9 +407,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1796165577436,
+        "updated_at": 1796171809135,
         "verify_jwt": false,
-        "version": 43
+        "version": 44
       },
       {
         "created_at": 1795210713630,
@@ -419,9 +419,9 @@
         "name": "erp-credential-encrypt",
         "slug": "erp-credential-encrypt",
         "status": "ACTIVE",
-        "updated_at": 1795809794755,
+        "updated_at": 1796171812176,
         "verify_jwt": true,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1785935841869,
@@ -431,9 +431,9 @@
         "name": "erp-sync",
         "slug": "erp-sync",
         "status": "ACTIVE",
-        "updated_at": 1795809797345,
+        "updated_at": 1796171815354,
         "verify_jwt": true,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1795374141517,
@@ -443,9 +443,9 @@
         "name": "escalate-solicitacao",
         "slug": "escalate-solicitacao",
         "status": "ACTIVE",
-        "updated_at": 1795809799765,
+        "updated_at": 1796171818432,
         "verify_jwt": true,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1785935927495,
@@ -455,9 +455,9 @@
         "name": "external-db-bridge",
         "slug": "external-db-bridge",
         "status": "ACTIVE",
-        "updated_at": 1795809802047,
+        "updated_at": 1796171821631,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935838150,
@@ -467,9 +467,9 @@
         "name": "fiscal-orchestrator",
         "slug": "fiscal-orchestrator",
         "status": "ACTIVE",
-        "updated_at": 1795809804353,
+        "updated_at": 1796171824827,
         "verify_jwt": true,
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1785935858385,
@@ -479,9 +479,9 @@
         "name": "generate-contract-pdf",
         "slug": "generate-contract-pdf",
         "status": "ACTIVE",
-        "updated_at": 1795809806662,
+        "updated_at": 1796171827893,
         "verify_jwt": true,
-        "version": 32
+        "version": 33
       },
       {
         "created_at": 1785935862710,
@@ -491,9 +491,9 @@
         "name": "guided-buying-ai",
         "slug": "guided-buying-ai",
         "status": "ACTIVE",
-        "updated_at": 1795809809189,
+        "updated_at": 1796171831213,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1794580652434,
@@ -515,9 +515,9 @@
         "name": "maintain-partitions",
         "slug": "maintain-partitions",
         "status": "ACTIVE",
-        "updated_at": 1795809813919,
+        "updated_at": 1796171836155,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1785935923731,
@@ -527,9 +527,9 @@
         "name": "migrate-storage-paths",
         "slug": "migrate-storage-paths",
         "status": "ACTIVE",
-        "updated_at": 1795809816258,
+        "updated_at": 1796171839407,
         "verify_jwt": true,
-        "version": 28
+        "version": 29
       },
       {
         "created_at": 1785935855305,
@@ -551,9 +551,9 @@
         "name": "process-outbox",
         "slug": "process-outbox",
         "status": "ACTIVE",
-        "updated_at": 1795809821083,
+        "updated_at": 1796171844882,
         "verify_jwt": false,
-        "version": 26
+        "version": 27
       },
       {
         "created_at": 1795183975258,
@@ -563,9 +563,9 @@
         "name": "process-solicitacao-neural",
         "slug": "process-solicitacao-neural",
         "status": "ACTIVE",
-        "updated_at": 1795809823456,
+        "updated_at": 1796171847839,
         "verify_jwt": true,
-        "version": 26
+        "version": 27
       },
       {
         "created_at": 1795005314879,
@@ -575,9 +575,9 @@
         "name": "punchout-encrypt",
         "slug": "punchout-encrypt",
         "status": "ACTIVE",
-        "updated_at": 1795809825963,
+        "updated_at": 1796171851032,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785935851193,
@@ -587,9 +587,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1795809828399,
+        "updated_at": 1796171854183,
         "verify_jwt": false,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935848102,
@@ -599,9 +599,9 @@
         "name": "punchout-setup",
         "slug": "punchout-setup",
         "status": "ACTIVE",
-        "updated_at": 1795809830795,
+        "updated_at": 1796171857311,
         "verify_jwt": true,
-        "version": 28
+        "version": 29
       },
       {
         "created_at": 1795462093958,
@@ -623,9 +623,9 @@
         "name": "run-audit",
         "slug": "run-audit",
         "status": "ACTIVE",
-        "updated_at": 1795809836197,
+        "updated_at": 1796171863044,
         "verify_jwt": false,
-        "version": 30
+        "version": 31
       },
       {
         "created_at": 1785935900512,
@@ -635,9 +635,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1795809838554,
+        "updated_at": 1796171866188,
         "verify_jwt": false,
-        "version": 42
+        "version": 43
       },
       {
         "created_at": 1785935903898,
@@ -647,9 +647,9 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1795809840933,
+        "updated_at": 1796171869172,
         "verify_jwt": true,
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1794580657952,
@@ -659,9 +659,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1795809843231,
+        "updated_at": 1796171872243,
         "verify_jwt": false,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935930982,
@@ -671,9 +671,9 @@
         "name": "spot-proxy",
         "slug": "spot-proxy",
         "status": "ACTIVE",
-        "updated_at": 1795809845580,
+        "updated_at": 1796171875395,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1785935919139,
@@ -683,9 +683,9 @@
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1795809847993,
+        "updated_at": 1796171878647,
         "verify_jwt": false,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935906684,
@@ -695,9 +695,9 @@
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1795809850433,
+        "updated_at": 1796171881874,
         "verify_jwt": false,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1785935896372,
@@ -707,9 +707,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1795809852766,
+        "updated_at": 1796171884751,
         "verify_jwt": false,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935893295,
@@ -719,9 +719,9 @@
         "name": "webauthn-register",
         "slug": "webauthn-register",
         "status": "ACTIVE",
-        "updated_at": 1795809855303,
+        "updated_at": 1796171887657,
         "verify_jwt": true,
-        "version": 27
+        "version": 28
       },
       {
         "created_at": 1785935886703,
@@ -731,9 +731,9 @@
         "name": "weekly-report",
         "slug": "weekly-report",
         "status": "ACTIVE",
-        "updated_at": 1795809857616,
+        "updated_at": 1796171890587,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1785935890032,
@@ -743,9 +743,9 @@
         "name": "weekly-summary-report",
         "slug": "weekly-summary-report",
         "status": "ACTIVE",
-        "updated_at": 1795809860096,
+        "updated_at": 1796171893493,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1785935834498,
@@ -755,9 +755,9 @@
         "name": "workflow-engine",
         "slug": "workflow-engine",
         "status": "ACTIVE",
-        "updated_at": 1796158895524,
+        "updated_at": 1796171896653,
         "verify_jwt": true,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1794580660511,
@@ -767,9 +767,9 @@
         "name": "xbz-proxy",
         "slug": "xbz-proxy",
         "status": "ACTIVE",
-        "updated_at": 1795809864839,
+        "updated_at": 1796171899799,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1794580663042,
@@ -779,9 +779,9 @@
         "name": "xbz-sync-pedidos",
         "slug": "xbz-sync-pedidos",
         "status": "ACTIVE",
-        "updated_at": 1795809867183,
+        "updated_at": 1796171902511,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       }
     ],
     "enabled": true,
@@ -31777,6 +31777,23 @@
       },
       {
         "columns": [
+          "severity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (severity ~ '^[A-Z][A-Z_]*$'::text)",
+        "name": "system_alerts_severity_canonica_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "system_alerts",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -33698,9 +33715,13 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.scan_scan_runs_sla"
@@ -33708,12 +33729,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Onda 72 (R-12) + etapa 148 (FN-08): SLA por scan_name gravado de fato em health_scan_runs. Catalogo reduzido a lgpd_retention e refresh_mv_dashboard_kpis; nome fora do catalogo sai com sla_minutes nulo e health ok (nunca critical por ausencia de cadastro).",
+        "comment": "Onda 72 (R-12) + etapa 148: SLA por scan_name DERIVADO de cron.job.schedule (via sla_minutos_do_job), nao mais cravado a mao -- era o que fazia refresh_mv_dashboard_kpis ficar critical permanente depois de a cadencia virar 1x/dia. Nome fora do catalogo, job inativo ou agendamento ilegivel saem com sla_minutes nulo e health ok (nunca critical por falta de cadastro).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0c30784059938797",
+        "definition_sha": "e6f55fee1f3d1e0e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -34997,12 +35018,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "QA-090: consumo do fallback de cost_centers e calculado (as colunas committed_amount/used_amount nao sao alimentadas por gatilho nenhum) e a linha mensal de department_budgets passa a valer como teto.",
+        "comment": "QA-090 + FN-11: consumo calculado no fallback de cost_centers, teto mensal de department_budgets, e 42501 quando o centro de custo nao e do grupo do usuario (a funcao e SECURITY DEFINER e exposta a authenticated).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "139f7d5b531607ed",
+        "definition_sha": "886c5e9ea59de1ae",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -36076,6 +36097,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_schedule text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.sla_minutos_do_job"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 148: intervalo esperado (minutos) de uma expressao cron de 5 campos. Cobre as formas usadas em producao; devolve NULL para o que nao souber ler, para nunca gerar SLA inventado.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7970600fcc8ddd34",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "cron_intervalo_minutos",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "",
@@ -37758,6 +37816,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.approval_workflows.a1_guard_workflow_status_legitimo"
+          ],
+          "views": []
+        },
+        "comment": "Etapa 093: barra transicao ilegitima de status em approval_workflows feita por usuario (authenticated/anon). Aprovar exige zero etapa pendente e zero rejeitada; rejeitar exige etapa rejeitada; valor e solicitacao_id sao imutaveis. Necessario porque a politica \"Users can manage their organization workflows\" (ALL, public, sem WITH CHECK) deixa qualquer membro da organizacao gravar na tabela.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4558430194d05776",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_workflow_status_legitimo",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql",
               "hits": 1
             },
@@ -38061,9 +38156,13 @@
             {
               "file": "supabase/migrations/20261128201000_lockout_rpc_publica.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38346,9 +38445,13 @@
             {
               "file": "supabase/migrations/20261128201000_lockout_rpc_publica.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38705,9 +38808,17 @@
             {
               "file": "supabase/migrations/20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261202000000_recalculo_orcamento_nao_zera_sem_fonte.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202001000_check_budget_availability_checa_tenant.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.check_budget_availability"
@@ -38715,12 +38826,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Recalcula valor_comprometido/valor_utilizado de department_budgets. Pula a linha cujo centro de custo nao tem nenhuma solicitacao/pagamento vinculado: sem fonte, o calculo daria 0 e apagaria o consumo registrado (medido em 2026-12-01: 0 de 296 solicitacoes com cost_center_id, contra R$ 3.353.000 de consumo no ledger).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "93c39e29d5a7deae",
+        "definition_sha": "14d2087b28028ea3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -40704,6 +40815,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_jobname text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.admin_scan_runs_sla_status"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 148: SLA em minutos derivado do agendamento ativo do job em cron.job (1,5x do intervalo, piso de +10 min). NULL quando o job nao existe, esta inativo ou o agendamento nao e legivel.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "304903d82f0a44b2",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "sla_minutos_do_job",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_solicitacao_id uuid, p_status text",
         "callers": {
           "code": [
@@ -40812,6 +40960,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261127200000_severity_canonica_system_alerts.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.system_alerts.trg_system_alerts_severity_canonica"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "66b5b8b8e6545b72",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "system_alerts_severity_canonica",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_tenant_id uuid",
         "callers": {
           "code": [
@@ -40898,11 +41083,16 @@
             {
               "file": "supabase/migrations/20261128181000_rls_organizations_spend_forecasts_tenant.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202001000_check_budget_availability_checa_tenant.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 21,
+          "code_total_files": 22,
           "cron": [],
           "db": [
+            "public.check_budget_availability",
             "public.find_approval_rule",
             "public.get_cost_center_performance_report",
             "public.get_dashboard_kpis"
@@ -61917,11 +62107,6 @@
         {
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
-          "table": "messages_2026_11_28"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
           "table": "messages_2026_11_29"
         },
         {
@@ -61948,6 +62133,11 @@
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
           "table": "messages_2026_12_04"
+        },
+        {
+          "publication": "supabase_realtime_messages_publication",
+          "schema": "realtime",
+          "table": "messages_2026_12_05"
         }
       ]
     },
@@ -64625,6 +64815,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER a1_guard_workflow_status_legitimo BEFORE UPDATE ON approval_workflows FOR EACH ROW EXECUTE FUNCTION guard_workflow_status_legitimo()",
+        "events": "UPDATE",
+        "function": "public.guard_workflow_status_legitimo",
+        "level": "ROW",
+        "name": "a1_guard_workflow_status_legitimo",
+        "schema": "public",
+        "status": "enabled",
+        "table": "approval_workflows",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON approval_workflows FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
         "events": "INSERT",
         "function": "public.fill_tenant_id_from_profile",
@@ -66280,6 +66481,17 @@
         "function": "public.fill_tenant_id_from_profile",
         "level": "ROW",
         "name": "a_fill_tenant_id",
+        "schema": "public",
+        "status": "enabled",
+        "table": "system_alerts",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_system_alerts_severity_canonica BEFORE INSERT OR UPDATE OF severity ON system_alerts FOR EACH ROW EXECUTE FUNCTION system_alerts_severity_canonica()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.system_alerts_severity_canonica",
+        "level": "ROW",
+        "name": "trg_system_alerts_severity_canonica",
         "schema": "public",
         "status": "enabled",
         "table": "system_alerts",

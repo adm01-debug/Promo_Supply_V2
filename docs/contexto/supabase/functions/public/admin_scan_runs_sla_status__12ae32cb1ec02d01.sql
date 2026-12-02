@@ -4,10 +4,15 @@ CREATE OR REPLACE FUNCTION public.admin_scan_runs_sla_status()
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  WITH sla(scan_name, sla_minutes) AS (
+  WITH catalogo(scan_name, jobname) AS (
     VALUES
-      ('lgpd_retention',            1440),  -- 1 dia (retencao LGPD, 1x/dia)
-      ('refresh_mv_dashboard_kpis',   45)   -- 45 min (roda a cada 15 min)
+      -- Para vigiar um scanner novo, basta uma linha aqui: o SLA sai do cron.
+      ('lgpd_retention',            'lgpd_retention_daily'),
+      ('refresh_mv_dashboard_kpis', 'refresh-mv-dashboard-kpis')
+  ),
+  sla AS (
+    SELECT c.scan_name, public.sla_minutos_do_job(c.jobname) AS sla_minutes
+    FROM catalogo c
   ),
   latest AS (
     SELECT DISTINCT ON (h.scan_name)

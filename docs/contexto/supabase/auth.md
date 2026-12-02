@@ -10,7 +10,7 @@ Contagens de usuários em `stats.md` (apenas agregados — sem dados pessoais).
 | site_url | https://promo-supply-v2-juca1.vercel.app/ |
 | providers habilitados | email |
 | jwt_exp (s) | [REDACTED] |
-| signup desabilitado | não |
+| signup desabilitado | sim |
 | confirmação de e-mail | sim |
 | MFA TOTP | sim |
 | hooks | hook_custom_access_token_enabled, hook_password_verification_attempt_enabled |
@@ -26,7 +26,7 @@ Contagens de usuários em `stats.md` (apenas agregados — sem dados pessoais).
   "custom_oauth_max_providers": 3,
   "db_max_pool_size": 10,
   "db_max_pool_size_unit": "connections",
-  "disable_signup": false,
+  "disable_signup": true,
   "external_anonymous_users_enabled": false,
   "external_apple_additional_client_ids": null,
   "external_apple_client_id": null,
