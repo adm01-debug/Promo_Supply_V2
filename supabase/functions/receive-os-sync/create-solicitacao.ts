@@ -9,6 +9,7 @@ export async function createSolicitacao(
   admin: SupabaseClient,
   payload: OsPayload,
   tenantId: string,
+  solicitanteId: string | null = null,
 ): Promise<{ id: string; numero: string }> {
   // O numero NAO e' gerado aqui: quem preenche e' o trigger BEFORE INSERT
   // trg_assign_numero_solicitacao, dentro da transacao do INSERT. Antes, o
@@ -24,6 +25,7 @@ export async function createSolicitacao(
     const draft = buildSolicitacaoDraft(payload, {
       numero: numeroDeReserva,
       tenantId,
+      solicitanteId,
     });
 
     const { data, error } = await admin
