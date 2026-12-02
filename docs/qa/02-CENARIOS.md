@@ -7,6 +7,59 @@
 > Sem acesso SQL vivo ao banco de produção e sem navegador autenticado (ver `01-INVENTARIO.md` §8), **nenhum cenário de escrita pôde ser EXECUTADO**. Os cenários EXECUTADOS são os cobertos por teste automatizado que eu rodei, e as verificações estáticas (`typecheck`, `eslint`, `build`, `deno check`).
 > Todo cenário em que **encontrado ≠ esperado** virou achado em `03-ACHADOS.md` (coluna `achado`).
 
+---
+
+## Reverificação de 02/12/2026 — os 107 cenários de severidade **Alta**
+
+A matriz abaixo é o retrato de quando foi escrita. Os **107 cenários divergentes de
+severidade Alta** foram reconferidos em 02/12/2026 contra o código da `main` e o banco de
+produção (`lmypcdfsrgfftzhxawao`, só leitura), um cético atacando especificamente os
+veredictos de "já corrigido" — declarar corrigido o que ainda está quebrado é o erro mais
+caro aqui, porque o item sai da lista e o defeito fica em produção.
+
+**Não altere as linhas da matriz por causa desta seção.** Ela diz o que mudou DESDE a
+matriz; a linha original continua sendo o registro do que foi encontrado na época.
+
+| veredicto | quantos | o que significa |
+|---|---|---|
+| **já corrigido** | 38 | o defeito não existe mais no código de hoje; não precisa de trabalho |
+| **aberto, implementável** | 49 | confirmado aberto, com causa em arquivo:linha e fix proposto |
+| **aberto, decisão do dono** | 14 | o caminho técnico depende de uma escolha de negócio, custo ou credencial |
+| **não reproduz** | 6 | o diagnóstico da linha não se sustenta no código de hoje |
+
+### já corrigido (38) — fechar sem trabalho
+
+`J1-06` `J1-19` `J1-24` `J2-02` `J2-03` `J3-03` `J3-05` `J3-16` `J3-21` `J4-12` `J5-02`
+`J5-15` `J6-29` `J7-09` `J7-27` `J8-05` `J8-20` `J8-22` `J9-02` `J9-04` `J9-21` `J9-26`
+`J10-02` `J10-06` `J10-17` `J11-22` `J12-08` `J12-25` `J13-04` `J13-14` `J13-15` `J13-22`
+`J13-23` `J13-26` `J14-03` `J15-06` `J15-14` `J15-15`
+
+### não reproduz (6) — o diagnóstico da linha caiu
+
+`J1-32` `J6-21` `J7-29` `J14-02` `J15-02` `J15-19`
+
+### aberto, decisão do dono (14) — parado esperando escolha de negócio
+
+`J4-04` `J4-09` `J7-30` `J8-18` `J8-25` `J9-20` `J9-27` `J10-15` `J10-16` `J11-13` `J12-05`
+`J12-20` `J14-04` `J15-05`
+
+### aberto, implementável (49) — a fila de trabalho
+
+`J1-07` `J1-29` `J2-15` `J2-18` `J2-19` `J3-08` `J3-10` `J3-12` `J3-17` `J3-18` `J3-19`
+`J3-24` `J3-25` `J4-05` `J4-24` `J5-06` `J5-07` `J6-16` `J6-19` `J6-20` `J7-10` `J7-20`
+`J7-26` `J7-28` `J7-34` `J8-06` `J8-08` `J8-16` `J9-22` `J10-13` `J11-02` `J11-04` `J11-08`
+`J11-10` `J11-14` `J11-15` `J11-18` `J11-19` `J11-23` `J11-28` `J12-24` `J13-03` `J13-05`
+`J13-06` `J13-09` `J13-10` `J13-24` `J13-31` `J15-03`
+
+Destes 49, **7 foram corrigidos em 02/12/2026** e estão em PR: `J1-07` (#669), `J1-29`
+(#668), `J2-15` (#671), `J3-12` (#673), `J3-17` (#672), `J3-18` e `J3-19` (#670).
+
+**Limite desta reverificação:** ela cobre só os cenários de severidade **Alta**. Os de
+severidade Média e Baixa da matriz não foram reconferidos e continuam valendo como
+escritos.
+
+---
+
 ### J1 — Criar solicitação de compra (/solicitacoes → modal Nova Solicitação, 4 passos) + ações de status na lista/kanban
 
 **Entrada:** src/pages/solicitacoes/Solicitacoes.tsx:268 (<NovaSolicitacaoModal onSuccess={refetch} />) → src/components/compras/NovaSolicitacaoModal.tsx (passos em src/components/compras/solicitacao/SolicitacaoFormSteps.tsx) → insert direto em `solicitacoes`. Lista/kanban escrevem por src/features/solicitacoes/hooks/useSolicitacoes.ts (updateStatus/bulkUpdateStatus/bulkDelete).
