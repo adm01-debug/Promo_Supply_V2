@@ -2647,7 +2647,7 @@
   {
    "arquivo": "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
    "tipo": "unit",
-   "linhas": 126,
+   "linhas": 123,
    "testa": [],
    "casos": 1
   },
@@ -2963,7 +2963,7 @@
   {
    "arquivo": "supabase/functions/run-audit/rls_test.ts",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 123,
    "testa": [],
    "casos": 1
   },

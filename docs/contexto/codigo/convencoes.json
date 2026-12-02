@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): replay do historico volta a funcionar e as 2 ultimas leituras globais de public sao fechadas (#644)",
    "fix(banco): tira as 3 versoes duplicadas que deixavam o Supabase Preview vermelho (#643)",
    "fix: fecha escalacao de privilegio na aprovacao, 96 solicitacoes inalcancaveis, bloqueio de login so na tela e action_url livre (#641)",
    "chore(db): sincronizar types.ts derivado do banco [auto] (#640)",
-   "chore(deps): consolida 5 bumps do dependabot com os dois lockfiles em sincronia (#639)",
-   "fix: destrava deploy, fecha vazamento de NF, faz valer travas de banco e recorta KPI por empresa (#634)"
+   "chore(deps): consolida 5 bumps do dependabot com os dois lockfiles em sincronia (#639)"
   ]
  },
  "pr_template": null,

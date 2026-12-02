@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 395,
+ "migrations": 396,
  "seeds": [],
  "avisos": [
-  "55 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -6288,7 +6288,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Authenticated users can read cron heartbeats",
+     "nome": "Admins can read cron heartbeats",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -7608,13 +7608,13 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Authenticated can insert versions",
+     "nome": "Author can insert own version",
      "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "Authenticated can view versions",
+     "nome": "Author or admin can view versions",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"

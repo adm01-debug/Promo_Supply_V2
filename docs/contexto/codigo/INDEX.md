@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `059ab448f89a5acf080c882c5b4927eb8ed948b6` (2026-12-01T21:58:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `85077aa9db38532628ceed55a76c81cf303905e8` (2026-12-01T22:18:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (924), SQL (468), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (924), SQL (470), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1646 |
+| arquivos_total | 1648 |
 | arquivos_codigo | 1001 |
-| linhas_codigo | 196637 |
+| linhas_codigo | 196653 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 95 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 395 |
+| migrations | 396 |
 | cron_jobs | 80 |
 | testes | 347 |
 | workflows | 15 |
@@ -324,7 +324,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (222)
-- AGENTS.md (48)
+- AGENTS.md (49)
 - src/integrations/supabase/types.ts (17)
 - bun.lock (11)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (10)
@@ -408,6 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-01 `85077aa` fix(banco): replay do historico volta a funcionar e as 2 ultimas leituras globais de public sao fechadas (#644)
 - 2026-12-01 `059ab44` fix(banco): tira as 3 versoes duplicadas que deixavam o Supabase Preview vermelho (#643)
 - 2026-12-01 `488701e` fix: fecha escalacao de privilegio na aprovacao, 96 solicitacoes inalcancaveis, bloqueio de login so na tela e action_ur
 - 2026-12-01 `daae34c` chore(db): sincronizar types.ts derivado do banco [auto] (#640)
@@ -422,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `2c6facb` fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)
 - 2026-11-27 `2e6555b` fix(compras): busca do catalogo SPOT usa o escapeIlike do projeto (#622)
 - 2026-11-27 `936959e` fix(compras): catalogo SPOT acha o fornecedor real e busca por nome no PIM (#621)
-- 2026-11-27 `999a087` feat(compras): catalogo de Compras le o PIM e o espelho local deixa de ser alimentado (163-166) (#619)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

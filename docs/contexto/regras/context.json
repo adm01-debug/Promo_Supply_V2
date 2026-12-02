@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "059ab448f89a5acf080c882c5b4927eb8ed948b6",
+  "sha": "85077aa9db38532628ceed55a76c81cf303905e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-02 00:58 UTC",
-  "files_total": 1647,
-  "code_files": 1471,
-  "code_lines": 237851,
+  "generated_at": "2026-12-02 01:18 UTC",
+  "files_total": 1649,
+  "code_files": 1473,
+  "code_lines": 237980,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "2993930a8a801899",
+ "facts_hash": "81066220895e2ecd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 477,
-   ".sql": 468,
+   ".sql": 470,
    ".tsx": 447,
    ".mjs": 71,
    ".py": 5,
@@ -16340,16 +16340,6 @@
     "src": "supabase/migrations/20260719000002_cron_heartbeats.sql"
    },
    {
-    "name": "Authenticated users can read cron heartbeats",
-    "table": "cron_heartbeats",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260719000002_cron_heartbeats.sql"
-   },
-   {
     "name": "supplier_select_own",
     "table": "fornecedores",
     "cmd": "SELECT",
@@ -17290,26 +17280,6 @@
     "src": "supabase/migrations/20261113180001_storage_policies_por_bucket.sql"
    },
    {
-    "name": "Authenticated can view versions",
-    "table": "entity_versions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261119000000_entity_versions_politicas_authenticated.sql"
-   },
-   {
-    "name": "Authenticated can insert versions",
-    "table": "entity_versions",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "changed_by IS NULL OR auth.uid() = changed_by",
-    "src": "supabase/migrations/20261119000000_entity_versions_politicas_authenticated.sql"
-   },
-   {
     "name": "tenant_isolation_notifications",
     "table": "notifications",
     "cmd": "ALL",
@@ -17748,6 +17718,36 @@
     "using": "true",
     "check": "",
     "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "Authenticated users can read cron heartbeats",
+    "table": "cron_heartbeats",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
+   },
+   {
+    "name": "Authenticated can view versions",
+    "table": "entity_versions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
+   },
+   {
+    "name": "Authenticated can insert versions",
+    "table": "entity_versions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(changed_by IS NULL) OR (auth.uid() = changed_by)",
+    "src": "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
    }
   ],
   "triggers": [
@@ -26186,6 +26186,7 @@
    "supabase/migrations/20261202010000_hook_lockout_no_servidor.sql",
    "supabase/migrations/20261202020000_sla_dos_scanners_vem_do_agendamento.sql",
    "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
+   "supabase/migrations/20261202040000_fecha_policies_globais.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -26239,6 +26240,7 @@
    "supabase/rollbacks/20261202010000_revert_hook_lockout_no_servidor.sql",
    "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
    "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql",
+   "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -31506,6 +31508,10 @@
     "stmt": "IF v_fora = 0 THEN CREATE POLICY \"storage_produtos_leitura_publica\" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'product-images' AND name LIKE 'products/%');"
    },
    {
+    "src": "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
+    "stmt": "EXECUTE format( 'CREATE POLICY %I ON public.%I AS RESTRICTIVE FOR ALL TO authenticated USING %s WITH CHECK %s;', 'tenant_isolation_' || v_tabela, v_tabela, v_predicado, v_predicado);"
+   },
+   {
     "src": "supabase/migrations/20261128195000_tenant_id_sem_default_invalido.sql",
     "stmt": "EXECUTE format('alter table public.%I alter column tenant_id drop default', r.table_name);"
    },
@@ -36230,7 +36236,7 @@
   {
    "module": "src/tests",
    "files": 7,
-   "lines": 969,
+   "lines": 966,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36286,7 +36292,7 @@
   {
    "module": "supabase/functions",
    "files": 129,
-   "lines": 20887,
+   "lines": 20906,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36477,8 +36483,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 395,
-   "lines": 35639,
+   "files": 396,
+   "lines": 35729,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36569,8 +36575,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 53,
-   "lines": 3629,
+   "files": 54,
+   "lines": 3652,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36629,7 +36635,8 @@
     "supabase/rollbacks/20261202001000_revert_check_budget_availability_checa_tenant.sql",
     "supabase/rollbacks/20261202010000_revert_hook_lockout_no_servidor.sql",
     "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql",
-    "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql"
+    "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql",
+    "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
    ]
   },
   {
@@ -76943,16 +76950,6 @@
     "src": "supabase/migrations/20260719000002_cron_heartbeats.sql"
    },
    {
-    "name": "Authenticated users can read cron heartbeats",
-    "table": "cron_heartbeats",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20260719000002_cron_heartbeats.sql"
-   },
-   {
     "name": "supplier_select_own",
     "table": "fornecedores",
     "cmd": "SELECT",
@@ -77893,26 +77890,6 @@
     "src": "supabase/migrations/20261113180001_storage_policies_por_bucket.sql"
    },
    {
-    "name": "Authenticated can view versions",
-    "table": "entity_versions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261119000000_entity_versions_politicas_authenticated.sql"
-   },
-   {
-    "name": "Authenticated can insert versions",
-    "table": "entity_versions",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "changed_by IS NULL OR auth.uid() = changed_by",
-    "src": "supabase/migrations/20261119000000_entity_versions_politicas_authenticated.sql"
-   },
-   {
     "name": "tenant_isolation_notifications",
     "table": "notifications",
     "cmd": "ALL",
@@ -78351,6 +78328,36 @@
     "using": "true",
     "check": "",
     "src": "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
+   },
+   {
+    "name": "Authenticated users can read cron heartbeats",
+    "table": "cron_heartbeats",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
+   },
+   {
+    "name": "Authenticated can view versions",
+    "table": "entity_versions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
+   },
+   {
+    "name": "Authenticated can insert versions",
+    "table": "entity_versions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(changed_by IS NULL) OR (auth.uid() = changed_by)",
+    "src": "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
    }
   ],
   "db_triggers": [
@@ -85511,7 +85518,7 @@
      "authenticated: true"
     ],
     "INSERT": [
-     "authenticated: changed_by IS NULL OR auth.uid() = changed_by"
+     "authenticated: (changed_by IS NULL) OR (auth.uid() = changed_by)"
     ],
     "UPDATE": [],
     "DELETE": []
@@ -94700,6 +94707,13 @@
     "msg": "2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `IF v_fora = 0 THEN CREATE POLICY \"storage_produtos_leitura_publica\" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'product-images' AND name LIKE 'products/%');` · `IF v_fora = 0 THEN DROP POLICY IF EXISTS \"storage_produtos_leitura_publica\" ON storage.objects;`",
     "where": [
      "supabase/migrations/20261128170500_bucket_product_images_config.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
+    "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `EXECUTE format( 'CREATE POLICY %I ON public.%I AS RESTRICTIVE FOR ALL TO authenticated USING %s WITH CHECK %s;', 'tenant_isolation_' || v_tabela, v_tabela, v_predicado, v_predicado);`",
+    "where": [
+     "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql"
     ]
    },
    {
@@ -119568,7 +119582,7 @@
   },
   "src/tests/security/rls-tenant-isolation-restrictive.test.ts": {
    "path": "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
-   "lines": 126,
+   "lines": 123,
    "is_test": true,
    "rule_comments": [
     "* Regressão: tenant_isolation_<tabela> precisa ser RESTRICTIVE nas tabelas com regra por papel/dono."
@@ -123745,7 +123759,7 @@
   },
   "supabase/functions/run-audit/rls_test.ts": {
    "path": "supabase/functions/run-audit/rls_test.ts",
-   "lines": 104,
+   "lines": 123,
    "rpc": [
     "audit_rls_policies"
    ],
@@ -127026,7 +127040,7 @@
   },
   "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql": {
    "path": "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
-   "lines": 128
+   "lines": 137
   },
   "supabase/migrations/20261128181000_rls_organizations_spend_forecasts_tenant.sql": {
    "path": "supabase/migrations/20261128181000_rls_organizations_spend_forecasts_tenant.sql",
@@ -127124,6 +127138,10 @@
   "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql": {
    "path": "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
    "lines": 124
+  },
+  "supabase/migrations/20261202040000_fecha_policies_globais.sql": {
+   "path": "supabase/migrations/20261202040000_fecha_policies_globais.sql",
+   "lines": 81
   },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
@@ -127432,6 +127450,10 @@
    "path": "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql",
    "lines": 13
   },
+  "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql": {
+   "path": "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql",
+   "lines": 23
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -127668,10 +127690,24 @@
   }
  },
  "git": {
-  "sha": "059ab448f89a5acf080c882c5b4927eb8ed948b6",
+  "sha": "85077aa9db38532628ceed55a76c81cf303905e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "85077aa",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(banco): replay do historico volta a funcionar e as 2 ultimas leituras globais de public sao fechadas (#644)",
+    "files": [
+     "AGENTS.md",
+     "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
+     "supabase/functions/run-audit/rls_test.ts",
+     "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
+     "supabase/migrations/20261202040000_fecha_policies_globais.sql",
+     "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
+    ]
+   },
    {
     "sha": "059ab44",
     "date": "2026-12-01",
@@ -128104,27 +128140,16 @@
      "supabase/rollbacks/20261128180000_revert_rls_logs_arquivo_tenant.sql",
      "supabase/rollbacks/20261128181000_revert_rls_organizations_spend_forecasts_tenant.sql"
     ]
-   },
-   {
-    "sha": "675838c",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): trava de orcamento le department_budgets (#606)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261126195500_check_budget_availability_le_department_budgets.sql",
-     "supabase/rollbacks/20261126195500_revert_check_budget_availability_le_department_budgets.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    9
+    10
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    9
+    8
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -128145,6 +128170,14 @@
    [
     "src/pages/catalogo-spot/useSpotCatalog.ts",
     3
+   ],
+   [
+    "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
+    2
+   ],
+   [
+    "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
+    2
    ],
    [
     "scripts/automation.config.json",
@@ -128187,15 +128220,7 @@
     2
    ],
    [
-    "scripts/ci/check-migrations-unicas.unit.mjs",
-    1
-   ],
-   [
-    "supabase/migrations/20261128170500_bucket_product_images_config.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
+    "supabase/functions/run-audit/rls_test.ts",
     1
    ]
   ]
