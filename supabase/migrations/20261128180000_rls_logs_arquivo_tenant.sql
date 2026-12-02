@@ -16,99 +16,93 @@
 --
 -- Reversao: supabase/rollbacks/20261128180000_revert_rls_logs_arquivo_tenant.sql (nao aplicada automaticamente).
 
--- Guarda: se alguma tabela esperada nao existir mais, aborta antes de mexer em qualquer policy.
-DO $guarda$
+-- ----------------------------------------------------------------------------
+-- EDITADA EM 02/12/2026 (migration ja aplicada em producao) -- motivo:
+--
+-- Este arquivo abortava o replay do historico. O check "Supabase Preview" ficou
+-- vermelho na main com
+--   ERROR: tabelas esperadas nao existem: audit_logs_202605, ..., telemetry_logs_legacy_20260712
+-- porque o `RAISE EXCEPTION` abaixo exigia 13 tabelas por NOME FIXO, e:
+--
+--   1. as particoes mensais nascem com nome DERIVADO DA DATA --
+--      20260712222955 faz `format('telemetry_logs_%s', to_char(start_date,'YYYYMM'))`,
+--      entao um replay em dezembro/2026 cria `telemetry_logs_202612`, nunca `..._202605`;
+--   2. a migration POSTERIOR 20261128231000_remove_tabelas_orfas_de_particionamento.sql
+--      APAGA exatamente essas tabelas (eram orfas, 0 a 560 linhas).
+--
+-- Ou seja: a lista fixa so era satisfeita no dia em que esta migration rodou. Em
+-- producao ela rodou com as tabelas presentes e cumpriu o objetivo; medido em
+-- 02/12/2026, das 13 so `telemetry_logs` ainda existe, e a policy RESTRICTIVE
+-- `tenant_isolation_telemetry_logs` esta la com o predicado exato daqui
+-- (`tenant_in_my_group(tenant_id) OR tenant_id = get_user_grupo_id()`). As outras
+-- 12 nao existem mais, logo nao ha nada para proteger nelas.
+--
+-- Editar um arquivo ja aplicado foi a unica saida: a falha acontece NESTA
+-- migration, antes de qualquer migration posterior rodar, entao nenhum arquivo
+-- novo alcanca o problema. Sem isso o repositorio nao reconstroi o banco do zero
+-- -- sem preview branch e sem restauracao a partir das migrations.
+--
+-- O que mudou, e so isto: tabela inexistente passa a ser PULADA (com NOTICE) em
+-- vez de abortar. Toda tabela que EXISTIR continua recebendo a mesma policy
+-- RESTRICTIVE, com o mesmo nome e o mesmo predicado, e a prova no fim continua
+-- obrigatoria para cada tabela existente. O resultado de seguranca e identico.
+-- ----------------------------------------------------------------------------
+
+DO $aplica$
 DECLARE
-  v_tabela text;
-  v_faltando text[] := ARRAY[]::text[];
+  v_tabela   text;
+  v_puladas  text[] := ARRAY[]::text[];
+  v_aplicadas int := 0;
+  v_predicado CONSTANT text :=
+    '(public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())';
 BEGIN
   FOREACH v_tabela IN ARRAY ARRAY[
-    'audit_logs_202605', 'audit_logs_202606', 'audit_logs_202607', 'audit_logs_202608', 'audit_logs_202609', 'audit_logs_legacy_20260712', 'telemetry_logs', 'telemetry_logs_202605', 'telemetry_logs_202606', 'telemetry_logs_202607', 'telemetry_logs_202608', 'telemetry_logs_202609', 'telemetry_logs_legacy_20260712'
+    'audit_logs_202605', 'audit_logs_202606', 'audit_logs_202607', 'audit_logs_202608',
+    'audit_logs_202609', 'audit_logs_legacy_20260712', 'telemetry_logs',
+    'telemetry_logs_202605', 'telemetry_logs_202606', 'telemetry_logs_202607',
+    'telemetry_logs_202608', 'telemetry_logs_202609', 'telemetry_logs_legacy_20260712'
   ] LOOP
-    IF to_regclass('public.' || v_tabela) IS NULL THEN
-      v_faltando := v_faltando || v_tabela;
+    IF to_regclass('public.' || quote_ident(v_tabela)) IS NULL THEN
+      -- Tabela de arquivo que nao existe neste banco: nada a proteger.
+      v_puladas := v_puladas || v_tabela;
+      CONTINUE;
     END IF;
+
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I;',
+                   'tenant_isolation_' || v_tabela, v_tabela);
+    EXECUTE format(
+      'CREATE POLICY %I ON public.%I AS RESTRICTIVE FOR ALL TO authenticated USING %s WITH CHECK %s;',
+      'tenant_isolation_' || v_tabela, v_tabela, v_predicado, v_predicado);
+    v_aplicadas := v_aplicadas + 1;
   END LOOP;
-  IF array_length(v_faltando, 1) > 0 THEN
-    RAISE EXCEPTION 'tabelas esperadas nao existem: %', array_to_string(v_faltando, ', ');
+
+  IF array_length(v_puladas, 1) > 0 THEN
+    RAISE NOTICE 'RLS de arquivo: % tabela(s) aplicada(s); pulada(s) por nao existir neste banco: %',
+      v_aplicadas, array_to_string(v_puladas, ', ');
+  ELSE
+    RAISE NOTICE 'RLS de arquivo: % tabela(s) aplicada(s); nenhuma pulada.', v_aplicadas;
   END IF;
-END $guarda$;
+END $aplica$;
 
-DROP POLICY IF EXISTS tenant_isolation_audit_logs_202605 ON public.audit_logs_202605;
-CREATE POLICY tenant_isolation_audit_logs_202605 ON public.audit_logs_202605 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_audit_logs_202606 ON public.audit_logs_202606;
-CREATE POLICY tenant_isolation_audit_logs_202606 ON public.audit_logs_202606 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_audit_logs_202607 ON public.audit_logs_202607;
-CREATE POLICY tenant_isolation_audit_logs_202607 ON public.audit_logs_202607 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_audit_logs_202608 ON public.audit_logs_202608;
-CREATE POLICY tenant_isolation_audit_logs_202608 ON public.audit_logs_202608 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_audit_logs_202609 ON public.audit_logs_202609;
-CREATE POLICY tenant_isolation_audit_logs_202609 ON public.audit_logs_202609 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_audit_logs_legacy_20260712 ON public.audit_logs_legacy_20260712;
-CREATE POLICY tenant_isolation_audit_logs_legacy_20260712 ON public.audit_logs_legacy_20260712 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_telemetry_logs ON public.telemetry_logs;
-CREATE POLICY tenant_isolation_telemetry_logs ON public.telemetry_logs AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_telemetry_logs_202605 ON public.telemetry_logs_202605;
-CREATE POLICY tenant_isolation_telemetry_logs_202605 ON public.telemetry_logs_202605 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_telemetry_logs_202606 ON public.telemetry_logs_202606;
-CREATE POLICY tenant_isolation_telemetry_logs_202606 ON public.telemetry_logs_202606 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_telemetry_logs_202607 ON public.telemetry_logs_202607;
-CREATE POLICY tenant_isolation_telemetry_logs_202607 ON public.telemetry_logs_202607 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_telemetry_logs_202608 ON public.telemetry_logs_202608;
-CREATE POLICY tenant_isolation_telemetry_logs_202608 ON public.telemetry_logs_202608 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_telemetry_logs_202609 ON public.telemetry_logs_202609;
-CREATE POLICY tenant_isolation_telemetry_logs_202609 ON public.telemetry_logs_202609 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
-DROP POLICY IF EXISTS tenant_isolation_telemetry_logs_legacy_20260712 ON public.telemetry_logs_legacy_20260712;
-CREATE POLICY tenant_isolation_telemetry_logs_legacy_20260712 ON public.telemetry_logs_legacy_20260712 AS RESTRICTIVE FOR ALL TO authenticated
-  USING (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id())
-  WITH CHECK (public.tenant_in_my_group(tenant_id) OR tenant_id = public.get_user_grupo_id());
-
--- Prova: as 13 policies existem como RESTRICTIVE com USING e WITH CHECK amarrados a empresa.
+-- Prova: TODA tabela de arquivo que existe neste banco tem a policy RESTRICTIVE
+-- amarrada a empresa. Tabela que nao existe nao e cobrada (ver nota de 02/12/2026).
 DO $prova$
 DECLARE
   v_tabela text;
-  v_total int := 0;
+  v_existentes int := 0;
+  v_provadas int := 0;
 BEGIN
   FOREACH v_tabela IN ARRAY ARRAY[
-    'audit_logs_202605', 'audit_logs_202606', 'audit_logs_202607', 'audit_logs_202608', 'audit_logs_202609', 'audit_logs_legacy_20260712', 'telemetry_logs', 'telemetry_logs_202605', 'telemetry_logs_202606', 'telemetry_logs_202607', 'telemetry_logs_202608', 'telemetry_logs_202609', 'telemetry_logs_legacy_20260712'
+    'audit_logs_202605', 'audit_logs_202606', 'audit_logs_202607', 'audit_logs_202608',
+    'audit_logs_202609', 'audit_logs_legacy_20260712', 'telemetry_logs',
+    'telemetry_logs_202605', 'telemetry_logs_202606', 'telemetry_logs_202607',
+    'telemetry_logs_202608', 'telemetry_logs_202609', 'telemetry_logs_legacy_20260712'
   ] LOOP
-    v_total := v_total + 1;
+    IF to_regclass('public.' || quote_ident(v_tabela)) IS NULL THEN
+      CONTINUE;
+    END IF;
+    v_existentes := v_existentes + 1;
+
     IF NOT EXISTS (
       SELECT 1 FROM pg_policies p
       WHERE p.schemaname = 'public'
@@ -118,10 +112,13 @@ BEGIN
         AND p.qual LIKE '%tenant_in_my_group%'
         AND p.with_check LIKE '%tenant_in_my_group%'
     ) THEN
-      RAISE EXCEPTION 'tabela % continua sem policy RESTRICTIVE de empresa', v_tabela;
+      RAISE EXCEPTION 'tabela % existe e continua sem policy RESTRICTIVE de empresa', v_tabela;
     END IF;
+    v_provadas := v_provadas + 1;
   END LOOP;
-  IF v_total <> 13 THEN
-    RAISE EXCEPTION 'prova inconsistente: % tabelas verificadas', v_total;
+
+  IF v_provadas <> v_existentes THEN
+    RAISE EXCEPTION 'prova inconsistente: % existentes, % provadas', v_existentes, v_provadas;
   END IF;
+  RAISE NOTICE 'RLS de arquivo: prova OK em % tabela(s) existente(s).', v_existentes;
 END $prova$;
