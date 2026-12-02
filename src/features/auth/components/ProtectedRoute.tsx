@@ -1,6 +1,6 @@
 import { ReactNode, useEffect } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { Loader2, ShieldOff } from 'lucide-react';
+import { Building2, Loader2, ShieldOff } from 'lucide-react';
 import { useAuth } from '@/features/auth';
 import type { AppRole } from '@/features/auth';
 import { toast } from '@/lib/feedbackToast';
@@ -32,8 +32,31 @@ const AccessDenied = ({ to }: { to: string }) => {
   );
 };
 
+/**
+ * J13-09: conta autenticada sem linha em `profiles` ou sem empresa resolvida por
+ * `current_tenant_id()`. Nesse estado `get_user_grupo_id()` devolve NULL, logo
+ * `tenant_in_my_group(tenant_id)` e falso para todo tenant e TODA tabela com
+ * isolamento por empresa devolve 0 linhas sem erro: o app abre inteiro e vazio,
+ * como se a base tivesse sido apagada. Barra com a causa escrita na tela.
+ */
+const SemEmpresaVinculada = () => {
+  const { signOut } = useAuth();
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center p-6">
+      <IllustratedEmptyState
+        type="custom"
+        icon={Building2}
+        title="Conta sem empresa vinculada"
+        description="Seu login funcionou, mas a conta ainda nao esta vinculada a nenhuma empresa — por isso nao ha nada para mostrar. Nenhum dado foi perdido. Peca a um administrador para vincular seu usuario a uma empresa e entre novamente."
+        action={{ label: 'Sair', onClick: () => void signOut() }}
+        className="max-w-xl w-full"
+      />
+    </div>
+  );
+};
+
 export const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
-  const { user, loading, hasRole, mfaPendente } = useAuth();
+  const { user, loading, hasRole, mfaPendente, profile, tenantId } = useAuth();
   const location = useLocation();
 
   if (loading) {
@@ -61,6 +84,12 @@ export const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) 
         state={{ from: location.pathname + location.search }}
       />
     );
+  }
+
+  // J13-09: vinculo de empresa ausente vem antes do papel — sem empresa o papel
+  // nao muda nada, e "Acesso restrito" esconderia a causa real.
+  if (!profile || !tenantId) {
+    return <SemEmpresaVinculada />;
   }
 
   if (requiredRole && !hasRole(requiredRole)) {

@@ -4,16 +4,22 @@ import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { ProtectedRoute } from '@/features/auth/components/ProtectedRoute';
 import type { AppRole } from '@/features/auth';
 
+const signOut = vi.fn();
+
 const authState: {
   loading: boolean;
   user: unknown;
   role: AppRole | null;
   mfaPendente: boolean;
+  profile: unknown;
+  tenantId: string | null;
 } = {
   loading: false,
   user: { id: 'u1' },
   role: 'admin',
   mfaPendente: false,
+  profile: { user_id: 'u1' },
+  tenantId: 't1',
 };
 
 vi.mock('@/features/auth', () => ({
@@ -21,6 +27,9 @@ vi.mock('@/features/auth', () => ({
     user: authState.user,
     loading: authState.loading,
     mfaPendente: authState.mfaPendente,
+    profile: authState.profile,
+    tenantId: authState.tenantId,
+    signOut,
     isAdmin: authState.role === 'admin',
     hasRole: (required: AppRole | AppRole[]) => {
       if (authState.role === 'admin') return true;
@@ -54,6 +63,9 @@ describe('ProtectedRoute', () => {
     authState.user = { id: 'u1' };
     authState.role = 'admin';
     authState.mfaPendente = false;
+    authState.profile = { user_id: 'u1' };
+    authState.tenantId = 't1';
+    signOut.mockClear();
   });
 
   it('renderiza o conteudo quando o papel tem permissao', () => {
@@ -104,6 +116,32 @@ describe('ProtectedRoute', () => {
     renderAt('admin');
     expect(screen.getByText('login')).toBeInTheDocument();
     expect(screen.queryByText('conteudo')).not.toBeInTheDocument();
+  });
+
+  // J13-09: sem linha em `profiles` o get_user_grupo_id() devolve NULL, a RLS
+  // zera toda tabela por tenant e o app abria inteiro e vazio, sem aviso.
+  it('barra quem nao tem profile em vez de abrir o app vazio', () => {
+    authState.profile = null;
+    renderAt();
+    expect(screen.queryByText('conteudo')).not.toBeInTheDocument();
+    expect(screen.getByText('Conta sem empresa vinculada')).toBeInTheDocument();
+  });
+
+  // J13-09/J13-10: sem user_tenants e sem profiles.tenant_id o current_tenant_id()
+  // devolve NULL — mesma tela vazia, e a auditoria da conta fica com furo.
+  it('barra quem nao tem empresa resolvida em vez de abrir o app vazio', () => {
+    authState.tenantId = null;
+    renderAt();
+    expect(screen.queryByText('conteudo')).not.toBeInTheDocument();
+    expect(screen.getByText('Conta sem empresa vinculada')).toBeInTheDocument();
+  });
+
+  it('mostra a falta de empresa antes de "Acesso restrito", que esconderia a causa', () => {
+    authState.tenantId = null;
+    authState.role = 'viewer';
+    renderAt('admin');
+    expect(screen.getByText('Conta sem empresa vinculada')).toBeInTheDocument();
+    expect(screen.queryByText('Acesso restrito')).not.toBeInTheDocument();
   });
 
   it('bloqueia quando o papel nao foi carregado', () => {
