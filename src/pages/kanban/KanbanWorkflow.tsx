@@ -9,6 +9,9 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
 import { differenceInHours } from "date-fns/differenceInHours";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/features/auth";
+import { decidirSolicitacao, type DecisaoSolicitacao } from "@/features/aprovacoes/decidirSolicitacao";
 
 const STATUS_COLUMNS = [
   { id: "pendente", label: "Pendente", color: "bg-warning/10 border-yellow-500/30", textColor: "text-warning" },
@@ -34,6 +37,8 @@ const VALID_TRANSITIONS: Record<string, string[]> = {
 const KanbanWorkflow = () => {
   const [prioridadeFilter, setPrioridadeFilter] = useState<string>("all");
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const { user, tenantId, organizationId } = useAuth();
 
   const { data: solicitacoes } = useQuery({
     queryKey: ["kanban-solicitacoes"],
@@ -48,8 +53,41 @@ const KanbanWorkflow = () => {
     },
   });
 
+  // QA J3-24: este `update({ status })` cru aprovava uma compra em um clique, sem
+  // fluxo de aprovacao e sem registro de quem decidiu nem de qual valor foi
+  // autorizado. Era a MESMA causa raiz do painel de urgencia, por outra porta.
+  // Aprovar e rejeitar passam pela regra unica de `decidirSolicitacao`, que manda
+  // para /aprovacoes quando ha fluxo aberto e grava a trilha quando nao ha. Os
+  // outros status (em_cotacao, em_andamento, concluida, cancelada) nao sao decisao
+  // de alcada e seguem pelo caminho direto.
+  const DECISOES_DE_ALCADA = new Set<string>(["aprovada", "rejeitada"]);
+
   const updateStatusMutation = useMutation({
-    mutationFn: async ({ id, newStatus }: { id: string; newStatus: string }) => {
+    mutationFn: async ({
+      id,
+      newStatus,
+      valorEstimado,
+    }: { id: string; newStatus: string; valorEstimado?: number | null }) => {
+      if (DECISOES_DE_ALCADA.has(newStatus)) {
+        const r = await decidirSolicitacao({
+          solicitacaoId: id,
+          decisao: newStatus as DecisaoSolicitacao,
+          tenantId: tenantId ?? organizationId,
+          usuarioId: user?.id,
+          usuarioNome: user?.email,
+          origem: "kanban",
+          valorEstimado,
+        });
+        if (r.situacao === "fluxo_aberto") {
+          toast.error("Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações.");
+          navigate("/aprovacoes");
+          return { avisoDeTrilha: false };
+        }
+        if (r.situacao === "sem_permissao") throw new Error("Sem permissão para alterar esta solicitação");
+        if (r.situacao === "erro") throw new Error(r.mensagem);
+        return { avisoDeTrilha: !r.trilhaGravada };
+      }
+
       const { data, error } = await supabase
         .from("solicitacoes")
         .update({ status: newStatus })
@@ -58,9 +96,14 @@ const KanbanWorkflow = () => {
       if (error) throw error;
       // RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la.
       if (!data?.length) throw new Error("Sem permissão para alterar esta solicitação");
+      return { avisoDeTrilha: false };
     },
-    onSuccess: () => {
+    onSuccess: (r) => {
       queryClient.invalidateQueries({ queryKey: ["kanban-solicitacoes"] });
+      if (r?.avisoDeTrilha) {
+        toast.warning("Status atualizado, mas a trilha de auditoria não foi gravada.");
+        return;
+      }
       toast.success("Status atualizado!");
     },
     onError: (err: Error) => toast.error(err.message || "Erro ao atualizar status"),
@@ -166,7 +209,7 @@ const KanbanWorkflow = () => {
                                   size="sm"
                                   variant="ghost"
                                   className="h-6 text-[10px] px-2"
-                                  onClick={() => updateStatusMutation.mutate({ id: item.id, newStatus: target.id })}
+                                  onClick={() => updateStatusMutation.mutate({ id: item.id, newStatus: target.id, valorEstimado: item.valor_estimado ?? null })}
                                 >
                                   <ArrowRight className="h-3 w-3 mr-1" />
                                   {target.label}
