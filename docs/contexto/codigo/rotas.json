@@ -181,7 +181,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -280,7 +280,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -370,7 +370,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -472,7 +472,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -560,7 +560,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,
@@ -688,6 +688,7 @@
     "profiles",
     "user_roles",
     "user_tenants",
+    "workflow_instances",
     "workflow_sod_rules",
     "workflow_templates"
    ],
@@ -702,7 +703,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,
@@ -782,8 +783,12 @@
     "useFeedbackPreferences",
     "useId",
     "useLocation",
+    "useMFA",
     "useMemo",
+    "useMutation",
     "useNavigate",
+    "useQuery",
+    "useQueryClient",
     "useRef",
     "useState",
     "useTheme",
@@ -794,10 +799,12 @@
     "useAuth",
     "useFeedback",
     "useFeedbackPreferences",
+    "useMFA",
     "useWebAuthn"
    ],
    "tabelas": [
     "active_sessions",
+    "mfa_settings",
     "profiles",
     "user_roles",
     "user_tenants",
@@ -820,7 +827,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -846,8 +853,12 @@
     "useFeedbackPreferences",
     "useId",
     "useLocation",
+    "useMFA",
     "useMemo",
+    "useMutation",
     "useNavigate",
+    "useQuery",
+    "useQueryClient",
     "useRef",
     "useState",
     "useTheme",
@@ -858,10 +869,12 @@
     "useAuth",
     "useFeedback",
     "useFeedbackPreferences",
+    "useMFA",
     "useWebAuthn"
    ],
    "tabelas": [
     "active_sessions",
+    "mfa_settings",
     "profiles",
     "user_roles",
     "user_tenants",
@@ -884,7 +897,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -933,16 +946,12 @@
     "useCallback",
     "useContext",
     "useEffect",
-    "useFeedback",
-    "useFeedbackPreferences",
     "useMemo",
     "useMotionValue",
-    "useMutation",
     "useNavigate",
     "useProdutoFornecedores",
     "useProdutos",
     "useQuery",
-    "useQueryClient",
     "useRef",
     "useState",
     "useTransform",
@@ -950,15 +959,12 @@
    ],
    "hooks_locais": [
     "useAuth",
-    "useFeedback",
-    "useFeedbackPreferences",
     "useProdutoFornecedores",
     "useProdutos"
    ],
    "tabelas": [
     "active_sessions",
     "categorias",
-    "fornecedores",
     "produto_fornecedores",
     "produtos",
     "profiles",
@@ -976,7 +982,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -1169,7 +1175,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "protegida": true,
@@ -1427,6 +1433,7 @@
     "sourcing_event_questions",
     "sourcing_events",
     "sourcing_invitations",
+    "sourcing_projects",
     "sourcing_responses",
     "system_alerts",
     "tenants",
@@ -1467,7 +1474,7 @@
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 359
+   "arquivos_puxados": 360
   },
   {
    "protegida": true,
@@ -1693,7 +1700,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -2210,6 +2217,7 @@
     "sourcing_event_questions",
     "sourcing_events",
     "sourcing_invitations",
+    "sourcing_projects",
     "sourcing_responses",
     "supplier_qualification_scores",
     "system_alerts",
@@ -2251,7 +2259,7 @@
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 358
+   "arquivos_puxados": 359
   },
   {
    "protegida": true,
@@ -2671,6 +2679,7 @@
     "sourcing_event_questions",
     "sourcing_events",
     "sourcing_invitations",
+    "sourcing_projects",
     "sourcing_responses",
     "system_alerts",
     "tenants",
@@ -2716,7 +2725,7 @@
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 381
+   "arquivos_puxados": 382
   },
   {
    "protegida": true,
@@ -2813,6 +2822,7 @@
     "produtos",
     "profiles",
     "solicitacoes",
+    "sourcing_projects",
     "user_filter_preferences",
     "user_roles",
     "user_tenants"
@@ -2834,7 +2844,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,

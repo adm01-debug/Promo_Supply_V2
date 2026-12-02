@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 329,
+ "total": 330,
  "orfaos": 11,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -468,10 +468,15 @@
     "BulkPlanningConsole"
    ],
    "export_default": null,
-   "linhas": 269,
+   "linhas": 473,
    "dominio": "components/compras",
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks_locais": [
+    "useAuth",
+    "useEmpresaFilter"
+   ],
+   "tabelas": [
+    "sourcing_projects"
+   ],
    "edges": [],
    "usado_por": 2,
    "orfao": false
@@ -603,7 +608,7 @@
     "ContractDetailsModal"
    ],
    "export_default": null,
-   "linhas": 508,
+   "linhas": 513,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -1323,15 +1328,12 @@
     "ProductSupplierManager"
    ],
    "export_default": null,
-   "linhas": 233,
+   "linhas": 118,
    "dominio": "components/compras",
    "hooks_locais": [
-    "useAuth",
     "useProdutoFornecedores"
    ],
-   "tabelas": [
-    "fornecedores"
-   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -1653,7 +1655,7 @@
     "SupplierIntelligenceConsole"
    ],
    "export_default": null,
-   "linhas": 185,
+   "linhas": 324,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -2423,7 +2425,7 @@
     "MFASettings"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 290,
    "dominio": "components/security",
    "hooks_locais": [
     "useMFA"
@@ -2439,7 +2441,7 @@
     "PasskeyManager"
    ],
    "export_default": null,
-   "linhas": 272,
+   "linhas": 275,
    "dominio": "components/security",
    "hooks_locais": [
     "useAuth",
@@ -2636,7 +2638,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -2854,7 +2856,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -3111,7 +3113,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -3125,7 +3127,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 73,
+   "usado_por": 72,
    "orfao": false
   },
   {
@@ -3168,7 +3170,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 59,
    "orfao": false
   },
   {
@@ -3269,7 +3271,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 56,
    "orfao": false
   },
   {
@@ -3359,7 +3361,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "orfao": false
   },
   {
@@ -3644,7 +3646,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 72,
    "dominio": "features/auth",
    "hooks_locais": [
     "useAuth"
@@ -3661,7 +3663,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 403,
+   "linhas": 449,
    "dominio": "features/auth",
    "hooks_locais": [],
    "tabelas": [
@@ -4256,7 +4258,7 @@
     "ERPConnections"
    ],
    "export_default": "ERPConnections",
-   "linhas": 665,
+   "linhas": 691,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth"
@@ -4404,12 +4406,13 @@
     "WorkflowAdmin"
    ],
    "export_default": "WorkflowAdmin",
-   "linhas": 491,
+   "linhas": 690,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth"
    ],
    "tabelas": [
+    "workflow_instances",
     "workflow_sod_rules",
     "workflow_templates"
    ],
@@ -4456,7 +4459,7 @@
     "NovaSenhaPage"
    ],
    "export_default": "Auth",
-   "linhas": 539,
+   "linhas": 562,
    "dominio": "pages/auth",
    "hooks_locais": [
     "useAccountLockout",
@@ -4478,6 +4481,22 @@
    "linhas": 61,
    "dominio": "pages/auth",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/auth/MfaDesafio.tsx",
+   "exports": [
+    "MfaDesafio"
+   ],
+   "export_default": "MfaDesafio",
+   "linhas": 165,
+   "dominio": "pages/auth",
+   "hooks_locais": [
+    "useMFA"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4554,7 +4573,7 @@
     "CatalogoSpot"
    ],
    "export_default": "CatalogoSpot",
-   "linhas": 472,
+   "linhas": 473,
    "dominio": "pages/catalogo-spot",
    "hooks_locais": [
     "useSpotIntegration"
@@ -4968,7 +4987,7 @@
     "GerarOrdem"
    ],
    "export_default": "GerarOrdem",
-   "linhas": 702,
+   "linhas": 725,
    "dominio": "pages/gerar-ordem",
    "hooks_locais": [
     "useAuth",
@@ -4990,7 +5009,7 @@
     "HistoricoCompras"
    ],
    "export_default": "HistoricoCompras",
-   "linhas": 408,
+   "linhas": 427,
    "dominio": "pages/historico",
    "hooks_locais": [
     "useAccountFilters",
@@ -5363,7 +5382,7 @@
     "RelatorioNegociacoes"
    ],
    "export_default": "RelatorioNegociacoes",
-   "linhas": 413,
+   "linhas": 429,
    "dominio": "pages/relatorio-negociacoes",
    "hooks_locais": [
     "useRelatorioNegociacoes"

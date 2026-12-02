@@ -8,7 +8,7 @@
   ],
   "componentes": [
    "src/components (214)",
-   "src/pages (79)",
+   "src/pages (80)",
    "src/features (33)"
   ],
   "hooks": [
@@ -17,14 +17,14 @@
    "src/components (11)"
   ],
   "servicos_logica": [
-   "src/lib (34)",
+   "src/lib (35)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (249)",
+   "co-localizado (__tests__) (259)",
    "outro (47)",
-   "co-localizado (*.test) (45)"
+   "co-localizado (*.test) (46)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (329)"
+  ".tsx (330)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(catalogo): tira o MainLayout duplicado da tela do catalogo XBZ (#651)",
-   "security(deps): fecha CVE-2026-140006 do minimatch sem quebrar o precache do PWA (#650)",
-   "chore(repo): ignora os worktrees transitorios do agente (#649)",
-   "chore(db): sincronizar types.ts com o banco (#642)",
-   "chore(repo): tira o deno.lock da main e ignora o arquivo gerado (#648)"
+   "fix(contratos): nao diz que gerou o PDF quando o navegador bloqueia a janela (#667)",
+   "fix(ordem): bloqueia desconto maior que o subtotal na emissao da ordem (#665)",
+   "fix(spot): tira o toast de erro que aparecia a cada carregamento do catalogo SPOT (#664)",
+   "docs(seguranca): README e SECURITY param de prometer protecao que o projeto nao tem (#662)",
+   "docs(agentes): o apply de migration acontece no merge, nao por dispatch (#661)"
   ]
  },
  "pr_template": null,

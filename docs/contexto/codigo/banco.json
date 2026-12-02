@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 398,
+ "migrations": 399,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -250,6 +250,7 @@
   "grant_tenant_access_on_insert",
   "guard_pedido_exclusao_por_status",
   "guard_pedido_exige_solicitacao_aprovada",
+  "guard_pedido_item_congelado",
   "guard_profile_org_change",
   "guard_solicitacao_escrita",
   "guard_workflow_status_legitimo",
@@ -752,6 +753,13 @@
    "evento": "insert or update of email",
    "tabela": "password_reset_requests",
    "funcao": "normalize_email_lowercase"
+  },
+  {
+   "nome": "a1_guard_pedido_item_congelado",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "pedido_itens",
+   "funcao": "guard_pedido_item_congelado"
   },
   {
    "nome": "a1_guard_pedido_exclusao_por_status",
@@ -9445,7 +9453,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 28,
+   "usada_no_front": 27,
    "usada_em_edges": [
     "guided-buying-ai"
    ],
@@ -12274,7 +12282,9 @@
    },
    "usada_no_front": 10,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "a1_guard_pedido_item_congelado"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -17253,7 +17263,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "update_sourcing_projects_updated_at"
@@ -21046,7 +21056,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "workflow-engine"
    ],

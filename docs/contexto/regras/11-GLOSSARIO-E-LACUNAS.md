@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `88d38191c8` · branch `main` · 2026-12-02 05:18 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `cb876d3dc6` · branch `main` · 2026-12-02 17:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -290,6 +290,7 @@
 | status | valor `credito_emitido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDevolucoes.ts`<br>`escreve:src/pages/devolucoes/DevolucoesModals.tsx` |
 | status | valor `vencedora` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useLicitacoes.ts` |
 | status | valor `homologada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/Licitacoes.tsx`<br>`escreve:src/hooks/useLicitacoes.ts` |
+| status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useMFA.ts` |
 | status | valor `returned` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/usePurchaseHistory.ts` |
 | status | valor `utilizado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/lib/creditoFornecedor.ts` |
 | status | valor `sucesso` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/acompanhamento/Acompanhamento.tsx` |

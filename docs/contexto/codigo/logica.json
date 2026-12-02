@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 49,
+ "total": 50,
  "por_camada": {
   "integrations": 3,
-  "lib": 34,
+  "lib": 35,
   "python": 3,
   "schemas": 1,
   "services": 3,
@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 135,
+   "usado_por": 136,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -316,7 +316,7 @@
     "services",
     "stores"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -579,7 +579,7 @@
     "pages/relatorios",
     "pages/sourcing"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 9,
    "orfao": false
   },
   {
@@ -760,7 +760,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 63,
+   "usado_por": 65,
    "usado_por_modulos": [
     "components/compras",
     "components/feedback",
@@ -788,6 +788,30 @@
     "stores"
    ],
    "coberto_por_testes": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/mfaSessao.ts",
+   "camada": "lib",
+   "exports": [
+    "sessaoExigeSegundoFator"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "features/auth",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

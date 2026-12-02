@@ -264,7 +264,7 @@
   {
    "arquivo": "src/features/auth/hooks/useAuth.tsx",
    "hooks_exportados": [],
-   "linhas": 403,
+   "linhas": 449,
    "dominio": "features/auth",
    "tabelas": [
     "active_sessions",
@@ -334,6 +334,7 @@
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
+    "src/components/compras/BulkPlanningConsole.tsx",
     "src/components/compras/BuyerPerformancePanel.tsx",
     "src/components/compras/ContractDetailsModal.tsx",
     "src/components/compras/ContractModal.tsx",
@@ -343,7 +344,6 @@
     "src/components/compras/NovaSolicitacaoModal.tsx",
     "src/components/compras/PenaltyEscalationConfigPanel.tsx",
     "src/components/compras/PriceHistoryModal.tsx",
-    "src/components/compras/ProductSupplierManager.tsx",
     "src/components/compras/PurchaseClimateWidget.tsx",
     "src/components/compras/RiskHeatMap.tsx",
     "src/components/compras/SourcingIntelligenceWidget.tsx",
@@ -363,7 +363,7 @@
     "src/features/layout/components/AppSidebar.tsx",
     "src/features/layout/components/CommandPalette.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/features/cotacoes/hooks/useCotacoes.ts",
@@ -410,8 +410,9 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_arquivos": [
+    "src/components/compras/BulkPlanningConsole.tsx",
     "src/features/empresas/index.ts",
     "src/features/pedidos/hooks/usePedidos.ts",
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -1582,7 +1583,7 @@
    "hooks_exportados": [
     "useMFA"
    ],
-   "linhas": 203,
+   "linhas": 260,
    "dominio": "hooks",
    "tabelas": [
     "mfa_settings"
@@ -1597,11 +1598,12 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/security/MFASettings.tsx"
+    "src/components/security/MFASettings.tsx",
+    "src/pages/auth/MfaDesafio.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useMobileGestures.ts",
@@ -1853,7 +1855,7 @@
    "hooks_exportados": [
     "useProdutoFornecedores"
    ],
-   "linhas": 99,
+   "linhas": 70,
    "dominio": "hooks",
    "tabelas": [
     "produto_fornecedores"
@@ -1862,9 +1864,7 @@
    "edges": [],
    "hooks_internos": [
     "useAuth",
-    "useMutation",
-    "useQuery",
-    "useQueryClient"
+    "useQuery"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -1906,7 +1906,7 @@
    "hooks_exportados": [
     "usePurchaseHistory"
    ],
-   "linhas": 357,
+   "linhas": 422,
    "dominio": "hooks",
    "tabelas": [
     "cost_centers",
@@ -1935,7 +1935,7 @@
     "src/pages/historico/HistoricoRegistrosTab.tsx",
     "src/pages/historico/HistoricoSourcingTab.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useRealPushNotifications.ts",
@@ -2393,7 +2393,7 @@
    "hooks_exportados": [
     "useRelatorioNegociacoes"
    ],
-   "linhas": 276,
+   "linhas": 305,
    "dominio": "pages/relatorio-negociacoes",
    "tabelas": [
     "categorias",

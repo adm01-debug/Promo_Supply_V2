@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "88d38191c8eb01b20b4550ba2880092942470cd0",
+  "sha": "cb876d3dc65e5dd41a73a1d76c44e0f816d70493",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-02 05:18 UTC",
-  "files_total": 1659,
-  "code_files": 1483,
-  "code_lines": 239019,
+  "generated_at": "2026-12-02 17:03 UTC",
+  "files_total": 1673,
+  "code_files": 1497,
+  "code_lines": 241841,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "9537d4416a894b8d",
+ "facts_hash": "ed3583c1451c35d1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,8 +278,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 482,
-   ".sql": 474,
-   ".tsx": 448,
+   ".sql": 476,
+   ".tsx": 460,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -26260,6 +26260,7 @@
    "supabase/migrations/20261202040000_fecha_policies_globais.sql",
    "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
    "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql",
+   "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -26316,6 +26317,7 @@
    "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql",
    "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
    "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql",
+   "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -32945,6 +32947,13 @@
     "component": "",
     "guard": "",
     "roles": [],
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx"
+   },
+   {
+    "path": "*",
+    "component": "",
+    "guard": "",
+    "roles": [],
     "file": "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx"
    },
    {
@@ -32981,6 +32990,13 @@
     "guard": "",
     "roles": [],
     "file": "src/pages/auth/__tests__/Auth.destino.test.tsx"
+   },
+   {
+    "path": "/",
+    "component": "div",
+    "guard": "",
+    "roles": [],
+    "file": "src/pages/auth/__tests__/Auth.mfa.test.tsx"
    },
    {
     "path": "/",
@@ -33238,6 +33254,13 @@
     "guard": "",
     "roles": [],
     "file": "src/pages/auth/__tests__/Auth.destino.test.tsx"
+   },
+   {
+    "path": "/auth",
+    "component": "Auth",
+    "guard": "",
+    "roles": [],
+    "file": "src/pages/auth/__tests__/Auth.mfa.test.tsx"
    },
    {
     "path": "/auth",
@@ -33854,7 +33877,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 330,
+  "components_count": 334,
   "hooks": [
    {
     "name": "useContacts",
@@ -34949,8 +34972,8 @@
   },
   {
    "module": "src/components",
-   "files": 293,
-   "lines": 53227,
+   "files": 297,
+   "lines": 54069,
    "tables": [
     "approval_workflows",
     "blocked_countries",
@@ -34978,6 +35001,7 @@
     "qualification_history",
     "role_permissions",
     "solicitacoes",
+    "sourcing_projects",
     "supplier_bonifications",
     "supplier_qualification_scores",
     "system_alerts",
@@ -35027,11 +35051,11 @@
    ],
    "docs": [
     "PrefetchLink.tsx: Componente Link com prefetch automático de DADOS (React Query) e do CHUNK JS da rota destino, no hover/focus do usuário.",
+    "ProductSupplierManager.tsx: Fornecedores de um produto: SOMENTE LEITURA. O dialogo \"Vincular Fornecedor\" gravava `preco_custo` e `codigo_no_fornecedor` em `produto_fornecedores`, e a lixeira da linha apagava o vinculo -- as duas coisas contra `docs/agentes/catalogo-e-fornecedores.md:19` (\"compras escreve **nada** de produto\") …",
     "executiveDashboardData.ts: Pure utilities for the Executive Dashboard (no fictional data). All derived data now comes from useExecutiveDashboardData.",
     "deadlineFallback.ts: Resolves the effective deadline for a pending approval step. Priority: 1. `stepPrazoLimite` — deadline set directly on the step 2. `workflowPrazoLimite` — deadline inherited from the parent workflow 3. `(workflowCreatedAt ?? stepCreatedAt) + 24h` — safe fallback Never returns \"now\", which would fals …",
     "slaAnalysisData.ts: SLA por fornecedor calculado a partir dos pedidos reais. Antes este modulo gerava numeros com Math.random() a cada render: pedidos, lead time, atrasos e conformidade nunca refletiam nada do banco. Agora as metricas saem de `pedidos` (data_previsao x data_entrega) e `fornecedores` (prazo_medio_entreg …",
-    "tourStepDefinitions.ts: Predefined tour step definitions for each page/feature. Extracted from OnboardingTour to keep that component focused on rendering.",
-    "PagamentoMobileCard.teclado.test.tsx: UX-05 / etapa 233: o cartao de pagamento no mobile abria SO por clique. Sem `role`/`tabIndex`/`onKeyDown`, quem navega por teclado nao tinha como abrir o pagamento -- o mesmo defeito que `PedidoMobileCard.tsx:144-148` ja havia corrigido. Estes testes travam o comportamento nos dois sentidos: com `on …"
+    "tourStepDefinitions.ts: Predefined tour step definitions for each page/feature. Extracted from OnboardingTour to keep that component focused on rendering."
    ],
    "deps": [
     "@dnd-kit/core",
@@ -35062,6 +35086,7 @@
    ],
    "imports_modules": [
     "src/features/auth",
+    "src/features/empresas",
     "src/features/layout",
     "src/features/pedidos",
     "src/features/solicitacoes",
@@ -35184,8 +35209,8 @@
   },
   {
    "module": "src/features/auth",
-   "files": 14,
-   "lines": 1376,
+   "files": 15,
+   "lines": 1643,
    "tables": [
     "active_sessions",
     "profiles",
@@ -35225,6 +35250,7 @@
     "src/features/auth/__tests__/ProtectedRoute.test.tsx",
     "src/features/auth/__tests__/activeSession.test.ts",
     "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "src/features/auth/__tests__/useAuth.mfa.test.tsx",
     "src/features/auth/__tests__/useAuth.test.tsx",
     "src/features/auth/components/ProtectedRoute.tsx",
     "src/features/auth/hooks/AuthContext.ts",
@@ -35555,8 +35581,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 107,
-   "lines": 18242,
+   "files": 109,
+   "lines": 18686,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -35828,8 +35854,8 @@
   },
   {
    "module": "src/lib",
-   "files": 72,
-   "lines": 8236,
+   "files": 73,
+   "lines": 8270,
    "tables": [
     "profiles"
    ],
@@ -35847,6 +35873,7 @@
     "invokeEdge.ts: MENSAGEM_EDGE_PADRAO, mensagemDeErroDaEdge",
     "janelaAnalitica.ts: JANELA_ANALITICA_MESES, inicioDaJanelaAnalitica",
     "logger.ts: hashIdentifier, sanitizeContextDeep, logger",
+    "mfaSessao.ts: sessaoExigeSegundoFator",
     "negotiationOutreach.ts: SugestaoNegociacao, ContextoNegociacao, normalizarTelefone, buildWhatsAppText, buildEmailAssunto, buildEmailCorpo",
     "paginacao.ts: PRIMEIRA_PAGINA, faixaDoBanco, temPaginaAnterior, temProximaPagina, totalDePaginas, mostrarPaginador",
     "paginatedFetch.ts: fetchAllRows",
@@ -35912,6 +35939,7 @@
     "src/lib/invokeEdge.ts",
     "src/lib/janelaAnalitica.ts",
     "src/lib/logger.ts",
+    "src/lib/mfaSessao.ts",
     "src/lib/negotiationOutreach.ts",
     "src/lib/paginacao.ts",
     "src/lib/paginatedFetch.ts",
@@ -35975,8 +36003,8 @@
   },
   {
    "module": "src/pages",
-   "files": 166,
-   "lines": 36906,
+   "files": 169,
+   "lines": 37758,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -36014,6 +36042,7 @@
     "system_alerts",
     "tenants",
     "v_system_health_overview",
+    "workflow_instances",
     "workflow_sod_rules",
     "workflow_templates"
    ],
@@ -36042,6 +36071,7 @@
     "Auditoria.tsx: Auditoria",
     "Auth.tsx: NovaSenhaPage, Auth",
     "AuthBranding.tsx: AuthBackground, AuthBrandingPanel",
+    "MfaDesafio.tsx: MfaDesafio",
     "BuyerComparisonView.tsx: BuyerComparisonView",
     "BuyerPerformanceDashboard.tsx: BuyerPerformanceDashboard",
     "buyerDashboardHelpers.tsx: COLORS, PERIOD_MAP, getMetricStatus, MetricStatusIcon, DashboardSkeleton, EmptyState",
@@ -36056,8 +36086,7 @@
     "XbzCarrinhoTab.tsx: XbzCarrinhoTab",
     "XbzCatalogoTab.tsx: XbzCatalogoTab",
     "XbzCredenciaisDialog.tsx: XbzCredenciaisDialog",
-    "XbzNetworkPanel.tsx: XbzNetworkPanelProps, XbzNetworkPanel",
-    "XbzPedidosTab.tsx: XbzPedidosTab"
+    "XbzNetworkPanel.tsx: XbzNetworkPanelProps, XbzNetworkPanel"
    ],
    "docs": [
     "AlertDetail.tsx: Onda 40 — Detalhe de um alerta específico com timeline e runbook sugerido.",
@@ -36132,6 +36161,7 @@
     "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
     "src/pages/admin/__tests__/HealthDashboard.test.tsx",
     "src/pages/admin/__tests__/SourcingPipeline.kpis.test.tsx",
+    "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
     "src/pages/admin-telemetria/AdminTelemetria.tsx",
     "src/pages/admin-telemetria/telemetriaHelpers.ts",
@@ -36143,8 +36173,11 @@
     "src/pages/auditoria/Auditoria.tsx",
     "src/pages/auth/Auth.tsx",
     "src/pages/auth/AuthBranding.tsx",
+    "src/pages/auth/MfaDesafio.tsx",
     "src/pages/auth/__tests__/Auth.destino.test.tsx",
+    "src/pages/auth/__tests__/Auth.mfa.test.tsx",
     "src/pages/auth/__tests__/Auth.novaSenha.test.tsx",
+    "src/pages/auth/__tests__/MfaDesafio.test.tsx",
     "src/pages/buyer/BuyerComparisonView.tsx",
     "src/pages/buyer/BuyerPerformanceDashboard.tsx",
     "src/pages/buyer/buyerDashboardHelpers.tsx",
@@ -36183,11 +36216,7 @@
     "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
     "src/pages/compliance/ComplianceDashboard.tsx",
     "src/pages/compliance/complianceHelpers.ts",
-    "src/pages/compliance/__tests__/complianceHelpers.test.ts",
-    "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
-    "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
-    "src/pages/contratos/Contratos.tsx",
-    "src/pages/cotacao/Cotacao.tsx"
+    "src/pages/compliance/__tests__/complianceHelpers.test.ts"
    ]
   },
   {
@@ -36317,12 +36346,14 @@
   },
   {
    "module": "src/tests",
-   "files": 7,
-   "lines": 966,
+   "files": 8,
+   "lines": 1064,
    "tables": [
     "approval_history",
     "approval_steps",
     "approval_workflows",
+    "produto_fornecedores",
+    "produtos",
     "solicitacoes"
    ],
    "exports": [],
@@ -36344,6 +36375,7 @@
     "src/tests/integration/contract-testing.test.ts",
     "src/tests/integration/contract-validation.test.ts",
     "src/tests/integration/supabase-db.test.ts",
+    "src/tests/regras/comprasNaoEscreveProduto.test.ts",
     "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
     "src/tests/spot/spotApi.test.ts"
    ]
@@ -36565,8 +36597,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 398,
-   "lines": 36033,
+   "files": 399,
+   "lines": 36295,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36657,8 +36689,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 56,
-   "lines": 3840,
+   "files": 57,
+   "lines": 3863,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36720,7 +36752,8 @@
     "supabase/rollbacks/20261202030000_revert_guard_workflow_aprovacao_sem_etapa_pendente.sql",
     "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql",
     "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
-    "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql"
+    "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql",
+    "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql"
    ]
   },
   {
@@ -37311,7 +37344,6 @@
      "scripts/regras_negocio/test_generate.py",
      "src/components/compras/ContractModal.tsx",
      "src/components/compras/PriceComparator.tsx",
-     "src/components/compras/ProductSupplierManager.tsx",
      "src/components/compras/SupplierAlertsPanel.tsx",
      "src/components/compras/SupplierBonificationsPanel.tsx",
      "src/components/compras/SupplierRankingPanel.tsx",
@@ -37676,11 +37708,8 @@
      "src/components/compras/SupplierEcosystemSection.tsx",
      "src/hooks/useProdutoFornecedores.ts"
     ],
-    "insert": [
-     "src/hooks/useProdutoFornecedores.ts"
-    ],
-    "delete": [
-     "src/hooks/useProdutoFornecedores.ts"
+    "ref": [
+     "src/tests/regras/comprasNaoEscreveProduto.test.ts"
     ]
    },
    "produtos": {
@@ -37688,6 +37717,7 @@
      "src/components/compras/PriceComparator.tsx",
      "src/hooks/useProdutos.ts",
      "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
+     "src/tests/regras/comprasNaoEscreveProduto.test.ts",
      "supabase/functions/guided-buying-ai/index.ts"
     ]
    },
@@ -37959,6 +37989,7 @@
    },
    "sourcing_projects": {
     "select": [
+     "src/components/compras/BulkPlanningConsole.tsx",
      "src/pages/admin/SourcingPipeline.tsx"
     ]
    },
@@ -38249,10 +38280,11 @@
     ]
    },
    "workflow_instances": {
-    "insert": [
+    "select": [
+     "src/pages/admin/WorkflowAdmin.tsx",
      "supabase/functions/workflow-engine/index.ts"
     ],
-    "select": [
+    "insert": [
      "supabase/functions/workflow-engine/index.ts"
     ],
     "delete": [
@@ -38746,7 +38778,6 @@
     "id"
    ],
    "produto_fornecedores": [
-    "id",
     "lead_time_estimado",
     "organization_id",
     "preco_custo",
@@ -38874,6 +38905,10 @@
    "sourcing_invitations": [
     "event_id"
    ],
+   "sourcing_projects": [
+    "status",
+    "target_saving_pct"
+   ],
    "sourcing_responses": [
     "event_id"
    ],
@@ -38994,7 +39029,13 @@
     "target_node_id"
    ],
    "workflow_instances": [
+    "current_node_id",
+    "entity_id",
+    "entity_type",
     "id",
+    "started_at",
+    "status",
+    "template_id",
     "tenant_id"
    ],
    "workflow_nodes": [
@@ -41179,6 +41220,10 @@
     "msg": "Falha ao desfazer parte da operacao"
    },
    {
+    "file": "src/components/compras/BulkPlanningConsole.tsx",
+    "msg": ";\nimport { cn, formatCurrency } from "
+   },
+   {
     "file": "src/components/compras/ContractDetailsModal.tsx",
     "msg": "Erro ao abrir o documento"
    },
@@ -41189,6 +41234,10 @@
    {
     "file": "src/components/compras/ContractDetailsModal.tsx",
     "msg": "Erro ao gerar PDF do contrato"
+   },
+   {
+    "file": "src/components/compras/ContractDetailsModal.tsx",
+    "msg": "O navegador bloqueou a janela do PDF. Libere o pop-up para este site e gere de novo."
    },
    {
     "file": "src/components/compras/ContractDetailsModal.tsx",
@@ -42047,14 +42096,6 @@
     "msg": "Usuário não autenticado"
    },
    {
-    "file": "src/hooks/useProdutoFornecedores.ts",
-    "msg": "Erro ao vincular fornecedor: "
-   },
-   {
-    "file": "src/hooks/useProdutoFornecedores.ts",
-    "msg": "Tenant ID missing"
-   },
-   {
     "file": "src/hooks/useRealPushNotifications.ts",
     "msg": "Não foi possível salvar as preferências."
    },
@@ -42200,6 +42241,10 @@
    },
    {
     "file": "src/pages/admin/ERPConnections.tsx",
+    "msg": ";\nimport { useState } from "
+   },
+   {
+    "file": "src/pages/admin/ERPConnections.tsx",
     "msg": "Erro ao alterar status: "
    },
    {
@@ -42292,6 +42337,10 @@
    },
    {
     "file": "src/pages/admin/WorkflowAdmin.tsx",
+    "msg": ";\nimport { Skeleton } from "
+   },
+   {
+    "file": "src/pages/admin/WorkflowAdmin.tsx",
     "msg": "Informe nome e pelo menos um role em conflito."
    },
    {
@@ -42349,6 +42398,18 @@
    {
     "file": "src/pages/auth/Auth.tsx",
     "msg": "Não foi possível enviar o link agora. Tente novamente em instantes."
+   },
+   {
+    "file": "src/pages/auth/MfaDesafio.tsx",
+    "msg": ";\nimport { InputOTP, InputOTPGroup, InputOTPSlot } from "
+   },
+   {
+    "file": "src/pages/auth/MfaDesafio.tsx",
+    "msg": "Muitas tentativas. Entre novamente com e-mail e senha."
+   },
+   {
+    "file": "src/pages/catalogo-spot/CatalogoSpot.tsx",
+    "msg": "Erro SPOT: ..."
    },
    {
     "file": "src/pages/catalogo-spot/CatalogoSpot.tsx",
@@ -42480,11 +42541,19 @@
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "msg": "Catalogo PIM indisponivel"
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "msg": "Dados insuficientes para gerar a ordem."
+   },
+   {
+    "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "msg": "O desconto (${formatCurrency(desconto)}) nao pode superar o subtotal (${formatCurrency(subtotal)}). Corrija o valor antes de emitir a ordem."
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -43243,6 +43312,14 @@
     "text": "ficavam invisíveis: \"2024-06-15\" exibido como 14/06 e \"hoje\" recusado no prazo"
    },
    {
+    "file": "src/components/compras/BulkPlanningConsole.tsx",
+    "text": "react-query (src/hooks/useApprovalWorkflow.ts:557-566, dois com limit(500) e"
+   },
+   {
+    "file": "src/components/compras/BulkPlanningConsole.tsx",
+    "text": "Falha de carga nao e lista vazia (mesma regra de src/pages/solicitacoes/Solicitacoes.tsx:293-308)."
+   },
+   {
     "file": "src/components/compras/CotacaoManualModal.tsx",
     "text": "Numeric validation: reject empty/NaN; reject decimals on integer fields"
    },
@@ -43271,6 +43348,10 @@
     "text": "Anexo que nao sobe nao pode passar em silencio: antes o erro ia so para o"
    },
    {
+    "file": "src/components/compras/ProductSupplierManager.tsx",
+    "text": "* Fornecedores de um produto: SOMENTE LEITURA."
+   },
+   {
     "file": "src/components/compras/PurchaseClimateWidget.tsx",
     "text": "PRAZO (entrega <= previsao), nao \"quantos ja chegaram\"."
    },
@@ -43289,6 +43370,18 @@
    {
     "file": "src/components/compras/SolicitacaoCard.tsx",
     "text": "`approval_history` nao pode aparecer como \"nenhum fluxo iniciado\" -- a tela"
+   },
+   {
+    "file": "src/components/compras/SupplierIntelligenceConsole.tsx",
+    "text": "X = pedidos entregues no prazo / pedidos entregues que tinham data de previsao E data de"
+   },
+   {
+    "file": "src/components/compras/SupplierIntelligenceConsole.tsx",
+    "text": "Y = media do desconto dos pedidos que tiveram desconto (hook: averageDiscountMeasured)"
+   },
+   {
+    "file": "src/components/compras/SupplierIntelligenceConsole.tsx",
+    "text": "(antes o eixo Y era `100 - desconto * 2`, formula sem nenhuma fonte, e quem nao tinha SLA"
    },
    {
     "file": "src/components/compras/SupplierInteractionLog.tsx",
@@ -43399,6 +43492,10 @@
     "text": "Basic IP validation"
    },
    {
+    "file": "src/components/security/MFASettings.tsx",
+    "text": "Fix MFA: erro de leitura nao pode virar \"Inativo\". Com o portao do login"
+   },
+   {
     "file": "src/components/security/PermissionGate.tsx",
     "text": "Admin bypasses all permission checks"
    },
@@ -43417,6 +43514,10 @@
    {
     "file": "src/features/auth/limparCachesPrivados.ts",
     "text": "Um cache que não apaga não pode impedir os outros de apagar."
+   },
+   {
+    "file": "src/features/auth/hooks/AuthContext.ts",
+    "text": "verificado: o login ainda nao terminou e o app nao deve renderizar."
    },
    {
     "file": "src/features/documentos/nomeArquivoFiscal.ts",
@@ -43528,11 +43629,23 @@
    },
    {
     "file": "src/hooks/useMFA.ts",
+    "text": "O fator ja esta verificado no auth: o espelho e historico e nao pode"
+   },
+   {
+    "file": "src/hooks/useMFA.ts",
+    "text": "derrubar o cadastro — mas tambem nao pode sumir em silencio."
+   },
+   {
+    "file": "src/hooks/useMFA.ts",
     "text": "QA-034: geracao de backup codes removida. Era 8 caracteres com apenas 4 de"
    },
    {
     "file": "src/hooks/useMFA.ts",
     "text": "Check if MFA is required for this session"
+   },
+   {
+    "file": "src/hooks/useMFA.ts",
+    "text": "checagem no login e nao pode chamar este hook (ele depende de useAuth)."
    },
    {
     "file": "src/hooks/usePermissions.ts",
@@ -43543,8 +43656,32 @@
     "text": "* Prefetch keys must match the live query keys used by feature hooks so that"
    },
    {
+    "file": "src/hooks/useProdutoFornecedores.ts",
+    "text": "* Vinculo produto <-> fornecedor: SOMENTE LEITURA em compras."
+   },
+   {
+    "file": "src/hooks/useProdutoFornecedores.ts",
+    "text": "* `docs/agentes/catalogo-e-fornecedores.md:19` e a regra do dono: o Promo Gifts"
+   },
+   {
     "file": "src/hooks/useProdutos.ts",
     "text": "Leitura apenas: o cadastro/edição de produto vive no PIM (Promo Gifts V4)."
+   },
+   {
+    "file": "src/hooks/usePurchaseHistory.ts",
+    "text": "Media do desconto das LINHAS de item com desconto (campo antigo, usado em outras telas). */"
+   },
+   {
+    "file": "src/hooks/usePurchaseHistory.ts",
+    "text": "Media do desconto por PEDIDO com desconto; `null` = nenhum pedido teve desconto. */"
+   },
+   {
+    "file": "src/hooks/usePurchaseHistory.ts",
+    "text": "PEDIDOS distintos que tiveram desconto (denominador de `averageDiscountMeasured`). */"
+   },
+   {
+    "file": "src/hooks/usePurchaseHistory.ts",
+    "text": "Os agregados de SLA e desconto sao contados por PEDIDO, nao por linha de item:"
    },
    {
     "file": "src/hooks/useRealPushNotifications.ts",
@@ -43627,6 +43764,10 @@
     "text": "2. Pior, e é correção de negócio: risco de fornecedor e histórico de preço"
    },
    {
+    "file": "src/lib/mfaSessao.ts",
+    "text": "apenas e o app nao pode abrir."
+   },
+   {
     "file": "src/lib/paginacao.ts",
     "text": "* Teto de linhas para listagem que NÃO pode paginar."
    },
@@ -43697,6 +43838,10 @@
    {
     "file": "src/pages/auth/Auth.tsx",
     "text": "Validation schemas"
+   },
+   {
+    "file": "src/pages/auth/MfaDesafio.tsx",
+    "text": "nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em"
    },
    {
     "file": "src/pages/catalogo-spot/CatalogoSpot.tsx",
@@ -43780,7 +43925,43 @@
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "text": "QA J12/J4-13: o input de desconto nao tinha teto (`min={0}` e so dica do"
+   },
+   {
+    "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "text": "navegador, e nao vale para valor digitado ou colado). Com desconto acima do"
+   },
+   {
+    "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "text": "desconto nao pode superar o subtotal\"."
+   },
+   {
+    "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "text": "Desconto Editável */}"
+   },
+   {
+    "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "text": "* QA J4-13: o desconto nao pode superar o subtotal."
+   },
+   {
+    "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "text": "* O input de desconto em GerarOrdem e numerico livre -- `min={0}` e dica do"
+   },
+   {
+    "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "text": "navegador e nao vale para valor digitado ou colado. Sem esta regra, desconto"
+   },
+   {
+    "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "text": "acima do subtotal fazia `total = subtotal + frete - desconto` ficar NEGATIVO,"
+   },
+   {
+    "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "text": "* O teto e o subtotal, nao `subtotal + frete`: desconto e abatimento do que foi"
+   },
+   {
+    "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "text": "comprado, e o frete nao e mercadoria. Desconto IGUAL ao subtotal e valido"
    },
    {
     "file": "src/pages/kanban/KanbanWorkflow.tsx",
@@ -43821,6 +44002,14 @@
    {
     "file": "src/pages/recebimento/pedidoComplementar.ts",
     "text": "* A regra foi escrita em `src/components/compras/ReceivingModal.tsx`, um"
+   },
+   {
+    "file": "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
+    "text": "Economia = valor do desconto concedido sobre o total da cotacao. `valor_total`"
+   },
+   {
+    "file": "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
+    "text": "e o bruto (valor_unitario * quantidade) e o desconto so e aplicado na ordem de"
    },
    {
     "file": "src/pages/relatorios/Relatorios.tsx",
@@ -51007,9 +51196,24 @@
     "value": "7 * 24 * 60 * 60 * 1000"
    },
    {
+    "file": "src/components/compras/BulkPlanningConsole.tsx",
+    "name": "LOTES_NA_TELA",
+    "value": "20"
+   },
+   {
+    "file": "src/components/compras/BulkPlanningConsole.tsx",
+    "name": "MOTIVO_SEM_SELECAO",
+    "value": "'Selecione uma solicitação para abrir a cotação.'"
+   },
+   {
     "file": "src/components/compras/SLABySupplierAnalysis.tsx",
     "name": "EMPTY",
     "value": "'—'"
+   },
+   {
+    "file": "src/components/compras/SupplierIntelligenceConsole.tsx",
+    "name": "EMPTY",
+    "value": "\"—\""
    },
    {
     "file": "src/components/ui/sidebar.tsx",
@@ -51242,6 +51446,11 @@
     "value": "30_000"
    },
    {
+    "file": "src/pages/admin/WorkflowAdmin.tsx",
+    "name": "LIMITE_INSTANCIAS",
+    "value": "100"
+   },
+   {
     "file": "src/pages/aprovacoes/aprovacoesData.ts",
     "name": "VERDE",
     "value": "\"#10b981\""
@@ -51260,6 +51469,11 @@
     "file": "src/pages/aprovacoes/aprovacoesData.ts",
     "name": "ROXO",
     "value": "\"#8b5cf6\""
+   },
+   {
+    "file": "src/pages/auth/MfaDesafio.tsx",
+    "name": "MAX_TENTATIVAS",
+    "value": "3"
    },
    {
     "file": "src/pages/catalogo-spot/SpotCatalogTab.tsx",
@@ -51799,6 +52013,24 @@
     "file": "src/components/compras/AdvancedProcurementKPIs.tsx",
     "field": "status",
     "value": "warning",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/compras/BulkPlanningConsole.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/compras/BulkPlanningConsole.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/compras/BulkPlanningConsole.tsx",
+    "field": "status",
+    "value": "cancelled",
     "kind": "compara"
    },
    {
@@ -54712,6 +54944,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useMFA.ts",
+    "field": "status",
+    "value": "verified",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useOfflineSync.ts",
     "field": "type",
     "value": "create",
@@ -55194,6 +55432,12 @@
    {
     "file": "src/pages/admin/ERPConnections.tsx",
     "field": "status",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/ERPConnections.tsx",
+    "field": "status",
     "value": "success",
     "kind": "compara"
    },
@@ -55340,6 +55584,18 @@
     "field": "status",
     "value": "backlog",
     "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/WorkflowAdmin.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/WorkflowAdmin.tsx",
+    "field": "status",
+    "value": "running",
+    "kind": "filtra"
    },
    {
     "file": "src/pages/admin-telemetria/AdminTelemetria.tsx",
@@ -58506,6 +58762,12 @@
     "body": "const { assunto, corpo } = buildEmailMessage( solicitacao, ordemNumero, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);"
    },
    {
+    "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "name": "descontoSuperaSubtotal",
+    "params": "desconto: number, subtotal: number",
+    "body": ""
+   },
+   {
     "file": "src/pages/historico/HistoricoCompras.tsx",
     "name": "applyPeriodPreset",
     "params": "preset: string",
@@ -58798,30 +59060,6 @@
    {
     "file": "src/components/compras/pending-approvals/pendingApprovalsData.ts",
     "line": "const diffHours = diffMs / (1000 * 60 * 60);"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-    "line": "data_solicitacao: new Date(Date.now() - 22 * 60 * 60 * 1000).toISOString(),"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-    "line": "data_solicitacao: new Date(Date.now() - 36 * 60 * 60 * 1000).toISOString(),"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-    "line": "data_solicitacao: new Date(Date.now() - 78 * 60 * 60 * 1000).toISOString(),"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-    "line": "prazo_limite: new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString(),"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-    "line": "prazo_limite: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-    "line": "prazo_limite: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),"
    },
    {
     "file": "src/components/compras/scorecard/supplierScorecardData.ts",
@@ -59714,10 +59952,6 @@
     "line": "0%"
    },
    {
-    "file": "src/components/compras/BulkPlanningConsole.tsx",
-    "line": "<span>85% alcançado</span>"
-   },
-   {
     "file": "src/components/compras/ComparadorCotacoes.tsx",
     "line": "// Delivery time weight: 30%"
    },
@@ -59779,7 +60013,11 @@
    },
    {
     "file": "src/components/compras/SupplierIntelligenceConsole.tsx",
-    "line": "deve subir 8% no próximo mês. Recomendamos antecipar pedidos com"
+    "line": "// aparecia em 0%.)"
+   },
+   {
+    "file": "src/components/compras/SupplierIntelligenceConsole.tsx",
+    "line": "nenhum pedido com desconto — ausência de desconto não é desconto de 0%. SLA"
    },
    {
     "file": "src/components/compras/VisualComparadorCotacoes.tsx",
@@ -59908,10 +60146,6 @@
    {
     "file": "src/pages/pedidos/pedidosHelpers.ts",
     "line": "* cada terceiro pedido a barra virava 40% ambar com o rotulo ATENCAO, sem"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx",
-    "line": "<span>Meta: 12%</span>"
    },
    {
     "file": "src/pages/relatorios/Relatorios.tsx",
@@ -60644,6 +60878,78 @@
     "name": "avisa na tela quantos anexos nao subiram"
    },
    {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "BulkPlanningConsole - valor em reais so quando ha dado real"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "le as solicitacoes aguardando cotacao do banco, nao uma lista fixa no codigo"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "aplica o recorte do seletor de empresa na consulta (nao soma entre tenants)"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "sem valor estimado em nenhuma solicitacao, NAO renderiza valor monetario"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "com valor estimado, soma o valor REAL das selecionadas e declara o recorte carregado"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "nao exibe savings projetado, frete, compliance nem meta inventados"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "BulkPlanningConsole - consulta que falha nao vira tela vazia"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "com erro na consulta, mostra o erro e NAO afirma que nao ha solicitacoes"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "sem erro e sem linhas, o estado vazio continua existindo"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "BulkPlanningConsole - meta de saving vem de sourcing_projects"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "usa a media real de target_saving_pct dos projetos em aberto"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "sem projeto com alvo, diz que nao ha alvo cadastrado; com erro, diz que falhou"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "BulkPlanningConsole - botoes deixam de ser mortos"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "com uma solicitacao selecionada, abre a cotacao dela"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "com mais de uma selecionada, o botao do cabecalho diz por que esta desabilitado"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "o COTAR da linha abre a cotacao sem precisar desmarcar os outros lotes"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "a selecao do lote responde ao teclado"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "name": "VALIDAR fica desabilitado com o motivo visivel e o card de cotacoes navega"
+   },
+   {
     "file": "src/components/compras/__tests__/contractFornecedorId.test.tsx",
     "name": "ContractModal grava o fornecedor do cadastro"
    },
@@ -60706,6 +61012,18 @@
    {
     "file": "src/components/compras/__tests__/contratoCamposRotulos.test.tsx",
     "name": "nenhum label do modal ficou sem for"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx",
+    "name": "ContractDetailsModal — PDF com pop-up bloqueado (QA J12-16)"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx",
+    "name": "nao diz que gerou quando o navegador bloqueia a janela"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx",
+    "name": "diz que gerou quando a janela abre"
    },
    {
     "file": "src/components/compras/__tests__/cotacaoManualCampos.test.tsx",
@@ -61138,6 +61456,58 @@
    {
     "file": "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx",
     "name": "busca os fornecedores de todos os itens numa unica consulta"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "SupplierIntelligenceConsole — nenhuma métrica inventada"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "não renderiza eixo de "
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "declara no subtítulo a conta que o código executa e diz que previsão de preço não existe"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "não promete mais do que garante: sem "
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "rotula a amostra por pedido, não por linha de item"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "declara quantos pedidos entregues ficaram fora do SLA por falta de data de entrega"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "SupplierIntelligenceConsole — ausência não vira zero"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "sem SLA medível: fora do gráfico, nomeado e com o motivo"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "sem desconto registrado: não é plotado em y=0 e o SLA medido continua visível"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "sem nenhum fornecedor: estado vazio, sem número algum"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "SupplierIntelligenceConsole — risco avaliado em todos os fornecedores"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "devolução alta sem SLA medível ainda cai em Atenção Crítica"
+   },
+   {
+    "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+    "name": "SLA medido abaixo de 70% continua caindo em Atenção Crítica"
    },
    {
     "file": "src/components/compras/approval/__tests__/alcadaListasReais.test.tsx",
@@ -61722,42 +62092,6 @@
    {
     "file": "src/components/compras/pending-approvals/__tests__/deadlineFallback.test.ts",
     "name": "aprovação já vencida via step.prazo_limite continua marcada como overdue"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    "name": "mockPendingApprovals"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    "name": "has 3 items"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    "name": "each item has required string fields"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    "name": "each item has numeric fields"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    "name": "second item (index 1) is urgente"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    "name": "third item (index 2) is escalado"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    "name": "first item is neither urgente nor escalado"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    "name": "third item has multiple aprovadores_anteriores"
-   },
-   {
-    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    "name": "each item has valid ISO timestamps"
    },
    {
     "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
@@ -62748,6 +63082,22 @@
     "name": "o clique com mouse continua funcionando"
    },
    {
+    "file": "src/components/security/__tests__/MFASettings.saida.test.tsx",
+    "name": "MFASettings: a saida existe sempre que o portao estiver ligado"
+   },
+   {
+    "file": "src/components/security/__tests__/MFASettings.saida.test.tsx",
+    "name": "fator verificado com espelho em false ainda oferece Desativar"
+   },
+   {
+    "file": "src/components/security/__tests__/MFASettings.saida.test.tsx",
+    "name": "erro de leitura mostra erro, nunca "
+   },
+   {
+    "file": "src/components/security/__tests__/MFASettings.saida.test.tsx",
+    "name": "sem fator nenhum a tela oferece ativar (e avisa que nao ha recuperacao)"
+   },
+   {
     "file": "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
     "name": "PasskeyManager / anuncio honesto (SEC-11)"
    },
@@ -63181,6 +63531,10 @@
    },
    {
     "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+    "name": "manda para o login quando falta o segundo fator, mesmo com sessao e papel"
+   },
+   {
+    "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
     "name": "bloqueia quando o papel nao foi carregado"
    },
    {
@@ -63250,6 +63604,42 @@
    {
     "file": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
     "name": "nada para apagar devolve vazio sem chamar delete"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+    "name": "useAuth: segundo fator no login"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+    "name": "usuario sem fator entra normalmente (nada de passo extra)"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+    "name": "usuario com fator verificado nao conclui o login sem o codigo"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+    "name": "codigo errado mantem a sessao retida: revalidar com aal1 nao libera o app"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+    "name": "codigo aceito sobe para aal2 e libera o app"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+    "name": "recarregar a pagina no meio do passo nao abre o app"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+    "name": "desistir do passo encerra a sessao em vez de deixa-la meio-aberta"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+    "name": "MFA_CHALLENGE_VERIFIED do Supabase encerra o passo"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+    "name": "falha ao ler o AAL nao tranca quem nao tem fator"
    },
    {
     "file": "src/features/auth/__tests__/useAuth.test.tsx",
@@ -65876,6 +66266,46 @@
     "name": "nao consulta nada quando nao ha claim nem empresa"
    },
    {
+    "file": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+    "name": "useMFA: fonte unica do estado de 2FA"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+    "name": "espelho dizendo false com fator verificado = ATIVO (o botao Desativar existe)"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+    "name": "espelho dizendo true sem fator nenhum = INATIVO (espelho orfao nao prende)"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+    "name": "fator verificado de outro tipo (webauthn) tambem conta: o AAL sobe por ele"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+    "name": "fator ainda nao verificado nao liga o 2FA"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+    "name": "falha ao ler os fatores e erro, nao "
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+    "name": "cadastro grava o espelho resolvendo o conflito por user_id"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+    "name": "cadastro nao morre se o espelho falhar (o fator ja esta verificado)"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+    "name": "desativar remove todos os fatores, inclusive os nao verificados"
+   },
+   {
+    "file": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+    "name": "unenroll que falha nao pode anunciar "
+   },
+   {
     "file": "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx",
     "name": "usePagamentos · bulkUpdateStatus (UI-01)"
    },
@@ -66022,6 +66452,18 @@
    {
     "file": "src/hooks/__tests__/usePurchaseHistory.chaveItens.test.tsx",
     "name": "rebusca os itens quando o conjunto de pedidos muda sem mudar de tamanho"
+   },
+   {
+    "file": "src/hooks/__tests__/usePurchaseHistory.slaPorPedido.test.tsx",
+    "name": "usePurchaseHistory — SLA e desconto contados por pedido"
+   },
+   {
+    "file": "src/hooks/__tests__/usePurchaseHistory.slaPorPedido.test.tsx",
+    "name": "conta entregas por pedido, filtra status e declara o que foi descartado"
+   },
+   {
+    "file": "src/hooks/__tests__/usePurchaseHistory.slaPorPedido.test.tsx",
+    "name": "sem pedido entregue com as duas datas, onTimeRateMeasured é null (não 0%)"
    },
    {
     "file": "src/hooks/__tests__/useRealPushNotifications.test.tsx",
@@ -69536,6 +69978,34 @@
     "name": "agrega estimated_spend dos projetos ativos ignorando concluidos"
    },
    {
+    "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+    "name": "aba de monitoramento de workflows lê o banco"
+   },
+   {
+    "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+    "name": "mostra carregando enquanto a consulta não responde"
+   },
+   {
+    "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+    "name": "mostra o erro do banco em vez de lista vazia quando a RLS nega o SELECT"
+   },
+   {
+    "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+    "name": "mostra vazio honesto quando a consulta volta com zero linhas"
+   },
+   {
+    "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+    "name": "só pede instâncias em aberto ao banco, para o título não mentir"
+   },
+   {
+    "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+    "name": "agrupa a fila pelo nó atual, não pelo label, e mostra o workflow de cada etapa"
+   },
+   {
+    "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+    "name": "declara na tela o recorte quando há mais instâncias em aberto que o limite"
+   },
+   {
     "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
     "name": "getRunbook"
    },
@@ -69860,6 +70330,26 @@
     "name": "recusa origem apontando para o proprio /auth e cai na raiz"
    },
    {
+    "file": "src/pages/auth/__tests__/Auth.mfa.test.tsx",
+    "name": "Auth: passo do segundo fator"
+   },
+   {
+    "file": "src/pages/auth/__tests__/Auth.mfa.test.tsx",
+    "name": "com fator pendente a tela fica no codigo e nao abre o app"
+   },
+   {
+    "file": "src/pages/auth/__tests__/Auth.mfa.test.tsx",
+    "name": "senha certa com fator verificado nao navega: pede o codigo"
+   },
+   {
+    "file": "src/pages/auth/__tests__/Auth.mfa.test.tsx",
+    "name": "senha certa sem fator continua entrando direto"
+   },
+   {
+    "file": "src/pages/auth/__tests__/Auth.mfa.test.tsx",
+    "name": "desistir do codigo encerra a sessao em vez de abrir o app"
+   },
+   {
     "file": "src/pages/auth/__tests__/Auth.novaSenha.test.tsx",
     "name": "Auth: recuperacao de senha (etapa 035 / AUT-03)"
    },
@@ -69882,6 +70372,30 @@
    {
     "file": "src/pages/auth/__tests__/Auth.novaSenha.test.tsx",
     "name": "senha valida e salva, encerra a sessao de recuperacao e volta para o login"
+   },
+   {
+    "file": "src/pages/auth/__tests__/MfaDesafio.test.tsx",
+    "name": "MfaDesafio (passo do segundo fator no login)"
+   },
+   {
+    "file": "src/pages/auth/__tests__/MfaDesafio.test.tsx",
+    "name": "codigo correto verifica no Supabase e conclui o login"
+   },
+   {
+    "file": "src/pages/auth/__tests__/MfaDesafio.test.tsx",
+    "name": "codigo errado nao autentica: erro na tela e nenhum acesso liberado"
+   },
+   {
+    "file": "src/pages/auth/__tests__/MfaDesafio.test.tsx",
+    "name": "errar 3 vezes encerra a sessao em vez de deixa-la meio-aberta"
+   },
+   {
+    "file": "src/pages/auth/__tests__/MfaDesafio.test.tsx",
+    "name": "fator que nao e TOTP: explica e nao gasta tentativa nem derruba a sessao"
+   },
+   {
+    "file": "src/pages/auth/__tests__/MfaDesafio.test.tsx",
+    "name": "desistir chama o encerramento da sessao"
    },
    {
     "file": "src/pages/buyer/__tests__/buyerDashboardHelpers.test.ts",
@@ -71444,12 +71958,40 @@
     "name": "nao inventa valor unitario quando a cotacao veio zerada"
    },
    {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "descontoSuperaSubtotal"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "recusa desconto acima do subtotal"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "aceita desconto igual ao subtotal (brinde com frete a pagar)"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "aceita desconto menor e desconto zero"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "com subtotal zero, qualquer desconto positivo e recusado"
+   },
+   {
     "file": "src/pages/historico/__tests__/HistoricoCompras.consoleTab.test.tsx",
     "name": "HistoricoCompras - aba Console de Sourcing"
    },
    {
     "file": "src/pages/historico/__tests__/HistoricoCompras.consoleTab.test.tsx",
     "name": "monta o SourcingHistoryConsole quando a aba e selecionada"
+   },
+   {
+    "file": "src/pages/historico/__tests__/HistoricoCompras.kpiSla.test.tsx",
+    "name": "HistoricoCompras — KPI SLA On-Time"
+   },
+   {
+    "file": "src/pages/historico/__tests__/HistoricoCompras.kpiSla.test.tsx",
+    "name": "conta por pedido entregue e ignora cancelado com as duas datas"
    },
    {
     "file": "src/pages/historico/__tests__/HistoricoCompras.limparFiltros.test.tsx",
@@ -72164,126 +72706,6 @@
     "name": "nao reage a teclas que nao acionam controle"
    },
    {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "historicoMensal"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "has 6 months of data"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "every item has mes, economia, volume, percentual, cotacoes"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "all economia values are positive"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "all percentual values are between 0 and 100"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "last month is Dez"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "first month is Jul"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "economia is always less than volume (savings < total)"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "comparativoCompradores"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "has 4 buyers"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "every item has required fields"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "tendencia values are either "
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "all avatars are 2-character uppercase initials"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "all melhorPreco values are between 0 and 100"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "is sorted by economia descending (best buyer first)"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "economiaPorCategoria"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "has 5 categories"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "every item has categoria, economia, percentual"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "all economia values are positive"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "all categoria names are non-empty"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "economiaPorFornecedor"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "has 4 suppliers"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "every item has fornecedor, economia, negociacoes"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "all economia values are positive"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "is sorted by economia descending"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "COLORS"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "has 5 color values"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "all values are non-empty strings"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "first color uses CSS variable hsl(var(--primary))"
-   },
-   {
-    "file": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-    "name": "remaining colors are hsl() values"
-   },
-   {
     "file": "src/pages/relatorio-negociacoes/__tests__/useRelatorioNegociacoes.test.tsx",
     "name": "contratos do relatorio de negociacoes"
    },
@@ -72298,6 +72720,14 @@
    {
     "file": "src/pages/relatorio-negociacoes/__tests__/useRelatorioNegociacoes.test.tsx",
     "name": "refaz a consulta quando a organizacao muda"
+   },
+   {
+    "file": "src/pages/relatorio-negociacoes/__tests__/useRelatorioNegociacoes.test.tsx",
+    "name": "economia e o desconto sobre o valor_total, nao sobre o preco unitario"
+   },
+   {
+    "file": "src/pages/relatorio-negociacoes/__tests__/useRelatorioNegociacoes.test.tsx",
+    "name": "tendencia do comprador compara os dois ultimos meses com dado"
    },
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
@@ -73830,6 +74260,18 @@
    {
     "file": "src/tests/integration/supabase-db.test.ts",
     "name": "no approval_steps reference a non-existent workflow"
+   },
+   {
+    "file": "src/tests/regras/comprasNaoEscreveProduto.test.ts",
+    "name": "compras nao escreve dado de produto"
+   },
+   {
+    "file": "src/tests/regras/comprasNaoEscreveProduto.test.ts",
+    "name": "nenhum arquivo de src/ grava em tabela de catalogo"
+   },
+   {
+    "file": "src/tests/regras/comprasNaoEscreveProduto.test.ts",
+    "name": "o detector funciona (nao passa vazio por engano)"
    },
    {
     "file": "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
@@ -84254,6 +84696,44 @@
       "escreve:src/stores/buyerAlertsStore.ts",
       "escreve:src/stores/kpiTargetsStore.ts"
      ],
+     "pendente": [
+      "compara:src/components/compras/EnhancedPedidoTimeline.tsx",
+      "compara:src/components/compras/PedidoTimeline.tsx",
+      "compara:src/components/pagamentos/PagamentoDetailModal.tsx",
+      "compara:src/components/pagamentos/PagamentoMobileCard.tsx",
+      "compara:src/components/pedidos/PedidoMobileCard.tsx",
+      "compara:src/pages/catalogo-xbz/XbzPedidosTab.tsx",
+      "compara:src/pages/portal-fornecedor/PortalFornecedor.tsx",
+      "escreve:src/components/compras/BulkPlanningConsole.tsx",
+      "escreve:src/components/pedidos/PedidoMobileCard.tsx",
+      "escreve:src/pages/acompanhamento/AcompanhamentoHelpers.ts",
+      "escreve:src/pages/documentos/DocumentosFiscais.tsx",
+      "escreve:supabase/functions/punchout-receive/solicitation.ts",
+      "escreve:supabase/functions/receive-os-sync/mapping.ts",
+      "filtra:src/components/mobile/BottomNavigation.tsx",
+      "filtra:src/hooks/useApprovalWorkflow.ts",
+      "filtra:src/hooks/useSidebarBadges.ts",
+      "filtra:supabase/functions/check-cotacao-followup/index.ts",
+      "filtra:supabase/functions/check-expiry-alerts/index.ts",
+      "filtra:supabase/functions/check-sla-alerts/index.ts"
+     ],
+     "completed": [
+      "compara:src/components/compras/BulkPlanningConsole.tsx",
+      "compara:src/components/compras/ProductionRoutingEngine.tsx",
+      "compara:src/components/compras/StatusTimeline.tsx",
+      "compara:src/components/settings/TourSettingsPanel.tsx",
+      "compara:src/components/ui/indicators/StepAndHealth.tsx",
+      "compara:src/pages/admin/SourcingPipeline.tsx",
+      "escreve:src/components/compras/ProductionRoutingEngine.tsx",
+      "escreve:src/components/compras/StatusTimeline.tsx",
+      "escreve:src/hooks/usePasswordResetRequests.ts",
+      "escreve:supabase/functions/punchout-receive/index.ts"
+     ],
+     "cancelled": [
+      "compara:src/components/compras/BulkPlanningConsole.tsx",
+      "compara:src/pages/admin/SourcingPipeline.tsx",
+      "compara:src/pages/sourcing/Sourcing.tsx"
+     ],
      "encontrado": [
       "compara:src/components/compras/BuscaAutomatica.tsx",
       "escreve:src/components/compras/BuscaAutomatica.tsx",
@@ -84313,6 +84793,7 @@
       "compara:src/hooks/useApprovalWorkflow.ts",
       "compara:src/hooks/useExecutiveDashboardData.ts",
       "compara:src/pages/admin/FiscalDashboard.tsx",
+      "compara:src/pages/admin/WorkflowAdmin.tsx",
       "compara:src/pages/aprovacoes/aprovacoesData.ts",
       "compara:src/pages/qualificacao/QualificacaoFornecedores.tsx",
       "compara:supabase/functions/check-approval-escalations/index.ts",
@@ -84324,6 +84805,7 @@
       "escreve:src/hooks/useApprovalWorkflow.ts",
       "escreve:src/hooks/usePasswordResetRequests.ts",
       "escreve:src/hooks/usePurchaseHistory.ts",
+      "escreve:src/pages/admin/ERPConnections.tsx",
       "escreve:supabase/functions/fiscal-orchestrator/index.ts",
       "filtra:src/components/compras/CriticalAlertsBar.tsx",
       "filtra:src/hooks/useApprovalWorkflow.ts",
@@ -84356,26 +84838,6 @@
      "erro": [
       "compara:src/components/compras/EnhancedPedidoTimeline.tsx"
      ],
-     "pendente": [
-      "compara:src/components/compras/EnhancedPedidoTimeline.tsx",
-      "compara:src/components/compras/PedidoTimeline.tsx",
-      "compara:src/components/pagamentos/PagamentoDetailModal.tsx",
-      "compara:src/components/pagamentos/PagamentoMobileCard.tsx",
-      "compara:src/components/pedidos/PedidoMobileCard.tsx",
-      "compara:src/pages/catalogo-xbz/XbzPedidosTab.tsx",
-      "compara:src/pages/portal-fornecedor/PortalFornecedor.tsx",
-      "escreve:src/components/pedidos/PedidoMobileCard.tsx",
-      "escreve:src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-      "escreve:src/pages/documentos/DocumentosFiscais.tsx",
-      "escreve:supabase/functions/punchout-receive/solicitation.ts",
-      "escreve:supabase/functions/receive-os-sync/mapping.ts",
-      "filtra:src/components/mobile/BottomNavigation.tsx",
-      "filtra:src/hooks/useApprovalWorkflow.ts",
-      "filtra:src/hooks/useSidebarBadges.ts",
-      "filtra:supabase/functions/check-cotacao-followup/index.ts",
-      "filtra:supabase/functions/check-expiry-alerts/index.ts",
-      "filtra:supabase/functions/check-sla-alerts/index.ts"
-     ],
      "aprovado": [
       "compara:src/components/compras/OrderPreviewModal.tsx",
       "compara:src/components/pedidos/PedidoMobileCard.tsx",
@@ -84388,17 +84850,6 @@
      "overdue": [
       "compara:src/components/compras/PendingApprovalsList.tsx",
       "escreve:src/components/compras/pending-approvals/pendingApprovalsData.ts"
-     ],
-     "completed": [
-      "compara:src/components/compras/ProductionRoutingEngine.tsx",
-      "compara:src/components/compras/StatusTimeline.tsx",
-      "compara:src/components/settings/TourSettingsPanel.tsx",
-      "compara:src/components/ui/indicators/StepAndHealth.tsx",
-      "compara:src/pages/admin/SourcingPipeline.tsx",
-      "escreve:src/components/compras/ProductionRoutingEngine.tsx",
-      "escreve:src/components/compras/StatusTimeline.tsx",
-      "escreve:src/hooks/usePasswordResetRequests.ts",
-      "escreve:supabase/functions/punchout-receive/index.ts"
      ],
      "upcoming": [
       "compara:src/components/compras/StatusTimeline.tsx",
@@ -84671,6 +85122,9 @@
       "compara:src/pages/licitacoes/Licitacoes.tsx",
       "escreve:src/hooks/useLicitacoes.ts"
      ],
+     "verified": [
+      "compara:src/hooks/useMFA.ts"
+     ],
      "returned": [
       "compara:src/hooks/usePurchaseHistory.ts"
      ],
@@ -84740,10 +85194,6 @@
       "escreve:supabase/functions/alert-dispatcher/dispatchStatus.ts",
       "escreve:supabase/functions/punchout-receive/index.ts"
      ],
-     "cancelled": [
-      "compara:src/pages/admin/SourcingPipeline.tsx",
-      "compara:src/pages/sourcing/Sourcing.tsx"
-     ],
      "negotiation": [
       "compara:src/pages/admin/SourcingPipeline.tsx"
      ],
@@ -84755,6 +85205,10 @@
      ],
      "backlog": [
       "compara:src/pages/admin/SourcingPipeline.tsx"
+     ],
+     "running": [
+      "escreve:supabase/functions/workflow-engine/index.ts",
+      "filtra:src/pages/admin/WorkflowAdmin.tsx"
      ],
      "recebida_fornecedor": [
       "escreve:src/pages/devolucoes/DevolucoesModals.tsx"
@@ -84858,9 +85312,6 @@
      ],
      "ALL": [
       "escreve:supabase/functions/spot-api/index.ts"
-     ],
-     "running": [
-      "escreve:supabase/functions/workflow-engine/index.ts"
      ],
      "finalizada": [
       "compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql",
@@ -94509,6 +94960,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useMFA.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `returned` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/usePurchaseHistory.ts"
@@ -95232,7 +95690,7 @@
   ]
  },
  "manual": [],
- "readme": "# Welcome to your Lovable project\n\n## 📑 Promo Supply - Gestão de Compras\n\nPromo Supply é um sistema completo de gestão de compras, fornecedores e contratos empresariais, focado em eficiência, transparência e blindagem operacional.\n\n### 🚀 Tecnologias\n- **Vite** + **React** + **TypeScript**\n- **Tailwind CSS** + **shadcn/ui**\n- **Supabase** (Auth, DB, Storage, Edge Functions)\n- **TanStack Query** (Caching & State)\n- **i18next** (Multi-idioma: PT-BR, EN, ES)\n- **Framer Motion** (Animações fluidas)\n\n### 🛠️ Estrutura do Projeto\n- `src/components`: Componentes modulares e reutilizáveis\n- `src/pages`: Páginas da aplicação e dashboards\n- `src/features`: Domínios de negócio (aprovacoes, cotacoes, pedidos, solicitacoes, layout, etc.) com seus componentes e lógica\n- `src/hooks`: Lógica de negócio e integração com API em hooks customizados\n- `src/lib`: Utilitários, configurações de segurança e helpers globais\n- `supabase`: Esquema do banco de dados, migrações e funções de borda\n- `DOCS/`: Central de documentação técnica detalhada\n\n### 📘 Documentação Técnica\nPara uma compreensão profunda da arquitetura, padrões de código e decisões técnicas, consulte:\n- [Guia de Arquitetura](./DOCS/ARCHITECTURE_GUIDE.md) - Mapa de pastas, fluxo de dados e contratos de API.\n- [Guia de Excelência de Engenharia](./DOCS/ENGINEERING_EXCELLENCE.md) - Padrões de segurança, performance e UX.\n- [Decisões de Arquitetura (ADRs)](./DOCS/ADR/) - Histórico de decisões críticas do projeto.\n\nA documentação também está disponível dentro do sistema no painel administrativo.\n\n\n### 🔒 Segurança e Compliance\n- **RBAC:** Controle de acesso baseado em perfis (Admin, Coordenador, Comprador, Financeiro, Viewer).\n- **Audit Log:** Rastreabilidade total de ações críticas via `auditService`.\n- **MFA & Passkeys:** Suporte a autenticação multifator e chaves de acesso biométricas.\n- **Account Lockout:** Proteção contra ataques de força bruta.\n- **CSP & Headers:** Configurações rígidas de segurança no `index.html`.\n\n### ⚡ Desenvolvimento\n```sh\n# Instalação\nbun install\n\n# Execução (Dev)\nbun run dev\n\n# Build (Produção)\nbun run build\n\n# Testes\nbun run test\n```\n\n### 🌍 Internacionalização\nO sistema detecta automaticamente o idioma do navegador, persistindo a preferência do usuário no `localStorage`.\n\n---\nStatus: sistema em produção ativa com evolução contínua (veja `DOCS/pendencias/_indice.md` para o catálogo de pendências e `docs/pendencias/` para detalhes).",
+ "readme": "# Welcome to your Lovable project\n\n## 📑 Promo Supply - Gestão de Compras\n\nPromo Supply é um sistema completo de gestão de compras, fornecedores e contratos empresariais, focado em eficiência, transparência e blindagem operacional.\n\n### 🚀 Tecnologias\n- **Vite** + **React** + **TypeScript**\n- **Tailwind CSS** + **shadcn/ui**\n- **Supabase** (Auth, DB, Storage, Edge Functions)\n- **TanStack Query** (Caching & State)\n- **i18next** (Multi-idioma: PT-BR, EN, ES)\n- **Framer Motion** (Animações fluidas)\n\n### 🛠️ Estrutura do Projeto\n- `src/components`: Componentes modulares e reutilizáveis\n- `src/pages`: Páginas da aplicação e dashboards\n- `src/features`: Domínios de negócio (aprovacoes, cotacoes, pedidos, solicitacoes, layout, etc.) com seus componentes e lógica\n- `src/hooks`: Lógica de negócio e integração com API em hooks customizados\n- `src/lib`: Utilitários, configurações de segurança e helpers globais\n- `supabase`: Esquema do banco de dados, migrações e funções de borda\n- `DOCS/`: Central de documentação técnica detalhada\n\n### 📘 Documentação Técnica\nPara uma compreensão profunda da arquitetura, padrões de código e decisões técnicas, consulte:\n- [Guia de Arquitetura](./DOCS/ARCHITECTURE_GUIDE.md) - Mapa de pastas, fluxo de dados e contratos de API.\n- [Guia de Excelência de Engenharia](./DOCS/ENGINEERING_EXCELLENCE.md) - Padrões de segurança, performance e UX.\n- [Decisões de Arquitetura (ADRs)](./DOCS/ADR/) - Histórico de decisões críticas do projeto.\n\nA documentação também está disponível dentro do sistema no painel administrativo.\n\n\n### 🔒 Segurança e Compliance\n- **RBAC:** Controle de acesso baseado em perfis (Admin, Coordenador, Comprador, Financeiro, Viewer).\n- **Audit Log:** Rastreabilidade total de ações críticas via `auditService`.\n- **MFA (TOTP):** ativo no projeto Supabase (`mfa_totp_enroll_enabled` e `mfa_totp_verify_enabled` = true); o\n  cadastro fica em `/seguranca`.\n- **Passkeys:** o cadastro funciona e guarda a credencial, mas **o login por passkey está desativado**: a\n  verificação da assinatura no servidor não foi escrita (`supabase/functions/webauthn-authenticate/index.ts:184`,\n  que falha fechado de propósito), e o WebAuthn nativo do Supabase está desligado no projeto\n  (`mfa_web_authn_enroll_enabled` e `mfa_web_authn_verify_enabled` = false). Use e-mail/senha.\n- **Account Lockout (aplicado pelo navegador):** 5 falhas / 15 min → bloqueio de 1h, com o estado no banco\n  (`is_account_locked`, `record_failed_login`, `clear_login_lockout`). A checagem é feita pelo cliente **antes**\n  de chamar o login, então quem chama a API de autenticação direto não é barrado por ela: o hook de servidor\n  `hook_password_verification_attempt` existe no banco mas está **desligado** no projeto\n  (`hook_password_verification_attempt_enabled` = false) e não há captcha (`security_captcha_enabled` = false).\n- **CSP & Headers:** Configurações rígidas de segurança no `index.html`.\n\n### ⚡ Desenvolvimento\n```sh\n# Instalação\nbun install\n\n# Execução (Dev)\nbun run dev\n\n# Build (Produção)\nbun run build\n\n# Testes\nbun run test\n```\n\n### 🌍 Internacionalização\nO sistema detecta automaticamente o idioma do navegador, persistindo a preferência do usuário no `localStorage`.\n\n---\nStatus: sistema em produção ativa com evolução contínua (veja `DOCS/pendencias/_indice.md` para o catálogo de pendências e `docs/pendencias/` para detalhes).",
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
@@ -98913,12 +99371,59 @@
   },
   "src/components/compras/BulkPlanningConsole.tsx": {
    "path": "src/components/compras/BulkPlanningConsole.tsx",
-   "lines": 269,
+   "lines": 473,
    "exports": [
     "const BulkPlanningConsole"
    ],
-   "percents": [
-    "<span>85% alcançado</span>"
+   "tables": [
+    {
+     "table": "sourcing_projects",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sourcing_projects": [
+     "status",
+     "target_saving_pct"
+    ]
+   },
+   "navigates": [
+    "/cotacao",
+    "/cotacao?id="
+   ],
+   "errors": [
+    ";\nimport { cn, formatCurrency } from "
+   ],
+   "params": [
+    {
+     "name": "LOTES_NA_TELA",
+     "value": "20"
+    },
+    {
+     "name": "MOTIVO_SEM_SELECAO",
+     "value": "'Selecione uma solicitação para abrir a cotação.'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "react-query (src/hooks/useApprovalWorkflow.ts:557-566, dois com limit(500) e",
+    "Falha de carga nao e lista vazia (mesma regra de src/pages/solicitacoes/Solicitacoes.tsx:293-308)."
    ]
   },
   "src/components/compras/BuscaAutomatica.tsx": {
@@ -99087,7 +99592,7 @@
   },
   "src/components/compras/ContractDetailsModal.tsx": {
    "path": "src/components/compras/ContractDetailsModal.tsx",
-   "lines": 508,
+   "lines": 513,
    "exports": [
     "function ContractDetailsModal"
    ],
@@ -99144,6 +99649,7 @@
     "Erro ao abrir o documento",
     "Erro ao enviar documento",
     "Erro ao gerar PDF do contrato",
+    "O navegador bloqueou a janela do PDF. Libere o pop-up para este site e gere de novo.",
     "Organização não identificada. Faça login novamente."
    ],
    "status_values": [
@@ -100228,23 +100734,14 @@
   },
   "src/components/compras/ProductSupplierManager.tsx": {
    "path": "src/components/compras/ProductSupplierManager.tsx",
-   "lines": 233,
+   "lines": 118,
    "exports": [
     "const ProductSupplierManager"
    ],
-   "tables": [
-    {
-     "table": "fornecedores",
-     "op": "select"
-    }
+   "rule_comments": [
+    "* Fornecedores de um produto: SOMENTE LEITURA."
    ],
-   "table_cols": {
-    "fornecedores": [
-     "id",
-     "razao_social",
-     "tenant_id"
-    ]
-   },
+   "doc": "Fornecedores de um produto: SOMENTE LEITURA. O dialogo \"Vincular Fornecedor\" gravava `preco_custo` e `codigo_no_fornecedor` em `produto_fornecedores`, e a lixeira da linha apagava o vinculo -- as duas coisas contra `docs/agentes/catalogo-e-fornecedores.md:19` (\"compras escreve **nada** de produto\") …",
    "calc_fns": [
     {
      "name": "formatCurrency",
@@ -100982,15 +101479,27 @@
   },
   "src/components/compras/SupplierIntelligenceConsole.tsx": {
    "path": "src/components/compras/SupplierIntelligenceConsole.tsx",
-   "lines": 185,
+   "lines": 324,
    "exports": [
     "const SupplierIntelligenceConsole"
    ],
    "navigates": [
     "/gerar-ordem"
    ],
+   "params": [
+    {
+     "name": "EMPTY",
+     "value": "\"—\""
+    }
+   ],
+   "rule_comments": [
+    "X = pedidos entregues no prazo / pedidos entregues que tinham data de previsao E data de",
+    "Y = media do desconto dos pedidos que tiveram desconto (hook: averageDiscountMeasured)",
+    "(antes o eixo Y era `100 - desconto * 2`, formula sem nenhuma fonte, e quem nao tinha SLA"
+   ],
    "percents": [
-    "deve subir 8% no próximo mês. Recomendamos antecipar pedidos com"
+    "// aparecia em 0%.)",
+    "nenhum pedido com desconto — ausência de desconto não é desconto de 0%. SLA"
    ]
   },
   "src/components/compras/SupplierInteractionLog.tsx": {
@@ -101195,6 +101704,49 @@
     "avisa na tela quantos anexos nao subiram"
    ]
   },
+  "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx": {
+   "path": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+   "lines": 312,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "*",
+     "component": "",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "rule_comments": [
+    "O recorte de 20 linhas nao pode ficar escondido atras de \"aguardando cotacao\"."
+   ],
+   "calc_fns": [
+    {
+     "name": "total",
+     "params": "",
+     "body": "screen.getByText(\"Valor Planejado\").parentElement as HTMLElement;"
+    }
+   ],
+   "tests": [
+    "BulkPlanningConsole - valor em reais so quando ha dado real",
+    "le as solicitacoes aguardando cotacao do banco, nao uma lista fixa no codigo",
+    "aplica o recorte do seletor de empresa na consulta (nao soma entre tenants)",
+    "sem valor estimado em nenhuma solicitacao, NAO renderiza valor monetario",
+    "com valor estimado, soma o valor REAL das selecionadas e declara o recorte carregado",
+    "nao exibe savings projetado, frete, compliance nem meta inventados",
+    "BulkPlanningConsole - consulta que falha nao vira tela vazia",
+    "com erro na consulta, mostra o erro e NAO afirma que nao ha solicitacoes",
+    "sem erro e sem linhas, o estado vazio continua existindo",
+    "BulkPlanningConsole - meta de saving vem de sourcing_projects",
+    "usa a media real de target_saving_pct dos projetos em aberto",
+    "sem projeto com alvo, diz que nao ha alvo cadastrado; com erro, diz que falhou",
+    "BulkPlanningConsole - botoes deixam de ser mortos",
+    "com uma solicitacao selecionada, abre a cotacao dela",
+    "com mais de uma selecionada, o botao do cabecalho diz por que esta desabilitado",
+    "o COTAR da linha abre a cotacao sem precisar desmarcar os outros lotes",
+    "a selecao do lote responde ao teclado",
+    "VALIDAR fica desabilitado com o motivo visivel e o card de cotacoes navega"
+   ]
+  },
   "src/components/compras/__tests__/contractFornecedorId.test.tsx": {
    "path": "src/components/compras/__tests__/contractFornecedorId.test.tsx",
    "lines": 233,
@@ -101237,6 +101789,23 @@
     "associa as duas janelas de data ao botao que as abre",
     "todo label[for] do modal aponta para um elemento existente",
     "nenhum label do modal ficou sem for"
+   ]
+  },
+  "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx": {
+   "path": "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx",
+   "lines": 108,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "clicarGerarPdf",
+     "params": "",
+     "body": "render(<ContractDetailsModal open onOpenChange={() => {}} contract={contrato} />); const botao = await screen.findByRole('button', { name: /Exportar PDF/i }); fireEvent.click(botao);"
+    }
+   ],
+   "tests": [
+    "ContractDetailsModal — PDF com pop-up bloqueado (QA J12-16)",
+    "nao diz que gerou quando o navegador bloqueia a janela",
+    "diz que gerou quando a janela abre"
    ]
   },
   "src/components/compras/__tests__/cotacaoManualCampos.test.tsx": {
@@ -101473,6 +102042,29 @@
     "o LISTAR tambem navega quando o produto ja tem parceiros",
     "sem produto vinculado, o bloco explica o vazio em vez de so mostrar o cabecalho",
     "busca os fornecedores de todos os itens numa unica consulta"
+   ]
+  },
+  "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx": {
+   "path": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+   "lines": 175,
+   "is_test": true,
+   "rule_comments": [
+    "efficiency\") e exibia uma previsao de preco fixa no codigo (\"Aluminio deve subir 8% no proximo"
+   ],
+   "tests": [
+    "SupplierIntelligenceConsole — nenhuma métrica inventada",
+    "não renderiza eixo de ",
+    "declara no subtítulo a conta que o código executa e diz que previsão de preço não existe",
+    "não promete mais do que garante: sem ",
+    "rotula a amostra por pedido, não por linha de item",
+    "declara quantos pedidos entregues ficaram fora do SLA por falta de data de entrega",
+    "SupplierIntelligenceConsole — ausência não vira zero",
+    "sem SLA medível: fora do gráfico, nomeado e com o motivo",
+    "sem desconto registrado: não é plotado em y=0 e o SLA medido continua visível",
+    "sem nenhum fornecedor: estado vazio, sem número algum",
+    "SupplierIntelligenceConsole — risco avaliado em todos os fornecedores",
+    "devolução alta sem SLA medível ainda cai em Atenção Crítica",
+    "SLA medido abaixo de 70% continua caindo em Atenção Crítica"
    ]
   },
   "src/components/compras/approval/ApprovalDelegationModal.tsx": {
@@ -102306,12 +102898,11 @@
   },
   "src/components/compras/pending-approvals/pendingApprovalsData.ts": {
    "path": "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-   "lines": 113,
+   "lines": 59,
    "exports": [
     "interface PendingApprovalItem",
     "type SortOption",
     "type FilterStatus",
-    "const mockPendingApprovals",
     "const getTimeStatus",
     "const getTimeProgress"
    ],
@@ -102343,13 +102934,7 @@
     }
    ],
    "temporal": [
-    "const diffHours = diffMs / (1000 * 60 * 60);",
-    "data_solicitacao: new Date(Date.now() - 22 * 60 * 60 * 1000).toISOString(),",
-    "data_solicitacao: new Date(Date.now() - 36 * 60 * 60 * 1000).toISOString(),",
-    "data_solicitacao: new Date(Date.now() - 78 * 60 * 60 * 1000).toISOString(),",
-    "prazo_limite: new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString(),",
-    "prazo_limite: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),",
-    "prazo_limite: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),"
+    "const diffHours = diffMs / (1000 * 60 * 60);"
    ]
   },
   "src/components/compras/pending-approvals/__tests__/deadlineFallback.test.ts": {
@@ -102384,18 +102969,9 @@
   },
   "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts": {
    "path": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-   "lines": 199,
+   "lines": 145,
    "is_test": true,
    "tests": [
-    "mockPendingApprovals",
-    "has 3 items",
-    "each item has required string fields",
-    "each item has numeric fields",
-    "second item (index 1) is urgente",
-    "third item (index 2) is escalado",
-    "first item is neither urgente nor escalado",
-    "third item has multiple aprovadores_anteriores",
-    "each item has valid ISO timestamps",
     "getTimeStatus",
     "returns ",
     "returns text-destructive color for overdue",
@@ -103898,7 +104474,7 @@
   },
   "src/components/security/MFASettings.tsx": {
    "path": "src/components/security/MFASettings.tsx",
-   "lines": 246,
+   "lines": 290,
    "exports": [
     "const MFASettings"
    ],
@@ -103918,11 +104494,14 @@
      "value": "enroll",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "Fix MFA: erro de leitura nao pode virar \"Inativo\". Com o portao do login"
    ]
   },
   "src/components/security/PasskeyManager.tsx": {
    "path": "src/components/security/PasskeyManager.tsx",
-   "lines": 272,
+   "lines": 275,
    "exports": [
     "function PasskeyManager"
    ]
@@ -104056,6 +104635,21 @@
      "name": "RolePermissionRole",
      "values": "admin | buyer | coordinator | finance | viewer"
     }
+   ]
+  },
+  "src/components/security/__tests__/MFASettings.saida.test.tsx": {
+   "path": "src/components/security/__tests__/MFASettings.saida.test.tsx",
+   "lines": 75,
+   "is_test": true,
+   "rule_comments": [
+    "de quem tem fator verificado. O botao \"Desativar MFA\" nao pode depender do",
+    "espelho em `mfa_settings` (que divergia), e erro de leitura nao pode virar"
+   ],
+   "tests": [
+    "MFASettings: a saida existe sempre que o portao estiver ligado",
+    "fator verificado com espelho em false ainda oferece Desativar",
+    "erro de leitura mostra erro, nunca ",
+    "sem fator nenhum a tela oferece ativar (e avisa que nao ha recuperacao)"
    ]
   },
   "src/components/security/__tests__/PasskeyManager.pendente.test.tsx": {
@@ -105027,7 +105621,7 @@
   },
   "src/features/auth/__tests__/ProtectedRoute.test.tsx": {
    "path": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
-   "lines": 97,
+   "lines": 114,
    "is_test": true,
    "routes": [
     {
@@ -105068,12 +105662,16 @@
     "ProtectedRoute",
     "ProtectedRoute"
    ],
+   "rule_comments": [
+    "Fix MFA: com fator verificado a sessao de senha e aal1; o app nao pode"
+   ],
    "tests": [
     "ProtectedRoute",
     "renderiza o conteudo quando o papel tem permissao",
     "mostra acesso restrito em vez de redirecionar silenciosamente",
     "redireciona para o login quando nao ha sessao",
     "entrega a rota de origem (path + busca) para o login devolver o usuario la",
+    "manda para o login quando falta o segundo fator, mesmo com sessao e papel",
     "bloqueia quando o papel nao foi carregado"
    ]
   },
@@ -105115,6 +105713,22 @@
     "nada para apagar devolve vazio sem chamar delete"
    ]
   },
+  "src/features/auth/__tests__/useAuth.mfa.test.tsx": {
+   "path": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+   "lines": 191,
+   "is_test": true,
+   "tests": [
+    "useAuth: segundo fator no login",
+    "usuario sem fator entra normalmente (nada de passo extra)",
+    "usuario com fator verificado nao conclui o login sem o codigo",
+    "codigo errado mantem a sessao retida: revalidar com aal1 nao libera o app",
+    "codigo aceito sobe para aal2 e libera o app",
+    "recarregar a pagina no meio do passo nao abre o app",
+    "desistir do passo encerra a sessao em vez de deixa-la meio-aberta",
+    "MFA_CHALLENGE_VERIFIED do Supabase encerra o passo",
+    "falha ao ler o AAL nao tranca quem nao tem fator"
+   ]
+  },
   "src/features/auth/__tests__/useAuth.test.tsx": {
    "path": "src/features/auth/__tests__/useAuth.test.tsx",
    "lines": 125,
@@ -105134,7 +105748,7 @@
   },
   "src/features/auth/components/ProtectedRoute.tsx": {
    "path": "src/features/auth/components/ProtectedRoute.tsx",
-   "lines": 69,
+   "lines": 72,
    "exports": [
     "const ProtectedRoute"
    ],
@@ -105144,15 +105758,18 @@
   },
   "src/features/auth/hooks/AuthContext.ts": {
    "path": "src/features/auth/hooks/AuthContext.ts",
-   "lines": 33,
+   "lines": 43,
    "exports": [
     "interface AuthContextType",
     "const AuthContext"
+   ],
+   "rule_comments": [
+    "verificado: o login ainda nao terminou e o app nao deve renderizar."
    ]
   },
   "src/features/auth/hooks/useAuth.tsx": {
    "path": "src/features/auth/hooks/useAuth.tsx",
-   "lines": 403,
+   "lines": 449,
    "exports": [
     "const ACTIVE_SESSION_STORAGE_KEY",
     "function registerActiveSession",
@@ -109306,7 +109923,7 @@
   },
   "src/hooks/useMFA.ts": {
    "path": "src/hooks/useMFA.ts",
-   "lines": 203,
+   "lines": 260,
    "exports": [
     "interface MFASettings",
     "const useMFA"
@@ -109341,9 +109958,19 @@
     "No TOTP factor found",
     "User not authenticated"
    ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "verified",
+     "kind": "compara"
+    }
+   ],
    "rule_comments": [
+    "O fator ja esta verificado no auth: o espelho e historico e nao pode",
+    "derrubar o cadastro — mas tambem nao pode sumir em silencio.",
     "QA-034: geracao de backup codes removida. Era 8 caracteres com apenas 4 de",
-    "Check if MFA is required for this session"
+    "Check if MFA is required for this session",
+    "checagem no login e nao pode chamar este hook (ele depende de useAuth)."
    ],
    "hooks": [
     "useMFA"
@@ -109762,7 +110389,7 @@
   },
   "src/hooks/useProdutoFornecedores.ts": {
    "path": "src/hooks/useProdutoFornecedores.ts",
-   "lines": 99,
+   "lines": 70,
    "exports": [
     "interface ProdutoFornecedor",
     "function useProdutoFornecedores"
@@ -109771,26 +110398,17 @@
     {
      "table": "produto_fornecedores",
      "op": "select"
-    },
-    {
-     "table": "produto_fornecedores",
-     "op": "insert,select"
-    },
-    {
-     "table": "produto_fornecedores",
-     "op": "delete"
     }
    ],
    "table_cols": {
     "produto_fornecedores": [
-     "id",
      "organization_id",
      "produto_id"
     ]
    },
-   "errors": [
-    "Erro ao vincular fornecedor: ",
-    "Tenant ID missing"
+   "rule_comments": [
+    "* Vinculo produto <-> fornecedor: SOMENTE LEITURA em compras.",
+    "* `docs/agentes/catalogo-e-fornecedores.md:19` e a regra do dono: o Promo Gifts"
    ],
    "hooks": [
     "useProdutoFornecedores"
@@ -109855,7 +110473,7 @@
   },
   "src/hooks/usePurchaseHistory.ts": {
    "path": "src/hooks/usePurchaseHistory.ts",
-   "lines": 357,
+   "lines": 422,
    "exports": [
     "interface PurchaseRecord",
     "interface ProductHistory",
@@ -109952,6 +110570,12 @@
      "value": "returned",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "Media do desconto das LINHAS de item com desconto (campo antigo, usado em outras telas). */",
+    "Media do desconto por PEDIDO com desconto; `null` = nenhum pedido teve desconto. */",
+    "PEDIDOS distintos que tiveram desconto (denominador de `averageDiscountMeasured`). */",
+    "Os agregados de SLA e desconto sao contados por PEDIDO, nao por linha de item:"
    ],
    "hooks": [
     "usePurchaseHistory"
@@ -111113,6 +111737,23 @@
     "nao consulta nada quando nao ha claim nem empresa"
    ]
   },
+  "src/hooks/__tests__/useMFA.fonteUnica.test.tsx": {
+   "path": "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+   "lines": 206,
+   "is_test": true,
+   "tests": [
+    "useMFA: fonte unica do estado de 2FA",
+    "espelho dizendo false com fator verificado = ATIVO (o botao Desativar existe)",
+    "espelho dizendo true sem fator nenhum = INATIVO (espelho orfao nao prende)",
+    "fator verificado de outro tipo (webauthn) tambem conta: o AAL sobe por ele",
+    "fator ainda nao verificado nao liga o 2FA",
+    "falha ao ler os fatores e erro, nao ",
+    "cadastro grava o espelho resolvendo o conflito por user_id",
+    "cadastro nao morre se o espelho falhar (o fator ja esta verificado)",
+    "desativar remove todos os fatores, inclusive os nao verificados",
+    "unenroll que falha nao pode anunciar "
+   ]
+  },
   "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx": {
    "path": "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx",
    "lines": 131,
@@ -111215,6 +111856,23 @@
    "tests": [
     "usePurchaseHistory - chave dos itens (HK-10)",
     "rebusca os itens quando o conjunto de pedidos muda sem mudar de tamanho"
+   ]
+  },
+  "src/hooks/__tests__/usePurchaseHistory.slaPorPedido.test.tsx": {
+   "path": "src/hooks/__tests__/usePurchaseHistory.slaPorPedido.test.tsx",
+   "lines": 145,
+   "is_test": true,
+   "rule_comments": [
+    "Os agregados de SLA e desconto do fornecedor eram contados sobre `purchaseRecords`, que tem um",
+    "1 pedido, 4 linhas de item, entregue no prazo",
+    "pendente com desconto: entra na media de desconto, nao no SLA",
+    "Amostra de SLA: p1 (no prazo) e p2 (atrasado). p3 sem data de entrega, p4 cancelado,",
+    "Desconto por pedido: p1 10% e p5 20% → 2 pedidos, media 15%."
+   ],
+   "tests": [
+    "usePurchaseHistory — SLA e desconto contados por pedido",
+    "conta entregas por pedido, filtra status e declara o que foi descartado",
+    "sem pedido entregue com as duas datas, onTimeRateMeasured é null (não 0%)"
    ]
   },
   "src/hooks/__tests__/useRealPushNotifications.test.tsx": {
@@ -111719,6 +112377,16 @@
    "doc": "Centralized logging utility for the frontend. Enforces structured logging and prevents sensitive data leak.",
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/lib/mfaSessao.ts": {
+   "path": "src/lib/mfaSessao.ts",
+   "lines": 34,
+   "exports": [
+    "function sessaoExigeSegundoFator"
+   ],
+   "rule_comments": [
+    "apenas e o app nao pode abrir."
    ]
   },
   "src/lib/negotiationOutreach.ts": {
@@ -113824,7 +114492,7 @@
   },
   "src/pages/admin/ERPConnections.tsx": {
    "path": "src/pages/admin/ERPConnections.tsx",
-   "lines": 665,
+   "lines": 691,
    "exports": [
     "default ERPConnections"
    ],
@@ -113872,6 +114540,7 @@
     "erp-sync"
    ],
    "errors": [
+    ";\nimport { useState } from ",
     "Erro ao alterar status: ",
     "Erro ao excluir conexão: ",
     "Erro ao salvar campos: ",
@@ -113884,6 +114553,11 @@
     "settings deve ser um objeto JSON"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "escreve"
+    },
     {
      "field": "status",
      "value": "success",
@@ -114286,7 +114960,7 @@
   },
   "src/pages/admin/WorkflowAdmin.tsx": {
    "path": "src/pages/admin/WorkflowAdmin.tsx",
-   "lines": 491,
+   "lines": 690,
    "exports": [
     "default WorkflowAdmin"
    ],
@@ -114314,6 +114988,10 @@
     {
      "table": "workflow_sod_rules",
      "op": "select"
+    },
+    {
+     "table": "workflow_instances",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -114322,14 +115000,42 @@
     ],
     "workflow_sod_rules": [
      "id"
+    ],
+    "workflow_instances": [
+     "current_node_id",
+     "entity_id",
+     "entity_type",
+     "id",
+     "started_at",
+     "status",
+     "template_id"
     ]
    },
    "navigates": [
     "/auditoria"
    ],
    "errors": [
+    ";\nimport { Skeleton } from ",
     "Informe nome e pelo menos um role em conflito.",
     "Informe um nome e esteja autenticado."
+   ],
+   "params": [
+    {
+     "name": "LIMITE_INSTANCIAS",
+     "value": "100"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "running",
+     "kind": "filtra"
+    }
    ],
    "rule_comments": [
     "Dialog de Adicionar/Editar Regra SoD",
@@ -114379,6 +115085,20 @@
     "KPIs do Sourcing Pipeline derivados do banco",
     "nao exibe numeros fixos quando nao ha projeto",
     "agrega estimated_spend dos projetos ativos ignorando concluidos"
+   ]
+  },
+  "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx": {
+   "path": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+   "lines": 171,
+   "is_test": true,
+   "tests": [
+    "aba de monitoramento de workflows lê o banco",
+    "mostra carregando enquanto a consulta não responde",
+    "mostra o erro do banco em vez de lista vazia quando a RLS nega o SELECT",
+    "mostra vazio honesto quando a consulta volta com zero linhas",
+    "só pede instâncias em aberto ao banco, para o título não mentir",
+    "agrupa a fila pelo nó atual, não pelo label, e mostra o workflow de cada etapa",
+    "declara na tela o recorte quando há mais instâncias em aberto que o limite"
    ]
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
@@ -114667,7 +115387,7 @@
   },
   "src/pages/auth/Auth.tsx": {
    "path": "src/pages/auth/Auth.tsx",
-   "lines": 539,
+   "lines": 562,
    "exports": [
     "const NovaSenhaPage",
     "default Auth"
@@ -114723,6 +115443,26 @@
     "const AuthBrandingPanel"
    ]
   },
+  "src/pages/auth/MfaDesafio.tsx": {
+   "path": "src/pages/auth/MfaDesafio.tsx",
+   "lines": 165,
+   "exports": [
+    "const MfaDesafio"
+   ],
+   "errors": [
+    ";\nimport { InputOTP, InputOTPGroup, InputOTPSlot } from ",
+    "Muitas tentativas. Entre novamente com e-mail e senha."
+   ],
+   "params": [
+    {
+     "name": "MAX_TENTATIVAS",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em"
+   ]
+  },
   "src/pages/auth/__tests__/Auth.destino.test.tsx": {
    "path": "src/pages/auth/__tests__/Auth.destino.test.tsx",
    "lines": 67,
@@ -114753,6 +115493,32 @@
     "sem origem registrada cai na raiz, que o AppRoutes manda para /compras",
     "recusa origem protocol-relative (//evil.com) e cai na raiz",
     "recusa origem apontando para o proprio /auth e cai na raiz"
+   ]
+  },
+  "src/pages/auth/__tests__/Auth.mfa.test.tsx": {
+   "path": "src/pages/auth/__tests__/Auth.mfa.test.tsx",
+   "lines": 131,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/auth",
+     "component": "Auth",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/",
+     "component": "div",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "Auth: passo do segundo fator",
+    "com fator pendente a tela fica no codigo e nao abre o app",
+    "senha certa com fator verificado nao navega: pede o codigo",
+    "senha certa sem fator continua entrando direto",
+    "desistir do codigo encerra a sessao em vez de abrir o app"
    ]
   },
   "src/pages/auth/__tests__/Auth.novaSenha.test.tsx": {
@@ -114795,6 +115561,22 @@
     "link expirado ou invalido avisa em vez de mostrar o formulario",
     "sessao de recuperacao valida mostra o formulario e recusa senhas diferentes",
     "senha valida e salva, encerra a sessao de recuperacao e volta para o login"
+   ]
+  },
+  "src/pages/auth/__tests__/MfaDesafio.test.tsx": {
+   "path": "src/pages/auth/__tests__/MfaDesafio.test.tsx",
+   "lines": 130,
+   "is_test": true,
+   "rule_comments": [
+    "nao acha TOTP. Repetir nao resolve, entao a tela nao pode sair em loop."
+   ],
+   "tests": [
+    "MfaDesafio (passo do segundo fator no login)",
+    "codigo correto verifica no Supabase e conclui o login",
+    "codigo errado nao autentica: erro na tela e nenhum acesso liberado",
+    "errar 3 vezes encerra a sessao em vez de deixa-la meio-aberta",
+    "fator que nao e TOTP: explica e nao gasta tentativa nem derruba a sessao",
+    "desistir chama o encerramento da sessao"
    ]
   },
   "src/pages/buyer/BuyerComparisonView.tsx": {
@@ -114943,11 +115725,12 @@
   },
   "src/pages/catalogo-spot/CatalogoSpot.tsx": {
    "path": "src/pages/catalogo-spot/CatalogoSpot.tsx",
-   "lines": 472,
+   "lines": 473,
    "exports": [
     "default CatalogoSpot"
    ],
    "errors": [
+    "Erro SPOT: ...",
     "Nao foi possivel alterar a quantidade no carrinho SPOT",
     "Não foi possível identificar o produto SPOT para adicionar ao carrinho",
     "SPOT não retornou a página de finalização do pedido"
@@ -116729,7 +117512,7 @@
   },
   "src/pages/gerar-ordem/GerarOrdem.tsx": {
    "path": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "lines": 702,
+   "lines": 725,
    "exports": [
     "default GerarOrdem"
    ],
@@ -116777,8 +117560,10 @@
     "/acompanhamento"
    ],
    "errors": [
+    " className=",
     "Catalogo PIM indisponivel",
     "Dados insuficientes para gerar a ordem.",
+    "O desconto (${formatCurrency(desconto)}) nao pode superar o subtotal (${formatCurrency(subtotal)}). Corrija o valor antes de emitir a ordem.",
     "Ordem salva, mas a solicitação não foi atualizada",
     "Selecione a cotação vencedora: a ordem de compra é emitida com o preço dela."
    ],
@@ -116817,6 +117602,9 @@
    "rule_comments": [
     "do solicitante, nao preco negociado, e servia apenas de fallback.",
     "Calculos financeiros — frete e desconto vem da cotacao vencedora; o `|| 12`",
+    "QA J12/J4-13: o input de desconto nao tinha teto (`min={0}` e so dica do",
+    "navegador, e nao vale para valor digitado ou colado). Com desconto acima do",
+    "desconto nao pode superar o subtotal\".",
     "Desconto Editável */}"
    ],
    "calc_fns": [
@@ -116842,19 +117630,40 @@
   },
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": {
    "path": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
-   "lines": 156,
+   "lines": 171,
    "exports": [
     "const getTipoLabel",
     "function buildWhatsAppMessage",
     "interface DadosEntrega",
     "function formatarEnderecoEntrega",
-    "function buildEmailMessage"
+    "function buildEmailMessage",
+    "const descontoSuperaSubtotal"
+   ],
+   "rule_comments": [
+    "* QA J4-13: o desconto nao pode superar o subtotal.",
+    "* O input de desconto em GerarOrdem e numerico livre -- `min={0}` e dica do",
+    "navegador e nao vale para valor digitado ou colado. Sem esta regra, desconto",
+    "acima do subtotal fazia `total = subtotal + frete - desconto` ficar NEGATIVO,",
+    "* O teto e o subtotal, nao `subtotal + frete`: desconto e abatimento do que foi",
+    "comprado, e o frete nao e mercadoria. Desconto IGUAL ao subtotal e valido"
+   ],
+   "calc_fns": [
+    {
+     "name": "descontoSuperaSubtotal",
+     "params": "desconto: number, subtotal: number",
+     "body": ""
+    }
    ]
   },
   "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts": {
    "path": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
-   "lines": 282,
+   "lines": 309,
    "is_test": true,
+   "rule_comments": [
+    "O cenario J4-13 de docs/qa/02-CENARIOS.md pede \"bloqueio: desconto nao pode",
+    "superar o subtotal\". Antes desta regra, GerarOrdem.tsx:186 calculava",
+    "`total = subtotal + frete - desconto` sem teto nenhum, entao desconto acima"
+   ],
    "tests": [
     "getTipoLabel",
     "maps %s → %s",
@@ -116900,12 +117709,17 @@
     "imprime o endereco da empresa selecionada quando existe",
     "buildEmailMessage - formato real do dinheiro (sem mock de @/lib/utils)",
     "usa o formatCurrency real, com separador de milhar",
-    "nao inventa valor unitario quando a cotacao veio zerada"
+    "nao inventa valor unitario quando a cotacao veio zerada",
+    "descontoSuperaSubtotal",
+    "recusa desconto acima do subtotal",
+    "aceita desconto igual ao subtotal (brinde com frete a pagar)",
+    "aceita desconto menor e desconto zero",
+    "com subtotal zero, qualquer desconto positivo e recusado"
    ]
   },
   "src/pages/historico/HistoricoCompras.tsx": {
    "path": "src/pages/historico/HistoricoCompras.tsx",
-   "lines": 408,
+   "lines": 427,
    "exports": [
     "default HistoricoCompras"
    ],
@@ -117047,6 +117861,19 @@
    "tests": [
     "HistoricoCompras - aba Console de Sourcing",
     "monta o SourcingHistoryConsole quando a aba e selecionada"
+   ]
+  },
+  "src/pages/historico/__tests__/HistoricoCompras.kpiSla.test.tsx": {
+   "path": "src/pages/historico/__tests__/HistoricoCompras.kpiSla.test.tsx",
+   "lines": 86,
+   "is_test": true,
+   "rule_comments": [
+    "1 pedido entregue no prazo, 3 linhas de item",
+    "Amostra: pedidos A (no prazo) e B (atrasado) → 50%."
+   ],
+   "tests": [
+    "HistoricoCompras — KPI SLA On-Time",
+    "conta por pedido entregue e ignora cancelado com as duas datas"
    ]
   },
   "src/pages/historico/__tests__/HistoricoCompras.limparFiltros.test.tsx": {
@@ -118182,30 +119009,14 @@
   },
   "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx": {
    "path": "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx",
-   "lines": 413,
+   "lines": 429,
    "exports": [
     "default RelatorioNegociacoes"
-   ],
-   "percents": [
-    "<span>Meta: 12%</span>"
    ]
-  },
-  "src/pages/relatorio-negociacoes/relatorioNegociacoesData.ts": {
-   "path": "src/pages/relatorio-negociacoes/relatorioNegociacoesData.ts",
-   "lines": 75,
-   "exports": [
-    "const historicoMensal",
-    "const comparativoCompradores",
-    "const economiaPorCategoria",
-    "const economiaPorFornecedor",
-    "const COLORS",
-    "type CompradorType"
-   ],
-   "doc": "Mock data for RelatorioNegociacoes"
   },
   "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts": {
    "path": "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
-   "lines": 276,
+   "lines": 305,
    "exports": [
     "type HistoricoMensal",
     "type Comprador",
@@ -118288,60 +119099,33 @@
      "kind": "compara"
     }
    ],
+   "rule_comments": [
+    "Economia = valor do desconto concedido sobre o total da cotacao. `valor_total`",
+    "e o bruto (valor_unitario * quantidade) e o desconto so e aplicado na ordem de"
+   ],
    "hooks": [
     "useRelatorioNegociacoes"
    ]
   },
-  "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts": {
-   "path": "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-   "lines": 176,
-   "is_test": true,
-   "tests": [
-    "historicoMensal",
-    "has 6 months of data",
-    "every item has mes, economia, volume, percentual, cotacoes",
-    "all economia values are positive",
-    "all percentual values are between 0 and 100",
-    "last month is Dez",
-    "first month is Jul",
-    "economia is always less than volume (savings < total)",
-    "comparativoCompradores",
-    "has 4 buyers",
-    "every item has required fields",
-    "tendencia values are either ",
-    "all avatars are 2-character uppercase initials",
-    "all melhorPreco values are between 0 and 100",
-    "is sorted by economia descending (best buyer first)",
-    "economiaPorCategoria",
-    "has 5 categories",
-    "every item has categoria, economia, percentual",
-    "all economia values are positive",
-    "all categoria names are non-empty",
-    "economiaPorFornecedor",
-    "has 4 suppliers",
-    "every item has fornecedor, economia, negociacoes",
-    "all economia values are positive",
-    "is sorted by economia descending",
-    "COLORS",
-    "has 5 color values",
-    "all values are non-empty strings",
-    "first color uses CSS variable hsl(var(--primary))",
-    "remaining colors are hsl() values"
-   ]
-  },
   "src/pages/relatorio-negociacoes/__tests__/useRelatorioNegociacoes.test.tsx": {
    "path": "src/pages/relatorio-negociacoes/__tests__/useRelatorioNegociacoes.test.tsx",
-   "lines": 92,
+   "lines": 128,
    "is_test": true,
    "errors": [
     "Rede bloqueada no teste",
     "WebSocket bloqueado no teste"
    ],
+   "rule_comments": [
+    "A conta antiga (valor_total - valor_unitario * desconto/100) devolvia 90 por",
+    "comprado como economia. Economia e o desconto aplicado sobre o valor_total."
+   ],
    "tests": [
     "contratos do relatorio de negociacoes",
     "consulta somente colunas existentes de profiles e inclui score_total na media",
     "usa email quando full_name e nulo e Usuario quando perfil nao existe",
-    "refaz a consulta quando a organizacao muda"
+    "refaz a consulta quando a organizacao muda",
+    "economia e o desconto sobre o valor_total, nao sobre o preco unitario",
+    "tendencia do comprador compara os dois ultimos meses com dado"
    ]
   },
   "src/pages/relatorios/Relatorios.tsx": {
@@ -118499,7 +119283,7 @@
   },
   "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
-   "lines": 151,
+   "lines": 157,
    "is_test": true,
    "rule_comments": [
     "A conta de limite saiu do JSX para src/lib/paginacao.ts, onde e testada:"
@@ -120119,6 +120903,35 @@
     "50"
    ],
    "uses_service_role": true
+  },
+  "src/tests/regras/comprasNaoEscreveProduto.test.ts": {
+   "path": "src/tests/regras/comprasNaoEscreveProduto.test.ts",
+   "lines": 98,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "produto_fornecedores",
+     "op": "ref"
+    },
+    {
+     "table": "produtos",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "produtos": [
+     "id"
+    ]
+   },
+   "rule_comments": [
+    "* Guard da regra do dono em `docs/agentes/catalogo-e-fornecedores.md:19`:",
+    "* A regra existia so em documento: nao havia policy, trigger nem passo de CI"
+   ],
+   "tests": [
+    "compras nao escreve dado de produto",
+    "nenhum arquivo de src/ grava em tabela de catalogo",
+    "o detector funciona (nao passa vazio por engano)"
+   ]
   },
   "src/tests/security/rls-tenant-isolation-restrictive.test.ts": {
    "path": "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
@@ -127701,6 +128514,10 @@
    "path": "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql",
    "lines": 54
   },
+  "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql": {
+   "path": "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
+   "lines": 262
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -128020,6 +128837,10 @@
    "path": "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql",
    "lines": 17
   },
+  "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql": {
+   "path": "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql",
+   "lines": 23
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -128256,10 +129077,170 @@
   }
  },
  "git": {
-  "sha": "88d38191c8eb01b20b4550ba2880092942470cd0",
+  "sha": "cb876d3dc65e5dd41a73a1d76c44e0f816d70493",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "cb876d3",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(contratos): nao diz que gerou o PDF quando o navegador bloqueia a janela (#667)",
+    "files": [
+     "src/components/compras/ContractDetailsModal.tsx",
+     "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx"
+    ]
+   },
+   {
+    "sha": "300e5f3",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(ordem): bloqueia desconto maior que o subtotal na emissao da ordem (#665)",
+    "files": [
+     "src/pages/gerar-ordem/GerarOrdem.tsx",
+     "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+     "src/pages/gerar-ordem/gerarOrdemHelpers.ts"
+    ]
+   },
+   {
+    "sha": "8ea0caa",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(spot): tira o toast de erro que aparecia a cada carregamento do catalogo SPOT (#664)",
+    "files": [
+     "src/pages/catalogo-spot/CatalogoSpot.tsx"
+    ]
+   },
+   {
+    "sha": "5703217",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs(seguranca): README e SECURITY param de prometer protecao que o projeto nao tem (#662)",
+    "files": [
+     "DOCS/SECURITY.md",
+     "README.md",
+     "src/components/security/PasskeyManager.tsx"
+    ]
+   },
+   {
+    "sha": "49024d2",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): o apply de migration acontece no merge, nao por dispatch (#661)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
+   {
+    "sha": "4b1a1d6",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "feat(auth): o login passa a exigir o segundo fator de quem tem MFA ativo (#658)",
+    "files": [
+     "docs/agentes/regras-dominio.md",
+     "src/components/security/MFASettings.tsx",
+     "src/components/security/__tests__/MFASettings.saida.test.tsx",
+     "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+     "src/features/auth/__tests__/useAuth.mfa.test.tsx",
+     "src/features/auth/components/ProtectedRoute.tsx",
+     "src/features/auth/hooks/AuthContext.ts",
+     "src/features/auth/hooks/useAuth.tsx",
+     "src/hooks/__tests__/useMFA.fonteUnica.test.tsx",
+     "src/hooks/useMFA.ts",
+     "src/lib/mfaSessao.ts",
+     "src/pages/auth/Auth.tsx",
+     "src/pages/auth/MfaDesafio.tsx",
+     "src/pages/auth/__tests__/Auth.mfa.test.tsx",
+     "src/pages/auth/__tests__/MfaDesafio.test.tsx"
+    ]
+   },
+   {
+    "sha": "fbfaafa",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(compras): Planning Console passa a mostrar valor real, nao numero inventado (#656)",
+    "files": [
+     "src/components/compras/BulkPlanningConsole.tsx",
+     "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx"
+    ]
+   },
+   {
+    "sha": "c9674bd",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(catalogo): compras para de gravar preco e codigo de produto, com guard de regressao (#660)",
+    "files": [
+     "src/components/compras/ProductSupplierManager.tsx",
+     "src/hooks/useProdutoFornecedores.ts",
+     "src/tests/regras/comprasNaoEscreveProduto.test.ts"
+    ]
+   },
+   {
+    "sha": "4c1272a",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(historico): matriz de fornecedores para de plotar ausencia de dado como zero (#657)",
+    "files": [
+     "src/components/compras/SupplierIntelligenceConsole.tsx",
+     "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
+     "src/hooks/__tests__/usePurchaseHistory.slaPorPedido.test.tsx",
+     "src/hooks/usePurchaseHistory.ts",
+     "src/pages/historico/HistoricoCompras.tsx",
+     "src/pages/historico/__tests__/HistoricoCompras.kpiSla.test.tsx"
+    ]
+   },
+   {
+    "sha": "afce574",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(admin): liga a aba de monitoramento de workflow ao banco (#655)",
+    "files": [
+     "src/pages/admin/WorkflowAdmin.tsx",
+     "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx"
+    ]
+   },
+   {
+    "sha": "d391dd7",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "docs(erp): alinha a tela e a documentacao ao ERP Sync que nao existe (#654)",
+    "files": [
+     "DOCS/AUDITORIA_BACKEND.md",
+     "DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md",
+     "DOCS/CODEBASE_ATLAS/05_EDGE_FUNCTIONS.md",
+     "DOCS/CODEBASE_ATLAS/11_GLOSSARIO.md",
+     "docs/agentes/servicos-externos.md",
+     "docs/pendencias/_indice.md",
+     "src/pages/admin/ERPConnections.tsx"
+    ]
+   },
+   {
+    "sha": "9e83ff1",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(relatorios): conserta a conta de economia e tira os numeros cravados do relatorio de negociacoes (#653)",
+    "files": [
+     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
+     "src/components/compras/pending-approvals/pendingApprovalsData.ts",
+     "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx",
+     "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
+     "src/pages/relatorio-negociacoes/__tests__/useRelatorioNegociacoes.test.tsx",
+     "src/pages/relatorio-negociacoes/relatorioNegociacoesData.ts",
+     "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts"
+    ]
+   },
+   {
+    "sha": "2f9c052",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(db): torna o congelamento fiscal do item de pedido imutavel de verdade (#652)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
+     "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql"
+    ]
+   },
    {
     "sha": "88d3819",
     "date": "2026-12-02",
@@ -128573,194 +129554,48 @@
      "bun.lock",
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "f2d5ecd",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#631)",
-    "files": [
-     "AGENTS.md"
-    ]
-   },
-   {
-    "sha": "d534cc1",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat(devolucoes): lanca entrada no estoque quando o fornecedor recebe a devolucao (#623)",
-    "files": [
-     "AGENTS.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
-     "src/hooks/useDevolucoes.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/devolucoes/DevolucoesModals.tsx",
-     "src/pages/devolucoes/__tests__/devolucoesModals.test.ts",
-     "supabase/migrations/20261128235500_devolucoes_estoque_retorno.sql",
-     "supabase/rollbacks/20261128235500_revert_devolucoes_estoque_retorno.sql"
-    ]
-   },
-   {
-    "sha": "217180e",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore(db): desagenda crons do catalogo SPOT e remove o espelho local (INT-01, 163-166) (#620)",
-    "files": [
-     "AGENTS.md",
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/migrations/20261128235000_int01_remove_espelho_catalogo_spot.sql",
-     "supabase/rollbacks/20261128235000_revert_int01_remove_espelho_catalogo_spot.sql"
-    ]
-   },
-   {
-    "sha": "2c6facb",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix(edge): valida entity_type no contrato e corrige premissas dos testes de QA (#624)",
-    "files": [
-     "supabase/functions/_shared/contracts.ts",
-     "supabase/functions/dependency-health/index.test.ts",
-     "supabase/functions/workflow-engine/fuzz.test.ts"
-    ]
-   },
-   {
-    "sha": "2e6555b",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(compras): busca do catalogo SPOT usa o escapeIlike do projeto (#622)",
-    "files": [
-     "src/pages/catalogo-spot/__tests__/useSpotProducts.pim.test.tsx",
-     "src/pages/catalogo-spot/useSpotCatalog.ts"
-    ]
-   },
-   {
-    "sha": "936959e",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(compras): catalogo SPOT acha o fornecedor real e busca por nome no PIM (#621)",
-    "files": [
-     "src/pages/catalogo-spot/__tests__/useSpotProducts.pim.test.tsx",
-     "src/pages/catalogo-spot/useSpotCatalog.ts"
-    ]
-   },
-   {
-    "sha": "999a087",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat(compras): catalogo de Compras le o PIM e o espelho local deixa de ser alimentado (163-166) (#619)",
-    "files": [
-     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-     "src/hooks/useCatalogoPim.ts",
-     "src/pages/catalogo-spot/SpotCatalogTab.tsx",
-     "src/pages/catalogo-spot/SpotSyncPanel.tsx",
-     "src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts",
-     "src/pages/catalogo-spot/__tests__/useSpotCatalog.invalidacao.test.tsx",
-     "src/pages/catalogo-spot/__tests__/useSpotCatalog.search.test.tsx",
-     "src/pages/catalogo-spot/useSpotCatalog.ts",
-     "src/tests/spot/spotApi.test.ts",
-     "supabase/functions/_shared/xbz_catalog_cache.test.ts",
-     "supabase/functions/_shared/xbz_catalog_cache.ts",
-     "supabase/functions/_shared/xbz_fiscal_cache.test.ts",
-     "supabase/functions/_shared/xbz_fiscal_cache.ts",
-     "supabase/functions/spot-api/index.ts",
-     "supabase/functions/xbz-proxy/index.ts"
-    ]
-   },
-   {
-    "sha": "ac9fdc3",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix(infra): fronteira publica das edges declarada e isencoes de JWT sem deriva (etapa 184) (#604)",
-    "files": [
-     "deploy_edge_functions_promo_supply.sh",
-     "scripts/ci/scripts-operacionais.unit.mjs",
-     "supabase/config.toml"
-    ]
-   },
-   {
-    "sha": "c54e49f",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "ci(deploy): apply de producao exige migration na main e aprovacao de environment (#600)",
-    "files": [
-     ".github/workflows/aplicar-migration-prod.yml",
-     "docs/ci/README.md"
-    ]
-   },
-   {
-    "sha": "6e6213a",
-    "date": "2026-11-27",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump react-day-picker from 8.10.2 to 10.0.2 (#479)",
-    "files": [
-     "bun.lock",
-     "package.json",
-     "src/components/ui/__tests__/calendarDayPickerV10.test.tsx",
-     "src/components/ui/calendar.tsx",
-     "src/pages/historico/HistoricoCompras.tsx"
-    ]
-   },
-   {
-    "sha": "130224e",
-    "date": "2026-11-27",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump i18next from 26.7.2 to 27.2.4 (#481)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "dd1ca83",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "chore(ci): baseline de orfaos encolhe - FornecedorMobileCard agora e importado (#618)",
-    "files": [
-     "docs/qa/baseline-orfaos-componentes.json"
-    ]
-   },
-   {
-    "sha": "a39fb00",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "docs(ledger): etapa 207 passa a [x] e 163-166 passam a [!] (bloqueio por decisao de negocio em INT-01) (#617)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    9
-   ],
-   [
-    "bun.lock",
-    5
+    8
    ],
    [
     "package-lock.json",
     4
    ],
    [
-    "package.json",
-    4
+    "bun.lock",
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
-    4
+    3
    ],
    [
     "docs/auditoria-revalidacao-2026-11-29.md",
     3
    ],
    [
-    "src/pages/catalogo-spot/useSpotCatalog.ts",
-    3
+    "src/pages/catalogo-spot/CatalogoSpot.tsx",
+    2
+   ],
+   [
+    "src/features/auth/hooks/useAuth.tsx",
+    2
+   ],
+   [
+    "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
+    2
+   ],
+   [
+    "src/pages/historico/HistoricoCompras.tsx",
+    2
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     ".gitignore",
@@ -128775,19 +129610,11 @@
     2
    ],
    [
-    "supabase/functions/xbz-proxy/index.ts",
-    2
-   ],
-   [
     "supabase/migrations/20261202040000_fecha_policies_globais.sql",
     2
    ],
    [
     "scripts/automation.config.json",
-    2
-   ],
-   [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
     2
    ],
    [
@@ -128803,12 +129630,12 @@
     2
    ],
    [
-    "supabase/functions/_shared/contracts.ts",
-    2
+    "src/components/compras/ContractDetailsModal.tsx",
+    1
    ],
    [
-    "src/pages/historico/HistoricoCompras.tsx",
-    2
+    "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx",
+    1
    ]
   ]
  }

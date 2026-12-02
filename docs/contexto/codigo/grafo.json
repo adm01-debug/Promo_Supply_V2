@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 656,
- "arestas": 2925,
+ "nos": 657,
+ "arestas": 2936,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,35 +22,35 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 141
+   "importado_por": 143
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
-   "importado_por": 96
+   "importado_por": 98
   },
   {
    "arquivo": "src/features/auth/index.ts",
-   "importado_por": 84
+   "importado_por": 85
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 73
+   "importado_por": 72
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 67
+   "importado_por": 69
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 61
-  },
-  {
-   "arquivo": "src/components/ui/label.tsx",
    "importado_por": 60
   },
   {
+   "arquivo": "src/components/ui/label.tsx",
+   "importado_por": 59
+  },
+  {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 57
+   "importado_por": 56
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -105,6 +105,10 @@
    "importado_por": 20
   },
   {
+   "arquivo": "src/components/ui/alert.tsx",
+   "importado_por": 19
+  },
+  {
    "arquivo": "supabase/functions/_shared/rate_limit.ts",
    "importado_por": 18
   },
@@ -125,10 +129,6 @@
    "importado_por": 16
   },
   {
-   "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 15
-  },
-  {
    "arquivo": "src/hooks/useFornecedores.ts",
    "importado_por": 15
   },
@@ -145,6 +145,10 @@
    "importado_por": 13
   },
   {
+   "arquivo": "src/hooks/usePurchaseHistory.ts",
+   "importado_por": 13
+  },
+  {
    "arquivo": "src/components/ui/checkbox.tsx",
    "importado_por": 12
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/components/organisms/ElitePageWrapper.tsx",
-   "importado_por": 11
-  },
-  {
-   "arquivo": "src/hooks/useRealtimeSubscription.ts",
    "importado_por": 11
   }
  ],
@@ -240,7 +240,7 @@
   },
   {
    "modulo": "components/compras",
-   "depende_de": 14,
+   "depende_de": 15,
    "importado_por": 19
   },
   {
@@ -284,6 +284,11 @@
    "importado_por": 3
   },
   {
+   "modulo": "features/empresas",
+   "depende_de": 3,
+   "importado_por": 8
+  },
+  {
    "modulo": "features/pedidos",
    "depende_de": 6,
    "importado_por": 5
@@ -292,11 +297,6 @@
    "modulo": "pages/dashboard",
    "depende_de": 9,
    "importado_por": 2
-  },
-  {
-   "modulo": "features/empresas",
-   "depende_de": 3,
-   "importado_por": 7
   },
   {
    "modulo": "pages/contratos",
