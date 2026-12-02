@@ -28,8 +28,19 @@ const numeroOpcional = (texto: string): number => {
   return Number.isFinite(numero) ? numero : 0;
 };
 
+/**
+ * Data de emissao no fuso da PROPRIA nota.
+ *
+ * `new Date(dhEmi).toISOString()` converte para UTC antes de cortar: nota emitida
+ * as 21h30 em Brasilia (-03:00) virava o dia seguinte, e entrava no acervo e nos
+ * relatorios por competencia com a data errada. `dhEmi` da NF-e ja vem com o
+ * offset (`2026-03-10T21:30:00-03:00`), entao a data correta sao os 10 primeiros
+ * caracteres -- sem conversao nenhuma.
+ */
 const dataEmissao = (dhEmi: string): string | null => {
   if (!dhEmi) return null;
+  const comOffset = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}/.exec(dhEmi.trim());
+  if (comOffset) return comOffset[1];
   const data = new Date(dhEmi);
   return Number.isNaN(data.getTime()) ? null : data.toISOString().split("T")[0];
 };
@@ -47,11 +58,25 @@ export const lerNotaFiscalXml = (texto: string): ResultadoLeituraXml => {
 
   const getTag = (tag: string) => xml.getElementsByTagName(tag)?.[0]?.textContent?.trim() || "";
 
+  /**
+   * Totais da nota, lidos de dentro de `<ICMSTot>`.
+   *
+   * `getTag` devolve a PRIMEIRA ocorrencia da tag no documento, e numa NF-e real a
+   * primeira `<vProd>`/`<vFrete>`/`<vDesc>` esta em `det/prod`, no nivel do ITEM.
+   * Lendo por ali, uma nota de dois itens (R$ 100 e R$ 900, total R$ 1.000) entrava
+   * no acervo com valor_produtos R$ 100 -- e a conferencia da contabilidade acusava
+   * divergencia em toda nota com mais de um item. O total vive em
+   * `total > ICMSTot`, e so ali.
+   */
+  const icmsTot = xml.getElementsByTagName("ICMSTot")?.[0];
+  const getTotal = (tag: string) =>
+    icmsTot?.getElementsByTagName(tag)?.[0]?.textContent?.trim() || "";
+
   const numeroNf = getTag("nNF");
   const rawChave =
     getTag("chNFe") || xml.querySelector("[Id]")?.getAttribute("Id")?.replace("NFe", "").trim() || "";
   const chaveAcesso = /^\d{44}$/.test(rawChave) ? rawChave : "";
-  const valorTotal = Number.parseFloat(getTag("vNF"));
+  const valorTotal = Number.parseFloat(getTotal("vNF") || getTag("vNF"));
   const valorTotalValido = Number.isFinite(valorTotal) && valorTotal > 0;
 
   const camposAusentes: string[] = [];
@@ -75,9 +100,9 @@ export const lerNotaFiscalXml = (texto: string): ResultadoLeituraXml => {
       chave_acesso: chaveAcesso,
       data_emissao: dataEmissao(getTag("dhEmi")),
       valor_total: valorTotal,
-      valor_produtos: numeroOpcional(getTag("vProd")),
-      valor_frete: numeroOpcional(getTag("vFrete")),
-      valor_desconto: numeroOpcional(getTag("vDesc")),
+      valor_produtos: numeroOpcional(getTotal("vProd")),
+      valor_frete: numeroOpcional(getTotal("vFrete")),
+      valor_desconto: numeroOpcional(getTotal("vDesc")),
       // O emitente e a contraparte da nota: sem ele a conciliacao nao tem como
       // distinguir dois pedidos de mesmo valor.
       cnpj_emitente: xml.querySelector("emit > CNPJ")?.textContent?.trim() || getTag("CNPJ"),

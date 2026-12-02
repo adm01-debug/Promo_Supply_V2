@@ -130,3 +130,58 @@ describe("lerNotaFiscalXml", () => {
     expect(resultado.nota.valor_frete).toBe(0);
   });
 });
+
+/**
+ * Revisao adversarial: os totais vinham de `getTag`, que devolve a PRIMEIRA
+ * ocorrencia da tag no documento. Numa NF-e real a primeira `<vProd>` esta em
+ * `det/prod`, no nivel do item -- entao o acervo gravava o valor do primeiro item
+ * como total dos produtos, e a conferencia da contabilidade acusava divergencia em
+ * toda nota com mais de um item. O fixture acima nao tem `<det>`, por isso nenhum
+ * teste pegava.
+ */
+describe("lerNotaFiscalXml — totais da nota, nao do primeiro item", () => {
+  const comDoisItens = `<?xml version="1.0"?><nfeProc><NFe><infNFe Id="NFe${CHAVE}">`
+    + `<ide><nNF>99</nNF><serie>1</serie><dhEmi>2026-03-10T09:00:00-03:00</dhEmi></ide>`
+    + `<emit><CNPJ>12345678000190</CNPJ></emit>`
+    + `<det nItem="1"><prod><vProd>100.00</vProd><vFrete>7.00</vFrete><vDesc>1.00</vDesc></prod></det>`
+    + `<det nItem="2"><prod><vProd>900.00</vProd><vFrete>13.00</vFrete><vDesc>4.00</vDesc></prod></det>`
+    + `<total><ICMSTot><vProd>1000.00</vProd><vFrete>20.00</vFrete><vDesc>5.00</vDesc><vNF>1015.00</vNF></ICMSTot></total>`
+    + `</infNFe></NFe></nfeProc>`;
+
+  it("le produtos, frete e desconto de dentro de ICMSTot", () => {
+    const resultado = lerNotaFiscalXml(comDoisItens);
+
+    expect(resultado.ok).toBe(true);
+    if (!resultado.ok) return;
+    expect(resultado.nota.valor_total).toBe(1015);
+    expect(resultado.nota.valor_produtos).toBe(1000);
+    expect(resultado.nota.valor_frete).toBe(20);
+    expect(resultado.nota.valor_desconto).toBe(5);
+  });
+
+  // `new Date(dhEmi).toISOString()` converte para UTC antes de cortar: nota emitida
+  // as 21h30 em Brasilia caia no dia seguinte, no acervo e nos relatorios por
+  // competencia.
+  it("mantem a data de emissao no fuso da nota", () => {
+    const noite = comDoisItens.replace("2026-03-10T09:00:00-03:00", "2026-03-10T21:30:00-03:00");
+
+    const resultado = lerNotaFiscalXml(noite);
+
+    expect(resultado.ok).toBe(true);
+    if (!resultado.ok) return;
+    expect(resultado.nota.data_emissao).toBe("2026-03-10");
+  });
+
+  it("nota sem total nenhum continua recusada, nao cai no item", () => {
+    const semTotal = comDoisItens.replace(
+      /<total>[\s\S]*<\/total>/,
+      "",
+    );
+
+    const resultado = lerNotaFiscalXml(semTotal);
+
+    expect(resultado.ok).toBe(false);
+    if (resultado.ok) return;
+    expect(resultado.camposAusentes).toContain("valor total (vNF)");
+  });
+});
