@@ -21,6 +21,7 @@ import ReactMarkdown from 'react-markdown';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { BuscaAutomatica } from "@/components/compras/BuscaAutomatica";
 import { RankingCotacoes } from "@/components/compras/RankingCotacoes";
 import { CotacaoManualModal } from "@/components/compras/CotacaoManualModal";
@@ -78,7 +79,7 @@ export function resumoFollowUpDaCotacao(
 const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   // Filtro por id no servidor: o `find` sobre a primeira pagina do hook
   // (100 linhas mais recentes) nao achava solicitacao antiga aberta por link.
-  const { solicitacoes, loading: loadingSolicitacoes } = useSolicitacoes({ id: solicitacaoId });
+  const { solicitacoes, loading: loadingSolicitacoes, error: erroSolicitacoes, refetch: recarregarSolicitacao } = useSolicitacoes({ id: solicitacaoId });
   const { fornecedores } = useFornecedores();
   const { cotacoes, createCotacao, selectCotacao } = useCotacoes({
     solicitacao_id: solicitacaoId,
@@ -149,12 +150,35 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
     }
   };
 
-  if (loadingSolicitacoes) {
+  // `placeholderData: keepPreviousData` e global (src/lib/query-client.ts) e serve a
+  // lista da solicitacao ANTERIOR enquanto a nova carrega, com `loading` false.
+  // Como a query filtra por `id` no servidor, lista com linhas e nenhuma do id
+  // pedido so pode ser dado anterior -- tratar como carregando, senao a tela diz
+  // "nao encontrada" para uma solicitacao que existe.
+  const servindoOutraSolicitacao = solicitacoes.length > 0 && !solicitacao;
+
+  if (loadingSolicitacoes || servindoOutraSolicitacao) {
     return (
       <div className="space-y-6">
         <div className="h-8 w-64 bg-white/5 animate-pulse rounded-xl" />
         <div className="h-48 w-full bg-white/5 animate-pulse rounded-[2.5rem]" />
       </div>
+    );
+  }
+
+  // Falha de leitura (rede, RLS, timeout) tambem deixa a lista vazia. Dizer
+  // "nao existe ou esta fora do seu acesso" nesse caso e afirmar algo que o
+  // codigo nao sabe, e manda o comprador procurar um problema que nao existe.
+  if (erroSolicitacoes) {
+    return (
+      <ElitePageWrapper>
+        <IllustratedEmptyState
+          type="orders"
+          title="Não foi possível carregar a solicitação"
+          description="A leitura falhou — isso não significa que a solicitação não existe nem que você não tem acesso. Tente de novo."
+          action={{ label: "Tentar de novo", onClick: () => { void recarregarSolicitacao(); } }}
+        />
+      </ElitePageWrapper>
     );
   }
 
@@ -408,7 +432,15 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
  */
 const EscolhaDaSolicitacao = () => {
   const navigate = useNavigate();
-  const { solicitacoes, loading } = useSolicitacoes();
+  // A lista traz 100 linhas por pagina. Numa organizacao com mais solicitacoes que
+  // isso -- exatamente o cenario que este fix atende -- a que o comprador quer
+  // cotar pode nao estar entre as mais recentes, e sem busca nao havia saida.
+  // A busca roda no SERVIDOR (titulo, numero, descricao, departamento).
+  const [busca, setBusca] = useState('');
+  const [buscaAplicada, setBuscaAplicada] = useState('');
+  const { solicitacoes, totalCount, loading, error, refetch } = useSolicitacoes(
+    buscaAplicada ? { search: buscaAplicada } : undefined,
+  );
 
   if (loading) {
     return (
@@ -419,14 +451,36 @@ const EscolhaDaSolicitacao = () => {
     );
   }
 
+  // Erro de leitura nao e "nao ha solicitacoes": a tela nao sabe quantas existem.
+  if (error) {
+    return (
+      <ElitePageWrapper>
+        <IllustratedEmptyState
+          type="orders"
+          title="Não foi possível carregar as solicitações"
+          description="A leitura falhou — isso não significa que não há solicitações para cotar. Tente de novo."
+          action={{ label: "Tentar de novo", onClick: () => { void refetch(); } }}
+        />
+      </ElitePageWrapper>
+    );
+  }
+
   if (solicitacoes.length === 0) {
     return (
       <ElitePageWrapper>
         <IllustratedEmptyState
           type="orders"
-          title="Empty Quote Queue"
-          description="Select a demand in the requests cockpit to start the competitive process."
-          action={{ label: "Ir para Solicitações", onClick: () => navigate('/solicitacoes') }}
+          title={buscaAplicada ? "Nenhuma solicitação encontrada" : "Nenhuma solicitação para cotar"}
+          description={
+            buscaAplicada
+              ? `Nada corresponde a "${buscaAplicada}". Tente outro título, número ou departamento.`
+              : "Escolha uma solicitação na lista de solicitações para começar a cotação."
+          }
+          action={
+            buscaAplicada
+              ? { label: "Limpar busca", onClick: () => { setBusca(''); setBuscaAplicada(''); } }
+              : { label: "Ir para Solicitações", onClick: () => navigate('/solicitacoes') }
+          }
         />
       </ElitePageWrapper>
     );
@@ -441,6 +495,38 @@ const EscolhaDaSolicitacao = () => {
             Escolha a solicitação que você vai cotar
           </p>
         </div>
+
+        <form
+          className="flex flex-col sm:flex-row gap-3"
+          onSubmit={(e) => { e.preventDefault(); setBuscaAplicada(busca.trim()); }}
+        >
+          <Input
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Buscar por título, número ou departamento"
+            aria-label="Buscar solicitação para cotar"
+            className="h-12 rounded-xl bg-white/[0.03] border-white/10 text-zinc-200"
+          />
+          <EliteButton type="submit" variant="outline" className="rounded-xl h-12 px-8 border-white/10 text-zinc-300 font-black tracking-widest uppercase text-[10px]">
+            Buscar
+          </EliteButton>
+          {buscaAplicada && (
+            <EliteButton
+              type="button"
+              variant="outline"
+              onClick={() => { setBusca(''); setBuscaAplicada(''); }}
+              className="rounded-xl h-12 px-6 border-white/10 text-zinc-400 font-black tracking-widest uppercase text-[10px]"
+            >
+              Limpar
+            </EliteButton>
+          )}
+        </form>
+
+        {totalCount > solicitacoes.length && (
+          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-amber-400/80">
+            Mostrando {solicitacoes.length} de {totalCount} solicitações — use a busca para achar a que falta
+          </p>
+        )}
 
         <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl">
           <CardContent className="p-4 divide-y divide-white/5">

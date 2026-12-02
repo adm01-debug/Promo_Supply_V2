@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import Cotacao from '@/pages/cotacao/Cotacao';
 
@@ -17,6 +17,15 @@ const estado = vi.hoisted(() => ({
   chamadas: [] as Array<Record<string, unknown> | undefined>,
   paginaUm: [] as Array<Record<string, unknown>>,
   porId: new Map<string, Record<string, unknown>>(),
+  /** Erro de leitura devolvido pelo hook (rede, RLS, timeout). */
+  erro: null as { message: string } | null,
+  /**
+   * `placeholderData: keepPreviousData` servindo a lista da solicitacao ANTERIOR:
+   * o hook devolve linha(s) que NAO sao a do id pedido, com loading=false.
+   */
+  servirDadoAnterior: false,
+  totalCountForcado: null as number | null,
+  refetches: 0,
 }));
 
 const solicitacao = (id: string, numero: string) => ({
@@ -39,10 +48,23 @@ vi.mock('@/features/solicitacoes', () => ({
   useSolicitacoes: (filtros?: Record<string, unknown>) => {
     estado.chamadas.push(filtros);
     const id = filtros?.id as string | undefined;
-    const lista = id
-      ? ([estado.porId.get(id)].filter(Boolean) as Array<Record<string, unknown>>)
-      : estado.paginaUm;
-    return { solicitacoes: lista, loading: false, totalCount: lista.length, error: null };
+    const busca = filtros?.search as string | undefined;
+    let lista: Array<Record<string, unknown>>;
+    if (estado.erro) lista = [];
+    else if (id && estado.servirDadoAnterior) lista = estado.paginaUm;
+    else if (id) lista = [estado.porId.get(id)].filter(Boolean) as Array<Record<string, unknown>>;
+    else if (busca) {
+      lista = [...estado.porId.values()].filter((s) =>
+        String(s.numero).toLowerCase().includes(busca.toLowerCase()),
+      );
+    } else lista = estado.paginaUm;
+    return {
+      solicitacoes: lista,
+      loading: false,
+      totalCount: estado.totalCountForcado ?? lista.length,
+      error: estado.erro,
+      refetch: () => { estado.refetches++; },
+    };
   },
 }));
 
@@ -90,6 +112,10 @@ const abrir = (rota: string) =>
 
 beforeEach(() => {
   estado.chamadas = [];
+  estado.erro = null;
+  estado.servirDadoAnterior = false;
+  estado.totalCountForcado = null;
+  estado.refetches = 0;
   // A antiga NAO esta na primeira pagina (como acontece acima de 100 linhas).
   estado.paginaUm = [solicitacao('sol-nova', 'SOL-2026-0300')];
   estado.porId = new Map([
@@ -123,5 +149,73 @@ describe('Cotacao - abre a solicitacao do link (QA J2-18/J2-19)', () => {
     // O numero aparece como item da lista de escolha, nunca no cabecalho
     // "Quotation Cockpit" como se a tela ja estivesse cotando essa compra.
     expect(screen.getByRole('button', { name: /SOL-2026-0300/ })).toBeInTheDocument();
+  });
+});
+
+/**
+ * Revisao adversarial da correcao acima: a tela tratava tres situacoes diferentes
+ * como "nao encontrada / nao ha nada", afirmando ao comprador coisas que o codigo
+ * nao sabia.
+ */
+describe('Cotacao - nao confunde dado anterior, erro de leitura e ausencia', () => {
+  it('dado anterior (keepPreviousData) nao vira "Solicitação não encontrada"', () => {
+    estado.servirDadoAnterior = true;
+
+    abrir('/cotacao?id=sol-antiga');
+
+    expect(screen.queryByText('Solicitação não encontrada')).not.toBeInTheDocument();
+    // tambem nao mostra a solicitacao ERRADA que o cache serviu
+    expect(screen.queryByText('#SOL-2026-0300')).not.toBeInTheDocument();
+  });
+
+  it('erro de leitura do link diz que a leitura falhou, nao que nao existe', () => {
+    estado.erro = { message: 'network error' };
+
+    abrir('/cotacao?id=sol-antiga');
+
+    expect(screen.getByText('Não foi possível carregar a solicitação')).toBeInTheDocument();
+    expect(screen.queryByText('Solicitação não encontrada')).not.toBeInTheDocument();
+  });
+
+  it('erro na tela de escolha nao diz que nao ha solicitacoes para cotar', () => {
+    estado.erro = { message: 'timeout' };
+
+    abrir('/cotacao');
+
+    expect(screen.getByText('Não foi possível carregar as solicitações')).toBeInTheDocument();
+    expect(screen.queryByText('Empty Quote Queue')).not.toBeInTheDocument();
+  });
+
+  it('estado vazio da escolha fala portugues', () => {
+    estado.paginaUm = [];
+
+    abrir('/cotacao');
+
+    expect(screen.queryByText('Empty Quote Queue')).not.toBeInTheDocument();
+    expect(screen.getByText('Nenhuma solicitação para cotar')).toBeInTheDocument();
+  });
+
+  it('busca no servidor acha a solicitacao fora das 100 mais recentes', async () => {
+    estado.paginaUm = [solicitacao('sol-nova', 'SOL-2026-0300')];
+
+    abrir('/cotacao');
+    expect(screen.queryByText('#SOL-2026-0001')).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Buscar solicitação para cotar'), {
+      target: { value: 'SOL-2026-0001' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^Buscar$/i }));
+
+    await waitFor(() => expect(estado.chamadas).toContainEqual({ search: 'SOL-2026-0001' }));
+    await waitFor(() => expect(screen.getByText('#SOL-2026-0001')).toBeInTheDocument());
+  });
+
+  it('avisa quando ha mais solicitacoes do que a pagina mostra', () => {
+    estado.paginaUm = [solicitacao('sol-nova', 'SOL-2026-0300')];
+    estado.totalCountForcado = 412;
+
+    abrir('/cotacao');
+
+    expect(screen.getByText(/Mostrando 1 de 412 solicitações/)).toBeInTheDocument();
   });
 });
