@@ -37,6 +37,23 @@ async function pedidosComChecklist(ids: string[]): Promise<Set<string>> {
   );
 }
 
+/**
+ * QA J4-05: `generate_sequential_number` serializa geradores concorrentes com
+ * `pg_advisory_xact_lock`, mas e' chamada como RPC isolada e o lock cai no
+ * COMMIT da propria RPC -- antes do INSERT do pedido. Dois compradores emitindo
+ * OC no mesmo instante leem o mesmo MAX+1 e o segundo INSERT bate em
+ * `uq_pedidos_tenant_numero` (23505): a OC dele nao era gravada e ele tinha de
+ * refazer a ordem inteira. Enquanto o numero nao for atribuido por trigger
+ * BEFORE INSERT (como `trg_assign_numero_solicitacao` ja faz em solicitacoes),
+ * a colisao e' reconhecida aqui e o numero e' gerado de novo.
+ */
+const TENTATIVAS_NUMERO_PEDIDO = 3;
+
+function colisaoDeNumeroDePedido(erro: { code?: string | null; message?: string | null } | null): boolean {
+  if (!erro || erro.code !== '23505') return false;
+  return /numero/i.test(erro.message ?? '');
+}
+
 export type Pedido = Database['public']['Tables']['pedidos']['Row'] & {
   fornecedor?: {
     id: string;
@@ -176,24 +193,40 @@ export function usePedidos(filters?: PedidoFilters) {
           return null;
         }
       }
-      const { data: numData } = await supabase.rpc('generate_sequential_number', {
-        prefix: 'PED', table_name: 'pedidos'
-      });
-      const numero = numData || `PED-${Date.now()}`;
+      const inserirComNumeroNovo = async () => {
+        const { data: numData } = await supabase.rpc('generate_sequential_number', {
+          prefix: 'PED', table_name: 'pedidos'
+        });
+        const numero = numData || `PED-${Date.now()}`;
 
-      const { data, error } = await supabase
-        .from('pedidos')
-        .insert({
-          numero, solicitacao_id: input.solicitacao_id, cotacao_id: input.cotacao_id,
-          fornecedor_id: input.fornecedor_id, valor_total: input.valor_total,
-          valor_frete: input.valor_frete || 0, desconto: input.desconto || 0,
-          data_previsao: input.data_previsao, endereco_entrega: input.endereco_entrega,
-          condicao_pagamento: input.condicao_pagamento, observacoes: input.observacoes,
-          comprador_id: user.id,
-          tenant_id: organizationId,
-          organization_id: organizationId,
-        })
-        .select().single();
+        return supabase
+          .from('pedidos')
+          .insert({
+            numero, solicitacao_id: input.solicitacao_id, cotacao_id: input.cotacao_id,
+            fornecedor_id: input.fornecedor_id, valor_total: input.valor_total,
+            valor_frete: input.valor_frete || 0, desconto: input.desconto || 0,
+            data_previsao: input.data_previsao, endereco_entrega: input.endereco_entrega,
+            condicao_pagamento: input.condicao_pagamento, observacoes: input.observacoes,
+            comprador_id: user.id,
+            tenant_id: organizationId,
+            organization_id: organizationId,
+          })
+          .select().single();
+      };
+
+      let resposta = await inserirComNumeroNovo();
+      for (
+        let tentativa = 1;
+        colisaoDeNumeroDePedido(resposta.error) && tentativa < TENTATIVAS_NUMERO_PEDIDO;
+        tentativa++
+      ) {
+        logger.warn('Numero de pedido colidiu com outra emissao simultanea; gerando outro numero', {
+          tentativa, error: resposta.error, solicitacaoId: input.solicitacao_id,
+        });
+        resposta = await inserirComNumeroNovo();
+      }
+
+      const { data, error } = resposta;
 
       if (error) {
         logger.error('Erro ao inserir pedido no banco', { error, input });

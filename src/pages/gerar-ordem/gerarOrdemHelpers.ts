@@ -153,3 +153,36 @@ compras@promosupply.com.br`;
 
   return { assunto, corpo };
 }
+
+export interface CotacaoDaOrdem {
+  id: string;
+  selecionada?: boolean | null;
+}
+
+export interface ResolucaoCotacao<T extends CotacaoDaOrdem> {
+  /** Cotacao que vai precificar a OC: sempre a marcada como vencedora. */
+  cotacao: T | undefined;
+  /** `?cotacao=` da URL aponta para outra cotacao (ou para nenhuma). */
+  divergente: boolean;
+}
+
+/**
+ * QA J4-24: a tela resolvia a cotacao como
+ * `find(c => c.id === cotacaoId) || find(c => c.selecionada)`, dando prioridade
+ * ao parametro `?cotacao=` da URL. Como dessa cotacao saem fornecedor, preco,
+ * frete e o `cotacao_id` gravado no pedido, um link editado a mao emitia a
+ * ordem de compra para o fornecedor e o preco da cotacao PERDEDORA, sem aviso.
+ * Nenhum link da aplicacao passa `?cotacao=` (SolicitacaoCard.tsx:70 so manda
+ * `solicitacao`), por isso a vencedora passa a ter a palavra final e a
+ * divergencia e avisada na tela.
+ */
+export function resolverCotacaoVencedora<T extends CotacaoDaOrdem>(
+  cotacoes: T[],
+  cotacaoIdUrl?: string | null,
+): ResolucaoCotacao<T> {
+  const vencedora = cotacoes.find((c) => c.selecionada === true);
+  return {
+    cotacao: vencedora,
+    divergente: !!cotacaoIdUrl && cotacaoIdUrl !== vencedora?.id,
+  };
+}

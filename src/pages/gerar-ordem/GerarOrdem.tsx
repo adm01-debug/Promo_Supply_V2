@@ -34,7 +34,7 @@ import { useCotacoes } from "@/features/cotacoes";
 import { Loader2 } from "lucide-react";
 import { buscarProdutoPorIdEstrito } from "@/hooks/useCatalogoPim";
 
-import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega } from './gerarOrdemHelpers';
+import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, resolverCotacaoVencedora } from './gerarOrdemHelpers';
 import { formatCurrency } from "@/lib/utils";
 import { generateOrderPDF } from "@/lib/pdfGenerator";
 import { LegacyFornecedor } from "@/types/legacyTypes";
@@ -138,7 +138,11 @@ const GerarOrdem = () => {
   });
 
   // Cotacao alvo: preco de origem da OC. Sem ela nao ha valor real para gravar.
-    const selectedCotacao = cotacoes.find(c => c.id === cotacaoId) || cotacoes.find(c => c.selecionada);
+  // J4-24: quem define fornecedor, preco, frete e o cotacao_id gravado e' a
+  // cotacao vencedora. O `?cotacao=` da URL nao escolhe mais nada; quando
+  // aponta para outra cotacao, a tela avisa que foi ignorado.
+    const { cotacao: selectedCotacao, divergente: cotacaoUrlDivergente } =
+      resolverCotacaoVencedora(cotacoes, cotacaoId);
 
     const quantidadeCotacao = Number(selectedCotacao?.quantidade ?? 0) || Number(solicitacaoData?.quantidade ?? 0);
     // O preco vem da cotacao vencedora. O valor estimado da solicitacao e' chute
@@ -283,8 +287,6 @@ const GerarOrdem = () => {
 
     setIsSubmitting(true);
     try {
-      const selectedCotacao = cotacoes.find(c => c.id === cotacaoId) || cotacoes.find(c => c.selecionada);
-      
       const pedido = await createPedido({
         solicitacao_id: solicitacaoId || undefined,
         cotacao_id: selectedCotacao?.id || undefined,
@@ -655,6 +657,15 @@ const GerarOrdem = () => {
               <Separator className="my-4" />
 
               <div className="space-y-3">
+                {cotacaoUrlDivergente && (
+                  <div
+                    role="alert"
+                    className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+                  >
+                    O link aberto aponta para outra cotacao (?cotacao=) e ela foi ignorada: a ordem de
+                    compra sai com o fornecedor e o preco da cotacao marcada como vencedora.
+                  </div>
+                )}
                 {avisoCatalogo && (
                   <div
                     role={pimBloqueia ? "alert" : "status"}
