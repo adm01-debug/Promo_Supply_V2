@@ -14,6 +14,7 @@ import { formatCurrency, formatDate } from '@/lib/utils';
 import { logger } from "@/lib/logger";
 import { conciliarNotaComPedido, resolverFornecedorPorCnpj } from "./conciliacaoFiscal";
 import { salvarDocumentoFiscal } from "./persistenciaFiscal";
+import { lerNotaFiscalXml } from "./leituraXmlFiscal";
 import { montarChaveNotaFiscal } from "@/features/documentos/nomeArquivoFiscal";
 
 type FiscalDocumentInsert = Database["public"]["Tables"]["fiscal_documents"]["Insert"];
@@ -85,36 +86,28 @@ const DocumentosFiscais = () => {
 
     try {
       const text = await file.text();
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(text, "text/xml");
+      // Sem numero, chave de 44 digitos e valor total nao existe NF-e: recusar e
+      // melhor do que gravar um documento inventado como "validada" (QA J7-26).
+      const leitura = lerNotaFiscalXml(text);
+      if (!leitura.ok) {
+        toast.error(leitura.motivo);
+        e.target.value = "";
+        return;
+      }
 
-      const getTag = (tag: string) => xml.getElementsByTagName(tag)?.[0]?.textContent || "";
-
-      const nNF = getTag("nNF");
-      const serie = getTag("serie");
-      const rawChave = getTag("chNFe") || xml.querySelector("[Id]")?.getAttribute("Id")?.replace("NFe", "") || "";
-      const chaveAcesso = /^\d{44}$/.test(rawChave) ? rawChave : "";
-      const dhEmi = getTag("dhEmi");
-      const vNF = parseFloat(getTag("vNF")) || 0;
-      const vProd = parseFloat(getTag("vProd")) || 0;
-      const vFrete = parseFloat(getTag("vFrete")) || 0;
-      const vDesc = parseFloat(getTag("vDesc")) || 0;
-      // O emitente e a contraparte da nota: sem ele a conciliacao nao tem como
-      // distinguir dois pedidos de mesmo valor.
-      const cnpjEmitente =
-        xml.querySelector("emit > CNPJ")?.textContent || getTag("CNPJ") || "";
-      const fornecedorId = resolverFornecedorPorCnpj(fornecedores, cnpjEmitente);
+      const nota = leitura.nota;
+      const fornecedorId = resolverFornecedorPorCnpj(fornecedores, nota.cnpj_emitente);
 
       const { data: { user } } = await supabase.auth.getUser();
       const payload: FiscalDocumentInsert = {
-        numero_nf: nNF || `NF-${Date.now()}`,
-        serie,
-        chave_acesso: chaveAcesso,
-        data_emissao: dhEmi ? new Date(dhEmi).toISOString().split("T")[0] : null,
-        valor_total: vNF,
-        valor_produtos: vProd,
-        valor_frete: vFrete,
-        valor_desconto: vDesc,
+        numero_nf: nota.numero_nf,
+        serie: nota.serie,
+        chave_acesso: nota.chave_acesso,
+        data_emissao: nota.data_emissao,
+        valor_total: nota.valor_total,
+        valor_produtos: nota.valor_produtos,
+        valor_frete: nota.valor_frete,
+        valor_desconto: nota.valor_desconto,
         status: "validada",
         fornecedor_id: fornecedorId,
         uploaded_by: user?.id ?? null,
@@ -125,8 +118,8 @@ const DocumentosFiscais = () => {
       queryClient.invalidateQueries({ queryKey: ["fiscal-documents"] });
       toast.success(
         situacao === "atualizado"
-          ? `NF-e ${nNF} já estava cadastrada: os dados foram atualizados.`
-          : `NF-e ${nNF} importada com sucesso!`,
+          ? `NF-e ${nota.numero_nf} já estava cadastrada: os dados foram atualizados.`
+          : `NF-e ${nota.numero_nf} importada com sucesso!`,
       );
     } catch (err) {
       logger.error("fiscal_documents.xml_upload_failed", { error: err });
