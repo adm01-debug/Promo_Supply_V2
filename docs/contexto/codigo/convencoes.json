@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(aprovacoes): escalonamento decidivel e executado no servidor (#709)",
    "fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)",
    "fix(cotacao): grava a quantidade cotada pelo fornecedor (#705)",
    "feat(sourcing): integra RFx, lista e sala de leilao ao banco (#704)",
-   "fix(cotacao): link da solicitacao abre pelo id, com busca e erro de leitura (#703)",
-   "fix(leilao): regra do lance reverso passa a existir no banco (#701)"
+   "fix(cotacao): link da solicitacao abre pelo id, com busca e erro de leitura (#703)"
   ]
  },
  "pr_template": null,

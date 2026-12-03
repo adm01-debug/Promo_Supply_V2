@@ -247,7 +247,7 @@
    "nome": "check-approval-escalations",
    "entrada": "supabase/functions/check-approval-escalations/index.ts",
    "arquivos": 1,
-   "linhas": 286,
+   "linhas": 339,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

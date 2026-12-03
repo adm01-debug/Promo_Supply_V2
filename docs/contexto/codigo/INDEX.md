@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `16be7dc76ef8dcbace3e07bcd3a68368d6abf119` (2026-12-03T16:38:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1cdcbbc9034e93186bdd78b46401c9109f18f82a` (2026-12-03T17:08:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1725 |
 | arquivos_codigo | 1067 |
-| linhas_codigo | 208641 |
+| linhas_codigo | 208739 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -324,15 +324,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (208)
+- docs/qa/05-PROGRESSO.md (207)
 - AGENTS.md (58)
 - src/integrations/supabase/types.ts (18)
 - bun.lock (12)
 - package.json (11)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (11)
+- src/hooks/useApprovalWorkflow.ts (11)
 - src/pages/solicitacoes/Solicitacoes.tsx (11)
 - src/features/pedidos/hooks/usePedidos.ts (10)
-- src/hooks/useApprovalWorkflow.ts (10)
 - src/hooks/useDevolucoes.ts (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (10)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `1cdcbbc` fix(aprovacoes): escalonamento decidivel e executado no servidor (#709)
 - 2026-12-03 `16be7dc` fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)
 - 2026-12-03 `e4ce092` fix(cotacao): grava a quantidade cotada pelo fornecedor (#705)
 - 2026-12-03 `268236d` feat(sourcing): integra RFx, lista e sala de leilao ao banco (#704)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `9919ef0` fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)
 - 2026-12-03 `c4b62be` docs(agentes): AGENTS.md volta a dizer a verdade sobre o ledger de migrations (#696)
 - 2026-12-03 `312d98f` fix(acompanhamento): quadro volta a avancar pedido e a coluna de pagamento enche (substitui #684) (#691)
-- 2026-12-03 `480f93e` fix(fiscal): totais da nota vem de ICMSTot, data respeita o fuso e campo fiscal so aceita digito (substitui #683) (#690)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

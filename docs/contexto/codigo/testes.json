@@ -1528,11 +1528,11 @@
   {
    "arquivo": "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 198,
    "testa": [
     "src/hooks/useApprovalWorkflow.ts"
    ],
-   "casos": 2
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
@@ -3373,7 +3373,7 @@
   {
    "arquivo": "supabase/functions/check-approval-escalations/index.test.ts",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 91,
    "testa": [],
    "casos": 7
   },

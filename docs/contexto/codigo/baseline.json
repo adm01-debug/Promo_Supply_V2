@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "16be7dc76ef8dcbace3e07bcd3a68368d6abf119",
+  "commit": "1cdcbbc9034e93186bdd78b46401c9109f18f82a",
   "branch": "main",
-  "data_commit": "2026-12-03T16:38:16-03:00",
+  "data_commit": "2026-12-03T17:08:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1cdcbbc",
+    "data": "2026-12-03",
+    "assunto": "fix(aprovacoes): escalonamento decidivel e executado no servidor (#709)"
+   },
    {
     "sha": "16be7dc",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "b088cc6",
     "data": "2026-12-03",
     "assunto": "fix(cotacao): sugestao estrategica da IA passa a gravar a cotacao escolhida (#671)"
-   },
-   {
-    "sha": "2b6d008",
-    "data": "2026-12-03",
-    "assunto": "fix(solicitacoes): acao do swipe deixa de confirmar aprovacao que nao gravava (#668)"
    }
   ],
-  "arquivos_mudados_7d": 396,
+  "arquivos_mudados_7d": 398,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 208
+    "mudancas": 207
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 208
+    "mudancas": 207
    },
    {
     "arquivo": "AGENTS.md",
@@ -222,15 +222,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/hooks/useApprovalWorkflow.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/hooks/useApprovalWorkflow.ts",
     "mudancas": 10
    },
    {
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1725,
   "arquivos_codigo": 1067,
-  "linhas_codigo": 208641,
+  "linhas_codigo": 208739,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "src/hooks": {
    "arquivos": 117,
-   "linhas": 20378
+   "linhas": 20417
   },
   "src/i18n": {
    "arquivos": 3,
@@ -496,7 +496,7 @@
   },
   "supabase/functions": {
    "arquivos": 129,
-   "linhas": 20912
+   "linhas": 20971
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -637,12 +637,12 @@
    "linhas": 676
   },
   {
-   "arquivo": "src/hooks/useApprovalWorkflow.ts",
-   "linhas": 670
-  },
-  {
    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
    "linhas": 666
+  },
+  {
+   "arquivo": "src/hooks/useApprovalWorkflow.ts",
+   "linhas": 653
   },
   {
    "arquivo": "src/components/ui/sidebar.tsx",
