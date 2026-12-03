@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 402,
+ "migrations": 403,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -248,6 +248,7 @@
   "get_user_grupo_id",
   "get_user_role",
   "grant_tenant_access_on_insert",
+  "guard_licitacao_lance",
   "guard_pedido_exclusao_por_status",
   "guard_pedido_exige_solicitacao_aprovada",
   "guard_pedido_item_congelado",
@@ -683,6 +684,13 @@
    "evento": "update",
    "tabela": "integration_outbox",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "a1_guard_licitacao_lance",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "licitacao_lances",
+   "funcao": "guard_licitacao_lance"
   },
   {
    "nome": "tr_update_best_bid",
@@ -10136,6 +10144,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
+    "a1_guard_licitacao_lance",
     "tr_update_best_bid"
    ],
    "sem_rls": false,

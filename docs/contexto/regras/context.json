@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "cfe4156946c4aa6ff42035b2a7c99c27c4461dd6",
+  "sha": "1d73ce27d4760215a9e32b7b056c942938d4fece",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 18:57 UTC",
-  "files_total": 1707,
-  "code_files": 1531,
-  "code_lines": 246564,
+  "generated_at": "2026-12-03 19:00 UTC",
+  "files_total": 1714,
+  "code_files": 1538,
+  "code_lines": 248101,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "a10a33fb5b8453bc",
+ "facts_hash": "fbfd08630757ca48",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 495,
-   ".sql": 480,
-   ".tsx": 477,
+   ".ts": 498,
+   ".sql": 481,
+   ".tsx": 480,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -6955,7 +6955,9 @@
       "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint licitacao_lances_valor_lance_positivo CHECK (valor_lance > 0)"
+    ],
     "src": "supabase/migrations/20260507204732_0bb6c80f-2526-453e-9be9-4990561632e4.sql",
     "comment": "Real-time bidding for reverse auctions.",
     "origin": "migration"
@@ -18712,6 +18714,15 @@
     "src": "supabase/migrations/20261124144000_numero_solicitacao_atomico.sql"
    },
    {
+    "name": "a1_guard_licitacao_lance",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "licitacao_lances",
+    "function": "guard_licitacao_lance",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -19293,15 +19304,17 @@
    },
    "update_licitacao_best_bid": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260507204732_0bb6c80f-2526-453e-9be9-4990561632e4.sql",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "BEGIN UPDATE public.licitacoes SET current_best_bid = NEW.valor_lance WHERE id = NEW.licitacao_id AND (current_best_bid IS NULL OR NEW.valor_lance < current_best_bid); RETURN NEW; END;",
+    "search_path": true,
+    "body": "DECLARE v_vencedor RECORD; BEGIN SELECT ll.id, ll.valor_lance, ll.created_at INTO v_vencedor FROM public.licitacao_lances ll WHERE ll.licitacao_id = NEW.licitacao_id ORDER BY ll.valor_lance ASC, ll.created_at ASC, ll.id ASC LIMIT 1; IF v_vencedor.id IS NULL THEN RETURN NEW; END IF; UPDATE public.licitacoes SET current_best_bid = v_vencedor.valor_lance WHERE id = NEW.licitacao_id AND current_best_bid IS DISTINCT FROM v_vencedor.valor_lance; RETURN NEW; END;",
     "raises": [],
     "tables": [
-     "licitacoes"
+     "licitacao_lances",
+     "licitacoes",
+     "v_vencedor"
     ]
    },
    "get_my_organization": {
@@ -21363,6 +21376,30 @@
      "v_cc_total",
      "v_mes_total",
      "v_total"
+    ]
+   },
+   "guard_licitacao_lance": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_papel TEXT; v_licitacao RECORD; v_melhor NUMERIC; BEGIN BEGIN v_papel := coalesce(auth.role(), current_user); EXCEPTION WHEN others THEN v_papel := current_user; END; IF v_papel NOT IN ('authenticated', 'anon') THEN IF TG_OP = 'DELETE' THEN RETURN OLD; END IF; RETURN NEW; END IF; IF TG_OP = 'UPDATE' THEN RAISE EXCEPTION 'Lance de licitacao nao pode ser alterado: lance e proposta de preco, e o historico do leilao e imutavel. Para corrigir, registre um novo lance.' USING ERRCODE = '42501'; END IF; IF TG_OP = 'DELETE' THEN IF EXISTS (SELECT 1 FROM public.licitacoes WHERE id = OLD.licitacao_id) THEN RAISE EXCEPTION 'Lance de licitacao nao pode ser excluido enquanto a licitacao existir: …",
+    "raises": [
+     "Lance de licitacao nao pode ser alterado: lance e proposta de preco, e o historico do leilao e imutavel. Para corrigir, registre um novo lance.",
+     "Lance de licitacao nao pode ser excluido enquanto a licitacao existir: o historico do leilao e imutavel.",
+     "Valor do lance tem de ser maior que zero (recebi %).",
+     "Lance tem de apontar para uma licitacao existente (licitacao_id vazio ou inexistente).",
+     "Licitacao em \"%\" nao esta aberta para lance: so recebe lance quando esta publicada ou em andamento.",
+     "Licitacao encerrada em %: nao recebe mais lance.",
+     "Lance de % nao melhora o leilao reverso: tem de ser menor que % (melhor lance atual)."
+    ],
+    "tables": [
+     "licitacao_lances",
+     "licitacoes",
+     "v_licitacao",
+     "v_melhor"
     ]
    },
    "execute_read_query": {
@@ -26278,6 +26315,7 @@
    "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql",
    "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
    "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql",
+   "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -31273,6 +31311,41 @@
     "src": "supabase/migrations/20261125170000_matriz_transicoes_alinhada.sql"
    },
    {
+    "function": "guard_licitacao_lance",
+    "msg": "Lance de licitacao nao pode ser alterado: lance e proposta de preco, e o historico do leilao e imutavel. Para corrigir, registre um novo lance.",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Lance de licitacao nao pode ser excluido enquanto a licitacao existir: o historico do leilao e imutavel.",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Valor do lance tem de ser maior que zero (recebi %).",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Lance tem de apontar para uma licitacao existente (licitacao_id vazio ou inexistente).",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Licitacao em \"%\" nao esta aberta para lance: so recebe lance quando esta publicada ou em andamento.",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Licitacao encerrada em %: nao recebe mais lance.",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Lance de % nao melhora o leilao reverso: tem de ser menor que % (melhor lance atual).",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
     "function": "validate_pagamento_status_transition",
     "msg": "Transição de status inválida: % → %",
     "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
@@ -33961,7 +34034,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 344,
+  "components_count": 345,
   "hooks": [
    {
     "name": "useContacts",
@@ -35056,8 +35129,8 @@
   },
   {
    "module": "src/components",
-   "files": 307,
-   "lines": 55136,
+   "files": 308,
+   "lines": 55424,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -35561,8 +35634,8 @@
   },
   {
    "module": "src/features/pedidos",
-   "files": 13,
-   "lines": 1396,
+   "files": 14,
+   "lines": 1579,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -35577,7 +35650,8 @@
    "docs": [
     "exclusaoPedido.ts: Regra de ciclo de vida da exclusao de pedido. Excluir um pedido em andamento perde dado em silencio: pedido_itens e receiving_checklists caem em CASCADE e devolucoes.pedido_id vira NULL (a devolucao continua existindo sem vinculo). Por isso a exclusao so vale para pedido que ainda nao entrou no cicl …",
     "usePedidos.escrita.test.tsx: TST-06 (etapa 281): o caminho de ESCRITA de usePedidos nunca era exercitado. O RLS filtra a linha em silencio (0 linhas, sem erro), entao updatePedido e bulkUpdateStatus comemoravam \"atualizado\" sem gravar nada.",
-    "usePedidos.kpisInvalidados.test.tsx: HK-05 (etapa 190): mesma causa de `usePagamentosKPIs`. Os cartoes de pedido viviam em `['pedidos-kpis', ...]` enquanto as mutacoes e o realtime invalidam o prefixo `['pedidos']` (`usePedidos.ts`, `queryKeysToInvalidate: [['pedidos']]`). Chave irma, match posicional: o invalidate nao chegava nos cart …"
+    "usePedidos.kpisInvalidados.test.tsx: HK-05 (etapa 190): mesma causa de `usePagamentosKPIs`. Os cartoes de pedido viviam em `['pedidos-kpis', ...]` enquanto as mutacoes e o realtime invalidam o prefixo `['pedidos']` (`usePedidos.ts`, `queryKeysToInvalidate: [['pedidos']]`). Chave irma, match posicional: o invalidate nao chegava nos cart …",
+    "usePedidos.numeroEmCorrida.test.tsx: QA J4-05: dois compradores emitindo OC no mesmo instante recebem o mesmo numero de `generate_sequential_number` (o advisory lock da funcao cai no COMMIT da RPC, antes do INSERT). O segundo INSERT batia em `uq_pedidos_tenant_numero` (23505) e a OC dele era perdida: toast com a mensagem crua do Postgr …"
    ],
    "deps": [
     "@tanstack/react-query",
@@ -35608,6 +35682,7 @@
     "src/features/pedidos/hooks/__tests__/usePedidos.filtrosServidor.test.tsx",
     "src/features/pedidos/hooks/__tests__/usePedidos.itensFalha.test.tsx",
     "src/features/pedidos/hooks/__tests__/usePedidos.kpisInvalidados.test.tsx",
+    "src/features/pedidos/hooks/__tests__/usePedidos.numeroEmCorrida.test.tsx",
     "src/features/pedidos/hooks/__tests__/usePedidos.ordemDeAprovada.test.tsx"
    ]
   },
@@ -35681,8 +35756,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 112,
-   "lines": 18989,
+   "files": 113,
+   "lines": 19140,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -35755,7 +35830,7 @@
     "useBudgetManagement.ts: PerformanceReport, useBudgetManagement",
     "useBulkOperations.ts: useBulkOperations, solicitacoesStatusOptions, pedidosStatusOptions, pagamentosStatusOptions",
     "useBuyerPerformanceData.ts: BuyerData, useBuyerPerformanceData",
-    "useCatalogoPim.ts: PimProdutoCatalogo, PimPrecoFaixa, invokeBridgeSelect, buscarProdutoPorIdEstrito, useCatalogoPim",
+    "useCatalogoPim.ts: PimProdutoCatalogo, PimPrecoFaixa, invokeBridgeSelect, buscarProdutoPorIdEstrito, camposFiscaisAusentes, useCatalogoPim",
     "useClearFiltersFlow.tsx: useClearFiltersFlow",
     "useContactNotes.ts: ContactNote, CreateContactNoteInput, useContactNotes",
     "useCooldown.ts: useCooldown",
@@ -35894,12 +35969,12 @@
     "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
     "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
     "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
+    "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
     "src/hooks/__tests__/useCatalogoPim.erro.test.ts",
     "src/hooks/__tests__/useCotacoesDevolucoes.paginacao.test.tsx",
     "src/hooks/__tests__/useDashboardKPIs.test.tsx",
     "src/hooks/__tests__/useDevolucoes.credito.test.tsx",
-    "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
-    "src/hooks/__tests__/useDevolucoes.exclusao.test.tsx"
+    "src/hooks/__tests__/useDevolucoes.estoque.test.tsx"
    ]
   },
   {
@@ -36103,8 +36178,8 @@
   },
   {
    "module": "src/pages",
-   "files": 178,
-   "lines": 39436,
+   "files": 180,
+   "lines": 39876,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -36448,8 +36523,8 @@
   },
   {
    "module": "src/tests",
-   "files": 11,
-   "lines": 1239,
+   "files": 12,
+   "lines": 1372,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36481,6 +36556,7 @@
     "src/tests/regras/comprasNaoEscreveProduto.test.ts",
     "src/tests/regras/contratoComparaUuid.test.ts",
     "src/tests/regras/paginaNaoDuplicaLayout.test.ts",
+    "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
     "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
     "src/tests/spot/spotApi.test.ts"
    ]
@@ -36702,8 +36778,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 402,
-   "lines": 36687,
+   "files": 403,
+   "lines": 37029,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40680,6 +40756,11 @@
     "rules": "multiple, accept=image/*,.pdf,.doc,.docx,.xls,.xlsx, disabled=isCompressing"
    },
    {
+    "file": "src/components/licitacoes/ReverseAuctionRoom.tsx",
+    "field": "lance-valor",
+    "rules": "type=number"
+   },
+   {
     "file": "src/components/security/BlockedIPsPanel.tsx",
     "field": "expires",
     "rules": "type=number, min=1, max=8760"
@@ -43657,6 +43738,18 @@
     "text": "taxa de entrega de cada fornecedor do ranking. Mantendo a regra neste módulo,"
    },
    {
+    "file": "src/components/licitacoes/ReverseAuctionRoom.tsx",
+    "text": "* J11-16/J11-19/J11-27: regra unica de aceite do lance, usada tanto pelo"
+   },
+   {
+    "file": "src/components/licitacoes/ReverseAuctionRoom.tsx",
+    "text": "primeiro tick) porque e' ele que bloqueia o envio, nao apenas o texto."
+   },
+   {
+    "file": "src/components/licitacoes/ReverseAuctionRoom.tsx",
+    "text": "ele o prazo entra na validacao, senao a tela so reavaliaria em novo input."
+   },
+   {
     "file": "src/components/notifications/NotificationSettingsPanel.tsx",
     "text": "Permission Section */}"
    },
@@ -43831,6 +43924,10 @@
    {
     "file": "src/hooks/useCatalogoPim.ts",
     "text": "Quem congela dado fiscal na OC (NCM, IPI, codigo do fornecedor) nao pode"
+   },
+   {
+    "file": "src/hooks/useCatalogoPim.ts",
+    "text": "eles a referencia difere). Filtrar so por produto com `limit: 1` congelava"
    },
    {
     "file": "src/hooks/useCooldown.ts",
@@ -48072,6 +48169,11 @@
     "rule": "default '00000000-0000-0000-0000-000000000000'; FK → tenants.id"
    },
    {
+    "table": "licitacao_lances",
+    "column": "(tabela)",
+    "rule": "constraint licitacao_lances_valor_lance_positivo CHECK (valor_lance > 0)"
+   },
+   {
     "table": "category_strategies",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -51502,6 +51604,11 @@
     "file": "src/features/layout/transitions/config.ts",
     "name": "DEFAULT_TRANSITION",
     "value": "\"blur-scale\""
+   },
+   {
+    "file": "src/features/pedidos/hooks/usePedidos.ts",
+    "name": "TENTATIVAS_NUMERO_PEDIDO",
+    "value": "3"
    },
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -58967,6 +59074,12 @@
     "body": "return ( <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className=\"h-full\"> <div className=\"grid grid-cols-1 lg:grid-cols-2 gap-4 h-full\"> <Card> <CardHeader className=\"pb-2\"> <CardTitle className=\"text-lg flex items-center gap-2\"> <Star className=\"w-5 h-5 text-warning\" /> Pontuação Geral </CardTitle> </CardHeader> <CardContent className=\"h-[calc(100%-60px)]\"> <ResponsiveContainer width=\"100%\" height=\"100%\"> <RechartsPieChart> <Pie data={pieData} cx=\"50%\" cy …"
    },
    {
+    "file": "src/components/licitacoes/ReverseAuctionRoom.tsx",
+    "name": "validarLance",
+    "params": "entrada: { valor: number; melhorLance: number; fornecedorId?: string | null; dataEncerramento?: string | null; agora?: D",
+    "body": "const { valor, melhorLance, fornecedorId, dataEncerramento } = entrada; const agora = entrada.agora ?? new Date(); if (!fornecedorId) { return { ok: false, motivo: 'Selecione o fornecedor que esta lancando.' }; } if (dataEncerramento) { const fim = new Date(dataEncerramento); if (!Number.isNaN(fim.getTime()) && agora > fim) { return { ok: false, motivo: 'Leilao encerrado: nao e mais possivel enviar lances.' }; } } if (!Number.isFinite(valor) || valor <= 0) { return { ok: false, motivo: 'Informe …"
+   },
+   {
     "file": "src/components/pagamentos/PagamentoAdvancedFilters.tsx",
     "name": "applyAdvancedFilters",
     "params": "pagamentos: Pagamento[], filters: PagamentoFiltersState",
@@ -59174,7 +59287,7 @@
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "name": "GerarOrdem",
     "params": "",
-    "body": "{ const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get(\"solicitacao\"); const cotacaoId = searchParams.get(\"cotacao\"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(\"\"); const [mensagemEmail, setMensagemEmail] = useState(\"\"); const [assuntoEm"
+    "body": "const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get(\"solicitacao\"); const cotacaoId = searchParams.get(\"cotacao\"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(\"\"); const [mensagemEmail, setMensagemEmail] = useState(\"\"); const [assuntoEmail, setAssuntoEmail] = useState(\"\"); const [frete, setFrete] = useState …"
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -63315,6 +63428,94 @@
     "name": "erro has glow shadow"
    },
    {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "validarLance — J11-16 fornecedor explicito"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "sem fornecedor escolhido o lance e recusado"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "com fornecedor escolhido e valor menor o lance passa"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "validarLance — J11-19 encerramento"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "depois do encerramento nenhum lance e aceito"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "antes do encerramento o lance continua valido"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "data de encerramento invalida nao bloqueia a sala"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "validarLance — J11-27 valor > 0"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "valor %s e recusado"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "o zero nao passa nem quando e menor que o melhor lance"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "valor igual ou acima do melhor lance e recusado"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "sem referencia (melhorLance 0) o primeiro lance positivo abre a disputa"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "ordenarLancesRanking — J11-21 desempate"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "empate em valor desempata por created_at e depois por id"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "a mesma lista em qualquer ordem de entrada gera o mesmo ranking"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "nao muta a lista recebida"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "melhorLancePorFornecedor — J11-21"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "mantem so o menor lance de cada fornecedor"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "empate entre fornecedores respeita o created_at, em qualquer ordem de chegada"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "fiacao da sala na pagina — J11-16"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "a pagina nao atribui mais o primeiro fornecedor da lista como padrao"
+   },
+   {
+    "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "name": "a pagina passa a lista de fornecedores com loading e erro para a sala"
+   },
+   {
     "file": "src/components/onboarding/__tests__/tourStepDefinitions.test.ts",
     "name": "dashboardTourSteps"
    },
@@ -65487,6 +65688,22 @@
     "name": "invalidar o prefixo [pedidos] refaz a consulta dos cartoes"
    },
    {
+    "file": "src/features/pedidos/hooks/__tests__/usePedidos.numeroEmCorrida.test.tsx",
+    "name": "usePedidos - numero de pedido em corrida entre compradores (J4-05)"
+   },
+   {
+    "file": "src/features/pedidos/hooks/__tests__/usePedidos.numeroEmCorrida.test.tsx",
+    "name": "grava a OC com outro numero quando o numero gerado ja foi usado por outro comprador"
+   },
+   {
+    "file": "src/features/pedidos/hooks/__tests__/usePedidos.numeroEmCorrida.test.tsx",
+    "name": "desiste depois de 3 tentativas quando a colisao nao passa, sem loop infinito"
+   },
+   {
+    "file": "src/features/pedidos/hooks/__tests__/usePedidos.numeroEmCorrida.test.tsx",
+    "name": "sem colisao, grava na primeira tentativa"
+   },
+   {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.ordemDeAprovada.test.tsx",
     "name": "usePedidos · ordem de compra so com solicitacao aprovada (NEG-06)"
    },
@@ -66549,6 +66766,58 @@
    {
     "file": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
     "name": "rejectStep nao alarma quando a solicitacao ja estava rejeitada"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "buscarProdutoPorIdEstrito — codigo no fornecedor e por variante"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "filtra tambem por pim_variant_id quando a solicitacao tem variante"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "sem variante na solicitacao, nao inventa filtro de variante"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "variante vazia/nula nao entra como filtro"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "variante que nao existe na view devolve null em vez de outra variante"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "camposFiscaisAusentes — achar o produto nao e congelar"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "produto completo nao tem campo ausente"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "IPI zero e aliquota valida, nao ausencia"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "aponta NCM ausente (null e string vazia)"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "aponta IPI ausente"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "aponta codigo do fornecedor ausente"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "lista todos os campos que faltam, na ordem do documento"
+   },
+   {
+    "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "name": "produto nulo falta tudo"
    },
    {
     "file": "src/hooks/__tests__/useCatalogoPim.erro.test.ts",
@@ -72623,6 +72892,34 @@
     "name": "returns Liso + Personalizado for AMBOS"
    },
    {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
+    "name": "GerarOrdem — congelamento fiscal (J10-17)"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
+    "name": "produto com NCM, IPI e codigo do fornecedor libera a emissao"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
+    "name": "consulta o PIM pela variante da solicitacao, nao so pelo produto"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
+    "name": "produto achado SEM NCM bloqueia a OC e diz o que falta"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
+    "name": "produto achado SEM IPI bloqueia a OC"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
+    "name": "produto achado SEM codigo do fornecedor bloqueia a OC"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
+    "name": "IPI zero e aliquota valida: nao bloqueia"
+   },
+   {
     "file": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
     "name": "rotuloCondicaoPagamento (QA J4-12)"
    },
@@ -72649,6 +72946,22 @@
    {
     "file": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
     "name": "sem condicao na cotacao, nenhum dos dois afirma uma condicao"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
+    "name": "GerarOrdem - a cotacao vencedora manda, nao o ?cotacao= da URL (J4-24)"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
+    "name": "com ?cotacao= da perdedora, emite a OC para o fornecedor e o preco da vencedora"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
+    "name": "avisa na tela que o ?cotacao= divergente foi ignorado"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
+    "name": "sem ?cotacao= na URL nao ha aviso e a OC sai com a vencedora"
    },
    {
     "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
@@ -72869,6 +73182,30 @@
    {
     "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
     "name": "com subtotal zero, qualquer desconto positivo e recusado"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "resolverCotacaoVencedora — divergencia exige vencedora conhecida"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "lista vazia (carregando ou falha de leitura) nao acusa divergencia"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "lista carregada sem vencedora nao acusa divergencia"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "com vencedora conhecida e link para outra, acusa divergencia"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "link para a propria vencedora nao e divergencia"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "sem ?cotacao= nenhum, nunca ha divergencia"
    },
    {
     "file": "src/pages/historico/__tests__/HistoricoCompras.consoleTab.test.tsx",
@@ -75325,6 +75662,46 @@
    {
     "file": "src/tests/regras/paginaNaoDuplicaLayout.test.ts",
     "name": "nenhum arquivo de src/pages abre a tag <MainLayout"
+   },
+   {
+    "file": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "name": "leilão reverso: regras no banco (20261204013000)"
+   },
+   {
+    "file": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "name": "cobra valor_lance > 0 por CHECK na tabela"
+   },
+   {
+    "file": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "name": "instala o gatilho de lance nas três portas de escrita de licitacao_lances"
+   },
+   {
+    "file": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "name": "recusa lance que não melhora o melhor atual, sem confiar no cache de licitacoes"
+   },
+   {
+    "file": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "name": "recusa lance depois do encerramento e em licitação que não está aberta"
+   },
+   {
+    "file": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "name": "usa a MESMA lista de status que a tela chama de ativas"
+   },
+   {
+    "file": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "name": "torna o histórico de lance imutável para o usuário (senão a trava de INSERT se desfaz)"
+   },
+   {
+    "file": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "name": "dá desempate por horário ao melhor lance e não grava mais só o NEW"
+   },
+   {
+    "file": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "name": "põe licitacao_lances na publication do realtime, de forma idempotente"
+   },
+   {
+    "file": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "name": "termina com bloco de prova que estoura se algo não foi criado"
    },
    {
     "file": "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
@@ -81135,6 +81512,15 @@
     "src": "supabase/migrations/20261124144000_numero_solicitacao_atomico.sql"
    },
    {
+    "name": "a1_guard_licitacao_lance",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "licitacao_lances",
+    "function": "guard_licitacao_lance",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -81716,15 +82102,17 @@
    },
    "update_licitacao_best_bid": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260507204732_0bb6c80f-2526-453e-9be9-4990561632e4.sql",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
     "security_definer": true,
-    "search_path": false,
-    "body": "BEGIN UPDATE public.licitacoes SET current_best_bid = NEW.valor_lance WHERE id = NEW.licitacao_id AND (current_best_bid IS NULL OR NEW.valor_lance < current_best_bid); RETURN NEW; END;",
+    "search_path": true,
+    "body": "DECLARE v_vencedor RECORD; BEGIN SELECT ll.id, ll.valor_lance, ll.created_at INTO v_vencedor FROM public.licitacao_lances ll WHERE ll.licitacao_id = NEW.licitacao_id ORDER BY ll.valor_lance ASC, ll.created_at ASC, ll.id ASC LIMIT 1; IF v_vencedor.id IS NULL THEN RETURN NEW; END IF; UPDATE public.licitacoes SET current_best_bid = v_vencedor.valor_lance WHERE id = NEW.licitacao_id AND current_best_bid IS DISTINCT FROM v_vencedor.valor_lance; RETURN NEW; END;",
     "raises": [],
     "tables": [
-     "licitacoes"
+     "licitacao_lances",
+     "licitacoes",
+     "v_vencedor"
     ]
    },
    "get_my_organization": {
@@ -83788,6 +84176,30 @@
      "v_total"
     ]
    },
+   "guard_licitacao_lance": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_papel TEXT; v_licitacao RECORD; v_melhor NUMERIC; BEGIN BEGIN v_papel := coalesce(auth.role(), current_user); EXCEPTION WHEN others THEN v_papel := current_user; END; IF v_papel NOT IN ('authenticated', 'anon') THEN IF TG_OP = 'DELETE' THEN RETURN OLD; END IF; RETURN NEW; END IF; IF TG_OP = 'UPDATE' THEN RAISE EXCEPTION 'Lance de licitacao nao pode ser alterado: lance e proposta de preco, e o historico do leilao e imutavel. Para corrigir, registre um novo lance.' USING ERRCODE = '42501'; END IF; IF TG_OP = 'DELETE' THEN IF EXISTS (SELECT 1 FROM public.licitacoes WHERE id = OLD.licitacao_id) THEN RAISE EXCEPTION 'Lance de licitacao nao pode ser excluido enquanto a licitacao existir: …",
+    "raises": [
+     "Lance de licitacao nao pode ser alterado: lance e proposta de preco, e o historico do leilao e imutavel. Para corrigir, registre um novo lance.",
+     "Lance de licitacao nao pode ser excluido enquanto a licitacao existir: o historico do leilao e imutavel.",
+     "Valor do lance tem de ser maior que zero (recebi %).",
+     "Lance tem de apontar para uma licitacao existente (licitacao_id vazio ou inexistente).",
+     "Licitacao em \"%\" nao esta aberta para lance: so recebe lance quando esta publicada ou em andamento.",
+     "Licitacao encerrada em %: nao recebe mais lance.",
+     "Lance de % nao melhora o leilao reverso: tem de ser menor que % (melhor lance atual)."
+    ],
+    "tables": [
+     "licitacao_lances",
+     "licitacoes",
+     "v_licitacao",
+     "v_melhor"
+    ]
+   },
    "execute_read_query": {
     "args": "p_sql text",
     "returns": "jsonb",
@@ -84368,6 +84780,41 @@
     "function": "validate_cotacao_status_transition",
     "msg": "Transição de status de cotação inválida: % → %",
     "src": "supabase/migrations/20261125170000_matriz_transicoes_alinhada.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Lance de licitacao nao pode ser alterado: lance e proposta de preco, e o historico do leilao e imutavel. Para corrigir, registre um novo lance.",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Lance de licitacao nao pode ser excluido enquanto a licitacao existir: o historico do leilao e imutavel.",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Valor do lance tem de ser maior que zero (recebi %).",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Lance tem de apontar para uma licitacao existente (licitacao_id vazio ou inexistente).",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Licitacao em \"%\" nao esta aberta para lance: so recebe lance quando esta publicada ou em andamento.",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Licitacao encerrada em %: nao recebe mais lance.",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+   },
+   {
+    "function": "guard_licitacao_lance",
+    "msg": "Lance de % nao melhora o leilao reverso: tem de ser menor que % (melhor lance atual).",
+    "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -89121,6 +89568,7 @@
    "scripts/supabase_snapshot/snapshot.py",
    "scripts/supabase_snapshot/test_snapshot.py",
    "src/tests/integration/supabase-db.test.ts",
+   "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/logLevel.ts",
    "supabase/functions/_shared/logger.fuzz.test.ts",
@@ -89243,6 +89691,7 @@
    "get_user_grupo_id",
    "get_user_role",
    "grant_tenant_access_on_insert",
+   "guard_licitacao_lance",
    "guard_pedido_exige_solicitacao_aprovada",
    "guard_profile_org_change",
    "handle_new_user",
@@ -96820,13 +97269,6 @@
     "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `EXECUTE format( 'alter table public.%I alter column tenant_id set default ''00000000-0000-0000-0000-000000000000''::uuid', r.table_name );`",
     "where": [
      "supabase/rollbacks/20261128195000_revert_tenant_id_sem_default_invalido.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `update_licitacao_best_bid` é SECURITY DEFINER sem `set search_path` na definição; `supabase/migrations/20260531123936_21233c39-85c5-494f-bf4e-599e7756bdc9.sql` aplica `ALTER FUNCTION … SET search_path` em runtime depois dela — NÃO VERIFICADO se cobre esta função",
-    "where": [
-     "supabase/migrations/20260507204732_0bb6c80f-2526-453e-9be9-4990561632e4.sql"
     ]
    },
    {
@@ -104935,9 +105377,67 @@
   },
   "src/components/licitacoes/ReverseAuctionRoom.tsx": {
    "path": "src/components/licitacoes/ReverseAuctionRoom.tsx",
-   "lines": 277,
+   "lines": 428,
    "exports": [
+    "interface FornecedorHabilitado",
+    "interface ResultadoValidacaoLance",
+    "function validarLance",
+    "function melhorLancePorFornecedor",
+    "function ordenarLancesRanking",
     "function ReverseAuctionRoom"
+   ],
+   "html_constraints": [
+    {
+     "field": "lance-valor",
+     "rules": "type=number"
+    }
+   ],
+   "rule_comments": [
+    "* J11-16/J11-19/J11-27: regra unica de aceite do lance, usada tanto pelo",
+    "primeiro tick) porque e' ele que bloqueia o envio, nao apenas o texto.",
+    "ele o prazo entra na validacao, senao a tela so reavaliaria em novo input."
+   ],
+   "calc_fns": [
+    {
+     "name": "validarLance",
+     "params": "entrada: { valor: number; melhorLance: number; fornecedorId?: string | null; dataEncerramento?: string | null; agora?: D",
+     "body": "const { valor, melhorLance, fornecedorId, dataEncerramento } = entrada; const agora = entrada.agora ?? new Date(); if (!fornecedorId) { return { ok: false, motivo: 'Selecione o fornecedor que esta lancando.' }; } if (dataEncerramento) { const fim = new Date(dataEncerramento); if (!Number.isNaN(fim.getTime()) && agora > fim) { return { ok: false, motivo: 'Leilao encerrado: nao e mais possivel enviar lances.' }; } } if (!Number.isFinite(valor) || valor <= 0) { return { ok: false, motivo: 'Informe …"
+    }
+   ]
+  },
+  "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts": {
+   "path": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+   "lines": 137,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ENCERRAMENTO",
+     "value": "'2026-12-02T11:00:00Z'"
+    }
+   ],
+   "tests": [
+    "validarLance — J11-16 fornecedor explicito",
+    "sem fornecedor escolhido o lance e recusado",
+    "com fornecedor escolhido e valor menor o lance passa",
+    "validarLance — J11-19 encerramento",
+    "depois do encerramento nenhum lance e aceito",
+    "antes do encerramento o lance continua valido",
+    "data de encerramento invalida nao bloqueia a sala",
+    "validarLance — J11-27 valor > 0",
+    "valor %s e recusado",
+    "o zero nao passa nem quando e menor que o melhor lance",
+    "valor igual ou acima do melhor lance e recusado",
+    "sem referencia (melhorLance 0) o primeiro lance positivo abre a disputa",
+    "ordenarLancesRanking — J11-21 desempate",
+    "empate em valor desempata por created_at e depois por id",
+    "a mesma lista em qualquer ordem de entrada gera o mesmo ranking",
+    "nao muta a lista recebida",
+    "melhorLancePorFornecedor — J11-21",
+    "mantem so o menor lance de cada fornecedor",
+    "empate entre fornecedores respeita o created_at, em qualquer ordem de chegada",
+    "fiacao da sala na pagina — J11-16",
+    "a pagina nao atribui mais o primeiro fornecedor da lista como padrao",
+    "a pagina passa a lista de fornecedores com loading e erro para a sala"
    ]
   },
   "src/components/mobile/BottomNavigation.tsx": {
@@ -108686,7 +109186,7 @@
   },
   "src/features/pedidos/hooks/usePedidos.ts": {
    "path": "src/features/pedidos/hooks/usePedidos.ts",
-   "lines": 484,
+   "lines": 517,
    "exports": [
     "type Pedido",
     "type PedidoItem",
@@ -108784,6 +109284,12 @@
     "Só é possível gerar ordem de compra de uma solicitação aprovada",
     "Transição inválida: ${pedido.status} → ${newStatus}",
     "Você precisa estar logado em uma organização"
+   ],
+   "params": [
+    {
+     "name": "TENTATIVAS_NUMERO_PEDIDO",
+     "value": "3"
+    }
    ],
    "status_values": [
     {
@@ -108889,6 +109395,21 @@
    "tests": [
     "usePedidosKPIs - alcance do invalidate (etapa 190)",
     "invalidar o prefixo [pedidos] refaz a consulta dos cartoes"
+   ]
+  },
+  "src/features/pedidos/hooks/__tests__/usePedidos.numeroEmCorrida.test.tsx": {
+   "path": "src/features/pedidos/hooks/__tests__/usePedidos.numeroEmCorrida.test.tsx",
+   "lines": 150,
+   "is_test": true,
+   "doc": "QA J4-05: dois compradores emitindo OC no mesmo instante recebem o mesmo numero de `generate_sequential_number` (o advisory lock da funcao cai no COMMIT da RPC, antes do INSERT). O segundo INSERT batia em `uq_pedidos_tenant_numero` (23505) e a OC dele era perdida: toast com a mensagem crua do Postgr …",
+   "tests": [
+    "usePedidos - numero de pedido em corrida entre compradores (J4-05)",
+    "grava a OC com outro numero quando o numero gerado ja foi usado por outro comprador",
+    "desiste depois de 3 tentativas quando a colisao nao passa, sem loop infinito",
+    "sem colisao, grava na primeira tentativa"
+   ],
+   "side_effects": [
+    ".add('PED-000010'"
    ]
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.ordemDeAprovada.test.tsx": {
@@ -110381,12 +110902,13 @@
   },
   "src/hooks/useCatalogoPim.ts": {
    "path": "src/hooks/useCatalogoPim.ts",
-   "lines": 273,
+   "lines": 302,
    "exports": [
     "interface PimProdutoCatalogo",
     "interface PimPrecoFaixa",
     "function invokeBridgeSelect",
     "function buscarProdutoPorIdEstrito",
+    "function camposFiscaisAusentes",
     "function useCatalogoPim"
    ],
    "errors": [
@@ -110395,7 +110917,8 @@
    "rule_comments": [
     "null = faixa aberta (sem limite superior) */",
     "origem da regra, ex: 'spot_customization' */",
-    "Quem congela dado fiscal na OC (NCM, IPI, codigo do fornecedor) nao pode"
+    "Quem congela dado fiscal na OC (NCM, IPI, codigo do fornecedor) nao pode",
+    "eles a referencia difere). Filtrar so por produto com `limit: 1` congelava"
    ],
    "doc": "useCatalogoPim Hook para leitura do catálogo de produtos e faixas de preço de personalização diretamente do PIM (Promo Gifts V4) via edge function external-db-bridge. Nenhum dado de catálogo é armazenado no Promo Supply V2 — a fonte canônica é o banco do Promo Gifts V4, acessado via views públicas: …",
    "hooks": [
@@ -113113,6 +113636,29 @@
     "rejectStep com erro explicito do banco manda para a DLQ e nao escreve o resto do fluxo",
     "rejectStep avisa quando a etapa e rejeitada mas a solicitacao nao pode ser atualizada",
     "rejectStep nao alarma quando a solicitacao ja estava rejeitada"
+   ]
+  },
+  "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts": {
+   "path": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+   "lines": 122,
+   "is_test": true,
+   "rule_comments": [
+    "`limit: 1`. A view do PIM tem uma linha por variante e o"
+   ],
+   "tests": [
+    "buscarProdutoPorIdEstrito — codigo no fornecedor e por variante",
+    "filtra tambem por pim_variant_id quando a solicitacao tem variante",
+    "sem variante na solicitacao, nao inventa filtro de variante",
+    "variante vazia/nula nao entra como filtro",
+    "variante que nao existe na view devolve null em vez de outra variante",
+    "camposFiscaisAusentes — achar o produto nao e congelar",
+    "produto completo nao tem campo ausente",
+    "IPI zero e aliquota valida, nao ausencia",
+    "aponta NCM ausente (null e string vazia)",
+    "aponta IPI ausente",
+    "aponta codigo do fornecedor ausente",
+    "lista todos os campos que faltam, na ordem do documento",
+    "produto nulo falta tudo"
    ]
   },
   "src/hooks/__tests__/useCatalogoPim.erro.test.ts": {
@@ -119252,7 +119798,7 @@
   },
   "src/pages/gerar-ordem/GerarOrdem.tsx": {
    "path": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "lines": 793,
+   "lines": 813,
    "exports": [
     "default GerarOrdem"
    ],
@@ -119364,7 +119910,7 @@
     {
      "name": "GerarOrdem",
      "params": "",
-     "body": "{ const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get(\"solicitacao\"); const cotacaoId = searchParams.get(\"cotacao\"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(\"\"); const [mensagemEmail, setMensagemEmail] = useState(\"\"); const [assuntoEm"
+     "body": "const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get(\"solicitacao\"); const cotacaoId = searchParams.get(\"cotacao\"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(\"\"); const [mensagemEmail, setMensagemEmail] = useState(\"\"); const [assuntoEmail, setAssuntoEmail] = useState(\"\"); const [frete, setFrete] = useState …"
     },
     {
      "name": "gerarMensagemWhatsApp",
@@ -119383,7 +119929,7 @@
   },
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": {
    "path": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
-   "lines": 210,
+   "lines": 250,
    "exports": [
     "const getTipoLabel",
     "const rotuloCondicaoPagamento",
@@ -119393,6 +119939,9 @@
     "function buildEmailMessage",
     "interface OrdemExistente",
     "const ocsQueImpedemNovaOrdem",
+    "interface CotacaoDaOrdem",
+    "interface ResolucaoCotacao",
+    "function resolverCotacaoVencedora",
     "const descontoSuperaSubtotal"
    ],
    "status_values": [
@@ -119419,6 +119968,25 @@
     }
    ]
   },
+  "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx": {
+   "path": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
+   "lines": 185,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n  });\n\n  it(",
+    ")).toHaveTextContent(/IPI/);\n    expect(botaoOC()).toBeDisabled();\n  });\n\n  it(",
+    ")).toHaveTextContent(/codigo do fornecedor/i);\n    expect(botaoOC()).toBeDisabled();\n  });\n\n  it("
+   ],
+   "tests": [
+    "GerarOrdem — congelamento fiscal (J10-17)",
+    "produto com NCM, IPI e codigo do fornecedor libera a emissao",
+    "consulta o PIM pela variante da solicitacao, nao so pelo produto",
+    "produto achado SEM NCM bloqueia a OC e diz o que falta",
+    "produto achado SEM IPI bloqueia a OC",
+    "produto achado SEM codigo do fornecedor bloqueia a OC",
+    "IPI zero e aliquota valida: nao bloqueia"
+   ]
+  },
   "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts": {
    "path": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
    "lines": 63,
@@ -119433,9 +120001,25 @@
     "sem condicao na cotacao, nenhum dos dois afirma uma condicao"
    ]
   },
+  "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx": {
+   "path": "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
+   "lines": 141,
+   "is_test": true,
+   "errors": [
+    ")).not.toBeInTheDocument();\n\n    const botao = await screen.findByRole(",
+    ");\n    expect(aviso).toHaveTextContent(/cotacao marcada como vencedora/i);\n  });\n\n  it("
+   ],
+   "doc": "QA J4-24: a tela resolvia a cotacao como `find(c => c.id === cotacaoId) || find(c => c.selecionada)`, entao o `?cotacao=` da URL vencia a cotacao marcada como vencedora. Dessa cotacao saem fornecedor, preco, frete e o `cotacao_id` gravado no pedido: um link editado a mao emitia a OC para o fornecedo …",
+   "tests": [
+    "GerarOrdem - a cotacao vencedora manda, nao o ?cotacao= da URL (J4-24)",
+    "com ?cotacao= da perdedora, emite a OC para o fornecedor e o preco da vencedora",
+    "avisa na tela que o ?cotacao= divergente foi ignorado",
+    "sem ?cotacao= na URL nao ha aviso e a OC sai com a vencedora"
+   ]
+  },
   "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts": {
    "path": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
-   "lines": 341,
+   "lines": 391,
    "is_test": true,
    "rule_comments": [
     "O cenario J4-13 de docs/qa/02-CENARIOS.md pede \"bloqueio: desconto nao pode",
@@ -119497,7 +120081,13 @@
     "recusa desconto acima do subtotal",
     "aceita desconto igual ao subtotal (brinde com frete a pagar)",
     "aceita desconto menor e desconto zero",
-    "com subtotal zero, qualquer desconto positivo e recusado"
+    "com subtotal zero, qualquer desconto positivo e recusado",
+    "resolverCotacaoVencedora — divergencia exige vencedora conhecida",
+    "lista vazia (carregando ou falha de leitura) nao acusa divergencia",
+    "lista carregada sem vencedora nao acusa divergencia",
+    "com vencedora conhecida e link para outra, acusa divergencia",
+    "link para a propria vencedora nao e divergencia",
+    "sem ?cotacao= nenhum, nunca ha divergencia"
    ]
   },
   "src/pages/historico/HistoricoCompras.tsx": {
@@ -119854,7 +120444,7 @@
   },
   "src/pages/licitacoes/Licitacoes.tsx": {
    "path": "src/pages/licitacoes/Licitacoes.tsx",
-   "lines": 224,
+   "lines": 228,
    "exports": [
     "function Licitacoes"
    ],
@@ -122898,6 +123488,29 @@
     "o Shell continua sendo o unico lugar que renderiza o layout",
     "nenhum arquivo de src/pages abre a tag <MainLayout"
    ]
+  },
+  "src/tests/security/leilao-reverso-trava-no-banco.test.ts": {
+   "path": "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+   "lines": 133,
+   "is_test": true,
+   "rule_comments": [
+    "(botão disabled). O insert de src/hooks/useLicitacoes.ts:329 manda apenas tenant_id,",
+    "ficava lance sujo em `licitacao_lances`. Não havia CHECK de valor > 0, nem validação de",
+    "Validado, não NOT VALID: produção não tem linha fora da regra (0 de 17 lances)."
+   ],
+   "tests": [
+    "leilão reverso: regras no banco (20261204013000)",
+    "cobra valor_lance > 0 por CHECK na tabela",
+    "instala o gatilho de lance nas três portas de escrita de licitacao_lances",
+    "recusa lance que não melhora o melhor atual, sem confiar no cache de licitacoes",
+    "recusa lance depois do encerramento e em licitação que não está aberta",
+    "usa a MESMA lista de status que a tela chama de ativas",
+    "torna o histórico de lance imutável para o usuário (senão a trava de INSERT se desfaz)",
+    "dá desempate por horário ao melhor lance e não grava mais só o NEW",
+    "põe licitacao_lances na publication do realtime, de forma idempotente",
+    "termina com bloco de prova que estoura se algo não foi criado"
+   ],
+   "uses_service_role": true
   },
   "src/tests/security/rls-tenant-isolation-restrictive.test.ts": {
    "path": "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
@@ -130512,6 +131125,10 @@
    "path": "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql",
    "lines": 109
   },
+  "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql": {
+   "path": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
+   "lines": 342
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -131075,16 +131692,63 @@
   }
  },
  "git": {
-  "sha": "cfe4156946c4aa6ff42035b2a7c99c27c4461dd6",
+  "sha": "1d73ce27d4760215a9e32b7b056c942938d4fece",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1d73ce2",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(leilao): regra do lance reverso passa a existir no banco (#701)",
+    "files": [
+     "AGENTS.md",
+     "src/components/licitacoes/ReverseAuctionRoom.tsx",
+     "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+     "src/pages/licitacoes/Licitacoes.tsx",
+     "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+     "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
+    ]
+   },
+   {
+    "sha": "41a50a7",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "Merge pull request #700 from adm01-debug/claude/fix-oc-cotacao-vencedora-261203-1300",
+    "files": []
+   },
+   {
+    "sha": "e2d3e5d",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "Merge pull request #699 from adm01-debug/claude/fix-oc-congelamento-fiscal-261203-1300",
+    "files": []
+   },
    {
     "sha": "cfe4156",
     "date": "2026-12-03",
     "author": "adm01-debug",
     "subject": "Merge pull request #698 from adm01-debug/claude/fix-seguranca-kpi-alerta-261203-1300",
     "files": []
+   },
+   {
+    "sha": "a4fd4d8",
+    "date": "2026-12-03",
+    "author": "Joaquim Ataides",
+    "subject": "fix(ordem): OC sai da cotacao vencedora e sobrevive a corrida de numero",
+    "files": []
+   },
+   {
+    "sha": "019af6b",
+    "date": "2026-12-03",
+    "author": "Joaquim Ataides",
+    "subject": "fix(gerar-ordem): bloqueia OC sem congelamento fiscal completo",
+    "files": [
+     "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+     "src/hooks/useCatalogoPim.ts",
+     "src/pages/gerar-ordem/GerarOrdem.tsx",
+     "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx"
+    ]
    },
    {
     "sha": "1b70393",
@@ -131378,56 +132042,6 @@
      "src/pages/catalogo-spot/__tests__/catalogoSpotSemLoginNoMount.test.tsx",
      "src/tests/regras/paginaNaoDuplicaLayout.test.ts"
     ]
-   },
-   {
-    "sha": "cb876d3",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(contratos): nao diz que gerou o PDF quando o navegador bloqueia a janela (#667)",
-    "files": [
-     "src/components/compras/ContractDetailsModal.tsx",
-     "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx"
-    ]
-   },
-   {
-    "sha": "300e5f3",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(ordem): bloqueia desconto maior que o subtotal na emissao da ordem (#665)",
-    "files": [
-     "src/pages/gerar-ordem/GerarOrdem.tsx",
-     "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
-     "src/pages/gerar-ordem/gerarOrdemHelpers.ts"
-    ]
-   },
-   {
-    "sha": "8ea0caa",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(spot): tira o toast de erro que aparecia a cada carregamento do catalogo SPOT (#664)",
-    "files": [
-     "src/pages/catalogo-spot/CatalogoSpot.tsx"
-    ]
-   },
-   {
-    "sha": "5703217",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "docs(seguranca): README e SECURITY param de prometer protecao que o projeto nao tem (#662)",
-    "files": [
-     "DOCS/SECURITY.md",
-     "README.md",
-     "src/components/security/PasskeyManager.tsx"
-    ]
-   },
-   {
-    "sha": "49024d2",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): o apply de migration acontece no merge, nao por dispatch (#661)",
-    "files": [
-     "AGENTS.md"
-    ]
    }
   ],
   "hot_files": [
@@ -131437,10 +132051,6 @@
    ],
    [
     "src/pages/gerar-ordem/GerarOrdem.tsx",
-    3
-   ],
-   [
-    "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
     3
    ],
    [
@@ -131460,12 +132070,44 @@
     2
    ],
    [
+    "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    2
+   ],
+   [
     "src/components/compras/PendingApprovalsList.tsx",
     2
    ],
    [
-    "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
-    2
+    "src/components/licitacoes/ReverseAuctionRoom.tsx",
+    1
+   ],
+   [
+    "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    1
+   ],
+   [
+    "src/pages/licitacoes/Licitacoes.tsx",
+    1
+   ],
+   [
+    "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    1
+   ],
+   [
+    "src/hooks/useCatalogoPim.ts",
+    1
+   ],
+   [
+    "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
+    1
    ],
    [
     "src/pages/seguranca/Seguranca.tsx",
@@ -131481,34 +132123,6 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    1
-   ],
-   [
-    "src/types/legacyTypes.ts",
-    1
-   ],
-   [
-    "supabase/functions/receive-os-sync/mapping.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/receive-os-sync/mapping.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql",
-    1
-   ],
-   [
-    "src/components/compras/KanbanBoard.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx",
     1
    ]
   ]

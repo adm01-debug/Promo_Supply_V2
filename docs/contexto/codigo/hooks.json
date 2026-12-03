@@ -519,7 +519,7 @@
     "usePedidos",
     "usePedidosKPIs"
    ],
-   "linhas": 484,
+   "linhas": 517,
    "dominio": "features/pedidos",
    "tabelas": [
     "pedido_itens",
@@ -546,7 +546,7 @@
    "usado_por_arquivos": [
     "src/features/pedidos/index.ts"
    ],
-   "coberto_por_testes": 7
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
@@ -972,7 +972,7 @@
    "hooks_exportados": [
     "useCatalogoPim"
    ],
-   "linhas": 273,
+   "linhas": 302,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -993,7 +993,7 @@
     "src/pages/gerar-ordem/GerarOrdem.tsx",
     "src/pages/recompra/RecompraInteligente.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useClearFiltersFlow.tsx",

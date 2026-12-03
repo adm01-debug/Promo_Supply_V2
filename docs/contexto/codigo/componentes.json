@@ -1857,10 +1857,12 @@
   {
    "arquivo": "src/components/licitacoes/ReverseAuctionRoom.tsx",
    "exports": [
+    "FornecedorHabilitado",
+    "ResultadoValidacaoLance",
     "ReverseAuctionRoom"
    ],
    "export_default": null,
-   "linhas": 277,
+   "linhas": 428,
    "dominio": "components/licitacoes",
    "hooks_locais": [
     "useLicitacaoLances"
@@ -3275,7 +3277,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -4991,7 +4993,7 @@
     "GerarOrdem"
    ],
    "export_default": "GerarOrdem",
-   "linhas": 793,
+   "linhas": 813,
    "dominio": "pages/gerar-ordem",
    "hooks_locais": [
     "useAuth",
@@ -5154,7 +5156,7 @@
     "Licitacoes"
    ],
    "export_default": "Licitacoes",
-   "linhas": 224,
+   "linhas": 228,
    "dominio": "pages/licitacoes",
    "hooks_locais": [
     "useFornecedores",

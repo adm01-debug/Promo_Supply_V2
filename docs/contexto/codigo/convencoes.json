@@ -22,8 +22,8 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (284)",
-   "co-localizado (*.test) (49)",
+   "co-localizado (__tests__) (289)",
+   "co-localizado (*.test) (50)",
    "outro (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(leilao): regra do lance reverso passa a existir no banco (#701)",
+   "Merge pull request #700 from adm01-debug/claude/fix-oc-cotacao-vencedora-261203-1300",
+   "Merge pull request #699 from adm01-debug/claude/fix-oc-congelamento-fiscal-261203-1300",
    "Merge pull request #698 from adm01-debug/claude/fix-seguranca-kpi-alerta-261203-1300",
-   "fix(seguranca): dizer por que os indicadores nao aparecem, e corrigir o comentario",
-   "fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)",
-   "docs(agentes): AGENTS.md volta a dizer a verdade sobre o ledger de migrations (#696)",
-   "fix(acompanhamento): quadro volta a avancar pedido e a coluna de pagamento enche (substitui #684) (#691)"
+   "fix(ordem): OC sai da cotacao vencedora e sobrevive a corrida de numero"
   ]
  },
  "pr_template": null,

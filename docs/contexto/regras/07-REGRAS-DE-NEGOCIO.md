@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `cfe4156946` · branch `main` · 2026-12-03 18:57 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1d73ce27d4` · branch `main` · 2026-12-03 19:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -655,7 +655,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ip_whitelist` | `ip_address` | obrigatório; único |
 | `ip_whitelist` | `created_by` | FK → users.id |
 | `ip_whitelist` | `created_at` | default now() |
-| … +1043 linhas — lista completa em `context.json` | | |
+| … +1044 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -763,6 +763,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | z_audit_logs_no_truncate | BEFORE TRUNCATE | `audit_logs` | `audit_logs_bloquear_truncate` |  |
 | trg_workflow_approved_promotes_solicitacao | AFTER UPDATE OF STATUS | `approval_workflows` | `auto_transition_solicitacao_on_workflow_approved` | `NEW.status = 'approved'` |
 | trg_assign_numero_solicitacao | BEFORE INSERT | `solicitacoes` | `assign_numero_solicitacao` |  |
+| a1_guard_licitacao_lance | BEFORE INSERT OR UPDATE OR DELETE | `licitacao_lances` | `guard_licitacao_lance` |  |
 | trg_validate_solicitacao_status | BEFORE UPDATE | `solicitacoes` | `validate_solicitacao_status_transition` |  |
 | trg_recalculate_qualification_score | AFTER INSERT OR UPDATE | `supplier_documents` | `trigger_recalculate_qualification_score` |  |
 
@@ -788,6 +789,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `audit_logs_bloquear_alteracao` | audit_logs e append-only: DELETE permitido apenas pela retencao legal de 5 anos (apply_lgpd_retention) | `supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql` |
 | `audit_logs_bloquear_truncate` | audit_logs e append-only: TRUNCATE bloqueado (ISO 27001 A.8.15) | `supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql` |
 | `validate_cotacao_status_transition` | Transição de status de cotação inválida: % → % | `supabase/migrations/20261125170000_matriz_transicoes_alinhada.sql` |
+| `guard_licitacao_lance` | Lance de licitacao nao pode ser alterado: lance e proposta de preco, e o historico do leilao e imutavel. Para corrigir, registre um novo lance. | `supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql` |
+| `guard_licitacao_lance` | Lance de licitacao nao pode ser excluido enquanto a licitacao existir: o historico do leilao e imutavel. | `supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql` |
+| `guard_licitacao_lance` | Valor do lance tem de ser maior que zero (recebi %). | `supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql` |
+| `guard_licitacao_lance` | Lance tem de apontar para uma licitacao existente (licitacao_id vazio ou inexistente). | `supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql` |
+| `guard_licitacao_lance` | Licitacao em "%" nao esta aberta para lance: so recebe lance quando esta publicada ou em andamento. | `supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql` |
+| `guard_licitacao_lance` | Licitacao encerrada em %: nao recebe mais lance. | `supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql` |
+| `guard_licitacao_lance` | Lance de % nao melhora o leilao reverso: tem de ser menor que % (melhor lance atual). | `supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql` |
 | `validate_pagamento_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `validate_pedido_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -1356,6 +1364,7 @@ _nenhum item encontrado_
 | `prazoEntrega` | type=date | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
 | `valorEstimado` | type=number, min=0, step=0.01 | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
 | `file-upload` | multiple, accept=image/*,.pdf,.doc,.docx,.xls,.xlsx, disabled=isCompressing | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
+| `lance-valor` | type=number | `src/components/licitacoes/ReverseAuctionRoom.tsx` |
 | `expires` | type=number, min=1, max=8760 | `src/components/security/BlockedIPsPanel.tsx` |
 | `inputId` | disabled, disabled | `src/components/ui/floating-input.tsx` |
 | `warning` | type=number, min=1, max=30 | `src/features/layout/components/SLASettingsPanel.tsx` |
@@ -1456,6 +1465,10 @@ _nenhum item encontrado_
 - **ScoresTab({ selectedCotacoes, pieData, getScore }: Pick<ChartProps, 'selectedCotacoes' | 'pieData' | 'getScore'>)** — `src/components/compras/visual-comparador/ComparadorCharts.tsx`
   ```
   return ( <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="h-full"> <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 h-full"> <Card> <CardHeader className="pb-2"> <CardTitle className="text-lg flex items-center gap-2"> <Star className="w-5 h-5 text-warning" /> Pontuação Geral </CardTitle> </CardHeader> <CardContent className="h-[calc(100%-60px)]"> <ResponsiveContainer width="100%" height="100%"> <RechartsPieChart> <Pie data={pieData} cx="50%" cy …
+  ```
+- **validarLance(entrada: { valor: number; melhorLance: number; fornecedorId?: string | null; dataEncerramento?: string | null; agora?: D)** — `src/components/licitacoes/ReverseAuctionRoom.tsx`
+  ```
+  const { valor, melhorLance, fornecedorId, dataEncerramento } = entrada; const agora = entrada.agora ?? new Date(); if (!fornecedorId) { return { ok: false, motivo: 'Selecione o fornecedor que esta lancando.' }; } if (dataEncerramento) { const fim = new Date(dataEncerramento); if (!Number.isNaN(fim.getTime()) && agora > fim) { return { ok: false, motivo: 'Leilao encerrado: nao e mais possivel enviar lances.' }; } } if (!Number.isFinite(valor) || valor <= 0) { return { ok: false, motivo: 'Informe …
   ```
 - **applyAdvancedFilters(pagamentos: Pagamento[], filters: PagamentoFiltersState)** — `src/components/pagamentos/PagamentoAdvancedFilters.tsx`
   ```
@@ -1595,7 +1608,7 @@ _nenhum item encontrado_
   ```
 - **GerarOrdem()** — `src/pages/gerar-ordem/GerarOrdem.tsx`
   ```
-  { const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get("solicitacao"); const cotacaoId = searchParams.get("cotacao"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(""); const [mensagemEmail, setMensagemEmail] = useState(""); const [assuntoEm
+  const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get("solicitacao"); const cotacaoId = searchParams.get("cotacao"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(""); const [mensagemEmail, setMensagemEmail] = useState(""); const [assuntoEmail, setAssuntoEmail] = useState(""); const [frete, setFrete] = useState …
   ```
 - **gerarMensagemWhatsApp()** — `src/pages/gerar-ordem/GerarOrdem.tsx`
   ```
@@ -1799,6 +1812,7 @@ _nenhum item encontrado_
 | `CLEAR_FILTERS_DESCRIPTION` | `"Limpar filtros (tela atual)"` | `src/features/layout/components/KeyboardShortcutsDialog.tsx` |
 | `MAX_HISTORY_ITEMS` | `10` | `src/features/layout/components/search/searchConfig.ts` |
 | `DEFAULT_TRANSITION` | `"blur-scale"` | `src/features/layout/transitions/config.ts` |
+| `TENTATIVAS_NUMERO_PEDIDO` | `3` | `src/features/pedidos/hooks/usePedidos.ts` |
 | `SEM_PERMISSAO` | `'sem permissão para alterar esta(s) solicitação(ões)'` | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
@@ -2597,18 +2611,18 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4034 testes em 335 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4100 testes em 341 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `src/components/accessibility/__tests__/accessibilityHelpers.test.ts` | 66 | defaultSettings · has fontSize of 100 · has lineSpacing of 1.5 · has letterSpacing of 0 … |
 | `src/features/layout/components/search/__tests__/searchConfig.test.ts` | 61 | fuseOptions · isCaseSensitive is false · includeScore and includeMatches are true · threshold is 0.4 … |
+| `src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts` | 61 | getTipoLabel · maps %s → %s · returns the raw value for unknown tipo · buildWhatsAppMessage … |
 | `src/lib/__tests__/dbMapping.test.ts` | 59 | dbMapping · nullToUndefined · converts null to undefined · passes through undefined … |
 | `src/stores/__tests__/undoStore.test.ts` | 58 | undoStore · initial state · starts with empty stacks · has maxActions = 10 … |
 | `src/pages/recebimento/__tests__/recebimentoHelpers.test.ts` | 56 | OFFLINE_STORAGE_KEY · is a non-empty string · equals  · uses kebab-case (no spaces, no underscores) … |
 | `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 56 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
 | `src/lib/__tests__/clearFiltersShortcut.test.ts` | 55 | DEFAULT_CLEAR_FILTERS_SHORTCUT · uses key  · requires ctrl · requires shift … |
-| `src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts` | 55 | getTipoLabel · maps %s → %s · returns the raw value for unknown tipo · buildWhatsAppMessage … |
 | `src/stores/__tests__/kpiTargetsStore.test.ts` | 53 | kpiTargetsStore · initial state · has 8 default targets · all default targets are enabled … |
 | `src/hooks/__tests__/hookConstants.test.ts` | 52 | solicitacoesStatusOptions · has 7 status options · covers all expected status values · every option has value, label, color … |
 | `src/stores/__tests__/buyerAlertsStore.test.ts` | 49 | buyerAlertsStore · initial state · starts with empty targets · starts with empty alerts … |
@@ -2653,6 +2667,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/queryClientConstants.test.ts` | 23 | DEFAULT_STALE_TIME · is 30 seconds in milliseconds · is a positive number · REFERENCE_STALE_TIME … |
 | `src/pages/aprovacoes/__tests__/aprovacoesData.test.ts` | 23 | inicioDaJanela · recua o numero de meses do periodo escolhido · cai em 6 meses quando o periodo nao e conhecido · dentroDaJanela recusa data vazia, invalida e anterior ao corte … |
 | `src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts` | 22 | generateQuotesFromSuppliers · passes product name and quantity through · returns one quote per supplier · quotes are sorted by totalPrice ascending when prices exist … |
+| `src/components/licitacoes/__tests__/salaLeilaoLance.test.ts` | 22 | validarLance — J11-16 fornecedor explicito · sem fornecedor escolhido o lance e recusado · com fornecedor escolhido e valor menor o lance passa · validarLance — J11-19 encerramento … |
 | `src/lib/__tests__/imageCompression.test.ts` | 22 | formatBytes · returns  · formats bytes under 1 KB as  · formats exactly 1 KB … |
 | `src/lib/__tests__/queryClient.test.ts` | 22 | stale-time constants · DEFAULT_STALE_TIME is 30 seconds (30_000 ms) · REFERENCE_STALE_TIME is 5 minutes (300_000 ms) · STATIC_STALE_TIME is 30 minutes (1_800_000 ms) … |
 | `src/pages/buyer/__tests__/buyerDashboardHelpers.test.ts` | 22 | COLORS · has 4 color values · all values are non-empty strings · first color is the CSS variable primary … |
@@ -2697,6 +2712,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/haptics.test.ts` | 14 | haptics · light() calls navigator.vibrate(10) · medium() calls navigator.vibrate(25) · success() calls navigator.vibrate([10, 50, 10]) … |
 | `supabase/functions/_shared/notifications.test.ts` | 14 | insertNotification resolve tenant por user_id, nao pela PK · insertNotification nao consulta profiles quando tenant_id vem na origem · insertNotification devolve sem_tenant quando o perfil nao tem tenant · insertNotificationsBatch resolve tenants por user_id … |
 | `src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx` | 13 | SupplierIntelligenceConsole — nenhuma métrica inventada · não renderiza eixo de  · declara no subtítulo a conta que o código executa e diz que previsão de preço não existe · não promete mais do que garante: sem  … |
+| `src/hooks/__tests__/useCatalogoPim.congelamento.test.ts` | 13 | buscarProdutoPorIdEstrito — codigo no fornecedor e por variante · filtra tambem por pim_variant_id quando a solicitacao tem variante · sem variante na solicitacao, nao inventa filtro de variante · variante vazia/nula nao entra como filtro … |
 | `src/i18n/__tests__/locales.test.ts` | 13 | chaves que a tela do catalogo usa existem de verdade · pt, en e es trazem catalog.title, catalog.subtitle e common.new com texto real · CatalogoProdutos.tsx chama exatamente essas chaves (senao elas ficam mortas) · pt, en e es cobrem as mesmas chaves … |
 | `src/lib/__tests__/logger.fuzz.test.ts` | 13 | logger (frontend) — fuzz & property · não lança para mensagens exóticas em nenhum nível válido · não lança quando o nível é chamado com API válida mas contexto exótico · níveis inválidos não quebram — chamador não deve conseguir invocar … |
 | `src/lib/__tests__/negotiationOutreach.test.ts` | 13 | normalizarTelefone · prefixa 55 em celular de 11 digitos · nao duplica o 55 quando ja veio com pais · rejeita telefone curto demais … |
@@ -2723,6 +2739,7 @@ _nenhum item encontrado_
 | `src/pages/recebimento/__tests__/recebimentoSync.test.tsx` | 10 | J6-19 - dois conferentes no mesmo pedido · nao apaga a quantidade que o outro recebedor acabou de gravar · grava quando a quantidade no banco e a mesma que a tela abriu · J6-16 - sync offline do recebimento … |
 | `src/tests/integration/contract-validation.test.ts` | 10 | Edge Function Contract Tests · Negotiation Workflow · should pass with valid data · should reject payload without cotacoes … |
 | `src/tests/integration/supabase-db.test.ts` | 10 | Supabase: schema versionado nas migrations (sem rede) · as tabelas do fluxo existem em supabase/migrations · approval_workflows declara as colunas esperadas · approval_steps declara as colunas esperadas … |
+| `src/tests/security/leilao-reverso-trava-no-banco.test.ts` | 10 | leilão reverso: regras no banco (20261204013000) · cobra valor_lance > 0 por CHECK na tabela · instala o gatilho de lance nas três portas de escrita de licitacao_lances · recusa lance que não melhora o melhor atual, sem confiar no cache de licitacoes … |
 | `supabase/functions/_shared/actionUrl.test.ts` | 10 | os formatos reais de producao passam · ausente, nulo e vazio viram null, nao erro · URL absoluta de host de fora e recusada na gravacao · protocolo perigoso e recusado … |
 | `src/components/accessibility/__tests__/skipLinks.test.tsx` | 9 | os links de pular levam a alvos que existem · so oferece conteudo principal e navegacao, sem link morto de busca · todo href de pular aponta para um id que alguma tela declara · cada breakpoint tem exatamente uma navegacao alcancavel … |
 | `src/components/compras/__tests__/cotacaoManualCampos.test.tsx` | 9 | CotacaoManualModal entrega os campos que coleta · grava a condicao escolhida por extenso, sem achatar 45 e 60 dias em  · leva validade e observacoes no payload, com o fornecedor do cadastro · nao manda string vazia de validade nem de observacoes … |
@@ -2773,6 +2790,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/janelaAnalitica.test.ts` | 7 | inicioDaJanelaAnalitica (etapa 216) · a janela e de 12 meses · volta exatamente 12 meses · atravessa a virada do ano … |
 | `src/lib/__tests__/storageFiles.test.ts` | 7 | storageFiles · monta o caminho {tenant}/{usuário}/... exigido pelas policies · aceita o caminho salvo (formato atual) · extrai o caminho da URL pública antiga do mesmo bucket … |
 | `src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx` | 7 | aba de monitoramento de workflows lê o banco · mostra carregando enquanto a consulta não responde · mostra o erro do banco em vez de lista vazia quando a RLS nega o SELECT · mostra vazio honesto quando a consulta volta com zero linhas … |
+| `src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx` | 7 | GerarOrdem — congelamento fiscal (J10-17) · produto com NCM, IPI e codigo do fornecedor libera a emissao · consulta o PIM pela variante da solicitacao, nao so pelo produto · produto achado SEM NCM bloqueia a OC e diz o que falta … |
 | `src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts` | 7 | rotuloCondicaoPagamento (QA J4-12) · usa a condicao da cotacao quando existe · sem condicao, diz que nao foi informada em vez de inventar uma · documentos que vao ao fornecedor nao cravam a condicao (QA J4-12) … |
 | `src/pages/historico/__tests__/historicoColors.test.ts` | 7 | COLORS · is an array · has 5 color entries · every entry is a non-empty string … |
 | `supabase/functions/_shared/security.timing.test.ts` | 7 | timingSafeEqualStr: iguais, diferentes e comprimentos distintos · verifyCronSecret aceita so o CRON_SECRET exato · verifyCronSecret sem CRON_SECRET aceita a service role key exata · verifyCronSecret sem nenhum segredo configurado e fail-closed … |
@@ -2863,6 +2881,7 @@ _nenhum item encontrado_
 | `src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx` | 4 | ChatArea - nome acess\u00edvel dos controles s\u00f3-\u00edcone · nomeia as a\u00e7\u00f5es do cabe\u00e7alho do contato · nomeia as a\u00e7\u00f5es do compositor de mensagem · n\u00e3o deixa nenhum bot\u00e3o do chat sem nome acess\u00edvel |
 | `src/features/pedidos/__tests__/exclusaoPedido.test.ts` | 4 | regra de exclusao de pedido · libera so o que ainda nao entrou no ciclo de recebimento · bloqueia a selecao inteira quando um pedido em andamento esta junto · a mensagem de exclusao parcial diz quantos sobraram e por que |
 | `src/features/pedidos/hooks/__tests__/usePedidos.itensFalha.test.tsx` | 4 | usePedidos - pedido nao pode ficar sem itens (etapa 170) · avisa que os itens NAO foram gravados quando o banco recusa o insert · segue com sucesso quando os itens foram gravados · registra em log o pedido criado sem lista de itens |
+| `src/features/pedidos/hooks/__tests__/usePedidos.numeroEmCorrida.test.tsx` | 4 | usePedidos - numero de pedido em corrida entre compradores (J4-05) · grava a OC com outro numero quando o numero gerado ja foi usado por outro comprador · desiste depois de 3 tentativas quando a colisao nao passa, sem loop infinito · sem colisao, grava na primeira tentativa |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx` | 4 | useSolicitacoes — escrita negada pelo RLS · updateSolicitacao com 0 linhas afetadas retorna false e mostra erro · bulkUpdateStatus e bulkDelete com 0 linhas afetadas retornam false · updateSolicitacao com linha afetada continua retornando true |
 | `src/hooks/__tests__/useApprovalWorkflow.alcadaFonteUnica.test.tsx` | 4 | useApprovalWorkflow · escolha de alcada (NEG-15) · usa a regra devolvida pela RPC quando ela e da empresa do usuario · ignora id devolvido pela RPC que nao esta na lista da empresa do usuario · nao escolhe regra por conta propria quando a RPC nao devolve nada |
 | `src/hooks/__tests__/useDevolucoes.exclusao.test.tsx` | 4 | guarda de exclusao de devolucao · recusa excluir devolucao que ja gerou credito · recusa excluir devolucao marcada como credito_emitido mesmo sem contagem · exclui devolucao sem credito |
@@ -2873,6 +2892,7 @@ _nenhum item encontrado_
 | `src/pages/catalogo-spot/__tests__/spotCatalogTab.estoqueOrigem.test.tsx` | 4 | SpotCatalogTab / idade do estoque (INT-11) · estoque recem-sincronizado mostra a data e nao avisa de defasagem · estoque parado ha mais de 45 min avisa que as quantidades podem estar velhas · sem estoque em cache nao inventa data nem aviso |
 | `src/pages/catalogo-xbz/__tests__/xbzBusca.test.ts` | 4 | normalizeBusca / isBuscaValida · não substitui termo vazio pelo antigo hack  · apara espaços e limita a 100 caracteres · exige ao menos ${XBZ_BUSCA_MIN} caracteres após aparar |
 | `src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx` | 4 | ConfiguracoesCentroCusto · codigo unico (VAL-09) · barra o codigo ja usado e diz qual centro de custo o usa · traduz o 23505 quando o codigo existe em outra empresa · cria o centro de custo quando o codigo esta livre |
+| `src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx` | 4 | GerarOrdem - a cotacao vencedora manda, nao o ?cotacao= da URL (J4-24) · com ?cotacao= da perdedora, emite a OC para o fornecedor e o preco da vencedora · avisa na tela que o ?cotacao= divergente foi ignorado · sem ?cotacao= na URL nao ha aviso e a OC sai com a vencedora |
 | `src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx` | 4 | acao de excluir na lista de pedidos · some quando o pedido selecionado ja entrou no ciclo de recebimento · continua disponivel para pedido pendente · some na selecao mista de pendente com entregue |
 | `src/pages/pedidos/__tests__/pedidosA11y.test.tsx` | 4 | Pedidos - a\u00e7\u00e3o de linha acess\u00edvel por teclado · nomeia o bot\u00e3o s\u00f3-\u00edcone da linha com o pedido que ele abre · abre o detalhe do pedido ao clicar no bot\u00e3o da linha · preserva o clique na linha inteira para quem usa mouse |
 | `src/pages/pedidos/__tests__/pedidosExportacao.test.ts` | 4 | exportacao de pedidos · usa o conjunto canonico de colunas em vez de lista vazia · o objeto exportado declara todas as chaves de pedidoColumns · nao anuncia sucesso quando nao ha pedido para exportar |
@@ -2895,13 +2915,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts` | 3 | pre-check de CNPJ do fornecedor e por empresa (QA J9-04) · filtra por tenant_id junto com o cnpj · nao consulta sem empresa resolvida |
 | `src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx` | 3 | saveDelegation grava categorias_permitidas como jsonb array · manda array, nao string JSON, na criacao · delegacao sem categoria vira [] e nao a string  |
 | `src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx` | 3 | useApprovalWorkflow · checkEscalations (HK-04) · grava organization_id na etapa do aprovador escalado · nao cria etapa quando outro navegador ja escalou o mesmo workflow |
-| `src/hooks/__tests__/useDevolucoes.credito.test.tsx` | 3 | useDevolucoes · credito do fornecedor (NEG-12) · nao deixa a devolucao em credito_emitido quando o credito nao grava · grava o credito com o valor da devolucao e so entao avisa sucesso |
-| `src/hooks/__tests__/useImageCompression.test.ts` | 3 | useAutoImageCompression · should process image files when input changes · should ignore non-image files |
-| `src/hooks/__tests__/useLicitacoes.createEvent.test.tsx` | 3 | useSourcingEvents.createEvent (VAL-01) · grava numero sequencial e owner_id junto do evento · usa fallback com prefixo SRC quando o RPC nao devolve numero |
-| `src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx` | 3 | usePrefetch · solicitacoes (HK-01) · preenche a chave que a listagem consome, com o formato { data, totalCount } · nao grava mais a chave curta de 13 posicoes |
-| `src/hooks/__tests__/usePurchaseHistory.slaPorPedido.test.tsx` | 3 | usePurchaseHistory — SLA e desconto contados por pedido · conta entregas por pedido, filtra status e declara o que foi descartado · sem pedido entregue com as duas datas, onTimeRateMeasured é null (não 0%) |
-| `src/hooks/__tests__/useRealPushNotifications.test.tsx` | 3 | useRealPushNotifications — aviso honesto de push (etapa 288) · sem VITE_VAPID_PUBLIC_KEY nao anuncia sucesso · com a chave publica e inscricao existente anuncia sucesso |
-| … +35 linhas — lista completa em `context.json` | | |
+| … +41 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2986,6 +3000,9 @@ _nenhum item encontrado_
 | tem `data_entrega` **e** `data_previsao`; está no prazo quando a entrega não | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
 | passou da previsão. Pedido sem previsão não vira "no prazo" nem "atrasado" — | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
 | taxa de entrega de cada fornecedor do ranking. Mantendo a regra neste módulo, | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
+| * J11-16/J11-19/J11-27: regra unica de aceite do lance, usada tanto pelo | `src/components/licitacoes/ReverseAuctionRoom.tsx` |
+| primeiro tick) porque e' ele que bloqueia o envio, nao apenas o texto. | `src/components/licitacoes/ReverseAuctionRoom.tsx` |
+| ele o prazo entra na validacao, senao a tela so reavaliaria em novo input. | `src/components/licitacoes/ReverseAuctionRoom.tsx` |
 | Permission Section */} | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | 0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara. | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | e interativo e nao deve entrar na ordem de tabulacao. | `src/components/pagamentos/PagamentoMobileCard.tsx` |
@@ -3030,6 +3047,7 @@ _nenhum item encontrado_
 | null = faixa aberta (sem limite superior) */ | `src/hooks/useCatalogoPim.ts` |
 | origem da regra, ex: 'spot_customization' */ | `src/hooks/useCatalogoPim.ts` |
 | Quem congela dado fiscal na OC (NCM, IPI, codigo do fornecedor) nao pode | `src/hooks/useCatalogoPim.ts` |
+| eles a referencia difere). Filtrar so por produto com `limit: 1` congelava | `src/hooks/useCatalogoPim.ts` |
 | Baseado em deadline absoluto: imune a throttling de aba em background. | `src/hooks/useCooldown.ts` |
 | SLA vem de RPC propria (get_compras_sla_metrics). Falha aqui nao pode | `src/hooks/useDashboardKPIs.ts` |
 | ciclo. `reposicao` (fornecedor manda peca nova) e `reembolso`/`desconto_futuro` (o item | `src/hooks/useDevolucoes.ts` |
@@ -3238,8 +3256,4 @@ _nenhum item encontrado_
 | SECURITY: Explicit token validation required when verify_jwt=false | `supabase/functions/spot-proxy/index.ts` |
 | M-05: rate limit uniforme por usuário (60 req/min). | `supabase/functions/spot-proxy/index.ts` |
 | Linha que deve ter `last_used_at` renovado. */ | `supabase/functions/spot-proxy/sessions.ts` |
-| o index num teste subiria um servidor. Aqui a regra fica testavel sozinha. | `supabase/functions/spot-proxy/tenantPedido.ts` |
-| por ele nao traz empresa. Mesma regra de `spot-api/index.ts:103`: so resolve | `supabase/functions/spot-proxy/tenantPedido.ts` |
-| Falha ao consultar nao pode derrubar a sincronizacao de pedidos. | `supabase/functions/spot-proxy/tenantPedido.ts` |
-| versões diferentes da lib; `SupabaseClientLike` é o mínimo usado). | `supabase/functions/telemetry/index.ts` |
-| … +11 linhas — lista completa em `context.json` | |
+| … +15 linhas — lista completa em `context.json` | |

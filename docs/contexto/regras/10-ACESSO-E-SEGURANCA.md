@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `cfe4156946` · branch `main` · 2026-12-03 18:57 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1d73ce27d4` · branch `main` · 2026-12-03 19:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -184,7 +184,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = nenhuma migration do repo liga ou desliga RLS nessa tabela (ex.: tabela conhecida só pelo arquivo de tipos) — NÃO VERIFICADO; política listada numa linha `não encontrado` só vale se o RLS estiver ligado no banco real.
 
-## Onde o RLS é IGNORADO (service_role) — 56 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 57 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -199,6 +199,7 @@
 - `scripts/supabase_snapshot/snapshot.py`
 - `scripts/supabase_snapshot/test_snapshot.py`
 - `src/tests/integration/supabase-db.test.ts`
+- `src/tests/security/leilao-reverso-trava-no-banco.test.ts`
 - `supabase/functions/_shared/idempotency.ts`
 - `supabase/functions/_shared/logLevel.ts`
 - `supabase/functions/_shared/logger.fuzz.test.ts`
@@ -322,6 +323,7 @@
 - `get_user_grupo_id`
 - `get_user_role`
 - `grant_tenant_access_on_insert`
+- `guard_licitacao_lance`
 - `guard_pedido_exige_solicitacao_aprovada`
 - `guard_profile_org_change`
 - `handle_new_user`
