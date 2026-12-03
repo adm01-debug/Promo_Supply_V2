@@ -18,6 +18,8 @@ export interface LegacySolicitacao {
   fornecedorSelecionado?: string;
   valorUnitario?: number;
   valorTotal?: number;
+  /** Motivo de triagem vinda do banco (`solicitacoes.triagem_motivo`). */
+  triagemMotivo?: string | null;
   cotacoes?: LegacyCotacao[];
   createdAt: string;
   costCenterName?: string;

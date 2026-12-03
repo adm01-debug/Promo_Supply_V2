@@ -125,6 +125,7 @@ export async function fetchSolicitacoesData(userId: string | undefined, organiza
     .select(`
       id, numero, titulo, descricao, tipo, status, prioridade,
       valor_estimado, quantidade, unidade, data_necessidade,
+      triagem_motivo,
       departamento, centro_custo, cost_center_id, categoria_id, fornecedor_id,
       justificativa, solicitante_id, aprovador_id, organization_id, tenant_id,
       created_at, updated_at,

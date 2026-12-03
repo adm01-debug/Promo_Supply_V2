@@ -14,6 +14,13 @@
  *    com o cliente, entao entra na frente do pedido de reposicao comum.
  *  - `external_ref` = os_id. Chave de idempotencia: reenvio do dispatcher nao
  *    pode gerar uma segunda solicitacao de compra para a mesma OS.
+ *  - `valor_estimado` so quando a origem manda valor NUMERICO. O pedido do
+ *    Promo Champions chega aqui sem valor (so texto livre) e a solicitacao
+ *    nascia sem estimativa nenhuma: sem valor o trigger
+ *    auto_approve_low_value_solicitacao nao decide, a alcada nao decide e a
+ *    solicitacao fica pendente para sempre na fila do comprador. Por isso
+ *    `valor_estimado: 0` e' proibido -- zero significa "de graca", nao
+ *    "nao sei".
  */
 
 export interface OsPayload {
@@ -31,6 +38,10 @@ export interface OsPayload {
   source?: unknown;
   tenant_id?: unknown;
   solicitante_email?: unknown;
+  valor_estimado?: unknown;
+  valor_total?: unknown;
+  valor?: unknown;
+  total?: unknown;
 }
 
 export interface OsEventBody {
@@ -70,6 +81,18 @@ function quantidade(value: unknown): number {
   return Math.max(1, Math.round(n));
 }
 
+/**
+ * Valor em reais. Aceita numero e string numerica; devolve null quando nao veio
+ * ou quando nao e' positivo -- `0` nunca e' estimativa (ver comentario do topo).
+ */
+function valorReais(...candidatos: unknown[]): number | null {
+  for (const bruto of candidatos) {
+    const n = typeof bruto === "number" ? bruto : Number(bruto);
+    if (Number.isFinite(n) && n > 0) return Number(n.toFixed(2));
+  }
+  return null;
+}
+
 function isoDate(value: unknown): string | null {
   const raw = text(value, 40);
   if (!raw) return null;
@@ -89,6 +112,8 @@ export interface SolicitacaoDraft {
   quantidade: number;
   unidade: string;
   data_necessidade: string | null;
+  /** null = a origem nao mandou valor; a alcada e o auto-aprova nao decidem. */
+  valor_estimado: number | null;
   observacoes: string;
   tenant_id: string;
   external_ref: string;
@@ -174,6 +199,12 @@ export function buildSolicitacaoDraft(
     quantidade: qtd,
     unidade: text(payload.unidade, 20) ?? "un",
     data_necessidade: isoDate(payload.prazo_entrega),
+    valor_estimado: valorReais(
+      payload.valor_estimado,
+      payload.valor_total,
+      payload.valor,
+      payload.total,
+    ),
     observacoes: observacoesPartes.join(" | ").slice(0, 2000),
     tenant_id: opts.tenantId,
     external_ref: osId,

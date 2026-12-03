@@ -21,6 +21,15 @@ import {
 
 interface SolicitacaoCardProps {
   solicitacao: Solicitacao;
+  /**
+   * A origem externa nao mandou valor estimado. Sem valor, a alçada e o
+   * auto-aprova nao decidem e a solicitacao fica pendente para sempre: o card
+   * precisa dizer isso, e nao exibir "Total: R$ 0,00" como se a compra fosse
+   * gratuita. Marcado pela coluna `solicitacoes.triagem_motivo`.
+   */
+  valorEstimadoAusente?: boolean;
+  /** Corrigir o valor de um pedido que chegou sem estimativa. */
+  onInformarValor?: () => void;
   selectable?: boolean;
   selected?: boolean;
   onSelectChange?: (selected: boolean) => void;
@@ -90,6 +99,8 @@ const statusActions: Record<string, {
 
 export const SolicitacaoCard = ({ 
   solicitacao, 
+  valorEstimadoAusente = false,
+  onInformarValor,
   selectable = false,
   selected = false,
   onSelectChange,
@@ -275,6 +286,28 @@ export const SolicitacaoCard = ({
             </div>
 
             <p className="text-sm font-medium text-zinc-100 mb-4 line-clamp-2 leading-relaxed">{solicitacao.produto}</p>
+
+            {valorEstimadoAusente && (
+              <div className="mb-4 flex items-start gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-2">
+                <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0 text-amber-400" />
+                <div className="flex-1">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
+                    Pedido chegou sem valor estimado — sem valor ele não entra na alçada
+                  </p>
+                  {onInformarValor && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={(e) => { e.stopPropagation(); onInformarValor(); }}
+                      className="mt-1 h-7 px-2 text-[10px] font-black uppercase tracking-widest text-amber-200 hover:bg-amber-500/10 hover:text-white"
+                      aria-label={`Informar valor estimado da solicitação ${solicitacao.itemNumber}`}
+                    >
+                      Informar valor
+                    </Button>
+                  )}
+                </div>
+              </div>
+            )}
             
             <div className="flex flex-wrap items-center gap-4 text-[10px] font-black uppercase tracking-widest text-zinc-500">
               <span className="text-zinc-300">{solicitacao.quantidade} UNITS</span>

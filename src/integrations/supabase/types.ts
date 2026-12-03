@@ -5667,6 +5667,8 @@ export type Database = {
           tenant_id: string
           tipo: string
           titulo: string
+          triagem_em: string | null
+          triagem_motivo: string | null
           unidade: string | null
           updated_at: string
           valor_aprovado: number | null
@@ -5702,6 +5704,8 @@ export type Database = {
           tenant_id: string
           tipo?: string
           titulo: string
+          triagem_em?: string | null
+          triagem_motivo?: string | null
           unidade?: string | null
           updated_at?: string
           valor_aprovado?: number | null
@@ -5736,6 +5740,8 @@ export type Database = {
           tenant_id?: string
           tipo?: string
           titulo?: string
+          triagem_em?: string | null
+          triagem_motivo?: string | null
           unidade?: string | null
           updated_at?: string
           valor_aprovado?: number | null

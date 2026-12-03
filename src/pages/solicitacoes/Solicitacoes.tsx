@@ -77,6 +77,8 @@ const Solicitacoes = () => {
   const [advancedFilters, setAdvancedFilters] = useState<AdvancedFilters>(initialFilters);
   const [viewMode, setViewMode] = useState<'list' | 'kanban'>('kanban');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  /** Pedido sem valor estimado em correcao (abre o modal no modo "informar valor"). */
+  const [corrigindoValor, setCorrigindoValor] = useState<{ id: string; valorEstimado: number | null } | null>(null);
 
   const accountDefaults = useMemo(() => ({
     searchTerm: "", statusFilter: "todas", tipoFilter: "todos",
@@ -383,7 +385,7 @@ const Solicitacoes = () => {
                   <List className="w-4 h-4" /> LIST
                 </Button>
               </div>
-              <NovaSolicitacaoModal onSuccess={refetch} />
+              <NovaSolicitacaoModal onSuccess={refetch} solicitacaoParaCorrigir={corrigindoValor} />
             </div>
           </div>
 
@@ -522,6 +524,8 @@ const Solicitacoes = () => {
                       <SolicitacaoCard 
                         key={s.id} 
                         solicitacao={s} 
+                        valorEstimadoAusente={s.triagemMotivo === 'pedido_externo_sem_valor'}
+                        onInformarValor={() => setCorrigindoValor({ id: s.id, valorEstimado: s.valorTotal ?? null })}
                         selectable
                         selected={selectedIds.has(s.id)}
                         onSelectChange={(selected) => handleSelectChange(s.id, selected)}

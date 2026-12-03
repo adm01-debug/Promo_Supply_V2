@@ -120,11 +120,18 @@ export const motivoParaNaoEnviarSolicitacao = (
   return null;
 };
 
-export function NovaSolicitacaoModal({ onSuccess }: { onSuccess?: () => void }) {
+export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { onSuccess?: () => void; solicitacaoParaCorrigir?: { id: string; valorEstimado: number | null } | null }) {
   const { user, organizationId, tenantId, availableEmpresas, selectedEmpresaId } = useAuth();
   const empresas = useMemo(() => montarEmpresas(availableEmpresas), [availableEmpresas]);
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(1);
+  /**
+   * Corrigindo uma solicitacao existente (ex.: pedido que chegou sem valor
+   * estimado e por isso nunca entra na alçada). Sem id o modal so cria.
+   */
+  const [corrigindo, setCorrigindo] = useState<{ id: string; valorEstimado: number | null } | null>(null);
+  const [salvandoValor, setSalvandoValor] = useState(false);
+  const [valorCorrecao, setValorCorrecao] = useState('0,00');
   const [formData, setFormData] = useState<NovaSolicitacaoData>(() => {
     try {
       const saved = localStorage.getItem('nova_solicitacao_draft');
@@ -414,8 +421,91 @@ export function NovaSolicitacaoModal({ onSuccess }: { onSuccess?: () => void }) 
       setStep(1);
       setErrors({});
       setBudgetCheck(null);
+      setCorrigindo(null);
     }
   };
+
+  // Aberto pelo comprador a partir de um pedido sem valor: o modal vira a tela
+  // de correcao daquela solicitacao (so o valor, que e' o que falta).
+  useEffect(() => {
+    if (!solicitacaoParaCorrigir) return;
+    setCorrigindo(solicitacaoParaCorrigir);
+    setValorCorrecao(
+      solicitacaoParaCorrigir.valorEstimado != null
+        ? solicitacaoParaCorrigir.valorEstimado.toFixed(2).replace('.', ',')
+        : '',
+    );
+    setOpen(true);
+  }, [solicitacaoParaCorrigir]);
+
+  const salvarValorDaCorrecao = async () => {
+    if (!corrigindo) return;
+    const valor = Number(valorCorrecao.replace(/\./g, '').replace(',', '.'));
+    // A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00.
+    if (!Number.isFinite(valor) || valor <= 0) {
+      toast.error('Informe um valor maior que zero.');
+      return;
+    }
+    setSalvandoValor(true);
+    try {
+      const { error } = await supabase
+        .from('solicitacoes')
+        .update({ valor_estimado: valor, triagem_motivo: null, triagem_em: null })
+        .eq('id', corrigindo.id);
+      if (error) throw error;
+      toast.success('Valor registrado. A aprovação foi recalculada pela alçada.');
+      handleOpenChange(false);
+      onSuccess?.();
+    } catch (err) {
+      logger.error('NovaSolicitacaoModal: falha ao gravar valor de triagem', { erro: String(err) });
+      toast.error('Não foi possível gravar o valor. Tente novamente.');
+    } finally {
+      setSalvandoValor(false);
+    }
+  };
+
+  if (corrigindo) {
+    return (
+      <Dialog open={open} onOpenChange={handleOpenChange}>
+        <DialogContent aria-describedby="dialog-desc" className="w-[95vw] max-w-lg p-0 bg-[#0a0a0f] border-white/5 rounded-[2.5rem] overflow-hidden backdrop-blur-3xl shadow-2xl">
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500" />
+          <DialogHeader className="p-8 pb-4">
+            <DialogTitle className="text-xl font-black text-white tracking-tighter uppercase font-mono">
+              Informar valor estimado
+            </DialogTitle>
+          </DialogHeader>
+          <div className="px-8 pb-8 space-y-4">
+            <p id="dialog-desc" className="text-xs text-zinc-400 leading-relaxed">
+              Este pedido chegou sem valor estimado. Sem valor, a compra não pode ser aprovada
+              automaticamente nem seguir a alçada — ela fica parada na fila.
+            </p>
+            <div className="space-y-2">
+              <Label htmlFor="valor-triagem" className="text-[10px] font-black uppercase tracking-widest text-zinc-500">
+                Valor estimado (R$)
+              </Label>
+              <input
+                id="valor-triagem"
+                inputMode="decimal"
+                value={valorCorrecao}
+                onChange={(e) => setValorCorrecao(e.target.value)}
+                placeholder="0,00"
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white font-mono"
+              />
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <Button variant="ghost" onClick={() => handleOpenChange(false)} disabled={salvandoValor}>
+                Cancelar
+              </Button>
+              <EliteButton onClick={salvarValorDaCorrecao} disabled={salvandoValor}>
+                {salvandoValor ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
+                Gravar valor
+              </EliteButton>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    );
+  }
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
