@@ -1,10 +1,10 @@
 import { useState, useMemo } from 'react';
 import { LucideIcon } from 'lucide-react';
-import { 
-  Sparkles, 
-  Lightbulb, 
-  TrendingUp, 
-  TrendingDown, 
+import {
+  Sparkles,
+  Lightbulb,
+  TrendingUp,
+  TrendingDown,
   ArrowRight,
   Zap,
   ShieldCheck,
@@ -159,7 +159,7 @@ export const DashboardInsights = () => {
                     {insight.description}
                   </p>
                 </div>
-                
+
                 <div className="mt-auto space-y-3">
                   <div className="p-2 rounded bg-background/50 border border-border/50">
                     <p className="text-[10px] font-semibold flex items-center gap-1">
