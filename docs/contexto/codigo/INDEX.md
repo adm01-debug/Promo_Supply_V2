@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4a5347dafd945bff71e09315eb2c330e9d79c208` (2026-12-03T11:02:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2b6d008a07b5a5fb317ae3ddeeb5636a558a8599` (2026-12-03T11:02:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (951), SQL (478), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (952), SQL (478), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1683 |
-| arquivos_codigo | 1028 |
-| linhas_codigo | 200640 |
+| arquivos_total | 1684 |
+| arquivos_codigo | 1029 |
+| linhas_codigo | 200715 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 147 |
 | migrations | 400 |
 | cron_jobs | 80 |
-| testes | 371 |
+| testes | 372 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 102 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (80), src/features (33)
 - hooks: src/hooks (62), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (267), co-localizado (*.test) (47), outro (47)
+- testes: co-localizado (__tests__) (268), co-localizado (*.test) (47), outro (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -323,17 +323,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (206)
+- docs/qa/05-PROGRESSO.md (205)
 - AGENTS.md (54)
 - src/integrations/supabase/types.ts (17)
 - bun.lock (12)
 - package.json (11)
 - src/hooks/useApprovalWorkflow.ts (10)
+- src/pages/solicitacoes/Solicitacoes.tsx (10)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/features/pedidos/hooks/usePedidos.ts (9)
 - src/hooks/useDevolucoes.ts (9)
 - src/pages/pedidos/Pedidos.tsx (9)
-- src/pages/solicitacoes/Solicitacoes.tsx (9)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (8)
 - src/hooks/usePagamentos.ts (8)
 - src/pages/catalogo-spot/useSpotCatalog.ts (8)
@@ -408,6 +408,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `2b6d008` fix(solicitacoes): acao do swipe deixa de confirmar aprovacao que nao gravava (#668)
 - 2026-12-03 `4a5347d` security(db): fecha o apagamento da trilha de auditoria de orcamento e financeira (#663)
 - 2026-12-03 `1bf5c1b` fix(contratos): tira a fachada da assinatura digital, que prometia valor juridico e nao gravava nada (#659)
 - 2026-12-02 `133c238` ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)
@@ -422,7 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `8ea0caa` fix(spot): tira o toast de erro que aparecia a cada carregamento do catalogo SPOT (#664)
 - 2026-12-02 `5703217` docs(seguranca): README e SECURITY param de prometer protecao que o projeto nao tem (#662)
 - 2026-12-02 `49024d2` docs(agentes): o apply de migration acontece no merge, nao por dispatch (#661)
-- 2026-12-02 `4b1a1d6` feat(auth): o login passa a exigir o segundo fator de quem tem MFA ativo (#658)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (267)",
+   "co-localizado (__tests__) (268)",
    "co-localizado (*.test) (47)",
    "outro (47)"
   ],
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(solicitacoes): acao do swipe deixa de confirmar aprovacao que nao gravava (#668)",
    "security(db): fecha o apagamento da trilha de auditoria de orcamento e financeira (#663)",
    "fix(contratos): tira a fachada da assinatura digital, que prometia valor juridico e nao gravava nada (#659)",
    "ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)",
-   "test(workflow-engine): fuzz não deixa fluxo real em produção se a edge regredir (#680)",
-   "fix(solicitacao): nao envia solicitacao quando a checagem de saldo falhou (#669)"
+   "test(workflow-engine): fuzz não deixa fluxo real em produção se a edge regredir (#680)"
   ]
  },
  "pr_template": null,

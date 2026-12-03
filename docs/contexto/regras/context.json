@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4a5347dafd945bff71e09315eb2c330e9d79c208",
+  "sha": "2b6d008a07b5a5fb317ae3ddeeb5636a558a8599",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 14:03 UTC",
-  "files_total": 1684,
-  "code_files": 1508,
-  "code_lines": 242843,
+  "generated_at": "2026-12-03 14:04 UTC",
+  "files_total": 1685,
+  "code_files": 1509,
+  "code_lines": 242918,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "67af6fde0e16d660",
+ "facts_hash": "b4159e94680a09d1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 485,
    ".sql": 478,
-   ".tsx": 466,
+   ".tsx": 467,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -33943,7 +33943,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 339,
+  "components_count": 340,
   "hooks": [
    {
     "name": "useContacts",
@@ -35038,8 +35038,8 @@
   },
   {
    "module": "src/components",
-   "files": 302,
-   "lines": 54514,
+   "files": 303,
+   "lines": 54587,
    "tables": [
     "approval_workflows",
     "blocked_countries",
@@ -36070,7 +36070,7 @@
   {
    "module": "src/pages",
    "files": 171,
-   "lines": 38019,
+   "lines": 38021,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -41431,10 +41431,6 @@
     "msg": ";\nimport { cn, formatCurrency } from "
    },
    {
-    "file": "src/components/compras/SolicitacaoCard.tsx",
-    "msg": "Request #${solicitacao.id} rejected"
-   },
-   {
     "file": "src/components/compras/SourcingHistoryConsole.tsx",
     "msg": "Nada para exportar"
    },
@@ -43453,6 +43449,10 @@
    {
     "file": "src/components/compras/SolicitacaoCard.tsx",
     "text": "`approval_history` nao pode aparecer como \"nenhum fluxo iniciado\" -- a tela"
+   },
+   {
+    "file": "src/components/compras/SolicitacaoCard.tsx",
+    "text": "swipe passa a existir somente quando ha handler de verdade por tras dela."
    },
    {
     "file": "src/components/compras/SupplierIntelligenceConsole.tsx",
@@ -61579,6 +61579,22 @@
    {
     "file": "src/components/compras/__tests__/solicitacaoCardA11y.test.tsx",
     "name": "n\\u00e3o deixa nenhum bot\\u00e3o do cart\\u00e3o sem nome acess\\u00edvel"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+    "name": "SolicitacaoCard - acoes do swipe (QA J1-29)"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+    "name": "nao oferece Aprovar, Rejeitar ou Arquivar quando nao ha handler que grave"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+    "name": "chama o handler real de aprovacao, sem confirmar nada por conta propria"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+    "name": "chama o handler real de rejeicao"
    },
    {
     "file": "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx",
@@ -101297,12 +101313,9 @@
   },
   "src/components/compras/SolicitacaoCard.tsx": {
    "path": "src/components/compras/SolicitacaoCard.tsx",
-   "lines": 403,
+   "lines": 411,
    "exports": [
     "const SolicitacaoCard"
-   ],
-   "errors": [
-    "Request #${solicitacao.id} rejected"
    ],
    "status_values": [
     {
@@ -101332,7 +101345,8 @@
     }
    ],
    "rule_comments": [
-    "`approval_history` nao pode aparecer como \"nenhum fluxo iniciado\" -- a tela"
+    "`approval_history` nao pode aparecer como \"nenhum fluxo iniciado\" -- a tela",
+    "swipe passa a existir somente quando ha handler de verdade por tras dela."
    ]
   },
   "src/components/compras/SolicitacaoKanban.tsx": {
@@ -102333,6 +102347,17 @@
     "nomeia o gatilho s\\u00f3-\\u00edcone do fluxo de aprova\\u00e7\\u00e3o",
     "mant\\u00e9m o r\\u00f3tulo textual do gatilho de contexto",
     "n\\u00e3o deixa nenhum bot\\u00e3o do cart\\u00e3o sem nome acess\\u00edvel"
+   ]
+  },
+  "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx": {
+   "path": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+   "lines": 65,
+   "is_test": true,
+   "tests": [
+    "SolicitacaoCard - acoes do swipe (QA J1-29)",
+    "nao oferece Aprovar, Rejeitar ou Arquivar quando nao ha handler que grave",
+    "chama o handler real de aprovacao, sem confirmar nada por conta propria",
+    "chama o handler real de rejeicao"
    ]
   },
   "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx": {
@@ -119583,7 +119608,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 579,
+   "lines": 581,
    "exports": [
     "default Solicitacoes"
    ],
@@ -129470,10 +129495,21 @@
   }
  },
  "git": {
-  "sha": "4a5347dafd945bff71e09315eb2c330e9d79c208",
+  "sha": "2b6d008a07b5a5fb317ae3ddeeb5636a558a8599",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "2b6d008",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(solicitacoes): acao do swipe deixa de confirmar aprovacao que nao gravava (#668)",
+    "files": [
+     "src/components/compras/SolicitacaoCard.tsx",
+     "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+     "src/pages/solicitacoes/Solicitacoes.tsx"
+    ]
+   },
    {
     "sha": "4a5347d",
     "date": "2026-12-03",
@@ -129811,44 +129847,12 @@
      "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql",
      "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql"
     ]
-   },
-   {
-    "sha": "f7e30a8",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(sistema): fecha RLS global, guard de workflow, paginacao e janela analitica (#645)",
-    "files": [
-     "AGENTS.md",
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "src/components/compras/PriceHistoryModal.tsx",
-     "src/components/compras/RiskHeatMap.tsx",
-     "src/components/pagamentos/PagamentoMobileCard.tsx",
-     "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
-     "src/hooks/__tests__/useXbzIntegration.cache.test.tsx",
-     "src/hooks/useSpotIntegration.ts",
-     "src/hooks/useXbzIntegration.ts",
-     "src/lib/__tests__/janelaAnalitica.test.ts",
-     "src/lib/__tests__/paginatedFetch.test.ts",
-     "src/lib/janelaAnalitica.ts",
-     "src/lib/paginatedFetch.ts",
-     "src/pages/catalogo-spot/CatalogoSpot.tsx",
-     "src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts",
-     "src/pages/catalogo-spot/spotHelpers.ts",
-     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
-     "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
-     "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
-     "supabase/functions/spot-proxy/index.ts",
-     "supabase/functions/xbz-proxy/index.ts",
-     "supabase/migrations/20261202040000_fecha_policies_globais.sql",
-     "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
-     "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    5
+    4
    ],
    [
     "src/components/compras/PendingApprovalsList.tsx",
@@ -129867,10 +129871,6 @@
     2
    ],
    [
-    "src/pages/catalogo-spot/CatalogoSpot.tsx",
-    2
-   ],
-   [
     ".gitignore",
     2
    ],
@@ -129879,8 +129879,16 @@
     2
    ],
    [
-    "docs/auditoria-revalidacao-2026-11-29.md",
-    2
+    "src/components/compras/SolicitacaoCard.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+    1
+   ],
+   [
+    "src/pages/solicitacoes/Solicitacoes.tsx",
+    1
    ],
    [
     "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
@@ -129920,10 +129928,6 @@
    ],
    [
     "src/components/compras/__tests__/formulariosRotulos.test.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
     1
    ]
   ]

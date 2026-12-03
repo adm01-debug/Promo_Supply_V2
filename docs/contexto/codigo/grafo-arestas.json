@@ -711,7 +711,6 @@
    "src/components/ui/popover.tsx",
    "src/features/solicitacoes/fluxoAprovacao.ts",
    "src/hooks/useMobileGestures.ts",
-   "src/lib/feedbackToast.ts",
    "src/lib/utils.ts",
    "src/types/legacyTypes.ts"
   ],

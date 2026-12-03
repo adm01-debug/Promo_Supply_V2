@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4a5347dafd` · branch `main` · 2026-12-03 14:03 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2b6d008a07` · branch `main` · 2026-12-03 14:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2397,7 +2397,6 @@ _nenhum item encontrado_
 | Produto necessário | `src/components/compras/PriceComparator.tsx` |
 | Quantidade inválida | `src/components/compras/PriceComparator.tsx` |
 | ; import { cn, formatCurrency } from  | `src/components/compras/SavingsGoalPanel.tsx` |
-| Request #${solicitacao.id} rejected | `src/components/compras/SolicitacaoCard.tsx` |
 | Nada para exportar | `src/components/compras/SourcingHistoryConsole.tsx` |
 | Sem base para análise | `src/components/compras/SourcingHistoryConsole.tsx` |
 | Sem base para varredura | `src/components/compras/SourcingHistoryConsole.tsx` |
@@ -2554,7 +2553,8 @@ _nenhum item encontrado_
 | Não foi possível desfazer a ação | `src/hooks/useGlobalUndo.ts` |
 | Não foi possível refazer a ação | `src/hooks/useGlobalUndo.ts` |
 | Erro no assistente:  | `src/hooks/useGuidedBuying.ts` |
-| … +315 linhas — lista completa em `context.json` | |
+| Resposta inválida do assistente | `src/hooks/useGuidedBuying.ts` |
+| … +314 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2575,7 +2575,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (3909 testes em 316 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3913 testes em 317 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2820,6 +2820,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx` | 4 | PendingApprovalsList - etapa de workflow escalado (QA J3-18/J3-19) · mostra o valor real, nao R$ 0,00 · mostra o numero da solicitacao, nao um pedaco do id do workflow · mostra quem pediu e a categoria, em vez de \ |
 | `src/components/compras/__tests__/pendingApprovalsHistorico.test.tsx` | 4 | PendingApprovalsList -  · mostra os eventos do workflow da aprovacao, nao os de outro workflow · lista os eventos mais recentes primeiro · sem eventos, diz que nao ha historico em vez de abrir um dialogo vazio |
 | `src/components/compras/__tests__/solicitacaoCardA11y.test.tsx` | 4 | SolicitacaoCard - nome acess\u00edvel dos controles · nomeia o gatilho s\u00f3-\u00edcone do fluxo de aprova\u00e7\u00e3o · mant\u00e9m o r\u00f3tulo textual do gatilho de contexto · n\u00e3o deixa nenhum bot\u00e3o do cart\u00e3o sem nome acess\u00edvel |
+| `src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx` | 4 | SolicitacaoCard - acoes do swipe (QA J1-29) · nao oferece Aprovar, Rejeitar ou Arquivar quando nao ha handler que grave · chama o handler real de aprovacao, sem confirmar nada por conta propria · chama o handler real de rejeicao |
 | `src/components/compras/contract/__tests__/replaceContractItems.test.ts` | 4 | replaceContractItems · insere os novos antes de apagar e preserva os recém-inseridos · não apaga os itens antigos quando o insert falha · sem itens novos apaga todos os itens do contrato |
 | `src/components/security/__tests__/MFASettings.saida.test.tsx` | 4 | MFASettings: a saida existe sempre que o portao estiver ligado · fator verificado com espelho em false ainda oferece Desativar · erro de leitura mostra erro, nunca  · sem fator nenhum a tela oferece ativar (e avisa que nao ha recuperacao) |
 | `src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx` | 4 | PasskeyManager - o que o usuario ve nao promete login sem senha · manda usar e-mail/senha e diz que a verificacao no servidor esta pendente · mantem o registro de passkey desabilitado enquanto o login nao funciona · nao afirma em nenhum lugar visivel que o usuario podera entrar sem senha |
@@ -2878,8 +2879,7 @@ _nenhum item encontrado_
 | `supabase/functions/erp-sync/idempotencia-escopo.test.ts` | 3 | erp-sync escopa a chave de idempotencia por usuario · erp-sync le e grava o cache sempre com o source escopado · erp-sync autentica antes de consultar o cache |
 | `supabase/functions/punchout-receive/fail-closed-catalogo.test.ts` | 3 | punchout-receive exige catalogo ativo · punchout-receive recusa catalogo sem shared secret configurado · punchout-receive responde 403 nos tres caminhos de recusa |
 | `tests-e2e/elite-validation.spec.ts` | 3 | Freight Quest E2E Excellence · Fluxo Crítico: Login e Navegação Segura · Consistência de Dados: Painel Administrativo de Telemetria |
-| `src/features/pedidos/hooks/__tests__/usePedidos.kpisInvalidados.test.tsx` | 2 | usePedidosKPIs - alcance do invalidate (etapa 190) · invalidar o prefixo [pedidos] refaz a consulta dos cartoes |
-| … +16 linhas — lista completa em `context.json` | | |
+| … +17 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -2939,6 +2939,7 @@ _nenhum item encontrado_
 | relacao com prazo: uma operacao com muitos pedidos em transito pontuava | `src/components/compras/PurchaseClimateWidget.tsx` |
 | regra do painel de SLA e do relatorio (entrega <= previsao), e sem | `src/components/compras/PurchaseClimateWidget.tsx` |
 | `approval_history` nao pode aparecer como "nenhum fluxo iniciado" -- a tela | `src/components/compras/SolicitacaoCard.tsx` |
+| swipe passa a existir somente quando ha handler de verdade por tras dela. | `src/components/compras/SolicitacaoCard.tsx` |
 | X = pedidos entregues no prazo / pedidos entregues que tinham data de previsao E data de | `src/components/compras/SupplierIntelligenceConsole.tsx` |
 | Y = media do desconto dos pedidos que tiveram desconto (hook: averageDiscountMeasured) | `src/components/compras/SupplierIntelligenceConsole.tsx` |
 | (antes o eixo Y era `100 - desconto * 2`, formula sem nenhuma fonte, e quem nao tinha SLA | `src/components/compras/SupplierIntelligenceConsole.tsx` |

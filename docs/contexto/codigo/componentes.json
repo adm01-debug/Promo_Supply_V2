@@ -1493,7 +1493,7 @@
     "SolicitacaoCard"
    ],
    "export_default": null,
-   "linhas": 403,
+   "linhas": 411,
    "dominio": "components/compras",
    "hooks_locais": [
     "useHapticFeedback"
@@ -5452,7 +5452,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 579,
+   "linhas": 581,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",

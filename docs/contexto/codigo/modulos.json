@@ -422,8 +422,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 106,
-   "testes": 43,
-   "linhas": 26599,
+   "testes": 44,
+   "linhas": 26607,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7197,7 +7197,7 @@
    "modulo": "pages/solicitacoes",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 766,
+   "linhas": 768,
    "itens_menu": [
     "Solicitações"
    ],
