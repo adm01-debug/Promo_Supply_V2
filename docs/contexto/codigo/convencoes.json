@@ -24,7 +24,7 @@
   "testes": [
    "co-localizado (__tests__) (300)",
    "co-localizado (*.test) (50)",
-   "outro (47)"
+   "outro (48)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(cron): alerta de vencimento ao financeiro do tenant e falha visivel (#706)",
    "fix(aprovacoes): escalonamento decidivel e executado no servidor (#709)",
    "fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)",
    "fix(cotacao): grava a quantidade cotada pelo fornecedor (#705)",
-   "feat(sourcing): integra RFx, lista e sala de leilao ao banco (#704)",
-   "fix(cotacao): link da solicitacao abre pelo id, com busca e erro de leitura (#703)"
+   "feat(sourcing): integra RFx, lista e sala de leilao ao banco (#704)"
   ]
  },
  "pr_template": null,

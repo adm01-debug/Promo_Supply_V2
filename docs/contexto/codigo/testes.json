@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 407,
+ "total": 408,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 389
+  "unit": 390
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 47
+   "arquivos": 48
   },
   {
    "padrao": "tests-e2e/",
@@ -2625,7 +2625,7 @@
   {
    "arquivo": "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 151,
    "testa": [
     "src/pages/cotacao/Cotacao.tsx"
    ],
@@ -3396,6 +3396,15 @@
    "casos": 14
   },
   {
+   "arquivo": "supabase/functions/check-expiry-alerts/destinatarios_test.ts",
+   "tipo": "unit",
+   "linhas": 146,
+   "testa": [
+    "supabase/functions/check-expiry-alerts/destinatarios.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/check-sla-alerts/failures_test.ts",
    "tipo": "unit",
    "linhas": 62,
@@ -3943,6 +3952,7 @@
   "supabase/functions/alert-dispatcher/dispatchStatus.ts": 1,
   "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts": 1,
   "supabase/functions/check-expiry-alerts/contractExpiry.ts": 1,
+  "supabase/functions/check-expiry-alerts/destinatarios.ts": 1,
   "supabase/functions/check-sla-alerts/failures.ts": 1,
   "supabase/functions/escalate-solicitacao/recipients.ts": 1,
   "supabase/functions/process-invoice-idp/extraction.ts": 1,

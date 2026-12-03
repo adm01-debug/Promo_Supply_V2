@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1cdcbbc9034e93186bdd78b46401c9109f18f82a",
+  "commit": "3ba73c292d54932b88b51cae1cbd1c3353abeb12",
   "branch": "main",
-  "data_commit": "2026-12-03T17:08:59-03:00",
+  "data_commit": "2026-12-03T17:44:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ba73c2",
+    "data": "2026-12-03",
+    "assunto": "fix(cron): alerta de vencimento ao financeiro do tenant e falha visivel (#706)"
+   },
    {
     "sha": "1cdcbbc",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "72bd60b",
     "data": "2026-12-03",
     "assunto": "fix(workflow): a edge passa a tratar approve_step, que o contrato ja declarava (#674)"
-   },
-   {
-    "sha": "b088cc6",
-    "data": "2026-12-03",
-    "assunto": "fix(cotacao): sugestao estrategica da IA passa a gravar a cotacao escolhida (#671)"
    }
   ],
-  "arquivos_mudados_7d": 398,
+  "arquivos_mudados_7d": 401,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,14 +141,14 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 207
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 72
+    "mudancas": 206
    },
    {
     "pasta": "src/hooks/__tests__",
+    "mudancas": 70
+   },
+   {
+    "pasta": "supabase/functions/_shared",
     "mudancas": 70
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 207
+    "mudancas": 206
    },
    {
     "arquivo": "AGENTS.md",
@@ -230,6 +230,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
     "mudancas": 10
    },
@@ -240,10 +244,6 @@
    {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 10
-   },
-   {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 9
    },
    {
     "arquivo": "src/pages/pedidos/Pedidos.tsx",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1725,
-  "arquivos_codigo": 1067,
-  "linhas_codigo": 208739,
+  "arquivos_total": 1727,
+  "arquivos_codigo": 1069,
+  "linhas_codigo": 208982,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 147,
   "migrations": 403,
   "cron_jobs": 80,
-  "testes": 407,
+  "testes": 408,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 102
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 186,
-   "linhas": 41788
+   "linhas": 41791
   },
   "src/routes": {
    "arquivos": 2,
@@ -495,8 +495,8 @@
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 129,
-   "linhas": 20971
+   "arquivos": 131,
+   "linhas": 21211
   },
   "tailwind.config.ts": {
    "arquivos": 1,

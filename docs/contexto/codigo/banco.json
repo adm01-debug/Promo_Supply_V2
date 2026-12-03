@@ -13455,6 +13455,7 @@
    "usada_em_edges": [
     "_shared",
     "check-cotacao-followup",
+    "check-expiry-alerts",
     "escalate-solicitacao",
     "migrate-storage-paths",
     "punchout-receive",

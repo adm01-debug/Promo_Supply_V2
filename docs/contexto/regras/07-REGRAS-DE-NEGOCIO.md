@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1cdcbbc903` · branch `main` · 2026-12-03 20:09 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3ba73c292d` · branch `main` · 2026-12-03 20:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1150,10 +1150,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `qualification_status` | `pending` | compara | `src/pages/qualificacao/QualificacaoFornecedores.tsx` |
 | `qualification_status` | `qualified` | compara | `src/pages/qualificacao/QualificacaoFornecedores.tsx` |
 | `step` | `enroll` | compara | `src/components/security/MFASettings.tsx` |
-| `role` | `admin` | compara, filtra | `src/components/security/PermissionMatrix.tsx`<br>`src/features/auth/hooks/useAuth.tsx`<br>`supabase/functions/check-expiry-alerts/index.ts`<br>`supabase/functions/check-sla-alerts/index.ts`<br>`supabase/functions/send-push-notification/index.ts`<br>… +2 |
+| `role` | `admin` | compara, escreve, filtra | `src/components/security/PermissionMatrix.tsx`<br>`src/features/auth/hooks/useAuth.tsx`<br>`supabase/functions/check-expiry-alerts/destinatarios.ts`<br>`supabase/functions/check-expiry-alerts/destinatarios_test.ts`<br>`supabase/functions/check-sla-alerts/index.ts`<br>… +3 |
 | `role` | `assistant` | escreve | `src/hooks/useGuidedBuying.ts` |
+| `role` | `buyer` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
+| `role` | `finance` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `role` | `system` | escreve | `supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>`supabase/functions/ai-supplier-suggestion/index.ts`<br>`supabase/functions/guided-buying-ai/index.ts`<br>… +2 |
 | `role` | `user` | compara, escreve | `src/features/layout/components/GuidedBuyingAssistant.tsx`<br>`src/hooks/useGuidedBuying.ts`<br>`supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>… +4 |
+| `role` | `viewer` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `state` | `collapsed` | compara | `src/components/ui/sidebar.tsx` |
 | `state` | `expanded` | escreve | `src/components/ui/sidebar.tsx` |
 | `state` | `open` | compara | `supabase/functions/_shared/circuit_breaker.ts` |
@@ -1915,6 +1918,8 @@ _nenhum item encontrado_
 | `FOLLOW_UP_AFTER_HOURS` | `48` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts` |
 | `FOLLOW_UP_DEDUPE_HOURS` | `24` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts` |
 | `DEFAULT_NOTICE_DAYS` | `30` | `supabase/functions/check-expiry-alerts/contractExpiry.ts` |
+| `TENANT_A` | `"39838251-a1d7-4437-b47a-7329efe8f68f"` | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
+| `TENANT_B` | `"11111111-2222-3333-4444-555555555555"` | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `INTEGRATION_FAILURE_THRESHOLD` | `3` | `supabase/functions/check-sla-alerts/index.ts` |
 | `INTEGRATION_LOOKBACK_MS` | `6 * 60 * 60 * 1000` | `supabase/functions/check-sla-alerts/index.ts` |
 | `DISPATCH_WORKFLOW_FILE` | `"dependency-health.yml"` | `supabase/functions/dependency-health/index.ts` |
@@ -2595,7 +2600,7 @@ _nenhum item encontrado_
 | Erro ao atualizar:  | `src/hooks/useFornecedores.ts` |
 | Erro ao excluir:  | `src/hooks/useFornecedores.ts` |
 | Fornecedor com historico nao pode ser excluido: ${dependentes             .map((item) =>  | `src/hooks/useFornecedores.ts` |
-| … +346 linhas — lista completa em `context.json` | |
+| … +348 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3224,6 +3229,10 @@ _nenhum item encontrado_
 | Dias inteiros entre hoje e o vencimento. Negativo = ja venceu. */ | `supabase/functions/check-expiry-alerts/contractExpiry.ts` |
 | - `pending_approval` nao alerta: ainda nao vale nada para o negocio | `supabase/functions/check-expiry-alerts/contractExpiry.ts` |
 | Regras do alerta de vencimento de contrato. | `supabase/functions/check-expiry-alerts/contractExpiry_test.ts` |
+| Quem recebe os alertas do cron de vencimento, por tenant. | `supabase/functions/check-expiry-alerts/destinatarios.ts` |
+| Papeis que recebem alerta operacional de vencimento. */ | `supabase/functions/check-expiry-alerts/destinatarios.ts` |
+| J7-34: destinatarios do alerta de vencimento (papel 'finance' e isolamento por tenant). | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
+| pagamentos de outro cliente no aviso de quem nao pode ve-los. | `supabase/functions/check-expiry-alerts/index.ts` |
 | minimo usado pelas helpers locais, a mesma convencao de _shared/notifications.ts. | `supabase/functions/check-sla-alerts/index.ts` |
 | com segredos PunchOut ou XBZ. O front envia o plaintext (HTTPS) apenas no | `supabase/functions/erp-credential-encrypt/index.ts` |
 | M-05: rate-limit 30 req/min por usuário (sync é operação pesada). | `supabase/functions/erp-sync/index.ts` |
@@ -3257,8 +3266,4 @@ _nenhum item encontrado_
 | without those secrets it would crash with "supabaseUrl is required" or | `supabase/functions/run-audit/rls_test.ts` |
 | NAO habilite esta auditoria apenas cadastrando SUPABASE_SERVICE_ROLE_KEY: a leitura abaixo | `supabase/functions/run-audit/rls_test.ts` |
 | Data ilegivel nao pode virar "desativado": isso trancaria o usuario fora | `supabase/functions/scim-v2/active.ts` |
-| M-05: rate-limit por IP (SCIM é chamado por IdP externo, sem user.id). | `supabase/functions/scim-v2/index.ts` |
-| RFC 7644 §3.3: 201 response MUST include a Location header | `supabase/functions/scim-v2/index.ts` |
-| RFC 7644 §3.12: all errors must use the SCIM Error schema | `supabase/functions/scim-v2/index.ts` |
-| `priority`/`action_url` seguiam sem validacao ate o insert em | `supabase/functions/send-push-notification/index.ts` |
-| … +19 linhas — lista completa em `context.json` | |
+| … +23 linhas — lista completa em `context.json` | |
