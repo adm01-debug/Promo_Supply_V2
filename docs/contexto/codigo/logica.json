@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 136,
+   "usado_por": 137,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -283,6 +283,7 @@
     "components/notifications",
     "components/pagamentos",
     "components/security",
+    "features/aprovacoes",
     "features/auth",
     "features/cotacoes",
     "features/layout",
@@ -760,7 +761,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 65,
+   "usado_por": 66,
    "usado_por_modulos": [
     "components/compras",
     "components/feedback",
@@ -768,6 +769,7 @@
     "components/pagamentos",
     "components/security",
     "components/ui",
+    "features/aprovacoes",
     "features/auth",
     "features/cotacoes",
     "features/layout",
@@ -787,7 +789,7 @@
     "services",
     "stores"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -1378,7 +1380,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/compras",
     "components/pagamentos",
@@ -1402,7 +1404,7 @@
     "somenteDigitos"
    ],
    "export_default": null,
-   "linhas": 71,
+   "linhas": 81,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1545,7 +1547,7 @@
     "fetchAuditLogs"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 190,
    "tabelas": [
     "audit_logs"
    ],
@@ -1554,7 +1556,9 @@
    ],
    "edges": [],
    "env": [],
-   "externos": [],
+   "externos": [
+    "sonner"
+   ],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
@@ -1566,7 +1570,7 @@
     "hooks",
     "pages/auditoria"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

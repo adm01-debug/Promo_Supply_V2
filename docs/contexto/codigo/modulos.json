@@ -422,8 +422,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 106,
-   "testes": 45,
-   "linhas": 26612,
+   "testes": 46,
+   "linhas": 26661,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -635,6 +635,7 @@
      "process-solicitacao-neural"
     ],
     "tabelas": [
+     "approval_history",
      "approval_workflows",
      "category_strategies",
      "contract_documents",
@@ -1741,33 +1742,50 @@
   },
   {
    "modulo": "features/aprovacoes",
-   "arquivos": 4,
-   "testes": 0,
-   "linhas": 279,
+   "arquivos": 5,
+   "testes": 1,
+   "linhas": 403,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "approval_history",
+    "approval_workflows",
+    "solicitacoes"
+   ],
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "approval_history",
+     "approval_workflows",
+     "solicitacoes"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "pages/aprovacoes"
+    "features/solicitacoes",
+    "pages/aprovacoes",
+    "pages/kanban"
    ],
    "depende_de_modulos": [
-    "components/ui"
+    "components/ui",
+    "integrations/supabase",
+    "lib"
    ],
    "pacotes_externos": [
     "lucide-react",
@@ -1777,8 +1795,8 @@
   {
    "modulo": "features/auth",
    "arquivos": 8,
-   "testes": 7,
-   "linhas": 702,
+   "testes": 8,
+   "linhas": 834,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1843,6 +1861,7 @@
     "pages/configuracoes",
     "pages/cotacao",
     "pages/gerar-ordem",
+    "pages/kanban",
     "pages/negociacao-ia",
     "pages/portal-fornecedor",
     "pages/recebimento",
@@ -2356,8 +2375,8 @@
   {
    "modulo": "features/solicitacoes",
    "arquivos": 8,
-   "testes": 11,
-   "linhas": 896,
+   "testes": 12,
+   "linhas": 966,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2446,6 +2465,7 @@
     "pages/solicitacoes"
    ],
    "depende_de_modulos": [
+    "features/aprovacoes",
     "features/auth",
     "features/empresas",
     "hooks",
@@ -2462,7 +2482,7 @@
    "modulo": "hooks",
    "arquivos": 63,
    "testes": 0,
-   "linhas": 12422,
+   "linhas": 12439,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2869,7 +2889,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 47,
+   "testes": 49,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3029,6 +3049,7 @@
     "components/notifications",
     "components/pagamentos",
     "components/security",
+    "features/aprovacoes",
     "features/auth",
     "features/cotacoes",
     "features/layout",
@@ -3071,7 +3092,7 @@
    "modulo": "lib",
    "arquivos": 35,
    "testes": 0,
-   "linhas": 3267,
+   "linhas": 3277,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3289,6 +3310,7 @@
     "components/security",
     "components/settings",
     "components/ui",
+    "features/aprovacoes",
     "features/auth",
     "features/cotacoes",
     "features/empresas",
@@ -5329,8 +5351,8 @@
   {
    "modulo": "pages/gerar-ordem",
    "arquivos": 2,
-   "testes": 1,
-   "linhas": 972,
+   "testes": 2,
+   "linhas": 1003,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5490,8 +5512,8 @@
   {
    "modulo": "pages/kanban",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 195,
+   "testes": 1,
+   "linhas": 238,
    "itens_menu": [
     "Kanban"
    ],
@@ -5501,6 +5523,7 @@
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
+    "useAuth",
     "useFeedback",
     "useFeedbackPreferences"
    ],
@@ -5509,9 +5532,17 @@
     "telemetry"
    ],
    "tabelas": [
-    "solicitacoes"
+    "active_sessions",
+    "approval_history",
+    "approval_workflows",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "current_tenant_id"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -5519,7 +5550,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "admin"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -5533,13 +5566,16 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "features/aprovacoes",
+    "features/auth",
     "integrations/supabase",
     "lib"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
     "date-fns",
-    "lucide-react"
+    "lucide-react",
+    "react-router-dom"
    ]
   },
   {
@@ -6671,8 +6707,8 @@
   {
    "modulo": "pages/recebimento",
    "arquivos": 4,
-   "testes": 3,
-   "linhas": 1040,
+   "testes": 4,
+   "linhas": 1282,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7854,7 +7890,7 @@
    "modulo": "services",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 248,
+   "linhas": 273,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7902,12 +7938,14 @@
     "integrations/supabase",
     "lib"
    ],
-   "pacotes_externos": []
+   "pacotes_externos": [
+    "sonner"
+   ]
   },
   {
    "modulo": "services/__tests__",
    "arquivos": 0,
-   "testes": 1,
+   "testes": 2,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

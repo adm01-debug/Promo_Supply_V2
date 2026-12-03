@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b0786c579cfa3eb5c94be483e2c21df286258d60",
+  "sha": "07f873e249807c8878ea39dc602f5a27dd95a5a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 14:37 UTC",
-  "files_total": 1689,
-  "code_files": 1513,
-  "code_lines": 243327,
+  "generated_at": "2026-12-03 14:38 UTC",
+  "files_total": 1700,
+  "code_files": 1524,
+  "code_lines": 245496,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ff82fc42a6142f90",
+ "facts_hash": "51e5560c25934000",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 487,
+   ".ts": 493,
    ".sql": 479,
-   ".tsx": 468,
+   ".tsx": 473,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -33944,7 +33944,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 341,
+  "components_count": 342,
   "hooks": [
    {
     "name": "useContacts",
@@ -35039,9 +35039,10 @@
   },
   {
    "module": "src/components",
-   "files": 304,
-   "lines": 54653,
+   "files": 305,
+   "lines": 54831,
    "tables": [
+    "approval_history",
     "approval_workflows",
     "blocked_countries",
     "category_strategies",
@@ -35119,10 +35120,10 @@
    "docs": [
     "PrefetchLink.tsx: Componente Link com prefetch automático de DADOS (React Query) e do CHUNK JS da rota destino, no hover/focus do usuário.",
     "ProductSupplierManager.tsx: Fornecedores de um produto: SOMENTE LEITURA. O dialogo \"Vincular Fornecedor\" gravava `preco_custo` e `codigo_no_fornecedor` em `produto_fornecedores`, e a lixeira da linha apagava o vinculo -- as duas coisas contra `docs/agentes/catalogo-e-fornecedores.md:19` (\"compras escreve **nada** de produto\") …",
+    "urgenciaAprovacaoTrilha.test.tsx: QA J3-24: os botoes Aprovar/Rejeitar do painel de urgencia gravavam `solicitacoes.status` direto. Passavam por cima do fluxo de aprovacao aberto (alcada e `approval_steps` ignorados) e nao deixavam registro de quem decidiu nem de qual valor foi autorizado — nenhuma trilha para auditoria depois.",
     "executiveDashboardData.ts: Pure utilities for the Executive Dashboard (no fictional data). All derived data now comes from useExecutiveDashboardData.",
     "deadlineFallback.ts: Resolves the effective deadline for a pending approval step. Priority: 1. `stepPrazoLimite` — deadline set directly on the step 2. `workflowPrazoLimite` — deadline inherited from the parent workflow 3. `(workflowCreatedAt ?? stepCreatedAt) + 24h` — safe fallback Never returns \"now\", which would fals …",
-    "slaAnalysisData.ts: SLA por fornecedor calculado a partir dos pedidos reais. Antes este modulo gerava numeros com Math.random() a cada render: pedidos, lead time, atrasos e conformidade nunca refletiam nada do banco. Agora as metricas saem de `pedidos` (data_previsao x data_entrega) e `fornecedores` (prazo_medio_entreg …",
-    "tourStepDefinitions.ts: Predefined tour step definitions for each page/feature. Extracted from OnboardingTour to keep that component focused on rendering."
+    "slaAnalysisData.ts: SLA por fornecedor calculado a partir dos pedidos reais. Antes este modulo gerava numeros com Math.random() a cada render: pedidos, lead time, atrasos e conformidade nunca refletiam nada do banco. Agora as metricas saem de `pedidos` (data_previsao x data_entrega) e `fornecedores` (prazo_medio_entreg …"
    ],
    "deps": [
     "@dnd-kit/core",
@@ -35251,10 +35252,15 @@
   },
   {
    "module": "src/features/aprovacoes",
-   "files": 4,
-   "lines": 279,
-   "tables": [],
+   "files": 6,
+   "lines": 541,
+   "tables": [
+    "approval_history",
+    "approval_workflows",
+    "solicitacoes"
+   ],
    "exports": [
+    "decidirSolicitacao.ts: DecisaoSolicitacao, ContextoDaDecisao, ResultadoDaDecisao, decidirSolicitacao",
     "ApprovalCharts.tsx: ApprovalTrendChart, StatusDistributionChart, BottleneckAnalysis",
     "ApprovalStats.tsx: ApprovalKPIs",
     "approval.types.ts: ApprovalHistoryItem, ApprovalTrendItem, ApprovalByValueRangeItem, ApprovalByApproverItem, BottleneckItem, StatusDistributionItem"
@@ -35262,13 +35268,18 @@
    "docs": [],
    "deps": [
     "lucide-react",
-    "recharts"
+    "recharts",
+    "vitest"
    ],
    "imports_modules": [
-    "src/components"
+    "src/components",
+    "src/integrations",
+    "src/lib"
    ],
    "file_list": [
+    "src/features/aprovacoes/decidirSolicitacao.ts",
     "src/features/aprovacoes/index.ts",
+    "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
     "src/features/aprovacoes/components/ApprovalCharts.tsx",
     "src/features/aprovacoes/components/ApprovalStats.tsx",
     "src/features/aprovacoes/types/approval.types.ts"
@@ -35276,8 +35287,8 @@
   },
   {
    "module": "src/features/auth",
-   "files": 15,
-   "lines": 1643,
+   "files": 16,
+   "lines": 2004,
    "tables": [
     "active_sessions",
     "profiles",
@@ -35317,6 +35328,7 @@
     "src/features/auth/__tests__/ProtectedRoute.test.tsx",
     "src/features/auth/__tests__/activeSession.test.ts",
     "src/features/auth/__tests__/limparCachesPrivados.test.ts",
+    "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
     "src/features/auth/__tests__/useAuth.mfa.test.tsx",
     "src/features/auth/__tests__/useAuth.test.tsx",
     "src/features/auth/components/ProtectedRoute.tsx",
@@ -35583,8 +35595,8 @@
   },
   {
    "module": "src/features/solicitacoes",
-   "files": 19,
-   "lines": 2059,
+   "files": 20,
+   "lines": 2299,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -35605,6 +35617,7 @@
    ],
    "docs": [
     "pessoasDaEmpresa.ts: Opcoes de \"Entidade Solicitante\" e \"Gestor Responsavel\" do formulario de solicitacao, montadas a partir do que existe no banco. Antes destas funcoes o formulario oferecia listas fixas (\"Promo Supply\", \"Joao Silva\", ...) e gravava o nome escolhido no lugar do vinculo real.",
+    "useSolicitacoes.decisaoDeAlcada.test.tsx: QA J3-24: aprovar compra em um clique, sem fluxo de aprovacao e sem registro de quem decidiu. A lista de solicitacoes alcancava o furo por dois caminhos: `updateStatus` (acao do cartao, inclusive o swipe \"Aprovar\") e `bulkUpdateStatus` (acao em lote, que gravava `{ status }` em N linhas de uma vez). …",
     "useSolicitacoes.rls.test.tsx: Regressão (migration 20261113123738): comprador não altera/exclui solicitação de outro. O RLS do Postgres filtra a linha em silêncio — o PostgREST devolve 0 linhas e nenhum erro. Antes o hook mostrava \"Solicitação atualizada!\" mesmo sem gravar nada; agora tem de falhar."
    ],
    "deps": [
@@ -35617,6 +35630,7 @@
     "zod"
    ],
    "imports_modules": [
+    "src/features/aprovacoes",
     "src/features/auth",
     "src/features/empresas",
     "src/hooks",
@@ -35637,6 +35651,7 @@
     "src/features/solicitacoes/hooks/__tests__/useNomesDeGestor.test.tsx",
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.autoAprovacao.test.tsx",
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts",
+    "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.kpisInvalidados.test.tsx",
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
@@ -35648,8 +35663,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 110,
-   "lines": 18818,
+   "files": 112,
+   "lines": 18989,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -35756,8 +35771,8 @@
     "useImageCompression.ts: Hook for image compression with progress and status tracking",
     "useOfflineSync.ts: Hook para sincronização offline Gerencia o estado de conexão e sincronização de dados pendentes",
     "usePrefetch.ts: Hook para prefetch de dados críticos Melhora a percepção de velocidade pré-carregando dados quando o usuário hover em links Prefetch keys must match the live query keys used by feature hooks so that the populated cache is consumed instead of producing a separate entry.",
-    "useApprovalWorkflow.delegacaoEmLote.test.tsx: QA-217: `getEffectiveApprover` era chamada dentro do laco de aprovadores, uma ida ao banco por aprovador, cada uma esperando a anterior (N+1 sequencial). Com 5 aprovadores e 150 ms de ida e volta, criar o workflow custava ~900 ms de espera so em delegacao. Estes testes cobram UMA rodada paralela, se …",
-    "useApprovalWorkflow.escrita.test.tsx: TST-06 (etapa 281): o caminho de ESCRITA de useApprovalWorkflow nunca era exercitado. O RLS do Postgres filtra a linha em silencio -- o PostgREST devolve 0 linhas e nenhum erro --, entao approveStep/rejectStep anunciavam \"Aprovacao registrada\" e a solicitacao continuava parada na etapa."
+    "useApprovalRules.delegacaoCategorias.test.tsx: QA J3-25: `approval_delegations.categorias_permitidas` e jsonb. `saveDelegation` gravava `JSON.stringify([...])`, ou seja a string \"[\\\"cat\\\"]\" em vez do array, e os dois filtros de `get_effective_approver` (`= '[]'::jsonb` e `@> to_jsonb(p_categoria_id)`) ficavam falsos — a delegacao nunca casava e …",
+    "useApprovalWorkflow.delegacaoEmLote.test.tsx: QA-217: `getEffectiveApprover` era chamada dentro do laco de aprovadores, uma ida ao banco por aprovador, cada uma esperando a anterior (N+1 sequencial). Com 5 aprovadores e 150 ms de ida e volta, criar o workflow custava ~900 ms de espera so em delegacao. Estes testes cobram UMA rodada paralela, se …"
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -35850,11 +35865,13 @@
     "src/hooks/useWebAuthn.ts",
     "src/hooks/useWorkflowDLQ.ts",
     "src/hooks/useXbzIntegration.ts",
+    "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
     "src/hooks/__tests__/hookConstants.test.ts",
     "src/hooks/__tests__/keyboardShortcutsData.test.ts",
     "src/hooks/__tests__/permissionsConstants.test.ts",
     "src/hooks/__tests__/useAccountLockout.test.tsx",
     "src/hooks/__tests__/useApprovalHistory.test.ts",
+    "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx",
     "src/hooks/__tests__/useApprovalWorkflow.alcadaFonteUnica.test.tsx",
     "src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx",
     "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
@@ -35864,9 +35881,7 @@
     "src/hooks/__tests__/useDashboardKPIs.test.tsx",
     "src/hooks/__tests__/useDevolucoes.credito.test.tsx",
     "src/hooks/__tests__/useDevolucoes.estoque.test.tsx",
-    "src/hooks/__tests__/useDevolucoes.exclusao.test.tsx",
-    "src/hooks/__tests__/useDevolucoes.test.tsx",
-    "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx"
+    "src/hooks/__tests__/useDevolucoes.exclusao.test.tsx"
    ]
   },
   {
@@ -35922,7 +35937,7 @@
   {
    "module": "src/lib",
    "files": 73,
-   "lines": 8270,
+   "lines": 8299,
    "tables": [
     "profiles"
    ],
@@ -36070,8 +36085,8 @@
   },
   {
    "module": "src/pages",
-   "files": 171,
-   "lines": 38021,
+   "files": 174,
+   "lines": 38850,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -36333,8 +36348,8 @@
   },
   {
    "module": "src/services",
-   "files": 4,
-   "lines": 400,
+   "files": 5,
+   "lines": 499,
    "tables": [
     "audit_logs"
    ],
@@ -36345,6 +36360,7 @@
    ],
    "docs": [],
    "deps": [
+    "sonner",
     "vitest"
    ],
    "imports_modules": [
@@ -36355,6 +36371,7 @@
     "src/services/auditService.ts",
     "src/services/auditTypes.ts",
     "src/services/rlsAuditService.ts",
+    "src/services/__tests__/auditService.semEmpresa.test.ts",
     "src/services/__tests__/auditServiceConstants.test.ts"
    ]
   },
@@ -36957,16 +36974,18 @@
     ]
    },
    "approval_history": {
+    "insert": [
+     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+     "src/features/aprovacoes/decidirSolicitacao.ts",
+     "src/hooks/useApprovalWorkflow.ts",
+     "supabase/functions/check-approval-escalations/index.ts",
+     "supabase/functions/escalate-solicitacao/index.ts"
+    ],
     "select": [
      "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useApprovalHistory.ts",
      "src/tests/integration/supabase-db.test.ts"
-    ],
-    "insert": [
-     "src/hooks/useApprovalWorkflow.ts",
-     "supabase/functions/check-approval-escalations/index.ts",
-     "supabase/functions/escalate-solicitacao/index.ts"
     ]
    },
    "approval_rules": {
@@ -37005,6 +37024,8 @@
    "approval_workflows": {
     "select": [
      "src/components/compras/CriticalAlertsBar.tsx",
+     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+     "src/features/aprovacoes/decidirSolicitacao.ts",
      "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useApprovalWorkflow.ts",
@@ -37687,7 +37708,6 @@
      "src/hooks/usePurchaseHistory.ts",
      "src/pages/devolucoes/DevolucoesModals.tsx",
      "src/pages/pedidos/PedidoDetailsDialog.tsx",
-     "src/pages/recebimento/RecebimentoOffline.tsx",
      "src/pages/recompra/RecompraInteligente.tsx"
     ],
     "insert": [
@@ -37980,6 +38000,7 @@
      "src/components/compras/SavingsGoalPanel.tsx",
      "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
      "src/components/mobile/BottomNavigation.tsx",
+     "src/features/aprovacoes/decidirSolicitacao.ts",
      "src/features/cotacoes/hooks/useCotacoes.ts",
      "src/features/pedidos/hooks/usePedidos.ts",
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -38015,6 +38036,7 @@
     ],
     "update": [
      "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+     "src/features/aprovacoes/decidirSolicitacao.ts",
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useApprovalWorkflow.ts",
      "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -40705,6 +40727,11 @@
     "values": "pending | processing | approved | completed | cancelled | error | warning | info | draft | active | inactive | success | neutral"
    },
    {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "name": "DecisaoSolicitacao",
+    "values": "aprovada | rejeitada"
+   },
+   {
     "file": "src/features/auth/types/authRoles.ts",
     "name": "AppRole",
     "values": "admin | coordinator | buyer | finance | viewer | supplier"
@@ -41471,11 +41498,19 @@
    },
    {
     "file": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+    "msg": "Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações."
+   },
+   {
+    "file": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
     "msg": "Sem permissão para alterar esta solicitação."
    },
    {
     "file": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
     "msg": "Solicitação não identificada."
+   },
+   {
+    "file": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+    "msg": "Status atualizado, mas a trilha de auditoria não foi gravada."
    },
    {
     "file": "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
@@ -41795,6 +41830,10 @@
    },
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "msg": "Decisão registrada, mas a trilha de auditoria não foi gravada."
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "msg": "Erro ao atualizar: "
    },
    {
@@ -41804,6 +41843,10 @@
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "msg": "Erro ao excluir: "
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "msg": "Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações."
    },
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -42659,7 +42702,15 @@
    },
    {
     "file": "src/pages/kanban/KanbanWorkflow.tsx",
+    "msg": "Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações."
+   },
+   {
+    "file": "src/pages/kanban/KanbanWorkflow.tsx",
     "msg": "Sem permissão para alterar esta solicitação"
+   },
+   {
+    "file": "src/pages/kanban/KanbanWorkflow.tsx",
+    "msg": "Status atualizado, mas a trilha de auditoria não foi gravada."
    },
    {
     "file": "src/pages/negociacao-ia/NegociacaoIA.tsx",
@@ -42687,7 +42738,23 @@
    },
    {
     "file": "src/pages/recebimento/RecebimentoOffline.tsx",
+    "msg": "${aindaNaFila} recebimento(s) ainda na fila — tente sincronizar de novo"
+   },
+   {
+    "file": "src/pages/recebimento/RecebimentoOffline.tsx",
+    "msg": "${bloqueadasAgora} recebimento(s) nao podem mais sincronizar: a conferencia precisa ser refeita na tela. Veja o motivo na lista abaixo."
+   },
+   {
+    "file": "src/pages/recebimento/RecebimentoOffline.tsx",
     "msg": "Erro ao buscar pedidos"
+   },
+   {
+    "file": "src/pages/recebimento/RecebimentoOffline.tsx",
+    "msg": "Pedido ${entry.pedido_numero} nao encontrado para gravar status e observacoes"
+   },
+   {
+    "file": "src/pages/recebimento/RecebimentoOffline.tsx",
+    "msg": "Pedido complementar nao gerado: o saldo deste pedido ja virou o complementar ${result.numero ?? "
    },
    {
     "file": "src/pages/recebimento/RecebimentoOffline.tsx",
@@ -42716,6 +42783,10 @@
    {
     "file": "src/pages/sourcing/RFxCreate.tsx",
     "msg": "Por favor, preencha o título e a data de fechamento."
+   },
+   {
+    "file": "src/services/auditService.ts",
+    "msg": "A acao foi concluida, mas nao entrou na trilha de auditoria. Avise um administrador."
    },
    {
     "file": "supabase/functions/_shared/circuit_breaker.ts",
@@ -43479,6 +43550,10 @@
    },
    {
     "file": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+    "text": "`guard_solicitacao_escrita` recusa com 42501 quem não pode alterar a linha."
+   },
+   {
+    "file": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
     "text": "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la."
    },
    {
@@ -43598,12 +43673,36 @@
     "text": "Subscribe to realtime rate limit alerts"
    },
    {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "text": "solicitacoes. Corrigir uma delas deixava as outras abertas, entao a regra mora"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "text": "* Duas decisoes de negocio embutidas, as duas deliberadas:"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "text": "caso em que a alcada subiu de nivel porque o prazo estourou."
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "text": "`guard_solicitacao_escrita` recusa com 42501 quem nao pode alterar a linha."
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "text": "A RLS filtra a linha em silencio (0 linhas, sem erro) quando nao pode alterar."
+   },
+   {
     "file": "src/features/auth/limparCachesPrivados.ts",
     "text": "Um cache que não apaga não pode impedir os outros de apagar."
    },
    {
     "file": "src/features/auth/hooks/AuthContext.ts",
     "text": "verificado: o login ainda nao terminou e o app nao deve renderizar."
+   },
+   {
+    "file": "src/features/auth/hooks/useAuth.tsx",
+    "text": "degradando como sempre degradou (papel nulo barra apenas as rotas com"
    },
    {
     "file": "src/features/documentos/nomeArquivoFiscal.ts",
@@ -43640,6 +43739,14 @@
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "text": "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la."
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "text": "registro de quem decidiu nem de qual valor foi autorizado. A regra mora em"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "text": "decidiu. Decisão de alçada vai item por item pela mesma regra das outras"
    },
    {
     "file": "src/hooks/useAccountLockout.ts",
@@ -44059,6 +44166,10 @@
    },
    {
     "file": "src/pages/kanban/KanbanWorkflow.tsx",
+    "text": "Aprovar e rejeitar passam pela regra unica de `decidirSolicitacao`, que manda"
+   },
+   {
+    "file": "src/pages/kanban/KanbanWorkflow.tsx",
     "text": "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la."
    },
    {
@@ -44096,6 +44207,14 @@
    {
     "file": "src/pages/recebimento/pedidoComplementar.ts",
     "text": "* A regra foi escrita em `src/components/compras/ReceivingModal.tsx`, um"
+   },
+   {
+    "file": "src/pages/recebimento/pedidoComplementar.ts",
+    "text": "`cancelado` e apenas um status -- a linha continua na tabela. Sem este filtro,"
+   },
+   {
+    "file": "src/pages/recebimento/recebimentoHelpers.ts",
+    "text": "* Motivo pelo qual esta entrada nao pode mais sincronizar sozinha: conflito com"
    },
    {
     "file": "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
@@ -53176,6 +53295,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "filtra"
+   },
+   {
     "file": "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
     "field": "status",
     "value": "scheduled",
@@ -54118,6 +54243,84 @@
     "kind": "compara"
    },
    {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "status",
+    "value": "aprovada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "fluxo_aberto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "sem_permissao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "decidida",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "fluxo_aberto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "sem_permissao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "sem_permissao",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "decidida",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "decidida",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "decidida",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
     "file": "src/features/auth/hooks/useAuth.tsx",
     "field": "role",
     "value": "admin",
@@ -54504,6 +54707,18 @@
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "field": "status",
+    "value": "aprovada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "field": "status",
+    "value": "rejeitada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "field": "status",
     "value": "todas",
     "kind": "compara"
    },
@@ -54517,6 +54732,54 @@
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "field": "status",
     "value": "aprovada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "field": "situacao",
+    "value": "fluxo_aberto",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "field": "situacao",
+    "value": "sem_permissao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "field": "situacao",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "field": "situacao",
+    "value": "decidida",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "field": "situacao",
+    "value": "fluxo_aberto",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "field": "situacao",
+    "value": "sem_permissao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "field": "situacao",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "field": "situacao",
+    "value": "decidida",
     "kind": "compara"
    },
    {
@@ -56321,6 +56584,24 @@
    },
    {
     "file": "src/pages/kanban/KanbanWorkflow.tsx",
+    "field": "situacao",
+    "value": "fluxo_aberto",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/kanban/KanbanWorkflow.tsx",
+    "field": "situacao",
+    "value": "sem_permissao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/kanban/KanbanWorkflow.tsx",
+    "field": "situacao",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/kanban/KanbanWorkflow.tsx",
     "field": "status",
     "value": "concluida",
     "kind": "compara"
@@ -56587,6 +56868,12 @@
     "file": "src/pages/recebimento/RecebimentoOffline.tsx",
     "field": "status",
     "value": "aprovado",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/pages/recebimento/pedidoComplementar.ts",
+    "field": "status",
+    "value": "cancelado",
     "kind": "filtra"
    },
    {
@@ -58833,13 +59120,13 @@
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "name": "gerarMensagemWhatsApp",
     "params": "",
-    "body": "setMensagemWhatsApp(buildWhatsAppMessage( { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social }, solicitacao, ordemNumero, total, frete, desconto, observacoes, ));"
+    "body": "setMensagemWhatsApp(buildWhatsAppMessage( { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social }, solicitacao, ordemNumero, total, frete, desconto, observacoes, condicaoPagamentoDaCotacao, ));"
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "name": "gerarMensagemEmail",
     "params": "",
-    "body": "const { assunto, corpo } = buildEmailMessage( solicitacao, ordemNumero, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);"
+    "body": "const { assunto, corpo } = buildEmailMessage( solicitacao, ordemNumero, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, condicaoPagamentoDaCotacao, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);"
    },
    {
     "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
@@ -61870,6 +62157,18 @@
     "name": "sem itens novos apaga todos os itens do contrato"
    },
    {
+    "file": "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
+    "name": "painel de urgencia: Aprovar/Rejeitar"
+   },
+   {
+    "file": "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
+    "name": "sem fluxo aberto, grava quem decidiu e o valor na trilha de aprovacao"
+   },
+   {
+    "file": "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
+    "name": "com fluxo de aprovacao pendente, nao aprova por fora do workflow"
+   },
+   {
     "file": "src/components/compras/delivery-calendar/__tests__/deliveryCalendarHelpers.test.ts",
     "name": "statusConfig"
    },
@@ -63690,8 +63989,60 @@
     "name": "all labels are unique"
    },
    {
+    "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+    "name": "decidirSolicitacao (QA J3-24)"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+    "name": "com fluxo de aprovacao aberto, NAO decide pela tela"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+    "name": "sem fluxo aberto, decide E grava a trilha com origem, usuario e valor"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+    "name": "rejeicao grava acao "
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+    "name": "sem empresa na sessao, a decisao vale mas avisa que a trilha nao gravou"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+    "name": "RLS filtrando a linha em silencio e tratado como sem permissao"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+    "name": "42501 do guard do banco e tratado como sem permissao"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+    "name": "considera fluxo escalado como aberto, nao so pendente"
+   },
+   {
     "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
     "name": "ProtectedRoute"
+   },
+   {
+    "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+    "name": "falha de leitura dos dados da conta nao e "
+   },
+   {
+    "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+    "name": "com erro de leitura, nao diz que a conta esta sem empresa vinculada"
+   },
+   {
+    "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+    "name": "oferece tentar de novo em vez de so Sair"
+   },
+   {
+    "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+    "name": "durante a nova tentativa mostra carregando, nao "
+   },
+   {
+    "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+    "name": "sem erro de leitura e sem vinculo, continua barrando por falta de empresa"
    },
    {
     "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
@@ -63712,6 +64063,18 @@
    {
     "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
     "name": "manda para o login quando falta o segundo fator, mesmo com sessao e papel"
+   },
+   {
+    "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+    "name": "barra quem nao tem profile em vez de abrir o app vazio"
+   },
+   {
+    "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+    "name": "barra quem nao tem empresa resolvida em vez de abrir o app vazio"
+   },
+   {
+    "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+    "name": "mostra a falta de empresa antes de "
    },
    {
     "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
@@ -63784,6 +64147,26 @@
    {
     "file": "src/features/auth/__tests__/limparCachesPrivados.test.ts",
     "name": "nada para apagar devolve vazio sem chamar delete"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
+    "name": "useAuth — so a falha do vinculo de empresa bloqueia as rotas"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
+    "name": "falha ao ler o papel degrada: papel nulo, sem bloquear todas as rotas"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
+    "name": "falha ao ler as empresas disponiveis nao bloqueia as rotas"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
+    "name": "falha ao ler o perfil bloqueia e diz que foi o perfil"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
+    "name": "falha ao ler a empresa atual bloqueia e diz que foi a empresa"
    },
    {
     "file": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
@@ -65206,6 +65589,34 @@
     "name": "mantem a busca no hook"
    },
    {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+    "name": "useSolicitacoes — aprovar e rejeitar sao decisao de alcada (QA J3-24)"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+    "name": "updateStatus para aprovada passa pela regra e nao grava status cru"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+    "name": "com fluxo de aprovacao aberto a lista nao decide e manda para Aprovacoes"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+    "name": "decisao gravada sem trilha avisa em vez de comemorar"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+    "name": "aprovacao em lote decide item por item, sem update em massa"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+    "name": "lote parcial diz quantas foram e por que as outras nao"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+    "name": "status que nao e decisao de alcada continua pelo caminho direto"
+   },
+   {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
     "name": "useSolicitacoes - exclusao guardada por historico"
    },
@@ -65452,6 +65863,18 @@
    {
     "file": "src/features/solicitacoes/schemas/__tests__/solicitacao.schemas.test.ts",
     "name": "rejects invalid prioridade"
+   },
+   {
+    "file": "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
+    "name": "pre-check de CNPJ do fornecedor e por empresa (QA J9-04)"
+   },
+   {
+    "file": "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
+    "name": "filtra por tenant_id junto com o cnpj"
+   },
+   {
+    "file": "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
+    "name": "nao consulta sem empresa resolvida"
    },
    {
     "file": "src/hooks/__tests__/hookConstants.test.ts",
@@ -65918,6 +66341,18 @@
     "name": "fetchAllHistory keeps allHistory empty on error"
    },
    {
+    "file": "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx",
+    "name": "saveDelegation grava categorias_permitidas como jsonb array"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx",
+    "name": "manda array, nao string JSON, na criacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx",
+    "name": "delegacao sem categoria vira [] e nao a string "
+   },
+   {
     "file": "src/hooks/__tests__/useApprovalWorkflow.alcadaFonteUnica.test.tsx",
     "name": "useApprovalWorkflow · escolha de alcada (NEG-15)"
    },
@@ -66336,6 +66771,10 @@
    {
     "file": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
     "name": "nao bloqueia o cadastro quando a pre-checagem falha por outro motivo"
+   },
+   {
+    "file": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
+    "name": "recorta a pre-checagem de CNPJ pela empresa do usuario"
    },
    {
     "file": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
@@ -69802,6 +70241,18 @@
     "name": "traduz 23505 de cost_centers_code_key com o codigo informado"
    },
    {
+    "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
+    "name": "mensagemCnpjJaCadastrado - escopo de empresa (QA J9-04)"
+   },
+   {
+    "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
+    "name": "nao afirma que o CNPJ e unico no sistema inteiro"
+   },
+   {
+    "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
+    "name": "diz que o limite e desta empresa, nos dois formatos"
+   },
+   {
     "file": "src/lib/__tests__/utils.test.ts",
     "name": "returns empty string for no arguments"
    },
@@ -71994,6 +72445,34 @@
     "name": "returns Liso + Personalizado for AMBOS"
    },
    {
+    "file": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
+    "name": "rotuloCondicaoPagamento (QA J4-12)"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
+    "name": "usa a condicao da cotacao quando existe"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
+    "name": "sem condicao, diz que nao foi informada em vez de inventar uma"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
+    "name": "documentos que vao ao fornecedor nao cravam a condicao (QA J4-12)"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
+    "name": "o WhatsApp leva a condicao da cotacao, nao "
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
+    "name": "o e-mail leva a condicao da cotacao, nao "
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
+    "name": "sem condicao na cotacao, nenhum dos dois afirma uma condicao"
+   },
+   {
     "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
     "name": "getTipoLabel"
    },
@@ -72292,6 +72771,26 @@
    {
     "file": "src/pages/historico/__tests__/historicoHelpers.test.ts",
     "name": "all colors are unique"
+   },
+   {
+    "file": "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts",
+    "name": "Kanban nao aprova por fora da regra de alcada (QA J3-24)"
+   },
+   {
+    "file": "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts",
+    "name": "usa decidirSolicitacao para aprovar e rejeitar"
+   },
+   {
+    "file": "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts",
+    "name": "manda para /aprovacoes quando ha fluxo aberto, em vez de decidir"
+   },
+   {
+    "file": "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts",
+    "name": "avisa quando a trilha de auditoria nao gravou, em vez de dizer so sucesso"
+   },
+   {
+    "file": "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts",
+    "name": "a guarda de alcada vem ANTES do caminho de update direto"
    },
    {
     "file": "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",
@@ -72695,6 +73194,18 @@
    },
    {
     "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    "name": "nao gera um segundo complementar quando o saldo do pedido ja virou um"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    "name": "ignora complementar cancelado ao procurar duplicidade"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+    "name": "grava a marca que a busca de duplicidade usa"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
     "name": "nao gera complementar sem organization_id: ficaria invisivel em toda tela"
    },
    {
@@ -72940,6 +73451,46 @@
    {
     "file": "src/pages/recebimento/__tests__/recebimentoOfflineA11y.test.tsx",
     "name": "nao reage a teclas que nao acionam controle"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+    "name": "J6-19 - dois conferentes no mesmo pedido"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+    "name": "nao apaga a quantidade que o outro recebedor acabou de gravar"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+    "name": "grava quando a quantidade no banco e a mesma que a tela abriu"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+    "name": "J6-16 - sync offline do recebimento"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+    "name": "grava observacoes e status mesmo quando o pedido ainda nao esta em memoria"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+    "name": "retry da fila drena a entrada quando so um item falhou na primeira tentativa"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+    "name": "mantem a entrada na fila quando o pedido nao e encontrado"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+    "name": "fila travada tem saida"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+    "name": "nao tenta sincronizar de novo a entrada travada"
+   },
+   {
+    "file": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+    "name": "mostra o motivo e deixa o conferente descartar"
    },
    {
     "file": "src/pages/relatorio-negociacoes/__tests__/useRelatorioNegociacoes.test.tsx",
@@ -73336,6 +73887,26 @@
    {
     "file": "src/schemas/__tests__/solicitacao.schema.test.ts",
     "name": "rejects empty costCenterId"
+   },
+   {
+    "file": "src/services/__tests__/auditService.semEmpresa.test.ts",
+    "name": "auditService.logAction sem empresa vinculada (J13-10)"
+   },
+   {
+    "file": "src/services/__tests__/auditService.semEmpresa.test.ts",
+    "name": "nao inventa tenant zerado quando current_tenant_id devolve null"
+   },
+   {
+    "file": "src/services/__tests__/auditService.semEmpresa.test.ts",
+    "name": "avisa o usuario e registra o erro em vez de falhar calado"
+   },
+   {
+    "file": "src/services/__tests__/auditService.semEmpresa.test.ts",
+    "name": "avisa quando o insert e rejeitado pelo banco"
+   },
+   {
+    "file": "src/services/__tests__/auditService.semEmpresa.test.ts",
+    "name": "grava com a empresa resolvida quando existe vinculo"
    },
    {
     "file": "src/services/__tests__/auditServiceConstants.test.ts",
@@ -83727,12 +84298,20 @@
     "limit": "200"
    },
    {
+    "file": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+    "limit": "1"
+   },
+   {
     "file": "src/components/pagamentos/ThreeWayMatchPanel.tsx",
     "limit": "20"
    },
    {
     "file": "src/components/security/GeoAccessLogsPanel.tsx",
     "limit": "200"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "limit": "1"
    },
    {
     "file": "src/features/layout/components/AdvancedSearch.tsx",
@@ -83865,6 +84444,10 @@
    {
     "file": "src/pages/portal-fornecedor/portalFornecedorData.ts",
     "limit": "50"
+   },
+   {
+    "file": "src/pages/recebimento/pedidoComplementar.ts",
+    "limit": "1"
    },
    {
     "file": "src/pages/recompra/RecompraInteligente.tsx",
@@ -85091,6 +85674,7 @@
       "escreve:src/pages/admin/ERPConnections.tsx",
       "escreve:supabase/functions/fiscal-orchestrator/index.ts",
       "filtra:src/components/compras/CriticalAlertsBar.tsx",
+      "filtra:src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
       "filtra:src/hooks/useApprovalWorkflow.ts",
       "filtra:src/hooks/usePasswordResetRequests.ts",
       "filtra:src/hooks/useSidebarBadges.ts",
@@ -85275,6 +85859,7 @@
       "compara:src/pages/gerar-ordem/gerarOrdemHelpers.ts",
       "compara:src/pages/pagamentos/Pagamentos.tsx",
       "compara:src/pages/pedidos/PedidoDetailsDialog.tsx",
+      "filtra:src/pages/recebimento/pedidoComplementar.ts",
       "filtra:supabase/functions/weekly-summary-report/index.ts"
      ],
      "agendado": [
@@ -85343,6 +85928,7 @@
       "compara:supabase/functions/weekly-report/index.ts",
       "compara:supabase/migrations/20260315150651_927a71bc-ebad-480f-b1c4-efe83c949cc4.sql",
       "compara:supabase/migrations/20260512140447_e400c3b4-3bd7-46e3-927b-7002ba410886.sql",
+      "escreve:src/features/aprovacoes/decidirSolicitacao.ts",
       "escreve:src/features/cotacoes/hooks/useCotacoes.ts",
       "escreve:src/pages/devolucoes/DevolucoesModals.tsx"
      ],
@@ -85370,6 +85956,7 @@
      ],
      "rejeitada": [
       "compara:src/features/solicitacoes/fluxoAprovacao.ts",
+      "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
       "compara:src/hooks/useApprovalWorkflow.ts",
       "escreve:src/hooks/useApprovalWorkflow.ts",
       "escreve:src/pages/devolucoes/DevolucoesModals.tsx"
@@ -85757,6 +86344,38 @@
       "compara:supabase/functions/_shared/circuit_breaker.ts"
      ]
     },
+    "situacao": {
+     "fluxo_aberto": [
+      "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
+      "compara:src/pages/kanban/KanbanWorkflow.tsx",
+      "escreve:src/features/aprovacoes/decidirSolicitacao.ts"
+     ],
+     "sem_permissao": [
+      "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
+      "compara:src/pages/kanban/KanbanWorkflow.tsx",
+      "escreve:src/features/aprovacoes/decidirSolicitacao.ts"
+     ],
+     "erro": [
+      "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
+      "compara:src/pages/kanban/KanbanWorkflow.tsx",
+      "escreve:src/features/aprovacoes/decidirSolicitacao.ts"
+     ],
+     "decidida": [
+      "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
+      "escreve:src/features/aprovacoes/decidirSolicitacao.ts"
+     ],
+     "atualizado": [
+      "compara:src/pages/documentos/DocumentosFiscais.tsx",
+      "escreve:src/pages/documentos/persistenciaFiscal.ts"
+     ],
+     "ignorado": [
+      "compara:src/pages/documentos/DocumentosFiscais.tsx",
+      "escreve:src/pages/documentos/persistenciaFiscal.ts"
+     ],
+     "criado": [
+      "escreve:src/pages/documentos/persistenciaFiscal.ts"
+     ]
+    },
     "reconciliation_status": {
      "reconciled": [
       "compara:src/hooks/useExecutiveDashboardData.ts"
@@ -85790,19 +86409,6 @@
     "supplier_status": {
      "bloqueado": [
       "compara:src/pages/compliance/complianceHelpers.ts"
-     ]
-    },
-    "situacao": {
-     "atualizado": [
-      "compara:src/pages/documentos/DocumentosFiscais.tsx",
-      "escreve:src/pages/documentos/persistenciaFiscal.ts"
-     ],
-     "ignorado": [
-      "compara:src/pages/documentos/DocumentosFiscais.tsx",
-      "escreve:src/pages/documentos/persistenciaFiscal.ts"
-     ],
-     "criado": [
-      "escreve:src/pages/documentos/persistenciaFiscal.ts"
      ]
     },
     "dispatch_status": {
@@ -95562,23 +96168,37 @@
    },
    {
     "kind": "status",
-    "msg": "valor `reconciled` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `fluxo_aberto` para `situacao` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/hooks/useExecutiveDashboardData.ts"
+     "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "compara:src/pages/kanban/KanbanWorkflow.tsx",
+     "escreve:src/features/aprovacoes/decidirSolicitacao.ts"
     ]
    },
    {
     "kind": "status",
-    "msg": "valor `matched` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `sem_permissao` para `situacao` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/pages/documentos/DocumentosFiscais.tsx"
+     "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "compara:src/pages/kanban/KanbanWorkflow.tsx",
+     "escreve:src/features/aprovacoes/decidirSolicitacao.ts"
     ]
    },
    {
     "kind": "status",
-    "msg": "valor `unmatched` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `erro` para `situacao` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:src/pages/documentos/DocumentosFiscais.tsx"
+     "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "compara:src/pages/kanban/KanbanWorkflow.tsx",
+     "escreve:src/features/aprovacoes/decidirSolicitacao.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `decidida` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "escreve:src/features/aprovacoes/decidirSolicitacao.ts"
     ]
    },
    {
@@ -95602,6 +96222,27 @@
     "msg": "valor `criado` para `situacao` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/pages/documentos/persistenciaFiscal.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `reconciled` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useExecutiveDashboardData.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `matched` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/documentos/DocumentosFiscais.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `unmatched` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/documentos/DocumentosFiscais.tsx"
     ]
    },
    {
@@ -102709,7 +103350,7 @@
   },
   "src/components/compras/dashboard/UrgencyDetailsSheet.tsx": {
    "path": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
-   "lines": 352,
+   "lines": 401,
    "exports": [
     "const UrgencyDetailsSheet"
    ],
@@ -102719,11 +103360,24 @@
      "op": "ref"
     },
     {
+     "table": "approval_workflows",
+     "op": "select"
+    },
+    {
      "table": "solicitacoes",
      "op": "select,update"
+    },
+    {
+     "table": "approval_history",
+     "op": "insert"
     }
    ],
    "table_cols": {
+    "approval_workflows": [
+     "id",
+     "solicitacao_id",
+     "status"
+    ],
     "solicitacoes": [
      "id"
     ]
@@ -102732,14 +103386,25 @@
     "escalate-solicitacao"
    ],
    "navigates": [
+    "/aprovacoes",
     "/cotacao?id="
    ],
    "errors": [
     "Erro ao atualizar status.",
+    "Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações.",
     "Sem permissão para alterar esta solicitação.",
-    "Solicitação não identificada."
+    "Solicitação não identificada.",
+    "Status atualizado, mas a trilha de auditoria não foi gravada."
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "filtra"
+    }
    ],
    "rule_comments": [
+    "`guard_solicitacao_escrita` recusa com 42501 quem não pode alterar a linha.",
     "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la."
    ],
    "temporal": [
@@ -102747,6 +103412,20 @@
    ],
    "side_effects": [
     "invoke("
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
+  "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx": {
+   "path": "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
+   "lines": 129,
+   "is_test": true,
+   "doc": "QA J3-24: os botoes Aprovar/Rejeitar do painel de urgencia gravavam `solicitacoes.status` direto. Passavam por cima do fluxo de aprovacao aberto (alcada e `approval_steps` ignorados) e nao deixavam registro de quem decidiu nem de qual valor foi autorizado — nenhuma trilha para auditoria depois.",
+   "tests": [
+    "painel de urgencia: Aprovar/Rejeitar",
+    "sem fluxo aberto, grava quem decidiu e o valor na trilha de aprovacao",
+    "com fluxo de aprovacao pendente, nao aprova por fora do workflow"
    ]
   },
   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts": {
@@ -105981,9 +106660,145 @@
     "const ProgressSkeleton"
    ]
   },
+  "src/features/aprovacoes/decidirSolicitacao.ts": {
+   "path": "src/features/aprovacoes/decidirSolicitacao.ts",
+   "lines": 124,
+   "exports": [
+    "type DecisaoSolicitacao",
+    "interface ContextoDaDecisao",
+    "type ResultadoDaDecisao",
+    "function decidirSolicitacao"
+   ],
+   "tables": [
+    {
+     "table": "approval_workflows",
+     "op": "select"
+    },
+    {
+     "table": "solicitacoes",
+     "op": "select,update"
+    },
+    {
+     "table": "approval_history",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "approval_workflows": [
+     "id",
+     "solicitacao_id",
+     "status"
+    ],
+    "solicitacoes": [
+     "id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "DecisaoSolicitacao",
+     "values": "aprovada | rejeitada"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "aprovada",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "fluxo_aberto",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "sem_permissao",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "erro",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "decidida",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "fluxo_aberto",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "sem_permissao",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "erro",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "sem_permissao",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "decidida",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "decidida",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "decidida",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "erro",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "solicitacoes. Corrigir uma delas deixava as outras abertas, entao a regra mora",
+    "* Duas decisoes de negocio embutidas, as duas deliberadas:",
+    "caso em que a alcada subiu de nivel porque o prazo estourou.",
+    "`guard_solicitacao_escrita` recusa com 42501 quem nao pode alterar a linha.",
+    "A RLS filtra a linha em silencio (0 linhas, sem erro) quando nao pode alterar."
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/features/aprovacoes/index.ts": {
    "path": "src/features/aprovacoes/index.ts",
    "lines": 4
+  },
+  "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts": {
+   "path": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+   "lines": 138,
+   "is_test": true,
+   "rule_comments": [
+    "`solicitacoes`. A regra passou a morar num lugar so, e estes testes a cobram.",
+    "subiu de nivel porque o prazo estourou."
+   ],
+   "tests": [
+    "decidirSolicitacao (QA J3-24)",
+    "com fluxo de aprovacao aberto, NAO decide pela tela",
+    "sem fluxo aberto, decide E grava a trilha com origem, usuario e valor",
+    "rejeicao grava acao ",
+    "sem empresa na sessao, a decisao vale mas avisa que a trilha nao gravou",
+    "RLS filtrando a linha em silencio e tratado como sem permissao",
+    "42501 do guard do banco e tratado como sem permissao",
+    "considera fluxo escalado como aberto, nao so pendente"
+   ]
   },
   "src/features/aprovacoes/components/ApprovalCharts.tsx": {
    "path": "src/features/aprovacoes/components/ApprovalCharts.tsx",
@@ -106030,7 +106845,7 @@
   },
   "src/features/auth/__tests__/ProtectedRoute.test.tsx": {
    "path": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
-   "lines": 114,
+   "lines": 224,
    "is_test": true,
    "routes": [
     {
@@ -106072,15 +106887,24 @@
     "ProtectedRoute"
    ],
    "rule_comments": [
+    "do sistema a cada falha transitoria, oferecendo apenas \"Sair\".",
     "Fix MFA: com fator verificado a sessao de senha e aal1; o app nao pode"
    ],
    "tests": [
     "ProtectedRoute",
+    "falha de leitura dos dados da conta nao e ",
+    "com erro de leitura, nao diz que a conta esta sem empresa vinculada",
+    "oferece tentar de novo em vez de so Sair",
+    "durante a nova tentativa mostra carregando, nao ",
+    "sem erro de leitura e sem vinculo, continua barrando por falta de empresa",
     "renderiza o conteudo quando o papel tem permissao",
     "mostra acesso restrito em vez de redirecionar silenciosamente",
     "redireciona para o login quando nao ha sessao",
     "entrega a rota de origem (path + busca) para o login devolver o usuario la",
     "manda para o login quando falta o segundo fator, mesmo com sessao e papel",
+    "barra quem nao tem profile em vez de abrir o app vazio",
+    "barra quem nao tem empresa resolvida em vez de abrir o app vazio",
+    "mostra a falta de empresa antes de ",
     "bloqueia quando o papel nao foi carregado"
    ]
   },
@@ -106122,6 +106946,21 @@
     "nada para apagar devolve vazio sem chamar delete"
    ]
   },
+  "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx": {
+   "path": "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
+   "lines": 119,
+   "is_test": true,
+   "rule_comments": [
+    "empresa e sempre degradou de forma parcial (papel nulo barra apenas as rotas"
+   ],
+   "tests": [
+    "useAuth — so a falha do vinculo de empresa bloqueia as rotas",
+    "falha ao ler o papel degrada: papel nulo, sem bloquear todas as rotas",
+    "falha ao ler as empresas disponiveis nao bloqueia as rotas",
+    "falha ao ler o perfil bloqueia e diz que foi o perfil",
+    "falha ao ler a empresa atual bloqueia e diz que foi a empresa"
+   ]
+  },
   "src/features/auth/__tests__/useAuth.mfa.test.tsx": {
    "path": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
    "lines": 191,
@@ -106157,7 +106996,7 @@
   },
   "src/features/auth/components/ProtectedRoute.tsx": {
    "path": "src/features/auth/components/ProtectedRoute.tsx",
-   "lines": 72,
+   "lines": 132,
    "exports": [
     "const ProtectedRoute"
    ],
@@ -106167,7 +107006,7 @@
   },
   "src/features/auth/hooks/AuthContext.ts": {
    "path": "src/features/auth/hooks/AuthContext.ts",
-   "lines": 43,
+   "lines": 55,
    "exports": [
     "interface AuthContextType",
     "const AuthContext"
@@ -106178,7 +107017,7 @@
   },
   "src/features/auth/hooks/useAuth.tsx": {
    "path": "src/features/auth/hooks/useAuth.tsx",
-   "lines": 449,
+   "lines": 509,
    "exports": [
     "const ACTIVE_SESSION_STORAGE_KEY",
     "function registerActiveSession",
@@ -106253,6 +107092,9 @@
    ],
    "role_checks": [
     "admin"
+   ],
+   "rule_comments": [
+    "degradando como sempre degradou (papel nulo barra apenas as rotas com"
    ]
   },
   "src/features/auth/hooks/useAuthContext.ts": {
@@ -108052,7 +108894,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 486,
+   "lines": 556,
    "exports": [
     "type CostCenter",
     "type Solicitacao",
@@ -108163,9 +109005,11 @@
    ],
    "errors": [
     "${excluidos} de ${ids.length} solicitação(ões) excluída(s). ${MOTIVO_DEPENDENTES_SOLICITACAO}",
+    "Decisão registrada, mas a trilha de auditoria não foi gravada.",
     "Erro ao atualizar: ",
     "Erro ao criar solicitação: ",
     "Erro ao excluir: ",
+    "Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações.",
     "Não foi possível conferir o histórico da solicitação. Exclusão cancelada.",
     "Não foi possível conferir o histórico das solicitações. Exclusão cancelada.",
     "Solicitação não encontrada",
@@ -108187,6 +109031,16 @@
    "status_values": [
     {
      "field": "status",
+     "value": "aprovada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejeitada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "todas",
      "kind": "compara"
     },
@@ -108199,12 +109053,54 @@
      "field": "status",
      "value": "aprovada",
      "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "fluxo_aberto",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "sem_permissao",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "decidida",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "fluxo_aberto",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "sem_permissao",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "decidida",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
     "Validação de orçamento",
     "'aprovada' (hoje por um limite fixo no banco); criar o workflow nesse caso deixa uma",
-    "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la."
+    "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la.",
+    "registro de quem decidiu nem de qual valor foi autorizado. A regra mora em",
+    "decidiu. Decisão de alçada vai item por item pela mesma regra das outras"
    ],
    "hooks": [
     "useSolicitacoes",
@@ -108251,6 +109147,24 @@
     "mantem a busca no hook"
    ]
   },
+  "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx": {
+   "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+   "lines": 164,
+   "is_test": true,
+   "rule_comments": [
+    "* Agora os dois passam por `decidirSolicitacao`, a mesma regra do Kanban e do"
+   ],
+   "doc": "QA J3-24: aprovar compra em um clique, sem fluxo de aprovacao e sem registro de quem decidiu. A lista de solicitacoes alcancava o furo por dois caminhos: `updateStatus` (acao do cartao, inclusive o swipe \"Aprovar\") e `bulkUpdateStatus` (acao em lote, que gravava `{ status }` em N linhas de uma vez). …",
+   "tests": [
+    "useSolicitacoes — aprovar e rejeitar sao decisao de alcada (QA J3-24)",
+    "updateStatus para aprovada passa pela regra e nao grava status cru",
+    "com fluxo de aprovacao aberto a lista nao decide e manda para Aprovacoes",
+    "decisao gravada sem trilha avisa em vez de comemorar",
+    "aprovacao em lote decide item por item, sem update em massa",
+    "lote parcial diz quantas foram e por que as outras nao",
+    "status que nao e decisao de alcada continua pelo caminho direto"
+   ]
+  },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx": {
    "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
    "lines": 170,
@@ -108277,14 +109191,22 @@
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx": {
    "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
-   "lines": 75,
+   "lines": 81,
    "is_test": true,
+   "rule_comments": [
+    "`limit` e `insert` entram porque aprovar/rejeitar agora passa por",
+    "`.limit(1)` e grava a trilha em `approval_history` com `.insert`.",
+    "O chain e thenable: tanto `await ...select('id')` quanto `await ...limit(1)`"
+   ],
    "doc": "Regressão (migration 20261113123738): comprador não altera/exclui solicitação de outro. O RLS do Postgres filtra a linha em silêncio — o PostgREST devolve 0 linhas e nenhum erro. Antes o hook mostrava \"Solicitação atualizada!\" mesmo sem gravar nada; agora tem de falhar.",
    "tests": [
     "useSolicitacoes — escrita negada pelo RLS",
     "updateSolicitacao com 0 linhas afetadas retorna false e mostra erro",
     "bulkUpdateStatus e bulkDelete com 0 linhas afetadas retornam false",
     "updateSolicitacao com linha afetada continua retornando true"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts": {
@@ -108654,7 +109576,7 @@
   },
   "src/hooks/useApprovalRules.ts": {
    "path": "src/hooks/useApprovalRules.ts",
-   "lines": 168,
+   "lines": 174,
    "exports": [
     "const useApprovalRules"
    ],
@@ -109863,7 +110785,7 @@
   },
   "src/hooks/useFornecedores.ts": {
    "path": "src/hooks/useFornecedores.ts",
-   "lines": 366,
+   "lines": 377,
    "exports": [
     "type Fornecedor",
     "interface CreateFornecedorInput",
@@ -109931,6 +110853,7 @@
      "segmento",
      "status",
      "telefone",
+     "tenant_id",
      "tipo",
      "updated_at",
      "website"
@@ -111648,6 +112571,16 @@
     "useXbzIntegration"
    ]
   },
+  "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts": {
+   "path": "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "pre-check de CNPJ do fornecedor e por empresa (QA J9-04)",
+    "filtra por tenant_id junto com o cnpj",
+    "nao consulta sem empresa resolvida"
+   ]
+  },
   "src/hooks/__tests__/hookConstants.test.ts": {
    "path": "src/hooks/__tests__/hookConstants.test.ts",
    "lines": 295,
@@ -111805,6 +112738,17 @@
     "fetchHistory returns [] on error",
     "fetchAllHistory populates allHistory state",
     "fetchAllHistory keeps allHistory empty on error"
+   ]
+  },
+  "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx": {
+   "path": "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "doc": "QA J3-25: `approval_delegations.categorias_permitidas` e jsonb. `saveDelegation` gravava `JSON.stringify([...])`, ou seja a string \"[\\\"cat\\\"]\" em vez do array, e os dois filtros de `get_effective_approver` (`= '[]'::jsonb` e `@> to_jsonb(p_categoria_id)`) ficavam falsos — a delegacao nunca casava e …",
+   "tests": [
+    "saveDelegation grava categorias_permitidas como jsonb array",
+    "manda array, nao string JSON, na criacao",
+    "delegacao sem categoria vira [] e nao a string "
    ]
   },
   "src/hooks/__tests__/useApprovalWorkflow.alcadaFonteUnica.test.tsx": {
@@ -112089,7 +113033,7 @@
   },
   "src/hooks/__tests__/useFornecedores.unicidade.test.tsx": {
    "path": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
-   "lines": 146,
+   "lines": 177,
    "is_test": true,
    "tests": [
     "useFornecedores · createFornecedor (VAL-09)",
@@ -112097,6 +113041,7 @@
     "traduz o 23505 de CNPJ quando o conflito vem de outra empresa (RLS esconde)",
     "mantem o cadastro funcionando quando nao ha duplicidade",
     "nao bloqueia o cadastro quando a pre-checagem falha por outro motivo",
+    "recorta a pre-checagem de CNPJ pela empresa do usuario",
     "nao consulta CNPJ quando o fornecedor e cadastrado sem CNPJ"
    ]
   },
@@ -113231,7 +114176,7 @@
   },
   "src/lib/unicidadeCadastro.ts": {
    "path": "src/lib/unicidadeCadastro.ts",
-   "lines": 71,
+   "lines": 81,
    "exports": [
     "function somenteDigitos",
     "const MENSAGEM_CHAVE_DUPLICADA",
@@ -114287,7 +115232,7 @@
   },
   "src/lib/__tests__/unicidadeCadastro.test.ts": {
    "path": "src/lib/__tests__/unicidadeCadastro.test.ts",
-   "lines": 63,
+   "lines": 82,
    "is_test": true,
    "tests": [
     "unicidadeCadastro (VAL-09)",
@@ -114297,7 +115242,10 @@
     "traduz 23505 de CNPJ e de codigo de fornecedor sem vazar o texto do Postgres",
     "cai na mensagem generica em 23505 de constraint desconhecida",
     "nao intercepta erro que nao e de unicidade",
-    "traduz 23505 de cost_centers_code_key com o codigo informado"
+    "traduz 23505 de cost_centers_code_key com o codigo informado",
+    "mensagemCnpjJaCadastrado - escopo de empresa (QA J9-04)",
+    "nao afirma que o CNPJ e unico no sistema inteiro",
+    "diz que o limite e desta empresa, nos dois formatos"
    ]
   },
   "src/lib/__tests__/utils.test.ts": {
@@ -117963,7 +118911,7 @@
   },
   "src/pages/gerar-ordem/GerarOrdem.tsx": {
    "path": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "lines": 781,
+   "lines": 793,
    "exports": [
     "default GerarOrdem"
    ],
@@ -118080,12 +119028,12 @@
     {
      "name": "gerarMensagemWhatsApp",
      "params": "",
-     "body": "setMensagemWhatsApp(buildWhatsAppMessage( { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social }, solicitacao, ordemNumero, total, frete, desconto, observacoes, ));"
+     "body": "setMensagemWhatsApp(buildWhatsAppMessage( { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social }, solicitacao, ordemNumero, total, frete, desconto, observacoes, condicaoPagamentoDaCotacao, ));"
     },
     {
      "name": "gerarMensagemEmail",
      "params": "",
-     "body": "const { assunto, corpo } = buildEmailMessage( solicitacao, ordemNumero, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);"
+     "body": "const { assunto, corpo } = buildEmailMessage( solicitacao, ordemNumero, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, condicaoPagamentoDaCotacao, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);"
     }
    ],
    "temporal": [
@@ -118094,9 +119042,10 @@
   },
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": {
    "path": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
-   "lines": 191,
+   "lines": 210,
    "exports": [
     "const getTipoLabel",
+    "const rotuloCondicaoPagamento",
     "function buildWhatsAppMessage",
     "interface DadosEntrega",
     "function formatarEnderecoEntrega",
@@ -118127,6 +119076,20 @@
      "params": "desconto: number, subtotal: number",
      "body": ""
     }
+   ]
+  },
+  "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts": {
+   "path": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "rotuloCondicaoPagamento (QA J4-12)",
+    "usa a condicao da cotacao quando existe",
+    "sem condicao, diz que nao foi informada em vez de inventar uma",
+    "documentos que vao ao fornecedor nao cravam a condicao (QA J4-12)",
+    "o WhatsApp leva a condicao da cotacao, nao ",
+    "o e-mail leva a condicao da cotacao, nao ",
+    "sem condicao na cotacao, nenhum dos dois afirma uma condicao"
    ]
   },
   "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts": {
@@ -118394,7 +119357,7 @@
   },
   "src/pages/kanban/KanbanWorkflow.tsx": {
    "path": "src/pages/kanban/KanbanWorkflow.tsx",
-   "lines": 195,
+   "lines": 238,
    "exports": [
     "default KanbanWorkflow"
    ],
@@ -118421,8 +119384,13 @@
      "valor_estimado"
     ]
    },
+   "navigates": [
+    "/aprovacoes"
+   ],
    "errors": [
-    "Sem permissão para alterar esta solicitação"
+    "Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações.",
+    "Sem permissão para alterar esta solicitação",
+    "Status atualizado, mas a trilha de auditoria não foi gravada."
    ],
    "transition_maps": [
     {
@@ -118431,6 +119399,21 @@
     }
    ],
    "status_values": [
+    {
+     "field": "situacao",
+     "value": "fluxo_aberto",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "sem_permissao",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "erro",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "concluida",
@@ -118448,10 +119431,30 @@
     }
    ],
    "rule_comments": [
+    "Aprovar e rejeitar passam pela regra unica de `decidirSolicitacao`, que manda",
     "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la."
    ],
    "pagination": [
     "200"
+   ]
+  },
+  "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts": {
+   "path": "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "navigates": [
+    "/aprovacoes"
+   ],
+   "rule_comments": [
+    "// A regra agora mora em src/features/aprovacoes/decidirSolicitacao.ts e tem testes",
+    "alcada (em_cotacao, em_andamento, concluida, cancelada); o que nao pode e"
+   ],
+   "tests": [
+    "Kanban nao aprova por fora da regra de alcada (QA J3-24)",
+    "usa decidirSolicitacao para aprovar e rejeitar",
+    "manda para /aprovacoes quando ha fluxo aberto, em vez de decidir",
+    "avisa quando a trilha de auditoria nao gravou, em vez de dizer so sucesso",
+    "a guarda de alcada vem ANTES do caminho de update direto"
    ]
   },
   "src/pages/licitacoes/LicitacaoDetailDialog.tsx": {
@@ -119157,7 +120160,7 @@
   },
   "src/pages/recebimento/RecebimentoOffline.tsx": {
    "path": "src/pages/recebimento/RecebimentoOffline.tsx",
-   "lines": 472,
+   "lines": 629,
    "exports": [
     "function RecebimentoOffline"
    ],
@@ -119168,7 +120171,11 @@
     },
     {
      "table": "pedido_itens",
-     "op": "select,update"
+     "op": "update"
+    },
+    {
+     "table": "pedidos",
+     "op": "select"
     },
     {
      "table": "pedidos",
@@ -119189,7 +120196,11 @@
     ]
    },
    "errors": [
+    "${aindaNaFila} recebimento(s) ainda na fila — tente sincronizar de novo",
+    "${bloqueadasAgora} recebimento(s) nao podem mais sincronizar: a conferencia precisa ser refeita na tela. Veja o motivo na lista abaixo.",
     "Erro ao buscar pedidos",
+    "Pedido ${entry.pedido_numero} nao encontrado para gravar status e observacoes",
+    "Pedido complementar nao gerado: o saldo deste pedido ja virou o complementar ${result.numero ?? ",
     "Pedido complementar nao gerado: pedido original sem empresa definida",
     "Quantidade salva, mas o status do pedido nao mudou: ${erroStatus}",
     "Recebimento nao registrado: ${erroItens}",
@@ -119217,12 +120228,17 @@
   },
   "src/pages/recebimento/pedidoComplementar.ts": {
    "path": "src/pages/recebimento/pedidoComplementar.ts",
-   "lines": 106,
+   "lines": 138,
    "exports": [
     "interface ComplementaryResult",
+    "function complementaryObservation",
     "function createComplementaryOrder"
    ],
    "tables": [
+    {
+     "table": "pedidos",
+     "op": "select"
+    },
     {
      "table": "pedidos",
      "op": "select"
@@ -119247,25 +120263,41 @@
      "endereco_entrega",
      "fornecedor_id",
      "id",
+     "numero",
+     "observacoes",
      "organization_id",
      "solicitacao_id",
+     "status",
      "tenant_id"
     ]
    },
    "rpc": [
     "generate_sequential_number"
    ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "filtra"
+    }
+   ],
    "rule_comments": [
-    "* A regra foi escrita em `src/components/compras/ReceivingModal.tsx`, um"
+    "* A regra foi escrita em `src/components/compras/ReceivingModal.tsx`, um",
+    "`cancelado` e apenas um status -- a linha continua na tabela. Sem este filtro,"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/pages/recebimento/recebimentoHelpers.ts": {
    "path": "src/pages/recebimento/recebimentoHelpers.ts",
-   "lines": 258,
+   "lines": 311,
    "exports": [
     "interface PendingOrder",
     "interface OrderItem",
     "interface ReceivingEntry",
+    "function falhaDefinitiva",
+    "function resumoDaFila",
     "const OFFLINE_STORAGE_KEY",
     "function getOfflineEntries",
     "function saveOfflineEntries",
@@ -119292,6 +120324,9 @@
      "kind": "compara"
     }
    ],
+   "rule_comments": [
+    "* Motivo pelo qual esta entrada nao pode mais sincronizar sozinha: conflito com"
+   ],
    "calc_fns": [
     {
      "name": "aplicarStatusRecebimento",
@@ -119305,7 +120340,7 @@
   },
   "src/pages/recebimento/__tests__/pedidoComplementar.test.ts": {
    "path": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
-   "lines": 132,
+   "lines": 179,
    "is_test": true,
    "tests": [
     "buildPendingLines",
@@ -119317,6 +120352,9 @@
     "devolve a data de 7 dias a frente em YYYY-MM-DD",
     "createComplementaryOrder",
     "copia organization_id e tenant_id do pedido original",
+    "nao gera um segundo complementar quando o saldo do pedido ja virou um",
+    "ignora complementar cancelado ao procurar duplicidade",
+    "grava a marca que a busca de duplicidade usa",
     "nao gera complementar sem organization_id: ficaria invisivel em toda tela"
    ]
   },
@@ -119393,6 +120431,31 @@
     "seleciona o pedido com Enter",
     "seleciona o pedido com a barra de espaco",
     "nao reage a teclas que nao acionam controle"
+   ]
+  },
+  "src/pages/recebimento/__tests__/recebimentoSync.test.tsx": {
+   "path": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+   "lines": 358,
+   "is_test": true,
+   "rule_comments": [
+    "Formulario minimo: conferir uma quantidade e salvar. */",
+    "REGRESSAO pega pela revisao adversarial: com o compare-and-set ligado a APENAS"
+   ],
+   "temporal": [
+    "await waitFor(() => expect(estado.itens.get(\"it-2\")).toBe(50), { timeout: 4000 });",
+    "await waitFor(() => expect(estado.pedidoUpdates.length).toBeGreaterThan(0), { timeout: 4000 });"
+   ],
+   "tests": [
+    "J6-19 - dois conferentes no mesmo pedido",
+    "nao apaga a quantidade que o outro recebedor acabou de gravar",
+    "grava quando a quantidade no banco e a mesma que a tela abriu",
+    "J6-16 - sync offline do recebimento",
+    "grava observacoes e status mesmo quando o pedido ainda nao esta em memoria",
+    "retry da fila drena a entrada quando so um item falhou na primeira tentativa",
+    "mantem a entrada na fila quando o pedido nao e encontrado",
+    "fila travada tem saida",
+    "nao tenta sincronizar de novo a entrada travada",
+    "mostra o motivo e deixa o conferente descartar"
    ]
   },
   "src/pages/recompra/RecompraInteligente.tsx": {
@@ -120563,7 +121626,7 @@
   },
   "src/services/auditService.ts": {
    "path": "src/services/auditService.ts",
-   "lines": 165,
+   "lines": 190,
    "exports": [
     "const auditService",
     "const auditHelpers",
@@ -120584,6 +121647,9 @@
    ],
    "rpc": [
     "current_tenant_id"
+   ],
+   "errors": [
+    "A acao foi concluida, mas nao entrou na trilha de auditoria. Avise um administrador."
    ]
   },
   "src/services/auditTypes.ts": {
@@ -120633,6 +121699,18 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/services/__tests__/auditService.semEmpresa.test.ts": {
+   "path": "src/services/__tests__/auditService.semEmpresa.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "auditService.logAction sem empresa vinculada (J13-10)",
+    "nao inventa tenant zerado quando current_tenant_id devolve null",
+    "avisa o usuario e registra o erro em vez de falhar calado",
+    "avisa quando o insert e rejeitado pelo banco",
+    "grava com a empresa resolvida quando existe vinculo"
    ]
   },
   "src/services/__tests__/auditServiceConstants.test.ts": {
@@ -129626,10 +130704,81 @@
   }
  },
  "git": {
-  "sha": "b0786c579cfa3eb5c94be483e2c21df286258d60",
+  "sha": "07f873e249807c8878ea39dc602f5a27dd95a5a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "07f873e",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(auth): falha de leitura secundaria nao tranca o sistema inteiro (substitui #677) (#689)",
+    "files": [
+     "src/features/auth/__tests__/ProtectedRoute.test.tsx",
+     "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
+     "src/features/auth/components/ProtectedRoute.tsx",
+     "src/features/auth/hooks/AuthContext.ts",
+     "src/features/auth/hooks/useAuth.tsx",
+     "src/services/__tests__/auditService.semEmpresa.test.ts",
+     "src/services/auditService.ts"
+    ]
+   },
+   {
+    "sha": "d0b4479",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacao): fecha a aprovacao em um clique sem alcada e sem trilha nas tres telas (#688)",
+    "files": [
+     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+     "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
+     "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+     "src/features/aprovacoes/decidirSolicitacao.ts",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx",
+     "src/hooks/useApprovalRules.ts",
+     "src/pages/kanban/KanbanWorkflow.tsx",
+     "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts"
+    ]
+   },
+   {
+    "sha": "c8a0678",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(recebimento): conferencia concorrente, complementar em dobro e retry idempotente (#686)",
+    "files": [
+     "src/pages/recebimento/RecebimentoOffline.tsx",
+     "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
+     "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+     "src/pages/recebimento/pedidoComplementar.ts",
+     "src/pages/recebimento/recebimentoHelpers.ts"
+    ]
+   },
+   {
+    "sha": "0d190bf",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(fornecedores): pre-checagem de CNPJ para de vazar dado de outra empresa (#685)",
+    "files": [
+     "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
+     "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
+     "src/hooks/useFornecedores.ts",
+     "src/lib/__tests__/unicidadeCadastro.test.ts",
+     "src/lib/unicidadeCadastro.ts"
+    ]
+   },
+   {
+    "sha": "771abab",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(ordem): a OC para de afirmar ao fornecedor uma condicao de pagamento falsa (#682)",
+    "files": [
+     "src/pages/gerar-ordem/GerarOrdem.tsx",
+     "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
+     "src/pages/gerar-ordem/gerarOrdemHelpers.ts"
+    ]
+   },
    {
     "sha": "b0786c5",
     "date": "2026-12-03",
@@ -129919,74 +131068,39 @@
      "docs/pendencias/_indice.md",
      "src/pages/admin/ERPConnections.tsx"
     ]
-   },
-   {
-    "sha": "9e83ff1",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(relatorios): conserta a conta de economia e tira os numeros cravados do relatorio de negociacoes (#653)",
-    "files": [
-     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-     "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-     "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx",
-     "src/pages/relatorio-negociacoes/__tests__/relatorioNegociacoesData.test.ts",
-     "src/pages/relatorio-negociacoes/__tests__/useRelatorioNegociacoes.test.tsx",
-     "src/pages/relatorio-negociacoes/relatorioNegociacoesData.ts",
-     "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts"
-    ]
-   },
-   {
-    "sha": "2f9c052",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(db): torna o congelamento fiscal do item de pedido imutavel de verdade (#652)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
-     "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql"
-    ]
-   },
-   {
-    "sha": "88d3819",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(catalogo): tira o MainLayout duplicado da tela do catalogo XBZ (#651)",
-    "files": [
-     "src/pages/catalogo-xbz/CatalogoXbz.tsx"
-    ]
-   },
-   {
-    "sha": "bcfafc5",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "security(deps): fecha CVE-2026-140006 do minimatch sem quebrar o precache do PWA (#650)",
-    "files": [
-     "bun.lock",
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "5ec9e2e",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "chore(repo): ignora os worktrees transitorios do agente (#649)",
-    "files": [
-     ".gitignore"
-    ]
    }
   ],
   "hot_files": [
    [
-    "AGENTS.md",
-    4
+    "src/pages/gerar-ordem/GerarOrdem.tsx",
+    3
    ],
    [
-    "src/components/compras/PendingApprovalsList.tsx",
+    "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    3
+   ],
+   [
+    "AGENTS.md",
+    3
+   ],
+   [
+    "src/features/auth/__tests__/ProtectedRoute.test.tsx",
     2
    ],
    [
-    "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "src/features/auth/components/ProtectedRoute.tsx",
+    2
+   ],
+   [
+    "src/features/auth/hooks/AuthContext.ts",
+    2
+   ],
+   [
+    "src/features/auth/hooks/useAuth.tsx",
+    2
+   ],
+   [
+    "src/components/compras/PendingApprovalsList.tsx",
     2
    ],
    [
@@ -129994,67 +131108,47 @@
     2
    ],
    [
-    "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
-    2
-   ],
-   [
-    "src/tests/regras/contratoComparaUuid.test.ts",
+    "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql",
+    "src/services/__tests__/auditService.semEmpresa.test.ts",
     1
    ],
    [
-    "docs/qa/02-CENARIOS.md",
+    "src/services/auditService.ts",
     1
    ],
    [
-    "src/tests/contracts-elite.test.ts",
+    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
     1
    ],
    [
-    "src/tests/workflowEngineAcoesDoContrato.test.ts",
+    "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
     1
    ],
    [
-    "supabase/functions/workflow-engine/index.ts",
+    "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
     1
    ],
    [
-    "src/components/compras/StrategicQuoteTable.tsx",
+    "src/features/aprovacoes/decidirSolicitacao.ts",
     1
    ],
    [
-    "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx",
+    "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
     1
    ],
    [
-    "src/pages/cotacao/Cotacao.tsx",
+    "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
     1
    ],
    [
-    "src/components/compras/SolicitacaoCard.tsx",
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     1
    ],
    [
-    "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
-    1
-   ],
-   [
-    "src/pages/solicitacoes/Solicitacoes.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql",
-    1
-   ],
-   [
-    "src/components/compras/DigitalSignature.tsx",
+    "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx",
     1
    ]
   ]

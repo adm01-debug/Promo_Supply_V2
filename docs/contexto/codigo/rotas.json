@@ -1134,6 +1134,7 @@
    ],
    "tabelas": [
     "active_sessions",
+    "approval_history",
     "approval_workflows",
     "categorias",
     "cotacoes",
@@ -1474,7 +1475,7 @@
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 360
+   "arquivos_puxados": 361
   },
   {
    "protegida": true,
@@ -1799,29 +1800,46 @@
    "definida_em": "src/routes/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAuth",
     "useCallback",
+    "useContext",
     "useEffect",
     "useFeedback",
     "useFeedbackPreferences",
+    "useMemo",
     "useMutation",
+    "useNavigate",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useRef",
+    "useState"
    ],
    "hooks_locais": [
+    "useAuth",
     "useFeedback",
     "useFeedbackPreferences"
    ],
    "tabelas": [
-    "solicitacoes"
+    "active_sessions",
+    "approval_history",
+    "approval_workflows",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "current_tenant_id"
+   ],
    "edges": [
     "telemetry"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 10
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -2259,7 +2277,7 @@
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 359
+   "arquivos_puxados": 360
   },
   {
    "protegida": true,
@@ -2725,7 +2743,7 @@
     "assistant",
     "user"
    ],
-   "arquivos_puxados": 382
+   "arquivos_puxados": 383
   },
   {
    "protegida": true,
@@ -2844,7 +2862,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,

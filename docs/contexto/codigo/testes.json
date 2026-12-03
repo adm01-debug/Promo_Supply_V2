@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 375,
+ "total": 385,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 357
+  "unit": 367
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 269
+   "arquivos": 279
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -732,6 +732,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
+   "tipo": "unit",
+   "linhas": 129,
+   "testa": [
+    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/compras/delivery-calendar/__tests__/deliveryCalendarHelpers.test.ts",
    "tipo": "unit",
    "linhas": 165,
@@ -967,6 +976,15 @@
    "casos": 19
   },
   {
+   "arquivo": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+   "tipo": "unit",
+   "linhas": 138,
+   "testa": [
+    "src/features/aprovacoes/decidirSolicitacao.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/features/auth/__tests__/activeSession.test.ts",
    "tipo": "unit",
    "linhas": 141,
@@ -988,12 +1006,21 @@
   {
    "arquivo": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 224,
    "testa": [
     "src/features/auth/components/ProtectedRoute.tsx",
     "src/features/auth/index.ts"
    ],
-   "casos": 6
+   "casos": 13
+  },
+  {
+   "arquivo": "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
+   "tipo": "unit",
+   "linhas": 119,
+   "testa": [
+    "src/features/auth/index.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/features/auth/__tests__/useAuth.mfa.test.tsx",
@@ -1297,6 +1324,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+   "tipo": "unit",
+   "linhas": 164,
+   "testa": [
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
    "tipo": "unit",
    "linhas": 170,
@@ -1317,7 +1353,7 @@
   {
    "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 81,
    "testa": [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts"
    ],
@@ -1349,6 +1385,13 @@
     "src/features/solicitacoes/schemas/solicitacao.schemas.ts"
    ],
    "casos": 34
+  },
+  {
+   "arquivo": "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/hookConstants.test.ts",
@@ -1397,6 +1440,15 @@
     "src/hooks/useApprovalHistory.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/hooks/useApprovalRules.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useApprovalWorkflow.alcadaFonteUnica.test.tsx",
@@ -1546,12 +1598,12 @@
   {
    "arquivo": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
    "tipo": "unit",
-   "linhas": 146,
+   "linhas": 177,
    "testa": [
     "src/hooks/useFornecedores.ts",
     "src/lib/feedbackToast.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useFuseSearch.test.ts",
@@ -2115,11 +2167,11 @@
   {
    "arquivo": "src/lib/__tests__/unicidadeCadastro.test.ts",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 82,
    "testa": [
     "src/lib/unicidadeCadastro.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "src/lib/__tests__/utils.test.ts",
@@ -2542,6 +2594,15 @@
    "casos": 31
   },
   {
+   "arquivo": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/pages/gerar-ordem/gerarOrdemHelpers.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
    "tipo": "unit",
    "linhas": 341,
@@ -2595,6 +2656,13 @@
     "src/pages/historico/HistoricoHelpers.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",
@@ -2699,12 +2767,12 @@
   {
    "arquivo": "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
    "tipo": "unit",
-   "linhas": 132,
+   "linhas": 179,
    "testa": [
     "src/pages/recebimento/pedidoComplementar.ts",
     "src/pages/recebimento/recebimentoHelpers.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/pages/recebimento/__tests__/recebimentoHelpers.test.ts",
@@ -2723,6 +2791,16 @@
     "src/pages/recebimento/RecebimentoOffline.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
+   "tipo": "unit",
+   "linhas": 358,
+   "testa": [
+    "src/pages/recebimento/RecebimentoOffline.tsx",
+    "src/pages/recebimento/recebimentoHelpers.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/pages/relatorio-negociacoes/__tests__/useRelatorioNegociacoes.test.tsx",
@@ -2760,6 +2838,16 @@
     "src/schemas/solicitacao.schema.ts"
    ],
    "casos": 30
+  },
+  {
+   "arquivo": "src/services/__tests__/auditService.semEmpresa.test.ts",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/lib/logger.ts",
+    "src/services/auditService.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/services/__tests__/auditServiceConstants.test.ts",
@@ -3443,6 +3531,7 @@
   "src/components/compras/bulk-operations/bulkOperationsTypes.ts": 1,
   "src/components/compras/bulk-operations/bulkUndo.ts": 1,
   "src/components/compras/contract/replaceContractItems.ts": 1,
+  "src/components/compras/dashboard/UrgencyDetailsSheet.tsx": 1,
   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts": 1,
   "src/components/compras/digital-signature/signatureHelpers.ts": 1,
   "src/components/compras/enhanced-kpi/EnhancedKpiHelpers.tsx": 1,
@@ -3470,9 +3559,10 @@
   "src/components/ui/enhanced-search-helpers.ts": 1,
   "src/components/ui/indicators/StatusIndicator.tsx": 1,
   "src/components/ui/tooltip.tsx": 3,
+  "src/features/aprovacoes/decidirSolicitacao.ts": 1,
   "src/features/auth/components/ProtectedRoute.tsx": 1,
   "src/features/auth/hooks/useAuth.tsx": 2,
-  "src/features/auth/index.ts": 4,
+  "src/features/auth/index.ts": 5,
   "src/features/auth/limparCachesPrivados.ts": 1,
   "src/features/auth/schemas/auth.schemas.ts": 1,
   "src/features/auth/types/authRoles.ts": 1,
@@ -3492,13 +3582,14 @@
   "src/features/pedidos/statusTransitions.ts": 2,
   "src/features/solicitacoes/fluxoAprovacao.ts": 1,
   "src/features/solicitacoes/hooks/useNomesDeGestor.ts": 1,
-  "src/features/solicitacoes/hooks/useSolicitacoes.ts": 7,
+  "src/features/solicitacoes/hooks/useSolicitacoes.ts": 8,
   "src/features/solicitacoes/index.ts": 1,
   "src/features/solicitacoes/pessoasDaEmpresa.ts": 1,
   "src/features/solicitacoes/schemas/solicitacao.schemas.ts": 1,
   "src/hooks/use-toast.ts": 1,
   "src/hooks/useAccountLockout.ts": 1,
   "src/hooks/useApprovalHistory.ts": 1,
+  "src/hooks/useApprovalRules.ts": 1,
   "src/hooks/useApprovalWorkflow.ts": 6,
   "src/hooks/useBulkOperations.ts": 1,
   "src/hooks/useCatalogoPim.ts": 1,
@@ -3539,7 +3630,7 @@
   "src/lib/imageCompression.ts": 1,
   "src/lib/invokeEdge.ts": 1,
   "src/lib/janelaAnalitica.ts": 1,
-  "src/lib/logger.ts": 4,
+  "src/lib/logger.ts": 5,
   "src/lib/negotiationOutreach.ts": 1,
   "src/lib/paginacao.ts": 1,
   "src/lib/paginatedFetch.ts": 1,
@@ -3597,7 +3688,7 @@
   "src/pages/documentos/persistenciaFiscal.ts": 1,
   "src/pages/estoque/GestaoEstoque.tsx": 1,
   "src/pages/fornecedores/fornecedorHelpers.ts": 1,
-  "src/pages/gerar-ordem/gerarOrdemHelpers.ts": 1,
+  "src/pages/gerar-ordem/gerarOrdemHelpers.ts": 2,
   "src/pages/historico/HistoricoCompras.tsx": 3,
   "src/pages/historico/HistoricoHelpers.tsx": 2,
   "src/pages/pagamentos/Pagamentos.tsx": 3,
@@ -3606,15 +3697,15 @@
   "src/pages/pedidos/pedidosHelpers.ts": 1,
   "src/pages/portal-fornecedor/PortalFornecedor.tsx": 1,
   "src/pages/portal-fornecedor/portalFornecedorData.ts": 1,
-  "src/pages/recebimento/RecebimentoOffline.tsx": 1,
+  "src/pages/recebimento/RecebimentoOffline.tsx": 2,
   "src/pages/recebimento/pedidoComplementar.ts": 1,
-  "src/pages/recebimento/recebimentoHelpers.ts": 2,
+  "src/pages/recebimento/recebimentoHelpers.ts": 3,
   "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts": 1,
   "src/pages/solicitacoes/Solicitacoes.tsx": 1,
   "src/pages/solicitacoes/solicitacoesHelpers.ts": 1,
   "src/routes/papeisPorRota.ts": 1,
   "src/schemas/solicitacao.schema.ts": 1,
-  "src/services/auditService.ts": 1,
+  "src/services/auditService.ts": 2,
   "src/stores/buyerAlertsStore.ts": 1,
   "src/stores/dashboardLayoutStore.ts": 1,
   "src/stores/kpiTargetsStore.ts": 1,
@@ -3686,7 +3777,6 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useAccountFilters.ts",
    "src/hooks/useApprovalNotifications.ts",
-   "src/hooks/useApprovalRules.ts",
    "src/hooks/useBudgetManagement.ts",
    "src/hooks/useBuyerPerformanceData.ts",
    "src/hooks/useClearFiltersFlow.tsx",

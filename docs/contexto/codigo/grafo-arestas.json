@@ -930,10 +930,12 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/sheet.tsx",
+   "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/invokeEdge.ts",
    "src/lib/logger.ts",
+   "src/lib/tenant.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts": [
@@ -1642,6 +1644,10 @@
   "src/features/aprovacoes/components/ApprovalStats.tsx": [
    "src/components/ui/card.tsx"
   ],
+  "src/features/aprovacoes/decidirSolicitacao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/features/aprovacoes/index.ts": [
    "src/features/aprovacoes/components/ApprovalCharts.tsx",
    "src/features/aprovacoes/components/ApprovalStats.tsx",
@@ -1981,6 +1987,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": [
+   "src/features/aprovacoes/decidirSolicitacao.ts",
    "src/features/auth/index.ts",
    "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/features/solicitacoes/index.ts",
@@ -3138,6 +3145,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
+   "src/features/aprovacoes/decidirSolicitacao.ts",
+   "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts"

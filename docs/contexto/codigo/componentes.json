@@ -705,10 +705,14 @@
     "UrgencyDetailsSheet"
    ],
    "export_default": null,
-   "linhas": 352,
+   "linhas": 401,
    "dominio": "components/compras",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [
+    "approval_history",
+    "approval_workflows",
     "solicitacoes"
    ],
    "edges": [
@@ -3646,7 +3650,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 72,
+   "linhas": 132,
    "dominio": "features/auth",
    "hooks_locais": [
     "useAuth"
@@ -3663,7 +3667,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 449,
+   "linhas": 509,
    "dominio": "features/auth",
    "hooks_locais": [],
    "tabelas": [
@@ -4987,7 +4991,7 @@
     "GerarOrdem"
    ],
    "export_default": "GerarOrdem",
-   "linhas": 781,
+   "linhas": 793,
    "dominio": "pages/gerar-ordem",
    "hooks_locais": [
     "useAuth",
@@ -5116,9 +5120,11 @@
     "KanbanWorkflow"
    ],
    "export_default": "KanbanWorkflow",
-   "linhas": 195,
+   "linhas": 238,
    "dominio": "pages/kanban",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [
     "solicitacoes"
    ],
@@ -5329,7 +5335,7 @@
     "RecebimentoOffline"
    ],
    "export_default": "RecebimentoOffline",
-   "linhas": 472,
+   "linhas": 629,
    "dominio": "pages/recebimento",
    "hooks_locais": [
     "useAuth"

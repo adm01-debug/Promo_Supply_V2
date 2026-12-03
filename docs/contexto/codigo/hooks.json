@@ -264,7 +264,7 @@
   {
    "arquivo": "src/features/auth/hooks/useAuth.tsx",
    "hooks_exportados": [],
-   "linhas": 449,
+   "linhas": 509,
    "dominio": "features/auth",
    "tabelas": [
     "active_sessions",
@@ -330,7 +330,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 81,
+   "usado_por": 83,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -348,6 +348,7 @@
     "src/components/compras/RiskHeatMap.tsx",
     "src/components/compras/SourcingIntelligenceWidget.tsx",
     "src/components/compras/SupplierBonificationsPanel.tsx",
+    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
     "src/components/compras/scorecard/supplierScorecardData.ts",
     "src/components/compras/sla-analysis/useSupplierSlaData.ts",
     "src/components/pagamentos/PagamentoDetailModal.tsx",
@@ -360,10 +361,9 @@
     "src/components/security/PermissionMatrix.tsx",
     "src/features/auth/components/ProtectedRoute.tsx",
     "src/features/cotacoes/hooks/useCotacoes.ts",
-    "src/features/layout/components/AppSidebar.tsx",
-    "src/features/layout/components/CommandPalette.tsx"
+    "src/features/layout/components/AppSidebar.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/features/cotacoes/hooks/useCotacoes.ts",
@@ -623,7 +623,7 @@
     "useSolicitacoes",
     "useSolicitacoesKPIs"
    ],
-   "linhas": 486,
+   "linhas": 556,
    "dominio": "features/solicitacoes",
    "tabelas": [
     "approval_history",
@@ -653,7 +653,7 @@
     "src/features/solicitacoes/index.ts",
     "src/hooks/usePrefetch.ts"
    ],
-   "coberto_por_testes": 7
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",
@@ -825,7 +825,7 @@
    "hooks_exportados": [
     "useApprovalRules"
    ],
-   "linhas": 168,
+   "linhas": 174,
    "dominio": "hooks",
    "tabelas": [
     "approval_delegations",
@@ -846,7 +846,7 @@
    "usado_por_arquivos": [
     "src/hooks/useApprovalWorkflow.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useApprovalWorkflow.ts",
@@ -1348,7 +1348,7 @@
     "useFornecedores",
     "useFornecedoresKPIs"
    ],
-   "linhas": 366,
+   "linhas": 377,
    "dominio": "hooks",
    "tabelas": [
     "creditos_fornecedor",

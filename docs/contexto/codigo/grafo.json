@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 657,
- "arestas": 2935,
+ "nos": 658,
+ "arestas": 2942,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 143
+   "importado_por": 144
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/features/auth/index.ts",
-   "importado_por": 85
+   "importado_por": 88
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 69
+   "importado_por": 71
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -149,15 +149,15 @@
    "importado_por": 13
   },
   {
+   "arquivo": "src/lib/tenant.ts",
+   "importado_por": 13
+  },
+  {
    "arquivo": "src/components/ui/checkbox.tsx",
    "importado_por": 12
   },
   {
    "arquivo": "src/lib/exportData.ts",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/lib/tenant.ts",
    "importado_por": 12
   },
   {
@@ -211,7 +211,7 @@
   {
    "modulo": "lib",
    "depende_de": 19,
-   "importado_por": 65
+   "importado_por": 66
   },
   {
    "modulo": "components/ui",
@@ -231,7 +231,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 0,
-   "importado_por": 38
+   "importado_por": 39
   },
   {
    "modulo": "features/layout",
@@ -246,7 +246,7 @@
   {
    "modulo": "features/auth",
    "depende_de": 3,
-   "importado_por": 25
+   "importado_por": 26
   },
   {
    "modulo": "pages/pedidos",
@@ -257,6 +257,11 @@
    "modulo": "components/atoms",
    "depende_de": 2,
    "importado_por": 12
+  },
+  {
+   "modulo": "features/solicitacoes",
+   "depende_de": 7,
+   "importado_por": 6
   },
   {
    "modulo": "pages/cotacao",
@@ -272,11 +277,6 @@
    "modulo": "components/organisms",
    "depende_de": 2,
    "importado_por": 10
-  },
-  {
-   "modulo": "features/solicitacoes",
-   "depende_de": 6,
-   "importado_por": 6
   },
   {
    "modulo": "pages/acompanhamento",

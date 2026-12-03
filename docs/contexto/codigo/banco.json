@@ -2657,7 +2657,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 4,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "check-approval-escalations",
     "escalate-solicitacao"
@@ -3300,7 +3300,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 5,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "check-approval-escalations"
    ],
@@ -15970,7 +15970,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 24,
+   "usada_no_front": 25,
    "usada_em_edges": [
     "check-approval-escalations",
     "check-sla-alerts",
