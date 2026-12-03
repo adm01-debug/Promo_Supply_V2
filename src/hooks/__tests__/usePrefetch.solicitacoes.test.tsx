@@ -24,14 +24,20 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-// Mesma chave que useSolicitacoes monta sem filtro: 15 posicoes, terminando em
-// 'all'. A ordem espelha solicitacoesQueryKey: status, tipo, prioridade,
-// solicitanteId, search, dateFrom, dateTo, valorMin, valorMax, page, pageSize.
+// Mesma chave que useSolicitacoes monta sem filtro: 16 posicoes, terminando em
+// 'all'. A ordem espelha solicitacoesQueryKey (useSolicitacoes.ts:107-113): id,
+// status, tipo, prioridade, solicitanteId, search, dateFrom, dateTo, valorMin,
+// valorMax, page, pageSize.
+//
+// QA J2-18 acrescentou `filters?.id` no inicio da lista de filtros -- a chave foi
+// de 15 para 16 posicoes. Esta suite fixa a chave a mao de proposito, para pegar
+// justamente isso: se a listagem e o prefetch deixarem de montar a MESMA chave, o
+// prefetch grava num lugar que a listagem nao le e para de servir sem avisar.
 const chaveDaListagem = [
   'solicitacoes', 'u1', 'org1',
   undefined, undefined, undefined, undefined,
   undefined, undefined, undefined, undefined,
-  undefined, undefined, undefined, 'all',
+  undefined, undefined, undefined, undefined, 'all',
 ];
 
 // Chave antiga do prefetch: 14 posicoes, sem o 'all' final.
