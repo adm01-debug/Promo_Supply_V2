@@ -192,6 +192,46 @@ export interface OrdemExistente {
  */
 export const ocsQueImpedemNovaOrdem = <T extends OrdemExistente>(ordens: T[]): T[] =>
   (ordens ?? []).filter((o) => o.status !== 'cancelado');
+export interface CotacaoDaOrdem {
+  id: string;
+  selecionada?: boolean | null;
+}
+
+export interface ResolucaoCotacao<T extends CotacaoDaOrdem> {
+  /** Cotacao que vai precificar a OC: sempre a marcada como vencedora. */
+  cotacao: T | undefined;
+  /**
+   * `?cotacao=` da URL aponta para uma cotacao diferente da vencedora.
+   *
+   * So e verdade quando a vencedora JA e conhecida. `GerarOrdem` consome
+   * `useCotacoes` sem olhar `isLoading`, e o hook devolve `[]` enquanto a query nao
+   * resolve (e tambem quando a leitura falha): sem esta condicao a tela afirmava
+   * "o link aponta para outra cotacao e ela foi ignorada" antes de saber qual e a
+   * vencedora. Sem vencedora, quem fala e o caminho de "nenhuma cotacao vencedora".
+   */
+  divergente: boolean;
+}
+
+/**
+ * QA J4-24: a tela resolvia a cotacao como
+ * `find(c => c.id === cotacaoId) || find(c => c.selecionada)`, dando prioridade
+ * ao parametro `?cotacao=` da URL. Como dessa cotacao saem fornecedor, preco,
+ * frete e o `cotacao_id` gravado no pedido, um link editado a mao emitia a
+ * ordem de compra para o fornecedor e o preco da cotacao PERDEDORA, sem aviso.
+ * Nenhum link da aplicacao passa `?cotacao=` (SolicitacaoCard.tsx:70 so manda
+ * `solicitacao`), por isso a vencedora passa a ter a palavra final e a
+ * divergencia e avisada na tela.
+ */
+export function resolverCotacaoVencedora<T extends CotacaoDaOrdem>(
+  cotacoes: T[],
+  cotacaoIdUrl?: string | null,
+): ResolucaoCotacao<T> {
+  const vencedora = cotacoes.find((c) => c.selecionada === true);
+  return {
+    cotacao: vencedora,
+    divergente: !!cotacaoIdUrl && !!vencedora && cotacaoIdUrl !== vencedora.id,
+  };
+}
 
 /**
  * QA J4-13: o desconto nao pode superar o subtotal.
