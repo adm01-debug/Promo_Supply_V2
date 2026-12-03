@@ -32,9 +32,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePedidos } from "@/features/pedidos";
 import { useCotacoes } from "@/features/cotacoes";
 import { Loader2 } from "lucide-react";
-import { buscarProdutoPorIdEstrito } from "@/hooks/useCatalogoPim";
+import { buscarProdutoPorIdEstrito, camposFiscaisAusentes } from "@/hooks/useCatalogoPim";
 
-import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, descontoSuperaSubtotal, ocsQueImpedemNovaOrdem } from './gerarOrdemHelpers';
+import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, descontoSuperaSubtotal, ocsQueImpedemNovaOrdem, resolverCotacaoVencedora } from './gerarOrdemHelpers';
 import { formatCurrency } from "@/lib/utils";
 import { generateOrderPDF } from "@/lib/pdfGenerator";
 import { LegacyFornecedor } from "@/types/legacyTypes";
@@ -135,15 +135,22 @@ const GerarOrdem = () => {
     isError: pimErro,
     error: pimErroDetalhe,
   } = useQuery({
-    queryKey: ['gerar-ordem-pim-produto', pimProductId],
+    queryKey: ['gerar-ordem-pim-produto', pimProductId, pimVariantId],
     // Etapa 169: antes usava buscarProdutoPorId, que devolve null quando a bridge
     // falha. A tela lia isso como "produto sem NCM/IPI" e gravava a OC em branco.
-    queryFn: () => buscarProdutoPorIdEstrito(pimProductId as string),
+    // A variante entra na consulta porque o codigo no fornecedor e por variante:
+    // sem ela o documento congelava a referencia de outra cor/tamanho.
+    queryFn: () => buscarProdutoPorIdEstrito(pimProductId as string, pimVariantId),
     enabled: !!pimProductId,
     retry: false,
   });
 
-  const pimBloqueia = !!pimProductId && (pimCarregando || pimErro || !pimProduto);
+  // Achar o produto nao prova que ele tem dado fiscal: a tela tratava qualquer
+  // produto encontrado como congelavel e emitia a OC com `ncm`/`ipi_rate` nulos
+  // em silencio. O congelamento e exigencia fiscal, entao falta de campo bloqueia.
+  const fiscalAusente = pimProduto ? camposFiscaisAusentes(pimProduto) : [];
+  const pimBloqueia =
+    !!pimProductId && (pimCarregando || pimErro || !pimProduto || fiscalAusente.length > 0);
   const avisoCatalogo = !pimProductId
     ? null
     : pimCarregando
@@ -152,7 +159,9 @@ const GerarOrdem = () => {
         ? `Catalogo PIM indisponivel: ${pimErroDetalhe instanceof Error ? pimErroDetalhe.message : String(pimErroDetalhe)}. A ordem de compra fica bloqueada para nao gravar NCM, IPI e codigo do fornecedor em branco.`
         : !pimProduto
           ? `O produto ${pimProductId} nao foi encontrado no catalogo PIM. Sem NCM, IPI e codigo do fornecedor a ordem nao e emitida.`
-          : null;
+          : fiscalAusente.length > 0
+            ? `O catalogo PIM nao tem ${fiscalAusente.join(', ')} para este produto. O congelamento fiscal da ordem de compra ficaria incompleto, por isso a ordem nao e emitida. Complete o cadastro no Promo Gifts V4 e recarregue.`
+            : null;
 
   // Fetch fornecedores
   const { data: fornecedoresData = [] } = useQuery({
@@ -169,7 +178,11 @@ const GerarOrdem = () => {
   });
 
   // Cotacao alvo: preco de origem da OC. Sem ela nao ha valor real para gravar.
-    const selectedCotacao = cotacoes.find(c => c.id === cotacaoId) || cotacoes.find(c => c.selecionada);
+  // J4-24: quem define fornecedor, preco, frete e o cotacao_id gravado e' a
+  // cotacao vencedora. O `?cotacao=` da URL nao escolhe mais nada; quando
+  // aponta para outra cotacao, a tela avisa que foi ignorado.
+    const { cotacao: selectedCotacao, divergente: cotacaoUrlDivergente } =
+      resolverCotacaoVencedora(cotacoes, cotacaoId);
 
     const quantidadeCotacao = Number(selectedCotacao?.quantidade ?? 0) || Number(solicitacaoData?.quantidade ?? 0);
     // O preco vem da cotacao vencedora. O valor estimado da solicitacao e' chute
@@ -347,8 +360,6 @@ const GerarOrdem = () => {
 
     setIsSubmitting(true);
     try {
-      const selectedCotacao = cotacoes.find(c => c.id === cotacaoId) || cotacoes.find(c => c.selecionada);
-      
       const pedido = await createPedido({
         solicitacao_id: solicitacaoId || undefined,
         cotacao_id: selectedCotacao?.id || undefined,
@@ -731,6 +742,15 @@ const GerarOrdem = () => {
               <Separator className="my-4" />
 
               <div className="space-y-3">
+                {cotacaoUrlDivergente && (
+                  <div
+                    role="alert"
+                    className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+                  >
+                    O link aberto aponta para outra cotacao (?cotacao=) e ela foi ignorada: a ordem de
+                    compra sai com o fornecedor e o preco da cotacao marcada como vencedora.
+                  </div>
+                )}
                 {jaTemOC && (
                   <div
                     role="alert"

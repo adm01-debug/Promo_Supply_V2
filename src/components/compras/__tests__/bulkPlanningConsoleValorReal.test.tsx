@@ -301,8 +301,11 @@ describe("BulkPlanningConsole - botoes deixam de ser mortos", () => {
     expect(screen.getByRole("button", { name: /Validar indisponível/i })).toBeDisabled();
     expect(screen.getByText(/Sem benchmark de mercado e sem serviço de validação por IA/i)).toBeInTheDocument();
 
-    // Com 1 lote selecionado o card leva para a cotacao DESSE lote, nao para uma
-    // "fila" que nao existe (/cotacao sem id cai na solicitacao mais recente).
+    // Com 1 lote selecionado o card leva para a cotacao DESSE lote. O comentario
+    // anterior dizia que "/cotacao sem id cai na solicitacao mais recente" -- era
+    // verdade e era o defeito J2-19; hoje /cotacao sem id mostra a tela de escolha
+    // da solicitacao. Mandar o id continua sendo o certo: a tela abre direto no
+    // lote que o usuario selecionou, sem um passo a mais.
     fireEvent.click(screen.getByRole("button", { name: /Abrir tela de cotações em SOL-001/i }));
     expect(rota.atual).toBe("/cotacao");
     expect(rota.busca).toBe("?id=s1");
