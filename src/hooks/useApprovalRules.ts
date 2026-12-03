@@ -104,7 +104,13 @@ export const useApprovalRules = () => {
         data_inicio: delegation.data_inicio || new Date().toISOString(),
         data_fim: delegation.data_fim || '',
         motivo: delegation.motivo,
-        categorias_permitidas: JSON.stringify(delegation.categorias_permitidas || []),
+        // A coluna e jsonb: `JSON.stringify` gravava a string "[\"id\"]" em vez do
+        // array, e os dois filtros de `get_effective_approver`
+        // (`categorias_permitidas = '[]'::jsonb` e `@> to_jsonb(p_categoria_id)`)
+        // ficavam falsos — a delegacao nunca casava quando havia categoria.
+        categorias_permitidas: Array.isArray(delegation.categorias_permitidas)
+          ? delegation.categorias_permitidas
+          : [],
         valor_maximo: delegation.valor_maximo,
         ativo: delegation.ativo ?? true,
         organization_id: organizationId,

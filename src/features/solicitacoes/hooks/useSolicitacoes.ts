@@ -12,8 +12,13 @@ import type { Database } from '@/integrations/supabase/types';
 import { CreateSolicitacaoSchema, type CreateSolicitacaoInput } from '@/features/solicitacoes';
 import { useEmpresaFilter } from '@/features/empresas/hooks/useEmpresaFilter';
 import { chamarRpcComEmpresas, type RespostaRpc } from '@/lib/rpcEmpresaFilter';
+import { decidirSolicitacao, type DecisaoSolicitacao } from '@/features/aprovacoes/decidirSolicitacao';
 
 const SEM_PERMISSAO = 'sem permissão para alterar esta(s) solicitação(ões)';
+
+/** Aprovar e rejeitar não são mudança de status comum: são decisão de alçada. */
+const ehDecisaoDeAlcada = (status: string): status is DecisaoSolicitacao =>
+  status === 'aprovada' || status === 'rejeitada';
 
 export type CostCenter = Database['public']['Tables']['cost_centers']['Row'] & {
   manager?: { full_name: string | null } | null;
@@ -154,7 +159,7 @@ export async function fetchSolicitacoesData(userId: string | undefined, organiza
 }
 
 export function useSolicitacoes(filters?: SolicitacaoFilters) {
-  const { user, organizationId } = useAuth();
+  const { user, organizationId, tenantId } = useAuth();
   const queryClient = useQueryClient();
   const { createWorkflow } = useApprovalWorkflow();
 
@@ -315,8 +320,33 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
         return false;
       }
     }
+    // QA J3-24: aprovar e rejeitar são decisões de alçada. Esta tela gravava
+    // `{ status }` cru, sem conferir fluxo de aprovação aberto e sem nenhum
+    // registro de quem decidiu nem de qual valor foi autorizado. A regra mora em
+    // `decidirSolicitacao` porque o mesmo furo existia em três telas.
+    if (ehDecisaoDeAlcada(newStatus)) {
+      const r = await decidirSolicitacao({
+        solicitacaoId: id,
+        decisao: newStatus,
+        tenantId: tenantId ?? organizationId,
+        usuarioId: user?.id,
+        usuarioNome: user?.email,
+        origem: 'lista-solicitacoes',
+        valorEstimado: sol?.valor_estimado ?? null,
+      });
+      if (r.situacao === 'fluxo_aberto') {
+        toast.error('Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações.');
+        return false;
+      }
+      if (r.situacao === 'sem_permissao') { toast.error('Erro ao atualizar: ' + SEM_PERMISSAO); return false; }
+      if (r.situacao === 'erro') { toast.error('Erro ao atualizar: ' + r.mensagem); return false; }
+      if (r.trilhaGravada) toast.success('Solicitação atualizada!');
+      else toast.warning('Decisão registrada, mas a trilha de auditoria não foi gravada.');
+      invalidate();
+      return true;
+    }
     return updateSolicitacao(id, { status: newStatus });
-  }, [solicitacoes, updateSolicitacao]);
+  }, [solicitacoes, updateSolicitacao, tenantId, organizationId, user, invalidate]);
 
   const deleteSolicitacao = useCallback(async (id: string) => {
     let bloqueados: Set<string>;
@@ -376,6 +406,46 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
   }, [invalidate]);
 
   const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Solicitacao['status']) => {
+    // QA J3-24: a ação em lote gravava `{ status }` cru em N linhas de uma vez --
+    // N compras autorizadas num clique, sem fluxo e sem nenhum registro de quem
+    // decidiu. Decisão de alçada vai item por item pela mesma regra das outras
+    // telas; o resumo diz quantas passaram e por que as demais não.
+    if (ehDecisaoDeAlcada(newStatus)) {
+      const resultados = await Promise.all(
+        ids.map(async (id) => ({
+          id,
+          r: await decidirSolicitacao({
+            solicitacaoId: id,
+            decisao: newStatus,
+            tenantId: tenantId ?? organizationId,
+            usuarioId: user?.id,
+            usuarioNome: user?.email,
+            origem: 'lista-solicitacoes-lote',
+            valorEstimado: solicitacoes.find((s) => s.id === id)?.valor_estimado ?? null,
+          }),
+        })),
+      );
+      const decididas = resultados.filter((x) => x.r.situacao === 'decidida');
+      const comFluxo = resultados.filter((x) => x.r.situacao === 'fluxo_aberto').length;
+      const semPermissao = resultados.filter((x) => x.r.situacao === 'sem_permissao').length;
+      const comErro = resultados.filter((x) => x.r.situacao === 'erro').length;
+      const semTrilha = decididas.filter((x) => x.r.situacao === 'decidida' && !x.r.trilhaGravada).length;
+
+      const motivos: string[] = [];
+      if (comFluxo > 0) motivos.push(`${comFluxo} com fluxo de aprovação aberto (decida em Aprovações)`);
+      if (semPermissao > 0) motivos.push(`${semPermissao} sem permissão`);
+      if (comErro > 0) motivos.push(`${comErro} com erro`);
+      if (semTrilha > 0) motivos.push(`${semTrilha} sem trilha de auditoria gravada`);
+
+      const resumo = `${decididas.length} de ${ids.length} solicitação(ões) atualizada(s)!`;
+      const detalhe = motivos.length > 0 ? `${resumo} Não concluídas: ${motivos.join('; ')}.` : resumo;
+      if (decididas.length === 0) toast.error(detalhe);
+      else if (motivos.length > 0) toast.warning(detalhe);
+      else toast.success(detalhe);
+
+      if (decididas.length > 0) invalidate();
+      return decididas.length > 0;
+    }
     try {
       const { data, error } = await supabase.from('solicitacoes').update({ status: newStatus }).in('id', ids).select('id');
       if (error) throw error;
@@ -388,7 +458,7 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
       toast.error('Erro ao atualizar: ' + msg);
       return false;
     }
-  }, [invalidate]);
+  }, [invalidate, solicitacoes, tenantId, organizationId, user]);
 
   const duplicateSolicitacao = useCallback(async (id: string) => {
     const original = solicitacoes.find(s => s.id === id);
