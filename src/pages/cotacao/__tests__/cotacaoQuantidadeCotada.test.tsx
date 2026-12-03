@@ -17,6 +17,9 @@ const estado = vi.hoisted(() => ({
 
 vi.mock('react-router-dom', () => ({
   useSearchParams: () => [new URLSearchParams('id=sol-1'), vi.fn()],
+  useParams: () => ({}),
+  useNavigate: () => vi.fn(),
+  useLocation: () => ({ pathname: '/cotacao', search: '?id=sol-1' }),
 }));
 
 vi.mock('react-markdown', () => ({ default: ({ children }: any) => <div>{children}</div> }));
