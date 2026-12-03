@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2b6d008a07b5a5fb317ae3ddeeb5636a558a8599",
+  "sha": "b088cc68881f58afad4abc280a97d3e5ae7d1fb1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 14:04 UTC",
-  "files_total": 1685,
-  "code_files": 1509,
-  "code_lines": 242918,
+  "generated_at": "2026-12-03 14:06 UTC",
+  "files_total": 1686,
+  "code_files": 1510,
+  "code_lines": 242984,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "b4159e94680a09d1",
+ "facts_hash": "5c1be2db51feabbf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 485,
    ".sql": 478,
-   ".tsx": 467,
+   ".tsx": 468,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -33943,7 +33943,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 340,
+  "components_count": 341,
   "hooks": [
    {
     "name": "useContacts",
@@ -35038,8 +35038,8 @@
   },
   {
    "module": "src/components",
-   "files": 303,
-   "lines": 54587,
+   "files": 304,
+   "lines": 54653,
    "tables": [
     "approval_workflows",
     "blocked_countries",
@@ -61615,6 +61615,26 @@
    {
     "file": "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx",
     "name": "busca os fornecedores de todos os itens numa unica consulta"
+   },
+   {
+    "file": "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx",
+    "name": "StrategicQuoteTable - sugestao da IA grava a escolha (QA J2-15)"
+   },
+   {
+    "file": "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx",
+    "name": "manda o id da cotacao mais economica para quem persiste"
+   },
+   {
+    "file": "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx",
+    "name": "manda o id da entrega mais rapida, nao o da mais barata"
+   },
+   {
+    "file": "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx",
+    "name": "manda o id do premium de qualidade"
+   },
+   {
+    "file": "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx",
+    "name": "sem quem persista, clicar no card nao confirma nada"
    },
    {
     "file": "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
@@ -101576,7 +101596,7 @@
   },
   "src/components/compras/StrategicQuoteTable.tsx": {
    "path": "src/components/compras/StrategicQuoteTable.tsx",
-   "lines": 194,
+   "lines": 199,
    "exports": [
     "const StrategicQuoteTable"
    ],
@@ -102378,6 +102398,18 @@
     "o LISTAR tambem navega quando o produto ja tem parceiros",
     "sem produto vinculado, o bloco explica o vazio em vez de so mostrar o cabecalho",
     "busca os fornecedores de todos os itens numa unica consulta"
+   ]
+  },
+  "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx": {
+   "path": "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "StrategicQuoteTable - sugestao da IA grava a escolha (QA J2-15)",
+    "manda o id da cotacao mais economica para quem persiste",
+    "manda o id da entrega mais rapida, nao o da mais barata",
+    "manda o id do premium de qualidade",
+    "sem quem persista, clicar no card nao confirma nada"
    ]
   },
   "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx": {
@@ -129495,10 +129527,21 @@
   }
  },
  "git": {
-  "sha": "2b6d008a07b5a5fb317ae3ddeeb5636a558a8599",
+  "sha": "b088cc68881f58afad4abc280a97d3e5ae7d1fb1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "b088cc6",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(cotacao): sugestao estrategica da IA passa a gravar a cotacao escolhida (#671)",
+    "files": [
+     "src/components/compras/StrategicQuoteTable.tsx",
+     "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx",
+     "src/pages/cotacao/Cotacao.tsx"
+    ]
+   },
    {
     "sha": "2b6d008",
     "date": "2026-12-03",
@@ -129832,27 +129875,12 @@
      "supabase/functions/receive-os-sync/index.ts",
      "supabase/functions/receive-os-sync/mapping.ts"
     ]
-   },
-   {
-    "sha": "1445a84",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat(xbz): status de retirada do pedido em coluna propria (#646)",
-    "files": [
-     "AGENTS.md",
-     "deno.lock",
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "supabase/functions/_shared/xbz_pedido_map.test.ts",
-     "supabase/functions/_shared/xbz_pedido_map.ts",
-     "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql",
-     "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    4
+    3
    ],
    [
     "src/components/compras/PendingApprovalsList.tsx",
@@ -129875,8 +129903,16 @@
     2
    ],
    [
-    "deno.lock",
-    2
+    "src/components/compras/StrategicQuoteTable.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx",
+    1
+   ],
+   [
+    "src/pages/cotacao/Cotacao.tsx",
+    1
    ],
    [
     "src/components/compras/SolicitacaoCard.tsx",
@@ -129920,14 +129956,6 @@
    ],
    [
     "supabase/functions/workflow-engine/fuzz.test.ts",
-    1
-   ],
-   [
-    "src/components/compras/NovaSolicitacaoModal.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/formulariosRotulos.test.tsx",
     1
    ]
   ]

@@ -422,8 +422,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 106,
-   "testes": 44,
-   "linhas": 26607,
+   "testes": 45,
+   "linhas": 26612,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
