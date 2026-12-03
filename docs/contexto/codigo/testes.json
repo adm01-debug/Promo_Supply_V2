@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 386,
+ "total": 388,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 368
+  "unit": 370
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 280
+   "arquivos": 282
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -553,11 +553,21 @@
   {
    "arquivo": "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx",
    "tipo": "unit",
-   "linhas": 116,
+   "linhas": 119,
    "testa": [
     "src/components/compras/KanbanBoard.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "src/components/compras/KanbanBoard.tsx",
+    "src/pages/acompanhamento/AcompanhamentoHelpers.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/compras/__tests__/kanbanTypeGuards.test.ts",
@@ -2203,11 +2213,20 @@
   {
    "arquivo": "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
    "tipo": "unit",
-   "linhas": 280,
+   "linhas": 284,
    "testa": [
     "src/pages/acompanhamento/AcompanhamentoHelpers.ts"
    ],
    "casos": 33
+  },
+  {
+   "arquivo": "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "src/pages/acompanhamento/AcompanhamentoHelpers.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/pages/acompanhamento/__tests__/statusKanban.test.ts",
@@ -3527,7 +3546,7 @@
   "src/components/compras/DynamicApprovalMatrix.tsx": 1,
   "src/components/compras/EnhancedBulkActionsBar.tsx": 1,
   "src/components/compras/FornecedorModal.tsx": 2,
-  "src/components/compras/KanbanBoard.tsx": 2,
+  "src/components/compras/KanbanBoard.tsx": 3,
   "src/components/compras/NeuralFollowUpMonitor.tsx": 1,
   "src/components/compras/NovaSolicitacaoModal.tsx": 2,
   "src/components/compras/PendingApprovalsList.tsx": 5,
@@ -3667,7 +3686,7 @@
   "src/locales/es/translation.json": 2,
   "src/locales/pt/translation.json": 2,
   "src/pages/acompanhamento/Acompanhamento.tsx": 2,
-  "src/pages/acompanhamento/AcompanhamentoHelpers.ts": 2,
+  "src/pages/acompanhamento/AcompanhamentoHelpers.ts": 4,
   "src/pages/admin-telemetria/telemetriaHelpers.ts": 1,
   "src/pages/admin/ERPConnections.tsx": 1,
   "src/pages/admin/FiscalDashboard.tsx": 1,

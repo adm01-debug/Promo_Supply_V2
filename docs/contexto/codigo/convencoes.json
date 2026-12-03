@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (280)",
+   "co-localizado (__tests__) (282)",
    "co-localizado (*.test) (49)",
    "outro (47)"
   ],
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(acompanhamento): quadro volta a avancar pedido e a coluna de pagamento enche (substitui #684) (#691)",
    "fix(fiscal): totais da nota vem de ICMSTot, data respeita o fuso e campo fiscal so aceita digito (substitui #683) (#690)",
    "fix(auth): falha de leitura secundaria nao tranca o sistema inteiro (substitui #677) (#689)",
    "fix(aprovacao): fecha a aprovacao em um clique sem alcada e sem trilha nas tres telas (#688)",
-   "fix(recebimento): conferencia concorrente, complementar em dobro e retry idempotente (#686)",
-   "fix(fornecedores): pre-checagem de CNPJ para de vazar dado de outra empresa (#685)"
+   "fix(recebimento): conferencia concorrente, complementar em dobro e retry idempotente (#686)"
   ]
  },
  "pr_template": null,

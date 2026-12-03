@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "480f93e83ef6842620e73fe871515a8d567e772f",
+  "sha": "312d98f856b60628b85390e0e8a3c7f041253f6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 14:53 UTC",
-  "files_total": 1702,
-  "code_files": 1526,
-  "code_lines": 245855,
+  "generated_at": "2026-12-03 15:06 UTC",
+  "files_total": 1704,
+  "code_files": 1528,
+  "code_lines": 246079,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "2f5c59ca3e1604a0",
+ "facts_hash": "f94b24a00deaaa70",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 494,
+   ".ts": 495,
    ".sql": 479,
-   ".tsx": 474,
+   ".tsx": 475,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -33944,7 +33944,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 342,
+  "components_count": 343,
   "hooks": [
    {
     "name": "useContacts",
@@ -35039,8 +35039,8 @@
   },
   {
    "module": "src/components",
-   "files": 305,
-   "lines": 54831,
+   "files": 306,
+   "lines": 54962,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -35120,10 +35120,10 @@
    "docs": [
     "PrefetchLink.tsx: Componente Link com prefetch automático de DADOS (React Query) e do CHUNK JS da rota destino, no hover/focus do usuário.",
     "ProductSupplierManager.tsx: Fornecedores de um produto: SOMENTE LEITURA. O dialogo \"Vincular Fornecedor\" gravava `preco_custo` e `codigo_no_fornecedor` em `produto_fornecedores`, e a lixeira da linha apagava o vinculo -- as duas coisas contra `docs/agentes/catalogo-e-fornecedores.md:19` (\"compras escreve **nada** de produto\") …",
+    "kanbanRecebimentoParcial.test.tsx: J5-06 e J5-07 do cahier de QA: pedido em recebimento parcial ('parcial') ou já despachado pelo fornecedor ('enviado') desaparecia do Kanban de /acompanhamento, e arrastar um card para \"Em Trânsito\" gravava 'enviado' — status que nenhuma coluna exibia, então o card evaporava depois do toast de sucess …",
     "urgenciaAprovacaoTrilha.test.tsx: QA J3-24: os botoes Aprovar/Rejeitar do painel de urgencia gravavam `solicitacoes.status` direto. Passavam por cima do fluxo de aprovacao aberto (alcada e `approval_steps` ignorados) e nao deixavam registro de quem decidiu nem de qual valor foi autorizado — nenhuma trilha para auditoria depois.",
     "executiveDashboardData.ts: Pure utilities for the Executive Dashboard (no fictional data). All derived data now comes from useExecutiveDashboardData.",
-    "deadlineFallback.ts: Resolves the effective deadline for a pending approval step. Priority: 1. `stepPrazoLimite` — deadline set directly on the step 2. `workflowPrazoLimite` — deadline inherited from the parent workflow 3. `(workflowCreatedAt ?? stepCreatedAt) + 24h` — safe fallback Never returns \"now\", which would fals …",
-    "slaAnalysisData.ts: SLA por fornecedor calculado a partir dos pedidos reais. Antes este modulo gerava numeros com Math.random() a cada render: pedidos, lead time, atrasos e conformidade nunca refletiam nada do banco. Agora as metricas saem de `pedidos` (data_previsao x data_entrega) e `fornecedores` (prazo_medio_entreg …"
+    "deadlineFallback.ts: Resolves the effective deadline for a pending approval step. Priority: 1. `stepPrazoLimite` — deadline set directly on the step 2. `workflowPrazoLimite` — deadline inherited from the parent workflow 3. `(workflowCreatedAt ?? stepCreatedAt) + 24h` — safe fallback Never returns \"now\", which would fals …"
    ],
    "deps": [
     "@dnd-kit/core",
@@ -35162,6 +35162,7 @@
     "src/integrations",
     "src/lib",
     "src/locales",
+    "src/pages",
     "src/schemas",
     "src/services",
     "src/stores",
@@ -35544,7 +35545,7 @@
   {
    "module": "src/features/pedidos",
    "files": 13,
-   "lines": 1394,
+   "lines": 1396,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -36085,8 +36086,8 @@
   },
   {
    "module": "src/pages",
-   "files": 176,
-   "lines": 39209,
+   "files": 177,
+   "lines": 39300,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -36225,6 +36226,7 @@
     "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
     "src/pages/acompanhamento/__tests__/acompanhamentoA11y.test.tsx",
     "src/pages/acompanhamento/__tests__/acompanhamentoEstados.test.tsx",
+    "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
     "src/pages/acompanhamento/__tests__/statusKanban.test.ts",
     "src/pages/admin/AlertDetail.tsx",
     "src/pages/admin/AlertSubscriptionsPanel.tsx",
@@ -36297,8 +36299,7 @@
     "src/pages/catalogo-xbz/__tests__/xbzNetworkTrend.test.ts",
     "src/pages/catalogo-xbz/__tests__/xbzPagamento.test.ts",
     "src/pages/catalogo-xbz/__tests__/xbzPortador.test.ts",
-    "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-    "src/pages/compliance/ComplianceDashboard.tsx"
+    "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts"
    ]
   },
   {
@@ -52681,6 +52682,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/compras/KanbanBoard.tsx",
+    "field": "status",
+    "value": "PARCIAL",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/compras/NovaSolicitacaoModal.tsx",
     "field": "tipo",
     "value": "PE_LISO",
@@ -55534,6 +55541,12 @@
     "file": "src/pages/acompanhamento/Acompanhamento.tsx",
     "field": "status",
     "value": "atencao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/acompanhamento/Acompanhamento.tsx",
+    "field": "status",
+    "value": "EM_TRANSITO",
     "kind": "compara"
    },
    {
@@ -59052,13 +59065,13 @@
     "file": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
     "name": "gerarEtapasPipeline",
     "params": "status: string, marcos: MarcosDoPipeline = {}",
-    "body": "const todasEtapas = [ { id: 'solicitacao', nome: 'Solicitação' }, { id: 'cotacao', nome: 'Cotação' }, { id: 'pedido', nome: 'Pedido' }, { id: 'pagamento', nome: 'Pagamento' }, { id: 'transito', nome: 'Em Trânsito' }, { id: 'entregue', nome: 'Entregue' }, ]; const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[status] ?? 0; re …"
+    "body": "const todasEtapas = [ { id: 'solicitacao', nome: 'Solicitação' }, { id: 'cotacao', nome: 'Cotação' }, { id: 'pedido', nome: 'Pedido' }, { id: 'pagamento', nome: 'Pagamento' }, { id: 'transito', nome: 'Em Trânsito' }, { id: 'entregue', nome: 'Entregue' }, ]; const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, PARCIAL: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[stat …"
    },
    {
     "file": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
     "name": "gerarEtapasEnhanced",
     "params": "pedido: AcompanhamentoPedido",
-    "body": "const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[pedido.status] ?? 0; const dataBase = new Date(pedido.createdAt); const todasEtapas: TimelineStep[] = [ { id: 'solicitacao', nome: 'Solicitação Criada', status: 'pendente', dataReal: pedido.createdAt, data: new Date(pedido.createdAt).toLocaleDateString('pt-BR'), descricao: …"
+    "body": "const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, PARCIAL: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[pedido.status] ?? 0; const dataBase = new Date(pedido.createdAt); const todasEtapas: TimelineStep[] = [ { id: 'solicitacao', nome: 'Solicitação Criada', status: 'pendente', dataReal: pedido.createdAt, data: new Date(pedido.createdAt).toLocaleDateString('pt-BR'), …"
    },
    {
     "file": "src/pages/admin/SSOConfig.tsx",
@@ -61649,6 +61662,22 @@
    {
     "file": "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx",
     "name": "continua gravando as outras colunas quando a lista não é informada"
+   },
+   {
+    "file": "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx",
+    "name": "Kanban de acompanhamento — pedido no meio da entrega"
+   },
+   {
+    "file": "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx",
+    "name": "pedido com status %s no banco aparece em %s"
+   },
+   {
+    "file": "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx",
+    "name": "o arraste para Em Trânsito grava um status que a própria coluna continua exibindo"
+   },
+   {
+    "file": "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx",
+    "name": "a coluna de entrega parcial não grava nada: o parcial sai da conferência no Recebimento"
    },
    {
     "file": "src/components/compras/__tests__/kanbanTypeGuards.test.ts",
@@ -70436,7 +70465,7 @@
    },
    {
     "file": "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
-    "name": "maps aprovado to PEDIDO_GERADO"
+    "name": "maps aprovado to AGUARDANDO_PAGAMENTO, a coluna que grava esse status"
    },
    {
     "file": "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
@@ -70577,6 +70606,26 @@
    {
     "file": "src/pages/acompanhamento/__tests__/acompanhamentoEstados.test.tsx",
     "name": "sem erro e sem pedidos, o estado vazio legitimo continua igual"
+   },
+   {
+    "file": "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
+    "name": "Kanban de acompanhamento — o pedido avanca e o card nao volta"
+   },
+   {
+    "file": "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
+    "name": "arrastar de $deDB para $paraColuna grava $gravaDB e o card fica la"
+   },
+   {
+    "file": "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
+    "name": "o quadro nao e um beco sem saida: ha caminho de pendente ate em transito"
+   },
+   {
+    "file": "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
+    "name": "pendente direto para Em Transito continua recusado, como o banco recusa"
+   },
+   {
+    "file": "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
+    "name": "nenhum status do banco e lido como PAGO — a coluna nao existe mais"
    },
    {
     "file": "src/pages/acompanhamento/__tests__/statusKanban.test.ts",
@@ -85775,6 +85824,9 @@
      "erro": [
       "compara:src/components/compras/EnhancedPedidoTimeline.tsx"
      ],
+     "PARCIAL": [
+      "compara:src/components/compras/KanbanBoard.tsx"
+     ],
      "aprovado": [
       "compara:src/components/compras/OrderPreviewModal.tsx",
       "compara:src/components/pedidos/PedidoMobileCard.tsx",
@@ -86093,6 +86145,9 @@
      "no_prazo": [
       "compara:src/pages/acompanhamento/Acompanhamento.tsx",
       "escreve:src/pages/acompanhamento/AcompanhamentoHelpers.ts"
+     ],
+     "EM_TRANSITO": [
+      "compara:src/pages/acompanhamento/Acompanhamento.tsx"
      ],
      "sucesso": [
       "compara:src/pages/acompanhamento/Acompanhamento.tsx"
@@ -95758,6 +95813,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `PARCIAL` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/compras/KanbanBoard.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `overdue` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/compras/PendingApprovalsList.tsx",
@@ -95993,6 +96055,13 @@
     "msg": "valor `utilizado` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/lib/creditoFornecedor.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `EM_TRANSITO` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/acompanhamento/Acompanhamento.tsx"
     ]
    },
    {
@@ -101391,7 +101460,7 @@
   },
   "src/components/compras/KanbanBoard.tsx": {
    "path": "src/components/compras/KanbanBoard.tsx",
-   "lines": 301,
+   "lines": 324,
    "exports": [
     "type KanbanStatus",
     "type KanbanTipo",
@@ -101402,6 +101471,13 @@
    ],
    "errors": [
     "A entrega é registrada na tela de Recebimento, com a conferência da mercadoria."
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "PARCIAL",
+     "kind": "compara"
+    }
    ],
    "rule_comments": [
     "* Status (de UI) cujas colunas apenas exibem cards: arrastar para elas não grava nada."
@@ -102979,7 +103055,7 @@
   },
   "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx": {
    "path": "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx",
-   "lines": 116,
+   "lines": 119,
    "is_test": true,
    "errors": [
     "card do pedido #${pedidoId} não encontrado"
@@ -102991,6 +103067,22 @@
     "continua gravando nas outras colunas",
     "bloqueia a entrega mesmo sem a lista explícita de colunas somente leitura",
     "continua gravando as outras colunas quando a lista não é informada"
+   ]
+  },
+  "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx": {
+   "path": "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "errors": [
+    "arraste recusado: ${avaliacao.mensagem}",
+    "card do pedido #${pedidoId} não encontrado"
+   ],
+   "doc": "J5-06 e J5-07 do cahier de QA: pedido em recebimento parcial ('parcial') ou já despachado pelo fornecedor ('enviado') desaparecia do Kanban de /acompanhamento, e arrastar um card para \"Em Trânsito\" gravava 'enviado' — status que nenhuma coluna exibia, então o card evaporava depois do toast de sucess …",
+   "tests": [
+    "Kanban de acompanhamento — pedido no meio da entrega",
+    "pedido com status %s no banco aparece em %s",
+    "o arraste para Em Trânsito grava um status que a própria coluna continua exibindo",
+    "a coluna de entrega parcial não grava nada: o parcial sai da conferência no Recebimento"
    ]
   },
   "src/components/compras/__tests__/kanbanTypeGuards.test.ts": {
@@ -108461,7 +108553,7 @@
   },
   "src/features/pedidos/statusTransitions.ts": {
    "path": "src/features/pedidos/statusTransitions.ts",
-   "lines": 40,
+   "lines": 42,
    "exports": [
     "const VALID_PEDIDO_TRANSITIONS",
     "const KANBAN_TO_DB_STATUS",
@@ -115502,6 +115594,11 @@
     },
     {
      "field": "status",
+     "value": "EM_TRANSITO",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "atrasado",
      "kind": "compara"
     },
@@ -115552,7 +115649,7 @@
   },
   "src/pages/acompanhamento/AcompanhamentoHelpers.ts": {
    "path": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-   "lines": 222,
+   "lines": 248,
    "exports": [
     "type SLAStatus",
     "interface AcompanhamentoPedido",
@@ -115650,18 +115747,18 @@
     {
      "name": "gerarEtapasPipeline",
      "params": "status: string, marcos: MarcosDoPipeline = {}",
-     "body": "const todasEtapas = [ { id: 'solicitacao', nome: 'Solicitação' }, { id: 'cotacao', nome: 'Cotação' }, { id: 'pedido', nome: 'Pedido' }, { id: 'pagamento', nome: 'Pagamento' }, { id: 'transito', nome: 'Em Trânsito' }, { id: 'entregue', nome: 'Entregue' }, ]; const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[status] ?? 0; re …"
+     "body": "const todasEtapas = [ { id: 'solicitacao', nome: 'Solicitação' }, { id: 'cotacao', nome: 'Cotação' }, { id: 'pedido', nome: 'Pedido' }, { id: 'pagamento', nome: 'Pagamento' }, { id: 'transito', nome: 'Em Trânsito' }, { id: 'entregue', nome: 'Entregue' }, ]; const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, PARCIAL: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[stat …"
     },
     {
      "name": "gerarEtapasEnhanced",
      "params": "pedido: AcompanhamentoPedido",
-     "body": "const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[pedido.status] ?? 0; const dataBase = new Date(pedido.createdAt); const todasEtapas: TimelineStep[] = [ { id: 'solicitacao', nome: 'Solicitação Criada', status: 'pendente', dataReal: pedido.createdAt, data: new Date(pedido.createdAt).toLocaleDateString('pt-BR'), descricao: …"
+     "body": "const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, PARCIAL: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[pedido.status] ?? 0; const dataBase = new Date(pedido.createdAt); const todasEtapas: TimelineStep[] = [ { id: 'solicitacao', nome: 'Solicitação Criada', status: 'pendente', dataReal: pedido.createdAt, data: new Date(pedido.createdAt).toLocaleDateString('pt-BR'), …"
     }
    ]
   },
   "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts": {
    "path": "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
-   "lines": 280,
+   "lines": 284,
    "is_test": true,
    "tests": [
     "getStatusLabel",
@@ -115679,7 +115776,7 @@
     "returns a non-empty string for all known statuses",
     "mapPedidoStatus",
     "maps pendente to PEDIDO_GERADO",
-    "maps aprovado to PEDIDO_GERADO",
+    "maps aprovado to AGUARDANDO_PAGAMENTO, a coluna que grava esse status",
     "maps em_transito to EM_TRANSITO",
     "maps entregue to ENTREGUE",
     "maps cancelado to CANCELADO",
@@ -115738,6 +115835,21 @@
     "erro só nas tabelas de apoio (fornecedores) tambem nao passa por lista vazia",
     "erro sem message nao imprime [object Object]",
     "sem erro e sem pedidos, o estado vazio legitimo continua igual"
+   ]
+  },
+  "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts": {
+   "path": "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
+   "lines": 61,
+   "is_test": true,
+   "rule_comments": [
+    "* Este teste percorre o ciclo inteiro pela regra real: para cada passo, o que a"
+   ],
+   "tests": [
+    "Kanban de acompanhamento — o pedido avanca e o card nao volta",
+    "arrastar de $deDB para $paraColuna grava $gravaDB e o card fica la",
+    "o quadro nao e um beco sem saida: ha caminho de pendente ate em transito",
+    "pendente direto para Em Transito continua recusado, como o banco recusa",
+    "nenhum status do banco e lido como PAGO — a coluna nao existe mais"
    ]
   },
   "src/pages/acompanhamento/__tests__/statusKanban.test.ts": {
@@ -130824,10 +130936,26 @@
   }
  },
  "git": {
-  "sha": "480f93e83ef6842620e73fe871515a8d567e772f",
+  "sha": "312d98f856b60628b85390e0e8a3c7f041253f6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "312d98f",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(acompanhamento): quadro volta a avancar pedido e a coluna de pagamento enche (substitui #684) (#691)",
+    "files": [
+     "src/components/compras/KanbanBoard.tsx",
+     "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx",
+     "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx",
+     "src/features/pedidos/statusTransitions.ts",
+     "src/pages/acompanhamento/Acompanhamento.tsx",
+     "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
+     "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
+     "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts"
+    ]
+   },
    {
     "sha": "480f93e",
     "date": "2026-12-03",
@@ -131174,16 +131302,6 @@
      "src/pages/historico/HistoricoCompras.tsx",
      "src/pages/historico/__tests__/HistoricoCompras.kpiSla.test.tsx"
     ]
-   },
-   {
-    "sha": "afce574",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(admin): liga a aba de monitoramento de workflow ao banco (#655)",
-    "files": [
-     "src/pages/admin/WorkflowAdmin.tsx",
-     "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -131224,6 +131342,38 @@
     2
    ],
    [
+    "src/components/compras/KanbanBoard.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx",
+    1
+   ],
+   [
+    "src/features/pedidos/statusTransitions.ts",
+    1
+   ],
+   [
+    "src/pages/acompanhamento/Acompanhamento.tsx",
+    1
+   ],
+   [
+    "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
+    1
+   ],
+   [
+    "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
+    1
+   ],
+   [
+    "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
+    1
+   ],
+   [
     "src/pages/documentos/DocumentosFiscais.tsx",
     1
    ],
@@ -131233,38 +131383,6 @@
    ],
    [
     "src/pages/documentos/leituraXmlFiscal.ts",
-    1
-   ],
-   [
-    "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
-    1
-   ],
-   [
-    "src/services/__tests__/auditService.semEmpresa.test.ts",
-    1
-   ],
-   [
-    "src/services/auditService.ts",
-    1
-   ],
-   [
-    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
-    1
-   ],
-   [
-    "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
-    1
-   ],
-   [
-    "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
-    1
-   ],
-   [
-    "src/features/aprovacoes/decidirSolicitacao.ts",
-    1
-   ],
-   [
-    "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
     1
    ]
   ]
