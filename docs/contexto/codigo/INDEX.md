@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3ba73c292d54932b88b51cae1cbd1c3353abeb12` (2026-12-03T17:44:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0359be45f1fcd4fae8d7271c5dee2423b9e288ed` (2026-12-03T17:49:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (992), SQL (481), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (994), SQL (481), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1727 |
-| arquivos_codigo | 1069 |
-| linhas_codigo | 208982 |
+| arquivos_total | 1729 |
+| arquivos_codigo | 1071 |
+| linhas_codigo | 209186 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 147 |
 | migrations | 403 |
 | cron_jobs | 80 |
-| testes | 408 |
+| testes | 409 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 102 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (80), src/features (33)
 - hooks: src/hooks (63), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (300), co-localizado (*.test) (50), outro (48)
+- testes: co-localizado (__tests__) (300), co-localizado (*.test) (51), outro (48)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -324,15 +324,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (206)
+- docs/qa/05-PROGRESSO.md (205)
 - AGENTS.md (58)
 - src/integrations/supabase/types.ts (18)
 - bun.lock (12)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - package.json (11)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (11)
 - src/hooks/useApprovalWorkflow.ts (11)
 - src/pages/solicitacoes/Solicitacoes.tsx (11)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - src/features/pedidos/hooks/usePedidos.ts (10)
 - src/hooks/useDevolucoes.ts (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (10)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `0359be4` fix(alertas): pagamento vencido vai so ao financeiro do tenant (#707)
 - 2026-12-03 `3ba73c2` fix(cron): alerta de vencimento ao financeiro do tenant e falha visivel (#706)
 - 2026-12-03 `1cdcbbc` fix(aprovacoes): escalonamento decidivel e executado no servidor (#709)
 - 2026-12-03 `16be7dc` fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `019af6b` fix(gerar-ordem): bloqueia OC sem congelamento fiscal completo
 - 2026-12-03 `1b70393` fix(seguranca): dizer por que os indicadores nao aparecem, e corrigir o comentario
 - 2026-12-03 `9919ef0` fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)
-- 2026-12-03 `c4b62be` docs(agentes): AGENTS.md volta a dizer a verdade sobre o ledger de migrations (#696)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

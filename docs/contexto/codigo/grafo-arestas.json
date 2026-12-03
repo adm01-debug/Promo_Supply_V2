@@ -3748,6 +3748,7 @@
   ],
   "supabase/functions/check-sla-alerts/index.ts": [
    "supabase/functions/_shared/cronHealth.ts",
+   "supabase/functions/_shared/destinatariosPorPapel.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/notifications.ts",
    "supabase/functions/_shared/security.ts",

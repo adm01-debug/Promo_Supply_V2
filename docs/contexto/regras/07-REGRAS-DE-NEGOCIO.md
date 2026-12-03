@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3ba73c292d` · branch `main` · 2026-12-03 20:45 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0359be45f1` · branch `main` · 2026-12-03 20:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2600,7 +2600,7 @@ _nenhum item encontrado_
 | Erro ao atualizar:  | `src/hooks/useFornecedores.ts` |
 | Erro ao excluir:  | `src/hooks/useFornecedores.ts` |
 | Fornecedor com historico nao pode ser excluido: ${dependentes             .map((item) =>  | `src/hooks/useFornecedores.ts` |
-| … +348 linhas — lista completa em `context.json` | |
+| … +350 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2621,7 +2621,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4235 testes em 352 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4240 testes em 353 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2881,6 +2881,7 @@ _nenhum item encontrado_
 | `src/services/__tests__/auditService.semEmpresa.test.ts` | 5 | auditService.logAction sem empresa vinculada (J13-10) · nao inventa tenant zerado quando current_tenant_id devolve null · avisa o usuario e registra o erro em vez de falhar calado · avisa quando o insert e rejeitado pelo banco … |
 | `src/tests/integration/contract-testing.test.ts` | 5 | Edge Function Contract Validation · should validate a correct negotiation payload · should reject negotiation payload without cotacoes · should reject solicitacao with a malformed UUID … |
 | `src/tests/regras/contratoComparaUuid.test.ts` | 5 | %s compara uuid com uuid (QA J5-02) · a definicao que vale nao tem o cast ::text na comparacao · a comparacao com contracts.supplier_id continua existindo (a regra nao foi desligada) · a migration prova no apply o que mudou (AGENTS.md) … |
+| `supabase/functions/_shared/destinatariosPorPapel.test.ts` | 5 | financeiro de uma empresa nao recebe vencimento de outra · papel fora da lista e perfil sem tenant ficam de fora · pagamento com tenant desconhecido nao cai em  · carregarDestinatariosPorPapel consulta so os papeis pedidos … |
 | `supabase/functions/_shared/xbz_date_tz.test.ts` | 5 | parseXbzDate: sem offset -> UTC, em qualquer fuso do runtime · parseXbzDate: valor COM offset e respeitado como veio · parseXbzDate: sentinela, vazio e lixo continuam null · parsePagamentoLabel: determinístico e por ano … |
 | `supabase/functions/_shared/xbz_portador.test.ts` | 5 | cpfValido: dígito verificador e sequências repetidas · placaValida: antiga (ABC1234) e Mercosul (ABC1D23), normalizada · montarPortador: normaliza para o formato da XBZ · montarPortador: rejeita nome curto, CPF e placa inválidos … |
 | `supabase/functions/check-approval-escalations/index.test.ts` | 5 | nenhum status em portugues e usado como filtro ou como valor gravado · o filtro de passos vencidos usa pending · o guarda do workflow usa pending · todo status gravado pertence aos CHECK de approval_steps/approval_workflows … |
@@ -2924,8 +2925,7 @@ _nenhum item encontrado_
 | `tests-e2e/workflow-advanced.spec.ts` | 4 | Advanced Workflow & Security Tests · Multi-step Solicitation Flow (abre o formulario, sem gravar) · Responsiveness & Mobile Viewport · Performance Gate: Dashboard Loading |
 | `src/components/admin/telemetry/__tests__/SystemAlertsView.resolve.test.tsx` | 3 | resolver alerta de telemetria · resolve pelo RPC resolve_alert e nao por UPDATE direto na tabela · mostra o motivo real quando o RPC recusa (alerta ja resolvido) |
 | `src/components/compras/__tests__/aprovacaoNaoFechaSemGravar.test.tsx` | 3 | PendingApprovalsList - gravacao recusada (QA J3-12) · mantem o modal aberto quando a aprovacao nao foi gravada · fecha o modal quando a aprovacao foi gravada |
-| `src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx` | 3 | ContractDetailsModal — PDF com pop-up bloqueado (QA J12-16) · nao diz que gerou quando o navegador bloqueia a janela · diz que gerou quando a janela abre |
-| … +52 linhas — lista completa em `context.json` | | |
+| … +53 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3182,6 +3182,7 @@ _nenhum item encontrado_
 | * Registry of contracts per function name for automated testing/validation. | `supabase/functions/_shared/contracts.ts` |
 | Used for automated permission validation. | `supabase/functions/_shared/contracts.ts` |
 | Non-blocking — log but never throw; heartbeat failure must not kill the cron run. | `supabase/functions/_shared/cronHealth.ts` |
+| vencimento de um cliente para o financeiro de outro -- estampar | `supabase/functions/_shared/destinatariosPorPapel.ts` |
 | * Regra de ouro (A-01 · AUDITORIA_BACKEND_V2): a bridge só executa contra | `supabase/functions/_shared/external-bridge-allowlist.ts` |
 | O bridge é somente leitura — ver `ALLOWED_OPERATIONS` abaixo. | `supabase/functions/_shared/external-bridge-allowlist.ts` |
 | vistas do PIM (Promo Gifts V4) — somente leitura via external-db-bridge | `supabase/functions/_shared/external-bridge-allowlist.ts` |
@@ -3234,6 +3235,7 @@ _nenhum item encontrado_
 | J7-34: destinatarios do alerta de vencimento (papel 'finance' e isolamento por tenant). | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | pagamentos de outro cliente no aviso de quem nao pode ve-los. | `supabase/functions/check-expiry-alerts/index.ts` |
 | minimo usado pelas helpers locais, a mesma convencao de _shared/notifications.ts. | `supabase/functions/check-sla-alerts/index.ts` |
+| vencimento do outro. O tenant de cada destinatario vem do proprio perfil. | `supabase/functions/check-sla-alerts/index.ts` |
 | com segredos PunchOut ou XBZ. O front envia o plaintext (HTTPS) apenas no | `supabase/functions/erp-credential-encrypt/index.ts` |
 | M-05: rate-limit 30 req/min por usuário (sync é operação pesada). | `supabase/functions/erp-sync/index.ts` |
 | integration is a stub and must be implemented per connection.type. | `supabase/functions/erp-sync/index.ts` |
@@ -3264,6 +3266,4 @@ _nenhum item encontrado_
 | - `prioridade` = 'alta' para OS ja fechada: o material tem prazo de entrega | `supabase/functions/receive-os-sync/mapping.ts` |
 | quando esse e-mail nao tem perfil neste banco -- a entrega nao pode | `supabase/functions/receive-os-sync/mapping.ts` |
 | without those secrets it would crash with "supabaseUrl is required" or | `supabase/functions/run-audit/rls_test.ts` |
-| NAO habilite esta auditoria apenas cadastrando SUPABASE_SERVICE_ROLE_KEY: a leitura abaixo | `supabase/functions/run-audit/rls_test.ts` |
-| Data ilegivel nao pode virar "desativado": isso trancaria o usuario fora | `supabase/functions/scim-v2/active.ts` |
-| … +23 linhas — lista completa em `context.json` | |
+| … +25 linhas — lista completa em `context.json` | |

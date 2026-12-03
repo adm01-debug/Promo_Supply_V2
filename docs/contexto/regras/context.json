@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3ba73c292d54932b88b51cae1cbd1c3353abeb12",
+  "sha": "0359be45f1fcd4fae8d7271c5dee2423b9e288ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 20:45 UTC",
-  "files_total": 1728,
-  "code_files": 1552,
-  "code_lines": 251843,
+  "generated_at": "2026-12-03 20:49 UTC",
+  "files_total": 1730,
+  "code_files": 1554,
+  "code_lines": 252047,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f152fd1daf63ec25",
+ "facts_hash": "19dbef374dc39c9f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,7 +277,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 503,
+   ".ts": 505,
    ".tsx": 489,
    ".sql": 481,
    ".mjs": 71,
@@ -36626,8 +36626,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 131,
-   "lines": 21211,
+   "files": 133,
+   "lines": 21415,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36685,6 +36685,7 @@
     "circuit_breaker.ts: BreakerOptions, getBreaker",
     "contracts.ts: NegotiationContract, WorkflowContract, ERPSyncContract, FiscalContract, TelemetryContract, DemandPredictionContract",
     "cronHealth.ts: recordCronHeartbeat",
+    "destinatariosPorPapel.ts: PapelRow, PerfilRow, DestinatariosPorTenant, montarDestinatariosPorTenant, destinatariosDoTenant, carregarDestinatariosPorPapel",
     "external-bridge-allowlist.ts: ALLOWED_TABLES, ALLOWED_RPCS, ALLOWED_OPERATIONS, BridgeOperation, ALLOWED_FILTER_OPERATORS, ALLOWED_COUNT_MODES",
     "fuzzSeed.ts: mulberry32, FuzzRng, createFuzzRng",
     "fuzzer.ts: PayloadFuzzer",
@@ -36718,8 +36719,7 @@
     "session.ts: getSessionTtlMinutes, isPunchOutSessionExpired",
     "solicitation.ts: CartItem, SolicitacaoInsert, buildCartDescription, buildCartTitle, buildSolicitacaoFromCart",
     "create-solicitacao.ts: createSolicitacao",
-    "mapping.ts: OsPayload, OsEventBody, SolicitacaoDraft, OsPayloadError, validateOsPayload, buildSolicitacaoDraft",
-    "active.ts: BAN_DURATION_DESATIVADO, estaAtivo, interpretarActive"
+    "mapping.ts: OsPayload, OsEventBody, SolicitacaoDraft, OsPayloadError, validateOsPayload, buildSolicitacaoDraft"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -36742,6 +36742,8 @@
     "supabase/functions/_shared/cors-allowlist.test.ts",
     "supabase/functions/_shared/cors-sem-constante.test.ts",
     "supabase/functions/_shared/cronHealth.ts",
+    "supabase/functions/_shared/destinatariosPorPapel.test.ts",
+    "supabase/functions/_shared/destinatariosPorPapel.ts",
     "supabase/functions/_shared/external-bridge-allowlist.test.ts",
     "supabase/functions/_shared/external-bridge-allowlist.ts",
     "supabase/functions/_shared/fuzzSeed.ts",
@@ -36811,9 +36813,7 @@
     "supabase/functions/guided-buying-ai/index.ts",
     "supabase/functions/health-dashboard/index.ts",
     "supabase/functions/maintain-partitions/index.ts",
-    "supabase/functions/migrate-storage-paths/index.ts",
-    "supabase/functions/process-invoice-idp/extraction.test.ts",
-    "supabase/functions/process-invoice-idp/extraction.ts"
+    "supabase/functions/migrate-storage-paths/index.ts"
    ]
   },
   {
@@ -37973,6 +37973,7 @@
      "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
      "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
      "src/stores/buyerAlertsStore.ts",
+     "supabase/functions/_shared/destinatariosPorPapel.ts",
      "supabase/functions/_shared/notifications.ts",
      "supabase/functions/check-cotacao-followup/index.ts",
      "supabase/functions/check-expiry-alerts/destinatarios.ts",
@@ -38444,6 +38445,7 @@
    "user_roles": {
     "select": [
      "src/features/auth/hooks/useAuth.tsx",
+     "supabase/functions/_shared/destinatariosPorPapel.ts",
      "supabase/functions/_shared/xbz_auth.ts",
      "supabase/functions/check-expiry-alerts/destinatarios.ts",
      "supabase/functions/check-sla-alerts/index.ts",
@@ -43036,6 +43038,14 @@
     "msg": "circuit_open"
    },
    {
+    "file": "supabase/functions/_shared/destinatariosPorPapel.ts",
+    "msg": "Falha ao ler profiles: ${erroPerfis.message}"
+   },
+   {
+    "file": "supabase/functions/_shared/destinatariosPorPapel.ts",
+    "msg": "Falha ao ler user_roles: ${erroPapeis.message}"
+   },
+   {
     "file": "supabase/functions/_shared/punchout_crypto.ts",
     "msg": "PSV2_ENCRYPTION_KEY ausente ou muito curta (min. 32 chars)"
    },
@@ -44564,6 +44574,10 @@
     "text": "Non-blocking — log but never throw; heartbeat failure must not kill the cron run."
    },
    {
+    "file": "supabase/functions/_shared/destinatariosPorPapel.ts",
+    "text": "vencimento de um cliente para o financeiro de outro -- estampar"
+   },
+   {
     "file": "supabase/functions/_shared/external-bridge-allowlist.ts",
     "text": "* Regra de ouro (A-01 · AUDITORIA_BACKEND_V2): a bridge só executa contra"
    },
@@ -44770,6 +44784,10 @@
    {
     "file": "supabase/functions/check-sla-alerts/index.ts",
     "text": "minimo usado pelas helpers locais, a mesma convencao de _shared/notifications.ts."
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/index.ts",
+    "text": "vencimento do outro. O tenant de cada destinatario vem do proprio perfil."
    },
    {
     "file": "supabase/functions/erp-credential-encrypt/index.ts",
@@ -76890,6 +76908,26 @@
    {
     "file": "supabase/functions/_shared/cors-sem-constante.test.ts",
     "name": "o teste cobre o diretorio de functions de verdade"
+   },
+   {
+    "file": "supabase/functions/_shared/destinatariosPorPapel.test.ts",
+    "name": "financeiro de uma empresa nao recebe vencimento de outra"
+   },
+   {
+    "file": "supabase/functions/_shared/destinatariosPorPapel.test.ts",
+    "name": "papel fora da lista e perfil sem tenant ficam de fora"
+   },
+   {
+    "file": "supabase/functions/_shared/destinatariosPorPapel.test.ts",
+    "name": "pagamento com tenant desconhecido nao cai em "
+   },
+   {
+    "file": "supabase/functions/_shared/destinatariosPorPapel.test.ts",
+    "name": "carregarDestinatariosPorPapel consulta so os papeis pedidos"
+   },
+   {
+    "file": "supabase/functions/_shared/destinatariosPorPapel.test.ts",
+    "name": "falha de leitura lanca em vez de apagar os alertas em silencio"
    },
    {
     "file": "supabase/functions/_shared/external-bridge-allowlist.test.ts",
@@ -125134,6 +125172,68 @@
    ],
    "doc": "F-052: Cron heartbeat utility. Call `recordCronHeartbeat` at the end of every cron edge function to register last-run state. Uses `upsert_cron_heartbeat` RPC (SECURITY DEFINER) so the service-role client can write without bypassing RLS explicitly. Usage: import { recordCronHeartbeat } from \"../_shar …"
   },
+  "supabase/functions/_shared/destinatariosPorPapel.test.ts": {
+   "path": "supabase/functions/_shared/destinatariosPorPapel.test.ts",
+   "lines": 105,
+   "is_test": true,
+   "params": [
+    {
+     "name": "TENANT_A",
+     "value": "\"39838251-a1d7-4437-b47a-7329efe8f68f\""
+    },
+    {
+     "name": "TENANT_B",
+     "value": "\"11111111-2222-3333-4444-555555555555\""
+    }
+   ],
+   "doc": "Destinatarios por papel agrupados pelo tenant do proprio perfil. Run: deno test --allow-net --allow-env --allow-read supabase/functions/_shared",
+   "tests": [
+    "financeiro de uma empresa nao recebe vencimento de outra",
+    "papel fora da lista e perfil sem tenant ficam de fora",
+    "pagamento com tenant desconhecido nao cai em ",
+    "carregarDestinatariosPorPapel consulta so os papeis pedidos",
+    "falha de leitura lanca em vez de apagar os alertas em silencio"
+   ]
+  },
+  "supabase/functions/_shared/destinatariosPorPapel.ts": {
+   "path": "supabase/functions/_shared/destinatariosPorPapel.ts",
+   "lines": 88,
+   "exports": [
+    "interface PapelRow",
+    "interface PerfilRow",
+    "type DestinatariosPorTenant",
+    "function montarDestinatariosPorTenant",
+    "function destinatariosDoTenant",
+    "function carregarDestinatariosPorPapel"
+   ],
+   "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_roles": [
+     "role",
+     "user_id"
+    ],
+    "profiles": [
+     "tenant_id",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "Falha ao ler profiles: ${erroPerfis.message}",
+    "Falha ao ler user_roles: ${erroPapeis.message}"
+   ],
+   "rule_comments": [
+    "vencimento de um cliente para o financeiro de outro -- estampar"
+   ]
+  },
   "supabase/functions/_shared/external-bridge-allowlist.test.ts": {
    "path": "supabase/functions/_shared/external-bridge-allowlist.test.ts",
    "lines": 172,
@@ -127336,7 +127436,7 @@
   },
   "supabase/functions/check-sla-alerts/index.ts": {
    "path": "supabase/functions/check-sla-alerts/index.ts",
-   "lines": 332,
+   "lines": 343,
    "tables": [
     {
      "table": "pedidos",
@@ -127356,10 +127456,6 @@
     },
     {
      "table": "pagamentos",
-     "op": "select"
-    },
-    {
-     "table": "user_roles",
      "op": "select"
     },
     {
@@ -127472,7 +127568,8 @@
     }
    ],
    "rule_comments": [
-    "minimo usado pelas helpers locais, a mesma convencao de _shared/notifications.ts."
+    "minimo usado pelas helpers locais, a mesma convencao de _shared/notifications.ts.",
+    "vencimento do outro. O tenant de cada destinatario vem do proprio perfil."
    ],
    "temporal": [
     "const INTEGRATION_LOOKBACK_MS = 6 * 60 * 60 * 1000; // 6h: só alerta falhas numa janela recente",
@@ -133036,10 +133133,22 @@
   }
  },
  "git": {
-  "sha": "3ba73c292d54932b88b51cae1cbd1c3353abeb12",
+  "sha": "0359be45f1fcd4fae8d7271c5dee2423b9e288ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0359be4",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): pagamento vencido vai so ao financeiro do tenant (#707)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "supabase/functions/_shared/destinatariosPorPapel.test.ts",
+     "supabase/functions/_shared/destinatariosPorPapel.ts",
+     "supabase/functions/check-sla-alerts/index.ts"
+    ]
+   },
    {
     "sha": "3ba73c2",
     "date": "2026-12-03",
@@ -133388,15 +133497,6 @@
      "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
      "src/components/compras/digital-signature/signatureHelpers.ts"
     ]
-   },
-   {
-    "sha": "133c238",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)",
-    "files": [
-     ".github/workflows/notifica-falha-main.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -133411,6 +133511,10 @@
    [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     3
+   ],
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    2
    ],
    [
     "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
@@ -133429,7 +133533,15 @@
     2
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "supabase/functions/_shared/destinatariosPorPapel.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/destinatariosPorPapel.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-sla-alerts/index.ts",
     1
    ],
    [
@@ -133466,18 +133578,6 @@
    ],
    [
     "src/hooks/useDevolucoes.ts",
-    1
-   ],
-   [
-    "src/components/compras/CotacaoManualModal.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
     1
    ]
   ]

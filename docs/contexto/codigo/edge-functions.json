@@ -20,6 +20,8 @@
   "supabase/functions/_shared/cors-allowlist.test.ts",
   "supabase/functions/_shared/cors-sem-constante.test.ts",
   "supabase/functions/_shared/cronHealth.ts",
+  "supabase/functions/_shared/destinatariosPorPapel.test.ts",
+  "supabase/functions/_shared/destinatariosPorPapel.ts",
   "supabase/functions/_shared/external-bridge-allowlist.test.ts",
   "supabase/functions/_shared/external-bridge-allowlist.ts",
   "supabase/functions/_shared/fuzzSeed.ts",
@@ -356,7 +358,7 @@
    "nome": "check-sla-alerts",
    "entrada": "supabase/functions/check-sla-alerts/index.ts",
    "arquivos": 2,
-   "linhas": 390,
+   "linhas": 401,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -377,6 +379,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cronHealth.ts",
+    "destinatariosPorPapel.ts",
     "logger.ts",
     "notifications.ts",
     "security.ts"
