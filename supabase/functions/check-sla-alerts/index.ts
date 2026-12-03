@@ -4,6 +4,13 @@ import { EdgeLogger } from "../_shared/logger.ts";
 import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
 import { detectConsecutiveFailures } from "./failures.ts";
 import { insertNotification } from "../_shared/notifications.ts";
+import {
+  carregarDestinatariosPorPapel,
+  destinatariosDoTenant,
+} from "../_shared/destinatariosPorPapel.ts";
+
+/** Papeis que recebem aviso de pagamento vencido. */
+const PAPEIS_PAGAMENTO = ["admin", "finance"] as const;
 
 // A edge importa a lib flutuante (@2): `ReturnType<typeof createClient>` resolve
 // para uma instanciacao diferente do client real. `Db` documenta o contrato
@@ -249,15 +256,19 @@ Deno.serve(async (req) => {
       result.overdue_payments = overduePayments?.length || 0;
       logger.info(`Found ${result.overdue_payments} overdue payments`);
 
-      const { data: financeUsers } = await supabase
-        .from('user_roles')
-        .select('user_id')
-        .in('role', ['admin', 'finance']);
-
-      const financeIds = [...new Set((financeUsers || []).map(u => u.user_id))];
+      // `user_roles` nao tem tenant: `.in('role', ['admin','finance'])` devolve o
+      // financeiro de TODAS as empresas, e o laco abaixo notificava cada pagamento
+      // vencido a essa lista inteira. Estampar `tenant_id: payment.tenant_id` na
+      // linha nao resolvia -- o `user_id` que recebe continuava sendo de outra
+      // empresa. Com um segundo cliente na base, o financeiro de um veria o
+      // vencimento do outro. O tenant de cada destinatario vem do proprio perfil.
+      const destinatariosFinanceiro = await carregarDestinatariosPorPapel(
+        supabase,
+        PAPEIS_PAGAMENTO,
+      );
 
       for (const payment of overduePayments || []) {
-        for (const userId of financeIds) {
+        for (const userId of destinatariosDoTenant(destinatariosFinanceiro, payment.tenant_id)) {
           const sent = await insertIfNotDuplicate(supabase, {
             user_id: userId,
             tenant_id: payment.tenant_id,

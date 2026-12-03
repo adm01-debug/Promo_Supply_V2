@@ -19,7 +19,7 @@
 | `alert-dispatcher` | `system_alerts` |
 | `check-approval-escalations` | `approval_history`, `approval_steps`, `approval_workflows`, `solicitacoes` |
 | `check-cotacao-followup` | `cotacoes`, `notifications`, `profiles` |
-| `check-expiry-alerts` | `contracts`, `cotacoes`, `pagamentos`, `user_roles` |
+| `check-expiry-alerts` | `contracts`, `cotacoes`, `pagamentos`, `profiles`, `user_roles` |
 | `check-sla-alerts` | `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
 | `dependency-health` | `audit_logs`, `dependency_health`, `dependency_health_history` |
 | `erp-credential-encrypt` | `user_tenants` |
@@ -79,7 +79,7 @@
 | `pagamentos` | `check-expiry-alerts`, `check-sla-alerts`, `weekly-report` |
 | `pedidos` | `check-sla-alerts`, `escalate-solicitacao`, `weekly-report`, `weekly-summary-report` |
 | `produtos` | `guided-buying-ai` |
-| `profiles` | `check-cotacao-followup`, `escalate-solicitacao`, `migrate-storage-paths`, `punchout-receive`, `receive-os-sync`, `send-push-notification` |
+| `profiles` | `check-cotacao-followup`, `check-expiry-alerts`, `escalate-solicitacao`, `migrate-storage-paths`, `punchout-receive`, `receive-os-sync`, `send-push-notification` |
 | `punchout_catalogs` | `punchout-receive`, `punchout-setup` |
 | `punchout_sessions` | `punchout-receive`, `punchout-setup` |
 | `push_subscriptions` | `send-push-notification` |
@@ -114,6 +114,7 @@
 
 | Helper | Tabelas |
 |---|---|
+| `_shared/destinatariosPorPapel.ts` | `profiles`, `user_roles` |
 | `_shared/idempotency.ts` | `webhook_events` |
 | `_shared/logger.ts` | `telemetry_logs` |
 | `_shared/notifications.ts` | `notification_preferences`, `notifications`, `profiles`, `push_subscriptions` |
