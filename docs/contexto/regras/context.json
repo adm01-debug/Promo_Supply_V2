@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "968176db2a26e7d211ebe86a29fa430596b04f5e",
+  "sha": "ae6ca1241405116e0deef215825f1f138f4bed3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 21:59 UTC",
-  "files_total": 1730,
-  "code_files": 1554,
-  "code_lines": 252047,
+  "generated_at": "2026-12-03 23:03 UTC",
+  "files_total": 1731,
+  "code_files": 1555,
+  "code_lines": 252125,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "19dbef374dc39c9f",
+ "facts_hash": "cc7b27ecf77d10a1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 505,
    ".tsx": 489,
-   ".sql": 481,
+   ".sql": 482,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -26312,6 +26312,7 @@
    "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
    "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql",
    "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
+   "supabase/migrations/20261203020000_cancela_fluxos_criados_pelo_fuzz_test.sql",
    "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql",
    "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
    "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql",
@@ -36818,8 +36819,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 403,
-   "lines": 37029,
+   "files": 404,
+   "lines": 37107,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -132547,6 +132548,10 @@
    "path": "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
    "lines": 262
   },
+  "supabase/migrations/20261203020000_cancela_fluxos_criados_pelo_fuzz_test.sql": {
+   "path": "supabase/migrations/20261203020000_cancela_fluxos_criados_pelo_fuzz_test.sql",
+   "lines": 78
+  },
   "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql": {
    "path": "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql",
    "lines": 207,
@@ -133133,10 +133138,20 @@
   }
  },
  "git": {
-  "sha": "968176db2a26e7d211ebe86a29fa430596b04f5e",
+  "sha": "ae6ca1241405116e0deef215825f1f138f4bed3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "ae6ca12",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(db): cancela os 16 fluxos criados pelo fuzz test (DDL) (#710)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261203020000_cancela_fluxos_criados_pelo_fuzz_test.sql"
+    ]
+   },
    {
     "sha": "968176d",
     "date": "2026-12-03",
@@ -133481,17 +133496,6 @@
      "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
      "src/pages/solicitacoes/Solicitacoes.tsx"
     ]
-   },
-   {
-    "sha": "4a5347d",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "security(db): fecha o apagamento da trilha de auditoria de orcamento e financeira (#663)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
-     "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -133526,6 +133530,10 @@
    [
     "src/pages/solicitacoes/Solicitacoes.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261203020000_cancela_fluxos_criados_pelo_fuzz_test.sql",
+    1
    ],
    [
     "supabase/functions/_shared/destinatariosPorPapel.test.ts",
@@ -133569,10 +133577,6 @@
    ],
    [
     "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useDevolucoes.ts",
     1
    ]
   ]

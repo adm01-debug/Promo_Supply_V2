@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "968176db2a26e7d211ebe86a29fa430596b04f5e",
+  "commit": "ae6ca1241405116e0deef215825f1f138f4bed3a",
   "branch": "main",
-  "data_commit": "2026-12-03T17:58:50-03:00",
+  "data_commit": "2026-12-03T20:02:18-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "ae6ca12",
+    "data": "2026-12-03",
+    "assunto": "fix(db): cancela os 16 fluxos criados pelo fuzz test (DDL) (#710)"
+   },
    {
     "sha": "968176d",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "771abab",
     "data": "2026-12-03",
     "assunto": "fix(ordem): a OC para de afirmar ao fornecedor uma condicao de pagamento falsa (#682)"
-   },
-   {
-    "sha": "b0786c5",
-    "data": "2026-12-03",
-    "assunto": "fix(db): pedido atrasado volta a poder ser marcado como entregue (#678)"
    }
   ],
-  "arquivos_mudados_7d": 401,
+  "arquivos_mudados_7d": 378,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 204
+    "mudancas": 203
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "src/lib/__tests__",
@@ -193,17 +193,17 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 26
+    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 204
+    "mudancas": 203
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1729,
+  "arquivos_total": 1730,
   "arquivos_codigo": 1071,
   "linhas_codigo": 209186,
   "rotas": 56,
@@ -334,7 +334,7 @@
   "hooks": 96,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 403,
+  "migrations": 404,
   "cron_jobs": 80,
   "testes": 409,
   "workflows": 15,
