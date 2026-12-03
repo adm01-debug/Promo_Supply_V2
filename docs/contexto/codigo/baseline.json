@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "72bd60b42fc8b782be936c660f25bbb8ba9e1272",
+  "commit": "b0786c579cfa3eb5c94be483e2c21df286258d60",
   "branch": "main",
-  "data_commit": "2026-12-03T11:06:18-03:00",
+  "data_commit": "2026-12-03T11:36:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "b0786c5",
+    "data": "2026-12-03",
+    "assunto": "fix(db): pedido atrasado volta a poder ser marcado como entregue (#678)"
+   },
+   {
+    "sha": "844fa90",
+    "data": "2026-12-03",
+    "assunto": "docs(qa): registra a reverificacao dos 107 cenarios Alta da matriz (#676)"
+   },
    {
     "sha": "72bd60b",
     "data": "2026-12-03",
@@ -121,19 +131,9 @@
     "sha": "d391dd7",
     "data": "2026-12-02",
     "assunto": "docs(erp): alinha a tela e a documentacao ao ERP Sync que nao existe (#654)"
-   },
-   {
-    "sha": "9e83ff1",
-    "data": "2026-12-02",
-    "assunto": "fix(relatorios): conserta a conta de economia e tira os numeros cravados do relatorio de negociacoes (#653)"
-   },
-   {
-    "sha": "2f9c052",
-    "data": "2026-12-02",
-    "assunto": "fix(db): torna o congelamento fiscal do item de pedido imutavel de verdade (#652)"
    }
   ],
-  "arquivos_mudados_7d": 376,
+  "arquivos_mudados_7d": 375,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,19 +141,19 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 203
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 68
+    "mudancas": 201
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 67
    },
    {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 67
+   },
+   {
     "pasta": "src/features/layout",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 203
+    "mudancas": 201
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1686,
-  "arquivos_codigo": 1031,
-  "linhas_codigo": 200843,
+  "arquivos_total": 1688,
+  "arquivos_codigo": 1032,
+  "linhas_codigo": 200917,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 95,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 400,
+  "migrations": 401,
   "cron_jobs": 80,
-  "testes": 374,
+  "testes": 375,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 102
@@ -479,8 +479,8 @@
    "linhas": 16
   },
   "src/tests": {
-   "arquivos": 10,
-   "linhas": 1165
+   "arquivos": 11,
+   "linhas": 1239
   },
   "src/types": {
    "arquivos": 3,

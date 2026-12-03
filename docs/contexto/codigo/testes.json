@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 374,
+ "total": 375,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 356
+  "unit": 357
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 48
+   "arquivos": 49
   },
   {
    "padrao": "outro",
@@ -2874,6 +2874,13 @@
    "linhas": 98,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "src/tests/regras/contratoComparaUuid.test.ts",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/tests/regras/paginaNaoDuplicaLayout.test.ts",

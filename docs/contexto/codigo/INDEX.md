@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `72bd60b42fc8b782be936c660f25bbb8ba9e1272` (2026-12-03T11:06:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b0786c579cfa3eb5c94be483e2c21df286258d60` (2026-12-03T11:36:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (954), SQL (478), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (955), SQL (479), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1686 |
-| arquivos_codigo | 1031 |
-| linhas_codigo | 200843 |
+| arquivos_total | 1688 |
+| arquivos_codigo | 1032 |
+| linhas_codigo | 200917 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 95 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 400 |
+| migrations | 401 |
 | cron_jobs | 80 |
-| testes | 374 |
+| testes | 375 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 102 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (80), src/features (33)
 - hooks: src/hooks (62), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (269), co-localizado (*.test) (48), outro (47)
+- testes: co-localizado (__tests__) (269), co-localizado (*.test) (49), outro (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -323,8 +323,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (203)
-- AGENTS.md (54)
+- docs/qa/05-PROGRESSO.md (201)
+- AGENTS.md (55)
 - src/integrations/supabase/types.ts (17)
 - bun.lock (12)
 - package.json (11)
@@ -396,7 +396,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `automation:uninstall-hooks`: `node scripts/automation.mjs uninstall-hooks`
 
 ## Documentos (raiz e docs/)
-- `AGENTS.md` — AGENTS.md — Promo Supply V2 (184 linhas)
+- `AGENTS.md` — AGENTS.md — Promo Supply V2 (185 linhas)
 - `CLAUDE.md` (2 linhas)
 - `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Supply V2 (270 linhas)
 - `README.md` — Welcome to your Lovable project (69 linhas)
@@ -408,6 +408,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `b0786c5` fix(db): pedido atrasado volta a poder ser marcado como entregue (#678)
+- 2026-12-03 `844fa90` docs(qa): registra a reverificacao dos 107 cenarios Alta da matriz (#676)
 - 2026-12-03 `72bd60b` fix(workflow): a edge passa a tratar approve_step, que o contrato ja declarava (#674)
 - 2026-12-03 `b088cc6` fix(cotacao): sugestao estrategica da IA passa a gravar a cotacao escolhida (#671)
 - 2026-12-03 `2b6d008` fix(solicitacoes): acao do swipe deixa de confirmar aprovacao que nao gravava (#668)
@@ -421,8 +423,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `57bf5d5` fix(ordem): impede segunda ordem de compra para a mesma solicitacao (#666)
 - 2026-12-02 `c7aa3da` test(regressao): guarda as quatro correcoes desta sessao que subiram sem teste (#675)
 - 2026-12-02 `cb876d3` fix(contratos): nao diz que gerou o PDF quando o navegador bloqueia a janela (#667)
-- 2026-12-02 `300e5f3` fix(ordem): bloqueia desconto maior que o subtotal na emissao da ordem (#665)
-- 2026-12-02 `8ea0caa` fix(spot): tira o toast de erro que aparecia a cada carregamento do catalogo SPOT (#664)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

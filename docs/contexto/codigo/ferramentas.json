@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (954)",
-   "SQL (478)",
+   "TypeScript (955)",
+   "SQL (479)",
    "Markdown (102)",
    "JavaScript (74)",
    "JSON (25)",
@@ -624,7 +624,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Promo Supply V2",
-   "linhas": 184
+   "linhas": 185
   },
   {
    "arquivo": "CLAUDE.md",

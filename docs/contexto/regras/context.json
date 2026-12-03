@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "72bd60b42fc8b782be936c660f25bbb8ba9e1272",
+  "sha": "b0786c579cfa3eb5c94be483e2c21df286258d60",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 14:07 UTC",
-  "files_total": 1687,
-  "code_files": 1511,
-  "code_lines": 243046,
+  "generated_at": "2026-12-03 14:37 UTC",
+  "files_total": 1689,
+  "code_files": 1513,
+  "code_lines": 243327,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "9e8840a8782b5fc2",
+ "facts_hash": "ff82fc42a6142f90",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,8 +277,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 486,
-   ".sql": 478,
+   ".ts": 487,
+   ".sql": 479,
    ".tsx": 468,
    ".mjs": 71,
    ".py": 5,
@@ -26261,6 +26261,7 @@
    "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
    "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql",
    "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
+   "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql",
    "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -36412,8 +36413,8 @@
   },
   {
    "module": "src/tests",
-   "files": 10,
-   "lines": 1165,
+   "files": 11,
+   "lines": 1239,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36443,6 +36444,7 @@
     "src/tests/integration/contract-validation.test.ts",
     "src/tests/integration/supabase-db.test.ts",
     "src/tests/regras/comprasNaoEscreveProduto.test.ts",
+    "src/tests/regras/contratoComparaUuid.test.ts",
     "src/tests/regras/paginaNaoDuplicaLayout.test.ts",
     "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
     "src/tests/spot/spotApi.test.ts"
@@ -36665,8 +36667,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 400,
-   "lines": 36371,
+   "files": 401,
+   "lines": 36578,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -58418,6 +58420,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql",
+    "field": "status",
+    "value": "entregue",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql",
     "field": "status",
     "value": "entregue",
@@ -74518,6 +74526,26 @@
     "name": "o detector funciona (nao passa vazio por engano)"
    },
    {
+    "file": "src/tests/regras/contratoComparaUuid.test.ts",
+    "name": "%s compara uuid com uuid (QA J5-02)"
+   },
+   {
+    "file": "src/tests/regras/contratoComparaUuid.test.ts",
+    "name": "a definicao que vale nao tem o cast ::text na comparacao"
+   },
+   {
+    "file": "src/tests/regras/contratoComparaUuid.test.ts",
+    "name": "a comparacao com contracts.supplier_id continua existindo (a regra nao foi desligada)"
+   },
+   {
+    "file": "src/tests/regras/contratoComparaUuid.test.ts",
+    "name": "a migration prova no apply o que mudou (AGENTS.md)"
+   },
+   {
+    "file": "src/tests/regras/contratoComparaUuid.test.ts",
+    "name": "tem bloco DO de prova que levanta excecao"
+   },
+   {
     "file": "src/tests/regras/paginaNaoDuplicaLayout.test.ts",
     "name": "nenhuma pagina renderiza MainLayout (o Shell ja renderiza)"
    },
@@ -85141,6 +85169,7 @@
       "compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql",
       "compara:supabase/migrations/20261128170000_contracts_supplier_id_uuid.sql",
       "compara:supabase/migrations/20261128190000_notificacoes_tenant_por_empresa.sql",
+      "compara:supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql",
       "compara:supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql",
       "compara:supabase/rollbacks/20261128190000_revert_notificacoes_tenant.sql",
       "escreve:src/pages/acompanhamento/AcompanhamentoHelpers.ts",
@@ -121401,6 +121430,25 @@
     "o detector funciona (nao passa vazio por engano)"
    ]
   },
+  "src/tests/regras/contratoComparaUuid.test.ts": {
+   "path": "src/tests/regras/contratoComparaUuid.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "errors": [
+    "nenhuma migration define "
+   ],
+   "rule_comments": [
+    "data_entrega > data_previsao, entao entrega no prazo funcionava e a ATRASADA",
+    "travava -- justamente a que deveria gerar multa."
+   ],
+   "tests": [
+    "%s compara uuid com uuid (QA J5-02)",
+    "a definicao que vale nao tem o cast ::text na comparacao",
+    "a comparacao com contracts.supplier_id continua existindo (a regra nao foi desligada)",
+    "a migration prova no apply o que mudou (AGENTS.md)",
+    "tem bloco DO de prova que levanta excecao"
+   ]
+  },
   "src/tests/regras/paginaNaoDuplicaLayout.test.ts": {
    "path": "src/tests/regras/paginaNaoDuplicaLayout.test.ts",
    "lines": 46,
@@ -129000,6 +129048,17 @@
    "path": "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
    "lines": 262
   },
+  "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql": {
+   "path": "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql",
+   "lines": 207,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "entregue",
+     "kind": "compara"
+    }
+   ]
+  },
   "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql": {
    "path": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
    "lines": 76
@@ -129567,10 +129626,30 @@
   }
  },
  "git": {
-  "sha": "72bd60b42fc8b782be936c660f25bbb8ba9e1272",
+  "sha": "b0786c579cfa3eb5c94be483e2c21df286258d60",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "b0786c5",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(db): pedido atrasado volta a poder ser marcado como entregue (#678)",
+    "files": [
+     "AGENTS.md",
+     "src/tests/regras/contratoComparaUuid.test.ts",
+     "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql"
+    ]
+   },
+   {
+    "sha": "844fa90",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "docs(qa): registra a reverificacao dos 107 cenarios Alta da matriz (#676)",
+    "files": [
+     "docs/qa/02-CENARIOS.md"
+    ]
+   },
    {
     "sha": "72bd60b",
     "date": "2026-12-03",
@@ -129895,31 +129974,12 @@
     "files": [
      ".gitignore"
     ]
-   },
-   {
-    "sha": "29c9403",
-    "date": "2026-12-01",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco (#642)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "f6fb6b1",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "chore(repo): tira o deno.lock da main e ignora o arquivo gerado (#648)",
-    "files": [
-     ".gitignore",
-     "deno.lock"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    3
+    4
    ],
    [
     "src/components/compras/PendingApprovalsList.tsx",
@@ -129938,8 +129998,16 @@
     2
    ],
    [
-    ".gitignore",
-    2
+    "src/tests/regras/contratoComparaUuid.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql",
+    1
+   ],
+   [
+    "docs/qa/02-CENARIOS.md",
+    1
    ],
    [
     "src/tests/contracts-elite.test.ts",
@@ -129987,14 +130055,6 @@
    ],
    [
     "src/components/compras/DigitalSignature.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
-    1
-   ],
-   [
-    "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
     1
    ]
   ]
