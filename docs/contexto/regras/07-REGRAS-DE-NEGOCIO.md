@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `133c238409` · branch `main` · 2026-12-02 17:58 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1bf5c1b12f` · branch `main` · 2026-12-03 14:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1085,7 +1085,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `read` | compara, escreve | `src/features/layout/components/SupplierChat.tsx`<br>`src/features/layout/components/chat/MessageBubble.tsx` |
 | `status` | `recebida_fornecedor` | escreve | `src/pages/devolucoes/DevolucoesModals.tsx` |
 | `status` | `recebido` | compara | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
-| `status` | `rejected` | compara, escreve | `src/components/compras/digital-signature/signatureHelpers.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/pages/aprovacoes/aprovacoesData.ts`<br>… +2 |
+| `status` | `rejected` | compara, escreve | `src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/pages/aprovacoes/aprovacoesData.ts`<br>`src/pages/qualificacao/QualificacaoFornecedores.tsx`<br>… +1 |
 | `status` | `rejeitada` | compara, escreve | `src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx` |
 | `status` | `rejeitado` | compara | `src/features/solicitacoes/fluxoAprovacao.ts` |
 | `status` | `reposicao_enviada` | escreve | `src/pages/devolucoes/DevolucoesModals.tsx` |
@@ -1094,7 +1094,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `scheduled` | compara, escreve | `src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
 | `status` | `searching` | compara | `src/components/compras/BuscaAutomatica.tsx` |
 | `status` | `sent` | escreve | `src/features/layout/components/chat/ChatArea.tsx`<br>`src/features/layout/components/chat/MessageBubble.tsx` |
-| `status` | `signed` | escreve | `src/components/compras/DigitalSignature.tsx`<br>`src/components/compras/digital-signature/signatureHelpers.ts` |
 | `status` | `skipped` | compara, escreve | `src/components/settings/TourSettingsPanel.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/pages/admin/DependencyHealth.tsx`<br>`supabase/functions/check-approval-escalations/index.ts`<br>… +1 |
 | `status` | `slow` | compara | `supabase/functions/external-db-bridge/index.ts` |
 | `status` | `solicitada` | escreve | `src/hooks/useDevolucoes.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx` |
@@ -1944,9 +1943,6 @@ _nenhum item encontrado_
 | `<Button variant="ghost" size="icon" onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}>` | `src/components/compras/DeliveryCalendar.tsx` |
 | `() => startOfMonth(subMonths(new Date(), 6)).toISOString(),` | `src/components/compras/DemandPredictionPanel.tsx` |
 | `const date = subMonths(now, 6 - i);` | `src/components/compras/DemandPredictionPanel.tsx` |
-| `await new Promise(resolve => setTimeout(resolve, 1000));` | `src/components/compras/DigitalSignature.tsx` |
-| `await new Promise(resolve => setTimeout(resolve, 1500));` | `src/components/compras/DigitalSignature.tsx` |
-| `expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),` | `src/components/compras/DigitalSignature.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/compras/DynamicApprovalMatrix.tsx` |
 | `const daysUntil = Math.ceil((deadline.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));` | `src/components/compras/SLADistributionChart.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/compras/approval/ApprovalDelegationModal.tsx` |
@@ -2381,6 +2377,9 @@ _nenhum item encontrado_
 | ; import { Button } from  | `src/components/compras/CriticalAlertsBar.tsx` |
 | Erro na previsão | `src/components/compras/DemandPredictionPanel.tsx` |
 | Sem dados suficientes | `src/components/compras/DemandPredictionPanel.tsx` |
+| ; import { Badge } from  | `src/components/compras/DigitalSignature.tsx` |
+| Assinatura eletronica nao implementada | `src/components/compras/DigitalSignature.tsx` |
+| Assinatura nao registrada | `src/components/compras/DigitalSignature.tsx` |
 | Assinatura necessária | `src/components/compras/DigitalSignature.tsx` |
 | Campos obrigatórios | `src/components/compras/DigitalSignature.tsx` |
 | A data final precisa ser depois da data inicial | `src/components/compras/DynamicApprovalMatrix.tsx` |
@@ -2555,10 +2554,7 @@ _nenhum item encontrado_
 | Não foi possível desfazer a ação | `src/hooks/useGlobalUndo.ts` |
 | Não foi possível refazer a ação | `src/hooks/useGlobalUndo.ts` |
 | Erro no assistente:  | `src/hooks/useGuidedBuying.ts` |
-| Resposta inválida do assistente | `src/hooks/useGuidedBuying.ts` |
-| Erro ao enviar lance:  | `src/hooks/useLicitacoes.ts` |
-| Erro:  | `src/hooks/useLicitacoes.ts` |
-| … +312 linhas — lista completa em `context.json` | |
+| … +315 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2579,7 +2575,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (3909 testes em 315 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3909 testes em 316 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2626,7 +2622,6 @@ _nenhum item encontrado_
 | `src/pages/catalogo-spot/__tests__/spotHelpers.test.ts` | 25 | STATUS_CONFIG · has 10 entries · has key  · each entry has a variant and label … |
 | `src/types/__tests__/legacyTypes.test.ts` | 25 | getTipoLabel · returns  · returns  · returns  … |
 | `src/components/compras/delivery-calendar/__tests__/deliveryCalendarHelpers.test.ts` | 24 | statusConfig · has 4 status entries · has entry for %s · each entry has label, color, textColor, and icon … |
-| `src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts` | 24 | statusConfig · has entries for all 4 statuses · each entry has label, color, and icon · pending label is  … |
 | `src/components/compras/timeline/__tests__/timelineConfig.test.ts` | 24 | iconesPorEtapa · has 10 entries · includes solicitacao key · includes aprovacao key … |
 | `src/components/ui/__tests__/chartColors.test.ts` | 24 | chartPalette · has 8 color entries · covers all expected palette keys · every entry has light and dark variants … |
 | `src/hooks/__tests__/useToastReducer.test.ts` | 24 | reducer — ADD_TOAST · adds a toast to empty state · places new toast at the beginning · respects TOAST_LIMIT of 1 — oldest toast is dropped … |
@@ -2661,6 +2656,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx` | 18 | BulkPlanningConsole - valor em reais so quando ha dado real · le as solicitacoes aguardando cotacao do banco, nao uma lista fixa no codigo · aplica o recorte do seletor de empresa na consulta (nao soma entre tenants) · sem valor estimado em nenhuma solicitacao, NAO renderiza valor monetario … |
 | `src/components/compras/enhanced-kpi/__tests__/colorClasses.test.ts` | 18 | colorClasses · has 11 color entries · covers all KpiColor values · every entry has bg, text, border, gradient strings … |
 | `src/lib/__tests__/safeTruncate.test.ts` | 18 | safeTruncate (frontend) · retorna a string original quando cabe no limite · respeita o limite em ASCII · nunca deixa lone high surrogate ao cortar entre surrogate pair … |
+| `src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts` | 17 | statusConfig · has entries for all 4 statuses · each entry has label, color, and icon · pending label is  … |
 | `src/features/solicitacoes/__tests__/fluxoAprovacao.test.ts` | 17 | statusDaEtapa · traduz os status que o banco grava · a etapa pendente na etapa_atual do workflow e a atual · etapa com decidido_em conta como concluida mesmo sem status explicito … |
 | `supabase/functions/_shared/logLevel.test.ts` | 17 | normalizeLevel: matriz de entradas inválidas mapeia para DEFAULT_LEVEL · normalizeLevel: níveis canônicos aceitam variações case/whitespace · normalizeLevel: alias  · property: normalizeLevel é total e idempotente sobre 500 inputs aleatórios … |
 | `supabase/functions/receive-os-sync/mapping.test.ts` | 17 | tipo material e status pendente: unicos valores aceitos pelo schema vivo · external_ref = os_id: chave de idempotencia da origem · numero e tenant vem do chamador, nao do payload · titulo cita a OS e o produto … |
@@ -2740,6 +2736,7 @@ _nenhum item encontrado_
 | `supabase/functions/escalate-solicitacao/recipients.test.ts` | 8 | gerencia: notifica admin e coordinator do tenant, sem vazar outro tenant · gerencia: o proprio autor da acao nao recebe a notificacao · comprador: usa o comprador do pedido quando existe · comprador: sem pedido cai nos buyers do tenant, ignorando outro tenant … |
 | `supabase/functions/scim-v2/conformance.test.ts` | 8 | SCIM POST /Users — 201 with SCIM schema and Location header · SCIM GET /Users/:id — 200 with full User representation · SCIM GET /Users — ListResponse envelope conforms to RFC 7644 §3.4.2 · SCIM PATCH /Users/:id — updates displayName via Operations array … |
 | `tests-rls/rls-isolation.test.ts` | 8 | RLS · anon isolation (tabelas críticas) · anon não consegue ler linhas de public.%s · anon não consegue inserir em audit_logs · anon não consegue chamar RPC administrativa count_legacy_storage_urls … |
+| `src/components/compras/__tests__/digitalSignatureFachada.test.tsx` | 7 | DigitalSignature — fachada removida · nao afirma validade juridica em lugar nenhum da tela · avisa que a assinatura eletronica nao esta implementada · nao exibe contagem de pendencias no botao do header … |
 | `src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx` | 7 | PagamentoMobileCard — teclado (UX-05 / etapa 233) · com onView, o cartao e um botao focavel e rotulado · Enter abre o pagamento · Espaco abre o pagamento (e nao rola a pagina) … |
 | `src/features/auth/__tests__/ProtectedRoute.test.tsx` | 7 | ProtectedRoute · renderiza o conteudo quando o papel tem permissao · mostra acesso restrito em vez de redirecionar silenciosamente · redireciona para o login quando nao ha sessao … |
 | `src/features/auth/__tests__/useAuth.test.tsx` | 7 | useAuth · should throw error when used outside AuthProvider · should provide initial loading state · should sign in successfully … |
@@ -2882,8 +2879,7 @@ _nenhum item encontrado_
 | `supabase/functions/punchout-receive/fail-closed-catalogo.test.ts` | 3 | punchout-receive exige catalogo ativo · punchout-receive recusa catalogo sem shared secret configurado · punchout-receive responde 403 nos tres caminhos de recusa |
 | `tests-e2e/elite-validation.spec.ts` | 3 | Freight Quest E2E Excellence · Fluxo Crítico: Login e Navegação Segura · Consistência de Dados: Painel Administrativo de Telemetria |
 | `src/features/pedidos/hooks/__tests__/usePedidos.kpisInvalidados.test.tsx` | 2 | usePedidosKPIs - alcance do invalidate (etapa 190) · invalidar o prefixo [pedidos] refaz a consulta dos cartoes |
-| `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.kpisInvalidados.test.tsx` | 2 | useSolicitacoesKPIs - alcance do invalidate (etapa 191) · invalidar o prefixo [solicitacoes] refaz a consulta dos cartoes |
-| … +15 linhas — lista completa em `context.json` | | |
+| … +16 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `133c238409` · branch `main` · 2026-12-02 17:58 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1bf5c1b12f` · branch `main` · 2026-12-03 14:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -260,7 +260,6 @@
 | status | valor `searching` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/BuscaAutomatica.tsx` |
 | status | valor `delayed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/DeliveryCalendar.tsx`<br>`compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
 | status | valor `in_transit` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/DeliveryCalendar.tsx`<br>`compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
-| status | valor `signed` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/compras/DigitalSignature.tsx`<br>`escreve:src/components/compras/digital-signature/signatureHelpers.ts` |
 | status | valor `erro` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/EnhancedPedidoTimeline.tsx` |
 | status | valor `overdue` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/PendingApprovalsList.tsx`<br>`escreve:src/components/compras/pending-approvals/pendingApprovalsData.ts` |
 | status | valor `upcoming` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/StatusTimeline.tsx`<br>`escreve:src/components/compras/ProductionRoutingEngine.tsx`<br>`escreve:src/components/compras/StatusTimeline.tsx` |

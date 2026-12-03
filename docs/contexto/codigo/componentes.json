@@ -776,7 +776,7 @@
     "DigitalSignature"
    ],
    "export_default": null,
-   "linhas": 466,
+   "linhas": 481,
    "dominio": "components/compras",
    "hooks_locais": [
     "useToast"
@@ -2638,7 +2638,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {

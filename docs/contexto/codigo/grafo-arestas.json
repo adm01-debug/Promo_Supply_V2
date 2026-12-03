@@ -348,6 +348,7 @@
   ],
   "src/components/compras/DigitalSignature.tsx": [
    "src/components/compras/digital-signature/signatureHelpers.ts",
+   "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

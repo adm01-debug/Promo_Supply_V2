@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "133c238409c56d2e210b4d2c641e768d2468cf2a",
+  "sha": "1bf5c1b12fa8e047d4a95e4d83faf4f85764a620",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-02 17:58 UTC",
-  "files_total": 1681,
-  "code_files": 1505,
-  "code_lines": 242697,
+  "generated_at": "2026-12-03 14:02 UTC",
+  "files_total": 1682,
+  "code_files": 1506,
+  "code_lines": 242744,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "9f246c7e205ca4e6",
+ "facts_hash": "96ec6d903943b82d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 485,
    ".sql": 476,
-   ".tsx": 465,
+   ".tsx": 466,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -33877,7 +33877,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 338,
+  "components_count": 339,
   "hooks": [
    {
     "name": "useContacts",
@@ -34972,8 +34972,8 @@
   },
   {
    "module": "src/components",
-   "files": 301,
-   "lines": 54467,
+   "files": 302,
+   "lines": 54514,
    "tables": [
     "approval_workflows",
     "blocked_countries",
@@ -41282,6 +41282,18 @@
    {
     "file": "src/components/compras/DemandPredictionPanel.tsx",
     "msg": "Sem dados suficientes"
+   },
+   {
+    "file": "src/components/compras/DigitalSignature.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/components/compras/DigitalSignature.tsx",
+    "msg": "Assinatura eletronica nao implementada"
+   },
+   {
+    "file": "src/components/compras/DigitalSignature.tsx",
+    "msg": "Assinatura nao registrada"
    },
    {
     "file": "src/components/compras/DigitalSignature.tsx",
@@ -52241,18 +52253,6 @@
     "file": "src/components/compras/DigitalSignature.tsx",
     "field": "status",
     "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/compras/DigitalSignature.tsx",
-    "field": "status",
-    "value": "signed",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/compras/DigitalSignature.tsx",
-    "field": "status",
-    "value": "pending",
     "kind": "compara"
    },
    {
@@ -53177,24 +53177,6 @@
     "file": "src/components/compras/digital-signature/signatureHelpers.ts",
     "field": "status",
     "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/compras/digital-signature/signatureHelpers.ts",
-    "field": "status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/compras/digital-signature/signatureHelpers.ts",
-    "field": "status",
-    "value": "signed",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/compras/digital-signature/signatureHelpers.ts",
-    "field": "status",
-    "value": "rejected",
     "kind": "escreve"
    },
    {
@@ -59040,18 +59022,6 @@
     "line": "const date = subMonths(now, 6 - i);"
    },
    {
-    "file": "src/components/compras/DigitalSignature.tsx",
-    "line": "await new Promise(resolve => setTimeout(resolve, 1000));"
-   },
-   {
-    "file": "src/components/compras/DigitalSignature.tsx",
-    "line": "await new Promise(resolve => setTimeout(resolve, 1500));"
-   },
-   {
-    "file": "src/components/compras/DigitalSignature.tsx",
-    "line": "expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),"
-   },
-   {
     "file": "src/components/compras/DynamicApprovalMatrix.tsx",
     "line": "staleTime: 5 * 60 * 1000,"
    },
@@ -61092,6 +61062,34 @@
     "name": "o chamador repassa condicao, validade e observacoes para createCotacao"
    },
    {
+    "file": "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
+    "name": "DigitalSignature — fachada removida"
+   },
+   {
+    "file": "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
+    "name": "nao afirma validade juridica em lugar nenhum da tela"
+   },
+   {
+    "file": "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
+    "name": "avisa que a assinatura eletronica nao esta implementada"
+   },
+   {
+    "file": "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
+    "name": "nao exibe contagem de pendencias no botao do header"
+   },
+   {
+    "file": "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
+    "name": "nao lista nenhuma solicitacao inventada"
+   },
+   {
+    "file": "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
+    "name": "a aba de assinar nao oferece confirmacao sem documento pendente"
+   },
+   {
+    "file": "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
+    "name": "enviar solicitacao nao diz que mandou e-mail"
+   },
+   {
     "file": "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
     "name": "EnhancedBulkActionsBar - nome acess\\u00edvel das a\\u00e7\\u00f5es"
    },
@@ -61918,34 +61916,6 @@
    {
     "file": "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
     "name": "other label is "
-   },
-   {
-    "file": "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
-    "name": "mockSignatureRequests"
-   },
-   {
-    "file": "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
-    "name": "has 3 mock requests"
-   },
-   {
-    "file": "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
-    "name": "each request has required fields"
-   },
-   {
-    "file": "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
-    "name": "first request is pending"
-   },
-   {
-    "file": "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
-    "name": "second request is signed and has signerName"
-   },
-   {
-    "file": "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
-    "name": "third request is rejected"
-   },
-   {
-    "file": "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
-    "name": "signed request has signedAt timestamp"
    },
    {
     "file": "src/components/compras/enhanced-kpi/__tests__/colorClasses.test.ts",
@@ -84959,7 +84929,6 @@
       "compara:src/pages/aprovacoes/aprovacoesData.ts",
       "compara:src/pages/qualificacao/QualificacaoFornecedores.tsx",
       "compara:supabase/functions/check-approval-escalations/index.ts",
-      "escreve:src/components/compras/DigitalSignature.tsx",
       "escreve:src/components/compras/ProductionRoutingEngine.tsx",
       "escreve:src/components/compras/digital-signature/signatureHelpers.ts",
       "escreve:src/components/ui/indicators/StepAndHealth.tsx",
@@ -84982,10 +84951,6 @@
      "in_transit": [
       "compara:src/components/compras/DeliveryCalendar.tsx",
       "compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts"
-     ],
-     "signed": [
-      "escreve:src/components/compras/DigitalSignature.tsx",
-      "escreve:src/components/compras/digital-signature/signatureHelpers.ts"
      ],
      "concluido": [
       "compara:src/components/compras/EnhancedPedidoTimeline.tsx",
@@ -85126,15 +85091,6 @@
       "compara:src/hooks/useDevolucoes.ts",
       "escreve:src/pages/devolucoes/DevolucoesModals.tsx"
      ],
-     "rejected": [
-      "compara:src/features/solicitacoes/fluxoAprovacao.ts",
-      "compara:src/pages/aprovacoes/aprovacoesData.ts",
-      "compara:supabase/functions/spot-proxy/index.ts",
-      "escreve:src/components/compras/digital-signature/signatureHelpers.ts",
-      "escreve:src/hooks/useApprovalWorkflow.ts",
-      "escreve:src/hooks/usePasswordResetRequests.ts",
-      "escreve:src/pages/qualificacao/QualificacaoFornecedores.tsx"
-     ],
      "normal": [
       "escreve:src/components/compras/pending-approvals/pendingApprovalsData.ts"
      ],
@@ -85247,6 +85203,14 @@
      "sent": [
       "escreve:src/features/layout/components/chat/ChatArea.tsx",
       "escreve:src/features/layout/components/chat/MessageBubble.tsx"
+     ],
+     "rejected": [
+      "compara:src/features/solicitacoes/fluxoAprovacao.ts",
+      "compara:src/pages/aprovacoes/aprovacoesData.ts",
+      "compara:supabase/functions/spot-proxy/index.ts",
+      "escreve:src/hooks/useApprovalWorkflow.ts",
+      "escreve:src/hooks/usePasswordResetRequests.ts",
+      "escreve:src/pages/qualificacao/QualificacaoFornecedores.tsx"
      ],
      "rejeitado": [
       "compara:src/features/solicitacoes/fluxoAprovacao.ts"
@@ -94890,14 +94854,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `signed` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:src/components/compras/DigitalSignature.tsx",
-     "escreve:src/components/compras/digital-signature/signatureHelpers.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `erro` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/compras/EnhancedPedidoTimeline.tsx"
@@ -100112,11 +100068,14 @@
   },
   "src/components/compras/DigitalSignature.tsx": {
    "path": "src/components/compras/DigitalSignature.tsx",
-   "lines": 466,
+   "lines": 481,
    "exports": [
     "function DigitalSignature"
    ],
    "errors": [
+    ";\nimport { Badge } from ",
+    "Assinatura eletronica nao implementada",
+    "Assinatura nao registrada",
     "Assinatura necessária",
     "Campos obrigatórios"
    ],
@@ -100130,16 +100089,6 @@
     {
      "field": "status",
      "value": "pending",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "signed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pending",
      "kind": "compara"
     },
     {
@@ -100167,11 +100116,6 @@
      "value": "pending",
      "kind": "compara"
     }
-   ],
-   "temporal": [
-    "await new Promise(resolve => setTimeout(resolve, 1000));",
-    "await new Promise(resolve => setTimeout(resolve, 1500));",
-    "expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),"
    ]
   },
   "src/components/compras/DraggableDashboard.tsx": {
@@ -102005,6 +101949,23 @@
     "o chamador repassa condicao, validade e observacoes para createCotacao"
    ]
   },
+  "src/components/compras/__tests__/digitalSignatureFachada.test.tsx": {
+   "path": "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
+   "lines": 102,
+   "is_test": true,
+   "rule_comments": [
+    "* Caso aproveitado do agente da rodada de reparo que morreu no limite semanal"
+   ],
+   "tests": [
+    "DigitalSignature — fachada removida",
+    "nao afirma validade juridica em lugar nenhum da tela",
+    "avisa que a assinatura eletronica nao esta implementada",
+    "nao exibe contagem de pendencias no botao do header",
+    "nao lista nenhuma solicitacao inventada",
+    "a aba de assinar nao oferece confirmacao sem documento pendente",
+    "enviar solicitacao nao diz que mandou e-mail"
+   ]
+  },
   "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx": {
    "path": "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
    "lines": 57,
@@ -102698,10 +102659,9 @@
   },
   "src/components/compras/digital-signature/signatureHelpers.ts": {
    "path": "src/components/compras/digital-signature/signatureHelpers.ts",
-   "lines": 62,
+   "lines": 29,
    "exports": [
     "interface SignatureRequest",
-    "const mockSignatureRequests",
     "const statusConfig",
     "const documentTypeConfig"
    ],
@@ -102710,27 +102670,12 @@
      "field": "status",
      "value": "pending",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "signed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "rejected",
-     "kind": "escreve"
     }
    ]
   },
   "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts": {
    "path": "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
-   "lines": 131,
+   "lines": 94,
    "is_test": true,
    "tests": [
     "statusConfig",
@@ -102749,14 +102694,7 @@
     "contract label is ",
     "order label is ",
     "quote label is ",
-    "other label is ",
-    "mockSignatureRequests",
-    "has 3 mock requests",
-    "each request has required fields",
-    "first request is pending",
-    "second request is signed and has signerName",
-    "third request is rejected",
-    "signed request has signedAt timestamp"
+    "other label is "
    ]
   },
   "src/components/compras/enhanced-kpi/EnhancedKpiHelpers.tsx": {
@@ -129393,10 +129331,22 @@
   }
  },
  "git": {
-  "sha": "133c238409c56d2e210b4d2c641e768d2468cf2a",
+  "sha": "1bf5c1b12fa8e047d4a95e4d83faf4f85764a620",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1bf5c1b",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(contratos): tira a fachada da assinatura digital, que prometia valor juridico e nao gravava nada (#659)",
+    "files": [
+     "src/components/compras/DigitalSignature.tsx",
+     "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
+     "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
+     "src/components/compras/digital-signature/signatureHelpers.ts"
+    ]
+   },
    {
     "sha": "133c238",
     "date": "2026-12-02",
@@ -129757,27 +129707,12 @@
      "supabase/migrations/20261202040000_fecha_policies_globais.sql",
      "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
     ]
-   },
-   {
-    "sha": "059ab44",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(banco): tira as 3 versoes duplicadas que deixavam o Supabase Preview vermelho (#643)",
-    "files": [
-     "AGENTS.md",
-     "scripts/automation.config.json",
-     "scripts/ci/check-migrations-unicas.unit.mjs",
-     "supabase/migrations/20261128170500_bucket_product_images_config.sql",
-     "supabase/rollbacks/20261126150000_revert_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
-     "supabase/rollbacks/20261126151000_revert_admin_scan_runs_sla_catalogo_real.sql",
-     "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    6
+    5
    ],
    [
     "src/components/compras/PendingApprovalsList.tsx",
@@ -129816,6 +129751,22 @@
     2
    ],
    [
+    "src/components/compras/DigitalSignature.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
+    1
+   ],
+   [
+    "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
+    1
+   ],
+   [
+    "src/components/compras/digital-signature/signatureHelpers.ts",
+    1
+   ],
+   [
     ".github/workflows/notifica-falha-main.yml",
     1
    ],
@@ -129837,22 +129788,6 @@
    ],
    [
     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/pendingApprovalsA11y.test.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/pendingApprovalsHistorico.test.tsx",
     1
    ]
   ]
