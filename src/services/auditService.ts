@@ -1,10 +1,23 @@
 import { AuditLogEntry, AuditLog, AuditActionType, AuditEntityType } from './auditTypes';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
+import { toast } from 'sonner';
 import { escapeIlike } from '@/lib/supabaseQuery';
 import type { Json } from '@/integrations/supabase/types';
 
 export type { AuditLog, AuditActionType, AuditEntityType };
+
+/**
+ * J13-10: a trilha de auditoria e exigencia de controle; quando um registro nao
+ * entra, alguem precisa saber na hora. Toast com id fixo para nao empilhar um
+ * aviso por acao.
+ */
+const avisarFalhaDeAuditoria = () => {
+  toast.warning(
+    'A acao foi concluida, mas nao entrou na trilha de auditoria. Avise um administrador.',
+    { id: 'auditoria-nao-registrada' }
+  );
+};
 
 /**
  * Service for handling audit logs.
@@ -19,7 +32,17 @@ class AuditService {
     try {
       // Resolve tenant context via database function
       const { data: tenantId } = await supabase.rpc('current_tenant_id');
-      const finalTenantId = tenantId || '00000000-0000-0000-0000-000000000000';
+
+      // J13-10: o sentinela '00000000-0000-0000-0000-000000000000' nao existe em
+      // `tenants`, e `audit_logs.tenant_id` tem FK para la (audit_logs_tenant_id_fkey)
+      // e policy `tenant_in_my_group(tenant_id)`. Inventar esse id so trocava
+      // "sem empresa" por um insert rejeitado que morria no logger: a acao
+      // acontecia e a trilha ficava com furo, em silencio.
+      if (!tenantId) {
+        logger.error('Audit log nao registrado: nenhuma empresa vinculada ao usuario', { entry });
+        avisarFalhaDeAuditoria();
+        return;
+      }
 
       const insertData = {
         action_type: entry.action_type,
@@ -30,7 +53,7 @@ class AuditService {
         new_values: (entry.new_values || null) as Json,
         metadata: (entry.metadata || {}) as Json,
         user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : 'Server',
-        tenant_id: finalTenantId,
+        tenant_id: tenantId,
       };
 
       const { error } = await supabase
@@ -39,9 +62,11 @@ class AuditService {
 
       if (error) {
         logger.error('Error recording audit log', { error, entry });
+        avisarFalhaDeAuditoria();
       }
     } catch (err) {
       logger.error('Fatal error in audit service', { error: err });
+      avisarFalhaDeAuditoria();
     }
   }
 
