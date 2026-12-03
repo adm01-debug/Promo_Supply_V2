@@ -16,11 +16,12 @@ import {
   Filter
 } from "lucide-react";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import ReactMarkdown from 'react-markdown';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { BuscaAutomatica } from "@/components/compras/BuscaAutomatica";
 import { RankingCotacoes } from "@/components/compras/RankingCotacoes";
 import { CotacaoManualModal } from "@/components/compras/CotacaoManualModal";
@@ -75,14 +76,13 @@ export function resumoFollowUpDaCotacao(
   };
 }
 
-const Cotacao = () => {
-  const [searchParams] = useSearchParams();
-  const solicitacaoId = searchParams.get("id");
-  
-  const { solicitacoes, loading: loadingSolicitacoes } = useSolicitacoes();
+const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
+  // Filtro por id no servidor: o `find` sobre a primeira pagina do hook
+  // (100 linhas mais recentes) nao achava solicitacao antiga aberta por link.
+  const { solicitacoes, loading: loadingSolicitacoes, error: erroSolicitacoes, refetch: recarregarSolicitacao } = useSolicitacoes({ id: solicitacaoId });
   const { fornecedores } = useFornecedores();
   const { cotacoes, createCotacao, selectCotacao } = useCotacoes({
-    solicitacao_id: solicitacaoId || undefined,
+    solicitacao_id: solicitacaoId,
   });
   const { organizationId } = useAuth();
   
@@ -94,10 +94,10 @@ const Cotacao = () => {
   const [fornecedorSelecionado, setFornecedorSelecionado] = useState<string | null>(null);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
 
-  const solicitacao = useMemo(() => {
-    if (solicitacaoId) return solicitacoes.find(s => s.id === solicitacaoId);
-    return solicitacoes[0];
-  }, [solicitacoes, solicitacaoId]);
+  const solicitacao = useMemo(
+    () => solicitacoes.find(s => s.id === solicitacaoId),
+    [solicitacoes, solicitacaoId],
+  );
 
   const adaptedCotacoes = useMemo(() => adaptCotacoesFromDB(cotacoes), [cotacoes]);
   const allCotacoes = useMemo(() => unirCotacoesPorId(adaptedCotacoes, cotacoesAPI), [adaptedCotacoes, cotacoesAPI]);
@@ -135,10 +135,6 @@ const Cotacao = () => {
   }, [buscaStatus, cotacoesAPI, handleAiAnalyze]);
 
   const handleBuscarCotacoes = async () => {
-    if (!solicitacaoId) {
-      toast.error('Abra a solicitacao para buscar as cotacoes registradas');
-      return;
-    }
     setBuscaStatus('searching');
     try {
       const results = await fetchRegisteredQuotes(solicitacaoId, solicitacao?.quantidade || 100, organizationId);
@@ -154,7 +150,14 @@ const Cotacao = () => {
     }
   };
 
-  if (loadingSolicitacoes) {
+  // `placeholderData: keepPreviousData` e global (src/lib/query-client.ts) e serve a
+  // lista da solicitacao ANTERIOR enquanto a nova carrega, com `loading` false.
+  // Como a query filtra por `id` no servidor, lista com linhas e nenhuma do id
+  // pedido so pode ser dado anterior -- tratar como carregando, senao a tela diz
+  // "nao encontrada" para uma solicitacao que existe.
+  const servindoOutraSolicitacao = solicitacoes.length > 0 && !solicitacao;
+
+  if (loadingSolicitacoes || servindoOutraSolicitacao) {
     return (
       <div className="space-y-6">
         <div className="h-8 w-64 bg-white/5 animate-pulse rounded-xl" />
@@ -163,14 +166,30 @@ const Cotacao = () => {
     );
   }
 
+  // Falha de leitura (rede, RLS, timeout) tambem deixa a lista vazia. Dizer
+  // "nao existe ou esta fora do seu acesso" nesse caso e afirmar algo que o
+  // codigo nao sabe, e manda o comprador procurar um problema que nao existe.
+  if (erroSolicitacoes) {
+    return (
+      <ElitePageWrapper>
+        <IllustratedEmptyState
+          type="orders"
+          title="Não foi possível carregar a solicitação"
+          description="A leitura falhou — isso não significa que a solicitação não existe nem que você não tem acesso. Tente de novo."
+          action={{ label: "Tentar de novo", onClick: () => { void recarregarSolicitacao(); } }}
+        />
+      </ElitePageWrapper>
+    );
+  }
+
   if (!solicitacao) {
     return (
       <ElitePageWrapper>
         <IllustratedEmptyState
           type="orders"
-          title="Empty Quote Queue"
-          description="Select a demand in the requests cockpit to start the competitive process."
-          action={{ label: "Go to Requests", onClick: () => window.location.href = '/solicitacoes' }}
+          title="Solicitação não encontrada"
+          description="O link aponta para uma solicitação que não existe ou está fora do seu acesso. Abra a cotação a partir da lista de solicitações."
+          action={{ label: "Ir para Solicitações", onClick: () => window.location.href = '/solicitacoes' }}
         />
       </ElitePageWrapper>
     );
@@ -383,12 +402,17 @@ const Cotacao = () => {
         open={showManualModal} 
         onOpenChange={setShowManualModal} 
         fornecedores={adaptFornecedoresToLegacy(fornecedores)}
+        quantidadeSolicitada={solicitacao.quantidade}
         onSave={async (data) => {
           const criada = await createCotacao({
             solicitacao_id: solicitacao.id,
             fornecedor_id: data.fornecedor_id,
             valor_unitario: data.valorUnitario,
-            quantidade: solicitacao.quantidade,
+            // A quantidade cotada e a que o fornecedor ofertou, nao a da
+            // solicitacao: usar a da solicitacao inflava o valor_total quando
+            // a oferta era parcial (saldo/lote minimo) e o comparativo passava
+            // a escolher por um total que o fornecedor nunca ofertou.
+            quantidade: data.quantidadeDisponivel,
             valor_frete: data.frete || 0,
             prazo_entrega: data.prazoEntrega || 7,
             condicao_pagamento: data.condicaoPagamento,
@@ -403,6 +427,157 @@ const Cotacao = () => {
       <PriceHistoryModal open={showHistoryModal} onOpenChange={setShowHistoryModal} />
     </ModuleErrorBoundary>
   );
+};
+
+/**
+ * Sem `id` no link (menu lateral, atalho, bottom nav do celular) nao da para
+ * adivinhar a solicitacao. Cair em `solicitacoes[0]` - a mais recente
+ * da organizacao, em qualquer status - fazia a cotacao digitada entrar na
+ * compra errada, com o numero de outra solicitacao no cabecalho.
+ */
+const EscolhaDaSolicitacao = () => {
+  const navigate = useNavigate();
+  // A lista traz 100 linhas por pagina. Numa organizacao com mais solicitacoes que
+  // isso -- exatamente o cenario que este fix atende -- a que o comprador quer
+  // cotar pode nao estar entre as mais recentes, e sem busca nao havia saida.
+  // A busca roda no SERVIDOR (titulo, numero, descricao, departamento).
+  const [busca, setBusca] = useState('');
+  const [buscaAplicada, setBuscaAplicada] = useState('');
+  const { solicitacoes, totalCount, loading, error, refetch } = useSolicitacoes(
+    buscaAplicada ? { search: buscaAplicada } : undefined,
+  );
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div className="h-8 w-64 bg-white/5 animate-pulse rounded-xl" />
+        <div className="h-48 w-full bg-white/5 animate-pulse rounded-[2.5rem]" />
+      </div>
+    );
+  }
+
+  // Erro de leitura nao e "nao ha solicitacoes": a tela nao sabe quantas existem.
+  if (error) {
+    return (
+      <ElitePageWrapper>
+        <IllustratedEmptyState
+          type="orders"
+          title="Não foi possível carregar as solicitações"
+          description="A leitura falhou — isso não significa que não há solicitações para cotar. Tente de novo."
+          action={{ label: "Tentar de novo", onClick: () => { void refetch(); } }}
+        />
+      </ElitePageWrapper>
+    );
+  }
+
+  if (solicitacoes.length === 0) {
+    return (
+      <ElitePageWrapper>
+        <IllustratedEmptyState
+          type="orders"
+          title={buscaAplicada ? "Nenhuma solicitação encontrada" : "Nenhuma solicitação para cotar"}
+          description={
+            buscaAplicada
+              ? `Nada corresponde a "${buscaAplicada}". Tente outro título, número ou departamento.`
+              : "Escolha uma solicitação na lista de solicitações para começar a cotação."
+          }
+          action={
+            buscaAplicada
+              ? { label: "Limpar busca", onClick: () => { setBusca(''); setBuscaAplicada(''); } }
+              : { label: "Ir para Solicitações", onClick: () => navigate('/solicitacoes') }
+          }
+        />
+      </ElitePageWrapper>
+    );
+  }
+
+  return (
+    <ElitePageWrapper>
+      <div className="space-y-8 pb-20">
+        <div>
+          <h1 className="text-4xl font-black text-white tracking-tight uppercase leading-none" style={{ fontFamily: 'Outfit, sans-serif' }}>Quotation Cockpit</h1>
+          <p className="mt-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500">
+            Escolha a solicitação que você vai cotar
+          </p>
+        </div>
+
+        <form
+          className="flex flex-col sm:flex-row gap-3"
+          onSubmit={(e) => { e.preventDefault(); setBuscaAplicada(busca.trim()); }}
+        >
+          <Input
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Buscar por título, número ou departamento"
+            aria-label="Buscar solicitação para cotar"
+            className="h-12 rounded-xl bg-white/[0.03] border-white/10 text-zinc-200"
+          />
+          <EliteButton type="submit" variant="outline" className="rounded-xl h-12 px-8 border-white/10 text-zinc-300 font-black tracking-widest uppercase text-[10px]">
+            Buscar
+          </EliteButton>
+          {buscaAplicada && (
+            <EliteButton
+              type="button"
+              variant="outline"
+              onClick={() => { setBusca(''); setBuscaAplicada(''); }}
+              className="rounded-xl h-12 px-6 border-white/10 text-zinc-400 font-black tracking-widest uppercase text-[10px]"
+            >
+              Limpar
+            </EliteButton>
+          )}
+        </form>
+
+        {totalCount > solicitacoes.length && (
+          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-amber-400/80">
+            Mostrando {solicitacoes.length} de {totalCount} solicitações — use a busca para achar a que falta
+          </p>
+        )}
+
+        <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl">
+          <CardContent className="p-4 divide-y divide-white/5">
+            {solicitacoes.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => navigate(`/cotacao?id=${s.id}`)}
+                className="w-full flex items-center justify-between gap-6 p-4 text-left hover:bg-white/[0.04] rounded-2xl transition-colors"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-3">
+                    <Badge variant="outline" className="text-[10px] font-black uppercase tracking-widest border-amber-500/30 text-amber-400 px-3 py-1">#{s.numero}</Badge>
+                    <Badge className="bg-violet-500/10 text-violet-400 border border-violet-500/20 rounded-lg px-3 py-1 text-[10px] font-black uppercase tracking-widest">{s.status}</Badge>
+                  </div>
+                  <p className="mt-2 text-sm font-bold text-zinc-200 truncate">{s.titulo}</p>
+                </div>
+                <div className="flex items-center gap-4 shrink-0">
+                  <span className="text-sm font-black text-violet-400">
+                    {s.valor_estimado ? formatCurrency(s.valor_estimado) : 'TBD'}
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-zinc-500" />
+                </div>
+              </button>
+            ))}
+          </CardContent>
+        </Card>
+
+        <EliteButton variant="outline" onClick={() => navigate('/solicitacoes')} className="rounded-xl h-12 px-8 border-white/10 text-zinc-400 font-black tracking-widest uppercase text-[10px]">
+          <Filter className="w-4 h-4 mr-2" /> Ver todas as solicitações
+        </EliteButton>
+      </div>
+    </ElitePageWrapper>
+  );
+};
+
+/**
+ * `/cotacao/:id` existe nas rotas e era ignorado: a tela lia so `?id=`.
+ */
+const Cotacao = () => {
+  const { id } = useParams();
+  const [searchParams] = useSearchParams();
+  const solicitacaoId = id || searchParams.get("id");
+
+  if (!solicitacaoId) return <EscolhaDaSolicitacao />;
+  return <CotacaoDaSolicitacao solicitacaoId={solicitacaoId} />;
 };
 
 export default Cotacao;

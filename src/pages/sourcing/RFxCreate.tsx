@@ -57,12 +57,142 @@ const UI_TYPE_TO_EVENT_TYPE: Record<RFxUiType, SourcingEventType> = {
   AUCTION: "auction",
 };
 
+export interface FornecedorConvidavel {
+  id: string;
+  razao_social: string | null;
+  nome_fantasia: string | null;
+  email: string | null;
+}
+
+export const somaPesos = (criteria: { weight: number }[]) =>
+  criteria.reduce((total, c) => total + (Number.isFinite(c.weight) ? c.weight : 0), 0);
+
+export const temEmail = (f: { email: string | null }) => !!f.email && f.email.trim().length > 0;
+
+const nomeFornecedor = (f: FornecedorConvidavel) => f.razao_social || f.nome_fantasia || f.id;
+
+/**
+ * Validacao do lancamento. Antes daqui so titulo e data eram checados, e o
+ * evento nascia com `status: 'published'`: pesos somando 0 ou 40 iam para
+ * `sourcing_event_criteria.peso`, data no passado criava evento publicado ja
+ * encerrado, e fornecedor sem e-mail entrava com um endereco inventado em
+ * `sourcing_invitations.email_contato`.
+ */
+export function validarRFx(
+  dados: {
+    title: string;
+    closes_at: string;
+    criteria: { weight: number }[];
+    invitations: string[];
+  },
+  fornecedores: FornecedorConvidavel[],
+  agora: Date = new Date(),
+): string | null {
+  if (!dados.title.trim() || !dados.closes_at) {
+    return 'Por favor, preencha o título e a data de fechamento.';
+  }
+
+  const fechamento = new Date(dados.closes_at);
+  if (Number.isNaN(fechamento.getTime())) {
+    return 'A data de fechamento não é uma data válida.';
+  }
+  if (fechamento.getTime() <= agora.getTime()) {
+    return 'A data de fechamento precisa ser no futuro: um evento lançado já encerrado não recebe nenhuma proposta.';
+  }
+
+  const soma = somaPesos(dados.criteria);
+  if (dados.criteria.length > 0 && soma !== 100) {
+    return `A soma dos pesos dos critérios precisa ser 100% e está em ${soma}%. Ajuste os pesos no passo 2.`;
+  }
+
+  const carregados = new Map(fornecedores.map(f => [f.id, f]));
+  const foraDaLista = dados.invitations.filter(id => !carregados.has(id));
+  if (foraDaLista.length > 0) {
+    return `${foraDaLista.length} fornecedor(es) selecionado(s) não estão mais na lista carregada. Recarregue a página e refaça a seleção para não lançar o evento sem eles.`;
+  }
+
+  const semEmail = dados.invitations
+    .map(id => carregados.get(id) as FornecedorConvidavel)
+    .filter(f => !temEmail(f))
+    .map(nomeFornecedor);
+  if (semEmail.length > 0) {
+    return `Sem e-mail cadastrado não é possível convidar: ${semEmail.join(', ')}. Cadastre o e-mail do fornecedor ou retire-o da seleção.`;
+  }
+
+  return null;
+}
+
+export interface EtapaRFx {
+  nome: string;
+  executar: (eventId: string) => Promise<void>;
+}
+
+export type ResultadoCriacaoRFx =
+  | { ok: true; eventId: string }
+  | { ok: false; mensagem: string; orfao?: { id: string; numero: string } };
+
+/**
+ * Os quatro INSERTs (evento, lotes, criterios, convites) nao tem transacao no
+ * cliente: falhar no segundo deixava o evento em `published` sem lote, sem
+ * criterio e sem convidado. Compensa como `useDevolucoes.createDevolucao`
+ * (src/hooks/useDevolucoes.ts:191) faz com o cabecalho: apaga o evento, que
+ * leva os filhos pelo ON DELETE CASCADE das tres FKs `*_event_id_fkey`. Se a
+ * limpeza falhar, devolve `orfao` para a tela travar o reenvio e apontar o
+ * numero do evento que ficou pela metade.
+ */
+export async function criarRFxComCompensacao(
+  criarEvento: () => Promise<{ id: string; numero: string } | null>,
+  etapas: EtapaRFx[],
+  apagarEvento: (eventId: string) => Promise<{ apagado: boolean; motivo?: string }>,
+): Promise<ResultadoCriacaoRFx> {
+  const evento = await criarEvento();
+  if (!evento) {
+    return { ok: false, mensagem: 'O evento não foi criado. Nada foi gravado.' };
+  }
+
+  for (const etapa of etapas) {
+    try {
+      await etapa.executar(evento.id);
+    } catch (err: unknown) {
+      const causa = err instanceof Error ? err.message : String(err);
+      let limpeza: { apagado: boolean; motivo?: string };
+      try {
+        limpeza = await apagarEvento(evento.id);
+      } catch (erroLimpeza: unknown) {
+        limpeza = {
+          apagado: false,
+          motivo: erroLimpeza instanceof Error ? erroLimpeza.message : String(erroLimpeza),
+        };
+      }
+
+      if (limpeza.apagado) {
+        return {
+          ok: false,
+          mensagem: `Não foi possível gravar ${etapa.nome} (${causa}). Nada foi criado: o evento foi desfeito.`,
+        };
+      }
+
+      return {
+        ok: false,
+        mensagem: `Não foi possível gravar ${etapa.nome} (${causa}) e o evento ${evento.numero} ficou lançado pela metade, sem remoção automática${limpeza.motivo ? ` (${limpeza.motivo})` : ''}. Abra o evento ${evento.numero} e cancele antes de lançar de novo.`,
+        orfao: { id: evento.id, numero: evento.numero },
+      };
+    }
+  }
+
+  return { ok: true, eventId: evento.id };
+}
+
 const RFxCreate = () => {
   const navigate = useNavigate();
   const { createEvent } = useSourcingEvents();
   const { tenantId, organizationId } = useAuth();
   const [step, setStep] = useState(1);
   const [supplierSearch, setSupplierSearch] = useState("");
+  // `createEvent.isPending` cobre so o primeiro INSERT: durante os filhos o
+  // botao reabilitava e um segundo clique criava outro evento.
+  const [enviando, setEnviando] = useState(false);
+  const [orfao, setOrfao] = useState<{ id: string; numero: string } | null>(null);
   const [formData, setFormData] = useState<{
     title: string;
     description: string;
@@ -101,7 +231,11 @@ const RFxCreate = () => {
     }
   });
 
-  const { data: suppliers = [] } = useQuery({
+  const {
+    data: suppliers = [],
+    isLoading: carregandoFornecedores,
+    error: erroFornecedores,
+  } = useQuery<FornecedorConvidavel[]>({
     queryKey: ['fornecedores-by-category', formData.category_id],
     queryFn: async () => {
       let query = supabase.from('fornecedores').select('id, razao_social, nome_fantasia, email');
@@ -119,82 +253,139 @@ const RFxCreate = () => {
         }
       }
       
-      const { data } = await query;
-      return data || [];
+      const { data, error } = await query;
+      if (error) throw error;
+      return (data || []) as FornecedorConvidavel[];
     }
   });
 
   const handleCreate = async () => {
-    try {
-      // Validate
-      if (!formData.title || !formData.closes_at) {
-        toast.error("Por favor, preencha o título e a data de fechamento.");
-        return;
-      }
+    if (enviando || createEvent.isPending) return;
 
-      const tenantIdEvento = resolverTenantId(tenantId, organizationId);
+    if (orfao) {
+      toast.error(
+        `O evento ${orfao.numero} ficou lançado pela metade e não foi removido. Abra e cancele esse evento antes de lançar outro, senão fica duplicado.`
+      );
+      return;
+    }
 
-      const event = await createEvent.mutateAsync({
-        title: formData.title,
-        description: formData.description,
-        type: UI_TYPE_TO_EVENT_TYPE[formData.type],
-        category_id: formData.category_id || null,
-        budget_estimate: parseFloat(formData.budget_estimate) || 0,
-        currency: formData.currency,
-        closes_at: new Date(formData.closes_at).toISOString(),
-        sealed_bid: formData.sealed_bid,
-        status: 'published'
-      });
+    const erroValidacao = validarRFx(formData, suppliers, new Date());
+    if (erroValidacao) {
+      toast.error(erroValidacao);
+      return;
+    }
 
-      if (event) {
-        // Create lots
-        if (formData.lots.length > 0) {
-          const { error: lotsError } = await supabase.from('sourcing_event_lots').insert(
-            formData.lots.map(lot => ({ 
-              event_id: event.id,
+    const tenantIdEvento = resolverTenantId(tenantId, organizationId);
+    // Monta so quem tem e-mail de verdade: `email_contato` e' NOT NULL e
+    // validarRFx ja barrou os sem e-mail, entao nada e' descartado aqui.
+    const convidados = suppliers.flatMap(s => {
+      if (!formData.invitations.includes(s.id)) return [];
+      const email = s.email?.trim();
+      return email ? [{ id: s.id, email }] : [];
+    });
+
+    const etapas: EtapaRFx[] = [];
+
+    if (formData.lots.length > 0) {
+      etapas.push({
+        nome: 'os lotes',
+        executar: async (eventId: string) => {
+          const { error } = await supabase.from('sourcing_event_lots').insert(
+            formData.lots.map(lot => ({
+              event_id: eventId,
               tenant_id: tenantIdEvento,
               nome: lot.title,
               descricao: lot.description,
               preco_referencia: parseFloat(lot.target_price) || null
             }))
           );
-          if (lotsError) throw lotsError;
-        }
+          if (error) throw new Error(error.message);
+        },
+      });
+    }
 
-        // Create criteria
-        if (formData.criteria.length > 0) {
-          const { error: critError } = await supabase.from('sourcing_event_criteria').insert(
-            formData.criteria.map(c => ({ 
-              event_id: event.id,
+    if (formData.criteria.length > 0) {
+      etapas.push({
+        nome: 'os critérios',
+        executar: async (eventId: string) => {
+          const { error } = await supabase.from('sourcing_event_criteria').insert(
+            formData.criteria.map(c => ({
+              event_id: eventId,
               tenant_id: tenantIdEvento,
               nome: c.label,
               peso: c.weight,
               config: { type: c.type }
             }))
           );
-          if (critError) throw critError;
-        }
+          if (error) throw new Error(error.message);
+        },
+      });
+    }
 
-        // Create invitations
-        if (formData.invitations.length > 0) {
-          const selectedSuppliers = suppliers.filter(s => formData.invitations.includes(s.id));
-          const { error: invError } = await supabase.from('sourcing_invitations').insert(
-            selectedSuppliers.map(s => ({ 
-              event_id: event.id, 
+    if (convidados.length > 0) {
+      etapas.push({
+        nome: 'os convites',
+        executar: async (eventId: string) => {
+          const { error } = await supabase.from('sourcing_invitations').insert(
+            convidados.map(s => ({
+              event_id: eventId,
               tenant_id: tenantIdEvento,
               fornecedor_id: s.id,
-              email_contato: s.email || 'contato@fornecedor.com',
+              email_contato: s.email,
               token: crypto.randomUUID()
             }))
           );
-          if (invError) throw invError;
-        }
+          if (error) throw new Error(error.message);
+        },
+      });
+    }
 
-        navigate(`/sourcing/${event.id}`);
+    setEnviando(true);
+    try {
+      const resultado = await criarRFxComCompensacao(
+        async () => {
+          const event = await createEvent.mutateAsync({
+            title: formData.title,
+            description: formData.description,
+            type: UI_TYPE_TO_EVENT_TYPE[formData.type],
+            category_id: formData.category_id || null,
+            budget_estimate: parseFloat(formData.budget_estimate) || 0,
+            currency: formData.currency,
+            closes_at: new Date(formData.closes_at).toISOString(),
+            sealed_bid: formData.sealed_bid,
+            status: 'published'
+          });
+          return event ? { id: event.id, numero: event.numero } : null;
+        },
+        etapas,
+        async (eventId: string) => {
+          const { data, error } = await supabase
+            .from('sourcing_events')
+            .delete()
+            .eq('id', eventId)
+            .select('id');
+          if (error) return { apagado: false, motivo: error.message };
+          // DELETE barrado por policy de RLS devolve 0 linhas e nenhum erro.
+          if (!data || data.length === 0) {
+            return { apagado: false, motivo: 'sem permissão para remover o evento' };
+          }
+          return { apagado: true };
+        },
+      );
+
+      if (!resultado.ok) {
+        logger.error('RFxCreate.handleCreate', { error: resultado.mensagem });
+        if (resultado.orfao) setOrfao(resultado.orfao);
+        toast.error(resultado.mensagem);
+        return;
       }
+
+      navigate(`/sourcing/${resultado.eventId}`);
     } catch (err: unknown) {
       logger.error('RFxCreate.handleCreate', { error: err instanceof Error ? err.message : String(err) });
-      toast.error('Não foi possível criar o evento. Tente novamente.');
+      toast.error('Não foi possível criar o evento. Nada foi gravado. Tente novamente.');
+    } finally {
+      setEnviando(false);
     }
   };
 
@@ -453,6 +644,28 @@ const RFxCreate = () => {
                 />
               </div>
 
+              {carregandoFornecedores && (
+                <div className="text-center py-12 border-2 border-dashed rounded-lg">
+                  <p className="text-muted-foreground">Carregando fornecedores...</p>
+                </div>
+              )}
+
+              {!carregandoFornecedores && erroFornecedores && (
+                <div className="text-center py-12 border-2 border-dashed border-destructive/40 rounded-lg">
+                  <p className="text-destructive text-sm">
+                    Não foi possível carregar os fornecedores. Recarregue a página antes de lançar o evento.
+                  </p>
+                </div>
+              )}
+
+              {!carregandoFornecedores && !erroFornecedores && suppliers.length === 0 && (
+                <div className="text-center py-12 border-2 border-dashed rounded-lg">
+                  <p className="text-muted-foreground">
+                    Nenhum fornecedor encontrado{formData.category_id ? ' para esta categoria' : ''}. O evento pode ser lançado sem convidados.
+                  </p>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-[400px] overflow-y-auto pr-2">
                 {suppliers.filter(s => {
                   if (!supplierSearch.trim()) return true;
@@ -464,11 +677,20 @@ const RFxCreate = () => {
                   );
                 }).map(s => {
                   const isSelected = formData.invitations.includes(s.id);
+                  // `sourcing_invitations.email_contato` e' NOT NULL e nao ha
+                  // envio automatico: sem e-mail o convite nao chega a ninguem.
+                  const convidavel = temEmail(s);
                   return (
                     <div 
                       key={s.id} 
-                      className={`p-3 border rounded-lg flex items-center justify-between cursor-pointer transition-colors ${isSelected ? 'bg-primary/5 border-primary' : 'hover:bg-muted'}`}
+                      aria-disabled={!convidavel}
+                      title={convidavel ? undefined : 'Fornecedor sem e-mail cadastrado: cadastre o e-mail para poder convidar'}
+                      className={`p-3 border rounded-lg flex items-center justify-between transition-colors ${convidavel ? 'cursor-pointer' : 'opacity-60 cursor-not-allowed'} ${isSelected ? 'bg-primary/5 border-primary' : convidavel ? 'hover:bg-muted' : ''}`}
                       onClick={() => {
+                        if (!convidavel) {
+                          toast.error(`${s.razao_social || s.nome_fantasia || 'Fornecedor'} não tem e-mail cadastrado e não pode ser convidado.`);
+                          return;
+                        }
                         if (isSelected) {
                           setFormData({...formData, invitations: formData.invitations.filter(id => id !== s.id)});
                         } else {
@@ -479,6 +701,9 @@ const RFxCreate = () => {
                       <div className="flex flex-col">
                         <span className="font-medium text-sm">{s.razao_social}</span>
                         <span className="text-[10px] text-muted-foreground">{s.nome_fantasia || 'Sem nome fantasia'}</span>
+                        {!convidavel && (
+                          <span className="text-[10px] text-destructive">Sem e-mail cadastrado</span>
+                        )}
                       </div>
                       {isSelected && <Check className="w-4 h-4 text-primary" />}
                     </div>
@@ -489,8 +714,19 @@ const RFxCreate = () => {
 
             <div className="p-4 bg-muted rounded-lg flex items-center justify-between">
               <span className="text-sm font-medium">{formData.invitations.length} fornecedores selecionados</span>
-              <Badge variant="secondary">E-mail automático será enviado no lançamento</Badge>
+              <Badge variant="secondary">O convite fica registrado com o e-mail do fornecedor; o envio não é automático</Badge>
             </div>
+          </Card>
+        )}
+
+        {orfao && (
+          <Card className="p-4 border-destructive bg-destructive/5 space-y-3">
+            <p className="text-sm font-medium text-destructive">
+              O evento {orfao.numero} foi lançado pela metade e a remoção automática falhou. Para não criar um evento duplicado, o lançamento está bloqueado: abra o evento {orfao.numero} e cancele.
+            </p>
+            <Button variant="outline" size="sm" onClick={() => navigate(`/sourcing/${orfao.id}`)}>
+              Abrir evento {orfao.numero}
+            </Button>
           </Card>
         )}
 
@@ -514,9 +750,9 @@ const RFxCreate = () => {
                 Próximo Passo
               </Button>
             ) : (
-              <Button className="gap-2" onClick={handleCreate} disabled={createEvent.isPending}>
+              <Button className="gap-2" onClick={handleCreate} disabled={enviando || createEvent.isPending || !!orfao}>
                 <Send className="w-4 h-4" />
-                Lançar Evento
+                {enviando || createEvent.isPending ? 'Lançando...' : 'Lançar Evento'}
               </Button>
             )}
           </div>

@@ -48,13 +48,21 @@ interface CotacaoManualModalProps {
   onOpenChange: (open: boolean) => void;
   onSave: (cotacao: ManualCotacaoData) => void;
   fornecedores: Fornecedor[];
+  /**
+   * Quantidade pedida na solicitacao. Com ela a tela marca oferta parcial
+   * (fornecedor com saldo/lote menor que o pedido) e exige justificativa
+   * quando a quantidade cotada passa do que foi pedido - nos dois casos o
+   * valor_total da cotacao deixa de ser o do pedido.
+   */
+  quantidadeSolicitada?: number;
 }
 
 export const CotacaoManualModal = ({ 
   open, 
   onOpenChange, 
   onSave, 
-  fornecedores 
+  fornecedores,
+  quantidadeSolicitada,
 }: CotacaoManualModalProps) => {
   const [formData, setFormData] = useState({
     fornecedor: '',
@@ -66,6 +74,14 @@ export const CotacaoManualModal = ({
     validade: '',
     observacoes: '',
   });
+
+  const pedida =
+    Number.isFinite(quantidadeSolicitada) && (quantidadeSolicitada as number) > 0
+      ? (quantidadeSolicitada as number)
+      : null;
+  const cotada = Number(formData.quantidadeDisponivel);
+  const ofertaParcial = pedida !== null && Number.isFinite(cotada) && cotada > 0 && cotada < pedida;
+  const acimaDoPedido = pedida !== null && Number.isFinite(cotada) && cotada > pedida;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,6 +102,13 @@ export const CotacaoManualModal = ({
     }
     if (!Number.isFinite(prazoEntrega) || prazoEntrega <= 0 || !Number.isInteger(prazoEntrega)) {
       toast.error("Informe o prazo de entrega em dias inteiros maior que zero.");
+      return;
+    }
+    // Cotar MENOS que o pedido e oferta parcial (saldo, lote minimo) e segue
+    // com o aviso do formulario. Cotar MAIS infla o valor_total acima do que
+    // foi pedido, entao so passa com justificativa nas observacoes.
+    if (pedida !== null && quantidadeDisponivel > pedida && !formData.observacoes.trim()) {
+      toast.error(`Quantidade cotada (${quantidadeDisponivel}) acima da pedida (${pedida}): justifique em Observações.`);
       return;
     }
 
@@ -185,8 +208,16 @@ export const CotacaoManualModal = ({
                 placeholder="0"
                 value={formData.quantidadeDisponivel}
                 onChange={(e) => setFormData(prev => ({ ...prev, quantidadeDisponivel: e.target.value }))}
+                aria-describedby={ofertaParcial || acimaDoPedido ? "cotacao-quantidade-aviso" : undefined}
                 required
               />
+              {pedida !== null && (ofertaParcial || acimaDoPedido) && (
+                <p id="cotacao-quantidade-aviso" className="text-xs font-medium text-amber-600 dark:text-amber-500">
+                  {ofertaParcial
+                    ? `Oferta parcial: cobre ${cotada} de ${pedida} pedidos — faltam ${pedida - cotada}. O total da cotação será calculado sobre ${cotada}.`
+                    : `Acima do pedido (${pedida}): justifique em Observações para salvar.`}
+                </p>
+              )}
             </div>
           </div>
 
