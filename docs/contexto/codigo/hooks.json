@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 95,
+ "total": 96,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -330,7 +330,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 83,
+   "usado_por": 84,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -1176,7 +1176,7 @@
     "useDevolucoes",
     "useDevolucoesKPIs"
    ],
-   "linhas": 514,
+   "linhas": 546,
    "dominio": "hooks",
    "tabelas": [
     "creditos_fornecedor",
@@ -1206,7 +1206,7 @@
     "src/pages/devolucoes/Devolucoes.tsx",
     "src/pages/devolucoes/DevolucoesModals.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/hooks/useEstoque.ts",
@@ -1539,7 +1539,7 @@
     "useSourcingEventDetails",
     "useSourcingEvents"
    ],
-   "linhas": 365,
+   "linhas": 449,
    "dominio": "hooks",
    "tabelas": [
     "categorias",
@@ -1577,7 +1577,7 @@
     "src/pages/sourcing/RFxDetails.tsx",
     "src/pages/sourcing/Sourcing.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useMFA.ts",
@@ -2151,6 +2151,35 @@
     "src/features/layout/components/CommandPalette.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useSourcingWorkflow.ts",
+   "hooks_exportados": [
+    "useAuctionBids",
+    "useSourcingWorkflow"
+   ],
+   "linhas": 192,
+   "dominio": "hooks",
+   "tabelas": [
+    "auction_bids",
+    "sourcing_awards",
+    "sourcing_events"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/sourcing/AuctionRoom.tsx",
+    "src/pages/sourcing/RFxDetails.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSpotIntegration.ts",

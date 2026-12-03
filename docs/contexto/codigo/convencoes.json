@@ -12,7 +12,7 @@
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (62)",
+   "src/hooks (63)",
    "src/features (14)",
    "src/components (11)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (291)",
+   "co-localizado (__tests__) (300)",
    "co-localizado (*.test) (50)",
    "outro (47)"
   ],
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)",
+   "fix(cotacao): grava a quantidade cotada pelo fornecedor (#705)",
+   "feat(sourcing): integra RFx, lista e sala de leilao ao banco (#704)",
    "fix(cotacao): link da solicitacao abre pelo id, com busca e erro de leitura (#703)",
-   "fix(leilao): regra do lance reverso passa a existir no banco (#701)",
-   "Merge pull request #700 from adm01-debug/claude/fix-oc-cotacao-vencedora-261203-1300",
-   "Merge pull request #699 from adm01-debug/claude/fix-oc-congelamento-fiscal-261203-1300",
-   "Merge pull request #698 from adm01-debug/claude/fix-seguranca-kpi-alerta-261203-1300"
+   "fix(leilao): regra do lance reverso passa a existir no banco (#701)"
   ]
  },
  "pr_template": null,

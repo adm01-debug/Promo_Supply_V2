@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8d2358c684d824dc53bd0f84f4c4264f97fff613",
+  "sha": "16be7dc76ef8dcbace3e07bcd3a68368d6abf119",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "generated_at": "2026-12-03 19:40 UTC",
-  "files_total": 1716,
-  "code_files": 1540,
-  "code_lines": 248577,
+  "files_total": 1726,
+  "code_files": 1550,
+  "code_lines": 251502,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c098f8103a7515c3",
+ "facts_hash": "a7e9676bb4986ae8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 499,
+   ".ts": 501,
+   ".tsx": 489,
    ".sql": 481,
-   ".tsx": 481,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -33860,10 +33860,24 @@
    },
    {
     "path": "/sourcing/:id",
+    "component": "RFxDetails",
+    "guard": "",
+    "roles": [],
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx"
+   },
+   {
+    "path": "/sourcing/:id",
     "component": "ModuleErrorBoundary",
     "guard": "ProtectedRoute",
     "roles": [],
     "file": "src/routes/AppRoutes.tsx"
+   },
+   {
+    "path": "/sourcing/:id/auction",
+    "component": "AuctionRoom",
+    "guard": "",
+    "roles": [],
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx"
    },
    {
     "path": "/sourcing/:id/auction",
@@ -34048,7 +34062,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 345,
+  "components_count": 346,
   "hooks": [
    {
     "name": "useContacts",
@@ -34425,6 +34439,14 @@
    {
     "name": "useSidebarBadges",
     "file": "src/hooks/useSidebarBadges.ts"
+   },
+   {
+    "name": "useAuctionBids",
+    "file": "src/hooks/useSourcingWorkflow.ts"
+   },
+   {
+    "name": "useSourcingWorkflow",
+    "file": "src/hooks/useSourcingWorkflow.ts"
    },
    {
     "name": "useSpotIntegration",
@@ -35143,8 +35165,8 @@
   },
   {
    "module": "src/components",
-   "files": 308,
-   "lines": 55427,
+   "files": 309,
+   "lines": 55600,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -35771,8 +35793,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 113,
-   "lines": 19146,
+   "files": 117,
+   "lines": 20378,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -35781,6 +35803,7 @@
     "approval_rules",
     "approval_steps",
     "approval_workflows",
+    "auction_bids",
     "blocked_ips",
     "categorias",
     "contact_notes",
@@ -35819,6 +35842,7 @@
     "role_permissions",
     "security_logs",
     "solicitacoes",
+    "sourcing_awards",
     "sourcing_event_criteria",
     "sourcing_event_lots",
     "sourcing_event_questions",
@@ -35966,6 +35990,7 @@
     "src/hooks/useSecurityLogs.ts",
     "src/hooks/useSessionIdleTimeout.ts",
     "src/hooks/useSidebarBadges.ts",
+    "src/hooks/useSourcingWorkflow.ts",
     "src/hooks/useSpotIntegration.ts",
     "src/hooks/useSupplierQualification.ts",
     "src/hooks/useTourPreferences.ts",
@@ -35988,8 +36013,7 @@
     "src/hooks/__tests__/useCatalogoPim.erro.test.ts",
     "src/hooks/__tests__/useCotacoesDevolucoes.paginacao.test.tsx",
     "src/hooks/__tests__/useDashboardKPIs.test.tsx",
-    "src/hooks/__tests__/useDevolucoes.credito.test.tsx",
-    "src/hooks/__tests__/useDevolucoes.estoque.test.tsx"
+    "src/hooks/__tests__/useDevolucoes.credito.test.tsx"
    ]
   },
   {
@@ -36193,8 +36217,8 @@
   },
   {
    "module": "src/pages",
-   "files": 181,
-   "lines": 40268,
+   "files": 186,
+   "lines": 41788,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -36223,6 +36247,7 @@
     "solicitacoes",
     "sourcing_event_criteria",
     "sourcing_event_lots",
+    "sourcing_events",
     "sourcing_invitations",
     "sourcing_projects",
     "spot_api_sync_log",
@@ -37149,6 +37174,11 @@
      "supabase/functions/check-approval-escalations/index.ts"
     ]
    },
+   "auction_bids": {
+    "select": [
+     "src/hooks/useSourcingWorkflow.ts"
+    ]
+   },
    "audit_logs": {
     "insert": [
      "src/services/auditService.ts",
@@ -37658,10 +37688,13 @@
     ]
    },
    "licitacoes": {
-    "select": [
+    "ref": [
      "src/hooks/useLicitacoes.ts"
     ],
     "insert": [
+     "src/hooks/useLicitacoes.ts"
+    ],
+    "select": [
      "src/hooks/useLicitacoes.ts"
     ],
     "update": [
@@ -38156,6 +38189,14 @@
      "src/features/solicitacoes/hooks/useSolicitacoes.ts"
     ]
    },
+   "sourcing_awards": {
+    "select": [
+     "src/hooks/useSourcingWorkflow.ts"
+    ],
+    "insert": [
+     "src/hooks/useSourcingWorkflow.ts"
+    ]
+   },
    "sourcing_event_criteria": {
     "select": [
      "src/hooks/useLicitacoes.ts"
@@ -38179,10 +38220,18 @@
    },
    "sourcing_events": {
     "select": [
-     "src/hooks/useLicitacoes.ts"
+     "src/hooks/useLicitacoes.ts",
+     "src/hooks/useSourcingWorkflow.ts",
+     "src/pages/sourcing/RFxCreate.tsx"
     ],
     "insert": [
      "src/hooks/useLicitacoes.ts"
+    ],
+    "update": [
+     "src/hooks/useSourcingWorkflow.ts"
+    ],
+    "delete": [
+     "src/pages/sourcing/RFxCreate.tsx"
     ]
    },
    "sourcing_invitations": {
@@ -38629,6 +38678,10 @@
     "status",
     "total_etapas"
    ],
+   "auction_bids": [
+    "event_id",
+    "status"
+   ],
    "audit_logs": [
     "action",
     "actor_id",
@@ -38872,26 +38925,14 @@
    ],
    "licitacao_propostas": [
     "id",
-    "licitacao_id"
+    "licitacao_id",
+    "status",
+    "vencedora"
    ],
    "licitacoes": [
-    "created_at",
-    "created_by",
-    "data_abertura",
     "data_encerramento",
-    "fornecedor_vencedor_id",
     "id",
-    "modalidade",
-    "numero",
-    "objeto",
-    "organization_id",
-    "responsavel_id",
-    "status",
-    "tenant_id",
-    "tipo",
-    "updated_at",
-    "valor_estimado",
-    "valor_vencedor"
+    "status"
    ],
    "mfa_settings": [
     "user_id"
@@ -39097,6 +39138,10 @@
     "valor_aprovado",
     "valor_estimado"
    ],
+   "sourcing_awards": [
+    "event_id",
+    "id"
+   ],
    "sourcing_event_criteria": [
     "event_id"
    ],
@@ -39107,7 +39152,9 @@
     "event_id"
    ],
    "sourcing_events": [
-    "id"
+    "id",
+    "status",
+    "tenant_id"
    ],
    "sourcing_invitations": [
     "event_id"
@@ -40428,7 +40475,6 @@
    "account_lockouts",
    "aliquotas_tributarias",
    "approval_hierarchy",
-   "auction_bids",
    "audit_logs_202605",
    "audit_logs_202606",
    "audit_logs_202607",
@@ -40453,7 +40499,6 @@
    "scim_provisioning_log",
    "secret_rotation_schedule",
    "security_definer_baseline",
-   "sourcing_awards",
    "sourcing_pipeline",
    "sourcing_response_answers",
    "sourcing_response_items",
@@ -41482,6 +41527,10 @@
    },
    {
     "file": "src/components/compras/CotacaoManualModal.tsx",
+    "msg": "Quantidade cotada (${quantidadeDisponivel}) acima da pedida (${pedida}): justifique em Observações."
+   },
+   {
+    "file": "src/components/compras/CotacaoManualModal.tsx",
     "msg": "Selecione um fornecedor cadastrado. Fornecedor novo precisa ser cadastrado em Fornecedores antes da cotacao."
    },
    {
@@ -42238,11 +42287,39 @@
    },
    {
     "file": "src/hooks/useLicitacoes.ts",
+    "msg": "Este fornecedor já tem proposta registrada nesta licitação"
+   },
+   {
+    "file": "src/hooks/useLicitacoes.ts",
+    "msg": "Licitação já encerrada: não aceita novas propostas"
+   },
+   {
+    "file": "src/hooks/useLicitacoes.ts",
+    "msg": "Licitação não encontrada"
+   },
+   {
+    "file": "src/hooks/useLicitacoes.ts",
     "msg": "Login necessário"
    },
    {
     "file": "src/hooks/useLicitacoes.ts",
+    "msg": "Prazo de envio encerrado: esta licitação não aceita novas propostas"
+   },
+   {
+    "file": "src/hooks/useLicitacoes.ts",
     "msg": "Sua sessão não está vinculada a nenhuma empresa"
+   },
+   {
+    "file": "src/hooks/useLicitacoes.ts",
+    "msg": "homologação não aplicada, as propostas foram restauradas (${erroHomologacao.message})"
+   },
+   {
+    "file": "src/hooks/useLicitacoes.ts",
+    "msg": "homologação não aplicada, as propostas foram restauradas (${erroVencedora.message})"
+   },
+   {
+    "file": "src/hooks/useLicitacoes.ts",
+    "msg": "homologação não aplicada, nada foi alterado (${erroReset.message})"
    },
    {
     "file": "src/hooks/useMFA.ts",
@@ -42347,6 +42424,42 @@
    {
     "file": "src/hooks/useSessionIdleTimeout.ts",
     "msg": "Sessão expirada por inatividade. Faça login novamente."
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "msg": "Adjudicação gravada, mas o status do evento não mudou: ${erroStatus.message}"
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "msg": "Erro: "
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "msg": "Este evento já possui adjudicação registrada"
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "msg": "Evento não identificado"
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "msg": "Justificativa é obrigatória para adjudicar"
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "msg": "Login necessário"
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "msg": "O status do evento mudou em outra sessão; recarregue a página"
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "msg": "Transição de "
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "msg": "Valor adjudicado precisa ser maior que zero"
    },
    {
     "file": "src/hooks/useSpotIntegration.ts",
@@ -42901,12 +43014,20 @@
     "msg": ";\nimport { MFASettings } from "
    },
    {
-    "file": "src/pages/sourcing/RFxCreate.tsx",
-    "msg": "Não foi possível criar o evento. Tente novamente."
+    "file": "src/pages/sourcing/AuctionRoom.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/sourcing/RFxCreate.tsx",
-    "msg": "Por favor, preencha o título e a data de fechamento."
+    "msg": "${s.razao_social || s.nome_fantasia || "
+   },
+   {
+    "file": "src/pages/sourcing/RFxCreate.tsx",
+    "msg": "Não foi possível criar o evento. Nada foi gravado. Tente novamente."
+   },
+   {
+    "file": "src/pages/sourcing/RFxCreate.tsx",
+    "msg": "O evento ${orfao.numero} ficou lançado pela metade e não foi removido. Abra e cancele esse evento antes de lançar outro, senão fica duplicado."
    },
    {
     "file": "src/services/auditService.ts",
@@ -43601,6 +43722,10 @@
     "text": "Numeric validation: reject empty/NaN; reject decimals on integer fields"
    },
    {
+    "file": "src/components/compras/CotacaoManualModal.tsx",
+    "text": "Cotar MENOS que o pedido e oferta parcial (saldo, lote minimo) e segue"
+   },
+   {
     "file": "src/components/compras/CriticalAlertsBar.tsx",
     "text": "Check solicitacoes near deadline"
    },
@@ -44045,6 +44170,10 @@
     "text": "Fetch rate limit logs (admin only)"
    },
    {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "text": "Apenas `valid`/`winning` entram no ranking — `rejected`/`withdrawn` nao sao oferta viva."
+   },
+   {
     "file": "src/hooks/useXbzIntegration.ts",
     "text": "* Tempo máximo (ms) que o cliente espera pelo `xbz-proxy`. O portal da XBZ é"
    },
@@ -44234,6 +44363,10 @@
    },
    {
     "file": "src/pages/cotacao/Cotacao.tsx",
+    "text": "a oferta era parcial (saldo/lote minimo) e o comparativo passava"
+   },
+   {
+    "file": "src/pages/cotacao/Cotacao.tsx",
     "text": "insert voltou erro/permissao negada (createCotacao -> null)."
    },
    {
@@ -44391,6 +44524,10 @@
    {
     "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
     "text": "dias ou mais no rodape). Item sem prazo fica numa faixa neutra, no meio."
+   },
+   {
+    "file": "src/pages/sourcing/RFxCreate.tsx",
+    "text": "* Validacao do lancamento. Antes daqui so titulo e data eram checados, e o"
    },
    {
     "file": "src/stores/slaSettingsStore.ts",
@@ -55561,6 +55698,18 @@
     "kind": "filtra"
    },
    {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "field": "status",
+    "value": "awarded",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "field": "status",
+    "value": "valid",
+    "kind": "filtra"
+   },
+   {
     "file": "src/hooks/useSupplierQualification.ts",
     "field": "status",
     "value": "ativo",
@@ -57103,6 +57252,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/sourcing/AuctionRoom.tsx",
+    "field": "status",
+    "value": "in_progress",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/sourcing/RFxCreate.tsx",
+    "field": "status",
+    "value": "published",
+    "kind": "escreve"
+   },
+   {
     "file": "src/pages/sourcing/RFxCreate.tsx",
     "field": "type",
     "value": "RFQ",
@@ -57146,8 +57307,8 @@
    },
    {
     "file": "src/pages/sourcing/RFxDetails.tsx",
-    "field": "status",
-    "value": "in_progress",
+    "field": "type",
+    "value": "auction",
     "kind": "compara"
    },
    {
@@ -57200,6 +57361,30 @@
    },
    {
     "file": "src/pages/sourcing/RFxDetails.tsx",
+    "field": "status",
+    "value": "awarded",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/sourcing/Sourcing.tsx",
+    "field": "status",
+    "value": "published",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/sourcing/Sourcing.tsx",
+    "field": "status",
+    "value": "in_progress",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/sourcing/Sourcing.tsx",
+    "field": "status",
+    "value": "evaluation",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/sourcing/Sourcing.tsx",
     "field": "status",
     "value": "awarded",
     "kind": "compara"
@@ -59131,6 +59316,12 @@
     "name": "canTransition",
     "params": "from: string, to: string",
     "body": "return transicaoPermitidaNaTela(VALID_PAGAMENTO_TRANSITIONS, from, to);"
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "name": "podeTransicionar",
+    "params": "de: SourcingStatus, para: SourcingStatus",
+    "body": "return (TRANSICOES_SOURCING[de] ?? []).includes(para);"
    },
    {
     "file": "src/hooks/useWorkflowDLQ.ts",
@@ -61617,6 +61808,34 @@
    {
     "file": "src/components/compras/__tests__/cotacaoManualCampos.test.tsx",
     "name": "o chamador repassa condicao, validade e observacoes para createCotacao"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
+    "name": "CotacaoManualModal trata a quantidade ofertada contra a pedida"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
+    "name": "oferta parcial nao e erro: salva a quantidade cotada e avisa na tela"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
+    "name": "acima do pedido sem justificativa nao salva e diz o porque"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
+    "name": "acima do pedido com justificativa nas observacoes salva a quantidade cotada"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
+    "name": "quantidade exata nao mostra aviso nenhum"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
+    "name": "sem quantidade pedida conhecida nao inventa aviso nem trava o salvamento"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
+    "name": "quantidade zero ou negativa continua barrada com mensagem"
    },
    {
     "file": "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
@@ -66975,6 +67194,22 @@
     "name": "exclui devolucao sem credito"
    },
    {
+    "file": "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
+    "name": "useDevolucoes - nao deixa devolucao orfa (QA J8-05)"
+   },
+   {
+    "file": "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
+    "name": "sem empresa vinculada, NAO grava o cabecalho"
+   },
+   {
+    "file": "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
+    "name": "com empresa, grava cabecalho e itens com o mesmo tenant"
+   },
+   {
+    "file": "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
+    "name": "se os itens falharem, o cabecalho e desfeito"
+   },
+   {
     "file": "src/hooks/__tests__/useDevolucoes.test.tsx",
     "name": "useDevolucoes · regra de transicao de status"
    },
@@ -67253,6 +67488,82 @@
    {
     "file": "src/hooks/__tests__/useLicitacoes.createEvent.test.tsx",
     "name": "usa fallback com prefixo SRC quando o RPC nao devolve numero"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "J11-17 - colunas que as telas de licitacoes leem"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "entrega titulo utilizavel na busca da lista (Licitacoes.tsx:40)"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "entrega as colunas do leilao ao vivo (ReverseAuctionRoom.tsx:48,49 e lista:155)"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "J11-23 - homologacao nao pode deixar dois vencedores"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "aborta sem marcar ninguem quando o reset das vencedoras falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "restaura o estado anterior das propostas quando a licitacao nao homologa"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "homologa normalmente quando os tres passos gravam"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "J11-24 - proposta recusada sem erro cru do Postgres"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "recusa proposta em licitacao encerrada por status"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "recusa proposta depois da data de encerramento"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "traduz o 23505 do UNIQUE (licitacao_id, fornecedor_id)"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "registra a proposta quando a licitacao esta aberta"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "J11-25 - cache de sourcing por empresa"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "filtra os eventos pela empresa da sessao"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "nao serve o cache da empresa anterior ao trocar de empresa"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "nao consulta nem mostra evento quando a sessao nao tem empresa"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "Integracao J11 - costuras entre hook e telas"
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "expoe o erro de leitura, para a lista nao chamar falha de "
+   },
+   {
+    "file": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "name": "criar o evento NAO anuncia sucesso: quem fala e o wizard, que sabe o resultado inteiro"
    },
    {
     "file": "src/hooks/__tests__/useLicitacoes.tenantFallback.test.tsx",
@@ -67537,6 +67848,74 @@
    {
     "file": "src/hooks/__tests__/useSidebarBadges.erro.test.tsx",
     "name": "sem erro continua devolvendo as contagens"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "podeTransicionar (J11-11)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "aceita o caminho published -> in_progress -> evaluation -> awarded"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "aceita cancelamento enquanto o evento esta aberto e recusa em estado terminal"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "recusa pular etapa (published -> awarded)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "useSourcingWorkflow.alterarStatus (J11-11/J11-28)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "grava o novo status em sourcing_events travando o status de origem"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "recusa transicao invalida sem tocar no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "avisa em vez de mentir sucesso quando nenhuma linha casa o status de origem"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "useSourcingWorkflow.adjudicar (J11-11)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "grava sourcing_awards com todas as colunas NOT NULL e so depois muda o status"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "nao grava nada sem justificativa (coluna NOT NULL)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "recusa valor zero (CHECK valor_adjudicado > 0)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "manda saving_estimado nulo quando a oferta passou do budget (CHECK >= 0)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "recusa segunda adjudicacao do mesmo evento (sem UNIQUE no banco)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "useAuctionBids (J11-12)"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "le auction_bids por event_id, nunca licitacao_lances/licitacao_id"
+   },
+   {
+    "file": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+    "name": "entrega erro de leitura em vez de lista vazia silenciosa"
    },
    {
     "file": "src/hooks/__tests__/useSpotIntegration.checkout.test.tsx",
@@ -72343,6 +72722,18 @@
     "name": "e deterministico"
    },
    {
+    "file": "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
+    "name": "Cotacao manual grava a quantidade ofertada pelo fornecedor"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
+    "name": "oferta parcial (60 de 200) vai ao banco como 60, nao como a quantidade da solicitacao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
+    "name": "a linha do formulario diz que a oferta e parcial e sobre quanto o total sera calculado"
+   },
+   {
     "file": "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx",
     "name": "Cotacao - abre a solicitacao do link (QA J2-18/J2-19)"
    },
@@ -74369,6 +74760,262 @@
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
     "name": "lista de empresas disponiveis vazia com nome marcado devolve vazio"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "AuctionRoom — lances vem de auction_bids (J11-12)"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "pede os lances pelo id do evento de sourcing"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "mostra os lances de auction_bids (amount/bid_time), nao campos de licitacao"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "sem lance nenhum, Melhor Lance fica vazio em vez de exibir o budget"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "erro de leitura aparece como alerta, nao como leilao vazio"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "enquanto carrega nao afirma que nao houve lance"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "AuctionRoom — "
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "evento em andamento mostra AO VIVO"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "evento em avaliacao nao anuncia AO VIVO"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "evento cancelado aparece como cancelado"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "AuctionRoom — anti-sniping nao e prometido (J11-14)"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+    "name": "a tela nao promete prorrogacao automatica"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "RFxDetails — botoes decorativos (J11-10)"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "nao oferece mais acao sem backend: convites, chat e cobranca por WhatsApp"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "o comparativo mostra as propostas que o evento ja carregou"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "comparativo sem proposta nenhuma mostra estado vazio, nao tabela em branco"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "RFxDetails — transicoes de status (J11-11/J11-28)"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "evento publicado promove para in_progress travando o status de origem"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "evento em andamento encerra para avaliacao"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "Cancelar Evento agora grava o cancelamento, depois de confirmar"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "o botao da sala de leilao aparece com o leilao em andamento"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "a sala segue alcancavel depois de adjudicado (historico de lances)"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "evento adjudicado nao oferece mais transicao"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "RFxDetails — adjudicacao grava sourcing_awards (J11-11)"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "sem proposta recebida o botao de adjudicar fica desabilitado e explica o motivo"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "exige vencedor e justificativa antes de liberar a confirmacao"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+    "name": "manda proposta, fornecedor, valor, justificativa e saving para a mutation"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "validarRFx"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "aceita o lançamento completo e válido"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "cobra título e data de fechamento"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "recusa data de fechamento no passado"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "recusa data de fechamento igual ao instante atual"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "recusa data de fechamento inválida"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "recusa pesos que não somam 100 e diz a soma atual"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "recusa pesos somando zero"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "não cobra soma quando não há critério"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "bloqueia convite de fornecedor sem e-mail e nomeia quem está sem"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "trata e-mail só com espaços como ausente"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "usa o nome fantasia quando não há razão social"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "bloqueia quando o selecionado saiu da lista carregada (convite seria perdido em silêncio)"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "somaPesos / temEmail"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "soma pesos ignorando valores não finitos"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "temEmail exige conteúdo"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "criarRFxComCompensacao"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "executa as etapas na ordem e devolve o id do evento"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "avisa quando o evento nem foi criado"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "apaga o evento quando uma etapa posterior falha e não deixa órfão"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "devolve o órfão com o número do evento quando a limpeza falha"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "trata exceção da própria limpeza como evento órfão"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "RFxCreate.tsx (fonte)"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "não contém e-mail de fornecedor cravado no código"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+    "name": "trava o botão de lançar durante todo o envio e quando há evento órfão"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "J11-02: KPIs do Strategic Sourcing saem dos eventos reais"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "conta ativos, aguardando avaliacao e adjudicados do mes a partir da lista"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "nao exibe mais os numeros cravados 12 / 4 / 28 / R$ 142k"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "zera os KPIs quando nao ha evento, em vez de mostrar 12"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "mostra "
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "J11-03: busca, abas e botao de filtros"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "filtra pelo titulo digitado na busca"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "filtra pelo numero do evento"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "mostra aviso de filtro sem resultado sem fingir que a base esta vazia"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "aba RFQs mostra so eventos type=rfq e nao area em branco"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "aba Leiloes mostra so eventos type=auction"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+    "name": "nao renderiza o botao decorativo Filtros"
    },
    {
     "file": "src/schemas/__tests__/solicitacao.schema.test.ts",
@@ -85098,6 +85745,10 @@
     "limit": "500"
    },
    {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/pages/acompanhamento/Acompanhamento.tsx",
     "limit": "50"
    },
@@ -86247,6 +86898,7 @@
      "in_progress": [
       "compara:src/components/compras/ActiveSourcingWidget.tsx",
       "compara:src/pages/admin/DependencyHealth.tsx",
+      "compara:src/pages/sourcing/AuctionRoom.tsx",
       "compara:src/pages/sourcing/RFxDetails.tsx",
       "compara:src/pages/sourcing/Sourcing.tsx"
      ],
@@ -86726,6 +87378,14 @@
      "returned": [
       "compara:src/hooks/usePurchaseHistory.ts"
      ],
+     "awarded": [
+      "compara:src/pages/sourcing/RFxDetails.tsx",
+      "compara:src/pages/sourcing/Sourcing.tsx",
+      "escreve:src/hooks/useSourcingWorkflow.ts"
+     ],
+     "valid": [
+      "filtra:src/hooks/useSourcingWorkflow.ts"
+     ],
      "number": [
       "compara:src/hooks/useXbzIntegration.ts"
      ],
@@ -86865,10 +87525,6 @@
       "escreve:src/pages/recompra/RecompraInteligente.tsx"
      ],
      "evaluation": [
-      "compara:src/pages/sourcing/RFxDetails.tsx",
-      "compara:src/pages/sourcing/Sourcing.tsx"
-     ],
-     "awarded": [
       "compara:src/pages/sourcing/RFxDetails.tsx",
       "compara:src/pages/sourcing/Sourcing.tsx"
      ],
@@ -101472,7 +102128,7 @@
   },
   "src/components/compras/CotacaoManualModal.tsx": {
    "path": "src/components/compras/CotacaoManualModal.tsx",
-   "lines": 277,
+   "lines": 308,
    "exports": [
     "const CONDICAO_PAGAMENTO_ROTULOS",
     "interface ManualCotacaoData",
@@ -101483,6 +102139,7 @@
     "Informe um valor unitario maior que zero.",
     "Informe uma quantidade inteira maior que zero.",
     "O fornecedor selecionado nao esta na lista de ativos.",
+    "Quantidade cotada (${quantidadeDisponivel}) acima da pedida (${pedida}): justifique em Observações.",
     "Selecione um fornecedor cadastrado. Fornecedor novo precisa ser cadastrado em Fornecedores antes da cotacao."
    ],
    "html_constraints": [
@@ -101508,7 +102165,8 @@
     }
    ],
    "rule_comments": [
-    "Numeric validation: reject empty/NaN; reject decimals on integer fields"
+    "Numeric validation: reject empty/NaN; reject decimals on integer fields",
+    "Cotar MENOS que o pedido e oferta parcial (saldo, lote minimo) e segue"
    ]
   },
   "src/components/compras/CriticalAlertsBar.tsx": {
@@ -103564,6 +104222,20 @@
     "nao oferece fornecedor digitado a mao nem area de anexo decorativa",
     "avisa quando nao ha fornecedor ativo cadastrado",
     "o chamador repassa condicao, validade e observacoes para createCotacao"
+   ]
+  },
+  "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx": {
+   "path": "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
+   "lines": 142,
+   "is_test": true,
+   "tests": [
+    "CotacaoManualModal trata a quantidade ofertada contra a pedida",
+    "oferta parcial nao e erro: salva a quantidade cotada e avisa na tela",
+    "acima do pedido sem justificativa nao salva e diz o porque",
+    "acima do pedido com justificativa nas observacoes salva a quantidade cotada",
+    "quantidade exata nao mostra aviso nenhum",
+    "sem quantidade pedida conhecida nao inventa aviso nem trava o salvamento",
+    "quantidade zero ou negativa continua barrada com mensagem"
    ]
   },
   "src/components/compras/__tests__/digitalSignatureFachada.test.tsx": {
@@ -111198,7 +111870,7 @@
   },
   "src/hooks/useDevolucoes.ts": {
    "path": "src/hooks/useDevolucoes.ts",
-   "lines": 514,
+   "lines": 546,
    "exports": [
     "type Devolucao",
     "type DevolucaoItem",
@@ -111962,7 +112634,7 @@
   },
   "src/hooks/useLicitacoes.ts": {
    "path": "src/hooks/useLicitacoes.ts",
-   "lines": 365,
+   "lines": 449,
    "exports": [
     "type Licitacao",
     "type LicitacaoProposta",
@@ -111976,7 +112648,7 @@
    "tables": [
     {
      "table": "licitacoes",
-     "op": "select"
+     "op": "ref"
     },
     {
      "table": "licitacoes",
@@ -111995,8 +112667,20 @@
      "op": "select"
     },
     {
+     "table": "licitacoes",
+     "op": "select"
+    },
+    {
      "table": "licitacao_propostas",
      "op": "insert,select"
+    },
+    {
+     "table": "licitacao_propostas",
+     "op": "select"
+    },
+    {
+     "table": "licitacao_propostas",
+     "op": "update"
     },
     {
      "table": "licitacao_propostas",
@@ -112061,30 +112745,19 @@
    ],
    "table_cols": {
     "licitacoes": [
-     "created_at",
-     "created_by",
-     "data_abertura",
      "data_encerramento",
-     "fornecedor_vencedor_id",
      "id",
-     "modalidade",
-     "numero",
-     "objeto",
-     "organization_id",
-     "responsavel_id",
-     "status",
-     "tenant_id",
-     "tipo",
-     "updated_at",
-     "valor_estimado",
-     "valor_vencedor"
+     "status"
     ],
     "licitacao_propostas": [
      "id",
-     "licitacao_id"
+     "licitacao_id",
+     "status",
+     "vencedora"
     ],
     "sourcing_events": [
-     "id"
+     "id",
+     "tenant_id"
     ],
     "categorias": [
      "id",
@@ -112119,8 +112792,15 @@
    "errors": [
     "Erro ao enviar lance: ",
     "Erro: ",
+    "Este fornecedor já tem proposta registrada nesta licitação",
+    "Licitação já encerrada: não aceita novas propostas",
+    "Licitação não encontrada",
     "Login necessário",
-    "Sua sessão não está vinculada a nenhuma empresa"
+    "Prazo de envio encerrado: esta licitação não aceita novas propostas",
+    "Sua sessão não está vinculada a nenhuma empresa",
+    "homologação não aplicada, as propostas foram restauradas (${erroHomologacao.message})",
+    "homologação não aplicada, as propostas foram restauradas (${erroVencedora.message})",
+    "homologação não aplicada, nada foi alterado (${erroReset.message})"
    ],
    "status_values": [
     {
@@ -113144,6 +113824,95 @@
     "useSidebarBadges"
    ]
   },
+  "src/hooks/useSourcingWorkflow.ts": {
+   "path": "src/hooks/useSourcingWorkflow.ts",
+   "lines": 192,
+   "exports": [
+    "type SourcingStatus",
+    "const TRANSICOES_SOURCING",
+    "function podeTransicionar",
+    "type AuctionBid",
+    "function useAuctionBids",
+    "type AdjudicacaoInput",
+    "function useSourcingWorkflow"
+   ],
+   "tables": [
+    {
+     "table": "auction_bids",
+     "op": "select"
+    },
+    {
+     "table": "sourcing_events",
+     "op": "select,update"
+    },
+    {
+     "table": "sourcing_awards",
+     "op": "select"
+    },
+    {
+     "table": "sourcing_awards",
+     "op": "insert,select"
+    },
+    {
+     "table": "sourcing_events",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "auction_bids": [
+     "event_id",
+     "status"
+    ],
+    "sourcing_events": [
+     "id",
+     "status"
+    ],
+    "sourcing_awards": [
+     "event_id",
+     "id"
+    ]
+   },
+   "errors": [
+    "Adjudicação gravada, mas o status do evento não mudou: ${erroStatus.message}",
+    "Erro: ",
+    "Este evento já possui adjudicação registrada",
+    "Evento não identificado",
+    "Justificativa é obrigatória para adjudicar",
+    "Login necessário",
+    "O status do evento mudou em outra sessão; recarregue a página",
+    "Transição de ",
+    "Valor adjudicado precisa ser maior que zero"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "awarded",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "valid",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "Apenas `valid`/`winning` entram no ranking — `rejected`/`withdrawn` nao sao oferta viva."
+   ],
+   "hooks": [
+    "useAuctionBids",
+    "useSourcingWorkflow"
+   ],
+   "calc_fns": [
+    {
+     "name": "podeTransicionar",
+     "params": "de: SourcingStatus, para: SourcingStatus",
+     "body": "return (TRANSICOES_SOURCING[de] ?? []).includes(para);"
+    }
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/hooks/useSpotIntegration.ts": {
    "path": "src/hooks/useSpotIntegration.ts",
    "lines": 161,
@@ -113820,6 +114589,17 @@
     "exclui devolucao sem credito"
    ]
   },
+  "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx": {
+   "path": "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
+   "lines": 137,
+   "is_test": true,
+   "tests": [
+    "useDevolucoes - nao deixa devolucao orfa (QA J8-05)",
+    "sem empresa vinculada, NAO grava o cabecalho",
+    "com empresa, grava cabecalho e itens com o mesmo tenant",
+    "se os itens falharem, o cabecalho e desfeito"
+   ]
+  },
   "src/hooks/__tests__/useDevolucoes.test.tsx": {
    "path": "src/hooks/__tests__/useDevolucoes.test.tsx",
    "lines": 452,
@@ -113988,6 +114768,33 @@
     "useSourcingEvents.createEvent (VAL-01)",
     "grava numero sequencial e owner_id junto do evento",
     "usa fallback com prefixo SRC quando o RPC nao devolve numero"
+   ]
+  },
+  "src/hooks/__tests__/useLicitacoes.integridade.test.tsx": {
+   "path": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+   "lines": 502,
+   "is_test": true,
+   "doc": "Pacote P1 (J11-17, J11-23, J11-24, J11-25) de `src/hooks/useLicitacoes.ts`. O mock do supabase aqui PROJETA a linha pelas colunas realmente pedidas no `select` (ver `projetar`), igual ao PostgREST: coluna fora do select nao chega ao componente. Por isso os testes de J11-17 sao de comportamento, nao …",
+   "tests": [
+    "J11-17 - colunas que as telas de licitacoes leem",
+    "entrega titulo utilizavel na busca da lista (Licitacoes.tsx:40)",
+    "entrega as colunas do leilao ao vivo (ReverseAuctionRoom.tsx:48,49 e lista:155)",
+    "J11-23 - homologacao nao pode deixar dois vencedores",
+    "aborta sem marcar ninguem quando o reset das vencedoras falha",
+    "restaura o estado anterior das propostas quando a licitacao nao homologa",
+    "homologa normalmente quando os tres passos gravam",
+    "J11-24 - proposta recusada sem erro cru do Postgres",
+    "recusa proposta em licitacao encerrada por status",
+    "recusa proposta depois da data de encerramento",
+    "traduz o 23505 do UNIQUE (licitacao_id, fornecedor_id)",
+    "registra a proposta quando a licitacao esta aberta",
+    "J11-25 - cache de sourcing por empresa",
+    "filtra os eventos pela empresa da sessao",
+    "nao serve o cache da empresa anterior ao trocar de empresa",
+    "nao consulta nem mostra evento quando a sessao nao tem empresa",
+    "Integracao J11 - costuras entre hook e telas",
+    "expoe o erro de leitura, para a lista nao chamar falha de ",
+    "criar o evento NAO anuncia sucesso: quem fala e o wizard, que sabe o resultado inteiro"
    ]
   },
   "src/hooks/__tests__/useLicitacoes.tenantFallback.test.tsx": {
@@ -114183,6 +114990,31 @@
     "useSidebarBadges - falha de contagem (HK-09)",
     "propaga o erro em vez de anunciar zero pendencia",
     "sem erro continua devolvendo as contagens"
+   ]
+  },
+  "src/hooks/__tests__/useSourcingWorkflow.test.tsx": {
+   "path": "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+   "lines": 285,
+   "is_test": true,
+   "doc": "J11-11 / J11-28 / J11-12: antes deste hook nao existia NENHUMA escrita de `sourcing_events.status` depois do insert de criacao, `sourcing_awards` nao era referenciada por arquivo nenhum do app e a sala de leilao lia `licitacao_lances` (FK para `licitacoes`) com um id de `sourcing_events`. Os testes …",
+   "tests": [
+    "podeTransicionar (J11-11)",
+    "aceita o caminho published -> in_progress -> evaluation -> awarded",
+    "aceita cancelamento enquanto o evento esta aberto e recusa em estado terminal",
+    "recusa pular etapa (published -> awarded)",
+    "useSourcingWorkflow.alterarStatus (J11-11/J11-28)",
+    "grava o novo status em sourcing_events travando o status de origem",
+    "recusa transicao invalida sem tocar no banco",
+    "avisa em vez de mentir sucesso quando nenhuma linha casa o status de origem",
+    "useSourcingWorkflow.adjudicar (J11-11)",
+    "grava sourcing_awards com todas as colunas NOT NULL e so depois muda o status",
+    "nao grava nada sem justificativa (coluna NOT NULL)",
+    "recusa valor zero (CHECK valor_adjudicado > 0)",
+    "manda saving_estimado nulo quando a oferta passou do budget (CHECK >= 0)",
+    "recusa segunda adjudicacao do mesmo evento (sem UNIQUE no banco)",
+    "useAuctionBids (J11-12)",
+    "le auction_bids por event_id, nunca licitacao_lances/licitacao_id",
+    "entrega erro de leitura em vez de lista vazia silenciosa"
    ]
   },
   "src/hooks/__tests__/useSpotIntegration.checkout.test.tsx": {
@@ -118883,7 +119715,7 @@
   },
   "src/pages/cotacao/Cotacao.tsx": {
    "path": "src/pages/cotacao/Cotacao.tsx",
-   "lines": 579,
+   "lines": 584,
    "exports": [
     "interface ResumoFollowUpCotacao",
     "function resumoFollowUpDaCotacao"
@@ -118893,6 +119725,7 @@
     "/solicitacoes"
    ],
    "rule_comments": [
+    "a oferta era parcial (saldo/lote minimo) e o comparativo passava",
     "insert voltou erro/permissao negada (createCotacao -> null)."
    ]
   },
@@ -119031,6 +119864,19 @@
     "declara quantas cotacoes estao sem prazo em vez de afirmar cumprimento",
     "informa o menor prazo quando todas as cotacoes tem prazo",
     "e deterministico"
+   ]
+  },
+  "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx": {
+   "path": "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
+   "lines": 148,
+   "is_test": true,
+   "rule_comments": [
+    "`quantidade: solicitacao.quantidade`. Com oferta parcial (saldo/lote minimo)"
+   ],
+   "tests": [
+    "Cotacao manual grava a quantidade ofertada pelo fornecedor",
+    "oferta parcial (60 de 200) vai ao banco como 60, nao como a quantidade da solicitacao",
+    "a linha do formulario diz que a oferta e parcial e sobre quanto o total sera calculado"
    ]
   },
   "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx": {
@@ -121974,12 +122820,22 @@
   },
   "src/pages/sourcing/AuctionRoom.tsx": {
    "path": "src/pages/sourcing/AuctionRoom.tsx",
-   "lines": 249,
+   "lines": 298,
    "exports": [
     "default AuctionRoom"
    ],
    "navigates": [
     "/sourcing/"
+   ],
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "in_progress",
+     "kind": "compara"
+    }
    ],
    "temporal": [
     "const h = Math.floor(diff / (1000 * 60 * 60));",
@@ -121988,8 +122844,15 @@
   },
   "src/pages/sourcing/RFxCreate.tsx": {
    "path": "src/pages/sourcing/RFxCreate.tsx",
-   "lines": 530,
+   "lines": 766,
    "exports": [
+    "interface FornecedorConvidavel",
+    "const somaPesos",
+    "const temEmail",
+    "function validarRFx",
+    "interface EtapaRFx",
+    "type ResultadoCriacaoRFx",
+    "function criarRFxComCompensacao",
     "default RFxCreate"
    ],
    "tables": [
@@ -122016,6 +122879,10 @@
     {
      "table": "sourcing_invitations",
      "op": "ref"
+    },
+    {
+     "table": "sourcing_events",
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -122031,6 +122898,9 @@
     "fornecedor_categorias": [
      "categoria_id",
      "fornecedor_id"
+    ],
+    "sourcing_events": [
+     "id"
     ]
    },
    "navigates": [
@@ -122038,10 +122908,16 @@
     "/sourcing/"
    ],
    "errors": [
-    "Não foi possível criar o evento. Tente novamente.",
-    "Por favor, preencha o título e a data de fechamento."
+    "${s.razao_social || s.nome_fantasia || ",
+    "Não foi possível criar o evento. Nada foi gravado. Tente novamente.",
+    "O evento ${orfao.numero} ficou lançado pela metade e não foi removido. Abra e cancele esse evento antes de lançar outro, senão fica duplicado."
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "published",
+     "kind": "escreve"
+    },
     {
      "field": "type",
      "value": "RFQ",
@@ -122072,11 +122948,14 @@
      "value": "numeric",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "* Validacao do lancamento. Antes daqui so titulo e data eram checados, e o"
    ]
   },
   "src/pages/sourcing/RFxDetails.tsx": {
    "path": "src/pages/sourcing/RFxDetails.tsx",
-   "lines": 322,
+   "lines": 580,
    "exports": [
     "default RFxDetails"
    ],
@@ -122091,8 +122970,8 @@
      "kind": "compara"
     },
     {
-     "field": "status",
-     "value": "in_progress",
+     "field": "type",
+     "value": "auction",
      "kind": "compara"
     },
     {
@@ -122144,7 +123023,7 @@
   },
   "src/pages/sourcing/Sourcing.tsx": {
    "path": "src/pages/sourcing/Sourcing.tsx",
-   "lines": 187,
+   "lines": 247,
    "exports": [
     "default Sourcing"
    ],
@@ -122153,6 +123032,26 @@
     "/sourcing/novo"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "published",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "in_progress",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "evaluation",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "awarded",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "published",
@@ -122203,6 +123102,142 @@
      "value": "cancelled",
      "kind": "compara"
     }
+   ]
+  },
+  "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx": {
+   "path": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+   "lines": 153,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/sourcing/:id/auction",
+     "component": "AuctionRoom",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "errors": [
+    ");\n    expect(alerta).toHaveTextContent(/Não foi possível ler os lances/i);\n    expect(alerta).toHaveTextContent(/permission denied/);\n  });\n\n  it("
+   ],
+   "doc": "J11-12 / J11-14: a sala lia `licitacao_lances` por `licitacao_id` usando um `sourcing_events.id` (FK de outra tabela), entao a lista ficava eternamente vazia enquanto a tela anunciava \"AO VIVO\" e mostrava o budget do evento como \"Melhor Lance\". O card de anti-sniping prometia prorrogacao automatica …",
+   "tests": [
+    "AuctionRoom — lances vem de auction_bids (J11-12)",
+    "pede os lances pelo id do evento de sourcing",
+    "mostra os lances de auction_bids (amount/bid_time), nao campos de licitacao",
+    "sem lance nenhum, Melhor Lance fica vazio em vez de exibir o budget",
+    "erro de leitura aparece como alerta, nao como leilao vazio",
+    "enquanto carrega nao afirma que nao houve lance",
+    "AuctionRoom — ",
+    "evento em andamento mostra AO VIVO",
+    "evento em avaliacao nao anuncia AO VIVO",
+    "evento cancelado aparece como cancelado",
+    "AuctionRoom — anti-sniping nao e prometido (J11-14)",
+    "a tela nao promete prorrogacao automatica"
+   ]
+  },
+  "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx": {
+   "path": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+   "lines": 231,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/sourcing/:id",
+     "component": "RFxDetails",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "transition_maps": [
+    {
+     "name": "workflow",
+     "body": "alterarStatus: { mutate: vi.fn(), isPending: false }, adjudicar: { mutate: vi.fn(), isPending: false },"
+    }
+   ],
+   "doc": "J11-11 / J11-28 / J11-10: a tela de detalhe do RFx nascia e morria em 'published' (nenhuma escrita de status depois da criacao) e trazia cinco botoes sem `onClick` — Gerenciar Convites, Chat com Fornecedores, Cancelar Evento, comparativo e \"Cobrar Fornecedores Pendentes (WhatsApp)\". Aqui cobramos: c …",
+   "tests": [
+    "RFxDetails — botoes decorativos (J11-10)",
+    "nao oferece mais acao sem backend: convites, chat e cobranca por WhatsApp",
+    "o comparativo mostra as propostas que o evento ja carregou",
+    "comparativo sem proposta nenhuma mostra estado vazio, nao tabela em branco",
+    "RFxDetails — transicoes de status (J11-11/J11-28)",
+    "evento publicado promove para in_progress travando o status de origem",
+    "evento em andamento encerra para avaliacao",
+    "Cancelar Evento agora grava o cancelamento, depois de confirmar",
+    "o botao da sala de leilao aparece com o leilao em andamento",
+    "a sala segue alcancavel depois de adjudicado (historico de lances)",
+    "evento adjudicado nao oferece mais transicao",
+    "RFxDetails — adjudicacao grava sourcing_awards (J11-11)",
+    "sem proposta recebida o botao de adjudicar fica desabilitado e explica o motivo",
+    "exige vencedor e justificativa antes de liberar a confirmacao",
+    "manda proposta, fornecedor, valor, justificativa e saving para a mutation"
+   ]
+  },
+  "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts": {
+   "path": "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+   "lines": 229,
+   "is_test": true,
+   "errors": [
+    "deveria falhar",
+    "email_contato nulo",
+    "falhou",
+    "peso inválido",
+    "rede caiu"
+   ],
+   "rule_comments": [
+    "J11-08: o endereco inventado nao pode voltar."
+   ],
+   "tests": [
+    "validarRFx",
+    "aceita o lançamento completo e válido",
+    "cobra título e data de fechamento",
+    "recusa data de fechamento no passado",
+    "recusa data de fechamento igual ao instante atual",
+    "recusa data de fechamento inválida",
+    "recusa pesos que não somam 100 e diz a soma atual",
+    "recusa pesos somando zero",
+    "não cobra soma quando não há critério",
+    "bloqueia convite de fornecedor sem e-mail e nomeia quem está sem",
+    "trata e-mail só com espaços como ausente",
+    "usa o nome fantasia quando não há razão social",
+    "bloqueia quando o selecionado saiu da lista carregada (convite seria perdido em silêncio)",
+    "somaPesos / temEmail",
+    "soma pesos ignorando valores não finitos",
+    "temEmail exige conteúdo",
+    "criarRFxComCompensacao",
+    "executa as etapas na ordem e devolve o id do evento",
+    "avisa quando o evento nem foi criado",
+    "apaga o evento quando uma etapa posterior falha e não deixa órfão",
+    "devolve o órfão com o número do evento quando a limpeza falha",
+    "trata exceção da própria limpeza como evento órfão",
+    "RFxCreate.tsx (fonte)",
+    "não contém e-mail de fornecedor cravado no código",
+    "trava o botão de lançar durante todo o envio e quando há evento órfão"
+   ]
+  },
+  "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx": {
+   "path": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
+   "lines": 151,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "valorDoKpi",
+     "params": "rotulo: string",
+     "body": "const bloco = screen.getByText(rotulo).parentElement as HTMLElement; return within(bloco).getAllByText(/./)[1]?.textContent ?? \"\";"
+    }
+   ],
+   "tests": [
+    "J11-02: KPIs do Strategic Sourcing saem dos eventos reais",
+    "conta ativos, aguardando avaliacao e adjudicados do mes a partir da lista",
+    "nao exibe mais os numeros cravados 12 / 4 / 28 / R$ 142k",
+    "zera os KPIs quando nao ha evento, em vez de mostrar 12",
+    "mostra ",
+    "J11-03: busca, abas e botao de filtros",
+    "filtra pelo titulo digitado na busca",
+    "filtra pelo numero do evento",
+    "mostra aviso de filtro sem resultado sem fingir que a base esta vazia",
+    "aba RFQs mostra so eventos type=rfq e nao area em branco",
+    "aba Leiloes mostra so eventos type=auction",
+    "nao renderiza o botao decorativo Filtros"
    ]
   },
   "src/routes/AppRoutes.tsx": {
@@ -131807,10 +132842,52 @@
   }
  },
  "git": {
-  "sha": "8d2358c684d824dc53bd0f84f4c4264f97fff613",
+  "sha": "16be7dc76ef8dcbace3e07bcd3a68368d6abf119",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "16be7dc",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)",
+    "files": [
+     "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
+     "src/hooks/useDevolucoes.ts"
+    ]
+   },
+   {
+    "sha": "e4ce092",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(cotacao): grava a quantidade cotada pelo fornecedor (#705)",
+    "files": [
+     "src/components/compras/CotacaoManualModal.tsx",
+     "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
+     "src/pages/cotacao/Cotacao.tsx",
+     "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx"
+    ]
+   },
+   {
+    "sha": "268236d",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat(sourcing): integra RFx, lista e sala de leilao ao banco (#704)",
+    "files": [
+     "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+     "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
+     "src/hooks/useLicitacoes.ts",
+     "src/hooks/useSourcingWorkflow.ts",
+     "src/pages/sourcing/AuctionRoom.tsx",
+     "src/pages/sourcing/RFxCreate.tsx",
+     "src/pages/sourcing/RFxDetails.tsx",
+     "src/pages/sourcing/Sourcing.tsx",
+     "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
+     "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
+     "src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts",
+     "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx"
+    ]
+   },
    {
     "sha": "8d2358c",
     "date": "2026-12-03",
@@ -132122,44 +133199,6 @@
      "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
      "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx"
     ]
-   },
-   {
-    "sha": "3b99d12",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(aprovacao): card de etapa escalada deixa de mostrar valor zero e numero inventado (#670)",
-    "files": [
-     "src/components/compras/PendingApprovalsList.tsx",
-     "src/components/compras/__tests__/pendingApprovalsA11y.test.tsx",
-     "src/components/compras/__tests__/pendingApprovalsEscalado.test.tsx",
-     "src/components/compras/__tests__/pendingApprovalsEstados.test.tsx",
-     "src/components/compras/__tests__/pendingApprovalsHistorico.test.tsx",
-     "src/hooks/approvalWorkflowTypes.ts",
-     "src/hooks/useApprovalWorkflow.ts"
-    ]
-   },
-   {
-    "sha": "1d62c04",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(aprovacao): etapa nao fecha anunciando sucesso sem ter gravado (#673)",
-    "files": [
-     "src/components/compras/PendingApprovalsList.tsx",
-     "src/components/compras/__tests__/aprovacaoNaoFechaSemGravar.test.tsx",
-     "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
-     "src/hooks/useWorkflowDLQ.ts"
-    ]
-   },
-   {
-    "sha": "57bf5d5",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(ordem): impede segunda ordem de compra para a mesma solicitacao (#666)",
-    "files": [
-     "src/pages/gerar-ordem/GerarOrdem.tsx",
-     "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
-     "src/pages/gerar-ordem/gerarOrdemHelpers.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -132168,15 +133207,15 @@
     5
    ],
    [
+    "src/pages/cotacao/Cotacao.tsx",
+    3
+   ],
+   [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     3
    ],
    [
     "src/pages/gerar-ordem/GerarOrdem.tsx",
-    3
-   ],
-   [
-    "src/pages/cotacao/Cotacao.tsx",
     2
    ],
    [
@@ -132192,55 +133231,55 @@
     2
    ],
    [
-    "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
-    2
-   ],
-   [
-    "src/components/compras/PendingApprovalsList.tsx",
-    2
-   ],
-   [
-    "src/components/compras/BulkPlanningConsole.tsx",
+    "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
     1
    ],
    [
-    "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
+    "src/hooks/useDevolucoes.ts",
     1
    ],
    [
-    "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts",
+    "src/components/compras/CotacaoManualModal.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx",
+    "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
     1
    ],
    [
-    "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx",
+    "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
     1
    ],
    [
-    "src/components/licitacoes/ReverseAuctionRoom.tsx",
+    "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
     1
    ],
    [
-    "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
+    "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
     1
    ],
    [
-    "src/pages/licitacoes/Licitacoes.tsx",
+    "src/hooks/useLicitacoes.ts",
     1
    ],
    [
-    "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
+    "src/hooks/useSourcingWorkflow.ts",
     1
    ],
    [
-    "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
+    "src/pages/sourcing/AuctionRoom.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
+    "src/pages/sourcing/RFxCreate.tsx",
+    1
+   ],
+   [
+    "src/pages/sourcing/RFxDetails.tsx",
+    1
+   ],
+   [
+    "src/pages/sourcing/Sourcing.tsx",
     1
    ]
   ]

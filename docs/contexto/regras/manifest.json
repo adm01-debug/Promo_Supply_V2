@@ -3,7 +3,7 @@
  "versao": "1.4.0",
  "perfil": "regras",
  "gerado_em": "2026-12-03 19:40 UTC",
- "commit": "8d2358c684d824dc53bd0f84f4c4264f97fff613",
+ "commit": "16be7dc76ef8dcbace3e07bcd3a68368d6abf119",
  "fonte": "código + migrations/types + manual/ (regras de negócio)",
  "entrada": "07-REGRAS-DE-NEGOCIO.md",
  "arquivos": [

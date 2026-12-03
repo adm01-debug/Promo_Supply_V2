@@ -671,7 +671,7 @@
     "ManualCotacaoData"
    ],
    "export_default": null,
-   "linhas": 277,
+   "linhas": 308,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -2862,7 +2862,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -3543,7 +3543,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -4811,7 +4811,7 @@
     "ResumoFollowUpCotacao"
    ],
    "export_default": "Cotacao",
-   "linhas": 579,
+   "linhas": 584,
    "dominio": "pages/cotacao",
    "hooks_locais": [
     "useAuth",
@@ -5482,10 +5482,10 @@
     "AuctionRoom"
    ],
    "export_default": "AuctionRoom",
-   "linhas": 249,
+   "linhas": 298,
    "dominio": "pages/sourcing",
    "hooks_locais": [
-    "useLicitacaoLances",
+    "useAuctionBids",
     "useSourcingEventDetails"
    ],
    "tabelas": [],
@@ -5496,10 +5496,13 @@
   {
    "arquivo": "src/pages/sourcing/RFxCreate.tsx",
    "exports": [
-    "RFxCreate"
+    "EtapaRFx",
+    "FornecedorConvidavel",
+    "RFxCreate",
+    "ResultadoCriacaoRFx"
    ],
    "export_default": "RFxCreate",
-   "linhas": 530,
+   "linhas": 766,
    "dominio": "pages/sourcing",
    "hooks_locais": [
     "useAuth",
@@ -5511,6 +5514,7 @@
     "fornecedores",
     "sourcing_event_criteria",
     "sourcing_event_lots",
+    "sourcing_events",
     "sourcing_invitations"
    ],
    "edges": [],
@@ -5523,10 +5527,11 @@
     "RFxDetails"
    ],
    "export_default": "RFxDetails",
-   "linhas": 322,
+   "linhas": 580,
    "dominio": "pages/sourcing",
    "hooks_locais": [
-    "useSourcingEventDetails"
+    "useSourcingEventDetails",
+    "useSourcingWorkflow"
    ],
    "tabelas": [],
    "edges": [],
@@ -5539,7 +5544,7 @@
     "Sourcing"
    ],
    "export_default": "Sourcing",
-   "linhas": 187,
+   "linhas": 247,
    "dominio": "pages/sourcing",
    "hooks_locais": [
     "useSourcingEvents"

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8d2358c684d824dc53bd0f84f4c4264f97fff613",
+  "commit": "16be7dc76ef8dcbace3e07bcd3a68368d6abf119",
   "branch": "main",
-  "data_commit": "2026-12-03T16:38:06-03:00",
+  "data_commit": "2026-12-03T16:38:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "16be7dc",
+    "data": "2026-12-03",
+    "assunto": "fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)"
+   },
+   {
+    "sha": "e4ce092",
+    "data": "2026-12-03",
+    "assunto": "fix(cotacao): grava a quantidade cotada pelo fornecedor (#705)"
+   },
+   {
+    "sha": "268236d",
+    "data": "2026-12-03",
+    "assunto": "feat(sourcing): integra RFx, lista e sala de leilao ao banco (#704)"
+   },
    {
     "sha": "8d2358c",
     "data": "2026-12-03",
@@ -116,44 +131,29 @@
     "sha": "2b6d008",
     "data": "2026-12-03",
     "assunto": "fix(solicitacoes): acao do swipe deixa de confirmar aprovacao que nao gravava (#668)"
-   },
-   {
-    "sha": "4a5347d",
-    "data": "2026-12-03",
-    "assunto": "security(db): fecha o apagamento da trilha de auditoria de orcamento e financeira (#663)"
-   },
-   {
-    "sha": "1bf5c1b",
-    "data": "2026-12-03",
-    "assunto": "fix(contratos): tira a fachada da assinatura digital, que prometia valor juridico e nao gravava nada (#659)"
-   },
-   {
-    "sha": "133c238",
-    "data": "2026-12-02",
-    "assunto": "ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)"
    }
   ],
-  "arquivos_mudados_7d": 382,
+  "arquivos_mudados_7d": 396,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 257
+    "mudancas": 259
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 211
+    "mudancas": 208
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 72
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 67
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 69
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 66
+    "pasta": "src/components/ui",
+    "mudancas": 67
    },
    {
     "pasta": "src/features/layout",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/features/auth",
-    "mudancas": 31
+    "mudancas": 29
    },
    {
     "pasta": "src/features/pedidos",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 211
+    "mudancas": 208
    },
    {
     "arquivo": "AGENTS.md",
@@ -234,15 +234,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/hooks/useDevolucoes.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/hooks/useDevolucoes.ts",
     "mudancas": 9
    },
    {
@@ -266,6 +266,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/cotacao/Cotacao.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
     "mudancas": 8
    },
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "src/features/auth/hooks/useAuth.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 7
    },
    {
@@ -322,21 +322,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1715,
-  "arquivos_codigo": 1057,
-  "linhas_codigo": 205716,
+  "arquivos_total": 1725,
+  "arquivos_codigo": 1067,
+  "linhas_codigo": 208641,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 47,
   "modulos": 89,
   "componentes": 330,
-  "hooks": 95,
+  "hooks": 96,
   "edge_functions": 41,
   "tabelas": 147,
   "migrations": 403,
   "cron_jobs": 80,
-  "testes": 398,
+  "testes": 407,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 102
@@ -435,16 +435,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 308,
-   "linhas": 55427
+   "arquivos": 309,
+   "linhas": 55600
   },
   "src/features": {
    "arquivos": 112,
    "linhas": 14207
   },
   "src/hooks": {
-   "arquivos": 113,
-   "linhas": 19146
+   "arquivos": 117,
+   "linhas": 20378
   },
   "src/i18n": {
    "arquivos": 3,
@@ -463,8 +463,8 @@
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 181,
-   "linhas": 40268
+   "arquivos": 186,
+   "linhas": 41788
   },
   "src/routes": {
    "arquivos": 2,
@@ -613,6 +613,10 @@
    "linhas": 771
   },
   {
+   "arquivo": "src/pages/sourcing/RFxCreate.tsx",
+   "linhas": 766
+  },
+  {
    "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
    "linhas": 745
   },
@@ -651,19 +655,15 @@
   {
    "arquivo": "src/components/compras/ComparadorCotacoes.tsx",
    "linhas": 604
-  },
-  {
-   "arquivo": "supabase/functions/spot-api/index.ts",
-   "linhas": 598
   }
  ],
  "qualidade": {
-  "any": 168,
+  "any": 189,
   "console_log": 100,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 47
+  "arquivos_acima_500_linhas": 48
  },
  "todos": [
   {

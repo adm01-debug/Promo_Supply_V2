@@ -2254,6 +2254,14 @@
    "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useSourcingWorkflow.ts": [
+   "src/features/auth/index.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/feedbackToast.ts",
+   "src/lib/realtime.ts",
+   "src/lib/tenant.ts"
+  ],
   "src/hooks/useSpotIntegration.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts"
@@ -3505,6 +3513,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useLicitacoes.ts",
+   "src/hooks/useSourcingWorkflow.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/sourcing/RFxCreate.tsx": [
@@ -3527,10 +3536,13 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
-   "src/hooks/useLicitacoes.ts"
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useLicitacoes.ts",
+   "src/hooks/useSourcingWorkflow.ts"
   ],
   "src/pages/sourcing/Sourcing.tsx": [
    "src/components/ui/badge.tsx",

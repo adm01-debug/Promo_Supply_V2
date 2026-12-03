@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 137,
+   "usado_por": 138,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -343,7 +343,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_modulos": [
     "components/admin",
     "features/cotacoes",
@@ -541,7 +541,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 87,
+   "usado_por": 88,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -580,7 +580,7 @@
     "pages/relatorios",
     "pages/sourcing"
    ],
-   "coberto_por_testes": 10,
+   "coberto_por_testes": 11,
    "orfao": false
   },
   {
@@ -1008,7 +1008,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/security",
     "features/layout",
@@ -1380,7 +1380,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/compras",
     "components/pagamentos",
