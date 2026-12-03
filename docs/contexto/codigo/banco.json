@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 401,
+ "migrations": 402,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -15737,6 +15737,20 @@
      "default": null,
      "ref": null
     },
+    "triagem_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "triagem_motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "unidade": {
      "tipo": "text",
      "nn": false,
@@ -15951,6 +15965,8 @@
     "tenant_id": "string",
     "tipo": "string",
     "titulo": "string",
+    "triagem_em": "string | null",
+    "triagem_motivo": "string | null",
     "unidade": "string | null",
     "updated_at": "string",
     "valor_aprovado": "number | null",

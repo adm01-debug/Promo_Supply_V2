@@ -161,8 +161,8 @@
    "importado_por": 12
   },
   {
-   "arquivo": "src/components/organisms/ElitePageWrapper.tsx",
-   "importado_por": 11
+   "arquivo": "src/types/legacyTypes.ts",
+   "importado_por": 12
   }
  ],
  "ciclos": {

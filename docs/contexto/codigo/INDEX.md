@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `312d98f856b60628b85390e0e8a3c7f041253f6e` (2026-12-03T12:05:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9919ef0e77d0fc550e0dfc2f122ca74b2bba6bb9` (2026-12-03T14:44:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (970), SQL (479), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (971), SQL (480), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1703 |
-| arquivos_codigo | 1047 |
-| linhas_codigo | 203669 |
+| arquivos_total | 1705 |
+| arquivos_codigo | 1048 |
+| linhas_codigo | 203914 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 95 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 401 |
+| migrations | 402 |
 | cron_jobs | 80 |
-| testes | 388 |
+| testes | 389 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 102 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (80), src/features (33)
 - hooks: src/hooks (62), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (282), co-localizado (*.test) (49), outro (47)
+- testes: co-localizado (__tests__) (283), co-localizado (*.test) (49), outro (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -324,21 +324,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (195)
-- AGENTS.md (55)
-- src/integrations/supabase/types.ts (17)
+- docs/qa/05-PROGRESSO.md (193)
+- AGENTS.md (57)
+- src/integrations/supabase/types.ts (18)
 - bun.lock (12)
 - package.json (11)
-- src/hooks/useApprovalWorkflow.ts (10)
-- src/pages/solicitacoes/Solicitacoes.tsx (10)
+- src/pages/solicitacoes/Solicitacoes.tsx (11)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/features/pedidos/hooks/usePedidos.ts (9)
-- src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
+- src/hooks/useApprovalWorkflow.ts (9)
 - src/hooks/useDevolucoes.ts (9)
-- src/pages/pedidos/Pedidos.tsx (9)
 - src/hooks/useFornecedores.ts (8)
 - src/hooks/usePagamentos.ts (8)
 - src/pages/acompanhamento/Acompanhamento.tsx (8)
+- src/pages/gerar-ordem/GerarOrdem.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -397,7 +397,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `automation:uninstall-hooks`: `node scripts/automation.mjs uninstall-hooks`
 
 ## Documentos (raiz e docs/)
-- `AGENTS.md` — AGENTS.md — Promo Supply V2 (185 linhas)
+- `AGENTS.md` — AGENTS.md — Promo Supply V2 (184 linhas)
 - `CLAUDE.md` (2 linhas)
 - `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Supply V2 (270 linhas)
 - `README.md` — Welcome to your Lovable project (69 linhas)
@@ -409,6 +409,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `9919ef0` fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)
+- 2026-12-03 `c4b62be` docs(agentes): AGENTS.md volta a dizer a verdade sobre o ledger de migrations (#696)
 - 2026-12-03 `312d98f` fix(acompanhamento): quadro volta a avancar pedido e a coluna de pagamento enche (substitui #684) (#691)
 - 2026-12-03 `480f93e` fix(fiscal): totais da nota vem de ICMSTot, data respeita o fuso e campo fiscal so aceita digito (substitui #683) (#690)
 - 2026-12-03 `07f873e` fix(auth): falha de leitura secundaria nao tranca o sistema inteiro (substitui #677) (#689)
@@ -422,8 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `b088cc6` fix(cotacao): sugestao estrategica da IA passa a gravar a cotacao escolhida (#671)
 - 2026-12-03 `2b6d008` fix(solicitacoes): acao do swipe deixa de confirmar aprovacao que nao gravava (#668)
 - 2026-12-03 `4a5347d` security(db): fecha o apagamento da trilha de auditoria de orcamento e financeira (#663)
-- 2026-12-03 `1bf5c1b` fix(contratos): tira a fachada da assinatura digital, que prometia valor juridico e nao gravava nada (#659)
-- 2026-12-02 `133c238` ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

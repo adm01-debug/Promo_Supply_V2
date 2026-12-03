@@ -1163,7 +1163,7 @@
     "NovaSolicitacaoModal"
    ],
    "export_default": null,
-   "linhas": 576,
+   "linhas": 666,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -1497,7 +1497,7 @@
     "SolicitacaoCard"
    ],
    "export_default": null,
-   "linhas": 411,
+   "linhas": 444,
    "dominio": "components/compras",
    "hooks_locais": [
     "useHapticFeedback"
@@ -5458,7 +5458,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 581,
+   "linhas": 585,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",

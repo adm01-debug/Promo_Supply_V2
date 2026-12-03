@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "312d98f856b60628b85390e0e8a3c7f041253f6e",
+  "sha": "9919ef0e77d0fc550e0dfc2f122ca74b2bba6bb9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 15:06 UTC",
-  "files_total": 1704,
-  "code_files": 1528,
-  "code_lines": 246079,
+  "generated_at": "2026-12-03 17:45 UTC",
+  "files_total": 1706,
+  "code_files": 1530,
+  "code_lines": 246433,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f94b24a00deaaa70",
+ "facts_hash": "11752a08a244464f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,8 +278,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 495,
-   ".sql": 479,
-   ".tsx": 475,
+   ".sql": 480,
+   ".tsx": 476,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -658,6 +658,20 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261125140000_integracao_promo_design.sql"
+     },
+     {
+      "name": "triagem_motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql"
+     },
+     {
+      "name": "triagem_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql"
      }
     ],
     "constraints": [],
@@ -26263,6 +26277,7 @@
    "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
    "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql",
    "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
+   "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -31455,7 +31470,9 @@
    "column:xbz_pedidos.status_retirada": "consultaPedidos.statusRetirada — estado da retirada no portal XBZ.",
    "column:xbz_pedidos.pronto_para_retirada": "consultaPedidos.prontoParaRetirada — NULL quando a XBZ não envia o campo.",
    "column:xbz_pedidos.expedicao_agendamento_id": "consultaPedidos.expedicaoAgendamentoId — 0 da XBZ é gravado como NULL (sem agendamento).",
-   "column:xbz_pedidos.status_data": "consultaPedidos.statusData — data do id_status/status_logistico."
+   "column:xbz_pedidos.status_data": "consultaPedidos.statusData — data do id_status/status_logistico.",
+   "column:solicitacoes.triagem_motivo": "Motivo de a solicitacao precisar de decisao humana antes de seguir (ex.: pedido externo sem valor). Nulo = fluxo normal.",
+   "column:solicitacoes.triagem_em": "Quando a solicitacao entrou na fila de triagem (triagem_motivo preenchido)."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -33944,7 +33961,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 343,
+  "components_count": 344,
   "hooks": [
    {
     "name": "useContacts",
@@ -35039,8 +35056,8 @@
   },
   {
    "module": "src/components",
-   "files": 306,
-   "lines": 54962,
+   "files": 307,
+   "lines": 55136,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -35597,7 +35614,7 @@
   {
    "module": "src/features/solicitacoes",
    "files": 20,
-   "lines": 2299,
+   "lines": 2300,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -35914,7 +35931,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 9814,
+   "lines": 9820,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -36087,7 +36104,7 @@
   {
    "module": "src/pages",
    "files": 177,
-   "lines": 39300,
+   "lines": 39305,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -36471,7 +36488,7 @@
   {
    "module": "src/types",
    "files": 3,
-   "lines": 344,
+   "lines": 346,
    "tables": [],
    "exports": [
     "contract.ts: Contract, PenaltyClause, ContractPenalty, ContractItem, ContractDocument, ContractHistory",
@@ -36494,7 +36511,7 @@
   {
    "module": "supabase/functions",
    "files": 129,
-   "lines": 20855,
+   "lines": 20912,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36685,8 +36702,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 401,
-   "lines": 36578,
+   "files": 402,
+   "lines": 36687,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38030,18 +38047,19 @@
      "src/pages/admin/DeveloperDocs.tsx",
      "supabase/functions/receive-os-sync/create-solicitacao.ts"
     ],
-    "ref": [
-     "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
-     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
-     "supabase/functions/punchout-receive/index.ts"
-    ],
     "update": [
+     "src/components/compras/NovaSolicitacaoModal.tsx",
      "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
      "src/features/aprovacoes/decidirSolicitacao.ts",
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useApprovalWorkflow.ts",
      "src/pages/gerar-ordem/GerarOrdem.tsx",
      "src/pages/kanban/KanbanWorkflow.tsx"
+    ],
+    "ref": [
+     "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
+     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+     "supabase/functions/punchout-receive/index.ts"
     ],
     "delete": [
      "src/features/solicitacoes/hooks/useSolicitacoes.ts"
@@ -38982,6 +39000,7 @@
     "tenant_id",
     "tipo",
     "titulo",
+    "triagem_motivo",
     "unidade",
     "updated_at",
     "valor_aprovado",
@@ -41428,6 +41447,14 @@
    {
     "file": "src/components/compras/NovaSolicitacaoModal.tsx",
     "msg": "Erro ao processar solicitação via IA."
+   },
+   {
+    "file": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "msg": "Informe um valor maior que zero."
+   },
+   {
+    "file": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "msg": "Não foi possível gravar o valor. Tente novamente."
    },
    {
     "file": "src/components/compras/NovaSolicitacaoModal.tsx",
@@ -58858,6 +58885,12 @@
     "body": "const result = solicitacaoSchema.safeParse(formData); if (result.success) return true; const newErrors: Partial<Record<keyof NovaSolicitacaoData, string>> = {}; result.error.issues.forEach(issue => { const path = issue.path[0] as keyof NovaSolicitacaoData; if (currentStep === 1 && (path === 'empresa' || path === 'vendedor')) { newErrors[path] = issue.message; } else if (currentStep === 2 && (path === 'produto' || path === 'quantidade' || path === 'prazoEntrega')) { newErrors[path] = issue.messag …"
    },
    {
+    "file": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "name": "salvarValorDaCorrecao",
+    "params": "",
+    "body": "if (!corrigindo) return; const valor = Number(valorCorrecao.replace(/\\./g, '').replace(',', '.')); /* A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00. */ if (!Number.isFinite(valor) || valor <= 0) { toast.error('Informe um valor maior que zero.'); return; } setSalvandoValor(true); try { const { error } = await supabase .from('solicitacoes') .update({ valor_estimado: valor, triagem_motivo: null, triagem_em: null }) .eq('id', corrigindo.id); if (error) throw error; toast.success(' …"
+   },
+   {
     "file": "src/components/compras/PriceComparator.tsx",
     "name": "PriceComparator",
     "params": "",
@@ -59276,6 +59309,12 @@
     "name": "formatMoney",
     "params": "value: number, currency: string",
     "body": "return `${currency} ${value.toFixed(2)}`;"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.ts",
+    "name": "valorReais",
+    "params": "...candidatos: unknown[]",
+    "body": "for (const bruto of candidatos) { const n = typeof bruto === \"number\" ? bruto : Number(bruto); if (Number.isFinite(n) && n > 0) return Number(n.toFixed(2)); } return null;"
    },
    {
     "file": "supabase/functions/receive-os-sync/mapping.ts",
@@ -61934,6 +61973,18 @@
    {
     "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
     "name": "chama o handler real de rejeicao"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
+    "name": "SolicitacaoCard - triagem de pedido sem valor"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
+    "name": "pedido sem valor avisa e oferece a correcao"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
+    "name": "solicitacao normal nao mostra o aviso"
    },
    {
     "file": "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx",
@@ -76302,6 +76353,18 @@
    {
     "file": "supabase/functions/receive-os-sync/mapping.test.ts",
     "name": "prazo invalido vira null em vez de derrubar o insert"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "valor_estimado da origem vira o valor da solicitacao"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "valor_total e total servem de apelido quando valor_estimado falta"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "sem valor a origem deixa valor_estimado null, nunca zero"
    },
    {
     "file": "supabase/functions/receive-os-sync/mapping.test.ts",
@@ -101499,7 +101562,7 @@
   },
   "src/components/compras/NovaSolicitacaoModal.tsx": {
    "path": "src/components/compras/NovaSolicitacaoModal.tsx",
-   "lines": 576,
+   "lines": 666,
    "exports": [
     "interface AvisoAnexosNaoEnviados",
     "const resumoAnexosNaoEnviados",
@@ -101510,6 +101573,10 @@
     {
      "table": "solicitacoes",
      "op": "insert,select"
+    },
+    {
+     "table": "solicitacoes",
+     "op": "update"
     }
    ],
    "table_cols": {
@@ -101531,6 +101598,8 @@
    "errors": [
     "Erro ao criar solicitação: ",
     "Erro ao processar solicitação via IA.",
+    "Informe um valor maior que zero.",
+    "Não foi possível gravar o valor. Tente novamente.",
     "Resposta IA sem campos preenchíveis",
     "Você precisa estar logado em uma organização"
    ],
@@ -101550,6 +101619,11 @@
      "name": "validateWithSchema",
      "params": "currentStep: number",
      "body": "const result = solicitacaoSchema.safeParse(formData); if (result.success) return true; const newErrors: Partial<Record<keyof NovaSolicitacaoData, string>> = {}; result.error.issues.forEach(issue => { const path = issue.path[0] as keyof NovaSolicitacaoData; if (currentStep === 1 && (path === 'empresa' || path === 'vendedor')) { newErrors[path] = issue.message; } else if (currentStep === 2 && (path === 'produto' || path === 'quantidade' || path === 'prazoEntrega')) { newErrors[path] = issue.messag …"
+    },
+    {
+     "name": "salvarValorDaCorrecao",
+     "params": "",
+     "body": "if (!corrigindo) return; const valor = Number(valorCorrecao.replace(/\\./g, '').replace(',', '.')); /* A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00. */ if (!Number.isFinite(valor) || valor <= 0) { toast.error('Informe um valor maior que zero.'); return; } setSalvandoValor(true); try { const { error } = await supabase .from('solicitacoes') .update({ valor_estimado: valor, triagem_motivo: null, triagem_em: null }) .eq('id', corrigindo.id); if (error) throw error; toast.success(' …"
     }
    ],
    "side_effects": [
@@ -102174,7 +102248,7 @@
   },
   "src/components/compras/SolicitacaoCard.tsx": {
    "path": "src/components/compras/SolicitacaoCard.tsx",
-   "lines": 411,
+   "lines": 444,
    "exports": [
     "const SolicitacaoCard"
    ],
@@ -103235,6 +103309,16 @@
     "nao oferece Aprovar, Rejeitar ou Arquivar quando nao ha handler que grave",
     "chama o handler real de aprovacao, sem confirmar nada por conta propria",
     "chama o handler real de rejeicao"
+   ]
+  },
+  "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx": {
+   "path": "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "tests": [
+    "SolicitacaoCard - triagem de pedido sem valor",
+    "pedido sem valor avisa e oferece a correcao",
+    "solicitacao normal nao mostra o aviso"
    ]
   },
   "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx": {
@@ -109060,7 +109144,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 556,
+   "lines": 557,
    "exports": [
     "type CostCenter",
     "type Solicitacao",
@@ -109143,6 +109227,7 @@
      "tenant_id",
      "tipo",
      "titulo",
+     "triagem_motivo",
      "unidade",
      "updated_at",
      "valor_estimado"
@@ -113630,7 +113715,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9755,
+   "lines": 9761,
    "exports": [
     "type Json",
     "type Database",
@@ -120985,7 +121070,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 581,
+   "lines": 585,
    "exports": [
     "default Solicitacoes"
    ],
@@ -121004,7 +121089,7 @@
   },
   "src/pages/solicitacoes/solicitacoesHelpers.ts": {
    "path": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-   "lines": 187,
+   "lines": 188,
    "exports": [
     "const mapDbStatusToLegacy",
     "const mapLegacyStatusToDb",
@@ -122866,7 +122951,7 @@
   },
   "src/types/legacyTypes.ts": {
    "path": "src/types/legacyTypes.ts",
-   "lines": 118,
+   "lines": 120,
    "exports": [
     "interface LegacySolicitacao",
     "interface LegacyCotacao",
@@ -126867,7 +126952,7 @@
   },
   "supabase/functions/receive-os-sync/mapping.test.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.test.ts",
-   "lines": 163,
+   "lines": 189,
    "is_test": true,
    "errors": [
     "deveria ter lancado"
@@ -126884,6 +126969,9 @@
     "observacoes marcam a origem e o os_id",
     "prazo_entrega vira data_necessidade em YYYY-MM-DD",
     "prazo invalido vira null em vez de derrubar o insert",
+    "valor_estimado da origem vira o valor da solicitacao",
+    "valor_total e total servem de apelido quando valor_estimado falta",
+    "sem valor a origem deixa valor_estimado null, nunca zero",
     "quantidade decimal e arredondada e nunca abaixo de 1",
     "sem unidade assume ",
     "os_id ausente ou nao-UUID e erro de payload",
@@ -126897,7 +126985,7 @@
   },
   "supabase/functions/receive-os-sync/mapping.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.ts",
-   "lines": 186,
+   "lines": 217,
    "exports": [
     "interface OsPayload",
     "interface OsEventBody",
@@ -126940,6 +127028,11 @@
     "quando esse e-mail nao tem perfil neste banco -- a entrega nao pode"
    ],
    "calc_fns": [
+    {
+     "name": "valorReais",
+     "params": "...candidatos: unknown[]",
+     "body": "for (const bruto of candidatos) { const n = typeof bruto === \"number\" ? bruto : Number(bruto); if (Number.isFinite(n) && n > 0) return Number(n.toFixed(2)); } return null;"
+    },
     {
      "name": "validateOsPayload",
      "params": "payload: OsPayload",
@@ -130373,6 +130466,10 @@
    "path": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
    "lines": 76
   },
+  "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql": {
+   "path": "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql",
+   "lines": 109
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -130936,10 +131033,39 @@
   }
  },
  "git": {
-  "sha": "312d98f856b60628b85390e0e8a3c7f041253f6e",
+  "sha": "9919ef0e77d0fc550e0dfc2f122ca74b2bba6bb9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "9919ef0",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)",
+    "files": [
+     "AGENTS.md",
+     "src/components/compras/NovaSolicitacaoModal.tsx",
+     "src/components/compras/SolicitacaoCard.tsx",
+     "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/solicitacoes/Solicitacoes.tsx",
+     "src/pages/solicitacoes/solicitacoesHelpers.ts",
+     "src/types/legacyTypes.ts",
+     "supabase/functions/receive-os-sync/mapping.test.ts",
+     "supabase/functions/receive-os-sync/mapping.ts",
+     "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql"
+    ]
+   },
+   {
+    "sha": "c4b62be",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): AGENTS.md volta a dizer a verdade sobre o ledger de migrations (#696)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "312d98f",
     "date": "2026-12-03",
@@ -131277,34 +131403,13 @@
      "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
      "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx"
     ]
-   },
-   {
-    "sha": "c9674bd",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(catalogo): compras para de gravar preco e codigo de produto, com guard de regressao (#660)",
-    "files": [
-     "src/components/compras/ProductSupplierManager.tsx",
-     "src/hooks/useProdutoFornecedores.ts",
-     "src/tests/regras/comprasNaoEscreveProduto.test.ts"
-    ]
-   },
-   {
-    "sha": "4c1272a",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(historico): matriz de fornecedores para de plotar ausencia de dado como zero (#657)",
-    "files": [
-     "src/components/compras/SupplierIntelligenceConsole.tsx",
-     "src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx",
-     "src/hooks/__tests__/usePurchaseHistory.slaPorPedido.test.tsx",
-     "src/hooks/usePurchaseHistory.ts",
-     "src/pages/historico/HistoricoCompras.tsx",
-     "src/pages/historico/__tests__/HistoricoCompras.kpiSla.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "AGENTS.md",
+    5
+   ],
    [
     "src/pages/gerar-ordem/GerarOrdem.tsx",
     3
@@ -131314,8 +131419,20 @@
     3
    ],
    [
-    "AGENTS.md",
-    3
+    "src/components/compras/NovaSolicitacaoModal.tsx",
+    2
+   ],
+   [
+    "src/components/compras/SolicitacaoCard.tsx",
+    2
+   ],
+   [
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    2
+   ],
+   [
+    "src/pages/solicitacoes/Solicitacoes.tsx",
+    2
    ],
    [
     "src/features/auth/__tests__/ProtectedRoute.test.tsx",
@@ -131342,47 +131459,31 @@
     2
    ],
    [
-    "src/components/compras/KanbanBoard.tsx",
+    "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
     1
    ],
    [
-    "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx",
+    "src/integrations/supabase/types.ts",
     1
    ],
    [
-    "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx",
+    "src/pages/solicitacoes/solicitacoesHelpers.ts",
     1
    ],
    [
-    "src/features/pedidos/statusTransitions.ts",
+    "src/types/legacyTypes.ts",
     1
    ],
    [
-    "src/pages/acompanhamento/Acompanhamento.tsx",
+    "supabase/functions/receive-os-sync/mapping.test.ts",
     1
    ],
    [
-    "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
+    "supabase/functions/receive-os-sync/mapping.ts",
     1
    ],
    [
-    "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
-    1
-   ],
-   [
-    "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
-    1
-   ],
-   [
-    "src/pages/documentos/DocumentosFiscais.tsx",
-    1
-   ],
-   [
-    "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
-    1
-   ],
-   [
-    "src/pages/documentos/leituraXmlFiscal.ts",
+    "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql",
     1
    ]
   ]

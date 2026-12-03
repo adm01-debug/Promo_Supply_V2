@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `312d98f856` · branch `main` · 2026-12-03 15:06 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `9919ef0e77` · branch `main` · 2026-12-03 17:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1405,6 +1405,10 @@ _nenhum item encontrado_
   ```
   const result = solicitacaoSchema.safeParse(formData); if (result.success) return true; const newErrors: Partial<Record<keyof NovaSolicitacaoData, string>> = {}; result.error.issues.forEach(issue => { const path = issue.path[0] as keyof NovaSolicitacaoData; if (currentStep === 1 && (path === 'empresa' || path === 'vendedor')) { newErrors[path] = issue.message; } else if (currentStep === 2 && (path === 'produto' || path === 'quantidade' || path === 'prazoEntrega')) { newErrors[path] = issue.messag …
   ```
+- **salvarValorDaCorrecao()** — `src/components/compras/NovaSolicitacaoModal.tsx`
+  ```
+  if (!corrigindo) return; const valor = Number(valorCorrecao.replace(/\./g, '').replace(',', '.')); /* A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00. */ if (!Number.isFinite(valor) || valor <= 0) { toast.error('Informe um valor maior que zero.'); return; } setSalvandoValor(true); try { const { error } = await supabase .from('solicitacoes') .update({ valor_estimado: valor, triagem_motivo: null, triagem_em: null }) .eq('id', corrigindo.id); if (error) throw error; toast.success(' …
+  ```
 - **PriceComparator()** — `src/components/compras/PriceComparator.tsx`
   ```
   const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const { data: fornecedores = [] } = useQuery({ queryKey …
@@ -1684,6 +1688,10 @@ _nenhum item encontrado_
 - **formatMoney(value: number, currency: string)** — `supabase/functions/punchout-receive/solicitation.ts`
   ```
   return `${currency} ${value.toFixed(2)}`;
+  ```
+- **valorReais(...candidatos: unknown[])** — `supabase/functions/receive-os-sync/mapping.ts`
+  ```
+  for (const bruto of candidatos) { const n = typeof bruto === "number" ? bruto : Number(bruto); if (Number.isFinite(n) && n > 0) return Number(n.toFixed(2)); } return null;
   ```
 - **validateOsPayload(payload: OsPayload)** — `supabase/functions/receive-os-sync/mapping.ts`
   ```
@@ -2403,6 +2411,8 @@ _nenhum item encontrado_
 | A entrega é registrada na tela de Recebimento, com a conferência da mercadoria. | `src/components/compras/KanbanBoard.tsx` |
 | Erro ao criar solicitação:  | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Erro ao processar solicitação via IA. | `src/components/compras/NovaSolicitacaoModal.tsx` |
+| Informe um valor maior que zero. | `src/components/compras/NovaSolicitacaoModal.tsx` |
+| Não foi possível gravar o valor. Tente novamente. | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Resposta IA sem campos preenchíveis | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Você precisa estar logado em uma organização | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Erro ao criar regra | `src/components/compras/PenaltyEscalationConfigPanel.tsx` |
@@ -2566,9 +2576,7 @@ _nenhum item encontrado_
 | Erro ao excluir:  | `src/hooks/useFornecedores.ts` |
 | Fornecedor com historico nao pode ser excluido: ${dependentes             .map((item) =>  | `src/hooks/useFornecedores.ts` |
 | Nao foi possivel conferir o historico do fornecedor. Exclusao cancelada. | `src/hooks/useFornecedores.ts` |
-| Você precisa estar logado em uma organização | `src/hooks/useFornecedores.ts` |
-| Configurações de geo-restrição ainda não carregaram. Aguarde e tente novamente. | `src/hooks/useGeoRestriction.ts` |
-| … +325 linhas — lista completa em `context.json` | |
+| … +327 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2589,7 +2597,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4023 testes em 333 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4029 testes em 334 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2660,6 +2668,7 @@ _nenhum item encontrado_
 | `src/components/ui/indicators/__tests__/statusConfigs.test.ts` | 20 | statusConfigs · has 13 status entries · covers all expected StatusType values · every entry has a non-empty label string … |
 | `src/lib/__tests__/security.test.ts` | 20 | security.isDangerous · detects <script tag · detects javascript: protocol · detects onerror= attribute … |
 | `supabase/functions/_shared/external-bridge-allowlist.test.ts` | 20 | assertBridgeRequest: select em view do PIM na allowlist é permitido · assertBridgeRequest: tabela fora da allowlist retorna 403 · assertBridgeRequest: insert em view do PIM retorna 403 (operação não permitida) · assertBridgeRequest: limit acima de MAX_SELECT_LIMIT retorna 400 … |
+| `supabase/functions/receive-os-sync/mapping.test.ts` | 20 | tipo material e status pendente: unicos valores aceitos pelo schema vivo · external_ref = os_id: chave de idempotencia da origem · numero e tenant vem do chamador, nao do payload · titulo cita a OS e o produto … |
 | `src/components/compras/bulk-operations/__tests__/bulkOperationsTypes.test.ts` | 19 | entityConfig · has exactly 4 entity types · covers all required entity types · each entity has a non-empty label … |
 | `src/components/compras/executive/__tests__/executiveDashboardData.test.ts` | 19 | calculateChange · returns positive value when current > previous · returns negative value when current < previous · returns 0 when current equals previous … |
 | `src/components/compras/pending-approvals/__tests__/deadlineFallback.test.ts` | 19 | resolveApprovalDeadline · prioriza step.prazo_limite quando presente · cai para workflow.prazo_limite quando step é nulo · usa workflow.created_at + 24h quando ambos prazos são nulos … |
@@ -2673,7 +2682,6 @@ _nenhum item encontrado_
 | `src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts` | 17 | statusConfig · has entries for all 4 statuses · each entry has label, color, and icon · pending label is  … |
 | `src/features/solicitacoes/__tests__/fluxoAprovacao.test.ts` | 17 | statusDaEtapa · traduz os status que o banco grava · a etapa pendente na etapa_atual do workflow e a atual · etapa com decidido_em conta como concluida mesmo sem status explicito … |
 | `supabase/functions/_shared/logLevel.test.ts` | 17 | normalizeLevel: matriz de entradas inválidas mapeia para DEFAULT_LEVEL · normalizeLevel: níveis canônicos aceitam variações case/whitespace · normalizeLevel: alias  · property: normalizeLevel é total e idempotente sobre 500 inputs aleatórios … |
-| `supabase/functions/receive-os-sync/mapping.test.ts` | 17 | tipo material e status pendente: unicos valores aceitos pelo schema vivo · external_ref = os_id: chave de idempotencia da origem · numero e tenant vem do chamador, nao do payload · titulo cita a OS e o produto … |
 | `src/components/compras/__tests__/followUpReal.test.tsx` | 16 | descreverFollowUp · sem registro nao afirma envio · com registro usa o status e o atraso reais · sem atraso nao inventa  … |
 | `src/features/layout/components/sla-settings/__tests__/knownSuppliers.test.ts` | 16 | KNOWN_SUPPLIERS · is an array · has 6 supplier entries · every entry has id and name strings … |
 | `src/features/layout/transitions/__tests__/presets.test.ts` | 16 | PRESETS · has exactly 12 entries · covers all TransitionName values · every preset has initial, animate, exit, and transition … |
@@ -2876,6 +2884,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/aprovacaoNaoFechaSemGravar.test.tsx` | 3 | PendingApprovalsList - gravacao recusada (QA J3-12) · mantem o modal aberto quando a aprovacao nao foi gravada · fecha o modal quando a aprovacao foi gravada |
 | `src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx` | 3 | ContractDetailsModal — PDF com pop-up bloqueado (QA J12-16) · nao diz que gerou quando o navegador bloqueia a janela · diz que gerou quando a janela abre |
 | `src/components/compras/__tests__/pendingApprovalsA11y.test.tsx` | 3 | PendingApprovalsList acessibilidade (UX-04 1/4) · o menu de acoes de cada aprovacao tem nome acessivel · nao sobra botao so-icone sem nome no cartao da aprovacao |
+| `src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx` | 3 | SolicitacaoCard - triagem de pedido sem valor · pedido sem valor avisa e oferece a correcao · solicitacao normal nao mostra o aviso |
 | `src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx` | 3 | painel de urgencia: Aprovar/Rejeitar · sem fluxo aberto, grava quem decidiu e o valor na trilha de aprovacao · com fluxo de aprovacao pendente, nao aprova por fora do workflow |
 | `src/components/security/__tests__/PasskeyManager.pendente.test.tsx` | 3 | PasskeyManager / anuncio honesto (SEC-11) · nao promete login por biometria enquanto o servidor recusa · botao Adicionar Passkey fica desabilitado |
 | `src/features/layout/__tests__/AppSidebar.badgeErro.test.tsx` | 3 | AppSidebar - contagem de pendencias indisponivel (HK-09) · mostra marcador de indisponivel em vez de esconder o badge · com contagem zero nao mostra marcador nem numero |
@@ -2892,8 +2901,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePurchaseHistory.slaPorPedido.test.tsx` | 3 | usePurchaseHistory — SLA e desconto contados por pedido · conta entregas por pedido, filtra status e declara o que foi descartado · sem pedido entregue com as duas datas, onTimeRateMeasured é null (não 0%) |
 | `src/hooks/__tests__/useRealPushNotifications.test.tsx` | 3 | useRealPushNotifications — aviso honesto de push (etapa 288) · sem VITE_VAPID_PUBLIC_KEY nao anuncia sucesso · com a chave publica e inscricao existente anuncia sucesso |
 | `src/hooks/__tests__/useSecurityLogs.terminateOthers.test.tsx` | 3 | terminateOtherSessions (QA 037) · revoga as outras sessoes no GoTrue e preserva a linha deste dispositivo · apaga todas as linhas do usuario quando este navegador nao tem registro |
-| `src/hooks/__tests__/useSidebarBadges.erro.test.tsx` | 3 | useSidebarBadges - falha de contagem (HK-09) · propaga o erro em vez de anunciar zero pendencia · sem erro continua devolvendo as contagens |
-| … +33 linhas — lista completa em `context.json` | | |
+| … +34 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
