@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b088cc68881f58afad4abc280a97d3e5ae7d1fb1",
+  "sha": "72bd60b42fc8b782be936c660f25bbb8ba9e1272",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 14:06 UTC",
-  "files_total": 1686,
-  "code_files": 1510,
-  "code_lines": 242984,
+  "generated_at": "2026-12-03 14:07 UTC",
+  "files_total": 1687,
+  "code_files": 1511,
+  "code_lines": 243046,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "5c1be2db51feabbf",
+ "facts_hash": "9e8840a8782b5fc2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,7 +277,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 485,
+   ".ts": 486,
    ".sql": 478,
    ".tsx": 468,
    ".mjs": 71,
@@ -36412,8 +36412,8 @@
   },
   {
    "module": "src/tests",
-   "files": 9,
-   "lines": 1110,
+   "files": 10,
+   "lines": 1165,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36438,6 +36438,7 @@
    "file_list": [
     "src/tests/contracts-elite.test.ts",
     "src/tests/contracts.test.ts",
+    "src/tests/workflowEngineAcoesDoContrato.test.ts",
     "src/tests/integration/contract-testing.test.ts",
     "src/tests/integration/contract-validation.test.ts",
     "src/tests/integration/supabase-db.test.ts",
@@ -36473,7 +36474,7 @@
   {
    "module": "supabase/functions",
    "files": 129,
-   "lines": 20848,
+   "lines": 20855,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -44545,6 +44546,10 @@
    {
     "file": "supabase/functions/workflow-engine/index.ts",
     "text": "QA-022: approver_id must come from the verified JWT, never from the request body."
+   },
+   {
+    "file": "supabase/functions/workflow-engine/index.ts",
+    "text": "`throw new Error('Validation error: Invalid action')` do fim do handler."
    },
    {
     "file": "supabase/functions/xbz-proxy/index.ts",
@@ -74350,6 +74355,10 @@
    },
    {
     "file": "src/tests/contracts-elite.test.ts",
+    "name": "WorkflowContract: deve validar approve_step sem decision"
+   },
+   {
+    "file": "src/tests/contracts-elite.test.ts",
     "name": "WorkflowContract: deve normalizar decision case-insensitive"
    },
    {
@@ -74383,6 +74392,18 @@
    {
     "file": "src/tests/contracts.test.ts",
     "name": "NegotiationContract should reject payload without solicitacao"
+   },
+   {
+    "file": "src/tests/workflowEngineAcoesDoContrato.test.ts",
+    "name": "workflow-engine trata toda acao que o contrato declara"
+   },
+   {
+    "file": "src/tests/workflowEngineAcoesDoContrato.test.ts",
+    "name": "o contrato declara pelo menos as tres acoes conhecidas"
+   },
+   {
+    "file": "src/tests/workflowEngineAcoesDoContrato.test.ts",
+    "name": "nenhuma acao do contrato fica sem ramo no handler"
    },
    {
     "file": "src/tests/integration/contract-testing.test.ts",
@@ -121167,7 +121188,7 @@
   },
   "src/tests/contracts-elite.test.ts": {
    "path": "src/tests/contracts-elite.test.ts",
-   "lines": 130,
+   "lines": 141,
    "is_test": true,
    "tests": [
     "NegotiationContract: deve validar payloads reais",
@@ -121176,6 +121197,7 @@
     "WorkflowContract: deve exigir entity_type em start_workflow",
     "WorkflowContract: deve validar submit_decision com approve",
     "WorkflowContract: deve aceitar submit_decision sem approver_id (QA-022)",
+    "WorkflowContract: deve validar approve_step sem decision",
     "WorkflowContract: deve normalizar decision case-insensitive",
     "ERPSyncContract: deve validar ação sync_po",
     "ERPSyncContract: deve exigir connectionId e entity",
@@ -121195,6 +121217,23 @@
     "NegotiationContract should reject invalid UUIDs",
     "NegotiationContract should reject empty cotacoes",
     "NegotiationContract should reject payload without solicitacao"
+   ]
+  },
+  "src/tests/workflowEngineAcoesDoContrato.test.ts": {
+   "path": "src/tests/workflowEngineAcoesDoContrato.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "errors": [
+    "Validation error: Invalid\n// action"
+   ],
+   "rule_comments": [
+    "A edge `workflow-engine` termina com `throw new Error('Validation error: Invalid",
+    "handler; se o handler nao a trata, o chamador recebe erro de validacao para um"
+   ],
+   "tests": [
+    "workflow-engine trata toda acao que o contrato declara",
+    "o contrato declara pelo menos as tres acoes conhecidas",
+    "nenhuma acao do contrato fica sem ramo no handler"
    ]
   },
   "src/tests/integration/contract-testing.test.ts": {
@@ -126695,7 +126734,7 @@
   },
   "supabase/functions/workflow-engine/index.ts": {
    "path": "supabase/functions/workflow-engine/index.ts",
-   "lines": 182,
+   "lines": 189,
    "tables": [
     {
      "table": "workflow_instances",
@@ -126784,7 +126823,8 @@
    ],
    "rule_comments": [
     "Contract Validation: Ensures type safety and catches malformed payloads before logic execution",
-    "QA-022: approver_id must come from the verified JWT, never from the request body."
+    "QA-022: approver_id must come from the verified JWT, never from the request body.",
+    "`throw new Error('Validation error: Invalid action')` do fim do handler."
    ],
    "uses_service_role": true
   },
@@ -129527,10 +129567,21 @@
   }
  },
  "git": {
-  "sha": "b088cc68881f58afad4abc280a97d3e5ae7d1fb1",
+  "sha": "72bd60b42fc8b782be936c660f25bbb8ba9e1272",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "72bd60b",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(workflow): a edge passa a tratar approve_step, que o contrato ja declarava (#674)",
+    "files": [
+     "src/tests/contracts-elite.test.ts",
+     "src/tests/workflowEngineAcoesDoContrato.test.ts",
+     "supabase/functions/workflow-engine/index.ts"
+    ]
+   },
    {
     "sha": "b088cc6",
     "date": "2026-12-03",
@@ -129863,18 +129914,6 @@
      ".gitignore",
      "deno.lock"
     ]
-   },
-   {
-    "sha": "e4204d2",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(os-sync): solicitacao vinda da OS nasce com dono, nao com NULL (#647)",
-    "files": [
-     "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
-     "supabase/functions/receive-os-sync/create-solicitacao.ts",
-     "supabase/functions/receive-os-sync/index.ts",
-     "supabase/functions/receive-os-sync/mapping.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -129901,6 +129940,18 @@
    [
     ".gitignore",
     2
+   ],
+   [
+    "src/tests/contracts-elite.test.ts",
+    1
+   ],
+   [
+    "src/tests/workflowEngineAcoesDoContrato.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/workflow-engine/index.ts",
+    1
    ],
    [
     "src/components/compras/StrategicQuoteTable.tsx",
@@ -129944,18 +129995,6 @@
    ],
    [
     "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
-    1
-   ],
-   [
-    "src/components/compras/digital-signature/signatureHelpers.ts",
-    1
-   ],
-   [
-    ".github/workflows/notifica-falha-main.yml",
-    1
-   ],
-   [
-    "supabase/functions/workflow-engine/fuzz.test.ts",
     1
    ]
   ]

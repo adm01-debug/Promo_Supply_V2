@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 373,
+ "total": 374,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 355
+  "unit": 356
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 47
+   "arquivos": 48
   },
   {
    "padrao": "outro",
@@ -2828,11 +2828,11 @@
   {
    "arquivo": "src/tests/contracts-elite.test.ts",
    "tipo": "contrato",
-   "linhas": 130,
+   "linhas": 141,
    "testa": [
     "supabase/functions/_shared/contracts.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/tests/contracts.test.ts",
@@ -2897,6 +2897,13 @@
     "supabase/functions/_shared/spot_api.ts"
    ],
    "casos": 37
+  },
+  {
+   "arquivo": "src/tests/workflowEngineAcoesDoContrato.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/types/__tests__/legacyTypes.test.ts",

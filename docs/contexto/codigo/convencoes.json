@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (269)",
-   "co-localizado (*.test) (47)",
+   "co-localizado (*.test) (48)",
    "outro (47)"
   ],
   "edge_functions": "supabase/functions",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(workflow): a edge passa a tratar approve_step, que o contrato ja declarava (#674)",
    "fix(cotacao): sugestao estrategica da IA passa a gravar a cotacao escolhida (#671)",
    "fix(solicitacoes): acao do swipe deixa de confirmar aprovacao que nao gravava (#668)",
    "security(db): fecha o apagamento da trilha de auditoria de orcamento e financeira (#663)",
-   "fix(contratos): tira a fachada da assinatura digital, que prometia valor juridico e nao gravava nada (#659)",
-   "ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)"
+   "fix(contratos): tira a fachada da assinatura digital, que prometia valor juridico e nao gravava nada (#659)"
   ]
  },
  "pr_template": null,

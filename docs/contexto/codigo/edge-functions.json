@@ -1492,7 +1492,7 @@
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 1,
-   "linhas": 182,
+   "linhas": 189,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
