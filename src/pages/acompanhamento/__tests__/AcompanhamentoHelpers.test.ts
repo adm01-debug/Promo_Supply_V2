@@ -107,8 +107,12 @@ describe('mapPedidoStatus', () => {
     expect(mapPedidoStatus('pendente')).toBe('PEDIDO_GERADO');
   });
 
-  it('maps aprovado to PEDIDO_GERADO', () => {
-    expect(mapPedidoStatus('aprovado')).toBe('PEDIDO_GERADO');
+  // Este teste fixava o defeito: com `aprovado -> PEDIDO_GERADO`, a coluna
+  // "Aguard. Pagamento" (que grava exatamente `aprovado`) nunca retinha o card e o
+  // quadro nao tinha como avancar nenhum pedido -- o banco so aceita
+  // `pendente -> aprovado`. `aprovado` e "aprovado, aguardando pagamento".
+  it('maps aprovado to AGUARDANDO_PAGAMENTO, a coluna que grava esse status', () => {
+    expect(mapPedidoStatus('aprovado')).toBe('AGUARDANDO_PAGAMENTO');
   });
 
   it('maps em_transito to EM_TRANSITO', () => {

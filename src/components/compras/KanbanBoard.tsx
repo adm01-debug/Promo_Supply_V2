@@ -20,7 +20,9 @@ import { toast } from "@/lib/feedbackToast";
 import { KANBAN_STATUS_SEM_ESCRITA } from "@/features/pedidos/statusTransitions";
 
 // ── Domain types ────────────────────────────────────────────────────────────
-export type KanbanStatus = LegacySolicitacao["status"];
+// `PARCIAL` nao existe no fluxo de solicitacao (LegacySolicitacao), so em
+// `pedidos.status`: e o recebimento parcial da mercadoria.
+export type KanbanStatus = LegacySolicitacao["status"] | "PARCIAL";
 export type KanbanTipo = LegacySolicitacao["tipo"];
 
 const KANBAN_STATUSES: readonly KanbanStatus[] = [
@@ -31,6 +33,7 @@ const KANBAN_STATUSES: readonly KanbanStatus[] = [
   "AGUARDANDO_PAGAMENTO",
   "PAGO",
   "EM_TRANSITO",
+  "PARCIAL",
   "ENTREGUE",
   "REJEITADA",
   "CANCELADA",
@@ -51,8 +54,10 @@ export const isKanbanTipo = (value: unknown): value is KanbanTipo =>
   typeof value === "string" && (KANBAN_TIPOS as readonly string[]).includes(value);
 
 /** Safe status label — returns fallback for unknown/null values. */
-const safeStatusLabel = (status: string | null | undefined): string =>
-  isKanbanStatus(status) ? getStatusLabel(status) : "Desconhecido";
+const safeStatusLabel = (status: string | null | undefined): string => {
+  if (!isKanbanStatus(status)) return "Desconhecido";
+  return status === "PARCIAL" ? "Entrega Parcial" : getStatusLabel(status);
+};
 
 /** Safe tipo label — returns fallback for unknown/null values. */
 const safeTipoLabel = (tipo: string | null | undefined): string =>
@@ -75,7 +80,14 @@ interface KanbanColumn {
   id: string;
   title: string;
   color: string;
+  /** Status (de UI) que a coluna exibe. */
   statuses: readonly KanbanStatus[];
+  /**
+   * Status gravado quando um card e arrastado para a coluna. Sem ele valia
+   * `statuses[0]`, e a coluna de transito gravava `PAGO` (= `enviado` no
+   * banco), status que nenhuma coluna exibia: o card evaporava do quadro.
+   */
+  statusAoArrastar?: KanbanStatus;
 }
 
 interface KanbanBoardProps {
@@ -106,7 +118,17 @@ const colunas: readonly KanbanColumn[] = [
     id: "transito",
     title: "Em Trânsito",
     color: "bg-purple-500",
-    statuses: ["PAGO", "EM_TRANSITO"],
+    // `PAGO` saiu: nenhum status de `pedidos` mapeia para ele (o check do banco nao
+    // tem 'pago'), entao era ramo inalcancavel -- e pegadinha para quem viesse
+    // depois achando que existe um estado "Pago" no quadro.
+    statuses: ["EM_TRANSITO"],
+    statusAoArrastar: "EM_TRANSITO",
+  },
+  {
+    id: "parcial",
+    title: "Entrega Parcial",
+    color: "bg-amber-500",
+    statuses: ["PARCIAL"],
   },
   {
     id: "entregue",
@@ -160,7 +182,7 @@ export const KanbanBoard = ({
       return;
     }
     if (draggedPedido && onStatusChange) {
-      const novoStatus = coluna.statuses[0];
+      const novoStatus = coluna.statusAoArrastar ?? coluna.statuses[0];
       const currentStatus = draggedPedido.status;
       const alreadyInColumn =
         isKanbanStatus(currentStatus) && coluna.statuses.includes(currentStatus);
@@ -179,13 +201,14 @@ export const KanbanBoard = ({
       AGUARDANDO_PAGAMENTO: "bg-warning/10 text-warning border-orange-500/20",
       PAGO: "bg-cyan-500/10 text-cyan-500 border-cyan-500/20",
       EM_TRANSITO: "bg-purple-500/10 text-purple-500 border-purple-500/20",
+      PARCIAL: "bg-amber-500/10 text-amber-500 border-amber-500/20",
       ENTREGUE: "bg-success/10 text-success border-green-500/20",
     };
     return colors[status] || "bg-muted text-muted-foreground";
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
       {colunas.map((coluna) => {
         const pedidosColuna = getPedidosByColumn(coluna);
         const somenteLeitura = colunaSomenteLeitura(coluna);
