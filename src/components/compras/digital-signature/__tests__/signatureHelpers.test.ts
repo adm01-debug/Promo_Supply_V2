@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { statusConfig, documentTypeConfig, mockSignatureRequests } from '../signatureHelpers';
+import { statusConfig, documentTypeConfig } from '../signatureHelpers';
 
 vi.mock('lucide-react', () => ({
   Pen: {},
@@ -91,40 +91,3 @@ describe('documentTypeConfig', () => {
   });
 });
 
-// ─── mockSignatureRequests ────────────────────────────────────────────────────
-
-describe('mockSignatureRequests', () => {
-  it('has 3 mock requests', () => {
-    expect(mockSignatureRequests).toHaveLength(3);
-  });
-
-  it('each request has required fields', () => {
-    mockSignatureRequests.forEach(r => {
-      expect(typeof r.id).toBe('string');
-      expect(typeof r.documentName).toBe('string');
-      expect(['contract', 'order', 'quote', 'other']).toContain(r.documentType);
-      expect(['pending', 'signed', 'rejected', 'expired']).toContain(r.status);
-      expect(typeof r.requestedBy).toBe('string');
-      expect(typeof r.requestedAt).toBe('string');
-      expect(typeof r.expiresAt).toBe('string');
-    });
-  });
-
-  it('first request is pending', () => {
-    expect(mockSignatureRequests[0].status).toBe('pending');
-  });
-
-  it('second request is signed and has signerName', () => {
-    expect(mockSignatureRequests[1].status).toBe('signed');
-    expect(mockSignatureRequests[1].signerName).toBeTruthy();
-  });
-
-  it('third request is rejected', () => {
-    expect(mockSignatureRequests[2].status).toBe('rejected');
-  });
-
-  it('signed request has signedAt timestamp', () => {
-    const signed = mockSignatureRequests.find(r => r.status === 'signed');
-    expect(signed?.signedAt).toBeTruthy();
-  });
-});
