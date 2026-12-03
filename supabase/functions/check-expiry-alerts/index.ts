@@ -9,6 +9,7 @@ import {
   selectContractAlerts,
   type ContractRow,
 } from "./contractExpiry.ts";
+import { carregarDestinatarios, destinatariosDoTenant } from "./destinatarios.ts";
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -83,7 +84,7 @@ Deno.serve(async (req) => {
     // 4. Auto-mark overdue pagamentos
     const { data: overduePagamentos, error: ovdError } = await supabase
       .from("pagamentos")
-      .select("id, numero")
+      .select("id, numero, tenant_id")
       .in("status", ["pendente", "aprovado"])
       .lt("data_vencimento", todayStr);
 
@@ -109,20 +110,15 @@ Deno.serve(async (req) => {
       tenant_id?: string | null;
     }> = [];
 
-    // Get admin/coordinator user IDs for notifications
-    const { data: adminUsers } = await supabase
-      .from("user_roles")
-      .select("user_id")
-      .in("role", ["admin", "coordinator", "buyer"]);
-
-    const userIds = [...new Set((adminUsers || []).map((u) => u.user_id))];
+    // J7-34: destinatarios por tenant e incluindo 'finance' (dono do contas-a-pagar).
+    const destinatarios = await carregarDestinatarios(supabase);
 
     // Cotação expiry alerts
     for (const cotacao of expiringCotacoes || []) {
       const daysLeft = Math.ceil(
         (new Date(cotacao.validade_proposta!).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
       );
-      for (const userId of userIds) {
+      for (const userId of destinatariosDoTenant(destinatarios, cotacao.tenant_id)) {
         notifications.push({
           user_id: userId,
           title: `Cotação ${cotacao.numero} expira em ${daysLeft} dia(s)`,
@@ -143,7 +139,7 @@ Deno.serve(async (req) => {
       .lte("updated_at", fortyEightHoursAgo);
 
     for (const cotacao of staleCotacoes || []) {
-      for (const userId of userIds) {
+      for (const userId of destinatariosDoTenant(destinatarios, cotacao.tenant_id)) {
         notifications.push({
           user_id: userId,
           title: `Follow-up necessário: Cotação ${cotacao.numero}`,
@@ -160,7 +156,7 @@ Deno.serve(async (req) => {
       const daysLeft = Math.ceil(
         (new Date(pag.data_vencimento).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
       );
-      for (const userId of userIds) {
+      for (const userId of destinatariosDoTenant(destinatarios, pag.tenant_id)) {
         notifications.push({
           user_id: userId,
           title: `Pagamento ${pag.numero} vence em ${daysLeft} dia(s)`,
@@ -172,16 +168,25 @@ Deno.serve(async (req) => {
       }
     }
 
-    // Overdue payment alerts
+    // Overdue payment alerts. A contagem e por tenant: um numero global contaria
+    // pagamentos de outro cliente no aviso de quem nao pode ve-los.
     if (overdueCount > 0) {
-      for (const userId of userIds) {
-        notifications.push({
-          user_id: userId,
-          title: `${overdueCount} pagamento(s) marcado(s) como atrasado`,
-          message: `${overdueCount} pagamento(s) foram automaticamente marcados como atrasado por ultrapassarem a data de vencimento.`,
-          type: "payment_overdue",
-          priority: "critical",
-        });
+      const atrasadosPorTenant = new Map<string, number>();
+      for (const pag of overduePagamentos || []) {
+        if (!pag.tenant_id) continue;
+        atrasadosPorTenant.set(pag.tenant_id, (atrasadosPorTenant.get(pag.tenant_id) ?? 0) + 1);
+      }
+      for (const [tenantId, total] of atrasadosPorTenant) {
+        for (const userId of destinatariosDoTenant(destinatarios, tenantId)) {
+          notifications.push({
+            user_id: userId,
+            title: `${total} pagamento(s) marcado(s) como atrasado`,
+            message: `${total} pagamento(s) foram automaticamente marcados como atrasado por ultrapassarem a data de vencimento.`,
+            type: "payment_overdue",
+            tenant_id: tenantId,
+            priority: "critical",
+          });
+        }
       }
     }
 
@@ -204,7 +209,7 @@ Deno.serve(async (req) => {
     for (const alert of contractAlerts) {
       const title = alertTitle(alert);
       const message = alertMessage(alert);
-      for (const userId of userIds) {
+      for (const userId of destinatariosDoTenant(destinatarios, alert.tenant_id)) {
         const res = await insertNotification(
           supabase,
           {
