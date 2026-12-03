@@ -114,6 +114,7 @@
 
 | Helper | Tabelas |
 |---|---|
+| `_shared/destinatariosPorPapel.ts` | `profiles`, `user_roles` |
 | `_shared/idempotency.ts` | `webhook_events` |
 | `_shared/logger.ts` | `telemetry_logs` |
 | `_shared/notifications.ts` | `notification_preferences`, `notifications`, `profiles`, `push_subscriptions` |
