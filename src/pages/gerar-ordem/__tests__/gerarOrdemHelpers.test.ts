@@ -7,6 +7,7 @@ import {
   ocsQueImpedemNovaOrdem,
 
   descontoSuperaSubtotal,
+  resolverCotacaoVencedora,
 } from '../gerarOrdemHelpers';
 
 const makeSupplier = (overrides = {}) => ({
@@ -336,5 +337,54 @@ describe('descontoSuperaSubtotal', () => {
   it('com subtotal zero, qualquer desconto positivo e recusado', () => {
     expect(descontoSuperaSubtotal(0.01, 0)).toBe(true);
     expect(descontoSuperaSubtotal(0, 0)).toBe(false);
+  });
+});
+
+/**
+ * Revisao adversarial: `divergente` nao distinguia "o link aponta para outra
+ * cotacao" de "a lista ainda nao carregou / a leitura falhou". `GerarOrdem` consome
+ * `useCotacoes` sem olhar `isLoading` e o hook devolve `[]` nesses dois casos,
+ * entao a tela afirmava em vermelho que ignorou a cotacao do link antes de saber
+ * qual e a vencedora.
+ */
+describe('resolverCotacaoVencedora — divergencia exige vencedora conhecida', () => {
+  const cot = (id: string, selecionada: boolean) => ({
+    id,
+    selecionada,
+    fornecedor_id: 'f1',
+    valor_unitario: 10,
+    quantidade: 5,
+  });
+
+  it('lista vazia (carregando ou falha de leitura) nao acusa divergencia', () => {
+    const r = resolverCotacaoVencedora([], 'cot-do-link');
+
+    expect(r.cotacao).toBeUndefined();
+    expect(r.divergente).toBe(false);
+  });
+
+  it('lista carregada sem vencedora nao acusa divergencia', () => {
+    const r = resolverCotacaoVencedora([cot('cot-a', false), cot('cot-b', false)], 'cot-a');
+
+    expect(r.cotacao).toBeUndefined();
+    expect(r.divergente).toBe(false);
+  });
+
+  it('com vencedora conhecida e link para outra, acusa divergencia', () => {
+    const r = resolverCotacaoVencedora([cot('cot-a', false), cot('cot-b', true)], 'cot-a');
+
+    expect(r.cotacao?.id).toBe('cot-b');
+    expect(r.divergente).toBe(true);
+  });
+
+  it('link para a propria vencedora nao e divergencia', () => {
+    const r = resolverCotacaoVencedora([cot('cot-b', true)], 'cot-b');
+
+    expect(r.divergente).toBe(false);
+  });
+
+  it('sem ?cotacao= nenhum, nunca ha divergencia', () => {
+    expect(resolverCotacaoVencedora([cot('cot-b', true)], null).divergente).toBe(false);
+    expect(resolverCotacaoVencedora([], undefined).divergente).toBe(false);
   });
 });

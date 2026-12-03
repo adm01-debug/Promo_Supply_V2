@@ -63,9 +63,9 @@ const MOTIVO_SEM_SELECAO = 'Selecione uma solicitação para abrir a cotação.'
 const MOTIVO_SEM_VALIDACAO_IA =
   'Sem benchmark de mercado e sem serviço de validação por IA integrados a esta tela.';
 
-/** /cotacao sem `id` cai em `solicitacoes[0]` (src/pages/cotacao/Cotacao.tsx:97-99). */
+/** /cotacao sem `id` pede para escolher a solicitação (src/pages/cotacao/Cotacao.tsx). */
 const DESCRICAO_TELA_COTACAO =
-  'Abre a tela de Cotações na solicitação selecionada. Sem lote único selecionado, ela abre na solicitação mais recente da organização, qualquer que seja o status.';
+  'Abre a tela de Cotações na solicitação selecionada. Sem lote único selecionado, a tela pede para escolher a solicitação.';
 
 export const BulkPlanningConsole = () => {
   const navigate = useNavigate();
@@ -455,7 +455,7 @@ export const BulkPlanningConsole = () => {
                     aria-label={
                       loteUnico
                         ? `Abrir tela de cotações em ${loteUnico.numero}`
-                        : 'Abrir tela de cotações na solicitação mais recente'
+                        : 'Abrir tela de cotações para escolher a solicitação'
                     }
                     className="h-10 text-[9px] font-black uppercase tracking-[0.2em] border-white/10 text-zinc-300"
                   >
