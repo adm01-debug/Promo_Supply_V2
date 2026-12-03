@@ -525,6 +525,8 @@ const Solicitacoes = () => {
                         selectable
                         selected={selectedIds.has(s.id)}
                         onSelectChange={(selected) => handleSelectChange(s.id, selected)}
+                        onApprove={() => { void updateStatus(s.id, 'aprovada'); }}
+                        onReject={() => { void updateStatus(s.id, 'rejeitada'); }}
                         fluxo={fluxosAprovacao[s.id] ?? null}
                         fluxoLoading={fluxosLoading}
                         fluxoErro={fluxosErro}
