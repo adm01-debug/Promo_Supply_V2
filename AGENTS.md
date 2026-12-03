@@ -105,7 +105,7 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   `a1_guard_pedido_item_congelado` em produção e gravou a versão `20261203010000` em
   `supabase_migrations.schema_migrations`, com o check **`Supabase Preview` em `success`** no commit de merge
   (`2f9c052f`) e o `aplicar-migration-prod.yml` que eu havia despachado ainda **na fila** — logo não foi ele.
-  O ledger está em **paridade**: 399 linhas para os 399 arquivos de `supabase/migrations/` na `main`
+  O ledger está em **paridade**: medido em 02/12/2026, 399 linhas para os 399 arquivos de `supabase/migrations/` na `main`
   (`git ls-tree -r origin/main`), contra as 14 linhas para 336 arquivos medidas em 25/11/2026. A #448
   reconciliou e o App mantém.
   `aplicar-migration-prod.yml` (dispatch manual, 1 arquivo, transação única) continua existindo para rodar um
@@ -113,7 +113,7 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   SQL solto pela Management API: o apply tem de ficar auditável.
   Ordem obrigatória: arquivo → PR → merge (= apply) → **confira por query** que o objeto existe no banco.
   Como o merge aplica sozinho, migration **tem de ser idempotente** (`CREATE OR REPLACE`, `IF NOT EXISTS`,
-  `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou — são 399 migrations hoje, e elas
+  `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou — são 400 migrations hoje, e elas
   ainda têm 107 `CREATE TABLE` sem `IF NOT EXISTS`, 76 `DELETE FROM` e 31 `DROP TABLE` (contagem de
   ocorrências, `grep -ohiE` sobre `supabase/migrations/*.sql`), então reexecutar um arquivo antigo à mão
   continua sendo perigoso. Destrutivo, segredos e rotação: só com o dono.
