@@ -141,16 +141,45 @@ export async function invokeBridgeSelect<T = Record<string, unknown>>(
 // ---------------------------------------------------------------------------
 export async function buscarProdutoPorIdEstrito(
   pimProductId: string,
+  pimVariantId?: string | null,
 ): Promise<PimProdutoCatalogo | null> {
+  // A view tem uma linha por variante e o `supplier_reference` muda entre elas
+  // (medido no PIM: 3366 dos 7994 produtos tem mais de uma variante e em todos
+  // eles a referencia difere). Filtrar so por produto com `limit: 1` congelava
+  // o codigo de uma variante qualquer no documento. NCM e IPI nao divergem
+  // entre variantes do mesmo produto, por isso seguem vindo da mesma linha.
+  const filters: Record<string, unknown> = { pim_product_id: pimProductId };
+  if (pimVariantId) filters.pim_variant_id = pimVariantId;
+
   const resp = await invokeBridge<PimProdutoCatalogo>({
     operation: 'select',
     table: 'v_compras_catalogo',
     selectColumns: '*',
     limit: 1,
     offset: 0,
-    filters: { pim_product_id: pimProductId },
+    filters,
   });
   return resp.data[0] ?? null;
+}
+
+// ---------------------------------------------------------------------------
+// camposFiscaisAusentes
+// O congelamento da OC (nome, codigo no fornecedor, preco, NCM, IPI) e
+// exigencia fiscal. Achar o produto no PIM nao garante que ele traga esses
+// dados: em producao a view tem 122 linhas sem NCM e 252 sem IPI. Sem isso o
+// documento nasce fiscalmente incompleto, por isso quem emite precisa saber
+// exatamente o que falta antes de gravar.
+// `ipi_rate` 0 e aliquota valida (IPI zerado) -- so null/undefined falta.
+// ---------------------------------------------------------------------------
+export function camposFiscaisAusentes(
+  produto: Pick<PimProdutoCatalogo, 'ncm_code' | 'ipi_rate' | 'supplier_reference'> | null,
+): string[] {
+  if (!produto) return ['NCM', 'IPI', 'codigo do fornecedor'];
+  const faltando: string[] = [];
+  if (!produto.ncm_code) faltando.push('NCM');
+  if (produto.ipi_rate === null || produto.ipi_rate === undefined) faltando.push('IPI');
+  if (!produto.supplier_reference) faltando.push('codigo do fornecedor');
+  return faltando;
 }
 
 // ---------------------------------------------------------------------------
