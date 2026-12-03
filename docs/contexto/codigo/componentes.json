@@ -3133,7 +3133,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 72,
+   "usado_por": 73,
    "orfao": false
   },
   {
@@ -4811,7 +4811,7 @@
     "ResumoFollowUpCotacao"
    ],
    "export_default": "Cotacao",
-   "linhas": 409,
+   "linhas": 579,
    "dominio": "pages/cotacao",
    "hooks_locais": [
     "useAuth",

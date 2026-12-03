@@ -623,7 +623,7 @@
     "useSolicitacoes",
     "useSolicitacoesKPIs"
    ],
-   "linhas": 557,
+   "linhas": 564,
    "dominio": "features/solicitacoes",
    "tabelas": [
     "approval_history",
@@ -653,7 +653,7 @@
     "src/features/solicitacoes/index.ts",
     "src/hooks/usePrefetch.ts"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",

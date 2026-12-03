@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 396,
+ "total": 398,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 378
+  "unit": 380
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 289
+   "arquivos": 291
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -436,7 +436,7 @@
   {
    "arquivo": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
    "tipo": "unit",
-   "linhas": 312,
+   "linhas": 315,
    "testa": [
     "src/components/compras/BulkPlanningConsole.tsx"
    ],
@@ -1389,6 +1389,15 @@
    "casos": 1
   },
   {
+   "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
    "tipo": "unit",
    "linhas": 81,
@@ -1756,7 +1765,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 85,
    "testa": [
     "src/hooks/usePrefetch.ts"
    ],
@@ -2575,6 +2584,15 @@
     "src/pages/cotacao/cotacaoHelpers.ts"
    ],
    "casos": 34
+  },
+  {
+   "arquivo": "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx",
+   "tipo": "unit",
+   "linhas": 222,
+   "testa": [
+    "src/pages/cotacao/Cotacao.tsx"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/pages/dashboard/__tests__/ComprasDashboard.vencimento.test.tsx",
@@ -3685,7 +3703,7 @@
   "src/features/pedidos/statusTransitions.ts": 2,
   "src/features/solicitacoes/fluxoAprovacao.ts": 1,
   "src/features/solicitacoes/hooks/useNomesDeGestor.ts": 1,
-  "src/features/solicitacoes/hooks/useSolicitacoes.ts": 8,
+  "src/features/solicitacoes/hooks/useSolicitacoes.ts": 9,
   "src/features/solicitacoes/index.ts": 1,
   "src/features/solicitacoes/pessoasDaEmpresa.ts": 1,
   "src/features/solicitacoes/schemas/solicitacao.schemas.ts": 1,
@@ -3781,7 +3799,7 @@
   "src/pages/catalogo-xbz/xbzNetworkTrend.ts": 1,
   "src/pages/compliance/complianceHelpers.ts": 1,
   "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx": 1,
-  "src/pages/cotacao/Cotacao.tsx": 1,
+  "src/pages/cotacao/Cotacao.tsx": 2,
   "src/pages/cotacao/cotacaoHelpers.ts": 2,
   "src/pages/dashboard/ComprasDashboard.tsx": 1,
   "src/pages/devolucoes/DevolucoesModals.tsx": 1,

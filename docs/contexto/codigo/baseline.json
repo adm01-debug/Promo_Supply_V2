@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1d73ce27d4760215a9e32b7b056c942938d4fece",
+  "commit": "8d2358c684d824dc53bd0f84f4c4264f97fff613",
   "branch": "main",
-  "data_commit": "2026-12-03T15:38:33-03:00",
+  "data_commit": "2026-12-03T16:38:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "8d2358c",
+    "data": "2026-12-03",
+    "assunto": "fix(cotacao): link da solicitacao abre pelo id, com busca e erro de leitura (#703)"
+   },
    {
     "sha": "1d73ce2",
     "data": "2026-12-03",
@@ -126,22 +131,17 @@
     "sha": "133c238",
     "data": "2026-12-02",
     "assunto": "ci(alertas): issue [falha-main] fecha sozinha quando o workflow volta a passar (#681)"
-   },
-   {
-    "sha": "2536bc5",
-    "data": "2026-12-02",
-    "assunto": "test(workflow-engine): fuzz não deixa fluxo real em produção se a edge regredir (#680)"
    }
   ],
-  "arquivos_mudados_7d": 380,
+  "arquivos_mudados_7d": 382,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 255
+    "mudancas": 257
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 212
+    "mudancas": 211
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "pasta": "src/features/layout",
@@ -168,15 +168,15 @@
     "mudancas": 44
    },
    {
+    "pasta": "src/features/solicitacoes",
+    "mudancas": 33
+   },
+   {
     "pasta": "src/pages/catalogo-spot",
     "mudancas": 33
    },
    {
     "pasta": "src/features/auth",
-    "mudancas": 31
-   },
-   {
-    "pasta": "src/features/solicitacoes",
     "mudancas": 31
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 212
+    "mudancas": 211
    },
    {
     "arquivo": "AGENTS.md",
@@ -218,6 +218,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 11
    },
@@ -226,15 +230,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/hooks/useApprovalWorkflow.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/hooks/useDevolucoes.ts",
     "mudancas": 10
    },
    {
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/hooks/useDevolucoes.ts",
     "mudancas": 9
    },
    {
@@ -286,16 +286,16 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/cotacao/Cotacao.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/historico/HistoricoCompras.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/main.yml",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1713,
-  "arquivos_codigo": 1055,
-  "linhas_codigo": 205240,
+  "arquivos_total": 1715,
+  "arquivos_codigo": 1057,
+  "linhas_codigo": 205716,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 147,
   "migrations": 403,
   "cron_jobs": 80,
-  "testes": 396,
+  "testes": 398,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 102
@@ -436,15 +436,15 @@
   },
   "src/components": {
    "arquivos": 308,
-   "linhas": 55424
+   "linhas": 55427
   },
   "src/features": {
-   "arquivos": 111,
-   "linhas": 14132
+   "arquivos": 112,
+   "linhas": 14207
   },
   "src/hooks": {
    "arquivos": 113,
-   "linhas": 19140
+   "linhas": 19146
   },
   "src/i18n": {
    "arquivos": 3,
@@ -463,8 +463,8 @@
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 180,
-   "linhas": 39876
+   "arquivos": 181,
+   "linhas": 40268
   },
   "src/routes": {
    "arquivos": 2,
@@ -663,7 +663,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 46
+  "arquivos_acima_500_linhas": 47
  },
  "todos": [
   {
