@@ -12,7 +12,8 @@ import {
   AlertTriangle,
   Trophy
 } from "lucide-react";
-import { useSourcingEventDetails, useLicitacaoLances } from "@/hooks/useLicitacoes";
+import { useSourcingEventDetails } from "@/hooks/useLicitacoes";
+import { useAuctionBids } from "@/hooks/useSourcingWorkflow";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
   LineChart, 
@@ -28,11 +29,24 @@ import {
 import { format } from "date-fns";
 import { formatCurrency, formatCurrencyCompact } from "@/lib/utils";
 
+/** O leilao so esta "AO VIVO" em `in_progress`; nos outros estados a sala e historico. */
+const STATUS_SALA: Record<string, string> = {
+  draft: 'RASCUNHO',
+  published: 'NÃO INICIADO',
+  in_progress: 'AO VIVO',
+  evaluation: 'ENCERRADO — EM AVALIAÇÃO',
+  awarded: 'ADJUDICADO',
+  cancelled: 'CANCELADO',
+};
+
 const AuctionRoom = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { event, loadingEvent } = useSourcingEventDetails(id || null);
-  const { lances, subscribeToBids } = useLicitacaoLances(id || null);
+  // J11-12: a sala lia `licitacao_lances` filtrando por `licitacao_id` com um
+  // `sourcing_events.id` — FK de outra tabela, logo a lista nunca casava. Os lances
+  // do evento moram em `auction_bids.event_id`.
+  const { bids, isLoading: loadingBids, error: bidsError, subscribeToBids } = useAuctionBids(id || null);
   const [timeLeft, setTimeLeft] = useState("");
 
   useEffect(() => {
@@ -65,17 +79,21 @@ const AuctionRoom = () => {
   }, [event?.closes_at]);
 
   const chartData = useMemo(() => {
-    return [...lances].reverse().map(l => ({
-      time: format(new Date(l.created_at || new Date()), 'HH:mm:ss'),
-      value: l.valor_lance,
-      supplier: l.fornecedor?.razao_social
+    return [...bids].reverse().map(b => ({
+      time: format(new Date(b.bid_time), 'HH:mm:ss'),
+      value: b.amount,
+      supplier: b.fornecedor?.razao_social
     }));
-  }, [lances]);
+  }, [bids]);
 
+  // Sem lance nao existe "melhor lance": antes o budget do evento aparecia no lugar,
+  // como se algum fornecedor tivesse ofertado aquele valor.
   const bestBid = useMemo(() => {
-    if (lances.length === 0) return event?.budget_estimate || 0;
-    return lances.reduce((min, l) => l.valor_lance < min ? l.valor_lance : min, Infinity);
-  }, [lances, event?.budget_estimate]);
+    if (bids.length === 0) return null;
+    return bids.reduce((min, b) => (b.amount < min ? b.amount : min), Infinity);
+  }, [bids]);
+
+  const aoVivo = event?.status === 'in_progress';
 
   if (loadingEvent) return <Skeleton className="h-96 w-full" />;
 
@@ -89,7 +107,11 @@ const AuctionRoom = () => {
             </Button>
             <div>
               <div className="flex items-center gap-2">
-                <Badge variant="destructive" className="animate-pulse">AO VIVO</Badge>
+                {aoVivo ? (
+                  <Badge variant="destructive" className="animate-pulse">AO VIVO</Badge>
+                ) : (
+                  <Badge variant="secondary">{STATUS_SALA[event?.status ?? ''] ?? 'SEM STATUS'}</Badge>
+                )}
                 <span className="text-sm font-mono text-muted-foreground">{event?.numero}</span>
               </div>
               <h1 className="text-2xl font-bold">{event?.title}</h1>
@@ -117,10 +139,16 @@ const AuctionRoom = () => {
                   <span className="text-xs font-semibold text-muted-foreground uppercase">Melhor Lance</span>
                 </div>
                 <div className="text-2xl font-bold text-emerald-600">
-                  {bestBid.toLocaleString('pt-BR', { style: 'currency', currency: event?.currency || 'BRL' })}
+                  {bestBid === null
+                    ? '—'
+                    : bestBid.toLocaleString('pt-BR', { style: 'currency', currency: event?.currency || 'BRL' })}
                 </div>
                 <div className="text-[10px] text-muted-foreground mt-1">
-                  Saving de {event?.budget_estimate ? (((event.budget_estimate - bestBid) / event.budget_estimate) * 100).toFixed(1) : 0}% vs Budget
+                  {bestBid === null
+                    ? 'Nenhum lance registrado'
+                    : event?.budget_estimate
+                      ? `Saving de ${(((event.budget_estimate - bestBid) / event.budget_estimate) * 100).toFixed(1)}% vs Budget`
+                      : 'Evento sem budget estimado'}
                 </div>
               </Card>
 
@@ -130,7 +158,7 @@ const AuctionRoom = () => {
                   <span className="text-xs font-semibold text-muted-foreground uppercase">Participantes Ativos</span>
                 </div>
                 <div className="text-2xl font-bold">
-                  {new Set(lances.map(l => l.fornecedor_id)).size}
+                  {new Set(bids.map(b => b.fornecedor_id)).size}
                 </div>
                 <div className="text-[10px] text-muted-foreground mt-1">
                   De {event?.invitations?.length || 0} convidados
@@ -140,13 +168,15 @@ const AuctionRoom = () => {
               <Card className="p-4">
                 <div className="flex items-center gap-3 mb-2">
                   <Gavel className="w-4 h-4 text-purple-600" />
-                  <span className="text-xs font-semibold text-muted-foreground uppercase">Total de Lances</span>
+                  <span className="text-xs font-semibold text-muted-foreground uppercase">Lances Válidos</span>
                 </div>
                 <div className="text-2xl font-bold">
-                  {lances.length}
+                  {bids.length}
                 </div>
                 <div className="text-[10px] text-muted-foreground mt-1">
-                  {lances.length > 0 ? `Último há ${Math.round((new Date().getTime() - new Date(lances[0].created_at || new Date()).getTime()) / 1000)}s` : 'Aguardando lances'}
+                  {bids.length > 0
+                    ? `Último há ${Math.round((new Date().getTime() - new Date(bids[0].bid_time).getTime()) / 1000)}s`
+                    : aoVivo ? 'Aguardando lances' : 'Nenhum lance registrado'}
                 </div>
               </Card>
             </div>
@@ -197,23 +227,35 @@ const AuctionRoom = () => {
                 Ranking e Lances
               </h3>
               <div className="flex-1 overflow-y-auto space-y-3 pr-2 scrollbar-thin">
-                {lances.length > 0 ? (
-                  lances.map((l, i) => (
-                    <div key={l.id} className={`p-3 rounded-lg border flex items-center justify-between transition-all ${i === 0 ? 'bg-emerald-50 border-emerald-200 animate-in fade-in slide-in-from-top-2' : 'bg-muted/30'}`}>
+                {bidsError ? (
+                  <div role="alert" className="h-full flex flex-col items-center justify-center text-center p-6 gap-2">
+                    <AlertTriangle className="w-8 h-8 text-destructive" />
+                    <p className="text-xs font-semibold text-destructive">Não foi possível ler os lances</p>
+                    <p className="text-[10px] text-muted-foreground">{bidsError.message}</p>
+                  </div>
+                ) : loadingBids ? (
+                  <div className="space-y-3">
+                    <Skeleton className="h-14 w-full" />
+                    <Skeleton className="h-14 w-full" />
+                    <Skeleton className="h-14 w-full" />
+                  </div>
+                ) : bids.length > 0 ? (
+                  bids.map((b, i) => (
+                    <div key={b.id} className={`p-3 rounded-lg border flex items-center justify-between transition-all ${i === 0 ? 'bg-emerald-50 border-emerald-200 animate-in fade-in slide-in-from-top-2' : 'bg-muted/30'}`}>
                       <div>
                         <div className="flex items-center gap-2">
-                          {l.valor_lance === bestBid && <Trophy className="w-3 h-3 text-emerald-600" />}
-                          <span className="text-xs font-bold truncate max-w-[100px]">{l.fornecedor?.razao_social}</span>
+                          {b.amount === bestBid && <Trophy className="w-3 h-3 text-emerald-600" />}
+                          <span className="text-xs font-bold truncate max-w-[100px]">{b.fornecedor?.razao_social}</span>
                         </div>
-                        <span className="text-[10px] text-muted-foreground block">{format(new Date(l.created_at || new Date()), 'HH:mm:ss')}</span>
+                        <span className="text-[10px] text-muted-foreground block">{format(new Date(b.bid_time), 'HH:mm:ss')}</span>
                       </div>
                       <div className="text-right">
-                        <span className={`text-sm font-bold ${l.valor_lance === bestBid ? 'text-emerald-600' : ''}`}>
-                          {formatCurrency(l.valor_lance)}
+                        <span className={`text-sm font-bold ${b.amount === bestBid ? 'text-emerald-600' : ''}`}>
+                          {formatCurrency(b.amount)}
                         </span>
-                        {i < lances.length - 1 && (
+                        {i < bids.length - 1 && (
                           <span className="text-[9px] text-muted-foreground block">
-                            -{(((lances[i+1].valor_lance - l.valor_lance) / lances[i+1].valor_lance) * 100).toFixed(1)}%
+                            -{(((bids[i+1].amount - b.amount) / bids[i+1].amount) * 100).toFixed(1)}%
                           </span>
                         )}
                       </div>
@@ -222,19 +264,26 @@ const AuctionRoom = () => {
                 ) : (
                   <div className="h-full flex flex-col items-center justify-center text-center opacity-50 p-6">
                     <Gavel className="w-8 h-8 mb-2" />
-                    <p className="text-xs">Aguardando o primeiro lance dos fornecedores...</p>
+                    <p className="text-xs">
+                      {aoVivo
+                        ? 'Aguardando o primeiro lance dos fornecedores...'
+                        : 'Nenhum lance registrado neste evento.'}
+                    </p>
                   </div>
                 )}
               </div>
             </Card>
 
+            {/* J11-14: o card anterior prometia prorrogacao automatica anti-sniping, que nao
+                existe em lugar nenhum do sistema. Aqui fica so o que o sistema faz hoje. */}
             <Card className="p-4 bg-amber-50 border-amber-200">
               <div className="flex items-start gap-3">
                 <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
                 <div>
-                  <h4 className="text-sm font-bold text-amber-800">Anti-Sniping Ativo</h4>
+                  <h4 className="text-sm font-bold text-amber-800">Encerramento em horário fixo</h4>
                   <p className="text-[10px] text-amber-700 leading-tight mt-1">
-                    Lances nos últimos 60 segundos estenderão o leilão em mais 1 minuto automaticamente.
+                    O leilão encerra no horário marcado. Não há prorrogação automática: lances de
+                    última hora não estendem o prazo.
                   </p>
                 </div>
               </div>
