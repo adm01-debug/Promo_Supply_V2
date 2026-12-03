@@ -89,6 +89,32 @@ Deno.test("prazo invalido vira null em vez de derrubar o insert", () => {
 
 // â”€â”€ Normalizacao de quantidade â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
+Deno.test("valor_estimado da origem vira o valor da solicitacao", () => {
+  const d = buildSolicitacaoDraft(payload({ valor_estimado: 1234.5 }), opts);
+  assertEquals(d.valor_estimado, 1234.5);
+});
+
+Deno.test("valor_total e total servem de apelido quando valor_estimado falta", () => {
+  assertEquals(
+    buildSolicitacaoDraft(payload({ valor_total: "250.00" }), opts).valor_estimado,
+    250,
+  );
+  assertEquals(buildSolicitacaoDraft(payload({ total: 99 }), opts).valor_estimado, 99);
+});
+
+Deno.test("sem valor a origem deixa valor_estimado null, nunca zero", () => {
+  assertEquals(buildSolicitacaoDraft(payload(), opts).valor_estimado, null);
+  assertEquals(buildSolicitacaoDraft(payload({ valor_estimado: 0 }), opts).valor_estimado, null);
+  assertEquals(
+    buildSolicitacaoDraft(payload({ valor_estimado: "abc" }), opts).valor_estimado,
+    null,
+  );
+  assertEquals(
+    buildSolicitacaoDraft(payload({ valor_estimado: -5 }), opts).valor_estimado,
+    null,
+  );
+});
+
 Deno.test("quantidade decimal e arredondada e nunca abaixo de 1", () => {
   assertEquals(buildSolicitacaoDraft(payload({ quantidade: 2.6 }), opts).quantidade, 3);
   assertEquals(buildSolicitacaoDraft(payload({ quantidade: 0.2 }), opts).quantidade, 1);

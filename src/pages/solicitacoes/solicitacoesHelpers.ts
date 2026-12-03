@@ -89,6 +89,7 @@ export const adaptToLegacyFormat = (
   vendedor: nomeDoGestor(sol, nomesDeGestor),
   prazoEntrega: nullishStr(sol.data_necessidade, sol.created_at),
   valorTotal: nullishNum(sol.valor_estimado),
+  triagemMotivo: sol.triagem_motivo ?? null,
   createdAt: sol.created_at,
   organizationName: sol.organization?.name,
   costCenterName: sol.cost_center?.name,
