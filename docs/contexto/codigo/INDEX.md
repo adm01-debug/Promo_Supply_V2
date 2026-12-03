@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9919ef0e77d0fc550e0dfc2f122ca74b2bba6bb9` (2026-12-03T14:44:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cfe4156946c4aa6ff42035b2a7c99c27c4461dd6` (2026-12-03T15:36:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (971), SQL (480), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (972), SQL (480), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1705 |
-| arquivos_codigo | 1048 |
-| linhas_codigo | 203914 |
+| arquivos_total | 1706 |
+| arquivos_codigo | 1049 |
+| linhas_codigo | 204045 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 147 |
 | migrations | 402 |
 | cron_jobs | 80 |
-| testes | 389 |
+| testes | 390 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 102 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (80), src/features (33)
 - hooks: src/hooks (62), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (283), co-localizado (*.test) (49), outro (47)
+- testes: co-localizado (__tests__) (284), co-localizado (*.test) (49), outro (47)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -324,13 +324,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (193)
+- docs/qa/05-PROGRESSO.md (192)
 - AGENTS.md (57)
 - src/integrations/supabase/types.ts (18)
 - bun.lock (12)
 - package.json (11)
-- src/pages/solicitacoes/Solicitacoes.tsx (11)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
+- src/pages/solicitacoes/Solicitacoes.tsx (10)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/features/pedidos/hooks/usePedidos.ts (9)
 - src/hooks/useApprovalWorkflow.ts (9)
@@ -409,6 +409,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `cfe4156` Merge pull request #698 from adm01-debug/claude/fix-seguranca-kpi-alerta-261203-1300
+- 2026-12-03 `1b70393` fix(seguranca): dizer por que os indicadores nao aparecem, e corrigir o comentario
 - 2026-12-03 `9919ef0` fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)
 - 2026-12-03 `c4b62be` docs(agentes): AGENTS.md volta a dizer a verdade sobre o ledger de migrations (#696)
 - 2026-12-03 `312d98f` fix(acompanhamento): quadro volta a avancar pedido e a coluna de pagamento enche (substitui #684) (#691)
@@ -422,8 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `844fa90` docs(qa): registra a reverificacao dos 107 cenarios Alta da matriz (#676)
 - 2026-12-03 `72bd60b` fix(workflow): a edge passa a tratar approve_step, que o contrato ja declarava (#674)
 - 2026-12-03 `b088cc6` fix(cotacao): sugestao estrategica da IA passa a gravar a cotacao escolhida (#671)
-- 2026-12-03 `2b6d008` fix(solicitacoes): acao do swipe deixa de confirmar aprovacao que nao gravava (#668)
-- 2026-12-03 `4a5347d` security(db): fecha o apagamento da trilha de auditoria de orcamento e financeira (#663)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2642,7 +2642,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -5441,7 +5441,7 @@
     "Seguranca"
    ],
    "export_default": "Seguranca",
-   "linhas": 315,
+   "linhas": 345,
    "dominio": "pages/seguranca",
    "hooks_locais": [
     "useAuth",

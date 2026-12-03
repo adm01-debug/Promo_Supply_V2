@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 659,
- "arestas": 2943,
+ "arestas": 2944,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 20
+   "importado_por": 21
   },
   {
    "arquivo": "src/components/ui/switch.tsx",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9919ef0e77d0fc550e0dfc2f122ca74b2bba6bb9",
+  "commit": "cfe4156946c4aa6ff42035b2a7c99c27c4461dd6",
   "branch": "main",
-  "data_commit": "2026-12-03T14:44:44-03:00",
+  "data_commit": "2026-12-03T15:36:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "cfe4156",
+    "data": "2026-12-03",
+    "assunto": "Merge pull request #698 from adm01-debug/claude/fix-seguranca-kpi-alerta-261203-1300"
+   },
+   {
+    "sha": "1b70393",
+    "data": "2026-12-03",
+    "assunto": "fix(seguranca): dizer por que os indicadores nao aparecem, e corrigir o comentario"
+   },
    {
     "sha": "9919ef0",
     "data": "2026-12-03",
@@ -121,19 +131,9 @@
     "sha": "c7aa3da",
     "data": "2026-12-02",
     "assunto": "test(regressao): guarda as quatro correcoes desta sessao que subiram sem teste (#675)"
-   },
-   {
-    "sha": "cb876d3",
-    "data": "2026-12-02",
-    "assunto": "fix(contratos): nao diz que gerou o PDF quando o navegador bloqueia a janela (#667)"
-   },
-   {
-    "sha": "300e5f3",
-    "data": "2026-12-02",
-    "assunto": "fix(ordem): bloqueia desconto maior que o subtotal na emissao da ordem (#665)"
    }
   ],
-  "arquivos_mudados_7d": 381,
+  "arquivos_mudados_7d": 371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 193
+    "mudancas": 192
    },
    {
     "pasta": "src/components/ui",
@@ -188,18 +188,18 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/pages/solicitacoes",
-    "mudancas": 24
+    "pasta": "src/components/security",
+    "mudancas": 23
    },
    {
-    "pasta": "src/components/security",
+    "pasta": "src/pages/historico",
     "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 193
+    "mudancas": 192
    },
    {
     "arquivo": "AGENTS.md",
@@ -218,11 +218,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 11
+    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "mudancas": 10
    },
    {
-    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 10
    },
    {
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/pedidos/Pedidos.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 7
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "src/pages/historico/HistoricoCompras.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/pedidos/Pedidos.tsx",
     "mudancas": 7
    },
    {
@@ -310,13 +310,17 @@
    {
     "autor": "dependabot[bot]",
     "commits": 6
+   },
+   {
+    "autor": "Joaquim Ataides",
+    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 1705,
-  "arquivos_codigo": 1048,
-  "linhas_codigo": 203914,
+  "arquivos_total": 1706,
+  "arquivos_codigo": 1049,
+  "linhas_codigo": 204045,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +332,7 @@
   "tabelas": 147,
   "migrations": 402,
   "cron_jobs": 80,
-  "testes": 389,
+  "testes": 390,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 102
@@ -455,8 +459,8 @@
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 177,
-   "linhas": 39305
+   "arquivos": 178,
+   "linhas": 39436
   },
   "src/routes": {
    "arquivos": 2,

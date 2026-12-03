@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (283)",
+   "co-localizado (__tests__) (284)",
    "co-localizado (*.test) (49)",
    "outro (47)"
   ],
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Merge pull request #698 from adm01-debug/claude/fix-seguranca-kpi-alerta-261203-1300",
+   "fix(seguranca): dizer por que os indicadores nao aparecem, e corrigir o comentario",
    "fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)",
    "docs(agentes): AGENTS.md volta a dizer a verdade sobre o ledger de migrations (#696)",
-   "fix(acompanhamento): quadro volta a avancar pedido e a coluna de pagamento enche (substitui #684) (#691)",
-   "fix(fiscal): totais da nota vem de ICMSTot, data respeita o fuso e campo fiscal so aceita digito (substitui #683) (#690)",
-   "fix(auth): falha de leitura secundaria nao tranca o sistema inteiro (substitui #677) (#689)"
+   "fix(acompanhamento): quadro volta a avancar pedido e a coluna de pagamento enche (substitui #684) (#691)"
   ]
  },
  "pr_template": null,

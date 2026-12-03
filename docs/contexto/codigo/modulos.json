@@ -6992,8 +6992,8 @@
   {
    "modulo": "pages/seguranca",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 315,
+   "testes": 1,
+   "linhas": 345,
    "itens_menu": [],
    "telas": [
     "/seguranca"

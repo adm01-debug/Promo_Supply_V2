@@ -3446,6 +3446,7 @@
    "src/components/security/RateLimitDashboard.tsx",
    "src/components/security/SecurityLogsPanel.tsx",
    "src/components/settings/TourSettingsPanel.tsx",
+   "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/tabs.tsx",

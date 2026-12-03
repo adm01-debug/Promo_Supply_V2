@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 389,
+ "total": 390,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 371
+  "unit": 372
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 283
+   "arquivos": 284
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2853,6 +2853,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/pages/seguranca/__tests__/Seguranca.kpiAdmin.test.tsx",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/pages/seguranca/Seguranca.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
    "tipo": "unit",
    "linhas": 157,
@@ -3743,6 +3752,7 @@
   "src/pages/recebimento/pedidoComplementar.ts": 1,
   "src/pages/recebimento/recebimentoHelpers.ts": 3,
   "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts": 1,
+  "src/pages/seguranca/Seguranca.tsx": 1,
   "src/pages/solicitacoes/Solicitacoes.tsx": 1,
   "src/pages/solicitacoes/solicitacoesHelpers.ts": 1,
   "src/routes/papeisPorRota.ts": 1,
@@ -3799,8 +3809,7 @@
    "src/pages/admin/StorageMigration.tsx",
    "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
    "src/pages/dev/XbzNetworkPanelHarness.tsx",
-   "src/pages/kanban/KanbanWorkflow.tsx",
-   "src/pages/seguranca/Seguranca.tsx"
+   "src/pages/kanban/KanbanWorkflow.tsx"
   ],
   "hooks": [
    "src/components/compras/sla-analysis/useSupplierSlaData.ts",

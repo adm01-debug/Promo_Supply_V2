@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `9919ef0e77` · branch `main` · 2026-12-03 17:45 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `cfe4156946` · branch `main` · 2026-12-03 18:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2576,7 +2576,7 @@ _nenhum item encontrado_
 | Erro ao excluir:  | `src/hooks/useFornecedores.ts` |
 | Fornecedor com historico nao pode ser excluido: ${dependentes             .map((item) =>  | `src/hooks/useFornecedores.ts` |
 | Nao foi possivel conferir o historico do fornecedor. Exclusao cancelada. | `src/hooks/useFornecedores.ts` |
-| … +327 linhas — lista completa em `context.json` | |
+| … +328 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2597,7 +2597,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4029 testes em 334 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4034 testes em 335 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2840,6 +2840,7 @@ _nenhum item encontrado_
 | `src/pages/pagamentos/__tests__/pagamentosStatusBanco.test.tsx` | 5 | Pagamentos - os 7 status do CHECK aparecem na tela (J7-16 e J7-17) · pagamento  · pagamento  · a aba CANCELADOS lista o pagamento cancelado com o badge CANCELADO … |
 | `src/pages/portal-fornecedor/__tests__/PortalFornecedor.convite.test.tsx` | 5 | PortalFornecedor: convite de fornecedor (etapa 039 / SEC-06) · mantem o convite desabilitado e explica o motivo · nao chama signInWithOtp, entao nao cria usuario no GoTrue · quando o convite for liberado, mantem shouldCreateUser: false e nao cria usuario novo … |
 | `src/pages/recebimento/__tests__/recebimentoOfflineA11y.test.tsx` | 5 | RecebimentoOffline - selecao de pedido acessivel por teclado · seleciona o pedido no clique · seleciona o pedido com Enter · seleciona o pedido com a barra de espaco … |
+| `src/pages/seguranca/__tests__/Seguranca.kpiAdmin.test.tsx` | 5 | Central de Seguranca / KPIs so para quem tem acesso aos dados (J15-03) · nao mostra numero de seguranca para usuario sem permissao · explica por que os indicadores nao aparecem, em vez de so sumir · para admin nao aparece o aviso, so os numeros … |
 | `src/services/__tests__/auditService.semEmpresa.test.ts` | 5 | auditService.logAction sem empresa vinculada (J13-10) · nao inventa tenant zerado quando current_tenant_id devolve null · avisa o usuario e registra o erro em vez de falhar calado · avisa quando o insert e rejeitado pelo banco … |
 | `src/tests/integration/contract-testing.test.ts` | 5 | Edge Function Contract Validation · should validate a correct negotiation payload · should reject negotiation payload without cotacoes · should reject solicitacao with a malformed UUID … |
 | `src/tests/regras/contratoComparaUuid.test.ts` | 5 | %s compara uuid com uuid (QA J5-02) · a definicao que vale nao tem o cast ::text na comparacao · a comparacao com contracts.supplier_id continua existindo (a regra nao foi desligada) · a migration prova no apply o que mudou (AGENTS.md) … |
@@ -2900,8 +2901,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx` | 3 | usePrefetch · solicitacoes (HK-01) · preenche a chave que a listagem consome, com o formato { data, totalCount } · nao grava mais a chave curta de 13 posicoes |
 | `src/hooks/__tests__/usePurchaseHistory.slaPorPedido.test.tsx` | 3 | usePurchaseHistory — SLA e desconto contados por pedido · conta entregas por pedido, filtra status e declara o que foi descartado · sem pedido entregue com as duas datas, onTimeRateMeasured é null (não 0%) |
 | `src/hooks/__tests__/useRealPushNotifications.test.tsx` | 3 | useRealPushNotifications — aviso honesto de push (etapa 288) · sem VITE_VAPID_PUBLIC_KEY nao anuncia sucesso · com a chave publica e inscricao existente anuncia sucesso |
-| `src/hooks/__tests__/useSecurityLogs.terminateOthers.test.tsx` | 3 | terminateOtherSessions (QA 037) · revoga as outras sessoes no GoTrue e preserva a linha deste dispositivo · apaga todas as linhas do usuario quando este navegador nao tem registro |
-| … +34 linhas — lista completa em `context.json` | | |
+| … +35 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
