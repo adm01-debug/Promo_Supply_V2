@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1bf5c1b12fa8e047d4a95e4d83faf4f85764a620",
+  "sha": "4a5347dafd945bff71e09315eb2c330e9d79c208",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 14:02 UTC",
-  "files_total": 1682,
-  "code_files": 1506,
-  "code_lines": 242744,
+  "generated_at": "2026-12-03 14:03 UTC",
+  "files_total": 1684,
+  "code_files": 1508,
+  "code_lines": 242843,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "96ec6d903943b82d",
+ "facts_hash": "67af6fde0e16d660",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 485,
-   ".sql": 476,
+   ".sql": 478,
    ".tsx": 466,
    ".mjs": 71,
    ".py": 5,
@@ -26261,6 +26261,7 @@
    "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
    "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql",
    "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
+   "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -26318,6 +26319,7 @@
    "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
    "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql",
    "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql",
+   "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -30788,6 +30790,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "budget_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "budget_audit_logs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "financial_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "financial_audit_logs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -31097,6 +31131,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, delete, truncate",
+    "object": "budget_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, delete, truncate",
+    "object": "budget_audit_logs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, delete, truncate",
+    "object": "financial_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, delete, truncate",
+    "object": "financial_audit_logs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
    }
   ],
   "raises": [
@@ -36598,8 +36664,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 399,
-   "lines": 36295,
+   "files": 400,
+   "lines": 36371,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36690,8 +36756,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 57,
-   "lines": 3863,
+   "files": 58,
+   "lines": 3886,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -36754,7 +36820,8 @@
     "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql",
     "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql",
     "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql",
-    "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql"
+    "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql",
+    "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
    ]
   },
   {
@@ -92683,6 +92750,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "budget_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "budget_audit_logs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "financial_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "financial_audit_logs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -92992,6 +93091,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20261202020000_revert_sla_dos_scanners_vem_do_agendamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, delete, truncate",
+    "object": "budget_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, delete, truncate",
+    "object": "budget_audit_logs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, delete, truncate",
+    "object": "financial_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, delete, truncate",
+    "object": "financial_audit_logs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
    }
   ],
   "guards": [
@@ -128772,6 +128903,10 @@
    "path": "supabase/migrations/20261203010000_congelamento_fiscal_imutavel.sql",
    "lines": 262
   },
+  "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql": {
+   "path": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
+   "lines": 76
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -129095,6 +129230,10 @@
    "path": "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql",
    "lines": 23
   },
+  "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql": {
+   "path": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql",
+   "lines": 23
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -129331,10 +129470,21 @@
   }
  },
  "git": {
-  "sha": "1bf5c1b12fa8e047d4a95e4d83faf4f85764a620",
+  "sha": "4a5347dafd945bff71e09315eb2c330e9d79c208",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "4a5347d",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "security(db): fecha o apagamento da trilha de auditoria de orcamento e financeira (#663)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
+     "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
+    ]
+   },
    {
     "sha": "1bf5c1b",
     "date": "2026-12-03",
@@ -129693,20 +129843,6 @@
      "supabase/migrations/20261202050000_concluida_nao_prende_orcamento.sql",
      "supabase/rollbacks/20261202050000_revert_concluida_nao_prende_orcamento.sql"
     ]
-   },
-   {
-    "sha": "85077aa",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(banco): replay do historico volta a funcionar e as 2 ultimas leituras globais de public sao fechadas (#644)",
-    "files": [
-     "AGENTS.md",
-     "src/tests/security/rls-tenant-isolation-restrictive.test.ts",
-     "supabase/functions/run-audit/rls_test.ts",
-     "supabase/migrations/20261128180000_rls_logs_arquivo_tenant.sql",
-     "supabase/migrations/20261202040000_fecha_policies_globais.sql",
-     "supabase/rollbacks/20261202040000_revert_fecha_policies_globais.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -129747,8 +129883,12 @@
     2
    ],
    [
-    "supabase/migrations/20261202040000_fecha_policies_globais.sql",
-    2
+    "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql",
+    1
    ],
    [
     "src/components/compras/DigitalSignature.tsx",
@@ -129784,10 +129924,6 @@
    ],
    [
     "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
-    1
-   ],
-   [
-    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
     1
    ]
   ]

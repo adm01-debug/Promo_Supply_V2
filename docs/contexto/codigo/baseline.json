@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1bf5c1b12fa8e047d4a95e4d83faf4f85764a620",
+  "commit": "4a5347dafd945bff71e09315eb2c330e9d79c208",
   "branch": "main",
-  "data_commit": "2026-12-03T11:01:30-03:00",
+  "data_commit": "2026-12-03T11:02:21-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "4a5347d",
+    "data": "2026-12-03",
+    "assunto": "security(db): fecha o apagamento da trilha de auditoria de orcamento e financeira (#663)"
+   },
    {
     "sha": "1bf5c1b",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "5ec9e2e",
     "data": "2026-12-02",
     "assunto": "chore(repo): ignora os worktrees transitorios do agente (#649)"
-   },
-   {
-    "sha": "29c9403",
-    "data": "2026-12-01",
-    "assunto": "chore(db): sincronizar types.ts com o banco (#642)"
    }
   ],
-  "arquivos_mudados_7d": 369,
+  "arquivos_mudados_7d": 371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 207
+    "mudancas": 206
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 72
+    "mudancas": 70
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 207
+    "mudancas": 206
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1681,
+  "arquivos_total": 1683,
   "arquivos_codigo": 1028,
   "linhas_codigo": 200640,
   "rotas": 56,
@@ -326,7 +326,7 @@
   "hooks": 95,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 399,
+  "migrations": 400,
   "cron_jobs": 80,
   "testes": 371,
   "workflows": 15,
