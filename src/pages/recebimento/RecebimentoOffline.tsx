@@ -36,6 +36,8 @@ import {
   aplicarStatusRecebimento,
   buildReceivingObservation,
   gravarItensRecebidos,
+  falhaDefinitiva,
+  resumoDaFila,
 } from "./recebimentoHelpers";
 import type { CamposStatusPedido } from "./recebimentoHelpers";
 import { createComplementaryOrder } from "./pedidoComplementar";
@@ -43,13 +45,44 @@ import { createComplementaryOrder } from "./pedidoComplementar";
 const atualizarPedido = async (pedidoId: string, campos: CamposStatusPedido) =>
   await supabase.from("pedidos").update(campos).eq("id", pedidoId);
 
-/** `.select("id")` devolve as linhas afetadas: 0 linhas = a RLS filtrou em silencio. */
-const atualizarItem = async (itemId: string, quantidade: number) =>
-  await supabase
+/**
+ * `.select("id")` devolve as linhas afetadas: 0 linhas = a RLS filtrou em silencio.
+ *
+ * `quantidadeBase` e a quantidade que estava no banco quando a conferencia abriu. Com
+ * ela o UPDATE vira compare-and-set: se outro recebedor gravou nesse meio tempo, o
+ * filtro nao casa, 0 linhas voltam e a contagem dele fica no banco. Sem a trava, o
+ * valor absoluto da tela apagava a quantidade do outro conferente (o ultimo a salvar
+ * vencia) e `pedido_itens` nao esta na publication do realtime, entao nenhuma das duas
+ * telas via a gravacao da outra.
+ */
+const atualizarItem = async (
+  itemId: string,
+  quantidade: number,
+  quantidadeBase?: number | null,
+) => {
+  const alvo = supabase
     .from("pedido_itens")
     .update({ quantidade_recebida: quantidade })
-    .eq("id", itemId)
-    .select("id");
+    .eq("id", itemId);
+  // O compare-and-set tem de ser IDEMPOTENTE: a linha que ja esta no valor alvo
+  // tambem casa. Sem isso, a fila offline travava para sempre --
+  // `gravarItensRecebidos` reprocessa a entrada do primeiro item e com a
+  // `quantidade_base` original, entao o item que a propria entrada ja gravou na
+  // tentativa anterior nao casava mais, voltavam 0 linhas, a funcao retornava no
+  // PRIMEIRO item e nunca alcancava o que faltava: a quantidade e as observacoes
+  // do restante nunca chegavam ao banco e o pedido nao avancava de status.
+  // Aceitar o alvo nao reabre a corrida entre conferentes: se outro gravou um
+  // valor DIFERENTE, o filtro continua nao casando.
+  const comTrava =
+    quantidadeBase === undefined
+      ? alvo
+      : quantidadeBase === null
+        ? alvo.or(`quantidade_recebida.is.null,quantidade_recebida.eq.${quantidade}`)
+        : alvo.or(
+            `quantidade_recebida.eq.${quantidadeBase},quantidade_recebida.eq.${quantidade}`,
+          );
+  return await comTrava.select("id");
+};
 
 export default function RecebimentoOffline() {
   const { user } = useAuth();
@@ -192,6 +225,8 @@ export default function RecebimentoOffline() {
         item_id: item.id,
         quantidade_recebida: receivedQty[item.id] || 0,
         observacao: itemNotes[item.id] || "",
+        // Base do compare-and-set: o que o banco tinha quando este pedido foi aberto.
+        quantidade_base: item.quantidade_recebida ?? null,
       })),
       observacao_geral: generalNote,
       timestamp: new Date().toISOString(),
@@ -204,10 +239,21 @@ export default function RecebimentoOffline() {
         if (erroItens) {
           // A RLS filtra em silencio e o supabase-js nao lanca: guarda a entrada para
           // o sync tentar de novo em vez de anunciar recebimento registrado.
-          const entries = [...offlineEntries, entry];
+          const definitiva = falhaDefinitiva(erroItens);
+          const entries = [
+            ...offlineEntries,
+            definitiva ? { ...entry, bloqueada: { motivo: erroItens, em: new Date().toISOString() } } : entry,
+          ];
           saveOfflineEntries(entries);
           setOfflineEntries(entries);
           toast.warning(`Recebimento nao registrado: ${erroItens}`);
+          // A mensagem manda recarregar o pedido; fazer isso aqui, senao o
+          // formulario (e o `orders` em memoria) seguem com a base velha e o
+          // proximo clique falha igual -- so um F5 resolvia.
+          if (definitiva) {
+            setSelectedOrder(null);
+            fetchOrders();
+          }
           setSaving(false);
           return;
         }
@@ -240,6 +286,10 @@ export default function RecebimentoOffline() {
           const result = await createComplementaryOrder(selectedOrder, receivedQty);
           if (result.created) {
             toast.info(`Pedido complementar ${result.numero} criado com ${result.itemCount} item(ns) pendente(s)`);
+          } else if (result.reason === "duplicate") {
+            toast.warning(
+              `Pedido complementar nao gerado: o saldo deste pedido ja virou o complementar ${result.numero ?? "existente"}`,
+            );
           } else if (result.reason === "no-tenant") {
             toast.warning("Pedido complementar nao gerado: pedido original sem empresa definida");
           } else if (result.reason === "error") {
@@ -267,35 +317,72 @@ export default function RecebimentoOffline() {
     setSaving(false);
   }, [selectedOrder, receivedQty, itemNotes, generalNote, isOnline, isComplete, totalReceived, offlineEntries, fetchOrders, generateComplementary]);
 
+  /**
+   * Dados minimos do pedido para o sync: quantidade pedida (para decidir o status) e
+   * observacoes atuais (o recebimento acrescenta em vez de substituir).
+   */
+  const buscarPedidoParaSync = useCallback(async (pedidoId: string) => {
+    const { data, error } = await supabase
+      .from("pedidos")
+      .select("status, observacoes, pedido_itens(id, quantidade)")
+      .eq("id", pedidoId)
+      .maybeSingle();
+    if (error || !data) return null;
+    return {
+      status: data.status as string,
+      observacoes: (data.observacoes as string | null) ?? null,
+      itens: ((data.pedido_itens || []) as Array<{ id: string; quantidade: number }>).map(i => ({
+        id: i.id,
+        quantidade: i.quantidade,
+      })),
+    };
+  }, []);
+
   // Auto-sync when coming back online
   const syncOfflineEntries = useCallback(async () => {
-    const unsynced = offlineEntries.filter(e => !e.synced);
+    // Entrada bloqueada nao entra na tentativa: a base dela nunca volta a casar,
+    // entao insistir so repetiria o mesmo erro e manteria a fila crescendo.
+    const unsynced = offlineEntries.filter(e => !e.synced && !e.bloqueada);
     if (unsynced.length === 0 || !isOnline) return;
 
     setSyncing(true);
     let syncedCount = 0;
+    let bloqueadasAgora = 0;
 
     for (const entry of unsynced) {
       try {
         const erroItens = await gravarItensRecebidos(entry.items, atualizarItem);
         if (erroItens) throw new Error(erroItens);
 
-        const order = orders.find(o => o.id === entry.pedido_id);
-        // Sem o pedido em memoria nao da para comparar quantidade pedida x recebida:
-        // nesse caso o status fica como esta em vez de arriscar um "entregue".
-        const newStatus = order
-          ? statusFromReceived(order.itens, Object.fromEntries(entry.items.map(i => [i.item_id, i.quantidade_recebida])))
-          : undefined;
+        const emMemoria = orders.find(o => o.id === entry.pedido_id);
+        // O sync roda na montagem, quando `orders` ainda esta vazio (fetchOrders e
+        // assincrono): sem buscar o pedido no banco o bloco abaixo era pulado e a
+        // entrada era marcada como sincronizada com as observacoes e o status perdidos.
+        const pedido = emMemoria
+          ? {
+              status: emMemoria.status,
+              observacoes: emMemoria.observacoes ?? null,
+              itens: emMemoria.itens as Array<{ id: string; quantidade: number }>,
+            }
+          : await buscarPedidoParaSync(entry.pedido_id);
+        if (!pedido) {
+          throw new Error(`Pedido ${entry.pedido_numero} nao encontrado para gravar status e observacoes`);
+        }
+
+        const newStatus = statusFromReceived(
+          pedido.itens,
+          Object.fromEntries(entry.items.map(i => [i.item_id, i.quantidade_recebida])),
+        );
         if (newStatus) {
           const erroStatus = await aplicarStatusRecebimento(
             atualizarPedido,
             entry.pedido_id,
-            (order as PendingOrder).status,
+            pedido.status,
             newStatus,
             buildReceivingObservation(
               Object.fromEntries(entry.items.map(i => [i.item_id, i.observacao])),
               entry.observacao_geral,
-              order?.observacoes ?? null,
+              pedido.observacoes,
             ),
           );
           if (erroStatus) throw new Error(erroStatus);
@@ -304,21 +391,40 @@ export default function RecebimentoOffline() {
         entry.synced = true;
         syncedCount++;
       } catch (err: unknown) {
-        // Will retry next time
+        const motivo = err instanceof Error ? err.message : 'Erro desconhecido';
+        // Falha definitiva marca a entrada: ela sai do laco de tentativas e passa a
+        // aparecer na tela com o motivo, em vez de ficar na fila para sempre
+        // recebendo "tente sincronizar de novo".
+        if (falhaDefinitiva(motivo)) {
+          entry.bloqueada = { motivo, em: new Date().toISOString() };
+          bloqueadasAgora++;
+        }
       }
     }
 
-    // Sem nenhuma entrada sincronizada nada muda: reescrever o array aqui
-    // re-dispararia o efeito de sync em laco enquanto o status falhar.
-    if (syncedCount > 0) {
+    // Sem nada sincronizado NEM bloqueado nada muda: reescrever o array aqui
+    // re-dispararia o efeito de sync em laco enquanto a falha for transitoria.
+    if (syncedCount > 0 || bloqueadasAgora > 0) {
       saveOfflineEntries(offlineEntries);
       setOfflineEntries([...offlineEntries]);
-
+    }
+    if (syncedCount > 0) {
       toast.success(`${syncedCount} recebimento(s) sincronizado(s)!`);
       fetchOrders();
     }
+    // Dois grupos, dois avisos: insistir resolve o primeiro e nunca o segundo.
+    const aindaNaFila = unsynced.length - syncedCount - bloqueadasAgora;
+    if (aindaNaFila > 0) {
+      toast.warning(`${aindaNaFila} recebimento(s) ainda na fila — tente sincronizar de novo`);
+    }
+    if (bloqueadasAgora > 0) {
+      toast.error(
+        `${bloqueadasAgora} recebimento(s) nao podem mais sincronizar: a conferencia precisa ser refeita na tela. Veja o motivo na lista abaixo.`,
+      );
+      fetchOrders();
+    }
     setSyncing(false);
-  }, [offlineEntries, isOnline, fetchOrders, orders]);
+  }, [offlineEntries, isOnline, fetchOrders, orders, buscarPedidoParaSync]);
 
   useEffect(() => {
     if (isOnline && offlineEntries.some(e => !e.synced)) {
@@ -326,7 +432,20 @@ export default function RecebimentoOffline() {
     }
   }, [isOnline, syncOfflineEntries, offlineEntries]);
 
-  const unsyncedCount = offlineEntries.filter(e => !e.synced).length;
+  const { pendentes: unsyncedCount, bloqueadas: bloqueadasCount } = resumoDaFila(offlineEntries);
+  const entradasBloqueadas = offlineEntries.filter(e => !e.synced && e.bloqueada);
+
+  /**
+   * Descarte de entrada travada. So o conferente faz isso, e so depois de ver o
+   * motivo: a entrada guarda uma conferencia que nao chegou ao pedido, logo apagar
+   * sozinho seria perder contagem de material recebido.
+   */
+  const descartarEntrada = useCallback((timestamp: string) => {
+    const restantes = offlineEntries.filter(e => e.timestamp !== timestamp);
+    saveOfflineEntries(restantes);
+    setOfflineEntries(restantes);
+    toast.info("Conferencia descartada da fila. Refaca o recebimento deste pedido na tela.");
+  }, [offlineEntries]);
 
   return (
     
@@ -348,6 +467,11 @@ export default function RecebimentoOffline() {
                 {unsyncedCount} pendente{unsyncedCount > 1 ? "s" : ""}
               </Badge>
             )}
+            {bloqueadasCount > 0 && (
+              <Badge variant="outline" className="text-destructive border-destructive/30">
+                {bloqueadasCount} travada{bloqueadasCount > 1 ? "s" : ""}
+              </Badge>
+            )}
             {isOnline && unsyncedCount > 0 && (
               <Button size="sm" variant="outline" onClick={syncOfflineEntries} disabled={syncing}>
                 {syncing ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
@@ -356,6 +480,39 @@ export default function RecebimentoOffline() {
             )}
           </div>
         </div>
+
+        {entradasBloqueadas.length > 0 && (
+          <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 space-y-2">
+            <p className="text-sm font-medium text-destructive">
+              {entradasBloqueadas.length} conferencia(s) nao podem mais sincronizar
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Tentar de novo nao resolve: o pedido mudou no banco desde a conferencia. Refaca o
+              recebimento na tela e depois descarte a entrada travada.
+            </p>
+            <ul className="space-y-2">
+              {entradasBloqueadas.map(entrada => (
+                <li
+                  key={entrada.timestamp}
+                  className="flex items-start justify-between gap-3 rounded border border-destructive/20 bg-background p-2"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">Pedido {entrada.pedido_numero}</p>
+                    <p className="text-xs text-muted-foreground break-words">{entrada.bloqueada?.motivo}</p>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="shrink-0"
+                    onClick={() => descartarEntrada(entrada.timestamp)}
+                  >
+                    Descartar
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <PageHeader
           title="Recebimento de Materiais"

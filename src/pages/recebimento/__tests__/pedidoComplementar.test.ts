@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { createComplementaryOrder } from "../pedidoComplementar";
+import { createComplementaryOrder, complementaryObservation } from "../pedidoComplementar";
 import { buildPendingLines, defaultForecastDate } from "../recebimentoHelpers";
 import type { PendingOrder } from "../recebimentoHelpers";
 
@@ -14,6 +14,11 @@ import type { PendingOrder } from "../recebimentoHelpers";
 const estado = vi.hoisted(() => ({
   original: null as Record<string, unknown> | null,
   pedidoInserts: [] as Record<string, unknown>[],
+  /** Complementar que a busca por `observacoes` encontra (J6-20). */
+  complementarExistente: null as { numero: string } | null,
+  filtrosLike: [] as string[],
+  /** Filtros `.neq(coluna, valor)` aplicados na busca de duplicidade. */
+  filtrosNeq: [] as [string, string][],
 }));
 
 vi.mock("@/integrations/supabase/client", () => {
@@ -22,6 +27,16 @@ vi.mock("@/integrations/supabase/client", () => {
     Object.assign(api, {
       select: () => api,
       eq: () => api,
+      like: (_coluna: string, padrao: string) => {
+        estado.filtrosLike.push(padrao);
+        return api;
+      },
+      neq: (coluna: string, valor: string) => {
+        estado.filtrosNeq.push([coluna, valor]);
+        return api;
+      },
+      limit: () => api,
+      maybeSingle: () => Promise.resolve({ data: estado.complementarExistente, error: null }),
       delete: () => api,
       insert: (payload: unknown) => {
         if (table === "pedidos") estado.pedidoInserts.push(payload as Record<string, unknown>);
@@ -106,6 +121,9 @@ describe("createComplementaryOrder", () => {
   beforeEach(() => {
     estado.original = { ...PEDIDO_ORIGINAL };
     estado.pedidoInserts.length = 0;
+    estado.complementarExistente = null;
+    estado.filtrosLike.length = 0;
+    estado.filtrosNeq.length = 0;
   });
 
   it("copia organization_id e tenant_id do pedido original", async () => {
@@ -117,6 +135,35 @@ describe("createComplementaryOrder", () => {
       organization_id: "org-1",
       tenant_id: "tenant-1",
       valor_total: 12,
+    });
+  });
+
+  // J6-20: salvar duas vezes o mesmo recebimento parcial gerava um segundo pedido com o
+  // mesmo saldo -- a empresa comprava o dobro e o fornecedor recebia duas ordens.
+  it("nao gera um segundo complementar quando o saldo do pedido ja virou um", async () => {
+    estado.complementarExistente = { numero: "PED-901" };
+
+    const resultado = await createComplementaryOrder(pedidoEmRecebimento(), { A: 4 });
+
+    expect(resultado).toEqual({ created: false, reason: "duplicate", numero: "PED-901" });
+    expect(estado.pedidoInserts).toHaveLength(0);
+    expect(estado.filtrosLike).toContain(`${complementaryObservation("PED-1")}%`);
+  });
+
+  // `cancelado` e so um status: a linha fica na tabela. Sem excluir esse status da
+  // busca, um complementar cancelado (fornecedor recusou o saldo) bloqueava para
+  // sempre a geracao de um novo, e o aviso citava um pedido que ninguem atenderia.
+  it("ignora complementar cancelado ao procurar duplicidade", async () => {
+    await createComplementaryOrder(pedidoEmRecebimento(), { A: 4 });
+
+    expect(estado.filtrosNeq).toContainEqual(["status", "cancelado"]);
+  });
+
+  it("grava a marca que a busca de duplicidade usa", async () => {
+    await createComplementaryOrder(pedidoEmRecebimento(), { A: 4 });
+
+    expect(estado.pedidoInserts[0]).toMatchObject({
+      observacoes: complementaryObservation("PED-1"),
     });
   });
 
