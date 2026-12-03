@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `07f873e249` · branch `main` · 2026-12-03 14:38 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `480f93e83e` · branch `main` · 2026-12-03 14:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1583,6 +1583,10 @@ _nenhum item encontrado_
   ```
   if (valor === null || valor === undefined || valor === "") return null; const numero = Number(valor); return Number.isFinite(numero) ? numero : null;
   ```
+- **serieValida(valor: string)** — `src/pages/documentos/leituraXmlFiscal.ts`
+  ```
+  somenteDigitos(valor, 3);
+  ```
 - **GerarOrdem()** — `src/pages/gerar-ordem/GerarOrdem.tsx`
   ```
   { const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get("solicitacao"); const cotacaoId = searchParams.get("cotacao"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(""); const [mensagemEmail, setMensagemEmail] = useState(""); const [assuntoEm
@@ -2583,7 +2587,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (3998 testes em 330 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4014 testes em 331 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2672,6 +2676,7 @@ _nenhum item encontrado_
 | `src/features/layout/components/sla-settings/__tests__/knownSuppliers.test.ts` | 16 | KNOWN_SUPPLIERS · is an array · has 6 supplier entries · every entry has id and name strings … |
 | `src/features/layout/transitions/__tests__/presets.test.ts` | 16 | PRESETS · has exactly 12 entries · covers all TransitionName values · every preset has initial, animate, exit, and transition … |
 | `src/lib/__tests__/safeDisplay.test.ts` | 16 | safeDisplay · retorna string original quando cabe no limite · trunca com ellipsis padrão respeitando o limite total · aceita ellipsis customizado … |
+| `src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx` | 16 | import de XML fiscal recusa arquivo que nao e NF-e (QA J7-26) · XML sem nNF nao grava nada e explica o que faltou · arquivo qualquer renomeado para .xml nao entra no acervo · XML sem chave de 44 digitos e sem valor total nao entra como validada … |
 | `scripts/lib/seguranca-processo.test.mjs` | 15 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · resolverExecutavel pula diretorio homonimo e arquivo sem permissao de execucao, como o shell · resolverExecutavel devolve caminho absoluto mesmo com entrada relativa no PATH … |
 | `src/features/auth/__tests__/ProtectedRoute.test.tsx` | 15 | ProtectedRoute · falha de leitura dos dados da conta nao e  · com erro de leitura, nao diz que a conta esta sem empresa vinculada · oferece tentar de novo em vez de so Sair … |
 | `src/hooks/__tests__/useFuseSearch.test.ts` | 15 | normalizeText · lowercases and removes accents · strips special characters · collapses whitespace … |
@@ -2886,8 +2891,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSidebarBadges.erro.test.tsx` | 3 | useSidebarBadges - falha de contagem (HK-09) · propaga o erro em vez de anunciar zero pendencia · sem erro continua devolvendo as contagens |
 | `src/hooks/__tests__/useSpotIntegration.checkout.test.tsx` | 3 | useSpotIntegration — checkout · chama spot-proxy com action=checkout e devolve o contrato tipado · propaga o erro da edge e não devolve info de checkout |
 | `src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx` | 3 | KPIs do painel fiscal derivados de fiscal_events · mostra ausencia de dados sem inventar SEFAZ online nem latencia fixa · calcula autorizadas, pendentes, erros e latencia media real |
-| `src/pages/admin/__tests__/HealthDashboard.test.tsx` | 3 | contratos do dashboard de saude · preserva dias no pivot e trata campos nullable/JSON sem conversoes ocultas · mostra alerta sem data no periodo completo e o exclui de periodo recente |
-| … +30 linhas — lista completa em `context.json` | | |
+| … +31 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3094,6 +3098,7 @@ _nenhum item encontrado_
 | Reimportar o mesmo PDF nao pode duplicar a nota nem rebaixar um documento | `src/pages/documentos/DocumentosFiscais.tsx` |
 | * Regra de conciliacao de NF-e com pedido. | `src/pages/documentos/conciliacaoFiscal.ts` |
 | Somente os digitos do CNPJ, para comparar o emitente do XML com o cadastro. */ | `src/pages/documentos/conciliacaoFiscal.ts` |
+| acesso de 44 digitos ou sem valor total nao e NF-e e nao pode entrar — muito | `src/pages/documentos/leituraXmlFiscal.ts` |
 | do solicitante, nao preco negociado, e servia apenas de fallback. | `src/pages/gerar-ordem/GerarOrdem.tsx` |
 | Calculos financeiros — frete e desconto vem da cotacao vencedora; o `\|\| 12` | `src/pages/gerar-ordem/GerarOrdem.tsx` |
 | QA J12/J4-13: o input de desconto nao tinha teto (`min={0}` e so dica do | `src/pages/gerar-ordem/GerarOrdem.tsx` |
@@ -3227,5 +3232,4 @@ _nenhum item encontrado_
 | por ele nao traz empresa. Mesma regra de `spot-api/index.ts:103`: so resolve | `supabase/functions/spot-proxy/tenantPedido.ts` |
 | Falha ao consultar nao pode derrubar a sincronizacao de pedidos. | `supabase/functions/spot-proxy/tenantPedido.ts` |
 | versões diferentes da lib; `SupabaseClientLike` é o mínimo usado). | `supabase/functions/telemetry/index.ts` |
-| Rate limit: mitiga brute-force / enumeração por IP+email | `supabase/functions/webauthn-authenticate/index.ts` |
-| … +10 linhas — lista completa em `context.json` | |
+| … +11 linhas — lista completa em `context.json` | |

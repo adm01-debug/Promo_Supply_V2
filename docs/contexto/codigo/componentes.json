@@ -4922,7 +4922,7 @@
     "DocumentosFiscais"
    ],
    "export_default": "DocumentosFiscais",
-   "linhas": 441,
+   "linhas": 434,
    "dominio": "pages/documentos",
    "hooks_locais": [],
    "tabelas": [

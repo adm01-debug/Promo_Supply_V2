@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "07f873e249807c8878ea39dc602f5a27dd95a5a1",
+  "sha": "480f93e83ef6842620e73fe871515a8d567e772f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 14:38 UTC",
-  "files_total": 1700,
-  "code_files": 1524,
-  "code_lines": 245496,
+  "generated_at": "2026-12-03 14:53 UTC",
+  "files_total": 1702,
+  "code_files": 1526,
+  "code_lines": 245855,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "51e5560c25934000",
+ "facts_hash": "2f5c59ca3e1604a0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 493,
+   ".ts": 494,
    ".sql": 479,
-   ".tsx": 473,
+   ".tsx": 474,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -36085,8 +36085,8 @@
   },
   {
    "module": "src/pages",
-   "files": 174,
-   "lines": 38850,
+   "files": 176,
+   "lines": 39209,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -44111,6 +44111,10 @@
    {
     "file": "src/pages/documentos/conciliacaoFiscal.ts",
     "text": "Somente os digitos do CNPJ, para comparar o emitente do XML com o cadastro. */"
+   },
+   {
+    "file": "src/pages/documentos/leituraXmlFiscal.ts",
+    "text": "acesso de 44 digitos ou sem valor total nao e NF-e e nao pode entrar — muito"
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -59111,6 +59115,12 @@
     "body": "if (valor === null || valor === undefined || valor === \"\") return null; const numero = Number(valor); return Number.isFinite(numero) ? numero : null;"
    },
    {
+    "file": "src/pages/documentos/leituraXmlFiscal.ts",
+    "name": "serieValida",
+    "params": "valor: string",
+    "body": "somenteDigitos(valor, 3);"
+   },
+   {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "name": "GerarOrdem",
     "params": "",
@@ -72251,6 +72261,70 @@
    {
     "file": "src/pages/documentos/__tests__/documentosFiscaisEstados.test.tsx",
     "name": "com a consulta bem sucedida e vazia, o estado vazio legitimo continua igual"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "import de XML fiscal recusa arquivo que nao e NF-e (QA J7-26)"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "XML sem nNF nao grava nada e explica o que faltou"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "arquivo qualquer renomeado para .xml nao entra no acervo"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "XML sem chave de 44 digitos e sem valor total nao entra como validada"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "NF-e completa continua sendo importada com os dados do XML"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "lerNotaFiscalXml"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "lista todos os campos ausentes de uma vez"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "aceita chNFe no lugar do atributo Id e ignora dhEmi invalida"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "lerNotaFiscalXml — totais da nota, nao do primeiro item"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "le produtos, frete e desconto de dentro de ICMSTot"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "mantem a data de emissao no fuso da nota"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "nota sem total nenhum continua recusada, nao cai no item"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "lerNotaFiscalXml — campo fiscal so aceita conteudo fiscal"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "numero da nota fica so com digitos"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "serie e CNPJ do emitente ficam so com digitos"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    "name": "nota sem numero nenhum continua recusada"
    },
    {
     "file": "src/pages/documentos/__tests__/persistenciaFiscal.test.ts",
@@ -118406,7 +118480,7 @@
   },
   "src/pages/documentos/DocumentosFiscais.tsx": {
    "path": "src/pages/documentos/DocumentosFiscais.tsx",
-   "lines": 441,
+   "lines": 434,
    "exports": [
     "default DocumentosFiscais"
    ],
@@ -118612,6 +118686,26 @@
     }
    ]
   },
+  "src/pages/documentos/leituraXmlFiscal.ts": {
+   "path": "src/pages/documentos/leituraXmlFiscal.ts",
+   "lines": 134,
+   "exports": [
+    "interface NotaFiscalXml",
+    "type ResultadoLeituraXml",
+    "const lerNotaFiscalXml"
+   ],
+   "rule_comments": [
+    "acesso de 44 digitos ou sem valor total nao e NF-e e nao pode entrar — muito"
+   ],
+   "doc": "Leitura e conferencia do XML de NF-e antes de gravar no acervo fiscal. O acervo e base de conferencia da contabilidade: nota sem numero, sem chave de acesso de 44 digitos ou sem valor total nao e NF-e e nao pode entrar — muito menos com numero inventado por timestamp e status \"validada\". Qualquer ar …",
+   "calc_fns": [
+    {
+     "name": "serieValida",
+     "params": "valor: string",
+     "body": "somenteDigitos(valor, 3);"
+    }
+   ]
+  },
   "src/pages/documentos/persistenciaFiscal.ts": {
    "path": "src/pages/documentos/persistenciaFiscal.ts",
    "lines": 83,
@@ -118721,6 +118815,32 @@
     "o botao de nova tentativa refaz a busca da lista",
     "com a consulta em curso, mostra carregando e nao zera os contadores",
     "com a consulta bem sucedida e vazia, o estado vazio legitimo continua igual"
+   ]
+  },
+  "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx": {
+   "path": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+   "lines": 232,
+   "is_test": true,
+   "errors": [
+    "input de XML nao encontrado"
+   ],
+   "tests": [
+    "import de XML fiscal recusa arquivo que nao e NF-e (QA J7-26)",
+    "XML sem nNF nao grava nada e explica o que faltou",
+    "arquivo qualquer renomeado para .xml nao entra no acervo",
+    "XML sem chave de 44 digitos e sem valor total nao entra como validada",
+    "NF-e completa continua sendo importada com os dados do XML",
+    "lerNotaFiscalXml",
+    "lista todos os campos ausentes de uma vez",
+    "aceita chNFe no lugar do atributo Id e ignora dhEmi invalida",
+    "lerNotaFiscalXml — totais da nota, nao do primeiro item",
+    "le produtos, frete e desconto de dentro de ICMSTot",
+    "mantem a data de emissao no fuso da nota",
+    "nota sem total nenhum continua recusada, nao cai no item",
+    "lerNotaFiscalXml — campo fiscal so aceita conteudo fiscal",
+    "numero da nota fica so com digitos",
+    "serie e CNPJ do emitente ficam so com digitos",
+    "nota sem numero nenhum continua recusada"
    ]
   },
   "src/pages/documentos/__tests__/persistenciaFiscal.test.ts": {
@@ -130704,10 +130824,21 @@
   }
  },
  "git": {
-  "sha": "07f873e249807c8878ea39dc602f5a27dd95a5a1",
+  "sha": "480f93e83ef6842620e73fe871515a8d567e772f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "480f93e",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(fiscal): totais da nota vem de ICMSTot, data respeita o fuso e campo fiscal so aceita digito (substitui #683) (#690)",
+    "files": [
+     "src/pages/documentos/DocumentosFiscais.tsx",
+     "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+     "src/pages/documentos/leituraXmlFiscal.ts"
+    ]
+   },
    {
     "sha": "07f873e",
     "date": "2026-12-03",
@@ -131053,21 +131184,6 @@
      "src/pages/admin/WorkflowAdmin.tsx",
      "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx"
     ]
-   },
-   {
-    "sha": "d391dd7",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "docs(erp): alinha a tela e a documentacao ao ERP Sync que nao existe (#654)",
-    "files": [
-     "DOCS/AUDITORIA_BACKEND.md",
-     "DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md",
-     "DOCS/CODEBASE_ATLAS/05_EDGE_FUNCTIONS.md",
-     "DOCS/CODEBASE_ATLAS/11_GLOSSARIO.md",
-     "docs/agentes/servicos-externos.md",
-     "docs/pendencias/_indice.md",
-     "src/pages/admin/ERPConnections.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -131108,6 +131224,18 @@
     2
    ],
    [
+    "src/pages/documentos/DocumentosFiscais.tsx",
+    1
+   ],
+   [
+    "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+    1
+   ],
+   [
+    "src/pages/documentos/leituraXmlFiscal.ts",
+    1
+   ],
+   [
     "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
     1
    ],
@@ -131137,18 +131265,6 @@
    ],
    [
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
-    1
-   ],
-   [
-    "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
-    1
-   ],
-   [
-    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx",
     1
    ]
   ]

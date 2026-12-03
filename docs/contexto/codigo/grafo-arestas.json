@@ -2981,6 +2981,7 @@
    "src/lib/logger.ts",
    "src/lib/utils.ts",
    "src/pages/documentos/conciliacaoFiscal.ts",
+   "src/pages/documentos/leituraXmlFiscal.ts",
    "src/pages/documentos/persistenciaFiscal.ts"
   ],
   "src/pages/documentos/persistenciaFiscal.ts": [

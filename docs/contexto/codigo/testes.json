@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 385,
+ "total": 386,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 367
+  "unit": 368
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 279
+   "arquivos": 280
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2566,6 +2566,18 @@
    "casos": 4
   },
   {
+   "arquivo": "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
+   "tipo": "unit",
+   "linhas": 232,
+   "testa": [
+    "src/lib/feedbackToast.ts",
+    "src/pages/documentos/DocumentosFiscais.tsx",
+    "src/pages/documentos/leituraXmlFiscal.ts",
+    "src/pages/documentos/persistenciaFiscal.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "src/pages/documentos/__tests__/persistenciaFiscal.test.ts",
    "tipo": "unit",
    "linhas": 106,
@@ -3624,7 +3636,7 @@
   "src/lib/creditoFornecedor.ts": 2,
   "src/lib/dbMapping.ts": 1,
   "src/lib/exportData.ts": 3,
-  "src/lib/feedbackToast.ts": 9,
+  "src/lib/feedbackToast.ts": 10,
   "src/lib/filterClearReporter.ts": 1,
   "src/lib/haptics.ts": 1,
   "src/lib/imageCompression.ts": 1,
@@ -3683,9 +3695,10 @@
   "src/pages/dashboard/ComprasDashboard.tsx": 1,
   "src/pages/devolucoes/DevolucoesModals.tsx": 1,
   "src/pages/devolucoes/devolucoesData.ts": 1,
-  "src/pages/documentos/DocumentosFiscais.tsx": 1,
+  "src/pages/documentos/DocumentosFiscais.tsx": 2,
   "src/pages/documentos/conciliacaoFiscal.ts": 1,
-  "src/pages/documentos/persistenciaFiscal.ts": 1,
+  "src/pages/documentos/leituraXmlFiscal.ts": 1,
+  "src/pages/documentos/persistenciaFiscal.ts": 2,
   "src/pages/estoque/GestaoEstoque.tsx": 1,
   "src/pages/fornecedores/fornecedorHelpers.ts": 1,
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": 2,
