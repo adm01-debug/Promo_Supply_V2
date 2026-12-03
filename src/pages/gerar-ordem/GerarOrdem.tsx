@@ -231,10 +231,17 @@ const GerarOrdem = () => {
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedCotacao?.id, selectedCotacao?.valor_frete, selectedCotacao?.desconto_percentual, selectedCotacao?.valor_unitario, quantidadeCotacao]);
 
+  // QA J4-12: a condicao de pagamento dos documentos que vao ao fornecedor vem da
+  // cotacao escolhida, nao de um literal. A consulta do hook de cotacoes ja traz
+  // `condicao_pagamento`.
+  const condicaoPagamentoDaCotacao =
+    (cotacoes.find((c) => c.id === cotacaoId) || cotacoes.find((c) => c.selecionada))?.condicao_pagamento ?? null;
+
   const gerarMensagemWhatsApp = () => {
     setMensagemWhatsApp(buildWhatsAppMessage(
       { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social },
       solicitacao, ordemNumero, total, frete, desconto, observacoes,
+      condicaoPagamentoDaCotacao,
     ));
   };
 
@@ -249,6 +256,7 @@ const GerarOrdem = () => {
           null,
         endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal),
       },
+      condicaoPagamentoDaCotacao,
     );
     setAssuntoEmail(assunto);
     setMensagemEmail(corpo);
@@ -348,6 +356,10 @@ const GerarOrdem = () => {
         valor_total: total,
         valor_frete: frete,
         desconto: desconto,
+        // QA J4-12: `createPedido` sempre aceitou `condicao_pagamento`
+        // (usePedidos.ts:65,104,191) e esta tela nunca passava: a OC nascia com
+        // NULL e o modal de previa exibia 'N/A'.
+        condicao_pagamento: selectedCotacao?.condicao_pagamento ?? undefined,
         observacoes: observacoes,
         itens: [{
           descricao: solicitacaoData.titulo || 'Produto',
