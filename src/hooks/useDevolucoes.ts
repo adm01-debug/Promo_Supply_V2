@@ -149,6 +149,28 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
 
   const createDevolucao = useCallback(async (input: CreateDevolucaoInput) => {
     if (!user) { toast.error('Você precisa estar logado'); return null; }
+
+    // QA J8-05: a empresa era resolvida DEPOIS, dentro do `.map()` que monta os
+    // itens -- e `resolverTenantId` LANCA quando nao ha empresa
+    // (src/lib/tenant.ts:16). O throw saia direto para o catch do fim, que so
+    // mostra toast: o `delete` de desfazer nunca rodava, porque ele vive dentro do
+    // `if (itensError)`. O cabecalho, por sua vez, entrava mesmo sem empresa no
+    // cliente (`tenant_id: tenantId || organizationId` aceita null, e o gatilho
+    // BEFORE INSERT `a_fill_tenant_id` preenche a partir de user_tenants/profiles).
+    // Resultado medido em producao: `devolucoes` com 3 linhas e `devolucao_itens`
+    // com 0 -- tres devolucoes orfas somando R$ 4.481,25, com valor_total cheio e
+    // nenhum item.
+    //
+    // Resolver a empresa ANTES do primeiro insert e o unico jeito de nada ser
+    // gravado quando ela falta.
+    let tenantDaDevolucao: string;
+    try {
+      tenantDaDevolucao = resolverTenantId(tenantId, organizationId);
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : 'Sua sessão não está vinculada a nenhuma empresa');
+      return null;
+    }
+
     try {
       const { data: numData } = await supabase.rpc('generate_sequential_number', { prefix: 'DEV', table_name: 'devolucoes' });
       const numero = numData || `DEV-${format(new Date(), 'yyyyMMddHHmmss')}`;
@@ -166,7 +188,7 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
         observacoes: input.observacoes,
         valor_total: valorTotal,
         status: 'solicitada',
-        tenant_id: tenantId || organizationId,
+        tenant_id: tenantDaDevolucao,
         localizacao_estoque: input.localizacao_estoque ?? null,
       } as never).select().single();
       if (error) throw error;
@@ -174,7 +196,7 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
       if (input.itens.length > 0) {
         const itens = input.itens.map(i => ({
           devolucao_id: data.id,
-          tenant_id: resolverTenantId(tenantId, organizationId),
+          tenant_id: tenantDaDevolucao,
           pedido_item_id: i.pedido_item_id,
           descricao: i.descricao,
           quantidade: i.quantidade,
@@ -183,7 +205,17 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
           motivo: i.motivo || input.motivo,
           produto_id: i.produto_id ?? null,
         }));
-        const { error: itensError } = await supabase.from('devolucao_itens').insert(itens);
+        // QA J8-05: antes isto cobria SO o erro do PostgREST. Qualquer excecao
+        // lancada no meio (a de `resolverTenantId` era a real) escapava para o catch
+        // do fim e deixava o cabecalho orfao. Agora qualquer falha daqui para baixo
+        // cai no mesmo desfazer.
+        let itensError: { message: string } | null = null;
+        try {
+          const { error } = await supabase.from('devolucao_itens').insert(itens);
+          itensError = error ?? null;
+        } catch (err: unknown) {
+          itensError = { message: err instanceof Error ? err.message : 'Erro desconhecido ao gravar os itens' };
+        }
         if (itensError) {
           // Cabecalho e itens sao um par: sem os itens a devolucao fica com
           // valor_total e nenhum item. Desfaz o cabecalho em vez de deixar a
