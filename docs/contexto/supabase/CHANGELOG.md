@@ -2,6 +2,20 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-03 22:00 UTC
+
+- **colunas** adicionado (2): `public.solicitacoes.triagem_em`, `public.solicitacoes.triagem_motivo`
+- **constraints** adicionado (1): `public.licitacao_lances.licitacao_lances_valor_lance_positivo`
+- **edge functions** alterado (20): `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-suggestion`, `check-approval-escalations`, `check-expiry-alerts`, `check-sla-alerts`, `dependency-health`, `erp-sync`, `fiscal-orchestrator`, `guided-buying-ai`, `process-solicitacao-neural`, `punchout-receive`, `receive-os-sync`, `scim-v2`, `send-push-notification`, `spot-api`, `system-simulation`, `telemetry`, `webauthn-authenticate`, `workflow-engine`
+- **functions** adicionado (1): `public.guard_licitacao_lance()`
+- **functions** alterado (3): `public.auto_block_low_score_supplier()`, `public.auto_calculate_delivery_penalty()`, `public.update_licitacao_best_bid()`
+- **grants** alterado (4): `public.budget_audit_logs:anon`, `public.budget_audit_logs:authenticated`, `public.financial_audit_logs:anon`, `public.financial_audit_logs:authenticated`
+- **lints** adicionado (1): `realtime_replica_identity:public.licitacao_lances`
+- **migrations** adicionado (4): `20261203030000_multa_atraso_nao_trava_entrega`, `20261203040000_trilha_auditoria_imutavel`, `20261203050000_triagem_pedidos_champions_sem_valor`, `20261204013000_regras_leilao_reverso_no_banco`
+- **realtime** adicionado (2): `supabase_realtime:public.licitacao_lances`, `supabase_realtime_messages_publication:realtime.messages`
+- **realtime** removido (7): `supabase_realtime_messages_publication:realtime.messages_2026_11_29`, `supabase_realtime_messages_publication:realtime.messages_2026_11_30`, `supabase_realtime_messages_publication:realtime.messages_2026_12_01`, `supabase_realtime_messages_publication:realtime.messages_2026_12_02`, `supabase_realtime_messages_publication:realtime.messages_2026_12_03`, `supabase_realtime_messages_publication:realtime.messages_2026_12_04`, `supabase_realtime_messages_publication:realtime.messages_2026_12_05`
+- **triggers** adicionado (1): `public.licitacao_lances.a1_guard_licitacao_lance`
+
 ## 2026-12-02 17:57 UTC
 
 - **edge functions** alterado (5): `dependency-health`, `punchout-receive`, `scim-v2`, `spot-api`, `webauthn-authenticate`

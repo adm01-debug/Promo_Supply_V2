@@ -48,6 +48,8 @@
 | 30 | `pim_product_id` | `uuid` | sim |  |  |  |
 | 31 | `pim_variant_id` | `uuid` | sim |  |  |  |
 | 32 | `external_ref` | `text` | sim |  |  | Chave de idempotencia da origem externa (ex.: service_orders.id do Promo Design). |
+| 33 | `triagem_motivo` | `text` | sim |  |  | Motivo de a solicitacao precisar de decisao humana antes de seguir (ex.: pedido externo sem valor). Nulo = fluxo normal. |
+| 34 | `triagem_em` | `timestamp with time zone` | sim |  |  | Quando a solicitacao entrou na fila de triagem (triagem_motivo preenchido). |
 
 
 ## Constraints

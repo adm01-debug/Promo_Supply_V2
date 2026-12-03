@@ -17,7 +17,7 @@ BEGIN
 
     FOR v_contract IN
       SELECT c.* FROM contracts c
-      WHERE c.supplier_id = NEW.fornecedor_id::text
+      WHERE c.supplier_id = NEW.fornecedor_id
         AND c.status = 'active'
         AND c.sla_delivery_days IS NOT NULL
       ORDER BY c.created_at DESC LIMIT 1

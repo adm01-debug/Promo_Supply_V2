@@ -403,3 +403,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261202050000 | [concluida_nao_prende_orcamento](migrations/20261202050000_concluida_nao_prende_orcamento.sql) | 3 |
 | 20261202060000 | [xbz_pedidos_retirada](migrations/20261202060000_xbz_pedidos_retirada.sql) | 7 |
 | 20261203010000 | [congelamento_fiscal_imutavel](migrations/20261203010000_congelamento_fiscal_imutavel.sql) | 5 |
+| 20261203030000 | [multa_atraso_nao_trava_entrega](migrations/20261203030000_multa_atraso_nao_trava_entrega.sql) | 3 |
+| 20261203040000 | [trilha_auditoria_imutavel](migrations/20261203040000_trilha_auditoria_imutavel.sql) | 5 |
+| 20261203050000 | [triagem_pedidos_champions_sem_valor](migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql) | 6 |
+| 20261204013000 | [regras_leilao_reverso_no_banco](migrations/20261204013000_regras_leilao_reverso_no_banco.sql) | 9 |

@@ -7,7 +7,7 @@
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
 | policies | 3 |
-| realtime (publication) | não |
+| realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
 
@@ -32,6 +32,7 @@
 | licitacao_lances_licitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (licitacao_id) REFERENCES licitacoes(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | licitacao_lances_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | licitacao_lances_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| licitacao_lances_valor_lance_positivo | CHECK | `CHECK (valor_lance > 0::numeric)` |  |  | sim |
 
 
 ## Índices
@@ -81,6 +82,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| a1_guard_licitacao_lance | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.guard_licitacao_lance |
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
 | tr_update_best_bid | AFTER | INSERT | ROW | enabled | public.update_licitacao_best_bid |
 

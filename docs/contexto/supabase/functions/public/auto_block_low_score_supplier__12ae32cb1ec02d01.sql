@@ -11,7 +11,7 @@ BEGIN
   IF NEW.avaliacao IS NOT NULL AND (OLD.avaliacao IS NULL OR NEW.avaliacao < OLD.avaliacao) THEN
     FOR v_contract IN
       SELECT c.* FROM contracts c
-      WHERE c.supplier_id = NEW.id::text
+      WHERE c.supplier_id = NEW.id
         AND c.status = 'active'
         AND c.auto_block_below_score = true
         AND c.min_supplier_score IS NOT NULL

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0359be45f1fcd4fae8d7271c5dee2423b9e288ed",
+  "sha": "968176db2a26e7d211ebe86a29fa430596b04f5e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 20:49 UTC",
+  "generated_at": "2026-12-03 21:59 UTC",
   "files_total": 1730,
   "code_files": 1554,
   "code_lines": 252047,
@@ -133133,10 +133133,17 @@
   }
  },
  "git": {
-  "sha": "0359be45f1fcd4fae8d7271c5dee2423b9e288ed",
+  "sha": "968176db2a26e7d211ebe86a29fa430596b04f5e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "968176d",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "chore(deps): recharts 2.15 -> 3.11 (#711)",
+    "files": []
+   },
    {
     "sha": "0359be4",
     "date": "2026-12-03",
@@ -133484,18 +133491,6 @@
      "AGENTS.md",
      "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
      "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
-    ]
-   },
-   {
-    "sha": "1bf5c1b",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(contratos): tira a fachada da assinatura digital, que prometia valor juridico e nao gravava nada (#659)",
-    "files": [
-     "src/components/compras/DigitalSignature.tsx",
-     "src/components/compras/__tests__/digitalSignatureFachada.test.tsx",
-     "src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts",
-     "src/components/compras/digital-signature/signatureHelpers.ts"
     ]
    }
   ],

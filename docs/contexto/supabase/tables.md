@@ -62,7 +62,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.health_scan_runs](tables/public/health_scan_runs.md) | table | sim | 1 | 14 | não |  |
 | [public.integration_outbox](tables/public/integration_outbox.md) | table | sim | 3 | 14 | não |  |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 2 | 5 | não |  |
-| [public.licitacao_lances](tables/public/licitacao_lances.md) | table | sim | 3 | 6 | não |  |
+| [public.licitacao_lances](tables/public/licitacao_lances.md) | table | sim | 3 | 6 | sim |  |
 | [public.licitacao_propostas](tables/public/licitacao_propostas.md) | table | sim | 2 | 19 | não |  |
 | [public.licitacoes](tables/public/licitacoes.md) | table | sim | 3 | 27 | não |  |
 | [public.login_attempts](tables/public/login_attempts.md) | table | sim | 2 | 7 | não |  |
@@ -98,7 +98,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.secret_rotation_schedule](tables/public/secret_rotation_schedule.md) | table | sim | 1 | 12 | não |  |
 | [public.security_definer_baseline](tables/public/security_definer_baseline.md) | table | sim | 1 | 8 | não |  |
 | [public.security_logs](tables/public/security_logs.md) | table | sim | 2 | 9 | não |  |
-| [public.solicitacoes](tables/public/solicitacoes.md) | table | sim | 9 | 32 | sim |  |
+| [public.solicitacoes](tables/public/solicitacoes.md) | table | sim | 9 | 34 | sim |  |
 | [public.sourcing_awards](tables/public/sourcing_awards.md) | table | sim | 3 | 13 | não |  |
 | [public.sourcing_event_criteria](tables/public/sourcing_event_criteria.md) | table | sim | 3 | 8 | não |  |
 | [public.sourcing_event_lots](tables/public/sourcing_event_lots.md) | table | sim | 3 | 12 | não |  |

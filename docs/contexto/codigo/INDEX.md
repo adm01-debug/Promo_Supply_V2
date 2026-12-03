@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0359be45f1fcd4fae8d7271c5dee2423b9e288ed` (2026-12-03T17:49:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `968176db2a26e7d211ebe86a29fa430596b04f5e` (2026-12-03T17:58:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -324,7 +324,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (205)
+- docs/qa/05-PROGRESSO.md (204)
 - AGENTS.md (58)
 - src/integrations/supabase/types.ts (18)
 - bun.lock (12)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-03 `968176d` chore(deps): recharts 2.15 -> 3.11 (#711)
 - 2026-12-03 `0359be4` fix(alertas): pagamento vencido vai so ao financeiro do tenant (#707)
 - 2026-12-03 `3ba73c2` fix(cron): alerta de vencimento ao financeiro do tenant e falha visivel (#706)
 - 2026-12-03 `1cdcbbc` fix(aprovacoes): escalonamento decidivel e executado no servidor (#709)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `a4fd4d8` fix(ordem): OC sai da cotacao vencedora e sobrevive a corrida de numero
 - 2026-12-03 `019af6b` fix(gerar-ordem): bloqueia OC sem congelamento fiscal completo
 - 2026-12-03 `1b70393` fix(seguranca): dizer por que os indicadores nao aparecem, e corrigir o comentario
-- 2026-12-03 `9919ef0` fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
