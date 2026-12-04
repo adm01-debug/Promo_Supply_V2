@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "551db9202da253bca58c1f1b883e22ffea345d68",
+  "sha": "f602d0ea5b2d09dc42c67ad38150077114754007",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-04 22:26 UTC",
-  "files_total": 1740,
-  "code_files": 1564,
-  "code_lines": 253346,
+  "generated_at": "2026-12-04 23:35 UTC",
+  "files_total": 1741,
+  "code_files": 1565,
+  "code_lines": 253392,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "1da5679f1c4b8e5b",
+ "facts_hash": "205a6e29de1c1fae",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,7 +277,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 507,
+   ".ts": 508,
    ".sql": 489,
    ".tsx": 489,
    ".mjs": 71,
@@ -36755,8 +36755,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 133,
-   "lines": 21485,
+   "files": 134,
+   "lines": 21531,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36902,6 +36902,7 @@
     "supabase/functions/_shared/validation.ts",
     "supabase/functions/_shared/xbz_auth.ts",
     "supabase/functions/_shared/xbz_client.ts",
+    "supabase/functions/_shared/xbz_client_polling_test.ts",
     "supabase/functions/_shared/xbz_crypto.ts",
     "supabase/functions/_shared/xbz_date_tz.test.ts",
     "supabase/functions/_shared/xbz_pedido_map.test.ts",
@@ -36941,8 +36942,7 @@
     "supabase/functions/generate-contract-pdf/index.ts",
     "supabase/functions/guided-buying-ai/index.ts",
     "supabase/functions/health-dashboard/index.ts",
-    "supabase/functions/maintain-partitions/index.ts",
-    "supabase/functions/migrate-storage-paths/index.ts"
+    "supabase/functions/maintain-partitions/index.ts"
    ]
   },
   {
@@ -126528,7 +126528,7 @@
   },
   "supabase/functions/_shared/xbz_client.ts": {
    "path": "supabase/functions/_shared/xbz_client.ts",
-   "lines": 561,
+   "lines": 566,
    "exports": [
     "const XBZ_BASE",
     "const XBZ_NULL_DATE",
@@ -126610,6 +126610,11 @@
     "Tamanho mínimo de `busca` aceito pela XBZ; abaixo disso ela devolve [] silenciosamente. */"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/_shared/xbz_client_polling_test.ts": {
+   "path": "supabase/functions/_shared/xbz_client_polling_test.ts",
+   "lines": 41,
+   "doc": "O transporte XBZ esperava a resposta do pg_net pelo `pending` devolvido por `xbz_api_result`, mas descartava o objeto logo depois e repetia o laco: a resposta publicada nunca era lida e toda chamada terminava em 504 \"XBZ sem resposta\", mesmo com a XBZ respondendo 200. Guarda o contrato do laco: sai …"
   },
   "supabase/functions/_shared/xbz_crypto.ts": {
    "path": "supabase/functions/_shared/xbz_crypto.ts",
@@ -133577,10 +133582,20 @@
   }
  },
  "git": {
-  "sha": "551db9202da253bca58c1f1b883e22ffea345d68",
+  "sha": "f602d0ea5b2d09dc42c67ad38150077114754007",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "f602d0e",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(xbz): transporte esperava a resposta do pg_net mas descartava o resultado (#726)",
+    "files": [
+     "supabase/functions/_shared/xbz_client.ts",
+     "supabase/functions/_shared/xbz_client_polling_test.ts"
+    ]
+   },
    {
     "sha": "551db92",
     "date": "2026-12-04",
@@ -133934,17 +133949,6 @@
      "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
      "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts"
     ]
-   },
-   {
-    "sha": "480f93e",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(fiscal): totais da nota vem de ICMSTot, data respeita o fuso e campo fiscal so aceita digito (substitui #683) (#690)",
-    "files": [
-     "src/pages/documentos/DocumentosFiscais.tsx",
-     "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
-     "src/pages/documentos/leituraXmlFiscal.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -133954,7 +133958,7 @@
    ],
    [
     "supabase/functions/_shared/xbz_client.ts",
-    3
+    4
    ],
    [
     "bun.lock",
@@ -133993,6 +133997,10 @@
     2
    ],
    [
+    "supabase/functions/_shared/xbz_client_polling_test.ts",
+    1
+   ],
+   [
     "scripts/ai-context/gerar.mjs",
     1
    ],
@@ -134022,10 +134030,6 @@
    ],
    [
     "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261204160000_xbz_api_async.sql",
     1
    ]
   ]

@@ -51,6 +51,7 @@
   "supabase/functions/_shared/validation.ts",
   "supabase/functions/_shared/xbz_auth.ts",
   "supabase/functions/_shared/xbz_client.ts",
+  "supabase/functions/_shared/xbz_client_polling_test.ts",
   "supabase/functions/_shared/xbz_crypto.ts",
   "supabase/functions/_shared/xbz_date_tz.test.ts",
   "supabase/functions/_shared/xbz_pedido_map.test.ts",

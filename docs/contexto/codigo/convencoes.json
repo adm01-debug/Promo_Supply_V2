@@ -24,7 +24,7 @@
   "testes": [
    "co-localizado (__tests__) (302)",
    "co-localizado (*.test) (51)",
-   "outro (48)"
+   "outro (49)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(xbz): transporte esperava a resposta do pg_net mas descartava o resultado (#726)",
    "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#723)",
    "chore(deps): sobe React e React-DOM para 19 em conjunto (#722)",
    "fix(rls): usuario troca tenant padrao e admin resolve alerta (UPDATE sem policy nao gravava) (#721)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#718)",
-   "fix(xbz): espera a XBZ por ate 50s em vez de 25s (#720)"
+   "chore(db): sincronizar types.ts com o banco [auto] (#718)"
   ]
  },
  "pr_template": null,
