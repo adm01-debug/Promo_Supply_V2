@@ -3661,7 +3661,7 @@
   {
    "arquivo": "tests-e2e/elite-validation.spec.ts",
    "tipo": "e2e",
-   "linhas": 65,
+   "linhas": 74,
    "testa": [],
    "casos": 2
   },

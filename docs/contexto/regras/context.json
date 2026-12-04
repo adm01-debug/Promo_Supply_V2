@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "dc65ef981245d79398ce0039936e2a8100b2a647",
+  "sha": "9dcd1e2ffeb3c039de17b83e093a3d757f7dc7f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-04 17:35 UTC",
+  "generated_at": "2026-12-04 20:37 UTC",
   "files_total": 1740,
   "code_files": 1564,
-  "code_lines": 253330,
+  "code_lines": 253339,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "6d3e903ce50667ba",
+ "facts_hash": "5db5032dfd611d63",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -53,7 +53,7 @@
     "in": "package.json"
    },
    "react": {
-    "version": "^18.3.1",
+    "version": "^19.3.1",
     "role": "Frontend React",
     "in": "package.json"
    },
@@ -37111,7 +37111,7 @@
   {
    "module": "tests-e2e",
    "files": 9,
-   "lines": 600,
+   "lines": 609,
    "tables": [],
    "exports": [
     "fixtures.ts: test",
@@ -133391,11 +133391,8 @@
   },
   "tests-e2e/elite-validation.spec.ts": {
    "path": "tests-e2e/elite-validation.spec.ts",
-   "lines": 65,
+   "lines": 74,
    "is_test": true,
-   "errors": [
-    "Console Error: ${msg.text()}"
-   ],
    "rule_comments": [
     "* Playwright E2E Elite Validation",
     "Simulates real user flows with deep validation and zero-tolerance for errors.",
@@ -133575,10 +133572,25 @@
   }
  },
  "git": {
-  "sha": "dc65ef981245d79398ce0039936e2a8100b2a647",
+  "sha": "9dcd1e2ffeb3c039de17b83e093a3d757f7dc7f3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "9dcd1e2",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "chore(deps): sobe React e React-DOM para 19 em conjunto (#722)",
+    "files": [
+     "bun.lock",
+     "package-lock.json",
+     "package.json",
+     "src/App.tsx",
+     "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
+     "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
+     "tests-e2e/elite-validation.spec.ts"
+    ]
+   },
    {
     "sha": "dc65ef9",
     "date": "2026-12-04",
@@ -133933,25 +133945,6 @@
      "src/services/__tests__/auditService.semEmpresa.test.ts",
      "src/services/auditService.ts"
     ]
-   },
-   {
-    "sha": "d0b4479",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(aprovacao): fecha a aprovacao em um clique sem alcada e sem trilha nas tres telas (#688)",
-    "files": [
-     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
-     "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
-     "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
-     "src/features/aprovacoes/decidirSolicitacao.ts",
-     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
-     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "src/hooks/__tests__/useApprovalRules.delegacaoCategorias.test.tsx",
-     "src/hooks/useApprovalRules.ts",
-     "src/pages/kanban/KanbanWorkflow.tsx",
-     "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -133964,8 +133957,16 @@
     3
    ],
    [
-    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    3
+    "bun.lock",
+    2
+   ],
+   [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -133988,6 +133989,26 @@
     2
    ],
    [
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    2
+   ],
+   [
+    "src/App.tsx",
+    1
+   ],
+   [
+    "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
+    1
+   ],
+   [
+    "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
+    1
+   ],
+   [
+    "tests-e2e/elite-validation.spec.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql",
     1
    ],
@@ -134005,34 +134026,6 @@
    ],
    [
     "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
-    1
-   ],
-   [
-    "bun.lock",
-    1
-   ],
-   [
-    "package-lock.json",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "src/components/admin/telemetry/TelemetryCharts.tsx",
-    1
-   ],
-   [
-    "src/components/compras/AdvancedProcurementKPIs.tsx",
-    1
-   ],
-   [
-    "src/components/compras/BuyerDrilldownModal.tsx",
-    1
-   ],
-   [
-    "src/components/compras/CostCenterPerformanceAnalysis.tsx",
     1
    ]
   ]

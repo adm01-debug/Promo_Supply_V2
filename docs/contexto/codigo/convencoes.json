@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): sobe React e React-DOM para 19 em conjunto (#722)",
    "fix(rls): usuario troca tenant padrao e admin resolve alerta (UPDATE sem policy nao gravava) (#721)",
    "chore(db): sincronizar types.ts com o banco [auto] (#718)",
    "fix(xbz): espera a XBZ por ate 50s em vez de 25s (#720)",
-   "fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)",
-   "fix(xbz): login e sync falam com a XBZ pelo banco (pg_net) (#717)"
+   "fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)"
   ]
  },
  "pr_template": null,

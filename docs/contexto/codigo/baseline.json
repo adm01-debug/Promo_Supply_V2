@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dc65ef981245d79398ce0039936e2a8100b2a647",
+  "commit": "9dcd1e2ffeb3c039de17b83e093a3d757f7dc7f3",
   "branch": "main",
-  "data_commit": "2026-12-04T14:35:13-03:00",
+  "data_commit": "2026-12-04T17:31:42-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "9dcd1e2",
+    "data": "2026-12-04",
+    "assunto": "chore(deps): sobe React e React-DOM para 19 em conjunto (#722)"
+   },
    {
     "sha": "dc65ef9",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "1b70393",
     "data": "2026-12-03",
     "assunto": "fix(seguranca): dizer por que os indicadores nao aparecem, e corrigir o comentario"
-   },
-   {
-    "sha": "9919ef0",
-    "data": "2026-12-03",
-    "assunto": "fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)"
    }
   ],
-  "arquivos_mudados_7d": 374,
+  "arquivos_mudados_7d": 360,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 196
+    "mudancas": 195
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -156,12 +156,12 @@
     "mudancas": 68
    },
    {
-    "pasta": "AGENTS.md",
-    "mudancas": 64
+    "pasta": "src/features/layout",
+    "mudancas": 65
    },
    {
-    "pasta": "src/features/layout",
-    "mudancas": 63
+    "pasta": "AGENTS.md",
+    "mudancas": 64
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 196
+    "mudancas": 195
    },
    {
     "arquivo": "AGENTS.md",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -250,6 +250,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/hooks/useFornecedores.ts",
     "mudancas": 8
    },
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "docs/ci/README.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 7
    },
    {
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1739,
   "arquivos_codigo": 1073,
-  "linhas_codigo": 209571,
+  "linhas_codigo": 209580,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -516,7 +516,7 @@
   },
   "tests-e2e/elite-validation.spec.ts": {
    "arquivos": 1,
-   "linhas": 65
+   "linhas": 74
   },
   "tests-e2e/fixtures.ts": {
    "arquivos": 1,
