@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): recharts 3.11 com os graficos adaptados (#715)",
    "fix(financeiro): credito do fornecedor e orcamento liberam o comprometido (#702)",
    "fix(db): cancela os 16 fluxos criados pelo fuzz test (DDL) (#710)",
    "chore(deps): recharts 2.15 -> 3.11 (#711)",
-   "fix(alertas): pagamento vencido vai so ao financeiro do tenant (#707)",
-   "fix(cron): alerta de vencimento ao financeiro do tenant e falha visivel (#706)"
+   "fix(alertas): pagamento vencido vai so ao financeiro do tenant (#707)"
   ]
  },
  "pr_template": null,

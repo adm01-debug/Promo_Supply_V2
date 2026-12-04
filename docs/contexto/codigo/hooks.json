@@ -176,7 +176,7 @@
    "hooks_exportados": [
     "useChartTheme"
    ],
-   "linhas": 465,
+   "linhas": 466,
    "dominio": "components/ui",
    "tabelas": [],
    "rpcs": [],

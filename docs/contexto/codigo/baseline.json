@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c1f27d971f87d31dc74d87825ba30a985423eb1f",
+  "commit": "a893bc13868081cc53bfb001a05210d5c21fb18e",
   "branch": "main",
-  "data_commit": "2026-12-04T07:47:04-03:00",
+  "data_commit": "2026-12-04T08:19:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "a893bc1",
+    "data": "2026-12-04",
+    "assunto": "chore(deps): recharts 3.11 com os graficos adaptados (#715)"
+   },
    {
     "sha": "c1f27d9",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "c8a0678",
     "data": "2026-12-03",
     "assunto": "fix(recebimento): conferencia concorrente, complementar em dobro e retry idempotente (#686)"
-   },
-   {
-    "sha": "0d190bf",
-    "data": "2026-12-03",
-    "assunto": "fix(fornecedores): pre-checagem de CNPJ para de vazar dado de outra empresa (#685)"
    }
   ],
-  "arquivos_mudados_7d": 349,
+  "arquivos_mudados_7d": 370,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 259
+    "mudancas": 271
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 202
+    "mudancas": 201
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "src/features/layout",
@@ -180,11 +180,11 @@
     "mudancas": 29
    },
    {
-    "pasta": "src/features/pedidos",
-    "mudancas": 28
+    "pasta": "src/pages/admin",
+    "mudancas": 29
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "src/features/pedidos",
     "mudancas": 28
    },
    {
@@ -192,14 +192,14 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 25
+    "pasta": "src/pages/historico",
+    "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 202
+    "mudancas": 201
    },
    {
     "arquivo": "AGENTS.md",
@@ -211,14 +211,14 @@
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 11
    },
    {
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/ci/paridade-migrations-banco.allowlist.json",
     "mudancas": 7
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/historico/HistoricoCompras.tsx",
     "mudancas": 7
    }
   ],
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1734,
   "arquivos_codigo": 1073,
-  "linhas_codigo": 209498,
+  "linhas_codigo": 209499,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/components": {
    "arquivos": 309,
-   "linhas": 55600
+   "linhas": 55601
   },
   "src/features": {
    "arquivos": 112,

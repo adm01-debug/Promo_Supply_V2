@@ -2796,7 +2796,7 @@
     "ChartTooltipContent"
    ],
    "export_default": null,
-   "linhas": 465,
+   "linhas": 466,
    "dominio": "components/ui",
    "hooks_locais": [
     "useChartTheme"
