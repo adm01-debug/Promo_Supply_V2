@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.solicitacao_retem_orcamento(p_solicitacao_id u
 AS $function$
   SELECT CASE
     WHEN p_status IS NULL THEN false
-    WHEN p_status IN ('cancelada', 'rejeitada') THEN false
+    WHEN p_status IN ('cancelada', 'rejeitada', 'concluida') THEN false
     WHEN EXISTS (
       SELECT 1
         FROM public.pedidos p

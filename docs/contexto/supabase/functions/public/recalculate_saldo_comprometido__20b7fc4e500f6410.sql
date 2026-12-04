@@ -7,21 +7,32 @@ AS $function$
 DECLARE
   v_saldo numeric;
 BEGIN
-  SELECT COALESCE(SUM(
-    CASE
-      WHEN p.status IN ('pendente', 'aprovado', 'enviado', 'em_transito') THEN p.valor_total
-      ELSE 0
-    END
-  ), 0) INTO v_saldo
-  FROM public.pedidos p
-  WHERE p.fornecedor_id = p_fornecedor_id;
+  -- Pedidos nao cancelados, abatidos pelo que foi liquidado em pagamentos do proprio pedido.
+  -- Sem filtro por status de pedido: mercadoria recebida e nao paga continua divida.
+  SELECT COALESCE(SUM(GREATEST(p.valor_total - COALESCE(liq.liquidado, 0), 0)), 0)
+    INTO v_saldo
+    FROM public.pedidos p
+    LEFT JOIN (
+      SELECT pg.pedido_id,
+             SUM(CASE WHEN pg.status = 'pago' THEN pg.valor
+                      ELSE COALESCE(pg.valor_pago, 0) END) AS liquidado
+        FROM public.pagamentos pg
+       WHERE pg.pedido_id IS NOT NULL
+         AND pg.status <> 'cancelado'
+       GROUP BY pg.pedido_id
+    ) liq ON liq.pedido_id = p.id
+   WHERE p.fornecedor_id = p_fornecedor_id
+     AND p.status <> 'cancelado';
 
-  -- Add pending payments
+  -- Pagamentos avulsos (sem pedido) ainda em aberto. Pagamento COM pedido_id nao entra
+  -- aqui: a divida dele ja esta no valor_total do pedido, e somar os dois era o
+  -- contado-duas-vezes.
   v_saldo := v_saldo + COALESCE((
-    SELECT SUM(pg.valor - COALESCE(pg.valor_pago, 0))
-    FROM public.pagamentos pg
-    WHERE pg.fornecedor_id = p_fornecedor_id
-    AND pg.status IN ('pendente', 'aprovado', 'agendado', 'atrasado')
+    SELECT SUM(GREATEST(pg.valor - COALESCE(pg.valor_pago, 0), 0))
+      FROM public.pagamentos pg
+     WHERE pg.fornecedor_id = p_fornecedor_id
+       AND pg.pedido_id IS NULL
+       AND pg.status NOT IN ('pago', 'cancelado')
   ), 0);
 
   UPDATE public.fornecedores

@@ -32,9 +32,9 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | punchout-setup | punchout-setup | ACTIVE | 29 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-setup/index.ts |
 | receive-os-sync | receive-os-sync | ACTIVE | 33 | não | file:///app/supabase/functions/receive-os-sync/index.ts |
 | run-audit | run-audit | ACTIVE | 31 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts |
-| scim-v2 | scim-v2 | ACTIVE | 58 | não | file:///app/supabase/functions/scim-v2/index.ts |
+| scim-v2 | scim-v2 | ACTIVE | 60 | não | file:///app/supabase/functions/scim-v2/index.ts |
 | send-push-notification | send-push-notification | ACTIVE | 39 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/send-push-notification/index.ts |
-| spot-api | spot-api | ACTIVE | 50 | não | file:///app/supabase/functions/spot-api/index.ts |
+| spot-api | spot-api | ACTIVE | 52 | não | file:///app/supabase/functions/spot-api/index.ts |
 | spot-proxy | spot-proxy | ACTIVE | 35 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-proxy/index.ts |
 | system-simulation | system-simulation | ACTIVE | 37 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts |
 | telemetry | telemetry | ACTIVE | 38 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/telemetry/index.ts |

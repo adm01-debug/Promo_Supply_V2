@@ -635,9 +635,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1796331572278,
+        "updated_at": 1796381264759,
         "verify_jwt": false,
-        "version": 58
+        "version": 60
       },
       {
         "created_at": 1785935903898,
@@ -659,9 +659,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1796331572278,
+        "updated_at": 1796381264759,
         "verify_jwt": false,
-        "version": 50
+        "version": 52
       },
       {
         "created_at": 1785935930982,
@@ -38108,7 +38108,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d45a50e432f812fa",
+        "definition_sha": "1c97542f7cc27eac",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -39072,9 +39072,13 @@
             {
               "file": "supabase/migrations/20261113123212_fornecedores_cnpj_valida_so_no_cadastro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.trigger_update_saldo_on_pagamento",
@@ -39083,12 +39087,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Credito comprometido do fornecedor = soma dos pedidos nao cancelados menos o liquidado em pagamentos de cada pedido, mais pagamentos avulsos em aberto. Recebimento (entregue/parcial) nao libera limite e pagamento vinculado a pedido nao soma em cima dele.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ccd61c66ff2c9b66",
+        "definition_sha": "c2258328e8227913",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41069,9 +41073,13 @@
             {
               "file": "supabase/migrations/20261128230000_fix_orcamento_comprometido_utilizado.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.update_budget_on_solicitacao_change"
@@ -41084,7 +41092,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "73cac7e683dfc0f9",
+        "definition_sha": "758d5b18e764ab0e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -57910,6 +57918,12 @@
         "version": "20261203010000"
       },
       {
+        "name": "cancela_fluxos_criados_pelo_fuzz_test",
+        "statements": 1,
+        "statements_sha": "e9b6245a293f8432",
+        "version": "20261203020000"
+      },
+      {
         "name": "multa_atraso_nao_trava_entrega",
         "statements": 3,
         "statements_sha": "c44cf17b5e9fd658",
@@ -57932,6 +57946,18 @@
         "statements": 9,
         "statements_sha": "2f973bc4d19f2cbb",
         "version": "20261204013000"
+      },
+      {
+        "name": "saldo_comprometido_fornecedor",
+        "statements": 3,
+        "statements_sha": "c96cd40b9c859651",
+        "version": "20261204021000"
+      },
+      {
+        "name": "orcamento_libera_comprometido",
+        "statements": 3,
+        "statements_sha": "e08a885ad3e214aa",
+        "version": "20261204022000"
       }
     ],
     "policies": [

@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 10:57 UTC
+
+- **edge functions** alterado (2): `scim-v2`, `spot-api`
+- **functions** alterado (3): `public.handle_pedido_budget_realization()`, `public.recalculate_saldo_comprometido(p_fornecedor_id uuid)`, `public.solicitacao_retem_orcamento(p_solicitacao_id uuid, p_status text)`
+- **migrations** adicionado (3): `20261203020000_cancela_fluxos_criados_pelo_fuzz_test`, `20261204021000_saldo_comprometido_fornecedor`, `20261204022000_orcamento_libera_comprometido`
+
 ## 2026-12-03 22:00 UTC
 
 - **colunas** adicionado (2): `public.solicitacoes.triagem_em`, `public.solicitacoes.triagem_motivo`
