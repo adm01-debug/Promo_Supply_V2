@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `966a6d6fc7` · branch `main` · 2026-12-04 15:29 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d1f5cb81b5` · branch `main` · 2026-12-04 15:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -796,8 +796,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `guard_licitacao_lance` | Licitacao em "%" nao esta aberta para lance: so recebe lance quando esta publicada ou em andamento. | `supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql` |
 | `guard_licitacao_lance` | Licitacao encerrada em %: nao recebe mais lance. | `supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql` |
 | `guard_licitacao_lance` | Lance de % nao melhora o leilao reverso: tem de ser menor que % (melhor lance atual). | `supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql` |
-| `xbz_api_get` | xbz_api_get: URL fora da API da XBZ: % | `supabase/migrations/20261204150000_xbz_api_via_pg_net.sql` |
-| `xbz_api_get` | xbz_api_get: sem resposta da XBZ em 20s (req %) | `supabase/migrations/20261204150000_xbz_api_via_pg_net.sql` |
+| `xbz_api_enqueue` | xbz_api_enqueue: URL fora da API da XBZ: % | `supabase/migrations/20261204160000_xbz_api_async.sql` |
+| `xbz_api_result` | xbz_api_result: pedido invalido: % | `supabase/migrations/20261204160000_xbz_api_async.sql` |
 | `validate_pagamento_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `validate_pedido_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -1911,6 +1911,8 @@ _nenhum item encontrado_
 | `SPOT_QUOTA_RESERVE` | `2` | `supabase/functions/_shared/spot_api.ts` |
 | `XBZ_BASE` | `"https://api.minhaxbz.com.br:5001"` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_NULL_DATE` | `"2000-01-01T00:00:00"` | `supabase/functions/_shared/xbz_client.ts` |
+| `XBZ_RPC_WAIT_MS` | `25_000` | `supabase/functions/_shared/xbz_client.ts` |
+| `XBZ_RPC_POLL_MS` | `250` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_BUSCA_MIN` | `3` | `supabase/functions/_shared/xbz_client.ts` |
 | `ENC_VERSION` | `"v1"` | `supabase/functions/_shared/xbz_crypto.ts` |
 | `MAX_DELIVERY_ATTEMPTS` | `5` | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
@@ -2202,6 +2204,7 @@ _nenhum item encontrado_
 | `v_lease interval := interval '10 minutes';` | `supabase/migrations/20261128198000_claim_alerts_batch.sql` |
 | `OR v_last_data < now() - interval '2 hours';` | `supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql` |
 | `v_deadline timestamptz := now() + interval '20 seconds';` | `supabase/migrations/20261204150000_xbz_api_via_pg_net.sql` |
+| `-- transacao do PostgREST tem statement_timeout=8s, entao o loop era cancelado` | `supabase/migrations/20261204160000_xbz_api_async.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |

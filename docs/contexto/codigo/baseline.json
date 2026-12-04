@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "966a6d6fc7c4742025d1037f7661edad62a272fa",
+  "commit": "d1f5cb81b57b8dcdcf5b6d4711c2c46128fdf6cc",
   "branch": "main",
-  "data_commit": "2026-12-04T12:23:40-03:00",
+  "data_commit": "2026-12-04T12:52:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d1f5cb8",
+    "data": "2026-12-04",
+    "assunto": "fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)"
+   },
    {
     "sha": "966a6d6",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "480f93e",
     "data": "2026-12-03",
     "assunto": "fix(fiscal): totais da nota vem de ICMSTot, data respeita o fuso e campo fiscal so aceita digito (substitui #683) (#690)"
-   },
-   {
-    "sha": "07f873e",
-    "data": "2026-12-03",
-    "assunto": "fix(auth): falha de leitura secundaria nao tranca o sistema inteiro (substitui #677) (#689)"
    }
   ],
-  "arquivos_mudados_7d": 373,
+  "arquivos_mudados_7d": 374,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 199
+    "mudancas": 198
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -149,19 +149,19 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 68
    },
    {
-    "pasta": "src/features/layout",
+    "pasta": "AGENTS.md",
     "mudancas": 63
    },
    {
-    "pasta": "AGENTS.md",
-    "mudancas": 62
+    "pasta": "src/features/layout",
+    "mudancas": 63
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 199
+    "mudancas": 198
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1736,
+  "arquivos_total": 1737,
   "arquivos_codigo": 1073,
-  "linhas_codigo": 209536,
+  "linhas_codigo": 209569,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -334,7 +334,7 @@
   "hooks": 96,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 408,
+  "migrations": 409,
   "cron_jobs": 80,
   "testes": 411,
   "workflows": 15,
@@ -496,7 +496,7 @@
   },
   "supabase/functions": {
    "arquivos": 133,
-   "linhas": 21452
+   "linhas": 21485
   },
   "tailwind.config.ts": {
    "arquivos": 1,

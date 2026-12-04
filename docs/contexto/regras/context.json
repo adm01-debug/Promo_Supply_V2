@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "966a6d6fc7c4742025d1037f7661edad62a272fa",
+  "sha": "d1f5cb81b57b8dcdcf5b6d4711c2c46128fdf6cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-04 15:29 UTC",
-  "files_total": 1737,
-  "code_files": 1561,
-  "code_lines": 253128,
+  "generated_at": "2026-12-04 15:54 UTC",
+  "files_total": 1738,
+  "code_files": 1562,
+  "code_lines": 253261,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7ef48c7e3b0459ed",
+ "facts_hash": "124f10ba1dc564b2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 507,
    ".tsx": 489,
-   ".sql": 486,
+   ".sql": 487,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -21402,17 +21402,29 @@
      "v_melhor"
     ]
    },
-   "xbz_api_get": {
+   "xbz_api_enqueue": {
     "args": "_url text",
-    "returns": "jsonb",
+    "returns": "bigint",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_req_id bigint; v_status integer; v_content text; v_error text; v_deadline timestamptz := now() + interval '20 seconds'; BEGIN IF _url IS NULL OR _url !~ '^https://api\\.minhaxbz\\.com\\.br(:5001)?/api/' THEN RAISE EXCEPTION 'xbz_api_get: URL fora da API da XBZ: %', coalesce(_url, '(nula)'); END IF; v_req_id := net.http_get( url := _url, headers := jsonb_build_object( 'Accept', 'application/json', 'User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36' ), timeout_milliseconds := 15000 ); LOOP SELECT status_code, content, error_msg INTO v_status, v_content, v_error FROM net._http_response WHERE id = v_req_id; EXIT W …",
+    "body": "DECLARE v_req_id bigint; BEGIN IF _url IS NULL OR _url !~ '^https://api\\.minhaxbz\\.com\\.br(:5001)?/api/' THEN RAISE EXCEPTION 'xbz_api_enqueue: URL fora da API da XBZ: %', coalesce(_url, '(nula)'); END IF; v_req_id := net.http_get( url := _url, headers := jsonb_build_object('Accept', 'application/json'), timeout_milliseconds := 20000 ); RETURN v_req_id; END;",
     "raises": [
-     "xbz_api_get: URL fora da API da XBZ: %",
-     "xbz_api_get: sem resposta da XBZ em 20s (req %)"
+     "xbz_api_enqueue: URL fora da API da XBZ: %"
+    ],
+    "tables": []
+   },
+   "xbz_api_result": {
+    "args": "_req_id bigint",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status integer; v_content text; v_error text; BEGIN IF _req_id IS NULL OR _req_id <= 0 THEN RAISE EXCEPTION 'xbz_api_result: pedido invalido: %', coalesce(_req_id::text, '(nulo)'); END IF; SELECT status_code, content, error_msg INTO v_status, v_content, v_error FROM net._http_response WHERE id = _req_id; IF v_status IS NULL AND v_error IS NULL THEN RETURN jsonb_build_object('status', NULL, 'body', NULL, 'error', NULL, 'pending', true); END IF; RETURN jsonb_build_object( 'status', v_status, 'body', v_content, 'error', v_error, 'pending', false ); END;",
+    "raises": [
+     "xbz_api_result: pedido invalido: %"
     ],
     "tables": [
      "net",
@@ -26338,6 +26350,7 @@
    "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql",
    "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
    "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql",
+   "supabase/migrations/20261204160000_xbz_api_async.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -30930,6 +30943,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "xbz_api_enqueue",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "xbz_api_result",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "xbz_api_enqueue",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "xbz_api_result",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -31400,14 +31445,14 @@
     "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
    },
    {
-    "function": "xbz_api_get",
-    "msg": "xbz_api_get: URL fora da API da XBZ: %",
-    "src": "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql"
+    "function": "xbz_api_enqueue",
+    "msg": "xbz_api_enqueue: URL fora da API da XBZ: %",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
    },
    {
-    "function": "xbz_api_get",
-    "msg": "xbz_api_get: sem resposta da XBZ em 20s (req %)",
-    "src": "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql"
+    "function": "xbz_api_result",
+    "msg": "xbz_api_result: pedido invalido: %",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -36693,7 +36738,7 @@
   {
    "module": "supabase/functions",
    "files": 133,
-   "lines": 21452,
+   "lines": 21485,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36884,8 +36929,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 408,
-   "lines": 37760,
+   "files": 409,
+   "lines": 37860,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40103,7 +40148,10 @@
    "x": [
     "scripts/inventario/gerar-rotas.mjs"
    ],
-   "xbz_api_get": [
+   "xbz_api_enqueue": [
+    "supabase/functions/_shared/xbz_client.ts"
+   ],
+   "xbz_api_result": [
     "supabase/functions/_shared/xbz_client.ts"
    ]
   },
@@ -52316,6 +52364,16 @@
    },
    {
     "file": "supabase/functions/_shared/xbz_client.ts",
+    "name": "XBZ_RPC_WAIT_MS",
+    "value": "25_000"
+   },
+   {
+    "file": "supabase/functions/_shared/xbz_client.ts",
+    "name": "XBZ_RPC_POLL_MS",
+    "value": "250"
+   },
+   {
+    "file": "supabase/functions/_shared/xbz_client.ts",
     "name": "XBZ_BUSCA_MIN",
     "value": "3"
    },
@@ -60790,6 +60848,10 @@
    {
     "file": "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql",
     "line": "v_deadline timestamptz := now() + interval '20 seconds';"
+   },
+   {
+    "file": "supabase/migrations/20261204160000_xbz_api_async.sql",
+    "line": "-- transacao do PostgREST tem statement_timeout=8s, entao o loop era cancelado"
    },
    {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
@@ -85184,17 +85246,29 @@
      "v_melhor"
     ]
    },
-   "xbz_api_get": {
+   "xbz_api_enqueue": {
     "args": "_url text",
-    "returns": "jsonb",
+    "returns": "bigint",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_req_id bigint; v_status integer; v_content text; v_error text; v_deadline timestamptz := now() + interval '20 seconds'; BEGIN IF _url IS NULL OR _url !~ '^https://api\\.minhaxbz\\.com\\.br(:5001)?/api/' THEN RAISE EXCEPTION 'xbz_api_get: URL fora da API da XBZ: %', coalesce(_url, '(nula)'); END IF; v_req_id := net.http_get( url := _url, headers := jsonb_build_object( 'Accept', 'application/json', 'User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36' ), timeout_milliseconds := 15000 ); LOOP SELECT status_code, content, error_msg INTO v_status, v_content, v_error FROM net._http_response WHERE id = v_req_id; EXIT W …",
+    "body": "DECLARE v_req_id bigint; BEGIN IF _url IS NULL OR _url !~ '^https://api\\.minhaxbz\\.com\\.br(:5001)?/api/' THEN RAISE EXCEPTION 'xbz_api_enqueue: URL fora da API da XBZ: %', coalesce(_url, '(nula)'); END IF; v_req_id := net.http_get( url := _url, headers := jsonb_build_object('Accept', 'application/json'), timeout_milliseconds := 20000 ); RETURN v_req_id; END;",
     "raises": [
-     "xbz_api_get: URL fora da API da XBZ: %",
-     "xbz_api_get: sem resposta da XBZ em 20s (req %)"
+     "xbz_api_enqueue: URL fora da API da XBZ: %"
+    ],
+    "tables": []
+   },
+   "xbz_api_result": {
+    "args": "_req_id bigint",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_status integer; v_content text; v_error text; BEGIN IF _req_id IS NULL OR _req_id <= 0 THEN RAISE EXCEPTION 'xbz_api_result: pedido invalido: %', coalesce(_req_id::text, '(nulo)'); END IF; SELECT status_code, content, error_msg INTO v_status, v_content, v_error FROM net._http_response WHERE id = _req_id; IF v_status IS NULL AND v_error IS NULL THEN RETURN jsonb_build_object('status', NULL, 'body', NULL, 'error', NULL, 'pending', true); END IF; RETURN jsonb_build_object( 'status', v_status, 'body', v_content, 'error', v_error, 'pending', false ); END;",
+    "raises": [
+     "xbz_api_result: pedido invalido: %"
     ],
     "tables": [
      "net",
@@ -85818,14 +85892,14 @@
     "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
    },
    {
-    "function": "xbz_api_get",
-    "msg": "xbz_api_get: URL fora da API da XBZ: %",
-    "src": "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql"
+    "function": "xbz_api_enqueue",
+    "msg": "xbz_api_enqueue: URL fora da API da XBZ: %",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
    },
    {
-    "function": "xbz_api_get",
-    "msg": "xbz_api_get: sem resposta da XBZ em 20s (req %)",
-    "src": "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql"
+    "function": "xbz_api_result",
+    "msg": "xbz_api_result: pedido invalido: %",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -90801,7 +90875,8 @@
    "user_belongs_to_tenant",
    "verificar_integridade_audit_logs",
    "verify_xbz_cron_key",
-   "xbz_api_get",
+   "xbz_api_enqueue",
+   "xbz_api_result",
    "xbz_cron_key_get",
    "xbz_sync_watchdog"
   ],
@@ -95198,6 +95273,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "xbz_api_enqueue",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "xbz_api_result",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "xbz_api_enqueue",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "xbz_api_result",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
    },
    {
     "kind": "revoke",
@@ -126381,7 +126488,7 @@
   },
   "supabase/functions/_shared/xbz_client.ts": {
    "path": "supabase/functions/_shared/xbz_client.ts",
-   "lines": 528,
+   "lines": 561,
    "exports": [
     "const XBZ_BASE",
     "const XBZ_NULL_DATE",
@@ -126422,7 +126529,8 @@
     "function parsePagamentoLabel"
    ],
    "rpc": [
-    "xbz_api_get"
+    "xbz_api_enqueue",
+    "xbz_api_result"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -126442,6 +126550,14 @@
     {
      "name": "XBZ_NULL_DATE",
      "value": "\"2000-01-01T00:00:00\""
+    },
+    {
+     "name": "XBZ_RPC_WAIT_MS",
+     "value": "25_000"
+    },
+    {
+     "name": "XBZ_RPC_POLL_MS",
+     "value": "250"
     },
     {
      "name": "XBZ_BUSCA_MIN",
@@ -132846,6 +132962,13 @@
     "v_deadline timestamptz := now() + interval '20 seconds';"
    ]
   },
+  "supabase/migrations/20261204160000_xbz_api_async.sql": {
+   "path": "supabase/migrations/20261204160000_xbz_api_async.sql",
+   "lines": 100,
+   "temporal": [
+    "-- transacao do PostgREST tem statement_timeout=8s, entao o loop era cancelado"
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -133409,10 +133532,21 @@
   }
  },
  "git": {
-  "sha": "966a6d6fc7c4742025d1037f7661edad62a272fa",
+  "sha": "d1f5cb81b57b8dcdcf5b6d4711c2c46128fdf6cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "d1f5cb8",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)",
+    "files": [
+     "AGENTS.md",
+     "supabase/functions/_shared/xbz_client.ts",
+     "supabase/migrations/20261204160000_xbz_api_async.sql"
+    ]
+   },
    {
     "sha": "966a6d6",
     "date": "2026-12-04",
@@ -133783,17 +133917,6 @@
      "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
      "src/pages/gerar-ordem/gerarOrdemHelpers.ts"
     ]
-   },
-   {
-    "sha": "b0786c5",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(db): pedido atrasado volta a poder ser marcado como entregue (#678)",
-    "files": [
-     "AGENTS.md",
-     "src/tests/regras/contratoComparaUuid.test.ts",
-     "supabase/migrations/20261203030000_multa_atraso_nao_trava_entrega.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -133804,6 +133927,10 @@
    [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     3
+   ],
+   [
+    "supabase/functions/_shared/xbz_client.ts",
+    2
    ],
    [
     "src/pages/sourcing/AuctionRoom.tsx",
@@ -133826,7 +133953,7 @@
     2
    ],
    [
-    "supabase/functions/_shared/xbz_client.ts",
+    "supabase/migrations/20261204160000_xbz_api_async.sql",
     1
    ],
    [
@@ -133871,10 +133998,6 @@
    ],
    [
     "src/components/compras/PriceComparator.tsx",
-    1
-   ],
-   [
-    "src/components/compras/SLABySupplierAnalysis.tsx",
     1
    ]
   ]
