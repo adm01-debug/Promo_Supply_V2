@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a893bc13868081cc53bfb001a05210d5c21fb18e` (2026-12-04T08:19:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fa671a4e0a4197a9b400a54fba11c17183d8f50f` (2026-12-04T08:43:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (996), SQL (484), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (996), SQL (485), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1734 |
+| arquivos_total | 1735 |
 | arquivos_codigo | 1073 |
 | linhas_codigo | 209499 |
 | rotas | 56 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 96 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 406 |
+| migrations | 407 |
 | cron_jobs | 80 |
 | testes | 411 |
 | workflows | 15 |
@@ -324,8 +324,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (201)
-- AGENTS.md (60)
+- docs/qa/05-PROGRESSO.md (200)
+- AGENTS.md (61)
 - src/integrations/supabase/types.ts (18)
 - bun.lock (13)
 - package.json (12)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `fa671a4` fix(xbz): alerta de sync diz a causa e volta a ser entregue (#716)
 - 2026-12-04 `a893bc1` chore(deps): recharts 3.11 com os graficos adaptados (#715)
 - 2026-12-04 `c1f27d9` fix(financeiro): credito do fornecedor e orcamento liberam o comprometido (#702)
 - 2026-12-03 `ae6ca12` fix(db): cancela os 16 fluxos criados pelo fuzz test (DDL) (#710)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `1d73ce2` fix(leilao): regra do lance reverso passa a existir no banco (#701)
 - 2026-12-03 `41a50a7` Merge pull request #700 from adm01-debug/claude/fix-oc-cotacao-vencedora-261203-1300
 - 2026-12-03 `e2d3e5d` Merge pull request #699 from adm01-debug/claude/fix-oc-congelamento-fiscal-261203-1300
-- 2026-12-03 `cfe4156` Merge pull request #698 from adm01-debug/claude/fix-seguranca-kpi-alerta-261203-1300
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

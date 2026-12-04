@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a893bc13868081cc53bfb001a05210d5c21fb18e",
+  "commit": "fa671a4e0a4197a9b400a54fba11c17183d8f50f",
   "branch": "main",
-  "data_commit": "2026-12-04T08:19:28-03:00",
+  "data_commit": "2026-12-04T08:43:32-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "fa671a4",
+    "data": "2026-12-04",
+    "assunto": "fix(xbz): alerta de sync diz a causa e volta a ser entregue (#716)"
+   },
    {
     "sha": "a893bc1",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "d0b4479",
     "data": "2026-12-03",
     "assunto": "fix(aprovacao): fecha a aprovacao em um clique sem alcada e sem trilha nas tres telas (#688)"
-   },
-   {
-    "sha": "c8a0678",
-    "data": "2026-12-03",
-    "assunto": "fix(recebimento): conferencia concorrente, complementar em dobro e retry idempotente (#686)"
    }
   ],
-  "arquivos_mudados_7d": 370,
+  "arquivos_mudados_7d": 371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,18 +141,18 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 201
+    "mudancas": 200
    },
    {
     "pasta": "src/hooks/__tests__",
     "mudancas": 70
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 69
+    "pasta": "src/components/ui",
+    "mudancas": 68
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "supabase/functions/_shared",
     "mudancas": 68
    },
    {
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 201
+    "mudancas": 200
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1734,
+  "arquivos_total": 1735,
   "arquivos_codigo": 1073,
   "linhas_codigo": 209499,
   "rotas": 56,
@@ -334,7 +334,7 @@
   "hooks": 96,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 406,
+  "migrations": 407,
   "cron_jobs": 80,
   "testes": 411,
   "workflows": 15,

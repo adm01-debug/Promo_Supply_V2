@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "a893bc13868081cc53bfb001a05210d5c21fb18e",
+  "sha": "fa671a4e0a4197a9b400a54fba11c17183d8f50f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-04 11:29 UTC",
-  "files_total": 1735,
-  "code_files": 1559,
-  "code_lines": 252830,
+  "generated_at": "2026-12-04 11:53 UTC",
+  "files_total": 1736,
+  "code_files": 1560,
+  "code_lines": 253013,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "25054cb23cc8acaf",
+ "facts_hash": "c232ced69baa9569",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 507,
    ".tsx": 489,
-   ".sql": 484,
+   ".sql": 485,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -21089,10 +21089,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261122090000_corrige_watchdog_xbz_cego.sql",
+    "src": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_last_data timestamptz; v_pedidos int; v_cred_ativas int; v_open_alert uuid; v_stale boolean; v_motivo text; BEGIN SELECT count(*), max(last_synced_at) INTO v_pedidos, v_last_data FROM public.xbz_pedidos; SELECT count(*) INTO v_cred_ativas FROM public.xbz_credentials c WHERE c.deleted_at IS NULL AND coalesce(c.is_active, true); v_stale := v_pedidos = 0 OR v_last_data IS NULL OR v_last_data < now() - interval '2 hours'; v_motivo := CASE WHEN v_cred_ativas = 0 THEN 'sem_credencial' WHEN v_pedidos = 0 THEN 'sem_pedidos_ou_falha_api' WHEN v_stale THEN 'dados_desatualizados' ELSE 'ok' END; SELECT id INTO v_open_alert FROM public.system_alerts WHERE alert_type = 'xbz_sync_stalled' AND res …",
+    "body": "DECLARE v_last_data timestamptz; v_pedidos int; v_cred_ativas int; v_open_alert uuid; v_stale boolean; v_motivo text; v_titulo text; v_mensagem text; BEGIN SELECT count(*), max(last_synced_at) INTO v_pedidos, v_last_data FROM public.xbz_pedidos; SELECT count(*) INTO v_cred_ativas FROM public.xbz_credentials c WHERE c.deleted_at IS NULL AND coalesce(c.is_active, true); v_stale := v_pedidos = 0 OR v_last_data IS NULL OR v_last_data < now() - interval '2 hours'; v_motivo := CASE WHEN v_cred_ativas = 0 THEN 'sem_credencial' WHEN v_pedidos = 0 THEN 'sem_pedidos_ou_falha_api' WHEN v_stale THEN 'dados_desatualizados' ELSE 'ok' END; v_titulo := CASE v_motivo WHEN 'sem_credencial' THEN 'Integracao XB …",
     "raises": [],
     "tables": [
      "system_alerts",
@@ -26319,6 +26319,7 @@
    "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
    "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql",
    "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql",
+   "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -30876,6 +30877,22 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "xbz_sync_watchdog",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "xbz_sync_watchdog",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql"
    },
    {
     "kind": "revoke",
@@ -36823,8 +36840,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 406,
-   "lines": 37499,
+   "files": 407,
+   "lines": 37682,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -60721,6 +60738,10 @@
    {
     "file": "supabase/migrations/20261128198000_claim_alerts_batch.sql",
     "line": "v_lease interval := interval '10 minutes';"
+   },
+   {
+    "file": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
+    "line": "OR v_last_data < now() - interval '2 hours';"
    },
    {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
@@ -84802,10 +84823,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261122090000_corrige_watchdog_xbz_cego.sql",
+    "src": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_last_data timestamptz; v_pedidos int; v_cred_ativas int; v_open_alert uuid; v_stale boolean; v_motivo text; BEGIN SELECT count(*), max(last_synced_at) INTO v_pedidos, v_last_data FROM public.xbz_pedidos; SELECT count(*) INTO v_cred_ativas FROM public.xbz_credentials c WHERE c.deleted_at IS NULL AND coalesce(c.is_active, true); v_stale := v_pedidos = 0 OR v_last_data IS NULL OR v_last_data < now() - interval '2 hours'; v_motivo := CASE WHEN v_cred_ativas = 0 THEN 'sem_credencial' WHEN v_pedidos = 0 THEN 'sem_pedidos_ou_falha_api' WHEN v_stale THEN 'dados_desatualizados' ELSE 'ok' END; SELECT id INTO v_open_alert FROM public.system_alerts WHERE alert_type = 'xbz_sync_stalled' AND res …",
+    "body": "DECLARE v_last_data timestamptz; v_pedidos int; v_cred_ativas int; v_open_alert uuid; v_stale boolean; v_motivo text; v_titulo text; v_mensagem text; BEGIN SELECT count(*), max(last_synced_at) INTO v_pedidos, v_last_data FROM public.xbz_pedidos; SELECT count(*) INTO v_cred_ativas FROM public.xbz_credentials c WHERE c.deleted_at IS NULL AND coalesce(c.is_active, true); v_stale := v_pedidos = 0 OR v_last_data IS NULL OR v_last_data < now() - interval '2 hours'; v_motivo := CASE WHEN v_cred_ativas = 0 THEN 'sem_credencial' WHEN v_pedidos = 0 THEN 'sem_pedidos_ou_falha_api' WHEN v_stale THEN 'dados_desatualizados' ELSE 'ok' END; v_titulo := CASE v_motivo WHEN 'sem_credencial' THEN 'Integracao XB …",
     "raises": [],
     "tables": [
      "system_alerts",
@@ -95068,6 +95089,22 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "xbz_sync_watchdog",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "xbz_sync_watchdog",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql"
    },
    {
     "kind": "revoke",
@@ -132699,6 +132736,13 @@
    "path": "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql",
    "lines": 253
   },
+  "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql": {
+   "path": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
+   "lines": 183,
+   "temporal": [
+    "OR v_last_data < now() - interval '2 hours';"
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -133262,10 +133306,20 @@
   }
  },
  "git": {
-  "sha": "a893bc13868081cc53bfb001a05210d5c21fb18e",
+  "sha": "fa671a4e0a4197a9b400a54fba11c17183d8f50f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "fa671a4",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(xbz): alerta de sync diz a causa e volta a ser entregue (#716)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql"
+    ]
+   },
    {
     "sha": "a893bc1",
     "date": "2026-12-04",
@@ -133635,23 +133689,12 @@
     "files": [
      "docs/qa/02-CENARIOS.md"
     ]
-   },
-   {
-    "sha": "72bd60b",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(workflow): a edge passa a tratar approve_step, que o contrato ja declarava (#674)",
-    "files": [
-     "src/tests/contracts-elite.test.ts",
-     "src/tests/workflowEngineAcoesDoContrato.test.ts",
-     "supabase/functions/workflow-engine/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    6
+    7
    ],
    [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -133676,6 +133719,10 @@
    [
     "src/pages/gerar-ordem/GerarOrdem.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
+    1
    ],
    [
     "bun.lock",
@@ -133723,10 +133770,6 @@
    ],
    [
     "src/components/compras/SpendAnalytics.tsx",
-    1
-   ],
-   [
-    "src/components/compras/SupplierAlertsPanel.tsx",
     1
    ]
   ]
