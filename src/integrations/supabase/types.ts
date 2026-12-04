@@ -9437,6 +9437,8 @@ export type Database = {
         }[]
       }
       verify_xbz_cron_key: { Args: { _key: string }; Returns: boolean }
+      xbz_api_enqueue: { Args: { _url: string }; Returns: number }
+      xbz_api_result: { Args: { _req_id: number }; Returns: Json }
       xbz_cron_key_get: { Args: Record<PropertyKey, never>; Returns: string }
       xbz_sync_watchdog: { Args: Record<PropertyKey, never>; Returns: Json }
     }
