@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 407,
+ "migrations": 408,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -352,6 +352,7 @@
   "validate_solicitacao_status_transition",
   "verificar_integridade_audit_logs",
   "verify_xbz_cron_key",
+  "xbz_api_get",
   "xbz_cron_key_get",
   "xbz_sync_watchdog"
  ],
@@ -22638,6 +22639,11 @@
   },
   {
    "nome": "verify_xbz_cron_key",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "xbz_api_get",
    "definida": true,
    "usada_em": 1
   }
