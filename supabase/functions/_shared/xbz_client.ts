@@ -69,16 +69,21 @@ async function xbzGet(
     error: string | null;
     pending?: boolean;
   };
+  // Espera ate a resposta sair de `net._http_response`. O `pending` so' e'
+  // falso quando o pg_net ja publicou o resultado: antes era descartado no
+  // proximo laco e a resposta nunca chegava a ser lida.
   const deadline = Date.now() + XBZ_RPC_WAIT_MS;
   let payload: Result | null = null;
 
   while (Date.now() < deadline) {
-    await sleep(XBZ_RPC_POLL_MS);
     const res = await admin().rpc("xbz_api_result", { _req_id: reqId });
     if (res.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${res.error.message}`);
-    payload = res.data as Result;
-    if (!payload?.pending) break;
-    payload = null;
+    const current = res.data as Result | null;
+    if (current && !current.pending) {
+      payload = current;
+      break;
+    }
+    await sleep(XBZ_RPC_POLL_MS);
   }
 
   if (!payload) {
