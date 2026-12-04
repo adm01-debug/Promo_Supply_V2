@@ -13,16 +13,57 @@
  *  - `consultaEstoque` exige `busca` com ao menos 3 caracteres (desde nov/2026;
  *    termos curtos devolvem [] com HTTP 200 — o antigo hack `busca=a` morreu)
  */
-import { fetchWithTimeout } from "./http.ts";
 import { getBreaker } from "./circuit_breaker.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 export const XBZ_BASE = "https://api.minhaxbz.com.br:5001";
-export const XBZ_TIMEOUT_MS = 15_000;
 
 /** Sentinela usada pela XBZ para representar "sem data". */
 export const XBZ_NULL_DATE = "2000-01-01T00:00:00";
 
 const breaker = getBreaker("xbz-api", { failureThreshold: 5, cooldownMs: 30_000 });
+
+let adminClient: ReturnType<typeof createClient> | null = null;
+function admin() {
+  adminClient ??= createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+  return adminClient;
+}
+
+/**
+ * GET na API da XBZ pelo banco (`public.xbz_api_get`, pg_net).
+ *
+ * O `fetch` do runtime das edge functions chega a XBZ e recebe HTTP 200 com
+ * `Id: 0` — a XBZ nao reconhece a origem, e o resultado e indistinguivel de
+ * senha errada. Medido em 04/12/2026: a mesma URL, mesmas credenciais, pelo
+ * pg_net devolve o usuario autenticado. Por isso quem faz o HTTP e o banco.
+ */
+async function xbzGet(
+  url: string,
+  init: RequestInit = {},
+): Promise<{ status: number; text: string; ok: boolean }> {
+  if (init.method && init.method !== "GET") {
+    throw new XbzError(501, `Metodo ${init.method} nao suportado no transporte XBZ`);
+  }
+  const { data, error } = await admin().rpc("xbz_api_get", { _url: url });
+  if (error) throw new XbzError(502, `Transporte XBZ indisponivel: ${error.message}`);
+
+  const payload = data as { status: number | null; body: string | null; error: string | null };
+  if (payload?.error || payload?.status == null) {
+    throw new XbzError(502, `Falha de rede na XBZ: ${payload?.error ?? "sem resposta"}`);
+  }
+  // A XBZ devolve o JSON como string dentro do corpo (dupla codificacao).
+  let text = payload.body ?? "";
+  try {
+    const once = JSON.parse(text);
+    if (typeof once === "string") text = once;
+  } catch {
+    // corpo nao-JSON: fica como veio
+  }
+  return { status: payload.status, text, ok: payload.status >= 200 && payload.status < 300 };
+}
 
 export class XbzError extends Error {
   status: number;
@@ -87,23 +128,19 @@ async function request<T>(
 ): Promise<XbzResult<T>> {
   if (!breaker.canRequest()) throw new XbzCircuitOpenError();
 
-  let res: Response;
+  let res: { status: number; text: string; ok: boolean };
   try {
-    res = await fetchWithTimeout(url, {
-      ...init,
-      timeoutMs: XBZ_TIMEOUT_MS,
-      headers: {
-        Accept: "application/json",
-        ...(init.body ? { "Content-Type": "application/json" } : {}),
-        ...(init.headers ?? {}),
-      },
-    });
+    res = await xbzGet(url, init);
   } catch (err) {
+    if (err instanceof XbzError) {
+      breaker.recordFailure();
+      throw err;
+    }
     breaker.recordFailure();
     throw new XbzError(502, `Falha de rede na XBZ: ${(err as Error).message}`);
   }
 
-  const text = await res.text();
+  const text = res.text;
 
   // 425 = conflito de estoque; o corpo ainda traz o item corrigido.
   const stockConflict = res.status === 425;
