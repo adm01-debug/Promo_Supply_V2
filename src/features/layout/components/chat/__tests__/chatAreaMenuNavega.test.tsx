@@ -39,7 +39,7 @@ function renderArea() {
                 typingUsers={[]}
                 newMessage="Mensagem"
                 sendingMessage={false}
-                messagesEndRef={{ current: null }}
+                messagesEndRef={{ current: null as unknown as HTMLDivElement }}
                 onMessageChange={vi.fn()}
                 onKeyPress={vi.fn()}
                 onSendMessage={vi.fn()}
@@ -122,7 +122,7 @@ describe("ChatArea — acao de ligar usa o telefone cadastrado", () => {
           typingUsers={[]}
           newMessage=""
           sendingMessage={false}
-          messagesEndRef={{ current: null }}
+          messagesEndRef={{ current: null as unknown as HTMLDivElement }}
           onMessageChange={vi.fn()}
           onKeyPress={vi.fn()}
           onSendMessage={vi.fn()}
