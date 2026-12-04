@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `760d1ee0039f920a419cfe4e5630a612a0ce898a` (2026-12-04T13:17:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2d5893919d5ac0cb3bc13e32f3349e2fc5f78864` (2026-12-04T13:25:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1737 |
 | arquivos_codigo | 1073 |
-| linhas_codigo | 209569 |
+| linhas_codigo | 209571 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -324,9 +324,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (198)
+- docs/qa/05-PROGRESSO.md (197)
 - AGENTS.md (63)
-- src/integrations/supabase/types.ts (18)
+- src/integrations/supabase/types.ts (19)
 - bun.lock (13)
 - package.json (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `2d58939` chore(db): sincronizar types.ts com o banco [auto] (#718)
 - 2026-12-04 `760d1ee` fix(xbz): espera a XBZ por ate 50s em vez de 25s (#720)
 - 2026-12-04 `d1f5cb8` fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)
 - 2026-12-04 `966a6d6` fix(xbz): login e sync falam com a XBZ pelo banco (pg_net) (#717)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `16be7dc` fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)
 - 2026-12-03 `e4ce092` fix(cotacao): grava a quantidade cotada pelo fornecedor (#705)
 - 2026-12-03 `268236d` feat(sourcing): integra RFx, lista e sala de leilao ao banco (#704)
-- 2026-12-03 `8d2358c` fix(cotacao): link da solicitacao abre pelo id, com busca e erro de leitura (#703)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

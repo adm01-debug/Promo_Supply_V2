@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): sincronizar types.ts com o banco [auto] (#718)",
    "fix(xbz): espera a XBZ por ate 50s em vez de 25s (#720)",
    "fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)",
    "fix(xbz): login e sync falam com a XBZ pelo banco (pg_net) (#717)",
-   "fix(xbz): alerta de sync diz a causa e volta a ser entregue (#716)",
-   "chore(deps): recharts 3.11 com os graficos adaptados (#715)"
+   "fix(xbz): alerta de sync diz a causa e volta a ser entregue (#716)"
   ]
  },
  "pr_template": null,

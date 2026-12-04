@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "760d1ee0039f920a419cfe4e5630a612a0ce898a",
+  "commit": "2d5893919d5ac0cb3bc13e32f3349e2fc5f78864",
   "branch": "main",
-  "data_commit": "2026-12-04T13:17:49-03:00",
+  "data_commit": "2026-12-04T13:25:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "2d58939",
+    "data": "2026-12-04",
+    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#718)"
+   },
    {
     "sha": "760d1ee",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "c4b62be",
     "data": "2026-12-03",
     "assunto": "docs(agentes): AGENTS.md volta a dizer a verdade sobre o ledger de migrations (#696)"
-   },
-   {
-    "sha": "312d98f",
-    "data": "2026-12-03",
-    "assunto": "fix(acompanhamento): quadro volta a avancar pedido e a coluna de pagamento enche (substitui #684) (#691)"
    }
   ],
   "arquivos_mudados_7d": 374,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 198
+    "mudancas": 197
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 198
+    "mudancas": 197
    },
    {
     "arquivo": "AGENTS.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "bun.lock",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 305
+    "commits": 304
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 13
+    "commits": 14
    },
    {
     "autor": "dependabot[bot]",
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1737,
   "arquivos_codigo": 1073,
-  "linhas_codigo": 209569,
+  "linhas_codigo": 209571,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -452,7 +452,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 9820
+   "linhas": 9822
   },
   "src/lib": {
    "arquivos": 74,
@@ -558,7 +558,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9761
+   "linhas": 9763
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

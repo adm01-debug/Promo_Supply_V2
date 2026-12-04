@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "760d1ee0039f920a419cfe4e5630a612a0ce898a",
+  "sha": "2d5893919d5ac0cb3bc13e32f3349e2fc5f78864",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-04 16:21 UTC",
+  "generated_at": "2026-12-04 16:30 UTC",
   "files_total": 1738,
   "code_files": 1562,
-  "code_lines": 253261,
+  "code_lines": 253263,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "1362b6680f597ce1",
+ "facts_hash": "120876230f29e48e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36154,7 +36154,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 9820,
+   "lines": 9822,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -115614,7 +115614,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9761,
+   "lines": 9763,
    "exports": [
     "type Json",
     "type Database",
@@ -133532,10 +133532,19 @@
   }
  },
  "git": {
-  "sha": "760d1ee0039f920a419cfe4e5630a612a0ce898a",
+  "sha": "2d5893919d5ac0cb3bc13e32f3349e2fc5f78864",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "2d58939",
+    "date": "2026-12-04",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#718)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "760d1ee",
     "date": "2026-12-04",
@@ -133902,19 +133911,6 @@
      "src/pages/recebimento/pedidoComplementar.ts",
      "src/pages/recebimento/recebimentoHelpers.ts"
     ]
-   },
-   {
-    "sha": "0d190bf",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(fornecedores): pre-checagem de CNPJ para de vazar dado de outra empresa (#685)",
-    "files": [
-     "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
-     "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
-     "src/hooks/useFornecedores.ts",
-     "src/lib/__tests__/unicidadeCadastro.test.ts",
-     "src/lib/unicidadeCadastro.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -133929,6 +133925,10 @@
    [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "src/pages/sourcing/AuctionRoom.tsx",
@@ -133992,10 +133992,6 @@
    ],
    [
     "src/components/compras/PriceComparator.tsx",
-    1
-   ],
-   [
-    "src/components/compras/SLABySupplierAnalysis.tsx",
     1
    ]
   ]
