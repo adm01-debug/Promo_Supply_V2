@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 19:37 UTC
+
+- **edge functions** adicionado (1): `xbz-api-fetch`
+- **edge functions** alterado (41): `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `health-dashboard`, `maintain-partitions`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `send-push-notification`, `spot-api`, `spot-proxy`, `system-simulation`, `telemetry`, `webauthn-authenticate`, `webauthn-register`, `weekly-report`, `weekly-summary-report`, `workflow-engine`, `xbz-proxy` … (+1)
+- **functions** adicionado (2): `public.xbz_api_enqueue(_url text)`, `public.xbz_api_result(_req_id bigint)`
+- **functions** alterado (3): `public.has_role(_user_id uuid, _role app_role)`, `public.tenant_in_my_group(_tenant_id uuid)`, `public.xbz_sync_watchdog()`
+- **lints** adicionado (2): `policy_auth_fn_not_wrapped:public.system_alerts.Admins update system alerts`, `policy_auth_fn_not_wrapped:public.user_tenants.Users can toggle their own default tenant`
+- **migrations** adicionado (4): `20261127131500_rls_update_user_tenants_e_system_alerts`, `20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica`, `20261204150000_xbz_api_via_pg_net`, `20261204160000_xbz_api_async`
+- **policies (RLS)** adicionado (2): `public.system_alerts.Admins update system alerts`, `public.user_tenants.Users can toggle their own default tenant`
+
 ## 2026-12-04 10:57 UTC
 
 - **edge functions** alterado (2): `scim-v2`, `spot-api`

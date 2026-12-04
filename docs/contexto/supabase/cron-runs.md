@@ -25,9 +25,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 10:45:00 | succeeded | 0.02 | DELETE 0 |
-| 2026-12-04 09:45:00 | succeeded | 0.03 | DELETE 0 |
-| 2026-12-04 08:45:00 | succeeded | 0.03 | DELETE 0 |
+| 2026-12-04 18:45:00 | succeeded | 0.03 | DELETE 3 |
+| 2026-12-04 17:45:00 | succeeded | 0.02 | DELETE 0 |
+| 2026-12-04 16:45:00 | succeeded | 0.02 | DELETE 0 |
 
 
 ## 10 · weekly-vacuum-analyze
@@ -73,9 +73,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 10:45:00 | succeeded | 0.00 | 1 row |
-| 2026-12-04 10:30:00 | succeeded | 0.00 | 1 row |
-| 2026-12-04 10:15:00 | succeeded | 0.02 | 1 row |
+| 2026-12-04 19:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 19:15:00 | succeeded | 0.01 | 1 row |
+| 2026-12-04 19:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 19 · refresh-mv-dashboard-kpis
@@ -91,9 +91,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 10:15:00 | succeeded | 0.06 | 1 row |
-| 2026-12-04 09:15:00 | succeeded | 0.07 | 1 row |
-| 2026-12-04 08:15:00 | succeeded | 0.06 | 1 row |
+| 2026-12-04 19:15:00 | succeeded | 0.15 | 1 row |
+| 2026-12-04 18:15:00 | succeeded | 0.13 | 1 row |
+| 2026-12-04 17:15:00 | succeeded | 0.12 | 1 row |
 
 
 ## 110 · limpa-historico-cron-semanal
@@ -114,27 +114,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 10:30:00 | succeeded | 0.03 | 1 row |
-| 2026-12-04 10:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-04 09:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 19:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 19:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-04 18:30:00 | succeeded | 0.03 | 1 row |
 
 
 ## 113 · alert-dispatcher-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 10:57:00 | succeeded | 0.02 | 1 row |
-| 2026-12-04 10:56:00 | succeeded | 0.01 | 1 row |
-| 2026-12-04 10:55:00 | succeeded | 0.06 | 1 row |
+| 2026-12-04 19:36:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 19:35:00 | succeeded | 0.01 | 1 row |
+| 2026-12-04 19:34:00 | succeeded | 0.01 | 1 row |
 
 
 ## 114 · approval-escalation-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 10:45:00 | succeeded | 0.01 | 1 row |
-| 2026-12-04 10:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-04 10:15:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 19:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 19:15:00 | succeeded | 0.02 | 1 row |
+| 2026-12-04 19:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 115 · contract-expiry-check
@@ -150,9 +150,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-04 12:00:00 | succeeded | 0.02 | 1 row |
 | 2026-12-03 12:00:00 | succeeded | 0.02 | 1 row |
 | 2026-12-02 12:00:00 | succeeded | 0.01 | 1 row |
-| 2026-12-01 12:00:00 | succeeded | 0.01 | 1 row |
 
 
 ## 117 · expiry-alerts-check
@@ -168,9 +168,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 10:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-04 10:00:00 | succeeded | 0.01 | 1 row |
-| 2026-12-04 09:30:00 | succeeded | 0.01 | 1 row |
+| 2026-12-04 19:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 19:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-04 18:30:00 | succeeded | 0.03 | 1 row |
 
 
 ## 119 · weekly-procurement-report
@@ -191,18 +191,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 10:30:00 | succeeded | 0.00 | 1 row |
-| 2026-12-04 10:00:00 | succeeded | 0.01 | 1 row |
-| 2026-12-04 09:30:00 | succeeded | 0.01 | 1 row |
+| 2026-12-04 19:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 19:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-04 18:30:00 | succeeded | 0.03 | 1 row |
 
 
 ## 123 · cron-watchdog-15min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-04 10:45:00 | succeeded | 0.69 | 1 row |
-| 2026-12-04 10:30:00 | succeeded | 0.66 | 1 row |
-| 2026-12-04 10:15:00 | succeeded | 0.72 | 1 row |
+| 2026-12-04 19:30:00 | succeeded | 0.62 | 1 row |
+| 2026-12-04 19:15:00 | succeeded | 0.69 | 1 row |
+| 2026-12-04 19:00:00 | succeeded | 0.73 | 1 row |
 
 
 ## 124 · cleanup-spot-api-sync-log

@@ -361,6 +361,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261127000000 | [reconcilia_ledger_migrations](migrations/20261127000000_reconcilia_ledger_migrations.sql) | 0 |
 | 20261127120000 | [pagamentos_data_agendamento](migrations/20261127120000_pagamentos_data_agendamento.sql) | 2 |
 | 20261127130000 | [retencao_system_alerts_fonte_unica](migrations/20261127130000_retencao_system_alerts_fonte_unica.sql) | 2 |
+| 20261127131500 | [rls_update_user_tenants_e_system_alerts](migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql) | 6 |
 | 20261127140000 | [cron_watchdog_falha_por_janela_de_tempo](migrations/20261127140000_cron_watchdog_falha_por_janela_de_tempo.sql) | 1 |
 | 20261127150000 | [outbox_claim_atomico_e_frequencia](migrations/20261127150000_outbox_claim_atomico_e_frequencia.sql) | 6 |
 | 20261127160000 | [versiona_jobs_manutencao_e_watchdog_xbz](migrations/20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql) | 5 |
@@ -410,3 +411,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261204013000 | [regras_leilao_reverso_no_banco](migrations/20261204013000_regras_leilao_reverso_no_banco.sql) | 9 |
 | 20261204021000 | [saldo_comprometido_fornecedor](migrations/20261204021000_saldo_comprometido_fornecedor.sql) | 3 |
 | 20261204022000 | [orcamento_libera_comprometido](migrations/20261204022000_orcamento_libera_comprometido.sql) | 3 |
+| 20261204120000 | [xbz_watchdog_causa_explicita_e_severidade_canonica](migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql) | 6 |
+| 20261204150000 | [xbz_api_via_pg_net](migrations/20261204150000_xbz_api_via_pg_net.sql) | 4 |
+| 20261204160000 | [xbz_api_async](migrations/20261204160000_xbz_api_async.sql) | 8 |

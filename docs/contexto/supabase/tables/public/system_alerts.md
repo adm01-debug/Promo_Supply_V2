@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -56,6 +56,16 @@
 
 
 ## Policies (RLS)
+
+### `Admins update system alerts`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(has_role(auth.uid(), 'admin'::app_role) AND (((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL)))` |
+| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) AND (((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL)))` |
 
 ### `Users view tenant alerts via verified mapping`
 

@@ -299,9 +299,9 @@
         "name": "ai-demand-prediction",
         "slug": "ai-demand-prediction",
         "status": "ACTIVE",
-        "updated_at": 1796330976725,
+        "updated_at": 1796401122111,
         "verify_jwt": true,
-        "version": 40
+        "version": 43
       },
       {
         "created_at": 1785935824160,
@@ -311,9 +311,9 @@
         "name": "ai-negotiation",
         "slug": "ai-negotiation",
         "status": "ACTIVE",
-        "updated_at": 1796330979379,
+        "updated_at": 1796399625700,
         "verify_jwt": true,
-        "version": 40
+        "version": 43
       },
       {
         "created_at": 1785935827299,
@@ -325,7 +325,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171787265,
         "verify_jwt": true,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935830982,
@@ -335,9 +335,9 @@
         "name": "ai-supplier-suggestion",
         "slug": "ai-supplier-suggestion",
         "status": "ACTIVE",
-        "updated_at": 1796330983898,
+        "updated_at": 1796401128455,
         "verify_jwt": true,
-        "version": 40
+        "version": 44
       },
       {
         "created_at": 1785935866015,
@@ -349,7 +349,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171794004,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935869432,
@@ -361,7 +361,7 @@
         "status": "ACTIVE",
         "updated_at": 1796328574735,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1785935872814,
@@ -373,7 +373,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171800029,
         "verify_jwt": true,
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1785935876556,
@@ -385,7 +385,7 @@
         "status": "ACTIVE",
         "updated_at": 1796330720604,
         "verify_jwt": true,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1785935879464,
@@ -397,7 +397,7 @@
         "status": "ACTIVE",
         "updated_at": 1796330993944,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1785935910356,
@@ -407,9 +407,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1796331572278,
+        "updated_at": 1796405753671,
         "verify_jwt": false,
-        "version": 57
+        "version": 65
       },
       {
         "created_at": 1795210713630,
@@ -421,7 +421,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171812176,
         "verify_jwt": true,
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1785935841869,
@@ -431,9 +431,9 @@
         "name": "erp-sync",
         "slug": "erp-sync",
         "status": "ACTIVE",
-        "updated_at": 1796331000781,
+        "updated_at": 1796401146711,
         "verify_jwt": true,
-        "version": 38
+        "version": 41
       },
       {
         "created_at": 1795374141517,
@@ -445,7 +445,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171818432,
         "verify_jwt": true,
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1785935927495,
@@ -457,7 +457,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171821631,
         "verify_jwt": true,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935838150,
@@ -467,9 +467,9 @@
         "name": "fiscal-orchestrator",
         "slug": "fiscal-orchestrator",
         "status": "ACTIVE",
-        "updated_at": 1796331007690,
+        "updated_at": 1796399651441,
         "verify_jwt": true,
-        "version": 39
+        "version": 42
       },
       {
         "created_at": 1785935858385,
@@ -481,7 +481,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171827893,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1785935862710,
@@ -491,9 +491,9 @@
         "name": "guided-buying-ai",
         "slug": "guided-buying-ai",
         "status": "ACTIVE",
-        "updated_at": 1796331012011,
+        "updated_at": 1796401156594,
         "verify_jwt": true,
-        "version": 40
+        "version": 44
       },
       {
         "created_at": 1794580652434,
@@ -505,7 +505,7 @@
         "status": "ACTIVE",
         "updated_at": 1795809811593,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1794580655103,
@@ -517,7 +517,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171836155,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935923731,
@@ -529,7 +529,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171839407,
         "verify_jwt": true,
-        "version": 29
+        "version": 30
       },
       {
         "created_at": 1785935855305,
@@ -539,9 +539,9 @@
         "name": "process-invoice-idp",
         "slug": "process-invoice-idp",
         "status": "ACTIVE",
-        "updated_at": 1796165579634,
+        "updated_at": 1796401165127,
         "verify_jwt": true,
-        "version": 34
+        "version": 36
       },
       {
         "created_at": 1785935883056,
@@ -553,7 +553,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171844882,
         "verify_jwt": false,
-        "version": 27
+        "version": 28
       },
       {
         "created_at": 1795183975258,
@@ -563,9 +563,9 @@
         "name": "process-solicitacao-neural",
         "slug": "process-solicitacao-neural",
         "status": "ACTIVE",
-        "updated_at": 1796331024164,
+        "updated_at": 1796401169832,
         "verify_jwt": true,
-        "version": 28
+        "version": 32
       },
       {
         "created_at": 1795005314879,
@@ -575,9 +575,9 @@
         "name": "punchout-encrypt",
         "slug": "punchout-encrypt",
         "status": "ACTIVE",
-        "updated_at": 1796171851032,
+        "updated_at": 1796401172361,
         "verify_jwt": true,
-        "version": 24
+        "version": 26
       },
       {
         "created_at": 1785935851193,
@@ -587,9 +587,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1796331572278,
+        "updated_at": 1796401550823,
         "verify_jwt": false,
-        "version": 53
+        "version": 61
       },
       {
         "created_at": 1785935848102,
@@ -601,7 +601,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171857311,
         "verify_jwt": true,
-        "version": 29
+        "version": 30
       },
       {
         "created_at": 1795462093958,
@@ -611,9 +611,9 @@
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1796331572278,
+        "updated_at": 1796401550823,
         "verify_jwt": false,
-        "version": 33
+        "version": 40
       },
       {
         "created_at": 1785935914012,
@@ -623,9 +623,9 @@
         "name": "run-audit",
         "slug": "run-audit",
         "status": "ACTIVE",
-        "updated_at": 1796171863044,
+        "updated_at": 1796401181441,
         "verify_jwt": false,
-        "version": 31
+        "version": 33
       },
       {
         "created_at": 1785935900512,
@@ -635,9 +635,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1796381264759,
+        "updated_at": 1796401550823,
         "verify_jwt": false,
-        "version": 60
+        "version": 67
       },
       {
         "created_at": 1785935903898,
@@ -647,9 +647,9 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1796331040079,
+        "updated_at": 1796399682479,
         "verify_jwt": true,
-        "version": 39
+        "version": 42
       },
       {
         "created_at": 1794580657952,
@@ -659,9 +659,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1796381264759,
+        "updated_at": 1796405753671,
         "verify_jwt": false,
-        "version": 52
+        "version": 60
       },
       {
         "created_at": 1785935930982,
@@ -673,7 +673,7 @@
         "status": "ACTIVE",
         "updated_at": 1796176699622,
         "verify_jwt": true,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935919139,
@@ -683,9 +683,9 @@
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1796331046969,
+        "updated_at": 1796399689912,
         "verify_jwt": false,
-        "version": 37
+        "version": 40
       },
       {
         "created_at": 1785935906684,
@@ -695,9 +695,9 @@
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1796331049521,
+        "updated_at": 1796399692245,
         "verify_jwt": false,
-        "version": 38
+        "version": 41
       },
       {
         "created_at": 1785935896372,
@@ -707,9 +707,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1796331572278,
+        "updated_at": 1796401550823,
         "verify_jwt": false,
-        "version": 50
+        "version": 57
       },
       {
         "created_at": 1785935893295,
@@ -721,7 +721,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171887657,
         "verify_jwt": true,
-        "version": 28
+        "version": 29
       },
       {
         "created_at": 1785935886703,
@@ -733,7 +733,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171890587,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935890032,
@@ -745,7 +745,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171893493,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935834498,
@@ -755,9 +755,21 @@
         "name": "workflow-engine",
         "slug": "workflow-engine",
         "status": "ACTIVE",
-        "updated_at": 1796306810852,
+        "updated_at": 1796399703206,
         "verify_jwt": true,
-        "version": 41
+        "version": 44
+      },
+      {
+        "created_at": 1796395272042,
+        "entrypoint_path": "file:///tmp/user_fn_lmypcdfsrgfftzhxawao_0758ff7b-dc0a-44f0-be81-5165434e7f74_2/source/supabase/functions/xbz-api-fetch/index.ts",
+        "import_map": false,
+        "import_map_path": null,
+        "name": "xbz-api-fetch",
+        "slug": "xbz-api-fetch",
+        "status": "ACTIVE",
+        "updated_at": 1796395340843,
+        "verify_jwt": false,
+        "version": 3
       },
       {
         "created_at": 1794580660511,
@@ -767,9 +779,9 @@
         "name": "xbz-proxy",
         "slug": "xbz-proxy",
         "status": "ACTIVE",
-        "updated_at": 1796176701409,
+        "updated_at": 1796401265806,
         "verify_jwt": true,
-        "version": 36
+        "version": 42
       },
       {
         "created_at": 1794580663042,
@@ -779,9 +791,9 @@
         "name": "xbz-sync-pedidos",
         "slug": "xbz-sync-pedidos",
         "status": "ACTIVE",
-        "updated_at": 1796178000124,
+        "updated_at": 1796401268297,
         "verify_jwt": true,
-        "version": 36
+        "version": 42
       }
     ],
     "enabled": true,
@@ -842,6 +854,8 @@
       "SCIM_BEARER_TOKEN",
       "SPOT_API_ACCESS_KEY",
       "SPOT_CRON_KEY",
+      "SPOT_PASSWORD",
+      "SPOT_USERNAME",
       "SUPABASE_ANON_KEY",
       "SUPABASE_DB_URL",
       "SUPABASE_JWKS",
@@ -38283,7 +38297,7 @@
               "hits": 37
             }
           ],
-          "code_total_files": 86,
+          "code_total_files": 87,
           "cron": [],
           "db": [
             "public.aprovador_pode_decidir_etapa",
@@ -41284,6 +41298,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261127193000_perf08_mv_dashboard_kpis_refresh_diario.sql",
               "hits": 1
             },
@@ -41312,7 +41330,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 23,
+          "code_total_files": 24,
           "cron": [],
           "db": [
             "public.check_budget_availability",
@@ -42608,6 +42626,84 @@
         "volatility": "volatile"
       },
       {
+        "args": "_url text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/_shared/xbz_client.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204160000_xbz_api_async.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, extensions"
+        ],
+        "definition": null,
+        "definition_sha": "4cd7d7d3744b957d",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "xbz_api_enqueue",
+        "owner": "postgres",
+        "returns": "bigint",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_req_id bigint",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/_shared/xbz_client.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204160000_xbz_api_async.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, extensions"
+        ],
+        "definition": null,
+        "definition_sha": "637ea9ea0f56f1e6",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "xbz_api_result",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -42657,9 +42753,13 @@
             {
               "file": "supabase/migrations/20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "24:xbz-sync-watchdog-hourly"
           ],
@@ -42672,7 +42772,7 @@
           "search_path=public, extensions, cron"
         ],
         "definition": null,
-        "definition_sha": "e6f0e128d715ca44",
+        "definition_sha": "10116acde492a6b3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -55457,6 +55557,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.system_alerts.Admins update system alerts",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.system_alerts.Users view tenant alerts via verified mapping",
         "severity": "BAIXA"
       },
@@ -55536,6 +55642,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_roles.Users can view their own roles",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.user_tenants.Users can toggle their own default tenant",
         "severity": "BAIXA"
       },
       {
@@ -57668,6 +57780,12 @@
         "version": "20261127130000"
       },
       {
+        "name": "rls_update_user_tenants_e_system_alerts",
+        "statements": 6,
+        "statements_sha": "fa6a875d4ad09ef3",
+        "version": "20261127131500"
+      },
+      {
         "name": "cron_watchdog_falha_por_janela_de_tempo",
         "statements": 1,
         "statements_sha": "148ff141228ffdd6",
@@ -57958,6 +58076,24 @@
         "statements": 3,
         "statements_sha": "e08a885ad3e214aa",
         "version": "20261204022000"
+      },
+      {
+        "name": "xbz_watchdog_causa_explicita_e_severidade_canonica",
+        "statements": 6,
+        "statements_sha": "a3c3768f00284f8c",
+        "version": "20261204120000"
+      },
+      {
+        "name": "xbz_api_via_pg_net",
+        "statements": 4,
+        "statements_sha": "bad1e9656382dfa6",
+        "version": "20261204150000"
+      },
+      {
+        "name": "xbz_api_async",
+        "statements": 8,
+        "statements_sha": "f7fd3d3289c76d84",
+        "version": "20261204160000"
       }
     ],
     "policies": [
@@ -61730,6 +61866,18 @@
         "with_check": "tenant_in_my_group(tenant_id)"
       },
       {
+        "cmd": "UPDATE",
+        "name": "Admins update system alerts",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "system_alerts",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) AND (((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL)))",
+        "with_check": "(has_role(auth.uid(), 'admin'::app_role) AND (((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL)))"
+      },
+      {
         "cmd": "SELECT",
         "name": "Users view tenant alerts via verified mapping",
         "permissive": "PERMISSIVE",
@@ -61908,6 +62056,18 @@
         "table": "user_roles",
         "using": "(auth.uid() = user_id)",
         "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "Users can toggle their own default tenant",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "user_tenants",
+        "using": "(user_id = auth.uid())",
+        "with_check": "(user_id = auth.uid())"
       },
       {
         "cmd": "SELECT",

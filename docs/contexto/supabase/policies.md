@@ -319,6 +319,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.supplier_qualification_scores | Admins and coordinators can manage qualification scores | ALL | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` |
 | public.supplier_qualification_scores | Role-restricted qualification scores select | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'finance'::app_role))` |  |
 | public.supplier_qualification_scores | tenant_isolation_supplier_qualification_scores | ALL | RESTRICTIVE | authenticated | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| public.system_alerts | Admins update system alerts | UPDATE | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND (((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL)))` | `(has_role(auth.uid(), 'admin'::app_role) AND (((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL)))` |
 | public.system_alerts | Users view tenant alerts via verified mapping | SELECT | PERMISSIVE | authenticated | `(((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR ((tenant_id IS NULL) AND has_role(auth.uid(), 'admin'::app_role)))` |  |
 | public.table_size_snapshots | admins_read_table_size_snapshots | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.telemetry_logs | Admins can view telemetry logs | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND ((user_roles.role)::text = 'admin'::text))))` |  |
@@ -334,6 +335,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_organizations | Users can see their own memberships | SELECT | PERMISSIVE | public | `(user_id = auth.uid())` |  |
 | public.user_roles | Admins can manage all roles | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_roles | Users can view their own roles | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.user_tenants | Users can toggle their own default tenant | UPDATE | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
 | public.user_tenants | user_tenants own rows | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.user_tour_preferences | Users can delete their own tour preferences | DELETE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_tour_preferences | Users can insert their own tour preferences | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
