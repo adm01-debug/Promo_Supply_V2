@@ -32,13 +32,23 @@ function admin() {
   return adminClient;
 }
 
+/** Teto de espera pela resposta da XBZ (a edge espera entre chamadas curtas). */
+const XBZ_RPC_WAIT_MS = 25_000;
+const XBZ_RPC_POLL_MS = 250;
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 /**
- * GET na API da XBZ pelo banco (`public.xbz_api_get`, pg_net).
+ * GET na API da XBZ pelo banco (`public.xbz_api_enqueue` + `xbz_api_result`).
  *
  * O `fetch` do runtime das edge functions chega a XBZ e recebe HTTP 200 com
  * `Id: 0` — a XBZ nao reconhece a origem, e o resultado e indistinguivel de
  * senha errada. Medido em 04/12/2026: a mesma URL, mesmas credenciais, pelo
  * pg_net devolve o usuario autenticado. Por isso quem faz o HTTP e o banco.
+ *
+ * Enfileirar e esperar sao chamadas RPC separadas de proposito: o pg_net so
+ * publica a requisicao no COMMIT, e a transacao do PostgREST tem
+ * statement_timeout de 8s. Enfileirar e esperar na mesma chamada nunca termina.
  */
 async function xbzGet(
   url: string,
@@ -47,12 +57,35 @@ async function xbzGet(
   if (init.method && init.method !== "GET") {
     throw new XbzError(501, `Metodo ${init.method} nao suportado no transporte XBZ`);
   }
-  const { data, error } = await admin().rpc("xbz_api_get", { _url: url });
-  if (error) throw new XbzError(502, `Transporte XBZ indisponivel: ${error.message}`);
 
-  const payload = data as { status: number | null; body: string | null; error: string | null };
-  if (payload?.error || payload?.status == null) {
-    throw new XbzError(502, `Falha de rede na XBZ: ${payload?.error ?? "sem resposta"}`);
+  const enq = await admin().rpc("xbz_api_enqueue", { _url: url });
+  if (enq.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${enq.error.message}`);
+  const reqId = enq.data as number | null;
+  if (!reqId) throw new XbzError(502, "Transporte XBZ indisponivel: pedido nao enfileirado");
+
+  type Result = {
+    status: number | null;
+    body: string | null;
+    error: string | null;
+    pending?: boolean;
+  };
+  const deadline = Date.now() + XBZ_RPC_WAIT_MS;
+  let payload: Result | null = null;
+
+  while (Date.now() < deadline) {
+    await sleep(XBZ_RPC_POLL_MS);
+    const res = await admin().rpc("xbz_api_result", { _req_id: reqId });
+    if (res.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${res.error.message}`);
+    payload = res.data as Result;
+    if (!payload?.pending) break;
+    payload = null;
+  }
+
+  if (!payload) {
+    throw new XbzError(504, `XBZ sem resposta em ${Math.round(XBZ_RPC_WAIT_MS / 1000)}s`);
+  }
+  if (payload.error || payload.status == null) {
+    throw new XbzError(502, `Falha de rede na XBZ: ${payload.error ?? "sem resposta"}`);
   }
   // A XBZ devolve o JSON como string dentro do corpo (dupla codificacao).
   let text = payload.body ?? "";
