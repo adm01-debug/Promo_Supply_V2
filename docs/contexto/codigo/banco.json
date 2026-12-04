@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 409,
+ "migrations": 410,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -18845,6 +18845,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "Admins update system alerts",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Users view tenant alerts via verified mapping",
      "comando": "select",
      "para": "authenticated",
@@ -19906,6 +19912,12 @@
     {
      "nome": "user_tenants own rows",
      "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Users can toggle their own default tenant",
+     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     }

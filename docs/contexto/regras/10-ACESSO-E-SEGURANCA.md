@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2d5893919d` · branch `main` · 2026-12-04 16:30 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `dc65ef9812` · branch `main` · 2026-12-04 17:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -492,6 +492,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select, insert | `audit_logs`, `audit_logs`, `telemetry_logs`, `audit_logs` |
 | grant | authenticated | select, insert, update | `integration_outbox` |
 | grant | authenticated | select, insert, update, delete | `produto_fornecedores`, `repurchase_suggestions`, `produto_fornecedores`, `repurchase_suggestions`, `erp_connections`, `punchout_catalogs`, `aliquotas_tributarias`, `alert_subscriptions`, `secret_rotation_schedule`, `xbz_credentials` |
+| grant | authenticated | update | `system_alerts` |
 | grant | authenticated | update, delete, truncate | `budget_audit_logs`, `financial_audit_logs` |
 | grant | authenticated, service_role | execute | `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group`, `tenants_in_my_group`, `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group` … +35 |
 | grant | authenticated, service_role | select | `cron_job_staleness` |
@@ -519,6 +520,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon, authenticated | delete, update, truncate, references, trigger | `audit_logs_legacy_20260712`, `telemetry_logs_legacy_20260712` |
 | revoke | anon, authenticated | update, delete, truncate | `audit_logs` |
 | revoke | authenticated | all | `exec_sql` |
+| revoke | authenticated | update | `system_alerts` |
 | revoke | authenticated | update, delete | `audit_logs` |
 | revoke | authenticated | update, delete, truncate | `budget_audit_logs`, `financial_audit_logs` |
 | revoke | authenticated, anon | execute | `log_security_event`, `log_audit_event` |

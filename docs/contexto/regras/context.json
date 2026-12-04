@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2d5893919d5ac0cb3bc13e32f3349e2fc5f78864",
+  "sha": "dc65ef981245d79398ce0039936e2a8100b2a647",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-04 16:30 UTC",
-  "files_total": 1738,
-  "code_files": 1562,
-  "code_lines": 253263,
+  "generated_at": "2026-12-04 17:35 UTC",
+  "files_total": 1740,
+  "code_files": 1564,
+  "code_lines": 253330,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "120876230f29e48e",
+ "facts_hash": "6d3e903ce50667ba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,8 +278,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 507,
+   ".sql": 489,
    ".tsx": 489,
-   ".sql": 487,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -26299,6 +26299,7 @@
    "supabase/migrations/20261127000000_reconcilia_ledger_migrations.sql",
    "supabase/migrations/20261127120000_pagamentos_data_agendamento.sql",
    "supabase/migrations/20261127130000_retencao_system_alerts_fonte_unica.sql",
+   "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql",
    "supabase/migrations/20261127140000_cron_watchdog_falha_por_janela_de_tempo.sql",
    "supabase/migrations/20261127150000_outbox_claim_atomico_e_frequencia.sql",
    "supabase/migrations/20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql",
@@ -26371,6 +26372,7 @@
    "supabase/rollbacks/20261126195500_revert_check_budget_availability_le_department_budgets.sql",
    "supabase/rollbacks/20261127120000_revert_pagamentos_data_agendamento.sql",
    "supabase/rollbacks/20261127130000_revert_retencao_system_alerts_fonte_unica.sql",
+   "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql",
    "supabase/rollbacks/20261127140000_revert_cron_watchdog_falha_por_janela_de_tempo.sql",
    "supabase/rollbacks/20261127150000_revert_outbox_claim_atomico.sql",
    "supabase/rollbacks/20261127160000_revert_versiona_jobs_manutencao_e_watchdog_xbz.sql",
@@ -30518,6 +30520,14 @@
     "src": "supabase/migrations/20261126183000_dropa_sql_arbitrario_e_audit_rls.sql"
    },
    {
+    "kind": "grant",
+    "privs": "update",
+    "object": "system_alerts",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "claim_outbox_batch",
@@ -31036,6 +31046,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261126183000_revert_dropa_sql_arbitrario.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "system_alerts",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql"
    },
    {
     "kind": "grant",
@@ -36929,8 +36947,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 409,
-   "lines": 37860,
+   "files": 410,
+   "lines": 37917,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37021,8 +37039,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 58,
-   "lines": 3886,
+   "files": 59,
+   "lines": 3896,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37049,6 +37067,7 @@
     "supabase/rollbacks/20261126195500_revert_check_budget_availability_le_department_budgets.sql",
     "supabase/rollbacks/20261127120000_revert_pagamentos_data_agendamento.sql",
     "supabase/rollbacks/20261127130000_revert_retencao_system_alerts_fonte_unica.sql",
+    "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql",
     "supabase/rollbacks/20261127140000_revert_cron_watchdog_falha_por_janela_de_tempo.sql",
     "supabase/rollbacks/20261127150000_revert_outbox_claim_atomico.sql",
     "supabase/rollbacks/20261127160000_revert_versiona_jobs_manutencao_e_watchdog_xbz.sql",
@@ -94851,6 +94870,14 @@
     "src": "supabase/migrations/20261126183000_dropa_sql_arbitrario_e_audit_rls.sql"
    },
    {
+    "kind": "grant",
+    "privs": "update",
+    "object": "system_alerts",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "claim_outbox_batch",
@@ -95369,6 +95396,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261126183000_revert_dropa_sql_arbitrario.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "system_alerts",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql"
    },
    {
     "kind": "grant",
@@ -132703,6 +132738,10 @@
     "-- OR (resolved_at IS NULL AND created_at < now() - interval '180 days')"
    ]
   },
+  "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql": {
+   "path": "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql",
+   "lines": 57
+  },
   "supabase/migrations/20261127140000_cron_watchdog_falha_por_janela_de_tempo.sql": {
    "path": "supabase/migrations/20261127140000_cron_watchdog_falha_por_janela_de_tempo.sql",
    "lines": 214
@@ -133062,6 +133101,10 @@
   "supabase/rollbacks/20261127130000_revert_retencao_system_alerts_fonte_unica.sql": {
    "path": "supabase/rollbacks/20261127130000_revert_retencao_system_alerts_fonte_unica.sql",
    "lines": 34
+  },
+  "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql": {
+   "path": "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql",
+   "lines": 10
   },
   "supabase/rollbacks/20261127140000_revert_cron_watchdog_falha_por_janela_de_tempo.sql": {
    "path": "supabase/rollbacks/20261127140000_revert_cron_watchdog_falha_por_janela_de_tempo.sql",
@@ -133532,10 +133575,21 @@
   }
  },
  "git": {
-  "sha": "2d5893919d5ac0cb3bc13e32f3349e2fc5f78864",
+  "sha": "dc65ef981245d79398ce0039936e2a8100b2a647",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "dc65ef9",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(rls): usuario troca tenant padrao e admin resolve alerta (UPDATE sem policy nao gravava) (#721)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql",
+     "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql"
+    ]
+   },
    {
     "sha": "2d58939",
     "date": "2026-12-04",
@@ -133898,25 +133952,12 @@
      "src/pages/kanban/KanbanWorkflow.tsx",
      "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts"
     ]
-   },
-   {
-    "sha": "c8a0678",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(recebimento): conferencia concorrente, complementar em dobro e retry idempotente (#686)",
-    "files": [
-     "src/pages/recebimento/RecebimentoOffline.tsx",
-     "src/pages/recebimento/__tests__/pedidoComplementar.test.ts",
-     "src/pages/recebimento/__tests__/recebimentoSync.test.tsx",
-     "src/pages/recebimento/pedidoComplementar.ts",
-     "src/pages/recebimento/recebimentoHelpers.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    8
+    9
    ],
    [
     "supabase/functions/_shared/xbz_client.ts",
@@ -133945,6 +133986,14 @@
    [
     "src/pages/cotacao/Cotacao.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql",
+    1
    ],
    [
     "supabase/migrations/20261204160000_xbz_api_async.sql",
@@ -133984,14 +134033,6 @@
    ],
    [
     "src/components/compras/CostCenterPerformanceAnalysis.tsx",
-    1
-   ],
-   [
-    "src/components/compras/DemandPredictionPanel.tsx",
-    1
-   ],
-   [
-    "src/components/compras/PriceComparator.tsx",
     1
    ]
   ]

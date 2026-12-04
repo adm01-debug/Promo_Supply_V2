@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2d5893919d5ac0cb3bc13e32f3349e2fc5f78864",
+  "commit": "dc65ef981245d79398ce0039936e2a8100b2a647",
   "branch": "main",
-  "data_commit": "2026-12-04T13:25:08-03:00",
+  "data_commit": "2026-12-04T14:35:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "dc65ef9",
+    "data": "2026-12-04",
+    "assunto": "fix(rls): usuario troca tenant padrao e admin resolve alerta (UPDATE sem policy nao gravava) (#721)"
+   },
    {
     "sha": "2d58939",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "9919ef0",
     "data": "2026-12-03",
     "assunto": "fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)"
-   },
-   {
-    "sha": "c4b62be",
-    "data": "2026-12-03",
-    "assunto": "docs(agentes): AGENTS.md volta a dizer a verdade sobre o ledger de migrations (#696)"
    }
   ],
   "arquivos_mudados_7d": 374,
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 197
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 71
+    "mudancas": 196
    },
    {
     "pasta": "src/hooks/__tests__",
     "mudancas": 70
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 69
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "src/features/layout",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 197
+    "mudancas": 196
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1737,
+  "arquivos_total": 1739,
   "arquivos_codigo": 1073,
   "linhas_codigo": 209571,
   "rotas": 56,
@@ -334,7 +334,7 @@
   "hooks": 96,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 409,
+  "migrations": 410,
   "cron_jobs": 80,
   "testes": 411,
   "workflows": 15,
