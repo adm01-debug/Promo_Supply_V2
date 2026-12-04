@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d1f5cb81b57b8dcdcf5b6d4711c2c46128fdf6cc` (2026-12-04T12:52:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `760d1ee0039f920a419cfe4e5630a612a0ce898a` (2026-12-04T13:17:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `760d1ee` fix(xbz): espera a XBZ por ate 50s em vez de 25s (#720)
 - 2026-12-04 `d1f5cb8` fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)
 - 2026-12-04 `966a6d6` fix(xbz): login e sync falam com a XBZ pelo banco (pg_net) (#717)
 - 2026-12-04 `fa671a4` fix(xbz): alerta de sync diz a causa e volta a ser entregue (#716)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `e4ce092` fix(cotacao): grava a quantidade cotada pelo fornecedor (#705)
 - 2026-12-03 `268236d` feat(sourcing): integra RFx, lista e sala de leilao ao banco (#704)
 - 2026-12-03 `8d2358c` fix(cotacao): link da solicitacao abre pelo id, com busca e erro de leitura (#703)
-- 2026-12-03 `1d73ce2` fix(leilao): regra do lance reverso passa a existir no banco (#701)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d1f5cb81b5` · branch `main` · 2026-12-04 15:54 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `760d1ee003` · branch `main` · 2026-12-04 16:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1911,7 +1911,7 @@ _nenhum item encontrado_
 | `SPOT_QUOTA_RESERVE` | `2` | `supabase/functions/_shared/spot_api.ts` |
 | `XBZ_BASE` | `"https://api.minhaxbz.com.br:5001"` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_NULL_DATE` | `"2000-01-01T00:00:00"` | `supabase/functions/_shared/xbz_client.ts` |
-| `XBZ_RPC_WAIT_MS` | `25_000` | `supabase/functions/_shared/xbz_client.ts` |
+| `XBZ_RPC_WAIT_MS` | `50_000` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_RPC_POLL_MS` | `250` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_BUSCA_MIN` | `3` | `supabase/functions/_shared/xbz_client.ts` |
 | `ENC_VERSION` | `"v1"` | `supabase/functions/_shared/xbz_crypto.ts` |
