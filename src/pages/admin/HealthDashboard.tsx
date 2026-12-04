@@ -472,7 +472,7 @@ export default function HealthDashboard() {
                         borderRadius: 8,
                         fontSize: 12,
                       }}
-                      labelFormatter={(v: string) => new Date(v).toLocaleDateString("pt-BR")}
+                      labelFormatter={(v) => new Date(String(v)).toLocaleDateString("pt-BR")}
                     />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
                     {["EMERGENCY", "CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"].map((sev) => (

@@ -191,8 +191,8 @@ export const TrendAnalysisCharts = ({ monthlyTrends, cotacaoStatus, topCategorie
                 tickFormatter={(value) => formatCurrencyCompact(Number(value))}
               />
               <Tooltip 
-                formatter={(value: number) => [
-                  formatCurrency(value),
+                formatter={(value) => [
+                  formatCurrency(Number(value)),
                   'Economia'
                 ]}
                 contentStyle={{ backgroundColor: 'rgba(0,0,0,0.8)', border: 'none', borderRadius: '8px', fontSize: '12px' }}

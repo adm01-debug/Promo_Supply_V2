@@ -96,7 +96,7 @@ export const PagamentoFinancialDashboard = ({ pagamentos }: Props) => {
                   <Pie data={concentracao} dataKey="valor" nameKey="nome" cx="50%" cy="50%" innerRadius={25} outerRadius={55} paddingAngle={2}>
                     {concentracao.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
                   </Pie>
-                  <Tooltip formatter={(v: number) => formatCurrency(v)} />
+                  <Tooltip formatter={(v) => formatCurrency(Number(v))} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -125,7 +125,7 @@ export const PagamentoFinancialDashboard = ({ pagamentos }: Props) => {
               <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
               <XAxis dataKey="semana" tick={{ fontSize: 10 }} />
               <YAxis tickFormatter={fmtK} tick={{ fontSize: 10 }} />
-              <Tooltip formatter={(v: number) => formatCurrency(v)} labelFormatter={(l) => `Semana ${l}`} />
+              <Tooltip formatter={(v) => formatCurrency(Number(v))} labelFormatter={(l) => `Semana ${l}`} />
               <Bar dataKey="saida" fill="hsl(var(--primary))" radius={[3, 3, 0, 0]} name="Saídas" />
             </BarChart>
           </ResponsiveContainer>

@@ -158,7 +158,7 @@ export const HistoricoSourcingTab = ({ purchaseRecords, searchTerm }: Props) => 
           <Badge variant="outline" className="text-[8px] border-primary/20 text-primary">Histórico real</Badge>
         </div>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={priceBenchmarkData.length > 0 ? priceBenchmarkData : [{date: 'N/A', price: 0}]}>
+          <LineChart data={priceBenchmarkData.length > 0 ? priceBenchmarkData : [{ date: 'N/A', price: 0, supplier: '' }]}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
             <XAxis dataKey="date" fontSize={8} tickLine={false} axisLine={false} />
             <YAxis hide />

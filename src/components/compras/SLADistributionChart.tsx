@@ -237,8 +237,8 @@ export const SLADistributionChart = forwardRef<HTMLDivElement>((_props, ref) => 
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
-                    activeIndex={activeIndex}
-                    activeShape={renderActiveShape as never}
+
+                    activeShape={renderActiveShape as unknown as never}
                     data={distributionData}
                     cx="50%"
                     cy="50%"

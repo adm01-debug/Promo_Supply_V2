@@ -233,7 +233,7 @@ export const SupplierAlertsPanel = () => {
                         color: '#fff',
                         textTransform: 'uppercase'
                       }}
-                      formatter={(value: number) => [`${value}% SLA Index`, 'Surveillance']}
+                      formatter={(value) => [`${value}% SLA Index`, 'Surveillance']}
                       labelFormatter={(_, payload) => payload[0]?.payload?.fullName || ''}
                     />
                     <ReferenceLine 

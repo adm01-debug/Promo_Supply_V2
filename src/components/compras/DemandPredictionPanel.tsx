@@ -274,7 +274,7 @@ export function DemandPredictionPanel() {
                           <XAxis dataKey="name" className="text-xs" />
                           <YAxis className="text-xs" />
                           <Tooltip 
-                            formatter={(value: number) => [formatCurrency(value), 'Valor']}
+                            formatter={(value) => [formatCurrency(Number(value)), 'Valor']}
                             contentStyle={{ 
                               backgroundColor: 'hsl(var(--card))',
                               border: '1px solid hsl(var(--border))',
