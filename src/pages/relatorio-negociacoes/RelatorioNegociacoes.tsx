@@ -40,7 +40,7 @@ import {
   Pie,
   Cell,
 } from "recharts";
-import type { TooltipProps } from "recharts";
+import type { TooltipContentProps } from "recharts";
 import type { ValueType, NameType } from "recharts/types/component/DefaultTooltipContent";
 import { useRelatorioNegociacoes, type Comprador } from "./useRelatorioNegociacoes";
 import { exportToCSV } from "@/lib/exportData";
@@ -82,7 +82,7 @@ const RelatorioNegociacoes = () => {
     setDrilldownOpen(true);
   };
 
-  const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
+  const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-popover border border-border rounded-lg shadow-lg p-3">

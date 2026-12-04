@@ -118,7 +118,7 @@ export const TelemetryCharts = ({ rows, timeFilter }: TelemetryChartsProps) => {
               <YAxis tick={{ fontSize: 10 }} />
               <Tooltip
                 contentStyle={tooltipStyle}
-                formatter={(value: number, name: string) => [`${value}ms`, name === "maxMs" ? "Máxima" : "Média"]}
+                formatter={(value, name) => [`${value}ms`, name === "maxMs" ? "Máxima" : "Média"]}
               />
               <Area type="monotone" dataKey="maxMs" fill="hsl(var(--destructive))" stroke="hsl(var(--destructive))" fillOpacity={0.15} strokeWidth={1.5} name="maxMs" />
               <Area type="monotone" dataKey="mediaMs" fill="hsl(var(--primary))" stroke="hsl(var(--primary))" fillOpacity={0.3} strokeWidth={2} name="mediaMs" />

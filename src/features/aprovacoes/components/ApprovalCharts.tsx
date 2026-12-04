@@ -6,7 +6,7 @@ import {
   Area,
   XAxis,
   YAxis,
-  TooltipProps,
+  TooltipContentProps,
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
@@ -29,12 +29,12 @@ interface PayloadEntry {
   color: string;
 }
 
-const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
   if (active && payload && payload.length) {
     return (
       <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
         <p className="font-medium text-foreground">{label}</p>
-        {(payload as PayloadEntry[]).map((entry, index: number) => (
+        {((payload as unknown as PayloadEntry[])).map((entry, index: number) => (
           <p key={`${String(entry.name ?? 'series')}-${index}`} className="text-sm" style={{ color: entry.color }}>
             {entry.name}: {entry.value}{String(entry.name).includes('Tempo') ? 'h' : ''}
           </p>

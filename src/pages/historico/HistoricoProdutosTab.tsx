@@ -6,7 +6,7 @@ import { Package, TrendingUp, FileText, Sparkles } from 'lucide-react';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { type ProductHistory, type PurchaseRecord } from '@/hooks/usePurchaseHistory';
 import { QualityStars, DeliveryBadge, StatusBadge } from './HistoricoHelpers';
-import type { TooltipProps } from 'recharts';
+import type { TooltipContentProps } from 'recharts';
 import type { ValueType, NameType } from 'recharts/types/component/DefaultTooltipContent';
 import { formatCurrency, formatCurrencyCompact } from "@/lib/utils";
 
@@ -18,7 +18,7 @@ interface Props {
   productPurchases: PurchaseRecord[];
 }
 
-const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-popover border border-border rounded-lg shadow-lg p-3">

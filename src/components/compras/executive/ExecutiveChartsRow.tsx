@@ -241,7 +241,7 @@ export const ExecutiveChartsRow = ({
                       cx="50%" cy="50%"
                       innerRadius={70} outerRadius={100}
                       paddingAngle={4} dataKey="value"
-                      onClick={(data) => onCategoryDrillDown(data)}
+                      onClick={(data) => onCategoryDrillDown(data as unknown as (typeof filteredCategorySpend)[number])}
                       className="cursor-pointer outline-none"
                       animationBegin={200}
                       animationDuration={1500}

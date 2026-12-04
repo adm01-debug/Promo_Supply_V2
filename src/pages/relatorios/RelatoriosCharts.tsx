@@ -27,7 +27,7 @@ import {
   Legend,
   Area,
   AreaChart,
-  TooltipProps,
+  TooltipContentProps,
 } from "recharts";
 import type { ValueType, NameType } from "recharts/types/component/DefaultTooltipContent";
 import { motion } from "framer-motion";
@@ -36,7 +36,7 @@ import { EliteButton } from "@/components/atoms/EliteButton";
 
 const PIE_COLORS = ["hsl(var(--primary))", "#8b5cf6", "#10b981", "#f59e0b", "#ef4444", "#06b6d4", "#ec4899"];
 
-const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-popover/90 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl p-4 min-w-[150px]">

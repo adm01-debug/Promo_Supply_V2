@@ -10,7 +10,7 @@ import {
   LineChart,
   Line,
   Legend,
-  TooltipProps,
+  TooltipContentProps,
 } from 'recharts';
 import type { ValueType, NameType } from 'recharts/types/component/DefaultTooltipContent';
 import { Card, CardContent } from '@/components/ui/card';
@@ -60,12 +60,12 @@ interface PayloadEntry {
   value: number | null;
 }
 
-const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
   if (!active || !payload || payload.length === 0) return null;
   return (
     <div className="bg-popover border border-border rounded-lg p-3 shadow-lg">
       <p className="font-medium text-sm mb-2">{label}</p>
-      {(payload as PayloadEntry[]).map((entry, index) => (
+      {((payload as unknown as PayloadEntry[])).map((entry, index) => (
         <div key={index} className="flex items-center gap-2 text-xs">
           <div className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color }} />
           <span className="text-muted-foreground">{entry.name}:</span>

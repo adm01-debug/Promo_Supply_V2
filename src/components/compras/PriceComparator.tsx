@@ -385,7 +385,7 @@ export function PriceComparator() {
                           <XAxis type="number" tickFormatter={(v) => formatCurrencyCompact(Number(v))} className="text-xs" />
                           <YAxis dataKey="name" type="category" width={100} className="text-xs" />
                           <Tooltip
-                            formatter={(value: number) => [formatCurrency(value), 'Total']}
+                            formatter={(value) => [formatCurrency(Number(value)), 'Total']}
                             contentStyle={{
                               backgroundColor: 'hsl(var(--card))',
                               border: '1px solid hsl(var(--border))',
