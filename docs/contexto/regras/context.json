@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ae6ca1241405116e0deef215825f1f138f4bed3a",
+  "sha": "c1f27d971f87d31dc74d87825ba30a985423eb1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-03 23:03 UTC",
-  "files_total": 1731,
-  "code_files": 1555,
-  "code_lines": 252125,
+  "generated_at": "2026-12-04 10:48 UTC",
+  "files_total": 1735,
+  "code_files": 1559,
+  "code_lines": 252829,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "cc7b27ecf77d10a1",
+ "facts_hash": "f8259a01724c8002",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 505,
+   ".ts": 507,
    ".tsx": 489,
-   ".sql": 482,
+   ".sql": 484,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -19113,10 +19113,10 @@
     "args": "p_fornecedor_id uuid",
     "returns": "numeric",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260315151013_dfff8719-f695-4626-98f6-1380350d5d9a.sql",
+    "src": "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_saldo numeric; BEGIN SELECT COALESCE(SUM( CASE WHEN p.status IN ('pendente', 'aprovado', 'enviado', 'em_transito') THEN p.valor_total ELSE 0 END ), 0) INTO v_saldo FROM public.pedidos p WHERE p.fornecedor_id = p_fornecedor_id; v_saldo := v_saldo + COALESCE(( SELECT SUM(pg.valor - COALESCE(pg.valor_pago, 0)) FROM public.pagamentos pg WHERE pg.fornecedor_id = p_fornecedor_id AND pg.status IN ('pendente', 'aprovado', 'agendado', 'atrasado') ), 0); UPDATE public.fornecedores SET saldo_comprometido = v_saldo, updated_at = now() WHERE id = p_fornecedor_id; RETURN v_saldo; END;",
+    "body": "DECLARE v_saldo numeric; BEGIN SELECT COALESCE(SUM(GREATEST(p.valor_total - COALESCE(liq.liquidado, 0), 0)), 0) INTO v_saldo FROM public.pedidos p LEFT JOIN ( SELECT pg.pedido_id, SUM(CASE WHEN pg.status = 'pago' THEN pg.valor ELSE COALESCE(pg.valor_pago, 0) END) AS liquidado FROM public.pagamentos pg WHERE pg.pedido_id IS NOT NULL AND pg.status <> 'cancelado' GROUP BY pg.pedido_id ) liq ON liq.pedido_id = p.id WHERE p.fornecedor_id = p_fornecedor_id AND p.status <> 'cancelado'; v_saldo := v_saldo + COALESCE(( SELECT SUM(GREATEST(pg.valor - COALESCE(pg.valor_pago, 0), 0)) FROM public.pagamentos pg WHERE pg.fornecedor_id = p_fornecedor_id AND pg.pedido_id IS NULL AND pg.status NOT IN ('pago', …",
     "raises": [],
     "tables": [
      "fornecedores",
@@ -26317,6 +26317,8 @@
    "supabase/migrations/20261203040000_trilha_auditoria_imutavel.sql",
    "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql",
    "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
+   "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql",
+   "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -36069,8 +36071,8 @@
   },
   {
    "module": "src/lib",
-   "files": 73,
-   "lines": 8299,
+   "files": 75,
+   "lines": 8611,
    "tables": [
     "profiles"
    ],
@@ -36192,6 +36194,7 @@
     "src/lib/__tests__/logger.fuzz.test.ts",
     "src/lib/__tests__/logger.test.ts",
     "src/lib/__tests__/negotiationOutreach.test.ts",
+    "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
     "src/lib/__tests__/paginacao.test.ts",
     "src/lib/__tests__/paginatedFetch.test.ts",
     "src/lib/__tests__/pdfGenerator.test.ts",
@@ -36204,6 +36207,7 @@
     "src/lib/__tests__/rpcEmpresaFilter.test.ts",
     "src/lib/__tests__/safeDisplay.test.ts",
     "src/lib/__tests__/safeTruncate.test.ts",
+    "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
     "src/lib/__tests__/secureStorage.test.ts",
     "src/lib/__tests__/security.test.ts",
     "src/lib/__tests__/sourcingAnalytics.test.ts",
@@ -36819,8 +36823,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 404,
-   "lines": 37107,
+   "files": 406,
+   "lines": 37499,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -69767,6 +69771,30 @@
     "name": "gera mailto apenas com e-mail plausivel"
    },
    {
+    "file": "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
+    "name": "J1-32 comprometido do orcamento"
+   },
+   {
+    "file": "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
+    "name": "solicitacao concluida nao retem mais comprometido"
+   },
+   {
+    "file": "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
+    "name": "as tres funcoes que mexem no comprometido concordam sobre os terminais"
+   },
+   {
+    "file": "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
+    "name": "nenhuma das tres cita estado que o CHECK de solicitacoes.status nao aceita"
+   },
+   {
+    "file": "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
+    "name": "o pedido tira do comprometido exatamente o que a solicitacao retinha"
+   },
+   {
+    "file": "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
+    "name": "a migration e idempotente, nao mexe em dado e prova o que criou"
+   },
+   {
     "file": "src/lib/__tests__/paginacao.test.ts",
     "name": "paginacao — contrato 1-indexado dos hooks de listagem"
    },
@@ -70601,6 +70629,38 @@
    {
     "file": "src/lib/__tests__/safeTruncate.test.ts",
     "name": "strings grandes truncam eficientemente sem erro"
+   },
+   {
+    "file": "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+    "name": "migration do credito comprometido do fornecedor"
+   },
+   {
+    "file": "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+    "name": "e a ultima definicao de recalculate_saldo_comprometido, senao o corpo antigo prevalece"
+   },
+   {
+    "file": "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+    "name": "nao filtra pedidos por status aberto: recebimento sem pagamento nao libera credito"
+   },
+   {
+    "file": "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+    "name": "soma pagamento sem pedido apenas, senao a mesma divida conta duas vezes"
+   },
+   {
+    "file": "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+    "name": "e idempotente: nenhum DDL que quebre no segundo apply"
+   },
+   {
+    "file": "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+    "name": "prova o que cria: bloco DO $prova$ que levanta excecao"
+   },
+   {
+    "file": "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+    "name": "nao corrige dado de credito gravado: nenhuma escrita fora do corpo da funcao"
+   },
+   {
+    "file": "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+    "name": "versao unica: nenhuma outra migration com o mesmo timestamp"
    },
    {
     "file": "src/lib/__tests__/secureStorage.test.ts",
@@ -82766,10 +82826,10 @@
     "args": "p_fornecedor_id uuid",
     "returns": "numeric",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260315151013_dfff8719-f695-4626-98f6-1380350d5d9a.sql",
+    "src": "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_saldo numeric; BEGIN SELECT COALESCE(SUM( CASE WHEN p.status IN ('pendente', 'aprovado', 'enviado', 'em_transito') THEN p.valor_total ELSE 0 END ), 0) INTO v_saldo FROM public.pedidos p WHERE p.fornecedor_id = p_fornecedor_id; v_saldo := v_saldo + COALESCE(( SELECT SUM(pg.valor - COALESCE(pg.valor_pago, 0)) FROM public.pagamentos pg WHERE pg.fornecedor_id = p_fornecedor_id AND pg.status IN ('pendente', 'aprovado', 'agendado', 'atrasado') ), 0); UPDATE public.fornecedores SET saldo_comprometido = v_saldo, updated_at = now() WHERE id = p_fornecedor_id; RETURN v_saldo; END;",
+    "body": "DECLARE v_saldo numeric; BEGIN SELECT COALESCE(SUM(GREATEST(p.valor_total - COALESCE(liq.liquidado, 0), 0)), 0) INTO v_saldo FROM public.pedidos p LEFT JOIN ( SELECT pg.pedido_id, SUM(CASE WHEN pg.status = 'pago' THEN pg.valor ELSE COALESCE(pg.valor_pago, 0) END) AS liquidado FROM public.pagamentos pg WHERE pg.pedido_id IS NOT NULL AND pg.status <> 'cancelado' GROUP BY pg.pedido_id ) liq ON liq.pedido_id = p.id WHERE p.fornecedor_id = p_fornecedor_id AND p.status <> 'cancelado'; v_saldo := v_saldo + COALESCE(( SELECT SUM(GREATEST(pg.valor - COALESCE(pg.valor_pago, 0), 0)) FROM public.pagamentos pg WHERE pg.fornecedor_id = p_fornecedor_id AND pg.pedido_id IS NULL AND pg.status NOT IN ('pago', …",
     "raises": [],
     "tables": [
      "fornecedores",
@@ -116594,6 +116654,34 @@
     "gera mailto apenas com e-mail plausivel"
    ]
   },
+  "src/lib/__tests__/orcamentoLiberaComprometido.test.ts": {
+   "path": "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
+   "lines": 188,
+   "is_test": true,
+   "errors": [
+    "${arquivos[i]}: ${nomeFuncao} sem dollar-quote de abertura",
+    "${arquivos[i]}: corpo de ${nomeFuncao} sem ${tag} de fechamento",
+    "nao achei a lista ",
+    "nenhuma migration define public.${nomeFuncao}("
+   ],
+   "params": [
+    {
+     "name": "MIGRATION",
+     "value": "'20261204022000_orcamento_libera_comprometido.sql'"
+    }
+   ],
+   "rule_comments": [
+    "A guarda contra valor negativo nao pode sumir na copia do corpo."
+   ],
+   "tests": [
+    "J1-32 comprometido do orcamento",
+    "solicitacao concluida nao retem mais comprometido",
+    "as tres funcoes que mexem no comprometido concordam sobre os terminais",
+    "nenhuma das tres cita estado que o CHECK de solicitacoes.status nao aceita",
+    "o pedido tira do comprometido exatamente o que a solicitacao retinha",
+    "a migration e idempotente, nao mexe em dado e prova o que criou"
+   ]
+  },
   "src/lib/__tests__/paginacao.test.ts": {
    "path": "src/lib/__tests__/paginacao.test.ts",
    "lines": 124,
@@ -116901,6 +116989,34 @@
     "resultado é sempre um prefixo da string original",
     "nenhum high surrogate isolado no final do resultado",
     "strings grandes truncam eficientemente sem erro"
+   ]
+  },
+  "src/lib/__tests__/saldoComprometidoFornecedor.test.ts": {
+   "path": "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+   "lines": 124,
+   "is_test": true,
+   "errors": [
+    "${ARQUIVO}: corpo de recalculate_saldo_comprometido sem delimitador $function$",
+    "nenhuma migration define recalculate_saldo_comprometido(uuid)"
+   ],
+   "params": [
+    {
+     "name": "ARQUIVO",
+     "value": "'20261204021000_saldo_comprometido_fornecedor.sql'"
+    }
+   ],
+   "rule_comments": [
+    "pedidos apenas nos status 'pendente'/'aprovado'/'enviado'/'em_transito', entao o"
+   ],
+   "tests": [
+    "migration do credito comprometido do fornecedor",
+    "e a ultima definicao de recalculate_saldo_comprometido, senao o corpo antigo prevalece",
+    "nao filtra pedidos por status aberto: recebimento sem pagamento nao libera credito",
+    "soma pagamento sem pedido apenas, senao a mesma divida conta duas vezes",
+    "e idempotente: nenhum DDL que quebre no segundo apply",
+    "prova o que cria: bloco DO $prova$ que levanta excecao",
+    "nao corrige dado de credito gravado: nenhuma escrita fora do corpo da funcao",
+    "versao unica: nenhuma outra migration com o mesmo timestamp"
    ]
   },
   "src/lib/__tests__/secureStorage.test.ts": {
@@ -132575,6 +132691,14 @@
    "path": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
    "lines": 342
   },
+  "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql": {
+   "path": "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql",
+   "lines": 139
+  },
+  "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql": {
+   "path": "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql",
+   "lines": 253
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -133138,10 +133262,23 @@
   }
  },
  "git": {
-  "sha": "ae6ca1241405116e0deef215825f1f138f4bed3a",
+  "sha": "c1f27d971f87d31dc74d87825ba30a985423eb1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "c1f27d9",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(financeiro): credito do fornecedor e orcamento liberam o comprometido (#702)",
+    "files": [
+     "AGENTS.md",
+     "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
+     "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+     "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql",
+     "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql"
+    ]
+   },
    {
     "sha": "ae6ca12",
     "date": "2026-12-03",
@@ -133485,23 +133622,12 @@
      "src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx",
      "src/pages/cotacao/Cotacao.tsx"
     ]
-   },
-   {
-    "sha": "2b6d008",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(solicitacoes): acao do swipe deixa de confirmar aprovacao que nao gravava (#668)",
-    "files": [
-     "src/components/compras/SolicitacaoCard.tsx",
-     "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    5
+    6
    ],
    [
     "src/pages/cotacao/Cotacao.tsx",
@@ -133524,12 +133650,20 @@
     2
    ],
    [
-    "src/components/compras/SolicitacaoCard.tsx",
-    2
+    "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
+    1
    ],
    [
-    "src/pages/solicitacoes/Solicitacoes.tsx",
-    2
+    "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql",
+    1
    ],
    [
     "supabase/migrations/20261203020000_cancela_fluxos_criados_pelo_fuzz_test.sql",
@@ -133569,14 +133703,6 @@
    ],
    [
     "supabase/functions/check-approval-escalations/index.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/check-approval-escalations/index.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
     1
    ]
   ]

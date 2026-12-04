@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ae6ca1241405116e0deef215825f1f138f4bed3a",
+  "commit": "c1f27d971f87d31dc74d87825ba30a985423eb1f",
   "branch": "main",
-  "data_commit": "2026-12-03T20:02:18-03:00",
+  "data_commit": "2026-12-04T07:47:04-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "c1f27d9",
+    "data": "2026-12-04",
+    "assunto": "fix(financeiro): credito do fornecedor e orcamento liberam o comprometido (#702)"
+   },
    {
     "sha": "ae6ca12",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "0d190bf",
     "data": "2026-12-03",
     "assunto": "fix(fornecedores): pre-checagem de CNPJ para de vazar dado de outra empresa (#685)"
-   },
-   {
-    "sha": "771abab",
-    "data": "2026-12-03",
-    "assunto": "fix(ordem): a OC para de afirmar ao fornecedor uma condicao de pagamento falsa (#682)"
    }
   ],
-  "arquivos_mudados_7d": 378,
+  "arquivos_mudados_7d": 349,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 203
+    "mudancas": 202
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,15 +157,15 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 44
+    "mudancas": 46
    },
    {
     "pasta": "src/features/solicitacoes",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 203
+    "mudancas": 202
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1730,
-  "arquivos_codigo": 1071,
-  "linhas_codigo": 209186,
+  "arquivos_total": 1734,
+  "arquivos_codigo": 1073,
+  "linhas_codigo": 209498,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -334,9 +334,9 @@
   "hooks": 96,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 404,
+  "migrations": 406,
   "cron_jobs": 80,
-  "testes": 409,
+  "testes": 411,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 102
@@ -455,8 +455,8 @@
    "linhas": 9820
   },
   "src/lib": {
-   "arquivos": 72,
-   "linhas": 8279
+   "arquivos": 74,
+   "linhas": 8591
   },
   "src/main.tsx": {
    "arquivos": 1,

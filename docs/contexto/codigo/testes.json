@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 409,
+ "total": 411,
  "por_tipo": {
   "contrato": 7,
   "e2e": 9,
   "pytest": 2,
-  "unit": 391
+  "unit": 393
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 300
+   "arquivos": 302
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2087,6 +2087,13 @@
    "casos": 9
   },
   {
+   "arquivo": "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
+   "tipo": "unit",
+   "linhas": 188,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/__tests__/paginacao.test.ts",
    "tipo": "unit",
    "linhas": 124,
@@ -2192,6 +2199,13 @@
     "src/lib/safeTruncate.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
+   "tipo": "unit",
+   "linhas": 124,
+   "testa": [],
+   "casos": 11
   },
   {
    "arquivo": "src/lib/__tests__/secureStorage.test.ts",

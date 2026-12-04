@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ae6ca1241405116e0deef215825f1f138f4bed3a` (2026-12-03T20:02:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1f27d971f87d31dc74d87825ba30a985423eb1f` (2026-12-04T07:47:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (994), SQL (482), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (996), SQL (484), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1730 |
-| arquivos_codigo | 1071 |
-| linhas_codigo | 209186 |
+| arquivos_total | 1734 |
+| arquivos_codigo | 1073 |
+| linhas_codigo | 209498 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 96 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 404 |
+| migrations | 406 |
 | cron_jobs | 80 |
-| testes | 409 |
+| testes | 411 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 102 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (214), src/pages (80), src/features (33)
 - hooks: src/hooks (63), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (300), co-localizado (*.test) (51), outro (48)
+- testes: co-localizado (__tests__) (302), co-localizado (*.test) (51), outro (48)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -324,8 +324,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (203)
-- AGENTS.md (59)
+- docs/qa/05-PROGRESSO.md (202)
+- AGENTS.md (60)
 - src/integrations/supabase/types.ts (18)
 - bun.lock (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `c1f27d9` fix(financeiro): credito do fornecedor e orcamento liberam o comprometido (#702)
 - 2026-12-03 `ae6ca12` fix(db): cancela os 16 fluxos criados pelo fuzz test (DDL) (#710)
 - 2026-12-03 `968176d` chore(deps): recharts 2.15 -> 3.11 (#711)
 - 2026-12-03 `0359be4` fix(alertas): pagamento vencido vai so ao financeiro do tenant (#707)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `e2d3e5d` Merge pull request #699 from adm01-debug/claude/fix-oc-congelamento-fiscal-261203-1300
 - 2026-12-03 `cfe4156` Merge pull request #698 from adm01-debug/claude/fix-seguranca-kpi-alerta-261203-1300
 - 2026-12-03 `a4fd4d8` fix(ordem): OC sai da cotacao vencedora e sobrevive a corrida de numero
-- 2026-12-03 `019af6b` fix(gerar-ordem): bloqueia OC sem congelamento fiscal completo
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
