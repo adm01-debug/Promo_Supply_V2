@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "9dcd1e2ffeb3c039de17b83e093a3d757f7dc7f3",
+  "sha": "551db9202da253bca58c1f1b883e22ffea345d68",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-04 20:37 UTC",
+  "generated_at": "2026-12-04 22:26 UTC",
   "files_total": 1740,
   "code_files": 1564,
-  "code_lines": 253339,
+  "code_lines": 253346,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "5db5032dfd611d63",
+ "facts_hash": "1da5679f1c4b8e5b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35028,7 +35028,7 @@
   {
    "module": "scripts",
    "files": 84,
-   "lines": 30680,
+   "lines": 30682,
    "tables": [
     "a",
     "a_tabela",
@@ -36196,7 +36196,7 @@
   {
    "module": "src/lib",
    "files": 75,
-   "lines": 8611,
+   "lines": 8616,
    "tables": [
     "profiles"
    ],
@@ -70993,6 +70993,10 @@
     "name": "passes through safe HTML"
    },
    {
+    "file": "src/lib/__tests__/security.test.ts",
+    "name": "removes script tags and javascript: links"
+   },
+   {
     "file": "src/lib/__tests__/sourcingAnalytics.test.ts",
     "name": "sourcingAnalytics"
    },
@@ -99257,7 +99261,7 @@
   },
   "scripts/ai-context/gerar.mjs": {
    "path": "scripts/ai-context/gerar.mjs",
-   "lines": 983,
+   "lines": 985,
    "storage": [
     "bucket"
    ],
@@ -117325,7 +117329,7 @@
   },
   "src/lib/__tests__/security.test.ts": {
    "path": "src/lib/__tests__/security.test.ts",
-   "lines": 98,
+   "lines": 103,
    "is_test": true,
    "tests": [
     "security.isDangerous",
@@ -117347,7 +117351,8 @@
     "returns empty string for empty input",
     "returns empty string for falsy input",
     "returns a string",
-    "passes through safe HTML"
+    "passes through safe HTML",
+    "removes script tags and javascript: links"
    ]
   },
   "src/lib/__tests__/sourcingAnalytics.test.ts": {
@@ -133572,10 +133577,20 @@
   }
  },
  "git": {
-  "sha": "9dcd1e2ffeb3c039de17b83e093a3d757f7dc7f3",
+  "sha": "551db9202da253bca58c1f1b883e22ffea345d68",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "551db92",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#723)",
+    "files": [
+     "scripts/ai-context/gerar.mjs",
+     "src/lib/__tests__/security.test.ts"
+    ]
+   },
    {
     "sha": "9dcd1e2",
     "date": "2026-12-04",
@@ -133930,21 +133945,6 @@
      "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
      "src/pages/documentos/leituraXmlFiscal.ts"
     ]
-   },
-   {
-    "sha": "07f873e",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(auth): falha de leitura secundaria nao tranca o sistema inteiro (substitui #677) (#689)",
-    "files": [
-     "src/features/auth/__tests__/ProtectedRoute.test.tsx",
-     "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
-     "src/features/auth/components/ProtectedRoute.tsx",
-     "src/features/auth/hooks/AuthContext.ts",
-     "src/features/auth/hooks/useAuth.tsx",
-     "src/services/__tests__/auditService.semEmpresa.test.ts",
-     "src/services/auditService.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -133993,6 +133993,14 @@
     2
    ],
    [
+    "scripts/ai-context/gerar.mjs",
+    1
+   ],
+   [
+    "src/lib/__tests__/security.test.ts",
+    1
+   ],
+   [
     "src/App.tsx",
     1
    ],
@@ -134018,14 +134026,6 @@
    ],
    [
     "supabase/migrations/20261204160000_xbz_api_async.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
     1
    ]
   ]

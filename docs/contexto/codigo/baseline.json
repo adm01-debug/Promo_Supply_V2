@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9dcd1e2ffeb3c039de17b83e093a3d757f7dc7f3",
+  "commit": "551db9202da253bca58c1f1b883e22ffea345d68",
   "branch": "main",
-  "data_commit": "2026-12-04T17:31:42-03:00",
+  "data_commit": "2026-12-04T19:20:18-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "551db92",
+    "data": "2026-12-04",
+    "assunto": "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#723)"
+   },
    {
     "sha": "9dcd1e2",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "019af6b",
     "data": "2026-12-03",
     "assunto": "fix(gerar-ordem): bloqueia OC sem congelamento fiscal completo"
-   },
-   {
-    "sha": "1b70393",
-    "data": "2026-12-03",
-    "assunto": "fix(seguranca): dizer por que os indicadores nao aparecem, e corrigir o comentario"
    }
   ],
   "arquivos_mudados_7d": 360,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 195
+    "mudancas": 194
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "src/features/solicitacoes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 195
+    "mudancas": 194
    },
    {
     "arquivo": "AGENTS.md",
@@ -246,10 +246,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/pedidos/Pedidos.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 8
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/pedidos/Pedidos.tsx",
     "mudancas": 8
    },
    {
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1739,
   "arquivos_codigo": 1073,
-  "linhas_codigo": 209580,
+  "linhas_codigo": 209587,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -360,7 +360,7 @@
   },
   "scripts/ai-context": {
    "arquivos": 3,
-   "linhas": 1818
+   "linhas": 1820
   },
   "scripts/automation.mjs": {
    "arquivos": 1,
@@ -456,7 +456,7 @@
   },
   "src/lib": {
    "arquivos": 74,
-   "linhas": 8591
+   "linhas": 8596
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -586,7 +586,7 @@
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
-   "linhas": 983
+   "linhas": 985
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

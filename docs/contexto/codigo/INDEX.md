@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9dcd1e2ffeb3c039de17b83e093a3d757f7dc7f3` (2026-12-04T17:31:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `551db9202da253bca58c1f1b883e22ffea345d68` (2026-12-04T19:20:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1739 |
 | arquivos_codigo | 1073 |
-| linhas_codigo | 209580 |
+| linhas_codigo | 209587 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -324,7 +324,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (195)
+- docs/qa/05-PROGRESSO.md (194)
 - AGENTS.md (64)
 - src/integrations/supabase/types.ts (19)
 - bun.lock (14)
@@ -336,9 +336,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/features/pedidos/hooks/usePedidos.ts (10)
 - src/hooks/useDevolucoes.ts (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (10)
-- src/pages/pedidos/Pedidos.tsx (9)
 - package-lock.json (8)
 - src/hooks/useFornecedores.ts (8)
+- src/hooks/usePagamentos.ts (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `551db92` fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#723)
 - 2026-12-04 `9dcd1e2` chore(deps): sobe React e React-DOM para 19 em conjunto (#722)
 - 2026-12-04 `dc65ef9` fix(rls): usuario troca tenant padrao e admin resolve alerta (UPDATE sem policy nao gravava) (#721)
 - 2026-12-04 `2d58939` chore(db): sincronizar types.ts com o banco [auto] (#718)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `0359be4` fix(alertas): pagamento vencido vai so ao financeiro do tenant (#707)
 - 2026-12-03 `3ba73c2` fix(cron): alerta de vencimento ao financeiro do tenant e falha visivel (#706)
 - 2026-12-03 `1cdcbbc` fix(aprovacoes): escalonamento decidivel e executado no servidor (#709)
-- 2026-12-03 `16be7dc` fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2219,11 +2219,11 @@
   {
    "arquivo": "src/lib/__tests__/security.test.ts",
    "tipo": "unit",
-   "linhas": 98,
+   "linhas": 103,
    "testa": [
     "src/lib/security.ts"
    ],
-   "casos": 18
+   "casos": 19
   },
   {
    "arquivo": "src/lib/__tests__/sourcingAnalytics.test.ts",
