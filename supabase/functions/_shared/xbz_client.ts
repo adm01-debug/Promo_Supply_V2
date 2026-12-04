@@ -33,7 +33,7 @@ function admin() {
 }
 
 /** Teto de espera pela resposta da XBZ (a edge espera entre chamadas curtas). */
-const XBZ_RPC_WAIT_MS = 25_000;
+const XBZ_RPC_WAIT_MS = 50_000;
 const XBZ_RPC_POLL_MS = 250;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
