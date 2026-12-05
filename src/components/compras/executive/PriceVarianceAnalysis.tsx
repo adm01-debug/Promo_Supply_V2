@@ -6,16 +6,34 @@ import {
 } from 'recharts';
 
 import { cn, formatCurrency } from '@/lib/utils';
+import { usePriceVariance } from '@/hooks/usePriceVariance';
 
-const priceVarianceData = [
-  { item: 'Notebook Dell', minPrice: 4500, maxPrice: 5800, variance: 28.8, avgPrice: 5150 },
-  { item: 'Cadeira Ergonômica', minPrice: 850, maxPrice: 1200, variance: 41.1, avgPrice: 1025 },
-  { item: 'Papel A4 (Cx)', minPrice: 180, maxPrice: 210, variance: 16.6, avgPrice: 195 },
-  { item: 'Licença Software', minPrice: 1200, maxPrice: 1250, variance: 4.1, avgPrice: 1225 },
-  { item: 'Monitor 24"', minPrice: 750, maxPrice: 950, variance: 26.6, avgPrice: 850 },
-];
 
 export const PriceVarianceAnalysis = () => {
+  const { data: priceVarianceData = [], isLoading } = usePriceVariance();
+  const top = priceVarianceData[0];
+
+  if (!isLoading && priceVarianceData.length === 0) {
+    return (
+      <Card className="h-full border-white/5 bg-white/[0.03] backdrop-blur-2xl rounded-[2.5rem] overflow-hidden">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-lg flex items-center gap-3 font-black text-white uppercase tracking-tight">
+            <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400">
+              <GitCompare className="h-5 w-5" />
+            </div>
+            Price Variance (SKU)
+          </CardTitle>
+          <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">Min vs Max comparison per item in period</p>
+        </CardHeader>
+        <CardContent>
+          <p className="text-xs text-zinc-400 py-10 text-center" data-testid="price-variance-vazio">
+            Ainda nao ha dois precos cotados para o mesmo produto no periodo. A variacao aparece aqui assim que houver concorrencia real.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <Card className="h-full border-white/5 bg-white/[0.03] backdrop-blur-2xl rounded-[2.5rem] overflow-hidden transition-all duration-300 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
       <CardHeader className="pb-2">
@@ -82,7 +100,10 @@ export const PriceVarianceAnalysis = () => {
         <div className="mt-6 flex items-start gap-3 p-4 bg-white/[0.02] rounded-2xl border border-white/5 animate-in fade-in zoom-in duration-700 delay-500">
           <AlertCircle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
           <p className="text-[10px] leading-relaxed text-zinc-400 font-bold">
-            <strong className="text-zinc-100 uppercase tracking-widest mr-1">Opportunity:</strong> Items like "Cadeira Ergonômica" show variation above 40%. Consolidating purchases for these items can generate an estimated additional saving of 15%.
+            <strong className="text-zinc-100 uppercase tracking-widest mr-1">Opportunity:</strong>{' '}
+            {top
+              ? `${top.item} tem variacao de ${top.variance}% entre fornecedores (${top.quotes} cotacoes).`
+              : 'Sem variacao relevante no periodo.'}
           </p>
         </div>
       </CardContent>
