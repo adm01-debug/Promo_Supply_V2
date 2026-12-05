@@ -351,6 +351,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                 <SupplierEcosystemSection 
                   produtoId={solicitacao.produto_id} 
                   produtoNome={solicitacao.titulo} 
+                  solicitacaoId={solicitacao.id}
                 />
               )}
 
