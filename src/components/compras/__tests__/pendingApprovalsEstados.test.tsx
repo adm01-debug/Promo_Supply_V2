@@ -11,6 +11,27 @@ const estado = vi.hoisted(() => ({
   fetchAllHistory: vi.fn(),
 }));
 
+vi.mock("@/features/auth", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/features/auth")>()),
+  useAuth: () => ({
+    user: { id: "user-1", email: "dev@promo.test" },
+    organizationId: "org-1",
+    tenantId: "org-1",
+    isLoading: false,
+    isAdmin: true,
+    isBuyer: false,
+    hasRole: () => true,
+    signOut: vi.fn(),
+  }),
+}));
+
+vi.mock("@/hooks/useAlcadaSemRegra", () => ({
+  useCallbackSemAlcada: () => ({
+    registrarSemAlcada: vi.fn(async () => undefined),
+    reprocessarSemAprovador: vi.fn(async () => 0),
+  }),
+}));
+
 vi.mock("@/hooks/useApprovalWorkflow", () => ({
   useApprovalWorkflow: () => ({
     pendingSteps: [],

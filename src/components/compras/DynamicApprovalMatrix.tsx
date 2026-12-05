@@ -9,6 +9,9 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useApprovalWorkflow, ApprovalRule, ApprovalDelegation } from "@/hooks/useApprovalWorkflow";
+import { useCallbackSemAlcada } from "@/hooks/useAlcadaSemRegra";
+import { useAuth } from "@/features/auth";
+import { resolverTenantId } from "@/lib/tenant";
 import { toast } from "@/lib/feedbackToast";
 import { ApprovalRuleModal } from "./approval/ApprovalRuleModal";
 import { ApprovalDelegationModal } from "./approval/ApprovalDelegationModal";
@@ -18,6 +21,11 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const DynamicApprovalMatrix = () => {
   const { rules, delegations, loading, saveRule, deleteRule, saveDelegation, deleteDelegation } = useApprovalWorkflow();
+  // Solicitacoes que entraram na fila de aprovacao sem regra (regra criada depois,
+  // ou regra gravada por SQL sem `user_id`) ficam sem etapa e ninguem aprova.
+  const { organizationId, tenantId } = useAuth();
+  const { reprocessarSemAprovador } = useCallbackSemAlcada();
+  const [reprocessando, setReprocessando] = useState(false);
   const [editingRule, setEditingRule] = useState<Partial<ApprovalRule> | null>(null);
   const [editingDelegation, setEditingDelegation] = useState<Partial<ApprovalDelegation> | null>(null);
   const [ruleModalOpen, setRuleModalOpen] = useState(false);
@@ -94,7 +102,30 @@ export const DynamicApprovalMatrix = () => {
       <Card className="p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-semibold text-foreground flex items-center gap-2"><GitBranch className="w-5 h-5 text-primary" />Matriz de Aprovação Dinâmica</h2>
+          <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={reprocessando || loading || !organizationId}
+            onClick={async () => {
+              if (!organizationId) return;
+              setReprocessando(true);
+              try {
+                const criadas = await reprocessarSemAprovador(organizationId, resolverTenantId(tenantId, organizationId));
+                toast.success(criadas > 0
+                  ? `${criadas} solicitacao(oes) agora tem aprovador designado`
+                  : 'Nenhuma solicitacao sem aprovador');
+              } catch {
+                toast.error('Nao foi possivel reprocessar as solicitacoes sem aprovador');
+              } finally {
+                setReprocessando(false);
+              }
+            }}
+          >
+            <Zap className="w-4 h-4 mr-2" />Reprocessar sem aprovador
+          </Button>
           <Button size="sm" onClick={() => { setEditingRule({ nome: "", descricao: "", valor_min: 0, valor_max: 10000, aprovadores: [{ user_id: '', ordem: 1 }], tempo_limite_horas: 24, escalacao_automatica: false, niveis_aprovacao: 1, requer_unanimidade: false, ativo: true, prioridade: 0 }); setRuleModalOpen(true); }} disabled={loading}><Plus className="w-4 h-4 mr-2" />Nova Regra</Button>
+          </div>
         </div>
         <div className="rounded-lg border overflow-hidden">
           <Table aria-label="Tabela de dados">
