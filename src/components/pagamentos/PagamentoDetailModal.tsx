@@ -42,7 +42,7 @@ interface Props {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch credits for this supplier
-  const { data: creditos = [] } = useQuery({
+  const { data: creditos = [], refetch: recarregarCreditos } = useQuery({
     queryKey: ['creditos-fornecedor', pagamento?.fornecedor_id],
     queryFn: async () => {
       if (!pagamento?.fornecedor_id) return [];
@@ -145,18 +145,19 @@ interface Props {
     }
   }, [pagamento, user, queryClient, tenantId]);
 
-  const handleApplyCredit = useCallback(async (credito: { id: string; saldo: number; valor_utilizado: number | null }) => {
+  const handleApplyCredit = useCallback(async (credito: { id: string; saldo: number; valor_utilizado: number | null; tenant_id?: string | null }) => {
     if (!pagamento || !user) return;
     const creditSaldo = Number(credito.saldo) || 0;
     const valorUtilizadoAtual = Number(credito.valor_utilizado) || 0;
     const aplicar = Math.min(creditSaldo, saldoRestante);
+    if (!(aplicar > 0)) {
+      toast({ title: "Crédito não aplicado", description: "Não há saldo a abater neste pagamento.", variant: "destructive" });
+      return;
+    }
     const novoValorPago = (pagamento.valor_pago || 0) + aplicar;
     const alvoStatus = statusAlvoAbatimento(novoValorPago, pagamento.valor);
-    const novoStatus = statusAbatimentoAlcancavel(pagamento.status, novoValorPago, pagamento.valor);
-
-    // Sem parar aqui, o credito era debitado e o UPDATE de pagamentos falhava
-    // em silencio (pendente -> pago/parcial e rejeitado pelo trigger).
-    if (!novoStatus) {
+    const novoStatus = statusAlvoAbatimento(novoValorPago, pagamento.valor);
+    if (!statusAbatimentoAlcancavel(pagamento.status, novoValorPago, pagamento.valor)) {
       toast({
         title: "Crédito não aplicado",
         description: mensagemAbatimentoBloqueado(alvoStatus),
@@ -202,15 +203,21 @@ interface Props {
       if (pagamentoError) {
         // Estorna o credito: sem isso ele saia da conta do fornecedor e o
         // pagamento ficava intacto.
-        const { error: estornoError } = await supabase.from('creditos_fornecedor').update({
+        const { data: estornado, error: estornoError } = await supabase.from('creditos_fornecedor').update({
           valor_utilizado: valorUtilizadoAtual,
           saldo: creditSaldo,
           status: 'ativo',
           utilizado_em_pagamento_id: null,
-        }).eq('id', credito.id);
+        }).eq('id', credito.id).select('id');
+        // O estorno barrado pela RLS tambem devolve 0 linhas sem erro: sem esta
+        // conferencia o credito sumia da conta do fornecedor com o pagamento intacto.
+        const estornoFalhou = estornoError ?? (!estornado || estornado.length === 0
+          ? { message: 'nenhuma linha foi estornada (sem permissão para alterar o crédito)' }
+          : null);
+        if (estornoFalhou) await recarregarCreditos();
         throw new Error(
-          estornoError
-            ? `${pagamentoError.message} — o crédito foi estornado, mas o estorno falhou: ${estornoError.message}`
+          estornoFalhou
+            ? `${pagamentoError.message} — o crédito foi estornado, mas o estorno falhou: ${estornoFalhou.message}`
             : pagamentoError.message,
         );
       }
@@ -231,7 +238,7 @@ interface Props {
     } catch (err: unknown) {
       toast({ title: "Erro", description: (err as Error).message, variant: "destructive" });
     }
-  }, [pagamento, user, saldoRestante, queryClient, tenantId, organizationId]);
+  }, [pagamento, user, saldoRestante, queryClient, tenantId, organizationId, recarregarCreditos]);
 
   const handleAprovar = async () => {
     if (!pagamento || !onAprovarPagamento) return;

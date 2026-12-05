@@ -47,6 +47,17 @@ describe("QA-084/124 — abatimento por crédito confere linhas afetadas", () =>
     expect(i2).toBeGreaterThan(i1);
   });
 
+  it("aplicar 0 reais nao grava nem 'utilizado' nem historico", () => {
+    const i = fonte.indexOf("if (!(aplicar > 0))");
+    expect(i).toBeGreaterThan(0);
+    expect(fonte.slice(i, i + 250)).toContain("return;");
+  });
+
+  it("estorno barrado pela RLS (0 linhas) e' tratado como falha", () => {
+    expect(fonte).toContain("const { data: estornado, error: estornoError }");
+    expect(fonte).toContain("!estornado || estornado.length === 0");
+  });
+
   it("nao sobrou UPDATE de pagamento/credito sem select no arquivo", () => {
     // Qualquer `.update(` nestes dois alvos tem de ser seguido por `.select(`
     // antes do fim da expressao.
