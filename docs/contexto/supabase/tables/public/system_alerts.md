@@ -83,6 +83,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
+| trg_system_alerts_message | BEFORE | INSERT | ROW | enabled | public.tg_system_alerts_preenche_message |
 | trg_system_alerts_severity_canonica | BEFORE | INSERT OR UPDATE | ROW | enabled | public.system_alerts_severity_canonica |
 
 

@@ -414,4 +414,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261204120000 | [xbz_watchdog_causa_explicita_e_severidade_canonica](migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql) | 6 |
 | 20261204150000 | [xbz_api_via_pg_net](migrations/20261204150000_xbz_api_via_pg_net.sql) | 4 |
 | 20261204160000 | [xbz_api_async](migrations/20261204160000_xbz_api_async.sql) | 8 |
+| 20261204180000 | [alerta_sem_mensagem_e_heartbeat_parado](migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql) | 9 |
 | 20261204190000 | [hardening_rls_outbox_e_user_tenants](migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql) | 9 |
+| 20261205030000 | [triagem_informar_valor_recalcula_alcada](migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql) | 5 |
+| 20261205040000 | [guard_pedido_exclusao_com_checklist](migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql) | 4 |
+| 20261205100000 | [xbz_watchdog_por_credencial](migrations/20261205100000_xbz_watchdog_por_credencial.sql) | 7 |
+| 20261205103000 | [cron_watchdog_heartbeat_comparado_com_o_job_casado](migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql) | 9 |

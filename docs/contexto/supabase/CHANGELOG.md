@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 11:33 UTC
+
+- **edge functions** alterado (1): `xbz-sync-pedidos`
+- **functions** adicionado (3): `public.recalcular_solicitacao_ao_informar_valor()`, `public.tg_system_alerts_preenche_message()`, `public.xbz_watchdog_resolve_por_tenant()`
+- **functions** alterado (7): `public.claim_alerts_batch(p_batch_size integer)`, `public.cron_watchdog()`, `public.get_effective_approver(p_approver_id uuid, p_categoria_id uuid, p_valor numeric)`, `public.get_user_role(_user_id uuid)`, `public.guard_pedido_exclusao_por_status()`, `public.resolve_stale_system_error_alerts()`, `public.xbz_sync_watchdog()`
+- **migrations** adicionado (5): `20261204180000_alerta_sem_mensagem_e_heartbeat_parado`, `20261205030000_triagem_informar_valor_recalcula_alcada`, `20261205040000_guard_pedido_exclusao_com_checklist`, `20261205100000_xbz_watchdog_por_credencial`, `20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado`
+- **triggers** adicionado (3): `public.solicitacoes.b0_recalcular_ao_informar_valor`, `public.system_alerts.trg_system_alerts_message`, `public.xbz_pedidos.trg_xbz_pedidos_sync_heartbeat`
+
 ## 2026-12-05 02:16 UTC
 
 - **edge functions** alterado (22): `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-suggestion`, `dependency-health`, `erp-sync`, `fiscal-orchestrator`, `guided-buying-ai`, `process-invoice-idp`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `receive-os-sync`, `run-audit`, `scim-v2`, `send-push-notification`, `spot-api`, `system-simulation`, `telemetry`, `webauthn-authenticate`, `workflow-engine`, `xbz-proxy`, `xbz-sync-pedidos`

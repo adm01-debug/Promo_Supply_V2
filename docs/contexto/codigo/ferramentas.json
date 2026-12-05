@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1002)",
    "SQL (495)",
-   "Markdown (102)",
+   "Markdown (103)",
    "JavaScript (74)",
    "JSON (25)",
    "YAML (17)",
@@ -664,11 +664,11 @@
  ],
  "docs_em_subpastas": [
   {
-   "pasta": "docs/agentes",
-   "arquivos_md": 11
+   "pasta": "docs/pendencias",
+   "arquivos_md": 12
   },
   {
-   "pasta": "docs/pendencias",
+   "pasta": "docs/agentes",
    "arquivos_md": 11
   },
   {

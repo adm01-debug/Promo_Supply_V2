@@ -45,7 +45,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | workflow-engine | workflow-engine | ACTIVE | 45 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/workflow-engine/index.ts |
 | xbz-api-fetch | xbz-api-fetch | ACTIVE | 3 | não | file:///tmp/user_fn_lmypcdfsrgfftzhxawao_0758ff7b-dc0a-44f0-be81-5165434e7f74_2/source/supabase/functions/xbz-api-fetch/index.ts |
 | xbz-proxy | xbz-proxy | ACTIVE | 43 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-proxy/index.ts |
-| xbz-sync-pedidos | xbz-sync-pedidos | ACTIVE | 43 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-sync-pedidos/index.ts |
+| xbz-sync-pedidos | xbz-sync-pedidos | ACTIVE | 44 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-sync-pedidos/index.ts |
 
 
 ## Secrets (apenas nomes)

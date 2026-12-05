@@ -17,6 +17,10 @@ DECLARE
   v_alert_type TEXT;
   v_hb RECORD;
   v_dispatch_travados INT;
+  -- 20261204180000: folga do heartbeat proporcional ao periodo do job.
+  v_hb_periodo_seg INT;
+  v_hb_folga_seg INT;
+  v_hb_job_run TIMESTAMPTZ;
   v_dead_letter_type CONSTANT TEXT := 'alert_dispatch_dead_letter';
 BEGIN
   PERFORM public.resolve_stale_system_error_alerts();
@@ -233,12 +237,49 @@ BEGIN
        WHERE alert_type = v_alert_type AND resolved_at IS NULL;
     END IF;
 
-    -- O job foi disparado pelo pg_cron depois do ultimo heartbeat (folga de
-    -- 1h): a edge nao foi executada ou morreu antes de registrar.
+    -- O job foi disparado pelo pg_cron depois do ultimo heartbeat (alem da
+    -- folga proporcional calculada abaixo): a edge nao foi executada ou morreu
+    -- antes de registrar.
     v_alert_type := 'cron_heartbeat.stale.' || v_hb.job_name;
+    -- Folga = 2 periodos do job (min 1h, max 3h). Com folga fixa de 1h um job
+    -- diario aparecia como parado em toda rodada da madrugada, porque o
+    -- heartbeat so' e' reescrito quando a edge roda.
+    SELECT min(CASE
+                 WHEN split_part(j.schedule, ' ', 1) ~ '^\*/[0-9]+$'
+                   THEN substring(split_part(j.schedule, ' ', 1) FROM 3)::int * 60
+                 WHEN split_part(j.schedule, ' ', 1) <> '*'
+                   OR split_part(j.schedule, ' ', 2) <> '*' THEN 3600
+                 WHEN split_part(j.schedule, ' ', 3) <> '*' OR split_part(j.schedule, ' ', 4) <> '*'
+                   OR split_part(j.schedule, ' ', 5) <> '*'
+                   OR split_part(j.schedule, ' ', 6) <> '*' THEN 86400
+                 ELSE 60
+               END)
+      INTO v_hb_periodo_seg
+      FROM cron.job j
+     WHERE j.active
+       AND (j.jobname = v_hb.job_name OR j.command ILIKE '%' || v_hb.job_name || '%');
 
-    IF v_hb.last_run IS NOT NULL
-       AND v_hb.last_run > v_hb.last_run_at + interval '1 hour' THEN
+    IF v_hb_periodo_seg IS NULL THEN
+      v_hb_folga_seg := 3600;
+    ELSE
+      v_hb_folga_seg := least(greatest(v_hb_periodo_seg * 2, 3600), 10800);
+    END IF;
+
+
+    -- Compara com o ultimo run do MESMO job casado pelo nome (jobname tem
+    -- prioridade sobre `command ILIKE`). A consulta anterior pegava o maximo do
+    -- primeiro job casado, entao o heartbeat 'check-expiry-alerts', unico para
+    -- contract-expiry-check (07:00) e expiry-alerts-check (10:00), disparava
+    -- alerta fantasma todos os dias assim que o job das 07:00 rodava.
+    SELECT max(d.start_time)
+      INTO v_hb_job_run
+      FROM cron.job j
+      JOIN cron.job_run_details d ON d.jobid = j.jobid
+     WHERE j.active
+       AND (j.jobname = v_hb.job_name OR j.command ILIKE '%' || v_hb.job_name || '%');
+
+    IF v_hb_job_run IS NOT NULL
+       AND v_hb_job_run > v_hb.last_run_at + make_interval(secs => v_hb_folga_seg) THEN
       IF NOT EXISTS (
         SELECT 1 FROM public.system_alerts
          WHERE alert_type = v_alert_type AND resolved_at IS NULL
@@ -248,13 +289,13 @@ BEGIN
           v_alert_type,
           'HIGH',
           format('Job %s foi disparado em %s mas o heartbeat do edge parou em %s: a edge nao executou ou falhou antes de registrar',
-                 v_hb.job_name, v_hb.last_run, v_hb.last_run_at),
+                 v_hb.job_name, v_hb_job_run, v_hb.last_run_at),
           jsonb_build_object(
             'job', v_hb.job_name,
             'source', 'cron_heartbeats',
             'last_status', v_hb.last_status,
             'last_heartbeat', v_hb.last_run_at,
-            'last_job_run', v_hb.last_run,
+            'last_job_run', v_hb_job_run,
             'run_count', v_hb.run_count
           )
         );
@@ -265,7 +306,7 @@ BEGIN
                  'source', 'cron_heartbeats',
                  'last_status', v_hb.last_status,
                  'last_heartbeat', v_hb.last_run_at,
-                 'last_job_run', v_hb.last_run,
+                 'last_job_run', v_hb_job_run,
                  'run_count', v_hb.run_count
                )
          WHERE alert_type = v_alert_type AND resolved_at IS NULL;

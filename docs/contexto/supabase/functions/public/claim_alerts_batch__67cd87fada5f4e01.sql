@@ -23,7 +23,8 @@ BEGIN
        FOR UPDATE SKIP LOCKED
   )
   UPDATE public.system_alerts a
-     SET dispatch_lease_until = now() + v_lease
+     SET dispatch_lease_until = now() + v_lease,
+         message = coalesce(a.message, a.description, a.title, a.alert_type)
     FROM claimed c
    WHERE a.id = c.id
   RETURNING a.*;
