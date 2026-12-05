@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 330,
+ "total": 331,
  "orfaos": 12,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -1448,7 +1448,7 @@
     "SLADistributionChart"
    ],
    "export_default": null,
-   "linhas": 358,
+   "linhas": 347,
    "dominio": "components/compras",
    "hooks_locais": [
     "useSLASettings"
@@ -1785,6 +1785,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
+   "exports": [
+    "VisualComparadorChartsHarness"
+   ],
+   "export_default": "VisualComparadorChartsHarness",
+   "linhas": 58,
+   "dominio": "components/compras",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/compras/VisualComparadorCotacoes.tsx",
    "exports": [
     "VisualComparadorCotacoes"
@@ -1795,7 +1809,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -5564,7 +5578,7 @@
     "AnimatedRoutes"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 191,
    "dominio": "routes",
    "hooks_locais": [],
    "tabelas": [],

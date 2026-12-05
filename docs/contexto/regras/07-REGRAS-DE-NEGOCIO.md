@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b7c92afd5b` · branch `main` · 2026-12-05 11:32 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `9f1e2d88de` · branch `main` · 2026-12-05 14:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2647,7 +2647,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4281 testes em 359 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4284 testes em 360 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2951,7 +2951,7 @@ _nenhum item encontrado_
 | `src/pages/pedidos/__tests__/pedidosExportacao.test.ts` | 4 | exportacao de pedidos · usa o conjunto canonico de colunas em vez de lista vazia · o objeto exportado declara todas as chaves de pedidoColumns · nao anuncia sucesso quando nao ha pedido para exportar |
 | `src/tests/contracts.test.ts` | 4 | NegotiationContract should validate correct payloads · NegotiationContract should reject invalid UUIDs · NegotiationContract should reject empty cotacoes · NegotiationContract should reject payload without solicitacao |
 | `supabase/functions/_shared/validation.error_response.test.ts` | 4 | errorResponse:  · errorResponse:  · errorResponse: unauthorized e sessao invalida virem 401 · errorResponse: demais categorias seguem iguais |
-| … +59 linhas — lista completa em `context.json` | | |
+| … +60 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3037,6 +3037,8 @@ _nenhum item encontrado_
 | tem `data_entrega` **e** `data_previsao`; está no prazo quando a entrega não | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
 | passou da previsão. Pedido sem previsão não vira "no prazo" nem "atrasado" — | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
 | taxa de entrega de cada fornecedor do ranking. Mantendo a regra neste módulo, | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
+| (radar / barras / prazo / donut de score) em recharts 3. | `src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx` |
+| Rota registrada apenas quando `import.meta.env.DEV` e verdadeiro. | `src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx` |
 | * J11-16/J11-19/J11-27: regra unica de aceite do lance, usada tanto pelo | `src/components/licitacoes/ReverseAuctionRoom.tsx` |
 | primeiro tick) porque e' ele que bloqueia o envio, nao apenas o texto. | `src/components/licitacoes/ReverseAuctionRoom.tsx` |
 | ele o prazo entra na validacao, senao a tela so reavaliaria em novo input. | `src/components/licitacoes/ReverseAuctionRoom.tsx` |
@@ -3290,6 +3292,4 @@ _nenhum item encontrado_
 | Contrato de entrada: apenas o texto livre do usuario. | `supabase/functions/process-solicitacao-neural/index.ts` |
 | browser em formato legivel. O front envia o plaintext (HTTPS) apenas no | `supabase/functions/punchout-encrypt/index.ts` |
 | Deve estar no tenant corrente como admin ou coordinator (mesma regra da | `supabase/functions/punchout-encrypt/index.ts` |
-| M-05: rate limit por IP (webhooks anônimos). | `supabase/functions/punchout-receive/index.ts` |
-| The PunchOut shared secret must never be returned to the browser. | `supabase/functions/punchout-setup/index.ts` |
-| … +30 linhas — lista completa em `context.json` | |
+| … +32 linhas — lista completa em `context.json` | |

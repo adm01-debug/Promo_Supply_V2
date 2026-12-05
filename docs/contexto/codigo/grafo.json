@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 663,
- "arestas": 2960,
+ "nos": 664,
+ "arestas": 2962,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -219,7 +219,7 @@
   },
   {
    "modulo": "routes",
-   "depende_de": 41,
+   "depende_de": 42,
    "importado_por": 1
   },
   {
@@ -230,7 +230,7 @@
   {
    "modulo": "components/compras",
    "depende_de": 15,
-   "importado_por": 19
+   "importado_por": 20
   },
   {
    "modulo": "features/layout",

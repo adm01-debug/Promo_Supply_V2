@@ -418,13 +418,15 @@
   },
   {
    "modulo": "components/compras",
-   "arquivos": 106,
+   "arquivos": 107,
    "testes": 49,
-   "linhas": 26911,
+   "linhas": 26958,
    "itens_menu": [],
-   "telas": [],
+   "telas": [
+    "/__dev/visual-comparador"
+   ],
    "rotas_http": [],
-   "componentes": 89,
+   "componentes": 90,
    "hooks_locais": [
     "useAccessibility",
     "useAccountFilters",
@@ -683,7 +685,8 @@
     "pages/qualificacao",
     "pages/relatorio-negociacoes",
     "pages/relatorios",
-    "pages/solicitacoes"
+    "pages/solicitacoes",
+    "routes"
    ],
    "depende_de_modulos": [
     "components/atoms",
@@ -6425,7 +6428,7 @@
    "modulo": "routes",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 236,
+   "linhas": 247,
    "itens_menu": [
     "Fornec.",
     "Aprovações",
@@ -6780,6 +6783,7 @@
     "features/layout"
    ],
    "depende_de_modulos": [
+    "components/compras",
     "components/navigation",
     "features/auth",
     "features/layout",

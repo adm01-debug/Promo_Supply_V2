@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 56,
+  "urls": 57,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 47,
-  "lazy": 76
+  "lazy": 77
  },
  "urls": [
   {
@@ -32,6 +32,34 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 0
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/__dev/visual-comparador",
+   "componente": "VisualComparadorChartsHarness",
+   "arquivo": "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useMemo",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 13
   },
   {
    "protegida": false,
@@ -2809,6 +2837,7 @@
   "SupplierPerformance": "src/pages/fornecedores/SupplierPerformance.tsx",
   "SupplierRankingPanel": "src/components/compras/SupplierRankingPanel.tsx",
   "TrendAnalysisCharts": "src/components/compras/TrendAnalysisCharts.tsx",
+  "VisualComparadorChartsHarness": "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
   "WorkflowDesigner": "src/pages/admin/WorkflowAdmin.tsx",
   "XbzNetworkPanelHarness": "src/pages/dev/XbzNetworkPanelHarness.tsx"
  }

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b7c92afd5b5dc280ab8d2a0542ed3741429fd12d` (2026-12-05T11:24:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9f1e2d88de146c24f9d6399324ac4eabf38ee900` (2026-12-05T11:17:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1002), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1004), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,28 +34,28 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1752 |
-| arquivos_codigo | 1079 |
-| linhas_codigo | 210435 |
-| rotas | 56 |
+| arquivos_total | 1754 |
+| arquivos_codigo | 1081 |
+| linhas_codigo | 210545 |
+| rotas | 57 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 47 |
 | modulos | 89 |
-| componentes | 330 |
+| componentes | 331 |
 | hooks | 97 |
 | edge_functions | 41 |
 | tabelas | 147 |
 | migrations | 416 |
 | cron_jobs | 80 |
-| testes | 416 |
+| testes | 417 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
 
 ## Onde ficam as coisas
-- telas: src/pages (23), src/routes (1)
-- componentes: src/components (214), src/pages (80), src/features (33)
+- telas: src/pages (23), src/components (1), src/routes (1)
+- componentes: src/components (215), src/pages (80), src/features (33)
 - hooks: src/hooks (64), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
 - testes: co-localizado (__tests__) (306), co-localizado (*.test) (51), outro (49)
@@ -71,7 +71,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 1 | 6 |
-| components/compras | 0 | 0 | 106 | 85 | 9 | 60 |
+| components/compras | 0 | 1 | 107 | 85 | 9 | 60 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 9 | 13 | 1 | 10 |
 | components/security | 0 | 0 | 16 | 9 | 3 | 18 |
@@ -103,6 +103,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Rotas (url → arquivo)
 - `/` [redirect] → **ARQUIVO NÃO RESOLVIDO** (protegida)
+- `/__dev/visual-comparador` [tela] → src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx
 - `/__dev/xbz-network-panel` [tela] → src/pages/dev/XbzNetworkPanelHarness.tsx
 - `/*` [tela] → src/pages/NotFound.tsx
 - `/acompanhamento` [tela] → src/routes/papeisPorRota.ts (protegida)
@@ -299,7 +300,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Permissões / papéis
 - papéis no código: user (9), system (7), admin (5), assistant (1)
 - enums de papel: app_role: admin|coordinator|buyer|finance|viewer|supplier
-- guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 52 · públicas: /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha
+- guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 52 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha
 - feature flags: nenhuma
 
 ## Alertas (baseline.json → alertas)
@@ -324,7 +325,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (171)
+- docs/qa/05-PROGRESSO.md (170)
 - AGENTS.md (70)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
@@ -409,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `9f1e2d8` fix(compras): tipa activeShape do donut de SLA com PieShape do recharts 3 (#754)
 - 2026-12-05 `b7c92af` docs(pendencias): registra auditoria consolidada de pendencias de 05/12 (#753)
 - 2026-12-05 `befc3fd` fix(xbz): sync sem movimento renova heartbeat e watchdog alerta por empresa (#747)
 - 2026-12-05 `b641043` chore(docs): AGENTS.md acompanha a contagem real de migrations (415) (#751)
@@ -423,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `fa6a8a6` chore: limpa imports mortos de 8 paginas e usa a transicao com reduced-motion (L01/HIG-07) (#740)
 - 2026-12-05 `6120a60` fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)
 - 2026-12-05 `045ff98` fix: admin nao entra em rota que exige papel de fornecedor (#739)
-- 2026-12-05 `6f7e1d6` fix: quebra ciclo de import do hook de solicitacoes (HIG-09) (#737)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b7c92afd5b5dc280ab8d2a0542ed3741429fd12d",
+  "sha": "9f1e2d88de146c24f9d6399324ac4eabf38ee900",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 11:32 UTC",
-  "files_total": 1753,
-  "code_files": 1576,
-  "code_lines": 255811,
+  "generated_at": "2026-12-05 14:22 UTC",
+  "files_total": 1755,
+  "code_files": 1578,
+  "code_lines": 255921,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f6353a33675f24ad",
+ "facts_hash": "cdb20adb4e9a6f1d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 509,
+   ".ts": 510,
    ".sql": 495,
-   ".tsx": 493,
+   ".tsx": 494,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -34350,7 +34350,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 347,
+  "components_count": 348,
   "hooks": [
    {
     "name": "useContacts",
@@ -35457,8 +35457,8 @@
   },
   {
    "module": "src/components",
-   "files": 309,
-   "lines": 55706,
+   "files": 310,
+   "lines": 55753,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -36732,7 +36732,7 @@
   {
    "module": "src/routes",
    "files": 2,
-   "lines": 236,
+   "lines": 247,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AnimatedRoutes",
@@ -37276,8 +37276,8 @@
   },
   {
    "module": "tests-e2e",
-   "files": 9,
-   "lines": 609,
+   "files": 10,
+   "lines": 661,
    "tables": [],
    "exports": [
     "fixtures.ts: test",
@@ -37299,6 +37299,7 @@
     "tests-e2e/fixtures.ts",
     "tests-e2e/global-setup.ts",
     "tests-e2e/production-ready.spec.ts",
+    "tests-e2e/visual-comparador-charts.spec.ts",
     "tests-e2e/workflow-advanced.spec.ts",
     "tests-e2e/xbz-network-panel.spec.ts"
    ]
@@ -39698,6 +39699,7 @@
    ],
    "DEV": [
     "scripts/ai-context/gerar.unit.mjs",
+    "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
     "src/components/feedback/GlobalErrorBoundary.tsx",
     "src/components/ui/error-boundary.tsx",
     "src/features/layout/components/ModuleErrorBoundary.tsx",
@@ -44210,6 +44212,14 @@
    {
     "file": "src/components/compras/sla-analysis/slaAnalysisData.ts",
     "text": "taxa de entrega de cada fornecedor do ranking. Mantendo a regra neste módulo,"
+   },
+   {
+    "file": "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
+    "text": "(radar / barras / prazo / donut de score) em recharts 3."
+   },
+   {
+    "file": "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
+    "text": "Rota registrada apenas quando `import.meta.env.DEV` e verdadeiro."
    },
    {
     "file": "src/components/licitacoes/ReverseAuctionRoom.tsx",
@@ -78443,6 +78453,18 @@
     "name": "System Health & Performance Monitoring (Public Signals)"
    },
    {
+    "file": "tests-e2e/visual-comparador-charts.spec.ts",
+    "name": "Comparador visual de cotacoes (recharts 3)"
+   },
+   {
+    "file": "tests-e2e/visual-comparador-charts.spec.ts",
+    "name": "abre o dialogo e renderiza o radar com os fornecedores"
+   },
+   {
+    "file": "tests-e2e/visual-comparador-charts.spec.ts",
+    "name": "navega por todas as abas de grafico sem erro"
+   },
+   {
     "file": "tests-e2e/workflow-advanced.spec.ts",
     "name": "Advanced Workflow & Security Tests"
    },
@@ -104387,7 +104409,7 @@
   },
   "src/components/compras/SLADistributionChart.tsx": {
    "path": "src/components/compras/SLADistributionChart.tsx",
-   "lines": 358,
+   "lines": 347,
    "exports": [
     "const SLADistributionChart"
    ],
@@ -107091,6 +107113,20 @@
      "params": "{ selectedCotacoes, pieData, getScore }: Pick<ChartProps, 'selectedCotacoes' | 'pieData' | 'getScore'>",
      "body": "return ( <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className=\"h-full\"> <div className=\"grid grid-cols-1 lg:grid-cols-2 gap-4 h-full\"> <Card> <CardHeader className=\"pb-2\"> <CardTitle className=\"text-lg flex items-center gap-2\"> <Star className=\"w-5 h-5 text-warning\" /> Pontuação Geral </CardTitle> </CardHeader> <CardContent className=\"h-[calc(100%-60px)]\"> <ResponsiveContainer width=\"100%\" height=\"100%\"> <RechartsPieChart> <Pie data={pieData} cx=\"50%\" cy …"
     }
+   ]
+  },
+  "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx": {
+   "path": "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
+   "lines": 58,
+   "exports": [
+    "default VisualComparadorChartsHarness"
+   ],
+   "env": [
+    "DEV"
+   ],
+   "rule_comments": [
+    "(radar / barras / prazo / donut de score) em recharts 3.",
+    "Rota registrada apenas quando `import.meta.env.DEV` e verdadeiro."
    ]
   },
   "src/components/feedback/GlobalErrorBoundary.tsx": {
@@ -124390,7 +124426,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 180,
+   "lines": 191,
    "exports": [
     "const AnimatedRoutes"
    ],
@@ -134139,6 +134175,19 @@
     "System Health & Performance Monitoring (Public Signals)"
    ]
   },
+  "tests-e2e/visual-comparador-charts.spec.ts": {
+   "path": "tests-e2e/visual-comparador-charts.spec.ts",
+   "lines": 52,
+   "is_test": true,
+   "temporal": [
+    "await expect(dialog.locator('.recharts-surface').first()).toBeVisible({ timeout: 15_000 });"
+   ],
+   "tests": [
+    "Comparador visual de cotacoes (recharts 3)",
+    "abre o dialogo e renderiza o radar com os fornecedores",
+    "navega por todas as abas de grafico sem erro"
+   ]
+  },
   "tests-e2e/workflow-advanced.spec.ts": {
    "path": "tests-e2e/workflow-advanced.spec.ts",
    "lines": 63,
@@ -134260,10 +134309,23 @@
   }
  },
  "git": {
-  "sha": "b7c92afd5b5dc280ab8d2a0542ed3741429fd12d",
+  "sha": "9f1e2d88de146c24f9d6399324ac4eabf38ee900",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "9f1e2d8",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(compras): tipa activeShape do donut de SLA com PieShape do recharts 3 (#754)",
+    "files": [
+     ".gitignore",
+     "src/components/compras/SLADistributionChart.tsx",
+     "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
+     "src/routes/AppRoutes.tsx",
+     "tests-e2e/visual-comparador-charts.spec.ts"
+    ]
+   },
    {
     "sha": "b7c92af",
     "date": "2026-12-05",
@@ -134584,17 +134646,6 @@
     "files": [
      "supabase/functions/_shared/xbz_client.ts"
     ]
-   },
-   {
-    "sha": "d1f5cb8",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)",
-    "files": [
-     "AGENTS.md",
-     "supabase/functions/_shared/xbz_client.ts",
-     "supabase/migrations/20261204160000_xbz_api_async.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -134604,11 +134655,7 @@
    ],
    [
     "AGENTS.md",
-    8
-   ],
-   [
-    "supabase/functions/_shared/xbz_client.ts",
-    3
+    7
    ],
    [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -134629,6 +134676,30 @@
    [
     "docs/pendencias/_indice.md",
     2
+   ],
+   [
+    "supabase/functions/_shared/xbz_client.ts",
+    2
+   ],
+   [
+    ".gitignore",
+    1
+   ],
+   [
+    "src/components/compras/SLADistributionChart.tsx",
+    1
+   ],
+   [
+    "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
+    1
+   ],
+   [
+    "src/routes/AppRoutes.tsx",
+    1
+   ],
+   [
+    "tests-e2e/visual-comparador-charts.spec.ts",
+    1
    ],
    [
     "docs/pendencias/auditoria-consolidada-2026-12-05.md",
@@ -134656,26 +134727,6 @@
    ],
    [
     "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
-    1
-   ],
-   [
-    "src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts",
-    1
-   ],
-   [
-    "src/components/compras/price-comparator/priceComparatorHelpers.ts",
-    1
-   ],
-   [
-    "src/pages/negociacao-ia/NegociacaoIA.tsx",
     1
    ]
   ]

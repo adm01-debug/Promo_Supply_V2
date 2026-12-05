@@ -4,10 +4,11 @@
  "onde_ficam": {
   "telas": [
    "src/pages (23)",
+   "src/components (1)",
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (214)",
+   "src/components (215)",
    "src/pages (80)",
    "src/features (33)"
   ],
@@ -47,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (330)"
+  ".tsx (331)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -57,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(compras): tipa activeShape do donut de SLA com PieShape do recharts 3 (#754)",
    "docs(pendencias): registra auditoria consolidada de pendencias de 05/12 (#753)",
    "fix(xbz): sync sem movimento renova heartbeat e watchdog alerta por empresa (#747)",
    "chore(docs): AGENTS.md acompanha a contagem real de migrations (415) (#751)",
-   "fix(triagem): chave da listagem volta a bater com o prefetch (destrava #729) (#732)",
-   "fix(alertas): watchdog compara heartbeat com o job casado pelo nome (#748)"
+   "fix(triagem): chave da listagem volta a bater com o prefetch (destrava #729) (#732)"
   ]
  },
  "pr_template": null,

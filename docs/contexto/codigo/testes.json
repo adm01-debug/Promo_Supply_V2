@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 416,
+ "total": 417,
  "por_tipo": {
   "contrato": 7,
-  "e2e": 9,
+  "e2e": 10,
   "pytest": 2,
   "unit": 398
  },
@@ -27,7 +27,7 @@
   },
   {
    "padrao": "tests-e2e/",
-   "arquivos": 9
+   "arquivos": 10
   },
   {
    "padrao": "tests-rls/",
@@ -3731,6 +3731,13 @@
    "casos": 5
   },
   {
+   "arquivo": "tests-e2e/visual-comparador-charts.spec.ts",
+   "tipo": "e2e",
+   "linhas": 52,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "tests-e2e/workflow-advanced.spec.ts",
    "tipo": "e2e",
    "linhas": 63,
@@ -4042,6 +4049,7 @@
  },
  "sem_teste": {
   "telas": [
+   "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
    "src/pages/NotFound.tsx",
    "src/pages/admin-telemetria/AdminTelemetria.tsx",
    "src/pages/admin/AlertDetail.tsx",

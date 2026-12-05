@@ -1050,6 +1050,9 @@
    "src/components/ui/progress.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx": [
+   "src/components/compras/VisualComparadorCotacoes.tsx"
+  ],
   "src/components/feedback/GlobalErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/logger.ts"
@@ -3559,6 +3562,7 @@
    "src/hooks/useLicitacoes.ts"
   ],
   "src/routes/AppRoutes.tsx": [
+   "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
    "src/components/navigation/RouteSkeleton.tsx",
    "src/features/auth/components/ProtectedRoute.tsx",
    "src/features/layout/components/ModuleErrorBoundary.tsx",
