@@ -89,7 +89,11 @@ export const useAccountLockout = () => {
 
   const recordFailedAttempt = useCallback(async (email: string): Promise<LockoutResult> => {
     try {
-      const { data, error } = await supabase.rpc('record_failed_login', {
+      // `record_failed_login` escreve em `account_lockouts` e por isso exige
+      // sessao (anon podia trancar a conta de qualquer e-mail com 5 chamadas).
+      // No login fracassado nao existe sessao: o estado vem da leitura
+      // `get_email_lockout_status`, com as mesmas constantes da escrita.
+      const { data, error } = await supabase.rpc('get_email_lockout_status', {
         _email: normalizarEmail(email),
       });
 
@@ -103,14 +107,17 @@ export const useAccountLockout = () => {
       const result = data as {
         locked: boolean;
         lockout_minutes?: number;
+        remaining_seconds?: number;
         locked_until?: string;
         lockout_count?: number;
         attempts?: number;
         remaining_attempts?: number;
       };
 
-      if (result.locked && result.lockout_minutes) {
-        const remainingSeconds = result.lockout_minutes * 60;
+      if (result.locked) {
+        const remainingSeconds = result.lockout_minutes
+          ? result.lockout_minutes * 60
+          : (result.remaining_seconds ?? 0);
         setLockoutStatus({
           locked: true,
           remainingSeconds,

@@ -174,6 +174,19 @@ const Auth = () => {
     } else {
       logAttempt(true);
       await clearLockout(loginEmail);
+      // As falhas que o usuario acumulou antes de entrar foram registradas pelo
+      // servidor so' em `login_attempts` (anonimo). Com a sessao ativa, aplica
+      // `record_failed_login` a partir do numero real de falhas desde o ultimo
+      // login, para a proxima sessao continuar contando de onde parou.
+      const { data: statusAnterior } = await supabase.rpc('get_email_lockout_status', {
+        _email: loginEmail,
+      });
+      const falhasRegistradas = Number((statusAnterior as { attempts?: number } | null)?.attempts ?? 0);
+      let falhasRestantes = Math.min(falhasRegistradas, 4);
+      while (falhasRestantes-- > 0) {
+        const { error: erroRegistro } = await supabase.rpc('record_failed_login', { _email: loginEmail });
+        if (erroRegistro) break;
+      }
       setRemainingAttempts(null);
       // Fix MFA: a senha estava certa, mas quem tem fator verificado so entra
       // depois do codigo. O passo abaixo troca o formulario, sem navegar.
