@@ -1,4 +1,4 @@
-﻿import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
@@ -132,8 +132,12 @@ describe("etapa 215 - chave de cache e carga do widget de clima", () => {
 
     expect(fonte).toContain("queryKey: ['purchase-climate-stats', organizationId]");
     expect(fonte).not.toContain("count: 'exact'");
-    // colunas que o componente nao lê nao devem ser baixadas
-    expect(fonte).not.toContain("valor_estimado");
+    // `valor_estimado` PASSOU a ser lida: a economia do widget e
+    // (valor_estimado - valor_aprovado) / valor_estimado sobre as solicitacoes
+    // com valor aprovado -- sem isso o score usava o saldo em aberto dos
+    // pagamentos. A regra deste teste continua: nada vem sem ser lido.
+    expect(fonte).toContain("valor_estimado");
+    expect(fonte).toContain("valor_aprovado");
     // `data_entrega` PASSOU a ser lida: o indicador de SLA se chama "taxa de
     // entrega no prazo" e media `entregues / total`, que nao tem relacao com
     // prazo. Agora compara entrega x previsao, entao a coluna e baixada E usada
