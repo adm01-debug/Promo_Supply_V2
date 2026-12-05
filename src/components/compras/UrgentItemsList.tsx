@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useState, memo, useMemo, useCallback } from "react";
 import { toast } from "@/lib/feedbackToast";
+import { logger } from "@/lib/logger";
+import { supabase } from "@/integrations/supabase/client";
+import { mensagemDeErroDaEdge } from "@/lib/invokeEdge";
 import { UrgencyDetailsSheet } from "./dashboard/UrgencyDetailsSheet";
 
 interface UrgentItem {
@@ -50,6 +53,7 @@ export const UrgentItemsList = memo(({ items }: UrgentItemsListProps) => {
   const [filterBuyer, setFilterBuyer] = useState<string>('all');
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [notificandoId, setNotificandoId] = useState<string | null>(null);
 
   const buyers = useMemo(() => 
     Array.from(new Set(items.map(i => i.comprador).filter(Boolean))) as string[]
@@ -61,9 +65,34 @@ export const UrgentItemsList = memo(({ items }: UrgentItemsListProps) => {
       : items.filter(i => i.comprador === filterBuyer)
   , [items, filterBuyer]);
 
-  const handleNotify = useCallback((e: React.MouseEvent, id: string, comprador: string) => {
+  /**
+   * "Notificar" antes so exibia toast. Agora aciona a edge `escalate-solicitacao`
+   * (target comprador), a mesma que o detalhe da solicitacao usa, e que grava
+   * notificacao in-app real para o comprador responsavel.
+   */
+  const handleNotify = useCallback(async (e: React.MouseEvent, item: UrgentItem) => {
     e.stopPropagation();
-    toast.success(`Notificação enviada para ${comprador} sobre o item ${id}`);
+    const solicitacaoId = item.dbId;
+    if (!solicitacaoId) {
+      toast.error('Item sem solicitacao vinculada: abra o detalhe para notificar.');
+      return;
+    }
+    setNotificandoId(solicitacaoId);
+    try {
+      const { data, error } = await supabase.functions.invoke('escalate-solicitacao', {
+        body: { solicitacao_id: solicitacaoId, target: 'comprador' },
+      });
+      if (error) throw new Error(await mensagemDeErroDaEdge(error, 'Falha ao notificar o comprador.'));
+      if (!data?.success) throw new Error(data?.error || 'Nenhum comprador recebeu a notificação.');
+      toast.success(
+        `Alerta enviado para ${data.notificacoes_criadas} comprador(es) sobre ${item.produto}.`
+      );
+    } catch (err) {
+      logger.error('Falha ao notificar comprador pelo dashboard', { error: err });
+      toast.error(err instanceof Error ? err.message : 'Falha ao notificar o comprador.');
+    } finally {
+      setNotificandoId(null);
+    }
   }, []);
 
   const handleItemClick = useCallback((item: UrgentItem) => {
@@ -154,10 +183,11 @@ export const UrgentItemsList = memo(({ items }: UrgentItemsListProps) => {
                   variant="outline" 
                   size="sm" 
                   className="h-8 gap-1 text-xs opacity-0 group-hover:opacity-100 transition-all duration-300"
-                  onClick={(e) => handleNotify(e, item.id, item.comprador || 'Comprador')}
+                  onClick={(e) => void handleNotify(e, item)}
+                  disabled={!item.dbId || notificandoId === (item.dbId || item.id)}
                 >
-                  <Send className="w-3.5 h-3.5" />
-                  Notificar
+                  <Send className={`w-3.5 h-3.5 ${notificandoId === (item.dbId || item.id) ? 'animate-pulse' : ''}`} />
+                  {notificandoId === (item.dbId || item.id) ? 'Enviando…' : 'Notificar'}
                 </Button>
 
                 <Button
