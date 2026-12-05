@@ -482,9 +482,12 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "usado_por_arquivos": [
-    "src/features/layout/components/MainLayout.tsx"
+    "src/features/layout/components/MainLayout.tsx",
+    "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+    "src/pages/orcamentos/Orcamentos.tsx",
+    "src/pages/qualificacao/QualificacaoFornecedores.tsx"
    ],
    "coberto_por_testes": 0
   },

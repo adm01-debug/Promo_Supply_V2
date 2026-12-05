@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: limpa imports mortos de 8 paginas e usa a transicao com reduced-motion (L01/HIG-07) (#740)",
    "fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)",
    "fix: admin nao entra em rota que exige papel de fornecedor (#739)",
    "fix: quebra ciclo de import do hook de solicitacoes (HIG-09) (#737)",
-   "fix: lote de pedidos passa pela mesma matriz de transicao do status individual (#738)",
-   "fix: unifica formatadores de moeda do export e do historico de precos (HIG-08) (#736)"
+   "fix: lote de pedidos passa pela mesma matriz de transicao do status individual (#738)"
   ]
  },
  "pr_template": null,

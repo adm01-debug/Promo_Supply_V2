@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6120a604812f7866309ba133767a5bee51779e12` (2026-12-05T03:58:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fa6a8a663e77ef07ac68a2fc0df6c3d7eace4b1a` (2026-12-05T04:04:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1743 |
 | arquivos_codigo | 1075 |
-| linhas_codigo | 209967 |
+| linhas_codigo | 209959 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -87,16 +87,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
 | pages/auth | 0 | 2 | 3 | 6 | 3 | 6 |
 | pages/catalogo-produtos | 1 | 1 | 1 | 3 | 1 | 7 |
-| pages/catalogo-spot | 0 | 0 | 6 | 88 | 11 | 57 |
+| pages/catalogo-spot | 0 | 0 | 6 | 10 | 4 | 1 |
 | pages/catalogo-xbz | 0 | 0 | 11 | 5 | 3 | 0 |
-| pages/configuracoes | 1 | 1 | 1 | 81 | 9 | 56 |
+| pages/configuracoes | 1 | 1 | 1 | 11 | 1 | 13 |
 | pages/dashboard | 2 | 1 | 2 | 35 | 3 | 34 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
 | pages/estoque | 1 | 1 | 1 | 5 | 1 | 8 |
 | pages/historico | 0 | 0 | 7 | 13 | 1 | 10 |
 | pages/kanban | 1 | 1 | 1 | 3 | 1 | 7 |
-| pages/portal-fornecedor | 0 | 1 | 2 | 82 | 9 | 57 |
-| pages/seguranca | 0 | 1 | 1 | 88 | 12 | 70 |
+| pages/portal-fornecedor | 0 | 1 | 2 | 4 | 1 | 9 |
+| pages/seguranca | 0 | 1 | 1 | 12 | 4 | 22 |
 | pages/solicitacoes | 1 | 1 | 2 | 24 | 2 | 17 |
 | routes | 27 | 31 | 2 | 107 | 27 | 97 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 51 — ex.: active_sessions, approval_delegations, approval_hierarchy
 - rpcs_sem_definicao: 0
-- componentes_orfaos: 11 — ex.: src/components/atoms/EliteImage.tsx, src/components/atoms/PreloadLink.tsx, src/components/compras/HistoricoComprasModal.tsx
+- componentes_orfaos: 12 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/EliteImage.tsx, src/components/atoms/PreloadLink.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
 - arquivos_nao_lidos_por_tamanho: 0
@@ -324,18 +324,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (182)
+- docs/qa/05-PROGRESSO.md (181)
 - AGENTS.md (66)
 - src/integrations/supabase/types.ts (19)
 - bun.lock (14)
 - package.json (13)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
-- src/features/solicitacoes/hooks/useSolicitacoes.ts (11)
+- docs/auditoria-revalidacao-2026-11-29.md (10)
 - src/features/pedidos/hooks/usePedidos.ts (10)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
 - src/hooks/useApprovalWorkflow.ts (10)
 - src/hooks/useDevolucoes.ts (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (10)
-- docs/auditoria-revalidacao-2026-11-29.md (9)
 - docs/pendencias/_indice.md (8)
 - package-lock.json (8)
 - src/hooks/useFornecedores.ts (8)
@@ -403,12 +403,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `README.md` — Welcome to your Lovable project (69 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (124 linhas)
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
-- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1078 linhas)
+- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1079 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (546 linhas)
 - subpastas de docs/: docs/agentes (11), docs/pendencias (11), docs/qa (6), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-05 `fa6a8a6` chore: limpa imports mortos de 8 paginas e usa a transicao com reduced-motion (L01/HIG-07) (#740)
 - 2026-12-05 `6120a60` fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)
 - 2026-12-05 `045ff98` fix: admin nao entra em rota que exige papel de fornecedor (#739)
 - 2026-12-05 `6f7e1d6` fix: quebra ciclo de import do hook de solicitacoes (HIG-09) (#737)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `f602d0e` fix(xbz): transporte esperava a resposta do pg_net mas descartava o resultado (#726)
 - 2026-12-04 `551db92` fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#723)
 - 2026-12-04 `9dcd1e2` chore(deps): sobe React e React-DOM para 19 em conjunto (#722)
-- 2026-12-04 `dc65ef9` fix(rls): usuario troca tenant padrao e admin resolve alerta (UPDATE sem policy nao gravava) (#721)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

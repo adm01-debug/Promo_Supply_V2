@@ -2688,7 +2688,6 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
-   "src/features/layout/components/MainLayout.tsx",
    "src/hooks/useSpotIntegration.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts",
@@ -2828,7 +2827,6 @@
    "src/pages/compliance/complianceHelpers.ts"
   ],
   "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx": [
-   "src/components/animations/MotionComponents.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
@@ -2838,7 +2836,7 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
    "src/features/auth/index.ts",
-   "src/features/layout/components/MainLayout.tsx",
+   "src/features/layout/transitions/index.ts",
    "src/features/solicitacoes/index.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
@@ -3192,7 +3190,6 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
-   "src/features/layout/components/MainLayout.tsx",
    "src/features/layout/components/ModuleErrorBoundary.tsx",
    "src/hooks/useFornecedores.ts",
    "src/hooks/useLicitacoes.ts",
@@ -3213,7 +3210,6 @@
    "src/lib/utils.ts"
   ],
   "src/pages/orcamentos/Orcamentos.tsx": [
-   "src/components/animations/MotionComponents.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3223,8 +3219,8 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/features/layout/components/MainLayout.tsx",
    "src/features/layout/components/ModuleErrorBoundary.tsx",
+   "src/features/layout/transitions/index.ts",
    "src/features/solicitacoes/index.ts",
    "src/hooks/useBudgetManagement.ts",
    "src/lib/utils.ts"
@@ -3323,7 +3319,6 @@
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/features/auth/index.ts",
-   "src/features/layout/components/MainLayout.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts",
@@ -3335,7 +3330,6 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/pages/qualificacao/QualificacaoFornecedores.tsx": [
-   "src/components/animations/MotionComponents.tsx",
    "src/components/compras/QualificationHistoryTimeline.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -3344,7 +3338,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
-   "src/features/layout/components/MainLayout.tsx",
+   "src/features/layout/transitions/index.ts",
    "src/hooks/useSupplierQualification.ts"
   ],
   "src/pages/recebimento/RecebimentoOffline.tsx": [
@@ -3464,7 +3458,6 @@
    "src/components/ui/card.tsx",
    "src/components/ui/tabs.tsx",
    "src/features/auth/index.ts",
-   "src/features/layout/components/MainLayout.tsx",
    "src/hooks/useSecurityLogs.ts"
   ],
   "src/pages/solicitacoes/Solicitacoes.tsx": [

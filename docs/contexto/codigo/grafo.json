@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 662,
- "arestas": 2960,
+ "arestas": 2953,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -179,6 +179,7 @@
  },
  "orfaos": [
   "public/push-handler.js",
+  "src/components/animations/MotionComponents.tsx",
   "src/components/atoms/EliteImage.tsx",
   "src/components/atoms/PreloadLink.tsx",
   "src/components/compras/HistoricoComprasModal.tsx",
@@ -227,12 +228,12 @@
    "importado_por": 39
   },
   {
-   "modulo": "features/layout",
+   "modulo": "components/compras",
    "depende_de": 15,
-   "importado_por": 22
+   "importado_por": 19
   },
   {
-   "modulo": "components/compras",
+   "modulo": "features/layout",
    "depende_de": 15,
    "importado_por": 19
   },

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 330,
- "orfaos": 11,
+ "orfaos": 12,
  "nomes_duplicados": {
   "AnimatedCounter": [
    "src/components/animations/MotionComponents.tsx",
@@ -272,8 +272,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/atoms/Atom.tsx",
@@ -3901,7 +3901,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -4580,7 +4580,7 @@
     "CatalogoSpot"
    ],
    "export_default": "CatalogoSpot",
-   "linhas": 473,
+   "linhas": 472,
    "dominio": "pages/catalogo-spot",
    "hooks_locais": [
     "useSpotIntegration"
@@ -4775,7 +4775,7 @@
     "ConfiguracoesCentroCusto"
    ],
    "export_default": "ConfiguracoesCentroCusto",
-   "linhas": 360,
+   "linhas": 359,
    "dominio": "pages/configuracoes",
    "hooks_locais": [
     "useAuth",
@@ -5157,7 +5157,7 @@
     "Licitacoes"
    ],
    "export_default": "Licitacoes",
-   "linhas": 228,
+   "linhas": 227,
    "dominio": "pages/licitacoes",
    "hooks_locais": [
     "useFornecedores",
@@ -5211,7 +5211,7 @@
     "Orcamentos"
    ],
    "export_default": "Orcamentos",
-   "linhas": 315,
+   "linhas": 314,
    "dominio": "pages/orcamentos",
    "hooks_locais": [
     "useBudgetManagement",
@@ -5303,7 +5303,7 @@
     "PortalFornecedor"
    ],
    "export_default": "PortalFornecedor",
-   "linhas": 449,
+   "linhas": 448,
    "dominio": "pages/portal-fornecedor",
    "hooks_locais": [
     "useAuth",
@@ -5322,7 +5322,7 @@
     "QualificacaoFornecedores"
    ],
    "export_default": "QualificacaoFornecedores",
-   "linhas": 270,
+   "linhas": 269,
    "dominio": "pages/qualificacao",
    "hooks_locais": [
     "useSupplierQualification"
@@ -5444,7 +5444,7 @@
     "Seguranca"
    ],
    "export_default": "Seguranca",
-   "linhas": 345,
+   "linhas": 343,
    "dominio": "pages/seguranca",
    "hooks_locais": [
     "useAuth",
