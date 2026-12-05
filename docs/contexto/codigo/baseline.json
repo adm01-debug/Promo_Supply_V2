@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d3a390083c4a0c7a1ee3c6a428b16356d9cb8b4d",
+  "commit": "24b883dcd3735fa2fb9f16d33549774a488bac48",
   "branch": "main",
-  "data_commit": "2026-12-05T04:29:11-03:00",
+  "data_commit": "2026-12-05T05:02:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "24b883d",
+    "data": "2026-12-05",
+    "assunto": "fix: lockout deixa de falhar aberto quando a RPC nao responde e e revalidado no login (#743)"
+   },
    {
     "sha": "d3a3900",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "c1f27d9",
     "data": "2026-12-04",
     "assunto": "fix(financeiro): credito do fornecedor e orcamento liberam o comprometido (#702)"
-   },
-   {
-    "sha": "ae6ca12",
-    "data": "2026-12-03",
-    "assunto": "fix(db): cancela os 16 fluxos criados pelo fuzz test (DDL) (#710)"
    }
   ],
-  "arquivos_mudados_7d": 379,
+  "arquivos_mudados_7d": 383,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 180
+    "mudancas": 179
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 180
+    "mudancas": 179
    },
    {
     "arquivo": "AGENTS.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -227,10 +227,6 @@
    },
    {
     "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/hooks/useApprovalWorkflow.ts",
     "mudancas": 10
    },
    {
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/hooks/useApprovalWorkflow.ts",
     "mudancas": 9
    },
    {
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1744,
   "arquivos_codigo": 1076,
-  "linhas_codigo": 210044,
+  "linhas_codigo": 210061,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "src/hooks": {
    "arquivos": 117,
-   "linhas": 20417
+   "linhas": 20423
   },
   "src/i18n": {
    "arquivos": 3,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 187,
-   "linhas": 41909
+   "linhas": 41920
   },
   "src/routes": {
    "arquivos": 2,

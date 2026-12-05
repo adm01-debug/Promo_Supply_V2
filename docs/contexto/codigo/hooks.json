@@ -757,7 +757,7 @@
    "hooks_exportados": [
     "useAccountLockout"
    ],
-   "linhas": 175,
+   "linhas": 179,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [

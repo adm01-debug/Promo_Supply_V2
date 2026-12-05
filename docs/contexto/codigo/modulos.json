@@ -2475,7 +2475,7 @@
    "modulo": "hooks",
    "arquivos": 64,
    "testes": 0,
-   "linhas": 12759,
+   "linhas": 12763,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3917,7 +3917,7 @@
    "modulo": "pages/auth",
    "arquivos": 3,
    "testes": 4,
-   "linhas": 788,
+   "linhas": 799,
    "itens_menu": [],
    "telas": [
     "/auth",

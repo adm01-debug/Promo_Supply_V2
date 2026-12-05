@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: lockout deixa de falhar aberto quando a RPC nao responde e e revalidado no login (#743)",
    "fix: pede confirmacao antes de excluir orcamento e trata periodo Anual (#742)",
    "chore: limpa imports mortos de 8 paginas e usa a transicao com reduced-motion (L01/HIG-07) (#740)",
    "fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)",
-   "fix: admin nao entra em rota que exige papel de fornecedor (#739)",
-   "fix: quebra ciclo de import do hook de solicitacoes (HIG-09) (#737)"
+   "fix: admin nao entra em rota que exige papel de fornecedor (#739)"
   ]
  },
  "pr_template": null,

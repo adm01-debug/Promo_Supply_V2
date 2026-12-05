@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d3a390083c4a0c7a1ee3c6a428b16356d9cb8b4d` (2026-12-05T04:29:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `24b883dcd3735fa2fb9f16d33549774a488bac48` (2026-12-05T05:02:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1744 |
 | arquivos_codigo | 1076 |
-| linhas_codigo | 210044 |
+| linhas_codigo | 210061 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -324,18 +324,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (180)
+- docs/qa/05-PROGRESSO.md (179)
 - AGENTS.md (66)
 - src/integrations/supabase/types.ts (19)
 - bun.lock (14)
 - package.json (13)
-- docs/auditoria-revalidacao-2026-11-29.md (11)
+- docs/auditoria-revalidacao-2026-11-29.md (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
-- src/hooks/useApprovalWorkflow.ts (10)
 - src/hooks/useDevolucoes.ts (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (10)
 - src/features/pedidos/hooks/usePedidos.ts (9)
+- src/hooks/useApprovalWorkflow.ts (9)
 - docs/pendencias/_indice.md (8)
 - package-lock.json (8)
 - src/hooks/useFornecedores.ts (8)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `24b883d` fix: lockout deixa de falhar aberto quando a RPC nao responde e e revalidado no login (#743)
 - 2026-12-05 `d3a3900` fix: pede confirmacao antes de excluir orcamento e trata periodo Anual (#742)
 - 2026-12-05 `fa6a8a6` chore: limpa imports mortos de 8 paginas e usa a transicao com reduced-motion (L01/HIG-07) (#740)
 - 2026-12-05 `6120a60` fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `7e8d549` fix(fiscal): painel reconhece os status que o orquestrador grava e mostra o erro (#727)
 - 2026-12-04 `10381a2` fix(seguranca): outbox isolada por tenant e user_tenants sem escrita de cliente (#725)
 - 2026-12-04 `f602d0e` fix(xbz): transporte esperava a resposta do pg_net mas descartava o resultado (#726)
-- 2026-12-04 `551db92` fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#723)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

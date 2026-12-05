@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d3a390083c4a0c7a1ee3c6a428b16356d9cb8b4d",
+  "sha": "24b883dcd3735fa2fb9f16d33549774a488bac48",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 07:29 UTC",
+  "generated_at": "2026-12-05 08:04 UTC",
   "files_total": 1745,
   "code_files": 1569,
-  "code_lines": 254018,
+  "code_lines": 254035,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "b3526e48ad73d7ff",
+ "facts_hash": "b22441ea47ca5de1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35944,7 +35944,7 @@
   {
    "module": "src/hooks",
    "files": 117,
-   "lines": 20417,
+   "lines": 20423,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -36370,7 +36370,7 @@
   {
    "module": "src/pages",
    "files": 187,
-   "lines": 41909,
+   "lines": 41920,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -42896,6 +42896,10 @@
    },
    {
     "file": "src/pages/auth/Auth.tsx",
+    "msg": "Conta temporariamente bloqueada. Aguarde ${formatCountdown(bloqueioAtual.remainingSeconds)}"
+   },
+   {
+    "file": "src/pages/auth/Auth.tsx",
     "msg": "Conta temporariamente bloqueada. Aguarde ${formatCountdown(countdown)}"
    },
    {
@@ -44201,6 +44205,10 @@
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "text": "decidiu. Decisão de alçada vai item por item pela mesma regra das outras"
+   },
+   {
+    "file": "src/hooks/useAccountLockout.ts",
+    "text": "isso virava `locked: false`, entao derrubar a RPC (rede, permissao, 500)"
    },
    {
     "file": "src/hooks/useAccountLockout.ts",
@@ -111657,7 +111665,7 @@
   },
   "src/hooks/useAccountLockout.ts": {
    "path": "src/hooks/useAccountLockout.ts",
-   "lines": 175,
+   "lines": 179,
    "exports": [
     "const useAccountLockout"
    ],
@@ -111673,6 +111681,7 @@
     }
    ],
    "rule_comments": [
+    "isso virava `locked: false`, entao derrubar a RPC (rede, permissao, 500)",
     "Mesmo limite de `record_failed_login`: cinco falhas seguidas bloqueiam a",
     "Consulta que falha (rede, permissao, RPC fora do ar) nao e' bloqueio:",
     "o limite cheio -- sem isso a UI imprimia \"undefined tentativa(s)\"."
@@ -114977,7 +114986,7 @@
   },
   "src/hooks/__tests__/useAccountLockout.test.tsx": {
    "path": "src/hooks/__tests__/useAccountLockout.test.tsx",
-   "lines": 121,
+   "lines": 123,
    "is_test": true,
    "rule_comments": [
     "A primeira falha responde apenas `attempts` -- e a UI imprime esse numero."
@@ -119208,7 +119217,7 @@
   },
   "src/pages/auth/Auth.tsx": {
    "path": "src/pages/auth/Auth.tsx",
-   "lines": 562,
+   "lines": 573,
    "exports": [
     "const NovaSenhaPage",
     "default Auth"
@@ -119221,6 +119230,7 @@
    ],
    "errors": [
     ";\nimport { FloatingInput } from ",
+    "Conta temporariamente bloqueada. Aguarde ${formatCountdown(bloqueioAtual.remainingSeconds)}",
     "Conta temporariamente bloqueada. Aguarde ${formatCountdown(countdown)}",
     "Email ou senha incorretos. ${lockoutResult.remainingAttempts} tentativa(s) restante(s).",
     "Erro ao entrar com Google",
@@ -133769,10 +133779,25 @@
   }
  },
  "git": {
-  "sha": "d3a390083c4a0c7a1ee3c6a428b16356d9cb8b4d",
+  "sha": "24b883dcd3735fa2fb9f16d33549774a488bac48",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "24b883d",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: lockout deixa de falhar aberto quando a RPC nao responde e e revalidado no login (#743)",
+    "files": [
+     "docs/auditoria-revalidacao-2026-11-29.md",
+     "src/hooks/__tests__/useAccountLockout.test.tsx",
+     "src/hooks/useAccountLockout.ts",
+     "src/pages/auth/Auth.tsx",
+     "src/pages/auth/__tests__/Auth.destino.test.tsx",
+     "src/pages/auth/__tests__/Auth.mfa.test.tsx",
+     "src/pages/auth/__tests__/Auth.novaSenha.test.tsx"
+    ]
+   },
    {
     "sha": "d3a3900",
     "date": "2026-12-05",
@@ -134114,22 +134139,12 @@
      "supabase/functions/check-approval-escalations/index.test.ts",
      "supabase/functions/check-approval-escalations/index.ts"
     ]
-   },
-   {
-    "sha": "16be7dc",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)",
-    "files": [
-     "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
-     "src/hooks/useDevolucoes.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-revalidacao-2026-11-29.md",
-    8
+    9
    ],
    [
     "AGENTS.md",
@@ -134168,6 +134183,30 @@
     2
    ],
    [
+    "src/hooks/__tests__/useAccountLockout.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAccountLockout.ts",
+    1
+   ],
+   [
+    "src/pages/auth/Auth.tsx",
+    1
+   ],
+   [
+    "src/pages/auth/__tests__/Auth.destino.test.tsx",
+    1
+   ],
+   [
+    "src/pages/auth/__tests__/Auth.mfa.test.tsx",
+    1
+   ],
+   [
+    "src/pages/auth/__tests__/Auth.novaSenha.test.tsx",
+    1
+   ],
+   [
     "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx",
     1
    ],
@@ -134181,30 +134220,6 @@
    ],
    [
     "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
-    1
-   ],
-   [
-    "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
-    1
-   ],
-   [
-    "src/pages/licitacoes/Licitacoes.tsx",
-    1
-   ],
-   [
-    "src/pages/portal-fornecedor/PortalFornecedor.tsx",
-    1
-   ],
-   [
-    "src/pages/qualificacao/QualificacaoFornecedores.tsx",
-    1
-   ],
-   [
-    "src/pages/seguranca/Seguranca.tsx",
-    1
-   ],
-   [
-    "src/features/layout/components/AdvancedSearch.tsx",
     1
    ]
   ]

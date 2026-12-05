@@ -4466,7 +4466,7 @@
     "NovaSenhaPage"
    ],
    "export_default": "Auth",
-   "linhas": 562,
+   "linhas": 573,
    "dominio": "pages/auth",
    "hooks_locais": [
     "useAccountLockout",

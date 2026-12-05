@@ -1492,7 +1492,7 @@
   {
    "arquivo": "src/hooks/__tests__/useAccountLockout.test.tsx",
    "tipo": "unit",
-   "linhas": 121,
+   "linhas": 123,
    "testa": [
     "src/hooks/useAccountLockout.ts"
    ],

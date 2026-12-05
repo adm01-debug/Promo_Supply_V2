@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d3a390083c` · branch `main` · 2026-12-05 07:29 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `24b883dcd3` · branch `main` · 2026-12-05 08:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2608,7 +2608,7 @@ _nenhum item encontrado_
 | CNPJ inválido. Verifique os dígitos verificadores. | `src/hooks/useFornecedores.ts` |
 | Email inválido. | `src/hooks/useFornecedores.ts` |
 | Erro ao atualizar:  | `src/hooks/useFornecedores.ts` |
-| … +352 linhas — lista completa em `context.json` | |
+| … +353 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3055,6 +3055,7 @@ _nenhum item encontrado_
 | RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la. | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | registro de quem decidiu nem de qual valor foi autorizado. A regra mora em | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | decidiu. Decisão de alçada vai item por item pela mesma regra das outras | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
+| isso virava `locked: false`, entao derrubar a RPC (rede, permissao, 500) | `src/hooks/useAccountLockout.ts` |
 | Mesmo limite de `record_failed_login`: cinco falhas seguidas bloqueiam a | `src/hooks/useAccountLockout.ts` |
 | Consulta que falha (rede, permissao, RPC fora do ar) nao e' bloqueio: | `src/hooks/useAccountLockout.ts` |
 | o limite cheio -- sem isso a UI imprimia "undefined tentativa(s)". | `src/hooks/useAccountLockout.ts` |
@@ -3273,5 +3274,4 @@ _nenhum item encontrado_
 | M-05: rate limit por IP (webhooks anônimos). | `supabase/functions/punchout-receive/index.ts` |
 | The PunchOut shared secret must never be returned to the browser. | `supabase/functions/punchout-setup/index.ts` |
 | erro transitorio nao pode envenenar a chave, senao o retry do dispatcher | `supabase/functions/receive-os-sync/index.ts` |
-| * Regras de negocio que este arquivo garante: | `supabase/functions/receive-os-sync/mapping.ts` |
-| … +28 linhas — lista completa em `context.json` | |
+| … +29 linhas — lista completa em `context.json` | |
