@@ -72,6 +72,7 @@
 | public.order_contracts | order_contracts_contract_id_fkey | contract_id | CASCADE |
 | public.penalty_escalation_config | penalty_escalation_config_contract_id_fkey | contract_id | CASCADE |
 | public.receiving_checklists | receiving_checklists_contract_id_fkey | contract_id | NO ACTION |
+| public.signature_requests | signature_requests_contract_id_fkey | contract_id | SET NULL |
 | public.supplier_bonifications | supplier_bonifications_contract_id_fkey | contract_id | NO ACTION |
 
 

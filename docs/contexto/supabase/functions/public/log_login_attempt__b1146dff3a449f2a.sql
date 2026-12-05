@@ -9,32 +9,42 @@ DECLARE
     v_ip      TEXT;
     v_ua      TEXT;
     v_headers JSONB;
+    v_recente INTEGER;
     _id UUID;
 BEGIN
-    -- Header do PostgREST: quem fala HTTP com a API nao escolhe o proprio IP.
-    -- O cast e' defensivo porque current_setting pode nao existir fora do
-    -- PostgREST (job, psql, teste) e jsonb invalido abortaria o login.
     BEGIN
         v_headers := nullif(current_setting('request.headers', true), '')::jsonb;
     EXCEPTION WHEN others THEN
         v_headers := NULL;
     END;
 
-    -- x-forwarded-for pode vir como lista ("origem, proxy1, proxy2").
     v_ip := nullif(btrim(split_part(coalesce(v_headers ->> 'x-forwarded-for', ''), ',', 1)), '');
     v_ip := coalesce(v_ip, nullif(btrim(coalesce(v_headers ->> 'x-real-ip', '')), ''));
-    -- Fallback: o parametro, e por ultimo a string vazia que o front ja mandava.
     v_ip := coalesce(v_ip, nullif(btrim(coalesce(_ip_address, '')), ''), '');
 
     v_ua := coalesce(nullif(btrim(coalesce(v_headers ->> 'user-agent', '')), ''),
                      nullif(btrim(coalesce(_user_agent, '')), ''),
                      '');
 
+    -- Anti-inundacao: a chamada publica vale no maximo uma tentativa por
+    -- minuto para o mesmo par (e-mail, IP).
+    IF NOT _success AND v_ip <> '' THEN
+        SELECT count(*) INTO v_recente
+          FROM public.login_attempts la
+         WHERE la.email = v_email
+           AND la.ip_address = v_ip
+           AND la.success = false
+           AND la.created_at > now() - INTERVAL '1 minute';
+
+        IF v_recente > 0 THEN
+            RETURN NULL;
+        END IF;
+    END IF;
+
     INSERT INTO public.login_attempts (email, ip_address, user_agent, success, failure_reason)
     VALUES (v_email, v_ip, v_ua, _success, _failure_reason)
     RETURNING id INTO _id;
 
-    -- Auto-bloquear IP após 5 tentativas falhas em 15 minutos
     IF NOT _success AND v_ip <> '' THEN
         DECLARE
             _failed_count INTEGER;

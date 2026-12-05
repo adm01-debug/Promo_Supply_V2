@@ -301,7 +301,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427320623,
         "verify_jwt": true,
-        "version": 44
+        "version": 45
       },
       {
         "created_at": 1785935824160,
@@ -313,7 +313,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427324220,
         "verify_jwt": true,
-        "version": 44
+        "version": 45
       },
       {
         "created_at": 1785935827299,
@@ -325,7 +325,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171787265,
         "verify_jwt": true,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1785935830982,
@@ -337,7 +337,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427329058,
         "verify_jwt": true,
-        "version": 45
+        "version": 46
       },
       {
         "created_at": 1785935866015,
@@ -349,7 +349,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171794004,
         "verify_jwt": true,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935869432,
@@ -361,7 +361,7 @@
         "status": "ACTIVE",
         "updated_at": 1796328574735,
         "verify_jwt": true,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935872814,
@@ -373,7 +373,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171800029,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1785935876556,
@@ -385,7 +385,7 @@
         "status": "ACTIVE",
         "updated_at": 1796330720604,
         "verify_jwt": true,
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1785935879464,
@@ -397,7 +397,7 @@
         "status": "ACTIVE",
         "updated_at": 1796330993944,
         "verify_jwt": true,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935910356,
@@ -409,7 +409,7 @@
         "status": "ACTIVE",
         "updated_at": 1796432998331,
         "verify_jwt": false,
-        "version": 67
+        "version": 68
       },
       {
         "created_at": 1795210713630,
@@ -421,7 +421,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171812176,
         "verify_jwt": true,
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1785935841869,
@@ -433,7 +433,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427346651,
         "verify_jwt": true,
-        "version": 42
+        "version": 43
       },
       {
         "created_at": 1795374141517,
@@ -445,7 +445,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171818432,
         "verify_jwt": true,
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1785935927495,
@@ -457,7 +457,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171821631,
         "verify_jwt": true,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1785935838150,
@@ -469,7 +469,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427353644,
         "verify_jwt": true,
-        "version": 43
+        "version": 44
       },
       {
         "created_at": 1785935858385,
@@ -481,7 +481,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171827893,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935862710,
@@ -493,7 +493,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427358608,
         "verify_jwt": true,
-        "version": 45
+        "version": 46
       },
       {
         "created_at": 1794580652434,
@@ -505,7 +505,7 @@
         "status": "ACTIVE",
         "updated_at": 1795809811593,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1794580655103,
@@ -517,7 +517,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171836155,
         "verify_jwt": true,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935923731,
@@ -529,7 +529,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171839407,
         "verify_jwt": true,
-        "version": 30
+        "version": 31
       },
       {
         "created_at": 1785935855305,
@@ -541,7 +541,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427367976,
         "verify_jwt": true,
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1785935883056,
@@ -553,7 +553,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171844882,
         "verify_jwt": false,
-        "version": 28
+        "version": 29
       },
       {
         "created_at": 1795183975258,
@@ -565,7 +565,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427373236,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1795005314879,
@@ -577,7 +577,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427377162,
         "verify_jwt": true,
-        "version": 27
+        "version": 28
       },
       {
         "created_at": 1785935851193,
@@ -589,7 +589,7 @@
         "status": "ACTIVE",
         "updated_at": 1796432998331,
         "verify_jwt": false,
-        "version": 63
+        "version": 64
       },
       {
         "created_at": 1785935848102,
@@ -601,7 +601,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171857311,
         "verify_jwt": true,
-        "version": 30
+        "version": 31
       },
       {
         "created_at": 1795462093958,
@@ -613,7 +613,7 @@
         "status": "ACTIVE",
         "updated_at": 1796432998721,
         "verify_jwt": false,
-        "version": 43
+        "version": 44
       },
       {
         "created_at": 1785935914012,
@@ -625,7 +625,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427389238,
         "verify_jwt": false,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935900512,
@@ -637,7 +637,7 @@
         "status": "ACTIVE",
         "updated_at": 1796432998331,
         "verify_jwt": false,
-        "version": 69
+        "version": 70
       },
       {
         "created_at": 1785935903898,
@@ -649,7 +649,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427395455,
         "verify_jwt": true,
-        "version": 43
+        "version": 44
       },
       {
         "created_at": 1794580657952,
@@ -661,7 +661,7 @@
         "status": "ACTIVE",
         "updated_at": 1796432998331,
         "verify_jwt": false,
-        "version": 62
+        "version": 63
       },
       {
         "created_at": 1785935930982,
@@ -673,7 +673,7 @@
         "status": "ACTIVE",
         "updated_at": 1796176699622,
         "verify_jwt": true,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1785935919139,
@@ -685,7 +685,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427404913,
         "verify_jwt": false,
-        "version": 41
+        "version": 42
       },
       {
         "created_at": 1785935906684,
@@ -697,7 +697,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427408780,
         "verify_jwt": false,
-        "version": 42
+        "version": 43
       },
       {
         "created_at": 1785935896372,
@@ -709,7 +709,7 @@
         "status": "ACTIVE",
         "updated_at": 1796432998331,
         "verify_jwt": false,
-        "version": 59
+        "version": 60
       },
       {
         "created_at": 1785935893295,
@@ -721,7 +721,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171887657,
         "verify_jwt": true,
-        "version": 29
+        "version": 30
       },
       {
         "created_at": 1785935886703,
@@ -733,7 +733,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171890587,
         "verify_jwt": true,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935890032,
@@ -745,7 +745,7 @@
         "status": "ACTIVE",
         "updated_at": 1796171893493,
         "verify_jwt": true,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935834498,
@@ -757,19 +757,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427420484,
         "verify_jwt": true,
-        "version": 45
-      },
-      {
-        "created_at": 1796395272042,
-        "entrypoint_path": "file:///tmp/user_fn_lmypcdfsrgfftzhxawao_0758ff7b-dc0a-44f0-be81-5165434e7f74_2/source/supabase/functions/xbz-api-fetch/index.ts",
-        "import_map": false,
-        "import_map_path": null,
-        "name": "xbz-api-fetch",
-        "slug": "xbz-api-fetch",
-        "status": "ACTIVE",
-        "updated_at": 1796395340843,
-        "verify_jwt": false,
-        "version": 3
+        "version": 46
       },
       {
         "created_at": 1794580660511,
@@ -781,7 +769,7 @@
         "status": "ACTIVE",
         "updated_at": 1796427425113,
         "verify_jwt": true,
-        "version": 43
+        "version": 44
       },
       {
         "created_at": 1794580663042,
@@ -793,7 +781,7 @@
         "status": "ACTIVE",
         "updated_at": 1796466335893,
         "verify_jwt": true,
-        "version": 44
+        "version": 45
       }
     ],
     "enabled": true,
@@ -846,6 +834,7 @@
     },
     "ref": "lmypcdfsrgfftzhxawao",
     "secrets_names": [
+      "ALLOWED_ORIGINS",
       "CRON_SECRET",
       "OPENROUTER_API_KEY",
       "PROMO_CHAMPIONS_WEBHOOK_SECRET",
@@ -15755,6 +15744,331 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "signature_records",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "request_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "signed_by",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "signer_name",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "signer_email",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "signature_png",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "content_sha256",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ip_address",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_agent",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contract_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "document_name",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'other'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "document_type",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'pending'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "signer_name",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "signer_email",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "message",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "(now() + '7 days'::interval)",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expires_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "requested_by",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "signed_at",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "solicitacoes",
         "type": "uuid"
       },
@@ -20335,6 +20649,19 @@
         "type": "text"
       },
       {
+        "comment": "Ultima execucao bem-sucedida da sync XBZ para esta empresa. Renovado pela edge xbz-sync-pedidos quando ela nao espelha pedido nenhum; xbz_sync_watchdog usa como heartbeat.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "xbz_last_sync_at",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "tenants",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": null,
         "generated": null,
@@ -22477,6 +22804,71 @@
         "position": 10,
         "schema": "public",
         "table": "workflow_templates",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "req_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "xbz_api_cache",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "xbz_api_cache",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "body",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "xbz_api_cache",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "xbz_api_cache",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "xbz_api_cache",
         "type": "timestamp with time zone"
       },
       {
@@ -29925,6 +30317,239 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "signature_records_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "request_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (request_id) REFERENCES signature_requests(id) ON DELETE CASCADE",
+        "name": "signature_records_request_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "signature_requests",
+        "schema": "public",
+        "table": "signature_records",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "signed_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (signed_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "signature_records_signed_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "signature_records",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tenant_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "name": "signature_records_tenant_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "tenants",
+        "schema": "public",
+        "table": "signature_records",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "request_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (request_id)",
+        "name": "signature_records_um_por_pedido",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "signature_records",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "contract_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON DELETE SET NULL",
+        "name": "signature_requests_contract_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "contracts",
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "document_name"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(document_name)) > 0)",
+        "name": "signature_requests_document_name_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "document_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (document_type = ANY (ARRAY['contract'::text, 'order'::text, 'quote'::text, 'other'::text]))",
+        "name": "signature_requests_document_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "signature_requests_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "requested_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (requested_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "signature_requests_requested_by_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "signer_email"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (POSITION(('@'::text) IN (signer_email)) > 1)",
+        "name": "signature_requests_signer_email_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'signed'::text, 'rejected'::text, 'expired'::text]))",
+        "name": "signature_requests_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tenant_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "name": "signature_requests_tenant_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "tenants",
+        "schema": "public",
+        "table": "signature_requests",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "aprovador_id"
         ],
         "deferrable": false,
@@ -33246,6 +33871,23 @@
       },
       {
         "columns": [
+          "req_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (req_id)",
+        "name": "xbz_api_cache_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "xbz_api_cache",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -34332,6 +34974,36 @@
         "name": "assign_numero_solicitacao",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_request_id uuid, p_signature_png text, p_content_sha256 text, p_signer_name text, p_ip text, p_user_agent text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2d0306f3951cfffd",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "assinar_documento",
+        "owner": "postgres",
+        "returns": "uuid",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -36637,6 +37309,36 @@
       {
         "args": "",
         "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "70b37fcd898bdd69",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "expirar_solicitacoes_assinatura",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
           "code": [
             {
               "file": "supabase/migrations/20261112223246_fill_tenant_id_from_profile.sql",
@@ -37327,6 +38029,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "_email text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Estado ATUAL do lockout de e-mail (somente leitura): locked, remaining_seconds, attempts e remaining_attempts. Mesmas constantes de record_failed_login (5 falhas / 15 min / backoff ate 30 min). Substitui o uso de record_failed_login pelo front, que agora exige sessao.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "001b0956bbbfe9e8",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_email_lockout_status",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_email text, _minutes integer",
         "callers": {
           "code": [
@@ -37573,6 +38305,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_ids uuid[]",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Comprador (solicitante) e tenant das solicitacoes para o botao Notificar do card de urgencias; so linhas do grupo do usuario.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "596f29178c0a1c11",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_solicitacoes_compradores",
+        "owner": "postgres",
+        "returns": "TABLE(solicitacao_id uuid, comprador_id uuid, comprador_nome text, tenant_id uuid)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_organization_id uuid, p_empresa_ids uuid[]",
         "callers": {
           "code": [
@@ -37685,6 +38447,7 @@
             "public.get_fornecedores_kpis",
             "public.get_pagamentos_kpis",
             "public.get_pedidos_kpis",
+            "public.get_solicitacoes_compradores",
             "public.get_solicitacoes_kpis",
             "public.guard_solicitacao_escrita",
             "public.tenant_in_my_group",
@@ -38719,7 +39482,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9876bf5fefc61403",
+        "definition_sha": "683ead211d091979",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -39219,7 +39982,7 @@
         ],
         "definition": null,
         "definition_sha": "f02bf516bc959302",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -41086,6 +41849,38 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.signature_requests.trg_signature_requests_touch"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1c47bd7c0fc671a0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "signature_requests_touch",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_scenarios integer, p_seed double precision",
         "callers": {
           "code": [
@@ -41414,10 +42209,12 @@
           "code_total_files": 25,
           "cron": [],
           "db": [
+            "public.assinar_documento",
             "public.check_budget_availability",
             "public.find_approval_rule",
             "public.get_cost_center_performance_report",
-            "public.get_dashboard_kpis"
+            "public.get_dashboard_kpis",
+            "public.get_solicitacoes_compradores"
           ],
           "triggers": [],
           "views": []
@@ -42748,6 +43545,66 @@
         "volatility": "volatile"
       },
       {
+        "args": "_req_id bigint, _from integer, _len integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, extensions"
+        ],
+        "definition": null,
+        "definition_sha": "f29ea0f116c1dca8",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "xbz_api_body",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_req_id bigint",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, extensions"
+        ],
+        "definition": null,
+        "definition_sha": "0ecc9f47c3563ac9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "xbz_api_cache_put",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_url text",
         "callers": {
           "code": [
@@ -42810,7 +43667,7 @@
           "search_path=public, extensions"
         ],
         "definition": null,
-        "definition_sha": "637ea9ea0f56f1e6",
+        "definition_sha": "ae2c797224ffa349",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42885,16 +43742,19 @@
           "cron": [
             "24:xbz-sync-watchdog-hourly"
           ],
-          "db": [],
+          "db": [
+            "public.xbz_watchdog_resolve_por_tenant",
+            "public.xbz_watchdog_resolve_por_tenant_tenant"
+          ],
           "triggers": [],
           "views": []
         },
         "comment": null,
         "config": [
-          "search_path=public, extensions, cron"
+          "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "99f610f41cf92603",
+        "definition_sha": "4111defb08210c30",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42902,6 +43762,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "xbz_sync_watchdog",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, extensions"
+        ],
+        "definition": null,
+        "definition_sha": "2670d28775966398",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "xbz_test_probe",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -42931,7 +43821,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "48c86a3ed173f712",
+        "definition_sha": "d2c3345122223b8e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -42939,6 +43829,38 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "xbz_watchdog_resolve_por_tenant",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.tenants.trg_tenants_xbz_last_sync"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d139745b96826882",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "xbz_watchdog_resolve_por_tenant_tenant",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
@@ -44987,6 +45909,30 @@
           "table": "security_logs"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "signature_records"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "signature_records"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "signature_requests"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "signature_requests"
+        },
+        {
           "grantee": "anon",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -45807,6 +46753,12 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "workflow_templates"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "xbz_api_cache"
         },
         {
           "grantee": "anon",
@@ -51640,6 +52592,79 @@
       },
       {
         "columns": [
+          "tenant_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_signature_records_tenant ON public.signature_records USING btree (tenant_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_signature_records_tenant",
+        "predicate": null,
+        "schema": "public",
+        "table": "signature_records"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX signature_records_pkey ON public.signature_records USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "signature_records_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "signature_records"
+      },
+      {
+        "columns": [
+          "request_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX signature_records_um_por_pedido ON public.signature_records USING btree (request_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "signature_records_um_por_pedido",
+        "predicate": null,
+        "schema": "public",
+        "table": "signature_records"
+      },
+      {
+        "columns": [
+          "tenant_id",
+          "status",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_signature_requests_tenant_status ON public.signature_requests USING btree (tenant_id, status, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_signature_requests_tenant_status",
+        "predicate": null,
+        "schema": "public",
+        "table": "signature_requests"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX signature_requests_pkey ON public.signature_requests USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "signature_requests_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "signature_requests"
+      },
+      {
+        "columns": [
           "aprovador_id"
         ],
         "definition": "CREATE INDEX idx_solicitacoes_aprovador ON public.solicitacoes USING btree (aprovador_id)",
@@ -54160,6 +55185,34 @@
       },
       {
         "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_xbz_api_cache_created ON public.xbz_api_cache USING btree (created_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_xbz_api_cache_created",
+        "predicate": null,
+        "schema": "public",
+        "table": "xbz_api_cache"
+      },
+      {
+        "columns": [
+          "req_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX xbz_api_cache_pkey ON public.xbz_api_cache USING btree (req_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "xbz_api_cache_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "xbz_api_cache"
+      },
+      {
+        "columns": [
           "tenant_id",
           "created_at"
         ],
@@ -54334,6 +55387,12 @@
         "severity": "MÉDIA"
       },
       {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.xbz_api_cache",
+        "severity": "MÉDIA"
+      },
+      {
         "code": "extension_in_public",
         "detail": "Extensão instalada no schema public (recomendado: schema extensions).",
         "object": "btree_gist",
@@ -54403,6 +55462,24 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['inspector_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.receiving_checklists.receiving_checklists_inspector_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['signed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.signature_records.signature_records_signed_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['contract_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.signature_requests.signature_requests_contract_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['requested_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.signature_requests.signature_requests_requested_by_fkey",
         "severity": "BAIXA"
       },
       {
@@ -54606,13 +55683,13 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.approval_workflows.Users can manage their organization workflows",
+        "object": "public.approval_workflows.Users can view their organization workflows",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.approval_workflows.Users can view their organization workflows",
+        "object": "public.approval_workflows.approval_workflows_manage_tenant",
         "severity": "BAIXA"
       },
       {
@@ -55542,6 +56619,36 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.signature_records.assinatura_insere_registro",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.signature_records.assinatura_leitura_registros",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.signature_requests.assinatura_atualiza_solicitacao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.signature_requests.assinatura_cria_solicitacao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.signature_requests.assinatura_leitura_autenticada_requests",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.solicitacoes.Only admins can delete requests",
         "severity": "BAIXA"
       },
@@ -56088,6 +57195,12 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.get_email_lockout_status(_email text)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.get_my_organization()",
         "severity": "INFO"
       },
@@ -56113,12 +57226,6 @@
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.log_login_attempt(_email text, _ip_address text, _user_agent text, _success boolean, _failure_reason text)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.record_failed_login(_email text)",
         "severity": "INFO"
       },
       {
@@ -58797,18 +59904,6 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "Users can manage their organization workflows",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "approval_workflows",
-        "using": "(organization_id IN ( SELECT profiles.current_organization_id\n   FROM profiles\n  WHERE (profiles.user_id = auth.uid())))",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Users can view their organization workflows",
         "permissive": "PERMISSIVE",
@@ -58819,6 +59914,18 @@
         "table": "approval_workflows",
         "using": "(organization_id IN ( SELECT profiles.current_organization_id\n   FROM profiles\n  WHERE (profiles.user_id = auth.uid())))",
         "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "approval_workflows_manage_tenant",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "approval_workflows",
+        "using": "(tenant_in_my_group(tenant_id) AND (organization_id IN ( SELECT p.current_organization_id\n   FROM profiles p\n  WHERE (p.user_id = auth.uid()))))",
+        "with_check": "(tenant_in_my_group(tenant_id) AND (organization_id IN ( SELECT p.current_organization_id\n   FROM profiles p\n  WHERE (p.user_id = auth.uid()))))"
       },
       {
         "cmd": "ALL",
@@ -61327,6 +62434,90 @@
         "table": "security_logs",
         "using": null,
         "with_check": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "assinatura_insere_registro",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "signature_records",
+        "using": null,
+        "with_check": "((auth.uid() IS NOT NULL) AND (signed_by = auth.uid()))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "assinatura_leitura_registros",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "signature_records",
+        "using": "(auth.uid() IS NOT NULL)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "tenant_isolation_signature_records",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "signature_records",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": "tenant_in_my_group(tenant_id)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "assinatura_atualiza_solicitacao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "signature_requests",
+        "using": "(auth.uid() IS NOT NULL)",
+        "with_check": "(auth.uid() IS NOT NULL)"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "assinatura_cria_solicitacao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "signature_requests",
+        "using": null,
+        "with_check": "((auth.uid() IS NOT NULL) AND (requested_by = auth.uid()))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "assinatura_leitura_autenticada_requests",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "signature_requests",
+        "using": "(auth.uid() IS NOT NULL)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "tenant_isolation_signature_requests",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "signature_requests",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": "tenant_in_my_group(tenant_id)"
       },
       {
         "cmd": "DELETE",
@@ -64859,6 +66050,36 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "signature_records",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "signature_requests",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "solicitacoes",
         "owner": "postgres",
         "parent": null,
@@ -65505,6 +66726,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "workflow_templates",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "xbz_api_cache",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -67106,6 +68342,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_signature_requests_touch BEFORE UPDATE ON signature_requests FOR EACH ROW EXECUTE FUNCTION signature_requests_touch()",
+        "events": "UPDATE",
+        "function": "public.signature_requests_touch",
+        "level": "ROW",
+        "name": "trg_signature_requests_touch",
+        "schema": "public",
+        "status": "enabled",
+        "table": "signature_requests",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER a0_guard_solicitacao_escrita BEFORE INSERT OR UPDATE ON solicitacoes FOR EACH ROW EXECUTE FUNCTION guard_solicitacao_escrita()",
         "events": "INSERT OR UPDATE",
         "function": "public.guard_solicitacao_escrita",
@@ -67500,6 +68747,17 @@
         "status": "enabled",
         "table": "tenants",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_tenants_xbz_last_sync AFTER UPDATE OF xbz_last_sync_at ON tenants FOR EACH ROW EXECUTE FUNCTION xbz_watchdog_resolve_por_tenant_tenant()",
+        "events": "UPDATE",
+        "function": "public.xbz_watchdog_resolve_por_tenant_tenant",
+        "level": "ROW",
+        "name": "trg_tenants_xbz_last_sync",
+        "schema": "public",
+        "status": "enabled",
+        "table": "tenants",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER update_tenants_updated_at BEFORE UPDATE ON tenants FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",

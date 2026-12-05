@@ -37,6 +37,7 @@
 | 19 | `endereco_fiscal` | `jsonb` | sim | `'{}'::jsonb` |  |  |
 | 20 | `cor_identificacao` | `text` | sim | `'#6366f1'::text` |  |  |
 | 21 | `empresa_codigo` | `text` | sim |  |  |  |
+| 22 | `xbz_last_sync_at` | `timestamp with time zone` | sim |  |  | Ultima execucao bem-sucedida da sync XBZ para esta empresa. Renovado pela edge xbz-sync-pedidos quando ela nao espelha pedido nenhum; xbz_sync_watchdog usa como heartbeat. |
 
 
 ## Constraints
@@ -102,6 +103,8 @@
 | public.repurchase_suggestions | repurchase_suggestions_tenant_id_fkey | tenant_id | NO ACTION |
 | public.savings_tracker | savings_tracker_tenant_id_fkey | tenant_id | NO ACTION |
 | public.scim_provisioning_log | scim_provisioning_log_tenant_id_fkey | tenant_id | CASCADE |
+| public.signature_records | signature_records_tenant_id_fkey | tenant_id | CASCADE |
+| public.signature_requests | signature_requests_tenant_id_fkey | tenant_id | CASCADE |
 | public.solicitacoes | solicitacoes_tenant_id_fkey | tenant_id | NO ACTION |
 | public.sourcing_awards | sourcing_awards_tenant_id_fkey | tenant_id | NO ACTION |
 | public.sourcing_event_criteria | sourcing_event_criteria_tenant_id_fkey | tenant_id | NO ACTION |
@@ -165,6 +168,7 @@
 |---|---|---|---|---|---|
 | trg_grant_tenant_access | AFTER | INSERT OR UPDATE | ROW | enabled | public.grant_tenant_access_on_insert |
 | trg_normalize_cnpj | BEFORE | INSERT OR UPDATE | ROW | enabled | public.normalize_cnpj_digits |
+| trg_tenants_xbz_last_sync | AFTER | UPDATE | ROW | enabled | public.xbz_watchdog_resolve_por_tenant_tenant |
 | update_tenants_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

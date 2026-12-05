@@ -4,54 +4,54 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 
 | slug | nome | status | versão | verify_jwt | entrypoint |
 |---|---|---|---|---|---|
-| ai-demand-prediction | ai-demand-prediction | ACTIVE | 44 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-demand-prediction/index.ts |
-| ai-negotiation | ai-negotiation | ACTIVE | 44 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-negotiation/index.ts |
-| ai-supplier-risk | ai-supplier-risk | ACTIVE | 36 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-risk/index.ts |
-| ai-supplier-suggestion | ai-supplier-suggestion | ACTIVE | 45 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-suggestion/index.ts |
-| alert-dispatcher | alert-dispatcher | ACTIVE | 35 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/alert-dispatcher/index.ts |
-| check-approval-escalations | check-approval-escalations | ACTIVE | 39 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-approval-escalations/index.ts |
-| check-cotacao-followup | check-cotacao-followup | ACTIVE | 38 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-cotacao-followup/index.ts |
-| check-expiry-alerts | check-expiry-alerts | ACTIVE | 37 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-expiry-alerts/index.ts |
-| check-sla-alerts | check-sla-alerts | ACTIVE | 39 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-sla-alerts/index.ts |
-| dependency-health | dependency-health | ACTIVE | 67 | não | file:///app/supabase/functions/dependency-health/index.ts |
-| erp-credential-encrypt | erp-credential-encrypt | ACTIVE | 17 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-credential-encrypt/index.ts |
-| erp-sync | erp-sync | ACTIVE | 42 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-sync/index.ts |
-| escalate-solicitacao | escalate-solicitacao | ACTIVE | 17 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/escalate-solicitacao/index.ts |
-| external-db-bridge | external-db-bridge | ACTIVE | 36 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/external-db-bridge/index.ts |
-| fiscal-orchestrator | fiscal-orchestrator | ACTIVE | 43 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/fiscal-orchestrator/index.ts |
-| generate-contract-pdf | generate-contract-pdf | ACTIVE | 34 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/generate-contract-pdf/index.ts |
-| guided-buying-ai | guided-buying-ai | ACTIVE | 45 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/guided-buying-ai/index.ts |
-| health-dashboard | health-dashboard | ACTIVE | 23 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/health-dashboard/index.ts |
-| maintain-partitions | maintain-partitions | ACTIVE | 35 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/maintain-partitions/index.ts |
-| migrate-storage-paths | migrate-storage-paths | ACTIVE | 30 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/migrate-storage-paths/index.ts |
-| process-invoice-idp | process-invoice-idp | ACTIVE | 37 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-invoice-idp/index.ts |
-| process-outbox | process-outbox | ACTIVE | 28 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-outbox/index.ts |
-| process-solicitacao-neural | process-solicitacao-neural | ACTIVE | 33 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-solicitacao-neural/index.ts |
-| punchout-encrypt | punchout-encrypt | ACTIVE | 27 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-encrypt/index.ts |
-| punchout-receive | punchout-receive | ACTIVE | 63 | não | file:///app/supabase/functions/punchout-receive/index.ts |
-| punchout-setup | punchout-setup | ACTIVE | 30 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-setup/index.ts |
-| receive-os-sync | receive-os-sync | ACTIVE | 43 | não | file:///app/supabase/functions/receive-os-sync/index.ts |
-| run-audit | run-audit | ACTIVE | 34 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts |
-| scim-v2 | scim-v2 | ACTIVE | 69 | não | file:///app/supabase/functions/scim-v2/index.ts |
-| send-push-notification | send-push-notification | ACTIVE | 43 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/send-push-notification/index.ts |
-| spot-api | spot-api | ACTIVE | 62 | não | file:///app/supabase/functions/spot-api/index.ts |
-| spot-proxy | spot-proxy | ACTIVE | 36 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-proxy/index.ts |
-| system-simulation | system-simulation | ACTIVE | 41 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts |
-| telemetry | telemetry | ACTIVE | 42 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/telemetry/index.ts |
-| webauthn-authenticate | webauthn-authenticate | ACTIVE | 59 | não | file:///app/supabase/functions/webauthn-authenticate/index.ts |
-| webauthn-register | webauthn-register | ACTIVE | 29 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-register/index.ts |
-| weekly-report | weekly-report | ACTIVE | 35 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-report/index.ts |
-| weekly-summary-report | weekly-summary-report | ACTIVE | 35 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-summary-report/index.ts |
-| workflow-engine | workflow-engine | ACTIVE | 45 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/workflow-engine/index.ts |
-| xbz-api-fetch | xbz-api-fetch | ACTIVE | 3 | não | file:///tmp/user_fn_lmypcdfsrgfftzhxawao_0758ff7b-dc0a-44f0-be81-5165434e7f74_2/source/supabase/functions/xbz-api-fetch/index.ts |
-| xbz-proxy | xbz-proxy | ACTIVE | 43 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-proxy/index.ts |
-| xbz-sync-pedidos | xbz-sync-pedidos | ACTIVE | 44 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-sync-pedidos/index.ts |
+| ai-demand-prediction | ai-demand-prediction | ACTIVE | 45 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-demand-prediction/index.ts |
+| ai-negotiation | ai-negotiation | ACTIVE | 45 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-negotiation/index.ts |
+| ai-supplier-risk | ai-supplier-risk | ACTIVE | 37 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-risk/index.ts |
+| ai-supplier-suggestion | ai-supplier-suggestion | ACTIVE | 46 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-suggestion/index.ts |
+| alert-dispatcher | alert-dispatcher | ACTIVE | 36 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/alert-dispatcher/index.ts |
+| check-approval-escalations | check-approval-escalations | ACTIVE | 40 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-approval-escalations/index.ts |
+| check-cotacao-followup | check-cotacao-followup | ACTIVE | 39 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-cotacao-followup/index.ts |
+| check-expiry-alerts | check-expiry-alerts | ACTIVE | 38 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-expiry-alerts/index.ts |
+| check-sla-alerts | check-sla-alerts | ACTIVE | 40 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-sla-alerts/index.ts |
+| dependency-health | dependency-health | ACTIVE | 68 | não | file:///app/supabase/functions/dependency-health/index.ts |
+| erp-credential-encrypt | erp-credential-encrypt | ACTIVE | 18 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-credential-encrypt/index.ts |
+| erp-sync | erp-sync | ACTIVE | 43 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-sync/index.ts |
+| escalate-solicitacao | escalate-solicitacao | ACTIVE | 18 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/escalate-solicitacao/index.ts |
+| external-db-bridge | external-db-bridge | ACTIVE | 37 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/external-db-bridge/index.ts |
+| fiscal-orchestrator | fiscal-orchestrator | ACTIVE | 44 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/fiscal-orchestrator/index.ts |
+| generate-contract-pdf | generate-contract-pdf | ACTIVE | 35 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/generate-contract-pdf/index.ts |
+| guided-buying-ai | guided-buying-ai | ACTIVE | 46 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/guided-buying-ai/index.ts |
+| health-dashboard | health-dashboard | ACTIVE | 24 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/health-dashboard/index.ts |
+| maintain-partitions | maintain-partitions | ACTIVE | 36 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/maintain-partitions/index.ts |
+| migrate-storage-paths | migrate-storage-paths | ACTIVE | 31 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/migrate-storage-paths/index.ts |
+| process-invoice-idp | process-invoice-idp | ACTIVE | 38 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-invoice-idp/index.ts |
+| process-outbox | process-outbox | ACTIVE | 29 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-outbox/index.ts |
+| process-solicitacao-neural | process-solicitacao-neural | ACTIVE | 34 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-solicitacao-neural/index.ts |
+| punchout-encrypt | punchout-encrypt | ACTIVE | 28 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-encrypt/index.ts |
+| punchout-receive | punchout-receive | ACTIVE | 64 | não | file:///app/supabase/functions/punchout-receive/index.ts |
+| punchout-setup | punchout-setup | ACTIVE | 31 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-setup/index.ts |
+| receive-os-sync | receive-os-sync | ACTIVE | 44 | não | file:///app/supabase/functions/receive-os-sync/index.ts |
+| run-audit | run-audit | ACTIVE | 35 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts |
+| scim-v2 | scim-v2 | ACTIVE | 70 | não | file:///app/supabase/functions/scim-v2/index.ts |
+| send-push-notification | send-push-notification | ACTIVE | 44 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/send-push-notification/index.ts |
+| spot-api | spot-api | ACTIVE | 63 | não | file:///app/supabase/functions/spot-api/index.ts |
+| spot-proxy | spot-proxy | ACTIVE | 37 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-proxy/index.ts |
+| system-simulation | system-simulation | ACTIVE | 42 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts |
+| telemetry | telemetry | ACTIVE | 43 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/telemetry/index.ts |
+| webauthn-authenticate | webauthn-authenticate | ACTIVE | 60 | não | file:///app/supabase/functions/webauthn-authenticate/index.ts |
+| webauthn-register | webauthn-register | ACTIVE | 30 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-register/index.ts |
+| weekly-report | weekly-report | ACTIVE | 36 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-report/index.ts |
+| weekly-summary-report | weekly-summary-report | ACTIVE | 36 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-summary-report/index.ts |
+| workflow-engine | workflow-engine | ACTIVE | 46 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/workflow-engine/index.ts |
+| xbz-proxy | xbz-proxy | ACTIVE | 44 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-proxy/index.ts |
+| xbz-sync-pedidos | xbz-sync-pedidos | ACTIVE | 45 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-sync-pedidos/index.ts |
 
 
 ## Secrets (apenas nomes)
 
 | nome |
 |---|
+| ALLOWED_ORIGINS |
 | CRON_SECRET |
 | OPENROUTER_API_KEY |
 | PROMO_CHAMPIONS_WEBHOOK_SECRET |

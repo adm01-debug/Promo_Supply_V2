@@ -203,6 +203,12 @@
 | public.scim_provisioning_log | tenant_id | public.tenants | id | CASCADE | NO ACTION |
 | public.secret_rotation_schedule | owner_user_id | auth.users | id | SET NULL | NO ACTION |
 | public.security_logs | user_id | auth.users | id | NO ACTION | NO ACTION |
+| public.signature_records | request_id | public.signature_requests | id | CASCADE | NO ACTION |
+| public.signature_records | signed_by | auth.users | id | SET NULL | NO ACTION |
+| public.signature_records | tenant_id | public.tenants | id | CASCADE | NO ACTION |
+| public.signature_requests | contract_id | public.contracts | id | SET NULL | NO ACTION |
+| public.signature_requests | requested_by | auth.users | id | SET NULL | NO ACTION |
+| public.signature_requests | tenant_id | public.tenants | id | CASCADE | NO ACTION |
 | public.solicitacoes | aprovador_id | auth.users | id | NO ACTION | NO ACTION |
 | public.solicitacoes | categoria_id | public.categorias | id | NO ACTION | NO ACTION |
 | public.solicitacoes | cost_center_id | public.cost_centers | id | NO ACTION | NO ACTION |

@@ -47,8 +47,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.approval_workflows | Admins and coordinators can create workflows | INSERT | PERMISSIVE | authenticated |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
 | public.approval_workflows | Admins and coordinators can update workflows | UPDATE | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |  |
 | public.approval_workflows | Role-restricted workflow access | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role))` |  |
-| public.approval_workflows | Users can manage their organization workflows | ALL | PERMISSIVE | public | `(organization_id IN ( SELECT profiles.current_organization_id    FROM profiles   WHERE (profiles.user_id = auth.uid())))` |  |
 | public.approval_workflows | Users can view their organization workflows | SELECT | PERMISSIVE | public | `(organization_id IN ( SELECT profiles.current_organization_id    FROM profiles   WHERE (profiles.user_id = auth.uid())))` |  |
+| public.approval_workflows | approval_workflows_manage_tenant | ALL | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (organization_id IN ( SELECT p.current_organization_id    FROM profiles p   WHERE (p.user_id = auth.uid()))))` | `(tenant_in_my_group(tenant_id) AND (organization_id IN ( SELECT p.current_organization_id    FROM profiles p   WHERE (p.user_id = auth.uid()))))` |
 | public.approval_workflows | tenant_isolation_approval_workflows | ALL | RESTRICTIVE | authenticated | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | public.auction_bids | auction_bids_escrita_ordem | ALL | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'finance'::app_role)))` | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'finance'::app_role)))` |
 | public.auction_bids | auction_bids_select_grupo | SELECT | PERMISSIVE | authenticated | `tenant_in_my_group(tenant_id)` |  |
@@ -258,6 +258,13 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.security_definer_baseline | Admins can view baseline | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.security_logs | Admins can view security logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.security_logs | Only admins can insert security logs | INSERT | PERMISSIVE | authenticated |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+| public.signature_records | assinatura_insere_registro | INSERT | PERMISSIVE | public |  | `((auth.uid() IS NOT NULL) AND (signed_by = auth.uid()))` |
+| public.signature_records | assinatura_leitura_registros | SELECT | PERMISSIVE | public | `(auth.uid() IS NOT NULL)` |  |
+| public.signature_records | tenant_isolation_signature_records | ALL | RESTRICTIVE | public | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| public.signature_requests | assinatura_atualiza_solicitacao | UPDATE | PERMISSIVE | public | `(auth.uid() IS NOT NULL)` | `(auth.uid() IS NOT NULL)` |
+| public.signature_requests | assinatura_cria_solicitacao | INSERT | PERMISSIVE | public |  | `((auth.uid() IS NOT NULL) AND (requested_by = auth.uid()))` |
+| public.signature_requests | assinatura_leitura_autenticada_requests | SELECT | PERMISSIVE | public | `(auth.uid() IS NOT NULL)` |  |
+| public.signature_requests | tenant_isolation_signature_requests | ALL | RESTRICTIVE | public | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | public.solicitacoes | Only admins can delete requests | DELETE | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.solicitacoes | Tenant isolation for solicitacoes | SELECT | PERMISSIVE | public | `(organization_id IN ( SELECT user_organizations.organization_id    FROM user_organizations   WHERE (user_organizations.user_id = auth.uid())))` |  |
 | public.solicitacoes | Users can create requests | INSERT | PERMISSIVE | public |  | `(auth.uid() = solicitante_id)` |

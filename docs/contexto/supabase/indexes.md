@@ -400,6 +400,11 @@ Uso e tamanho em `stats.md`.
 | public.security_logs | idx_security_logs_event | btree | event_type | não | sim |  |
 | public.security_logs | idx_security_logs_user | btree | user_id | não | sim |  |
 | public.security_logs | security_logs_pkey | btree | id | sim | sim |  |
+| public.signature_records | idx_signature_records_tenant | btree | tenant_id, created_at | não | sim |  |
+| public.signature_records | signature_records_pkey | btree | id | sim | sim |  |
+| public.signature_records | signature_records_um_por_pedido | btree | request_id | sim | sim |  |
+| public.signature_requests | idx_signature_requests_tenant_status | btree | tenant_id, status, created_at | não | sim |  |
+| public.signature_requests | signature_requests_pkey | btree | id | sim | sim |  |
 | public.solicitacoes | idx_solicitacoes_aprovador | btree | aprovador_id | não | sim |  |
 | public.solicitacoes | idx_solicitacoes_categoria_id | btree | categoria_id | não | sim |  |
 | public.solicitacoes | idx_solicitacoes_cost_center | btree | cost_center_id | não | sim |  |
@@ -578,6 +583,8 @@ Uso e tamanho em `stats.md`.
 | public.workflow_tasks | workflow_tasks_pkey | btree | id | sim | sim |  |
 | public.workflow_templates | idx_workflow_templates_tenant_id | btree | tenant_id | não | sim |  |
 | public.workflow_templates | workflow_templates_pkey | btree | id | sim | sim |  |
+| public.xbz_api_cache | idx_xbz_api_cache_created | btree | created_at | não | sim |  |
+| public.xbz_api_cache | xbz_api_cache_pkey | btree | req_id | sim | sim |  |
 | public.xbz_carrinho_log | idx_xbz_carrinho_log_tenant | btree | tenant_id, created_at | não | sim |  |
 | public.xbz_carrinho_log | xbz_carrinho_log_pkey | btree | id | sim | sim |  |
 | public.xbz_credentials | xbz_credentials_pkey | btree | id | sim | sim |  |

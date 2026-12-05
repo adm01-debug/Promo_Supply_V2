@@ -98,16 +98,6 @@
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role))` |
 | WITH CHECK |  |
 
-### `Users can manage their organization workflows`
-
-| campo | valor |
-|---|---|
-| comando | ALL |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING | `(organization_id IN ( SELECT profiles.current_organization_id    FROM profiles   WHERE (profiles.user_id = auth.uid())))` |
-| WITH CHECK |  |
-
 ### `Users can view their organization workflows`
 
 | campo | valor |
@@ -117,6 +107,16 @@
 | roles | public |
 | USING | `(organization_id IN ( SELECT profiles.current_organization_id    FROM profiles   WHERE (profiles.user_id = auth.uid())))` |
 | WITH CHECK |  |
+
+### `approval_workflows_manage_tenant`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(tenant_in_my_group(tenant_id) AND (organization_id IN ( SELECT p.current_organization_id    FROM profiles p   WHERE (p.user_id = auth.uid()))))` |
+| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (organization_id IN ( SELECT p.current_organization_id    FROM profiles p   WHERE (p.user_id = auth.uid()))))` |
 
 ### `tenant_isolation_approval_workflows`
 

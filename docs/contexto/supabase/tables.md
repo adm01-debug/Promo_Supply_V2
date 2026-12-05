@@ -98,6 +98,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.secret_rotation_schedule](tables/public/secret_rotation_schedule.md) | table | sim | 1 | 12 | não |  |
 | [public.security_definer_baseline](tables/public/security_definer_baseline.md) | table | sim | 1 | 8 | não |  |
 | [public.security_logs](tables/public/security_logs.md) | table | sim | 2 | 9 | não |  |
+| [public.signature_records](tables/public/signature_records.md) | table | sim | 3 | 11 | não |  |
+| [public.signature_requests](tables/public/signature_requests.md) | table | sim | 4 | 14 | não |  |
 | [public.solicitacoes](tables/public/solicitacoes.md) | table | sim | 9 | 34 | sim |  |
 | [public.sourcing_awards](tables/public/sourcing_awards.md) | table | sim | 3 | 13 | não |  |
 | [public.sourcing_event_criteria](tables/public/sourcing_event_criteria.md) | table | sim | 3 | 8 | não |  |
@@ -122,7 +124,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.table_size_snapshots](tables/public/table_size_snapshots.md) | table | sim | 1 | 9 | não |  |
 | [public.telemetry_logs](tables/public/telemetry_logs.md) | table | sim | 3 | 11 | não |  |
 | [public.temp_file_snapshots](tables/public/temp_file_snapshots.md) | table | sim | 1 | 6 | não |  |
-| [public.tenants](tables/public/tenants.md) | table | sim | 1 | 21 | não |  |
+| [public.tenants](tables/public/tenants.md) | table | sim | 1 | 22 | não |  |
 | [public.unspsc_codes](tables/public/unspsc_codes.md) | table | sim | 1 | 7 | não |  |
 | [public.user_filter_preferences](tables/public/user_filter_preferences.md) | table | sim | 4 | 6 | não |  |
 | [public.user_organizations](tables/public/user_organizations.md) | table | sim | 1 | 6 | não |  |
@@ -142,6 +144,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.workflow_sod_rules](tables/public/workflow_sod_rules.md) | table | sim | 3 | 8 | não |  |
 | [public.workflow_tasks](tables/public/workflow_tasks.md) | table | sim | 3 | 15 | não |  |
 | [public.workflow_templates](tables/public/workflow_templates.md) | table | sim | 3 | 10 | não |  |
+| [public.xbz_api_cache](tables/public/xbz_api_cache.md) | table | sim | 0 | 5 | não |  |
 | [public.xbz_carrinho_log](tables/public/xbz_carrinho_log.md) | table | sim | 1 | 9 | não |  |
 | [public.xbz_credentials](tables/public/xbz_credentials.md) | table | sim | 1 | 18 | não |  |
 | [public.xbz_pedido_status_history](tables/public/xbz_pedido_status_history.md) | table | sim | 1 | 8 | não |  |
