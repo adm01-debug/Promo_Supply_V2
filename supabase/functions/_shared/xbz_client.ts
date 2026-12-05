@@ -32,8 +32,12 @@ function admin() {
   return adminClient;
 }
 
-/** Teto de espera pela resposta da XBZ (a edge espera entre chamadas curtas). */
-const XBZ_RPC_WAIT_MS = 50_000;
+/** Teto de espera pela resposta da XBZ (a edge espera entre chamadas curtas).
+ *  100s: a `consultaPedidos` (~3 MB de JSON) levou 51,0s e 50,7s em duas rodadas
+ *  seguidas em 05/12/2026. Com 50s a sync era dada como falha com a XBZ
+ *  respondendo 200 — o heartbeat nunca renovava e o `xbz_sync_stalled` ficava
+ *  aberto mesmo com o dado chegando a cada 30 min. */
+const XBZ_RPC_WAIT_MS = 100_000;
 const XBZ_RPC_POLL_MS = 250;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
