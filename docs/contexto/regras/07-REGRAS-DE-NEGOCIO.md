@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `57cf1589b8` · branch `main` · 2026-12-05 15:50 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `07698bdb7e` · branch `main` · 2026-12-05 22:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1446,6 +1446,10 @@ _nenhum item encontrado_
   ```
   (
   ```
+- **formatMoney(value: number)** — `src/components/compras/executive/ExecutiveAIInsights.tsx`
+  ```
+  
+  ```
 - **PriceVarianceAnalysis()** — `src/components/compras/executive/PriceVarianceAnalysis.tsx`
   ```
   const { data: priceVarianceData = [], isLoading } = usePriceVariance(); const top = priceVarianceData[0]; if (!isLoading && priceVarianceData.length === 0) { return ( <Card className="h-full border-white/5 bg-white/[0.03] backdrop-blur-2xl rounded-[2.5rem] overflow-hidden"> <CardHeader className="pb-2"> <CardTitle className="text-lg flex items-center gap-3 font-black text-white uppercase tracking-tight"> <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400"> <GitCompare className="h-5 …
@@ -1825,6 +1829,7 @@ _nenhum item encontrado_
 | `MOTIVO_SEM_SELECAO` | `'Selecione uma solicitação para abrir a cotação.'` | `src/components/compras/BulkPlanningConsole.tsx` |
 | `EMPTY` | `'—'` | `src/components/compras/SLABySupplierAnalysis.tsx` |
 | `EMPTY` | `"—"` | `src/components/compras/SupplierIntelligenceConsole.tsx` |
+| `META_ECONOMIA_PCT` | `15` | `src/components/compras/executive/ExecutiveAIInsights.tsx` |
 | `SIDEBAR_COOKIE_MAX_AGE` | `60 * 60 * 24 * 7` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
@@ -2645,7 +2650,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4288 testes em 360 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4292 testes em 361 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2922,6 +2927,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/solicitacaoCardA11y.test.tsx` | 4 | SolicitacaoCard - nome acess\u00edvel dos controles · nomeia o gatilho s\u00f3-\u00edcone do fluxo de aprova\u00e7\u00e3o · mant\u00e9m o r\u00f3tulo textual do gatilho de contexto · n\u00e3o deixa nenhum bot\u00e3o do cart\u00e3o sem nome acess\u00edvel |
 | `src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx` | 4 | SolicitacaoCard - acoes do swipe (QA J1-29) · nao oferece Aprovar, Rejeitar ou Arquivar quando nao ha handler que grave · chama o handler real de aprovacao, sem confirmar nada por conta propria · chama o handler real de rejeicao |
 | `src/components/compras/contract/__tests__/replaceContractItems.test.ts` | 4 | replaceContractItems · insere os novos antes de apagar e preserva os recém-inseridos · não apaga os itens antigos quando o insert falha · sem itens novos apaga todos os itens do contrato |
+| `src/components/compras/executive/__tests__/executiveAiInsights.test.tsx` | 4 | ExecutiveAIInsights · nao mostra numero inventado nem referencia a benchmark externo · calcula o potencial do insight de negociacao a partir do gasto real da categoria · liga o botao do insight a rota correspondente |
 | `src/components/security/__tests__/MFASettings.saida.test.tsx` | 4 | MFASettings: a saida existe sempre que o portao estiver ligado · fator verificado com espelho em false ainda oferece Desativar · erro de leitura mostra erro, nunca  · sem fator nenhum a tela oferece ativar (e avisa que nao ha recuperacao) |
 | `src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx` | 4 | PasskeyManager - o que o usuario ve nao promete login sem senha · manda usar e-mail/senha e diz que a verificacao no servidor esta pendente · mantem o registro de passkey desabilitado enquanto o login nao funciona · nao afirma em nenhum lugar visivel que o usuario podera entrar sem senha |
 | `src/components/security/__tests__/permissionChanges.test.ts` | 4 | summarizePermissionChanges · agrupa inclusoes num unico upsert e remocoes por role · nao gera remocoes quando so ha inclusoes · devolve grupos vazios quando nao ha alteracoes |
@@ -2948,8 +2954,7 @@ _nenhum item encontrado_
 | `src/pages/pedidos/__tests__/pedidosA11y.test.tsx` | 4 | Pedidos - a\u00e7\u00e3o de linha acess\u00edvel por teclado · nomeia o bot\u00e3o s\u00f3-\u00edcone da linha com o pedido que ele abre · abre o detalhe do pedido ao clicar no bot\u00e3o da linha · preserva o clique na linha inteira para quem usa mouse |
 | `src/pages/pedidos/__tests__/pedidosExportacao.test.ts` | 4 | exportacao de pedidos · usa o conjunto canonico de colunas em vez de lista vazia · o objeto exportado declara todas as chaves de pedidoColumns · nao anuncia sucesso quando nao ha pedido para exportar |
 | `src/tests/contracts.test.ts` | 4 | NegotiationContract should validate correct payloads · NegotiationContract should reject invalid UUIDs · NegotiationContract should reject empty cotacoes · NegotiationContract should reject payload without solicitacao |
-| `supabase/functions/_shared/validation.error_response.test.ts` | 4 | errorResponse:  · errorResponse:  · errorResponse: unauthorized e sessao invalida virem 401 · errorResponse: demais categorias seguem iguais |
-| … +60 linhas — lista completa em `context.json` | | |
+| … +61 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

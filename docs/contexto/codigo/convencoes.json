@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (306)",
+   "co-localizado (__tests__) (307)",
    "co-localizado (*.test) (51)",
    "outro (49)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(executivo): tira os numeros inventados dos insights e liga os botoes as rotas (#772)",
    "fix(executivo): avisa quando o painel mostra um recorte em vez do total (#761)",
    "fix(punchout): 'Testar Setup' valida o handshake e mostra o SetupRequest real (#760)",
    "fix(admin): telemetria exibe falhas reais e remove o selo fake '100% VALIDADO' (#759)",
-   "fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)",
-   "fix(compras): tipa activeShape do donut de SLA com PieShape do recharts 3 (#754)"
+   "fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)"
   ]
  },
  "pr_template": null,

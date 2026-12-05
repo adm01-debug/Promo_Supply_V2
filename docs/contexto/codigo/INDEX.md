@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `57cf1589b8d338be3c0da0f62b10fb99685d7fa7` (2026-12-05T12:46:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `07698bdb7e89a4eb145c9311220a12948a3a55e0` (2026-12-05T19:34:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1004), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1005), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1754 |
-| arquivos_codigo | 1081 |
-| linhas_codigo | 210725 |
+| arquivos_total | 1755 |
+| arquivos_codigo | 1082 |
+| linhas_codigo | 210838 |
 | rotas | 57 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 147 |
 | migrations | 416 |
 | cron_jobs | 80 |
-| testes | 417 |
+| testes | 418 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (215), src/pages (80), src/features (33)
 - hooks: src/hooks (64), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (306), co-localizado (*.test) (51), outro (49)
+- testes: co-localizado (__tests__) (307), co-localizado (*.test) (51), outro (49)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -325,7 +325,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (167)
+- docs/qa/05-PROGRESSO.md (166)
 - AGENTS.md (70)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
@@ -334,12 +334,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
 - src/hooks/useApprovalWorkflow.ts (9)
-- src/pages/gerar-ordem/GerarOrdem.tsx (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
 - docs/pendencias/_indice.md (8)
 - package-lock.json (8)
 - src/hooks/useDevolucoes.ts (8)
-- src/pages/gerar-ordem/gerarOrdemHelpers.ts (8)
+- src/pages/cotacao/Cotacao.tsx (8)
+- src/pages/gerar-ordem/GerarOrdem.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `07698bd` fix(executivo): tira os numeros inventados dos insights e liga os botoes as rotas (#772)
 - 2026-12-05 `57cf158` fix(executivo): avisa quando o painel mostra um recorte em vez do total (#761)
 - 2026-12-05 `8482a95` fix(punchout): 'Testar Setup' valida o handshake e mostra o SetupRequest real (#760)
 - 2026-12-05 `c6532eb` fix(admin): telemetria exibe falhas reais e remove o selo fake '100% VALIDADO' (#759)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `25bdcff` fix: comparador de precos ignora cotacao fora da janela e usa a mais recente do fornecedor (#746)
 - 2026-12-05 `3210bcb` fix: sugestao estrategica de negociacao e comparador passam a gravar a cotacao vencedora (#745)
 - 2026-12-05 `50de047` feat: variacao de preco do dashboard executivo passa a usar as cotacoes reais (#744)
-- 2026-12-05 `24b883d` fix: lockout deixa de falhar aberto quando a RPC nao responde e e revalidado no login (#743)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

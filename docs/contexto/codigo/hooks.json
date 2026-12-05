@@ -1261,7 +1261,7 @@
     "src/components/compras/executive/ExecutiveChartsRow.tsx",
     "src/components/compras/executive/ExecutiveDrillDownModal.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useFeedback.ts",
