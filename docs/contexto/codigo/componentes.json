@@ -2628,7 +2628,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -5211,7 +5211,7 @@
     "Orcamentos"
    ],
    "export_default": "Orcamentos",
-   "linhas": 314,
+   "linhas": 342,
    "dominio": "pages/orcamentos",
    "hooks_locais": [
     "useBudgetManagement",
