@@ -222,9 +222,8 @@ const Pedidos = () => {
                 <div className="flex items-center gap-3 mt-3">
                    <Badge variant="outline" className="text-[10px] font-black uppercase tracking-widest border-violet-500/30 text-violet-300 px-3 py-1">{totalCount > filteredPedidos.length ? `${filteredPedidos.length} de ${totalCount}` : filteredPedidos.length} Pedidos Ativos</Badge>
                    <Badge variant="outline" className="text-[10px] font-black uppercase tracking-widest border-fuchsia-500/30 text-fuchsia-300 px-3 py-1 flex gap-2">
-                     <Activity className="w-3 h-3" /> 4 Novas Movimentações
+                     <Activity className="w-3 h-3" /> {kpis.pendentes} Aguardando Aprovação
                    </Badge>
-                   <span className="text-[10px] text-zinc-500 uppercase font-black tracking-widest opacity-50">• Rede Neural de Suprimentos</span>
                 </div>
               </div>
             </div>
