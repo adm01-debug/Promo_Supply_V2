@@ -1,4 +1,5 @@
 import { useState, useMemo, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAccountFilters } from '@/hooks/useAccountFilters';
 import { useClearFiltersFlow } from '@/hooks/useClearFiltersFlow';
 import { Card } from '@/components/ui/card';
@@ -36,6 +37,7 @@ import { ExecutiveAIInsights } from './executive/ExecutiveAIInsights';
 import { BulkPlanningConsole } from './BulkPlanningConsole';
 
 export const ExecutiveDashboard = () => {
+  const navigate = useNavigate();
   const [drillDown, setDrillDown] = useState<DrillDownData | null>(null);
   const kraljicRef = useRef<HTMLDivElement>(null);
   const [selectedPeriod, setSelectedPeriod] = useState('6m');
@@ -317,6 +319,12 @@ export const ExecutiveDashboard = () => {
                 metrics={activeMetrics as ExecutiveMetrics}
                 spendByCategory={realSpendByCategory || []} 
                 topSuppliers={realTopSuppliers || []} 
+                onAction={(destino) => {
+                  if (destino === 'cotacoes') navigate('/cotacao');
+                  else if (destino === 'pedidos') navigate('/pedidos');
+                  else if (destino === 'aprovacoes') navigate('/aprovacoes');
+                  else navigate('/historico-compras');
+                }}
               />
               <BulkPlanningConsole />
               <ExecutiveChartsRow 

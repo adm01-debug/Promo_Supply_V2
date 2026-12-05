@@ -275,9 +275,23 @@ Deno.test({
   name: "OPTIONS dependency-health → 204 with CORS headers",
   ignore: !SUPABASE_AVAILABLE,
   async fn() {
+  // Sem Origin, buildCorsHeaders nao ecoa Allow-Origin (allowlist ativa).
   const res = await fetch(FN_URL, { method: "OPTIONS" });
   await res.text();
   assertEquals(res.status, 204);
-  assertEquals(res.headers.get("access-control-allow-origin"), "*");
+  assertEquals(
+    res.headers.get("access-control-allow-methods"),
+    "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+  );
+  // O gateway pode acrescentar Accept-Encoding ao Vary; exige-se o Origin.
+  assert(res.headers.get("vary")?.toLowerCase().includes("origin"));
+
+  // Com Origin permitido (ALLOWED_ORIGINS) o header ecoa a propria origem.
+  const origem = Deno.env.get("ALLOWED_ORIGINS")?.split(",")[0]?.trim();
+  if (origem) {
+    const resOrigem = await fetch(FN_URL, { method: "OPTIONS", headers: { Origin: origem } });
+    await resOrigem.text();
+    assertEquals(resOrigem.headers.get("access-control-allow-origin"), origem);
+  }
   },
 });
