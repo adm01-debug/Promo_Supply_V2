@@ -108,6 +108,12 @@ const NegociacaoIA = () => {
     enabled: !!user,
   });
 
+  // Economia real: soma do que as analises ja registradas estimaram.
+  const economiaTotal = useMemo(
+    () => pastAnalyses.reduce((acc, a) => acc + (Number(a.economia_estimada) || 0), 0),
+    [pastAnalyses],
+  );
+
   const analyzeMutation = useMutation({
     mutationFn: async () => {
       const sol = solicitacoes?.find(s => s.id === selectedSolicitacao);
@@ -247,7 +253,7 @@ const NegociacaoIA = () => {
             </div>
             <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/50 border border-border/50 text-xs font-medium">
               <DollarSign className="h-3.5 w-3.5 text-success" />
-              <span>Economia Total: R$ 245.2k</span>
+              <span>Economia estimada: {formatCurrency(economiaTotal)}</span>
             </div>
           </div>
         </div>
@@ -589,36 +595,37 @@ const NegociacaoIA = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between p-3 rounded-xl bg-blue-500/5 border border-blue-500/10">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-primary/5 border border-primary/10">
                   <div className="flex items-center gap-2">
-                    <div className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
-                      <DollarSign className="h-4 w-4 text-blue-500" />
+                    <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <DollarSign className="h-4 w-4 text-primary" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase">Dólar (USD)</p>
-                      <p className="text-xs font-black">R$ 5,24 <span className="text-[10px] text-success font-bold">-0.2%</span></p>
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase">Cotações vigentes</p>
+                      <p className="text-xs font-black">{(cotacoes?.length ?? 0)} proposta(s) para a demanda selecionada</p>
                     </div>
                   </div>
-                  <TrendingDown className="h-4 w-4 text-success" />
                 </div>
-                
+
                 <div className="flex items-center justify-between p-3 rounded-xl bg-amber-500/5 border border-amber-500/10">
                   <div className="flex items-center gap-2">
                     <div className="h-8 w-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
                       <Zap className="h-4 w-4 text-amber-500" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase">Energia / Frete</p>
-                      <p className="text-xs font-black">Estável <span className="text-[10px] text-amber-500 font-bold">+1.5%</span></p>
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase">Economia já estimada</p>
+                      <p className="text-xs font-black">
+                        {pastAnalyses.length > 0 ? formatCurrency(economiaTotal) : "sem análise registrada"}
+                      </p>
                     </div>
                   </div>
                   <TrendingUp className="h-4 w-4 text-amber-500" />
                 </div>
 
                 <div className="p-3 rounded-xl bg-primary/5 border border-primary/10">
-                  <p className="text-[10px] font-black uppercase text-primary/70 mb-2">Insight de Timing</p>
+                  <p className="text-[10px] font-black uppercase text-primary/70 mb-2">Sem indicador de mercado</p>
                   <p className="text-[11px] leading-relaxed text-muted-foreground">
-                    "O mercado de suprimentos eletrônicos mostra sinais de estabilização. Momento ideal para contratos trimestrais."
+                    Câmbio, frete e energia não são monitorados por este sistema. A recomendação abaixo usa apenas as cotações reais desta demanda.
                   </p>
                 </div>
               </CardContent>
