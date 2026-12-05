@@ -16,7 +16,7 @@ export const PedidosKPIs = ({ kpis }: { kpis: KPIs }) => (
       value={kpis.total}
       icon={FileText}
       delay={0}
-      subtitle="Volume da Rede"
+      subtitle="Todos os pedidos da empresa"
     />
     <ExecutiveMetricCard
       title="Aguardando Aprovação"
@@ -24,21 +24,21 @@ export const PedidosKPIs = ({ kpis }: { kpis: KPIs }) => (
       icon={Clock}
       delay={1}
       urgent={kpis.pendentes > 0 ? kpis.pendentes : 0}
-      subtitle="Ações Críticas"
+      subtitle="Esperando aprovação"
     />
     <ExecutiveMetricCard
-      title="Trânsito Neural"
+      title="Em Trânsito"
       value={kpis.emTransito}
       icon={Truck}
       delay={2}
-      subtitle="Rastreio em Tempo Real"
+      subtitle="Com rastreio em andamento"
     />
     <ExecutiveMetricCard
       title="Conclusão"
       value={kpis.entregues}
       icon={CheckCircle2}
       delay={3}
-      subtitle="Concluídos com Sucesso"
+      subtitle="Pedidos entregues"
     />
     <ExecutiveMetricCard
       title="Volume Financeiro"
@@ -46,7 +46,7 @@ export const PedidosKPIs = ({ kpis }: { kpis: KPIs }) => (
       icon={DollarSign}
       format="currency"
       delay={4}
-      subtitle="Liquidez da Rede"
+      subtitle="Soma do valor dos pedidos"
     />
   </div>
 );
