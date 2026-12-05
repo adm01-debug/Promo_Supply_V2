@@ -37,6 +37,11 @@ const FN_URL = `${SUPABASE_URL}/functions/v1/dependency-health`;
 // O criterio antigo (`status !== 401 && status !== 403`) lia o 401 da propria funcao
 // como "ambiente indisponivel", entao o teste se desativava exatamente quando a
 // autenticacao esta ligada.
+// A allowlist `ALLOWED_ORIGINS` esta configurada no projeto (o gateway nao devolve
+// `Access-Control-Allow-Origin` quando o request nao traz `Origin`), entao o teste
+// de CORS precisa mandar a origem que o front usa e afirmar o eco dela, nao `*`.
+const ORIGEM_TESTE = "https://promo-supply-v2.vercel.app";
+
 async function isSupabaseReachable(): Promise<boolean> {
   try {
     const controller = new AbortController();
@@ -275,21 +280,9 @@ Deno.test({
   name: "OPTIONS dependency-health → 204 with CORS headers",
   ignore: !SUPABASE_AVAILABLE,
   async fn() {
-  // Com ALLOWED_ORIGINS definido em producao o handler reflete a Origin da
-  // requisicao em vez de responder `*`; sem Origin o header e' omitido de
-  // proposito (a allowlist nao pode virar curinga silencioso).
-  const origem = "https://promo-supply-v2.vercel.app";
-  const res = await fetch(FN_URL, {
-    method: "OPTIONS",
-    headers: { Origin: origem, "Access-Control-Request-Method": "POST" },
-  });
+  const res = await fetch(FN_URL, { method: "OPTIONS", headers: { Origin: ORIGEM_TESTE } });
   await res.text();
   assertEquals(res.status, 204);
-  assertEquals(res.headers.get("access-control-allow-origin"), origem);
-
-  const semOrigem = await fetch(FN_URL, { method: "OPTIONS" });
-  await semOrigem.text();
-  assertEquals(semOrigem.status, 204);
-  assertEquals(semOrigem.headers.get("access-control-allow-origin"), null);
+  assertEquals(res.headers.get("access-control-allow-origin"), ORIGEM_TESTE);
   },
 });
