@@ -15,15 +15,15 @@ import type { AuditActionType, AuditEntityType } from '../auditService';
 
 const ACTION_TYPES: AuditActionType[] = [
   'create', 'update', 'delete', 'view', 'export',
-  'login', 'logout', 'approve', 'reject', 'cancel',
+  'login', 'logout', 'approve', 'reject', 'cancel', 'block',
 ];
 
 describe('actionTypeLabels', () => {
-  it('has exactly 10 action types', () => {
-    expect(Object.keys(actionTypeLabels)).toHaveLength(10);
+  it('has exactly 11 action types', () => {
+    expect(Object.keys(actionTypeLabels)).toHaveLength(11);
   });
 
-  it('covers all 10 expected action types', () => {
+  it('covers all 11 expected action types', () => {
     ACTION_TYPES.forEach(type => {
       expect(actionTypeLabels[type]).toBeDefined();
     });
@@ -108,11 +108,11 @@ describe('entityTypeLabels', () => {
 // ─── actionTypeColors ─────────────────────────────────────────────────────────
 
 describe('actionTypeColors', () => {
-  it('has exactly 10 action types', () => {
-    expect(Object.keys(actionTypeColors)).toHaveLength(10);
+  it('has exactly 11 action types', () => {
+    expect(Object.keys(actionTypeColors)).toHaveLength(11);
   });
 
-  it('covers all 10 expected action types', () => {
+  it('covers all 11 expected action types', () => {
     ACTION_TYPES.forEach(type => {
       expect(actionTypeColors[type]).toBeDefined();
     });
