@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(admin): telemetria exibe falhas reais e remove o selo fake '100% VALIDADO' (#759)",
    "fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)",
    "fix(compras): tipa activeShape do donut de SLA com PieShape do recharts 3 (#754)",
    "docs(pendencias): registra auditoria consolidada de pendencias de 05/12 (#753)",
-   "fix(xbz): sync sem movimento renova heartbeat e watchdog alerta por empresa (#747)",
-   "chore(docs): AGENTS.md acompanha a contagem real de migrations (415) (#751)"
+   "fix(xbz): sync sem movimento renova heartbeat e watchdog alerta por empresa (#747)"
   ]
  },
  "pr_template": null,

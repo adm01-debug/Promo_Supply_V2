@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "66c91ef96803b0a4b982fba06d8ed6b24f52018f",
+  "sha": "c6532eb231c2f284a9d8c38b216a49755b6b3574",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 15:17 UTC",
+  "generated_at": "2026-12-05 15:33 UTC",
   "files_total": 1755,
   "code_files": 1578,
-  "code_lines": 255974,
+  "code_lines": 255986,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f26f06757812e247",
+ "facts_hash": "fea84ad39167aa26",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36513,7 +36513,7 @@
   {
    "module": "src/pages",
    "files": 188,
-   "lines": 42039,
+   "lines": 42051,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -119374,7 +119374,7 @@
   },
   "src/pages/admin-telemetria/AdminTelemetria.tsx": {
    "path": "src/pages/admin-telemetria/AdminTelemetria.tsx",
-   "lines": 284,
+   "lines": 296,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -134247,10 +134247,19 @@
   }
  },
  "git": {
-  "sha": "66c91ef96803b0a4b982fba06d8ed6b24f52018f",
+  "sha": "c6532eb231c2f284a9d8c38b216a49755b6b3574",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "c6532eb",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(admin): telemetria exibe falhas reais e remove o selo fake '100% VALIDADO' (#759)",
+    "files": [
+     "src/pages/admin-telemetria/AdminTelemetria.tsx"
+    ]
+   },
    {
     "sha": "66c91ef",
     "date": "2026-12-05",
@@ -134577,15 +134586,6 @@
      "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql",
      "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql"
     ]
-   },
-   {
-    "sha": "2d58939",
-    "date": "2026-12-04",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#718)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -134616,6 +134616,10 @@
    [
     "docs/pendencias/_indice.md",
     2
+   ],
+   [
+    "src/pages/admin-telemetria/AdminTelemetria.tsx",
+    1
    ],
    [
     "src/components/compras/SourcingIntelligenceWidget.tsx",
@@ -134663,10 +134667,6 @@
    ],
    [
     "src/components/compras/NovaSolicitacaoModal.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx",
     1
    ]
   ]

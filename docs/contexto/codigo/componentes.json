@@ -4192,7 +4192,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 284,
+   "linhas": 296,
    "dominio": "pages/admin-telemetria",
    "hooks_locais": [],
    "tabelas": [

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `66c91ef96803b0a4b982fba06d8ed6b24f52018f` (2026-12-05T12:06:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c6532eb231c2f284a9d8c38b216a49755b6b3574` (2026-12-05T12:25:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1754 |
 | arquivos_codigo | 1081 |
-| linhas_codigo | 210598 |
+| linhas_codigo | 210610 |
 | rotas | 57 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -325,21 +325,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (169)
+- docs/qa/05-PROGRESSO.md (168)
 - AGENTS.md (70)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - bun.lock (14)
 - package.json (13)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
-- src/features/solicitacoes/hooks/useSolicitacoes.ts (11)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
 - src/hooks/useApprovalWorkflow.ts (9)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
 - docs/pendencias/_indice.md (8)
 - package-lock.json (8)
-- src/features/pedidos/hooks/usePedidos.ts (8)
 - src/hooks/useDevolucoes.ts (8)
+- src/hooks/usePagamentos.ts (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `c6532eb` fix(admin): telemetria exibe falhas reais e remove o selo fake '100% VALIDADO' (#759)
 - 2026-12-05 `66c91ef` fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)
 - 2026-12-05 `9f1e2d8` fix(compras): tipa activeShape do donut de SLA com PieShape do recharts 3 (#754)
 - 2026-12-05 `b7c92af` docs(pendencias): registra auditoria consolidada de pendencias de 05/12 (#753)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `24b883d` fix: lockout deixa de falhar aberto quando a RPC nao responde e e revalidado no login (#743)
 - 2026-12-05 `d3a3900` fix: pede confirmacao antes de excluir orcamento e trata periodo Anual (#742)
 - 2026-12-05 `fa6a8a6` chore: limpa imports mortos de 8 paginas e usa a transicao com reduced-motion (L01/HIG-07) (#740)
-- 2026-12-05 `6120a60` fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

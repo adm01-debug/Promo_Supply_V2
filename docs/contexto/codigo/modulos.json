@@ -3719,7 +3719,7 @@
    "modulo": "pages/admin-telemetria",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 437,
+   "linhas": 449,
    "itens_menu": [
     "Telemetria"
    ],
