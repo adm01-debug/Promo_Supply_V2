@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8856776761` · branch `main` · 2026-12-05 09:50 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `befc3fd759` · branch `main` · 2026-12-05 10:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -767,6 +767,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_assign_numero_solicitacao | BEFORE INSERT | `solicitacoes` | `assign_numero_solicitacao` |  |
 | a1_guard_licitacao_lance | BEFORE INSERT OR UPDATE OR DELETE | `licitacao_lances` | `guard_licitacao_lance` |  |
 | b0_recalcular_ao_informar_valor | BEFORE UPDATE OF VALOR_ESTIMADO | `solicitacoes` | `recalcular_solicitacao_ao_informar_valor` |  |
+| trg_xbz_pedidos_sync_heartbeat | AFTER UPDATE OF LAST_SYNCED_AT | `xbz_pedidos` | `xbz_watchdog_resolve_por_tenant` |  |
 | trg_system_alerts_message | BEFORE INSERT | `system_alerts` | `tg_system_alerts_preenche_message` |  |
 | trg_validate_solicitacao_status | BEFORE UPDATE | `solicitacoes` | `validate_solicitacao_status_transition` |  |
 | trg_recalculate_qualification_score | AFTER INSERT OR UPDATE | `supplier_documents` | `trigger_recalculate_qualification_score` |  |
@@ -2219,6 +2220,9 @@ _nenhum item encontrado_
 | `-- transacao do PostgREST tem statement_timeout=8s, entao o loop era cancelado` | `supabase/migrations/20261204160000_xbz_api_async.sql` |
 | `AND created_at < now() - interval '2 hours';` | `supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql` |
 | `v_lease interval := interval '10 minutes';` | `supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql` |
+| `AND p.last_synced_at > now() - interval '2 hours'` | `supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql` |
+| `ELSIF v_last_data < now() - interval '2 hours' THEN` | `supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql` |
+| `OR NEW.last_synced_at < now() - interval '2 hours' THEN` | `supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql` |
 | `AND created_at < now() - interval '2 hours';` | `supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql` |
 | `v_lease interval := interval '10 minutes';` | `supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |

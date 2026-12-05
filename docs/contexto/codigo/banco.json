@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 415,
+ "migrations": 416,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -357,7 +357,8 @@
   "xbz_api_enqueue",
   "xbz_api_result",
   "xbz_cron_key_get",
-  "xbz_sync_watchdog"
+  "xbz_sync_watchdog",
+  "xbz_watchdog_resolve_por_tenant"
  ],
  "triggers": [
   {
@@ -1164,6 +1165,13 @@
    "evento": "update",
    "tabela": "xbz_credentials",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_xbz_pedidos_sync_heartbeat",
+   "quando": "after",
+   "evento": "update of last_synced_at",
+   "tabela": "xbz_pedidos",
+   "funcao": "xbz_watchdog_resolve_por_tenant"
   },
   {
    "nome": "trg_xbz_pedidos_updated",
@@ -22507,6 +22515,7 @@
     "xbz-sync-pedidos"
    ],
    "triggers": [
+    "trg_xbz_pedidos_sync_heartbeat",
     "trg_xbz_pedidos_updated"
    ],
    "sem_rls": false,

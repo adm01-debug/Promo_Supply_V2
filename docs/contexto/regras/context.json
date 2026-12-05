@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8856776761242e71a7abe9c37d23cb699d3a64b6",
+  "sha": "befc3fd7595395623f0778b68c4562332d14775a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 09:50 UTC",
-  "files_total": 1751,
-  "code_files": 1575,
-  "code_lines": 255600,
+  "generated_at": "2026-12-05 10:32 UTC",
+  "files_total": 1752,
+  "code_files": 1576,
+  "code_lines": 255811,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "91c645ae22296015",
+ "facts_hash": "f6353a33675f24ad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 509,
-   ".sql": 494,
+   ".sql": 495,
    ".tsx": 493,
    ".mjs": 71,
    ".py": 5,
@@ -18752,6 +18752,15 @@
     "src": "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql"
    },
    {
+    "name": "trg_xbz_pedidos_sync_heartbeat",
+    "when": "AFTER UPDATE OF LAST_SYNCED_AT",
+    "table": "xbz_pedidos",
+    "function": "xbz_watchdog_resolve_por_tenant",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
+   },
+   {
     "name": "trg_system_alerts_message",
     "when": "BEFORE INSERT",
     "table": "system_alerts",
@@ -21127,14 +21136,14 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_last_data timestamptz; v_pedidos int; v_cred_ativas int; v_open_alert uuid; v_stale boolean; v_motivo text; v_titulo text; v_mensagem text; BEGIN SELECT count(*), max(last_synced_at) INTO v_pedidos, v_last_data FROM public.xbz_pedidos; SELECT count(*) INTO v_cred_ativas FROM public.xbz_credentials c WHERE c.deleted_at IS NULL AND coalesce(c.is_active, true); v_stale := v_pedidos = 0 OR v_last_data IS NULL OR v_last_data < now() - interval '2 hours'; v_motivo := CASE WHEN v_cred_ativas = 0 THEN 'sem_credencial' WHEN v_pedidos = 0 THEN 'sem_pedidos_ou_falha_api' WHEN v_stale THEN 'dados_desatualizados' ELSE 'ok' END; v_titulo := CASE v_motivo WHEN 'sem_credencial' THEN 'Integracao XB …",
+    "body": "DECLARE v_cred record; v_pedidos int; v_last_data timestamptz; v_open_alert uuid; v_stale_any boolean := false; v_motivos jsonb := '[]'::jsonb; v_titulo text; v_mensagem text; v_credenciais int := 0; BEGIN FOR v_cred IN SELECT c.tenant_id FROM public.xbz_credentials c WHERE c.deleted_at IS NULL AND coalesce(c.is_active, true) LOOP v_credenciais := v_credenciais + 1; SELECT count(*), max(p.last_synced_at) INTO v_pedidos, v_last_data FROM public.xbz_pedidos p WHERE p.tenant_id = v_cred.tenant_id; IF v_pedidos = 0 OR v_last_data IS NULL THEN v_stale_any := true; v_motivos := v_motivos || jsonb_build_object( 'tenant_id', v_cred.tenant_id, 'motivo', 'sem_pedidos_ou_falha_api', 'pedidos_espelhados …",
     "raises": [],
     "tables": [
+     "jsonb_array_elements",
      "system_alerts",
-     "v_cred_ativas",
      "v_open_alert",
      "v_pedidos",
      "xbz_credentials",
@@ -21504,6 +21513,21 @@
      "v_piso",
      "v_total_etapas",
      "v_workflow"
+    ]
+   },
+   "xbz_watchdog_resolve_por_tenant": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.last_synced_at IS NULL OR NEW.last_synced_at <= coalesce(OLD.last_synced_at, '-infinity'::timestamptz) OR NEW.last_synced_at < now() - interval '2 hours' THEN RETURN NEW; END IF; UPDATE public.system_alerts a SET resolved_at = now(), metadata = coalesce(a.metadata, '{}'::jsonb) || jsonb_build_object('auto_resolved_at', now(), 'tenant_sincronizada', NEW.tenant_id) WHERE a.alert_type = 'xbz_sync_stalled' AND a.resolved_at IS NULL AND NOT EXISTS ( SELECT 1 FROM public.xbz_credentials c WHERE c.deleted_at IS NULL AND coalesce(c.is_active, true) AND c.tenant_id <> NEW.tenant_id AND NOT EXISTS ( SELECT 1 FROM public.xbz_pedidos p WHERE p.tenant_id = c.tenant_id AND p.last_synced_at > …",
+    "raises": [],
+    "tables": [
+     "system_alerts",
+     "xbz_credentials",
+     "xbz_pedidos"
     ]
    },
    "execute_read_query": {
@@ -26431,6 +26455,7 @@
    "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
    "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql",
    "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
+   "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
    "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -31078,6 +31103,30 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "xbz_sync_watchdog",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "xbz_sync_watchdog",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "xbz_watchdog_resolve_por_tenant",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
    },
    {
     "kind": "revoke",
@@ -36873,7 +36922,7 @@
   {
    "module": "supabase/functions",
    "files": 134,
-   "lines": 21531,
+   "lines": 21553,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -37064,8 +37113,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 415,
-   "lines": 39345,
+   "files": 416,
+   "lines": 39534,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38865,6 +38914,9 @@
     ]
    },
    "xbz_pedidos": {
+    "update": [
+     "supabase/functions/xbz-sync-pedidos/index.ts"
+    ],
     "select": [
      "supabase/functions/xbz-sync-pedidos/index.ts"
     ],
@@ -61051,6 +61103,18 @@
     "line": "v_lease interval := interval '10 minutes';"
    },
    {
+    "file": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
+    "line": "AND p.last_synced_at > now() - interval '2 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
+    "line": "ELSIF v_last_data < now() - interval '2 hours' THEN"
+   },
+   {
+    "file": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
+    "line": "OR NEW.last_synced_at < now() - interval '2 hours' THEN"
+   },
+   {
     "file": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
     "line": "AND created_at < now() - interval '2 hours';"
    },
@@ -82909,6 +82973,15 @@
     "src": "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql"
    },
    {
+    "name": "trg_xbz_pedidos_sync_heartbeat",
+    "when": "AFTER UPDATE OF LAST_SYNCED_AT",
+    "table": "xbz_pedidos",
+    "function": "xbz_watchdog_resolve_por_tenant",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
+   },
+   {
     "name": "trg_system_alerts_message",
     "when": "BEFORE INSERT",
     "table": "system_alerts",
@@ -85284,14 +85357,14 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_last_data timestamptz; v_pedidos int; v_cred_ativas int; v_open_alert uuid; v_stale boolean; v_motivo text; v_titulo text; v_mensagem text; BEGIN SELECT count(*), max(last_synced_at) INTO v_pedidos, v_last_data FROM public.xbz_pedidos; SELECT count(*) INTO v_cred_ativas FROM public.xbz_credentials c WHERE c.deleted_at IS NULL AND coalesce(c.is_active, true); v_stale := v_pedidos = 0 OR v_last_data IS NULL OR v_last_data < now() - interval '2 hours'; v_motivo := CASE WHEN v_cred_ativas = 0 THEN 'sem_credencial' WHEN v_pedidos = 0 THEN 'sem_pedidos_ou_falha_api' WHEN v_stale THEN 'dados_desatualizados' ELSE 'ok' END; v_titulo := CASE v_motivo WHEN 'sem_credencial' THEN 'Integracao XB …",
+    "body": "DECLARE v_cred record; v_pedidos int; v_last_data timestamptz; v_open_alert uuid; v_stale_any boolean := false; v_motivos jsonb := '[]'::jsonb; v_titulo text; v_mensagem text; v_credenciais int := 0; BEGIN FOR v_cred IN SELECT c.tenant_id FROM public.xbz_credentials c WHERE c.deleted_at IS NULL AND coalesce(c.is_active, true) LOOP v_credenciais := v_credenciais + 1; SELECT count(*), max(p.last_synced_at) INTO v_pedidos, v_last_data FROM public.xbz_pedidos p WHERE p.tenant_id = v_cred.tenant_id; IF v_pedidos = 0 OR v_last_data IS NULL THEN v_stale_any := true; v_motivos := v_motivos || jsonb_build_object( 'tenant_id', v_cred.tenant_id, 'motivo', 'sem_pedidos_ou_falha_api', 'pedidos_espelhados …",
     "raises": [],
     "tables": [
+     "jsonb_array_elements",
      "system_alerts",
-     "v_cred_ativas",
      "v_open_alert",
      "v_pedidos",
      "xbz_credentials",
@@ -85661,6 +85734,21 @@
      "v_piso",
      "v_total_etapas",
      "v_workflow"
+    ]
+   },
+   "xbz_watchdog_resolve_por_tenant": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.last_synced_at IS NULL OR NEW.last_synced_at <= coalesce(OLD.last_synced_at, '-infinity'::timestamptz) OR NEW.last_synced_at < now() - interval '2 hours' THEN RETURN NEW; END IF; UPDATE public.system_alerts a SET resolved_at = now(), metadata = coalesce(a.metadata, '{}'::jsonb) || jsonb_build_object('auto_resolved_at', now(), 'tenant_sincronizada', NEW.tenant_id) WHERE a.alert_type = 'xbz_sync_stalled' AND a.resolved_at IS NULL AND NOT EXISTS ( SELECT 1 FROM public.xbz_credentials c WHERE c.deleted_at IS NULL AND coalesce(c.is_active, true) AND c.tenant_id <> NEW.tenant_id AND NOT EXISTS ( SELECT 1 FROM public.xbz_pedidos p WHERE p.tenant_id = c.tenant_id AND p.last_synced_at > …",
+    "raises": [],
+    "tables": [
+     "system_alerts",
+     "xbz_credentials",
+     "xbz_pedidos"
     ]
    },
    "execute_read_query": {
@@ -91275,7 +91363,8 @@
    "xbz_api_enqueue",
    "xbz_api_result",
    "xbz_cron_key_get",
-   "xbz_sync_watchdog"
+   "xbz_sync_watchdog",
+   "xbz_watchdog_resolve_por_tenant"
   ],
   "public_functions": [
    "scim-v2",
@@ -95726,6 +95815,30 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "xbz_sync_watchdog",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "xbz_sync_watchdog",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "xbz_watchdog_resolve_por_tenant",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
    },
    {
     "kind": "revoke",
@@ -131370,8 +131483,12 @@
   },
   "supabase/functions/xbz-sync-pedidos/index.ts": {
    "path": "supabase/functions/xbz-sync-pedidos/index.ts",
-   "lines": 195,
+   "lines": 217,
    "tables": [
+    {
+     "table": "xbz_pedidos",
+     "op": "update"
+    },
     {
      "table": "xbz_pedidos",
      "op": "select"
@@ -133562,6 +133679,15 @@
    "path": "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
    "lines": 132
   },
+  "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql": {
+   "path": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
+   "lines": 189,
+   "temporal": [
+    "AND p.last_synced_at > now() - interval '2 hours'",
+    "ELSIF v_last_data < now() - interval '2 hours' THEN",
+    "OR NEW.last_synced_at < now() - interval '2 hours' THEN"
+   ]
+  },
   "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql": {
    "path": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
    "lines": 516,
@@ -134134,10 +134260,30 @@
   }
  },
  "git": {
-  "sha": "8856776761242e71a7abe9c37d23cb699d3a64b6",
+  "sha": "befc3fd7595395623f0778b68c4562332d14775a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "befc3fd",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(xbz): sync sem movimento renova heartbeat e watchdog alerta por empresa (#747)",
+    "files": [
+     "AGENTS.md",
+     "supabase/functions/xbz-sync-pedidos/index.ts",
+     "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
+    ]
+   },
+   {
+    "sha": "b641043",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "chore(docs): AGENTS.md acompanha a contagem real de migrations (415) (#751)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "8856776",
     "date": "2026-12-05",
@@ -134451,51 +134597,6 @@
      "supabase/functions/_shared/xbz_client.ts",
      "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql"
     ]
-   },
-   {
-    "sha": "fa671a4",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(xbz): alerta de sync diz a causa e volta a ser entregue (#716)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql"
-    ]
-   },
-   {
-    "sha": "a893bc1",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(deps): recharts 3.11 com os graficos adaptados (#715)",
-    "files": [
-     "bun.lock",
-     "package-lock.json",
-     "package.json",
-     "src/components/admin/telemetry/TelemetryCharts.tsx",
-     "src/components/compras/AdvancedProcurementKPIs.tsx",
-     "src/components/compras/BuyerDrilldownModal.tsx",
-     "src/components/compras/CostCenterPerformanceAnalysis.tsx",
-     "src/components/compras/DemandPredictionPanel.tsx",
-     "src/components/compras/PriceComparator.tsx",
-     "src/components/compras/SLABySupplierAnalysis.tsx",
-     "src/components/compras/SLADistributionChart.tsx",
-     "src/components/compras/SpendAnalytics.tsx",
-     "src/components/compras/SupplierAlertsPanel.tsx",
-     "src/components/compras/TrendAnalysisCharts.tsx",
-     "src/components/compras/executive/ExecutiveChartsRow.tsx",
-     "src/components/compras/visual-comparador/ComparadorCharts.tsx",
-     "src/components/pagamentos/PagamentoFinancialDashboard.tsx",
-     "src/components/ui/chart.tsx",
-     "src/features/aprovacoes/components/ApprovalCharts.tsx",
-     "src/pages/admin/HealthDashboard.tsx",
-     "src/pages/historico/HistoricoFornecedoresTab.tsx",
-     "src/pages/historico/HistoricoProdutosTab.tsx",
-     "src/pages/historico/HistoricoSourcingTab.tsx",
-     "src/pages/orcamentos/Orcamentos.tsx",
-     "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx",
-     "src/pages/relatorios/RelatoriosCharts.tsx",
-     "src/pages/sourcing/AuctionRoom.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134505,22 +134606,22 @@
    ],
    [
     "AGENTS.md",
-    8
+    9
    ],
    [
     "supabase/functions/_shared/xbz_client.ts",
     4
    ],
    [
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    2
+   ],
+   [
     "src/components/compras/PriceComparator.tsx",
-    3
+    2
    ],
    [
     "src/pages/orcamentos/Orcamentos.tsx",
-    3
-   ],
-   [
-    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     2
    ],
    [
@@ -134532,16 +134633,12 @@
     2
    ],
    [
-    "bun.lock",
-    2
+    "supabase/functions/xbz-sync-pedidos/index.ts",
+    1
    ],
    [
-    "package-lock.json",
-    2
-   ],
-   [
-    "package.json",
-    2
+    "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
+    1
    ],
    [
     "src/components/compras/NovaSolicitacaoModal.tsx",
@@ -134577,6 +134674,10 @@
    ],
    [
     "src/pages/negociacao-ia/NegociacaoIA.tsx",
+    1
+   ],
+   [
+    "src/pages/negociacao-ia/__tests__/estrategiaNegociacaoGrava.test.tsx",
     1
    ]
   ]

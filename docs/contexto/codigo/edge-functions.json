@@ -1574,7 +1574,7 @@
    "nome": "xbz-sync-pedidos",
    "entrada": "supabase/functions/xbz-sync-pedidos/index.ts",
    "arquivos": 1,
-   "linhas": 195,
+   "linhas": 217,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
