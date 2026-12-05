@@ -53,7 +53,7 @@
 | `weekly-summary-report` | `cotacoes`, `pedidos`, `solicitacoes`, `user_roles` |
 | `workflow-engine` | `workflow_approvals`, `workflow_edges`, `workflow_instances`, `workflow_logs`, `workflow_nodes` |
 | `xbz-proxy` | `xbz_carrinho_log`, `xbz_credentials` |
-| `xbz-sync-pedidos` | `system_alerts`, `xbz_credentials`, `xbz_pedido_status_history`, `xbz_pedidos` |
+| `xbz-sync-pedidos` | `system_alerts`, `tenants`, `xbz_credentials`, `xbz_pedido_status_history`, `xbz_pedidos` |
 
 ## Por tabela
 
@@ -91,7 +91,7 @@
 | `sso_configurations` | `scim-v2` |
 | `system_alerts` | `alert-dispatcher`, `health-dashboard`, `xbz-sync-pedidos` |
 | `telemetry_logs` | `telemetry` |
-| `tenants` | `receive-os-sync`, `spot-api`, `spot-proxy` |
+| `tenants` | `receive-os-sync`, `spot-api`, `spot-proxy`, `xbz-sync-pedidos` |
 | `user_roles` | `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
 | `user_tenants` | `erp-credential-encrypt`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `send-push-notification`, `spot-api`, `spot-proxy` |
 | `v_system_health_overview` | `health-dashboard` |
