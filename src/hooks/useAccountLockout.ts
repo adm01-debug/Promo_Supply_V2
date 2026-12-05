@@ -6,6 +6,10 @@ interface LockoutStatus {
   locked: boolean;
   remainingSeconds: number;
   lockedUntil?: string;
+  // A consulta ao servidor falhou: nao sabemos se a conta esta bloqueada. Antes
+  // isso virava `locked: false`, entao derrubar a RPC (rede, permissao, 500)
+  // liberava tentativa ilimitada -- o bloqueio era fail-open.
+  indisponivel?: boolean;
 }
 
 interface LockoutResult {
@@ -61,7 +65,7 @@ export const useAccountLockout = () => {
         // quem bloqueia e' o servidor, em `record_failed_login`. Declarar a
         // conta bloqueada aqui trancava o usuario legitimo por erro de rede.
         logger.error('Error checking lockout:', { error: error });
-        return { locked: false, remainingSeconds: 0 };
+        return { locked: false, remainingSeconds: 0, indisponivel: true };
       }
 
       const result = data as { locked: boolean; remaining_seconds: number; locked_until?: string };
@@ -79,7 +83,7 @@ export const useAccountLockout = () => {
       return status;
     } catch (error) {
       logger.error('Error checking lockout:', { error: error });
-      return { locked: false, remainingSeconds: 0 };
+      return { locked: false, remainingSeconds: 0, indisponivel: true };
     }
   }, []);
 
