@@ -420,7 +420,7 @@
    "modulo": "components/compras",
    "arquivos": 106,
    "testes": 49,
-   "linhas": 26890,
+   "linhas": 26911,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2373,7 +2373,7 @@
    "modulo": "features/solicitacoes",
    "arquivos": 8,
    "testes": 13,
-   "linhas": 973,
+   "linhas": 981,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6224,7 +6224,7 @@
    "modulo": "pages/solicitacoes",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 773,
+   "linhas": 781,
    "itens_menu": [
     "Solicitações"
    ],
@@ -6327,7 +6327,8 @@
    ],
    "pacotes_externos": [
     "framer-motion",
-    "lucide-react"
+    "lucide-react",
+    "react-router-dom"
    ]
   },
   {

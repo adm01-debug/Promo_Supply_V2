@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `17a1ce355a` · branch `main` · 2026-12-05 09:33 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8856776761` · branch `main` · 2026-12-05 09:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -344,6 +344,7 @@
 - `log_security_event`
 - `maintain_monthly_partitions`
 - `pg_activity_watchdog`
+- `recalcular_solicitacao_ao_informar_valor`
 - `recalculate_all_solicitacao_cotacoes`
 - `recalculate_department_budgets`
 - `recalculate_saldo_comprometido`

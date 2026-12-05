@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `17a1ce355a` · branch `main` · 2026-12-05 09:33 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8856776761` · branch `main` · 2026-12-05 09:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -766,6 +766,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_workflow_approved_promotes_solicitacao | AFTER UPDATE OF STATUS | `approval_workflows` | `auto_transition_solicitacao_on_workflow_approved` | `NEW.status = 'approved'` |
 | trg_assign_numero_solicitacao | BEFORE INSERT | `solicitacoes` | `assign_numero_solicitacao` |  |
 | a1_guard_licitacao_lance | BEFORE INSERT OR UPDATE OR DELETE | `licitacao_lances` | `guard_licitacao_lance` |  |
+| b0_recalcular_ao_informar_valor | BEFORE UPDATE OF VALOR_ESTIMADO | `solicitacoes` | `recalcular_solicitacao_ao_informar_valor` |  |
 | trg_system_alerts_message | BEFORE INSERT | `system_alerts` | `tg_system_alerts_preenche_message` |  |
 | trg_validate_solicitacao_status | BEFORE UPDATE | `solicitacoes` | `validate_solicitacao_status_transition` |  |
 | trg_recalculate_qualification_score | AFTER INSERT OR UPDATE | `supplier_documents` | `trigger_recalculate_qualification_score` |  |
@@ -1020,7 +1021,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `agendado` | compara | `src/components/pagamentos/PagamentoMobileCard.tsx`<br>`src/pages/pagamentos/Pagamentos.tsx` |
 | `status` | `applied` | compara | `src/components/compras/contract/ContractDetailsTabs.tsx`<br>`supabase/functions/generate-contract-pdf/index.ts` |
 | `status` | `approved` | compara, escreve | `src/components/security/PasswordResetRequestsPanel.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/pages/aprovacoes/aprovacoesData.ts`<br>… +1 |
-| `status` | `aprovada` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>… +6 |
+| `status` | `aprovada` | compara, escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>… +7 |
 | `status` | `aprovado` | compara, escreve, filtra | `src/components/compras/OrderPreviewModal.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/usePagamentos.ts`<br>`src/pages/documentos/DocumentosFiscais.tsx`<br>… +2 |
 | `status` | `atencao` | compara, escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `status` | `ativo` | compara, escreve, filtra | `src/components/compras/ContractModal.tsx`<br>`src/components/compras/PriceComparator.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>`src/components/compras/SupplierBonificationsPanel.tsx`<br>… +17 |
@@ -1050,7 +1051,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `down` | compara | `src/components/ui/indicators/StepAndHealth.tsx` |
 | `status` | `draft` | compara, escreve | `src/components/compras/ContractModal.tsx`<br>`src/pages/sourcing/RFxDetails.tsx`<br>`src/pages/sourcing/Sourcing.tsx` |
 | `status` | `em_andamento` | compara, escreve | `src/pages/gerar-ordem/GerarOrdem.tsx`<br>`src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
-| `status` | `em_cotacao` | filtra | `src/pages/negociacao-ia/NegociacaoIA.tsx` |
+| `status` | `em_cotacao` | compara, filtra | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/pages/negociacao-ia/NegociacaoIA.tsx` |
 | `status` | `em_transito` | compara, escreve | `src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/hooks/useDevolucoes.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx` |
 | `status` | `empty` | compara, escreve | `src/pages/admin/DependencyHealth.tsx`<br>`supabase/functions/dependency-health/index.ts` |
 | `status` | `encerrada` | compara, escreve | `src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
@@ -1424,7 +1425,7 @@ _nenhum item encontrado_
   ```
 - **salvarValorDaCorrecao()** — `src/components/compras/NovaSolicitacaoModal.tsx`
   ```
-  if (!corrigindo) return; const valor = Number(valorCorrecao.replace(/\./g, '').replace(',', '.')); /* A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00. */ if (!Number.isFinite(valor) || valor <= 0) { toast.error('Informe um valor maior que zero.'); return; } setSalvandoValor(true); try { const { error } = await supabase .from('solicitacoes') .update({ valor_estimado: valor, triagem_motivo: null, triagem_em: null }) .eq('id', corrigindo.id); if (error) throw error; toast.success(' …
+  if (!corrigindo) return; /* "1.234,56" -> 1234.56. Remover o ponto antes da virgula virava 1,23456 */ /* (cerca de mil vezes menos que o valor digitado). */ const valor = Number(valorCorrecao.trim().replace(/\./g, '').replace(',', '.')); /* A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00. */ if (!Number.isFinite(valor) || valor <= 0) { toast.error('Informe um valor maior que zero.'); return; } setSalvandoValor(true); try { /* O banco decide a alçada no UPDATE (`b0_recalcular_ao_ …
   ```
 - **PriceComparator()** — `src/components/compras/PriceComparator.tsx`
   ```
@@ -3197,6 +3198,7 @@ _nenhum item encontrado_
 | como medir prazo, e a celula mostra "—" em vez de um numero inventado. | `src/pages/relatorios/RelatoriosCharts.tsx` |
 | Rate Limit Tab */} | `src/pages/seguranca/Seguranca.tsx` |
 | com id, e `produto` e' o titulo. Os demais recortes (status, tipo, prazo, | `src/pages/solicitacoes/Solicitacoes.tsx` |
+| pelo valor da URL apenas repetiria a condicao sobre a mesma pagina. | `src/pages/solicitacoes/Solicitacoes.tsx` |
 | Posicao no eixo Y (urgencia pelo prazo), em %. */ | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
 | dias ou mais no rodape). Item sem prazo fica numa faixa neutra, no meio. | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
 | * Validacao do lancamento. Antes daqui so titulo e data eram checados, e o | `src/pages/sourcing/RFxCreate.tsx` |
@@ -3286,5 +3288,4 @@ _nenhum item encontrado_
 | Deve estar no tenant corrente como admin ou coordinator (mesma regra da | `supabase/functions/punchout-encrypt/index.ts` |
 | M-05: rate limit por IP (webhooks anônimos). | `supabase/functions/punchout-receive/index.ts` |
 | The PunchOut shared secret must never be returned to the browser. | `supabase/functions/punchout-setup/index.ts` |
-| erro transitorio nao pode envenenar a chave, senao o retry do dispatcher | `supabase/functions/receive-os-sync/index.ts` |
-| … +29 linhas — lista completa em `context.json` | |
+| … +30 linhas — lista completa em `context.json` | |

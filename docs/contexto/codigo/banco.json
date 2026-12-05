@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 414,
+ "migrations": 415,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -275,6 +275,7 @@
   "normalize_email_lowercase",
   "normalize_phone_br",
   "pg_activity_watchdog",
+  "recalcular_solicitacao_ao_informar_valor",
   "recalculate_all_solicitacao_cotacoes",
   "recalculate_department_budgets",
   "recalculate_saldo_comprometido",
@@ -953,6 +954,13 @@
    "evento": "insert or update",
    "tabela": "solicitacoes",
    "funcao": "guard_solicitacao_escrita"
+  },
+  {
+   "nome": "b0_recalcular_ao_informar_valor",
+   "quando": "before",
+   "evento": "update of valor_estimado",
+   "tabela": "solicitacoes",
+   "funcao": "recalcular_solicitacao_ao_informar_valor"
   },
   {
    "nome": "solicitacoes_updated_at",
@@ -16018,6 +16026,7 @@
    ],
    "triggers": [
     "a0_guard_solicitacao_escrita",
+    "b0_recalcular_ao_informar_valor",
     "solicitacoes_updated_at",
     "trg_assign_numero_solicitacao",
     "trg_auto_approve_low_value",

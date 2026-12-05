@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "17a1ce355a3db8e66de06354283899640f6fcca5",
+  "commit": "8856776761242e71a7abe9c37d23cb699d3a64b6",
   "branch": "main",
-  "data_commit": "2026-12-05T06:32:28-03:00",
+  "data_commit": "2026-12-05T06:38:40-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "8856776",
+    "data": "2026-12-05",
+    "assunto": "fix(triagem): chave da listagem volta a bater com o prefetch (destrava #729) (#732)"
+   },
    {
     "sha": "17a1ce3",
     "data": "2026-12-05",
@@ -126,26 +131,21 @@
     "sha": "2d58939",
     "data": "2026-12-04",
     "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#718)"
-   },
-   {
-    "sha": "760d1ee",
-    "data": "2026-12-04",
-    "assunto": "fix(xbz): espera a XBZ por ate 50s em vez de 25s (#720)"
    }
   ],
-  "arquivos_mudados_7d": 392,
+  "arquivos_mudados_7d": 393,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 265
+    "mudancas": 266
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 175
+    "mudancas": 174
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -168,12 +168,12 @@
     "mudancas": 48
    },
    {
-    "pasta": "src/pages/catalogo-spot",
+    "pasta": "src/features/solicitacoes",
     "mudancas": 33
    },
    {
-    "pasta": "src/features/solicitacoes",
-    "mudancas": 32
+    "pasta": "src/pages/catalogo-spot",
+    "mudancas": 33
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 175
+    "mudancas": 174
    },
    {
     "arquivo": "AGENTS.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/hooks/useDevolucoes.ts",
@@ -246,6 +246,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/pendencias/_indice.md",
     "mudancas": 8
    },
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 8
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 304
+    "commits": 305
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 14
+    "commits": 13
    },
    {
     "autor": "dependabot[bot]",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1749,
+  "arquivos_total": 1750,
   "arquivos_codigo": 1079,
-  "linhas_codigo": 210376,
+  "linhas_codigo": 210413,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -334,7 +334,7 @@
   "hooks": 97,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 414,
+  "migrations": 415,
   "cron_jobs": 80,
   "testes": 416,
   "workflows": 15,
@@ -436,11 +436,11 @@
   },
   "src/components": {
    "arquivos": 309,
-   "linhas": 55685
+   "linhas": 55706
   },
   "src/features": {
    "arquivos": 113,
-   "linhas": 14453
+   "linhas": 14461
   },
   "src/hooks": {
    "arquivos": 119,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 42030
+   "linhas": 42038
   },
   "src/routes": {
    "arquivos": 2,
@@ -633,12 +633,12 @@
    "linhas": 690
   },
   {
-   "arquivo": "src/hooks/useExecutiveDashboardData.ts",
-   "linhas": 676
+   "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
+   "linhas": 687
   },
   {
-   "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
-   "linhas": 666
+   "arquivo": "src/hooks/useExecutiveDashboardData.ts",
+   "linhas": 676
   },
   {
    "arquivo": "src/hooks/useApprovalWorkflow.ts",

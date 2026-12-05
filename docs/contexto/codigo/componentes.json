@@ -1165,7 +1165,7 @@
     "NovaSolicitacaoModal"
    ],
    "export_default": null,
-   "linhas": 666,
+   "linhas": 687,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -5464,7 +5464,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 585,
+   "linhas": 593,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",

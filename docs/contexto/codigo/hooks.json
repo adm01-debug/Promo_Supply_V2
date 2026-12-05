@@ -626,7 +626,7 @@
     "useSolicitacoes",
     "useSolicitacoesKPIs"
    ],
-   "linhas": 563,
+   "linhas": 571,
    "dominio": "features/solicitacoes",
    "tabelas": [
     "approval_history",

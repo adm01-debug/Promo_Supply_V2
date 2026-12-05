@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(triagem): chave da listagem volta a bater com o prefetch (destrava #729) (#732)",
    "fix(alertas): watchdog compara heartbeat com o job casado pelo nome (#748)",
    "fix(alertas): mensagem nunca vazia e watchdog sem falso positivo de heartbeat (#733)",
    "fix: comparador de precos ignora cotacao fora da janela e usa a mais recente do fornecedor (#746)",
-   "fix: sugestao estrategica de negociacao e comparador passam a gravar a cotacao vencedora (#745)",
-   "feat: variacao de preco do dashboard executivo passa a usar as cotacoes reais (#744)"
+   "fix: sugestao estrategica de negociacao e comparador passam a gravar a cotacao vencedora (#745)"
   ]
  },
  "pr_template": null,

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "17a1ce355a3db8e66de06354283899640f6fcca5",
+  "sha": "8856776761242e71a7abe9c37d23cb699d3a64b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 09:33 UTC",
-  "files_total": 1750,
-  "code_files": 1574,
-  "code_lines": 255365,
+  "generated_at": "2026-12-05 09:50 UTC",
+  "files_total": 1751,
+  "code_files": 1575,
+  "code_lines": 255600,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ecf5976eb77077f2",
+ "facts_hash": "91c645ae22296015",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 509,
-   ".sql": 493,
+   ".sql": 494,
    ".tsx": 493,
    ".mjs": 71,
    ".py": 5,
@@ -18743,6 +18743,15 @@
     "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
    },
    {
+    "name": "b0_recalcular_ao_informar_valor",
+    "when": "BEFORE UPDATE OF VALOR_ESTIMADO",
+    "table": "solicitacoes",
+    "function": "recalcular_solicitacao_ao_informar_valor",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql"
+   },
+   {
     "name": "trg_system_alerts_message",
     "when": "BEFORE INSERT",
     "table": "system_alerts",
@@ -21470,6 +21479,32 @@
     "body": "BEGIN IF NEW.message IS NULL OR btrim(NEW.message) = '' THEN NEW.message := coalesce( nullif(btrim(coalesce(NEW.description, '')), ''), nullif(btrim(coalesce(NEW.title, '')), ''), NEW.alert_type ); END IF; RETURN NEW; END;",
     "raises": [],
     "tables": []
+   },
+   "recalcular_solicitacao_ao_informar_valor": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_piso numeric; v_centro numeric; v_aprovador uuid; v_total_etapas int; v_tenant uuid; v_workflow uuid; BEGIN IF NEW.valor_estimado IS NULL OR OLD.valor_estimado IS NOT NULL OR NEW.status IS DISTINCT FROM 'pendente' OR NEW.triagem_motivo IS NOT NULL THEN RETURN NEW; END IF; v_tenant := COALESCE( (SELECT t.id FROM public.tenants t WHERE t.id = NEW.tenant_id), (SELECT t.id FROM public.tenants t WHERE t.organization_id = COALESCE(NEW.organization_id, NEW.tenant_id) ORDER BY t.created_at LIMIT 1) ); SELECT min(r.valor_min) INTO v_piso FROM public.approval_rules r WHERE r.ativo AND ((v_tenant IS NOT NULL AND r.tenant_id = v_tenant) OR (NEW.organization_id IS NOT NULL AND r.organization_id …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "approval_rules",
+     "approval_steps",
+     "approval_workflows",
+     "cost_centers",
+     "notifications",
+     "profiles",
+     "tenants",
+     "user_tenants",
+     "v_aprovador",
+     "v_centro",
+     "v_piso",
+     "v_total_etapas",
+     "v_workflow"
+    ]
    },
    "execute_read_query": {
     "args": "p_sql text",
@@ -26394,6 +26429,7 @@
    "supabase/migrations/20261204160000_xbz_api_async.sql",
    "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
    "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
+   "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql",
    "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
    "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
@@ -35373,7 +35409,7 @@
   {
    "module": "src/components",
    "files": 309,
-   "lines": 55685,
+   "lines": 55706,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -35933,7 +35969,7 @@
   {
    "module": "src/features/solicitacoes",
    "files": 21,
-   "lines": 2374,
+   "lines": 2382,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -36428,7 +36464,7 @@
   {
    "module": "src/pages",
    "files": 188,
-   "lines": 42030,
+   "lines": 42038,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -37028,8 +37064,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 414,
-   "lines": 39147,
+   "files": 415,
+   "lines": 39345,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -44782,6 +44818,10 @@
    {
     "file": "src/pages/solicitacoes/Solicitacoes.tsx",
     "text": "com id, e `produto` e' o titulo. Os demais recortes (status, tipo, prazo,"
+   },
+   {
+    "file": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "text": "pelo valor da URL apenas repetiria a condicao sobre a mesma pagina."
    },
    {
     "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
@@ -53285,6 +53325,18 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "field": "status",
+    "value": "aprovada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "field": "status",
+    "value": "em_cotacao",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/compras/OrderPreviewModal.tsx",
     "field": "status",
     "value": "aprovado",
@@ -59536,7 +59588,7 @@
     "file": "src/components/compras/NovaSolicitacaoModal.tsx",
     "name": "salvarValorDaCorrecao",
     "params": "",
-    "body": "if (!corrigindo) return; const valor = Number(valorCorrecao.replace(/\\./g, '').replace(',', '.')); /* A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00. */ if (!Number.isFinite(valor) || valor <= 0) { toast.error('Informe um valor maior que zero.'); return; } setSalvandoValor(true); try { const { error } = await supabase .from('solicitacoes') .update({ valor_estimado: valor, triagem_motivo: null, triagem_em: null }) .eq('id', corrigindo.id); if (error) throw error; toast.success(' …"
+    "body": "if (!corrigindo) return; /* \"1.234,56\" -> 1234.56. Remover o ponto antes da virgula virava 1,23456 */ /* (cerca de mil vezes menos que o valor digitado). */ const valor = Number(valorCorrecao.trim().replace(/\\./g, '').replace(',', '.')); /* A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00. */ if (!Number.isFinite(valor) || valor <= 0) { toast.error('Informe um valor maior que zero.'); return; } setSalvandoValor(true); try { /* O banco decide a alçada no UPDATE (`b0_recalcular_ao_ …"
    },
    {
     "file": "src/components/compras/PriceComparator.tsx",
@@ -82848,6 +82900,15 @@
     "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
    },
    {
+    "name": "b0_recalcular_ao_informar_valor",
+    "when": "BEFORE UPDATE OF VALOR_ESTIMADO",
+    "table": "solicitacoes",
+    "function": "recalcular_solicitacao_ao_informar_valor",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql"
+   },
+   {
     "name": "trg_system_alerts_message",
     "when": "BEFORE INSERT",
     "table": "system_alerts",
@@ -85576,6 +85637,32 @@
     "raises": [],
     "tables": []
    },
+   "recalcular_solicitacao_ao_informar_valor": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_piso numeric; v_centro numeric; v_aprovador uuid; v_total_etapas int; v_tenant uuid; v_workflow uuid; BEGIN IF NEW.valor_estimado IS NULL OR OLD.valor_estimado IS NOT NULL OR NEW.status IS DISTINCT FROM 'pendente' OR NEW.triagem_motivo IS NOT NULL THEN RETURN NEW; END IF; v_tenant := COALESCE( (SELECT t.id FROM public.tenants t WHERE t.id = NEW.tenant_id), (SELECT t.id FROM public.tenants t WHERE t.organization_id = COALESCE(NEW.organization_id, NEW.tenant_id) ORDER BY t.created_at LIMIT 1) ); SELECT min(r.valor_min) INTO v_piso FROM public.approval_rules r WHERE r.ativo AND ((v_tenant IS NOT NULL AND r.tenant_id = v_tenant) OR (NEW.organization_id IS NOT NULL AND r.organization_id …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "approval_rules",
+     "approval_steps",
+     "approval_workflows",
+     "cost_centers",
+     "notifications",
+     "profiles",
+     "tenants",
+     "user_tenants",
+     "v_aprovador",
+     "v_centro",
+     "v_piso",
+     "v_total_etapas",
+     "v_workflow"
+    ]
+   },
    "execute_read_query": {
     "args": "p_sql text",
     "returns": "jsonb",
@@ -87752,6 +87839,24 @@
      "PARCIAL": [
       "compara:src/components/compras/KanbanBoard.tsx"
      ],
+     "aprovada": [
+      "compara:src/components/compras/NovaSolicitacaoModal.tsx",
+      "compara:src/features/pedidos/hooks/usePedidos.ts",
+      "compara:src/features/solicitacoes/fluxoAprovacao.ts",
+      "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
+      "compara:src/pages/gerar-ordem/GerarOrdem.tsx",
+      "compara:src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
+      "compara:supabase/functions/weekly-report/index.ts",
+      "compara:supabase/migrations/20260315150651_927a71bc-ebad-480f-b1c4-efe83c949cc4.sql",
+      "compara:supabase/migrations/20260512140447_e400c3b4-3bd7-46e3-927b-7002ba410886.sql",
+      "escreve:src/features/aprovacoes/decidirSolicitacao.ts",
+      "escreve:src/features/cotacoes/hooks/useCotacoes.ts",
+      "escreve:src/pages/devolucoes/DevolucoesModals.tsx"
+     ],
+     "em_cotacao": [
+      "compara:src/components/compras/NovaSolicitacaoModal.tsx",
+      "filtra:src/pages/negociacao-ia/NegociacaoIA.tsx"
+     ],
      "aprovado": [
       "compara:src/components/compras/OrderPreviewModal.tsx",
       "compara:src/components/pedidos/PedidoMobileCard.tsx",
@@ -87970,19 +88075,6 @@
      "down": [
       "compara:src/components/ui/indicators/StepAndHealth.tsx"
      ],
-     "aprovada": [
-      "compara:src/features/pedidos/hooks/usePedidos.ts",
-      "compara:src/features/solicitacoes/fluxoAprovacao.ts",
-      "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
-      "compara:src/pages/gerar-ordem/GerarOrdem.tsx",
-      "compara:src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
-      "compara:supabase/functions/weekly-report/index.ts",
-      "compara:supabase/migrations/20260315150651_927a71bc-ebad-480f-b1c4-efe83c949cc4.sql",
-      "compara:supabase/migrations/20260512140447_e400c3b4-3bd7-46e3-927b-7002ba410886.sql",
-      "escreve:src/features/aprovacoes/decidirSolicitacao.ts",
-      "escreve:src/features/cotacoes/hooks/useCotacoes.ts",
-      "escreve:src/pages/devolucoes/DevolucoesModals.tsx"
-     ],
      "read": [
       "compara:src/features/layout/components/chat/MessageBubble.tsx",
       "escreve:src/features/layout/components/SupplierChat.tsx"
@@ -88170,9 +88262,6 @@
      "rascunho": [
       "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
       "escreve:supabase/functions/punchout-receive/solicitation.ts"
-     ],
-     "em_cotacao": [
-      "filtra:src/pages/negociacao-ia/NegociacaoIA.tsx"
      ],
      "expired": [
       "compara:src/pages/portal-fornecedor/PortalFornecedor.tsx"
@@ -91119,6 +91208,7 @@
    "log_security_event",
    "maintain_monthly_partitions",
    "pg_activity_watchdog",
+   "recalcular_solicitacao_ao_informar_valor",
    "recalculate_all_solicitacao_cotacoes",
    "recalculate_department_budgets",
    "recalculate_saldo_comprometido",
@@ -103555,7 +103645,7 @@
   },
   "src/components/compras/NovaSolicitacaoModal.tsx": {
    "path": "src/components/compras/NovaSolicitacaoModal.tsx",
-   "lines": 666,
+   "lines": 687,
    "exports": [
     "interface AvisoAnexosNaoEnviados",
     "const resumoAnexosNaoEnviados",
@@ -103569,13 +103659,20 @@
     },
     {
      "table": "solicitacoes",
-     "op": "update"
+     "op": "select,update"
+    },
+    {
+     "table": "solicitacoes",
+     "op": "select"
     }
    ],
    "table_cols": {
     "solicitacoes": [
+     "categoria_id",
      "id",
-     "numero"
+     "numero",
+     "status",
+     "valor_estimado"
     ]
    },
    "rpc": [
@@ -103601,6 +103698,16 @@
      "field": "tipo",
      "value": "PE_LISO",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "aprovada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "em_cotacao",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -103616,7 +103723,7 @@
     {
      "name": "salvarValorDaCorrecao",
      "params": "",
-     "body": "if (!corrigindo) return; const valor = Number(valorCorrecao.replace(/\\./g, '').replace(',', '.')); /* A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00. */ if (!Number.isFinite(valor) || valor <= 0) { toast.error('Informe um valor maior que zero.'); return; } setSalvandoValor(true); try { const { error } = await supabase .from('solicitacoes') .update({ valor_estimado: valor, triagem_motivo: null, triagem_em: null }) .eq('id', corrigindo.id); if (error) throw error; toast.success(' …"
+     "body": "if (!corrigindo) return; /* \"1.234,56\" -> 1234.56. Remover o ponto antes da virgula virava 1,23456 */ /* (cerca de mil vezes menos que o valor digitado). */ const valor = Number(valorCorrecao.trim().replace(/\\./g, '').replace(',', '.')); /* A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00. */ if (!Number.isFinite(valor) || valor <= 0) { toast.error('Informe um valor maior que zero.'); return; } setSalvandoValor(true); try { /* O banco decide a alçada no UPDATE (`b0_recalcular_ao_ …"
     }
    ],
    "side_effects": [
@@ -111263,7 +111370,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 563,
+   "lines": 571,
    "exports": [
     "type CostCenter",
     "type Solicitacao",
@@ -123590,7 +123697,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 585,
+   "lines": 593,
    "exports": [
     "default Solicitacoes"
    ],
@@ -123601,7 +123708,8 @@
     }
    ],
    "rule_comments": [
-    "com id, e `produto` e' o titulo. Os demais recortes (status, tipo, prazo,"
+    "com id, e `produto` e' o titulo. Os demais recortes (status, tipo, prazo,",
+    "pelo valor da URL apenas repetiria a condicao sobre a mesma pagina."
    ],
    "percents": [
     "// ao SQL com `gte/lte` apagaria 97% da lista."
@@ -133446,6 +133554,10 @@
    "path": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
    "lines": 83
   },
+  "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql": {
+   "path": "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql",
+   "lines": 198
+  },
   "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql": {
    "path": "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
    "lines": 132
@@ -134022,10 +134134,23 @@
   }
  },
  "git": {
-  "sha": "17a1ce355a3db8e66de06354283899640f6fcca5",
+  "sha": "8856776761242e71a7abe9c37d23cb699d3a64b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "8856776",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(triagem): chave da listagem volta a bater com o prefetch (destrava #729) (#732)",
+    "files": [
+     "src/components/compras/NovaSolicitacaoModal.tsx",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx",
+     "src/pages/solicitacoes/Solicitacoes.tsx",
+     "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql"
+    ]
+   },
    {
     "sha": "17a1ce3",
     "date": "2026-12-05",
@@ -134371,19 +134496,6 @@
      "src/pages/relatorios/RelatoriosCharts.tsx",
      "src/pages/sourcing/AuctionRoom.tsx"
     ]
-   },
-   {
-    "sha": "c1f27d9",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(financeiro): credito do fornecedor e orcamento liberam o comprometido (#702)",
-    "files": [
-     "AGENTS.md",
-     "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
-     "src/lib/__tests__/saldoComprometidoFornecedor.test.ts",
-     "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql",
-     "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -134393,7 +134505,7 @@
    ],
    [
     "AGENTS.md",
-    9
+    8
    ],
    [
     "supabase/functions/_shared/xbz_client.ts",
@@ -134406,6 +134518,10 @@
    [
     "src/pages/orcamentos/Orcamentos.tsx",
     3
+   ],
+   [
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    2
    ],
    [
     "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
@@ -134428,6 +134544,22 @@
     2
    ],
    [
+    "src/components/compras/NovaSolicitacaoModal.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx",
+    1
+   ],
+   [
+    "src/pages/solicitacoes/Solicitacoes.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
     1
    ],
@@ -134445,26 +134577,6 @@
    ],
    [
     "src/pages/negociacao-ia/NegociacaoIA.tsx",
-    1
-   ],
-   [
-    "src/pages/negociacao-ia/__tests__/estrategiaNegociacaoGrava.test.tsx",
-    1
-   ],
-   [
-    "src/components/compras/executive/PriceVarianceAnalysis.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/usePriceVariance.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/usePriceVariance.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useAccountLockout.test.tsx",
     1
    ]
   ]

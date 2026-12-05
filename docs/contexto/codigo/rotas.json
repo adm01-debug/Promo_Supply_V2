@@ -2095,6 +2095,7 @@
     "useQueryClient",
     "useRealtimeSubscription",
     "useRef",
+    "useSearchParams",
     "useSensor",
     "useSensors",
     "useSolicitacoes",
