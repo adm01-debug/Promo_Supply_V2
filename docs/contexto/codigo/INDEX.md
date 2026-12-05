@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `07698bdb7e89a4eb145c9311220a12948a3a55e0` (2026-12-05T19:34:35-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d0b017b0e41f32abc606c35d4a8ea218b5204c3` (2026-12-05T19:34:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1005), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1006), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1755 |
-| arquivos_codigo | 1082 |
-| linhas_codigo | 210838 |
+| arquivos_total | 1756 |
+| arquivos_codigo | 1083 |
+| linhas_codigo | 210998 |
 | rotas | 57 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 147 |
 | migrations | 416 |
 | cron_jobs | 80 |
-| testes | 418 |
+| testes | 419 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (215), src/pages (80), src/features (33)
 - hooks: src/hooks (64), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (307), co-localizado (*.test) (51), outro (49)
+- testes: co-localizado (__tests__) (308), co-localizado (*.test) (51), outro (49)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -71,17 +71,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 1 | 6 |
-| components/compras | 0 | 1 | 107 | 85 | 9 | 60 |
+| components/compras | 0 | 1 | 107 | 85 | 9 | 61 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 9 | 13 | 1 | 10 |
 | components/security | 0 | 0 | 16 | 9 | 3 | 18 |
 | components/ui | 0 | 0 | 61 | 12 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 5 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 1 | 4 |
-| features/layout | 0 | 0 | 33 | 82 | 9 | 56 |
+| features/layout | 0 | 0 | 33 | 82 | 9 | 57 |
 | features/solicitacoes | 0 | 0 | 8 | 13 | 1 | 13 |
 | hooks | 0 | 0 | 65 | 64 | 7 | 62 |
-| lib | 0 | 0 | 35 | 62 | 8 | 52 |
+| lib | 0 | 0 | 35 | 62 | 8 | 53 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 10 | 11 | 14 | 8 | 11 | 24 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
@@ -90,7 +90,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/catalogo-spot | 0 | 0 | 6 | 10 | 4 | 1 |
 | pages/catalogo-xbz | 0 | 0 | 11 | 5 | 3 | 0 |
 | pages/configuracoes | 1 | 1 | 1 | 11 | 1 | 13 |
-| pages/dashboard | 2 | 1 | 2 | 36 | 3 | 33 |
+| pages/dashboard | 2 | 1 | 2 | 36 | 3 | 34 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
 | pages/estoque | 1 | 1 | 1 | 5 | 1 | 8 |
 | pages/historico | 0 | 0 | 7 | 13 | 1 | 10 |
@@ -325,7 +325,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (166)
+- docs/qa/05-PROGRESSO.md (164)
 - AGENTS.md (70)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
@@ -410,6 +410,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `1d0b017` fix(compras): insights do dashboard calculam compliance e economia reais (#774)
+- 2026-12-05 `8cd19ad` fix(compras): clima de compras mede economia real e variacao contra 30 dias (#773)
 - 2026-12-05 `07698bd` fix(executivo): tira os numeros inventados dos insights e liga os botoes as rotas (#772)
 - 2026-12-05 `57cf158` fix(executivo): avisa quando o painel mostra um recorte em vez do total (#761)
 - 2026-12-05 `8482a95` fix(punchout): 'Testar Setup' valida o handshake e mostra o SetupRequest real (#760)
@@ -423,8 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `17a1ce3` fix(alertas): watchdog compara heartbeat com o job casado pelo nome (#748)
 - 2026-12-05 `ed2e0d3` fix(alertas): mensagem nunca vazia e watchdog sem falso positivo de heartbeat (#733)
 - 2026-12-05 `25bdcff` fix: comparador de precos ignora cotacao fora da janela e usa a mais recente do fornecedor (#746)
-- 2026-12-05 `3210bcb` fix: sugestao estrategica de negociacao e comparador passam a gravar a cotacao vencedora (#745)
-- 2026-12-05 `50de047` feat: variacao de preco do dashboard executivo passa a usar as cotacoes reais (#744)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

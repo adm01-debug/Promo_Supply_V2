@@ -330,7 +330,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 86,
+   "usado_por": 87,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -339,6 +339,7 @@
     "src/components/compras/ContractDetailsModal.tsx",
     "src/components/compras/ContractModal.tsx",
     "src/components/compras/CostCenterPerformanceAnalysis.tsx",
+    "src/components/compras/DashboardInsights.tsx",
     "src/components/compras/DemandPredictionPanel.tsx",
     "src/components/compras/FiltrosAvancados.tsx",
     "src/components/compras/NovaSolicitacaoModal.tsx",
@@ -360,8 +361,7 @@
     "src/components/security/PermissionGate.tsx",
     "src/components/security/PermissionMatrix.tsx",
     "src/features/auth/components/ProtectedRoute.tsx",
-    "src/features/cotacoes/hooks/useCotacoes.ts",
-    "src/features/layout/components/AdvancedSearch.tsx"
+    "src/features/cotacoes/hooks/useCotacoes.ts"
    ],
    "coberto_por_testes": 5
   },

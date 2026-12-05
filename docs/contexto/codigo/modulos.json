@@ -136,6 +136,7 @@
     "sourcing_invitations",
     "sourcing_projects",
     "sourcing_responses",
+    "supplier_documents",
     "tenants",
     "user_filter_preferences",
     "user_roles",
@@ -419,8 +420,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 107,
-   "testes": 50,
-   "linhas": 27062,
+   "testes": 51,
+   "linhas": 27147,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -587,6 +588,7 @@
     "sourcing_projects",
     "sourcing_responses",
     "supplier_bonifications",
+    "supplier_documents",
     "supplier_qualification_scores",
     "system_alerts",
     "tenants",
@@ -658,6 +660,7 @@
      "solicitacoes",
      "sourcing_projects",
      "supplier_bonifications",
+     "supplier_documents",
      "supplier_qualification_scores"
     ],
     "rpcs": [
@@ -2196,6 +2199,7 @@
     "sourcing_invitations",
     "sourcing_projects",
     "sourcing_responses",
+    "supplier_documents",
     "system_alerts",
     "tenants",
     "user_filter_preferences",
@@ -3230,6 +3234,7 @@
     "sourcing_invitations",
     "sourcing_projects",
     "sourcing_responses",
+    "supplier_documents",
     "tenants",
     "user_filter_preferences",
     "user_roles",
@@ -4661,6 +4666,7 @@
     "sourcing_invitations",
     "sourcing_projects",
     "sourcing_responses",
+    "supplier_documents",
     "user_filter_preferences",
     "user_roles",
     "user_tenants",

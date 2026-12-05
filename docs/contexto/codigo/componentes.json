@@ -727,12 +727,16 @@
     "DashboardInsights"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 234,
    "dominio": "components/compras",
    "hooks_locais": [
+    "useAuth",
     "useDashboardKPIs"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "fornecedores",
+    "supplier_documents"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -1350,7 +1354,7 @@
     "PurchaseClimateWidget"
    ],
    "export_default": null,
-   "linhas": 279,
+   "linhas": 313,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"

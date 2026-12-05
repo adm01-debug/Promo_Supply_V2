@@ -9487,7 +9487,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 27,
+   "usada_no_front": 28,
    "usada_em_edges": [
     "guided-buying-ai"
    ],
@@ -18691,7 +18691,7 @@
     "updated_at": "string",
     "uploaded_by": "string | null"
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,

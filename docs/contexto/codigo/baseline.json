@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "07698bdb7e89a4eb145c9311220a12948a3a55e0",
+  "commit": "1d0b017b0e41f32abc606c35d4a8ea218b5204c3",
   "branch": "main",
-  "data_commit": "2026-12-05T19:34:35-03:00",
+  "data_commit": "2026-12-05T19:34:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1d0b017",
+    "data": "2026-12-05",
+    "assunto": "fix(compras): insights do dashboard calculam compliance e economia reais (#774)"
+   },
+   {
+    "sha": "8cd19ad",
+    "data": "2026-12-05",
+    "assunto": "fix(compras): clima de compras mede economia real e variacao contra 30 dias (#773)"
+   },
    {
     "sha": "07698bd",
     "data": "2026-12-05",
@@ -121,31 +131,21 @@
     "sha": "02fb870",
     "data": "2026-12-05",
     "assunto": "fix: unifica formatadores de moeda do export e do historico de precos (HIG-08) (#736)"
-   },
-   {
-    "sha": "76ade17",
-    "data": "2026-12-05",
-    "assunto": "docs(pendencias): registra a auditoria byte a byte das branches (#735)"
-   },
-   {
-    "sha": "046110c",
-    "data": "2026-12-05",
-    "assunto": "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#734)"
    }
   ],
-  "arquivos_mudados_7d": 400,
+  "arquivos_mudados_7d": 402,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 275
+    "mudancas": 277
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 166
+    "mudancas": 164
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 67
+    "mudancas": 66
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 166
+    "mudancas": 164
    },
    {
     "arquivo": "AGENTS.md",
@@ -274,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/catalogo-spot/useSpotCatalog.ts",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/ci/README.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
     "mudancas": 6
    }
   ],
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1755,
-  "arquivos_codigo": 1082,
-  "linhas_codigo": 210838,
+  "arquivos_total": 1756,
+  "arquivos_codigo": 1083,
+  "linhas_codigo": 210998,
   "rotas": 57,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 147,
   "migrations": 416,
   "cron_jobs": 80,
-  "testes": 418,
+  "testes": 419,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 103
@@ -435,8 +435,8 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 311,
-   "linhas": 55918
+   "arquivos": 312,
+   "linhas": 56074
   },
   "src/features": {
    "arquivos": 113,
@@ -444,7 +444,7 @@
   },
   "src/hooks": {
    "arquivos": 119,
-   "linhas": 20594
+   "linhas": 20598
   },
   "src/i18n": {
    "arquivos": 3,

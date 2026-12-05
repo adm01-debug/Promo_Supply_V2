@@ -1183,6 +1183,7 @@
     "sourcing_events",
     "sourcing_invitations",
     "sourcing_responses",
+    "supplier_documents",
     "user_filter_preferences",
     "user_roles",
     "user_tenants"
