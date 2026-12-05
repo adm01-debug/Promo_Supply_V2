@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { openExternalUrl } from '@/lib/security';
 import { mensagemDeErroDaEdge } from '@/lib/invokeEdge';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -143,8 +142,14 @@ const PunchOutCatalogs = () => {
     }
   };
 
-  const handleLaunch = async (catalogId: string) => {
+  // O setup nao tem como "abrir" o fornecedor: o handshake cXML termina quando o
+  // fornecedor devolve o navegador para `punchout-receive`. Antes abriamos
+  // `setup_url?hook=<cookie>`, URL inventada que nenhum fornecedor entende.
+  const [handshake, setHandshake] = useState<{ xml: string; catalogo: string } | null>(null);
+
+  const handleLaunch = async (catalogId: string, nomeFornecedor?: string) => {
     try {
+      setSaving(true);
       const { data, error } = await supabase.functions.invoke('punchout-setup', {
         body: { 
           catalog_id: catalogId,
@@ -152,14 +157,25 @@ const PunchOutCatalogs = () => {
         }
       });
 
-      if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao iniciar a sessão PunchOut."));
+      if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao iniciar a sess?o PunchOut."));
+      if (!data?.setup_xml) throw new Error("A edge punchout-setup n?o devolveu o XML de SetupRequest.");
 
-      toast.success("Sessão PunchOut iniciada");
-      if (data.mock_redirect) {
-        openExternalUrl(data.mock_redirect);
-      }
+      setHandshake({ xml: data.setup_xml, catalogo: nomeFornecedor ?? 'Fornecedor' });
+      toast.success("SetupRequest gerado ? envie ao fornecedor para validar o handshake");
     } catch (err: unknown) {
       toast.error("Erro ao iniciar PunchOut: " + (err as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const copiarSetup = async () => {
+    if (!handshake) return;
+    try {
+      await navigator.clipboard.writeText(handshake.xml);
+      toast.success("XML copiado");
+    } catch {
+      toast.error("N?o foi poss?vel copiar o XML ? selecione o texto manualmente");
     }
   };
 
@@ -206,7 +222,7 @@ const PunchOutCatalogs = () => {
                     </span>
                   </TableCell>
                   <TableCell className="text-right space-x-2">
-                    <Button variant="outline" size="sm" onClick={() => handleLaunch(cat.id)}>
+                    <Button variant="outline" size="sm" onClick={() => handleLaunch(cat.id, cat.fornecedores?.razao_social)}>
                       <ExternalLink className="h-4 w-4 mr-2" /> Testar Setup
                     </Button>
                     <Button variant="ghost" size="sm" onClick={() => openEdit(cat)}>
@@ -287,6 +303,26 @@ const PunchOutCatalogs = () => {
             <Button onClick={handleSave} disabled={saving}>
               {saving ? "Salvando..." : (editing ? "Salvar alterações" : "Criar catálogo")}
             </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!handshake} onOpenChange={(v) => { if (!v) setHandshake(null); }}>
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>Handshake PunchOut ? {handshake?.catalogo}</DialogTitle>
+            <DialogDescription>
+              Envie este <code>PunchOutSetupRequest</code> para o endpoint configurado no cat?logo.
+              A sess?o s? ? considerada aberta quando o fornecedor devolve o navegador para a nossa
+              URL de retorno; se o fornecedor responder com erro, corrija identity/segredo e teste de novo.
+            </DialogDescription>
+          </DialogHeader>
+          <pre className="max-h-80 overflow-auto rounded-md bg-muted p-3 text-xs whitespace-pre-wrap break-all">
+            {handshake?.xml}
+          </pre>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setHandshake(null)}>Fechar</Button>
+            <Button onClick={copiarSetup}>Copiar XML</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
