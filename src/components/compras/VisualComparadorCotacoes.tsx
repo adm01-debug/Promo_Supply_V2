@@ -1,4 +1,3 @@
-import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Scale, 
@@ -57,6 +56,7 @@ import {
   PieChart as RechartsPieChart,
   Pie
 } from "recharts";
+import { useState, useMemo, useCallback } from "react";
 import { cn, formatCurrency } from "@/lib/utils";
 import { RadarTab, BarsTab, PrazoTab, ScoresTab, TableTab } from "./visual-comparador/ComparadorCharts";
 
@@ -72,6 +72,12 @@ interface Cotacao {
   total: number;
   alerta?: string;
   rating?: number;
+}
+
+interface ParecerCompra {
+  fornecedor: string;
+  rationale: string;
+  confidence: number;
 }
 
 interface VisualComparadorCotacoesProps {
@@ -92,10 +98,6 @@ export function VisualComparadorCotacoes({ cotacoes, quantidade, onSelecionar }:
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("radar");
-  const [decisionSupport, setDecisionSupport] = useState<{ rationale: string, confidence: number } | null>({
-    rationale: "O Fornecedor A apresenta o melhor TCO devido à isenção de frete e prazo de pagamento estendido, compensando o valor unitário 2% superior.",
-    confidence: 94
-  });
 
   // Calculate scores and best values
   const analysis = useMemo(() => {
@@ -150,6 +152,48 @@ export function VisualComparadorCotacoes({ cotacoes, quantidade, onSelecionar }:
     };
   }, [cotacoes, quantidade]);
 
+
+  // Parecer de compra: derivado dos precos e prazos realmente cotados, sem
+  // fornecedor de exemplo nem confianca inventada.
+  const parecer = useMemo<ParecerCompra | null>(() => {
+    if (!analysis || cotacoes.length === 0) return null;
+    const melhor = cotacoes.find((c) => c.id === analysis.bestOverall);
+    if (!melhor) return null;
+
+    const maisBarata = cotacoes.find((c) => c.id === analysis.bestPrice);
+    const maisRapida = cotacoes.find((c) => c.id === analysis.bestDelivery);
+    const score = analysis.scores.find((s) => s.id === melhor.id)?.score ?? 0;
+    const partes: string[] = [];
+
+    if (maisBarata && maisBarata.id !== melhor.id) {
+      const dif = maisBarata.total - melhor.total;
+      const pct = maisBarata.total > 0 ? (dif / maisBarata.total) * 100 : 0;
+      partes.push(
+        `custa ${formatCurrency(dif)} (${pct.toFixed(1)}%) acima da proposta mais barata, compensado por prazo e disponibilidade`,
+      );
+    } else {
+      partes.push('tem o menor custo total entre as propostas');
+    }
+
+    if (maisRapida && maisRapida.id !== melhor.id) {
+      partes.push(
+        `entrega ${melhor.prazoEntrega - maisRapida.prazoEntrega} dia(s) depois de ${maisRapida.fornecedor}, a mais rápida`,
+      );
+    } else {
+      partes.push('é também a proposta com menor prazo de entrega');
+    }
+
+    if (melhor.quantidadeDisponivel < quantidade) {
+      partes.push(`cobre apenas ${melhor.quantidadeDisponivel} de ${quantidade} unidade(s) pedidas`);
+    }
+
+    const confianca = Math.max(0, Math.min(100, 50 + score / 2));
+    return {
+      fornecedor: melhor.fornecedor,
+      rationale: `${melhor.fornecedor} — ${partes.join('; ')}.`,
+      confidence: Math.round(confianca),
+    };
+  }, [analysis, cotacoes, quantidade]);
   const toggleSelection = (id: string) => {
     setSelectedIds(prev => 
       prev.includes(id) 
@@ -365,7 +409,7 @@ export function VisualComparadorCotacoes({ cotacoes, quantidade, onSelecionar }:
                   </TabsContent>
                   <TabsContent value="table" className="h-full mt-0 overflow-auto">
                     <div className="space-y-6 pb-20">
-                      {decisionSupport && (
+                      {parecer && (
                         <motion.div 
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -376,10 +420,10 @@ export function VisualComparadorCotacoes({ cotacoes, quantidade, onSelecionar }:
                           </div>
                           <div>
                             <div className="flex items-center gap-2 mb-1">
-                              <h4 className="text-sm font-bold text-violet-300 uppercase tracking-widest">IA Decision Support rationale</h4>
-                              <Badge variant="outline" className="text-[10px] border-violet-500/30 text-violet-400">CONFIDENCE: {decisionSupport.confidence}%</Badge>
+                              <h4 className="text-sm font-bold text-violet-300 uppercase tracking-widest">Parecer da comparação</h4>
+                              <Badge variant="outline" className="text-[10px] border-violet-500/30 text-violet-400">ADERÊNCIA: {parecer.confidence}%</Badge>
                             </div>
-                            <p className="text-xs text-zinc-400 leading-relaxed">{decisionSupport.rationale}</p>
+                            <p className="text-xs text-zinc-400 leading-relaxed">{parecer.rationale}</p>
                           </div>
                         </motion.div>
                       )}
