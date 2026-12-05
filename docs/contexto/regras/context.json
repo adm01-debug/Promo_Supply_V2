@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ed2e0d3b7639184bdf0b240fb032a7727994027d",
+  "sha": "17a1ce355a3db8e66de06354283899640f6fcca5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 08:53 UTC",
-  "files_total": 1749,
-  "code_files": 1573,
-  "code_lines": 254849,
+  "generated_at": "2026-12-05 09:33 UTC",
+  "files_total": 1750,
+  "code_files": 1574,
+  "code_lines": 255365,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "3e80653410abd4f1",
+ "facts_hash": "ecf5976eb77077f2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,8 +278,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 509,
+   ".sql": 493,
    ".tsx": 493,
-   ".sql": 492,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -18749,7 +18749,7 @@
     "function": "tg_system_alerts_preenche_message",
     "condition": "",
     "each": "row",
-    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+    "src": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql"
    },
    {
     "name": "trg_validate_solicitacao_status",
@@ -21464,7 +21464,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
+    "src": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN IF NEW.message IS NULL OR btrim(NEW.message) = '' THEN NEW.message := coalesce( nullif(btrim(coalesce(NEW.description, '')), ''), nullif(btrim(coalesce(NEW.title, '')), ''), NEW.alert_type ); END IF; RETURN NEW; END;",
@@ -26395,6 +26395,7 @@
    "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
    "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
    "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
+   "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -31041,6 +31042,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_alerts_batch",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_alerts_batch",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql"
    },
    {
     "kind": "revoke",
@@ -37011,8 +37028,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 413,
-   "lines": 38631,
+   "files": 414,
+   "lines": 39147,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -60982,6 +60999,14 @@
     "line": "v_lease interval := interval '10 minutes';"
    },
    {
+    "file": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
+    "line": "AND created_at < now() - interval '2 hours';"
+   },
+   {
+    "file": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
+    "line": "v_lease interval := interval '10 minutes';"
+   },
+   {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
     "line": "DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';"
    },
@@ -82829,7 +82854,7 @@
     "function": "tg_system_alerts_preenche_message",
     "condition": "",
     "each": "row",
-    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+    "src": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql"
    },
    {
     "name": "trg_validate_solicitacao_status",
@@ -85544,7 +85569,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
+    "src": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN IF NEW.message IS NULL OR btrim(NEW.message) = '' THEN NEW.message := coalesce( nullif(btrim(coalesce(NEW.description, '')), ''), nullif(btrim(coalesce(NEW.title, '')), ''), NEW.alert_type ); END IF; RETURN NEW; END;",
@@ -95611,6 +95636,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_alerts_batch",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_alerts_batch",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql"
    },
    {
     "kind": "revoke",
@@ -133409,6 +133450,14 @@
    "path": "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
    "lines": 132
   },
+  "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql": {
+   "path": "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
+   "lines": 516,
+   "temporal": [
+    "AND created_at < now() - interval '2 hours';",
+    "v_lease interval := interval '10 minutes';"
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -133973,10 +134022,20 @@
   }
  },
  "git": {
-  "sha": "ed2e0d3b7639184bdf0b240fb032a7727994027d",
+  "sha": "17a1ce355a3db8e66de06354283899640f6fcca5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "17a1ce3",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): watchdog compara heartbeat com o job casado pelo nome (#748)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql"
+    ]
+   },
    {
     "sha": "ed2e0d3",
     "date": "2026-12-05",
@@ -134325,16 +134384,6 @@
      "supabase/migrations/20261204021000_saldo_comprometido_fornecedor.sql",
      "supabase/migrations/20261204022000_orcamento_libera_comprometido.sql"
     ]
-   },
-   {
-    "sha": "ae6ca12",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(db): cancela os 16 fluxos criados pelo fuzz test (DDL) (#710)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261203020000_cancela_fluxos_criados_pelo_fuzz_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -134379,6 +134428,10 @@
     2
    ],
    [
+    "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
     1
    ],
@@ -134412,10 +134465,6 @@
    ],
    [
     "src/hooks/__tests__/useAccountLockout.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useAccountLockout.ts",
     1
    ]
   ]

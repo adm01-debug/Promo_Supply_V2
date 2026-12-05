@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ed2e0d3b76` · branch `main` · 2026-12-05 08:53 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `17a1ce355a` · branch `main` · 2026-12-05 09:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2218,6 +2218,8 @@ _nenhum item encontrado_
 | `-- transacao do PostgREST tem statement_timeout=8s, entao o loop era cancelado` | `supabase/migrations/20261204160000_xbz_api_async.sql` |
 | `AND created_at < now() - interval '2 hours';` | `supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql` |
 | `v_lease interval := interval '10 minutes';` | `supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql` |
+| `AND created_at < now() - interval '2 hours';` | `supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql` |
+| `v_lease interval := interval '10 minutes';` | `supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ed2e0d3b7639184bdf0b240fb032a7727994027d` (2026-12-05T05:52:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `17a1ce355a3db8e66de06354283899640f6fcca5` (2026-12-05T06:32:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1002), SQL (492), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1002), SQL (493), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1748 |
+| arquivos_total | 1749 |
 | arquivos_codigo | 1079 |
 | linhas_codigo | 210376 |
 | rotas | 56 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 97 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 413 |
+| migrations | 414 |
 | cron_jobs | 80 |
 | testes | 416 |
 | workflows | 15 |
@@ -325,8 +325,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (175)
-- AGENTS.md (67)
-- src/integrations/supabase/types.ts (19)
+- AGENTS.md (68)
+- src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - bun.lock (14)
 - package.json (13)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `17a1ce3` fix(alertas): watchdog compara heartbeat com o job casado pelo nome (#748)
 - 2026-12-05 `ed2e0d3` fix(alertas): mensagem nunca vazia e watchdog sem falso positivo de heartbeat (#733)
 - 2026-12-05 `25bdcff` fix: comparador de precos ignora cotacao fora da janela e usa a mais recente do fornecedor (#746)
 - 2026-12-05 `3210bcb` fix: sugestao estrategica de negociacao e comparador passam a gravar a cotacao vencedora (#745)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `02fb870` fix: unifica formatadores de moeda do export e do historico de precos (HIG-08) (#736)
 - 2026-12-05 `76ade17` docs(pendencias): registra a auditoria byte a byte das branches (#735)
 - 2026-12-05 `046110c` fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#734)
-- 2026-12-05 `3d22f12` fix(pagamentos): credito de devolucao grava para todos os perfis e exclusao de pedido recusa checklist (#730)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

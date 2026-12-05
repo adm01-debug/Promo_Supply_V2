@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed2e0d3b7639184bdf0b240fb032a7727994027d",
+  "commit": "17a1ce355a3db8e66de06354283899640f6fcca5",
   "branch": "main",
-  "data_commit": "2026-12-05T05:52:57-03:00",
+  "data_commit": "2026-12-05T06:32:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "17a1ce3",
+    "data": "2026-12-05",
+    "assunto": "fix(alertas): watchdog compara heartbeat com o job casado pelo nome (#748)"
+   },
    {
     "sha": "ed2e0d3",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "760d1ee",
     "data": "2026-12-04",
     "assunto": "fix(xbz): espera a XBZ por ate 50s em vez de 25s (#720)"
-   },
-   {
-    "sha": "d1f5cb8",
-    "data": "2026-12-04",
-    "assunto": "fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)"
    }
   ],
-  "arquivos_mudados_7d": 391,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -152,12 +152,12 @@
     "mudancas": 71
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "AGENTS.md",
     "mudancas": 68
    },
    {
-    "pasta": "AGENTS.md",
-    "mudancas": 67
+    "pasta": "src/components/ui",
+    "mudancas": 68
    },
    {
     "pasta": "src/features/layout",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1748,
+  "arquivos_total": 1749,
   "arquivos_codigo": 1079,
   "linhas_codigo": 210376,
   "rotas": 56,
@@ -334,7 +334,7 @@
   "hooks": 97,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 413,
+  "migrations": 414,
   "cron_jobs": 80,
   "testes": 416,
   "workflows": 15,
