@@ -8918,6 +8918,7 @@ export type Database = {
           delegation_id: string
         }[]
       }
+      get_email_lockout_status: { Args: { _email: string }; Returns: Json }
       get_failed_login_count: {
         Args: { _email: string; _minutes?: number }
         Returns: number
