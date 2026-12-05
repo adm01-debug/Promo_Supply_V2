@@ -1266,11 +1266,11 @@
   {
    "arquivo": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
    "tipo": "unit",
-   "linhas": 118,
+   "linhas": 161,
    "testa": [
     "src/features/pedidos/hooks/usePedidos.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",

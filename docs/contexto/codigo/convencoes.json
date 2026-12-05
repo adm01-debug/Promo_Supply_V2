@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: lote de pedidos passa pela mesma matriz de transicao do status individual (#738)",
    "fix: unifica formatadores de moeda do export e do historico de precos (HIG-08) (#736)",
    "docs(pendencias): registra a auditoria byte a byte das branches (#735)",
    "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#734)",
-   "fix(pagamentos): credito de devolucao grava para todos os perfis e exclusao de pedido recusa checklist (#730)",
-   "docs(pendencias): fecha etapa-084/113/051 e registra a decisao das edges EDG-07a/b (#731)"
+   "fix(pagamentos): credito de devolucao grava para todos os perfis e exclusao de pedido recusa checklist (#730)"
   ]
  },
  "pr_template": null,

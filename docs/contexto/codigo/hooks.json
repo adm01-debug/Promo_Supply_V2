@@ -519,7 +519,7 @@
     "usePedidos",
     "usePedidosKPIs"
    ],
-   "linhas": 517,
+   "linhas": 530,
    "dominio": "features/pedidos",
    "tabelas": [
     "pedido_itens",

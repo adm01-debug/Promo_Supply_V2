@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "02fb870f2f6d62013f75889795ec0e17b283ad52",
+  "sha": "451f31d9056549986fd5e0f772d45596f530d016",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 05:39 UTC",
+  "generated_at": "2026-12-05 05:41 UTC",
   "files_total": 1743,
   "code_files": 1567,
-  "code_lines": 253695,
+  "code_lines": 253751,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c7d663463e4dc4dc",
+ "facts_hash": "cd1d723121343278",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35820,7 +35820,7 @@
   {
    "module": "src/features/pedidos",
    "files": 14,
-   "lines": 1579,
+   "lines": 1635,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -42103,6 +42103,10 @@
    },
    {
     "file": "src/features/pedidos/hooks/usePedidos.ts",
+    "msg": "${idsPermitidos.length} de ${ids.length} pedido(s) seguem para ${newStatus}; os demais nao aceitam essa transicao."
+   },
+   {
+    "file": "src/features/pedidos/hooks/usePedidos.ts",
     "msg": "Erro ao atualizar pedidos: "
    },
    {
@@ -42148,6 +42152,10 @@
    {
     "file": "src/features/pedidos/hooks/usePedidos.ts",
     "msg": "Só é possível gerar ordem de compra de uma solicitação aprovada"
+   },
+   {
+    "file": "src/features/pedidos/hooks/usePedidos.ts",
+    "msg": "Transicao invalida para ${newStatus}: nenhum dos pedidos selecionados pode mudar para este status."
    },
    {
     "file": "src/features/pedidos/hooks/usePedidos.ts",
@@ -66131,6 +66139,14 @@
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
     "name": "bulkUpdateStatus com todas as linhas afetadas comemora a contagem real"
+   },
+   {
+    "file": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+    "name": "bulkUpdateStatus recusa o lote inteiro quando nenhum pedido aceita a transicao"
+   },
+   {
+    "file": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+    "name": "bulkUpdateStatus envia ao banco apenas os pedidos com transicao permitida"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
@@ -110489,7 +110505,7 @@
   },
   "src/features/pedidos/hooks/usePedidos.ts": {
    "path": "src/features/pedidos/hooks/usePedidos.ts",
-   "lines": 517,
+   "lines": 530,
    "exports": [
     "type Pedido",
     "type PedidoItem",
@@ -110573,6 +110589,7 @@
    ],
    "errors": [
     "${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão.",
+    "${idsPermitidos.length} de ${ids.length} pedido(s) seguem para ${newStatus}; os demais nao aceitam essa transicao.",
     "Erro ao atualizar pedidos: ",
     "Erro ao atualizar: ",
     "Erro ao criar pedido: ",
@@ -110585,6 +110602,7 @@
     "Pedido não encontrado",
     "Pedido não foi atualizado: você não tem permissão para alterar este pedido.",
     "Só é possível gerar ordem de compra de uma solicitação aprovada",
+    "Transicao invalida para ${newStatus}: nenhum dos pedidos selecionados pode mudar para este status.",
     "Transição inválida: ${pedido.status} → ${newStatus}",
     "Você precisa estar logado em uma organização"
    ],
@@ -110642,8 +110660,11 @@
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx": {
    "path": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
-   "lines": 118,
+   "lines": 161,
    "is_test": true,
+   "rule_comments": [
+    "lote parcial nao pode ser celebrado como sucesso completo"
+   ],
    "doc": "TST-06 (etapa 281): o caminho de ESCRITA de usePedidos nunca era exercitado. O RLS filtra a linha em silencio (0 linhas, sem erro), entao updatePedido e bulkUpdateStatus comemoravam \"atualizado\" sem gravar nada.",
    "tests": [
     "usePedidos - escrita negada pelo RLS nao vira sucesso",
@@ -110651,7 +110672,9 @@
     "updatePedido com linha afetada continua atualizando",
     "bulkUpdateStatus sem nenhuma linha afetada falha e explica",
     "bulkUpdateStatus parcial avisa quantos ficaram de fora",
-    "bulkUpdateStatus com todas as linhas afetadas comemora a contagem real"
+    "bulkUpdateStatus com todas as linhas afetadas comemora a contagem real",
+    "bulkUpdateStatus recusa o lote inteiro quando nenhum pedido aceita a transicao",
+    "bulkUpdateStatus envia ao banco apenas os pedidos com transicao permitida"
    ]
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx": {
@@ -133670,10 +133693,21 @@
   }
  },
  "git": {
-  "sha": "02fb870f2f6d62013f75889795ec0e17b283ad52",
+  "sha": "451f31d9056549986fd5e0f772d45596f530d016",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "451f31d",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: lote de pedidos passa pela mesma matriz de transicao do status individual (#738)",
+    "files": [
+     "docs/auditoria-revalidacao-2026-11-29.md",
+     "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+     "src/features/pedidos/hooks/usePedidos.ts"
+    ]
+   },
    {
     "sha": "02fb870",
     "date": "2026-12-05",
@@ -134020,13 +134054,6 @@
     "author": "adm01-debug",
     "subject": "Merge pull request #700 from adm01-debug/claude/fix-oc-cotacao-vencedora-261203-1300",
     "files": []
-   },
-   {
-    "sha": "e2d3e5d",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "Merge pull request #699 from adm01-debug/claude/fix-oc-congelamento-fiscal-261203-1300",
-    "files": []
    }
   ],
   "hot_files": [
@@ -134040,7 +134067,7 @@
    ],
    [
     "docs/auditoria-revalidacao-2026-11-29.md",
-    2
+    3
    ],
    [
     "docs/pendencias/_indice.md",
@@ -134075,6 +134102,14 @@
     2
    ],
    [
+    "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+    1
+   ],
+   [
+    "src/features/pedidos/hooks/usePedidos.ts",
+    1
+   ],
+   [
     "src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts",
     1
    ],
@@ -134100,14 +134135,6 @@
    ],
    [
     "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
-    1
-   ],
-   [
-    "src/pages/admin/FiscalDashboard.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
     1
    ]
   ]

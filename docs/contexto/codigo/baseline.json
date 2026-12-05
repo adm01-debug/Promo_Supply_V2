@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "02fb870f2f6d62013f75889795ec0e17b283ad52",
+  "commit": "451f31d9056549986fd5e0f772d45596f530d016",
   "branch": "main",
-  "data_commit": "2026-12-05T02:39:17-03:00",
+  "data_commit": "2026-12-05T02:40:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "451f31d",
+    "data": "2026-12-05",
+    "assunto": "fix: lote de pedidos passa pela mesma matriz de transicao do status individual (#738)"
+   },
    {
     "sha": "02fb870",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "16be7dc",
     "data": "2026-12-03",
     "assunto": "fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)"
-   },
-   {
-    "sha": "e4ce092",
-    "data": "2026-12-03",
-    "assunto": "fix(cotacao): grava a quantidade cotada pelo fornecedor (#705)"
    }
   ],
-  "arquivos_mudados_7d": 369,
+  "arquivos_mudados_7d": 370,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 267
+    "mudancas": 265
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 186
+    "mudancas": 185
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -180,11 +180,11 @@
     "mudancas": 31
    },
    {
-    "pasta": "src/features/auth",
-    "mudancas": 28
+    "pasta": "src/features/pedidos",
+    "mudancas": 30
    },
    {
-    "pasta": "src/features/pedidos",
+    "pasta": "src/features/auth",
     "mudancas": 28
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 186
+    "mudancas": 185
    },
    {
     "arquivo": "AGENTS.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1742,
   "arquivos_codigo": 1074,
-  "linhas_codigo": 209721,
+  "linhas_codigo": 209777,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "src/features": {
    "arquivos": 112,
-   "linhas": 14207
+   "linhas": 14263
   },
   "src/hooks": {
    "arquivos": 117,
