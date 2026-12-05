@@ -100,6 +100,11 @@ export async function unregisterActiveSession(): Promise<void> {
   }
 }
 
+// 'supplier' e papel de portal (o fornecedor so enxerga os proprios dados): o
+// atalho de superusuario do admin nao pode atravessar essa fronteira.
+const pedePapelDeFornecedor = (requiredRole: AppRole | AppRole[]): boolean =>
+  (Array.isArray(requiredRole) ? requiredRole : [requiredRole]).includes('supplier');
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -429,9 +434,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const hasRole = useCallback((requiredRole: AppRole | AppRole[]): boolean => {
     if (!role) return false;
-    
-    // Admin has access to everything
-    if (role === 'admin') return true;
+
+    // Admin entra em tudo que a rota pede; o atalho so vale quando o papeis
+    // exigidos sao papeis do sistema. Rota que pede 'supplier' (portal) precisa
+    // barrar quem nao e fornecedor, mesmo admin.
+    if (role === 'admin' && !pedePapelDeFornecedor(requiredRole)) return true;
     
     if (Array.isArray(requiredRole)) {
       return requiredRole.includes(role);
