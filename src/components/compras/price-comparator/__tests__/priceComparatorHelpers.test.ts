@@ -182,4 +182,12 @@ describe('generateQuotesFromSuppliers com cotacoes registradas', () => {
     expect(r.quotes[0].unitPrice).toBe(100);
     expect(r.quotes[0].priceSource).toBe('contratado');
   });
+  it('usa a cotacao mais recente do fornecedor, nao a primeira que vier da API', () => {
+    const r = generateQuotesFromSuppliers(SUPPLIERS.slice(0, 1), PRODUCT, QTY, [], [
+      { fornecedor_id: 's1', valor_unitario: 88, prazo_entrega: 9, created_at: '2025-06-01T00:00:00Z' },
+      { fornecedor_id: 's1', valor_unitario: 95, prazo_entrega: 4, created_at: '2026-11-20T00:00:00Z' },
+    ]);
+    expect(r.quotes[0].unitPrice).toBe(95);
+    expect(r.quotes[0].deliveryDays).toBe(4);
+  });
 });
