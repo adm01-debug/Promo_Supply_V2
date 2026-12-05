@@ -1796,7 +1796,7 @@
    "modulo": "features/auth",
    "arquivos": 8,
    "testes": 8,
-   "linhas": 834,
+   "linhas": 841,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

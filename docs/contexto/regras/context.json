@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "6f7e1d66d17c26370689ff293901aa1f8cdb855c",
+  "sha": "045ff9896eac0cd7ad7789abba2bb9b0179cad27",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 06:09 UTC",
+  "generated_at": "2026-12-05 06:11 UTC",
   "files_total": 1743,
   "code_files": 1567,
-  "code_lines": 253750,
+  "code_lines": 253802,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c348922ab968a49a",
+ "facts_hash": "3f24477d504a2a0d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35564,7 +35564,7 @@
   {
    "module": "src/features/auth",
    "files": 16,
-   "lines": 2004,
+   "lines": 2056,
    "tables": [
     "active_sessions",
     "profiles",
@@ -44148,6 +44148,10 @@
    {
     "file": "src/features/auth/hooks/AuthContext.ts",
     "text": "verificado: o login ainda nao terminou e o app nao deve renderizar."
+   },
+   {
+    "file": "src/features/auth/hooks/useAuth.tsx",
+    "text": "atalho de superusuario do admin nao pode atravessar essa fronteira."
    },
    {
     "file": "src/features/auth/hooks/useAuth.tsx",
@@ -65047,6 +65051,18 @@
    {
     "file": "src/features/auth/__tests__/useAuth.test.tsx",
     "name": "nao avisa sessao expirada quando o proprio usuario clicou em sair"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.test.tsx",
+    "name": "useAuth - hasRole (L08 G13)"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.test.tsx",
+    "name": "admin entra em rota de papel do sistema"
+   },
+   {
+    "file": "src/features/auth/__tests__/useAuth.test.tsx",
+    "name": "admin nao vira fornecedor em rota que exige supplier"
    },
    {
     "file": "src/features/auth/schemas/__tests__/auth.schemas.test.ts",
@@ -109072,8 +109088,13 @@
   },
   "src/features/auth/__tests__/useAuth.test.tsx": {
    "path": "src/features/auth/__tests__/useAuth.test.tsx",
-   "lines": 125,
+   "lines": 170,
    "is_test": true,
+   "role_checks": [
+    "buyer",
+    "supplier",
+    "viewer"
+   ],
    "rule_comments": [
     "QA-043 (AUT-08): useAuth avisa quando a sessao expira, mas nao quando o"
    ],
@@ -109084,7 +109105,10 @@
     "should sign in successfully",
     "should sign out successfully",
     "avisa que a sessao expirou quando o SIGNED_OUT nao foi pedido pelo usuario",
-    "nao avisa sessao expirada quando o proprio usuario clicou em sair"
+    "nao avisa sessao expirada quando o proprio usuario clicou em sair",
+    "useAuth - hasRole (L08 G13)",
+    "admin entra em rota de papel do sistema",
+    "admin nao vira fornecedor em rota que exige supplier"
    ]
   },
   "src/features/auth/components/ProtectedRoute.tsx": {
@@ -109110,7 +109134,7 @@
   },
   "src/features/auth/hooks/useAuth.tsx": {
    "path": "src/features/auth/hooks/useAuth.tsx",
-   "lines": 509,
+   "lines": 516,
    "exports": [
     "const ACTIVE_SESSION_STORAGE_KEY",
     "function registerActiveSession",
@@ -109187,6 +109211,7 @@
     "admin"
    ],
    "rule_comments": [
+    "atalho de superusuario do admin nao pode atravessar essa fronteira.",
     "degradando como sempre degradou (papel nulo barra apenas as rotas com"
    ]
   },
@@ -133693,10 +133718,21 @@
   }
  },
  "git": {
-  "sha": "6f7e1d66d17c26370689ff293901aa1f8cdb855c",
+  "sha": "045ff9896eac0cd7ad7789abba2bb9b0179cad27",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "045ff98",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: admin nao entra em rota que exige papel de fornecedor (#739)",
+    "files": [
+     "docs/auditoria-revalidacao-2026-11-29.md",
+     "src/features/auth/__tests__/useAuth.test.tsx",
+     "src/features/auth/hooks/useAuth.tsx"
+    ]
+   },
    {
     "sha": "6f7e1d6",
     "date": "2026-12-05",
@@ -134043,30 +134079,16 @@
      "src/pages/cotacao/Cotacao.tsx",
      "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx"
     ]
-   },
-   {
-    "sha": "1d73ce2",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(leilao): regra do lance reverso passa a existir no banco (#701)",
-    "files": [
-     "AGENTS.md",
-     "src/components/licitacoes/ReverseAuctionRoom.tsx",
-     "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
-     "src/pages/licitacoes/Licitacoes.tsx",
-     "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
-     "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    9
+    8
    ],
    [
     "docs/auditoria-revalidacao-2026-11-29.md",
-    4
+    5
    ],
    [
     "supabase/functions/_shared/xbz_client.ts",
@@ -134109,6 +134131,14 @@
     2
    ],
    [
+    "src/features/auth/__tests__/useAuth.test.tsx",
+    1
+   ],
+   [
+    "src/features/auth/hooks/useAuth.tsx",
+    1
+   ],
+   [
     "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
     1
    ],
@@ -134130,14 +134160,6 @@
    ],
    [
     "src/lib/exportData.ts",
-    1
-   ],
-   [
-    "src/components/pagamentos/PagamentoDetailModal.tsx",
-    1
-   ],
-   [
-    "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
     1
    ]
   ]

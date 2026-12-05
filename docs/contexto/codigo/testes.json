@@ -1074,12 +1074,12 @@
   {
    "arquivo": "src/features/auth/__tests__/useAuth.test.tsx",
    "tipo": "unit",
-   "linhas": 125,
+   "linhas": 170,
    "testa": [
     "src/features/auth/index.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/features/auth/schemas/__tests__/auth.schemas.test.ts",

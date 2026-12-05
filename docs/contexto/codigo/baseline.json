@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f7e1d66d17c26370689ff293901aa1f8cdb855c",
+  "commit": "045ff9896eac0cd7ad7789abba2bb9b0179cad27",
   "branch": "main",
-  "data_commit": "2026-12-05T03:01:16-03:00",
+  "data_commit": "2026-12-05T03:01:21-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "045ff98",
+    "data": "2026-12-05",
+    "assunto": "fix: admin nao entra em rota que exige papel de fornecedor (#739)"
+   },
    {
     "sha": "6f7e1d6",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "3ba73c2",
     "data": "2026-12-03",
     "assunto": "fix(cron): alerta de vencimento ao financeiro do tenant e falha visivel (#706)"
-   },
-   {
-    "sha": "1cdcbbc",
-    "data": "2026-12-03",
-    "assunto": "fix(aprovacoes): escalonamento decidivel e executado no servidor (#709)"
    }
   ],
-  "arquivos_mudados_7d": 370,
+  "arquivos_mudados_7d": 371,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 264
+    "mudancas": 263
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 184
+    "mudancas": 183
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -180,12 +180,12 @@
     "mudancas": 31
    },
    {
-    "pasta": "src/features/pedidos",
+    "pasta": "src/features/auth",
     "mudancas": 30
    },
    {
-    "pasta": "src/features/auth",
-    "mudancas": 28
+    "pasta": "src/features/pedidos",
+    "mudancas": 30
    },
    {
     "pasta": "src/pages/gerar-ordem",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 184
+    "mudancas": 183
    },
    {
     "arquivo": "AGENTS.md",
@@ -242,6 +242,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/pendencias/_indice.md",
     "mudancas": 8
    },
@@ -270,15 +274,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 7
    },
    {
     "arquivo": "scripts/ci/paridade-migrations-banco.allowlist.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/features/auth/hooks/useAuth.tsx",
     "mudancas": 7
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/historico/HistoricoCompras.tsx",
     "mudancas": 7
    }
   ],
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1742,
   "arquivos_codigo": 1074,
-  "linhas_codigo": 209776,
+  "linhas_codigo": 209828,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "src/features": {
    "arquivos": 112,
-   "linhas": 14262
+   "linhas": 14314
   },
   "src/hooks": {
    "arquivos": 117,

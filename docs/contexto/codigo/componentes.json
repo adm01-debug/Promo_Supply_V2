@@ -3669,7 +3669,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 509,
+   "linhas": 516,
    "dominio": "features/auth",
    "hooks_locais": [],
    "tabelas": [

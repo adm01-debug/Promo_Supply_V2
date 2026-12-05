@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: admin nao entra em rota que exige papel de fornecedor (#739)",
    "fix: quebra ciclo de import do hook de solicitacoes (HIG-09) (#737)",
    "fix: lote de pedidos passa pela mesma matriz de transicao do status individual (#738)",
    "fix: unifica formatadores de moeda do export e do historico de precos (HIG-08) (#736)",
-   "docs(pendencias): registra a auditoria byte a byte das branches (#735)",
-   "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#734)"
+   "docs(pendencias): registra a auditoria byte a byte das branches (#735)"
   ]
  },
  "pr_template": null,
