@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10381a231541e87660dddd35f052ca9aa0c537b3` (2026-12-04T22:09:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7e8d549a444f5a7517900a87e4a33fc02b29cf37` (2026-12-04T22:09:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1741 |
 | arquivos_codigo | 1074 |
-| linhas_codigo | 209633 |
+| linhas_codigo | 209674 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -324,7 +324,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (192)
+- docs/qa/05-PROGRESSO.md (191)
 - AGENTS.md (65)
 - src/integrations/supabase/types.ts (19)
 - bun.lock (14)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `7e8d549` fix(fiscal): painel reconhece os status que o orquestrador grava e mostra o erro (#727)
 - 2026-12-04 `10381a2` fix(seguranca): outbox isolada por tenant e user_tenants sem escrita de cliente (#725)
 - 2026-12-04 `f602d0e` fix(xbz): transporte esperava a resposta do pg_net mas descartava o resultado (#726)
 - 2026-12-04 `551db92` fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#723)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `c1f27d9` fix(financeiro): credito do fornecedor e orcamento liberam o comprometido (#702)
 - 2026-12-03 `ae6ca12` fix(db): cancela os 16 fluxos criados pelo fuzz test (DDL) (#710)
 - 2026-12-03 `968176d` chore(deps): recharts 2.15 -> 3.11 (#711)
-- 2026-12-03 `0359be4` fix(alertas): pagamento vencido vai so ao financeiro do tenant (#707)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

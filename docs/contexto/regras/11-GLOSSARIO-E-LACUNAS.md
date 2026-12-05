@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `10381a2315` · branch `main` · 2026-12-05 01:18 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7e8d549a44` · branch `main` · 2026-12-05 01:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -283,7 +283,7 @@
 | status | valor `down` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/StepAndHealth.tsx` |
 | status | valor `read` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/layout/components/chat/MessageBubble.tsx`<br>`escreve:src/features/layout/components/SupplierChat.tsx` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/layout/components/SupplierChat.tsx` |
-| status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/features/layout/components/chat/ChatArea.tsx`<br>`escreve:src/features/layout/components/chat/MessageBubble.tsx` |
+| status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/FiscalDashboard.tsx`<br>`escreve:src/features/layout/components/chat/ChatArea.tsx`<br>`escreve:src/features/layout/components/chat/MessageBubble.tsx` |
 | status | valor `rejeitado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/fluxoAprovacao.ts` |
 | status | valor `pulado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/fluxoAprovacao.ts` |
 | status | valor `todas` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts` |

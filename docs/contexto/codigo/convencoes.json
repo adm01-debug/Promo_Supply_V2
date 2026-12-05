@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fiscal): painel reconhece os status que o orquestrador grava e mostra o erro (#727)",
    "fix(seguranca): outbox isolada por tenant e user_tenants sem escrita de cliente (#725)",
    "fix(xbz): transporte esperava a resposta do pg_net mas descartava o resultado (#726)",
    "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#723)",
-   "chore(deps): sobe React e React-DOM para 19 em conjunto (#722)",
-   "fix(rls): usuario troca tenant padrao e admin resolve alerta (UPDATE sem policy nao gravava) (#721)"
+   "chore(deps): sobe React e React-DOM para 19 em conjunto (#722)"
   ]
  },
  "pr_template": null,

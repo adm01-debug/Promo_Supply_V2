@@ -2365,11 +2365,11 @@
   {
    "arquivo": "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 96,
    "testa": [
     "src/pages/admin/FiscalDashboard.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/pages/admin/__tests__/HealthDashboard.test.tsx",

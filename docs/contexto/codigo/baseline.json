@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "10381a231541e87660dddd35f052ca9aa0c537b3",
+  "commit": "7e8d549a444f5a7517900a87e4a33fc02b29cf37",
   "branch": "main",
-  "data_commit": "2026-12-04T22:09:19-03:00",
+  "data_commit": "2026-12-04T22:09:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "7e8d549",
+    "data": "2026-12-04",
+    "assunto": "fix(fiscal): painel reconhece os status que o orquestrador grava e mostra o erro (#727)"
+   },
    {
     "sha": "10381a2",
     "data": "2026-12-04",
@@ -126,22 +131,17 @@
     "sha": "e2d3e5d",
     "data": "2026-12-03",
     "assunto": "Merge pull request #699 from adm01-debug/claude/fix-oc-congelamento-fiscal-261203-1300"
-   },
-   {
-    "sha": "cfe4156",
-    "data": "2026-12-03",
-    "assunto": "Merge pull request #698 from adm01-debug/claude/fix-seguranca-kpi-alerta-261203-1300"
    }
   ],
-  "arquivos_mudados_7d": 362,
+  "arquivos_mudados_7d": 364,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 271
+    "mudancas": 268
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 192
+    "mudancas": 191
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 29
+    "mudancas": 31
    },
    {
     "pasta": "src/features/auth",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 192
+    "mudancas": 191
    },
    {
     "arquivo": "AGENTS.md",
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1741,
   "arquivos_codigo": 1074,
-  "linhas_codigo": 209633,
+  "linhas_codigo": 209674,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 186,
-   "linhas": 41791
+   "linhas": 41832
   },
   "src/routes": {
    "arquivos": 2,

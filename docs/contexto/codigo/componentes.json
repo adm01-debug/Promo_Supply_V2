@@ -4286,7 +4286,7 @@
     "FiscalDashboard"
    ],
    "export_default": "FiscalDashboard",
-   "linhas": 187,
+   "linhas": 205,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "10381a231541e87660dddd35f052ca9aa0c537b3",
+  "sha": "7e8d549a444f5a7517900a87e4a33fc02b29cf37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 01:18 UTC",
+  "generated_at": "2026-12-05 01:21 UTC",
   "files_total": 1742,
   "code_files": 1566,
-  "code_lines": 253475,
+  "code_lines": 253516,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7bce784e1acf0014",
+ "facts_hash": "9f732528c0caf3e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36368,7 +36368,7 @@
   {
    "module": "src/pages",
    "files": 186,
-   "lines": 41791,
+   "lines": 41832,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -56298,31 +56298,25 @@
    {
     "file": "src/pages/admin/FiscalDashboard.tsx",
     "field": "status",
-    "value": "authorized",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/admin/FiscalDashboard.tsx",
-    "field": "status",
     "value": "pending",
     "kind": "compara"
    },
    {
     "file": "src/pages/admin/FiscalDashboard.tsx",
     "field": "status",
-    "value": "error",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/admin/FiscalDashboard.tsx",
-    "field": "status",
-    "value": "denied",
+    "value": "sent",
     "kind": "compara"
    },
    {
     "file": "src/pages/admin/FiscalDashboard.tsx",
     "field": "status",
     "value": "authorized",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/FiscalDashboard.tsx",
+    "field": "status",
+    "value": "failed",
     "kind": "compara"
    },
    {
@@ -71740,6 +71734,10 @@
    {
     "file": "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
     "name": "calcula autorizadas, pendentes, erros e latencia media real"
+   },
+   {
+    "file": "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
+    "name": "conta os status que o fiscal-orchestrator realmente grava (sent/failed)"
    },
    {
     "file": "src/pages/admin/__tests__/HealthDashboard.test.tsx",
@@ -87754,6 +87752,7 @@
       "compara:src/features/layout/components/SupplierChat.tsx"
      ],
      "sent": [
+      "compara:src/pages/admin/FiscalDashboard.tsx",
       "escreve:src/features/layout/components/chat/ChatArea.tsx",
       "escreve:src/features/layout/components/chat/MessageBubble.tsx"
      ],
@@ -87862,6 +87861,14 @@
      "authorized": [
       "compara:src/pages/admin/FiscalDashboard.tsx"
      ],
+     "failed": [
+      "compara:src/pages/admin/FiscalDashboard.tsx",
+      "compara:src/pages/admin/ScanRunsSlaCard.tsx",
+      "compara:supabase/functions/_shared/idempotency.ts",
+      "escreve:supabase/functions/_shared/idempotency.ts",
+      "escreve:supabase/functions/alert-dispatcher/dispatchStatus.ts",
+      "escreve:supabase/functions/punchout-receive/index.ts"
+     ],
      "denied": [
       "compara:src/pages/admin/FiscalDashboard.tsx"
      ],
@@ -87874,13 +87881,6 @@
      ],
      "auto_resolved": [
       "compara:src/pages/admin/HealthDashboard.tsx"
-     ],
-     "failed": [
-      "compara:src/pages/admin/ScanRunsSlaCard.tsx",
-      "compara:supabase/functions/_shared/idempotency.ts",
-      "escreve:supabase/functions/_shared/idempotency.ts",
-      "escreve:supabase/functions/alert-dispatcher/dispatchStatus.ts",
-      "escreve:supabase/functions/punchout-receive/index.ts"
      ],
      "negotiation": [
       "compara:src/pages/admin/SourcingPipeline.tsx"
@@ -97769,6 +97769,7 @@
     "kind": "status",
     "msg": "valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
+     "compara:src/pages/admin/FiscalDashboard.tsx",
      "escreve:src/features/layout/components/chat/ChatArea.tsx",
      "escreve:src/features/layout/components/chat/MessageBubble.tsx"
     ]
@@ -118267,7 +118268,7 @@
   },
   "src/pages/admin/FiscalDashboard.tsx": {
    "path": "src/pages/admin/FiscalDashboard.tsx",
-   "lines": 187,
+   "lines": 205,
    "exports": [
     "default FiscalDashboard"
    ],
@@ -118291,27 +118292,22 @@
    "status_values": [
     {
      "field": "status",
-     "value": "authorized",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
      "value": "pending",
      "kind": "compara"
     },
     {
      "field": "status",
-     "value": "error",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "denied",
+     "value": "sent",
      "kind": "compara"
     },
     {
      "field": "status",
      "value": "authorized",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "failed",
      "kind": "compara"
     },
     {
@@ -118741,12 +118737,13 @@
   },
   "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx": {
    "path": "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
-   "lines": 73,
+   "lines": 96,
    "is_test": true,
    "tests": [
     "KPIs do painel fiscal derivados de fiscal_events",
     "mostra ausencia de dados sem inventar SEFAZ online nem latencia fixa",
-    "calcula autorizadas, pendentes, erros e latencia media real"
+    "calcula autorizadas, pendentes, erros e latencia media real",
+    "conta os status que o fiscal-orchestrator realmente grava (sent/failed)"
    ]
   },
   "src/pages/admin/__tests__/HealthDashboard.test.tsx": {
@@ -133631,10 +133628,20 @@
   }
  },
  "git": {
-  "sha": "10381a231541e87660dddd35f052ca9aa0c537b3",
+  "sha": "7e8d549a444f5a7517900a87e4a33fc02b29cf37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "7e8d549",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(fiscal): painel reconhece os status que o orquestrador grava e mostra o erro (#727)",
+    "files": [
+     "src/pages/admin/FiscalDashboard.tsx",
+     "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx"
+    ]
+   },
    {
     "sha": "10381a2",
     "date": "2026-12-04",
@@ -133983,21 +133990,12 @@
      "supabase/functions/receive-os-sync/mapping.ts",
      "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql"
     ]
-   },
-   {
-    "sha": "c4b62be",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): AGENTS.md volta a dizer a verdade sobre o ledger de migrations (#696)",
-    "files": [
-     "AGENTS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    10
+    9
    ],
    [
     "supabase/functions/_shared/xbz_client.ts",
@@ -134040,6 +134038,14 @@
     2
    ],
    [
+    "src/pages/admin/FiscalDashboard.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
+    1
+   ],
+   [
     "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
     1
    ],
@@ -134065,14 +134071,6 @@
    ],
    [
     "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
-    1
-   ],
-   [
-    "tests-e2e/elite-validation.spec.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql",
     1
    ]
   ]
