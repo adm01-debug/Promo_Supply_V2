@@ -283,7 +283,8 @@ Deno.test({
     res.headers.get("access-control-allow-methods"),
     "GET, POST, PUT, PATCH, DELETE, OPTIONS",
   );
-  assertEquals(res.headers.get("vary"), "Origin");
+  // O gateway pode acrescentar Accept-Encoding ao Vary; exige-se o Origin.
+  assert(res.headers.get("vary")?.toLowerCase().includes("origin"));
 
   // Com Origin permitido (ALLOWED_ORIGINS) o header ecoa a propria origem.
   const origem = Deno.env.get("ALLOWED_ORIGINS")?.split(",")[0]?.trim();
