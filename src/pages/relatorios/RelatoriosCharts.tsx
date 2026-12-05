@@ -161,9 +161,21 @@ export const SavingsChart = ({ data, economiaPct }: { data: Stats['economiaMensa
       </Badge>
     </div>
     <div className="h-72">
-      <div className="flex items-center justify-center h-full text-muted-foreground text-[10px] font-bold uppercase tracking-widest opacity-50 italic">
-        Análise de Saving consolidada em tempo real
-      </div>
+      {data.length > 0 ? (
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={data}>
+            <CartesianGrid strokeDasharray="6 6" stroke="hsl(var(--border))" vertical={false} />
+            <XAxis dataKey="mes" axisLine={false} tickLine={false} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10, fontWeight: 'bold' }} />
+            <YAxis axisLine={false} tickLine={false} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10, fontWeight: 'bold' }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+            <Tooltip content={<CustomTooltip />} />
+            <Bar dataKey="economia" fill="#10b981" radius={[6, 6, 0, 0]} name="Economia" />
+          </BarChart>
+        </ResponsiveContainer>
+      ) : (
+        <div className="flex items-center justify-center h-full text-muted-foreground text-[10px] font-bold uppercase tracking-widest opacity-50 text-center px-6">
+          Nenhuma solicitação com valor aprovado menor que o estimado no período
+        </div>
+      )}
     </div>
   </Card>
 );
@@ -178,8 +190,24 @@ export const DistributionCharts = ({ distribuicaoTipo, distribuicaoStatus }: { d
         </div>
         <PieChartIcon className="w-5 h-5 text-muted-foreground/50" />
       </div>
-      <div className="h-72 flex items-center justify-center text-[10px] font-black uppercase tracking-widest opacity-30">
-        Gráficos Circulares Indisponíveis
+      <div className="h-72">
+        {distribuicaoTipo.length > 0 ? (
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie data={distribuicaoTipo} dataKey="value" nameKey="name" innerRadius={60} outerRadius={100} paddingAngle={3}>
+                {distribuicaoTipo.map((_, i) => (
+                  <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip content={<CustomTooltip />} />
+              <Legend wrapperStyle={{ fontSize: 10, textTransform: 'uppercase' }} />
+            </PieChart>
+          </ResponsiveContainer>
+        ) : (
+          <div className="flex items-center justify-center h-full text-[10px] font-black uppercase tracking-widest opacity-40 text-center px-6">
+            Nenhuma solicitação no período
+          </div>
+        )}
       </div>
     </Card>
 
@@ -191,8 +219,24 @@ export const DistributionCharts = ({ distribuicaoTipo, distribuicaoStatus }: { d
         </div>
         <PieChartIcon className="w-5 h-5 text-muted-foreground/50" />
       </div>
-      <div className="h-72 flex items-center justify-center text-[10px] font-black uppercase tracking-widest opacity-30">
-        Inteligência de Status em Processamento
+      <div className="h-72">
+        {distribuicaoStatus.length > 0 ? (
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie data={distribuicaoStatus} dataKey="value" nameKey="name" innerRadius={60} outerRadius={100} paddingAngle={3}>
+                {distribuicaoStatus.map((_, i) => (
+                  <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip content={<CustomTooltip />} />
+              <Legend wrapperStyle={{ fontSize: 10, textTransform: 'uppercase' }} />
+            </PieChart>
+          </ResponsiveContainer>
+        ) : (
+          <div className="flex items-center justify-center h-full text-[10px] font-black uppercase tracking-widest opacity-40 text-center px-6">
+            Nenhum pedido no período
+          </div>
+        )}
       </div>
     </Card>
   </div>
