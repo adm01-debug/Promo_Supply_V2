@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 import { useAuth } from "@/features/auth";
+import { useCotacoes } from "@/features/cotacoes";
 import { toast } from "@/lib/feedbackToast";
 import { format } from "date-fns/format";
 import { ptBR } from "date-fns/locale/pt-BR";
@@ -77,6 +78,20 @@ const NegociacaoIA = () => {
     },
     enabled: !!selectedSolicitacao,
   });
+
+  // QA J2-15: os cards da sugestao estrategica so gravavam a escolha no fluxo
+  // de Cotacao.tsx; aqui, sem onSelecionar, clicar nao marcava a vencedora.
+  const { selectCotacao } = useCotacoes(
+    selectedSolicitacao ? { solicitacao_id: selectedSolicitacao } : undefined,
+  );
+
+  const handleSelecionarEstrategia = useCallback(
+    async (cotacaoId: string, justificativa?: string) => {
+      const gravou = await selectCotacao(cotacaoId, justificativa);
+      if (gravou) queryClient.invalidateQueries({ queryKey: ["cotacoes-for-negotiation"] });
+    },
+    [selectCotacao, queryClient],
+  );
 
   // Fetch past analyses
   const { data: pastAnalyses = [] } = useQuery({
@@ -318,6 +333,7 @@ const NegociacaoIA = () => {
                             rating: (c as { fornecedor?: { avaliacao?: number } | null }).fornecedor?.avaliacao || 4.2
                           }))} 
                           quantidade={solicitacoes?.find(s => s.id === selectedSolicitacao)?.quantidade || 1} 
+                          onSelecionar={handleSelecionarEstrategia}
                         />
                       </div>
                     </motion.div>
