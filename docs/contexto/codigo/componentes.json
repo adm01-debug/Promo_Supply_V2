@@ -1280,7 +1280,7 @@
     "PriceComparator"
    ],
    "export_default": null,
-   "linhas": 557,
+   "linhas": 574,
    "dominio": "components/compras",
    "hooks_locais": [
     "useToast"
@@ -5176,10 +5176,11 @@
     "NegociacaoIA"
    ],
    "export_default": "NegociacaoIA",
-   "linhas": 691,
+   "linhas": 707,
    "dominio": "pages/negociacao-ia",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useCotacoes"
    ],
    "tabelas": [
     "cotacoes",

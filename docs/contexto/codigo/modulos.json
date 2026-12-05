@@ -420,7 +420,7 @@
    "modulo": "components/compras",
    "arquivos": 106,
    "testes": 49,
-   "linhas": 26862,
+   "linhas": 26879,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1940,7 +1940,8 @@
    },
    "importado_por_outros_modulos": [
     "pages/cotacao",
-    "pages/gerar-ordem"
+    "pages/gerar-ordem",
+    "pages/negociacao-ia"
    ],
    "depende_de_modulos": [
     "features/auth",
@@ -5375,16 +5376,18 @@
   {
    "modulo": "pages/negociacao-ia",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 691,
+   "testes": 1,
+   "linhas": 707,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
     "useAuth",
+    "useCotacoes",
     "useFeedback",
-    "useFeedbackPreferences"
+    "useFeedbackPreferences",
+    "useRealtimeSubscription"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -5393,6 +5396,7 @@
    ],
    "tabelas": [
     "active_sessions",
+    "audit_logs",
     "cotacoes",
     "fornecedores",
     "negotiation_analyses",
@@ -5402,7 +5406,8 @@
     "user_tenants"
    ],
    "rpcs": [
-    "current_tenant_id"
+    "current_tenant_id",
+    "generate_sequential_number"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -5433,6 +5438,7 @@
     "components/compras",
     "components/ui",
     "features/auth",
+    "features/cotacoes",
     "integrations/supabase",
     "lib"
    ],
