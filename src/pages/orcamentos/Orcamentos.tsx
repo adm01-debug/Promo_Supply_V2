@@ -1,8 +1,7 @@
 import { useState, useMemo } from 'react';
 import { formatCurrency, formatCurrencyCompact } from '@/lib/utils';
-import { MainLayout } from '@/features/layout/components/MainLayout';
 import { ModuleErrorBoundary } from '@/features/layout/components/ModuleErrorBoundary';
-import { PageTransition } from '@/components/animations/MotionComponents';
+import { PageTransition } from '@/features/layout/transitions';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
