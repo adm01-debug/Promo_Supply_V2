@@ -22,6 +22,22 @@ interface SyncSummary {
   error?: string;
 }
 
+/**
+ * Marca o espelho como sincronizado agora sem reescrever pedido nenhum.
+ * `last_synced_at` e o heartbeat lido pelo `xbz_sync_watchdog`.
+ */
+async function touchSyncedAt(
+  admin: ReturnType<typeof serviceClient>,
+  tenantId: string,
+  logger: EdgeLogger,
+): Promise<void> {
+  const { error } = await admin
+    .from("xbz_pedidos")
+    .update({ last_synced_at: new Date().toISOString() })
+    .eq("tenant_id", tenantId);
+  if (error) logger.warn("falha ao registrar heartbeat da sync XBZ", { tenantId, message: error.message });
+}
+
 async function syncTenant(
   admin: ReturnType<typeof serviceClient>,
   tenantId: string,
@@ -38,7 +54,13 @@ async function syncTenant(
 
   const rows = normalizePedidos(tenantId, pedidos);
   summary.fetched = Array.isArray(pedidos) ? pedidos.length : 0;
-  if (rows.length === 0) return summary;
+  if (rows.length === 0) {
+    // Sincronizou e nao veio pedido novo: o dado espelhado continua novo.
+    // Sem isso o `xbz_sync_watchdog` (max(last_synced_at) > 2h) acusa sync parada
+    // numa conta sem movimento, e o alerta nunca sara sozinho.
+    await touchSyncedAt(admin, tenantId, logger);
+    return summary;
+  }
 
   // Estado anterior para detectar transições.
   const { data: previous } = await admin
