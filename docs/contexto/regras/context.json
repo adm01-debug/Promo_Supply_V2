@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "451f31d9056549986fd5e0f772d45596f530d016",
+  "sha": "6f7e1d66d17c26370689ff293901aa1f8cdb855c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 05:41 UTC",
+  "generated_at": "2026-12-05 06:09 UTC",
   "files_total": 1743,
   "code_files": 1567,
-  "code_lines": 253751,
+  "code_lines": 253750,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "cd1d723121343278",
+ "facts_hash": "c348922ab968a49a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35874,7 +35874,7 @@
   {
    "module": "src/features/solicitacoes",
    "files": 21,
-   "lines": 2375,
+   "lines": 2374,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -111015,7 +111015,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 564,
+   "lines": 563,
    "exports": [
     "type CostCenter",
     "type Solicitacao",
@@ -133693,10 +133693,20 @@
   }
  },
  "git": {
-  "sha": "451f31d9056549986fd5e0f772d45596f530d016",
+  "sha": "6f7e1d66d17c26370689ff293901aa1f8cdb855c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "6f7e1d6",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: quebra ciclo de import do hook de solicitacoes (HIG-09) (#737)",
+    "files": [
+     "docs/auditoria-revalidacao-2026-11-29.md",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts"
+    ]
+   },
    {
     "sha": "451f31d",
     "date": "2026-12-05",
@@ -134047,13 +134057,6 @@
      "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
      "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
     ]
-   },
-   {
-    "sha": "41a50a7",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "Merge pull request #700 from adm01-debug/claude/fix-oc-cotacao-vencedora-261203-1300",
-    "files": []
    }
   ],
   "hot_files": [
@@ -134062,12 +134065,16 @@
     9
    ],
    [
+    "docs/auditoria-revalidacao-2026-11-29.md",
+    4
+   ],
+   [
     "supabase/functions/_shared/xbz_client.ts",
     4
    ],
    [
-    "docs/auditoria-revalidacao-2026-11-29.md",
-    3
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    2
    ],
    [
     "docs/pendencias/_indice.md",
@@ -134131,10 +134138,6 @@
    ],
    [
     "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
     1
    ]
   ]

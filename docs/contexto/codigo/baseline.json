@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "451f31d9056549986fd5e0f772d45596f530d016",
+  "commit": "6f7e1d66d17c26370689ff293901aa1f8cdb855c",
   "branch": "main",
-  "data_commit": "2026-12-05T02:40:24-03:00",
+  "data_commit": "2026-12-05T03:01:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "6f7e1d6",
+    "data": "2026-12-05",
+    "assunto": "fix: quebra ciclo de import do hook de solicitacoes (HIG-09) (#737)"
+   },
    {
     "sha": "451f31d",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "1cdcbbc",
     "data": "2026-12-03",
     "assunto": "fix(aprovacoes): escalonamento decidivel e executado no servidor (#709)"
-   },
-   {
-    "sha": "16be7dc",
-    "data": "2026-12-03",
-    "assunto": "fix(devolucoes): devolucao sem empresa deixa de nascer orfa, com valor e zero itens (#708)"
    }
   ],
   "arquivos_mudados_7d": 370,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 265
+    "mudancas": 264
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 185
+    "mudancas": 184
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/features/solicitacoes",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/pages/catalogo-spot",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 185
+    "mudancas": 184
    },
    {
     "arquivo": "AGENTS.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/hooks/useApprovalWorkflow.ts",
@@ -270,6 +270,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 7
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/pages/historico/HistoricoCompras.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/pedidos/Pedidos.tsx",
     "mudancas": 7
    }
   ],
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1742,
   "arquivos_codigo": 1074,
-  "linhas_codigo": 209777,
+  "linhas_codigo": 209776,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "src/features": {
    "arquivos": 112,
-   "linhas": 14263
+   "linhas": 14262
   },
   "src/hooks": {
    "arquivos": 117,
@@ -822,7 +822,7 @@
   ],
   "arquivos_nao_lidos_por_tamanho": [],
   "env_usadas_nao_declaradas": [],
-  "ciclos_de_import": 2,
+  "ciclos_de_import": 1,
   "possiveis_segredos_no_codigo": [
    "scripts/ci/inventario-types/banco.unit.mjs:18",
    "scripts/ci/inventario-types/banco.unit.mjs:227",

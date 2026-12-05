@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: quebra ciclo de import do hook de solicitacoes (HIG-09) (#737)",
    "fix: lote de pedidos passa pela mesma matriz de transicao do status individual (#738)",
    "fix: unifica formatadores de moeda do export e do historico de precos (HIG-08) (#736)",
    "docs(pendencias): registra a auditoria byte a byte das branches (#735)",
-   "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#734)",
-   "fix(pagamentos): credito de devolucao grava para todos os perfis e exclusao de pedido recusa checklist (#730)"
+   "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#734)"
   ]
  },
  "pr_template": null,

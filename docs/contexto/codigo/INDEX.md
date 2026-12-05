@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `451f31d9056549986fd5e0f772d45596f530d016` (2026-12-05T02:40:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f7e1d66d17c26370689ff293901aa1f8cdb855c` (2026-12-05T03:01:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1742 |
 | arquivos_codigo | 1074 |
-| linhas_codigo | 209777 |
+| linhas_codigo | 209776 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -317,21 +317,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
 - arquivos_nao_lidos_por_tamanho: 0
 - env_usadas_nao_declaradas: 0
-- ciclos_de_import: 2
+- ciclos_de_import: 1
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ci/inventario-types/banco.unit.mjs:18, scripts/ci/inventario-types/banco.unit.mjs:227, scripts/ci/inventario-types/identidade.unit.mjs:285
 
 ## Grafo de código (graphify)
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (185)
+- docs/qa/05-PROGRESSO.md (184)
 - AGENTS.md (66)
 - src/integrations/supabase/types.ts (19)
 - bun.lock (14)
 - package.json (13)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - src/features/pedidos/hooks/usePedidos.ts (11)
-- src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (11)
 - src/hooks/useApprovalWorkflow.ts (10)
 - src/hooks/useDevolucoes.ts (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (10)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `6f7e1d6` fix: quebra ciclo de import do hook de solicitacoes (HIG-09) (#737)
 - 2026-12-05 `451f31d` fix: lote de pedidos passa pela mesma matriz de transicao do status individual (#738)
 - 2026-12-05 `02fb870` fix: unifica formatadores de moeda do export e do historico de precos (HIG-08) (#736)
 - 2026-12-05 `76ade17` docs(pendencias): registra a auditoria byte a byte das branches (#735)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `dc65ef9` fix(rls): usuario troca tenant padrao e admin resolve alerta (UPDATE sem policy nao gravava) (#721)
 - 2026-12-04 `2d58939` chore(db): sincronizar types.ts com o banco [auto] (#718)
 - 2026-12-04 `760d1ee` fix(xbz): espera a XBZ por ate 50s em vez de 25s (#720)
-- 2026-12-04 `d1f5cb8` fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 662,
- "arestas": 2958,
+ "arestas": 2957,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -166,20 +166,13 @@
   }
  ],
  "ciclos": {
-  "total": 2,
+  "total": 1,
   "maiores": [
    {
     "tamanho": 2,
     "arquivos": [
      "src/components/onboarding/OnboardingTour.tsx",
      "src/components/onboarding/tourStepDefinitions.ts"
-    ]
-   },
-   {
-    "tamanho": 2,
-    "arquivos": [
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "src/features/solicitacoes/index.ts"
     ]
    }
   ]
