@@ -1,4 +1,4 @@
-﻿import { useState, useMemo, lazy, Suspense } from "react";
+import { useState, useMemo, lazy, Suspense } from "react";
 import {
   BarChart3,
   TrendingUp,
@@ -12,7 +12,6 @@ import {
   Info
 } from "lucide-react";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -28,7 +27,6 @@ import { ptBR } from "date-fns/locale/pt-BR";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { taxaEntregaNoPrazo } from "@/components/compras/sla-analysis/slaAnalysisData";
 
@@ -134,6 +132,25 @@ const Relatorios = () => {
     peds.forEach(p => statusMap.set(p.status, (statusMap.get(p.status) || 0) + 1));
     const distribuicaoStatus = Array.from(statusMap, ([name, value]) => ({ name, value }));
 
+    // Economia por mes: (valor_estimado - valor_aprovado) das solicitacoes com
+    // valor aprovado, agrupada pelo mes de criacao. Antes o array era `[]` e o
+    // grafico nunca tinha o que desenhar.
+    const economiaMesMap = new Map<string, number>();
+    sols.forEach(s => {
+      const estimado = Number(s.valor_estimado) || 0;
+      const aprovado = Number(s.valor_aprovado) || 0;
+      if (!s.created_at || estimado <= 0 || aprovado <= 0 || estimado <= aprovado) return;
+      const key = format(parseISO(s.created_at), "MMM/yy", { locale: ptBR });
+      economiaMesMap.set(key, (economiaMesMap.get(key) || 0) + (estimado - aprovado));
+    });
+    const economiaMensal = Array.from(economiaMesMap, ([mes, economia]) => ({ mes, economia }));
+
+    // Mix de suprimentos: solicitacao por tipo (a categoria oficial ainda nao
+    // esta preenchida nas solicitacoes), para nao exibir pizza vazia.
+    const tipoMap = new Map<string, number>();
+    sols.forEach(s => tipoMap.set(s.tipo || "nao informado", (tipoMap.get(s.tipo || "nao informado") || 0) + 1));
+    const distribuicaoTipo = Array.from(tipoMap, ([name, value]) => ({ name, value }));
+
     const supplierPerformance = forns.map(f => {
        const relatedPeds = peds.filter(p => p.fornecedor_id === f.id);
        return {
@@ -153,8 +170,8 @@ const Relatorios = () => {
       totalVolume, totalPedidos, economiaTotal, economiaPct,
       fornAtivos: forns.length,
       fornBemAvaliados: forns.filter(f => (f.avaliacao || 0) >= 4).length,
-      volumeMensal, economiaMensal: [], // Logic simplified for brevity
-      distribuicaoStatus, distribuicaoTipo: [],
+      volumeMensal, economiaMensal,
+      distribuicaoStatus, distribuicaoTipo,
       fornecedorPerformance: supplierPerformance
     };
   }, [pedidos, solicitacoes, fornecedores]);
@@ -250,6 +267,12 @@ const Relatorios = () => {
                        </Card>
                     </div>
                   </div>
+
+                  <DistributionCharts
+                    distribuicaoTipo={stats.distribuicaoTipo}
+                    distribuicaoStatus={stats.distribuicaoStatus}
+                  />
+
                   <LazyReportPanel><SLABySupplierAnalysis /></LazyReportPanel>
                 </TabsContent>
 
