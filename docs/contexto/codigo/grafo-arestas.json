@@ -1722,6 +1722,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/features/auth/index.ts",
    "src/features/layout/components/search/SearchEmptyState.tsx",
    "src/features/layout/components/search/SearchResultsList.tsx",
    "src/features/layout/components/search/searchConfig.ts",
@@ -1729,6 +1730,8 @@
    "src/hooks/useRecentlyViewed.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
+   "src/lib/supabaseQuery.ts",
+   "src/lib/tenant.ts",
    "src/lib/utils.ts"
   ],
   "src/features/layout/components/AppSidebar.tsx": [

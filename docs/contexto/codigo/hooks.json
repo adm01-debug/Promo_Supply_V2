@@ -330,7 +330,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 84,
+   "usado_por": 85,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -361,7 +361,7 @@
     "src/components/security/PermissionMatrix.tsx",
     "src/features/auth/components/ProtectedRoute.tsx",
     "src/features/cotacoes/hooks/useCotacoes.ts",
-    "src/features/layout/components/AppSidebar.tsx"
+    "src/features/layout/components/AdvancedSearch.tsx"
    ],
    "coberto_por_testes": 5
   },

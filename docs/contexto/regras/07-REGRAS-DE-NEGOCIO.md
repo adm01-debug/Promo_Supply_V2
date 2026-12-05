@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `045ff9896e` · branch `main` · 2026-12-05 06:11 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `6120a60481` · branch `main` · 2026-12-05 06:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2629,7 +2629,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4266 testes em 355 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4270 testes em 356 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2908,6 +2908,7 @@ _nenhum item encontrado_
 | `src/components/security/__tests__/MFASettings.saida.test.tsx` | 4 | MFASettings: a saida existe sempre que o portao estiver ligado · fator verificado com espelho em false ainda oferece Desativar · erro de leitura mostra erro, nunca  · sem fator nenhum a tela oferece ativar (e avisa que nao ha recuperacao) |
 | `src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx` | 4 | PasskeyManager - o que o usuario ve nao promete login sem senha · manda usar e-mail/senha e diz que a verificacao no servidor esta pendente · mantem o registro de passkey desabilitado enquanto o login nao funciona · nao afirma em nenhum lugar visivel que o usuario podera entrar sem senha |
 | `src/components/security/__tests__/permissionChanges.test.ts` | 4 | summarizePermissionChanges · agrupa inclusoes num unico upsert e remocoes por role · nao gera remocoes quando so ha inclusoes · devolve grupos vazios quando nao ha alteracoes |
+| `src/features/layout/components/__tests__/AdvancedSearch.atalho.test.tsx` | 4 | AdvancedSearch - filtro ilike e atalho (G3/G8) · Ctrl+K nao abre a busca avancada (atalho pertence ao CommandPalette) · Ctrl+Shift+K abre a busca avancada · escapa os curingas do termo antes de mandar para o filtro ilike |
 | `src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx` | 4 | ChatArea - nome acess\u00edvel dos controles s\u00f3-\u00edcone · nomeia as a\u00e7\u00f5es do cabe\u00e7alho do contato · nomeia as a\u00e7\u00f5es do compositor de mensagem · n\u00e3o deixa nenhum bot\u00e3o do chat sem nome acess\u00edvel |
 | `src/features/pedidos/__tests__/exclusaoPedido.test.ts` | 4 | regra de exclusao de pedido · libera so o que ainda nao entrou no ciclo de recebimento · bloqueia a selecao inteira quando um pedido em andamento esta junto · a mensagem de exclusao parcial diz quantos sobraram e por que |
 | `src/features/pedidos/hooks/__tests__/usePedidos.itensFalha.test.tsx` | 4 | usePedidos - pedido nao pode ficar sem itens (etapa 170) · avisa que os itens NAO foram gravados quando o banco recusa o insert · segue com sucesso quando os itens foram gravados · registra em log o pedido criado sem lista de itens |
@@ -2932,8 +2933,7 @@ _nenhum item encontrado_
 | `src/tests/contracts.test.ts` | 4 | NegotiationContract should validate correct payloads · NegotiationContract should reject invalid UUIDs · NegotiationContract should reject empty cotacoes · NegotiationContract should reject payload without solicitacao |
 | `supabase/functions/_shared/validation.error_response.test.ts` | 4 | errorResponse:  · errorResponse:  · errorResponse: unauthorized e sessao invalida virem 401 · errorResponse: demais categorias seguem iguais |
 | `tests-e2e/critical-flows.spec.ts` | 4 | Freight Quest - Fluxos de Negócio · Processo de Compras e Dashboard · Validação de Contratos e Compliance · Resiliência da UI em Erros de Rede |
-| `tests-e2e/dashboard-ui.spec.ts` | 4 | Dashboard & Compras Interface · Dashboard e widgets renderizam na rota raiz · System Theme Toggle · Mobile Responsiveness Check |
-| … +55 linhas — lista completa em `context.json` | | |
+| … +56 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

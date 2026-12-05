@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "045ff9896eac0cd7ad7789abba2bb9b0179cad27",
+  "commit": "6120a604812f7866309ba133767a5bee51779e12",
   "branch": "main",
-  "data_commit": "2026-12-05T03:01:21-03:00",
+  "data_commit": "2026-12-05T03:58:34-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "6120a60",
+    "data": "2026-12-05",
+    "assunto": "fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)"
+   },
    {
     "sha": "045ff98",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "0359be4",
     "data": "2026-12-03",
     "assunto": "fix(alertas): pagamento vencido vai so ao financeiro do tenant (#707)"
-   },
-   {
-    "sha": "3ba73c2",
-    "data": "2026-12-03",
-    "assunto": "fix(cron): alerta de vencimento ao financeiro do tenant e falha visivel (#706)"
    }
   ],
-  "arquivos_mudados_7d": 371,
+  "arquivos_mudados_7d": 373,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 263
+    "mudancas": 262
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 183
+    "mudancas": 182
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -156,12 +156,12 @@
     "mudancas": 68
    },
    {
-    "pasta": "AGENTS.md",
-    "mudancas": 66
+    "pasta": "src/features/layout",
+    "mudancas": 67
    },
    {
-    "pasta": "src/features/layout",
-    "mudancas": 65
+    "pasta": "AGENTS.md",
+    "mudancas": 66
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 183
+    "mudancas": 182
    },
    {
     "arquivo": "AGENTS.md",
@@ -222,12 +222,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
+    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "mudancas": 11
    },
    {
-    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "mudancas": 11
+    "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
+    "mudancas": 10
    },
    {
     "arquivo": "src/hooks/useApprovalWorkflow.ts",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1742,
-  "arquivos_codigo": 1074,
-  "linhas_codigo": 209828,
+  "arquivos_total": 1743,
+  "arquivos_codigo": 1075,
+  "linhas_codigo": 209967,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 147,
   "migrations": 412,
   "cron_jobs": 80,
-  "testes": 412,
+  "testes": 413,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 102
@@ -439,8 +439,8 @@
    "linhas": 55628
   },
   "src/features": {
-   "arquivos": 112,
-   "linhas": 14314
+   "arquivos": 113,
+   "linhas": 14453
   },
   "src/hooks": {
    "arquivos": 117,

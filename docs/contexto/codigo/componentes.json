@@ -3718,9 +3718,10 @@
     "AdvancedSearch"
    ],
    "export_default": "AdvancedSearch",
-   "linhas": 251,
+   "linhas": 273,
    "dominio": "features/layout",
    "hooks_locais": [
+    "useAuth",
     "useRecentlyViewed"
    ],
    "tabelas": [],

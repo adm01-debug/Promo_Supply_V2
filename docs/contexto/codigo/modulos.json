@@ -2037,8 +2037,8 @@
   {
    "modulo": "features/layout",
    "arquivos": 33,
-   "testes": 13,
-   "linhas": 5340,
+   "testes": 14,
+   "linhas": 5362,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
