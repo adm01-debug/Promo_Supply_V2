@@ -16,7 +16,8 @@ import {
   Timer,
   Eye,
   History,
-  Sparkles
+  Sparkles,
+  Zap
 } from "lucide-react";
 
 import { normalizeText } from "@/hooks/useFuseSearch";
@@ -54,6 +55,9 @@ import { cn, formatCurrency } from "@/lib/utils";
 import { useApprovalNotifications } from "@/hooks/useApprovalNotifications";
 import { useApprovalWorkflow, type ApprovalStep, type ApprovalWorkflowWithRelations } from "@/hooks/useApprovalWorkflow";
 import { toast } from "@/lib/feedbackToast";
+import { useAuth } from "@/features/auth";
+import { resolverTenantId } from "@/lib/tenant";
+import { useCallbackSemAlcada } from "@/hooks/useAlcadaSemRegra";
 import {
   PendingApprovalItem,
   SortOption,
@@ -92,6 +96,7 @@ export const PendingApprovalsList = () => {
     error: workflowError,
     fetchAllHistory,
     fetchPendingSteps,
+    fetchPendingWorkflows,
   } = useApprovalWorkflow();
   const [selectedApproval, setSelectedApproval] = useState<PendingApprovalItem | null>(null);
   const [rejectModalOpen, setRejectModalOpen] = useState(false);
@@ -103,6 +108,36 @@ export const PendingApprovalsList = () => {
   const [sortBy, setSortBy] = useState<SortOption>('prazo');
   const [filterStatus, setFilterStatus] = useState<FilterStatus>('all');
   const [loading, setLoading] = useState(false);
+  const { organizationId, tenantId } = useAuth();
+  const { reprocessarSemAprovador } = useCallbackSemAlcada();
+  const [reprocessando, setReprocessando] = useState(false);
+
+  // Workflows que entraram na fila sem etapa: a regra de alcada nao existia
+  // quando a solicitacao foi criada (ou a regra esta sem aprovador). Antes isso
+  // so aparecia na DLQ do navegador; agora fica visivel aqui e o admin resolve
+  // sem depender do navegador de quem criou.
+  const semAprovador = useMemo(() => {
+    const comEtapa = new Set(pendingSteps.map(s => s.workflow_id));
+    return allWorkflows.filter(w => w.status === 'pending' && w.total_etapas === 0 && !comEtapa.has(w.id));
+  }, [pendingSteps, allWorkflows]);
+
+  const handleReprocessar = async () => {
+    if (!organizationId) return;
+    setReprocessando(true);
+    try {
+      const criadas = await reprocessarSemAprovador(organizationId, resolverTenantId(tenantId, organizationId));
+      if (criadas > 0) {
+        toast.success(`${criadas} solicitacao(oes) agora tem aprovador designado`);
+        await fetchPendingWorkflows();
+      } else {
+        toast.error('Nenhuma regra de alcada aplicavel: cadastre a regra em Solicitacoes > Matriz de Aprovacao');
+      }
+    } catch {
+      toast.error('Nao foi possivel reprocessar as solicitacoes sem aprovador');
+    } finally {
+      setReprocessando(false);
+    }
+  };
 
   // Map pendingSteps to the format expected by the UI
   const approvals: PendingApprovalItem[] = useMemo(() => {
@@ -287,6 +322,35 @@ export const PendingApprovalsList = () => {
 
   return (
     <Card className="p-6">
+      {semAprovador.length > 0 && (
+        <div
+          role="alert"
+          data-testid="aprovacao-sem-aprovador"
+          className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-warning/40 bg-warning/10 p-4"
+        >
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-warning shrink-0 mt-0.5" />
+            <div>
+              <p className="font-medium text-foreground">
+                {semAprovador.length} solicitação(ões) aguardando aprovação sem aprovador designado
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Nenhuma regra de alçada atende estas compras. Elas só saem daqui quando existir regra ativa
+                e a reprocessagem for rodada — enquanto isso, ninguém consegue aprovar.
+              </p>
+            </div>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={reprocessando}
+            onClick={handleReprocessar}
+          >
+            <Zap className="w-4 h-4 mr-2" />
+            {reprocessando ? 'Reprocessando…' : 'Reprocessar'}
+          </Button>
+        </div>
+      )}
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
