@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Fuse from "fuse.js";
-import { Search, X, Command, Loader2 } from "lucide-react";
+import { Search, X, Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { VisuallyHidden } from "@/components/accessibility/VisuallyHidden";
 import { cn, formatCurrency } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/features/auth";
+import { escapeIlike } from "@/lib/supabaseQuery";
+import { resolverTenantId } from "@/lib/tenant";
 import { logger } from "@/lib/logger";
 import { useRecentlyViewed, type RecentItem } from "@/hooks/useRecentlyViewed";
 import { normalizeText } from "@/hooks/useFuseSearch";
@@ -48,6 +51,7 @@ export function AdvancedSearch() {
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { addRecentItem, getMostRecent } = useRecentlyViewed();
+  const { tenantId, organizationId } = useAuth();
   const debouncedQuery = useDebounceValue(query, 200);
 
   useEffect(() => {
@@ -73,7 +77,9 @@ export function AdvancedSearch() {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); setOpen(prev => !prev); }
+      // G3: Ctrl/Cmd+K e do CommandPalette (MainLayout). A busca avancada fica com Shift+K,
+      // senao os dois dialogs abriam no mesmo atalho.
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'k') { e.preventDefault(); setOpen(prev => !prev); }
       if (e.key === 'Escape' && open) setOpen(false);
     };
     document.addEventListener('keydown', handleKeyDown);
@@ -89,6 +95,18 @@ export function AdvancedSearch() {
     if (!searchQuery.trim() || searchQuery.length < 2) { setResults([]); return; }
     setIsLoading(true);
     const normalizedQuery = normalizeText(searchQuery);
+    // G8: o termo vem do usuario e vai direto para .or(): sem escapar, `%`/`_` casam
+    // linhas que o usuario nao pediu e `,`/`(`/`)` quebram o parser do PostgREST.
+    const termoIlike = escapeIlike(searchQuery);
+    // Sem vinculo de empresa nao ha o que buscar: mostra vazio em vez de var varrer tudo.
+    let tenantDaBusca: string;
+    try {
+      tenantDaBusca = resolverTenantId(tenantId, organizationId);
+    } catch {
+      setResults([]);
+      setIsLoading(false);
+      return;
+    }
     const allResults: SearchResult[] = [];
 
     try {
@@ -104,7 +122,11 @@ export function AdvancedSearch() {
       // DB searches
       const searchEntities = async <T,>(table: string, cat: SearchCategory, fields: string, orFilter: string, mapFn: (item: T) => SearchResult & { normalizedTitle: string; normalizedSubtitle: string }, weight: number) => {
         if (category !== 'all' && category !== cat) return;
-        const { data } = await supabase.from(table as Parameters<typeof supabase.from>[0]).select(fields).or(orFilter).limit(20);
+        // G8: as 5 tabelas tem RLS por tenant, mas a busca tambem filtra no cliente para o
+        // que o JWT nao amarra (ex.: contrato sem tenant no claim) nao vazar para outro grupo.
+        const { data } = await (supabase.from(table as Parameters<typeof supabase.from>[0]) as unknown as {
+          select: (f: string) => { eq: (col: string, v: string) => { or: (f: string) => { limit: (n: number) => Promise<{ data: unknown[] | null }> } } };
+        }).select(fields).eq('tenant_id', tenantDaBusca).or(orFilter).limit(20);
         if (!data?.length) return;
         const items = (data as unknown as T[]).map(mapFn);
         const fuse = new Fuse(items, fuseOptions);
@@ -116,11 +138,11 @@ export function AdvancedSearch() {
       };
 
       await Promise.all([
-        searchEntities<SolicitacaoSearchRow>('solicitacoes', 'solicitacoes', 'id, numero, titulo, status, prioridade, valor_estimado', `titulo.ilike.%${searchQuery}%,numero.ilike.%${searchQuery}%`, (s) => ({ id: s.id, title: s.titulo, subtitle: `${s.numero} • ${s.status}`, normalizedTitle: normalizeText(s.titulo), normalizedSubtitle: normalizeText(`${s.numero} ${s.status}`), type: 'solicitacoes' as SearchCategory, icon: FileText, href: `/solicitacoes?id=${s.id}`, metadata: { status: s.status, value: s.valor_estimado, priority: s.prioridade } }), 90),
-        searchEntities<PedidoSearchRow>('pedidos', 'pedidos', 'id, numero, status, valor_total, fornecedor:fornecedores(razao_social)', `numero.ilike.%${searchQuery}%`, (p) => { const f = p.fornecedor; return { id: p.id, title: `Pedido ${p.numero}`, subtitle: `${f?.razao_social || 'Fornecedor'} • ${p.status}`, normalizedTitle: normalizeText(`Pedido ${p.numero}`), normalizedSubtitle: normalizeText(`${f?.razao_social || ''} ${p.status}`), type: 'pedidos' as SearchCategory, icon: ShoppingCart, href: `/pedidos?id=${p.id}`, metadata: { status: p.status, value: p.valor_total } }; }, 85),
-        searchEntities<FornecedorSearchRow>('fornecedores', 'fornecedores', 'id, razao_social, nome_fantasia, cnpj, status, segmento', `razao_social.ilike.%${searchQuery}%,nome_fantasia.ilike.%${searchQuery}%,cnpj.ilike.%${searchQuery}%`, (f) => ({ id: f.id, title: f.nome_fantasia || f.razao_social, subtitle: `CNPJ: ${f.cnpj || 'N/A'} • ${f.segmento || 'Geral'}`, normalizedTitle: normalizeText(f.nome_fantasia || f.razao_social), normalizedSubtitle: normalizeText(`${f.cnpj || ''} ${f.segmento || ''}`), type: 'fornecedores' as SearchCategory, icon: Building2, href: `/fornecedores?id=${f.id}`, metadata: { status: f.status } }), 88),
-        searchEntities<PagamentoSearchRow>('pagamentos', 'pagamentos', 'id, numero, status, valor, fornecedor:fornecedores(razao_social)', `numero.ilike.%${searchQuery}%`, (p) => { const f = p.fornecedor; return { id: p.id, title: `Pagamento ${p.numero}`, subtitle: `${f?.razao_social || 'Fornecedor'} • ${formatCurrency(p.valor)}`, normalizedTitle: normalizeText(`Pagamento ${p.numero}`), normalizedSubtitle: normalizeText(`${f?.razao_social || ''}`), type: 'pagamentos' as SearchCategory, icon: CreditCard, href: `/pagamentos?id=${p.id}`, metadata: { status: p.status, value: p.valor } }; }, 82),
-        searchEntities<ContractSearchRow>('contracts', 'contratos', 'id, contract_number, title, supplier_name, status, total_value', `title.ilike.%${searchQuery}%,contract_number.ilike.%${searchQuery}%,supplier_name.ilike.%${searchQuery}%`, (c) => ({ id: c.id, title: c.title, subtitle: `${c.contract_number} • ${c.supplier_name}`, normalizedTitle: normalizeText(c.title), normalizedSubtitle: normalizeText(`${c.contract_number} ${c.supplier_name}`), type: 'contratos' as SearchCategory, icon: FileSignature, href: `/contratos?id=${c.id}`, metadata: { status: c.status, value: c.total_value } }), 86),
+        searchEntities<SolicitacaoSearchRow>('solicitacoes', 'solicitacoes', 'id, numero, titulo, status, prioridade, valor_estimado', `titulo.ilike.%${termoIlike}%,numero.ilike.%${termoIlike}%`, (s) => ({ id: s.id, title: s.titulo, subtitle: `${s.numero} • ${s.status}`, normalizedTitle: normalizeText(s.titulo), normalizedSubtitle: normalizeText(`${s.numero} ${s.status}`), type: 'solicitacoes' as SearchCategory, icon: FileText, href: `/solicitacoes?id=${s.id}`, metadata: { status: s.status, value: s.valor_estimado, priority: s.prioridade } }), 90),
+        searchEntities<PedidoSearchRow>('pedidos', 'pedidos', 'id, numero, status, valor_total, fornecedor:fornecedores(razao_social)', `numero.ilike.%${termoIlike}%`, (p) => { const f = p.fornecedor; return { id: p.id, title: `Pedido ${p.numero}`, subtitle: `${f?.razao_social || 'Fornecedor'} • ${p.status}`, normalizedTitle: normalizeText(`Pedido ${p.numero}`), normalizedSubtitle: normalizeText(`${f?.razao_social || ''} ${p.status}`), type: 'pedidos' as SearchCategory, icon: ShoppingCart, href: `/pedidos?id=${p.id}`, metadata: { status: p.status, value: p.valor_total } }; }, 85),
+        searchEntities<FornecedorSearchRow>('fornecedores', 'fornecedores', 'id, razao_social, nome_fantasia, cnpj, status, segmento', `razao_social.ilike.%${termoIlike}%,nome_fantasia.ilike.%${termoIlike}%,cnpj.ilike.%${termoIlike}%`, (f) => ({ id: f.id, title: f.nome_fantasia || f.razao_social, subtitle: `CNPJ: ${f.cnpj || 'N/A'} • ${f.segmento || 'Geral'}`, normalizedTitle: normalizeText(f.nome_fantasia || f.razao_social), normalizedSubtitle: normalizeText(`${f.cnpj || ''} ${f.segmento || ''}`), type: 'fornecedores' as SearchCategory, icon: Building2, href: `/fornecedores?id=${f.id}`, metadata: { status: f.status } }), 88),
+        searchEntities<PagamentoSearchRow>('pagamentos', 'pagamentos', 'id, numero, status, valor, fornecedor:fornecedores(razao_social)', `numero.ilike.%${termoIlike}%`, (p) => { const f = p.fornecedor; return { id: p.id, title: `Pagamento ${p.numero}`, subtitle: `${f?.razao_social || 'Fornecedor'} • ${formatCurrency(p.valor)}`, normalizedTitle: normalizeText(`Pagamento ${p.numero}`), normalizedSubtitle: normalizeText(`${f?.razao_social || ''}`), type: 'pagamentos' as SearchCategory, icon: CreditCard, href: `/pagamentos?id=${p.id}`, metadata: { status: p.status, value: p.valor } }; }, 82),
+        searchEntities<ContractSearchRow>('contracts', 'contratos', 'id, contract_number, title, supplier_name, status, total_value', `title.ilike.%${termoIlike}%,contract_number.ilike.%${termoIlike}%,supplier_name.ilike.%${termoIlike}%`, (c) => ({ id: c.id, title: c.title, subtitle: `${c.contract_number} • ${c.supplier_name}`, normalizedTitle: normalizeText(c.title), normalizedSubtitle: normalizeText(`${c.contract_number} ${c.supplier_name}`), type: 'contratos' as SearchCategory, icon: FileSignature, href: `/contratos?id=${c.id}`, metadata: { status: c.status, value: c.total_value } }), 86),
       ]);
 
       allResults.sort((a, b) => (b.score || 0) - (a.score || 0));
@@ -130,7 +152,7 @@ export function AdvancedSearch() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [tenantId, organizationId]);
 
   useEffect(() => { performSearch(debouncedQuery, activeCategory); }, [debouncedQuery, activeCategory, performSearch]);
 
