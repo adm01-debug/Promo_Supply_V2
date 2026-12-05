@@ -24,7 +24,7 @@ const renderInsights = (onAction = vi.fn()) => {
   render(
     <ExecutiveAIInsights
       metrics={metrics}
-      spendByCategory={[{ name: 'Brindes', value: 40000, percentage: 40, change: 0, color: '#fff' }]}
+      spendByCategory={[{ name: 'Brindes', value: 40000, previousValue: 40000, percentage: 40, orders: 1, supplier: 'Fornecedor A', risk: 'low' }]}
       topSuppliers={[]}
       onAction={onAction}
     />,
