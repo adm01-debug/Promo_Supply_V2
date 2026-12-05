@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PageTransition } from '@/components/animations/MotionComponents';
+import { PageTransition } from '@/features/layout/transitions';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

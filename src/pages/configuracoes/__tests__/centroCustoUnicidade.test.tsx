@@ -17,7 +17,7 @@ vi.mock('@/features/layout/components/MainLayout', () => ({
   MainLayout: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
-vi.mock('@/components/animations/MotionComponents', () => ({
+vi.mock('@/features/layout/transitions', () => ({
   PageTransition: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
