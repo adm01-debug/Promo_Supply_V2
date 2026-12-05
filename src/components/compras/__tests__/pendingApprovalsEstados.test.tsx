@@ -11,8 +11,7 @@ const estado = vi.hoisted(() => ({
   fetchAllHistory: vi.fn(),
 }));
 
-vi.mock("@/features/auth", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/features/auth")>()),
+vi.mock("@/features/auth", () => ({
   useAuth: () => ({
     user: { id: "user-1", email: "dev@promo.test" },
     organizationId: "org-1",
