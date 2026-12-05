@@ -339,12 +339,25 @@ export function usePedidos(filters?: PedidoFilters) {
 
   // Bulk update status
   const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Pedido['status']) => {
+    // A mudanca em lote passa pela mesma matriz de `updateStatus`: sem isso o
+    // lote escrevia status que o fluxo individual (e o trigger) recusam.
+    const idsPermitidos = ids.filter((id) => {
+      const atual = pedidos.find((p) => p.id === id)?.status;
+      return transicaoDeStatusPermitida(atual, newStatus);
+    });
+    if (idsPermitidos.length === 0) {
+      toast.error(`Transicao invalida para ${newStatus}: nenhum dos pedidos selecionados pode mudar para este status.`);
+      return false;
+    }
+    if (idsPermitidos.length < ids.length) {
+      toast.warning(`${idsPermitidos.length} de ${ids.length} pedido(s) seguem para ${newStatus}; os demais nao aceitam essa transicao.`);
+    }
     try {
       const updates: Database['public']['Tables']['pedidos']['Update'] = { status: newStatus };
       if (newStatus === 'entregue') updates.data_entrega = new Date().toISOString().split('T')[0];
       // 0 linhas afetadas = RLS barrou: nunca comemorar sem gravar (mesmo criterio
       // de bulkDelete). O parcial tambem precisa ser contado, nao presumido.
-      const { data, error } = await supabase.from('pedidos').update(updates).in('id', ids).select('id');
+      const { data, error } = await supabase.from('pedidos').update(updates).in('id', idsPermitidos).select('id');
       if (error) throw error;
       const atualizados = data?.length ?? 0;
       if (atualizados > 0) queryClient.invalidateQueries({ queryKey: ['pedidos'] });
@@ -364,7 +377,7 @@ export function usePedidos(filters?: PedidoFilters) {
       toast.error('Erro ao atualizar pedidos: ' + msg);
       return false;
     }
-  }, [queryClient]);
+  }, [pedidos, queryClient]);
 
   // Bulk delete
   const bulkDelete = useCallback(async (ids: string[]) => {

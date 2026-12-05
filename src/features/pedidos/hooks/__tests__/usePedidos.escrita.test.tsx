@@ -16,6 +16,7 @@ const h = vi.hoisted(() => {
     resultado,
     chain: {} as Record<string, unknown>,
     toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() },
+    pedidosMock: { data: [] as unknown[], totalCount: 0 },
   };
 });
 
@@ -34,6 +35,8 @@ vi.mock('@/integrations/supabase/client', () => {
     chain[metodo] = vi.fn(() => chain);
   }
   chain['select'] = vi.fn(() => (estado.atualizando ? Promise.resolve(resultado) : chain));
+  chain['then'] = (onFulfilled?: (v: unknown) => unknown) =>
+    Promise.resolve({ ...h.pedidosMock, error: null }).then(onFulfilled);
   return {
     supabase: {
       from: vi.fn(() => { estado.atualizando = false; return chain; }),
@@ -50,12 +53,19 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
   </QueryClientProvider>
 );
 
+async function montarComPedidos() {
+  const utils = renderHook(() => usePedidos(), { wrapper });
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+  return utils;
+}
+
 describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     h.estado.atualizando = false;
     h.resultado.data = [];
     h.resultado.error = null;
+    h.pedidosMock.data = [];
   });
 
   it('updatePedido com 0 linhas afetadas retorna false e nao comemora', async () => {
@@ -83,7 +93,7 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
 
   it('bulkUpdateStatus sem nenhuma linha afetada falha e explica', async () => {
     h.resultado.data = [];
-    const { result } = renderHook(() => usePedidos(), { wrapper });
+    const { result } = await montarComPedidos();
 
     let ok = true;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'confirmado'); });
@@ -95,7 +105,7 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
 
   it('bulkUpdateStatus parcial avisa quantos ficaram de fora', async () => {
     h.resultado.data = [{ id: 'p1' }];
-    const { result } = renderHook(() => usePedidos(), { wrapper });
+    const { result } = await montarComPedidos();
 
     let ok = true;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'confirmado'); });
@@ -107,12 +117,44 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
 
   it('bulkUpdateStatus com todas as linhas afetadas comemora a contagem real', async () => {
     h.resultado.data = [{ id: 'p1' }, { id: 'p2' }];
-    const { result } = renderHook(() => usePedidos(), { wrapper });
+    const { result } = await montarComPedidos();
 
     let ok = false;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'confirmado'); });
 
     expect(ok).toBe(true);
     expect(h.toast.success).toHaveBeenCalledWith('2 pedido(s) atualizado(s)!');
+  });
+  it('bulkUpdateStatus recusa o lote inteiro quando nenhum pedido aceita a transicao', async () => {
+    h.pedidosMock.data = [
+      { id: 'p1', status: 'pendente' },
+      { id: 'p2', status: 'entregue' },
+    ];
+    h.resultado.data = [{ id: 'p1' }, { id: 'p2' }];
+    const { result } = await montarComPedidos();
+
+    let ok = true;
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'enviado'); });
+
+    expect(ok).toBe(false);
+    expect(h.chain['update']).not.toHaveBeenCalled();
+    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('Transicao invalida'));
+  });
+
+  it('bulkUpdateStatus envia ao banco apenas os pedidos com transicao permitida', async () => {
+    h.pedidosMock.data = [
+      { id: 'p1', status: 'pendente' },
+      { id: 'p2', status: 'aprovado' },
+    ];
+    h.resultado.data = [{ id: 'p1' }];
+    const { result } = await montarComPedidos();
+
+    let ok = true;
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
+
+    expect(h.chain['in']).toHaveBeenCalledWith('id', ['p1']);
+    expect(h.toast.warning).toHaveBeenCalledWith(expect.stringContaining('1 de 2'));
+    // lote parcial nao pode ser celebrado como sucesso completo
+    expect(ok).toBe(false);
   });
 });
