@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { fetchAllRows } from '../paginatedFetch';
+import { fetchAllRows, resultadoFoiLimitado } from '../paginatedFetch';
 
 // ─── paginatedFetch ───────────────────────────────────────────────────────────
 
@@ -236,5 +236,31 @@ describe('fetchAllRows', () => {
 
     expect(r).toHaveLength(1);
     expect(mockWarn).not.toHaveBeenCalled();
+  });
+
+  it('marca o resultado como recorte quando bate o teto', async () => {
+    let chamada = 0;
+    mockFrom.mockImplementation(() => {
+      chamada += 1;
+      return makeChain({ data: chamada <= 2 ? [{ a: 1 }, { a: 2 }] : [], error: null });
+    });
+
+    const r = await fetchAllRows('pedidos', '*', { pageSize: 2, maxRows: 4 });
+
+    expect(resultadoFoiLimitado(r)).toBe(true);
+    // o marcador nao pode aparecer como dado para quem itera a lista
+    expect(r.map((linha) => Object.keys(linha))).toEqual([['a'], ['a'], ['a'], ['a']]);
+  });
+
+  it('nao marca quando o resultado veio inteiro', async () => {
+    let chamada = 0;
+    mockFrom.mockImplementation(() => {
+      chamada += 1;
+      return makeChain({ data: chamada === 1 ? [{ a: 1 }] : [], error: null });
+    });
+
+    const r = await fetchAllRows('pedidos', '*', { pageSize: 10, maxRows: 100 });
+
+    expect(resultadoFoiLimitado(r)).toBe(false);
   });
 });

@@ -25,6 +25,7 @@ vi.mock("@/lib/paginatedFetch", () => ({
     chamadas.push({ tabela, filtros: options?.filters ?? [] });
     return Promise.resolve([]);
   },
+  resultadoFoiLimitado: vi.fn(() => false),
 }));
 
 const criarWrapper = (client: QueryClient) =>
@@ -140,5 +141,16 @@ describe("etapa 215 - chave de cache e carga do widget de clima", () => {
     expect(fonte).toContain("data_previsao, data_entrega");
     expect(fonte).toContain("data_entrega: p.data_entrega");
     expect(fonte).toContain("taxaEntregaNoPrazo(");
+  });
+});
+
+describe('useExecutiveDashboardData - recorte visivel', () => {
+  it('sinaliza recorte quando alguma consulta bate o teto de linhas', async () => {
+    const { resultadoFoiLimitado } = await import('@/lib/paginatedFetch');
+    vi.mocked(resultadoFoiLimitado).mockReturnValueOnce(true);
+
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const { result } = renderHook(() => useExecutiveDashboardData(), { wrapper: criarWrapper(client) });
+    await waitFor(() => expect(result.current.recorteAtingido).toBe(true));
   });
 });

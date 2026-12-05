@@ -15,6 +15,8 @@ import { logger } from '@/lib/logger';
  */
 const DEFAULT_MAX_ROWS = 50_000;
 
+export const TETO_DE_LINHAS = DEFAULT_MAX_ROWS;
+
 export async function fetchAllRows<T = Record<string, unknown>>(
   table: string,
   select: string,
@@ -63,6 +65,9 @@ export async function fetchAllRows<T = Record<string, unknown>>(
   }
 
   if (truncado) {
+    // Marcador nao-enumeravel: nao aparece em map/filter/spread, so quem
+    // consultar resultadoFoiLimitado() enxerga.
+    Object.defineProperty(allData, "__recorte", { value: true, enumerable: false });
     // Etapa 216: o chamador recebe um RECORTE. Sem este aviso, uma tela de
     // relatorio apresentaria o recorte como se fosse o total.
     logger.warn('fetchAllRows atingiu o teto de linhas: o resultado e um recorte', {
@@ -73,4 +78,14 @@ export async function fetchAllRows<T = Record<string, unknown>>(
   }
 
   return allData;
+}
+
+/**
+ * `true` quando alguma das listas veio do teto de linhas, ou seja, e um recorte
+ * e nao o total (fecha o aviso aberto na Etapa 216, que so ia para o log).
+ */
+export function resultadoFoiLimitado(...listas: unknown[]): boolean {
+  return listas.some(
+    (rows) => typeof rows === 'object' && rows !== null && (rows as { __recorte?: boolean }).__recorte === true,
+  );
 }

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useAuth } from '@/features/auth';
-import { fetchAllRows } from '@/lib/paginatedFetch';
+import { fetchAllRows, resultadoFoiLimitado } from '@/lib/paginatedFetch';
 import {
   deriveKpiSnapshot,
   type KpiSnapshot,
@@ -655,6 +655,16 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
 
   const loading = l1 || l2 || l3 || l4 || l5 || l6 || l7 || l8 || l9;
 
+  // fetchAllRows para no teto de linhas; sem isto o painel exibia o recorte
+  // como se fosse o total do periodo.
+  const recorteAtingido = useMemo(
+    () =>
+      resultadoFoiLimitado(
+        pedidos, solicitacoes, fornecedores, contracts, workflows, categorias, profiles, fiscalDocs, savingsRows,
+      ),
+    [pedidos, solicitacoes, fornecedores, contracts, workflows, categorias, profiles, fiscalDocs, savingsRows],
+  );
+
   return {
     metrics,
     kpiSnapshot,
@@ -671,5 +681,6 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
     activeContractCount: summary.activeContractCount,
     totalContractCount: summary.totalContractCount,
     loading,
+    recorteAtingido,
   };
 }
