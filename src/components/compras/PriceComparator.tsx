@@ -166,6 +166,18 @@ export function PriceComparator() {
     }
   };
 
+  // QA J2-15: os cards de sugestao so tinham efeito no fluxo de cotacao; aqui
+  // eles gravam a vencedora em cotacoes e sincronizam a selecao do comparador.
+  const handleSelecionarEstrategia = (cotacaoId: string, justificativa?: string) => {
+    setSelectedQuotes([cotacaoId]);
+    toast({
+      title: 'Estrategia escolhida',
+      description: justificativa
+        ? `${justificativa} - fornecedor marcado no comparador.`
+        : 'Fornecedor marcado no comparador.',
+    });
+  };
+
   const chartData = comparison?.quotes
     .filter((q): q is typeof q & { totalPrice: number } => q.totalPrice !== null)
     .map(q => ({
@@ -178,6 +190,7 @@ export function PriceComparator() {
     ? comparison.quotes
         .filter((q): q is typeof q & { totalPrice: number } => q.totalPrice !== null)
         .map(q => ({
+          id: q.supplierId,
           fornecedor: q.supplierName,
           total: q.totalPrice,
           lead_time: q.deliveryDays,
@@ -273,7 +286,11 @@ export function PriceComparator() {
                       <Brain className="w-3 h-3" /> IA Advisor Ativo
                     </Badge>
                   </div>
-                  <StrategicQuoteTable cotacoes={strategicData as unknown as Parameters<typeof StrategicQuoteTable>[0]['cotacoes']} quantidade={parseInt(quantity, 10) || 100} />
+                  <StrategicQuoteTable
+                    cotacoes={strategicData as unknown as Parameters<typeof StrategicQuoteTable>[0]['cotacoes']}
+                    quantidade={parseInt(quantity, 10) || 100}
+                    onSelecionar={handleSelecionarEstrategia}
+                  />
                 </div>
 
                 {selectedQuotes.length >= 2 && (
