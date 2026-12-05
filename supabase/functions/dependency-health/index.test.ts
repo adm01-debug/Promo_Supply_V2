@@ -275,9 +275,17 @@ Deno.test({
   name: "OPTIONS dependency-health → 204 with CORS headers",
   ignore: !SUPABASE_AVAILABLE,
   async fn() {
-  const res = await fetch(FN_URL, { method: "OPTIONS" });
+  // Com ALLOWED_ORIGINS configurado em producao, o CORS reflete a origem
+  // permitida em vez de mandar `*`. Sem Origin no request, nao ha header.
+  const origin = "https://promo-supply-v2.vercel.app";
+  const res = await fetch(FN_URL, { method: "OPTIONS", headers: { Origin: origin } });
   await res.text();
   assertEquals(res.status, 204);
-  assertEquals(res.headers.get("access-control-allow-origin"), "*");
+  assertEquals(res.headers.get("access-control-allow-origin"), origin);
+
+  const semOrigem = await fetch(FN_URL, { method: "OPTIONS" });
+  await semOrigem.text();
+  assertEquals(semOrigem.status, 204);
+  assertEquals(semOrigem.headers.get("access-control-allow-origin"), null);
   },
 });
