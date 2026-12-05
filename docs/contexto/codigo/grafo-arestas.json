@@ -1000,6 +1000,7 @@
   ],
   "src/components/compras/executive/PriceVarianceAnalysis.tsx": [
    "src/components/ui/card.tsx",
+   "src/hooks/usePriceVariance.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/pending-approvals/ApprovalModals.tsx": [
@@ -2209,6 +2210,11 @@
    "src/features/auth/index.ts",
    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/usePriceVariance.ts": [
+   "src/features/auth/index.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/tenant.ts"
   ],
   "src/hooks/useProdutoFornecedores.ts": [
    "src/features/auth/index.ts",

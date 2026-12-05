@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 138,
+   "usado_por": 139,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -1380,7 +1380,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components/compras",
     "components/pagamentos",

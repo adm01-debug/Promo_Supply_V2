@@ -1005,9 +1005,11 @@
     "PriceVarianceAnalysis"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 113,
    "dominio": "components/compras",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "usePriceVariance"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,

@@ -6044,7 +6044,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 12,
+   "usada_no_front": 13,
    "usada_em_edges": [
     "check-cotacao-followup",
     "check-expiry-alerts",

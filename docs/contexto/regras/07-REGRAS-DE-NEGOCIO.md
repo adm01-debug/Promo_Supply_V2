@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `24b883dcd3` · branch `main` · 2026-12-05 08:04 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `50de047b92` · branch `main` · 2026-12-05 08:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1447,7 +1447,7 @@ _nenhum item encontrado_
   ```
 - **PriceVarianceAnalysis()** — `src/components/compras/executive/PriceVarianceAnalysis.tsx`
   ```
-  return ( <Card className="h-full border-white/5 bg-white/[0.03] backdrop-blur-2xl rounded-[2.5rem] overflow-hidden transition-all duration-300 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)]"> <CardHeader className="pb-2"> <CardTitle className="text-lg flex items-center gap-3 font-black text-white uppercase tracking-tight"> <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400"> <GitCompare className="h-5 w-5 animate-pulse" /> </div> Price Variance (SKU) </CardTitle> <p className="text-[10p …
+  const { data: priceVarianceData = [], isLoading } = usePriceVariance(); const top = priceVarianceData[0]; if (!isLoading && priceVarianceData.length === 0) { return ( <Card className="h-full border-white/5 bg-white/[0.03] backdrop-blur-2xl rounded-[2.5rem] overflow-hidden"> <CardHeader className="pb-2"> <CardTitle className="text-lg flex items-center gap-3 font-black text-white uppercase tracking-tight"> <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400"> <GitCompare className="h-5 …
   ```
 - **calculateChange(current: number, previous: number)** — `src/components/compras/executive/executiveDashboardData.ts`
   ```
@@ -1504,6 +1504,14 @@ _nenhum item encontrado_
 - **canTransition(from: string, to: string)** — `src/hooks/usePagamentos.ts`
   ```
   return transicaoPermitidaNaTela(VALID_PAGAMENTO_TRANSITIONS, from, to);
+  ```
+- **calcularVariacao(linhas: CotacaoLinha[])** — `src/hooks/usePriceVariance.ts`
+  ```
+  const porProduto = new Map<string, number[]>(); for (const linha of linhas) { const nome = linha.solicitacao?.produto?.nome?.trim(); const preco = num(linha.valor_unitario); if (!nome || preco === null) continue; const lista = porProduto.get(nome) ?? []; lista.push(preco); porProduto.set(nome, lista); } return [...porProduto.entries()] .filter(([, precos]) => precos.length > 1) .map(([item, precos]) => { const minPrice = Math.min(...precos); const maxPrice = Math.max(...precos); const avgPrice = …
+  ```
+- **usePriceVariance(limite = 500)** — `src/hooks/usePriceVariance.ts`
+  ```
+  const { tenantId, organizationId } = useAuth(); let tenant: string | null = null; try { tenant = resolverTenantId(tenantId, organizationId); } catch { tenant = null; } return useQuery({ queryKey: ['price-variance', tenant], enabled: !!tenant, staleTime: 1000 * 60 * 5, queryFn: async (): Promise<PriceVarianceItem[]> => { if (!tenant) return []; const { data, error } = await supabase .from('cotacoes') .select('valor_unitario, solicitacao:solicitacoes(produto:produtos(nome))') .eq('tenant_id', tena …
   ```
 - **podeTransicionar(de: SourcingStatus, para: SourcingStatus)** — `src/hooks/useSourcingWorkflow.ts`
   ```
@@ -2629,7 +2637,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4273 testes em 357 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4278 testes em 358 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2873,6 +2881,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useFornecedores.paginacao.test.tsx` | 5 | useFornecedores · paginacao (PERF-01 / etapa 211) · sem  · com  · tipo  … |
 | `src/hooks/__tests__/useLicitacoes.tenantFallback.test.tsx` | 5 | useLicitacoes - fallback de empresa (etapa 200 / HK-11) · carrega a lista pela empresa quando o claim tenant_id nao vem no JWT · cria licitacao sem acusar login ausente quando so a empresa esta disponivel · prefere o tenant do claim quando ele existe, mesmo com empresa definida … |
 | `src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx` | 5 | usePagamentos · bulkUpdateStatus (UI-01) · nao agenda pagamento pendente: recusa o lote e nao grava nada · agenda apenas os aprovados e reporta os bloqueados · grava a data escolhida quando o agendamento tem data … |
+| `src/hooks/__tests__/usePriceVariance.test.tsx` | 5 | calcularVariacao · ignora produto com uma unica cotacao e calcula min, max e variacao · descarta preco nulo, zero e cotacao sem produto · PriceVarianceAnalysis … |
 | `src/hooks/__tests__/useWebAuthn.sessao.test.tsx` | 5 | useWebAuthn / authenticateWithPasskey (SEC-11) · nao anuncia sucesso quando o servidor nao devolve actionLink · nao anuncia sucesso quando o OTP falha · nao anuncia sucesso quando o OTP passa mas nao ha sessao … |
 | `src/i18n/__tests__/config.test.ts` | 5 | i18n mantem o atributo lang do documento igual ao idioma ativo · o atributo nao fica no pt-BR fixo do index.html: ele segue o idioma resolvido · cada idioma suportado vira a tag BCP-47 correspondente no documento · idioma fora da lista ou ausente cai no pt-BR, nunca em tag invalida … |
 | `src/lib/__tests__/pushHandler.test.ts` | 5 | service worker de push · registra listener do evento push · exibe a notificacao com titulo vindo do payload da edge · abre a acao no clique e respeita action_url … |
@@ -2932,8 +2941,7 @@ _nenhum item encontrado_
 | `src/pages/pedidos/__tests__/pedidosExportacao.test.ts` | 4 | exportacao de pedidos · usa o conjunto canonico de colunas em vez de lista vazia · o objeto exportado declara todas as chaves de pedidoColumns · nao anuncia sucesso quando nao ha pedido para exportar |
 | `src/tests/contracts.test.ts` | 4 | NegotiationContract should validate correct payloads · NegotiationContract should reject invalid UUIDs · NegotiationContract should reject empty cotacoes · NegotiationContract should reject payload without solicitacao |
 | `supabase/functions/_shared/validation.error_response.test.ts` | 4 | errorResponse:  · errorResponse:  · errorResponse: unauthorized e sessao invalida virem 401 · errorResponse: demais categorias seguem iguais |
-| `tests-e2e/critical-flows.spec.ts` | 4 | Freight Quest - Fluxos de Negócio · Processo de Compras e Dashboard · Validação de Contratos e Compliance · Resiliência da UI em Erros de Rede |
-| … +57 linhas — lista completa em `context.json` | | |
+| … +58 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

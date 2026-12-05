@@ -12,7 +12,7 @@
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (63)",
+   "src/hooks (64)",
    "src/features (14)",
    "src/components (11)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (304)",
+   "co-localizado (__tests__) (305)",
    "co-localizado (*.test) (51)",
    "outro (49)"
   ],
@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: variacao de preco do dashboard executivo passa a usar as cotacoes reais (#744)",
    "fix: lockout deixa de falhar aberto quando a RPC nao responde e e revalidado no login (#743)",
    "fix: pede confirmacao antes de excluir orcamento e trata periodo Anual (#742)",
    "chore: limpa imports mortos de 8 paginas e usa a transicao com reduced-motion (L01/HIG-07) (#740)",
-   "fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)",
-   "fix: admin nao entra em rota que exige papel de fornecedor (#739)"
+   "fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)"
   ]
  },
  "pr_template": null,

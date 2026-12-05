@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 662,
- "arestas": 2954,
+ "nos": 663,
+ "arestas": 2958,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 145
+   "importado_por": 146
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/features/auth/index.ts",
-   "importado_por": 90
+   "importado_por": 91
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -129,15 +129,15 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/lib/tenant.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/hooks/useFornecedores.ts",
    "importado_por": 15
   },
   {
    "arquivo": "src/hooks/usePagamentos.ts",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/lib/tenant.ts",
    "importado_por": 15
   },
   {

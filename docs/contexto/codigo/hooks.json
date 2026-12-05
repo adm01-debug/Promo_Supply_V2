@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 96,
+ "total": 97,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -330,7 +330,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 85,
+   "usado_por": 86,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -1851,6 +1851,29 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/PrefetchLink.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/usePriceVariance.ts",
+   "hooks_exportados": [
+    "usePriceVariance"
+   ],
+   "linhas": 90,
+   "dominio": "hooks",
+   "tabelas": [
+    "cotacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/executive/PriceVarianceAnalysis.tsx"
    ],
    "coberto_por_testes": 1
   },
