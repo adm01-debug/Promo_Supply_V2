@@ -4,7 +4,7 @@
  * bulkUpdateStatus comemoravam "atualizado" sem gravar nada.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 
@@ -53,9 +53,15 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
   </QueryClientProvider>
 );
 
-async function montarComPedidos() {
+async function montarComPedidos(primeiroId?: string) {
   const utils = renderHook(() => usePedidos(), { wrapper });
-  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+  // Esperar o id concreto, nao um tick fixo: com o cache do Vitest morno a lista
+  // resolve depois do setTimeout(0) e o lote saia sem achar o status do pedido.
+  if (primeiroId) {
+    await waitFor(() => expect(utils.result.current.pedidos.some((p) => p.id === primeiroId)).toBe(true));
+  } else {
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+  }
   return utils;
 }
 
@@ -92,11 +98,16 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
   });
 
   it('bulkUpdateStatus sem nenhuma linha afetada falha e explica', async () => {
+    // o lote so chega ao banco se os pedidos existem e aceitam a transicao
+    h.pedidosMock.data = [
+      { id: 'p1', status: 'pendente' },
+      { id: 'p2', status: 'pendente' },
+    ];
     h.resultado.data = [];
-    const { result } = await montarComPedidos();
+    const { result } = await montarComPedidos('p1');
 
     let ok = true;
-    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'confirmado'); });
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
     expect(ok).toBe(false);
     expect(h.toast.success).not.toHaveBeenCalled();
@@ -104,11 +115,15 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
   });
 
   it('bulkUpdateStatus parcial avisa quantos ficaram de fora', async () => {
+    h.pedidosMock.data = [
+      { id: 'p1', status: 'pendente' },
+      { id: 'p2', status: 'pendente' },
+    ];
     h.resultado.data = [{ id: 'p1' }];
-    const { result } = await montarComPedidos();
+    const { result } = await montarComPedidos('p1');
 
     let ok = true;
-    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'confirmado'); });
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
     expect(ok).toBe(false);
     expect(h.toast.success).not.toHaveBeenCalled();
@@ -116,11 +131,15 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
   });
 
   it('bulkUpdateStatus com todas as linhas afetadas comemora a contagem real', async () => {
+    h.pedidosMock.data = [
+      { id: 'p1', status: 'pendente' },
+      { id: 'p2', status: 'pendente' },
+    ];
     h.resultado.data = [{ id: 'p1' }, { id: 'p2' }];
-    const { result } = await montarComPedidos();
+    const { result } = await montarComPedidos('p1');
 
     let ok = false;
-    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'confirmado'); });
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
     expect(ok).toBe(true);
     expect(h.toast.success).toHaveBeenCalledWith('2 pedido(s) atualizado(s)!');
@@ -131,7 +150,7 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
       { id: 'p2', status: 'entregue' },
     ];
     h.resultado.data = [{ id: 'p1' }, { id: 'p2' }];
-    const { result } = await montarComPedidos();
+    const { result } = await montarComPedidos('p1');
 
     let ok = true;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'enviado'); });
@@ -147,7 +166,7 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
       { id: 'p2', status: 'aprovado' },
     ];
     h.resultado.data = [{ id: 'p1' }];
-    const { result } = await montarComPedidos();
+    const { result } = await montarComPedidos('p1');
 
     let ok = true;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
