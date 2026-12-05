@@ -44,6 +44,7 @@ import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn, formatCurrency } from "@/lib/utils";
+import { dispararFollowUpManual, podeDispararFollowUp } from "./followUpManual";
 
 export interface ResumoFollowUpCotacao {
   ultimoFollowUpEm: string | null;
@@ -53,8 +54,8 @@ export interface ResumoFollowUpCotacao {
 
 /**
  * Traduz o que o agendador gravou em `cotacoes` (`last_follow_up_at` e
- * `follow_up_status`) para o painel de follow-up. Nao existe disparo manual:
- * o cron `check-cotacao-followup` e o unico caminho de envio.
+ * `follow_up_status`) para o painel de follow-up. O envio automatico e do cron
+ * `cotacao-followup-check`; o disparo manual e `cotacao-followup-request`.
  */
 export function resumoFollowUpDaCotacao(
   cotacao?: {
@@ -81,7 +82,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   // (100 linhas mais recentes) nao achava solicitacao antiga aberta por link.
   const { solicitacoes, loading: loadingSolicitacoes, error: erroSolicitacoes, refetch: recarregarSolicitacao } = useSolicitacoes({ id: solicitacaoId });
   const { fornecedores } = useFornecedores();
-  const { cotacoes, createCotacao, selectCotacao } = useCotacoes({
+  const { cotacoes, createCotacao, selectCotacao, refetch: recarregarCotacoes } = useCotacoes({
     solicitacao_id: solicitacaoId,
   });
   const { organizationId } = useAuth();
@@ -93,6 +94,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   const [showManualModal, setShowManualModal] = useState(false);
   const [fornecedorSelecionado, setFornecedorSelecionado] = useState<string | null>(null);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
+  const [enviandoFollowUp, setEnviandoFollowUp] = useState(false);
 
   const solicitacao = useMemo(
     () => solicitacoes.find(s => s.id === solicitacaoId),
@@ -102,6 +104,41 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   const adaptedCotacoes = useMemo(() => adaptCotacoesFromDB(cotacoes), [cotacoes]);
   const allCotacoes = useMemo(() => unirCotacoesPorId(adaptedCotacoes, cotacoesAPI), [adaptedCotacoes, cotacoesAPI]);
   const followUp = useMemo(() => resumoFollowUpDaCotacao(cotacoes[0]), [cotacoes]);
+
+  // Cotacao vencedora primeiro (mesma ordem de allCotacoes) e depois as demais:
+  // o painel cobra a cotacao que o comprador esta analisando.
+  const cotacaoDoFollowUp = useMemo(() => {
+    if (!fornecedorSelecionado) return cotacoes[0];
+    return cotacoes.find(c => c.id === fornecedorSelecionado) ?? cotacoes[0];
+  }, [cotacoes, fornecedorSelecionado]);
+
+  const decidirFollowUp = useMemo(() => podeDispararFollowUp(cotacaoDoFollowUp), [cotacaoDoFollowUp]);
+
+  const handleDispararFollowUp = useCallback(async () => {
+    if (!cotacaoDoFollowUp?.id || enviandoFollowUp) return;
+    const decisao = podeDispararFollowUp(cotacaoDoFollowUp);
+    if (!decisao.pode) {
+      toast.info(decisao.motivo);
+      return;
+    }
+    setEnviandoFollowUp(true);
+    try {
+      const resultado = await dispararFollowUpManual(
+        (cotacaoId) => supabase.functions.invoke('cotacao-followup-request', {
+          body: { cotacao_id: cotacaoId },
+        }),
+        cotacaoDoFollowUp.id,
+      );
+      if (resultado.ok) {
+        toast.success('Follow-up registrado e enviado ao solicitante.');
+        recarregarCotacoes();
+      } else {
+        toast.error(resultado.motivo);
+      }
+    } finally {
+      setEnviandoFollowUp(false);
+    }
+  }, [cotacaoDoFollowUp, enviandoFollowUp, recarregarCotacoes]);
 
   const handleSelecionar = useCallback(async (id: string, justificativa?: string) => {
     // Persist only real DB cotacoes (uuid); simulated api-/manual- ids stay UI-only.
@@ -361,6 +398,12 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                 ultimoFollowUpEm={followUp.ultimoFollowUpEm}
                 followUpStatus={followUp.followUpStatus}
                 horasDeAtraso={followUp.horasDeAtraso}
+                disparoManual={{
+                  disponivel: decidirFollowUp.pode && Boolean(cotacaoDoFollowUp?.id),
+                  bloqueio: decidirFollowUp.pode ? null : decidirFollowUp.motivo,
+                  enviando: enviandoFollowUp,
+                  onDisparar: handleDispararFollowUp,
+                }}
               />
             </div>
 
