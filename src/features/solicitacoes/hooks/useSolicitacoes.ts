@@ -119,8 +119,8 @@ export function solicitacoesQueryKey(
     filters?.id, filters?.status, filters?.tipo, filters?.prioridade, filters?.solicitanteId, filters?.search,
     filters?.dateFrom, filters?.dateTo, filters?.valorMin, filters?.valorMax,
     filters?.page, filters?.pageSize,
-    filters?.empresaIds ?? 'all',
-    filters?.triagem ?? 'all',
+    filters?.empresaIds,
+    filters?.triagem,
   ] as const;
 }
 
