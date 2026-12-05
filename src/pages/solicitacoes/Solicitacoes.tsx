@@ -25,6 +25,7 @@ import { SolicitacaoKanban } from "@/components/compras/SolicitacaoKanban";
 import { NovaSolicitacaoModal } from "@/components/compras/NovaSolicitacaoModal";
 import { IAAdvisor } from "@/components/compras/IAAdvisor";
 import { FiltrosAvancados, initialFilters, type AdvancedFilters } from "@/components/compras/FiltrosAvancados";
+import { useSearchParams } from "react-router-dom";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { PageHeaderStats } from "@/components/ui/page-header";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
@@ -79,6 +80,9 @@ const Solicitacoes = () => {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   /** Pedido sem valor estimado em correcao (abre o modal no modo "informar valor"). */
   const [corrigindoValor, setCorrigindoValor] = useState<{ id: string; valorEstimado: number | null } | null>(null);
+  // Fila de triagem, lida da query string (`/solicitacoes?triagem=...`).
+  const [triagemDoLink] = useSearchParams();
+  const triagem = triagemDoLink.get('triagem');
 
   const accountDefaults = useMemo(() => ({
     searchTerm: "", statusFilter: "todas", tipoFilter: "todos",
@@ -129,6 +133,7 @@ const Solicitacoes = () => {
     status: statusFilter !== 'todas' && !apenasMeus ? mapLegacyStatusToDb(statusFilter) : undefined,
     solicitanteId: apenasMeus ? user?.id : undefined,
     empresaIds: empresaIdsEfetivos,
+    triagem: triagem || undefined,
     page,
     pageSize: SOLICITACOES_PAGE_SIZE,
   });
@@ -200,6 +205,9 @@ const Solicitacoes = () => {
           && matchesTiposAvancado && matchesStatusAvancado && matchesPrioridade;
     });
     }, [adaptedSolicitacoes, statusFilter, tipoFilter, advancedFilters, apenasMeus, solicitantePorId, user?.id]);
+
+  // A triagem e recortada no banco (useSolicitacoes `triagem`): refiltrar aqui
+  // pelo valor da URL apenas repetiria a condicao sobre a mesma pagina.
 
   const pontosMatriz = useMemo(
     () => posicoesDaMatriz(filteredSolicitacoes.slice(0, 15)),
