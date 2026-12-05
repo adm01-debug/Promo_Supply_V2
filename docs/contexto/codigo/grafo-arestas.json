@@ -2304,7 +2304,8 @@
    "src/lib/statusTransitionsBanco.ts"
   ],
   "src/lib/exportData.ts": [
-   "src/lib/dateUtils.ts"
+   "src/lib/dateUtils.ts",
+   "src/lib/utils.ts"
   ],
   "src/lib/feedbackToast.ts": [
    "src/hooks/useFeedback.ts"

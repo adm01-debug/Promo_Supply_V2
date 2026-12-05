@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: unifica formatadores de moeda do export e do historico de precos (HIG-08) (#736)",
+   "docs(pendencias): registra a auditoria byte a byte das branches (#735)",
+   "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#734)",
    "fix(pagamentos): credito de devolucao grava para todos os perfis e exclusao de pedido recusa checklist (#730)",
-   "docs(pendencias): fecha etapa-084/113/051 e registra a decisao das edges EDG-07a/b (#731)",
-   "fix(fiscal): painel reconhece os status que o orquestrador grava e mostra o erro (#727)",
-   "fix(seguranca): outbox isolada por tenant e user_tenants sem escrita de cliente (#725)",
-   "fix(xbz): transporte esperava a resposta do pg_net mas descartava o resultado (#726)"
+   "docs(pendencias): fecha etapa-084/113/051 e registra a decisao das edges EDG-07a/b (#731)"
   ]
  },
  "pr_template": null,

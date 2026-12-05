@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3d22f129c009ebee6f10e06d379d0151c170bc6d",
+  "sha": "02fb870f2f6d62013f75889795ec0e17b283ad52",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 03:49 UTC",
+  "generated_at": "2026-12-05 05:39 UTC",
   "files_total": 1743,
   "code_files": 1567,
-  "code_lines": 253666,
+  "code_lines": 253695,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "020d70642b4b79f9",
+ "facts_hash": "c7d663463e4dc4dc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35315,7 +35315,7 @@
   {
    "module": "src/components",
    "files": 309,
-   "lines": 55619,
+   "lines": 55628,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -36218,7 +36218,7 @@
   {
    "module": "src/lib",
    "files": 75,
-   "lines": 8616,
+   "lines": 8636,
    "tables": [
     "profiles"
    ],
@@ -44400,6 +44400,10 @@
    {
     "file": "src/lib/creditoFornecedor.ts",
     "text": "aprovacao, que e uma decisao de alcada e nao pode ser pulada aqui."
+   },
+   {
+    "file": "src/lib/exportData.ts",
+    "text": "* Mesma regra da tela: delega ao formatador canonico (`lib/utils.ts`) para"
    },
    {
     "file": "src/lib/invokeEdge.ts",
@@ -59594,7 +59598,7 @@
     "file": "src/lib/exportData.ts",
     "name": "formatCurrency",
     "params": "value: unknown",
-    "body": "const num = Number(value); if (isNaN(num)) return ''; return `R$ ${num.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;"
+    "body": "if (value === null || value === undefined) return formatCurrencyCanonico(0); const num = Number(value); if (isNaN(num)) return ''; return formatCurrencyCanonico(num);"
    },
    {
     "file": "src/lib/feedbackToast.ts",
@@ -63483,6 +63487,10 @@
    {
     "file": "src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts",
     "name": "formats zero"
+   },
+   {
+    "file": "src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts",
+    "name": "mostra travessão em vez de lançar para preço ausente (ver HIG-08)"
    },
    {
     "file": "src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts",
@@ -69115,6 +69123,14 @@
    {
     "file": "src/lib/__tests__/exportData.test.ts",
     "name": "returns a string"
+   },
+   {
+    "file": "src/lib/__tests__/exportData.test.ts",
+    "name": "corta a terceira casa decimal, como a coluna da tela (ver HIG-08)"
+   },
+   {
+    "file": "src/lib/__tests__/exportData.test.ts",
+    "name": "mantém o vazio de não numérico e o zero de null/undefined"
    },
    {
     "file": "src/lib/__tests__/exportData.test.ts",
@@ -106132,7 +106148,7 @@
   },
   "src/components/compras/price-history/priceHistoryHelpers.ts": {
    "path": "src/components/compras/price-history/priceHistoryHelpers.ts",
-   "lines": 137,
+   "lines": 140,
    "exports": [
     "interface CotacaoRecord",
     "interface SolicitacaoRecord",
@@ -106154,7 +106170,7 @@
   },
   "src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts": {
    "path": "src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts",
-   "lines": 110,
+   "lines": 116,
    "is_test": true,
    "tests": [
     "CHART_COLORS",
@@ -106170,6 +106186,7 @@
     "formats a whole number with two decimal places",
     "starts with R$",
     "formats zero",
+    "mostra travessão em vez de lançar para preço ausente (ver HIG-08)",
     "formats decimal values",
     "returns a string",
     "formats large values with pt-BR separators",
@@ -115826,7 +115843,7 @@
   },
   "src/lib/exportData.ts": {
    "path": "src/lib/exportData.ts",
-   "lines": 144,
+   "lines": 152,
    "exports": [
     "function exportToCSV",
     "const pedidoColumns",
@@ -115841,12 +115858,15 @@
      "value": "'\\uFEFF'"
     }
    ],
+   "rule_comments": [
+    "* Mesma regra da tela: delega ao formatador canonico (`lib/utils.ts`) para"
+   ],
    "doc": "Utilitário de exportação de dados para CSV e Excel (XLSX via CSV com BOM). Suporta formatação BRL, datas pt-BR e nomes de colunas traduzidos.",
    "calc_fns": [
     {
      "name": "formatCurrency",
      "params": "value: unknown",
-     "body": "const num = Number(value); if (isNaN(num)) return ''; return `R$ ${num.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;"
+     "body": "if (value === null || value === undefined) return formatCurrencyCanonico(0); const num = Number(value); if (isNaN(num)) return ''; return formatCurrencyCanonico(num);"
     }
    ]
   },
@@ -116656,7 +116676,7 @@
   },
   "src/lib/__tests__/exportData.test.ts": {
    "path": "src/lib/__tests__/exportData.test.ts",
-   "lines": 208,
+   "lines": 220,
    "is_test": true,
    "tests": [
     "formatCurrency",
@@ -116668,6 +116688,8 @@
     "handles string numeric value",
     "handles decimal value",
     "returns a string",
+    "corta a terceira casa decimal, como a coluna da tela (ver HIG-08)",
+    "mantém o vazio de não numérico e o zero de null/undefined",
     "formatDate",
     "returns empty string for null",
     "returns empty string for undefined",
@@ -133648,10 +133670,39 @@
   }
  },
  "git": {
-  "sha": "3d22f129c009ebee6f10e06d379d0151c170bc6d",
+  "sha": "02fb870f2f6d62013f75889795ec0e17b283ad52",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "02fb870",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: unifica formatadores de moeda do export e do historico de precos (HIG-08) (#736)",
+    "files": [
+     "docs/auditoria-revalidacao-2026-11-29.md",
+     "src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts",
+     "src/components/compras/price-history/priceHistoryHelpers.ts",
+     "src/lib/__tests__/exportData.test.ts",
+     "src/lib/exportData.ts"
+    ]
+   },
+   {
+    "sha": "76ade17",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra a auditoria byte a byte das branches (#735)",
+    "files": [
+     "docs/pendencias/_indice.md"
+    ]
+   },
+   {
+    "sha": "046110c",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#734)",
+    "files": []
+   },
    {
     "sha": "3d22f12",
     "date": "2026-12-05",
@@ -133976,32 +134027,6 @@
     "author": "adm01-debug",
     "subject": "Merge pull request #699 from adm01-debug/claude/fix-oc-congelamento-fiscal-261203-1300",
     "files": []
-   },
-   {
-    "sha": "cfe4156",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "Merge pull request #698 from adm01-debug/claude/fix-seguranca-kpi-alerta-261203-1300",
-    "files": []
-   },
-   {
-    "sha": "a4fd4d8",
-    "date": "2026-12-03",
-    "author": "Joaquim Ataides",
-    "subject": "fix(ordem): OC sai da cotacao vencedora e sobrevive a corrida de numero",
-    "files": []
-   },
-   {
-    "sha": "019af6b",
-    "date": "2026-12-03",
-    "author": "Joaquim Ataides",
-    "subject": "fix(gerar-ordem): bloqueia OC sem congelamento fiscal completo",
-    "files": [
-     "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
-     "src/hooks/useCatalogoPim.ts",
-     "src/pages/gerar-ordem/GerarOrdem.tsx",
-     "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -134012,6 +134037,14 @@
    [
     "supabase/functions/_shared/xbz_client.ts",
     4
+   ],
+   [
+    "docs/auditoria-revalidacao-2026-11-29.md",
+    2
+   ],
+   [
+    "docs/pendencias/_indice.md",
+    2
    ],
    [
     "bun.lock",
@@ -134042,6 +134075,22 @@
     2
    ],
    [
+    "src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts",
+    1
+   ],
+   [
+    "src/components/compras/price-history/priceHistoryHelpers.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/exportData.test.ts",
+    1
+   ],
+   [
+    "src/lib/exportData.ts",
+    1
+   ],
+   [
     "src/components/pagamentos/PagamentoDetailModal.tsx",
     1
    ],
@@ -134054,35 +134103,11 @@
     1
    ],
    [
-    "docs/auditoria-revalidacao-2026-11-29.md",
-    1
-   ],
-   [
-    "docs/pendencias/_indice.md",
-    1
-   ],
-   [
     "src/pages/admin/FiscalDashboard.tsx",
     1
    ],
    [
     "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
-    1
-   ],
-   [
-    "supabase/functions/_shared/xbz_client_polling_test.ts",
-    1
-   ],
-   [
-    "scripts/ai-context/gerar.mjs",
-    1
-   ],
-   [
-    "src/lib/__tests__/security.test.ts",
     1
    ]
   ]

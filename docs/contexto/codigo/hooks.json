@@ -59,7 +59,7 @@
    "hooks_exportados": [
     "usePriceHistoryAnalysis"
    ],
-   "linhas": 137,
+   "linhas": 140,
    "dominio": "components/compras",
    "tabelas": [],
    "rpcs": [],

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d22f129c009ebee6f10e06d379d0151c170bc6d` (2026-12-05T00:46:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `02fb870f2f6d62013f75889795ec0e17b283ad52` (2026-12-05T02:39:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1742 |
 | arquivos_codigo | 1074 |
-| linhas_codigo | 209692 |
+| linhas_codigo | 209721 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -324,7 +324,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (189)
+- docs/qa/05-PROGRESSO.md (186)
 - AGENTS.md (66)
 - src/integrations/supabase/types.ts (19)
 - bun.lock (14)
@@ -335,10 +335,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/hooks/useApprovalWorkflow.ts (10)
 - src/hooks/useDevolucoes.ts (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (10)
+- docs/pendencias/_indice.md (8)
 - package-lock.json (8)
 - src/hooks/useFornecedores.ts (8)
 - src/hooks/usePagamentos.ts (8)
-- src/pages/acompanhamento/Acompanhamento.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -409,6 +409,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `02fb870` fix: unifica formatadores de moeda do export e do historico de precos (HIG-08) (#736)
+- 2026-12-05 `76ade17` docs(pendencias): registra a auditoria byte a byte das branches (#735)
+- 2026-12-05 `046110c` fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#734)
 - 2026-12-05 `3d22f12` fix(pagamentos): credito de devolucao grava para todos os perfis e exclusao de pedido recusa checklist (#730)
 - 2026-12-05 `2ba0303` docs(pendencias): fecha etapa-084/113/051 e registra a decisao das edges EDG-07a/b (#731)
 - 2026-12-04 `7e8d549` fix(fiscal): painel reconhece os status que o orquestrador grava e mostra o erro (#727)
@@ -421,9 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `760d1ee` fix(xbz): espera a XBZ por ate 50s em vez de 25s (#720)
 - 2026-12-04 `d1f5cb8` fix(xbz): transporte em duas etapas (enfileirar e consultar) (#719)
 - 2026-12-04 `966a6d6` fix(xbz): login e sync falam com a XBZ pelo banco (pg_net) (#717)
-- 2026-12-04 `fa671a4` fix(xbz): alerta de sync diz a causa e volta a ser entregue (#716)
-- 2026-12-04 `a893bc1` chore(deps): recharts 3.11 com os graficos adaptados (#715)
-- 2026-12-04 `c1f27d9` fix(financeiro): credito do fornecedor e orcamento liberam o comprometido (#702)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

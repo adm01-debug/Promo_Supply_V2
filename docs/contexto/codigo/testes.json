@@ -837,11 +837,11 @@
   {
    "arquivo": "src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts",
    "tipo": "unit",
-   "linhas": 110,
+   "linhas": 116,
    "testa": [
     "src/components/compras/price-history/priceHistoryHelpers.ts"
    ],
-   "casos": 18
+   "casos": 19
   },
   {
    "arquivo": "src/components/compras/procurement-kpis/__tests__/deriveKpiSnapshot.test.ts",
@@ -1985,11 +1985,11 @@
   {
    "arquivo": "src/lib/__tests__/exportData.test.ts",
    "tipo": "unit",
-   "linhas": 208,
+   "linhas": 220,
    "testa": [
     "src/lib/exportData.ts"
    ],
-   "casos": 36
+   "casos": 38
   },
   {
    "arquivo": "src/lib/__tests__/feedbackToast.test.ts",
