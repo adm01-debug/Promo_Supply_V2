@@ -10,6 +10,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useBudgetManagement } from '@/hooks/useBudgetManagement';
 import { useSolicitacoes } from '@/features/solicitacoes';
@@ -35,6 +39,7 @@ const Orcamentos = () => {
   const { budgets, loading, createBudget, updateBudget, deleteBudget, summary } = useBudgetManagement();
   const { costCenters, loadingCostCenters } = useSolicitacoes();
   const [isOpen, setIsOpen] = useState(false);
+  const [budgetParaExcluir, setBudgetParaExcluir] = useState<{ id: string; label: string } | null>(null);
   const [form, setForm] = useState({ cost_center_id: '', centro_custo: '', departamento: '', ano: new Date().getFullYear().toString(), mes: '', valor_total: '' });
 
   const handleCreate = () => {
@@ -45,7 +50,7 @@ const Orcamentos = () => {
       centro_custo: form.centro_custo,
       departamento: form.departamento,
       ano: parseInt(form.ano, 10),
-      mes: form.mes ? parseInt(form.mes, 10) : null,
+      mes: form.mes && form.mes !== 'anual' ? parseInt(form.mes, 10) : null,
       valor_total: valor,
     }, {
       onSuccess: () => {
@@ -137,7 +142,7 @@ const Orcamentos = () => {
                   </div>
                   <div>
                     <Label>Período</Label>
-                    <Select value={form.mes} onValueChange={v => setForm(p => ({ ...p, mes: v }))}>
+                    <Select value={form.mes} onValueChange={v => setForm(p => ({ ...p, mes: v === 'anual' ? '' : v }))}>
                       <SelectTrigger><SelectValue placeholder="Anual" /></SelectTrigger>
                       <SelectContent>
                         {meses.map(m => <SelectItem key={m.value || 'anual'} value={m.value || 'anual'}>{m.label}</SelectItem>)}
@@ -293,7 +298,7 @@ const Orcamentos = () => {
                         size="icon"
                         variant="ghost"
                         className="text-muted-foreground hover:text-destructive"
-                        onClick={() => deleteBudget.mutate(budget.id)}
+                        onClick={() => setBudgetParaExcluir({ id: budget.id, label: budget.centro_custo + ' - ' + mesLabel })}
                       >
                         <Trash2 className="w-4 h-4" />
                       </Button>
@@ -304,6 +309,29 @@ const Orcamentos = () => {
             })}
           </div>
         )}
+
+      <AlertDialog open={!!budgetParaExcluir} onOpenChange={(aberto) => { if (!aberto) setBudgetParaExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir orçamento?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O orçamento {budgetParaExcluir?.label} será apagado e essa ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (budgetParaExcluir) deleteBudget.mutate(budgetParaExcluir.id);
+                setBudgetParaExcluir(null);
+              }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       </PageTransition>
       
     </ModuleErrorBoundary>
