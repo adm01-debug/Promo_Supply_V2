@@ -43,6 +43,7 @@ import {
 import { format } from "date-fns/format";
 import { differenceInDays } from "date-fns/differenceInDays";
 import { ptBR } from "date-fns/locale/pt-BR";
+import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
 import { ContractModal } from "@/components/compras/ContractModal";
@@ -61,10 +62,13 @@ const statusConfig: Record<string, { label: string; color: string; icon: LucideI
 };
 
 export default function Contratos() {
+  // Deep link das notificações (`/contratos?status=expiring`): 48 das 253
+  // notificações de produção abrem a lista já filtrada.
+  const [searchParams] = useSearchParams();
   const [contracts, setContracts] = useState<Contract[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState(() => searchParams.get("status") || "all");
   const [typeFilter, setTypeFilter] = useState("all");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [selectedContract, setSelectedContract] = useState<Contract | null>(null);
@@ -88,7 +92,12 @@ export default function Contratos() {
     const matchesSearch = contract.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       contract.contract_number.toLowerCase().includes(searchTerm.toLowerCase()) ||
       contract.supplier_name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = statusFilter === "all" || contract.status === statusFilter;
+    // `expiring` não é status de banco: é o recorte "ativo e vencendo em 30 dias"
+    // usado pelo link `/contratos?status=expiring` das notificações.
+    const matchesStatus = statusFilter === "all" ||
+      (statusFilter === "expiring"
+        ? contract.status === "active" && differenceInDays(new Date(contract.end_date), new Date()) <= 30
+        : contract.status === statusFilter);
     const matchesType = typeFilter === "all" || contract.contract_type === typeFilter;
     return matchesSearch && matchesStatus && matchesType;
   });
@@ -192,6 +201,7 @@ export default function Contratos() {
                 <SelectContent className="rounded-xl">
                   <SelectItem value="all">Todos Status</SelectItem>
                   <SelectItem value="active">Ativo</SelectItem>
+                  <SelectItem value="expiring">Vencendo em 30 dias</SelectItem>
                   <SelectItem value="draft">Rascunho</SelectItem>
                 </SelectContent>
               </Select>

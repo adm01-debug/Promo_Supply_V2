@@ -103,6 +103,8 @@ export interface PedidoFilters {
   page?: number;
   pageSize?: number;
   empresaIds?: string[] | null;
+  /** Deep link `/pedidos?id=<uuid>`: recorta no banco o(s) pedido(s) aberto(s). */
+  ids?: string[] | null;
 }
 
 async function fetchPedidosData(userId: string | undefined, tenantId: string | null | undefined, filters?: PedidoFilters) {
@@ -145,6 +147,9 @@ async function fetchPedidosData(userId: string | undefined, tenantId: string | n
   if (filters?.empresaIds) {
     query = query.in('tenant_id', filters.empresaIds);
   }
+  if (filters?.ids && filters.ids.length > 0) {
+    query = query.in('id', filters.ids);
+  }
 
   const { data, error, count } = await query;
   if (error) throw error;
@@ -161,6 +166,7 @@ export function usePedidos(filters?: PedidoFilters) {
     filters?.status, filters?.fornecedor_id, filters?.search,
     filters?.dateFrom, filters?.dateTo, filters?.page, filters?.pageSize,
     filters?.empresaIds ?? 'all',
+    filters?.ids?.join(',') ?? 'all',
   ], [user?.id, organizationId, filters]);
 
   const { data, isLoading, error, refetch } = useQuery({
@@ -173,7 +179,6 @@ export function usePedidos(filters?: PedidoFilters) {
 
   const pedidos = useMemo(() => data?.data ?? [], [data]);
   const totalCount = data?.totalCount || 0;
-
   // Create new pedido
   const createPedido = useCallback(async (input: CreatePedidoInput) => {
     if (!user || !organizationId) { toast.error('Você precisa estar logado em uma organização'); return null; }

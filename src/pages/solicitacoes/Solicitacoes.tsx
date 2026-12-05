@@ -25,6 +25,7 @@ import { SolicitacaoKanban } from "@/components/compras/SolicitacaoKanban";
 import { NovaSolicitacaoModal } from "@/components/compras/NovaSolicitacaoModal";
 import { IAAdvisor } from "@/components/compras/IAAdvisor";
 import { FiltrosAvancados, initialFilters, type AdvancedFilters } from "@/components/compras/FiltrosAvancados";
+import { useSearchParams } from "react-router-dom";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { PageHeaderStats } from "@/components/ui/page-header";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
@@ -72,6 +73,8 @@ const SOLICITACOES_PAGE_SIZE = 100;
 const Solicitacoes = () => {
   const { user, availableEmpresas } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
+  // Leitura da query string usada pelos deep links de notificação (`?triagem=...`).
+  const [searchParams] = useSearchParams();
   const [statusFilter, setStatusFilter] = useState("todas");
   const [tipoFilter, setTipoFilter] = useState("todos");
   const [advancedFilters, setAdvancedFilters] = useState<AdvancedFilters>(initialFilters);
@@ -166,7 +169,11 @@ const Solicitacoes = () => {
     // estao nulos em 283 e 284 das 292 solicitacoes de producao, entao manda-los
     // ao SQL com `gte/lte` apagaria 97% da lista.
     const filteredSolicitacoes = useMemo(() => {
+    // Deep link das notificações (`/solicitacoes?triagem=pedido_externo_sem_valor`):
+    // leva direto à fila de triagem, que até então não tinha entrada na tela.
+    const triagemDoLink = searchParams.get('triagem');
     return adaptedSolicitacoes.filter(s => {
+      if (triagemDoLink && s.triagemMotivo !== triagemDoLink) return false;
       const matchesStatus = apenasMeus
         ? solicitantePorId.get(s.id) === user?.id
         : statusFilter === "todas" || s.status === statusFilter;
@@ -199,7 +206,7 @@ const Solicitacoes = () => {
         return matchesStatus && matchesTipo && matchesDateFrom && matchesDateTo && matchesValorMin && matchesValorMax
           && matchesTiposAvancado && matchesStatusAvancado && matchesPrioridade;
     });
-    }, [adaptedSolicitacoes, statusFilter, tipoFilter, advancedFilters, apenasMeus, solicitantePorId, user?.id]);
+    }, [adaptedSolicitacoes, statusFilter, tipoFilter, advancedFilters, apenasMeus, solicitantePorId, user?.id, searchParams]);
 
   const pontosMatriz = useMemo(
     () => posicoesDaMatriz(filteredSolicitacoes.slice(0, 15)),
