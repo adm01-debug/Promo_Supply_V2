@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { DigitalSignature } from '../DigitalSignature';
 
 /**
@@ -21,6 +21,28 @@ import { DigitalSignature } from '../DigitalSignature';
 const toastSpy = vi.fn();
 
 vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: toastSpy }) }));
+
+const { insertSpy, rpcSpy } = vi.hoisted(() => ({ insertSpy: vi.fn(), rpcSpy: vi.fn() }));
+
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    from: () => ({
+      select: () => ({
+        eq: () => ({ order: () => Promise.resolve({ data: [], error: null }) }),
+      }),
+      insert: insertSpy,
+    }),
+    rpc: rpcSpy,
+  },
+}));
+
+vi.mock('@/features/auth/hooks/useAuth', () => ({
+  useAuth: () => ({ user: { id: 'u1' }, tenantId: 't1' }),
+}));
+
+vi.mock('@/lib/storageFiles', () => ({
+  getStorageTenantId: () => Promise.resolve('t1'),
+}));
 
 vi.mock('@/components/ui/dialog', () => ({
   Dialog: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
@@ -43,7 +65,7 @@ vi.mock('@/components/ui/scroll-area', () => ({
   ScrollArea: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
-describe('DigitalSignature — fachada removida', () => {
+describe('DigitalSignature ? persistencia real', () => {
   beforeEach(() => {
     toastSpy.mockClear();
   });
@@ -55,9 +77,9 @@ describe('DigitalSignature — fachada removida', () => {
     expect(screen.queryByText(/carimbo de tempo/i)).toBeNull();
   });
 
-  it('avisa que a assinatura eletronica nao esta implementada', () => {
+  it('explica que a solicitacao e a assinatura ficam gravadas no sistema', () => {
     render(<DigitalSignature />);
-    expect(screen.getAllByText(/n[ãa]o implementada/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Assinatura eletr.o?nica interna/i).length).toBeGreaterThan(0);
   });
 
   /**
@@ -98,4 +120,30 @@ describe('DigitalSignature — fachada removida', () => {
     expect(titulos().some((t) => /Solicita[çc][ãa]o enviada/i.test(t))).toBe(false);
     expect(descricoes().some((d) => /Email enviado/i.test(d))).toBe(false);
   });
+
+  it('cria a solicitacao em signature_requests quando o formulario esta valido', async () => {
+    insertSpy.mockResolvedValue({ error: null });
+    render(<DigitalSignature />);
+    fireEvent.change(screen.getByLabelText(/Email do Assinante/i), { target: { value: 'a@b.com' } });
+    fireEvent.change(screen.getByLabelText(/Nome do Documento/i), { target: { value: 'Contrato 1' } });
+    fireEvent.click(screen.getByRole('button', { name: /Enviar Solicita/i }));
+    await waitFor(() => expect(insertSpy).toHaveBeenCalled());
+    expect(insertSpy.mock.calls[0][0]).toMatchObject({
+      tenant_id: 't1',
+      document_name: 'Contrato 1',
+      signer_email: 'a@b.com',
+    });
+  });
+
+  it('nao anuncia nada enviado por e-mail ao criar a solicitacao', async () => {
+    insertSpy.mockResolvedValue({ error: null });
+    render(<DigitalSignature />);
+    fireEvent.change(screen.getByLabelText(/Email do Assinante/i), { target: { value: 'a@b.com' } });
+    fireEvent.change(screen.getByLabelText(/Nome do Documento/i), { target: { value: 'C1' } });
+    fireEvent.click(screen.getByRole('button', { name: /Enviar Solicita/i }));
+    await waitFor(() => expect(insertSpy).toHaveBeenCalled());
+    const descricoes = toastSpy.mock.calls.map((c) => String(c[0]?.description ?? '') + String(c[0]?.title ?? ''));
+    expect(descricoes.some((d) => /Email enviado/i.test(d))).toBe(false);
+  });
+
 });

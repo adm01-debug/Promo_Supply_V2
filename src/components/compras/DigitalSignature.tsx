@@ -1,4 +1,4 @@
-import { useState, useRef, MouseEvent } from 'react';
+import { useState, useRef, useEffect, useCallback, MouseEvent } from 'react';
 import { Pen, FileSignature, Check, X, Download, Send, Loader2, User, Calendar, Shield, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -32,6 +32,10 @@ import {
 } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/features/auth/hooks/useAuth';
+import { getStorageTenantId } from '@/lib/storageFiles';
+import { logger } from '@/lib/logger';
 
 import {
   type SignatureRequest,
@@ -41,19 +45,14 @@ import {
 
 export function DigitalSignature() {
   const { toast } = useToast();
+  const { user, tenantId } = useAuth();
   const [open, setOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('requests');
-  // Fix fachada: a lista nasce VAZIA. Nao existe tabela de assinatura no banco
-  // (information_schema: nenhuma `*assinatura*`/`*signature*`), entao qualquer
-  // linha aqui seria inventada -- e `mockSignatureRequests` chegava a afirmar
-  // "Assinado em 16/12/2024" em verde de sucesso, com nome e e-mail ficticios.
-  // `setRequests` nao tem chamador: enquanto a assinatura nao for gravada
-  // (cenario J12-20 da doc de QA, decisao do dono entre banco proprio e provedor
-  // certificado), esta lista fica sempre vazia e TODO o markup abaixo que depende
-  // de `requests` -- linhas, botao de baixar, select da aba de assinar -- nunca
-  // renderiza. O esqueleto fica de proposito, para a persistencia entrar aqui;
-  // nada nele promete ao usuario algo que o codigo nao faz.
+  // Persistido em public.signature_requests (migration 20261205210000). A lista
+  // comeca vazia e e carregada do banco: nada aqui e inventado.
   const [requests, setRequests] = useState<SignatureRequest[]>([]);
+  const [selectedRequestId, setSelectedRequestId] = useState<string>('');
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
@@ -118,46 +117,171 @@ export function DigitalSignature() {
     setSignatureData(null);
   };
 
+  const loadRequests = useCallback(async () => {
+    if (!user) { setRequests([]); return; }
+    const orgId = await getStorageTenantId(user.id, tenantId);
+    if (!orgId) return;
+    const { data, error } = await supabase
+      .from('signature_requests')
+      .select('*')
+      .eq('tenant_id', orgId)
+      .order('created_at', { ascending: false });
+    if (error) {
+      logger.error('Erro ao carregar solicita??es de assinatura', { error });
+      return;
+    }
+    setRequests((data ?? []).map((r) => ({
+      id: r.id,
+      documentName: r.document_name,
+      documentType: r.document_type as SignatureRequest['documentType'],
+      status: r.status as SignatureRequest['status'],
+      requestedBy: r.signer_name ?? r.signer_email,
+      requestedAt: r.created_at,
+      signedAt: r.signed_at ?? undefined,
+      signerName: r.signer_name ?? undefined,
+      signerEmail: r.signer_email,
+      expiresAt: r.expires_at,
+    })));
+  }, [user, tenantId]);
+
+  useEffect(() => {
+    if (open) loadRequests();
+  }, [open, loadRequests]);
+
+  useEffect(() => {
+    const firstPending = requests.find((r) => r.status === 'pending');
+    if (firstPending && !requests.some((r) => r.id === selectedRequestId && r.status === 'pending')) {
+      setSelectedRequestId(firstPending.id);
+    }
+  }, [requests, selectedRequestId]);
+
+  async function sha256Hex(buffer: ArrayBuffer): Promise<string> {
+    const digest = await crypto.subtle.digest('SHA-256', buffer);
+    return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
   const handleSendRequest = async () => {
     if (!newRequest.documentName || !newRequest.signerEmail) {
       toast({
-        title: 'Campos obrigatórios',
+        title: 'Campos obrigat?rios',
         description: 'Preencha o nome do documento e email do assinante.',
         variant: 'destructive',
       });
       return;
     }
+    if (!user) {
+      toast({ title: 'Sess?o expirada', description: 'Fa?a login novamente.', variant: 'destructive' });
+      return;
+    }
 
-    // Fix fachada: nao ha backend de assinatura. O codigo antigo esperava 1500ms
-    // e avisava "Email enviado para <x>" sem enviar nada -- o comprador acreditava
-    // que o fornecedor tinha recebido o pedido de assinatura.
-    toast({
-      title: 'Assinatura eletronica nao implementada',
-      description:
-        'Nada foi enviado ao assinante e nada foi gravado: o sistema ainda nao tem registro de assinatura. Use o fluxo de contrato em /contratos.',
-      variant: 'destructive',
-    });
+    setLoading(true);
+    try {
+      const orgId = await getStorageTenantId(user.id, tenantId);
+      if (!orgId) {
+        toast({ title: 'Organiza??o n?o identificada', description: 'Fa?a login novamente.', variant: 'destructive' });
+        return;
+      }
+      const { error } = await supabase.from('signature_requests').insert({
+        tenant_id: orgId,
+        document_name: newRequest.documentName,
+        document_type: newRequest.documentType,
+        signer_email: newRequest.signerEmail,
+        signer_name: newRequest.signerName || null,
+        message: newRequest.message || null,
+        requested_by: user.id,
+      });
+      if (error) throw error;
+      toast({
+        title: 'Solicita??o registrada',
+        description: `${newRequest.documentName} aguardando assinatura de ${newRequest.signerEmail}.`,
+      });
+      setNewRequest({ documentName: '', documentType: 'contract', signerEmail: '', signerName: '', message: '' });
+      await loadRequests();
+      setActiveTab('requests');
+    } catch (err) {
+      logger.error('Erro ao criar solicita??o de assinatura', { error: err });
+      toast({ title: 'Erro ao registrar solicita??o', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleSignDocument = async (id: string) => {
+    if (!id) return;
     if (!signatureData) {
       toast({
-        title: 'Assinatura necessária',
+        title: 'Assinatura necess?ria',
         description: 'Por favor, desenhe sua assinatura no campo acima.',
         variant: 'destructive',
       });
       return;
     }
+    if (!user) {
+      toast({ title: 'Sess?o expirada', description: 'Fa?a login novamente.', variant: 'destructive' });
+      return;
+    }
 
-    // Fix fachada: o codigo antigo esperava 1000ms, mudava o status na memoria e
-    // avisava "A assinatura foi registrada com sucesso" -- nada era gravado, e o
-    // estado morria no recarregamento da pagina.
-    toast({
-      title: 'Assinatura nao registrada',
-      description:
-        'O desenho nao e gravado em lugar nenhum: nao existe registro de assinatura no sistema. Nada deste documento foi assinado.',
-      variant: 'destructive',
-    });
+    setLoading(true);
+    try {
+      // Hash do documento (arquivo enviado ou o proprio nome quando nao houver
+      // arquivo), gravado junto do desenho para provar o que foi assinado.
+      const buffer = uploadedFile
+        ? await uploadedFile.arrayBuffer()
+        : new TextEncoder().encode(`${requests.find((r) => r.id === id)?.documentName ?? ''}`).buffer;
+      const contentSha256 = await sha256Hex(buffer as ArrayBuffer);
+
+      const { error } = await supabase.rpc('assinar_documento', {
+        p_request_id: id,
+        p_signature_png: signatureData,
+        p_content_sha256: contentSha256,
+        p_signer_name: requests.find((r) => r.id === id)?.signerName ?? null,
+        p_ip: null,
+        p_user_agent: typeof navigator !== 'undefined' ? navigator.userAgent.slice(0, 512) : null,
+      });
+      if (error) throw error;
+
+      toast({
+        title: 'Assinatura registrada',
+        description: 'O desenho e o hash do documento foram gravados no sistema.',
+      });
+      clearSignature();
+      setUploadedFile(null);
+      await loadRequests();
+      setActiveTab('requests');
+    } catch (err) {
+      logger.error('Erro ao registrar assinatura', { error: err });
+      const msg = err instanceof Error ? err.message : String((err as { message?: string })?.message ?? err);
+      toast({ title: 'Erro ao registrar assinatura', description: msg, variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDownloadReceipt = async (request: SignatureRequest) => {
+    const { data, error } = await supabase
+      .from('signature_records')
+      .select('signer_name, signer_email, content_sha256, signature_png, created_at')
+      .eq('request_id', request.id)
+      .maybeSingle();
+    if (error || !data) {
+      toast({ title: 'Comprovante nao encontrado', variant: 'destructive' });
+      return;
+    }
+    const receipt = {
+      solicitacao: request.id,
+      documento: request.documentName,
+      assinado_em: data.created_at,
+      assinante: { nome: data.signer_name, email: data.signer_email },
+      hash_sha256_documento: data.content_sha256,
+      assinatura_png_base64: data.signature_png,
+    };
+    const blob = new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `comprovante-${request.documentName.replace(/[^A-Za-z0-9._-]+/g, '_')}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const pendingCount = requests.filter(r => r.status === 'pending').length;
@@ -189,12 +313,12 @@ export function DigitalSignature() {
         </DialogHeader>
 
         {/* flex-shrink-0: o aviso fica fixo no topo e nao e comprimido pelas abas. */}
-        <Alert variant="destructive" className="flex-shrink-0">
-          <AlertTitle>Assinatura eletrônica não implementada</AlertTitle>
+        <Alert className="flex-shrink-0">
+          <AlertTitle>Assinatura eletrônica interna</AlertTitle>
           <AlertDescription>
-            Nada é enviado ao assinante e nada é gravado: o sistema não tem tabela de assinatura.
-            O desenho, a solicitação e o status vivem só nesta janela e desaparecem ao recarregar
-            a página. Para o fluxo de contrato que existe de verdade, use a tela de Contratos.
+            A solicitação, o desenho da assinatura, o hash do documento e a data ficam gravados no
+            sistema. Não há envio de e-mail nem certificado ICP-Brasil: a validade jurídica depende
+            de provedor certificado. Para contratos, use também a tela de Contratos.
           </AlertDescription>
         </Alert>
 
@@ -220,7 +344,7 @@ export function DigitalSignature() {
                     <FileSignature className="h-12 w-12 mx-auto mb-3 opacity-50" />
                     <p>Nenhuma solicitação de assinatura.</p>
                     <p className="text-xs mt-1">
-                      O sistema não guarda solicitações de assinatura — não há o que listar.
+                      Crie uma na aba "Nova Solicitação" para começar.
                     </p>
                   </div>
                 )}
@@ -279,9 +403,12 @@ export function DigitalSignature() {
                             <Button
                               variant="outline"
                               size="sm"
-                              disabled
-                              aria-label="Baixar documento"
-                              title="Indisponivel: a assinatura ainda nao e gravada"
+                              disabled={request.status !== 'signed'}
+                              aria-label="Baixar comprovante da assinatura"
+                              title={request.status === 'signed'
+                                ? 'Baixar comprovante da assinatura'
+                                : 'Disponivel apos a assinatura'}
+                              onClick={() => handleDownloadReceipt(request)}
                             >
                               <Download className="h-4 w-4" />
                             </Button>
@@ -303,7 +430,8 @@ export function DigitalSignature() {
                 <>
                   <div>
                     <Label>Documento a Assinar</Label>
-                    <Select defaultValue={requests.find(r => r.status === 'pending')?.id}>
+                    <Select value={selectedRequestId}
+                    onValueChange={setSelectedRequestId}>
                       <SelectTrigger className="mt-1">
                         <SelectValue />
                       </SelectTrigger>
@@ -315,6 +443,19 @@ export function DigitalSignature() {
                         ))}
                       </SelectContent>
                     </Select>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="signature-doc">Arquivo a assinar (opcional)</Label>
+                    <Input
+                      id="signature-doc"
+                      type="file"
+                      className="mt-1"
+                      onChange={(e) => setUploadedFile(e.target.files?.[0] ?? null)}
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Sem arquivo, o hash e calculado sobre o nome do documento.
+                    </p>
                   </div>
 
                   {/* Signature Canvas */}
@@ -349,11 +490,11 @@ export function DigitalSignature() {
                       <div className="flex items-start gap-3">
                         <Shield className="h-5 w-5 text-primary flex-shrink-0" />
                         <div className="text-sm">
-                          <p className="font-medium">Assinatura ainda não registrada</p>
+                          <p className="font-medium">O que fica gravado</p>
                           <p className="text-muted-foreground">
-                            O desenho abaixo não é criptografado, não recebe carimbo de tempo e não é
-                            gravado: não existe registro de assinatura neste sistema. Nenhuma assinatura
-                            feita aqui tem validade jurídica.
+                            O desenho, o hash SHA-256 do documento, a data/hora e o usuario que assinou
+                            sao gravados em signature_records. Nao ha carimbo de tempo de autoridade
+                            certificadora nem certificado ICP-Brasil.
                           </p>
                         </div>
                       </div>
@@ -365,7 +506,7 @@ export function DigitalSignature() {
                       Cancelar
                     </Button>
                     <Button 
-                      onClick={() => handleSignDocument(requests.find(r => r.status === 'pending')?.id || '')}
+                      onClick={() => handleSignDocument(selectedRequestId)}
                       disabled={loading || !signatureData}
                     >
                       {loading ? (
