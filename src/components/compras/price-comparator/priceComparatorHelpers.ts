@@ -58,6 +58,8 @@ interface QuotedPriceLike {
   fornecedor_id: string;
   valor_unitario?: number | null;
   prazo_entrega?: number | string | null;
+  /** Usado so para desempate: a cotacao mais recente do fornecedor vence. */
+  created_at?: string | null;
 }
 
 function toNumber(value: unknown): number | null {
@@ -91,7 +93,12 @@ export function generateQuotesFromSuppliers(
 ): ComparisonResult {
   const quotes: PriceQuote[] = fornecedores.map((f) => {
     const linked = linkedProductSuppliers.find((ls) => ls.fornecedor_id === f.id);
-    const quoted = quotedPrices.find((q) => q.fornecedor_id === f.id);
+    // Etapa 216: o produto pode ter varias cotacoes por fornecedor ao longo do
+    // tempo; `find` pegava a primeira que a API devolvesse. Compara com a mais
+    // recente, que e a referencia de negociacao.
+    const quoted = quotedPrices
+      .filter((q) => q.fornecedor_id === f.id)
+      .sort((a, b) => String(b.created_at ?? '').localeCompare(String(a.created_at ?? '')))[0];
 
     const contracted = toNumber(linked?.preco_custo);
     const quotedPrice = toNumber(quoted?.valor_unitario);

@@ -31,6 +31,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { cn, formatCurrency, formatCurrencyCompact } from '@/lib/utils';
+import { inicioDaJanelaAnalitica } from '@/lib/janelaAnalitica';
 import { useQuery } from '@tanstack/react-query';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
@@ -90,7 +91,7 @@ export function PriceComparator() {
 
     try {
       let linkedData: { fornecedor_id: string; preco_custo?: number | null; lead_time_estimado?: number | null }[] = [];
-      let quotedPrices: { fornecedor_id: string; valor_unitario?: number | null; prazo_entrega?: number | string | null }[] = [];
+      let quotedPrices: { fornecedor_id: string; valor_unitario?: number | null; prazo_entrega?: number | string | null; created_at: string }[] = [];
 
       if (selectedProductId) {
         const { data, error } = await supabase
@@ -120,8 +121,10 @@ export function PriceComparator() {
           ? { data: [] as never[], error: null }
           : await supabase
               .from('cotacoes')
-              .select('fornecedor_id, valor_unitario, prazo_entrega')
+              .select('fornecedor_id, valor_unitario, prazo_entrega, created_at')
               .in('solicitacao_id', solicitacaoIds)
+              // Etapa 216: preco de dois anos atras nao e referencia de comparacao.
+              .gte('created_at', inicioDaJanelaAnalitica())
               .not('valor_unitario', 'is', null);
 
         if (cotacoesError) {
@@ -133,6 +136,7 @@ export function PriceComparator() {
               fornecedor_id: c.fornecedor_id as string,
               valor_unitario: c.valor_unitario,
               prazo_entrega: c.prazo_entrega,
+              created_at: c.created_at,
             }));
         }
       }
