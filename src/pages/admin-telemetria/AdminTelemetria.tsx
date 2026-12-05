@@ -33,6 +33,9 @@ export default function AdminTelemetriaPage() {
     success: number;
     total: number;
     avgDuration: number;
+    /** Falhas por cenario. Antes so existia `success`, e o toast mostrava
+     *  `data.error` (= undefined) como "undefined falhas". */
+    error?: number;
     details: Array<{ name: string; status: string; duration: number }>;
   } | null>(null);
 
@@ -132,7 +135,9 @@ export default function AdminTelemetriaPage() {
                   Relatório de Simulação de Consistência
                 </CardTitle>
                 <Badge variant="outline" className="border-violet-500/30 text-violet-400">
-                  ESTABILIDADE: {((simulationResult.success / simulationResult.total) * 100).toFixed(1)}%
+                  ESTABILIDADE: {simulationResult.total > 0
+                    ? `${((simulationResult.success / simulationResult.total) * 100).toFixed(1)}%`
+                    : 'sem cenarios'}
                 </Badge>
               </CardHeader>
               <CardContent>
@@ -147,7 +152,14 @@ export default function AdminTelemetriaPage() {
                   </div>
                   <div className="space-y-1">
                     <p className="text-xs text-muted-foreground uppercase tracking-widest font-black">Integridade de Dados</p>
-                    <p className="text-3xl font-black text-blue-400">100% VALIDADO</p>
+                    <p className="text-3xl font-black text-blue-400">
+                      {simulationResult.total > 0
+                        ? `${(((simulationResult.total - (simulationResult.error ?? 0)) / simulationResult.total) * 100).toFixed(0)}% dos cenarios`
+                        : 'sem dados'}
+                    </p>
+                    <p className="text-[10px] text-muted-foreground">
+                      {simulationResult.error ?? 0} cenario(s) com falha de integridade
+                    </p>
                   </div>
                 </div>
                 
