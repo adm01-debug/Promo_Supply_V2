@@ -900,9 +900,9 @@
   {
    "arquivo": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
    "tipo": "unit",
-   "linhas": 72,
+   "linhas": 83,
    "testa": [],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/components/pagamentos/__tests__/applyAdvancedFilters.test.ts",

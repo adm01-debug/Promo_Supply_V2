@@ -2161,7 +2161,7 @@
     "PagamentoDetailModal"
    ],
    "export_default": null,
-   "linhas": 532,
+   "linhas": 539,
    "dominio": "components/pagamentos",
    "hooks_locais": [
     "useAuth"

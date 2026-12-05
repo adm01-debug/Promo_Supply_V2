@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "7e8d549a444f5a7517900a87e4a33fc02b29cf37",
+  "sha": "3d22f129c009ebee6f10e06d379d0151c170bc6d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 01:21 UTC",
-  "files_total": 1742,
-  "code_files": 1566,
-  "code_lines": 253516,
+  "generated_at": "2026-12-05 03:49 UTC",
+  "files_total": 1743,
+  "code_files": 1567,
+  "code_lines": 253666,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "9f732528c0caf3e8",
+ "facts_hash": "020d70642b4b79f9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 508,
-   ".sql": 490,
+   ".sql": 491,
    ".tsx": 489,
    ".mjs": 71,
    ".py": 5,
@@ -26373,6 +26373,7 @@
    "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql",
    "supabase/migrations/20261204160000_xbz_api_async.sql",
    "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
+   "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -35314,7 +35315,7 @@
   {
    "module": "src/components",
    "files": 309,
-   "lines": 55601,
+   "lines": 55619,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -36968,8 +36969,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 411,
-   "lines": 38000,
+   "files": 412,
+   "lines": 38132,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -44067,6 +44068,10 @@
    {
     "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
     "text": "0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara."
+   },
+   {
+    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "text": "O estorno barrado pela RLS tambem devolve 0 linhas sem erro: sem esta"
    },
    {
     "file": "src/components/pagamentos/PagamentoMobileCard.tsx",
@@ -64158,6 +64163,14 @@
    {
     "file": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
     "name": "0 linhas no pagamento cai no MESMO caminho de estorno do credito"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+    "name": "aplicar 0 reais nao grava nem "
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+    "name": "estorno barrado pela RLS (0 linhas) e"
    },
    {
     "file": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
@@ -107077,7 +107090,7 @@
   },
   "src/components/pagamentos/PagamentoDetailModal.tsx": {
    "path": "src/components/pagamentos/PagamentoDetailModal.tsx",
-   "lines": 532,
+   "lines": 539,
    "tables": [
     {
      "table": "creditos_fornecedor",
@@ -107105,7 +107118,7 @@
     },
     {
      "table": "creditos_fornecedor",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "payment_history",
@@ -107169,7 +107182,8 @@
     }
    ],
    "rule_comments": [
-    "0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara."
+    "0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara.",
+    "O estorno barrado pela RLS tambem devolve 0 linhas sem erro: sem esta"
    ],
    "temporal": [
     "refetchInterval: 50 * 60 * 1000,",
@@ -107307,7 +107321,7 @@
   },
   "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts": {
    "path": "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
-   "lines": 72,
+   "lines": 83,
    "is_test": true,
    "tables": [
     {
@@ -107326,6 +107340,8 @@
     "o UPDATE do credito pede .select(",
     "o UPDATE do pagamento pede .select(",
     "0 linhas no pagamento cai no MESMO caminho de estorno do credito",
+    "aplicar 0 reais nao grava nem ",
+    "estorno barrado pela RLS (0 linhas) e",
     "nao sobrou UPDATE de pagamento/credito sem select no arquivo"
    ]
   },
@@ -133064,6 +133080,10 @@
    "path": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
    "lines": 83
   },
+  "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql": {
+   "path": "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
+   "lines": 132
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -133628,10 +133648,32 @@
   }
  },
  "git": {
-  "sha": "7e8d549a444f5a7517900a87e4a33fc02b29cf37",
+  "sha": "3d22f129c009ebee6f10e06d379d0151c170bc6d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3d22f12",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(pagamentos): credito de devolucao grava para todos os perfis e exclusao de pedido recusa checklist (#730)",
+    "files": [
+     "AGENTS.md",
+     "src/components/pagamentos/PagamentoDetailModal.tsx",
+     "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+     "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql"
+    ]
+   },
+   {
+    "sha": "2ba0303",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha etapa-084/113/051 e registra a decisao das edges EDG-07a/b (#731)",
+    "files": [
+     "docs/auditoria-revalidacao-2026-11-29.md",
+     "docs/pendencias/_indice.md"
+    ]
+   },
    {
     "sha": "7e8d549",
     "date": "2026-12-04",
@@ -133960,36 +134002,6 @@
      "src/pages/gerar-ordem/GerarOrdem.tsx",
      "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx"
     ]
-   },
-   {
-    "sha": "1b70393",
-    "date": "2026-12-03",
-    "author": "Joaquim Ataides",
-    "subject": "fix(seguranca): dizer por que os indicadores nao aparecem, e corrigir o comentario",
-    "files": [
-     "src/pages/seguranca/Seguranca.tsx",
-     "src/pages/seguranca/__tests__/Seguranca.kpiAdmin.test.tsx"
-    ]
-   },
-   {
-    "sha": "9919ef0",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(compras): pedido sem valor sai do limbo e entra em triagem (#697)",
-    "files": [
-     "AGENTS.md",
-     "src/components/compras/NovaSolicitacaoModal.tsx",
-     "src/components/compras/SolicitacaoCard.tsx",
-     "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/solicitacoes/Solicitacoes.tsx",
-     "src/pages/solicitacoes/solicitacoesHelpers.ts",
-     "src/types/legacyTypes.ts",
-     "supabase/functions/receive-os-sync/mapping.test.ts",
-     "supabase/functions/receive-os-sync/mapping.ts",
-     "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -134014,10 +134026,6 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
     "src/pages/sourcing/AuctionRoom.tsx",
     2
    ],
@@ -134034,8 +134042,24 @@
     2
    ],
    [
-    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    2
+    "src/components/pagamentos/PagamentoDetailModal.tsx",
+    1
+   ],
+   [
+    "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
+    1
+   ],
+   [
+    "docs/auditoria-revalidacao-2026-11-29.md",
+    1
+   ],
+   [
+    "docs/pendencias/_indice.md",
+    1
    ],
    [
     "src/pages/admin/FiscalDashboard.tsx",
@@ -134059,18 +134083,6 @@
    ],
    [
     "src/lib/__tests__/security.test.ts",
-    1
-   ],
-   [
-    "src/App.tsx",
-    1
-   ],
-   [
-    "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
-    1
-   ],
-   [
-    "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
     1
    ]
   ]

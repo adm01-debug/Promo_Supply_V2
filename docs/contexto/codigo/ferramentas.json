@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (997)",
-   "SQL (490)",
+   "SQL (491)",
    "Markdown (102)",
    "JavaScript (74)",
    "JSON (25)",
@@ -654,7 +654,7 @@
   {
    "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
    "titulo": "Revalidação da auditoria \"planejado × implementado\" — 2026-11-29",
-   "linhas": 1076
+   "linhas": 1078
   },
   {
    "arquivo": "docs/prod-readiness.md",

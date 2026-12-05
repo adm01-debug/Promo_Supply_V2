@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7e8d549a444f5a7517900a87e4a33fc02b29cf37",
+  "commit": "3d22f129c009ebee6f10e06d379d0151c170bc6d",
   "branch": "main",
-  "data_commit": "2026-12-04T22:09:22-03:00",
+  "data_commit": "2026-12-05T00:46:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3d22f12",
+    "data": "2026-12-05",
+    "assunto": "fix(pagamentos): credito de devolucao grava para todos os perfis e exclusao de pedido recusa checklist (#730)"
+   },
+   {
+    "sha": "2ba0303",
+    "data": "2026-12-05",
+    "assunto": "docs(pendencias): fecha etapa-084/113/051 e registra a decisao das edges EDG-07a/b (#731)"
+   },
    {
     "sha": "7e8d549",
     "data": "2026-12-04",
@@ -121,27 +131,17 @@
     "sha": "1d73ce2",
     "data": "2026-12-03",
     "assunto": "fix(leilao): regra do lance reverso passa a existir no banco (#701)"
-   },
-   {
-    "sha": "41a50a7",
-    "data": "2026-12-03",
-    "assunto": "Merge pull request #700 from adm01-debug/claude/fix-oc-cotacao-vencedora-261203-1300"
-   },
-   {
-    "sha": "e2d3e5d",
-    "data": "2026-12-03",
-    "assunto": "Merge pull request #699 from adm01-debug/claude/fix-oc-congelamento-fiscal-261203-1300"
    }
   ],
-  "arquivos_mudados_7d": 364,
+  "arquivos_mudados_7d": 365,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 268
+    "mudancas": 267
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 191
+    "mudancas": 189
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "pasta": "src/features/layout",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/features/solicitacoes",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "src/pages/catalogo-spot",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 191
+    "mudancas": 189
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -222,11 +222,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "mudancas": 11
+    "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
+    "mudancas": 10
    },
    {
-    "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
+    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "mudancas": 10
    },
    {
@@ -239,10 +239,6 @@
    },
    {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 10
    },
    {
@@ -270,15 +266,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/ci/paridade-migrations-banco.allowlist.json",
+    "arquivo": "docs/pendencias/_indice.md",
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/compras/SolicitacaoCard.tsx",
+    "arquivo": "scripts/ci/paridade-migrations-banco.allowlist.json",
     "mudancas": 7
    },
    {
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1741,
+  "arquivos_total": 1742,
   "arquivos_codigo": 1074,
-  "linhas_codigo": 209674,
+  "linhas_codigo": 209692,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -334,7 +334,7 @@
   "hooks": 96,
   "edge_functions": 41,
   "tabelas": 147,
-  "migrations": 411,
+  "migrations": 412,
   "cron_jobs": 80,
   "testes": 412,
   "workflows": 15,
@@ -436,7 +436,7 @@
   },
   "src/components": {
    "arquivos": 309,
-   "linhas": 55601
+   "linhas": 55619
   },
   "src/features": {
    "arquivos": 112,

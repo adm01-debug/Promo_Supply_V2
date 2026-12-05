@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7e8d549a444f5a7517900a87e4a33fc02b29cf37` (2026-12-04T22:09:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d22f129c009ebee6f10e06d379d0151c170bc6d` (2026-12-05T00:46:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (997), SQL (490), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (997), SQL (491), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1741 |
+| arquivos_total | 1742 |
 | arquivos_codigo | 1074 |
-| linhas_codigo | 209674 |
+| linhas_codigo | 209692 |
 | rotas | 56 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 96 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 411 |
+| migrations | 412 |
 | cron_jobs | 80 |
 | testes | 412 |
 | workflows | 15 |
@@ -324,21 +324,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (191)
-- AGENTS.md (65)
+- docs/qa/05-PROGRESSO.md (189)
+- AGENTS.md (66)
 - src/integrations/supabase/types.ts (19)
 - bun.lock (14)
 - package.json (13)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
-- src/features/solicitacoes/hooks/useSolicitacoes.ts (11)
 - src/features/pedidos/hooks/usePedidos.ts (10)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
 - src/hooks/useApprovalWorkflow.ts (10)
 - src/hooks/useDevolucoes.ts (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (10)
-- src/pages/solicitacoes/Solicitacoes.tsx (10)
 - package-lock.json (8)
 - src/hooks/useFornecedores.ts (8)
 - src/hooks/usePagamentos.ts (8)
+- src/pages/acompanhamento/Acompanhamento.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -403,12 +403,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `README.md` — Welcome to your Lovable project (69 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (124 linhas)
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
-- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1076 linhas)
+- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1078 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (546 linhas)
 - subpastas de docs/: docs/agentes (11), docs/pendencias (11), docs/qa (6), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-05 `3d22f12` fix(pagamentos): credito de devolucao grava para todos os perfis e exclusao de pedido recusa checklist (#730)
+- 2026-12-05 `2ba0303` docs(pendencias): fecha etapa-084/113/051 e registra a decisao das edges EDG-07a/b (#731)
 - 2026-12-04 `7e8d549` fix(fiscal): painel reconhece os status que o orquestrador grava e mostra o erro (#727)
 - 2026-12-04 `10381a2` fix(seguranca): outbox isolada por tenant e user_tenants sem escrita de cliente (#725)
 - 2026-12-04 `f602d0e` fix(xbz): transporte esperava a resposta do pg_net mas descartava o resultado (#726)
@@ -422,8 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `fa671a4` fix(xbz): alerta de sync diz a causa e volta a ser entregue (#716)
 - 2026-12-04 `a893bc1` chore(deps): recharts 3.11 com os graficos adaptados (#715)
 - 2026-12-04 `c1f27d9` fix(financeiro): credito do fornecedor e orcamento liberam o comprometido (#702)
-- 2026-12-03 `ae6ca12` fix(db): cancela os 16 fluxos criados pelo fuzz test (DDL) (#710)
-- 2026-12-03 `968176d` chore(deps): recharts 2.15 -> 3.11 (#711)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
