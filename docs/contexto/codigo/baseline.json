@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3210bcb09735ce0bc91f369c012db0280aa0a3cb",
+  "commit": "25bdcffb3049f9b0055fe7c02297caa8cc2de371",
   "branch": "main",
-  "data_commit": "2026-12-05T05:31:12-03:00",
+  "data_commit": "2026-12-05T05:31:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "25bdcff",
+    "data": "2026-12-05",
+    "assunto": "fix: comparador de precos ignora cotacao fora da janela e usa a mais recente do fornecedor (#746)"
+   },
    {
     "sha": "3210bcb",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "966a6d6",
     "data": "2026-12-04",
     "assunto": "fix(xbz): login e sync falam com a XBZ pelo banco (pg_net) (#717)"
-   },
-   {
-    "sha": "fa671a4",
-    "data": "2026-12-04",
-    "assunto": "fix(xbz): alerta de sync diz a causa e volta a ser entregue (#716)"
    }
   ],
-  "arquivos_mudados_7d": 388,
+  "arquivos_mudados_7d": 390,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 262
+    "mudancas": 265
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 177
+    "mudancas": 176
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 177
+    "mudancas": 176
    },
    {
     "arquivo": "AGENTS.md",
@@ -210,11 +210,11 @@
     "mudancas": 19
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 14
+    "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
+    "mudancas": 15
    },
    {
-    "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
+    "arquivo": "bun.lock",
     "mudancas": 14
    },
    {
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1747,
   "arquivos_codigo": 1079,
-  "linhas_codigo": 210357,
+  "linhas_codigo": 210376,
   "rotas": 56,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/components": {
    "arquivos": 309,
-   "linhas": 55666
+   "linhas": 55685
   },
   "src/features": {
    "arquivos": 113,

@@ -57,11 +57,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: comparador de precos ignora cotacao fora da janela e usa a mais recente do fornecedor (#746)",
    "fix: sugestao estrategica de negociacao e comparador passam a gravar a cotacao vencedora (#745)",
    "feat: variacao de preco do dashboard executivo passa a usar as cotacoes reais (#744)",
    "fix: lockout deixa de falhar aberto quando a RPC nao responde e e revalidado no login (#743)",
-   "fix: pede confirmacao antes de excluir orcamento e trata periodo Anual (#742)",
-   "chore: limpa imports mortos de 8 paginas e usa a transicao com reduced-motion (L01/HIG-07) (#740)"
+   "fix: pede confirmacao antes de excluir orcamento e trata periodo Anual (#742)"
   ]
  },
  "pr_template": null,

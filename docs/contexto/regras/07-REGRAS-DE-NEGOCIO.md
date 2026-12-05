@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3210bcb097` · branch `main` · 2026-12-05 08:34 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `25bdcffb30` · branch `main` · 2026-12-05 08:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1455,7 +1455,7 @@ _nenhum item encontrado_
   ```
 - **generateQuotesFromSuppliers(fornecedores: FornecedorLike[], productName: string, qty: number, linkedProductSuppliers: LinkedSupplierLike[] = [], quo)** — `src/components/compras/price-comparator/priceComparatorHelpers.ts`
   ```
-  const quotes: PriceQuote[] = fornecedores.map((f) => { const linked = linkedProductSuppliers.find((ls) => ls.fornecedor_id === f.id); const quoted = quotedPrices.find((q) => q.fornecedor_id === f.id); const contracted = toNumber(linked?.preco_custo); const quotedPrice = toNumber(quoted?.valor_unitario); const unitPrice = contracted ?? quotedPrice; const priceSource: PriceQuote['priceSource'] = contracted !== null ? 'contratado' : quotedPrice !== null ? 'cotado' : 'ausente'; const totalPrice = un …
+  const quotes: PriceQuote[] = fornecedores.map((f) => { const linked = linkedProductSuppliers.find((ls) => ls.fornecedor_id === f.id); /* Etapa 216: o produto pode ter varias cotacoes por fornecedor ao longo do */ /* tempo; `find` pegava a primeira que a API devolvesse. Compara com a mais */ /* recente, que e a referencia de negociacao. */ const quoted = quotedPrices .filter((q) => q.fornecedor_id === f.id) .sort((a, b) => String(b.created_at ?? '').localeCompare(String(a.created_at ?? '')))[0]; …
   ```
 - **usePriceHistoryAnalysis(cotacoes: CotacaoRecord[], filtered: CotacaoRecord[], fornecedorMap: Map<string, string>, solicitacaoMap: Map<string, st)** — `src/components/compras/price-history/priceHistoryHelpers.ts`
   ```
@@ -2637,7 +2637,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4280 testes em 359 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4281 testes em 359 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2690,10 +2690,10 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useToastReducer.test.ts` | 24 | reducer — ADD_TOAST · adds a toast to empty state · places new toast at the beginning · respects TOAST_LIMIT of 1 — oldest toast is dropped … |
 | `src/pages/portal-fornecedor/__tests__/portalFornecedorData.test.ts` | 24 | statusPedido · has 5 status keys · covers all expected status keys · every entry has a non-empty label … |
 | `src/components/compras/__tests__/kanbanTypeGuards.test.ts` | 23 | isKanbanStatus · returns true for all valid statuses · returns false for unknown string · returns false for null … |
+| `src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts` | 23 | generateQuotesFromSuppliers · passes product name and quantity through · returns one quote per supplier · quotes are sorted by totalPrice ascending when prices exist … |
 | `src/hooks/__tests__/permissionsConstants.test.ts` | 23 | moduleLabels · has 11 module entries · covers all expected module keys · every label is a non-empty string … |
 | `src/lib/__tests__/queryClientConstants.test.ts` | 23 | DEFAULT_STALE_TIME · is 30 seconds in milliseconds · is a positive number · REFERENCE_STALE_TIME … |
 | `src/pages/aprovacoes/__tests__/aprovacoesData.test.ts` | 23 | inicioDaJanela · recua o numero de meses do periodo escolhido · cai em 6 meses quando o periodo nao e conhecido · dentroDaJanela recusa data vazia, invalida e anterior ao corte … |
-| `src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts` | 22 | generateQuotesFromSuppliers · passes product name and quantity through · returns one quote per supplier · quotes are sorted by totalPrice ascending when prices exist … |
 | `src/components/licitacoes/__tests__/salaLeilaoLance.test.ts` | 22 | validarLance — J11-16 fornecedor explicito · sem fornecedor escolhido o lance e recusado · com fornecedor escolhido e valor menor o lance passa · validarLance — J11-19 encerramento … |
 | `src/lib/__tests__/imageCompression.test.ts` | 22 | formatBytes · returns  · formats bytes under 1 KB as  · formats exactly 1 KB … |
 | `src/lib/__tests__/queryClient.test.ts` | 22 | stale-time constants · DEFAULT_STALE_TIME is 30 seconds (30_000 ms) · REFERENCE_STALE_TIME is 5 minutes (300_000 ms) · STATIC_STALE_TIME is 30 minutes (1_800_000 ms) … |

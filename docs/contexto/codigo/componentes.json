@@ -1280,7 +1280,7 @@
     "PriceComparator"
    ],
    "export_default": null,
-   "linhas": 574,
+   "linhas": 578,
    "dominio": "components/compras",
    "hooks_locais": [
     "useToast"
