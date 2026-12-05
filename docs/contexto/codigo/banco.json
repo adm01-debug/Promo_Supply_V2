@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 412,
+ "migrations": 413,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -331,6 +331,7 @@
   "tg_fornecedores_validate_cnpj",
   "tg_normalize_phone",
   "tg_secret_rotation_maintain",
+  "tg_system_alerts_preenche_message",
   "trg_cotacao_approved_transition",
   "trg_pedido_entregue_transition",
   "trigger_update_saldo_on_pagamento",
@@ -1043,6 +1044,13 @@
    "evento": "insert",
    "tabela": "supplier_qualification_scores",
    "funcao": "fill_tenant_id_from_supplier"
+  },
+  {
+   "nome": "trg_system_alerts_message",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "system_alerts",
+   "funcao": "tg_system_alerts_preenche_message"
   },
   {
    "nome": "trg_system_alerts_severity_canonica",
@@ -18915,6 +18923,7 @@
     "xbz-sync-pedidos"
    ],
    "triggers": [
+    "trg_system_alerts_message",
     "trg_system_alerts_severity_canonica"
    ],
    "sem_rls": false,

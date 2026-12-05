@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `25bdcffb30` · branch `main` · 2026-12-05 08:36 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ed2e0d3b76` · branch `main` · 2026-12-05 08:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -766,6 +766,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_workflow_approved_promotes_solicitacao | AFTER UPDATE OF STATUS | `approval_workflows` | `auto_transition_solicitacao_on_workflow_approved` | `NEW.status = 'approved'` |
 | trg_assign_numero_solicitacao | BEFORE INSERT | `solicitacoes` | `assign_numero_solicitacao` |  |
 | a1_guard_licitacao_lance | BEFORE INSERT OR UPDATE OR DELETE | `licitacao_lances` | `guard_licitacao_lance` |  |
+| trg_system_alerts_message | BEFORE INSERT | `system_alerts` | `tg_system_alerts_preenche_message` |  |
 | trg_validate_solicitacao_status | BEFORE UPDATE | `solicitacoes` | `validate_solicitacao_status_transition` |  |
 | trg_recalculate_qualification_score | AFTER INSERT OR UPDATE | `supplier_documents` | `trigger_recalculate_qualification_score` |  |
 
@@ -2215,6 +2216,8 @@ _nenhum item encontrado_
 | `OR v_last_data < now() - interval '2 hours';` | `supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql` |
 | `v_deadline timestamptz := now() + interval '20 seconds';` | `supabase/migrations/20261204150000_xbz_api_via_pg_net.sql` |
 | `-- transacao do PostgREST tem statement_timeout=8s, entao o loop era cancelado` | `supabase/migrations/20261204160000_xbz_api_async.sql` |
+| `AND created_at < now() - interval '2 hours';` | `supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql` |
+| `v_lease interval := interval '10 minutes';` | `supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |

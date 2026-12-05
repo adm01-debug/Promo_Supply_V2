@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "25bdcffb3049f9b0055fe7c02297caa8cc2de371",
+  "sha": "ed2e0d3b7639184bdf0b240fb032a7727994027d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 08:36 UTC",
-  "files_total": 1748,
-  "code_files": 1572,
-  "code_lines": 254350,
+  "generated_at": "2026-12-05 08:53 UTC",
+  "files_total": 1749,
+  "code_files": 1573,
+  "code_lines": 254849,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f2136fbf366e044e",
+ "facts_hash": "3e80653410abd4f1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 509,
    ".tsx": 493,
-   ".sql": 491,
+   ".sql": 492,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -18743,6 +18743,15 @@
     "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
    },
    {
+    "name": "trg_system_alerts_message",
+    "when": "BEFORE INSERT",
+    "table": "system_alerts",
+    "function": "tg_system_alerts_preenche_message",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+   },
+   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -21450,6 +21459,17 @@
      "net",
      "v_status"
     ]
+   },
+   "tg_system_alerts_preenche_message": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF NEW.message IS NULL OR btrim(NEW.message) = '' THEN NEW.message := coalesce( nullif(btrim(coalesce(NEW.description, '')), ''), nullif(btrim(coalesce(NEW.title, '')), ''), NEW.alert_type ); END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": []
    },
    "execute_read_query": {
     "args": "p_sql text",
@@ -26372,6 +26392,7 @@
    "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
    "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql",
    "supabase/migrations/20261204160000_xbz_api_async.sql",
+   "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
    "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
    "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
@@ -31004,6 +31025,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_alerts_batch",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_alerts_batch",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
    },
    {
     "kind": "revoke",
@@ -36974,8 +37011,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 412,
-   "lines": 38132,
+   "files": 413,
+   "lines": 38631,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -60937,6 +60974,14 @@
     "line": "-- transacao do PostgREST tem statement_timeout=8s, entao o loop era cancelado"
    },
    {
+    "file": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
+    "line": "AND created_at < now() - interval '2 hours';"
+   },
+   {
+    "file": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
+    "line": "v_lease interval := interval '10 minutes';"
+   },
+   {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
     "line": "DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';"
    },
@@ -82778,6 +82823,15 @@
     "src": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql"
    },
    {
+    "name": "trg_system_alerts_message",
+    "when": "BEFORE INSERT",
+    "table": "system_alerts",
+    "function": "tg_system_alerts_preenche_message",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+   },
+   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -85485,6 +85539,17 @@
      "net",
      "v_status"
     ]
+   },
+   "tg_system_alerts_preenche_message": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF NEW.message IS NULL OR btrim(NEW.message) = '' THEN NEW.message := coalesce( nullif(btrim(coalesce(NEW.description, '')), ''), nullif(btrim(coalesce(NEW.title, '')), ''), NEW.alert_type ); END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": []
    },
    "execute_read_query": {
     "args": "p_sql text",
@@ -95530,6 +95595,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204160000_xbz_api_async.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_alerts_batch",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_alerts_batch",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
    },
    {
     "kind": "revoke",
@@ -133312,6 +133393,14 @@
     "-- transacao do PostgREST tem statement_timeout=8s, entao o loop era cancelado"
    ]
   },
+  "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql": {
+   "path": "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
+   "lines": 499,
+   "temporal": [
+    "AND created_at < now() - interval '2 hours';",
+    "v_lease interval := interval '10 minutes';"
+   ]
+  },
   "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql": {
    "path": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
    "lines": 83
@@ -133884,10 +133973,20 @@
   }
  },
  "git": {
-  "sha": "25bdcffb3049f9b0055fe7c02297caa8cc2de371",
+  "sha": "ed2e0d3b7639184bdf0b240fb032a7727994027d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "ed2e0d3",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): mensagem nunca vazia e watchdog sem falso positivo de heartbeat (#733)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
+    ]
+   },
    {
     "sha": "25bdcff",
     "date": "2026-12-05",
@@ -134236,13 +134335,6 @@
      "AGENTS.md",
      "supabase/migrations/20261203020000_cancela_fluxos_criados_pelo_fuzz_test.sql"
     ]
-   },
-   {
-    "sha": "968176d",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore(deps): recharts 2.15 -> 3.11 (#711)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -134252,7 +134344,7 @@
    ],
    [
     "AGENTS.md",
-    8
+    9
    ],
    [
     "supabase/functions/_shared/xbz_client.ts",
@@ -134285,6 +134377,10 @@
    [
     "package.json",
     2
+   ],
+   [
+    "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
+    1
    ],
    [
     "src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts",
@@ -134320,10 +134416,6 @@
    ],
    [
     "src/hooks/useAccountLockout.ts",
-    1
-   ],
-   [
-    "src/pages/auth/Auth.tsx",
     1
    ]
   ]
