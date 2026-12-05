@@ -6068,7 +6068,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 13,
+   "usada_no_front": 15,
    "usada_em_edges": [
     "check-cotacao-followup",
     "check-expiry-alerts",
@@ -13012,7 +13012,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "update_produto_fornecedores_updated_at"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9f1e2d88de146c24f9d6399324ac4eabf38ee900",
+  "commit": "66c91ef96803b0a4b982fba06d8ed6b24f52018f",
   "branch": "main",
-  "data_commit": "2026-12-05T11:17:34-03:00",
+  "data_commit": "2026-12-05T12:06:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "66c91ef",
+    "data": "2026-12-05",
+    "assunto": "fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)"
+   },
    {
     "sha": "9f1e2d8",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "10381a2",
     "data": "2026-12-04",
     "assunto": "fix(seguranca): outbox isolada por tenant e user_tenants sem escrita de cliente (#725)"
-   },
-   {
-    "sha": "f602d0e",
-    "data": "2026-12-04",
-    "assunto": "fix(xbz): transporte esperava a resposta do pg_net mas descartava o resultado (#726)"
    }
   ],
-  "arquivos_mudados_7d": 398,
+  "arquivos_mudados_7d": 400,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 268
+    "mudancas": 270
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 170
+    "mudancas": 169
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 170
+    "mudancas": 169
    },
    {
     "arquivo": "AGENTS.md",
@@ -234,10 +234,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/hooks/useDevolucoes.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 9
    },
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/hooks/useDevolucoes.ts",
     "mudancas": 8
    },
    {
@@ -278,15 +278,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useFornecedores.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/catalogo-spot/useSpotCatalog.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 7
    },
    {
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1754,
   "arquivos_codigo": 1081,
-  "linhas_codigo": 210545,
+  "linhas_codigo": 210598,
   "rotas": 57,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/components": {
    "arquivos": 310,
-   "linhas": 55753
+   "linhas": 55805
   },
   "src/features": {
    "arquivos": 113,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 188,
-   "linhas": 42038
+   "linhas": 42039
   },
   "src/routes": {
    "arquivos": 2,

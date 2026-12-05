@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "9f1e2d88de146c24f9d6399324ac4eabf38ee900",
+  "sha": "66c91ef96803b0a4b982fba06d8ed6b24f52018f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 14:22 UTC",
+  "generated_at": "2026-12-05 15:17 UTC",
   "files_total": 1755,
   "code_files": 1578,
-  "code_lines": 255921,
+  "code_lines": 255974,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "cdb20adb4e9a6f1d",
+ "facts_hash": "f26f06757812e247",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35458,7 +35458,7 @@
   {
    "module": "src/components",
    "files": 310,
-   "lines": 55753,
+   "lines": 55805,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -36513,7 +36513,7 @@
   {
    "module": "src/pages",
    "files": 188,
-   "lines": 42038,
+   "lines": 42039,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -37649,6 +37649,7 @@
     "select": [
      "src/components/compras/BuyerPerformancePanel.tsx",
      "src/components/compras/PriceComparator.tsx",
+     "src/components/compras/SupplierEcosystemSection.tsx",
      "src/features/cotacoes/hooks/useCotacoes.ts",
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useBuyerPerformanceData.ts",
@@ -37664,6 +37665,10 @@
      "supabase/functions/weekly-report/index.ts",
      "supabase/functions/weekly-summary-report/index.ts"
     ],
+    "ref": [
+     "src/components/compras/SourcingIntelligenceWidget.tsx",
+     "src/hooks/usePriceVariance.ts"
+    ],
     "insert": [
      "src/features/cotacoes/hooks/useCotacoes.ts"
     ],
@@ -37674,9 +37679,6 @@
     ],
     "delete": [
      "src/features/cotacoes/hooks/useCotacoes.ts"
-    ],
-    "ref": [
-     "src/hooks/usePriceVariance.ts"
     ]
    },
    "creditos_fornecedor": {
@@ -38237,8 +38239,6 @@
    "produto_fornecedores": {
     "select": [
      "src/components/compras/PriceComparator.tsx",
-     "src/components/compras/SourcingIntelligenceWidget.tsx",
-     "src/components/compras/SupplierEcosystemSection.tsx",
      "src/hooks/useProdutoFornecedores.ts"
     ],
     "ref": [
@@ -39328,11 +39328,8 @@
     "id"
    ],
    "produto_fornecedores": [
-    "lead_time_estimado",
     "organization_id",
-    "preco_custo",
-    "produto_id",
-    "tenant_id"
+    "produto_id"
    ],
    "produtos": [
     "ativo",
@@ -44116,6 +44113,10 @@
    {
     "file": "src/components/compras/SolicitacaoCard.tsx",
     "text": "swipe passa a existir somente quando ha handler de verdade por tras dela."
+   },
+   {
+    "file": "src/components/compras/SupplierEcosystemSection.tsx",
+    "text": "aparecia sempre vazio. As cotações reais da solicitaçao trazem preço, prazo"
    },
    {
     "file": "src/components/compras/SupplierIntelligenceConsole.tsx",
@@ -53780,36 +53781,6 @@
     "file": "src/components/compras/SourcingHistoryConsole.tsx",
     "field": "status",
     "value": "Critico",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/compras/SourcingIntelligenceWidget.tsx",
-    "field": "type",
-    "value": "IA",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/compras/SourcingIntelligenceWidget.tsx",
-    "field": "type",
-    "value": "IA",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/compras/SourcingIntelligenceWidget.tsx",
-    "field": "type",
-    "value": "IA",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/compras/SourcingIntelligenceWidget.tsx",
-    "field": "type",
-    "value": "REAL",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/compras/SourcingIntelligenceWidget.tsx",
-    "field": "type",
-    "value": "REAL",
     "kind": "compara"
    },
    {
@@ -86519,7 +86490,7 @@
    },
    {
     "file": "src/components/compras/SourcingIntelligenceWidget.tsx",
-    "limit": "3"
+    "limit": "20"
    },
    {
     "file": "src/components/compras/SupplierBonificationsPanel.tsx",
@@ -87463,13 +87434,6 @@
      "buyer": [
       "compara:src/components/compras/executive/ExecutiveDrillDownModal.tsx",
       "escreve:src/components/compras/ExecutiveDashboard.tsx"
-     ],
-     "IA": [
-      "escreve:src/components/compras/SourcingIntelligenceWidget.tsx"
-     ],
-     "REAL": [
-      "compara:src/components/compras/SourcingIntelligenceWidget.tsx",
-      "escreve:src/components/compras/SourcingIntelligenceWidget.tsx"
      ],
      "approve_step": [
       "compara:src/components/compras/approval/WorkflowDLQPanel.tsx",
@@ -104595,52 +104559,18 @@
   },
   "src/components/compras/SourcingIntelligenceWidget.tsx": {
    "path": "src/components/compras/SourcingIntelligenceWidget.tsx",
-   "lines": 116,
+   "lines": 155,
    "exports": [
     "const SourcingIntelligenceWidget"
    ],
    "tables": [
     {
-     "table": "produto_fornecedores",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "produto_fornecedores": [
-     "lead_time_estimado",
-     "preco_custo",
-     "tenant_id"
-    ]
-   },
-   "status_values": [
-    {
-     "field": "type",
-     "value": "IA",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "IA",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "IA",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "REAL",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "REAL",
-     "kind": "compara"
+     "table": "cotacoes",
+     "op": "ref"
     }
    ],
    "pagination": [
-    "3"
+    "20"
    ]
   },
   "src/components/compras/SpendAnalytics.tsx": {
@@ -104883,21 +104813,29 @@
   },
   "src/components/compras/SupplierEcosystemSection.tsx": {
    "path": "src/components/compras/SupplierEcosystemSection.tsx",
-   "lines": 114,
+   "lines": 127,
    "exports": [
     "const SupplierEcosystemSection"
    ],
    "tables": [
     {
-     "table": "produto_fornecedores",
+     "table": "cotacoes",
      "op": "select"
     }
    ],
    "table_cols": {
-    "produto_fornecedores": [
-     "produto_id"
+    "cotacoes": [
+     "id",
+     "prazo_entrega",
+     "score_total",
+     "solicitacao_id",
+     "status",
+     "valor_unitario"
     ]
-   }
+   },
+   "rule_comments": [
+    "aparecia sempre vazio. As cotações reais da solicitaçao trazem preço, prazo"
+   ]
   },
   "src/components/compras/SupplierIntelligenceConsole.tsx": {
    "path": "src/components/compras/SupplierIntelligenceConsole.tsx",
@@ -120878,7 +120816,7 @@
   },
   "src/pages/cotacao/Cotacao.tsx": {
    "path": "src/pages/cotacao/Cotacao.tsx",
-   "lines": 584,
+   "lines": 585,
    "exports": [
     "interface ResumoFollowUpCotacao",
     "function resumoFollowUpDaCotacao"
@@ -134309,10 +134247,21 @@
   }
  },
  "git": {
-  "sha": "9f1e2d88de146c24f9d6399324ac4eabf38ee900",
+  "sha": "66c91ef96803b0a4b982fba06d8ed6b24f52018f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "66c91ef",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)",
+    "files": [
+     "src/components/compras/SourcingIntelligenceWidget.tsx",
+     "src/components/compras/SupplierEcosystemSection.tsx",
+     "src/pages/cotacao/Cotacao.tsx"
+    ]
+   },
    {
     "sha": "9f1e2d8",
     "date": "2026-12-05",
@@ -134637,15 +134586,6 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "760d1ee",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(xbz): espera a XBZ por ate 50s em vez de 25s (#720)",
-    "files": [
-     "supabase/functions/_shared/xbz_client.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -134678,8 +134618,16 @@
     2
    ],
    [
-    "supabase/functions/_shared/xbz_client.ts",
-    2
+    "src/components/compras/SourcingIntelligenceWidget.tsx",
+    1
+   ],
+   [
+    "src/components/compras/SupplierEcosystemSection.tsx",
+    1
+   ],
+   [
+    "src/pages/cotacao/Cotacao.tsx",
+    1
    ],
    [
     ".gitignore",
@@ -134719,14 +134667,6 @@
    ],
    [
     "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx",
-    1
-   ],
-   [
-    "src/pages/solicitacoes/Solicitacoes.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql",
     1
    ]
   ]

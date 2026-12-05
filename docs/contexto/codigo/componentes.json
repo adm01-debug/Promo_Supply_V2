@@ -1545,13 +1545,13 @@
     "SourcingIntelligenceWidget"
    ],
    "export_default": null,
-   "linhas": 116,
+   "linhas": 155,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
    ],
    "tabelas": [
-    "produto_fornecedores"
+    "cotacoes"
    ],
    "edges": [],
    "usado_por": 1,
@@ -1645,11 +1645,11 @@
     "SupplierEcosystemSection"
    ],
    "export_default": null,
-   "linhas": 114,
+   "linhas": 127,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [
-    "produto_fornecedores"
+    "cotacoes"
    ],
    "edges": [],
    "usado_por": 1,
@@ -4828,7 +4828,7 @@
     "ResumoFollowUpCotacao"
    ],
    "export_default": "Cotacao",
-   "linhas": 584,
+   "linhas": 585,
    "dominio": "pages/cotacao",
    "hooks_locais": [
     "useAuth",

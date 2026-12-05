@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `9f1e2d88de` · branch `main` · 2026-12-05 14:22 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `66c91ef968` · branch `main` · 2026-12-05 15:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -911,8 +911,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `ADD_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `Aprovação` | escreve | `src/hooks/useExecutiveDashboardData.ts` |
 | `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
-| `type` | `IA` | escreve | `src/components/compras/SourcingIntelligenceWidget.tsx` |
-| `type` | `REAL` | compara, escreve | `src/components/compras/SourcingIntelligenceWidget.tsx` |
 | `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `RFQ` | escreve | `src/pages/sourcing/RFxCreate.tsx` |
 | `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
@@ -2249,7 +2247,7 @@ _nenhum item encontrado_
 | 200 | `src/components/compras/DynamicApprovalMatrix.tsx` |
 | 100 | `src/components/compras/PriceComparator.tsx` |
 | 50 | `src/components/compras/QualificationHistoryTimeline.tsx` |
-| 3 | `src/components/compras/SourcingIntelligenceWidget.tsx` |
+| 20 | `src/components/compras/SourcingIntelligenceWidget.tsx` |
 | 100 | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | 10 | `src/components/compras/SupplierRiskAnalysis.tsx` |
 | 200 | `src/components/compras/approval/ApprovalDelegationModal.tsx` |
@@ -3013,6 +3011,7 @@ _nenhum item encontrado_
 | regra do painel de SLA e do relatorio (entrega <= previsao), e sem | `src/components/compras/PurchaseClimateWidget.tsx` |
 | `approval_history` nao pode aparecer como "nenhum fluxo iniciado" -- a tela | `src/components/compras/SolicitacaoCard.tsx` |
 | swipe passa a existir somente quando ha handler de verdade por tras dela. | `src/components/compras/SolicitacaoCard.tsx` |
+| aparecia sempre vazio. As cotações reais da solicitaçao trazem preço, prazo | `src/components/compras/SupplierEcosystemSection.tsx` |
 | X = pedidos entregues no prazo / pedidos entregues que tinham data de previsao E data de | `src/components/compras/SupplierIntelligenceConsole.tsx` |
 | Y = media do desconto dos pedidos que tiveram desconto (hook: averageDiscountMeasured) | `src/components/compras/SupplierIntelligenceConsole.tsx` |
 | (antes o eixo Y era `100 - desconto * 2`, formula sem nenhuma fonte, e quem nao tinha SLA | `src/components/compras/SupplierIntelligenceConsole.tsx` |
@@ -3291,5 +3290,4 @@ _nenhum item encontrado_
 | de usuario autenticado, rate limit por usuario, fallback deterministico). | `supabase/functions/process-solicitacao-neural/index.ts` |
 | Contrato de entrada: apenas o texto livre do usuario. | `supabase/functions/process-solicitacao-neural/index.ts` |
 | browser em formato legivel. O front envia o plaintext (HTTPS) apenas no | `supabase/functions/punchout-encrypt/index.ts` |
-| Deve estar no tenant corrente como admin ou coordinator (mesma regra da | `supabase/functions/punchout-encrypt/index.ts` |
-| … +32 linhas — lista completa em `context.json` | |
+| … +33 linhas — lista completa em `context.json` | |

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)",
    "fix(compras): tipa activeShape do donut de SLA com PieShape do recharts 3 (#754)",
    "docs(pendencias): registra auditoria consolidada de pendencias de 05/12 (#753)",
    "fix(xbz): sync sem movimento renova heartbeat e watchdog alerta por empresa (#747)",
-   "chore(docs): AGENTS.md acompanha a contagem real de migrations (415) (#751)",
-   "fix(triagem): chave da listagem volta a bater com o prefetch (destrava #729) (#732)"
+   "chore(docs): AGENTS.md acompanha a contagem real de migrations (415) (#751)"
   ]
  },
  "pr_template": null,
