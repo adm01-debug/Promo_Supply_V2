@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8482a95247` · branch `main` · 2026-12-05 15:45 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `57cf1589b8` · branch `main` · 2026-12-05 15:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2456,6 +2456,7 @@ _nenhum item encontrado_
 | A data final precisa ser depois da data inicial | `src/components/compras/DynamicApprovalMatrix.tsx` |
 | Dê um nome à regra e escolha o aprovador de cada etapa | `src/components/compras/DynamicApprovalMatrix.tsx` |
 | Preencha todos os campos obrigatórios | `src/components/compras/DynamicApprovalMatrix.tsx` |
+|              data-testid= | `src/components/compras/ExecutiveDashboard.tsx` |
 | Não foi possível salvar o fornecedor. Tente novamente. | `src/components/compras/FornecedorModal.tsx` |
 | A entrega é registrada na tela de Recebimento, com a conferência da mercadoria. | `src/components/compras/KanbanBoard.tsx` |
 | Erro ao criar solicitação:  | `src/components/compras/NovaSolicitacaoModal.tsx` |
@@ -2623,8 +2624,7 @@ _nenhum item encontrado_
 | Organization ID missing | `src/hooks/useEstoque.ts` |
 | CNPJ inválido. Verifique os dígitos verificadores. | `src/hooks/useFornecedores.ts` |
 | Email inválido. | `src/hooks/useFornecedores.ts` |
-| Erro ao atualizar:  | `src/hooks/useFornecedores.ts` |
-| … +355 linhas — lista completa em `context.json` | |
+| … +356 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2645,7 +2645,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4284 testes em 360 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4288 testes em 360 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2700,6 +2700,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/kanbanTypeGuards.test.ts` | 23 | isKanbanStatus · returns true for all valid statuses · returns false for unknown string · returns false for null … |
 | `src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts` | 23 | generateQuotesFromSuppliers · passes product name and quantity through · returns one quote per supplier · quotes are sorted by totalPrice ascending when prices exist … |
 | `src/hooks/__tests__/permissionsConstants.test.ts` | 23 | moduleLabels · has 11 module entries · covers all expected module keys · every label is a non-empty string … |
+| `src/lib/__tests__/paginatedFetch.test.ts` | 23 | fetchAllRows · returns all rows from a single page · calls from() with the table name · calls select() with the select string … |
 | `src/lib/__tests__/queryClientConstants.test.ts` | 23 | DEFAULT_STALE_TIME · is 30 seconds in milliseconds · is a positive number · REFERENCE_STALE_TIME … |
 | `src/pages/aprovacoes/__tests__/aprovacoesData.test.ts` | 23 | inicioDaJanela · recua o numero de meses do periodo escolhido · cai em 6 meses quando o periodo nao e conhecido · dentroDaJanela recusa data vazia, invalida e anterior ao corte … |
 | `src/components/licitacoes/__tests__/salaLeilaoLance.test.ts` | 22 | validarLance — J11-16 fornecedor explicito · sem fornecedor escolhido o lance e recusado · com fornecedor escolhido e valor menor o lance passa · validarLance — J11-19 encerramento … |
@@ -2712,7 +2713,6 @@ _nenhum item encontrado_
 | `src/components/compras/procurement-kpis/__tests__/deriveKpiSnapshot.test.ts` | 21 | deriveKpiSnapshot - sem dados · nao inventa valores quando o banco esta vazio · usa as metas do modulo, nao numeros fixos de tela · deriveKpiSnapshot - ROI … |
 | `src/features/auth/types/__tests__/authRoles.test.ts` | 21 | roleLabels · covers all 6 roles · has exactly 6 entries · all labels are non-empty strings … |
 | `src/hooks/__tests__/useDevolucoes.test.tsx` | 21 | useDevolucoes · regra de transicao de status · recusa transicao fora da maquina de estados e nao grava nada · carimba a data de aprovacao ao aprovar · nao anuncia status atualizado quando o RLS barra o UPDATE … |
-| `src/lib/__tests__/paginatedFetch.test.ts` | 21 | fetchAllRows · returns all rows from a single page · calls from() with the table name · calls select() with the select string … |
 | `src/lib/__tests__/pdfGenerator.test.ts` | 21 | generateOrderPDF · is a function · returns a jsPDF document instance · does not throw with valid data … |
 | `src/lib/__tests__/security.test.ts` | 21 | security.isDangerous · detects <script tag · detects javascript: protocol · detects onerror= attribute … |
 | `src/pages/devolucoes/__tests__/devolucoesModals.test.ts` | 21 | MOTIVO_LABELS · has 7 motivo entries · covers all expected motivo keys · every label is a non-empty string … |
@@ -2775,6 +2775,7 @@ _nenhum item encontrado_
 | `src/components/compras/approval/__tests__/alcadaListasReais.test.tsx` | 10 | ApprovalRuleModal usa pessoas e categorias reais · oferece profiles.user_id e nomes do banco, sem id ficticio · grava o user_id escolhido no aprovador da regra · sem pessoas visiveis avisa em vez de mostrar lista ficticia … |
 | `src/features/auth/__tests__/useAuth.test.tsx` | 10 | useAuth · should throw error when used outside AuthProvider · should provide initial loading state · should sign in successfully … |
 | `src/features/layout/__tests__/menuMobile.test.tsx` | 10 | o menu do celular fechado nao fica na ordem de tabulacao · o estado fechado esconde e desliga o ponteiro, nao so desloca o drawer · o drawer fechado sai da arvore de acessibilidade · a solucao nao e tabIndex -1 no container, que nao alcanca os filhos focaveis … |
+| `src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx` | 10 | useExecutiveDashboardData - recorte de periodo no SQL (etapa 215) · empurra o corte de data de solicitacoes, fiscal_documents e savings_tracker para o SQL · nao filtra pedidos por created_at (o recorte local usa data_emissao com fallback) · sem periodo definido nenhuma tabela recebe corte de data … |
 | `src/hooks/__tests__/useMFA.fonteUnica.test.tsx` | 10 | useMFA: fonte unica do estado de 2FA · espelho dizendo false com fator verificado = ATIVO (o botao Desativar existe) · espelho dizendo true sem fator nenhum = INATIVO (espelho orfao nao prende) · fator verificado de outro tipo (webauthn) tambem conta: o AAL sobe por ele … |
 | `src/hooks/__tests__/useWorkflowDLQ.test.ts` | 10 | useWorkflowDLQ · starts with empty queue · pushToDLQ adds entry and persists to localStorage · hydrates from localStorage on mount … |
 | `src/pages/catalogo-xbz/__tests__/xbzNetworkTrend.test.ts` | 10 | pushTrendSample · ignora leituras duplicadas (mesmo total) · reinicia a janela quando os contadores são zerados · respeita o tamanho máximo da janela … |
@@ -2813,7 +2814,6 @@ _nenhum item encontrado_
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts` | 8 | filtro  · a consulta filtra por solicitante_id e nao por status · sem o recorte a consulta nao filtra solicitante_id · status e solicitante coexistem quando os dois vem preenchidos … |
 | `src/hooks/__tests__/useAccountLockout.test.tsx` | 8 | useAccountLockout — normalizacao do e-mail e limpeza pela sessao · manda o e-mail normalizado para as RPCs de checagem e de tentativa falha · limpa o bloqueio do e-mail da sessao autenticada, e nao o do formulario · mantem o estado bloqueado quando o servidor recusa a limpeza … |
 | `src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx` | 8 | useApprovalWorkflow.createWorkflow — delegacao resolvida em lote (QA-217) · 5 aprovadores + gestor: as 6 consultas saem na MESMA rodada, nao em fila · aprovador repetido na regra nao e consultado duas vezes · gestor que tambem esta na regra e consultado uma vez so … |
-| `src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx` | 8 | useExecutiveDashboardData - recorte de periodo no SQL (etapa 215) · empurra o corte de data de solicitacoes, fiscal_documents e savings_tracker para o SQL · nao filtra pedidos por created_at (o recorte local usa data_emissao com fallback) · sem periodo definido nenhuma tabela recebe corte de data … |
 | `src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts` | 8 | QA-073/074 — falha de alçada fica recuperável · sem regra e sem gestor, o item vai para a DLQ em vez de sumir · o aviso diz a consequencia, nao so o motivo tecnico · o retry pela DLQ nao reenfileira o mesmo item (fromDLQ respeitado) … |
 | `src/lib/__tests__/invokeEdge.test.ts` | 8 | mensagemDeErroDaEdge · devolve o campo error do corpo da edge, nao a mensagem fixa em ingles · aceita corpo com a chave message quando nao ha error · cai na mensagem do proprio erro quando o corpo nao tem frase util … |
 | `src/lib/__tests__/saldoComprometidoFornecedor.test.ts` | 8 | migration do credito comprometido do fornecedor · e a ultima definicao de recalculate_saldo_comprometido, senao o corpo antigo prevalece · nao filtra pedidos por status aberto: recebimento sem pagamento nao libera credito · soma pagamento sem pedido apenas, senao a mesma divida conta duas vezes … |

@@ -885,10 +885,12 @@
    "arquivo": "src/lib/paginatedFetch.ts",
    "camada": "lib",
    "exports": [
-    "fetchAllRows"
+    "TETO_DE_LINHAS",
+    "fetchAllRows",
+    "resultadoFoiLimitado"
    ],
    "export_default": null,
-   "linhas": 77,
+   "linhas": 92,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -902,7 +904,7 @@
     "components/compras",
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

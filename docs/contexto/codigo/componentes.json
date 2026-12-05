@@ -1021,7 +1021,7 @@
     "ExecutiveDashboard"
    ],
    "export_default": null,
-   "linhas": 360,
+   "linhas": 374,
    "dominio": "components/compras",
    "hooks_locais": [
     "useClearFiltersFlow",

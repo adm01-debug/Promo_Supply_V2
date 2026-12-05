@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8482a9524730e8ed5e75cce04270d0b51ebd08fd",
+  "commit": "57cf1589b8d338be3c0da0f62b10fb99685d7fa7",
   "branch": "main",
-  "data_commit": "2026-12-05T12:26:20-03:00",
+  "data_commit": "2026-12-05T12:46:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "57cf158",
+    "data": "2026-12-05",
+    "assunto": "fix(executivo): avisa quando o painel mostra um recorte em vez do total (#761)"
+   },
    {
     "sha": "8482a95",
     "data": "2026-12-05",
@@ -126,26 +131,21 @@
     "sha": "3d22f12",
     "data": "2026-12-05",
     "assunto": "fix(pagamentos): credito de devolucao grava para todos os perfis e exclusao de pedido recusa checklist (#730)"
-   },
-   {
-    "sha": "2ba0303",
-    "data": "2026-12-05",
-    "assunto": "docs(pendencias): fecha etapa-084/113/051 e registra a decisao das edges EDG-07a/b (#731)"
    }
   ],
-  "arquivos_mudados_7d": 402,
+  "arquivos_mudados_7d": 404,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 270
+    "mudancas": 271
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 168
+    "mudancas": 167
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/pages/catalogo-spot",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 168
+    "mudancas": 167
    },
    {
     "arquivo": "AGENTS.md",
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/usePagamentos.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
     "mudancas": 8
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/usePagamentos.ts",
     "mudancas": 7
    },
    {
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1754,
   "arquivos_codigo": 1081,
-  "linhas_codigo": 210646,
+  "linhas_codigo": 210725,
   "rotas": 57,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/components": {
    "arquivos": 310,
-   "linhas": 55805
+   "linhas": 55819
   },
   "src/features": {
    "arquivos": 113,
@@ -444,7 +444,7 @@
   },
   "src/hooks": {
    "arquivos": 119,
-   "linhas": 20571
+   "linhas": 20594
   },
   "src/i18n": {
    "arquivos": 3,
@@ -456,7 +456,7 @@
   },
   "src/lib": {
    "arquivos": 74,
-   "linhas": 8616
+   "linhas": 8658
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -642,7 +642,7 @@
   },
   {
    "arquivo": "src/hooks/useExecutiveDashboardData.ts",
-   "linhas": 676
+   "linhas": 687
   },
   {
    "arquivo": "src/hooks/useApprovalWorkflow.ts",

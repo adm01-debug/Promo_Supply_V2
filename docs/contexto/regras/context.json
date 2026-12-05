@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8482a9524730e8ed5e75cce04270d0b51ebd08fd",
+  "sha": "57cf1589b8d338be3c0da0f62b10fb99685d7fa7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 15:45 UTC",
+  "generated_at": "2026-12-05 15:50 UTC",
   "files_total": 1755,
   "code_files": 1578,
-  "code_lines": 256022,
+  "code_lines": 256101,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "8a13bfc4e347f3e6",
+ "facts_hash": "349b6236f5abdbbe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -35458,7 +35458,7 @@
   {
    "module": "src/components",
    "files": 310,
-   "lines": 55805,
+   "lines": 55819,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -36087,7 +36087,7 @@
   {
    "module": "src/hooks",
    "files": 119,
-   "lines": 20571,
+   "lines": 20594,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -36362,7 +36362,7 @@
   {
    "module": "src/lib",
    "files": 75,
-   "lines": 8636,
+   "lines": 8678,
    "tables": [
     "profiles"
    ],
@@ -36383,7 +36383,7 @@
     "mfaSessao.ts: sessaoExigeSegundoFator",
     "negotiationOutreach.ts: SugestaoNegociacao, ContextoNegociacao, normalizarTelefone, buildWhatsAppText, buildEmailAssunto, buildEmailCorpo",
     "paginacao.ts: PRIMEIRA_PAGINA, faixaDoBanco, temPaginaAnterior, temProximaPagina, totalDePaginas, mostrarPaginador",
-    "paginatedFetch.ts: fetchAllRows",
+    "paginatedFetch.ts: TETO_DE_LINHAS, fetchAllRows, resultadoFoiLimitado",
     "pdfGenerator.ts: OrderPDFCompany, OrderPDFData, generateOrderPDF",
     "performance.ts: performanceMonitor",
     "query-client.ts: DEFAULT_STALE_TIME, REFERENCE_STALE_TIME, STATIC_STALE_TIME, DEFAULT_GC_TIME, queryClient, persister",
@@ -41885,6 +41885,10 @@
    {
     "file": "src/components/compras/DynamicApprovalMatrix.tsx",
     "msg": "Preencha todos os campos obrigatórios"
+   },
+   {
+    "file": "src/components/compras/ExecutiveDashboard.tsx",
+    "msg": "\n            data-testid="
    },
    {
     "file": "src/components/compras/FornecedorModal.tsx",
@@ -67888,6 +67892,14 @@
     "name": "o widget de clima usa a organizacao na chave e nao pede COUNT que ninguem le"
    },
    {
+    "file": "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
+    "name": "useExecutiveDashboardData - recorte visivel"
+   },
+   {
+    "file": "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
+    "name": "sinaliza recorte quando alguma consulta bate o teto de linhas"
+   },
+   {
     "file": "src/hooks/__tests__/useFornecedores.exclusao.test.tsx",
     "name": "guarda de exclusao de fornecedor"
    },
@@ -70406,6 +70418,14 @@
    {
     "file": "src/lib/__tests__/paginatedFetch.test.ts",
     "name": "NAO avisa quando o resultado veio inteiro"
+   },
+   {
+    "file": "src/lib/__tests__/paginatedFetch.test.ts",
+    "name": "marca o resultado como recorte quando bate o teto"
+   },
+   {
+    "file": "src/lib/__tests__/paginatedFetch.test.ts",
+    "name": "nao marca quando o resultado veio inteiro"
    },
    {
     "file": "src/lib/__tests__/pdfGenerator.test.ts",
@@ -103614,9 +103634,12 @@
   },
   "src/components/compras/ExecutiveDashboard.tsx": {
    "path": "src/components/compras/ExecutiveDashboard.tsx",
-   "lines": 360,
+   "lines": 374,
    "exports": [
     "const ExecutiveDashboard"
+   ],
+   "errors": [
+    "\n            data-testid="
    ],
    "status_values": [
     {
@@ -113146,7 +113169,7 @@
   },
   "src/hooks/useExecutiveDashboardData.ts": {
    "path": "src/hooks/useExecutiveDashboardData.ts",
-   "lines": 676,
+   "lines": 687,
    "exports": [
     "interface ExecutiveMetrics",
     "interface MonthlyPoint",
@@ -115670,7 +115693,7 @@
   },
   "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx": {
    "path": "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
-   "lines": 145,
+   "lines": 157,
    "is_test": true,
    "rule_comments": [
     "periodo nulo nao pode ser um item extra: o corte sempre aparece como 3o item",
@@ -115686,7 +115709,9 @@
     "mantem organization_id (ou tenant_id) em toda tabela consultada",
     "etapa 215 - chave de cache e carga do widget de clima",
     "a chave das queries com corte no SQL inclui a data de corte (senao o cache do periodo antigo vaza)",
-    "o widget de clima usa a organizacao na chave e nao pede COUNT que ninguem le"
+    "o widget de clima usa a organizacao na chave e nao pede COUNT que ninguem le",
+    "useExecutiveDashboardData - recorte visivel",
+    "sinaliza recorte quando alguma consulta bate o teto de linhas"
    ]
   },
   "src/hooks/__tests__/useFornecedores.exclusao.test.tsx": {
@@ -116605,9 +116630,11 @@
   },
   "src/lib/paginatedFetch.ts": {
    "path": "src/lib/paginatedFetch.ts",
-   "lines": 77,
+   "lines": 92,
    "exports": [
-    "function fetchAllRows"
+    "const TETO_DE_LINHAS",
+    "function fetchAllRows",
+    "function resultadoFoiLimitado"
    ],
    "params": [
     {
@@ -117583,10 +117610,11 @@
   },
   "src/lib/__tests__/paginatedFetch.test.ts": {
    "path": "src/lib/__tests__/paginatedFetch.test.ts",
-   "lines": 240,
+   "lines": 267,
    "is_test": true,
    "rule_comments": [
-    "─── etapa 216: o teto nao pode cortar em silencio ─────────────────────────"
+    "─── etapa 216: o teto nao pode cortar em silencio ─────────────────────────",
+    "o marcador nao pode aparecer como dado para quem itera a lista"
    ],
    "tests": [
     "fetchAllRows",
@@ -117609,7 +117637,9 @@
     "result is always an array",
     "default pageSize uses range(0, 999) for first page",
     "avisa no log quando o teto de linhas corta o resultado",
-    "NAO avisa quando o resultado veio inteiro"
+    "NAO avisa quando o resultado veio inteiro",
+    "marca o resultado como recorte quando bate o teto",
+    "nao marca quando o resultado veio inteiro"
    ]
   },
   "src/lib/__tests__/pdfGenerator.test.ts": {
@@ -134257,10 +134287,23 @@
   }
  },
  "git": {
-  "sha": "8482a9524730e8ed5e75cce04270d0b51ebd08fd",
+  "sha": "57cf1589b8d338be3c0da0f62b10fb99685d7fa7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "57cf158",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(executivo): avisa quando o painel mostra um recorte em vez do total (#761)",
+    "files": [
+     "src/components/compras/ExecutiveDashboard.tsx",
+     "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
+     "src/hooks/useExecutiveDashboardData.ts",
+     "src/lib/__tests__/paginatedFetch.test.ts",
+     "src/lib/paginatedFetch.ts"
+    ]
+   },
    {
     "sha": "8482a95",
     "date": "2026-12-05",
@@ -134579,21 +134622,6 @@
      "scripts/ai-context/gerar.mjs",
      "src/lib/__tests__/security.test.ts"
     ]
-   },
-   {
-    "sha": "9dcd1e2",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(deps): sobe React e React-DOM para 19 em conjunto (#722)",
-    "files": [
-     "bun.lock",
-     "package-lock.json",
-     "package.json",
-     "src/App.tsx",
-     "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
-     "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
-     "tests-e2e/elite-validation.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -134626,6 +134654,26 @@
     2
    ],
    [
+    "src/components/compras/ExecutiveDashboard.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useExecutiveDashboardData.ts",
+    1
+   ],
+   [
+    "src/lib/__tests__/paginatedFetch.test.ts",
+    1
+   ],
+   [
+    "src/lib/paginatedFetch.ts",
+    1
+   ],
+   [
     "src/pages/admin/PunchOutCatalogs.tsx",
     1
    ],
@@ -134655,26 +134703,6 @@
    ],
    [
     "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
-    1
-   ],
-   [
-    "src/routes/AppRoutes.tsx",
-    1
-   ],
-   [
-    "tests-e2e/visual-comparador-charts.spec.ts",
-    1
-   ],
-   [
-    "docs/pendencias/auditoria-consolidada-2026-12-05.md",
-    1
-   ],
-   [
-    "supabase/functions/xbz-sync-pedidos/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
     1
    ]
   ]

@@ -420,7 +420,7 @@
    "modulo": "components/compras",
    "arquivos": 107,
    "testes": 49,
-   "linhas": 27010,
+   "linhas": 27024,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -2482,7 +2482,7 @@
    "modulo": "hooks",
    "arquivos": 65,
    "testes": 0,
-   "linhas": 12853,
+   "linhas": 12864,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3102,7 +3102,7 @@
    "modulo": "lib",
    "arquivos": 35,
    "testes": 0,
-   "linhas": 3285,
+   "linhas": 3300,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

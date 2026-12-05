@@ -1242,7 +1242,7 @@
    "hooks_exportados": [
     "useExecutiveDashboardData"
    ],
-   "linhas": 676,
+   "linhas": 687,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

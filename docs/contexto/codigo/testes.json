@@ -1637,11 +1637,12 @@
   {
    "arquivo": "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
    "tipo": "unit",
-   "linhas": 145,
+   "linhas": 157,
    "testa": [
-    "src/hooks/useExecutiveDashboardData.ts"
+    "src/hooks/useExecutiveDashboardData.ts",
+    "src/lib/paginatedFetch.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useFornecedores.exclusao.test.tsx",
@@ -2124,11 +2125,11 @@
   {
    "arquivo": "src/lib/__tests__/paginatedFetch.test.ts",
    "tipo": "unit",
-   "linhas": 240,
+   "linhas": 267,
    "testa": [
     "src/lib/paginatedFetch.ts"
    ],
-   "casos": 20
+   "casos": 22
   },
   {
    "arquivo": "src/lib/__tests__/pdfGenerator.test.ts",
@@ -3924,7 +3925,7 @@
   "src/lib/logger.ts": 5,
   "src/lib/negotiationOutreach.ts": 1,
   "src/lib/paginacao.ts": 1,
-  "src/lib/paginatedFetch.ts": 1,
+  "src/lib/paginatedFetch.ts": 2,
   "src/lib/pdfGenerator.ts": 1,
   "src/lib/performance.ts": 1,
   "src/lib/query-client.ts": 2,
