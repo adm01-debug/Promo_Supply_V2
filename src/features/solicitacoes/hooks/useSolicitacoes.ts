@@ -57,6 +57,12 @@ export interface SolicitacaoFilters {
   page?: number;
   pageSize?: number;
   empresaIds?: string[] | null;
+  /**
+   * Fila de triagem (`solicitacoes.triagem_motivo`). O recorte precisa ir ao
+   * banco: filtrando na tela, os 284 pedidos antigos sem valor nao apareciam
+   * quando estavam fora da pagina aberta.
+   */
+  triagem?: string;
 }
 
 const VALID_SOLICITACAO_TRANSITIONS: Record<string, string[]> = {
@@ -113,7 +119,8 @@ export function solicitacoesQueryKey(
     filters?.id, filters?.status, filters?.tipo, filters?.prioridade, filters?.solicitanteId, filters?.search,
     filters?.dateFrom, filters?.dateTo, filters?.valorMin, filters?.valorMax,
     filters?.page, filters?.pageSize,
-    filters?.empresaIds ?? 'all',
+    filters?.empresaIds,
+    filters?.triagem,
   ] as const;
 }
 
@@ -159,6 +166,7 @@ export async function fetchSolicitacoesData(userId: string | undefined, organiza
   if (filters?.valorMin !== undefined) query = query.gte('valor_estimado', filters.valorMin);
   if (filters?.valorMax !== undefined) query = query.lte('valor_estimado', filters.valorMax);
   if (filters?.empresaIds) query = query.in('tenant_id', filters.empresaIds);
+  if (filters?.triagem) query = query.eq('triagem_motivo', filters.triagem);
 
   const { data, error, count } = await query;
   if (error) throw error;

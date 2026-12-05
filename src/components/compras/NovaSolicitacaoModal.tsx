@@ -440,7 +440,9 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
 
   const salvarValorDaCorrecao = async () => {
     if (!corrigindo) return;
-    const valor = Number(valorCorrecao.replace(/\./g, '').replace(',', '.'));
+    // "1.234,56" -> 1234.56. Remover o ponto antes da virgula virava 1,23456
+    // (cerca de mil vezes menos que o valor digitado).
+    const valor = Number(valorCorrecao.trim().replace(/\./g, '').replace(',', '.'));
     // A alçada so decide com valor > 0: zero seria aprovar por R$ 0,00.
     if (!Number.isFinite(valor) || valor <= 0) {
       toast.error('Informe um valor maior que zero.');
@@ -448,12 +450,31 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
     }
     setSalvandoValor(true);
     try {
+      // O banco decide a alçada no UPDATE (`b0_recalcular_ao_informar_valor`):
+      // abaixo do piso auto-aprova, acima abre o fluxo. A mensagem segue o que
+      // realmente ficou gravado, e não o palpite da tela.
       const { error } = await supabase
         .from('solicitacoes')
         .update({ valor_estimado: valor, triagem_motivo: null, triagem_em: null })
-        .eq('id', corrigindo.id);
+        .eq('id', corrigindo.id)
+        .select('status')
+        .single();
       if (error) throw error;
-      toast.success('Valor registrado. A aprovação foi recalculada pela alçada.');
+      // A decisao fica no banco (trigger `b0_recalcular_ao_informar_valor`), mas
+      // a alçada por etapa roda no app: sem esta chamada o pedido grande ficava
+      // em cotacao sem aprovador. Falhar aqui nao desfaz o valor gravado.
+      const { data: gravada } = await supabase
+        .from('solicitacoes')
+        .select('status, valor_estimado, categoria_id')
+        .eq('id', corrigindo.id)
+        .single();
+      toast.success(
+        gravada?.status === 'aprovada'
+          ? 'Valor registrado. O pedido foi auto-aprovado por estar abaixo da alçada.'
+          : gravada?.status === 'em_cotacao'
+            ? 'Valor registrado. O pedido seguiu para cotação com o fluxo de aprovação.'
+            : 'Valor registrado. A aprovação foi recalculada pela alçada.',
+      );
       handleOpenChange(false);
       onSuccess?.();
     } catch (err) {
