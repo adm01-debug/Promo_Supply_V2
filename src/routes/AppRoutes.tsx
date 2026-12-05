@@ -78,6 +78,9 @@ const NotFound = lazy(() => import("@/pages/NotFound"));
 
 /** Harness dev-only usado pelos testes E2E do painel de rede XBZ. */
 const XbzNetworkPanelHarness = lazy(() => import("@/pages/dev/XbzNetworkPanelHarness"));
+const VisualComparadorChartsHarness = lazy(
+  () => import("@/components/compras/visual-comparador/VisualComparadorChartsHarness"),
+);
 
 // QA-016/017: as constantes de papel por rota vivem em `papeisPorRota.ts`, para
 // o menu lateral ler a MESMA lista em vez de repetir a decisao a mao.
@@ -163,6 +166,14 @@ export const AnimatedRoutes = () => {
             <Route path="/__dev/xbz-network-panel" element={
               <Suspense fallback={<PageLoader />}>
                 <XbzNetworkPanelHarness />
+              </Suspense>
+            } />
+          ) : null}
+
+          {import.meta.env.DEV ? (
+            <Route path="/__dev/visual-comparador" element={
+              <Suspense fallback={<PageLoader />}>
+                <VisualComparadorChartsHarness />
               </Suspense>
             } />
           ) : null}

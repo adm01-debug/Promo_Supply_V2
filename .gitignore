@@ -65,3 +65,6 @@ deno.lock
 # removidas ao fim da execucao; versiona-las duplicaria a arvore inteira num
 # repo publico. Mesma classe do deno.lock acima: artefato gerado, nao fonte.
 .claude/worktrees/
+
+# artefatos locais do Playwright
+test-results/
