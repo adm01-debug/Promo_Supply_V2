@@ -9,7 +9,7 @@ import { useDashboardFilters, DashboardFilter } from '@/hooks/useDashboardFilter
 import { PurchaseClimateWidget } from './PurchaseClimateWidget';
 import {
   DollarSign, TrendingUp, ShoppingCart, Target, GitCompare, Download,
-  ShieldCheck, Brain, Sparkles
+  ShieldCheck, Brain, Sparkles, AlertTriangle
 } from 'lucide-react';
 import { useExecutiveDashboardData, type ExecutiveMetrics } from '@/hooks/useExecutiveDashboardData';
 import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
@@ -53,7 +53,8 @@ export const ExecutiveDashboard = () => {
     comparisonTrend: realComparisonTrend,
     allCategories: realAllCategories,
     allSuppliers: realAllSuppliers,
-    loading: realDataLoading 
+    loading: realDataLoading,
+    recorteAtingido
   } = useExecutiveDashboardData();
 
   const handleExportReport = () => {
@@ -191,6 +192,19 @@ export const ExecutiveDashboard = () => {
   return (
     <ElitePageWrapper>
       <div className="space-y-8 pb-10">
+        {recorteAtingido && (
+          <div
+            role="alert"
+            data-testid="executivo-recorte"
+            className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
+          >
+            <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
+            <span>
+              O volume de dados do per?odo passou do teto de leitura: os n?meros abaixo s?o um
+              recorte, n?o o total. Reduza o per?odo para ver o valor completo.
+            </span>
+          </div>
+        )}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 bg-violet-500/10 rounded-2xl flex items-center justify-center text-violet-400 shadow-inner">
