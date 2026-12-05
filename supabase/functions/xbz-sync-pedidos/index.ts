@@ -25,17 +25,33 @@ interface SyncSummary {
 /**
  * Marca o espelho como sincronizado agora sem reescrever pedido nenhum.
  * `last_synced_at` e o heartbeat lido pelo `xbz_sync_watchdog`.
+ *
+ * O UPDATE em `xbz_pedidos` atinge zero linhas quando a conta nunca espelhou
+ * pedido. Por isso o heartbeat tambem vai para `tenants.xbz_last_sync_at`, e o
+ * watchdog le o maior dos dois.
  */
 async function touchSyncedAt(
   admin: ReturnType<typeof serviceClient>,
   tenantId: string,
   logger: EdgeLogger,
 ): Promise<void> {
+  const now = new Date().toISOString();
   const { error } = await admin
     .from("xbz_pedidos")
-    .update({ last_synced_at: new Date().toISOString() })
+    .update({ last_synced_at: now })
     .eq("tenant_id", tenantId);
   if (error) logger.warn("falha ao registrar heartbeat da sync XBZ", { tenantId, message: error.message });
+
+  const { error: tenantError } = await admin
+    .from("tenants")
+    .update({ xbz_last_sync_at: now })
+    .eq("id", tenantId);
+  if (tenantError) {
+    logger.warn("falha ao registrar heartbeat do tenant na sync XBZ", {
+      tenantId,
+      message: tenantError.message,
+    });
+  }
 }
 
 async function syncTenant(
@@ -61,7 +77,6 @@ async function syncTenant(
     await touchSyncedAt(admin, tenantId, logger);
     return summary;
   }
-
   // Estado anterior para detectar transições.
   const { data: previous } = await admin
     .from("xbz_pedidos")
@@ -134,6 +149,11 @@ async function syncTenant(
 
   if (history.length > 0) await admin.from("xbz_pedido_status_history").insert(history);
   if (alerts.length > 0) await admin.from("system_alerts").insert(alerts);
+
+  // Heartbeat tambem no caminho com pedidos: conta que ja espelhou antes mas cuja
+  // consulta agora volta cheia nao pode depender so' de `last_synced_at` gravado
+  // por outro fluxo.
+  await touchSyncedAt(admin, tenantId, logger);
 
   logger.info("sync XBZ concluído", {
     tenantId,
