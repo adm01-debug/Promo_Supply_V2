@@ -330,7 +330,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                       </div>
                       <p className="text-sm font-bold uppercase tracking-[0.2em] text-zinc-500">Awaiting offers for competitive analysis</p>
                       <EliteButton variant="outline" onClick={handleBuscarCotacoes} loading={buscaStatus === 'searching'} className="rounded-xl h-12 px-8 border-white/10 text-zinc-400 hover:text-violet-400 font-black tracking-widest uppercase text-[10px]">
-                        <RefreshCw className="w-4 h-4 mr-2" /> START AUTO SEARCH
+                        <RefreshCw className="w-4 h-4 mr-2" /> BUSCAR COTAÇÕES
                       </EliteButton>
                     </div>
                   )}

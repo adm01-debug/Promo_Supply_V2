@@ -15,11 +15,17 @@ interface BuscaAutomaticaProps {
   resultados: ResultadoBusca[];
 }
 
+/**
+ * Nomes dos fornecedores conectados por integração de catálogo.
+ * A contagem de produtos por fornecedor não é exibida aqui de propósito: o
+ * catálogo `produto_fornecedores` ainda não está preenchido para estas praças,
+ * e número fixo na tela vira promessa falsa para o comprador.
+ */
 const fornecedoresAPI = [
-  { nome: 'XBZ Brindes', produtos: '10.172 produtos' },
-  { nome: 'Stricker / Spot Gifts', produtos: '1.249 produtos' },
-  { nome: 'Asia Import', produtos: '393 produtos' },
-  { nome: 'Só Marcas', produtos: '1.139 produtos' },
+  { nome: 'XBZ Brindes' },
+  { nome: 'Stricker / Spot Gifts' },
+  { nome: 'Asia Import' },
+  { nome: 'Só Marcas' },
 ];
 
 export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) => {
@@ -30,7 +36,7 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
            <Search className="w-8 h-8 opacity-20" />
         </div>
         <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-xs max-w-xs mx-auto leading-relaxed">
-          Click "Start Auto Search" to query {fornecedoresAPI.length} integrated cloud suppliers
+          Clique em "Iniciar busca automática" para consultar {fornecedoresAPI.length} fornecedores integrados
         </p>
         <div className="flex flex-wrap justify-center gap-3 mt-8">
           {fornecedoresAPI.map(f => (
@@ -47,7 +53,7 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
     <div className="space-y-4">
       <div className="flex items-center justify-between mb-6 px-1">
         <p className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">
-          {status === 'searching' ? 'Live Querying Global Nodes...' : 'Query Cycle Completed'}
+          {status === 'searching' ? 'Consultando catálogos dos fornecedores...' : 'Ciclo de consulta concluído'}
         </p>
         {status === 'searching' && (
            <div className="flex items-center gap-2 text-violet-400 text-[10px] font-black uppercase tracking-widest">
@@ -88,7 +94,7 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-black text-white uppercase tracking-tight truncate">{f.nome}</p>
                   <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mt-0.5">
-                    {index < 2 ? 'Cloud Match Found' : index === 2 ? 'Scanning Catalog...' : 'Pending Query'}
+                    {index < 2 ? 'Produto encontrado no catálogo' : index === 2 ? 'Consultando catálogo...' : 'Aguardando consulta'}
                   </p>
                 </div>
               </motion.div>
@@ -125,11 +131,11 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
                         {formatCurrency(r.valorUnitario)}
                       </span>
                       <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">
-                        {r.quantidadeDisponivel} Stock
+                        {r.quantidadeDisponivel} em estoque
                       </span>
                     </div>
                   ) : (
-                    <p className="text-[9px] font-bold text-rose-400 uppercase tracking-widest mt-1">No SKU Match</p>
+                    <p className="text-[9px] font-bold text-rose-400 uppercase tracking-widest mt-1">Sem SKU equivalente</p>
                   )}
                 </div>
               </motion.div>

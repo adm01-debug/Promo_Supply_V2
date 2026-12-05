@@ -10,6 +10,8 @@ interface ExecutiveAIInsightsProps {
   spendByCategory: CategorySpendItem[];
   topSuppliers: SupplierItem[];
   loading?: boolean;
+  /** Rota executada pelo botão de cada insight. Recebe o id do insight. */
+  onAction?: (insightId: string) => void;
 }
 
 interface Insight {
@@ -22,22 +24,33 @@ interface Insight {
   action?: string;
 }
 
-export const ExecutiveAIInsights = ({ metrics, spendByCategory, topSuppliers, loading }: ExecutiveAIInsightsProps) => {
+const formatMoney = (value: number) =>
+  new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(
+    Number.isFinite(value) ? value : 0,
+  );
+
+/** Meta interna de economia sobre o valor estimado das solicitações. */
+const META_ECONOMIA_PCT = 15;
+
+export const ExecutiveAIInsights = ({ metrics, spendByCategory, topSuppliers, loading, onAction }: ExecutiveAIInsightsProps) => {
   const insights = useMemo(() => {
     if (loading) return [];
 
     const items: Insight[] = [];
 
-    // 1. Savings Opportunity
-    if (metrics.savingsPercent < 15) {
+    // 1. Oportunidade de negociação — potencial calculado sobre o gasto real
+    // da maior categoria (não há benchmark externo cadastrado no sistema).
+    const maiorCategoria = spendByCategory[0];
+    if (metrics.savingsPercent < META_ECONOMIA_PCT && maiorCategoria && maiorCategoria.value > 0) {
+      const potencial = maiorCategoria.value * ((META_ECONOMIA_PCT - metrics.savingsPercent) / 100);
       items.push({
         id: 'savings',
         type: 'opportunity',
         title: 'Oportunidade de Negociação',
-        description: `Sua economia atual de ${metrics.savingsPercent}% está abaixo da média do setor (18%). Identificamos potencial de 5.2% adicional na categoria ${spendByCategory[0]?.name || 'Principal'}.`,
-        impact: '+ R$ 142.500/ano',
+        description: `Sua economia atual é de ${metrics.savingsPercent}% sobre o valor estimado, abaixo da meta interna de ${META_ECONOMIA_PCT}%. Reequilibrar a categoria ${maiorCategoria.name} (${formatMoney(maiorCategoria.value)} no gasto) fecharia essa diferença.`,
+        impact: `Até ${formatMoney(potencial)}`,
         icon: TrendingUp,
-        action: 'Iniciar RFP'
+        action: 'Abrir cotações'
       });
     }
 
@@ -50,17 +63,17 @@ export const ExecutiveAIInsights = ({ metrics, spendByCategory, topSuppliers, lo
         description: `Existem ${metrics.overdueOrders.critical} pedidos com atraso superior a 7 dias. Isso pode impactar a produção do próximo trimestre.`,
         impact: 'Risco de Parada',
         icon: AlertTriangle,
-        action: 'Cobrar Fornecedores'
+        action: 'Ver pedidos atrasados'
       });
     } else if (metrics.pendingApprovals.urgent > 0) {
       items.push({
         id: 'bottleneck',
         type: 'warning',
         title: 'Gargalo de Aprovação',
-        description: `Detectamos que ${metrics.pendingApprovals.urgent} aprovações estão retidas há mais de 48h. O tempo médio de ciclo subiu 12%.`,
-        impact: 'Atraso de 2.4 dias',
+        description: `${metrics.pendingApprovals.urgent} aprovação(ões) estão com prazo vencido. No total são ${metrics.pendingApprovals.value} pendentes esperando decisão.`,
+        impact: `${metrics.overdueOrders.value} pedido(s) atrasado(s)`,
         icon: Zap,
-        action: 'Notificar Aprovadores'
+        action: 'Ver aprovações pendentes'
       });
     }
 
@@ -82,15 +95,22 @@ export const ExecutiveAIInsights = ({ metrics, spendByCategory, topSuppliers, lo
         id: 'tail-spend',
         type: 'info',
         title: 'Estratégia de Tail Spend',
-        description: `Seu "Tail Spend" representa ${metrics.tailSpend.percentage}% do volume total. Consolidar esses fornecedores pode reduzir custos administrativos em 15%.`,
-        impact: '- R$ 22.000 OPEX',
+        description: `Seu "Tail Spend" representa ${formatMoney(metrics.tailSpend.value)} — ${metrics.tailSpend.percentage}% do volume total — em compras sem contrato ativo. Consolidar esses fornecedores reduz esforço administrativo por pedido.`,
+        impact: `${metrics.tailSpend.percentage}% sem contrato`,
         icon: Sparkles,
-        action: 'Analisar Cauda'
+        action: 'Analisar histórico'
       });
     }
 
     return items;
   }, [metrics, spendByCategory, loading]);
+
+  const acaoDoInsight: Record<string, () => void> = {
+    savings: () => onAction?.('cotacoes'),
+    risk: () => onAction?.('pedidos'),
+    bottleneck: () => onAction?.('aprovacoes'),
+    'tail-spend': () => onAction?.('historico'),
+  };
 
   if (loading) {
     return (
@@ -170,7 +190,11 @@ export const ExecutiveAIInsights = ({ metrics, spendByCategory, topSuppliers, lo
                   </p>
                   
                   {insight.action && (
-                    <button className="flex items-center gap-1 text-[11px] font-bold text-violet-400 hover:gap-2 transition-all mt-2">
+                    <button
+                      type="button"
+                      onClick={acaoDoInsight[insight.id]}
+                      className="flex items-center gap-1 text-[11px] font-bold text-violet-400 hover:gap-2 transition-all mt-2"
+                    >
                       {insight.action} <ArrowRight className="h-3 w-3" />
                     </button>
                   )}
