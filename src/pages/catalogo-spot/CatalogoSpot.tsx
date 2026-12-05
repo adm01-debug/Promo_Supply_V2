@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { MainLayout } from '@/features/layout/components/MainLayout';
 import { useSpotIntegration, SpotOrder, SpotCartItem, SpotFinancialDoc, SpotCheckoutInfo } from '@/hooks/useSpotIntegration';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
