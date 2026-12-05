@@ -42,6 +42,8 @@ interface RiskData {
   };
   overallRisk: number;
   trend: 'improving' | 'worsening' | 'stable';
+  semNota: boolean;
+  semHistoricoDeEntrega: boolean;
   volume: number;
 }
 
@@ -103,11 +105,17 @@ export const RiskHeatMap = () => {
       const spendPercent = Math.round((supplierSpend / totalSpend) * 100);
       const delivered = supplierPeds.filter(p => p.status === 'entregue');
       const onTime = delivered.filter(p => p.data_entrega && p.data_previsao && p.data_entrega <= p.data_previsao).length;
-      const onTimeRate = delivered.length > 0 ? (onTime / delivered.length) * 100 : 90;
-      const deliveryRisk = Math.round(100 - onTimeRate);
-      const qualityRisk = Math.round(100 - (Number(f.avaliacao || 4.5) * 20));
+      // Sem entrega no periodo nao existe taxa de pontualidade: o 90% fixo pintava de
+      // verde um fornecedor que nunca entregou. Sem base, o risco vai ao topo.
+      const semHistoricoDeEntrega = delivered.length === 0;
+      const onTimeRate = semHistoricoDeEntrega ? null : (onTime / delivered.length) * 100;
+      const deliveryRisk = onTimeRate === null ? 100 : Math.round(100 - onTimeRate);
+      // `fornecedores.avaliacao` e nullable: sem nota a qualidade e o financeiro nao
+      // podem ser estimados (antes viravam 4.5 e 4 fixos).
+      const nota = f.avaliacao != null ? Number(f.avaliacao) : null;
+      const qualityRisk = nota === null ? 100 : Math.round(100 - nota * 20);
       const concentrationRisk = Math.min(100, spendPercent * 3);
-      const financialRisk = Math.round(Math.max(10, 40 - (Number(f.avaliacao || 4) * 5)));
+      const financialRisk = nota === null ? 100 : Math.round(Math.max(10, 40 - nota * 5));
       const operationalRisk = Math.round(Math.max(15, deliveryRisk * 0.8 + qualityRisk * 0.2));
       const geopoliticalRisk = f.categorias?.nome === 'Eletrônicos' || f.categorias?.nome === 'Tecnologia' ? 60 : 15;
       const overallRisk = Math.round(financialRisk * 0.15 + operationalRisk * 0.25 + qualityRisk * 0.2 + deliveryRisk * 0.2 + concentrationRisk * 0.1 + geopoliticalRisk * 0.1);
@@ -118,6 +126,8 @@ export const RiskHeatMap = () => {
         risks: { financial: financialRisk, operational: operationalRisk, quality: qualityRisk, delivery: deliveryRisk, concentration: concentrationRisk, geopolitical: geopoliticalRisk },
         overallRisk,
         trend: overallRisk > 40 ? 'worsening' : overallRisk < 20 ? 'improving' : 'stable',
+        semNota: nota === null,
+        semHistoricoDeEntrega,
         volume: spendPercent
       } as RiskData;
     });
@@ -196,9 +206,21 @@ export const RiskHeatMap = () => {
                           {supplier.trend === 'improving' && <TrendingDown className="w-3 h-3 text-emerald-400" />}
                           {supplier.trend === 'worsening' && <TrendingUp className="w-3 h-3 text-rose-400" />}
                         </div>
-                        <Badge variant="outline" className="text-[8px] mt-2 font-black uppercase tracking-[0.2em] border-zinc-800 text-zinc-500">
-                          {supplier.category}
-                        </Badge>
+                        <div className="flex flex-wrap gap-1 mt-2">
+                          <Badge variant="outline" className="text-[8px] font-black uppercase tracking-[0.2em] border-zinc-800 text-zinc-500">
+                            {supplier.category}
+                          </Badge>
+                          {supplier.semNota && (
+                            <Badge variant="outline" className="text-[8px] font-black uppercase tracking-[0.2em] border-amber-500/30 text-amber-400">
+                              Sem nota de avaliação
+                            </Badge>
+                          )}
+                          {supplier.semHistoricoDeEntrega && (
+                            <Badge variant="outline" className="text-[8px] font-black uppercase tracking-[0.2em] border-amber-500/30 text-amber-400">
+                              Sem entrega no período
+                            </Badge>
+                          )}
+                        </div>
                       </td>
                       {riskCategories.map(cat => {
                         const value = supplier.risks[cat.key as keyof typeof supplier.risks];
