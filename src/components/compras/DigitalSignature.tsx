@@ -127,7 +127,7 @@ export function DigitalSignature() {
       .eq('tenant_id', orgId)
       .order('created_at', { ascending: false });
     if (error) {
-      logger.error('Erro ao carregar solicita??es de assinatura', { error });
+      logger.error('Erro ao carregar solicitações de assinatura', { error });
       return;
     }
     setRequests((data ?? []).map((r) => ({
@@ -163,14 +163,14 @@ export function DigitalSignature() {
   const handleSendRequest = async () => {
     if (!newRequest.documentName || !newRequest.signerEmail) {
       toast({
-        title: 'Campos obrigat?rios',
+        title: 'Campos obrigatórios',
         description: 'Preencha o nome do documento e email do assinante.',
         variant: 'destructive',
       });
       return;
     }
     if (!user) {
-      toast({ title: 'Sess?o expirada', description: 'Fa?a login novamente.', variant: 'destructive' });
+      toast({ title: 'Sessão expirada', description: 'Faça login novamente.', variant: 'destructive' });
       return;
     }
 
@@ -178,7 +178,7 @@ export function DigitalSignature() {
     try {
       const orgId = await getStorageTenantId(user.id, tenantId);
       if (!orgId) {
-        toast({ title: 'Organiza??o n?o identificada', description: 'Fa?a login novamente.', variant: 'destructive' });
+        toast({ title: 'Organização não identificada', description: 'Faça login novamente.', variant: 'destructive' });
         return;
       }
       const { error } = await supabase.from('signature_requests').insert({
@@ -192,15 +192,15 @@ export function DigitalSignature() {
       });
       if (error) throw error;
       toast({
-        title: 'Solicita??o registrada',
+        title: 'Solicitação registrada',
         description: `${newRequest.documentName} aguardando assinatura de ${newRequest.signerEmail}.`,
       });
       setNewRequest({ documentName: '', documentType: 'contract', signerEmail: '', signerName: '', message: '' });
       await loadRequests();
       setActiveTab('requests');
     } catch (err) {
-      logger.error('Erro ao criar solicita??o de assinatura', { error: err });
-      toast({ title: 'Erro ao registrar solicita??o', variant: 'destructive' });
+      logger.error('Erro ao criar solicitação de assinatura', { error: err });
+      toast({ title: 'Erro ao registrar solicitação', variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -210,14 +210,14 @@ export function DigitalSignature() {
     if (!id) return;
     if (!signatureData) {
       toast({
-        title: 'Assinatura necess?ria',
+        title: 'Assinatura necessária',
         description: 'Por favor, desenhe sua assinatura no campo acima.',
         variant: 'destructive',
       });
       return;
     }
     if (!user) {
-      toast({ title: 'Sess?o expirada', description: 'Fa?a login novamente.', variant: 'destructive' });
+      toast({ title: 'Sessão expirada', description: 'Faça login novamente.', variant: 'destructive' });
       return;
     }
 
