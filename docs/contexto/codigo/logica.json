@@ -1160,10 +1160,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_modulos": [
-    "features/layout",
-    "pages/admin"
+    "features/layout"
    ],
    "coberto_por_testes": 1,
    "orfao": false

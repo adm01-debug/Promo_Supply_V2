@@ -2528,8 +2528,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/feedbackToast.ts",
-   "src/lib/invokeEdge.ts",
-   "src/lib/security.ts"
+   "src/lib/invokeEdge.ts"
   ],
   "src/pages/admin/SSOConfig.tsx": [
    "src/components/ui/alert.tsx",

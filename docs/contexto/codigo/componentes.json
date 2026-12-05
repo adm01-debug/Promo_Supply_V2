@@ -4337,7 +4337,7 @@
     "PunchOutCatalogs"
    ],
    "export_default": "PunchOutCatalogs",
-   "linhas": 297,
+   "linhas": 333,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth",

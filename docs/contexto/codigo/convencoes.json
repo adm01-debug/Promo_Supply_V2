@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(punchout): 'Testar Setup' valida o handshake e mostra o SetupRequest real (#760)",
    "fix(admin): telemetria exibe falhas reais e remove o selo fake '100% VALIDADO' (#759)",
    "fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)",
    "fix(compras): tipa activeShape do donut de SLA com PieShape do recharts 3 (#754)",
-   "docs(pendencias): registra auditoria consolidada de pendencias de 05/12 (#753)",
-   "fix(xbz): sync sem movimento renova heartbeat e watchdog alerta por empresa (#747)"
+   "docs(pendencias): registra auditoria consolidada de pendencias de 05/12 (#753)"
   ]
  },
  "pr_template": null,

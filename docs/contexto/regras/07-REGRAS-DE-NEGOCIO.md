@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c6532eb231` · branch `main` · 2026-12-05 15:33 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8482a95247` · branch `main` · 2026-12-05 15:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2624,7 +2624,7 @@ _nenhum item encontrado_
 | CNPJ inválido. Verifique os dígitos verificadores. | `src/hooks/useFornecedores.ts` |
 | Email inválido. | `src/hooks/useFornecedores.ts` |
 | Erro ao atualizar:  | `src/hooks/useFornecedores.ts` |
-| … +353 linhas — lista completa em `context.json` | |
+| … +355 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
