@@ -72,12 +72,14 @@ describe('useAccountLockout — normalizacao do e-mail e limpeza pela sessao', (
     rpc.mockResolvedValue({ data: null, error: { code: '42501', message: 'sem permissao' } });
 
     const { result } = renderHook(() => useAccountLockout());
-    let status: { locked: boolean; remainingSeconds: number } | undefined;
+    let status: { locked: boolean; remainingSeconds: number; indisponivel?: boolean } | undefined;
     await act(async () => {
       status = await result.current.checkLockout('dono@empresa.com');
     });
 
-    expect(status).toEqual({ locked: false, remainingSeconds: 0 });
+    // nao chamamos de bloqueada (o usuario nao ficaria trancado por erro de rede),
+    // mas sinalizamos que o servidor nao respondeu para o login decidir o que fazer
+    expect(status).toEqual({ locked: false, remainingSeconds: 0, indisponivel: true });
     expect(result.current.lockoutStatus.locked).toBe(false);
   });
 
@@ -85,12 +87,12 @@ describe('useAccountLockout — normalizacao do e-mail e limpeza pela sessao', (
     rpc.mockRejectedValue(new Error('rede fora'));
 
     const { result } = renderHook(() => useAccountLockout());
-    let status: { locked: boolean; remainingSeconds: number } | undefined;
+    let status: { locked: boolean; remainingSeconds: number; indisponivel?: boolean } | undefined;
     await act(async () => {
       status = await result.current.checkLockout('dono@empresa.com');
     });
 
-    expect(status).toEqual({ locked: false, remainingSeconds: 0 });
+    expect(status).toEqual({ locked: false, remainingSeconds: 0, indisponivel: true });
   });
 
   it('deriva as tentativas restantes quando o servidor devolve so o contador', async () => {

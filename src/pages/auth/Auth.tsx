@@ -125,7 +125,18 @@ const Auth = () => {
     }
 
     setIsSubmitting(true);
-    
+
+    // O debounce de 500ms do efeito pode ainda nao ter respondido: revalida o
+    // bloqueio no servidor antes de gastar uma tentativa. Se a consulta falhar,
+    // segue o login (nao tranca o usuario legitimo por erro de rede) -- o
+    // bloqueio real e' aplicado em `record_failed_login`.
+    const bloqueioAtual = await checkLockout(loginEmail);
+    if (bloqueioAtual.locked) {
+      setIsSubmitting(false);
+      toast.error(`Conta temporariamente bloqueada. Aguarde ${formatCountdown(bloqueioAtual.remainingSeconds)}`);
+      return;
+    }
+
     // Check if IP is blocked before attempting login
     const userAgent = navigator.userAgent;
     

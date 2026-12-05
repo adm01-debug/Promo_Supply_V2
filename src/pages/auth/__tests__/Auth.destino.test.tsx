@@ -15,7 +15,7 @@ vi.mock("@/hooks/useAccountLockout", () => ({
     isLocked: false,
     countdown: 0,
     formatCountdown: () => "0s",
-    checkLockout: vi.fn(),
+    checkLockout: vi.fn(async () => ({ locked: false, remainingSeconds: 0 })),
     recordFailedAttempt: vi.fn(),
     clearLockout: vi.fn(),
   }),
