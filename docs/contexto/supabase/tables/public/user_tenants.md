@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -63,6 +63,26 @@
 | roles | authenticated |
 | USING | `(user_id = auth.uid())` |
 | WITH CHECK |  |
+
+### `user_tenants_sem_delete_cliente`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | anon, authenticated |
+| USING | `false` |
+| WITH CHECK |  |
+
+### `user_tenants_sem_insert_cliente`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | anon, authenticated |
+| USING |  |
+| WITH CHECK | `false` |
 
 
 ## Triggers

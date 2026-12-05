@@ -127,7 +127,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_filter_preferences](tables/public/user_filter_preferences.md) | table | sim | 4 | 6 | não |  |
 | [public.user_organizations](tables/public/user_organizations.md) | table | sim | 1 | 6 | não |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 4 | não |  |
-| [public.user_tenants](tables/public/user_tenants.md) | table | sim | 2 | 5 | não |  |
+| [public.user_tenants](tables/public/user_tenants.md) | table | sim | 4 | 5 | não |  |
 | [public.user_tour_preferences](tables/public/user_tour_preferences.md) | table | sim | 4 | 9 | não |  |
 | [public.wal_rate_snapshots](tables/public/wal_rate_snapshots.md) | table | sim | 1 | 6 | não |  |
 | [public.webauthn_challenges](tables/public/webauthn_challenges.md) | table | sim | 3 | 7 | não |  |

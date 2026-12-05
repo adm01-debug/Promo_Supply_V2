@@ -414,3 +414,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261204120000 | [xbz_watchdog_causa_explicita_e_severidade_canonica](migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql) | 6 |
 | 20261204150000 | [xbz_api_via_pg_net](migrations/20261204150000_xbz_api_via_pg_net.sql) | 4 |
 | 20261204160000 | [xbz_api_async](migrations/20261204160000_xbz_api_async.sql) | 8 |
+| 20261204190000 | [hardening_rls_outbox_e_user_tenants](migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql) | 9 |

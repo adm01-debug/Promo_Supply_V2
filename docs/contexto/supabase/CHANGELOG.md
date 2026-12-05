@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 02:16 UTC
+
+- **edge functions** alterado (22): `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-suggestion`, `dependency-health`, `erp-sync`, `fiscal-orchestrator`, `guided-buying-ai`, `process-invoice-idp`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `receive-os-sync`, `run-audit`, `scim-v2`, `send-push-notification`, `spot-api`, `system-simulation`, `telemetry`, `webauthn-authenticate`, `workflow-engine`, `xbz-proxy`, `xbz-sync-pedidos`
+- **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.tenant_in_my_group(_tenant_id uuid)`
+- **migrations** adicionado (1): `20261204190000_hardening_rls_outbox_e_user_tenants`
+- **policies (RLS)** adicionado (2): `public.user_tenants.user_tenants_sem_delete_cliente`, `public.user_tenants.user_tenants_sem_insert_cliente`
+- **policies (RLS)** alterado (2): `public.integration_outbox.outbox_admin_read`, `public.integration_outbox.outbox_authenticated_enqueue`
+
 ## 2026-12-04 19:37 UTC
 
 - **edge functions** adicionado (1): `xbz-api-fetch`

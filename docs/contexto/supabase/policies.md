@@ -164,8 +164,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.geo_settings | Admins can manage geo settings | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.geo_settings | Authenticated users can view geo settings | SELECT | PERMISSIVE | public | `(auth.uid() IS NOT NULL)` |  |
 | public.health_scan_runs | Admins can read health_scan_runs | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.integration_outbox | outbox_admin_read | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.integration_outbox | outbox_authenticated_enqueue | INSERT | PERMISSIVE | authenticated |  | `(created_by = auth.uid())` |
+| public.integration_outbox | outbox_admin_read | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND (tenant_in_my_group(tenant_id) OR (tenant_id IS NULL)))` |  |
+| public.integration_outbox | outbox_authenticated_enqueue | INSERT | PERMISSIVE | authenticated |  | `((created_by = auth.uid()) AND (tenant_in_my_group(tenant_id) OR (tenant_id IS NULL)))` |
 | public.integration_outbox | outbox_service_role_all | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.ip_whitelist | Admins can manage IP whitelist | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.ip_whitelist | Admins can view IP whitelist | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -337,6 +337,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_roles | Users can view their own roles | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.user_tenants | Users can toggle their own default tenant | UPDATE | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
 | public.user_tenants | user_tenants own rows | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
+| public.user_tenants | user_tenants_sem_delete_cliente | DELETE | PERMISSIVE | anon, authenticated | `false` |  |
+| public.user_tenants | user_tenants_sem_insert_cliente | INSERT | PERMISSIVE | anon, authenticated |  | `false` |
 | public.user_tour_preferences | Users can delete their own tour preferences | DELETE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_tour_preferences | Users can insert their own tour preferences | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.user_tour_preferences | Users can update their own tour preferences | UPDATE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
