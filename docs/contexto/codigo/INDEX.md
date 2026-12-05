@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f602d0ea5b2d09dc42c67ad38150077114754007` (2026-12-04T20:34:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10381a231541e87660dddd35f052ca9aa0c537b3` (2026-12-04T22:09:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (997), SQL (489), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (997), SQL (490), Markdown (102), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1740 |
+| arquivos_total | 1741 |
 | arquivos_codigo | 1074 |
 | linhas_codigo | 209633 |
 | rotas | 56 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 96 |
 | edge_functions | 41 |
 | tabelas | 147 |
-| migrations | 410 |
+| migrations | 411 |
 | cron_jobs | 80 |
 | testes | 412 |
 | workflows | 15 |
@@ -324,18 +324,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (193)
-- AGENTS.md (64)
+- docs/qa/05-PROGRESSO.md (192)
+- AGENTS.md (65)
 - src/integrations/supabase/types.ts (19)
 - bun.lock (14)
 - package.json (13)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (11)
-- src/pages/solicitacoes/Solicitacoes.tsx (11)
 - src/features/pedidos/hooks/usePedidos.ts (10)
 - src/hooks/useApprovalWorkflow.ts (10)
 - src/hooks/useDevolucoes.ts (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (10)
+- src/pages/solicitacoes/Solicitacoes.tsx (10)
 - package-lock.json (8)
 - src/hooks/useFornecedores.ts (8)
 - src/hooks/usePagamentos.ts (8)
@@ -409,6 +409,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-04 `10381a2` fix(seguranca): outbox isolada por tenant e user_tenants sem escrita de cliente (#725)
 - 2026-12-04 `f602d0e` fix(xbz): transporte esperava a resposta do pg_net mas descartava o resultado (#726)
 - 2026-12-04 `551db92` fix(seguranca): corrige 5 alertas HIGH do CodeQL fora do SLA (#723)
 - 2026-12-04 `9dcd1e2` chore(deps): sobe React e React-DOM para 19 em conjunto (#722)
@@ -423,7 +424,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `ae6ca12` fix(db): cancela os 16 fluxos criados pelo fuzz test (DDL) (#710)
 - 2026-12-03 `968176d` chore(deps): recharts 2.15 -> 3.11 (#711)
 - 2026-12-03 `0359be4` fix(alertas): pagamento vencido vai so ao financeiro do tenant (#707)
-- 2026-12-03 `3ba73c2` fix(cron): alerta de vencimento ao financeiro do tenant e falha visivel (#706)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

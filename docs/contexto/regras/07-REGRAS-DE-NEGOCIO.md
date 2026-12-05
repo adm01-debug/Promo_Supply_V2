@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f602d0ea5b` · branch `main` · 2026-12-04 23:35 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `10381a2315` · branch `main` · 2026-12-05 01:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -184,8 +184,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `aliquotas_tributarias` | Grupo ve suas aliquotas | SELECT | authenticated | permissive | `organization_id = public.get_user_grupo_id()` |  |
 | `aliquotas_tributarias` | Admin coord gerencia aliquotas | ALL | authenticated | permissive | `organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid(),'coordinator'::app_role))` | `organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid(),'coordinator'::app_role))` |
 | `webhook_events` | Admins can view webhook events | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `integration_outbox` | outbox_admin_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `integration_outbox` | outbox_authenticated_enqueue | INSERT | authenticated | permissive |  | `created_by = auth.uid()` |
 | `integration_outbox` | outbox_service_role_all | ALL | service_role | permissive | `true` | `true` |
 | `wal_rate_snapshots` | wal_snapshots_admin_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `checkpoint_snapshots` | ckpt_snapshots_admin_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
@@ -303,6 +301,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `storage.objects` | storage_fiscal_gestor_select | SELECT | authenticated | permissive | `bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'finance'::public.app_role)) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE (p.user_id)::text = (storage.foldername(objects.name) …` |  |
 | `storage.objects` | storage_produtos_insert | INSERT | authenticated | permissive |  | `bucket_id = 'product-images' AND (storage.foldername(name))[1] = 'products' AND (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) OR public.has_role(auth.uid(), 'buyer'::public.app_role))` |
 | `storage.objects` | storage_produtos_dono_delete | DELETE | authenticated | permissive | `bucket_id = 'product-images' AND (owner = auth.uid() OR owner_id = (auth.uid())::text)` |  |
+| `integration_outbox` | outbox_admin_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role) AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL)` |  |
+| `integration_outbox` | outbox_authenticated_enqueue | INSERT | authenticated | permissive |  | `created_by = auth.uid() AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL)` |
+| `user_tenants` | user_tenants_sem_insert_cliente | INSERT | anon, authenticated | permissive |  | `false` |
+| `user_tenants` | user_tenants_sem_delete_cliente | DELETE | anon, authenticated | permissive | `false` |  |
 | `notifications` | tenant_isolation_notifications | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `category_strategies` | tenant_isolation | ALL | authenticated | permissive | `organization_id = public.get_my_organization()` |  |
 | `sso_configurations` | SSO configurations isolated by tenant | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f602d0ea5b2d09dc42c67ad38150077114754007",
+  "sha": "10381a231541e87660dddd35f052ca9aa0c537b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-04 23:35 UTC",
-  "files_total": 1741,
-  "code_files": 1565,
-  "code_lines": 253392,
+  "generated_at": "2026-12-05 01:18 UTC",
+  "files_total": 1742,
+  "code_files": 1566,
+  "code_lines": 253475,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "205a6e29de1c1fae",
+ "facts_hash": "7bce784e1acf0014",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 508,
-   ".sql": 489,
+   ".sql": 490,
    ".tsx": 489,
    ".mjs": 71,
    ".py": 5,
@@ -16134,26 +16134,6 @@
     "src": "supabase/migrations/20260711150417_cfbf98b4-0b2f-44cd-8366-85275e841d38.sql"
    },
    {
-    "name": "outbox_admin_read",
-    "table": "integration_outbox",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260711153129_a4440396-30a3-4ed9-ba97-23a2768e59b5.sql"
-   },
-   {
-    "name": "outbox_authenticated_enqueue",
-    "table": "integration_outbox",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "created_by = auth.uid()",
-    "src": "supabase/migrations/20260711153129_a4440396-30a3-4ed9-ba97-23a2768e59b5.sql"
-   },
-   {
     "name": "outbox_service_role_all",
     "table": "integration_outbox",
     "cmd": "ALL",
@@ -17322,6 +17302,46 @@
     "using": "bucket_id = 'product-images' AND (owner = auth.uid() OR owner_id = (auth.uid())::text)",
     "check": "",
     "src": "supabase/migrations/20261113180001_storage_policies_por_bucket.sql"
+   },
+   {
+    "name": "outbox_admin_read",
+    "table": "integration_outbox",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::app_role) AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL)",
+    "check": "",
+    "src": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql"
+   },
+   {
+    "name": "outbox_authenticated_enqueue",
+    "table": "integration_outbox",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = auth.uid() AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL)",
+    "src": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql"
+   },
+   {
+    "name": "user_tenants_sem_insert_cliente",
+    "table": "user_tenants",
+    "cmd": "INSERT",
+    "roles": "anon, authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "false",
+    "src": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql"
+   },
+   {
+    "name": "user_tenants_sem_delete_cliente",
+    "table": "user_tenants",
+    "cmd": "DELETE",
+    "roles": "anon, authenticated",
+    "mode": "permissive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql"
    },
    {
     "name": "tenant_isolation_notifications",
@@ -26352,6 +26372,7 @@
    "supabase/migrations/20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
    "supabase/migrations/20261204150000_xbz_api_via_pg_net.sql",
    "supabase/migrations/20261204160000_xbz_api_async.sql",
+   "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -36947,8 +36968,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 410,
-   "lines": 37917,
+   "files": 411,
+   "lines": 38000,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -80001,26 +80022,6 @@
     "src": "supabase/migrations/20260711150417_cfbf98b4-0b2f-44cd-8366-85275e841d38.sql"
    },
    {
-    "name": "outbox_admin_read",
-    "table": "integration_outbox",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260711153129_a4440396-30a3-4ed9-ba97-23a2768e59b5.sql"
-   },
-   {
-    "name": "outbox_authenticated_enqueue",
-    "table": "integration_outbox",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "created_by = auth.uid()",
-    "src": "supabase/migrations/20260711153129_a4440396-30a3-4ed9-ba97-23a2768e59b5.sql"
-   },
-   {
     "name": "outbox_service_role_all",
     "table": "integration_outbox",
     "cmd": "ALL",
@@ -81189,6 +81190,46 @@
     "using": "bucket_id = 'product-images' AND (owner = auth.uid() OR owner_id = (auth.uid())::text)",
     "check": "",
     "src": "supabase/migrations/20261113180001_storage_policies_por_bucket.sql"
+   },
+   {
+    "name": "outbox_admin_read",
+    "table": "integration_outbox",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::app_role) AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL)",
+    "check": "",
+    "src": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql"
+   },
+   {
+    "name": "outbox_authenticated_enqueue",
+    "table": "integration_outbox",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "created_by = auth.uid() AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL)",
+    "src": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql"
+   },
+   {
+    "name": "user_tenants_sem_insert_cliente",
+    "table": "user_tenants",
+    "cmd": "INSERT",
+    "roles": "anon, authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "false",
+    "src": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql"
+   },
+   {
+    "name": "user_tenants_sem_delete_cliente",
+    "table": "user_tenants",
+    "cmd": "DELETE",
+    "roles": "anon, authenticated",
+    "mode": "permissive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql"
    },
    {
     "name": "tenant_isolation_notifications",
@@ -89254,12 +89295,12 @@
    "integration_outbox": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin')",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role) AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL)"
     ],
     "INSERT": [
-     "authenticated: created_by = auth.uid()",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: created_by = auth.uid() AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL)"
     ],
     "UPDATE": [
      "service_role: true"
@@ -90361,9 +90402,13 @@
     "SELECT": [
      "authenticated: user_id = auth.uid()"
     ],
-    "INSERT": [],
+    "INSERT": [
+     "anon, authenticated: false"
+    ],
     "UPDATE": [],
-    "DELETE": []
+    "DELETE": [
+     "anon, authenticated: false"
+    ]
    },
    "user_tour_preferences": {
     "rls": "enabled",
@@ -133018,6 +133063,10 @@
     "-- transacao do PostgREST tem statement_timeout=8s, entao o loop era cancelado"
    ]
   },
+  "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql": {
+   "path": "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
+   "lines": 83
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -133582,10 +133631,20 @@
   }
  },
  "git": {
-  "sha": "f602d0ea5b2d09dc42c67ad38150077114754007",
+  "sha": "10381a231541e87660dddd35f052ca9aa0c537b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "10381a2",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): outbox isolada por tenant e user_tenants sem escrita de cliente (#725)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql"
+    ]
+   },
    {
     "sha": "f602d0e",
     "date": "2026-12-04",
@@ -133933,28 +133992,12 @@
     "files": [
      "AGENTS.md"
     ]
-   },
-   {
-    "sha": "312d98f",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix(acompanhamento): quadro volta a avancar pedido e a coluna de pagamento enche (substitui #684) (#691)",
-    "files": [
-     "src/components/compras/KanbanBoard.tsx",
-     "src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx",
-     "src/components/compras/__tests__/kanbanRecebimentoParcial.test.tsx",
-     "src/features/pedidos/statusTransitions.ts",
-     "src/pages/acompanhamento/Acompanhamento.tsx",
-     "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-     "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
-     "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    9
+    10
    ],
    [
     "supabase/functions/_shared/xbz_client.ts",
@@ -133997,6 +134040,10 @@
     2
    ],
    [
+    "supabase/migrations/20261204190000_hardening_rls_outbox_e_user_tenants.sql",
+    1
+   ],
+   [
     "supabase/functions/_shared/xbz_client_polling_test.ts",
     1
    ],
@@ -134026,10 +134073,6 @@
    ],
    [
     "supabase/migrations/20261127131500_rls_update_user_tenants_e_system_alerts.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261127131500_revert_rls_update_user_tenants_e_system_alerts.sql",
     1
    ]
   ]

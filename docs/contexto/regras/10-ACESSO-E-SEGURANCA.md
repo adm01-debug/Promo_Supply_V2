@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f602d0ea5b` · branch `main` · 2026-12-04 23:35 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `10381a2315` · branch `main` · 2026-12-05 01:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -82,7 +82,7 @@
 | `geo_settings` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: auth.uid() IS NOT NULL | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
 | `health_scan_runs` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | — | — |
 | `historico_compras` | enabled | — | — | — | — |
-| `integration_outbox` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | authenticated: created_by = auth.uid()<br>service_role: true | service_role: true | service_role: true |
+| `integration_outbox` | enabled | service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL) | service_role: true<br>authenticated: created_by = auth.uid() AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL) | service_role: true | service_role: true |
 | `ip_whitelist` | enabled | public: has_role(auth.uid(), 'admin')<br>authenticated: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin') | public: has_role(auth.uid(), 'admin') | public: has_role(auth.uid(), 'admin') |
 | `licitacao_lances` | enabled | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) |
 | `licitacao_propostas` | enabled | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer')<br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer')<br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer')<br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer')<br>authenticated: public.tenant_in_my_group(tenant_id) |
@@ -159,7 +159,7 @@
 | `user_filter_preferences` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `user_organizations` | enabled | public: user_id = auth.uid() | — | — | — |
 | `user_roles` | enabled | authenticated: auth.uid() = user_id<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
-| `user_tenants` | enabled | authenticated: user_id = auth.uid() | — | — | — |
+| `user_tenants` | enabled | authenticated: user_id = auth.uid() | anon, authenticated: false | — | anon, authenticated: false |
 | `user_tour_preferences` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `wal_rate_snapshots` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | — | — |
 | `webauthn_challenges` | enabled | public: (auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email()) | public: (auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())) OR (auth.email() IS NOT NULL AND (email IS NULL OR email = au | — | public: (auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email()) |

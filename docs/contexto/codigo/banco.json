@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 410,
+ "migrations": 411,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -19913,6 +19913,18 @@
      "nome": "user_tenants own rows",
      "comando": "select",
      "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "user_tenants_sem_delete_cliente",
+     "comando": "delete",
+     "para": "anon, authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "user_tenants_sem_insert_cliente",
+     "comando": "insert",
+     "para": "anon, authenticated",
      "tipo": "permissive"
     },
     {
