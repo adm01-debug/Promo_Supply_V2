@@ -609,9 +609,11 @@ export type Database = {
           escalado_para: string | null
           etapa_atual: number
           id: string
+          motivo_sem_alcada: string | null
           organization_id: string | null
           prazo_limite: string | null
           rule_id: string | null
+          sem_alcada_registrado_por: string | null
           solicitacao_id: string | null
           status: string
           tenant_id: string
@@ -627,9 +629,11 @@ export type Database = {
           escalado_para?: string | null
           etapa_atual?: number
           id?: string
+          motivo_sem_alcada?: string | null
           organization_id?: string | null
           prazo_limite?: string | null
           rule_id?: string | null
+          sem_alcada_registrado_por?: string | null
           solicitacao_id?: string | null
           status?: string
           tenant_id: string
@@ -644,9 +648,11 @@ export type Database = {
           escalado_para?: string | null
           etapa_atual?: number
           id?: string
+          motivo_sem_alcada?: string | null
           organization_id?: string | null
           prazo_limite?: string | null
           rule_id?: string | null
+          sem_alcada_registrado_por?: string | null
           solicitacao_id?: string | null
           status?: string
           tenant_id?: string
