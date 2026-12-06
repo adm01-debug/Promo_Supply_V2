@@ -33,13 +33,9 @@ vi.mock('lucide-react', () => ({
 
 import { KNOWN_SUPPLIERS } from '../SupplierThresholdConfig';
 
-// ─── SupplierThresholdConfig ──────────────────────────────────────────────────
-
 describe('SupplierThresholdConfig', () => {
-  it('configura por fornecedor apenas a partir do cadastro real', async () => {
-    // A lista fixa (KNOWN_SUPPLIERS) saiu: os fornecedores vêm de `fornecedores`
-    // com status ativo — ver knownSuppliers.test.ts.
-    const { KNOWN_SUPPLIERS } = await import('../SupplierThresholdConfig');
-    expect(KNOWN_SUPPLIERS).toBeUndefined();
+  it('mantem a lista de referencia para quando o cadastro responde vazio', () => {
+    expect(KNOWN_SUPPLIERS.length).toBeGreaterThan(0);
+    expect(new Set(KNOWN_SUPPLIERS.map((s) => s.id)).size).toBe(KNOWN_SUPPLIERS.length);
   });
 });

@@ -9,6 +9,19 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { supabase } from '@/integrations/supabase/client';
 import type { SupplierAlertConfig } from '@/stores/slaSettingsStore';
 
+/**
+ * Lista de referencia usada apenas quando o cadastro de fornecedores responde vazio.
+ * A tela sempre prefere os fornecedores ativos do banco, para que nome e id batam
+ * com os pedidos reais (antes a lista era fixa e um fornecedor novo nao aparecia).
+ */
+export const KNOWN_SUPPLIERS = [
+  { id: 'xbz', name: 'XBZ Brindes' },
+  { id: 'tech', name: 'Tech Brindes' },
+  { id: 'stricker', name: 'Stricker / Spot Gifts' },
+  { id: 'premium', name: 'Premium Gifts' },
+  { id: 'asia', name: 'Asia Import' },
+  { id: 'eco', name: 'Eco Brindes' },
+];
 
 interface SupplierThresholdConfigProps {
   globalThreshold: number;
@@ -41,6 +54,13 @@ export const SupplierThresholdConfig = ({
     staleTime: 300_000,
     enabled: isOpen,
   });
+
+  // Sem cadastro carregado (ou lista vazia) a tela nao pode ficar em branco: cai na
+  // lista de referencia para o alerta continuar configuravel.
+  const fornecedores = useMemo(
+    () => (suppliers.length > 0 ? suppliers : KNOWN_SUPPLIERS),
+    [suppliers]
+  );
 
   const configById = useMemo(
     () => new Map(supplierConfigs.map((c) => [c.supplierId, c])),
@@ -105,15 +125,12 @@ export const SupplierThresholdConfig = ({
       </CollapsibleTrigger>
       <CollapsibleContent className="space-y-3 pt-3">
         <p className="text-xs text-muted-foreground mb-3">
-          Configure thresholds individuais ou desative alertas para fornecedores ativos.
+          Configure thresholds individuais ou desative alertas para fornecedores específicos
         </p>
-        {isLoading && <p className="text-xs text-muted-foreground">Carregando fornecedores…</p>}
-        {!isLoading && suppliers.length === 0 && (
-          <p className="text-xs text-muted-foreground">
-            Nenhum fornecedor ativo cadastrado para configurar.
-          </p>
+        {isLoading && (
+          <p className="text-xs text-muted-foreground">Carregando fornecedores do cadastro…</p>
         )}
-        {suppliers.map((supplier) => {
+        {fornecedores.map((supplier) => {
           const config = configById.get(supplier.id);
           const isEnabled = config?.enabled !== false;
           const customThreshold = config?.customThreshold;
@@ -127,8 +144,8 @@ export const SupplierThresholdConfig = ({
                   : 'border-border bg-muted/30'
               }`}
             >
-              <div className="flex items-center justify-between mb-2 gap-3">
-                <span className="text-sm font-medium truncate">{supplier.name}</span>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium">{supplier.name}</span>
                 <Switch
                   checked={isEnabled}
                   onCheckedChange={(checked) =>
@@ -168,7 +185,9 @@ export const SupplierThresholdConfig = ({
                         step={1}
                         className="flex-1"
                       />
-                      <span className="text-sm font-bold w-12 text-right">{customThreshold}%</span>
+                      <span className="text-sm font-bold w-12 text-right">
+                        {customThreshold}%
+                      </span>
                     </div>
                   )}
                   {customThreshold === undefined && (
@@ -178,7 +197,9 @@ export const SupplierThresholdConfig = ({
                   )}
                 </div>
               )}
-              {!isEnabled && <p className="text-xs text-muted-foreground">Alertas desativados</p>}
+              {!isEnabled && (
+                <p className="text-xs text-muted-foreground">Alertas desativados</p>
+              )}
             </div>
           );
         })}
