@@ -8,7 +8,7 @@ import { Columns3, Clock, AlertTriangle, CheckCircle, ArrowRight, Filter, Refres
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
-import { differenceInHours } from "date-fns/differenceInHours";
+import { statusSlaKanban } from "@/lib/kanbanSla";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/features/auth";
 import { decidirSolicitacao, type DecisaoSolicitacao } from "@/features/aprovacoes/decidirSolicitacao";
@@ -109,13 +109,8 @@ const KanbanWorkflow = () => {
     onError: (err: Error) => toast.error(err.message || "Erro ao atualizar status"),
   });
 
-  const getSLAStatus = (createdAt: string, status: string) => {
-    if (status === "concluida" || status === "cancelada") return "ok";
-    const hours = differenceInHours(new Date(), new Date(createdAt));
-    if (hours > 72) return "critical";
-    if (hours > 48) return "warning";
-    return "ok";
-  };
+  const getSLAStatus = (createdAt: string, status: string, dataNecessidade?: string | null) =>
+    statusSlaKanban({ createdAt, status, dataNecessidade });
 
   const filtered = solicitacoes?.filter(s =>
     prioridadeFilter === "all" || s.prioridade === prioridadeFilter
@@ -173,7 +168,7 @@ const KanbanWorkflow = () => {
                 </div>
                 <div className="space-y-2 max-h-[65vh] overflow-y-auto">
                   {items.map(item => {
-                    const sla = getSLAStatus(item.created_at, item.status);
+                    const sla = getSLAStatus(item.created_at, item.status, item.data_necessidade);
                     const validTargets = getValidTargets(col.id);
                     return (
                       <Card key={item.id} className="cursor-pointer hover:shadow-md transition-shadow">
