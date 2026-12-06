@@ -9,7 +9,7 @@ Categorias: **P** planejado e não iniciado · **A** iniciado e abandonado · **
 | # | Item | Cat | Veredito | Evidência |
 |---|---|---|---|---|
 | 1 | Sync de pedidos XBZ parado: 21 falhas seguidas "XBZ sem resposta", último dado 04/12 15:57 UTC; #719/#720/#726 não resolveram | E | CONFIRMADO | `telemetry_logs`; `_shared/xbz_client.ts:90`; alerta `xbz_sync_stalled` HIGH aberto |
-| 2 | Zero alçada de aprovação: `approval_rules`=0, `approval_workflows`=0, nenhum centro de custo com gestor; a "DLQ" é só localStorage | B | CONFIRMADO | `useApprovalWorkflow.ts:231-249`, `useWorkflowDLQ.ts:29,38` |
+| 2 | Zero alçada de aprovação: `approval_rules`=0, `approval_workflows`=0, nenhum centro de custo com gestor (a DLQ **já está no banco**, ver Fechados) | B | CONFIRMADO | `useApprovalWorkflow.ts:231-249` |
 | 3 | Fluxo parado: 287 solicitações `pendente` (281 importadas em 24/11 como "Compra p/ pedido ORD/ORC/PED-…"); última cotação e último pedido em 06/08 | B | CONFIRMADO (título corrigido) | SELECT em `solicitacoes`/`cotacoes`/`pedidos` |
 | 4 | Trava de orçamento só na tela: urgente passa, centro sem orçamento passa, erro da RPC passa; gatilhos do banco só contabilizam | E | CONFIRMADO | `useSolicitacoes.ts:218-232` |
 | 5 | CORS `*` em produção (`ALLOWED_ORIGINS` vazia) | E | CONFIRMADO (preflight real) | `_shared/security.ts:93` |
@@ -52,6 +52,8 @@ Categorias: **P** planejado e não iniciado · **A** iniciado e abandonado · **
 - **Assinatura digital** (≈fachada → persistida): PR #768. `signature_requests`/`signature_records` com RLS **RESTRICTIVE** por tenant, RPC `assinar_documento` (SECURITY DEFINER + `search_path`), tela lista/cria/assina/baixa comprovante (JSON com hash SHA-256, assinante e PNG), anexo opcional e `expiry` via `expirar_solicitacoes_assinatura()`. Migration já aplicada em produção; PR aberta pela regra 8 (DDL).
 - **ERP `erp-sync`**: ver Integrações de fornecedor (PR #769).
 - **CORS do `dependency-health`**: teste de integração afirmava `*` com `ALLOWED_ORIGINS` configurada e derrubava o job de Deno; agora envia `Origin` e confere o eco (está nas duas PRs para destravar a main).
+- **DLQ de aprovação saiu do navegador**: a fila de operações que falharam vivia em `localStorage['workflow_dead_letter_queue']`. Aprovar a etapa, a RPC falhar e o aprovador fechar a aba apagava a pendência da vista de todo mundo (outro aprovador, outro navegador, o suporte) e a solicitação ficava parada sem aparecer em lugar nenhum. Agora a origem é a tabela `public.workflow_dlq` (migration `20261206280000`), com RLS por `tenant_in_my_group` e `status` `pendente`/`descartada` em vez de DELETE, para o descarte continuar auditável. O `localStorage` fica só como cache de abertura imediata do painel e as entradas antigas sobem para o banco no primeiro carregamento. Provas: `useWorkflowDLQ.banco.test.ts` (6 casos — leitura de pendência de outra pessoa, gravação com tenant/autor, troca do id provisório pelo id do banco, descarte após retry bem-sucedido, backoff persistido e migração das entradas locais) e os 12 testes já existentes, todos verdes.
+
 
 ### Segurança / acesso
 - #5, #8, #9, #10, #11 acima

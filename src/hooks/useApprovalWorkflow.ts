@@ -244,7 +244,7 @@ async function anexarSolicitantes(
           solicitacaoId, valor, categoriaId,
         });
         if (!fromDLQ) {
-          pushToDLQ('create_workflow', { solicitacaoId, valor, categoriaId, organizationId, userId: user?.id }, motivo);
+          void pushToDLQ('create_workflow', { solicitacaoId, valor, categoriaId, organizationId, userId: user?.id }, motivo);
         }
         // Fica pendente em /aprovacoes para o admin criar a regra e reprocessar
         // sem depender do localStorage do navegador que criou a solicitacao.
@@ -373,7 +373,7 @@ async function anexarSolicitantes(
       const errMsg = error instanceof Error ? error.message : String(error);
       logger.error('Error creating workflow', { error });
       if (!fromDLQ) {
-        pushToDLQ('create_workflow', { solicitacaoId, valor, categoriaId, organizationId, userId: user?.id }, errMsg);
+        void pushToDLQ('create_workflow', { solicitacaoId, valor, categoriaId, organizationId, userId: user?.id }, errMsg);
         toast.error('Erro ao criar workflow de aprovação — salvo para reprocessamento');
       }
       return null;
@@ -482,7 +482,7 @@ async function anexarSolicitantes(
       const errMsg = error instanceof Error ? error.message : String(error);
       logger.error('Error approving step', { error });
       if (!fromDLQ) {
-        pushToDLQ('approve_step', { stepId, comentario, userId: user?.id }, errMsg);
+        void pushToDLQ('approve_step', { stepId, comentario, userId: user?.id }, errMsg);
         toast.error('Erro ao aprovar — salvo para reprocessamento');
       }
       return false;
@@ -552,7 +552,7 @@ async function anexarSolicitantes(
       const errMsg = error instanceof Error ? error.message : String(error);
       logger.error('Error rejecting step', { error });
       if (!fromDLQ) {
-        pushToDLQ('reject_step', { stepId, comentario, userId: user?.id }, errMsg);
+        void pushToDLQ('reject_step', { stepId, comentario, userId: user?.id }, errMsg);
         toast.error('Erro ao rejeitar — salvo para reprocessamento');
       }
       return false;
