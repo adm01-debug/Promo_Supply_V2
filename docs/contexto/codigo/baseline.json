@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c59d838f09562a844f24cc2141a98f5cece4c3d5",
+  "commit": "f188f692636bc5962f85f1b0a9c05c161adfe96d",
   "branch": "main",
-  "data_commit": "2026-12-06T05:09:50-03:00",
+  "data_commit": "2026-12-06T05:15:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "f188f69",
+    "data": "2026-12-06",
+    "assunto": "security(banco): atualiza no baseline a assinatura de 6 funcoes com parametro novo (#838)"
+   },
    {
     "sha": "c59d838",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "ef612b5",
     "data": "2026-12-05",
     "assunto": "feat(pedidos): aba de historico do pedido mostra eventos reais do banco (#789)"
-   },
-   {
-    "sha": "7f28142",
-    "data": "2026-12-05",
-    "assunto": "fix(kanban): alerta de prazo usa data de necessidade em vez da idade do card (#788)"
    }
   ],
-  "arquivos_mudados_7d": 522,
+  "arquivos_mudados_7d": 523,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 134
+    "mudancas": 133
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 134
+    "mudancas": 133
    },
    {
     "arquivo": "AGENTS.md",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1835,
+  "arquivos_total": 1836,
   "arquivos_codigo": 1140,
   "linhas_codigo": 219957,
   "rotas": 59,
@@ -334,7 +334,7 @@
   "hooks": 99,
   "edge_functions": 42,
   "tabelas": 150,
-  "migrations": 438,
+  "migrations": 439,
   "cron_jobs": 82,
   "testes": 447,
   "workflows": 15,

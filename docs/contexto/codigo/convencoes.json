@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "security(banco): atualiza no baseline a assinatura de 6 funcoes com parametro novo (#838)",
    "security(banco): limpa do baseline SECURITY DEFINER 5 funcoes ja removidas (#837)",
    "security(banco): remove as 4 funcoes de teste de producao (#836)",
    "security(banco): cron das duas rotinas de seguranca que nunca rodavam (#835)",
-   "security(banco): revoga grants do papel anon em todas as tabelas de public (#834)",
-   "fix(banco): updated_at confiavel em 17 tabelas e scanner sem falso positivo (#833)"
+   "security(banco): revoga grants do papel anon em todas as tabelas de public (#834)"
   ]
  },
  "pr_template": null,

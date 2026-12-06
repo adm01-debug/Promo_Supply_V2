@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c59d838f09562a844f24cc2141a98f5cece4c3d5",
+  "sha": "f188f692636bc5962f85f1b0a9c05c161adfe96d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 08:12 UTC",
-  "files_total": 1836,
-  "code_files": 1659,
-  "code_lines": 267948,
+  "generated_at": "2026-12-06 08:20 UTC",
+  "files_total": 1837,
+  "code_files": 1660,
+  "code_lines": 268033,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "6a590674677cf8cb",
+ "facts_hash": "69c8730358d15df4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 517,
+   ".sql": 518,
    ".tsx": 514,
    ".mjs": 71,
    ".py": 5,
@@ -27300,6 +27300,7 @@
    "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
    "supabase/migrations/20261206100000_remove_funcoes_de_teste_do_banco.sql",
    "supabase/migrations/20261206110000_limpa_baseline_secdef_de_funcoes_removidas.sql",
+   "supabase/migrations/20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -38386,8 +38387,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 438,
-   "lines": 42149,
+   "files": 439,
+   "lines": 42234,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -139857,6 +139858,10 @@
    "path": "supabase/migrations/20261206110000_limpa_baseline_secdef_de_funcoes_removidas.sql",
    "lines": 82
   },
+  "supabase/migrations/20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql": {
+   "path": "supabase/migrations/20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql",
+   "lines": 85
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140434,10 +140439,19 @@
   }
  },
  "git": {
-  "sha": "c59d838f09562a844f24cc2141a98f5cece4c3d5",
+  "sha": "f188f692636bc5962f85f1b0a9c05c161adfe96d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "f188f69",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "security(banco): atualiza no baseline a assinatura de 6 funcoes com parametro novo (#838)",
+    "files": [
+     "supabase/migrations/20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql"
+    ]
+   },
    {
     "sha": "c59d838",
     "date": "2026-12-06",
@@ -140862,15 +140876,6 @@
     "files": [
      "src/components/compras/PriceHistoryModal.tsx",
      "src/components/compras/price-history/priceHistoryHelpers.ts"
-    ]
-   },
-   {
-    "sha": "cd972e7",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(compras): lead time do clima de compras mede tempo real de conclusao (#783)",
-    "files": [
-     "src/components/compras/PurchaseClimateWidget.tsx"
     ]
    }
   ],
