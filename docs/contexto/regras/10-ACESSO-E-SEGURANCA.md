@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `de8650546e` · branch `main` · 2026-12-06 13:33 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `10678c9efb` · branch `main` · 2026-12-06 13:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -184,6 +184,7 @@
 | `xbz_pedidos` | enabled | authenticated: public.tenant_in_my_group(tenant_id) | — | — | — |
 | `xbz_produto_fiscal` | enabled | authenticated: public.tenant_in_my_group(tenant_id) | — | — | — |
 | `xbz_produtos` | enabled | authenticated: public.tenant_in_my_group(tenant_id) | — | — | — |
+| `zz_prova_sem_pk_20261206` | não encontrado | ? | ? | ? | ? |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = nenhuma migration do repo liga ou desliga RLS nessa tabela (ex.: tabela conhecida só pelo arquivo de tipos) — NÃO VERIFICADO; política listada numa linha `não encontrado` só vale se o RLS estiver ligado no banco real.
 

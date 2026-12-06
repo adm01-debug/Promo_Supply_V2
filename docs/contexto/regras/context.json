@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "de8650546ef0ef57272a4572f1d0ff61ce55a404",
+  "sha": "10678c9efb0e94fcd67265227e125d4b1c5944b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 13:33 UTC",
-  "files_total": 1846,
-  "code_files": 1669,
-  "code_lines": 269837,
+  "generated_at": "2026-12-06 13:45 UTC",
+  "files_total": 1847,
+  "code_files": 1670,
+  "code_lines": 270203,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7253af65d7da1dea",
+ "facts_hash": "4c52a36a27d8d4a9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 527,
+   ".sql": 528,
    ".tsx": 514,
    ".mjs": 71,
    ".py": 5,
@@ -13208,6 +13208,21 @@
     "comment": "",
     "origin": "migration"
    },
+   "zz_prova_sem_pk_20261206": {
+    "columns": [
+     {
+      "name": "a",
+      "type": "int",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "telemetry_logs_202605": {
     "columns": [],
     "constraints": [
@@ -20704,13 +20719,13 @@
     ]
    },
    "scan_tables_without_pk": {
-    "args": "min_rows_critical bigint DEFAULT 1000000, allowlist text[] DEFAULT ARRAY['schema_migrations','ar_internal_metadata']::text[]",
-    "returns": "TABLE(\n  table_name text,\n  finding text,\n  severity text,\n  estimated_rows bigint,\n  replica_identity text,\n  in_publication boolean\n)",
+    "args": "min_rows_critical bigint DEFAULT 1000000, allowlist text[] DEFAULT ARRAY['schema_migrations'::text, 'ar_internal_metadata'::text]",
+    "returns": "table(\n  table_name text,\n  finding text,\n  severity text,\n  estimated_rows bigint,\n  replica_identity text,\n  in_publication boolean\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712192008_74f174de-700f-4c1e-93fe-f8cea3ca8355.sql",
+    "src": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_dedup_window interval := interval '24 hours'; BEGIN RETURN QUERY WITH cand AS ( SELECT c.oid, c.relname::text AS tbl, c.relreplident, c.reltuples::bigint AS est_rows, c.relkind FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind IN ('r','p') AND c.relpersistence = 'p' AND NOT COALESCE(c.relispartition, false) AND c.relname <> ALL (allowlist) ), enriched AS ( SELECT cand.tbl, cand.relreplident, cand.est_rows, EXISTS( SELECT 1 FROM pg_index i WHERE i.indrelid = cand.oid AND i.indisprimary ) AS has_pk, EXISTS( SELECT 1 FROM pg_index i WHERE i.indrelid = cand.oid AND i.indisreplident AND i.indisvalid ) AS has_valid_replident_idx, EXIST …",
+    "body": "DECLARE v_dedup_window interval := interval '24 hours'; rec RECORD; v_dedup_key text; v_fix_sql text; BEGIN FOR rec IN WITH cand AS ( SELECT c.oid, c.relname::text AS tbl, c.relreplident, c.reltuples::bigint AS est_rows FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind IN ('r','p') AND c.relpersistence = 'p' AND NOT COALESCE(c.relispartition, false) AND c.relname <> ALL (allowlist) ), enriched AS ( SELECT cand.tbl, cand.relreplident, cand.est_rows, EXISTS(SELECT 1 FROM pg_index i WHERE i.indrelid = cand.oid AND i.indisprimary) AS has_pk, EXISTS(SELECT 1 FROM pg_index i WHERE i.indrelid = cand.oid AND i.indisreplident AND i.indisvalid) AS h …",
     "raises": [],
     "tables": [
      "cand",
@@ -20720,7 +20735,6 @@
      "pg_index",
      "pg_namespace",
      "pg_publication_tables",
-     "scan_tables_without_pk",
      "system_alerts"
     ]
    },
@@ -20932,7 +20946,7 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    "src": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots', 'scan_connection_sat …",
@@ -27306,6 +27320,7 @@
    "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
    "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
    "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+   "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -37817,7 +37832,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 45956,
+   "lines": 45970,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -38424,8 +38439,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 448,
-   "lines": 43935,
+   "files": 449,
+   "lines": 44287,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42341,7 +42356,8 @@
    "xbz_api_cache",
    "xbz_cores",
    "xbz_produto_fiscal",
-   "xbz_produtos"
+   "xbz_produtos",
+   "zz_prova_sem_pk_20261206"
   ],
   "columns_unknown": [
    {
@@ -63342,6 +63358,10 @@
    {
     "file": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
     "line": "and created_at > now() - interval '1 minute';"
+   },
+   {
+    "file": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
+    "line": "v_dedup_window interval := interval '24 hours';"
    },
    {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
@@ -88094,13 +88114,13 @@
     ]
    },
    "scan_tables_without_pk": {
-    "args": "min_rows_critical bigint DEFAULT 1000000, allowlist text[] DEFAULT ARRAY['schema_migrations','ar_internal_metadata']::text[]",
-    "returns": "TABLE(\n  table_name text,\n  finding text,\n  severity text,\n  estimated_rows bigint,\n  replica_identity text,\n  in_publication boolean\n)",
+    "args": "min_rows_critical bigint DEFAULT 1000000, allowlist text[] DEFAULT ARRAY['schema_migrations'::text, 'ar_internal_metadata'::text]",
+    "returns": "table(\n  table_name text,\n  finding text,\n  severity text,\n  estimated_rows bigint,\n  replica_identity text,\n  in_publication boolean\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712192008_74f174de-700f-4c1e-93fe-f8cea3ca8355.sql",
+    "src": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_dedup_window interval := interval '24 hours'; BEGIN RETURN QUERY WITH cand AS ( SELECT c.oid, c.relname::text AS tbl, c.relreplident, c.reltuples::bigint AS est_rows, c.relkind FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind IN ('r','p') AND c.relpersistence = 'p' AND NOT COALESCE(c.relispartition, false) AND c.relname <> ALL (allowlist) ), enriched AS ( SELECT cand.tbl, cand.relreplident, cand.est_rows, EXISTS( SELECT 1 FROM pg_index i WHERE i.indrelid = cand.oid AND i.indisprimary ) AS has_pk, EXISTS( SELECT 1 FROM pg_index i WHERE i.indrelid = cand.oid AND i.indisreplident AND i.indisvalid ) AS has_valid_replident_idx, EXIST …",
+    "body": "DECLARE v_dedup_window interval := interval '24 hours'; rec RECORD; v_dedup_key text; v_fix_sql text; BEGIN FOR rec IN WITH cand AS ( SELECT c.oid, c.relname::text AS tbl, c.relreplident, c.reltuples::bigint AS est_rows FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind IN ('r','p') AND c.relpersistence = 'p' AND NOT COALESCE(c.relispartition, false) AND c.relname <> ALL (allowlist) ), enriched AS ( SELECT cand.tbl, cand.relreplident, cand.est_rows, EXISTS(SELECT 1 FROM pg_index i WHERE i.indrelid = cand.oid AND i.indisprimary) AS has_pk, EXISTS(SELECT 1 FROM pg_index i WHERE i.indrelid = cand.oid AND i.indisreplident AND i.indisvalid) AS h …",
     "raises": [],
     "tables": [
      "cand",
@@ -88110,7 +88130,6 @@
      "pg_index",
      "pg_namespace",
      "pg_publication_tables",
-     "scan_tables_without_pk",
      "system_alerts"
     ]
    },
@@ -88322,7 +88341,7 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    "src": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots', 'scan_connection_sat …",
@@ -95130,6 +95149,13 @@
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
+   },
+   "zz_prova_sem_pk_20261206": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    }
   },
   "risky": [
@@ -101847,6 +101873,7 @@
    "signature_records": [
     "created_at"
    ],
+   "zz_prova_sem_pk_20261206": [],
    "telemetry_logs_202605": [],
    "telemetry_logs_202606": [],
    "telemetry_logs_202607": [],
@@ -103456,7 +103483,7 @@
    "`xbz_api_cache.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "161/165 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …"
+   "162/166 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …"
   ]
  },
  "manual": [],
@@ -124591,7 +124618,7 @@
   },
   "src/pages/admin/alertRunbooks.ts": {
    "path": "src/pages/admin/alertRunbooks.ts",
-   "lines": 426,
+   "lines": 439,
    "exports": [
     "type Runbook",
     "function getRunbook"
@@ -124721,7 +124748,7 @@
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
    "path": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-   "lines": 281,
+   "lines": 282,
    "is_test": true,
    "errors": [
     ");\n    expect(result.title).toBe("
@@ -140035,6 +140062,13 @@
     "and created_at > now() - interval '1 minute';"
    ]
   },
+  "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql": {
+   "path": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
+   "lines": 352,
+   "temporal": [
+    "v_dedup_window interval := interval '24 hours';"
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140612,10 +140646,22 @@
   }
  },
  "git": {
-  "sha": "de8650546ef0ef57272a4572f1d0ff61ce55a404",
+  "sha": "10678c9efb0e94fcd67265227e125d4b1c5944b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "10678c9",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(db): vigilancia de tabela sem chave primaria volta a poder gravar (#850)",
+    "files": [
+     "AGENTS.md",
+     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+     "src/pages/admin/alertRunbooks.ts",
+     "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql"
+    ]
+   },
    {
     "sha": "de86505",
     "date": "2026-12-06",
@@ -141033,32 +141079,20 @@
      "src/stores/__tests__/dashboardLayoutStore.test.ts",
      "src/stores/dashboardLayoutStore.ts"
     ]
-   },
-   {
-    "sha": "8eae032",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(compliance): aba com as alteracoes de orcamento gravadas pelo banco (#812)",
-    "files": [
-     "src/pages/compliance/BudgetAuditPanel.tsx",
-     "src/pages/compliance/ComplianceDashboard.tsx",
-     "src/pages/compliance/__tests__/budgetAudit.test.ts",
-     "src/pages/compliance/budgetAudit.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    8
+    9
    ],
    [
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    8
+    9
    ],
    [
     "src/pages/admin/alertRunbooks.ts",
-    8
+    9
    ],
    [
     "src/pages/auth/Auth.tsx",
@@ -141071,6 +141105,10 @@
    [
     "src/pages/dashboard/ComprasDashboard.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
+    1
    ],
    [
     "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
@@ -141122,10 +141160,6 @@
    ],
    [
     "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
     1
    ]
   ]

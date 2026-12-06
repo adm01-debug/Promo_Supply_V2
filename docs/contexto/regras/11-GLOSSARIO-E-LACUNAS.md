@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `de8650546e` · branch `main` · 2026-12-06 13:33 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `10678c9efb` · branch `main` · 2026-12-06 13:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -172,6 +172,7 @@
 | `xbz_pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 34 colunas | migration |
 | `xbz_produto_fiscal` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `xbz_produtos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
+| `zz_prova_sem_pk_20261206` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
 | `audit_action_type` (enum) | create, update, delete, view, export, login, logout, approve, reject, cancel, block |  | banco |
 | `audit_entity_type` (enum) | solicitacao, cotacao, pedido, pagamento, fornecedor, usuario, configuracao, relatorio |  | banco |
 | `app_role` (enum) | admin, coordinator, buyer, finance, viewer, supplier |  | banco |
@@ -444,7 +445,7 @@
 - `xbz_api_cache.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 161/165 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …
+- 162/166 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …
 
 ## Regras manuais presentes
 

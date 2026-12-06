@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (1063)",
-   "SQL (527)",
+   "SQL (528)",
    "Markdown (103)",
    "JavaScript (74)",
    "JSON (25)",
@@ -968,7 +968,9 @@
    "/termos"
   ],
   "menu_com_papeis": [],
-  "tabelas_sem_rls": []
+  "tabelas_sem_rls": [
+   "zz_prova_sem_pk_20261206"
+  ]
  },
  "feature_flags": {
   "total": 0,

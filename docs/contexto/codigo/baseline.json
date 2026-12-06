@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de8650546ef0ef57272a4572f1d0ff61ce55a404",
+  "commit": "10678c9efb0e94fcd67265227e125d4b1c5944b0",
   "branch": "main",
-  "data_commit": "2026-12-06T10:32:58-03:00",
+  "data_commit": "2026-12-06T10:43:00-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "10678c9",
+    "data": "2026-12-06",
+    "assunto": "fix(db): vigilancia de tabela sem chave primaria volta a poder gravar (#850)"
+   },
    {
     "sha": "de86505",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "fc4aece",
     "data": "2026-12-06",
     "assunto": "fix(alertas): sininho conta tambem os alertas HIGH, que sao os que o banco gera (#821)"
-   },
-   {
-    "sha": "316d9fc",
-    "data": "2026-12-06",
-    "assunto": "feat(pagamentos): trilha de auditoria financeira ganha tela em Pagamentos (#820)"
    }
   ],
-  "arquivos_mudados_7d": 532,
+  "arquivos_mudados_7d": 533,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 126
+    "mudancas": 125
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 60
+    "mudancas": 62
    },
    {
     "pasta": "src/features/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 126
+    "mudancas": 125
    },
    {
     "arquivo": "AGENTS.md",
@@ -230,15 +230,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/hooks/useApprovalWorkflow.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/admin/alertRunbooks.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/hooks/useApprovalWorkflow.ts",
     "mudancas": 9
    },
    {
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1845,
+  "arquivos_total": 1846,
   "arquivos_codigo": 1140,
-  "linhas_codigo": 220060,
+  "linhas_codigo": 220074,
   "rotas": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -333,8 +333,8 @@
   "componentes": 341,
   "hooks": 99,
   "edge_functions": 42,
-  "tabelas": 150,
-  "migrations": 448,
+  "tabelas": 151,
+  "migrations": 449,
   "cron_jobs": 83,
   "testes": 447,
   "workflows": 15,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 45956
+   "linhas": 45970
   },
   "src/routes": {
    "arquivos": 2,
@@ -735,7 +735,9 @@
    "workflow-engine"
   ],
   "edges_chamadas_sem_pasta": [],
-  "tabelas_sem_rls": [],
+  "tabelas_sem_rls": [
+   "zz_prova_sem_pk_20261206"
+  ],
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [
    "active_sessions",

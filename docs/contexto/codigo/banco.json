@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 448,
+ "migrations": 449,
  "seeds": [],
  "avisos": [
-  "66 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "67 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -23193,6 +23193,27 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "zz_prova_sem_pk_20261206": {
+   "colunas": {
+    "a": {
+     "tipo": "int",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": true,
+   "nao_usada": true
   }
  },
  "tabelas_usadas_no_codigo_sem_definicao": [],
