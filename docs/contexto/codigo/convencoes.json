@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): updated_at confiavel em 17 tabelas e scanner sem falso positivo (#833)",
    "fix(alertas): runbook para os 17 tipos que os scanners de saude geram (#831)",
    "chore(banco): agenda os 13 scanners de saude de hora em hora (#830)",
    "fix(banco): gatilho compartilhado para de quebrar INSERT em 64 tabelas (#827)",
-   "fix(alertas): resolve_alert grava trilha em security_logs e para de quebrar (#823)",
-   "fix(compras): integra os 28 paineis e corrige o arquivo corrompido que derrubava o build (#819)"
+   "fix(alertas): resolve_alert grava trilha em security_logs e para de quebrar (#823)"
   ]
  },
  "pr_template": null,

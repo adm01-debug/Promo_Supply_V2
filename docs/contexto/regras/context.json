@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "eace0b4d04b26d979a5855b86edda969bc34ad3f",
+  "sha": "0022eb5f5191b675ec6f1256439821e400ca04cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 07:08 UTC",
-  "files_total": 1831,
-  "code_files": 1654,
-  "code_lines": 267317,
+  "generated_at": "2026-12-06 07:32 UTC",
+  "files_total": 1832,
+  "code_files": 1655,
+  "code_lines": 267510,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "95c5707cd1b022f7",
+ "facts_hash": "dbbfe8b3712b1427",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 549,
    ".tsx": 514,
-   ".sql": 512,
+   ".sql": 513,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -19141,6 +19141,159 @@
     "src": "supabase/migrations/20261205210000_assinatura_digital_persistida.sql"
    },
    {
+    "name": "trg_account_lockouts_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "account_lockouts",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_category_strategies_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "category_strategies",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_cost_centers_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "cost_centers",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_cron_heartbeats_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "cron_heartbeats",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_geo_settings_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "geo_settings",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_organizations_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "organizations",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_penalty_escalation_config_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "penalty_escalation_config",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_qualification_requirements_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "qualification_requirements",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_sourcing_events_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "sourcing_events",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_sourcing_pipeline_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "sourcing_pipeline",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_sourcing_responses_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "sourcing_responses",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_spot_pedidos_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "spot_pedidos",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_supplier_bonifications_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "supplier_bonifications",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_supplier_documents_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "supplier_documents",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_supplier_qualification_scores_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "supplier_qualification_scores",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_workflow_instances_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "workflow_instances",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_workflow_templates_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "workflow_templates",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -20791,12 +20944,12 @@
    },
    "scan_schema_hygiene": {
     "args": "",
-    "returns": "TABLE (\n  table_name      text,\n  issue           text,\n  severity        text\n)",
+    "returns": "TABLE(table_name text, issue text, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712195253_10a16ba3-8b4a-424c-ba4b-2c3af454030a.sql",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_rec record; v_dedup_days int := 30; BEGIN FOR v_rec IN SELECT n.nspname || '.' || c.relname AS tbl, c.oid AS tbl_oid, c.relname AS tbl_short FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relispartition = false AND EXISTS ( SELECT 1 FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attname = 'updated_at' AND a.attnum > 0 AND NOT a.attisdropped ) AND NOT EXISTS ( SELECT 1 FROM pg_trigger tg JOIN pg_proc p ON p.oid = tg.tgfoid WHERE tg.tgrelid = c.oid AND NOT tg.tgisinternal AND (tg.tgtype & 2) <> 0 AND (tg.tgtype & 16) <> 0 AND p.proname = 'update_updated_at_column' ) LOOP table_name := v_rec.tbl; issue := 'Coluna …",
+    "body": "DECLARE v_rec record; v_dedup_days int := 30; BEGIN FOR v_rec IN SELECT n.nspname || '.' || c.relname AS tbl, c.oid AS tbl_oid, c.relname AS tbl_short FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relispartition = false AND EXISTS ( SELECT 1 FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attname = 'updated_at' AND a.attnum > 0 AND NOT a.attisdropped ) AND NOT EXISTS ( SELECT 1 FROM pg_trigger tg JOIN pg_proc p ON p.oid = tg.tgfoid WHERE tg.tgrelid = c.oid AND NOT tg.tgisinternal AND (tg.tgtype & 2) <> 0 AND (tg.tgtype & 16) <> 0 AND (p.proname = 'update_updated_at_column' OR p.prosrc ~* 'updated_at') ) LOOP table_name : …",
     "raises": [],
     "tables": [
      "ON",
@@ -20805,8 +20958,8 @@
      "pg_namespace",
      "pg_proc",
      "pg_trigger",
-     "system_alerts",
-     "update_updated_at_column"
+     "que",
+     "system_alerts"
     ]
    },
    "scan_stale_alerts": {
@@ -27142,6 +27295,7 @@
    "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql",
    "supabase/migrations/20261206063000_fill_tenant_id_guarda_organization_id.sql",
    "supabase/migrations/20261206065000_cron_run_all_health_scans.sql",
+   "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -38220,8 +38374,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 433,
-   "lines": 41556,
+   "files": 434,
+   "lines": 41749,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -86251,6 +86405,159 @@
     "src": "supabase/migrations/20261205210000_assinatura_digital_persistida.sql"
    },
    {
+    "name": "trg_account_lockouts_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "account_lockouts",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_category_strategies_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "category_strategies",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_cost_centers_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "cost_centers",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_cron_heartbeats_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "cron_heartbeats",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_geo_settings_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "geo_settings",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_organizations_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "organizations",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_penalty_escalation_config_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "penalty_escalation_config",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_qualification_requirements_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "qualification_requirements",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_sourcing_events_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "sourcing_events",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_sourcing_pipeline_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "sourcing_pipeline",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_sourcing_responses_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "sourcing_responses",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_spot_pedidos_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "spot_pedidos",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_supplier_bonifications_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "supplier_bonifications",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_supplier_documents_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "supplier_documents",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_supplier_qualification_scores_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "supplier_qualification_scores",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_workflow_instances_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "workflow_instances",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
+    "name": "trg_workflow_templates_set_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "workflow_templates",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+   },
+   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -87901,12 +88208,12 @@
    },
    "scan_schema_hygiene": {
     "args": "",
-    "returns": "TABLE (\n  table_name      text,\n  issue           text,\n  severity        text\n)",
+    "returns": "TABLE(table_name text, issue text, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712195253_10a16ba3-8b4a-424c-ba4b-2c3af454030a.sql",
+    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_rec record; v_dedup_days int := 30; BEGIN FOR v_rec IN SELECT n.nspname || '.' || c.relname AS tbl, c.oid AS tbl_oid, c.relname AS tbl_short FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relispartition = false AND EXISTS ( SELECT 1 FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attname = 'updated_at' AND a.attnum > 0 AND NOT a.attisdropped ) AND NOT EXISTS ( SELECT 1 FROM pg_trigger tg JOIN pg_proc p ON p.oid = tg.tgfoid WHERE tg.tgrelid = c.oid AND NOT tg.tgisinternal AND (tg.tgtype & 2) <> 0 AND (tg.tgtype & 16) <> 0 AND p.proname = 'update_updated_at_column' ) LOOP table_name := v_rec.tbl; issue := 'Coluna …",
+    "body": "DECLARE v_rec record; v_dedup_days int := 30; BEGIN FOR v_rec IN SELECT n.nspname || '.' || c.relname AS tbl, c.oid AS tbl_oid, c.relname AS tbl_short FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relispartition = false AND EXISTS ( SELECT 1 FROM pg_attribute a WHERE a.attrelid = c.oid AND a.attname = 'updated_at' AND a.attnum > 0 AND NOT a.attisdropped ) AND NOT EXISTS ( SELECT 1 FROM pg_trigger tg JOIN pg_proc p ON p.oid = tg.tgfoid WHERE tg.tgrelid = c.oid AND NOT tg.tgisinternal AND (tg.tgtype & 2) <> 0 AND (tg.tgtype & 16) <> 0 AND (p.proname = 'update_updated_at_column' OR p.prosrc ~* 'updated_at') ) LOOP table_name : …",
     "raises": [],
     "tables": [
      "ON",
@@ -87915,8 +88222,8 @@
      "pg_namespace",
      "pg_proc",
      "pg_trigger",
-     "system_alerts",
-     "update_updated_at_column"
+     "que",
+     "system_alerts"
     ]
    },
    "scan_stale_alerts": {
@@ -139490,6 +139797,10 @@
    "path": "supabase/migrations/20261206065000_cron_run_all_health_scans.sql",
    "lines": 58
   },
+  "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql": {
+   "path": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
+   "lines": 193
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140067,10 +140378,19 @@
   }
  },
  "git": {
-  "sha": "eace0b4d04b26d979a5855b86edda969bc34ad3f",
+  "sha": "0022eb5f5191b675ec6f1256439821e400ca04cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0022eb5",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(banco): updated_at confiavel em 17 tabelas e scanner sem falso positivo (#833)",
+    "files": [
+     "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
+    ]
+   },
    {
     "sha": "eace0b4",
     "date": "2026-12-06",
@@ -140495,16 +140815,6 @@
     "files": [
      "src/pages/relatorios/Relatorios.tsx",
      "src/pages/relatorios/RelatoriosCharts.tsx"
-    ]
-   },
-   {
-    "sha": "84f5282",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(negociacao): tira economia e cambio inventados e soma a economia real das analises (#776)",
-    "files": [
-     "src/pages/negociacao-ia/NegociacaoIA.tsx",
-     "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx"
     ]
    }
   ],

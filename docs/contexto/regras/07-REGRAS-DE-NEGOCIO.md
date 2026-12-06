@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `eace0b4d04` · branch `main` · 2026-12-06 07:08 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0022eb5f51` · branch `main` · 2026-12-06 07:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -780,6 +780,23 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | guard_solicitacao_exige_orcamento | BEFORE INSERT | `solicitacoes` | `guard_solicitacao_exige_orcamento` |  |
 | trg_tenants_xbz_last_sync | AFTER UPDATE OF XBZ_LAST_SYNC_AT | `tenants` | `xbz_watchdog_resolve_por_tenant_tenant` |  |
 | trg_signature_requests_touch | BEFORE UPDATE | `signature_requests` | `signature_requests_touch` |  |
+| trg_account_lockouts_set_updated_at | BEFORE UPDATE | `account_lockouts` | `update_updated_at_column` |  |
+| trg_category_strategies_set_updated_at | BEFORE UPDATE | `category_strategies` | `update_updated_at_column` |  |
+| trg_cost_centers_set_updated_at | BEFORE UPDATE | `cost_centers` | `update_updated_at_column` |  |
+| trg_cron_heartbeats_set_updated_at | BEFORE UPDATE | `cron_heartbeats` | `update_updated_at_column` |  |
+| trg_geo_settings_set_updated_at | BEFORE UPDATE | `geo_settings` | `update_updated_at_column` |  |
+| trg_organizations_set_updated_at | BEFORE UPDATE | `organizations` | `update_updated_at_column` |  |
+| trg_penalty_escalation_config_set_updated_at | BEFORE UPDATE | `penalty_escalation_config` | `update_updated_at_column` |  |
+| trg_qualification_requirements_set_updated_at | BEFORE UPDATE | `qualification_requirements` | `update_updated_at_column` |  |
+| trg_sourcing_events_set_updated_at | BEFORE UPDATE | `sourcing_events` | `update_updated_at_column` |  |
+| trg_sourcing_pipeline_set_updated_at | BEFORE UPDATE | `sourcing_pipeline` | `update_updated_at_column` |  |
+| trg_sourcing_responses_set_updated_at | BEFORE UPDATE | `sourcing_responses` | `update_updated_at_column` |  |
+| trg_spot_pedidos_set_updated_at | BEFORE UPDATE | `spot_pedidos` | `update_updated_at_column` |  |
+| trg_supplier_bonifications_set_updated_at | BEFORE UPDATE | `supplier_bonifications` | `update_updated_at_column` |  |
+| trg_supplier_documents_set_updated_at | BEFORE UPDATE | `supplier_documents` | `update_updated_at_column` |  |
+| trg_supplier_qualification_scores_set_updated_at | BEFORE UPDATE | `supplier_qualification_scores` | `update_updated_at_column` |  |
+| trg_workflow_instances_set_updated_at | BEFORE UPDATE | `workflow_instances` | `update_updated_at_column` |  |
+| trg_workflow_templates_set_updated_at | BEFORE UPDATE | `workflow_templates` | `update_updated_at_column` |  |
 | trg_validate_solicitacao_status | BEFORE UPDATE | `solicitacoes` | `validate_solicitacao_status_transition` |  |
 | trg_recalculate_qualification_score | AFTER INSERT OR UPDATE | `supplier_documents` | `trigger_recalculate_qualification_score` |  |
 

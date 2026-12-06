@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eace0b4d04b26d979a5855b86edda969bc34ad3f",
+  "commit": "0022eb5f5191b675ec6f1256439821e400ca04cc",
   "branch": "main",
-  "data_commit": "2026-12-06T03:40:31-03:00",
+  "data_commit": "2026-12-06T04:28:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "0022eb5",
+    "data": "2026-12-06",
+    "assunto": "fix(banco): updated_at confiavel em 17 tabelas e scanner sem falso positivo (#833)"
+   },
    {
     "sha": "eace0b4",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "890f409",
     "data": "2026-12-05",
     "assunto": "compras: historico de precos sem confianca inventada e sem rotulo de IA (#784)"
-   },
-   {
-    "sha": "cd972e7",
-    "data": "2026-12-05",
-    "assunto": "fix(compras): lead time do clima de compras mede tempo real de conclusao (#783)"
    }
   ],
-  "arquivos_mudados_7d": 517,
+  "arquivos_mudados_7d": 518,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 139
+    "mudancas": 138
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 139
+    "mudancas": 138
    },
    {
     "arquivo": "AGENTS.md",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1830,
+  "arquivos_total": 1831,
   "arquivos_codigo": 1140,
   "linhas_codigo": 219919,
   "rotas": 59,
@@ -334,7 +334,7 @@
   "hooks": 99,
   "edge_functions": 42,
   "tabelas": 150,
-  "migrations": 433,
+  "migrations": 434,
   "cron_jobs": 80,
   "testes": 447,
   "workflows": 15,

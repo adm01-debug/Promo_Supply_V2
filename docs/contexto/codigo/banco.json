@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 433,
+ "migrations": 434,
  "seeds": [],
  "avisos": [
   "58 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -373,6 +373,13 @@
  ],
  "triggers": [
   {
+   "nome": "trg_account_lockouts_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "account_lockouts",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "trg_normalize_email",
    "quando": "before",
    "evento": "insert or update of email",
@@ -499,6 +506,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_category_strategies_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "category_strategies",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "update_contact_notes_updated_at",
    "quando": "before",
    "evento": "update",
@@ -524,6 +538,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "contracts",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_cost_centers_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "cost_centers",
    "funcao": "update_updated_at_column"
   },
   {
@@ -566,6 +587,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "creditos_fornecedor",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_cron_heartbeats_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "cron_heartbeats",
    "funcao": "update_updated_at_column"
   },
   {
@@ -688,6 +716,13 @@
    "funcao": "tg_fornecedores_validate_cnpj"
   },
   {
+   "nome": "trg_geo_settings_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "geo_settings",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "trg_alert_on_outbox_dead",
    "quando": "after",
    "evento": "update",
@@ -748,6 +783,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "notification_preferences",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_organizations_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "organizations",
    "funcao": "update_updated_at_column"
   },
   {
@@ -863,6 +905,13 @@
    "funcao": "validate_pedido_status_transition"
   },
   {
+   "nome": "trg_penalty_escalation_config_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "penalty_escalation_config",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "update_produto_fornecedores_updated_at",
    "quando": "before",
    "evento": "update",
@@ -909,6 +958,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "push_subscriptions",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_qualification_requirements_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "qualification_requirements",
    "funcao": "update_updated_at_column"
   },
   {
@@ -1031,10 +1087,31 @@
    "funcao": "validate_solicitacao_status_transition"
   },
   {
+   "nome": "trg_sourcing_events_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "sourcing_events",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_sourcing_pipeline_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "sourcing_pipeline",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "update_sourcing_projects_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "sourcing_projects",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_sourcing_responses_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "sourcing_responses",
    "funcao": "update_updated_at_column"
   },
   {
@@ -1049,6 +1126,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "spot_estoque",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_spot_pedidos_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "spot_pedidos",
    "funcao": "update_updated_at_column"
   },
   {
@@ -1073,11 +1157,32 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_supplier_bonifications_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "supplier_bonifications",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_supplier_documents_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "supplier_documents",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "a_fill_tenant_id_supplier",
    "quando": "before",
    "evento": "insert",
    "tabela": "supplier_qualification_scores",
    "funcao": "fill_tenant_id_from_supplier"
+  },
+  {
+   "nome": "trg_supplier_qualification_scores_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "supplier_qualification_scores",
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trg_system_alerts_message",
@@ -1182,6 +1287,20 @@
    "quando": "before",
    "evento": "update",
    "tabela": "webhook_events",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_workflow_instances_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "workflow_instances",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_workflow_templates_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "workflow_templates",
    "funcao": "update_updated_at_column"
   },
   {
@@ -1765,6 +1884,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
+    "trg_account_lockouts_set_updated_at",
     "trg_normalize_email"
    ],
    "sem_rls": false,
@@ -4516,7 +4636,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_category_strategies_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -5802,7 +5924,9 @@
    },
    "usada_no_front": 3,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_cost_centers_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -6435,7 +6559,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_cron_heartbeats_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -9704,7 +9830,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_geo_settings_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -11619,7 +11747,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_organizations_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -12898,7 +13028,9 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_penalty_escalation_config_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -14086,7 +14218,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_qualification_requirements_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -17253,7 +17387,9 @@
    },
    "usada_no_front": 3,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_sourcing_events_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -17587,7 +17723,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_sourcing_pipeline_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -18151,7 +18289,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_sourcing_responses_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -18589,7 +18729,9 @@
     "spot-api",
     "spot-proxy"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_spot_pedidos_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -19068,7 +19210,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_supplier_bonifications_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -19125,7 +19269,9 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_supplier_documents_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -19179,7 +19325,8 @@
    "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
-    "a_fill_tenant_id_supplier"
+    "a_fill_tenant_id_supplier",
+    "trg_supplier_qualification_scores_set_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -21581,7 +21728,9 @@
    "usada_em_edges": [
     "workflow-engine"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_workflow_instances_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -22256,7 +22405,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_workflow_templates_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
