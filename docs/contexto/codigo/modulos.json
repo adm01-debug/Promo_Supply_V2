@@ -4014,7 +4014,7 @@
    "modulo": "pages/auth",
    "arquivos": 3,
    "testes": 4,
-   "linhas": 822,
+   "linhas": 825,
    "itens_menu": [],
    "telas": [
     "/auth",

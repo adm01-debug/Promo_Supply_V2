@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "998073a886fa63619aa230a9f434ff741d2ca062",
+  "commit": "8abf437e9473defbcf6e10cdac7d70a022012e4e",
   "branch": "main",
-  "data_commit": "2026-12-06T08:36:02-03:00",
+  "data_commit": "2026-12-06T08:45:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "8abf437",
+    "data": "2026-12-06",
+    "assunto": "fix(auth): aviso de tentativas deixa de sair uma atras (#843)"
+   },
    {
     "sha": "998073a",
     "data": "2026-12-06",
@@ -126,22 +131,17 @@
     "sha": "da96b91",
     "data": "2026-12-06",
     "assunto": "feat(admin): painel das integracoes recebidas no diagnostico do sistema (#809)"
-   },
-   {
-    "sha": "a8bc323",
-    "data": "2026-12-06",
-    "assunto": "feat(xbz): aba com os pedidos espelhados pela sincronizacao (#808)"
    }
   ],
   "arquivos_mudados_7d": 526,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 298
+    "mudancas": 297
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 129
+    "mudancas": 128
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 129
+    "mudancas": 128
    },
    {
     "arquivo": "AGENTS.md",
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1839,
   "arquivos_codigo": 1140,
-  "linhas_codigo": 219957,
+  "linhas_codigo": 219960,
   "rotas": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 45853
+   "linhas": 45856
   },
   "src/routes": {
    "arquivos": 2,

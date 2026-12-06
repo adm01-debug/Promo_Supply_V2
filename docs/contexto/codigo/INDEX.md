@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `998073a886fa63619aa230a9f434ff741d2ca062` (2026-12-06T08:36:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8abf437e9473defbcf6e10cdac7d70a022012e4e` (2026-12-06T08:45:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1839 |
 | arquivos_codigo | 1140 |
-| linhas_codigo | 219957 |
+| linhas_codigo | 219960 |
 | rotas | 59 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -331,7 +331,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (129)
+- docs/qa/05-PROGRESSO.md (128)
 - AGENTS.md (72)
 - src/integrations/supabase/types.ts (19)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
@@ -416,6 +416,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `8abf437` fix(auth): aviso de tentativas deixa de sair uma atras (#843)
 - 2026-12-06 `998073a` fix(auth): tentativas restantes do login contam as falhas reais (#842)
 - 2026-12-06 `ec76239` chore(banco): remove suggest_unspsc_code, classificacao chumbada sem chamador (#841)
 - 2026-12-06 `3e68cc1` fix(banco): le added/removed do scanner como numero no bloco de prova (#840)
@@ -430,7 +431,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `0006111` chore(banco): agenda os 13 scanners de saude de hora em hora (#830)
 - 2026-12-06 `aa62bad` fix(banco): gatilho compartilhado para de quebrar INSERT em 64 tabelas (#827)
 - 2026-12-06 `5eb0359` fix(alertas): resolve_alert grava trilha em security_logs e para de quebrar (#823)
-- 2026-12-06 `eeb20ff` fix(compras): integra os 28 paineis e corrige o arquivo corrompido que derrubava o build (#819)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

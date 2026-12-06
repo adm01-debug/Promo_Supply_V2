@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auth): aviso de tentativas deixa de sair uma atras (#843)",
    "fix(auth): tentativas restantes do login contam as falhas reais (#842)",
    "chore(banco): remove suggest_unspsc_code, classificacao chumbada sem chamador (#841)",
    "fix(banco): le added/removed do scanner como numero no bloco de prova (#840)",
-   "security(banco): fecha o inventario SECURITY DEFINER das 75 funcoes restantes (#839)",
-   "security(banco): atualiza no baseline a assinatura de 6 funcoes com parametro novo (#838)"
+   "security(banco): fecha o inventario SECURITY DEFINER das 75 funcoes restantes (#839)"
   ]
  },
  "pr_template": null,
