@@ -16,6 +16,8 @@ interface Props {
   onSelectSupplier: (id: string) => void;
   selectedSupplier: SupplierHistory | undefined;
   supplierPurchases: PurchaseRecord[];
+  /** Abre o detalhamento do mes clicado no volume mensal. */
+  onDrilldownMonth?: (mesArquivo: string, supplierId: string) => void;
 }
 
 const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
@@ -34,7 +36,7 @@ const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<V
   );
 };
 
-export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId, onSelectSupplier, selectedSupplier, supplierPurchases }: Props) => (
+export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId, onSelectSupplier, selectedSupplier, supplierPurchases, onDrilldownMonth }: Props) => (
   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <Card className="lg:col-span-1 p-0">
       <div className="p-4 border-b border-border">
@@ -96,12 +98,18 @@ export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId
             <div>
               <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2"><BarChart3 className="w-4 h-4 text-primary" />Volume Mensal</h3>
               <ResponsiveContainer width="100%" height={200}>
-                <BarChart data={selectedSupplier.monthlyVolume}>
+                <BarChart
+                  data={selectedSupplier.monthlyVolume}
+                  onClick={(state) => {
+                    const mes = state?.activeLabel;
+                    if (onDrilldownMonth && typeof mes === 'string' && mes) onDrilldownMonth(mes, selectedSupplier.id);
+                  }}
+                >
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
                   <XAxis dataKey="month" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
                   <YAxis tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
                   <Tooltip content={<CustomTooltip />} />
-                  <Bar dataKey="value" name="Valor (R$)" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="value" name="Valor (R$)" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} cursor="pointer" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
