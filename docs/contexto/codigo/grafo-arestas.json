@@ -2368,6 +2368,7 @@
   "src/hooks/useSupplierSlaConfig.ts": [
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
    "src/lib/supplierSlaRules.ts"
   ],
   "src/hooks/useTourPreferences.ts": [

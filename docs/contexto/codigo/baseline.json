@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a4327cb7dd6dc73fd48d5dd7bf10050de1817ea6",
+  "commit": "da92d3c89d86cc2ba2399a0152ed3ff6fb383676",
   "branch": "main",
-  "data_commit": "2026-12-06T14:42:57-03:00",
+  "data_commit": "2026-12-06T15:21:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "da92d3c",
+    "data": "2026-12-06",
+    "assunto": "fix(types): código compila com o types.ts gerado pelo banco (types-sync) (#859)"
+   },
    {
     "sha": "a4327cb",
     "data": "2026-12-06",
@@ -126,22 +131,17 @@
     "sha": "cbaa3d3",
     "data": "2026-12-06",
     "assunto": "security(banco): revoga grants do papel anon em todas as tabelas de public (#834)"
-   },
-   {
-    "sha": "0022eb5",
-    "data": "2026-12-06",
-    "assunto": "fix(banco): updated_at confiavel em 17 tabelas e scanner sem falso positivo (#833)"
    }
   ],
   "arquivos_mudados_7d": 543,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 301
+    "mudancas": 302
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 118
+    "mudancas": 117
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/pages/historico",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "src/features/solicitacoes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 118
+    "mudancas": 117
    },
    {
     "arquivo": "AGENTS.md",
@@ -238,11 +238,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/historico/HistoricoCompras.tsx",
-    "mudancas": 10
+    "arquivo": "src/hooks/useApprovalWorkflow.ts",
+    "mudancas": 9
    },
    {
-    "arquivo": "src/hooks/useApprovalWorkflow.ts",
+    "arquivo": "src/pages/historico/HistoricoCompras.tsx",
     "mudancas": 9
    },
    {
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1855,
   "arquivos_codigo": 1148,
-  "linhas_codigo": 220927,
+  "linhas_codigo": 220932,
   "rotas": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "src/hooks": {
    "arquivos": 127,
-   "linhas": 21070
+   "linhas": 21075
   },
   "src/i18n": {
    "arquivos": 3,

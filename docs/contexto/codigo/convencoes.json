@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(types): código compila com o types.ts gerado pelo banco (types-sync) (#859)",
    "fix(kanban): alerta de prazo usa a data de necessidade do pedido (#858)",
    "fix(sla): regra por fornecedor usa o cadastro e drill-down do historico ligado (#857)",
    "feat(compras): bonificacao de fornecedor pode ser revogada e reativada (#855)",
-   "fix(nav): Portal do Fornecedor passa a aparecer no menu (#854)",
-   "feat(admin): detalhe do alerta mostra o SQL e o conselho do scanner (#853)"
+   "fix(nav): Portal do Fornecedor passa a aparecer no menu (#854)"
   ]
  },
  "pr_template": null,

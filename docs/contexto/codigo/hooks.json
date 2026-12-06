@@ -2293,7 +2293,7 @@
    "hooks_exportados": [
     "useSupplierSlaConfig"
    ],
-   "linhas": 62,
+   "linhas": 67,
    "dominio": "hooks",
    "tabelas": [
     "notification_preferences"
