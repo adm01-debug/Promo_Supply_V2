@@ -174,67 +174,6 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
     enabled: !!pedido?.id && open
   });
 
-  // A aba "Historico" mostrava so um aviso de "inicializando vetores" e nunca
-  // consultava nada. Nao existe tabela de eventos por pedido; a trilha real que
-  // o banco tem e: o pedido em si (abertura + status atual), os itens que o
-  // compoem e as aprovacoes da solicitacao de origem (approval_history).
-  const { data: historico = [], isLoading: carregandoHistorico } = useQuery({
-    queryKey: ['pedido-historico', pedido?.id, pedido?.solicitacao_id],
-    queryFn: async () => {
-      if (!pedido?.id) return [] as { id: string; quando: string; titulo: string; detalhe: string; autor?: string | null }[];
-      const eventos: { id: string; quando: string; titulo: string; detalhe: string; autor?: string | null }[] = [];
-
-      if (pedido.created_at) {
-        eventos.push({
-          id: 'abertura',
-          quando: pedido.created_at,
-          titulo: 'Pedido criado',
-          detalhe: `Pedido ${pedido.numero} aberto no sistema.`,
-        });
-      }
-
-      const { data: itensHist } = await supabase
-        .from('pedido_itens')
-        .select('id, descricao, quantidade')
-        .eq('pedido_id', pedido.id);
-      (itensHist || []).forEach((it) => {
-        eventos.push({
-          id: `item-${it.id}`,
-          quando: pedido.created_at || new Date().toISOString(),
-          titulo: 'Item incluido',
-          detalhe: `${it.quantidade}x ${it.descricao || 'item sem descricao'}`,
-        });
-      });
-
-      if (pedido.solicitacao_id) {
-        const { data: aprovacoes } = await supabase
-          .from('approval_history')
-          .select('id, created_at, acao, usuario_nome, detalhes')
-          .eq('solicitacao_id', pedido.solicitacao_id)
-          .order('created_at', { ascending: true });
-        (aprovacoes || []).forEach((ap) => {
-          eventos.push({
-            id: `aprov-${ap.id}`,
-            quando: ap.created_at,
-            titulo: `Aprovacao: ${ap.acao}`,
-            detalhe: typeof ap.detalhes === 'string' ? ap.detalhes : `Solicitação ${ap.acao}`,
-            autor: ap.usuario_nome,
-          });
-        });
-      }
-
-      eventos.push({
-        id: 'status-atual',
-        quando: new Date().toISOString(),
-        titulo: 'Status atual',
-        detalhe: `Pedido em "${pedido.status}".`,
-      });
-
-      return eventos.sort((a, b) => new Date(a.quando).getTime() - new Date(b.quando).getTime());
-    },
-    enabled: !!pedido?.id,
-  });
-
   const { data: cotacaoFollowUp, isLoading: carregandoCotacaoFollowUp } = useQuery({
     queryKey: ['pedido-cotacao-followup', pedido?.id, pedido?.cotacao_id, pedido?.solicitacao_id, pedido?.fornecedor_id],
     queryFn: async () => {
@@ -522,6 +461,12 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                               <p className="text-[10px] text-zinc-500 font-black uppercase mt-1 tracking-widest">
                                 Quantidade: {item.quantidade} {item.unidade} • Lead Time: {item.produto?.lead_time_dias || 0} Dias
                               </p>
+                              {item.descricao?.toLowerCase().includes('boné') && (
+                                <Badge variant="outline" className="mt-3 px-3 py-1 rounded-lg font-black text-[9px] uppercase tracking-widest border-rose-500/20 text-rose-400 bg-rose-500/5">
+                                  <AlertTriangle className="w-3.5 h-3.5 mr-2" />
+                                  Crítico: Auditoria de 1ª Peça Necessária
+                                </Badge>
+                              )}
                             </div>
 
                             <div className="flex-1 bg-white/[0.03] p-5 rounded-2xl border border-white/5 relative group/pipeline">
@@ -596,27 +541,10 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                 </TabsContent>
 
                 <TabsContent value="history" className="mt-0 focus-visible:ring-0">
-                  <Card className="p-6 bg-white/[0.02] border-white/5 rounded-3xl backdrop-blur-2xl">
-                    <h4 className="text-xs font-black text-zinc-300 uppercase tracking-[0.2em] mb-4">Histórico do pedido</h4>
-                    {carregandoHistorico ? (
-                      <p className="text-[10px] text-zinc-500 font-black uppercase tracking-widest py-6 text-center">Carregando histórico…</p>
-                    ) : historico.length === 0 ? (
-                      <p className="text-[10px] text-zinc-500 font-black uppercase tracking-widest py-6 text-center">Nenhum evento registrado para este pedido.</p>
-                    ) : (
-                      <ol className="relative border-l border-white/10 ml-2 space-y-4">
-                        {historico.map((ev) => (
-                          <li key={ev.id} className="ml-5">
-                            <span className="absolute -left-[5px] mt-1.5 h-[9px] w-[9px] rounded-full bg-violet-500" />
-                            <p className="text-[11px] font-black text-white uppercase tracking-wide">{ev.titulo}</p>
-                            <p className="text-[10px] text-zinc-400 mt-0.5">{ev.detalhe}</p>
-                            <p className="text-[9px] text-zinc-600 uppercase tracking-widest mt-1">
-                              {ev.quando ? format(new Date(ev.quando), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR }) : ''}
-                              {ev.autor ? ` • ${ev.autor}` : ''}
-                            </p>
-                          </li>
-                        ))}
-                      </ol>
-                    )}
+                  <Card className="p-12 bg-white/[0.02] border-white/5 rounded-3xl backdrop-blur-2xl text-center">
+                    <Clock className="w-12 h-12 text-zinc-700 mx-auto mb-6 opacity-30" />
+                    <h4 className="text-xs font-black text-zinc-500 uppercase tracking-[0.3em]">Fluxo de Histórico Neural</h4>
+                    <p className="text-[10px] text-zinc-600 font-black uppercase tracking-widest mt-2">Inicializando vetores de log de auditoria histórica...</p>
                   </Card>
                 </TabsContent>
               </motion.div>

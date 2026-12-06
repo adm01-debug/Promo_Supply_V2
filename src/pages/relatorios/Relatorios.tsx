@@ -68,7 +68,7 @@ const Relatorios = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("pedidos")
-        .select("id, numero, status, valor_total, data_emissao, fornecedor_id, data_previsao, data_entrega")
+        .select("id, numero, status, valor_total, data_emissao, fornecedor_id, data_previsao, data_entrega, solicitacao_id")
         .gte("created_at", dateFrom)
         .order("data_emissao", { ascending: true });
       if (error) throw error;
@@ -145,11 +145,25 @@ const Relatorios = () => {
     });
     const economiaMensal = Array.from(economiaMesMap, ([mes, economia]) => ({ mes, economia }));
 
-    // Mix de suprimentos: solicitacao por tipo (a categoria oficial ainda nao
-    // esta preenchida nas solicitacoes), para nao exibir pizza vazia.
+    // Mix de suprimentos: volume de compra (pedidos) por categoria da solicitacao
+    // de origem. `tipo` sozinho seria binario (material/equipamento) e somaria
+    // unidades com reais; o mix agora mostra onde o dinheiro foi gasto.
+    const tipoPorSolicitacao = new Map(sols.map(s => [s.id, s.tipo || "nao informado"]));
     const tipoMap = new Map<string, number>();
-    sols.forEach(s => tipoMap.set(s.tipo || "nao informado", (tipoMap.get(s.tipo || "nao informado") || 0) + 1));
+    peds.forEach(p => {
+      const tipo = (p.solicitacao_id && tipoPorSolicitacao.get(p.solicitacao_id)) || "sem solicitacao";
+      tipoMap.set(tipo, (tipoMap.get(tipo) || 0) + Number(p.valor_total || 0));
+    });
     const distribuicaoTipo = Array.from(tipoMap, ([name, value]) => ({ name, value }));
+    if (distribuicaoTipo.length === 0) {
+      // Sem pedido no periodo, mostra a distribuicao das solicitacoes para o card
+      // nao ficar vazio com dado existente na tela.
+      sols.forEach(s => {
+        const tipo = s.tipo || "nao informado";
+        tipoMap.set(tipo, (tipoMap.get(tipo) || 0) + 1);
+      });
+      distribuicaoTipo.push(...Array.from(tipoMap, ([name, value]) => ({ name, value })));
+    }
 
     const supplierPerformance = forns.map(f => {
        const relatedPeds = peds.filter(p => p.fornecedor_id === f.id);

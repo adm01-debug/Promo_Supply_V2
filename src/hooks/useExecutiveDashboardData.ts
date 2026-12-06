@@ -20,7 +20,8 @@ export interface ExecutiveMetrics {
   supplierCount: { value: number; target: number };
   pendingApprovals: { value: number; urgent: number };
   overdueOrders: { value: number; critical: number };
-  contractCompliance: { value: number; target: number };
+  /** `value` = % de pedidos com fornecedor em contrato ativo; `contracted`/`total` = amostra real. */
+  contractCompliance: { value: number; target: number; contracted: number; total: number };
   maverickSpend: { value: number; percentage: number };
   tailSpend: { value: number; percentage: number };
 }
@@ -271,11 +272,19 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
       return diff > 7;
     });
 
-    const activeContracts = cont.filter(c => c.status === 'active').length;
-    const totalContracts = cont.length;
-    const contractCompliance = totalContracts > 0 
-      ? Math.round((activeContracts / totalContracts) * 100) 
-      : 100;
+    // Aderência a contrato medida nos PEDIDOS (quantos foram feitos em fornecedor
+    // com contrato ativo), não na quantidade de contratos — antes era
+    // "contratos ativos / contratos totais", que nada diz sobre aderência.
+    const activeContractSupplierIdsForCompliance = new Set(
+      cont.filter(c => c.status === 'active').map(c => c.supplier_id)
+    );
+    const totalOrdersForCompliance = ped.length;
+    const contractedOrders = ped.filter(
+      (p) => p.fornecedor_id && activeContractSupplierIdsForCompliance.has(p.fornecedor_id)
+    ).length;
+    const contractCompliance = totalOrdersForCompliance > 0
+      ? Math.round((contractedOrders / totalOrdersForCompliance) * 100)
+      : 0;
 
     // Maverick/tail spend: pedidos cujo fornecedor não tem contrato ativo.
     // No banco, contracts.supplier_id é TEXT linkado a fornecedores.id (UUID) — a
@@ -298,7 +307,12 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
       supplierCount: { value: activeSuppliers, target: 50 },
       pendingApprovals: { value: pendingWf.length, urgent: urgentWf.length },
       overdueOrders: { value: overdue.length, critical: criticalOverdue.length },
-      contractCompliance: { value: contractCompliance, target: 90 },
+      contractCompliance: {
+        value: contractCompliance,
+        target: 90,
+        contracted: contractedOrders,
+        total: totalOrdersForCompliance,
+      },
       maverickSpend: { value: Math.round(maverickSpend), percentage: Math.round(maverickPercentage * 10) / 10 },
       tailSpend: { value: Math.round(maverickSpend), percentage: Math.round(maverickPercentage * 10) / 10 },
     };

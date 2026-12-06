@@ -80,6 +80,12 @@ const RecompraInteligente = () => {
         .from("pedido_itens")
         .select("*, pedido:pedidos(fornecedor_id, data_emissao, status)")
         .eq("tenant_id", activeTenantId)
+        // Ordem deterministica: sem ORDER BY o Postgres pode devolver qualquer
+        // subconjunto quando o limite e atingido. Aqui fica o historico mais
+        // recente (pedido mais novo primeiro), que e o que importa para o
+        // intervalo entre compras.
+        .order("pedido_id", { ascending: false })
+        .order("created_at", { ascending: false })
         .limit(500);
       if (piError) throw piError;
 

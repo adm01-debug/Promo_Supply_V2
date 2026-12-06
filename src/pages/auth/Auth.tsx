@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { logger } from '@/lib/logger';
 import { Package, Mail, Lock, Loader2, Fingerprint, AlertTriangle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -404,8 +404,18 @@ const Auth = () => {
             modificação, distribuição ou uso não autorizado.
           </p>
 
-          <p className="text-center text-zinc-700 text-xs mt-6 lg:hidden">
+          <p className="text-center text-zinc-700 text-xs mt-6">
             © 2026 Promo Brindes. Todos os direitos reservados.
+          </p>
+
+          <p className="mt-2 flex items-center justify-center gap-3 text-xs text-zinc-600">
+            <Link to="/termos" className="hover:text-zinc-400 hover:underline underline-offset-4">
+              Termos de uso
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link to="/privacidade" className="hover:text-zinc-400 hover:underline underline-offset-4">
+              Política de privacidade
+            </Link>
           </p>
         </div>
       </div>

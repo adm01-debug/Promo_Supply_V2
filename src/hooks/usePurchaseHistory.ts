@@ -82,8 +82,7 @@ export interface SupplierHistory {
   bestDiscount: number;
   productCount: number;
   returnRate: number;
-  /** `monthKey` guarda o formato AAAA-MM, usado pelo drill-down do historico. */
-  monthlyVolume: { month: string; monthKey?: string; value: number; orders: number }[];
+  monthlyVolume: { month: string; value: number; orders: number }[];
 }
 
 // ── Status Mapping (DB → UI) ──
@@ -375,7 +374,6 @@ export function usePurchaseHistory() {
           .sort(([a], [b]) => a.localeCompare(b))
           .map(([month, data]) => ({
             month: new Date(month + "-01").toLocaleDateString("pt-BR", { month: "short" }),
-            monthKey: month,
             value: data.value,
             orders: data.orders,
           }));

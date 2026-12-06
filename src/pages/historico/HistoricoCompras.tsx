@@ -38,7 +38,6 @@ import { HistoricoFornecedoresTab } from "./HistoricoFornecedoresTab";
 import { HistoricoRegistrosTab } from "./HistoricoRegistrosTab";
 import { HistoricoSourcingTab } from "./HistoricoSourcingTab";
 import { HistoricoDrilldownModal } from "./HistoricoDrilldownModal";
-import { filterDrilldownByMonth } from "./drilldownFilter";
 import { SupplierIntelligenceConsole } from "@/components/compras/SupplierIntelligenceConsole";
 import { SourcingHistoryConsole } from "@/components/compras/SourcingHistoryConsole";
 
@@ -70,20 +69,8 @@ const HistoricoCompras = () => {
   const [comparisonEnabled, setComparisonEnabled] = useState(false);
   const [comparisonPeriod, setComparisonPeriod] = useState<"previousPeriod" | "lastYear">("previousPeriod");
 
-  // Registros do drill-down: filtrados pelo item clicado no grafico (mes + produto/fornecedor).
-  const [drilldownRecords, setDrilldownRecords] = useState<PurchaseRecord[]>([]);
-
-  const handleDrilldown = (type: "month" | "category" | "supplier", data: DrilldownData, records?: PurchaseRecord[]) => {
-    setDrilldownType(type); setDrilldownData(data); setDrilldownRecords(records ?? filteredPurchaseRecords); setDrilldownOpen(true);
-  };
-
-  const drilldownMes = (mes: string | undefined, campo: "productId" | "supplierId", id: string, nome?: string) => {
-    if (!mes) return;
-    handleDrilldown(
-      "month",
-      { month: mes, name: nome },
-      filterDrilldownByMonth(filteredPurchaseRecords, mes, campo, id),
-    );
+  const handleDrilldown = (type: "month" | "category" | "supplier", data: DrilldownData) => {
+    setDrilldownType(type); setDrilldownData(data); setDrilldownOpen(true);
   };
 
   const applyPeriodPreset = (preset: string) => {
@@ -254,14 +241,15 @@ const HistoricoCompras = () => {
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
             <LayoutDashboard className="w-8 h-8 text-primary" />
-            Histórico Inteligente & Sourcing
+            Histórico de Compras & Sourcing
           </h1>
-          <p className="text-muted-foreground flex items-center gap-2">
-            Análise estratégica de compras por fornecedor e rastreabilidade de sourcing por cliente.
+          {/* div, não p: o Badge renderiza uma div e dentro de <p> quebra o HTML. */}
+          <div className="text-muted-foreground flex flex-wrap items-center gap-2">
+            <span>Análise estratégica de compras por fornecedor e rastreabilidade de sourcing por cliente.</span>
             <Badge variant="secondary" className="bg-muted text-muted-foreground border-border">
               Calculado dos pedidos registrados
             </Badge>
-          </p>
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -393,7 +381,6 @@ const HistoricoCompras = () => {
             onSelectProduct={setSelectedProductId} 
             selectedProduct={selectedProduct} 
             productPurchases={productPurchases} 
-            onDrilldownMonth={(id, nome, mes) => drilldownMes(mes, "productId", id, nome)}
           />
         </TabsContent>
 
@@ -404,7 +391,6 @@ const HistoricoCompras = () => {
             onSelectSupplier={setSelectedSupplierId} 
             selectedSupplier={selectedSupplier} 
             supplierPurchases={supplierPurchases} 
-            onDrilldownMonth={(id, nome, mes) => drilldownMes(mes, "supplierId", id, nome)}
           />
         </TabsContent>
 
@@ -433,7 +419,7 @@ const HistoricoCompras = () => {
       </Tabs>
       
       {ConfirmDialog}
-      <HistoricoDrilldownModal open={drilldownOpen} onOpenChange={setDrilldownOpen} drilldownType={drilldownType} drilldownData={drilldownData} drilldownRecords={drilldownRecords} />
+      <HistoricoDrilldownModal open={drilldownOpen} onOpenChange={setDrilldownOpen} drilldownType={drilldownType} drilldownData={drilldownData} drilldownRecords={filteredPurchaseRecords} />
     </div>
   );
 };

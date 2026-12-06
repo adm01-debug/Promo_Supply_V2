@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -32,6 +32,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/features/auth";
 import { toast } from "@/lib/feedbackToast";
 import type { Database } from "@/integrations/supabase/types";
+import { calcularSlaMedioHoras, formatarHoras } from "@/lib/workflowSla";
 
 type WorkflowTemplate = Database["public"]["Tables"]["workflow_templates"]["Row"];
 type SodRule = Database["public"]["Tables"]["workflow_sod_rules"]["Row"];
@@ -233,6 +234,57 @@ const WorkflowAdmin = () => {
     return [...grupos.values()].sort((a, b) => b.total - a.total).slice(0, 5);
   }, [linhasInstancias]);
 
+  // KPI "SLA de Aprovacao": tempo medio entre abertura e conclusao das instancias.
+  // A tabela workflow_instances nao e filtrada por estado do workflow, entao a leitura
+  // e barata e independe da aba aberta.
+  const { data: instanciasConcluidas } = useQuery({
+    queryKey: ["workflow-instances", "sla-concluidas"],
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("workflow_instances")
+        .select("started_at, completed_at")
+        .not("completed_at", "is", null)
+        .order("completed_at", { ascending: false })
+        .limit(500);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const slaMedioHoras = React.useMemo(
+    () => calcularSlaMedioHoras(instanciasConcluidas ?? []),
+    [instanciasConcluidas],
+  );
+
+  // KPI "Violacoes Bloqueadas": nao existe tabela de violacao no banco. O sinal
+  // persistido e o log de auditoria gravado por useApprovalWorkflow ao recusar a
+  // aprovacao de quem criou a solicitacao (action_type 'block').
+  const MARCACAO_VIOLACAO_SOD = "SoD Violation";
+  const [violacoesBloqueadas, setViolacoesBloqueadas] = useState<number | null>(null);
+  const [violacoesFalharam, setViolacoesFalharam] = useState(false);
+
+  useEffect(() => {
+    let cancelado = false;
+    void supabase
+      .from("audit_logs")
+      .select("id", { count: "exact", head: true })
+      .eq("action_type", "block")
+      .eq("entity_type", "configuracao")
+      .ilike("entity_description", `%${MARCACAO_VIOLACAO_SOD}%`)
+      .then(({ count, error }) => {
+        if (cancelado) return;
+        if (error) {
+          setViolacoesFalharam(true);
+          return;
+        }
+        setViolacoesBloqueadas(count ?? 0);
+      });
+    return () => {
+      cancelado = true;
+    };
+  }, []);
+
   // PostgrestError nao e instancia de Error: le a mensagem do objeto para nao perder o motivo real.
   const erroInstancias = instancesError?.message || "Erro desconhecido ao consultar o banco.";
 
@@ -299,7 +351,10 @@ const WorkflowAdmin = () => {
             <AlertTriangle className="h-4 w-4 text-red-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">0</div>
+            <div className="text-2xl font-bold">
+              {violacoesFalharam ? "indisponível" : (violacoesBloqueadas ?? "…")}
+            </div>
+            <p className="text-xs text-muted-foreground">Tentativas de aprovação recusadas pela regra de SoD</p>
           </CardContent>
         </Card>
         <Card>
@@ -308,7 +363,14 @@ const WorkflowAdmin = () => {
             <CheckCircle2 className="h-4 w-4 text-purple-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">--</div>
+            <div className="text-2xl font-bold">
+              {slaMedioHoras === null ? "sem histórico" : formatarHoras(slaMedioHoras)}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {slaMedioHoras === null
+                ? "Nenhuma instância concluída ainda"
+                : "Média entre abertura e conclusão das instâncias"}
+            </p>
           </CardContent>
         </Card>
       </div>
