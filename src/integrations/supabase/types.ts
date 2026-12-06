@@ -7334,6 +7334,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["tenant_status"]
           uf?: string | null
           updated_at?: string
+          xbz_last_sync_at?: string | null
         }
         Update: {
           cnpj?: string | null
@@ -7359,6 +7360,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["tenant_status"]
           uf?: string | null
           updated_at?: string
+          xbz_last_sync_at?: string | null
         }
         Relationships: [
           {
