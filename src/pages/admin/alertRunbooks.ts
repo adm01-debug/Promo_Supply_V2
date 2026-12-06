@@ -307,6 +307,32 @@ const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
       "Pico pontual de importacao ou relatorio grande nao e defeito: resolver o alerta e seguir.",
     ],
   },
+  idle_in_transaction: {
+    title: "Sessao parada com transacao aberta",
+    symptom:
+      "public.scan_idle_in_transaction() achou sessao em pg_stat_activity no estado 'idle in transaction' (ou aborted) acima do limite. metadata traz pid, usuario, aplicacao, idade da transacao e a ultima consulta; um alerta por pid enquanto o anterior estiver aberto.",
+    impact:
+      "Transacao aberta segura lock e impede o VACUUM de limpar versao antiga de linha: a tabela incha, a consulta de todo mundo fica lenta e a escrita de outro usuario pode travar esperando o lock.",
+    steps: [
+      "Confirmar que a sessao ainda existe: SELECT pid, state, xact_start, query FROM pg_stat_activity WHERE pid = <metadata.pid>.",
+      "Olhar metadata.application_name: pool da aplicacao que esqueceu o commit, sessao de MCP/psql aberta por engano ou job que morreu no meio.",
+      "Sessao abandonada e sem dono: encerrar com SELECT pg_terminate_backend(<pid>) - o rollback e automatico.",
+      "Se repetir no mesmo application_name, a causa esta no cliente (falta commit/rollback no caminho de erro), nao no banco.",
+    ],
+  },
+  "scan_sla_": {
+    title: "Scanner de saude fora do SLA",
+    symptom:
+      "public.scan_scan_runs_sla() (cron scan-runs-sla-hourly, minuto 47) comparou public.admin_scan_runs_sla_status() com o SLA de cada scanner catalogado. O sufixo do alert_type e a gravidade: 'late' abre HIGH, 'critical' abre CRITICAL. metadata traz scan_name, age_minutes, sla_minutes e last_status.",
+    impact:
+      "Scanner atrasado nao e' defeito visivel na tela, e sim cegueira: enquanto ele nao roda, o problema que ele vigia (retencao de LGPD, KPI do painel, drift de SECURITY DEFINER) acontece sem alerta nenhum.",
+    steps: [
+      "Olhar metadata.scan_name e conferir o job em cron.job e a ultima execucao em cron.job_run_details.",
+      "last_status com erro: ler a mensagem do run; atraso sem erro costuma ser job inativo ou desagendado.",
+      "O proprio scanner resolve o alerta quando o scan volta a rodar dentro do SLA (resolution_reason scanner_back_to_ok), entao nao precisa fechar a mao.",
+      "Scanner removido do catalogo tambem fecha sozinho, com resolution_reason scanner_removed_from_catalog.",
+    ],
+  },
 };
 
 // Os 8 runbooks acima nasceram com chaves que nenhum scanner gera: o texto esta
