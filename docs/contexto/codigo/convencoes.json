@@ -3,17 +3,17 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (23)",
+   "src/pages (24)",
    "src/components (1)",
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (218)",
-   "src/pages (85)",
+   "src/components (219)",
+   "src/pages (86)",
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (64)",
+   "src/hooks (66)",
    "src/features (14)",
    "src/components (11)"
   ],
@@ -23,9 +23,9 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (325)",
-   "co-localizado (*.test) (51)",
-   "outro (49)"
+   "co-localizado (__tests__) (331)",
+   "outro (54)",
+   "co-localizado (*.test) (51)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (339)"
+  ".tsx (341)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(alertas): runbook dos 10 tipos de alerta que o banco gera (#822)",
-   "fix(alertas): sininho conta tambem os alertas HIGH, que sao os que o banco gera (#821)",
-   "feat(pagamentos): trilha de auditoria financeira ganha tela em Pagamentos (#820)",
-   "feat(admin): painel das rotinas automaticas do banco (cron) no Health Dashboard (#817)",
-   "feat(seguranca): calendario de rotacao de segredos na Central de Seguranca (#818)"
+   "fix(alertas): runbook para os 17 tipos que os scanners de saude geram (#831)",
+   "chore(banco): agenda os 13 scanners de saude de hora em hora (#830)",
+   "fix(banco): gatilho compartilhado para de quebrar INSERT em 64 tabelas (#827)",
+   "fix(alertas): resolve_alert grava trilha em security_logs e para de quebrar (#823)",
+   "fix(compras): integra os 28 paineis e corrige o arquivo corrompido que derrubava o build (#819)"
   ]
  },
  "pr_template": null,

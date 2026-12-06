@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 417,
+ "migrations": 433,
  "seeds": [],
  "avisos": [
-  "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "58 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -35,7 +35,8 @@
    "logout",
    "approve",
    "reject",
-   "cancel"
+   "cancel",
+   "block"
   ],
   "audit_entity_type": [
    "solicitacao",
@@ -174,6 +175,7 @@
   "archive_audit_logs_older_than",
   "archive_telemetry_logs_older_than",
   "assign_numero_solicitacao",
+  "assinar_documento",
   "audit_log_conteudo_canonico",
   "audit_logs_bloquear_alteracao",
   "audit_logs_bloquear_truncate",
@@ -226,6 +228,7 @@
   "ensure_audit_logs_partition",
   "ensure_single_default_filter",
   "ensure_telemetry_logs_partition",
+  "expirar_solicitacoes_assinatura",
   "fill_tenant_id_from_profile",
   "fill_tenant_id_from_supplier",
   "find_approval_rule",
@@ -238,12 +241,14 @@
   "get_dashboard_kpis",
   "get_db_health_snapshot",
   "get_effective_approver",
+  "get_email_lockout_status",
   "get_failed_login_count",
   "get_fornecedores_kpis",
   "get_my_organization",
   "get_my_permissions",
   "get_pagamentos_kpis",
   "get_pedidos_kpis",
+  "get_solicitacoes_compradores",
   "get_solicitacoes_kpis",
   "get_user_grupo_id",
   "get_user_role",
@@ -254,6 +259,7 @@
   "guard_pedido_item_congelado",
   "guard_profile_org_change",
   "guard_solicitacao_escrita",
+  "guard_solicitacao_exige_orcamento",
   "guard_workflow_status_legitimo",
   "handle_new_user",
   "handle_pedido_budget_realization",
@@ -321,6 +327,8 @@
   "scan_unused_indexes",
   "scan_wal_generation_rate",
   "scan_xid_wraparound",
+  "set_savings_goal",
+  "signature_requests_touch",
   "simulate_scan_sla_loop",
   "sla_minutos_do_job",
   "solicitacao_retem_orcamento",
@@ -354,11 +362,14 @@
   "validate_solicitacao_status_transition",
   "verificar_integridade_audit_logs",
   "verify_xbz_cron_key",
+  "xbz_api_body",
+  "xbz_api_cache_put",
   "xbz_api_enqueue",
   "xbz_api_result",
   "xbz_cron_key_get",
   "xbz_sync_watchdog",
-  "xbz_watchdog_resolve_por_tenant"
+  "xbz_watchdog_resolve_por_tenant",
+  "xbz_watchdog_resolve_por_tenant_tenant"
  ],
  "triggers": [
   {
@@ -950,6 +961,13 @@
    "funcao": "tg_secret_rotation_maintain"
   },
   {
+   "nome": "trg_signature_requests_touch",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "signature_requests",
+   "funcao": "signature_requests_touch"
+  },
+  {
    "nome": "a0_guard_solicitacao_escrita",
    "quando": "before",
    "evento": "insert or update",
@@ -962,6 +980,13 @@
    "evento": "update of valor_estimado",
    "tabela": "solicitacoes",
    "funcao": "recalcular_solicitacao_ao_informar_valor"
+  },
+  {
+   "nome": "guard_solicitacao_exige_orcamento",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "solicitacoes",
+   "funcao": "guard_solicitacao_exige_orcamento"
   },
   {
    "nome": "solicitacoes_updated_at",
@@ -1095,6 +1120,13 @@
    "evento": "insert or update of cnpj",
    "tabela": "tenants",
    "funcao": "normalize_cnpj_digits"
+  },
+  {
+   "nome": "trg_tenants_xbz_last_sync",
+   "quando": "after",
+   "evento": "update of xbz_last_sync_at",
+   "tabela": "tenants",
+   "funcao": "xbz_watchdog_resolve_por_tenant_tenant"
   },
   {
    "nome": "update_tenants_updated_at",
@@ -2701,7 +2733,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 7,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "check-approval-escalations",
     "escalate-solicitacao"
@@ -3157,7 +3189,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "check-approval-escalations"
    ],
@@ -3211,6 +3243,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "motivo_sem_alcada": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "organization_id": {
      "tipo": "uuid",
      "nn": false,
@@ -3231,6 +3270,13 @@
      "pk": false,
      "default": null,
      "ref": "approval_rules"
+    },
+    "sem_alcada_registrado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     },
     "solicitacao_id": {
      "tipo": "uuid",
@@ -3277,6 +3323,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "Admins and coordinators can delete workflows",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Admins and coordinators can update workflows",
      "comando": "update",
      "para": "authenticated",
@@ -3293,12 +3345,6 @@
      "comando": "all",
      "para": "authenticated",
      "tipo": "restrictive"
-    },
-    {
-     "nome": "Users can manage their organization workflows",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
     },
     {
      "nome": "Users can view their organization workflows",
@@ -3343,9 +3389,11 @@
     "escalado_para": "string | null",
     "etapa_atual": "number",
     "id": "string",
+    "motivo_sem_alcada": "string | null",
     "organization_id": "string | null",
     "prazo_limite": "string | null",
     "rule_id": "string | null",
+    "sem_alcada_registrado_por": "string | null",
     "solicitacao_id": "string | null",
     "status": "string",
     "tenant_id": "string",
@@ -3359,7 +3407,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 7,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "check-approval-escalations"
    ],
@@ -3752,7 +3800,7 @@
      "audit_log_conteudo_canonico"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "dependency-health",
     "health-dashboard"
@@ -6097,6 +6145,7 @@
    "usada_em_edges": [
     "check-cotacao-followup",
     "check-expiry-alerts",
+    "cotacao-followup-request",
     "weekly-report",
     "weekly-summary-report"
    ],
@@ -9803,7 +9852,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "health-dashboard"
    ],
@@ -11135,6 +11184,13 @@
      "default": "true",
      "ref": null
     },
+    "supplier_sla_config": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
     "updated_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
@@ -11174,6 +11230,7 @@
     "sla_warnings": "boolean | null",
     "sound_enabled": "boolean | null",
     "supplier_alerts": "boolean | null",
+    "supplier_sla_config": "SupplierSlaConfigJson",
     "updated_at": "string",
     "user_id": "string"
    },
@@ -11181,7 +11238,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "_shared"
    ],
@@ -11384,7 +11441,8 @@
    "usada_no_front": 2,
    "usada_em_edges": [
     "_shared",
-    "check-cotacao-followup"
+    "check-cotacao-followup",
+    "cotacao-followup-request"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -15448,11 +15506,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "run-audit"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "security_logs": {
    "colunas": {
@@ -15584,28 +15644,275 @@
    "nao_usada": false
   },
   "signature_records": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
+   "colunas": {
+    "content_sha256": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ip_address": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "request_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "signature_requests"
+    },
+    "signature_png": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "signed_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "signer_email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "signer_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tenants"
+    },
+    "user_agent": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "assinatura_insere_registro",
+     "comando": "insert",
+     "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "assinatura_leitura_registros",
+     "comando": "select",
+     "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tenant_isolation_signature_records",
+     "comando": "all",
+     "para": "public",
+     "tipo": "restrictive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_signature_records_signed_by",
      "colunas": "signed_by",
      "unico": false
+    },
+    {
+     "nome": "idx_signature_records_tenant",
+     "colunas": "tenant_id, created_at DESC",
+     "unico": false
     }
    ],
-   "fks": [],
-   "criada_em": null,
-   "usada_no_front": 0,
+   "fks": [
+    "request_id->signature_requests",
+    "signed_by->auth",
+    "tenant_id->tenants"
+   ],
+   "criada_em": "20261205210000_assinatura_digital_persistida.sql",
+   "colunas_types": {
+    "content_sha256": "string",
+    "created_at": "string",
+    "id": "string",
+    "ip_address": "string | null",
+    "request_id": "string",
+    "signature_png": "string",
+    "signed_by": "string | null",
+    "signer_email": "string | null",
+    "signer_name": "string | null",
+    "tenant_id": "string",
+    "user_agent": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "signature_requests": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
+   "colunas": {
+    "contract_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "contracts"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "document_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "document_type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'other'",
+     "ref": null
+    },
+    "expires_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "(now() + interval '7 days')",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "message": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "requested_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "signed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "signer_email": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "signer_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pending'",
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tenants"
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "assinatura_atualiza_solicitacao",
+     "comando": "update",
+     "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "assinatura_cria_solicitacao",
+     "comando": "insert",
+     "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "assinatura_leitura_autenticada_requests",
+     "comando": "select",
+     "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tenant_isolation_signature_requests",
+     "comando": "all",
+     "para": "public",
+     "tipo": "restrictive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_signature_requests_contract_id",
@@ -15616,15 +15923,46 @@
      "nome": "idx_signature_requests_requested_by",
      "colunas": "requested_by",
      "unico": false
+    },
+    {
+     "nome": "idx_signature_requests_tenant_status",
+     "colunas": "tenant_id, status, created_at DESC",
+     "unico": false
     }
    ],
-   "fks": [],
-   "criada_em": null,
-   "usada_no_front": 0,
+   "fks": [
+    "contract_id->contracts",
+    "requested_by->auth",
+    "tenant_id->tenants"
+   ],
+   "criada_em": "20261205210000_assinatura_digital_persistida.sql",
+   "colunas_types": {
+    "contract_id": "string | null",
+    "created_at": "string",
+    "document_name": "string",
+    "document_type": "string",
+    "expires_at": "string",
+    "id": "string",
+    "message": "string | null",
+    "requested_by": "string | null",
+    "signed_at": "string | null",
+    "signer_email": "string",
+    "signer_name": "string | null",
+    "status": "string",
+    "tenant_id": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_signature_requests_touch"
+   ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "solicitacoes": {
    "colunas": {
@@ -16128,6 +16466,7 @@
    "triggers": [
     "a0_guard_solicitacao_escrita",
     "b0_recalcular_ao_informar_valor",
+    "guard_solicitacao_exige_orcamento",
     "solicitacoes_updated_at",
     "trg_assign_numero_solicitacao",
     "trg_auto_approve_low_value",
@@ -19030,6 +19369,7 @@
    "usada_em_edges": [
     "alert-dispatcher",
     "health-dashboard",
+    "run-audit",
     "xbz-sync-pedidos"
    ],
    "triggers": [
@@ -19531,6 +19871,13 @@
      "pk": false,
      "default": "now()",
      "ref": null
+    },
+    "xbz_last_sync_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     }
    },
    "rls": true,
@@ -19594,7 +19941,8 @@
     "slug": "string",
     "status": "Database[\"public\"][\"Enums\"][\"tenant_status\"]",
     "uf": "string | null",
-    "updated_at": "string"
+    "updated_at": "string",
+    "xbz_last_sync_at": "string | null"
    },
    "drift": {
     "so_na_migration": [
@@ -19602,16 +19950,18 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "receive-os-sync",
     "spot-api",
-    "spot-proxy"
+    "spot-proxy",
+    "xbz-sync-pedidos"
    ],
    "triggers": [
     "grant_tenant_access_on_insert_trigger",
     "trg_grant_tenant_access",
     "trg_normalize_cnpj",
+    "trg_tenants_xbz_last_sync",
     "update_tenants_updated_at"
    ],
    "sem_rls": false,
@@ -21910,6 +22260,72 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "xbz_api_cache": {
+   "colunas": {
+    "body": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "error": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "req_id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_xbz_api_cache_created",
+     "colunas": "created_at",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261205161500_xbz_api_cache_resultado.sql",
+   "colunas_types": {
+    "body": "string | null",
+    "created_at": "string",
+    "error": "string | null",
+    "req_id": "number",
+    "status": "number | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "xbz_carrinho_log": {
    "colunas": {
     "action": {
@@ -22643,6 +23059,11 @@
    "usada_em": 2
   },
   {
+   "nome": "assinar_documento",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "audit_rls_policies",
    "definida": true,
    "usada_em": 1
@@ -22723,6 +23144,11 @@
    "usada_em": 2
   },
   {
+   "nome": "get_email_lockout_status",
+   "definida": true,
+   "usada_em": 2
+  },
+  {
    "nome": "get_fornecedores_kpis",
    "definida": true,
    "usada_em": 2
@@ -22741,6 +23167,11 @@
    "nome": "get_pedidos_kpis",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "get_solicitacoes_compradores",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "get_solicitacoes_kpis",
@@ -22783,6 +23214,16 @@
    "usada_em": 3
   },
   {
+   "nome": "scan_security_definer_drift",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "set_savings_goal",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "upsert_cron_heartbeat",
    "definida": true,
    "usada_em": 1
@@ -22794,6 +23235,16 @@
   },
   {
    "nome": "verify_xbz_cron_key",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "xbz_api_body",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "xbz_api_cache_put",
    "definida": true,
    "usada_em": 1
   },

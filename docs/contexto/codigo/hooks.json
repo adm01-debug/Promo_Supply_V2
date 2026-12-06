@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 97,
+ "total": 99,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -34,7 +34,7 @@
     "useMonthStats",
     "useUpcomingDeliveries"
    ],
-   "linhas": 190,
+   "linhas": 187,
    "dominio": "components/compras",
    "tabelas": [
     "fornecedores",
@@ -48,10 +48,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/compras/DeliveryCalendar.tsx",
-    "src/lib/deliveryType.ts"
+    "src/components/compras/DeliveryCalendar.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -331,7 +330,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 89,
+   "usado_por": 96,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -342,12 +341,17 @@
     "src/components/compras/CostCenterPerformanceAnalysis.tsx",
     "src/components/compras/DashboardInsights.tsx",
     "src/components/compras/DemandPredictionPanel.tsx",
+    "src/components/compras/DigitalSignature.tsx",
+    "src/components/compras/DynamicApprovalMatrix.tsx",
+    "src/components/compras/ExecutiveDashboard.tsx",
     "src/components/compras/FiltrosAvancados.tsx",
     "src/components/compras/NovaSolicitacaoModal.tsx",
     "src/components/compras/PenaltyEscalationConfigPanel.tsx",
+    "src/components/compras/PendingApprovalsList.tsx",
     "src/components/compras/PriceHistoryModal.tsx",
     "src/components/compras/PurchaseClimateWidget.tsx",
     "src/components/compras/RiskHeatMap.tsx",
+    "src/components/compras/SavingsGoalPanel.tsx",
     "src/components/compras/SourcingIntelligenceWidget.tsx",
     "src/components/compras/SupplierBonificationsPanel.tsx",
     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
@@ -357,12 +361,7 @@
     "src/components/security/ActiveSessionsPanel.tsx",
     "src/components/security/BlockedCountriesPanel.tsx",
     "src/components/security/GeoAccessLogsPanel.tsx",
-    "src/components/security/PasskeyManager.tsx",
-    "src/components/security/PasswordResetRequestsPanel.tsx",
-    "src/components/security/PermissionGate.tsx",
-    "src/components/security/PermissionMatrix.tsx",
-    "src/features/auth/components/ProtectedRoute.tsx",
-    "src/features/cotacoes/hooks/useCotacoes.ts"
+    "src/components/security/PasskeyManager.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -627,7 +626,7 @@
     "useSolicitacoes",
     "useSolicitacoesKPIs"
    ],
-   "linhas": 571,
+   "linhas": 579,
    "dominio": "features/solicitacoes",
    "tabelas": [
     "approval_history",
@@ -657,7 +656,7 @@
     "src/features/solicitacoes/index.ts",
     "src/hooks/usePrefetch.ts"
    ],
-   "coberto_por_testes": 9
+   "coberto_por_testes": 10
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",
@@ -758,13 +757,13 @@
    "hooks_exportados": [
     "useAccountLockout"
    ],
-   "linhas": 179,
+   "linhas": 186,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
     "clear_login_lockout",
-    "is_account_locked",
-    "record_failed_login"
+    "get_email_lockout_status",
+    "is_account_locked"
    ],
    "edges": [],
    "hooks_internos": [
@@ -778,6 +777,31 @@
     "src/pages/auth/Auth.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useAlcadaSemRegra.ts",
+   "hooks_exportados": [
+    "useCallbackSemAlcada"
+   ],
+   "linhas": 132,
+   "dominio": "hooks",
+   "tabelas": [
+    "approval_steps",
+    "approval_workflows"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/compras/DynamicApprovalMatrix.tsx",
+    "src/components/compras/PendingApprovalsList.tsx",
+    "src/hooks/useApprovalWorkflow.ts"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useApprovalHistory.ts",
@@ -857,12 +881,13 @@
    "hooks_exportados": [
     "useApprovalWorkflow"
    ],
-   "linhas": 653,
+   "linhas": 689,
    "dominio": "hooks",
    "tabelas": [
     "approval_history",
     "approval_steps",
     "approval_workflows",
+    "audit_logs",
     "profiles",
     "solicitacoes"
    ],
@@ -873,6 +898,7 @@
     "useApprovalRules",
     "useAuth",
     "useCallback",
+    "useCallbackSemAlcada",
     "useEffect",
     "useRef",
     "useState",
@@ -1243,7 +1269,7 @@
    "hooks_exportados": [
     "useExecutiveDashboardData"
    ],
-   "linhas": 687,
+   "linhas": 701,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1934,7 +1960,7 @@
    "hooks_exportados": [
     "usePurchaseHistory"
    ],
-   "linhas": 424,
+   "linhas": 422,
    "dominio": "hooks",
    "tabelas": [
     "cost_centers",
@@ -1951,7 +1977,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/compras/SourcingHistoryConsole.tsx",
     "src/components/compras/SupplierIntelligenceConsole.tsx",
@@ -1961,10 +1987,9 @@
     "src/pages/historico/HistoricoHelpers.tsx",
     "src/pages/historico/HistoricoProdutosTab.tsx",
     "src/pages/historico/HistoricoRegistrosTab.tsx",
-    "src/pages/historico/HistoricoSourcingTab.tsx",
-    "src/pages/historico/drilldownFilter.ts"
+    "src/pages/historico/HistoricoSourcingTab.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useRealPushNotifications.ts",
@@ -2258,6 +2283,31 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/pages/qualificacao/QualificacaoFornecedores.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useSupplierSlaConfig.ts",
+   "hooks_exportados": [
+    "useSupplierSlaConfig"
+   ],
+   "linhas": 62,
+   "dominio": "hooks",
+   "tabelas": [
+    "notification_preferences"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/SLASettingsPanel.tsx"
    ],
    "coberto_por_testes": 0
   },

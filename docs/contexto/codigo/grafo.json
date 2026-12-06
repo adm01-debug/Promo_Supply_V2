@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 683,
- "arestas": 3054,
+ "nos": 693,
+ "arestas": 3097,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,39 +10,43 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 183
+   "importado_por": 184
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 176
+   "importado_por": 178
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 173
+   "importado_por": 174
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 156
+   "importado_por": 161
+  },
+  {
+   "arquivo": "src/features/auth/index.ts",
+   "importado_por": 101
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
    "importado_por": 101
   },
   {
-   "arquivo": "src/features/auth/index.ts",
-   "importado_por": 94
-  },
-  {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 77
+   "importado_por": 78
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 72
+   "importado_por": 73
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
    "importado_por": 62
+  },
+  {
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 61
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -53,16 +57,12 @@
    "importado_por": 60
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 60
-  },
-  {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 50
+   "importado_por": 51
   },
   {
    "arquivo": "supabase/functions/_shared/security.ts",
-   "importado_por": 46
+   "importado_por": 47
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -73,20 +73,20 @@
    "importado_por": 32
   },
   {
+   "arquivo": "supabase/functions/_shared/http.ts",
+   "importado_por": 32
+  },
+  {
+   "arquivo": "supabase/functions/_shared/logger.ts",
+   "importado_por": 32
+  },
+  {
    "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 31
   },
   {
-   "arquivo": "supabase/functions/_shared/http.ts",
-   "importado_por": 31
-  },
-  {
-   "arquivo": "supabase/functions/_shared/logger.ts",
-   "importado_por": 31
-  },
-  {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 29
+   "importado_por": 30
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -110,6 +110,10 @@
   },
   {
    "arquivo": "supabase/functions/_shared/rate_limit.ts",
+   "importado_por": 19
+  },
+  {
+   "arquivo": "src/lib/tenant.ts",
    "importado_por": 18
   },
   {
@@ -129,19 +133,11 @@
    "importado_por": 16
   },
   {
-   "arquivo": "src/lib/tenant.ts",
-   "importado_por": 16
-  },
-  {
    "arquivo": "src/hooks/useFornecedores.ts",
    "importado_por": 15
   },
   {
    "arquivo": "src/hooks/usePagamentos.ts",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/hooks/usePurchaseHistory.ts",
    "importado_por": 15
   },
   {
@@ -153,28 +149,25 @@
    "importado_por": 13
   },
   {
+   "arquivo": "src/hooks/usePurchaseHistory.ts",
+   "importado_por": 13
+  },
+  {
    "arquivo": "src/components/ui/checkbox.tsx",
+   "importado_por": 12
+  },
+  {
+   "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
    "importado_por": 12
   },
   {
    "arquivo": "src/lib/exportData.ts",
    "importado_por": 12
-  },
-  {
-   "arquivo": "src/types/legacyTypes.ts",
-   "importado_por": 12
   }
  ],
  "ciclos": {
-  "total": 2,
+  "total": 1,
   "maiores": [
-   {
-    "tamanho": 2,
-    "arquivos": [
-     "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
-     "src/lib/deliveryType.ts"
-    ]
-   },
    {
     "tamanho": 2,
     "arquivos": [
@@ -211,8 +204,8 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
-   "depende_de": 20,
-   "importado_por": 66
+   "depende_de": 19,
+   "importado_por": 67
   },
   {
    "modulo": "components/ui",
@@ -226,7 +219,7 @@
   },
   {
    "modulo": "routes",
-   "depende_de": 42,
+   "depende_de": 43,
    "importado_por": 1
   },
   {
@@ -237,7 +230,7 @@
   {
    "modulo": "components/compras",
    "depende_de": 15,
-   "importado_por": 21
+   "importado_por": 20
   },
   {
    "modulo": "features/layout",
@@ -247,7 +240,7 @@
   {
    "modulo": "features/auth",
    "depende_de": 3,
-   "importado_por": 28
+   "importado_por": 29
   },
   {
    "modulo": "pages/pedidos",

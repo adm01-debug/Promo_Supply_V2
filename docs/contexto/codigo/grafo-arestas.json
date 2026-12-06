@@ -154,6 +154,19 @@
    "src/components/ui/table.tsx",
    "src/services/rlsAuditService.ts"
   ],
+  "src/components/auditoria/SecurityDefinerPanel.tsx": [
+   "src/components/auditoria/securityDefinerDrift.ts",
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/dateUtils.ts",
+   "src/services/rlsAuditService.ts"
+  ],
   "src/components/compras/AISupplierSuggestion.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -370,7 +383,11 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
+   "src/features/auth/index.ts",
    "src/hooks/use-toast.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts",
+   "src/lib/storageFiles.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/DraggableDashboard.tsx": [
@@ -391,11 +408,14 @@
    "src/components/ui/collapsible.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/table.tsx",
+   "src/features/auth/index.ts",
    "src/features/solicitacoes/pessoasDaEmpresa.ts",
+   "src/hooks/useAlcadaSemRegra.ts",
    "src/hooks/useApprovalWorkflow.ts",
    "src/hooks/useProdutos.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/tenant.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/EnhancedBulkActionsBar.tsx": [
@@ -441,11 +461,13 @@
    "src/components/ui/card.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
+   "src/features/auth/index.ts",
    "src/hooks/useAccountFilters.ts",
    "src/hooks/useClearFiltersFlow.tsx",
    "src/hooks/useDashboardFilters.ts",
    "src/hooks/useExecutiveDashboardData.ts",
    "src/hooks/useRealtimeSubscription.ts",
+   "src/integrations/supabase/client.ts",
    "src/lib/exportData.ts",
    "src/lib/utils.ts"
   ],
@@ -535,6 +557,7 @@
   ],
   "src/components/compras/NeuralFollowUpMonitor.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/compras/NovaSolicitacaoModal.tsx": [
@@ -601,10 +624,13 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/features/auth/index.ts",
+   "src/hooks/useAlcadaSemRegra.ts",
    "src/hooks/useApprovalNotifications.ts",
    "src/hooks/useApprovalWorkflow.ts",
    "src/hooks/useFuseSearch.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/tenant.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/PipelineChart.tsx": [
@@ -719,8 +745,9 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
+   "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts",
+   "src/lib/feedbackToast.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/SolicitacaoCard.tsx": [
@@ -792,6 +819,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/supplierSlaRules.ts",
    "src/lib/utils.ts",
    "src/stores/slaSettingsStore.ts"
   ],
@@ -964,8 +992,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/lib/deliveryType.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/compras/enhanced-kpi/EnhancedKpiHelpers.tsx": [
    "src/components/ui/tooltip.tsx",
@@ -1911,7 +1938,9 @@
    "src/components/ui/switch.tsx",
    "src/features/auth/index.ts",
    "src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx",
+   "src/hooks/useSupplierSlaConfig.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/supplierSlaRules.ts",
    "src/stores/slaSettingsStore.ts"
   ],
   "src/features/layout/components/Shell.tsx": [
@@ -2053,6 +2082,9 @@
    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
    "src/features/solicitacoes/schemas/solicitacao.schemas.ts"
   ],
+  "src/hooks/approvalAprovadores.ts": [
+   "src/hooks/approvalWorkflowTypes.ts"
+  ],
   "src/hooks/use-toast.ts": [
    "src/components/ui/toast.tsx"
   ],
@@ -2061,6 +2093,10 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useAccountLockout.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/useAlcadaSemRegra.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
@@ -2087,7 +2123,9 @@
   ],
   "src/hooks/useApprovalWorkflow.ts": [
    "src/features/auth/index.ts",
+   "src/hooks/approvalAprovadores.ts",
    "src/hooks/approvalWorkflowTypes.ts",
+   "src/hooks/useAlcadaSemRegra.ts",
    "src/hooks/useApprovalHistory.ts",
    "src/hooks/useApprovalRules.ts",
    "src/hooks/useWorkflowDLQ.ts",
@@ -2323,6 +2361,11 @@
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts"
   ],
+  "src/hooks/useSupplierSlaConfig.ts": [
+   "src/features/auth/index.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/supplierSlaRules.ts"
+  ],
   "src/hooks/useTourPreferences.ts": [
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
@@ -2355,9 +2398,6 @@
   ],
   "src/lib/creditoFornecedor.ts": [
    "src/lib/statusTransitionsBanco.ts"
-  ],
-  "src/lib/deliveryType.ts": [
-   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts"
   ],
   "src/lib/exportData.ts": [
    "src/lib/dateUtils.ts",
@@ -2650,7 +2690,8 @@
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/lib/feedbackToast.ts"
+   "src/lib/feedbackToast.ts",
+   "src/lib/workflowSla.ts"
   ],
   "src/pages/aprovacoes/Aprovacoes.tsx": [
    "src/components/compras/DynamicApprovalMatrix.tsx",
@@ -2673,6 +2714,7 @@
   "src/pages/auditoria/Auditoria.tsx": [
    "src/components/auditoria/AuditIntegrityPanel.tsx",
    "src/components/auditoria/RlsCompliancePanel.tsx",
+   "src/components/auditoria/SecurityDefinerPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2727,6 +2769,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
+   "src/features/auth/index.ts",
    "src/hooks/useBuyerPerformanceData.ts",
    "src/lib/utils.ts",
    "src/pages/buyer/BuyerComparisonView.tsx",
@@ -2995,7 +3038,8 @@
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts",
-   "src/pages/cotacao/cotacaoHelpers.ts"
+   "src/pages/cotacao/cotacaoHelpers.ts",
+   "src/pages/cotacao/followUpManual.ts"
   ],
   "src/pages/cotacao/cotacaoHelpers.ts": [
    "src/integrations/supabase/client.ts",
@@ -3205,8 +3249,7 @@
    "src/pages/historico/HistoricoHelpers.tsx",
    "src/pages/historico/HistoricoProdutosTab.tsx",
    "src/pages/historico/HistoricoRegistrosTab.tsx",
-   "src/pages/historico/HistoricoSourcingTab.tsx",
-   "src/pages/historico/drilldownFilter.ts"
+   "src/pages/historico/HistoricoSourcingTab.tsx"
   ],
   "src/pages/historico/HistoricoDrilldownModal.tsx": [
    "src/components/ui/dialog.tsx",
@@ -3257,9 +3300,6 @@
    "src/lib/sourcingAnalytics.ts",
    "src/lib/utils.ts"
   ],
-  "src/pages/historico/drilldownFilter.ts": [
-   "src/hooks/usePurchaseHistory.ts"
-  ],
   "src/pages/kanban/KanbanWorkflow.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -3269,7 +3309,6 @@
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
-   "src/lib/kanbanSla.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/licitacoes/LicitacaoDetailDialog.tsx": [
@@ -3334,7 +3373,6 @@
    "src/features/layout/transitions/index.ts",
    "src/features/solicitacoes/index.ts",
    "src/hooks/useBudgetManagement.ts",
-   "src/lib/feedbackToast.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/pagamentos/Pagamentos.tsx": [
@@ -3716,6 +3754,7 @@
    "src/pages/gerar-ordem/GerarOrdem.tsx",
    "src/pages/historico/HistoricoCompras.tsx",
    "src/pages/kanban/KanbanWorkflow.tsx",
+   "src/pages/legal/Legal.tsx",
    "src/pages/licitacoes/Licitacoes.tsx",
    "src/pages/negociacao-ia/NegociacaoIA.tsx",
    "src/pages/orcamentos/Orcamentos.tsx",
@@ -3874,6 +3913,14 @@
    "supabase/functions/_shared/security.ts",
    "supabase/functions/check-sla-alerts/failures.ts"
   ],
+  "supabase/functions/cotacao-followup-request/index.ts": [
+   "supabase/functions/_shared/http.ts",
+   "supabase/functions/_shared/logger.ts",
+   "supabase/functions/_shared/notifications.ts",
+   "supabase/functions/_shared/rate_limit.ts",
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/cotacao-followup-request/followUpRules.ts"
+  ],
   "supabase/functions/dependency-health/index.ts": [
    "supabase/functions/_shared/logLevel.ts",
    "supabase/functions/_shared/security.ts"
@@ -3884,6 +3931,7 @@
   ],
   "supabase/functions/erp-sync/index.ts": [
    "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/erp_connector.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
@@ -3994,7 +4042,8 @@
   ],
   "supabase/functions/run-audit/index.ts": [
    "supabase/functions/_shared/http.ts",
-   "supabase/functions/_shared/security.ts"
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/run-audit/securityDefinerDrift.ts"
   ],
   "supabase/functions/scim-v2/auth.ts": [
    "supabase/functions/_shared/security.ts"

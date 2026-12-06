@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1042)",
-   "SQL (496)",
+   "TypeScript (1063)",
+   "SQL (512)",
    "Markdown (103)",
    "JavaScript (74)",
    "JSON (25)",
@@ -951,7 +951,8 @@
    "admin_scan_runs_sla_status",
    "get_my_permissions",
    "has_role",
-   "is_account_locked"
+   "is_account_locked",
+   "scan_security_definer_drift"
   ],
   "guards": [
    "src/features/auth/components/ProtectedRoute.tsx"
@@ -962,7 +963,9 @@
    "/__dev/xbz-network-panel",
    "/*",
    "/auth",
-   "/auth/nova-senha"
+   "/auth/nova-senha",
+   "/privacidade",
+   "/termos"
   ],
   "menu_com_papeis": [],
   "tabelas_sem_rls": []

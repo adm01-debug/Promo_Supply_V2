@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 57,
+  "urls": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 47,
-  "lazy": 79
+  "lazy": 80
  },
  "urls": [
   {
@@ -715,6 +715,7 @@
    ],
    "tabelas": [
     "active_sessions",
+    "audit_logs",
     "profiles",
     "user_roles",
     "user_tenants",
@@ -733,7 +734,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -843,6 +844,7 @@
    "rpcs": [
     "clear_login_lockout",
     "current_tenant_id",
+    "get_email_lockout_status",
     "is_account_locked",
     "log_login_attempt",
     "record_failed_login"
@@ -913,6 +915,7 @@
    "rpcs": [
     "clear_login_lockout",
     "current_tenant_id",
+    "get_email_lockout_status",
     "is_account_locked",
     "log_login_attempt",
     "record_failed_login"
@@ -1186,6 +1189,7 @@
     "sourcing_invitations",
     "sourcing_responses",
     "supplier_documents",
+    "tenants",
     "user_filter_preferences",
     "user_roles",
     "user_tenants"
@@ -1195,7 +1199,9 @@
     "generate_sequential_number",
     "get_compras_dashboard_metrics",
     "get_compras_sla_metrics",
-    "get_dashboard_kpis"
+    "get_dashboard_kpis",
+    "get_solicitacoes_compradores",
+    "set_savings_goal"
    ],
    "edges": [
     "ai-demand-prediction",
@@ -1230,6 +1236,7 @@
     "useApprovalWorkflow",
     "useAuth",
     "useCallback",
+    "useCallbackSemAlcada",
     "useContext",
     "useEffect",
     "useEmpresaFilter",
@@ -1252,6 +1259,7 @@
     "useApprovalRules",
     "useApprovalWorkflow",
     "useAuth",
+    "useCallbackSemAlcada",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -1291,7 +1299,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -1655,7 +1663,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -1853,6 +1861,33 @@
     "admin"
    ],
    "arquivos_puxados": 30
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/privacidade",
+   "componente": "Legal",
+   "arquivo": "src/pages/legal/Legal.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useLocation",
+    "useNavigate"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 0
   },
   {
    "protegida": true,
@@ -2107,6 +2142,7 @@
     "useAuth",
     "useAutoImageCompression",
     "useCallback",
+    "useCallbackSemAlcada",
     "useContext",
     "useEffect",
     "useEmpresaFilter",
@@ -2147,6 +2183,7 @@
     "useApprovalWorkflow",
     "useAuth",
     "useAutoImageCompression",
+    "useCallbackSemAlcada",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -2202,7 +2239,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 117
   },
   {
    "protegida": true,
@@ -2338,6 +2375,33 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 1
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/termos",
+   "componente": "Legal",
+   "arquivo": "src/pages/legal/Legal.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useLocation",
+    "useNavigate"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 0
   }
  ],
  "rotas_http_backend": [],
@@ -2810,6 +2874,7 @@
   "KanbanWorkflow": "src/pages/kanban/KanbanWorkflow.tsx",
   "KpiSeriesPanel": "src/components/compras/KpiSeriesPanel.tsx",
   "KraljicMatrix": "src/components/compras/executive/KraljicMatrix.tsx",
+  "Legal": "src/pages/legal/Legal.tsx",
   "Licitacoes": "src/pages/licitacoes/Licitacoes.tsx",
   "NegociacaoIA": "src/pages/negociacao-ia/NegociacaoIA.tsx",
   "NotFound": "src/pages/NotFound.tsx",

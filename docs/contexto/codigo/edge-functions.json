@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 41,
+ "total": 42,
  "verify_jwt_false": [
   "dependency-health",
   "punchout-receive",
@@ -22,6 +22,8 @@
   "supabase/functions/_shared/cronHealth.ts",
   "supabase/functions/_shared/destinatariosPorPapel.test.ts",
   "supabase/functions/_shared/destinatariosPorPapel.ts",
+  "supabase/functions/_shared/erp_connector.ts",
+  "supabase/functions/_shared/erp_connector_test.ts",
   "supabase/functions/_shared/external-bridge-allowlist.test.ts",
   "supabase/functions/_shared/external-bridge-allowlist.ts",
   "supabase/functions/_shared/fuzzSeed.ts",
@@ -51,7 +53,9 @@
   "supabase/functions/_shared/validation.ts",
   "supabase/functions/_shared/xbz_auth.ts",
   "supabase/functions/_shared/xbz_client.ts",
+  "supabase/functions/_shared/xbz_client_corpo_test.ts",
   "supabase/functions/_shared/xbz_client_polling_test.ts",
+  "supabase/functions/_shared/xbz_client_timeout_test.ts",
   "supabase/functions/_shared/xbz_crypto.ts",
   "supabase/functions/_shared/xbz_date_tz.test.ts",
   "supabase/functions/_shared/xbz_pedido_map.test.ts",
@@ -394,6 +398,44 @@
    "testes": 1
   },
   {
+   "nome": "cotacao-followup-request",
+   "entrada": "supabase/functions/cotacao-followup-request/index.ts",
+   "arquivos": 2,
+   "linhas": 216,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "cotacoes",
+    "notifications"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "http.ts",
+    "logger.ts",
+    "notifications.ts",
+    "rate_limit.ts",
+    "security.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/cotacao/Cotacao.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
    "nome": "dependency-health",
    "entrada": "supabase/functions/dependency-health/index.ts",
    "arquivos": 1,
@@ -474,7 +516,7 @@
    "nome": "erp-sync",
    "entrada": "supabase/functions/erp-sync/index.ts",
    "arquivos": 1,
-   "linhas": 115,
+   "linhas": 154,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -493,6 +535,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "contracts.ts",
+    "erp_connector.ts",
     "idempotency.ts",
     "logger.ts",
     "rate_limit.ts",
@@ -1080,15 +1123,19 @@
   {
    "nome": "run-audit",
    "entrada": "supabase/functions/run-audit/index.ts",
-   "arquivos": 1,
-   "linhas": 93,
+   "arquivos": 2,
+   "linhas": 232,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "security_definer_baseline",
+    "system_alerts"
+   ],
    "rpcs": [
-    "audit_rls_policies"
+    "audit_rls_policies",
+    "scan_security_definer_drift"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -1107,7 +1154,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "scim-v2",
@@ -1575,7 +1622,7 @@
    "nome": "xbz-sync-pedidos",
    "entrada": "supabase/functions/xbz-sync-pedidos/index.ts",
    "arquivos": 1,
-   "linhas": 217,
+   "linhas": 258,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1583,6 +1630,7 @@
    ],
    "tabelas": [
     "system_alerts",
+    "tenants",
     "xbz_credentials",
     "xbz_pedido_status_history",
     "xbz_pedidos"

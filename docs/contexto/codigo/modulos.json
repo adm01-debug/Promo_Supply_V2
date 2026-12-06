@@ -20,6 +20,7 @@
     "useApprovalWorkflow",
     "useAuth",
     "useAutoImageCompression",
+    "useCallbackSemAlcada",
     "useCatalogoPim",
     "useClearFiltersFlow",
     "useCotacoes",
@@ -82,6 +83,7 @@
     "ai-demand-prediction",
     "ai-supplier-risk",
     "ai-supplier-suggestion",
+    "cotacao-followup-request",
     "escalate-solicitacao",
     "external-db-bridge",
     "generate-contract-pdf",
@@ -129,6 +131,8 @@
     "produtos",
     "profiles",
     "receiving_checklists",
+    "signature_records",
+    "signature_requests",
     "solicitacoes",
     "sourcing_event_criteria",
     "sourcing_event_lots",
@@ -145,6 +149,7 @@
     "user_tour_preferences"
    ],
    "rpcs": [
+    "assinar_documento",
     "check_budget_availability",
     "current_tenant_id",
     "find_approval_rule",
@@ -157,7 +162,9 @@
     "get_fornecedores_kpis",
     "get_pagamentos_kpis",
     "get_pedidos_kpis",
-    "get_solicitacoes_kpis"
+    "get_solicitacoes_compradores",
+    "get_solicitacoes_kpis",
+    "set_savings_goal"
    ],
    "buckets": [
     "comprovantes",
@@ -380,19 +387,22 @@
   },
   {
    "modulo": "components/auditoria",
-   "arquivos": 2,
-   "testes": 1,
-   "linhas": 261,
+   "arquivos": 4,
+   "testes": 2,
+   "linhas": 661,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [
     "run-audit"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "health_scan_runs",
+    "security_definer_baseline"
+   ],
    "rpcs": [
     "verificar_integridade_audit_logs"
    ],
@@ -406,7 +416,10 @@
    "papeis": [],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "health_scan_runs",
+     "security_definer_baseline"
+    ],
     "rpcs": [
      "verificar_integridade_audit_logs"
     ]
@@ -417,6 +430,7 @@
    "depende_de_modulos": [
     "components/ui",
     "integrations/supabase",
+    "lib",
     "services"
    ],
    "pacotes_externos": [
@@ -427,8 +441,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 109,
-   "testes": 53,
-   "linhas": 27616,
+   "testes": 55,
+   "linhas": 27947,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -446,6 +460,7 @@
     "useAutoImageCompression",
     "useBuyerAlertsStore",
     "useBuyerPerformanceData",
+    "useCallbackSemAlcada",
     "useCatalogoPim",
     "useCelebration",
     "useClearFiltersFlow",
@@ -511,6 +526,7 @@
     "useSourcingEventDetails",
     "useSourcingEvents",
     "useSupplierScorecardData",
+    "useSupplierSlaConfig",
     "useSupplierSlaData",
     "useSwipeGesture",
     "useToast",
@@ -534,6 +550,7 @@
     "ai-demand-prediction",
     "ai-supplier-risk",
     "ai-supplier-suggestion",
+    "cotacao-followup-request",
     "escalate-solicitacao",
     "external-db-bridge",
     "generate-contract-pdf",
@@ -587,6 +604,8 @@
     "push_subscriptions",
     "qualification_history",
     "receiving_checklists",
+    "signature_records",
+    "signature_requests",
     "solicitacoes",
     "sourcing_event_criteria",
     "sourcing_event_lots",
@@ -606,6 +625,7 @@
     "user_tour_preferences"
    ],
    "rpcs": [
+    "assinar_documento",
     "check_budget_availability",
     "current_tenant_id",
     "find_approval_rule",
@@ -618,7 +638,9 @@
     "get_fornecedores_kpis",
     "get_pagamentos_kpis",
     "get_pedidos_kpis",
-    "get_solicitacoes_kpis"
+    "get_solicitacoes_compradores",
+    "get_solicitacoes_kpis",
+    "set_savings_goal"
    ],
    "buckets": [
     "comprovantes",
@@ -666,23 +688,27 @@
      "produtos",
      "profiles",
      "qualification_history",
+     "signature_records",
+     "signature_requests",
      "solicitacoes",
      "sourcing_projects",
      "supplier_bonifications",
      "supplier_documents",
-     "supplier_qualification_scores"
+     "supplier_qualification_scores",
+     "tenants"
     ],
     "rpcs": [
+     "assinar_documento",
      "check_budget_availability",
      "generate_sequential_number",
      "get_cost_center_performance_report",
-     "get_dashboard_kpis"
+     "get_dashboard_kpis",
+     "set_savings_goal"
     ]
    },
    "importado_por_outros_modulos": [
     "components/pagamentos",
     "hooks",
-    "lib",
     "pages/acompanhamento",
     "pages/aprovacoes",
     "pages/buyer",
@@ -1878,6 +1904,7 @@
     "pages/admin",
     "pages/auditoria",
     "pages/auth",
+    "pages/buyer",
     "pages/compliance",
     "pages/configuracoes",
     "pages/cotacao",
@@ -2061,7 +2088,7 @@
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 14,
-   "linhas": 5362,
+   "linhas": 5387,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2075,6 +2102,7 @@
     "useApprovalWorkflow",
     "useAuth",
     "useAutoImageCompression",
+    "useCallbackSemAlcada",
     "useCatalogoPim",
     "useCelebration",
     "useClearFiltersFlow",
@@ -2139,6 +2167,7 @@
     "useSolicitacoesKPIs",
     "useSourcingEventDetails",
     "useSourcingEvents",
+    "useSupplierSlaConfig",
     "useSupplierSlaData",
     "useSwipeGesture",
     "useToast",
@@ -2159,6 +2188,7 @@
     "ai-demand-prediction",
     "ai-supplier-risk",
     "ai-supplier-suggestion",
+    "cotacao-followup-request",
     "escalate-solicitacao",
     "external-db-bridge",
     "generate-contract-pdf",
@@ -2210,6 +2240,8 @@
     "profiles",
     "push_subscriptions",
     "receiving_checklists",
+    "signature_records",
+    "signature_requests",
     "solicitacoes",
     "sourcing_event_criteria",
     "sourcing_event_lots",
@@ -2227,6 +2259,7 @@
     "user_tour_preferences"
    ],
    "rpcs": [
+    "assinar_documento",
     "check_budget_availability",
     "current_tenant_id",
     "find_approval_rule",
@@ -2239,7 +2272,9 @@
     "get_fornecedores_kpis",
     "get_pagamentos_kpis",
     "get_pedidos_kpis",
-    "get_solicitacoes_kpis"
+    "get_solicitacoes_compradores",
+    "get_solicitacoes_kpis",
+    "set_savings_goal"
    ],
    "buckets": [
     "comprovantes",
@@ -2399,8 +2434,8 @@
   {
    "modulo": "features/solicitacoes",
    "arquivos": 8,
-   "testes": 13,
-   "linhas": 981,
+   "testes": 14,
+   "linhas": 989,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2410,6 +2445,7 @@
     "useApprovalRules",
     "useApprovalWorkflow",
     "useAuth",
+    "useCallbackSemAlcada",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -2504,9 +2540,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 66,
+   "arquivos": 69,
    "testes": 0,
-   "linhas": 12886,
+   "linhas": 13157,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2520,6 +2556,7 @@
     "useAutoImageCompression",
     "useBulkOperations",
     "useBuyerPerformanceData",
+    "useCallbackSemAlcada",
     "useCatalogoPim",
     "useContactNotes",
     "useCooldown",
@@ -2582,6 +2619,7 @@
     "useToast",
     "useAccountFilters",
     "useAccountLockout",
+    "useCallbackSemAlcada",
     "useApprovalHistory",
     "useApprovalNotifications",
     "useApprovalRules",
@@ -2654,6 +2692,7 @@
     "useSourcingWorkflow",
     "useSpotIntegration",
     "useSupplierQualification",
+    "useSupplierSlaConfig",
     "useAllTourPreferences",
     "useTourPreferences",
     "useUnsavedChangesWarning",
@@ -2744,12 +2783,12 @@
     "get_compras_sla_metrics",
     "get_cost_center_performance_report",
     "get_effective_approver",
+    "get_email_lockout_status",
     "get_fornecedores_kpis",
     "get_my_permissions",
     "get_pagamentos_kpis",
     "get_solicitacoes_kpis",
-    "is_account_locked",
-    "record_failed_login"
+    "is_account_locked"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -2782,6 +2821,7 @@
      "approval_steps",
      "approval_workflows",
      "auction_bids",
+     "audit_logs",
      "blocked_ips",
      "categorias",
      "contact_notes",
@@ -2843,11 +2883,11 @@
      "get_compras_sla_metrics",
      "get_cost_center_performance_report",
      "get_effective_approver",
+     "get_email_lockout_status",
      "get_fornecedores_kpis",
      "get_my_permissions",
      "get_pagamentos_kpis",
-     "is_account_locked",
-     "record_failed_login"
+     "is_account_locked"
     ]
    },
    "importado_por_outros_modulos": [
@@ -2923,7 +2963,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 56,
+   "testes": 58,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3053,7 +3093,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 9783,
+   "linhas": 10098,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3129,7 +3169,7 @@
    "modulo": "lib",
    "arquivos": 37,
    "testes": 0,
-   "linhas": 3363,
+   "linhas": 3368,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3142,6 +3182,7 @@
     "useApprovalWorkflow",
     "useAuth",
     "useAutoImageCompression",
+    "useCallbackSemAlcada",
     "useCatalogoPim",
     "useClearFiltersFlow",
     "useCotacoes",
@@ -3203,6 +3244,7 @@
     "ai-demand-prediction",
     "ai-supplier-risk",
     "ai-supplier-suggestion",
+    "cotacao-followup-request",
     "escalate-solicitacao",
     "external-db-bridge",
     "generate-contract-pdf",
@@ -3250,6 +3292,8 @@
     "produtos",
     "profiles",
     "receiving_checklists",
+    "signature_records",
+    "signature_requests",
     "solicitacoes",
     "sourcing_event_criteria",
     "sourcing_event_lots",
@@ -3267,6 +3311,7 @@
    ],
    "rpcs": [
     "admin_scan_runs_sla_status",
+    "assinar_documento",
     "check_budget_availability",
     "clear_login_lockout",
     "count_legacy_storage_urls",
@@ -3281,12 +3326,14 @@
     "get_fornecedores_kpis",
     "get_pagamentos_kpis",
     "get_pedidos_kpis",
+    "get_solicitacoes_compradores",
     "get_solicitacoes_kpis",
     "has_role",
     "is_account_locked",
     "log_login_attempt",
     "record_failed_login",
-    "resolve_alert"
+    "resolve_alert",
+    "set_savings_goal"
    ],
    "buckets": [
     "comprovantes",
@@ -3336,6 +3383,7 @@
     "components/admin",
     "components/animations",
     "components/atoms",
+    "components/auditoria",
     "components/compras",
     "components/feedback",
     "components/fornecedores",
@@ -3399,7 +3447,6 @@
     "stores"
    ],
    "depende_de_modulos": [
-    "components/compras",
     "hooks",
     "integrations/supabase",
     "pages/acompanhamento",
@@ -3436,7 +3483,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 41,
+   "testes": 40,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3581,7 +3628,7 @@
    "modulo": "pages/admin",
    "arquivos": 18,
    "testes": 8,
-   "linhas": 7169,
+   "linhas": 7348,
    "itens_menu": [
     "Dep. Health",
     "Documentação",
@@ -3697,6 +3744,7 @@
     ],
     "tabelas": [
      "alert_subscriptions",
+     "audit_logs",
      "cron_heartbeats",
      "erp_connections",
      "erp_sync_log",
@@ -3831,6 +3879,7 @@
     "useApprovalRules",
     "useApprovalWorkflow",
     "useAuth",
+    "useCallbackSemAlcada",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -3903,7 +3952,7 @@
    "modulo": "pages/auditoria",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 398,
+   "linhas": 400,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3921,7 +3970,9 @@
    "tabelas": [
     "active_sessions",
     "audit_logs",
+    "health_scan_runs",
     "profiles",
+    "security_definer_baseline",
     "user_roles",
     "user_tenants"
    ],
@@ -3963,7 +4014,7 @@
    "modulo": "pages/auth",
    "arquivos": 3,
    "testes": 4,
-   "linhas": 799,
+   "linhas": 822,
    "itens_menu": [],
    "telas": [
     "/auth",
@@ -3996,6 +4047,7 @@
    "rpcs": [
     "clear_login_lockout",
     "current_tenant_id",
+    "get_email_lockout_status",
     "is_account_locked",
     "log_login_attempt",
     "record_failed_login"
@@ -4014,7 +4066,9 @@
     "edges": [],
     "tabelas": [],
     "rpcs": [
-     "log_login_attempt"
+     "get_email_lockout_status",
+     "log_login_attempt",
+     "record_failed_login"
     ]
    },
    "importado_por_outros_modulos": [
@@ -4040,7 +4094,7 @@
    "modulo": "pages/buyer",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 748,
+   "linhas": 758,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4091,6 +4145,7 @@
    "depende_de_modulos": [
     "components/compras",
     "components/ui",
+    "features/auth",
     "hooks",
     "lib",
     "stores"
@@ -4374,6 +4429,7 @@
     "useApprovalRules",
     "useApprovalWorkflow",
     "useAuth",
+    "useCallbackSemAlcada",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -4447,7 +4503,7 @@
    "modulo": "pages/contratos",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 303,
+   "linhas": 291,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4473,10 +4529,13 @@
     "fornecedores",
     "order_contracts",
     "profiles",
+    "signature_records",
+    "signature_requests",
     "user_roles",
     "user_tenants"
    ],
    "rpcs": [
+    "assinar_documento",
     "current_tenant_id"
    ],
    "buckets": [
@@ -4520,9 +4579,9 @@
   },
   {
    "modulo": "pages/cotacao",
-   "arquivos": 2,
-   "testes": 4,
-   "linhas": 833,
+   "arquivos": 3,
+   "testes": 6,
+   "linhas": 987,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4532,6 +4591,7 @@
     "useApprovalRules",
     "useApprovalWorkflow",
     "useAuth",
+    "useCallbackSemAlcada",
     "useCotacoes",
     "useEmpresaFilter",
     "useFeedback",
@@ -4547,6 +4607,7 @@
    "hooks_definidos": [],
    "edges": [
     "ai-supplier-suggestion",
+    "cotacao-followup-request",
     "telemetry"
    ],
    "tabelas": [
@@ -4588,7 +4649,9 @@
     "admin"
    ],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "cotacao-followup-request"
+    ],
     "tabelas": [
      "cotacoes"
     ],
@@ -4622,7 +4685,7 @@
    "modulo": "pages/dashboard",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 425,
+   "linhas": 454,
    "itens_menu": [
     "Início",
     "Dashboard"
@@ -4638,6 +4701,7 @@
     "useApprovalRules",
     "useApprovalWorkflow",
     "useAuth",
+    "useCallbackSemAlcada",
     "useClearFiltersFlow",
     "useDashboardFilters",
     "useDashboardKPIs",
@@ -4707,6 +4771,7 @@
     "sourcing_projects",
     "sourcing_responses",
     "supplier_documents",
+    "tenants",
     "user_filter_preferences",
     "user_roles",
     "user_tenants",
@@ -4721,7 +4786,9 @@
     "get_compras_sla_metrics",
     "get_dashboard_kpis",
     "get_effective_approver",
-    "get_solicitacoes_kpis"
+    "get_solicitacoes_compradores",
+    "get_solicitacoes_kpis",
+    "set_savings_goal"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -4739,7 +4806,9 @@
      "categorias",
      "fornecedores"
     ],
-    "rpcs": []
+    "rpcs": [
+     "get_solicitacoes_compradores"
+    ]
    },
    "importado_por_outros_modulos": [
     "lib",
@@ -5195,9 +5264,9 @@
   },
   {
    "modulo": "pages/historico",
-   "arquivos": 8,
-   "testes": 6,
-   "linhas": 1416,
+   "arquivos": 7,
+   "testes": 5,
+   "linhas": 1368,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5273,7 +5342,7 @@
    "modulo": "pages/kanban",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 235,
+   "linhas": 238,
    "itens_menu": [
     "Kanban"
    ],
@@ -5333,6 +5402,43 @@
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
+    "date-fns",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/legal",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 134,
+   "itens_menu": [],
+   "telas": [
+    "/privacidade",
+    "/termos"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": [
     "lucide-react",
     "react-router-dom"
    ]
@@ -5500,7 +5606,7 @@
    "modulo": "pages/orcamentos",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 423,
+   "linhas": 342,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5511,6 +5617,7 @@
     "useApprovalWorkflow",
     "useAuth",
     "useBudgetManagement",
+    "useCallbackSemAlcada",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -5672,7 +5779,7 @@
    "modulo": "pages/pedidos",
    "arquivos": 4,
    "testes": 6,
-   "linhas": 1223,
+   "linhas": 1151,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5702,7 +5809,6 @@
    ],
    "tabelas": [
     "active_sessions",
-    "approval_history",
     "audit_logs",
     "cotacoes",
     "creditos_fornecedor",
@@ -5740,7 +5846,6 @@
    "diretos": {
     "edges": [],
     "tabelas": [
-     "approval_history",
      "cotacoes",
      "notifications",
      "pedido_itens"
@@ -5968,7 +6073,7 @@
    "modulo": "pages/recompra",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 334,
+   "linhas": 340,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6061,11 +6166,13 @@
     "produtos",
     "profiles",
     "solicitacoes",
+    "tenants",
     "user_roles",
     "user_tenants"
    ],
    "rpcs": [
-    "current_tenant_id"
+    "current_tenant_id",
+    "set_savings_goal"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -6110,7 +6217,7 @@
    "modulo": "pages/relatorios",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 614,
+   "linhas": 628,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6298,6 +6405,7 @@
     "useApprovalWorkflow",
     "useAuth",
     "useAutoImageCompression",
+    "useCallbackSemAlcada",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -6483,7 +6591,7 @@
    "modulo": "routes",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 247,
+   "linhas": 259,
    "itens_menu": [
     "Fornec.",
     "Aprovações",
@@ -6563,6 +6671,7 @@
     "useBudgetManagement",
     "useBuyerAlertsStore",
     "useBuyerPerformanceData",
+    "useCallbackSemAlcada",
     "useCatalogoPim",
     "useCelebration",
     "useClearFiltersFlow",
@@ -6644,6 +6753,7 @@
     "useSpotSyncStatus",
     "useSupplierQualification",
     "useSupplierScorecardData",
+    "useSupplierSlaConfig",
     "useSupplierSlaData",
     "useSwipeGesture",
     "useToast",
@@ -6665,6 +6775,7 @@
     "ai-supplier-risk",
     "ai-supplier-suggestion",
     "check-sla-alerts",
+    "cotacao-followup-request",
     "dependency-health",
     "erp-credential-encrypt",
     "erp-sync",
@@ -6762,7 +6873,10 @@
     "role_permissions",
     "savings_tracker",
     "secret_rotation_schedule",
+    "security_definer_baseline",
     "security_logs",
+    "signature_records",
+    "signature_requests",
     "solicitacoes",
     "sourcing_awards",
     "sourcing_event_criteria",
@@ -6798,6 +6912,7 @@
     "alerts_mttr_by_type",
     "alerts_noisy_scanners",
     "alerts_severity_timeseries",
+    "assinar_documento",
     "check_budget_availability",
     "clear_login_lockout",
     "count_legacy_storage_urls",
@@ -6809,15 +6924,18 @@
     "get_cost_center_performance_report",
     "get_dashboard_kpis",
     "get_effective_approver",
+    "get_email_lockout_status",
     "get_fornecedores_kpis",
     "get_my_permissions",
     "get_pagamentos_kpis",
     "get_pedidos_kpis",
+    "get_solicitacoes_compradores",
     "get_solicitacoes_kpis",
     "is_account_locked",
     "log_login_attempt",
     "record_failed_login",
     "resolve_alert",
+    "set_savings_goal",
     "verificar_integridade_audit_logs"
    ],
    "buckets": [
@@ -6874,6 +6992,7 @@
     "pages/gerar-ordem",
     "pages/historico",
     "pages/kanban",
+    "pages/legal",
     "pages/licitacoes",
     "pages/negociacao-ia",
     "pages/orcamentos",
@@ -6959,7 +7078,7 @@
    "modulo": "services",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 273,
+   "linhas": 302,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
