@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Pagamentos from "../Pagamentos";
 
-// Etapa 247 (UI-12): o modal coletava a data, o toast anunciava "agendado para
-// dd/MM/yyyy" e o handler chamava bulkUpdateStatus(ids, 'agendado') sem a data.
+// Etapa 247 (UI-12): a linha agendada mostra a data gravada.
+// RB-008: agendar e do Finance; o Supply so mostra a data que o Finance gravou.
 const { pagamentos, bulkUpdateStatus } = vi.hoisted(() => ({
   bulkUpdateStatus: vi.fn(async () => true),
   pagamentos: [
@@ -37,8 +37,6 @@ vi.mock("@/hooks/usePagamentos", () => ({
     loading: false,
     error: null,
     refetch: vi.fn(),
-    markAsPaid: vi.fn(async () => true),
-    approvePagamento: vi.fn(async () => true),
     bulkUpdateStatus,
   }),
   usePagamentosKPIs: () => ({
@@ -60,27 +58,6 @@ vi.mock("@/components/pagamentos/PagamentoNotificationsWidget", () => ({ Pagamen
 vi.mock("@/components/pagamentos/PagamentoExportPanel", () => ({ PagamentoExportPanel: () => null }));
 vi.mock("@/components/pagamentos/PagamentoMobileCard", () => ({ PagamentoMobileCard: () => null }));
 
-// O modal real tem calendario; aqui interessa apenas o contrato com a pagina.
-vi.mock("@/components/pagamentos/PagamentoScheduleModal", () => ({
-  PagamentoScheduleModal: ({
-    open,
-    onSchedule,
-    pagamentos: selecionados,
-  }: {
-    open: boolean;
-    onSchedule: (ids: string[], date: string) => Promise<boolean>;
-    pagamentos: Array<{ id: string }>;
-  }) =>
-    open ? (
-      <button
-        type="button"
-        onClick={() => void onSchedule(selecionados.map((p) => p.id), "2026-12-15")}
-      >
-        CONFIRMAR-DATA
-      </button>
-    ) : null,
-}));
-
 const renderPagina = () =>
   render(
     <MemoryRouter>
@@ -88,22 +65,18 @@ const renderPagina = () =>
     </MemoryRouter>,
   );
 
-describe("Pagamentos - agendamento grava a data escolhida (UI-12)", () => {
+describe("Pagamentos - agendamento e do Financeiro (UI-12, RB-008)", () => {
   beforeEach(() => {
     bulkUpdateStatus.mockClear();
   });
 
-  it("a data do calendario chega ao bulkUpdateStatus junto com o status agendado", async () => {
+  it("o Supply nao agenda: selecionar um aprovado nao oferece AGENDAR nem grava status", () => {
     renderPagina();
 
     // indices: [0] = selecionar todos, [1] = PAG-APROVADO, [2] = PAG-AGENDADO
     fireEvent.click(screen.getAllByRole("checkbox")[1]);
-    fireEvent.click(screen.getByRole("button", { name: /AGENDAR 1 SELECIONADOS/i }));
-    fireEvent.click(screen.getByRole("button", { name: "CONFIRMAR-DATA" }));
-
-    await waitFor(() =>
-      expect(bulkUpdateStatus).toHaveBeenCalledWith(["pag-aprovado"], "agendado", "2026-12-15"),
-    );
+    expect(screen.queryByRole("button", { name: /AGENDAR/i })).toBeNull();
+    expect(bulkUpdateStatus).not.toHaveBeenCalled();
   });
 
   it("a linha do pagamento agendado mostra a data gravada, nao so o rotulo", () => {

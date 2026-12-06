@@ -1,16 +1,13 @@
-import { useState, useRef, useCallback } from "react";
+import { useCallback } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { ThreeWayMatchPanel } from "@/components/pagamentos/ThreeWayMatchPanel";
 import {
-  CreditCard, Upload, CheckCircle2, Building2, Copy, Calendar,
+  CreditCard, Building2, Copy, Calendar,
   FileText, QrCode, DollarSign, Clock, AlertTriangle, Banknote, Image
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
@@ -21,25 +18,24 @@ import { format } from "date-fns/format";
 import type { Pagamento } from "@/hooks/usePagamentos";
 import { formatCurrency } from "@/lib/utils";
 import { calcularAbatimentoCredito, mensagemAbatimentoBloqueado, statusAbatimentoAlcancavel, statusAlvoAbatimento } from "@/lib/creditoFornecedor";
-import { getStorageTenantId, privateStoragePath, resolveStoredFileUrl } from "@/lib/storageFiles";
+import { resolveStoredFileUrl } from "@/lib/storageFiles";
+import { descreverStatusNoFinanceiro, GATILHOS, type GatilhoParcela } from "@/lib/pedidoPagamento";
 import { resolverTenantId } from "@/lib/tenant";
 
 interface Props {
   pagamento: Pagamento | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onConfirmarPagamento: (id: string, valorParcial?: number) => Promise<boolean>;
-    onAprovarPagamento?: (id: string) => Promise<boolean>;
 }
 
-  export const PagamentoDetailModal = ({ pagamento, open, onOpenChange, onConfirmarPagamento, onAprovarPagamento }: Props) => {
+/**
+ * RB-008: somente leitura do status que o Finance devolve. Aprovar, pagar e
+ * anexar comprovante sairam do Supply (o Finance paga e anexa; Compras envia o
+ * comprovante ao fornecedor, B2).
+ */
+  export const PagamentoDetailModal = ({ pagamento, open, onOpenChange }: Props) => {
   const { user, tenantId, organizationId } = useAuth();
   const queryClient = useQueryClient();
-  const [valorParcial, setValorParcial] = useState("");
-  const [uploading, setUploading] = useState(false);
-  const [processing, setProcessing] = useState(false);
-    const [approving, setApproving] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch credits for this supplier
   const { data: creditos = [], refetch: recarregarCreditos } = useQuery({
@@ -92,58 +88,6 @@ interface Props {
   const percentPago = pagamento ? ((pagamento.valor_pago || 0) / pagamento.valor) * 100 : 0;
   const isPago = pagamento?.status === 'pago';
   const dadosBancarios = pagamento?.dados_bancarios as Record<string, string> | null;
-
-  const handleUploadComprovante = useCallback(async (file: File) => {
-    if (!pagamento || !user) return;
-    setUploading(true);
-    try {
-      const storageTenantId = await getStorageTenantId(user.id, tenantId);
-      if (!storageTenantId) {
-        toast({ title: 'Organização não identificada', description: 'Faça login novamente.', variant: 'destructive' });
-        return;
-      }
-      const ext = file.name.split('.').pop();
-      // Path convention enforced by storage RLS: {tenantId}/{userId}/...
-      const path = privateStoragePath(storageTenantId, user.id, pagamento.id, `${Date.now()}.${ext}`);
-      const { error: uploadError } = await supabase.storage
-        .from('comprovantes')
-        .upload(path, file, { cacheControl: '3600' });
-      if (uploadError) throw uploadError;
-
-      // Bucket privado: grava o caminho; a leitura gera URL assinada (resolveStoredFileUrl).
-      // QA-084/124 (mesma classe): sem conferir erro e linhas afetadas, a RLS
-      // barrava o UPDATE em silencio -- o arquivo ficava no storage, o pagamento
-      // nao apontava para ele e a tela dizia "Comprovante enviado!". O anexo
-      // sumia da tela e ninguem sabia por que.
-      const { data: comprovanteAfetado, error: comprovanteError } = await supabase
-        .from('pagamentos')
-        .update({ comprovante_url: path })
-        .eq('id', pagamento.id)
-        .select('id');
-      if (comprovanteError) throw comprovanteError;
-      if (!comprovanteAfetado || comprovanteAfetado.length === 0) {
-        throw new Error('O arquivo subiu, mas o pagamento não foi atualizado: sem permissão para alterá-lo.');
-      }
-      
-      // Log in payment history
-      await supabase.from('payment_history').insert({
-        tenant_id: storageTenantId,
-        pagamento_id: pagamento.id,
-        valor_parcela: 0,
-        comprovante_url: path,
-        observacoes: 'Comprovante anexado',
-        registrado_por: user.id,
-      });
-
-      toast({ title: "Comprovante enviado!", description: "Arquivo salvo com sucesso." });
-      queryClient.invalidateQueries({ queryKey: ['pagamentos'] });
-      queryClient.invalidateQueries({ queryKey: ['payment-history', pagamento.id] });
-    } catch (err: unknown) {
-      toast({ title: "Erro no upload", description: (err as Error).message, variant: "destructive" });
-    } finally {
-      setUploading(false);
-    }
-  }, [pagamento, user, queryClient, tenantId]);
 
   const handleApplyCredit = useCallback(async (credito: { id: string; saldo: number; valor_utilizado: number | null; tenant_id?: string | null }) => {
     if (!pagamento || !user) return;
@@ -240,49 +184,6 @@ interface Props {
     }
   }, [pagamento, user, saldoRestante, queryClient, tenantId, organizationId, recarregarCreditos]);
 
-  const handleAprovar = async () => {
-    if (!pagamento || !onAprovarPagamento) return;
-    setApproving(true);
-    try {
-      const success = await onAprovarPagamento(pagamento.id);
-      if (success) onOpenChange(false);
-    } finally {
-      setApproving(false);
-    }
-  };
-
-  const handleConfirmar = async () => {
-    if (!pagamento) return;
-    setProcessing(true);
-    try {
-      const valor = valorParcial ? parseFloat(valorParcial) : undefined;
-      if (valor && (valor <= 0 || valor > saldoRestante)) {
-        toast({ title: "Valor inválido", description: `Informe um valor entre R$ 0,01 e ${formatCurrency(saldoRestante)}`, variant: "destructive" });
-        return;
-      }
-      const success = await onConfirmarPagamento(pagamento.id, valor);
-      if (success) {
-        // Log history
-        try {
-          await supabase.from('payment_history').insert({
-            tenant_id: resolverTenantId(tenantId, organizationId),
-            pagamento_id: pagamento.id,
-            valor_parcela: valor || saldoRestante,
-            observacoes: valor ? 'Pagamento parcial' : 'Pagamento integral',
-            registrado_por: user?.id,
-          });
-        } catch (err) {
-          console.error('Falha ao registrar histórico do pagamento', err);
-        }
-        queryClient.invalidateQueries({ queryKey: ['payment-history'] });
-        setValorParcial("");
-        onOpenChange(false);
-      }
-    } finally {
-      setProcessing(false);
-    }
-  };
-
   const handleCopiar = (texto: string, tipo: string) => {
     navigator.clipboard.writeText(texto);
     toast({ title: "Copiado!", description: `${tipo} copiado para a área de transferência` });
@@ -299,26 +200,32 @@ interface Props {
             {pagamento.numero}
           </DialogTitle>
           <DialogDescription>
-            {isPago ? "Detalhes do pagamento confirmado" : "Registrar pagamento"}
+            {isPago ? "Detalhes do pagamento confirmado" : "Status do pagamento no Financeiro"}
           </DialogDescription>
         </DialogHeader>
 
-        <Tabs defaultValue={isPago ? "detalhes" : "pagar"}>
+        <Tabs defaultValue={isPago ? "detalhes" : "status"}>
           <TabsList className="grid w-full grid-cols-3">
-            {!isPago && <TabsTrigger value="pagar">Pagar</TabsTrigger>}
+            {!isPago && <TabsTrigger value="status">Status</TabsTrigger>}
             <TabsTrigger value="detalhes">Detalhes</TabsTrigger>
             <TabsTrigger value="historico">Histórico</TabsTrigger>
             {!isPago && totalCreditos > 0 && <TabsTrigger value="creditos">Créditos</TabsTrigger>}
           </TabsList>
 
-          {/* Tab Pagar */}
+          {/* Tab Status (RB-008: somente leitura) */}
           {!isPago && (
-            <TabsContent value="pagar" className="space-y-4">
-                          {pagamento.status === 'pendente' && (
-                            <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-warning">
-                              Este pagamento está pendente de aprovação. Aprove antes de registrar o pagamento.
-                            </p>
-                          )}
+            <TabsContent value="status" className="space-y-4">
+              <p className="rounded-md bg-info/10 px-3 py-2 text-sm text-info" data-testid="status-financeiro">
+                {descreverStatusNoFinanceiro(pagamento.status, pagamento.gatilho)}
+              </p>
+              {pagamento.parcela != null && (
+                <p className="text-xs text-muted-foreground">
+                  Parcela {pagamento.parcela}
+                  {pagamento.percentual != null ? ` (${pagamento.percentual}%)` : ''}
+                  {pagamento.gatilho && pagamento.gatilho in GATILHOS ? ` · ${GATILHOS[pagamento.gatilho as GatilhoParcela]}` : ''}
+                  {pagamento.prioridade === 'urgente' ? ' · URGENTE' : ''}
+                </p>
+              )}
               {/* Progress bar */}
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
@@ -352,77 +259,9 @@ interface Props {
                 </Card>
               )}
 
-              {/* Partial payment */}
-              <div className="space-y-2">
-                <Label>Valor do pagamento</Label>
-                <div className="flex gap-2">
-                  <Input
-                    type="number"
-                    placeholder={`Total: ${formatCurrency(saldoRestante)}`}
-                    value={valorParcial}
-                    onChange={(e) => setValorParcial(e.target.value)}
-                    step="0.01"
-                    min="0.01"
-                    max={saldoRestante}
-                  />
-                  <Button variant="outline" size="sm" onClick={() => setValorParcial(saldoRestante.toString())}>
-                    Total
-                  </Button>
-                </div>
-                <p className="text-xs text-muted-foreground">Deixe vazio para pagar o valor total restante</p>
-              </div>
-
-              {/* Upload comprovante */}
-              <div className="space-y-2">
-                <Label>Comprovante</Label>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*,.pdf"
-                  className="hidden"
-                  onChange={(e) => e.target.files?.[0] && handleUploadComprovante(e.target.files[0])}
-                />
-                <div
-                  role="button"
-                  tabIndex={0}
-                  className="border-2 border-dashed rounded-lg p-4 text-center cursor-pointer hover:border-primary/50 transition-colors"
-                  onClick={() => fileInputRef.current?.click()}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      fileInputRef.current?.click();
-                    }
-                  }}
-                >
-                  {uploading ? (
-                    <p className="text-sm text-muted-foreground animate-pulse">Enviando...</p>
-                  ) : pagamento.comprovante_url ? (
-                    <div className="flex items-center gap-2 justify-center text-success">
-                      <CheckCircle2 className="h-4 w-4" />
-                      <span className="text-sm">Comprovante anexado</span>
-                    </div>
-                  ) : (
-                    <>
-                      <Upload className="h-6 w-6 mx-auto text-muted-foreground mb-1" />
-                      <p className="text-sm text-muted-foreground">Clique para anexar (PNG, JPG, PDF até 5MB)</p>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              <Separator />
-              <div className="flex gap-2">
-                <Button variant="outline" className="flex-1" onClick={() => onOpenChange(false)}>Cancelar</Button>
-                              {pagamento.status === 'pendente' ? (
-                                <Button className="flex-1" onClick={handleAprovar} disabled={approving || !onAprovarPagamento}>
-                                  {approving ? "Aprovando..." : "Aprovar Pagamento"}
-                                </Button>
-                              ) : (
-                                <Button className="flex-1" onClick={handleConfirmar} disabled={processing}>
-                                  {processing ? "Processando..." : valorParcial ? "Pagar Parcial" : "Confirmar Pagamento"}
-                                </Button>
-                              )}
-              </div>
+              <p className="text-xs text-muted-foreground">
+                Aprovar, pagar e anexar o comprovante é do Financeiro (Promo Finance). Esta tela só mostra o que ele devolve.
+              </p>
             </TabsContent>
           )}
 

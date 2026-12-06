@@ -11,7 +11,6 @@ import { PagamentoAdvancedFilters, applyAdvancedFilters, INITIAL_FILTERS, type P
 import { PagamentoDetailModal } from "@/components/pagamentos/PagamentoDetailModal";
 import { PagamentoMobileCard } from "@/components/pagamentos/PagamentoMobileCard";
 import { PagamentoFinancialDashboard } from "@/components/pagamentos/PagamentoFinancialDashboard";
-import { PagamentoScheduleModal } from "@/components/pagamentos/PagamentoScheduleModal";
 import { PagamentoNotificationsWidget } from "@/components/pagamentos/PagamentoNotificationsWidget";
 import { PagamentoExportPanel } from "@/components/pagamentos/PagamentoExportPanel";
 import {
@@ -20,7 +19,7 @@ import {
 import {
   CreditCard, QrCode, FileText, Clock, CheckCircle2, AlertTriangle, XCircle,
   Building2, Calendar, RefreshCw, Eye, MoreHorizontal,
-  CalendarClock, BarChart3, Filter, Download
+  BarChart3, Filter, Download
 } from "lucide-react";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
@@ -49,7 +48,6 @@ const Pagamentos = () => {
   const [filters, setFilters] = useState<PagamentoFiltersState>(INITIAL_FILTERS);
   const [pagamentoSelecionado, setPagamentoSelecionado] = useState<Pagamento | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
-  const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState("pendentes");
   const [showDashboard, setShowDashboard] = useState(true);
@@ -68,7 +66,9 @@ const Pagamentos = () => {
   // QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria
   // (usePagamentos.ts:60-62), entao paginar tornaria os contadores errados; o teto
   // explicito limita a consulta e `avisoDeTeto` avisa se alguma linha ficou fora.
-  const { pagamentos, totalCount, loading, refetch, markAsPaid, approvePagamento, bulkUpdateStatus } = usePagamentos({
+  // RB-008: tela somente leitura do status vindo do Finance. Aprovar, agendar
+  // e pagar sairam do Supply; Compras pede o pagamento no detalhe do pedido.
+  const { pagamentos, totalCount, loading, refetch } = usePagamentos({
     empresaIds,
     page: PRIMEIRA_PAGINA,
     pageSize: TETO_LISTA_SEM_PAGINACAO,
@@ -89,10 +89,6 @@ const Pagamentos = () => {
   const pagamentosCancelados = useMemo(() =>
     pagamentos.filter(p => p.status === 'cancelado'),
     [pagamentos]
-  );
-  const selectedForSchedule = useMemo(() =>
-      pagamentos.filter(p => selectedIds.includes(p.id) && p.status === 'aprovado'),
-    [pagamentos, selectedIds]
   );
 
   const currentList = activeTab === 'pendentes'
@@ -232,11 +228,6 @@ const Pagamentos = () => {
                 )}
               </TabsList>
               
-              {selectedIds.length > 0 && (
-                <EliteButton variant="outline" size="sm" onClick={() => setScheduleModalOpen(true)} className="rounded-xl border-dashed border-primary/40 text-primary" disabled={selectedForSchedule.length === 0} title={selectedForSchedule.length === 0 ? "Só pagamentos aprovados podem ser agendados" : undefined}>
-                                  <CalendarClock className="w-4 h-4 mr-2" /> AGENDAR {selectedForSchedule.length} SELECIONADOS
-                </EliteButton>
-              )}
             </div>
 
             {activeTab === 'auditoria' && podeVerTrilha ? (
@@ -329,29 +320,6 @@ const Pagamentos = () => {
         open={modalOpen} 
         onOpenChange={setModalOpen} 
         pagamento={pagamentoSelecionado} 
-        onConfirmarPagamento={async (id, val) => {
-          const ok = await markAsPaid(id, val);
-          if (ok) setModalOpen(false);
-          return ok;
-        }}
-                onAprovarPagamento={async (id) => {
-                  const ok = await approvePagamento(id);
-                  if (ok) setModalOpen(false);
-                  return ok;
-                }}
-      />
-      <PagamentoScheduleModal 
-        open={scheduleModalOpen} 
-        onOpenChange={setScheduleModalOpen} 
-        pagamentos={selectedForSchedule} 
-        onSchedule={async (ids, date) => {
-                  const ok = await bulkUpdateStatus(ids, 'agendado', date);
-          if (ok) {
-            setSelectedIds([]);
-            setScheduleModalOpen(false);
-          }
-          return ok;
-        }}
       />
     </ModuleErrorBoundary>
   );

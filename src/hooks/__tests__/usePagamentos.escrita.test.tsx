@@ -171,8 +171,9 @@ describe('usePagamentos - escrita negada pelo RLS nao vira sucesso', () => {
   it('bulkUpdateStatus com 0 linhas afetadas retorna false e nao anuncia atualizacao', async () => {
     const result = await montar();
 
+    // 'cancelado' (o Supply ainda pode); 'pago' e recusado antes do banco (RB-008).
     let ok: boolean | undefined;
-    await act(async () => { ok = await result.current.bulkUpdateStatus(['pg1'], 'pago'); });
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['pg1'], 'cancelado'); });
 
     expect(ok).toBe(false);
     expect(h.toast.success).not.toHaveBeenCalled();
