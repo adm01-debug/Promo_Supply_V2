@@ -179,3 +179,68 @@ describe('getRunbook nos alertas que o banco gera', () => {
     });
   });
 });
+
+// Os alert_type que os 13 scanners de public.run_all_health_scans() geram,
+// extraidos do corpo vivo das funcoes em producao (06/12/2026). O cron horario
+// run-all-health-scans-hourly (job 126) passou a dispara-los.
+const TIPOS_DOS_SCANNERS = [
+  'autovacuum_starvation',
+  'deadlock_spike',
+  'replication_conflict_spike',
+  'replication_slot',
+  'invalid_index',
+  'duplicate_index',
+  'lock_wait',
+  'long_running_txn',
+  'sequence_exhaustion',
+  'toast_bloat',
+  'unindexed_fk',
+  'unused_index',
+  'xid_wraparound',
+  'xid_wraparound_db',
+  'schema_hygiene_updated_at',
+  'stale_alerts',
+  'health_scan_failure',
+] as const;
+
+describe('getRunbook nos alertas dos scanners de saude', () => {
+  it('nenhum tipo de scanner cai no runbook genérico', () => {
+    TIPOS_DOS_SCANNERS.forEach(tipo => {
+      expect(getRunbook(tipo).title).not.toBe('Runbook genérico');
+    });
+  });
+
+  // Dois passos e o minimo: o runbook antigo de FK sem indice tem exatamente 2.
+  it('todo tipo de scanner tem sintoma, impacto e pelo menos 2 passos', () => {
+    TIPOS_DOS_SCANNERS.forEach(tipo => {
+      const r = getRunbook(tipo);
+      expect(r.symptom.length).toBeGreaterThan(0);
+      expect(r.impact.length).toBeGreaterThan(0);
+      expect(r.steps.length).toBeGreaterThanOrEqual(2);
+    });
+  });
+
+  it('apelido reaproveita o runbook antigo em vez de duplicar texto', () => {
+    expect(getRunbook('xid_wraparound')).toBe(getRunbook('xid_wraparound_warning'));
+    expect(getRunbook('xid_wraparound_db')).toBe(getRunbook('xid_wraparound_warning'));
+    expect(getRunbook('sequence_exhaustion')).toBe(getRunbook('sequence_overflow_warning'));
+    expect(getRunbook('unused_index')).toBe(getRunbook('unused_indexes_detected'));
+    expect(getRunbook('unindexed_fk')).toBe(getRunbook('fk_without_index'));
+    expect(getRunbook('long_running_txn')).toBe(getRunbook('long_running_transaction'));
+    expect(getRunbook('deadlock_spike')).toBe(getRunbook('deadlock_detected'));
+  });
+
+  it('o passo de FK sem indice cita a funcao que existe de verdade', () => {
+    const passos = getRunbook('unindexed_fk').steps.join(' ');
+    expect(passos).toContain('scan_unindexed_foreign_keys');
+    expect(passos).not.toContain('scan_missing_fk_indexes');
+  });
+
+  it('slot de replicacao e lag de replica nao compartilham runbook', () => {
+    expect(getRunbook('replication_slot').title).not.toBe(getRunbook('replication_lag_critical').title);
+  });
+
+  it('tipo desconhecido continua caindo no genérico', () => {
+    expect(getRunbook('scanner_que_nao_existe').title).toBe('Runbook genérico');
+  });
+});

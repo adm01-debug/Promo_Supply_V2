@@ -70,7 +70,7 @@ const RUNBOOKS: Record<string, Runbook> = {
     impact: "DELETE/UPDATE no pai varre a tabela filha inteira (seq scan).",
     steps: [
       "CREATE INDEX CONCURRENTLY em (coluna_fk) na tabela filha.",
-      "Reexecutar scan_missing_fk_indexes para confirmar remediação.",
+      "Reexecutar public.scan_unindexed_foreign_keys() para confirmar remediação.",
     ],
   },
   long_running_transaction: {
@@ -178,6 +178,122 @@ const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
       "Linha nova nesta familia merece investigacao; as antigas de 22/11 nao.",
     ],
   },
+  autovacuum_starvation: {
+    title: "Autovacuum nao esta dando conta da tabela",
+    symptom:
+      "public.scan_autovacuum_starvation() achou tabela com percentual alto de linhas mortas e vacuum antigo. O metadata traz dead_pct, n_dead_tup, n_live_tup e last_vacuum_hours.",
+    impact:
+      "Tabela cresce em disco, consulta fica lenta e o risco de XID wraparound sobe. Em tabela de pedido ou cotacao isso aparece como tela lenta.",
+    steps: [
+      "Rodar o comando pronto em metadata.fix_sql (visivel em 'Metadata bruto' nesta tela).",
+      "Se voltar a aparecer, baixar autovacuum_vacuum_scale_factor so dessa tabela (ALTER TABLE ... SET).",
+      "Procurar transacao longa segurando o vacuum: o alerta long_running_txn costuma vir junto.",
+    ],
+  },
+  toast_bloat: {
+    title: "Tabela com TOAST inflado",
+    symptom:
+      "public.scan_toast_bloat() viu a parte TOAST (colunas JSONB/TEXT grandes) desproporcional ao heap. O metadata traz heap_mb, toast_mb, toast_ratio e large_columns.",
+    impact: "Disco e backup crescem, e leitura dessas colunas fica caras.",
+    steps: [
+      "Ver em metadata.large_columns qual coluna pesa.",
+      "Avaliar compressao LZ4 na coluna (ALTER TABLE ... ALTER COLUMN ... SET COMPRESSION lz4) - a sugestao vem no proprio metadata.",
+      "Se for log ou payload historico, decidir retencao com o dono antes de apagar nada.",
+    ],
+  },
+  replication_slot: {
+    title: "Slot de replicacao retendo WAL",
+    symptom:
+      "public.scan_replication_slots() achou slot com atraso de WAL alto ou inativo. O metadata traz slot_name, wal_lag_pretty, is_active e xmin_age.",
+    impact:
+      "Slot inativo impede o Postgres de descartar WAL: o disco enche e o banco para de aceitar escrita. E tambem travam vacuum pelo xmin preso.",
+    steps: [
+      "Conferir is_active no metadata: slot inativo e o caso grave.",
+      "Identificar quem deveria consumir o slot (replica, CDC, ferramenta de ETL) antes de remover.",
+      "Slot orfao confirmado: remover com pg_drop_replication_slot(slot_name) - destrutivo para quem o consome, confirmar com o dono.",
+    ],
+  },
+  replication_conflict_spike: {
+    title: "Pico de conflitos de replicacao",
+    symptom:
+      "public.scan_deadlocks_and_conflicts() mediu aumento de conflitos por hora em replica. O metadata traz conflicts_per_hour, delta_conflicts e elapsed_minutes.",
+    impact: "Consulta em replica e cancelada no meio; relatorio que le da replica falha de forma intermitente.",
+    steps: [
+      "Rodar o metadata.diagnostic_sql para ver o tipo de conflito.",
+      "Conflito de snapshot: avaliar hot_standby_feedback ou max_standby_streaming_delay.",
+      "Se o pico for pontual e nao repetir na proxima hora, nao ha acao.",
+    ],
+  },
+  invalid_index: {
+    title: "Indice invalido",
+    symptom:
+      "public.scan_invalid_and_duplicate_indexes() achou indice com indisvalid/indisready falso - sobra de CREATE INDEX CONCURRENTLY interrompido.",
+    impact: "O indice ocupa disco, e mantido nas escritas e nao e usado por consulta nenhuma.",
+    steps: [
+      "Confirmar pelo metadata.diagnostic_sql que ainda esta invalido.",
+      "DROP INDEX CONCURRENTLY no indice de metadata.index_name.",
+      "Recriar com CREATE INDEX CONCURRENTLY e acompanhar ate o fim, para nao deixar outro invalido.",
+    ],
+  },
+  duplicate_index: {
+    title: "Indice duplicado",
+    symptom:
+      "public.scan_invalid_and_duplicate_indexes() achou dois ou mais indices com a mesma definicao. O metadata diz qual manter (keep_index) e qual sobra (duplicate_index).",
+    impact: "Escrita paga duas vezes pelo mesmo indice e o espaco em metadata.size_bytes esta desperdicado.",
+    steps: [
+      "Conferir que o duplicado nao sustenta constraint UNIQUE nem FK.",
+      "Rodar o metadata.fix_sql (DROP INDEX CONCURRENTLY do duplicado) em horario de baixo movimento.",
+      "Reexecutar o scanner para confirmar que o alerta nao volta.",
+    ],
+  },
+  lock_wait: {
+    title: "Consulta travada esperando lock",
+    symptom:
+      "public.scan_lock_waits() achou sessao bloqueada por outra. O metadata traz blocked_pid, blocker_pid, wait_seconds, lock_type e as duas queries.",
+    impact: "Usuario ve tela parada ou erro de timeout; se o bloqueador for transacao aberta, o travamento nao se resolve sozinho.",
+    steps: [
+      "Ler metadata.blocker_query: ela diz quem esta segurando.",
+      "Avisar o dono da sessao antes de derrubar, quando houver como identificar.",
+      "Em ultimo caso, pg_terminate_backend(metadata.blocker_pid) - o metadata.fix_sql ja vem pronto.",
+    ],
+  },
+  schema_hygiene_updated_at: {
+    title: "Tabela com updated_at que ninguem atualiza",
+    symptom:
+      "public.scan_schema_hygiene() achou tabela com coluna updated_at mas sem gatilho BEFORE UPDATE chamando update_updated_at_column(). Severidade MEDIUM, deduplicada por tabela por 30 dias.",
+    impact:
+      "O updated_at so muda se o codigo mandar o valor na mao: a data de alteracao mente, auditoria perde o rastro e cache por data de alteracao nao invalida.",
+    steps: [
+      "Rodar o CREATE TRIGGER pronto em metadata.fix_sql para a tabela de metadata.table_name.",
+      "Conferir com metadata.diagnostic_sql que o gatilho ficou ativo.",
+      "Como e MEDIUM, o sininho do topo nao toca por este tipo - acompanhar pela tela de alertas.",
+    ],
+  },
+  health_scan_failure: {
+    title: "Scanner de saude falhou",
+    symptom:
+      "public.run_all_health_scans() terminou com pelo menos um dos 13 scanners em erro e abriu um alerta CRITICAL. O metadata traz run_id e o resultado de cada scanner.",
+    impact:
+      "Enquanto um scanner falha, a familia de problema que ele vigia fica sem deteccao - e o silencio parece saude.",
+    steps: [
+      "Ler metadata.results e achar o scanner com ok=false e a mensagem de erro.",
+      "Confirmar em public.health_scan_runs pelo run_id (o job 1 apaga esse historico depois de 7 dias).",
+      "Erro de permissao ou objeto inexistente e bug do scanner: corrigir por migration, nao desligar o cron run-all-health-scans-hourly.",
+    ],
+  },
+};
+
+// Os 8 runbooks acima nasceram com chaves que nenhum scanner gera: o texto esta
+// certo, a chave nao. Estes apelidos ligam o alert_type real ao runbook existente,
+// em vez de duplicar o texto.
+const ALIAS_DE_TIPO: Record<string, string> = {
+  xid_wraparound: "xid_wraparound_warning",
+  xid_wraparound_db: "xid_wraparound_warning",
+  sequence_exhaustion: "sequence_overflow_warning",
+  unused_index: "unused_indexes_detected",
+  unindexed_fk: "fk_without_index",
+  long_running_txn: "long_running_transaction",
+  deadlock_spike: "deadlock_detected",
 };
 
 const GENERIC_RUNBOOK: Runbook = {
@@ -196,6 +312,8 @@ export function getRunbook(alertType: string | null | undefined): Runbook {
   if (!alertType) return GENERIC_RUNBOOK;
   const exato = RUNBOOKS[alertType];
   if (exato) return exato;
+  const apelido = ALIAS_DE_TIPO[alertType];
+  if (apelido && RUNBOOKS[apelido]) return RUNBOOKS[apelido];
   const prefixo = Object.keys(RUNBOOKS_POR_PREFIXO)
     .filter((p) => alertType.startsWith(p))
     .sort((a, b) => b.length - a.length)[0];
