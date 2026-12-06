@@ -680,23 +680,33 @@ const RFxCreate = () => {
                   // `sourcing_invitations.email_contato` e' NOT NULL e nao ha
                   // envio automatico: sem e-mail o convite nao chega a ninguem.
                   const convidavel = temEmail(s);
+                  const alternarConvidado = (fornecedor: typeof s) => {
+                    if (!temEmail(fornecedor)) {
+                      toast.error(`${fornecedor.razao_social || fornecedor.nome_fantasia || 'Fornecedor'} não tem e-mail cadastrado e não pode ser convidado.`);
+                      return;
+                    }
+                    if (isSelected) {
+                      setFormData({...formData, invitations: formData.invitations.filter(id => id !== fornecedor.id)});
+                    } else {
+                      setFormData({...formData, invitations: [...formData.invitations, fornecedor.id]});
+                    }
+                  };
                   return (
                     <div 
                       key={s.id} 
+                      role="button"
+                      tabIndex={convidavel ? 0 : -1}
                       aria-disabled={!convidavel}
+                      aria-pressed={isSelected}
                       title={convidavel ? undefined : 'Fornecedor sem e-mail cadastrado: cadastre o e-mail para poder convidar'}
                       className={`p-3 border rounded-lg flex items-center justify-between transition-colors ${convidavel ? 'cursor-pointer' : 'opacity-60 cursor-not-allowed'} ${isSelected ? 'bg-primary/5 border-primary' : convidavel ? 'hover:bg-muted' : ''}`}
-                      onClick={() => {
-                        if (!convidavel) {
-                          toast.error(`${s.razao_social || s.nome_fantasia || 'Fornecedor'} não tem e-mail cadastrado e não pode ser convidado.`);
-                          return;
-                        }
-                        if (isSelected) {
-                          setFormData({...formData, invitations: formData.invitations.filter(id => id !== s.id)});
-                        } else {
-                          setFormData({...formData, invitations: [...formData.invitations, s.id]});
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          alternarConvidado(s);
                         }
                       }}
+                      onClick={() => alternarConvidado(s)}
                     >
                       <div className="flex flex-col">
                         <span className="font-medium text-sm">{s.razao_social}</span>

@@ -48,7 +48,19 @@ export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId
           {filteredSuppliers.length === 0 ? (
             <div className="p-8 text-center text-sm text-muted-foreground">Nenhum fornecedor encontrado</div>
           ) : filteredSuppliers.map((supplier) => (
-            <div key={supplier.id} className={`p-4 cursor-pointer transition-colors hover:bg-accent/50 ${selectedSupplierId === supplier.id ? "bg-accent" : ""}`} onClick={() => onSelectSupplier(supplier.id)}>
+            <div
+              key={supplier.id}
+              role="button"
+              tabIndex={0}
+              className={`p-4 cursor-pointer transition-colors hover:bg-accent/50 ${selectedSupplierId === supplier.id ? "bg-accent" : ""}`}
+              onClick={() => onSelectSupplier(supplier.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectSupplier(supplier.id);
+                }
+              }}
+            >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-foreground truncate">{supplier.name}</p>

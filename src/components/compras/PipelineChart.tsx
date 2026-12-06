@@ -158,6 +158,7 @@ export const PipelineChart = memo(forwardRef<HTMLDivElement, PipelineChartProps>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <div 
+                    role="presentation"
                     className="flex-1 flex flex-col items-center gap-1.5 cursor-pointer group"
                     onMouseEnter={() => setHoveredStage(stage.key)}
                     onMouseLeave={() => setHoveredStage(null)}
@@ -260,6 +261,7 @@ export const PipelineChart = memo(forwardRef<HTMLDivElement, PipelineChartProps>
         {stages.map((stage) => (
           <div 
             key={stage.key} 
+            role="presentation"
             className="flex items-center gap-1.5"
             onMouseEnter={() => setHoveredStage(stage.key)}
             onMouseLeave={() => setHoveredStage(null)}

@@ -217,6 +217,7 @@ export const KanbanBoard = ({
         return (
           <div
             key={coluna.id}
+            role="presentation"
             data-testid={`coluna-${coluna.id}`}
             className={`flex flex-col rounded-lg border transition-all ${
               isDragOver 

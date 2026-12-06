@@ -132,11 +132,19 @@ export const SupplierScorecard = () => {
               return (
                 <div
                   key={supplier.id}
+                  role="button"
+                  tabIndex={0}
                   className={cn(
                     "p-6 rounded-2xl border transition-all cursor-pointer hover:bg-white/[0.03] group",
                     selectedSupplier?.id === supplier.id ? "bg-white/[0.05] border-emerald-500/30" : "border-white/5 bg-transparent"
                   )}
                   onClick={() => setSelectedSupplier(selectedSupplier?.id === supplier.id ? null : supplier)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedSupplier(selectedSupplier?.id === supplier.id ? null : supplier);
+                    }
+                  }}
                 >
                   <div className="flex items-center gap-6">
                     <div className={cn(

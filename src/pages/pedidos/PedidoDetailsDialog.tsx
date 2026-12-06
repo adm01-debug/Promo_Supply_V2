@@ -484,8 +484,17 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                                   return (
                                     <div 
                                       key={step.id} 
+                                      role="button"
+                                      tabIndex={0}
+                                      aria-label={`Marcar etapa ${step.label} do item`}
                                       className="relative z-10 flex flex-col items-center group/step cursor-pointer"
                                       onClick={() => handleUpdateItemProdStatus(item.id, step.id)}
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                          e.preventDefault();
+                                          handleUpdateItemProdStatus(item.id, step.id);
+                                        }
+                                      }}
                                     >
                                       <div className={cn(
                                         "w-5 h-5 rounded-full border-2 transition-all hover:scale-125 flex items-center justify-center",

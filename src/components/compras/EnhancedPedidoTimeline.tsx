@@ -423,6 +423,8 @@ export const EnhancedPedidoTimeline = ({
               {/* Conteúdo */}
               <div className={cn("flex-1 pb-6", !isLast && "pb-8")}>
                 <div 
+                  role="button"
+                  tabIndex={0}
                   className={cn(
                     "p-4 rounded-lg border transition-all cursor-pointer",
                     etapa.status === 'atual' && "bg-primary/5 border-primary/30",
@@ -432,6 +434,12 @@ export const EnhancedPedidoTimeline = ({
                     "hover:shadow-md"
                   )}
                   onClick={() => setExpandedStep(isExpanded ? null : etapa.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setExpandedStep(isExpanded ? null : etapa.id);
+                    }
+                  }}
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
