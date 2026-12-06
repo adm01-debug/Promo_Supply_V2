@@ -16,6 +16,8 @@ interface Props {
   onSelectProduct: (id: string) => void;
   selectedProduct: ProductHistory | undefined;
   productPurchases: PurchaseRecord[];
+  /** Abre o detalhamento do mes clicado no grafico de evolucao de preco. */
+  onDrilldownMonth?: (mesArquivo: string, productId: string) => void;
 }
 
 const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
@@ -34,7 +36,7 @@ const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<V
   );
 };
 
-export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSelectProduct, selectedProduct, productPurchases }: Props) => (
+export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSelectProduct, selectedProduct, productPurchases, onDrilldownMonth }: Props) => (
   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <Card className="lg:col-span-1 p-0">
       <div className="p-4 border-b border-border">
@@ -93,12 +95,18 @@ export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSe
             <div>
               <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-primary" />Evolução de Preço</h3>
               <ResponsiveContainer width="100%" height={200}>
-                <LineChart data={selectedProduct.priceHistory}>
+                <LineChart
+                  data={selectedProduct.priceHistory}
+                  onClick={(state) => {
+                    const mes = state?.activeLabel;
+                    if (onDrilldownMonth && typeof mes === 'string' && mes) onDrilldownMonth(mes, selectedProduct.id);
+                  }}
+                >
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
                   <XAxis dataKey="date" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
                   <YAxis tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} tickFormatter={(v) => formatCurrencyCompact(Number(v))} />
                   <Tooltip content={<CustomTooltip />} />
-                  <Line type="monotone" dataKey="price" name="Preço" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4 }} />
+                  <Line type="monotone" dataKey="price" name="Preço" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, cursor: 'pointer' }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

@@ -38,6 +38,7 @@ import { HistoricoFornecedoresTab } from "./HistoricoFornecedoresTab";
 import { HistoricoRegistrosTab } from "./HistoricoRegistrosTab";
 import { HistoricoSourcingTab } from "./HistoricoSourcingTab";
 import { HistoricoDrilldownModal } from "./HistoricoDrilldownModal";
+import { filterDrilldownByMonth } from "./drilldownFilter";
 import { SupplierIntelligenceConsole } from "@/components/compras/SupplierIntelligenceConsole";
 import { SourcingHistoryConsole } from "@/components/compras/SourcingHistoryConsole";
 
@@ -71,6 +72,23 @@ const HistoricoCompras = () => {
 
   const handleDrilldown = (type: "month" | "category" | "supplier", data: DrilldownData) => {
     setDrilldownType(type); setDrilldownData(data); setDrilldownOpen(true);
+  };
+
+  // Drill-down do grafico: o mes clicado abre o modal so com as compras daquele mes
+  // e daquele produto/fornecedor (antes ia a lista inteira, sem relacao com o clique).
+  const [drilldownRecords, setDrilldownRecords] = useState<typeof filteredPurchaseRecords | null>(null);
+  const handleDrilldownMonth = (
+    mesArquivo: string,
+    campo: "productId" | "supplierId",
+    id: string,
+    nome: string,
+  ) => {
+    setDrilldownRecords(filterDrilldownByMonth(filteredPurchaseRecords, mesArquivo, campo, id));
+    handleDrilldown(campo === "productId" ? "month" : "supplier", {
+      month: mesArquivo,
+      name: nome,
+      supplier: campo === "supplierId" ? nome : undefined,
+    });
   };
 
   const applyPeriodPreset = (preset: string) => {
@@ -381,6 +399,9 @@ const HistoricoCompras = () => {
             onSelectProduct={setSelectedProductId} 
             selectedProduct={selectedProduct} 
             productPurchases={productPurchases} 
+            onDrilldownMonth={(mes, id) =>
+              handleDrilldownMonth(mes, "productId", id, selectedProduct?.name ?? "")
+            }
           />
         </TabsContent>
 
@@ -391,6 +412,9 @@ const HistoricoCompras = () => {
             onSelectSupplier={setSelectedSupplierId} 
             selectedSupplier={selectedSupplier} 
             supplierPurchases={supplierPurchases} 
+            onDrilldownMonth={(mes, id) =>
+              handleDrilldownMonth(mes, "supplierId", id, selectedSupplier?.name ?? "")
+            }
           />
         </TabsContent>
 
@@ -419,7 +443,7 @@ const HistoricoCompras = () => {
       </Tabs>
       
       {ConfirmDialog}
-      <HistoricoDrilldownModal open={drilldownOpen} onOpenChange={setDrilldownOpen} drilldownType={drilldownType} drilldownData={drilldownData} drilldownRecords={filteredPurchaseRecords} />
+      <HistoricoDrilldownModal open={drilldownOpen} onOpenChange={setDrilldownOpen} drilldownType={drilldownType} drilldownData={drilldownData} drilldownRecords={drilldownRecords ?? filteredPurchaseRecords} />
     </div>
   );
 };
