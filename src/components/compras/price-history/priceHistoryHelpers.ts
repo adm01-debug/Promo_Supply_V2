@@ -55,7 +55,7 @@ export function usePriceHistoryAnalysis(
     const avgRecent = recent.reduce((s, c) => s + c.valor_unitario, 0) / recent.length;
     const avgOlder = older.reduce((s, c) => s + c.valor_unitario, 0) / older.length;
     const change = avgOlder > 0 ? ((avgRecent - avgOlder) / avgOlder) * 100 : 0;
-    return { avgRecent, avgOlder, change };
+    return { avgRecent, avgOlder, change, amostras: filtered.length };
   }, [filtered]);
 
   const monthlyEvolution = useMemo(() => {

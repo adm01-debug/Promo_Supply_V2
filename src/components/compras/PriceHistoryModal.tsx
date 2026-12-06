@@ -115,12 +115,12 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
                 <BarChart3 className="w-6 h-6 text-primary" />
               </div>
               <div className="flex flex-col">
-                <span>Inteligência de Preços Neural</span>
+                <span>Histórico de Preços</span>
                 <span className="text-xs text-muted-foreground font-normal">Análise estratégica de benchmark e sourcing competitivo.</span>
               </div>
             </DialogTitle>
             <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 gap-1 py-1">
-              <Sparkles className="w-3 h-3" /> IA de Elite
+              <Sparkles className="w-3 h-3" /> Análise de cotações
             </Badge>
           </div>
         </DialogHeader>
@@ -225,13 +225,13 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
                   <div className="h-8 w-8 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center">
                     <Info className="w-4 h-4" />
                   </div>
-                  <h4 className="font-bold text-sm">Volatilidade Neural</h4>
+                  <h4 className="font-bold text-sm">Volatilidade</h4>
                 </div>
                 <div className="text-2xl font-bold tracking-tight text-amber-600">
                   {Math.abs(trend.change) > 10 ? 'ALTA' : 'ESTÁVEL'}
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Confiança da análise: 94%
+                  {trend ? `Base: ${trend.amostras} cotações` : 'Base insuficiente (mín. 2 cotações)'}
                 </p>
               </Card>
             </div>
@@ -319,7 +319,7 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
                 <div className="flex flex-col items-center justify-center py-20 bg-muted/20 rounded-2xl border border-dashed border-border/60">
                   <BarChart3 className="w-12 h-12 text-muted-foreground/30 mb-4" />
                   <p className="text-muted-foreground font-medium">Dados insuficientes para análise temporal.</p>
-                  <p className="text-xs text-muted-foreground/70 mt-1">Mínimo de 2 períodos necessários para o Cronograma Neural.</p>
+                  <p className="text-xs text-muted-foreground/70 mt-1">Mínimo de 2 períodos necessários para o cronograma.</p>
                 </div>
               )}
             </TabsContent>
