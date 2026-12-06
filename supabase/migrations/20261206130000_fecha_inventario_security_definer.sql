@@ -166,8 +166,9 @@ begin
   end if;
 
   v_drift := public.scan_security_definer_drift();
-  v_added := jsonb_array_length(v_drift -> 'added');
-  v_removed := jsonb_array_length(v_drift -> 'removed');
+  -- scan_security_definer_drift() devolve added/removed como numero, nao como lista.
+  v_added := (v_drift ->> 'added')::integer;
+  v_removed := (v_drift ->> 'removed')::integer;
 
   if v_added <> 0 or v_removed <> 0 then
     raise exception 'inventario SECURITY DEFINER nao fechou: added=% removed=% | %',
