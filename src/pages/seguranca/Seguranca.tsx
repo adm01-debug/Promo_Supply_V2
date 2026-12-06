@@ -1,4 +1,4 @@
-import { Shield, Ban, ShieldCheck, Monitor, FileText, LogIn, Activity, Key, Settings, Lock, Fingerprint, Globe, KeyRound, Bell, GraduationCap, ShieldBan, MapPin, ShieldAlert } from 'lucide-react';
+import { Shield, Ban, ShieldCheck, Monitor, FileText, LogIn, Activity, Key, Settings, Lock, Fingerprint, Globe, KeyRound, Bell, GraduationCap, ShieldBan, MapPin, ShieldAlert, CalendarClock } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -15,6 +15,7 @@ import { SecurityLogsPanel } from '@/components/security/SecurityLogsPanel';
 import { LoginAttemptsPanel } from '@/components/security/LoginAttemptsPanel';
 import { RateLimitDashboard } from '@/components/security/RateLimitDashboard';
 import { PermissionMatrix } from '@/components/security/PermissionMatrix';
+import { SecretRotationPanel } from '@/components/security/SecretRotationPanel';
 import { PermissionGate } from '@/components/security/PermissionGate';
 import { PasskeyManager } from '@/components/security/PasskeyManager';
 import { NotificationSettingsPanel } from '@/components/notifications/NotificationSettingsPanel';
@@ -196,6 +197,12 @@ const Seguranca = () => {
                 <span className="hidden sm:inline">Permissões</span>
               </TabsTrigger>
             )}
+            {isAdmin && (
+              <TabsTrigger value="secret-rotation" className="flex items-center gap-2">
+                <CalendarClock className="w-4 h-4" />
+                <span className="hidden sm:inline">Segredos</span>
+              </TabsTrigger>
+            )}
             <TabsTrigger value="tours" className="flex items-center gap-2">
               <GraduationCap className="w-4 h-4" />
               <span className="hidden sm:inline">Tours</span>
@@ -326,6 +333,20 @@ const Seguranca = () => {
           {/* Permissions Matrix Tab */}
           <TabsContent value="permissions">
             <PermissionMatrix />
+          </TabsContent>
+
+          {/* Calendario de rotacao de segredos (nomes e datas, nunca valores) */}
+          <TabsContent value="secret-rotation">
+            {isAdmin ? (
+              <SecretRotationPanel />
+            ) : (
+              <Alert>
+                <AlertTitle>Acesso restrito</AlertTitle>
+                <AlertDescription>
+                  O calendário de rotação de segredos é visível apenas para administradores.
+                </AlertDescription>
+              </Alert>
+            )}
           </TabsContent>
 
 
