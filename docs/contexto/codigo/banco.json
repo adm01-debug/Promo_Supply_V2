@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 440,
+ "migrations": 441,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -332,7 +332,6 @@
   "simulate_scan_sla_loop",
   "sla_minutos_do_job",
   "solicitacao_retem_orcamento",
-  "suggest_unspsc_code",
   "sync_budget_on_payment",
   "system_alerts_severity_canonica",
   "tenant_in_my_group",

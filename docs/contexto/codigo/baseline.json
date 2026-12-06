@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3e68cc1b1de2e4436f0b6399c21221f7ca5c19b2",
+  "commit": "ec76239ef279aef90dbb614e44a9258c004bb84b",
   "branch": "main",
-  "data_commit": "2026-12-06T05:27:02-03:00",
+  "data_commit": "2026-12-06T05:33:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec76239",
+    "data": "2026-12-06",
+    "assunto": "chore(banco): remove suggest_unspsc_code, classificacao chumbada sem chamador (#841)"
+   },
    {
     "sha": "3e68cc1",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "c7f0228",
     "data": "2026-12-06",
     "assunto": "feat(auditoria): painel que prova se a trilha de auditoria foi adulterada (#805)"
-   },
-   {
-    "sha": "10068f9",
-    "data": "2026-12-05",
-    "assunto": "fix(compras): tipo do envio no calendario vem do pedido, nao do indice da lista (#791)"
    }
   ],
-  "arquivos_mudados_7d": 524,
+  "arquivos_mudados_7d": 525,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "arquivo": "AGENTS.md",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1837,
+  "arquivos_total": 1838,
   "arquivos_codigo": 1140,
   "linhas_codigo": 219957,
   "rotas": 59,
@@ -334,7 +334,7 @@
   "hooks": 99,
   "edge_functions": 42,
   "tabelas": 150,
-  "migrations": 440,
+  "migrations": 441,
   "cron_jobs": 82,
   "testes": 447,
   "workflows": 15,
