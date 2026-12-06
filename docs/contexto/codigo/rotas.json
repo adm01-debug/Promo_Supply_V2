@@ -5,7 +5,7 @@
   "urls": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 47,
+  "itens_menu": 48,
   "lazy": 80
  },
  "urls": [
@@ -2685,6 +2685,18 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/features/layout/components/AppSidebar.tsx",
    "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Portal do Fornecedor",
+   "destino": "/portal-fornecedor",
+   "grupo": "Fornecedores",
+   "papeis": [
+    "admin",
+    "supplier"
+   ],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/portal-fornecedor/PortalFornecedor.tsx"
   },
   {
    "rotulo": "Qualificação",

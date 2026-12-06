@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d9879c54f1` · branch `main` · 2026-12-06 14:38 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `265d5c7a59` · branch `main` · 2026-12-06 15:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2798,7 +2798,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4597 testes em 386 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4602 testes em 386 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2929,6 +2929,7 @@ _nenhum item encontrado_
 | `supabase/functions/scim-v2/auth.test.ts` | 12 | timingSafeEqual: iguais e diferentes · sha256Hex e estavel e distingue tokens · token global correto passa quando a tabela de tenants esta vazia · token global correto passa mesmo com hashes de tenant presentes … |
 | `tests-e2e/xbz-network-panel.spec.ts` | 12 | Painel de rede XBZ · amostra insuficiente mantém estado neutro de coleta · economia abaixo do mínimo dispara o alerta automático · economia entre o mínimo e a meta exibe atenção sem alerta … |
 | `src/components/accessibility/__tests__/reducaoMovimento.test.tsx` | 11 | o interruptor Reduzir movimento chega no framer-motion · com o app recem-aberto o framer-motion usa o padrao (sem forcar reducao) · ligar o switch no painel muda o app inteiro na hora, sem recarregar · desligar o switch devolve a animacao do sistema … |
+| `src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts` | 11 | QA-016/017 — menu e rota exigem o mesmo papel · AppRoutes.tsx usa as constantes do modulo compartilhado, nao copias locais · o menu consome PAPEIS_POR_HREF no filtro de visibilidade · toda rota guardada que o menu oferece tem os mesmos papeis no mapa … |
 | `src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx` | 11 | useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso · approveStep com 0 linhas afetadas retorna false e nao comemora · approveStep com linha afetada registra a aprovacao · aprovar etapa fora de ordem e recusado e nao fecha o workflow … |
 | `src/lib/__tests__/unicidadeCadastro.test.ts` | 11 | unicidadeCadastro (VAL-09) · normaliza CNPJ mascarado para digitos · cita o fornecedor dono do CNPJ quando o nome e conhecido · explica o codigo de centro de custo com e sem o nome do dono … |
 | `src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx` | 11 | Cotacao - abre a solicitacao do link (QA J2-18/J2-19) · pede a solicitacao do link ao servidor, mesmo fora da primeira pagina · respeita o :id da rota /cotacao/:id · sem id nenhum pede para escolher, em vez de cotar a mais recente … |
@@ -3011,7 +3012,6 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx` | 6 | KanbanBoard — entrega só pelo Recebimento · não grava nada quando o card é arrastado para a coluna de entrega · marca a coluna como somente leitura na interface · continua gravando nas outras colunas … |
 | `src/components/compras/__tests__/pendingApprovalsEstados.test.tsx` | 6 | PendingApprovalsList - falha e carga nao viram  · mostra o erro da consulta em vez de  · o botao de nova tentativa refaz as duas buscas da tela · enquanto carrega, nao afirma que nao ha nada pendente … |
 | `src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx` | 6 | PedidoMobileCard - cartao acessivel pelo teclado (etapa 235) · o cartao expoe papel de botao, nome e entra na tabulacao · Enter abre os detalhes · espaco abre os detalhes … |
-| `src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts` | 6 | QA-016/017 — menu e rota exigem o mesmo papel · AppRoutes.tsx usa as constantes do modulo compartilhado, nao copias locais · o menu consome PAPEIS_POR_HREF no filtro de visibilidade · toda rota guardada que o menu oferece tem os mesmos papeis no mapa … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx` | 6 | usePedidos - exclusao so em pedido pendente ou cancelado · bulkDelete manda o filtro de status junto com os ids · bulkDelete sem nenhuma linha removida falha e explica o motivo · bulkDelete parcial avisa quantos ficaram de fora e nao comemora … |
 | `src/hooks/__tests__/useCotacoesDevolucoes.paginacao.test.tsx` | 6 | useDevolucoes · paginacao (PERF-01 / etapa 212) · sem  · com  · useCotacoes · paginacao (PERF-01 / etapa 212) … |
 | `src/hooks/__tests__/usePagamentos.exclusao.test.tsx` | 6 | usePagamentos - exclusao guardada pelo historico · recusa excluir pagamento que tem historico de alteracao · bulkDelete exclui so os pagamentos sem historico e avisa · bulkDelete com todo o lote com historico nao apaga nada … |

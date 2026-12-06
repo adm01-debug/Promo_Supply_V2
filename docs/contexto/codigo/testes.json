@@ -1247,11 +1247,11 @@
   {
    "arquivo": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
    "tipo": "unit",
-   "linhas": 102,
+   "linhas": 147,
    "testa": [
     "src/routes/papeisPorRota.ts"
    ],
-   "casos": 5
+   "casos": 10
   },
   {
    "arquivo": "src/features/layout/components/__tests__/AdvancedSearch.atalho.test.tsx",

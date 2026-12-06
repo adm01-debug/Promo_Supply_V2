@@ -967,7 +967,15 @@
    "/privacidade",
    "/termos"
   ],
-  "menu_com_papeis": [],
+  "menu_com_papeis": [
+   {
+    "rotulo": "Portal do Fornecedor",
+    "papeis": [
+     "admin",
+     "supplier"
+    ]
+   }
+  ],
   "tabelas_sem_rls": [
    "zz_prova_sem_pk_20261206"
   ]

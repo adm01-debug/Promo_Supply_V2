@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(nav): Portal do Fornecedor passa a aparecer no menu (#854)",
    "feat(admin): detalhe do alerta mostra o SQL e o conselho do scanner (#853)",
    "fix(db): alerta de FK para de sugerir CASCADE para tudo (#852)",
    "fix(admin): card \"Recentes do mesmo tipo\" filtra pelo tipo do alerta (#851)",
-   "fix(db): vigilancia de tabela sem chave primaria volta a poder gravar (#850)",
-   "fix(db): alerta de FK sem cascata agrupado por gravidade (#849)"
+   "fix(db): vigilancia de tabela sem chave primaria volta a poder gravar (#850)"
   ]
  },
  "pr_template": null,

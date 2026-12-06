@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d9879c54f1529c80f0de09905df1f2d7c5753818",
+  "commit": "265d5c7a596c19eb1f408f8938e0597670dc8bd2",
   "branch": "main",
-  "data_commit": "2026-12-06T11:38:03-03:00",
+  "data_commit": "2026-12-06T12:16:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "265d5c7",
+    "data": "2026-12-06",
+    "assunto": "fix(nav): Portal do Fornecedor passa a aparecer no menu (#854)"
+   },
    {
     "sha": "d9879c5",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "aa62bad",
     "data": "2026-12-06",
     "assunto": "fix(banco): gatilho compartilhado para de quebrar INSERT em 64 tabelas (#827)"
-   },
-   {
-    "sha": "5eb0359",
-    "data": "2026-12-06",
-    "assunto": "fix(alertas): resolve_alert grava trilha em security_logs e para de quebrar (#823)"
    }
   ],
-  "arquivos_mudados_7d": 537,
+  "arquivos_mudados_7d": 538,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 122
+    "mudancas": 121
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 59
+    "mudancas": 62
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 122
+    "mudancas": 121
    },
    {
     "arquivo": "AGENTS.md",
@@ -324,11 +324,11 @@
  "contagens": {
   "arquivos_total": 1848,
   "arquivos_codigo": 1141,
-  "linhas_codigo": 220506,
+  "linhas_codigo": 220572,
   "rotas": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 47,
+  "itens_menu": 48,
   "modulos": 90,
   "componentes": 341,
   "hooks": 99,
@@ -440,7 +440,7 @@
   },
   "src/features": {
    "arquivos": 114,
-   "linhas": 14612
+   "linhas": 14667
   },
   "src/hooks": {
    "arquivos": 127,
@@ -468,7 +468,7 @@
   },
   "src/routes": {
    "arquivos": 2,
-   "linhas": 259
+   "linhas": 270
   },
   "src/schemas": {
    "arquivos": 2,

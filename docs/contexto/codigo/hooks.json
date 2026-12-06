@@ -449,7 +449,7 @@
    "hooks_exportados": [
     "useCommandPalette"
    ],
-   "linhas": 386,
+   "linhas": 393,
    "dominio": "features/layout",
    "tabelas": [],
    "rpcs": [],

@@ -2088,7 +2088,7 @@
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 14,
-   "linhas": 5387,
+   "linhas": 5397,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5883,7 +5883,9 @@
    "arquivos": 2,
    "testes": 2,
    "linhas": 574,
-   "itens_menu": [],
+   "itens_menu": [
+    "Portal do Fornecedor"
+   ],
    "telas": [
     "/portal-fornecedor"
    ],
@@ -6591,7 +6593,7 @@
    "modulo": "routes",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 259,
+   "linhas": 270,
    "itens_menu": [
     "Fornec.",
     "Aprovações",

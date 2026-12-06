@@ -3837,7 +3837,7 @@
     "MobileSidebarTrigger"
    ],
    "export_default": null,
-   "linhas": 530,
+   "linhas": 533,
    "dominio": "features/layout",
    "hooks_locais": [
     "useAuth",
@@ -3913,7 +3913,7 @@
     "CommandPalette"
    ],
    "export_default": "CommandPalette",
-   "linhas": 386,
+   "linhas": 393,
    "dominio": "features/layout",
    "hooks_locais": [
     "useAuth",

@@ -1832,7 +1832,8 @@
    "src/features/auth/index.ts",
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useKeyboardShortcuts.ts",
-   "src/hooks/useSidebarBadges.ts"
+   "src/hooks/useSidebarBadges.ts",
+   "src/routes/papeisPorRota.ts"
   ],
   "src/features/layout/components/GuidedBuyingAssistant.tsx": [
    "src/components/ui/button.tsx",
