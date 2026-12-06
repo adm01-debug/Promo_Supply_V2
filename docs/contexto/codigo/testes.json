@@ -2503,11 +2503,11 @@
   {
    "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
    "tipo": "unit",
-   "linhas": 247,
+   "linhas": 272,
    "testa": [
     "src/pages/admin/alertRunbooks.ts"
    ],
-   "casos": 31
+   "casos": 34
   },
   {
    "arquivo": "src/pages/admin/__tests__/cronHeartbeats.test.ts",

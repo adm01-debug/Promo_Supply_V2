@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "security(banco): cron das duas rotinas de seguranca que nunca rodavam (#835)",
    "security(banco): revoga grants do papel anon em todas as tabelas de public (#834)",
    "fix(banco): updated_at confiavel em 17 tabelas e scanner sem falso positivo (#833)",
    "fix(alertas): runbook para os 17 tipos que os scanners de saude geram (#831)",
-   "chore(banco): agenda os 13 scanners de saude de hora em hora (#830)",
-   "fix(banco): gatilho compartilhado para de quebrar INSERT em 64 tabelas (#827)"
+   "chore(banco): agenda os 13 scanners de saude de hora em hora (#830)"
   ]
  },
  "pr_template": null,

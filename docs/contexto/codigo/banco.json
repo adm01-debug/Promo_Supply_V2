@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 435,
+ "migrations": 436,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1702,9 +1702,19 @@
    "migration": "20260712194304_ad9d9443-9507-4e9f-8751-193ff290401e.sql"
   },
   {
+   "nome": "secret-rotation-due-daily",
+   "agenda": "53 5 * * *",
+   "migration": "20261206090000_cron_vigilancia_de_seguranca.sql"
+  },
+  {
    "nome": "security_definer_drift_quarterly",
    "agenda": "0 4 1 1,4,7,10 *",
    "migration": "20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql"
+  },
+  {
+   "nome": "security-definer-drift-daily",
+   "agenda": "23 5 * * *",
+   "migration": "20261206090000_cron_vigilancia_de_seguranca.sql"
   },
   {
    "nome": "sla-alert-check",

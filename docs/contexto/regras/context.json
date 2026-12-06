@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "cbaa3d311a85c733e6889e2a43606beab75028db",
+  "sha": "89b51de4820edb89cee2789c2003c90714490be7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 07:48 UTC",
-  "files_total": 1833,
-  "code_files": 1656,
-  "code_lines": 267595,
+  "generated_at": "2026-12-06 07:56 UTC",
+  "files_total": 1834,
+  "code_files": 1657,
+  "code_lines": 267816,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f8db72dbdf838c7f",
+ "facts_hash": "16796612d49d1bd5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 514,
+   ".sql": 515,
    ".tsx": 514,
    ".mjs": 71,
    ".py": 5,
@@ -21109,7 +21109,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql",
+    "src": "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_added int := 0; v_removed int := 0; v_added_list text[]; v_removed_list text[]; v_started timestamptz := clock_timestamp(); BEGIN WITH current_sd AS ( SELECT n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS sig FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public' AND p.prosecdef = true ), added AS ( SELECT sig FROM current_sd WHERE sig NOT IN (SELECT function_signature FROM public.security_definer_baseline) ) SELECT count(*), array_agg(sig) INTO v_added, v_added_list FROM added; WITH current_sd AS ( SELECT n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS sig FROM …",
@@ -27297,6 +27297,7 @@
    "supabase/migrations/20261206065000_cron_run_all_health_scans.sql",
    "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
    "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql",
+   "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -37776,7 +37777,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 45815,
+   "lines": 45853,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -38383,8 +38384,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 435,
-   "lines": 41834,
+   "files": 436,
+   "lines": 42017,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -74895,6 +74896,22 @@
     "name": "tipo desconhecido continua caindo no genérico"
    },
    {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "getRunbook no alerta de drift de SECURITY DEFINER"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "tem runbook proprio, nao o genérico"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "os passos citam o baseline e a funcao que gera o alerta"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "o sintoma diz de onde vem o alerta e como ele se repete"
+   },
+   {
     "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
     "name": "inteiro"
    },
@@ -88382,7 +88399,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql",
+    "src": "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_added int := 0; v_removed int := 0; v_added_list text[]; v_removed_list text[]; v_started timestamptz := clock_timestamp(); BEGIN WITH current_sd AS ( SELECT n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS sig FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public' AND p.prosecdef = true ), added AS ( SELECT sig FROM current_sd WHERE sig NOT IN (SELECT function_signature FROM public.security_definer_baseline) ) SELECT count(*), array_agg(sig) INTO v_added, v_added_list FROM added; WITH current_sd AS ( SELECT n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS sig FROM …",
@@ -124459,7 +124476,7 @@
   },
   "src/pages/admin/alertRunbooks.ts": {
    "path": "src/pages/admin/alertRunbooks.ts",
-   "lines": 322,
+   "lines": 335,
    "exports": [
     "type Runbook",
     "function getRunbook"
@@ -124589,7 +124606,7 @@
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
    "path": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-   "lines": 247,
+   "lines": 272,
    "is_test": true,
    "errors": [
     ");\n    expect(result.title).toBe("
@@ -124631,7 +124648,11 @@
     "apelido reaproveita o runbook antigo em vez de duplicar texto",
     "o passo de FK sem indice cita a funcao que existe de verdade",
     "slot de replicacao e lag de replica nao compartilham runbook",
-    "tipo desconhecido continua caindo no genérico"
+    "tipo desconhecido continua caindo no genérico",
+    "getRunbook no alerta de drift de SECURITY DEFINER",
+    "tem runbook proprio, nao o genérico",
+    "os passos citam o baseline e a funcao que gera o alerta",
+    "o sintoma diz de onde vem o alerta e como ele se repete"
    ]
   },
   "src/pages/admin/__tests__/cronHeartbeats.test.ts": {
@@ -139822,6 +139843,10 @@
    "path": "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql",
    "lines": 85
   },
+  "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql": {
+   "path": "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
+   "lines": 183
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140399,10 +140424,21 @@
   }
  },
  "git": {
-  "sha": "cbaa3d311a85c733e6889e2a43606beab75028db",
+  "sha": "89b51de4820edb89cee2789c2003c90714490be7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "89b51de",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "security(banco): cron das duas rotinas de seguranca que nunca rodavam (#835)",
+    "files": [
+     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+     "src/pages/admin/alertRunbooks.ts",
+     "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql"
+    ]
+   },
    {
     "sha": "cbaa3d3",
     "date": "2026-12-06",
@@ -140827,25 +140863,16 @@
     "files": [
      "src/components/compras/RiskHeatMap.tsx"
     ]
-   },
-   {
-    "sha": "6e7ee2a",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): botao notificar dos itens urgentes avisa o comprador de verdade (#779)",
-    "files": [
-     "src/components/compras/UrgentItemsList.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    2
+    3
    ],
    [
     "src/pages/admin/alertRunbooks.ts",
-    2
+    3
    ],
    [
     "src/components/compras/SourcingHistoryConsole.tsx",
