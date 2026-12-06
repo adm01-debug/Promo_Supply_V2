@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -6,7 +7,14 @@ import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import type { SupplierAlertConfig } from '@/stores/slaSettingsStore';
+import { supabase } from '@/integrations/supabase/client';
 
+/**
+ * Lista de referência usada apenas enquanto a consulta de fornecedores está
+ * carregando. A tela sempre prefere os fornecedores ativos cadastrados no banco,
+ * para que nome e id batam com os pedidos reais (antes a lista era fixa e um
+ * fornecedor novo não aparecia, nem o alerta dele podia ser configurado).
+ */
 export const KNOWN_SUPPLIERS = [
   { id: 'xbz', name: 'XBZ Brindes' },
   { id: 'tech', name: 'Tech Brindes' },
@@ -28,6 +36,32 @@ export const SupplierThresholdConfig = ({
   onConfigChange,
 }: SupplierThresholdConfigProps) => {
   const [isOpen, setIsOpen] = useState(false);
+
+  const { data: fornecedoresDb = [] } = useQuery({
+    queryKey: ['sla-settings-fornecedores-ativos'],
+    enabled: isOpen,
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('fornecedores')
+        .select('id, nome_fantasia, razao_social')
+        .eq('status', 'ativo')
+        .order('nome_fantasia', { ascending: true });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const fornecedores = useMemo(
+    () =>
+      fornecedoresDb.length > 0
+        ? fornecedoresDb.map((f) => ({
+            id: f.id,
+            name: f.nome_fantasia || f.razao_social || 'Fornecedor sem nome',
+          }))
+        : KNOWN_SUPPLIERS,
+    [fornecedoresDb],
+  );
 
   const getSupplierConfig = (supplierId: string): SupplierAlertConfig | undefined => {
     return supplierConfigs.find((c) => c.supplierId === supplierId);
@@ -83,7 +117,7 @@ export const SupplierThresholdConfig = ({
         <p className="text-xs text-muted-foreground mb-3">
           Configure thresholds individuais ou desative alertas para fornecedores específicos
         </p>
-        {KNOWN_SUPPLIERS.map((supplier) => {
+        {fornecedores.map((supplier) => {
           const config = getSupplierConfig(supplier.id);
           const isEnabled = config?.enabled !== false;
           const customThreshold = config?.customThreshold;
