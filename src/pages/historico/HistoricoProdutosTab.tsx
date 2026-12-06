@@ -16,6 +16,8 @@ interface Props {
   onSelectProduct: (id: string) => void;
   selectedProduct: ProductHistory | undefined;
   productPurchases: PurchaseRecord[];
+  /** Abre o detalhamento das compras do mes clicado no grafico de evolucao de preco. */
+  onDrilldownMonth?: (productId: string, productName: string, month?: string) => void;
 }
 
 const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
@@ -34,7 +36,7 @@ const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<V
   );
 };
 
-export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSelectProduct, selectedProduct, productPurchases }: Props) => (
+export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSelectProduct, selectedProduct, productPurchases, onDrilldownMonth }: Props) => (
   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <Card className="lg:col-span-1 p-0">
       <div className="p-4 border-b border-border">
@@ -81,24 +83,34 @@ export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSe
             <div className="p-3 rounded-lg bg-success/10"><p className="text-xs text-success">Menor Preço</p><p className="text-lg font-bold text-success">{formatCurrency(selectedProduct.minPrice)}</p></div>
             <div className="p-3 rounded-lg bg-destructive/10"><p className="text-xs text-destructive">Maior Preço</p><p className="text-lg font-bold text-destructive">{formatCurrency(selectedProduct.maxPrice)}</p></div>
             <div className="p-3 rounded-lg bg-muted/50"><p className="text-xs text-muted-foreground">Qtd. Total</p><p className="text-lg font-bold text-foreground">{selectedProduct.totalQuantity.toLocaleString("pt-BR")}</p></div>
-            <div className="p-3 rounded-lg bg-primary/5 border border-primary/10">
-              <p className="text-[10px] text-primary font-bold uppercase">Benchmark IA</p>
-              <div className="flex items-center justify-between">
-                <p className="text-lg font-bold text-primary">{formatCurrency((selectedProduct.avgPrice * 0.95))}</p>
-                <Sparkles className="w-3 h-3 text-primary animate-pulse" />
-              </div>
-            </div>
           </div>
           {selectedProduct.priceHistory.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-primary" />Evolução de Preço</h3>
+              <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-primary" />Evolução de Preço <span className="text-xs font-normal text-muted-foreground">(clique em um ponto para ver as compras daquele mês)</span></h3>
               <ResponsiveContainer width="100%" height={200}>
                 <LineChart data={selectedProduct.priceHistory}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
                   <XAxis dataKey="date" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
                   <YAxis tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} tickFormatter={(v) => formatCurrencyCompact(Number(v))} />
                   <Tooltip content={<CustomTooltip />} />
-                  <Line type="monotone" dataKey="price" name="Preço" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4 }} />
+                  <Line
+                    type="monotone"
+                    dataKey="price"
+                    name="Preço"
+                    stroke="hsl(var(--primary))"
+                    strokeWidth={2}
+                    dot={{ r: 4 }}
+                    activeDot={(dotProps: { cx?: number; cy?: number }) => (
+                      <circle
+                        cx={dotProps.cx}
+                        cy={dotProps.cy}
+                        r={6}
+                        fill="hsl(var(--primary))"
+                        className="cursor-pointer"
+                        onClick={() => onDrilldownMonth?.(selectedProduct.id, selectedProduct.name, (dotProps as { payload?: { date?: string } }).payload?.date)}
+                      />
+                    )}
+                  />
                 </LineChart>
               </ResponsiveContainer>
             </div>
