@@ -5637,6 +5637,131 @@ export type Database = {
         }
         Relationships: []
       }
+      signature_records: {
+        Row: {
+          content_sha256: string
+          created_at: string
+          id: string
+          ip_address: string | null
+          request_id: string
+          signature_png: string
+          signed_by: string | null
+          signer_email: string | null
+          signer_name: string | null
+          tenant_id: string
+          user_agent: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          content_sha256: string
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          request_id: string
+          signature_png: string
+          signed_by?: string | null
+          signer_email?: string | null
+          signer_name?: string | null
+          tenant_id: string
+          user_agent?: string | null
+        }
+        Update: {
+          content_sha256?: string
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          request_id?: string
+          signature_png?: string
+          signed_by?: string | null
+          signer_email?: string | null
+          signer_name?: string | null
+          tenant_id?: string
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "signature_records_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "signature_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "signature_records_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      signature_requests: {
+        Row: {
+          contract_id: string | null
+          created_at: string
+          document_name: string
+          document_type: string
+          expires_at: string
+          id: string
+          message: string | null
+          requested_by: string | null
+          signed_at: string | null
+          signer_email: string
+          signer_name: string | null
+          status: string
+          tenant_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          contract_id?: string | null
+          created_at?: string
+          document_name: string
+          document_type?: string
+          expires_at?: string
+          id?: string
+          message?: string | null
+          requested_by?: string | null
+          signed_at?: string | null
+          signer_email: string
+          signer_name?: string | null
+          status?: string
+          tenant_id: string
+          updated_at?: string
+        }
+        Update: {
+          contract_id?: string | null
+          created_at?: string
+          document_name?: string
+          document_type?: string
+          expires_at?: string
+          id?: string
+          message?: string | null
+          requested_by?: string | null
+          signed_at?: string | null
+          signer_email?: string
+          signer_name?: string | null
+          status?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "signature_requests_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "signature_requests_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       solicitacoes: {
         Row: {
           anexos: Json | null
@@ -7302,6 +7427,7 @@ export type Database = {
           status: Database["public"]["Enums"]["tenant_status"]
           uf: string | null
           updated_at: string
+          xbz_last_sync_at: string | null
         }
         ComputedFields: never
         Insert: {
@@ -7328,6 +7454,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["tenant_status"]
           uf?: string | null
           updated_at?: string
+          xbz_last_sync_at?: string | null
         }
         Update: {
           cnpj?: string | null
@@ -7353,6 +7480,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["tenant_status"]
           uf?: string | null
           updated_at?: string
+          xbz_last_sync_at?: string | null
         }
         Relationships: [
           {
@@ -8229,6 +8357,31 @@ export type Database = {
           },
         ]
       }
+      xbz_api_cache: {
+        Row: {
+          body: string | null
+          created_at: string
+          error: string | null
+          req_id: number
+          status: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string | null
+          created_at?: string
+          error?: string | null
+          req_id: number
+          status?: number | null
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          error?: string | null
+          req_id?: number
+          status?: number | null
+        }
+        Relationships: []
+      }
       xbz_carrinho_log: {
         Row: {
           action: string
@@ -8613,6 +8766,17 @@ export type Database = {
           moved_rows: number
         }[]
       }
+      assinar_documento: {
+        Args: {
+          p_content_sha256: string
+          p_ip?: string
+          p_request_id: string
+          p_signature_png: string
+          p_signer_name?: string
+          p_user_agent?: string
+        }
+        Returns: string
+      }
       audit_log_conteudo_canonico: {
         Args: {
           r: Omit<
@@ -8810,6 +8974,10 @@ export type Database = {
         Args: { _month: string }
         Returns: undefined
       }
+      expirar_solicitacoes_assinatura: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       find_approval_rule: {
         Args: { p_categoria_id?: string; p_valor: number }
         Returns: string
@@ -8918,6 +9086,7 @@ export type Database = {
           delegation_id: string
         }[]
       }
+      get_email_lockout_status: { Args: { _email: string }; Returns: Json }
       get_failed_login_count: {
         Args: { _email: string; _minutes?: number }
         Returns: number
@@ -8941,6 +9110,15 @@ export type Database = {
       get_pedidos_kpis: {
         Args: { p_empresa_ids?: string[]; p_organization_id: string }
         Returns: Json
+      }
+      get_solicitacoes_compradores: {
+        Args: { p_ids: string[] }
+        Returns: {
+          comprador_id: string
+          comprador_nome: string
+          solicitacao_id: string
+          tenant_id: string
+        }[]
       }
       get_solicitacoes_kpis: {
         Args: { p_empresa_ids?: string[]; p_organization_id: string }
@@ -9437,10 +9615,16 @@ export type Database = {
         }[]
       }
       verify_xbz_cron_key: { Args: { _key: string }; Returns: boolean }
+      xbz_api_body: {
+        Args: { _from: number; _len: number; _req_id: number }
+        Returns: string
+      }
+      xbz_api_cache_put: { Args: { _req_id: number }; Returns: boolean }
       xbz_api_enqueue: { Args: { _url: string }; Returns: number }
       xbz_api_result: { Args: { _req_id: number }; Returns: Json }
       xbz_cron_key_get: { Args: Record<PropertyKey, never>; Returns: string }
       xbz_sync_watchdog: { Args: Record<PropertyKey, never>; Returns: Json }
+      xbz_test_probe: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "coordinator" | "buyer" | "finance" | "viewer"
