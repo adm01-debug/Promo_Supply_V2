@@ -5,6 +5,8 @@ vi.mock('react', () => ({
   useState: vi.fn((v: unknown) => [v, vi.fn()]),
   forwardRef: (fn: unknown) => fn,
 }));
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn() } }));
+vi.mock('@tanstack/react-query', () => ({ useQuery: () => ({ data: [] }) }));
 vi.mock('@/stores/slaSettingsStore', () => ({
   useSLASettingsStore: vi.fn(() => ({ supplierConfigs: [], updateSupplierConfig: vi.fn() })),
 }));
