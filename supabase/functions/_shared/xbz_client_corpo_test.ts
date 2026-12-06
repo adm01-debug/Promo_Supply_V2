@@ -7,7 +7,7 @@
  * gravacao explicita via `xbz_api_cache_put` quando a resposta publicada ainda
  * nao esta no cache, e id do pg_net normalizado antes de ir como `_req_id`.
  */
-import { assert, assertMatch, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { assert, assertMatch, assertNotMatch, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 
 const fonte = Deno.readTextFileSync(new URL('./xbz_client.ts', import.meta.url));
 
@@ -46,6 +46,11 @@ Deno.test('resposta publicada e ainda fora do cache e gravada pela edge', () => 
   const laco = trecho('while (Date.now() < deadline)', 'if (!payload)');
   assertMatch(laco, /persistBody\(reqId\)/, 'o laco nao grava a resposta no cache');
   assertMatch(laco, /!current\.length/, 'a decisao de gravar ignora o tamanho do corpo');
+  // O ramo "publicado e ainda nao gravado" de `xbz_api_result` devolve
+  // `status: null, length: 0`. Exigir status aqui matava a gravacao e toda
+  // sync terminava em 502 "sem resposta" com a XBZ respondendo 200.
+  assertNotMatch(laco, /current\.status != null/, 'a gravacao ignora o ramo publicado-sem-status');
+  assertNotMatch(laco, /semCorpoNoCache =[^;]*current\.status/, 'a gravacao volta a exigir status preenchido');
   const put = trecho('async function persistBody', '\n}\n');
   assertMatch(put, /rpc\("xbz_api_cache_put"/, 'persistBody nao chama xbz_api_cache_put');
   assertMatch(put, /res\.data === true/, 'persistBody nao confere o retorno da gravacao');
