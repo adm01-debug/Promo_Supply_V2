@@ -146,7 +146,7 @@ describe("aba de monitoramento de workflows lê o banco", () => {
     expect(screen.getAllByText("Aprovação - coordinator").length).toBe(5);
     expect(screen.getByText("2")).toBeTruthy();
     expect(screen.getByText("1")).toBeTruthy();
-    expect(screen.getAllByText("3").length).toBe(1);
+    expect(screen.queryByText("3")).toBeNull();
     expect(screen.getAllByText("Aprovação de Pedido Padrão").length).toBeGreaterThan(1);
     expect(screen.getAllByText("Aprovação de Cotação").length).toBeGreaterThan(1);
     expect(screen.getAllByText(/instância mais antiga desta etapa iniciada/).length).toBe(2);
