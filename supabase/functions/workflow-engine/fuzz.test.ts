@@ -50,7 +50,22 @@ async function isSupabaseReachable(): Promise<boolean> {
   }
 }
 
-const SUPABASE_AVAILABLE = await isSupabaseReachable();
+// Guard: `isSupabaseReachable` sozinho nao basta no CI. O step "Run Deno Tests" exporta
+// VITE_SUPABASE_URL com fallback `http://localhost:54321` quando o secret nao chega, e nesse
+// endereco quem responde e' um proxy local do runner: `OPTIONS` devolve 200 (lido como
+// "ambiente no ar") e o `POST` do segundo teste devolve HTML, que morre em `res.json()` com
+// SyntaxError. Com QA_USER_EMAIL/PASSWORD cadastrados o primeiro teste tambem deixa de ser
+// pulado e falha no login. Resultado medido no run 47567914407: job vermelho sem nenhum
+// defeito no codigo. So vale rodar contra projeto Supabase de verdade.
+const PROJETO_SUPABASE_REAL = (() => {
+  try {
+    return new URL(SUPABASE_URL).hostname.endsWith(".supabase.co");
+  } catch {
+    return false;
+  }
+})();
+
+const SUPABASE_AVAILABLE = PROJETO_SUPABASE_REAL && (await isSupabaseReachable());
 
 if (!SUPABASE_AVAILABLE) {
   console.log("::warning::workflow-engine: edge nao responde ao OPTIONS -- testes de integracao pulados");

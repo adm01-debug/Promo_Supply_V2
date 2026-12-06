@@ -16,8 +16,6 @@ interface Props {
   onSelectSupplier: (id: string) => void;
   selectedSupplier: SupplierHistory | undefined;
   supplierPurchases: PurchaseRecord[];
-  /** Abre o detalhamento das compras do mes clicado no grafico de volume mensal. */
-  onDrilldownMonth?: (supplierId: string, supplierName: string, monthKey?: string) => void;
 }
 
 const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
@@ -36,7 +34,7 @@ const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<V
   );
 };
 
-export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId, onSelectSupplier, selectedSupplier, supplierPurchases, onDrilldownMonth }: Props) => (
+export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId, onSelectSupplier, selectedSupplier, supplierPurchases }: Props) => (
   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <Card className="lg:col-span-1 p-0">
       <div className="p-4 border-b border-border">
@@ -103,14 +101,7 @@ export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId
                   <XAxis dataKey="month" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
                   <YAxis tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
                   <Tooltip content={<CustomTooltip />} />
-                  <Bar
-                    dataKey="value"
-                    name="Valor (R$)"
-                    fill="hsl(var(--primary))"
-                    radius={[4, 4, 0, 0]}
-                    className="cursor-pointer"
-                    onClick={(barData) => onDrilldownMonth?.(selectedSupplier.id, selectedSupplier.name, (barData as unknown as { monthKey?: string }).monthKey)}
-                  />
+                  <Bar dataKey="value" name="Valor (R$)" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

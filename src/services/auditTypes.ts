@@ -10,7 +10,8 @@ export type AuditActionType =
   | 'logout' 
   | 'approve' 
   | 'reject' 
-  | 'cancel';
+  | 'cancel'
+  | 'block';
 
 export type AuditEntityType = 
   | 'solicitacao' 

@@ -5,6 +5,8 @@ import { resolverTenantId } from '@/lib/tenant';
 import { toast } from '@/lib/feedbackToast';
 import { logger } from '@/lib/logger';
 import { useWorkflowDLQ } from './useWorkflowDLQ';
+import { resolverAprovadoresRegra } from './approvalAprovadores';
+import { useCallbackSemAlcada } from './useAlcadaSemRegra';
 import { useApprovalRules } from './useApprovalRules';
 import { useApprovalHistory } from './useApprovalHistory';
 import type { Database } from '@/integrations/supabase/types';
@@ -72,6 +74,7 @@ export const useApprovalWorkflow = () => {
   const rulesApi = useApprovalRules();
   const historyApi = useApprovalHistory();
   const { pushToDLQ, dlqEntries, retryableEntries, retryEntry, removeEntry, clearDLQ } = useWorkflowDLQ();
+  const { registrarSemAlcada } = useCallbackSemAlcada();
 
   // Stable refs to rulesApi methods (rulesApi object literal is rebuilt each render
   // — including it in a useEffect dep array triggers an infinite re-run).
@@ -243,6 +246,12 @@ async function anexarSolicitantes(
         if (!fromDLQ) {
           pushToDLQ('create_workflow', { solicitacaoId, valor, categoriaId, organizationId, userId: user?.id }, motivo);
         }
+        // Fica pendente em /aprovacoes para o admin criar a regra e reprocessar
+        // sem depender do localStorage do navegador que criou a solicitacao.
+        await registrarSemAlcada({
+          solicitacaoId, valor, categoriaId, organizationId: organizationId!,
+          tenantId: resolverTenantId(tenantId, organizationId), userId: user?.id, motivo,
+        });
         toast.error(
           `${motivo}. A solicitação segue SEM aprovação de alçada — reprocesse em Aprovações depois de cadastrar a regra.`,
         );
@@ -311,14 +320,17 @@ async function anexarSolicitantes(
       }
 
       if (rule) {
-        for (let i = 0; i < rule.aprovadores.length; i++) {
-          const aprovador = rule.aprovadores[i];
-          if (aprovador.user_id === ccManagerId) continue;
-          const effective = delegacaoDe(aprovador.user_id);
-          const effectiveId = effective?.approver_id || aprovador.user_id;
+        // Regra com `id` no lugar de `user_id` (gravada por SQL/backfill) gerava
+        // etapa com aprovador nulo: o workflow existia e ninguem aprovava.
+        const idsAprovadores = resolverAprovadoresRegra(rule);
+        for (let i = 0; i < idsAprovadores.length; i++) {
+          const aprovadorId = idsAprovadores[i];
+          if (aprovadorId === ccManagerId) continue;
+          const effective = delegacaoDe(aprovadorId);
+          const effectiveId = effective?.approver_id || aprovadorId;
           steps.push({
-            workflow_id: typedWorkflow.id, etapa: stepCounter++, aprovador_id: aprovador.user_id,
-            aprovador_efetivo_id: effectiveId !== aprovador.user_id ? effectiveId : null,
+            workflow_id: typedWorkflow.id, etapa: stepCounter++, aprovador_id: aprovadorId,
+            aprovador_efetivo_id: effectiveId !== aprovadorId ? effectiveId : null,
             delegacao_id: effective?.delegation_id || null,
             prazo_limite: new Date(Date.now() + (i + 2) * rule.tempo_limite_horas * 3600_000).toISOString(),
             organization_id: organizationId,
@@ -331,6 +343,20 @@ async function anexarSolicitantes(
         await supabase.from('approval_workflows').update({ total_etapas: steps.length }).eq('id', typedWorkflow.id);
         const { error: stepsError } = await supabase.from('approval_steps').insert(steps);
         if (stepsError) throw stepsError;
+      } else {
+        // A regra existe mas nao tem aprovador utilizavel: sai da contagem de
+        // "pendente" sem etapa e entra na fila visivel de sem alcada.
+        const { error: semAlcadaError } = await supabase.from('approval_workflows')
+          .update({
+            total_etapas: 0,
+            motivo_sem_alcada: 'Regra de alcada sem aprovador designado',
+            sem_alcada_registrado_por: user?.id ?? null,
+          })
+          .eq('id', typedWorkflow.id);
+        if (semAlcadaError) throw semAlcadaError;
+        toast.error(
+          'Regra de alcada encontrada, mas sem aprovador designado. A solicitacao ficou pendente em Aprovacoes ate a regra ser corrigida.',
+        );
       }
 
       await supabase.from('approval_history').insert({
@@ -352,7 +378,7 @@ async function anexarSolicitantes(
       }
       return null;
     } finally { setLoading(false); }
-  }, [user, rulesApi, fetchPendingWorkflows, organizationId, tenantId, pushToDLQ]);
+  }, [user, rulesApi, fetchPendingWorkflows, organizationId, tenantId, pushToDLQ, registrarSemAlcada]);
 
   // ── Step actions ─────────────────────────────────────────────────────────
 
@@ -392,6 +418,16 @@ async function anexarSolicitantes(
         if (solicitacao?.solicitante_id && solicitacao.solicitante_id === user?.id) {
           logger.error('Aprovacao recusada por segregacao de funcao', { stepId });
           toast.error('Segregação de funções: a solicitação não pode ser aprovada por quem a criou.');
+          // A recusa precisa virar registro: o KPI "Violacoes Bloqueadas" de
+          // Workflow & Compliance conta estas tentativas em audit_logs.
+          void supabase.from('audit_logs').insert({
+            action_type: 'block',
+            entity_type: 'configuracao',
+            entity_description: 'SoD Violation: tentativa de aprovar a propria solicitacao',
+            entity_id: stepId,
+            metadata: { origem: 'useApprovalWorkflow', workflow_id: step.workflow_id, solicitacao_id: workflow.solicitacao_id },
+            tenant_id: resolverTenantId(tenantId, organizationId),
+          });
           return false;
         }
       }

@@ -21,6 +21,7 @@
 | `check-cotacao-followup` | `cotacoes`, `notifications`, `profiles` |
 | `check-expiry-alerts` | `contracts`, `cotacoes`, `pagamentos`, `profiles`, `user_roles` |
 | `check-sla-alerts` | `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
+| `cotacao-followup-request` | `cotacoes`, `notifications` |
 | `dependency-health` | `audit_logs`, `dependency_health`, `dependency_health_history` |
 | `erp-credential-encrypt` | `user_tenants` |
 | `erp-sync` | `erp_connections`, `erp_sync_log` |
@@ -39,7 +40,7 @@
 | `punchout-receive` | `profiles`, `punchout_catalogs`, `punchout_sessions`, `solicitacoes` |
 | `punchout-setup` | `punchout_catalogs`, `punchout_sessions`, `user_tenants` |
 | `receive-os-sync` | `profiles`, `solicitacoes`, `tenants`, `user_tenants` |
-| `run-audit` | — |
+| `run-audit` | `security_definer_baseline`, `system_alerts` |
 | `scim-v2` | `sso_configurations` |
 | `send-push-notification` | `profiles`, `push_subscriptions`, `user_roles`, `user_tenants` |
 | `spot-api` | `spot_api_sync_log`, `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
@@ -53,7 +54,7 @@
 | `weekly-summary-report` | `cotacoes`, `pedidos`, `solicitacoes`, `user_roles` |
 | `workflow-engine` | `workflow_approvals`, `workflow_edges`, `workflow_instances`, `workflow_logs`, `workflow_nodes` |
 | `xbz-proxy` | `xbz_carrinho_log`, `xbz_credentials` |
-| `xbz-sync-pedidos` | `system_alerts`, `xbz_credentials`, `xbz_pedido_status_history`, `xbz_pedidos` |
+| `xbz-sync-pedidos` | `system_alerts`, `tenants`, `xbz_credentials`, `xbz_pedido_status_history`, `xbz_pedidos` |
 
 ## Por tabela
 
@@ -66,7 +67,7 @@
 | `contract_items` | `generate-contract-pdf` |
 | `contract_penalties` | `generate-contract-pdf` |
 | `contracts` | `check-expiry-alerts`, `generate-contract-pdf` |
-| `cotacoes` | `check-cotacao-followup`, `check-expiry-alerts`, `weekly-report`, `weekly-summary-report` |
+| `cotacoes` | `check-cotacao-followup`, `check-expiry-alerts`, `cotacao-followup-request`, `weekly-report`, `weekly-summary-report` |
 | `dependency_health` | `dependency-health` |
 | `dependency_health_history` | `dependency-health` |
 | `erp_connections` | `erp-sync` |
@@ -75,7 +76,7 @@
 | `fornecedores` | `guided-buying-ai` |
 | `health_scan_runs` | `health-dashboard` |
 | `integration_outbox` | `process-outbox` |
-| `notifications` | `check-cotacao-followup` |
+| `notifications` | `check-cotacao-followup`, `cotacao-followup-request` |
 | `pagamentos` | `check-expiry-alerts`, `check-sla-alerts`, `weekly-report` |
 | `pedidos` | `check-sla-alerts`, `escalate-solicitacao`, `weekly-report`, `weekly-summary-report` |
 | `produtos` | `guided-buying-ai` |
@@ -84,14 +85,15 @@
 | `punchout_sessions` | `punchout-receive`, `punchout-setup` |
 | `push_subscriptions` | `send-push-notification` |
 | `query_telemetry` | `external-db-bridge` |
+| `security_definer_baseline` | `run-audit` |
 | `solicitacoes` | `check-approval-escalations`, `check-sla-alerts`, `escalate-solicitacao`, `punchout-receive`, `receive-os-sync`, `weekly-report`, `weekly-summary-report` |
 | `spot_api_sync_log` | `spot-api` |
 | `spot_pedidos` | `spot-api`, `spot-proxy` |
 | `spot_sessions` | `spot-api`, `spot-proxy` |
 | `sso_configurations` | `scim-v2` |
-| `system_alerts` | `alert-dispatcher`, `health-dashboard`, `xbz-sync-pedidos` |
+| `system_alerts` | `alert-dispatcher`, `health-dashboard`, `run-audit`, `xbz-sync-pedidos` |
 | `telemetry_logs` | `telemetry` |
-| `tenants` | `receive-os-sync`, `spot-api`, `spot-proxy` |
+| `tenants` | `receive-os-sync`, `spot-api`, `spot-proxy`, `xbz-sync-pedidos` |
 | `user_roles` | `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
 | `user_tenants` | `erp-credential-encrypt`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `send-push-notification`, `spot-api`, `spot-proxy` |
 | `v_system_health_overview` | `health-dashboard` |

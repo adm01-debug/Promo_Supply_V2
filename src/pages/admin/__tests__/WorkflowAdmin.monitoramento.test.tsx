@@ -27,6 +27,9 @@ vi.mock("@/integrations/supabase/client", () => ({
         },
         order: () => builder,
         limit: () => builder,
+        eq: () => builder,
+        ilike: () => builder,
+        not: () => builder,
         then: resposta.then.bind(resposta),
       };
       return builder;
@@ -112,7 +115,7 @@ describe("aba de monitoramento de workflows lê o banco", () => {
     abrirMonitoramento();
     await screen.findByText("Nenhuma instância em aberto no grupo de tenants da sua conta.");
     expect(mocks.filtros).toEqual([["status", ["running", "pending"]]]);
-    expect(screen.getByText("Instâncias em Aberto")).toBeTruthy();
+    expect(screen.getAllByText("Instâncias em Aberto").length).toBeGreaterThan(0);
     expect(screen.queryByText("Instâncias em Execução")).toBeNull();
   });
 

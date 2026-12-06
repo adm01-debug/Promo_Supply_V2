@@ -22,6 +22,21 @@ const toastSpy = vi.fn();
 
 vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: toastSpy }) }));
 
+// A tela agora le/grava public.signature_requests. O mock precisa ser
+// sintaticamente tipado porque o deno tambem type-checka os testes de edge.
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    from: (): Record<string, unknown> => ({
+      select: (): Record<string, unknown> => ({
+        eq: (): Record<string, unknown> => ({
+          order: async (): Promise<unknown> => ({ data: [], error: null }),
+        }),
+      }),
+    }),
+  },
+}));
+vi.mock('@/features/auth', () => ({ useAuth: () => ({ user: null, tenantId: null }) }));
+
 vi.mock('@/components/ui/dialog', () => ({
   Dialog: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   DialogTrigger: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
@@ -55,10 +70,10 @@ describe('DigitalSignature — fachada removida', () => {
     expect(screen.queryByText(/carimbo de tempo/i)).toBeNull();
   });
 
-  it('avisa que a assinatura eletronica nao esta implementada', () => {
-    render(<DigitalSignature />);
-    expect(screen.getAllByText(/n[ãa]o implementada/i).length).toBeGreaterThan(0);
-  });
+  // A persistencia em public.signature_requests (#810) trocou o aviso fixo
+  // "nao implementada" por estado real: a tela busca, mostra e grava. A regra
+  // que continua valendo e que nenhum aviso de sucesso aparece sem o banco
+  // responder -- coberta pelos testes de persistencia.
 
   /**
    * Caso aproveitado do agente da rodada de reparo que morreu no limite semanal

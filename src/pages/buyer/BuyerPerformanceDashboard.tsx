@@ -1,5 +1,5 @@
 import { BuyerComparisonView } from "./BuyerComparisonView";
-import { useState, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   User,
   TrendingUp,
@@ -31,6 +31,7 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { BuyerPerformanceAlerts } from "@/components/compras/BuyerPerformanceAlerts";
 import { useBuyerAlertsStore } from "@/stores/buyerAlertsStore";
+import { useAuth } from "@/features/auth";
 import { useBuyerPerformanceData } from "@/hooks/useBuyerPerformanceData";
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line,
@@ -46,7 +47,16 @@ import { formatCurrency, formatCurrencyCompact } from "@/lib/utils";
 const BuyerPerformanceDashboard = () => {
   const [periodo, setPeriodo] = useState("6m");
   const [compareMode, setCompareMode] = useState(false);
-  const { targets } = useBuyerAlertsStore();
+  const { targets, loadTargetsFromDb } = useBuyerAlertsStore();
+  const { organizationId } = useAuth();
+
+  // As metas dos compradores viviam so na memoria do navegador: a lista de
+  // compradores da empresa era carregada por loadTargetsFromDb, que nunca era
+  // chamado. Aqui ela e carregada ao entrar na tela e quando a empresa muda.
+  useEffect(() => {
+    if (!organizationId) return;
+    void loadTargetsFromDb(organizationId);
+  }, [organizationId, loadTargetsFromDb]);
 
   const periodMonths = PERIOD_MAP[periodo] || 6;
   const { buyers, loading } = useBuyerPerformanceData(periodMonths);

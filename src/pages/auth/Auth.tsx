@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { logger } from '@/lib/logger';
 import { Package, Mail, Lock, Loader2, Fingerprint, AlertTriangle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -174,6 +174,19 @@ const Auth = () => {
     } else {
       logAttempt(true);
       await clearLockout(loginEmail);
+      // As falhas que o usuario acumulou antes de entrar foram registradas pelo
+      // servidor so' em `login_attempts` (anonimo). Com a sessao ativa, aplica
+      // `record_failed_login` a partir do numero real de falhas desde o ultimo
+      // login, para a proxima sessao continuar contando de onde parou.
+      const { data: statusAnterior } = await supabase.rpc('get_email_lockout_status', {
+        _email: loginEmail,
+      });
+      const falhasRegistradas = Number((statusAnterior as { attempts?: number } | null)?.attempts ?? 0);
+      let falhasRestantes = Math.min(falhasRegistradas, 4);
+      while (falhasRestantes-- > 0) {
+        const { error: erroRegistro } = await supabase.rpc('record_failed_login', { _email: loginEmail });
+        if (erroRegistro) break;
+      }
       setRemainingAttempts(null);
       // Fix MFA: a senha estava certa, mas quem tem fator verificado so entra
       // depois do codigo. O passo abaixo troca o formulario, sem navegar.
@@ -404,8 +417,18 @@ const Auth = () => {
             modificação, distribuição ou uso não autorizado.
           </p>
 
-          <p className="text-center text-zinc-700 text-xs mt-6 lg:hidden">
+          <p className="text-center text-zinc-700 text-xs mt-6">
             © 2026 Promo Brindes. Todos os direitos reservados.
+          </p>
+
+          <p className="mt-2 flex items-center justify-center gap-3 text-xs text-zinc-600">
+            <Link to="/termos" className="hover:text-zinc-400 hover:underline underline-offset-4">
+              Termos de uso
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link to="/privacidade" className="hover:text-zinc-400 hover:underline underline-offset-4">
+              Política de privacidade
+            </Link>
           </p>
         </div>
       </div>

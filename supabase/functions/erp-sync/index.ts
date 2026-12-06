@@ -74,41 +74,80 @@ serve(async (req) => {
     }
 
     const startTime = Date.now();
-    // HIGH-C5: no real ERP integration is wired yet; do NOT report a fake
-    // "success" after a setTimeout — that masked failed syncs in production
-    // dashboards. Record status=pending and return 501 so callers know the
-    // integration is a stub and must be implemented per connection.type.
-    const status = "pending";
-    const errorMsg = `ERP integration not implemented for connection type '${(connection as { type?: string })?.type ?? 'unknown'}'`;
+    // Integracao real via conector REST/JSON generico (_shared/erp_connector.ts).
+    // A conexao declara, em `settings`, o endpoint de cada entidade e o
+    // mapeamento de campos; sem isso a sync falha de forma explicita em vez de
+    // reportar sucesso falso.
+    const { fetchEntity, ErpConfigError } = await import("../_shared/erp_connector.ts");
+
+    let syncStatus: "success" | "failed" = "success";
+    let errorMsg: string | null = null;
+    let imported = 0;
+    let rows: Array<Record<string, unknown>> = [];
+
+    try {
+      const result = await fetchEntity(
+        connection as unknown as Parameters<typeof fetchEntity>[0],
+        entity,
+        action as "pull" | "push",
+        AbortSignal.timeout(25_000),
+      );
+      rows = result.rows;
+      imported = result.total;
+    } catch (err) {
+      syncStatus = "failed";
+      errorMsg = err instanceof ErpConfigError
+        ? `configuracao incompleta: ${(err as Error).message}`
+        : (err as Error).message;
+    }
 
     const { error: logError } = await supabaseClient.from("erp_sync_log").insert({
       tenant_id: tenantId,
       connection_id: connectionId,
       entity: entity,
       direction: action === "pull" ? "inbound" : "outbound",
-      status: status,
+      status: syncStatus,
       error_message: errorMsg,
+      response_payload: syncStatus === "success" ? { imported, sample: rows.slice(0, 20) } : null,
       duration_ms: Date.now() - startTime,
     });
 
     if (logError) {
-      logger.error("Erro ao gravar log de sincronização", { logError });
+      logger.error("Erro ao gravar log de sincronizacao", { logError });
     }
 
-    logger.warn("ERP sync skipped — integration stub", { entity, duration: Date.now() - startTime });
+    if (syncStatus === "success" && imported > 0) {
+      await supabaseClient
+        .from("erp_connections")
+        .update({ last_sync_at: new Date().toISOString() })
+        .eq("id", connectionId)
+        .eq("tenant_id", tenantId);
+    }
 
+    const httpStatus = syncStatus === "success" ? 200 : 422;
     const responsePayload = {
-      message: errorMsg,
-      status,
+      status: syncStatus,
+      message: syncStatus === "success"
+        ? `${imported} registro(s) de ${entity} lidos do ERP`
+        : errorMsg,
+      imported,
+      entity,
       requestId,
       timestamp: new Date().toISOString(),
     };
     await recordIdempotentResponse(idempotencySource, idempotencyKey, responsePayload);
 
+    logger[syncStatus === "success" ? "info" : "warn"]("ERP sync concluida", {
+      entity,
+      imported,
+      duration: Date.now() - startTime,
+    });
+
     return new Response(
       JSON.stringify(responsePayload),
-      { status: 501, headers: { ...cors, "Content-Type": "application/json", "x-request-id": requestId } }
+      { status: httpStatus, headers: { ...cors, "Content-Type": "application/json", "x-request-id": requestId } }
     );
+
   } catch (error) {
     return errorResponse(error, logger, cors);
   }

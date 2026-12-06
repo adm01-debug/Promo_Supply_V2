@@ -51,7 +51,18 @@ async function isSupabaseReachable(): Promise<boolean> {
   }
 }
 
-const SUPABASE_AVAILABLE = await isSupabaseReachable();
+// Guard: no CI, VITE_SUPABASE_URL cai no placeholder "http://localhost:54321": o proxy
+// do runner responde OPTIONS com 200 e o SUPABASE_AVAILABLE vira true, mas o POST
+// devolve HTML. So conta como ambiente real um host *.supabase.co (mesma guarda do
+// workflow-engine/fuzz.test.ts e do dependency-health/index.test.ts).
+const PROJETO_SUPABASE_REAL = (() => {
+  try {
+    return new URL(SUPABASE_URL).hostname.endsWith(".supabase.co");
+  } catch {
+    return false;
+  }
+})();
+const SUPABASE_AVAILABLE = PROJETO_SUPABASE_REAL && (await isSupabaseReachable());
 
 if (!SUPABASE_AVAILABLE) {
   console.log("::warning::telemetry: edge nao responde ao OPTIONS -- testes de integracao pulados");
