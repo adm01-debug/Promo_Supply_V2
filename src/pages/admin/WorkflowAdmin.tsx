@@ -23,7 +23,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Play, Shield, Settings2, History, AlertTriangle, CheckCircle2, Clock, Plus, Pencil } from "lucide-react";
+import { Play, Shield, Settings2, History, AlertTriangle, Clock, Plus, Pencil } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns/formatDistanceToNow";
 import { ptBR } from "date-fns/locale/pt-BR";
