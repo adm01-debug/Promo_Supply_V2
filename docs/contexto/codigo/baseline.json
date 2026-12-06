@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ec76239ef279aef90dbb614e44a9258c004bb84b",
+  "commit": "998073a886fa63619aa230a9f434ff741d2ca062",
   "branch": "main",
-  "data_commit": "2026-12-06T05:33:37-03:00",
+  "data_commit": "2026-12-06T08:36:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "998073a",
+    "data": "2026-12-06",
+    "assunto": "fix(auth): tentativas restantes do login contam as falhas reais (#842)"
+   },
    {
     "sha": "ec76239",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "a8bc323",
     "data": "2026-12-06",
     "assunto": "feat(xbz): aba com os pedidos espelhados pela sincronizacao (#808)"
-   },
-   {
-    "sha": "c7f0228",
-    "data": "2026-12-06",
-    "assunto": "feat(auditoria): painel que prova se a trilha de auditoria foi adulterada (#805)"
    }
   ],
-  "arquivos_mudados_7d": 525,
+  "arquivos_mudados_7d": 526,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 130
+    "mudancas": 129
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/components/ui",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 130
+    "mudancas": 129
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1838,
+  "arquivos_total": 1839,
   "arquivos_codigo": 1140,
   "linhas_codigo": 219957,
   "rotas": 59,
@@ -334,7 +334,7 @@
   "hooks": 99,
   "edge_functions": 42,
   "tabelas": 150,
-  "migrations": 441,
+  "migrations": 442,
   "cron_jobs": 82,
   "testes": 447,
   "workflows": 15,

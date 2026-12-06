@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ec76239ef2` · branch `main` · 2026-12-06 08:34 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `998073a886` · branch `main` · 2026-12-06 11:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2342,6 +2342,8 @@ _nenhum item encontrado_
 | `ELSIF v_last_data < now() - interval '2 hours' THEN` | `supabase/migrations/20261205200000_xbz_heartbeat_por_tenant.sql` |
 | `OR NEW.xbz_last_sync_at < now() - interval '2 hours' THEN` | `supabase/migrations/20261205200000_xbz_heartbeat_por_tenant.sql` |
 | `expires_at TIMESTAMPTZ NOT NULL DEFAULT (now() + interval '7 days'),` | `supabase/migrations/20261205210000_assinatura_digital_persistida.sql` |
+| `AND la.created_at > now() - interval '15 minutes';` | `supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql` |
+| `WHEN v_rec.last_failed_attempt < now() - interval '15 minutes' THEN 0` | `supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
