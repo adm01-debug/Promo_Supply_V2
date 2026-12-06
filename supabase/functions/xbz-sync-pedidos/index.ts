@@ -38,6 +38,24 @@ async function touchSyncedAt(
   if (error) logger.warn("falha ao registrar heartbeat da sync XBZ", { tenantId, message: error.message });
 }
 
+/**
+ * Conta que nunca espelhou pedido nenhum: o `UPDATE ... WHERE tenant_id` do
+ * heartbeat acerta zero linhas e o watchdog segue acusando falha eterna mesmo
+ * com a API respondendo. Grava um marcador em `tenants.xbz_last_sync_at`, que o
+ * watchdog aceita como heartbeat e só e' limpo quando pedidos reais chegam.
+ */
+async function touchTenantHeartbeat(
+  admin: ReturnType<typeof serviceClient>,
+  tenantId: string,
+  logger: EdgeLogger,
+): Promise<void> {
+  const { error } = await admin
+    .from("tenants")
+    .update({ xbz_last_sync_at: new Date().toISOString() })
+    .eq("id", tenantId);
+  if (error) logger.warn("falha ao registrar heartbeat do tenant na sync XBZ", { tenantId, message: error.message });
+}
+
 async function syncTenant(
   admin: ReturnType<typeof serviceClient>,
   tenantId: string,
@@ -59,6 +77,9 @@ async function syncTenant(
     // Sem isso o `xbz_sync_watchdog` (max(last_synced_at) > 2h) acusa sync parada
     // numa conta sem movimento, e o alerta nunca sara sozinho.
     await touchSyncedAt(admin, tenantId, logger);
+    if (summary.fetched === 0) await touchTenantHeartbeat(admin, tenantId, logger);
+    // A API devolveu pedido e nenhum foi aproveitado: e' defeito do espelho, nao
+    // falta de movimento — o alerta precisa continuar aberto.
     return summary;
   }
 
@@ -134,6 +155,11 @@ async function syncTenant(
 
   if (history.length > 0) await admin.from("xbz_pedido_status_history").insert(history);
   if (alerts.length > 0) await admin.from("system_alerts").insert(alerts);
+
+  // Pedido real chegou: o heartbeat do tenant nao e' mais necessario.
+  if (summary.upserted > 0) {
+    await admin.from("tenants").update({ xbz_last_sync_at: null }).eq("id", tenantId);
+  }
 
   logger.info("sync XBZ concluído", {
     tenantId,
