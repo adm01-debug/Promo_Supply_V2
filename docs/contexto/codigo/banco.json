@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 443,
+ "migrations": 444,
  "seeds": [],
  "avisos": [
-  "61 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "62 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -1639,6 +1639,11 @@
    "nome": "scan-rollback-rate-15m",
    "agenda": "*/15 * * * *",
    "migration": "20260713104844_2b93e809-e50c-42b3-8e4d-116073563946.sql"
+  },
+  {
+   "nome": "scan-runs-sla-hourly",
+   "agenda": "47 * * * *",
+   "migration": "20261206190000_liga_vigilancias_ociosas.sql"
   },
   {
    "nome": "scan-scan-runs-sla",

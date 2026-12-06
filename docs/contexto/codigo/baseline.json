@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df149b8058b841f9e6715cbfc786bd926771a1be",
+  "commit": "b885508299c399fda1f45c9341e99b7bae13cb58",
   "branch": "main",
-  "data_commit": "2026-12-06T09:09:48-03:00",
+  "data_commit": "2026-12-06T09:47:21-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "b885508",
+    "data": "2026-12-06",
+    "assunto": "fix(saude): liga vigilancia de transacao aberta e cobrador de SLA dos scanners (#845)"
+   },
    {
     "sha": "df149b8",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "ced961c",
     "data": "2026-12-06",
     "assunto": "feat(dashboard): widget com a evolucao diaria de compras consolidada pelo banco (#813)"
-   },
-   {
-    "sha": "8eae032",
-    "data": "2026-12-06",
-    "assunto": "feat(compliance): aba com as alteracoes de orcamento gravadas pelo banco (#812)"
    }
   ],
-  "arquivos_mudados_7d": 527,
+  "arquivos_mudados_7d": 528,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "pasta": "src/components/ui",
@@ -164,11 +164,11 @@
     "mudancas": 59
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 52
+    "pasta": "src/pages/admin",
+    "mudancas": 54
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "src/lib/__tests__",
     "mudancas": 52
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1840,
+  "arquivos_total": 1841,
   "arquivos_codigo": 1140,
-  "linhas_codigo": 219974,
+  "linhas_codigo": 220004,
   "rotas": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -334,8 +334,8 @@
   "hooks": 99,
   "edge_functions": 42,
   "tabelas": 150,
-  "migrations": 443,
-  "cron_jobs": 82,
+  "migrations": 444,
+  "cron_jobs": 83,
   "testes": 447,
   "workflows": 15,
   "scripts": 52,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 45870
+   "linhas": 45900
   },
   "src/routes": {
    "arquivos": 2,

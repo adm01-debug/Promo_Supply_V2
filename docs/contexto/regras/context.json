@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "df149b8058b841f9e6715cbfc786bd926771a1be",
+  "sha": "b885508299c399fda1f45c9341e99b7bae13cb58",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 12:10 UTC",
-  "files_total": 1841,
-  "code_files": 1664,
-  "code_lines": 268641,
+  "generated_at": "2026-12-06 12:51 UTC",
+  "files_total": 1842,
+  "code_files": 1665,
+  "code_lines": 268834,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ddf2768a61a2fefa",
+ "facts_hash": "6a55910ab892e408",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 522,
+   ".sql": 523,
    ".tsx": 514,
    ".mjs": 71,
    ".py": 5,
@@ -20968,10 +20968,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+    "src": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill' ]; BEGIN INSERT INTO public.health_scan_runs (id, started_at, total_scanners) …",
+    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction' ]; BEGIN INSERT INTO public.health_scan_runs (id, …",
     "raises": [],
     "tables": [
      "health_scan_runs",
@@ -26847,6 +26847,12 @@
     "src": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql"
    },
    {
+    "job": "scan-runs-sla-hourly",
+    "schedule": "47 * * * *",
+    "body": "SELECT public.scan_scan_runs_sla()",
+    "src": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql"
+   },
+   {
     "job": "cleanup-system-alerts",
     "schedule": "10 2 * * *",
     "body": "DELETE FROM public.system_alerts WHERE created_at < NOW() - INTERVAL '30 days'",
@@ -27313,6 +27319,7 @@
    "supabase/migrations/20261206140000_remove_funcao_unspsc_hardcoded.sql",
    "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
    "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+   "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -37808,7 +37815,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 45870,
+   "lines": 45900,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -38415,8 +38422,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 443,
-   "lines": 42825,
+   "files": 444,
+   "lines": 42988,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -88317,10 +88324,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+    "src": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill' ]; BEGIN INSERT INTO public.health_scan_runs (id, started_at, total_scanners) …",
+    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction' ]; BEGIN INSERT INTO public.health_scan_runs (id, …",
     "raises": [],
     "tables": [
      "health_scan_runs",
@@ -124553,7 +124560,7 @@
   },
   "src/pages/admin/alertRunbooks.ts": {
    "path": "src/pages/admin/alertRunbooks.ts",
-   "lines": 348,
+   "lines": 374,
    "exports": [
     "type Runbook",
     "function getRunbook"
@@ -124683,7 +124690,7 @@
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
    "path": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-   "lines": 273,
+   "lines": 277,
    "is_test": true,
    "errors": [
     ");\n    expect(result.title).toBe("
@@ -139963,6 +139970,10 @@
     "where captured_at < now() - interval '30 days';"
    ]
   },
+  "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql": {
+   "path": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
+   "lines": 163
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140540,10 +140551,22 @@
   }
  },
  "git": {
-  "sha": "df149b8058b841f9e6715cbfc786bd926771a1be",
+  "sha": "b885508299c399fda1f45c9341e99b7bae13cb58",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "b885508",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(saude): liga vigilancia de transacao aberta e cobrador de SLA dos scanners (#845)",
+    "files": [
+     "AGENTS.md",
+     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+     "src/pages/admin/alertRunbooks.ts",
+     "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql"
+    ]
+   },
    {
     "sha": "df149b8",
     "date": "2026-12-06",
@@ -140962,34 +140985,20 @@
      "src/lib/__tests__/deliveryType.test.ts",
      "src/lib/deliveryType.ts"
     ]
-   },
-   {
-    "sha": "9d09467",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(compras): drill-down dos graficos do historico abre com o mes clicado (#790)",
-    "files": [
-     "src/hooks/usePurchaseHistory.ts",
-     "src/pages/historico/HistoricoCompras.tsx",
-     "src/pages/historico/HistoricoFornecedoresTab.tsx",
-     "src/pages/historico/HistoricoProdutosTab.tsx",
-     "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
-     "src/pages/historico/drilldownFilter.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    4
+    5
    ],
    [
     "src/pages/admin/alertRunbooks.ts",
-    4
+    5
    ],
    [
     "AGENTS.md",
-    3
+    4
    ],
    [
     "src/pages/auth/Auth.tsx",
@@ -141001,10 +141010,6 @@
    ],
    [
     "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
-    2
-   ],
-   [
-    "src/hooks/usePurchaseHistory.ts",
     2
    ],
    [
@@ -141024,28 +141029,12 @@
     2
    ],
    [
-    "src/pages/historico/HistoricoCompras.tsx",
-    2
-   ],
-   [
-    "src/pages/historico/HistoricoFornecedoresTab.tsx",
-    2
-   ],
-   [
-    "src/pages/historico/HistoricoProdutosTab.tsx",
-    2
-   ],
-   [
-    "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
-    2
-   ],
-   [
-    "src/pages/historico/drilldownFilter.ts",
-    2
-   ],
-   [
     "src/pages/admin/HealthDashboard.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
+    1
    ],
    [
     "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
@@ -141057,6 +141046,26 @@
    ],
    [
     "supabase/migrations/20261206140000_remove_funcao_unspsc_hardcoded.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261206110000_limpa_baseline_secdef_de_funcoes_removidas.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261206100000_remove_funcoes_de_teste_do_banco.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql",
     1
    ]
   ]

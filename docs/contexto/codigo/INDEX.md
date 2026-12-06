@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df149b8058b841f9e6715cbfc786bd926771a1be` (2026-12-06T09:09:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b885508299c399fda1f45c9341e99b7bae13cb58` (2026-12-06T09:47:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1063), SQL (522), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1063), SQL (523), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1840 |
+| arquivos_total | 1841 |
 | arquivos_codigo | 1140 |
-| linhas_codigo | 219974 |
+| linhas_codigo | 220004 |
 | rotas | 59 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 99 |
 | edge_functions | 42 |
 | tabelas | 150 |
-| migrations | 443 |
-| cron_jobs | 82 |
+| migrations | 444 |
+| cron_jobs | 83 |
 | testes | 447 |
 | workflows | 15 |
 | scripts | 52 |
@@ -272,6 +272,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `scan-partition-candidates-weekly` 0 6 * * 3 (20260712141935_8b9bcc8b-e10f-4daf-9fff-34edf503ca62.sql)
 - `scan-replication-slots-30m` */30 * * * * (20260712194423_2774c8d2-c16b-490e-baec-5530d857a2d8.sql)
 - `scan-rollback-rate-15m` */15 * * * * (20260713104844_2b93e809-e50c-42b3-8e4d-116073563946.sql)
+- `scan-runs-sla-hourly` 47 * * * * (20261206190000_liga_vigilancias_ociosas.sql)
 - `scan-scan-runs-sla` */10 * * * * (20260712224134_ca41be74-9d7b-4676-9337-9ebbdecedab3.sql)
 - `scan-schema-hygiene-weekly` 0 7 * * 0 (20260712195253_10a16ba3-8b4a-424c-ba4b-2c3af454030a.sql)
 - `scan-sequence-exhaustion-daily` 15 6 * * * (20260712194927_357b0d5b-8b64-42dd-8df1-0dcedef79735.sql)
@@ -332,12 +333,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (128)
-- AGENTS.md (73)
+- AGENTS.md (74)
 - src/integrations/supabase/types.ts (19)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
-- bun.lock (13)
+- bun.lock (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
-- package.json (12)
+- package.json (11)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (11)
 - src/hooks/useApprovalWorkflow.ts (9)
 - src/pages/historico/HistoricoCompras.tsx (9)
@@ -416,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `b885508` fix(saude): liga vigilancia de transacao aberta e cobrador de SLA dos scanners (#845)
 - 2026-12-06 `df149b8` fix(saude): vigilancia de spill em disco volta a rodar e ganha runbook (#844)
 - 2026-12-06 `8abf437` fix(auth): aviso de tentativas deixa de sair uma atras (#843)
 - 2026-12-06 `998073a` fix(auth): tentativas restantes do login contam as falhas reais (#842)
@@ -430,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `0022eb5` fix(banco): updated_at confiavel em 17 tabelas e scanner sem falso positivo (#833)
 - 2026-12-06 `eace0b4` fix(alertas): runbook para os 17 tipos que os scanners de saude geram (#831)
 - 2026-12-06 `0006111` chore(banco): agenda os 13 scanners de saude de hora em hora (#830)
-- 2026-12-06 `aa62bad` fix(banco): gatilho compartilhado para de quebrar INSERT em 64 tabelas (#827)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

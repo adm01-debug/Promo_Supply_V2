@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(saude): liga vigilancia de transacao aberta e cobrador de SLA dos scanners (#845)",
    "fix(saude): vigilancia de spill em disco volta a rodar e ganha runbook (#844)",
    "fix(auth): aviso de tentativas deixa de sair uma atras (#843)",
    "fix(auth): tentativas restantes do login contam as falhas reais (#842)",
-   "chore(banco): remove suggest_unspsc_code, classificacao chumbada sem chamador (#841)",
-   "fix(banco): le added/removed do scanner como numero no bloco de prova (#840)"
+   "chore(banco): remove suggest_unspsc_code, classificacao chumbada sem chamador (#841)"
   ]
  },
  "pr_template": null,
