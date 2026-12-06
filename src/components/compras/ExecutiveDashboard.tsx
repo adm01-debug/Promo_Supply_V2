@@ -13,6 +13,9 @@ import {
   ShieldCheck, Brain, Sparkles, AlertTriangle
 } from 'lucide-react';
 import { useExecutiveDashboardData, type ExecutiveMetrics } from '@/hooks/useExecutiveDashboardData';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/features/auth';
 import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
 import { ElitePageWrapper } from '@/components/organisms/ElitePageWrapper';
 import { EliteButton } from '@/components/atoms/EliteButton';
@@ -58,6 +61,25 @@ export const ExecutiveDashboard = () => {
     loading: realDataLoading,
     recorteAtingido
   } = useExecutiveDashboardData();
+
+  // Meta de economia da empresa (tenants.settings.savings_goal). Sem configuração,
+  // cai no padrão de 15% usado pelo card de insights.
+  const { tenantId } = useAuth();
+  const { data: metaEconomiaPct } = useQuery({
+    queryKey: ['savings-goal-config', tenantId],
+    enabled: Boolean(tenantId),
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('tenants')
+        .select('settings')
+        .eq('id', tenantId as string)
+        .maybeSingle();
+      if (error) throw error;
+      const goal = (data?.settings as { savings_goal?: { alerta_percentual?: number } } | null)?.savings_goal;
+      return goal?.alerta_percentual ?? undefined;
+    },
+  });
 
   const handleExportReport = () => {
     const rm = realMetrics;
@@ -106,7 +128,9 @@ export const ExecutiveDashboard = () => {
         value: rm.contractCompliance.value,
         previousValue: rm.contractCompliance.value,
         change: 0,
-        target: rm.contractCompliance.target
+        target: rm.contractCompliance.target,
+        contracted: rm.contractCompliance.contracted,
+        total: rm.contractCompliance.total,
       },
       avgCycleTime: { value: rm.avgCycleTime.value, target: rm.avgCycleTime.target },
       supplierCount: { value: rm.supplierCount.value, target: rm.supplierCount.target },
@@ -319,6 +343,7 @@ export const ExecutiveDashboard = () => {
                 metrics={activeMetrics as ExecutiveMetrics}
                 spendByCategory={realSpendByCategory || []} 
                 topSuppliers={realTopSuppliers || []} 
+                metaEconomiaPct={metaEconomiaPct}
                 onAction={(destino) => {
                   if (destino === 'cotacoes') navigate('/cotacao');
                   else if (destino === 'pedidos') navigate('/pedidos');
