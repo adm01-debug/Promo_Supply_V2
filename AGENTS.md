@@ -113,8 +113,8 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   SQL solto pela Management API: o apply tem de ficar auditável.
   Ordem obrigatória: arquivo → PR → merge (= apply) → **confira por query** que o objeto existe no banco.
   Como o merge aplica sozinho, migration **tem de ser idempotente** (`CREATE OR REPLACE`, `IF NOT EXISTS`,
-  `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou — são 417 migrations hoje, e elas
-  ainda têm 107 `CREATE TABLE` sem `IF NOT EXISTS`, 76 `DELETE FROM` e 31 `DROP TABLE` (contagem de
+  `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou — são 442 migrations hoje, e elas
+  ainda têm 106 `CREATE TABLE` sem `IF NOT EXISTS`, 89 `DELETE FROM` e 31 `DROP TABLE` (contagem de
   ocorrências, `grep -ohiE` sobre `supabase/migrations/*.sql`), então reexecutar um arquivo antigo à mão
   continua sendo perigoso. Destrutivo, segredos e rotação: só com o dono.
 - `src/integrations/supabase/types.ts` é gerado pelo `types-sync.yml` — nunca editar à mão.## Serviços- **Deploy** — ler `docs/agentes/deploy.md` ao confirmar deploy ou mexer em env/domínio. Front na **Vercel**  (projeto `promo-supply-v2`, team `juca1`): merge em `main` = produção. **Edge: o workflow  `deploy-edge-functions.yml` publica** no push da `main` que toque `supabase/functions/**` (e no dispatch manual,
