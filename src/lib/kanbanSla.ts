@@ -18,7 +18,7 @@ export const HORAS_ATENCAO_POR_IDADE = 48;
 export const HORAS_CRITICO_POR_IDADE = 72;
 const HORAS_JANELA_DE_AVISO = 48;
 
-export function statusSlacanban(params: {
+export function statusSlaKanban(params: {
   status: string;
   createdAt: string;
   dataNecessidade?: string | null;
