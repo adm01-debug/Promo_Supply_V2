@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10068f9aceb4dce25e3f59ace1d0701dfea09d30` (2026-12-05T22:44:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c7f02280b4c7b1f527ed57dba8498f4dbf503819` (2026-12-06T00:52:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1014), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1016), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1764 |
-| arquivos_codigo | 1091 |
-| linhas_codigo | 211670 |
+| arquivos_total | 1766 |
+| arquivos_codigo | 1093 |
+| linhas_codigo | 211854 |
 | rotas | 57 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 47 |
 | modulos | 89 |
-| componentes | 331 |
+| componentes | 332 |
 | hooks | 97 |
 | edge_functions | 41 |
 | tabelas | 147 |
 | migrations | 416 |
 | cron_jobs | 80 |
-| testes | 424 |
+| testes | 425 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
 
 ## Onde ficam as coisas
 - telas: src/pages (23), src/components (1), src/routes (1)
-- componentes: src/components (215), src/pages (80), src/features (33)
+- componentes: src/components (216), src/pages (80), src/features (33)
 - hooks: src/hooks (64), src/features (14), src/components (11)
 - servicos_logica: src/lib (37), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (313), co-localizado (*.test) (51), outro (49)
+- testes: co-localizado (__tests__) (314), co-localizado (*.test) (51), outro (49)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -410,6 +410,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `c7f0228` feat(auditoria): painel que prova se a trilha de auditoria foi adulterada (#805)
 - 2026-12-05 `10068f9` fix(compras): tipo do envio no calendario vem do pedido, nao do indice da lista (#791)
 - 2026-12-05 `9d09467` fix(compras): drill-down dos graficos do historico abre com o mes clicado (#790)
 - 2026-12-05 `ef612b5` feat(pedidos): aba de historico do pedido mostra eventos reais do banco (#789)
@@ -424,7 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `6e7ee2a` fix(dashboard): botao notificar dos itens urgentes avisa o comprador de verdade (#779)
 - 2026-12-05 `6fc4403` fix(relatorios): graficos de economia e distribuicao com dado real (#777)
 - 2026-12-05 `84f5282` fix(negociacao): tira economia e cambio inventados e soma a economia real das analises (#776)
-- 2026-12-05 `b6213a6` fix(compras): parecer do comparador vem da cotacao real e perde o fornecedor de exemplo (#775)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

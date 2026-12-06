@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 424,
+ "total": 425,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 405
+  "unit": 406
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 313
+   "arquivos": 314
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -414,6 +414,15 @@
     "src/components/animations/motionVariants.ts"
    ],
    "casos": 28
+  },
+  {
+   "arquivo": "src/components/auditoria/__tests__/auditIntegrityPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/components/auditoria/AuditIntegrityPanel.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/compras/__tests__/anexosNaoEnviados.test.ts",
@@ -3858,6 +3867,7 @@
   "src/components/accessibility/accessibilityHelpers.ts": 2,
   "src/components/admin/telemetry/SystemAlertsView.tsx": 1,
   "src/components/animations/motionVariants.ts": 1,
+  "src/components/auditoria/AuditIntegrityPanel.tsx": 1,
   "src/components/compras/BulkOperationsPreview.tsx": 1,
   "src/components/compras/BulkPlanningConsole.tsx": 1,
   "src/components/compras/ContractDetailsModal.tsx": 2,

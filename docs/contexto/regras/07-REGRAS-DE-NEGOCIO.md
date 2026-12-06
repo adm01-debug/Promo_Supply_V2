@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `10068f9ace` · branch `main` · 2026-12-06 03:07 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c7f02280b4` · branch `main` · 2026-12-06 05:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1001,6 +1001,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `warning` | compara, escreve | `src/components/compras/BuyerPerformanceAlerts.tsx`<br>`src/components/compras/executive/ExecutiveAIInsights.tsx`<br>`src/components/ui/undo-toast.tsx`<br>`src/hooks/useApprovalNotifications.ts`<br>`src/stores/buyerAlertsStore.ts`<br>… +2 |
 | `type` | `weekly_report` | escreve | `supabase/functions/weekly-report/index.ts`<br>`supabase/functions/weekly-summary-report/index.ts` |
 | `type` | `window` | escreve | `public/push-handler.js` |
+| `situacao` | `ADULTERADO` | compara | `src/components/auditoria/AuditIntegrityPanel.tsx` |
+| `situacao` | `atualizado` | compara, escreve | `src/pages/documentos/DocumentosFiscais.tsx`<br>`src/pages/documentos/persistenciaFiscal.ts` |
+| `situacao` | `criado` | escreve | `src/pages/documentos/persistenciaFiscal.ts` |
+| `situacao` | `decidida` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts` |
+| `situacao` | `erro` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
+| `situacao` | `fluxo_aberto` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
+| `situacao` | `ignorado` | compara, escreve | `src/pages/documentos/DocumentosFiscais.tsx`<br>`src/pages/documentos/persistenciaFiscal.ts` |
+| `situacao` | `sem_permissao` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
 | `overall_status` | `COMPLIANT` | escreve | `src/services/rlsAuditService.ts` |
 | `overall_status` | `NON_COMPLIANT` | compara | `src/components/auditoria/RlsCompliancePanel.tsx` |
 | `status` | `AGUARDANDO_COTACAO` | compara, escreve | `src/components/compras/SolicitacaoCard.tsx`<br>`src/types/legacyTypes.ts` |
@@ -1166,13 +1174,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `expanded` | escreve | `src/components/ui/sidebar.tsx` |
 | `state` | `open` | compara | `supabase/functions/_shared/circuit_breaker.ts` |
 | `state` | `suspended` | compara | `src/hooks/useFeedback.ts`<br>`src/lib/feedbackToast.ts` |
-| `situacao` | `atualizado` | compara, escreve | `src/pages/documentos/DocumentosFiscais.tsx`<br>`src/pages/documentos/persistenciaFiscal.ts` |
-| `situacao` | `criado` | escreve | `src/pages/documentos/persistenciaFiscal.ts` |
-| `situacao` | `decidida` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| `situacao` | `erro` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
-| `situacao` | `fluxo_aberto` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
-| `situacao` | `ignorado` | compara, escreve | `src/pages/documentos/DocumentosFiscais.tsx`<br>`src/pages/documentos/persistenciaFiscal.ts` |
-| `situacao` | `sem_permissao` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
 | `reconciliation_status` | `aprovado` | compara | `src/pages/acompanhamento/Acompanhamento.tsx` |
 | `reconciliation_status` | `matched` | compara | `src/pages/documentos/DocumentosFiscais.tsx` |
 | `reconciliation_status` | `pendente` | compara | `src/pages/acompanhamento/Acompanhamento.tsx` |
@@ -2437,6 +2438,8 @@ _nenhum item encontrado_
 | Falha ao atualizar relatório | `src/components/admin/InstallReportPanel.tsx` |
 | HTTP ${res.status} | `src/components/admin/InstallReportPanel.tsx` |
 | , { _alert_id: id });      if (error) {       toast.error( | `src/components/admin/telemetry/SystemAlertsView.tsx` |
+| ; import { Badge } from  | `src/components/auditoria/AuditIntegrityPanel.tsx` |
+| A verificação não devolveu resultado. | `src/components/auditoria/AuditIntegrityPanel.tsx` |
 | ; import { ShieldCheck, ShieldAlert, RefreshCw, Lock, Search } from  | `src/components/auditoria/RlsCompliancePanel.tsx` |
 | Falha ao gerar sugestao de fornecedores:  | `src/components/compras/AISupplierSuggestion.tsx` |
 | Resposta invalida da edge de sugestao | `src/components/compras/AISupplierSuggestion.tsx` |
@@ -2633,9 +2636,7 @@ _nenhum item encontrado_
 | Você precisa estar logado | `src/hooks/useDevolucoes.ts` |
 | Erro ao registrar movimentação:  | `src/hooks/useEstoque.ts` |
 | Erro ao vincular ao estoque:  | `src/hooks/useEstoque.ts` |
-| Organization ID missing | `src/hooks/useEstoque.ts` |
-| CNPJ inválido. Verifique os dígitos verificadores. | `src/hooks/useFornecedores.ts` |
-| … +358 linhas — lista completa em `context.json` | |
+| … +360 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2656,7 +2657,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4314 testes em 367 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4319 testes em 368 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2882,6 +2883,7 @@ _nenhum item encontrado_
 | `supabase/functions/punchout-receive/session.test.ts` | 6 | sessao recem-criada nao expira · sessao dentro do TTL nao expira · sessao mais velha que o TTL expira · limite exato do TTL ainda e valido … |
 | `tests-e2e/production-ready.spec.ts` | 6 | Freight Quest Production Readiness · Public Access - Auth Redirection · Main Layout Components · Navigation to Support/Documentation if available … |
 | `scripts/lib/psql-leitura.test.mjs` | 5 | montarAmbientePsql: loopback vira PG* com a senha decodificada e sem TLS forçado · montarAmbientePsql: projeto oficial (host direto e pooler) exige verify-full com a CA pinada · montarAmbientePsql: recusa outro projeto, host desconhecido e URL inválida — sem credencial na mensagem · criarMascara: tira a senha crua e a url-encoded; senha vazia não mascara nada … |
+| `src/components/auditoria/__tests__/auditIntegrityPanel.test.tsx` | 5 | AuditIntegrityPanel · nao mostra veredito antes de o administrador verificar · mostra cadeia integra com a contagem devolvida pelo banco · aponta o registro divergente quando a cadeia foi adulterada … |
 | `src/components/compras/__tests__/contratoAbasItensDocs.test.tsx` | 5 | ContractDetailsModal - abas Itens e Docs (etapa 292) · todo gatilho de aba tem um conteudo correspondente · lista os itens do contrato e as ordens de compra vinculadas · lista os documentos e expoe o input de anexo … |
 | `src/components/compras/__tests__/contratoCamposRotulos.test.tsx` | 5 | ContractModal - nome acessivel dos campos (etapa 239) · associa os 3 rotulos de select ao gatilho certo · associa as duas janelas de data ao botao que as abre · todo label[for] do modal aponta para um elemento existente … |
 | `src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx` | 5 | SourcingIntelligenceBanner - LISTAR/CONECTAR deixa de ser botao morto (QA 253) · o CONECTAR leva o comprador a tela de catalogo de produtos · o LISTAR tambem navega quando o produto ja tem parceiros · sem produto vinculado, o bloco explica o vazio em vez de so mostrar o cabecalho … |
@@ -2959,8 +2961,7 @@ _nenhum item encontrado_
 | `src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx` | 4 | ConfiguracoesCentroCusto · codigo unico (VAL-09) · barra o codigo ja usado e diz qual centro de custo o usa · traduz o 23505 quando o codigo existe em outra empresa · cria o centro de custo quando o codigo esta livre |
 | `src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx` | 4 | GerarOrdem - a cotacao vencedora manda, nao o ?cotacao= da URL (J4-24) · com ?cotacao= da perdedora, emite a OC para o fornecedor e o preco da vencedora · avisa na tela que o ?cotacao= divergente foi ignorado · sem ?cotacao= na URL nao ha aviso e a OC sai com a vencedora |
 | `src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx` | 4 | filterDrilldownByMonth · filtra pelo mes e pelo produto clicados · filtra pelo mes e pelo fornecedor clicados · mes sem compras devolve lista vazia |
-| `src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx` | 4 | Orcamentos - exclusao com confirmacao · nao apaga no clique da lixeira e pede confirmacao · apaga quando o usuario confirma · abre a edicao com os valores atuais e salva o novo valor |
-| … +67 linhas — lista completa em `context.json` | | |
+| … +68 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

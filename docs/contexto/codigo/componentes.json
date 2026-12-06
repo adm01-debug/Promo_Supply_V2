@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 331,
+ "total": 332,
  "orfaos": 12,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -330,6 +330,21 @@
    "edges": [],
    "usado_por": 0,
    "orfao": true
+  },
+  {
+   "arquivo": "src/components/auditoria/AuditIntegrityPanel.tsx",
+   "exports": [
+    "AuditIntegrityPanel",
+    "AuditIntegrityResult"
+   ],
+   "export_default": null,
+   "linhas": 95,
+   "dominio": "components/auditoria",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/auditoria/RlsCompliancePanel.tsx",
@@ -2666,7 +2681,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -2697,7 +2712,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 175,
+   "usado_por": 176,
    "orfao": false
   },
   {
@@ -2732,7 +2747,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 170,
+   "usado_por": 171,
    "orfao": false
   },
   {
@@ -2766,7 +2781,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 165,
+   "usado_por": 166,
    "orfao": false
   },
   {
@@ -3389,7 +3404,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "orfao": false
   },
   {
@@ -4471,7 +4486,7 @@
     "Auditoria"
    ],
    "export_default": "Auditoria",
-   "linhas": 396,
+   "linhas": 398,
    "dominio": "pages/auditoria",
    "hooks_locais": [
     "useAuth"

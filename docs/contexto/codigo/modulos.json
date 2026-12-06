@@ -378,20 +378,22 @@
   },
   {
    "modulo": "components/auditoria",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 166,
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 261,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [
     "run-audit"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "verificar_integridade_audit_logs"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -403,13 +405,16 @@
    "diretos": {
     "edges": [],
     "tabelas": [],
-    "rpcs": []
+    "rpcs": [
+     "verificar_integridade_audit_logs"
+    ]
    },
    "importado_por_outros_modulos": [
     "pages/auditoria"
    ],
    "depende_de_modulos": [
     "components/ui",
+    "integrations/supabase",
     "services"
    ],
    "pacotes_externos": [
@@ -3059,6 +3064,7 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
+    "components/auditoria",
     "components/compras",
     "components/mobile",
     "components/notifications",
@@ -3875,7 +3881,7 @@
    "modulo": "pages/auditoria",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 396,
+   "linhas": 398,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3898,7 +3904,8 @@
     "user_tenants"
    ],
    "rpcs": [
-    "current_tenant_id"
+    "current_tenant_id",
+    "verificar_integridade_audit_logs"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -6762,7 +6769,8 @@
     "is_account_locked",
     "log_login_attempt",
     "record_failed_login",
-    "resolve_alert"
+    "resolve_alert",
+    "verificar_integridade_audit_logs"
    ],
    "buckets": [
     "comprovantes",

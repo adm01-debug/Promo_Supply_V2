@@ -275,9 +275,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 141,
+   "usado_por": 142,
    "usado_por_modulos": [
     "components/admin",
+    "components/auditoria",
     "components/compras",
     "components/mobile",
     "components/notifications",

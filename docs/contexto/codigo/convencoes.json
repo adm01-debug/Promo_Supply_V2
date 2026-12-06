@@ -8,7 +8,7 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (215)",
+   "src/components (216)",
    "src/pages (80)",
    "src/features (33)"
   ],
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (313)",
+   "co-localizado (__tests__) (314)",
    "co-localizado (*.test) (51)",
    "outro (49)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (331)"
+  ".tsx (332)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(auditoria): painel que prova se a trilha de auditoria foi adulterada (#805)",
    "fix(compras): tipo do envio no calendario vem do pedido, nao do indice da lista (#791)",
    "fix(compras): drill-down dos graficos do historico abre com o mes clicado (#790)",
    "feat(pedidos): aba de historico do pedido mostra eventos reais do banco (#789)",
-   "fix(kanban): alerta de prazo usa data de necessidade em vez da idade do card (#788)",
-   "feat(contratos): botao editar abre o modal de contrato e badge conta so ativos (#787)"
+   "fix(kanban): alerta de prazo usa data de necessidade em vez da idade do card (#788)"
   ]
  },
  "pr_template": null,

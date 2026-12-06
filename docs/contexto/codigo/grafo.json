@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 667,
- "arestas": 2970,
+ "nos": 668,
+ "arestas": 2977,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,19 +10,19 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 175
+   "importado_por": 176
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 170
+   "importado_por": 171
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 165
+   "importado_por": 166
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 148
+   "importado_por": 149
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 21
+   "importado_por": 22
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -232,7 +232,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 0,
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "modulo": "components/compras",

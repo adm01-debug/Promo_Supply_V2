@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `10068f9ace` · branch `main` · 2026-12-06 03:07 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c7f02280b4` · branch `main` · 2026-12-06 05:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -254,6 +254,14 @@
 
 | Tipo | Problema | Onde |
 |---|---|---|
+| status | valor `ADULTERADO` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auditoria/AuditIntegrityPanel.tsx` |
+| status | valor `fluxo_aberto` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`compara:src/pages/kanban/KanbanWorkflow.tsx`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
+| status | valor `sem_permissao` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`compara:src/pages/kanban/KanbanWorkflow.tsx`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
+| status | valor `erro` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`compara:src/pages/kanban/KanbanWorkflow.tsx`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
+| status | valor `decidida` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
+| status | valor `atualizado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx`<br>`escreve:src/pages/documentos/persistenciaFiscal.ts` |
+| status | valor `ignorado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx`<br>`escreve:src/pages/documentos/persistenciaFiscal.ts` |
+| status | valor `criado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/documentos/persistenciaFiscal.ts` |
 | status | valor `NON_COMPLIANT` para `overall_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auditoria/RlsCompliancePanel.tsx` |
 | status | valor `COMPLIANT` para `overall_status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/services/rlsAuditService.ts` |
 | status | valor `encontrado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/BuscaAutomatica.tsx`<br>`escreve:src/components/compras/BuscaAutomatica.tsx`<br>`escreve:src/pages/cotacao/cotacaoHelpers.ts` |
@@ -327,13 +335,6 @@
 | status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
 | status | valor `open` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/circuit_breaker.ts` |
-| status | valor `fluxo_aberto` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`compara:src/pages/kanban/KanbanWorkflow.tsx`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
-| status | valor `sem_permissao` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`compara:src/pages/kanban/KanbanWorkflow.tsx`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
-| status | valor `erro` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`compara:src/pages/kanban/KanbanWorkflow.tsx`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
-| status | valor `decidida` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
-| status | valor `atualizado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx`<br>`escreve:src/pages/documentos/persistenciaFiscal.ts` |
-| status | valor `ignorado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx`<br>`escreve:src/pages/documentos/persistenciaFiscal.ts` |
-| status | valor `criado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/documentos/persistenciaFiscal.ts` |
 | status | valor `reconciled` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useExecutiveDashboardData.ts` |
 | status | valor `matched` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx` |
 | status | valor `unmatched` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx` |
