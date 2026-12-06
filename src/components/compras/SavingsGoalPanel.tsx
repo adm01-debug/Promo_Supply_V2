@@ -49,10 +49,14 @@ export const SavingsGoalPanel = () => {
   const [alertDismissed, setAlertDismissed] = useState(false);
 
   // Meta da empresa, gravada em tenants.settings.savings_goal (validada pela RPC set_savings_goal).
-  const { data: config = DEFAULT_CONFIG } = useQuery({
+  const { data: config = DEFAULT_CONFIG, error: erroMeta } = useQuery({
     queryKey: ['savings-goal-config', tenantId],
     enabled: Boolean(tenantId),
     queryFn: async (): Promise<SavingsGoalConfig> => {
+      // A RPC set_savings_goal é SECURITY DEFINER com trava de tenant, então tem
+      // que existir um par de leitura com a mesma trava. Ainda não existe: sem ele
+      // o cargo precisa de SELECT em tenants, que hoje é restrito — por isso a meta
+      // pode não carregar.
       const { data, error } = await supabase
         .from('tenants')
         .select('settings')
@@ -69,6 +73,8 @@ export const SavingsGoalPanel = () => {
     },
     staleTime: 60_000,
   });
+
+  const metaIndisponivel = Boolean(tenantId) && Boolean(erroMeta);
 
   // Real data from Supabase
   const { data: solicitacoes } = useQuery({
@@ -251,6 +257,16 @@ export const SavingsGoalPanel = () => {
             <TrendingUp className="w-4 h-4 text-success" />
             <span>Economia e meta são da empresa: valem para todo o time</span>
           </div>
+
+          {metaIndisponivel && (
+            <Alert variant="destructive" className="mt-3">
+              <AlertTriangle className="h-4 w-4" />
+              <AlertTitle>Meta da empresa não carregou</AlertTitle>
+              <AlertDescription>
+                Os números abaixo usam a meta padrão. Motivo: {erroMeta?.message}
+              </AlertDescription>
+            </Alert>
+          )}
         </div>
       </Card>
 
