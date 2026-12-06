@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f5943b414ec6e5ea1c397ce66830e88448f2f99c",
+  "sha": "5aedb02a2c8acb7bfab9835660db3a15ac08843c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 12:59 UTC",
-  "files_total": 1843,
-  "code_files": 1666,
-  "code_lines": 269090,
+  "generated_at": "2026-12-06 13:11 UTC",
+  "files_total": 1844,
+  "code_files": 1667,
+  "code_lines": 269328,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "037ccbc148f6407e",
+ "facts_hash": "9ece26a347fcf8b2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 524,
+   ".sql": 525,
    ".tsx": 514,
    ".mjs": 71,
    ".py": 5,
@@ -20968,10 +20968,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
+    "src": "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction' ]; BEGIN INSERT INTO public.health_scan_runs (id, …",
+    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots' ]; BEGIN INSERT INTO …",
     "raises": [],
     "tables": [
      "health_scan_runs",
@@ -21448,12 +21448,12 @@
    },
    "scan_slow_query_hotspots": {
     "args": "",
-    "returns": "TABLE(queryid bigint, mean_ms numeric, calls bigint, severity text)",
+    "returns": "table(queryid bigint, mean_ms numeric, calls bigint, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105738_d761e68c-1321-43bc-b757-9ede7dc86517.sql",
+    "src": "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN FOR rec IN SELECT s.queryid, s.calls, s.mean_exec_time AS mean_ms, s.stddev_exec_time AS stddev_ms, s.total_exec_time AS total_ms, s.rows AS rows_avg, left(regexp_replace(s.query, '\\s+', ' ', 'g'), 300) AS query_snippet FROM extensions.pg_stat_statements s JOIN pg_roles r ON r.oid = s.userid WHERE s.calls >= 50 AND s.mean_exec_time >= 500 AND s.query !~* '^(vacuum|analyze|reindex|cluster|copy|set )' AND s.query !~* 'scan_slow_query_hotspots' AND r.rolname NOT IN ('supabase_admin','postgres') ORDER BY s.mean_exec_time DESC LIMIT 20 LOOP v_sev := CASE WHEN rec.mean_ms >= 10000 THEN 'CRITICAL' WHEN rec.mean_ms >= 2000 THEN 'HIGH' ELSE 'ME …",
+    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN FOR rec IN SELECT s.queryid, s.calls, s.mean_exec_time AS mean_ms, s.stddev_exec_time AS stddev_ms, s.total_exec_time AS total_ms, s.rows AS rows_avg, left(regexp_replace(s.query, '\\s+', ' ', 'g'), 300) AS query_snippet FROM extensions.pg_stat_statements s JOIN pg_roles r ON r.oid = s.userid WHERE s.calls >= 50 AND s.mean_exec_time >= 500 AND s.query !~* '^(vacuum|analyze|reindex|cluster|copy|set )' AND s.query !~* 'scan_slow_query_hotspots' AND s.query !~* 'pg_timezone_names' AND r.rolname NOT IN ('supabase_admin','postgres') ORDER BY s.mean_exec_time DESC LIMIT 20 LOOP v_sev := CASE WHEN rec.mean_ms >= 10000 THEN 'CRITICAL' WHEN rec. …",
     "raises": [],
     "tables": [
      "extensions",
@@ -27321,6 +27321,7 @@
    "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
    "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
    "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+   "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -37816,7 +37817,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 45900,
+   "lines": 45914,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -38423,8 +38424,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 445,
-   "lines": 43244,
+   "files": 446,
+   "lines": 43468,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63329,6 +63330,10 @@
    {
     "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
     "line": "AND s.captured_at >= now() - interval '3 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
+    "line": "AND created_at > now() - interval '6 hours'"
    },
    {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
@@ -88345,10 +88350,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
+    "src": "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction' ]; BEGIN INSERT INTO public.health_scan_runs (id, …",
+    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots' ]; BEGIN INSERT INTO …",
     "raises": [],
     "tables": [
      "health_scan_runs",
@@ -88825,12 +88830,12 @@
    },
    "scan_slow_query_hotspots": {
     "args": "",
-    "returns": "TABLE(queryid bigint, mean_ms numeric, calls bigint, severity text)",
+    "returns": "table(queryid bigint, mean_ms numeric, calls bigint, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105738_d761e68c-1321-43bc-b757-9ede7dc86517.sql",
+    "src": "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN FOR rec IN SELECT s.queryid, s.calls, s.mean_exec_time AS mean_ms, s.stddev_exec_time AS stddev_ms, s.total_exec_time AS total_ms, s.rows AS rows_avg, left(regexp_replace(s.query, '\\s+', ' ', 'g'), 300) AS query_snippet FROM extensions.pg_stat_statements s JOIN pg_roles r ON r.oid = s.userid WHERE s.calls >= 50 AND s.mean_exec_time >= 500 AND s.query !~* '^(vacuum|analyze|reindex|cluster|copy|set )' AND s.query !~* 'scan_slow_query_hotspots' AND r.rolname NOT IN ('supabase_admin','postgres') ORDER BY s.mean_exec_time DESC LIMIT 20 LOOP v_sev := CASE WHEN rec.mean_ms >= 10000 THEN 'CRITICAL' WHEN rec.mean_ms >= 2000 THEN 'HIGH' ELSE 'ME …",
+    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN FOR rec IN SELECT s.queryid, s.calls, s.mean_exec_time AS mean_ms, s.stddev_exec_time AS stddev_ms, s.total_exec_time AS total_ms, s.rows AS rows_avg, left(regexp_replace(s.query, '\\s+', ' ', 'g'), 300) AS query_snippet FROM extensions.pg_stat_statements s JOIN pg_roles r ON r.oid = s.userid WHERE s.calls >= 50 AND s.mean_exec_time >= 500 AND s.query !~* '^(vacuum|analyze|reindex|cluster|copy|set )' AND s.query !~* 'scan_slow_query_hotspots' AND s.query !~* 'pg_timezone_names' AND r.rolname NOT IN ('supabase_admin','postgres') ORDER BY s.mean_exec_time DESC LIMIT 20 LOOP v_sev := CASE WHEN rec.mean_ms >= 10000 THEN 'CRITICAL' WHEN rec. …",
     "raises": [],
     "tables": [
      "extensions",
@@ -124581,7 +124586,7 @@
   },
   "src/pages/admin/alertRunbooks.ts": {
    "path": "src/pages/admin/alertRunbooks.ts",
-   "lines": 374,
+   "lines": 387,
    "exports": [
     "type Runbook",
     "function getRunbook"
@@ -124711,7 +124716,7 @@
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
    "path": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-   "lines": 277,
+   "lines": 278,
    "is_test": true,
    "errors": [
     ");\n    expect(result.title).toBe("
@@ -140006,6 +140011,13 @@
     "AND s.captured_at >= now() - interval '3 hours'"
    ]
   },
+  "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql": {
+   "path": "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
+   "lines": 224,
+   "temporal": [
+    "AND created_at > now() - interval '6 hours'"
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140583,10 +140595,22 @@
   }
  },
  "git": {
-  "sha": "f5943b414ec6e5ea1c397ce66830e88448f2f99c",
+  "sha": "5aedb02a2c8acb7bfab9835660db3a15ac08843c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "5aedb02",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(saude): vigilancia de consulta lenta volta a rodar e entra na rodada (#847)",
+    "files": [
+     "AGENTS.md",
+     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+     "src/pages/admin/alertRunbooks.ts",
+     "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql"
+    ]
+   },
    {
     "sha": "f5943b4",
     "date": "2026-12-06",
@@ -141005,31 +141029,20 @@
      "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
      "src/pages/catalogo-xbz/xbzEspelho.ts"
     ]
-   },
-   {
-    "sha": "c7f0228",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): painel que prova se a trilha de auditoria foi adulterada (#805)",
-    "files": [
-     "src/components/auditoria/AuditIntegrityPanel.tsx",
-     "src/components/auditoria/__tests__/auditIntegrityPanel.test.tsx",
-     "src/pages/auditoria/Auditoria.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    5
+    6
    ],
    [
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    5
+    6
    ],
    [
     "src/pages/admin/alertRunbooks.ts",
-    5
+    6
    ],
    [
     "src/pages/auth/Auth.tsx",
@@ -141040,16 +141053,16 @@
     2
    ],
    [
-    "src/pages/auditoria/Auditoria.tsx",
-    2
-   ],
-   [
     "src/pages/dashboard/ComprasDashboard.tsx",
     2
    ],
    [
     "src/pages/admin/HealthDashboard.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
+    1
    ],
    [
     "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",

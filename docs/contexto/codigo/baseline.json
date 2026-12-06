@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5943b414ec6e5ea1c397ce66830e88448f2f99c",
+  "commit": "5aedb02a2c8acb7bfab9835660db3a15ac08843c",
   "branch": "main",
-  "data_commit": "2026-12-06T09:58:37-03:00",
+  "data_commit": "2026-12-06T10:10:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "5aedb02",
+    "data": "2026-12-06",
+    "assunto": "fix(saude): vigilancia de consulta lenta volta a rodar e entra na rodada (#847)"
+   },
    {
     "sha": "f5943b4",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "9315336",
     "data": "2026-12-06",
     "assunto": "feat(seguranca): calendario de rotacao de segredos na Central de Seguranca (#818)"
-   },
-   {
-    "sha": "5df1a3e",
-    "data": "2026-12-06",
-    "assunto": "chore(db): indices nas 13 FKs que estavam sem indice no lado filho (#807)"
    }
   ],
-  "arquivos_mudados_7d": 529,
+  "arquivos_mudados_7d": 530,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -148,12 +148,12 @@
     "mudancas": 79
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "AGENTS.md",
     "mudancas": 76
    },
    {
-    "pasta": "AGENTS.md",
-    "mudancas": 75
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 76
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 75
+    "mudancas": 76
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -270,6 +270,14 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/admin/alertRunbooks.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/catalogo-spot/useSpotCatalog.ts",
     "mudancas": 7
    },
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useFornecedores.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/usePagamentos.ts",
     "mudancas": 6
    }
   ],
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1842,
+  "arquivos_total": 1843,
   "arquivos_codigo": 1140,
-  "linhas_codigo": 220004,
+  "linhas_codigo": 220018,
   "rotas": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -334,7 +334,7 @@
   "hooks": 99,
   "edge_functions": 42,
   "tabelas": 150,
-  "migrations": 445,
+  "migrations": 446,
   "cron_jobs": 83,
   "testes": 447,
   "workflows": 15,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 45900
+   "linhas": 45914
   },
   "src/routes": {
    "arquivos": 2,
