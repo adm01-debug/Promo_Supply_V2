@@ -1808,7 +1808,7 @@
     "VisualComparadorCotacoes"
    ],
    "export_default": null,
-   "linhas": 443,
+   "linhas": 487,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -5194,7 +5194,7 @@
     "NegociacaoIA"
    ],
    "export_default": "NegociacaoIA",
-   "linhas": 707,
+   "linhas": 714,
    "dominio": "pages/negociacao-ia",
    "hooks_locais": [
     "useAuth",

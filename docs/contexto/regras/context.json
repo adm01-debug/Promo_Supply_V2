@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1d0b017b0e41f32abc606c35d4a8ea218b5204c3",
+  "sha": "84f5282961bcc98f6ce60ec75e605a0e8dca275a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-05 23:22 UTC",
-  "files_total": 1757,
-  "code_files": 1580,
-  "code_lines": 256374,
+  "generated_at": "2026-12-06 00:35 UTC",
+  "files_total": 1759,
+  "code_files": 1582,
+  "code_lines": 256512,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "1219639b5f994f18",
+ "facts_hash": "9ad0f5f12186263e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 510,
-   ".tsx": 496,
+   ".tsx": 498,
    ".sql": 495,
    ".mjs": 71,
    ".py": 5,
@@ -34350,7 +34350,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 350,
+  "components_count": 351,
   "hooks": [
    {
     "name": "useContacts",
@@ -35457,8 +35457,8 @@
   },
   {
    "module": "src/components",
-   "files": 312,
-   "lines": 56074,
+   "files": 313,
+   "lines": 56147,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -36513,8 +36513,8 @@
   },
   {
    "module": "src/pages",
-   "files": 188,
-   "lines": 42087,
+   "files": 189,
+   "lines": 42152,
    "tables": [
     "alert_subscriptions",
     "categorias",
@@ -62955,6 +62955,14 @@
     "name": "SLA medido abaixo de 70% continua caindo em Atenção Crítica"
    },
    {
+    "file": "src/components/compras/__tests__/visualComparadorParecer.test.tsx",
+    "name": "VisualComparadorCotacoes - parecer"
+   },
+   {
+    "file": "src/components/compras/__tests__/visualComparadorParecer.test.tsx",
+    "name": "nao mostra o fornecedor de exemplo nem a confianca fixa de 94%"
+   },
+   {
     "file": "src/components/compras/approval/__tests__/alcadaListasReais.test.tsx",
     "name": "ApprovalRuleModal usa pessoas e categorias reais"
    },
@@ -74505,6 +74513,14 @@
    {
     "file": "src/pages/negociacao-ia/__tests__/estrategiaNegociacaoGrava.test.tsx",
     "name": "chama selectCotacao com a cotacao do card escolhido"
+   },
+   {
+    "file": "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
+    "name": "NegociacaoIA - indicadores"
+   },
+   {
+    "file": "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
+    "name": "nao exibe economia nem cambio inventados"
    },
    {
     "file": "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx",
@@ -105138,7 +105154,7 @@
   },
   "src/components/compras/VisualComparadorCotacoes.tsx": {
    "path": "src/components/compras/VisualComparadorCotacoes.tsx",
-   "lines": 443,
+   "lines": 487,
    "exports": [
     "function VisualComparadorCotacoes"
    ],
@@ -105707,6 +105723,15 @@
     "SupplierIntelligenceConsole — risco avaliado em todos os fornecedores",
     "devolução alta sem SLA medível ainda cai em Atenção Crítica",
     "SLA medido abaixo de 70% continua caindo em Atenção Crítica"
+   ]
+  },
+  "src/components/compras/__tests__/visualComparadorParecer.test.tsx": {
+   "path": "src/components/compras/__tests__/visualComparadorParecer.test.tsx",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "VisualComparadorCotacoes - parecer",
+    "nao mostra o fornecedor de exemplo nem a confianca fixa de 94%"
    ]
   },
   "src/components/compras/approval/ApprovalDelegationModal.tsx": {
@@ -122709,7 +122734,7 @@
   },
   "src/pages/negociacao-ia/NegociacaoIA.tsx": {
    "path": "src/pages/negociacao-ia/NegociacaoIA.tsx",
-   "lines": 707,
+   "lines": 714,
    "exports": [
     "default NegociacaoIA"
    ],
@@ -122783,6 +122808,15 @@
    "tests": [
     "NegociacaoIA - sugestao estrategica grava a vencedora (QA J2-15)",
     "chama selectCotacao com a cotacao do card escolhido"
+   ]
+  },
+  "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx": {
+   "path": "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "NegociacaoIA - indicadores",
+    "nao exibe economia nem cambio inventados"
    ]
   },
   "src/pages/orcamentos/Orcamentos.tsx": {
@@ -134427,10 +134461,30 @@
   }
  },
  "git": {
-  "sha": "1d0b017b0e41f32abc606c35d4a8ea218b5204c3",
+  "sha": "84f5282961bcc98f6ce60ec75e605a0e8dca275a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "84f5282",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(negociacao): tira economia e cambio inventados e soma a economia real das analises (#776)",
+    "files": [
+     "src/pages/negociacao-ia/NegociacaoIA.tsx",
+     "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx"
+    ]
+   },
+   {
+    "sha": "b6213a6",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(compras): parecer do comparador vem da cotacao real e perde o fornecedor de exemplo (#775)",
+    "files": [
+     "src/components/compras/VisualComparadorCotacoes.tsx",
+     "src/components/compras/__tests__/visualComparadorParecer.test.tsx"
+    ]
+   },
    {
     "sha": "1d0b017",
     "date": "2026-12-05",
@@ -134746,36 +134800,20 @@
      "src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts",
      "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql"
     ]
-   },
-   {
-    "sha": "2ba0303",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha etapa-084/113/051 e registra a decisao das edges EDG-07a/b (#731)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "docs/pendencias/_indice.md"
-    ]
-   },
-   {
-    "sha": "7e8d549",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(fiscal): painel reconhece os status que o orquestrador grava e mostra o erro (#727)",
-    "files": [
-     "src/pages/admin/FiscalDashboard.tsx",
-     "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-revalidacao-2026-11-29.md",
-    12
+    11
    ],
    [
     "AGENTS.md",
     5
+   ],
+   [
+    "src/pages/negociacao-ia/NegociacaoIA.tsx",
+    2
    ],
    [
     "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
@@ -134806,8 +134844,16 @@
     2
    ],
    [
-    "docs/pendencias/_indice.md",
-    2
+    "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
+    1
+   ],
+   [
+    "src/components/compras/VisualComparadorCotacoes.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/visualComparadorParecer.test.tsx",
+    1
    ],
    [
     "src/components/compras/DashboardInsights.tsx",
@@ -134835,18 +134881,6 @@
    ],
    [
     "supabase/functions/dependency-health/index.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useExecutiveDashboardData.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/paginatedFetch.test.ts",
-    1
-   ],
-   [
-    "src/lib/paginatedFetch.ts",
     1
    ]
   ]

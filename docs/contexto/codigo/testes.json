@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 419,
+ "total": 421,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 400
+  "unit": 402
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 308
+   "arquivos": 310
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -729,6 +729,15 @@
     "src/locales/en/translation.json",
     "src/locales/es/translation.json",
     "src/locales/pt/translation.json"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/compras/__tests__/visualComparadorParecer.test.tsx",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [
+    "src/components/compras/VisualComparadorCotacoes.tsx"
    ],
    "casos": 3
   },
@@ -2877,6 +2886,15 @@
    "casos": 1
   },
   {
+   "arquivo": "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/pages/negociacao-ia/NegociacaoIA.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx",
    "tipo": "unit",
    "linhas": 57,
@@ -3833,6 +3851,7 @@
   "src/components/compras/SupplierIntelligenceConsole.tsx": 1,
   "src/components/compras/SupplierInteractionLog.tsx": 1,
   "src/components/compras/TrendAnalysisCharts.tsx": 1,
+  "src/components/compras/VisualComparadorCotacoes.tsx": 1,
   "src/components/compras/approval/ApprovalDelegationModal.tsx": 1,
   "src/components/compras/approval/ApprovalRuleModal.tsx": 1,
   "src/components/compras/bulk-operations/bulkOperationsTypes.ts": 1,
@@ -4006,7 +4025,7 @@
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": 2,
   "src/pages/historico/HistoricoCompras.tsx": 3,
   "src/pages/historico/HistoricoHelpers.tsx": 2,
-  "src/pages/negociacao-ia/NegociacaoIA.tsx": 1,
+  "src/pages/negociacao-ia/NegociacaoIA.tsx": 2,
   "src/pages/orcamentos/Orcamentos.tsx": 1,
   "src/pages/pagamentos/Pagamentos.tsx": 3,
   "src/pages/pedidos/PedidoDetailsDialog.tsx": 1,

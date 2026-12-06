@@ -420,8 +420,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 107,
-   "testes": 51,
-   "linhas": 27147,
+   "testes": 52,
+   "linhas": 27191,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -5383,8 +5383,8 @@
   {
    "modulo": "pages/negociacao-ia",
    "arquivos": 1,
-   "testes": 1,
-   "linhas": 707,
+   "testes": 2,
+   "linhas": 714,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (308)",
+   "co-localizado (__tests__) (310)",
    "co-localizado (*.test) (51)",
    "outro (49)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(negociacao): tira economia e cambio inventados e soma a economia real das analises (#776)",
+   "fix(compras): parecer do comparador vem da cotacao real e perde o fornecedor de exemplo (#775)",
    "fix(compras): insights do dashboard calculam compliance e economia reais (#774)",
    "fix(compras): clima de compras mede economia real e variacao contra 30 dias (#773)",
-   "fix(executivo): tira os numeros inventados dos insights e liga os botoes as rotas (#772)",
-   "fix(executivo): avisa quando o painel mostra um recorte em vez do total (#761)",
-   "fix(punchout): 'Testar Setup' valida o handshake e mostra o SetupRequest real (#760)"
+   "fix(executivo): tira os numeros inventados dos insights e liga os botoes as rotas (#772)"
   ]
  },
  "pr_template": null,

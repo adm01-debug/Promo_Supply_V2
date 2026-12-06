@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d0b017b0e41f32abc606c35d4a8ea218b5204c3` (2026-12-05T19:34:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `84f5282961bcc98f6ce60ec75e605a0e8dca275a` (2026-12-05T20:06:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1006), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1008), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1756 |
-| arquivos_codigo | 1083 |
-| linhas_codigo | 210998 |
+| arquivos_total | 1758 |
+| arquivos_codigo | 1085 |
+| linhas_codigo | 211136 |
 | rotas | 57 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 147 |
 | migrations | 416 |
 | cron_jobs | 80 |
-| testes | 419 |
+| testes | 421 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (215), src/pages (80), src/features (33)
 - hooks: src/hooks (64), src/features (14), src/components (11)
 - servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (308), co-localizado (*.test) (51), outro (49)
+- testes: co-localizado (__tests__) (310), co-localizado (*.test) (51), outro (49)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -410,6 +410,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `84f5282` fix(negociacao): tira economia e cambio inventados e soma a economia real das analises (#776)
+- 2026-12-05 `b6213a6` fix(compras): parecer do comparador vem da cotacao real e perde o fornecedor de exemplo (#775)
 - 2026-12-05 `1d0b017` fix(compras): insights do dashboard calculam compliance e economia reais (#774)
 - 2026-12-05 `8cd19ad` fix(compras): clima de compras mede economia real e variacao contra 30 dias (#773)
 - 2026-12-05 `07698bd` fix(executivo): tira os numeros inventados dos insights e liga os botoes as rotas (#772)
@@ -423,8 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `b641043` chore(docs): AGENTS.md acompanha a contagem real de migrations (415) (#751)
 - 2026-12-05 `8856776` fix(triagem): chave da listagem volta a bater com o prefetch (destrava #729) (#732)
 - 2026-12-05 `17a1ce3` fix(alertas): watchdog compara heartbeat com o job casado pelo nome (#748)
-- 2026-12-05 `ed2e0d3` fix(alertas): mensagem nunca vazia e watchdog sem falso positivo de heartbeat (#733)
-- 2026-12-05 `25bdcff` fix: comparador de precos ignora cotacao fora da janela e usa a mais recente do fornecedor (#746)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
