@@ -42,7 +42,9 @@ const WebhookEventsPanel = () => {
     staleTime: 60 * 1000,
   });
 
-  const eventos = useMemo(() => data ?? [], [data]);
+  // Guarda de lista: o painel vive dentro do HealthDashboard e nao pode derrubar a
+  // pagina se a consulta devolver algo que nao seja lista de eventos.
+  const eventos = useMemo(() => (Array.isArray(data) ? data : []), [data]);
   const fontes = useMemo(() => resumoPorFonte(eventos), [eventos]);
   const visiveis = useMemo(() => filtrarEventos(eventos, filtro), [eventos, filtro]);
   const falhas = useMemo(() => eventos.filter((e) => severidadeEvento(e.status) === "falha").length, [eventos]);
