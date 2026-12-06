@@ -74,3 +74,6 @@ verify_jwt = false
 # Bearer de service role; a funcao valida os dois no proprio codigo.
 [functions.sincronizar-cadastros-singu]
 verify_jwt = false
+
+[functions.sincronizar-produtos-gifts]
+verify_jwt = false
