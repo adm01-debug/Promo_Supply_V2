@@ -234,9 +234,9 @@ export function DigitalSignature() {
         p_request_id: id,
         p_signature_png: signatureData,
         p_content_sha256: contentSha256,
-        p_signer_name: requests.find((r) => r.id === id)?.signerName ?? null,
-        p_ip: null,
-        p_user_agent: typeof navigator !== 'undefined' ? navigator.userAgent.slice(0, 512) : null,
+        p_signer_name: requests.find((r) => r.id === id)?.signerName ?? undefined,
+        p_ip: undefined,
+        p_user_agent: typeof navigator !== 'undefined' ? navigator.userAgent.slice(0, 512) : undefined,
       });
       if (error) throw error;
 

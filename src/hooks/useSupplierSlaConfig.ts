@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import type { TablesInsert } from '@/integrations/supabase/types';
 import { useAuth } from '@/features/auth';
 import type { SupplierSlaConfig } from '@/lib/supplierSlaRules';
+
+// Tipo da coluna tirado do types.ts: o gerado pelo banco diz Json, a edição manual da main diz SupplierSlaConfigJson.
+// Pelo tipo da própria tabela o código compila com os dois e o types-sync não quebra.
+type ColunaSla = TablesInsert<'notification_preferences'>['supplier_sla_config'];
 
 /**
  * Le e grava as regras de SLA por fornecedor em notification_preferences
@@ -30,7 +35,7 @@ export const useSupplierSlaConfig = () => {
         if (err) setError(err.message);
         const stored = data?.supplier_sla_config;
         const valid = stored && typeof stored === 'object' && !Array.isArray(stored);
-        setConfig(valid ? (stored as SupplierSlaConfig) : {});
+        setConfig(valid ? (stored as unknown as SupplierSlaConfig) : {});
         setIsLoading(false);
       });
     return () => {
@@ -47,7 +52,7 @@ export const useSupplierSlaConfig = () => {
       setError(null);
       const { error: err } = await supabase
         .from('notification_preferences')
-        .upsert({ user_id: user.id, supplier_sla_config: next }, { onConflict: 'user_id' });
+        .upsert({ user_id: user.id, supplier_sla_config: next as unknown as ColunaSla }, { onConflict: 'user_id' });
       if (err) {
         setError(err.message);
         return false;
