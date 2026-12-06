@@ -145,7 +145,7 @@ const Auth = () => {
 
     // Log the login attempt (IP-based rate limiting handled server-side)
     const logAttempt = (success: boolean, failureReason?: string) => {
-      supabase.rpc('log_login_attempt', {
+      return supabase.rpc('log_login_attempt', {
         _email: loginEmail,
         _ip_address: '',
         _user_agent: userAgent,
@@ -157,7 +157,10 @@ const Auth = () => {
     };
 
     if (error) {
-      logAttempt(false, error.message);
+      // Espera o registro: `recordFailedAttempt` le' `get_email_lockout_status`,
+      // que conta as falhas de `login_attempts`. Sem o await a leitura corria
+      // antes da escrita e o aviso saia uma tentativa atrasado (sempre "5").
+      await logAttempt(false, error.message);
       const lockoutResult = await recordFailedAttempt(loginEmail);
       
       if (lockoutResult.locked) {
