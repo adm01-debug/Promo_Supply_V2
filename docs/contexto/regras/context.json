@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b89ca6151ab3cd3cad52eb65f1c28b3cb4fdc3cb",
+  "sha": "c3a18a0732c018749f4095fa7cf5f54cc757567c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 13:56 UTC",
-  "files_total": 1848,
-  "code_files": 1671,
-  "code_lines": 270367,
+  "generated_at": "2026-12-06 14:14 UTC",
+  "files_total": 1849,
+  "code_files": 1672,
+  "code_lines": 270648,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "b30a847dc4ecc289",
+ "facts_hash": "d8daec338a81f2da",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 528,
+   ".sql": 529,
    ".tsx": 515,
    ".mjs": 71,
    ".py": 5,
@@ -20601,10 +20601,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    "src": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_alerts_created integer := 0; rec RECORD; v_dedup_key text; BEGIN FOR rec IN SELECT t.severity, count(*)::int AS total, jsonb_agg( jsonb_build_object( 'child_table', t.child_table, 'constraint_name', t.constraint_name, 'parent', t.parent, 'delete_action', t.delete_action, 'update_action', t.update_action, 'suggested_sql', t.suggested_sql ) ORDER BY t.child_table, t.constraint_name ) FILTER (WHERE t.rn <= 20) AS amostra FROM ( SELECT l.*, row_number() OVER (PARTITION BY l.severity ORDER BY l.child_table, l.constraint_name) AS rn FROM public.scan_fk_without_cascade_listar() l ) t GROUP BY t.severity ORDER BY CASE t.severity WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 ELSE 3 END LOOP v_ded …",
+    "body": "DECLARE v_alerts_created integer := 0; rec RECORD; v_dedup_key text; BEGIN FOR rec IN SELECT t.severity, count(*)::int AS total, jsonb_agg( jsonb_build_object( 'child_table', t.child_table, 'constraint_name', t.constraint_name, 'parent', t.parent, 'coluna', t.coluna, 'coluna_obrigatoria', t.coluna_obrigatoria, 'delete_action', t.delete_action, 'update_action', t.update_action, 'suggested_sql', t.suggested_sql ) ORDER BY t.child_table, t.constraint_name ) FILTER (WHERE t.rn <= 20) AS amostra FROM ( SELECT l.*, row_number() OVER (PARTITION BY l.severity ORDER BY l.child_table, l.constraint_name) AS rn FROM public.scan_fk_without_cascade_listar() l ) t GROUP BY t.severity ORDER BY CASE t.severi …",
     "raises": [],
     "tables": [
      "explicito",
@@ -22182,12 +22182,12 @@
    },
    "scan_fk_without_cascade_listar": {
     "args": "",
-    "returns": "table(\n  severity text,\n  child_table text,\n  constraint_name text,\n  parent text,\n  delete_action text,\n  update_action text,\n  suggested_sql text\n)",
+    "returns": "table(\n  severity text,\n  child_table text,\n  constraint_name text,\n  parent text,\n  coluna text,\n  coluna_obrigatoria boolean,\n  delete_action text,\n  update_action text,\n  suggested_sql text\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    "src": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT CASE WHEN f.confdeltype = 'a' AND f.parent_table = ANY(ARRAY['tenants','organizations','profiles','user_roles']) THEN 'HIGH' WHEN f.confdeltype = 'a' THEN 'MEDIUM' ELSE 'LOW' END, f.child_table, f.constraint_name, f.parent_schema || '.' || f.parent_table, f.del_action, f.upd_action, format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %I.%I ON DELETE %s ON UPDATE CASCADE;', f.child_table, f.constraint_name, f.constraint_name, f.child_cols, f.parent_schema, f.parent_table, CASE WHEN f.confdeltype = 'a' THEN 'CASCADE' ELSE f.del_action END ) FROM ( SELECT c.conname AS constraint_name, cl_child.relname AS child_table, cl_parent.relname AS paren …",
+    "body": "SELECT CASE WHEN f.confdeltype = 'a' AND f.pai_raiz THEN 'HIGH' WHEN f.confdeltype = 'a' THEN 'MEDIUM' ELSE 'LOW' END, f.child_table, f.constraint_name, f.parent_schema || '.' || f.parent_table, f.child_cols, f.obrigatoria, f.del_action, f.upd_action, format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %I.%I ON DELETE %s ON UPDATE CASCADE; -- %s', f.child_table, f.constraint_name, f.constraint_name, f.child_cols, f.parent_schema, f.parent_table, CASE WHEN f.pai_raiz THEN 'RESTRICT' WHEN NOT f.obrigatoria THEN 'SET NULL' ELSE 'CASCADE' END, CASE WHEN f.pai_raiz THEN 'pai raiz: a exclusao deve falhar alto, nao varrer os dados do tenant em silencio' …",
     "raises": [],
     "tables": [
      "CASCADE",
@@ -27321,6 +27321,7 @@
    "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
    "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
    "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
+   "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -32330,6 +32331,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_fk_without_cascade_listar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_fk_without_cascade_listar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql"
    },
    {
     "kind": "revoke",
@@ -38439,8 +38456,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 449,
-   "lines": 44287,
+   "files": 450,
+   "lines": 44568,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63364,6 +63381,10 @@
     "line": "v_dedup_window interval := interval '24 hours';"
    },
    {
+    "file": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
+    "line": "AND a.created_at > now() - interval '7 days'"
+   },
+   {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
     "line": "DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';"
    },
@@ -88036,10 +88057,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    "src": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_alerts_created integer := 0; rec RECORD; v_dedup_key text; BEGIN FOR rec IN SELECT t.severity, count(*)::int AS total, jsonb_agg( jsonb_build_object( 'child_table', t.child_table, 'constraint_name', t.constraint_name, 'parent', t.parent, 'delete_action', t.delete_action, 'update_action', t.update_action, 'suggested_sql', t.suggested_sql ) ORDER BY t.child_table, t.constraint_name ) FILTER (WHERE t.rn <= 20) AS amostra FROM ( SELECT l.*, row_number() OVER (PARTITION BY l.severity ORDER BY l.child_table, l.constraint_name) AS rn FROM public.scan_fk_without_cascade_listar() l ) t GROUP BY t.severity ORDER BY CASE t.severity WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 ELSE 3 END LOOP v_ded …",
+    "body": "DECLARE v_alerts_created integer := 0; rec RECORD; v_dedup_key text; BEGIN FOR rec IN SELECT t.severity, count(*)::int AS total, jsonb_agg( jsonb_build_object( 'child_table', t.child_table, 'constraint_name', t.constraint_name, 'parent', t.parent, 'coluna', t.coluna, 'coluna_obrigatoria', t.coluna_obrigatoria, 'delete_action', t.delete_action, 'update_action', t.update_action, 'suggested_sql', t.suggested_sql ) ORDER BY t.child_table, t.constraint_name ) FILTER (WHERE t.rn <= 20) AS amostra FROM ( SELECT l.*, row_number() OVER (PARTITION BY l.severity ORDER BY l.child_table, l.constraint_name) AS rn FROM public.scan_fk_without_cascade_listar() l ) t GROUP BY t.severity ORDER BY CASE t.severi …",
     "raises": [],
     "tables": [
      "explicito",
@@ -89617,12 +89638,12 @@
    },
    "scan_fk_without_cascade_listar": {
     "args": "",
-    "returns": "table(\n  severity text,\n  child_table text,\n  constraint_name text,\n  parent text,\n  delete_action text,\n  update_action text,\n  suggested_sql text\n)",
+    "returns": "table(\n  severity text,\n  child_table text,\n  constraint_name text,\n  parent text,\n  coluna text,\n  coluna_obrigatoria boolean,\n  delete_action text,\n  update_action text,\n  suggested_sql text\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    "src": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT CASE WHEN f.confdeltype = 'a' AND f.parent_table = ANY(ARRAY['tenants','organizations','profiles','user_roles']) THEN 'HIGH' WHEN f.confdeltype = 'a' THEN 'MEDIUM' ELSE 'LOW' END, f.child_table, f.constraint_name, f.parent_schema || '.' || f.parent_table, f.del_action, f.upd_action, format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %I.%I ON DELETE %s ON UPDATE CASCADE;', f.child_table, f.constraint_name, f.constraint_name, f.child_cols, f.parent_schema, f.parent_table, CASE WHEN f.confdeltype = 'a' THEN 'CASCADE' ELSE f.del_action END ) FROM ( SELECT c.conname AS constraint_name, cl_child.relname AS child_table, cl_parent.relname AS paren …",
+    "body": "SELECT CASE WHEN f.confdeltype = 'a' AND f.pai_raiz THEN 'HIGH' WHEN f.confdeltype = 'a' THEN 'MEDIUM' ELSE 'LOW' END, f.child_table, f.constraint_name, f.parent_schema || '.' || f.parent_table, f.child_cols, f.obrigatoria, f.del_action, f.upd_action, format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %I.%I ON DELETE %s ON UPDATE CASCADE; -- %s', f.child_table, f.constraint_name, f.constraint_name, f.child_cols, f.parent_schema, f.parent_table, CASE WHEN f.pai_raiz THEN 'RESTRICT' WHEN NOT f.obrigatoria THEN 'SET NULL' ELSE 'CASCADE' END, CASE WHEN f.pai_raiz THEN 'pai raiz: a exclusao deve falhar alto, nao varrer os dados do tenant em silencio' …",
     "raises": [],
     "tables": [
      "CASCADE",
@@ -100295,6 +100316,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_fk_without_cascade_listar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_fk_without_cascade_listar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql"
    },
    {
     "kind": "revoke",
@@ -140126,6 +140163,13 @@
     "v_dedup_window interval := interval '24 hours';"
    ]
   },
+  "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql": {
+   "path": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
+   "lines": 281,
+   "temporal": [
+    "AND a.created_at > now() - interval '7 days'"
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140703,10 +140747,21 @@
   }
  },
  "git": {
-  "sha": "b89ca6151ab3cd3cad52eb65f1c28b3cb4fdc3cb",
+  "sha": "c3a18a0732c018749f4095fa7cf5f54cc757567c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "c3a18a0",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(db): alerta de FK para de sugerir CASCADE para tudo (#852)",
+    "files": [
+     "AGENTS.md",
+     "src/pages/admin/alertRunbooks.ts",
+     "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql"
+    ]
+   },
    {
     "sha": "b89ca61",
     "date": "2026-12-06",
@@ -141122,19 +141177,13 @@
      "src/components/security/secretRotation.ts",
      "src/pages/seguranca/Seguranca.tsx"
     ]
-   },
-   {
-    "sha": "5df1a3e",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "chore(db): indices nas 13 FKs que estavam sem indice no lado filho (#807)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/admin/alertRunbooks.ts",
+    10
+   ],
    [
     "AGENTS.md",
     9
@@ -141144,16 +141193,16 @@
     9
    ],
    [
-    "src/pages/admin/alertRunbooks.ts",
-    9
-   ],
-   [
     "src/pages/auth/Auth.tsx",
     2
    ],
    [
     "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql",
     2
+   ],
+   [
+    "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
+    1
    ],
    [
     "src/pages/admin/__tests__/AlertDetail.test.tsx",
@@ -141209,10 +141258,6 @@
    ],
    [
     "supabase/migrations/20261206100000_remove_funcoes_de_teste_do_banco.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
     1
    ]
   ]
