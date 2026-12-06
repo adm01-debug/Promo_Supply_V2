@@ -281,6 +281,19 @@ const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
       "Erro de permissao ou objeto inexistente e bug do scanner: corrigir por migration, nao desligar o cron run-all-health-scans-hourly.",
     ],
   },
+  security_definer_drift: {
+    title: "Funcao com permissao elevada fora do inventario aprovado",
+    symptom:
+      "public.scan_security_definer_drift() comparou as funcoes SECURITY DEFINER de public com public.security_definer_baseline e achou diferenca. metadata.added traz as que existem e nao estao aprovadas; metadata.removed, as que o baseline cita e nao existem mais. HIGH quando ha adicao, MEDIUM quando so ha remocao. Um alerta aberto por vez: o cron security-definer-drift-daily (05:23 UTC) atualiza o mesmo alerta.",
+    impact:
+      "Funcao SECURITY DEFINER roda com o poder do dono do banco e passa por cima da RLS. Uma que entrou sem revisao e caminho pronto para ler ou escrever dado de qualquer empresa; uma que saiu pode ter deixado tela ou gatilho chamando o que nao existe.",
+    steps: [
+      "Ler metadata.added e decidir por assinatura: legitima (aprovar) ou nao deveria ser SECURITY DEFINER (corrigir por migration).",
+      "Aprovar e dar INSERT da assinatura em public.security_definer_baseline por migration, com quem aprovou no commit.",
+      "Ler metadata.removed e tirar do baseline o que foi removido de proposito; se a remocao nao foi intencional, a funcao faltando e o bug.",
+      "Depois de ajustar, rodar SELECT public.scan_security_definer_drift(): sem diferenca o alerta se fecha sozinho (resolved_at).",
+    ],
+  },
 };
 
 // Os 8 runbooks acima nasceram com chaves que nenhum scanner gera: o texto esta
