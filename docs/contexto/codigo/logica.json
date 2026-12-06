@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 140,
+   "usado_por": 141,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -706,7 +706,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/compras",
     "hooks",
@@ -761,7 +761,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 66,
+   "usado_por": 67,
    "usado_por_modulos": [
     "components/compras",
     "components/feedback",
@@ -1449,7 +1449,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 241,
+   "usado_por": 240,
    "usado_por_modulos": [
     "components/accessibility",
     "components/admin",

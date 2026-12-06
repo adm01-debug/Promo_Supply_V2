@@ -1354,7 +1354,7 @@
     "PurchaseClimateWidget"
    ],
    "export_default": null,
-   "linhas": 313,
+   "linhas": 341,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -1404,7 +1404,7 @@
     "RiskHeatMap"
    ],
    "export_default": null,
-   "linhas": 282,
+   "linhas": 304,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -1762,11 +1762,13 @@
     "UrgentItemsList"
    ],
    "export_default": null,
-   "linhas": 192,
+   "linhas": 223,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
-   "edges": [],
+   "edges": [
+    "escalate-solicitacao"
+   ],
    "usado_por": 1,
    "orfao": false
   },
@@ -2730,7 +2732,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 171,
+   "usado_por": 170,
    "orfao": false
   },
   {
@@ -5290,7 +5292,7 @@
     "Pedidos"
    ],
    "export_default": "Pedidos",
-   "linhas": 453,
+   "linhas": 452,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useEmpresaFilter",
@@ -5429,7 +5431,7 @@
     "Relatorios"
    ],
    "export_default": "Relatorios",
-   "linhas": 271,
+   "linhas": 294,
    "dominio": "pages/relatorios",
    "hooks_locais": [],
    "tabelas": [
@@ -5451,7 +5453,7 @@
     "VolumeChart"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 320,
    "dominio": "pages/relatorios",
    "hooks_locais": [],
    "tabelas": [],

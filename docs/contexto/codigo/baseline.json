@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "84f5282961bcc98f6ce60ec75e605a0e8dca275a",
+  "commit": "890f40982c17cde027266269d36e89cffc500b28",
   "branch": "main",
-  "data_commit": "2026-12-05T20:06:52-03:00",
+  "data_commit": "2026-12-05T21:15:18-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "890f409",
+    "data": "2026-12-05",
+    "assunto": "compras: historico de precos sem confianca inventada e sem rotulo de IA (#784)"
+   },
+   {
+    "sha": "cd972e7",
+    "data": "2026-12-05",
+    "assunto": "fix(compras): lead time do clima de compras mede tempo real de conclusao (#783)"
+   },
+   {
+    "sha": "ee4d1aa",
+    "data": "2026-12-05",
+    "assunto": "fix(pedidos): tira o contador e o rotulo inventados do cabecalho (#782)"
+   },
+   {
+    "sha": "e7c6daf",
+    "data": "2026-12-05",
+    "assunto": "fix(compras): matriz de risco para de inventar nota e pontualidade (#781)"
+   },
+   {
+    "sha": "6e7ee2a",
+    "data": "2026-12-05",
+    "assunto": "fix(dashboard): botao notificar dos itens urgentes avisa o comprador de verdade (#779)"
+   },
+   {
+    "sha": "6fc4403",
+    "data": "2026-12-05",
+    "assunto": "fix(relatorios): graficos de economia e distribuicao com dado real (#777)"
+   },
    {
     "sha": "84f5282",
     "data": "2026-12-05",
@@ -101,47 +131,17 @@
     "sha": "50de047",
     "data": "2026-12-05",
     "assunto": "feat: variacao de preco do dashboard executivo passa a usar as cotacoes reais (#744)"
-   },
-   {
-    "sha": "24b883d",
-    "data": "2026-12-05",
-    "assunto": "fix: lockout deixa de falhar aberto quando a RPC nao responde e e revalidado no login (#743)"
-   },
-   {
-    "sha": "d3a3900",
-    "data": "2026-12-05",
-    "assunto": "fix: pede confirmacao antes de excluir orcamento e trata periodo Anual (#742)"
-   },
-   {
-    "sha": "fa6a8a6",
-    "data": "2026-12-05",
-    "assunto": "chore: limpa imports mortos de 8 paginas e usa a transicao com reduced-motion (L01/HIG-07) (#740)"
-   },
-   {
-    "sha": "6120a60",
-    "data": "2026-12-05",
-    "assunto": "fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)"
-   },
-   {
-    "sha": "045ff98",
-    "data": "2026-12-05",
-    "assunto": "fix: admin nao entra em rota que exige papel de fornecedor (#739)"
-   },
-   {
-    "sha": "6f7e1d6",
-    "data": "2026-12-05",
-    "assunto": "fix: quebra ciclo de import do hook de solicitacoes (HIG-09) (#737)"
    }
   ],
-  "arquivos_mudados_7d": 405,
+  "arquivos_mudados_7d": 407,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 279
+    "mudancas": 282
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 164
+    "mudancas": 158
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 164
+    "mudancas": 158
    },
    {
     "arquivo": "AGENTS.md",
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/compras/SolicitacaoCard.tsx",
+    "arquivo": "src/hooks/useFornecedores.ts",
     "mudancas": 6
    }
   ],
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1758,
   "arquivos_codigo": 1085,
-  "linhas_codigo": 211136,
+  "linhas_codigo": 211283,
   "rotas": 57,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/components": {
    "arquivos": 313,
-   "linhas": 56147
+   "linhas": 56228
   },
   "src/features": {
    "arquivos": 113,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 189,
-   "linhas": 42152
+   "linhas": 42218
   },
   "src/routes": {
    "arquivos": 2,
@@ -714,7 +714,7 @@
   },
   {
    "arquivo": "src/components/compras/RiskHeatMap.tsx",
-   "linha": 85,
+   "linha": 87,
    "tipo": "TODO",
    "texto": "o passado"
   },

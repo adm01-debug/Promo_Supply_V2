@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `84f5282961bcc98f6ce60ec75e605a0e8dca275a` (2026-12-05T20:06:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `890f40982c17cde027266269d36e89cffc500b28` (2026-12-05T21:15:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1758 |
 | arquivos_codigo | 1085 |
-| linhas_codigo | 211136 |
+| linhas_codigo | 211283 |
 | rotas | 57 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -179,7 +179,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `dependency-health` (verify_jwt=false) — tabelas: audit_logs, dependency_health, dependency_health_history; chamada por 1 arquivo(s) do front
 - `erp-credential-encrypt` — tabelas: user_tenants; chamada por 1 arquivo(s) do front
 - `erp-sync` — tabelas: erp_connections, erp_sync_log; chamada por 1 arquivo(s) do front
-- `escalate-solicitacao` — tabelas: approval_history, pedidos, profiles, solicitacoes, user_roles; chamada por 1 arquivo(s) do front
+- `escalate-solicitacao` — tabelas: approval_history, pedidos, profiles, solicitacoes, user_roles; chamada por 2 arquivo(s) do front
 - `external-db-bridge` — tabelas: query_telemetry; chamada por 2 arquivo(s) do front
 - `fiscal-orchestrator` — tabelas: fiscal_events; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `generate-contract-pdf` — tabelas: contract_items, contract_penalties, contracts; chamada por 1 arquivo(s) do front
@@ -325,12 +325,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (164)
+- docs/qa/05-PROGRESSO.md (158)
 - AGENTS.md (70)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
-- bun.lock (14)
-- package.json (13)
+- bun.lock (13)
+- package.json (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
 - src/hooks/useApprovalWorkflow.ts (9)
@@ -410,6 +410,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `890f409` compras: historico de precos sem confianca inventada e sem rotulo de IA (#784)
+- 2026-12-05 `cd972e7` fix(compras): lead time do clima de compras mede tempo real de conclusao (#783)
+- 2026-12-05 `ee4d1aa` fix(pedidos): tira o contador e o rotulo inventados do cabecalho (#782)
+- 2026-12-05 `e7c6daf` fix(compras): matriz de risco para de inventar nota e pontualidade (#781)
+- 2026-12-05 `6e7ee2a` fix(dashboard): botao notificar dos itens urgentes avisa o comprador de verdade (#779)
+- 2026-12-05 `6fc4403` fix(relatorios): graficos de economia e distribuicao com dado real (#777)
 - 2026-12-05 `84f5282` fix(negociacao): tira economia e cambio inventados e soma a economia real das analises (#776)
 - 2026-12-05 `b6213a6` fix(compras): parecer do comparador vem da cotacao real e perde o fornecedor de exemplo (#775)
 - 2026-12-05 `1d0b017` fix(compras): insights do dashboard calculam compliance e economia reais (#774)
@@ -419,12 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `8482a95` fix(punchout): 'Testar Setup' valida o handshake e mostra o SetupRequest real (#760)
 - 2026-12-05 `c6532eb` fix(admin): telemetria exibe falhas reais e remove o selo fake '100% VALIDADO' (#759)
 - 2026-12-05 `66c91ef` fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)
-- 2026-12-05 `9f1e2d8` fix(compras): tipa activeShape do donut de SLA com PieShape do recharts 3 (#754)
-- 2026-12-05 `b7c92af` docs(pendencias): registra auditoria consolidada de pendencias de 05/12 (#753)
-- 2026-12-05 `befc3fd` fix(xbz): sync sem movimento renova heartbeat e watchdog alerta por empresa (#747)
-- 2026-12-05 `b641043` chore(docs): AGENTS.md acompanha a contagem real de migrations (415) (#751)
-- 2026-12-05 `8856776` fix(triagem): chave da listagem volta a bater com o prefetch (destrava #729) (#732)
-- 2026-12-05 `17a1ce3` fix(alertas): watchdog compara heartbeat com o job casado pelo nome (#748)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

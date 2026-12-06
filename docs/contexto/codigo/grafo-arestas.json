@@ -849,7 +849,10 @@
    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/invokeEdge.ts",
+   "src/lib/logger.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/VisualComparadorCotacoes.tsx": [
@@ -3430,7 +3433,6 @@
    "src/components/compras/sla-analysis/slaAnalysisData.ts",
    "src/components/organisms/ElitePageWrapper.tsx",
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
@@ -3439,7 +3441,6 @@
    "src/integrations/supabase/client.ts",
    "src/lib/exportData.ts",
    "src/lib/feedbackToast.ts",
-   "src/lib/utils.ts",
    "src/pages/relatorios/RelatoriosCharts.tsx"
   ],
   "src/pages/relatorios/RelatoriosCharts.tsx": [

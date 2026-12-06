@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `84f5282961` · branch `main` · 2026-12-06 00:35 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `890f40982c` · branch `main` · 2026-12-06 01:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1464,7 +1464,7 @@ _nenhum item encontrado_
   ```
 - **usePriceHistoryAnalysis(cotacoes: CotacaoRecord[], filtered: CotacaoRecord[], fornecedorMap: Map<string, string>, solicitacaoMap: Map<string, st)** — `src/components/compras/price-history/priceHistoryHelpers.ts`
   ```
-  const trend = useMemo(() => { if (filtered.length < 2) return null; const half = Math.ceil(filtered.length / 2); const recent = filtered.slice(half); const older = filtered.slice(0, half); const avgRecent = recent.reduce((s, c) => s + c.valor_unitario, 0) / recent.length; const avgOlder = older.reduce((s, c) => s + c.valor_unitario, 0) / older.length; const change = avgOlder > 0 ? ((avgRecent - avgOlder) / avgOlder) * 100 : 0; return { avgRecent, avgOlder, change }; }, [filtered]); const monthly …
+  const trend = useMemo(() => { if (filtered.length < 2) return null; const half = Math.ceil(filtered.length / 2); const recent = filtered.slice(half); const older = filtered.slice(0, half); const avgRecent = recent.reduce((s, c) => s + c.valor_unitario, 0) / recent.length; const avgOlder = older.reduce((s, c) => s + c.valor_unitario, 0) / older.length; const change = avgOlder > 0 ? ((avgRecent - avgOlder) / avgOlder) * 100 : 0; return { avgRecent, avgOlder, change, amostras: filtered.length }; }, …
   ```
 - **round(value: number, decimals = 0)** — `src/components/compras/procurement-kpis/deriveKpiSnapshot.ts`
   ```
@@ -1767,9 +1767,9 @@ _nenhum item encontrado_
 | `score += priceScore * 0.5;` | `src/components/compras/ComparadorCotacoes.tsx` |
 | `score += stockScore * 0.2;` | `src/components/compras/ComparadorCotacoes.tsx` |
 | `previousValue: Math.max(1, rm.ordersThisMonth.value * 0.85),` | `src/components/compras/ExecutiveDashboard.tsx` |
-| `Confiança da análise: 94%` | `src/components/compras/PriceHistoryModal.tsx` |
 | `// amostra comparavel devolve `null` em vez de alegar 100%.` | `src/components/compras/PurchaseClimateWidget.tsx` |
 | `Sum must equal 100% for precise calculation.` | `src/components/compras/RankingCotacoes.tsx` |
+| `// Sem entrega no periodo nao existe taxa de pontualidade: o 90% fixo pintava de` | `src/components/compras/RiskHeatMap.tsx` |
 | `const operationalRisk = Math.round(Math.max(15, deliveryRisk * 0.8 + qualityRisk * 0.2));` | `src/components/compras/RiskHeatMap.tsx` |
 | `const overallRisk = Math.round(financialRisk * 0.15 + operationalRisk * 0.25 + qualityRisk * 0.2 + deliveryRisk * 0.2 + concentrationRisk * 0.1 + geopoliticalRi …` | `src/components/compras/RiskHeatMap.tsx` |
 | `return qualidade * 0.4 + supplier.onTimeRate * 0.35 + preco * 0.25;` | `src/components/compras/SourcingHistoryConsole.tsx` |
@@ -2486,6 +2486,7 @@ _nenhum item encontrado_
 | Erro na análise | `src/components/compras/SupplierRiskAnalysis.tsx` |
 | Fornecedor não encontrado | `src/components/compras/SupplierRiskAnalysis.tsx` |
 | Selecione um fornecedor | `src/components/compras/SupplierRiskAnalysis.tsx` |
+| Item sem solicitacao vinculada: abra o detalhe para notificar. | `src/components/compras/UrgentItemsList.tsx` |
 | Erro ao atualizar status. | `src/components/compras/dashboard/UrgencyDetailsSheet.tsx` |
 | Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações. | `src/components/compras/dashboard/UrgencyDetailsSheet.tsx` |
 | Sem permissão para alterar esta solicitação. | `src/components/compras/dashboard/UrgencyDetailsSheet.tsx` |
@@ -2630,8 +2631,7 @@ _nenhum item encontrado_
 | Erro ao vincular ao estoque:  | `src/hooks/useEstoque.ts` |
 | Organization ID missing | `src/hooks/useEstoque.ts` |
 | CNPJ inválido. Verifique os dígitos verificadores. | `src/hooks/useFornecedores.ts` |
-| Email inválido. | `src/hooks/useFornecedores.ts` |
-| … +356 linhas — lista completa em `context.json` | |
+| … +357 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2972,6 +2972,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/components/compras/DemandPredictionPanel.tsx` |
 | `invoke(` | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | `invoke(` | `src/components/compras/SupplierRiskAnalysis.tsx` |
+| `invoke(` | `src/components/compras/UrgentItemsList.tsx` |
 | `invoke(` | `src/components/compras/dashboard/UrgencyDetailsSheet.tsx` |
 | `invoke(` | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | `sendNotification` | `src/hooks/useApprovalNotifications.ts` |

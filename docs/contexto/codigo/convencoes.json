@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(negociacao): tira economia e cambio inventados e soma a economia real das analises (#776)",
-   "fix(compras): parecer do comparador vem da cotacao real e perde o fornecedor de exemplo (#775)",
-   "fix(compras): insights do dashboard calculam compliance e economia reais (#774)",
-   "fix(compras): clima de compras mede economia real e variacao contra 30 dias (#773)",
-   "fix(executivo): tira os numeros inventados dos insights e liga os botoes as rotas (#772)"
+   "compras: historico de precos sem confianca inventada e sem rotulo de IA (#784)",
+   "fix(compras): lead time do clima de compras mede tempo real de conclusao (#783)",
+   "fix(pedidos): tira o contador e o rotulo inventados do cabecalho (#782)",
+   "fix(compras): matriz de risco para de inventar nota e pontualidade (#781)",
+   "fix(dashboard): botao notificar dos itens urgentes avisa o comprador de verdade (#779)"
   ]
  },
  "pr_template": null,

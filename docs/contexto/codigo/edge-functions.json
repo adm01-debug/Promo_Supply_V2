@@ -541,6 +541,7 @@
     "security.ts"
    ],
    "chamada_pelo_front": [
+    "src/components/compras/UrgentItemsList.tsx",
     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx"
    ],
    "chamada_por_edges": [],
