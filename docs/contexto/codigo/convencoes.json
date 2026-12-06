@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(admin): detalhe do alerta mostra o SQL e o conselho do scanner (#853)",
    "fix(db): alerta de FK para de sugerir CASCADE para tudo (#852)",
    "fix(admin): card \"Recentes do mesmo tipo\" filtra pelo tipo do alerta (#851)",
    "fix(db): vigilancia de tabela sem chave primaria volta a poder gravar (#850)",
-   "fix(db): alerta de FK sem cascata agrupado por gravidade (#849)",
-   "fix(saude): remove scanner duplicado e liga vigilancia de conexao e cache (#848)"
+   "fix(db): alerta de FK sem cascata agrupado por gravidade (#849)"
   ]
  },
  "pr_template": null,

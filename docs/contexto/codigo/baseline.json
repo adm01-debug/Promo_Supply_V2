@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c3a18a0732c018749f4095fa7cf5f54cc757567c",
+  "commit": "d9879c54f1529c80f0de09905df1f2d7c5753818",
   "branch": "main",
-  "data_commit": "2026-12-06T11:13:07-03:00",
+  "data_commit": "2026-12-06T11:38:03-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d9879c5",
+    "data": "2026-12-06",
+    "assunto": "feat(admin): detalhe do alerta mostra o SQL e o conselho do scanner (#853)"
+   },
    {
     "sha": "c3a18a0",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "5eb0359",
     "data": "2026-12-06",
     "assunto": "fix(alertas): resolve_alert grava trilha em security_logs e para de quebrar (#823)"
-   },
-   {
-    "sha": "eeb20ff",
-    "data": "2026-12-06",
-    "assunto": "fix(compras): integra os 28 paineis e corrige o arquivo corrompido que derrubava o build (#819)"
    }
   ],
-  "arquivos_mudados_7d": 536,
+  "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 123
+    "mudancas": 122
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 64
+    "mudancas": 66
    },
    {
     "pasta": "src/features/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 123
+    "mudancas": 122
    },
    {
     "arquivo": "AGENTS.md",
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1848,
   "arquivos_codigo": 1141,
-  "linhas_codigo": 220238,
+  "linhas_codigo": 220506,
   "rotas": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 211,
-   "linhas": 46132
+   "linhas": 46400
   },
   "src/routes": {
    "arquivos": 2,

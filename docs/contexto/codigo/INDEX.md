@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c3a18a0732c018749f4095fa7cf5f54cc757567c` (2026-12-06T11:13:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d9879c54f1529c80f0de09905df1f2d7c5753818` (2026-12-06T11:38:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1848 |
 | arquivos_codigo | 1141 |
-| linhas_codigo | 220238 |
+| linhas_codigo | 220506 |
 | rotas | 59 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -332,7 +332,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (123)
+- docs/qa/05-PROGRESSO.md (122)
 - AGENTS.md (78)
 - src/integrations/supabase/types.ts (19)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `d9879c5` feat(admin): detalhe do alerta mostra o SQL e o conselho do scanner (#853)
 - 2026-12-06 `c3a18a0` fix(db): alerta de FK para de sugerir CASCADE para tudo (#852)
 - 2026-12-06 `b89ca61` fix(admin): card "Recentes do mesmo tipo" filtra pelo tipo do alerta (#851)
 - 2026-12-06 `10678c9` fix(db): vigilancia de tabela sem chave primaria volta a poder gravar (#850)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `ec76239` chore(banco): remove suggest_unspsc_code, classificacao chumbada sem chamador (#841)
 - 2026-12-06 `3e68cc1` fix(banco): le added/removed do scanner como numero no bloco de prova (#840)
 - 2026-12-06 `378cb72` security(banco): fecha o inventario SECURITY DEFINER das 75 funcoes restantes (#839)
-- 2026-12-06 `f188f69` security(banco): atualiza no baseline a assinatura de 6 funcoes com parametro novo (#838)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

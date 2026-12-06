@@ -2503,11 +2503,11 @@
   {
    "arquivo": "src/pages/admin/__tests__/AlertDetail.test.tsx",
    "tipo": "unit",
-   "linhas": 162,
+   "linhas": 279,
    "testa": [
     "src/pages/admin/AlertDetail.tsx"
    ],
-   "casos": 9
+   "casos": 14
   },
   {
    "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",

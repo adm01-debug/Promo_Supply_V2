@@ -4296,7 +4296,7 @@
     "AlertDetail"
    ],
    "export_default": "AlertDetail",
-   "linhas": 266,
+   "linhas": 417,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [],
