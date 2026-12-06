@@ -29,3 +29,29 @@ export async function fetchRlsAuditReport(): Promise<RlsAuditReport> {
   if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao executar a auditoria de RLS."));
   return data as RlsAuditReport;
 }
+
+/**
+ * Varredura do inventario SECURITY DEFINER. A RPC scan_security_definer_drift()
+ * nao tem EXECUTE para authenticated, entao quem a executa e' a edge run-audit
+ * com service_role; o corpo explicito evita que a varredura (que GRAVA em
+ * health_scan_runs e system_alerts) rode junto com o relatorio de RLS.
+ */
+export interface SecurityDefinerScanResult {
+  scan: "security_definer";
+  ran_at: string;
+  approved: number;
+  added: number;
+  removed: number;
+  added_list: string[];
+  removed_list: string[];
+  alert_id: string | null;
+  alert_severity: string | null;
+}
+
+export async function runSecurityDefinerDriftScan(): Promise<SecurityDefinerScanResult> {
+  const { data, error } = await supabase.functions.invoke("run-audit", {
+    body: { scan: "security_definer" },
+  });
+  if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao rodar a varredura de SECURITY DEFINER."));
+  return data as SecurityDefinerScanResult;
+}
