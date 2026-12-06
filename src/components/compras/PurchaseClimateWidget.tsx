@@ -65,7 +65,9 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
     queryKey: ['purchase-climate-stats', organizationId],
     queryFn: async () => {
       const [solRes, pedRes, pagRes] = await Promise.all([
-        supabase.from('solicitacoes').select('status'),
+        // created_at/updated_at entram para o indicador de Lead Time medir o tempo
+        // real entre abertura e conclusao da solicitacao.
+        supabase.from('solicitacoes').select('status, created_at, updated_at'),
         // `data_entrega` entra aqui porque o indicador de SLA passou a medir
         // PRAZO (entrega <= previsao), nao "quantos ja chegaram".
         supabase.from('pedidos').select('status, data_previsao, data_entrega'),
@@ -87,6 +89,18 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
         if (!p.data_previsao || p.status === 'entregue' || p.status === 'recebido') return false;
         return new Date(p.data_previsao) < new Date();
       }).length;
+
+      // Lead Time real: horas medias entre abertura e conclusao das solicitacoes
+      // concluidas. Antes o indicador repetia `atrasados * 15` com outro nome,
+      // duplicando o de Atrasos e sem medir tempo nenhum.
+      const concluidas = sols.filter((s) => s.status === 'concluida' && s.created_at && s.updated_at);
+      const leadTimeHoras = concluidas.length > 0
+        ? concluidas.reduce((acc, s) => {
+            const inicio = new Date(s.created_at as string).getTime();
+            const fim = new Date(s.updated_at as string).getTime();
+            return fim >= inicio ? acc + (fim - inicio) / 3_600_000 : acc;
+          }, 0) / concluidas.length
+        : null;
 
       const totalPago = pags.reduce((a, p) => a + (p.valor_pago || 0), 0);
       const totalValor = pags.reduce((a, p) => a + (p.valor || 0), 0);
@@ -123,6 +137,7 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
       return {
         totalSol, pendingSol, finalizados, cancelados,
         entregues, totalPed, atrasados,
+        leadTimeHoras,
         taxaEntrega,
         savings: Math.max(0, savingsPct),
         // Sobra de caixa que a metrica antiga media (saldo em aberto). Continua
@@ -134,14 +149,18 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
   });
 
   const climateData = useMemo(() => {
-    const s = stats || { totalSol: 0, pendingSol: 0, finalizados: 0, cancelados: 0, entregues: 0, totalPed: 0, atrasados: 0, taxaEntrega: null as number | null, savings: 0, saldoEmAberto: 0, solicitacoes: [] as { id: string; created_at: string; valor_estimado: number | null; valor_aprovado: number | null }[] };
+    const s = stats || { totalSol: 0, pendingSol: 0, finalizados: 0, cancelados: 0, entregues: 0, totalPed: 0, atrasados: 0, leadTimeHoras: null as number | null, taxaEntrega: null as number | null, savings: 0, saldoEmAberto: 0, solicitacoes: [] as { id: string; created_at: string; valor_estimado: number | null; valor_aprovado: number | null }[] };
 
     const slaScore = s.taxaEntrega;
     const backlogScore = Math.max(0, 100 - (s.pendingSol * 5));
     const delayScore = Math.max(0, 100 - (s.atrasados * 10));
     const savingsScore = Math.min(100, s.savings * 10);
     const completionScore = s.totalSol > 0 ? Math.min(100, (s.finalizados / s.totalSol) * 100) : 100;
-    const leadTimeScore = Math.max(0, 100 - (s.atrasados * 15));
+    // 0h = 100 e 120h (5 dias) = 0, linear. Sem solicitacao concluida o
+    // indicador sai da lista, como o SLA, para nao pontuar com numero inventado.
+    const leadTimeScore = s.leadTimeHoras === null
+      ? null
+      : Math.max(0, Math.min(100, 100 - (s.leadTimeHoras / 120) * 100));
 
     // Sem amostra comparavel (nenhum pedido com entrega E previsao), o SLA sai
     // da lista: o peso se redistribui sozinho, porque `totalWeight` e somado da
@@ -160,7 +179,16 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
       { name: 'Backlog', value: backlogScore, weight: 20, status: getStatusLevel(backlogScore), icon: Activity, description: 'Saúde da fila de pendências' },
       { name: 'Atrasos', value: delayScore, weight: 20, status: getStatusLevel(delayScore), icon: AlertTriangle, description: 'Índice de pedidos em dia' },
       { name: 'Economia', value: savingsScore, weight: 15, status: getStatusLevel(savingsScore), icon: DollarSign, description: 'Eficiência em negociações' },
-      { name: 'Lead Time', value: leadTimeScore, weight: 10, status: getStatusLevel(leadTimeScore), icon: Zap, description: 'Velocidade de processamento' },
+      ...(leadTimeScore === null
+        ? []
+        : [{
+            name: 'Lead Time',
+            value: leadTimeScore,
+            weight: 10,
+            status: getStatusLevel(leadTimeScore),
+            icon: Zap,
+            description: `Tempo medio de conclusao: ${(s.leadTimeHoras ?? 0).toFixed(1)}h`,
+          } as ClimateIndicator]),
       { name: 'Conclusão', value: completionScore, weight: 10, status: getStatusLevel(completionScore), icon: CheckCircle2, description: 'Taxa de pedidos finalizados' },
     ];
 
