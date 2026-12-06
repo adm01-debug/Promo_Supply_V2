@@ -48,7 +48,7 @@ interface ChamadaSingu {
   key: string;
 }
 
-function json(body: unknown, status: number, cors: HeadersInit): Response {
+function json(body: unknown, status: number, cors: Record<string, string>): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...buildResponseHeaders(cors), "Content-Type": "application/json" },
