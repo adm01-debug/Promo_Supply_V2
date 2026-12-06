@@ -1,3 +1,11 @@
+/**
+ * Regras de SLA por fornecedor: chave = fornecedores.id (uuid), sem espacos,
+ * entao os valores sao estruturalmente atribuiveis a Json.
+ */
+export type SupplierSlaConfigJson = {
+  [supplierId: string]: { enabled: boolean; customThreshold?: number }
+}
+
 export type Json =
   | string
   | number
@@ -3802,6 +3810,7 @@ export type Database = {
           sla_warnings: boolean | null
           sound_enabled: boolean | null
           supplier_alerts: boolean | null
+          supplier_sla_config: SupplierSlaConfigJson
           updated_at: string
           user_id: string
         }
@@ -3818,6 +3827,7 @@ export type Database = {
           sla_warnings?: boolean | null
           sound_enabled?: boolean | null
           supplier_alerts?: boolean | null
+          supplier_sla_config?: SupplierSlaConfigJson
           updated_at?: string
           user_id: string
         }
@@ -3833,6 +3843,7 @@ export type Database = {
           sla_warnings?: boolean | null
           sound_enabled?: boolean | null
           supplier_alerts?: boolean | null
+          supplier_sla_config?: SupplierSlaConfigJson
           updated_at?: string
           user_id?: string
         }

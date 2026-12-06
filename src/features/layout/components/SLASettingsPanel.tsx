@@ -19,6 +19,8 @@ import { useSLASettings, SLASettings } from '@/stores/slaSettingsStore';
 import { useAuth } from '@/features/auth';
 import { toast } from "@/lib/feedbackToast";
 import { SupplierThresholdConfig } from './sla-settings/SupplierThresholdConfig';
+import { toSupplierSlaConfig } from '@/lib/supplierSlaRules';
+import { useSupplierSlaConfig } from '@/hooks/useSupplierSlaConfig';
 
 const DEFAULT_SETTINGS: SLASettings = {
   warningThresholdDays: 3,
@@ -50,14 +52,30 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
     return { ...base, emailRecipients: [...base.emailRecipients, email] };
   };
 
+  // Regras por fornecedor: fonte da verdade no banco (notification_preferences),
+  // compartilhadas entre navegadores. O store local so espelha para os alertas.
+  const { config: supplierConfigByDb, saveConfig: saveSupplierConfig, error: supplierConfigError } =
+    useSupplierSlaConfig();
+
   const handleOpenChange = (isOpen: boolean) => {
     if (isOpen) {
-      setLocalSettings(seedEmailRecipients(settings));
+      const base = seedEmailRecipients(settings);
+      const dbConfigs: SLASettings['supplierAlertConfigs'] = Object.entries(supplierConfigByDb).map(
+        ([supplierId, rule]) => ({
+          supplierId,
+          supplierName: supplierId,
+          enabled: rule.enabled,
+          customThreshold: rule.customThreshold,
+        })
+      );
+      const merged = new Map(base.supplierAlertConfigs.map((c) => [c.supplierId, c]));
+      dbConfigs.forEach((c) => merged.set(c.supplierId, { ...merged.get(c.supplierId), ...c } as typeof c));
+      setLocalSettings({ ...base, supplierAlertConfigs: Array.from(merged.values()) });
     }
     setOpen(isOpen);
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (localSettings.warningThresholdDays < localSettings.criticalThresholdDays) {
       toast.error('O threshold de atenção deve ser maior que o crítico');
       return;
@@ -75,12 +93,19 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
       return;
     }
 
+    const saved = await saveSupplierConfig(toSupplierSlaConfig(localSettings.supplierAlertConfigs));
+    if (!saved) {
+      toast.error(supplierConfigError || 'Nao foi possivel salvar as regras por fornecedor');
+      return;
+    }
+
     updateSettings(localSettings);
     toast.success('Configurações de SLA salvas');
     setOpen(false);
   };
 
-  const handleReset = () => {
+  const handleReset = async () => {
+    await saveSupplierConfig({});
     resetToDefaults();
     setLocalSettings(DEFAULT_SETTINGS);
     toast.info('Configurações restauradas para o padrão');
