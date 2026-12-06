@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `265d5c7a596c19eb1f408f8938e0597670dc8bd2` (2026-12-06T12:16:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a0cc12f550a9bbaa8cb24e9a13c3edbe82ef1596` (2026-12-06T12:25:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1064), SQL (529), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1065), SQL (529), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1848 |
-| arquivos_codigo | 1141 |
-| linhas_codigo | 220572 |
+| arquivos_total | 1849 |
+| arquivos_codigo | 1142 |
+| linhas_codigo | 220810 |
 | rotas | 59 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 152 |
 | migrations | 450 |
 | cron_jobs | 83 |
-| testes | 448 |
+| testes | 449 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (219), src/pages (86), src/features (33)
 - hooks: src/hooks (66), src/features (14), src/components (11)
 - servicos_logica: src/lib (37), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (332), outro (54), co-localizado (*.test) (51)
+- testes: co-localizado (__tests__) (333), outro (54), co-localizado (*.test) (51)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -305,7 +305,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, OPENROUTER_API_KEY, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL, VITE_BITRIX_WEBHOOK_URL
 
 ## Permissões / papéis
-- papéis no código: user (9), system (7), admin (6), assistant (1)
+- papéis no código: user (9), admin (7), system (7), assistant (1)
 - enums de papel: app_role: admin|coordinator|buyer|finance|viewer|supplier
 - guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 52 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha, /privacidade, /termos
 - feature flags: nenhuma
@@ -332,7 +332,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (121)
+- docs/qa/05-PROGRESSO.md (120)
 - AGENTS.md (78)
 - src/integrations/supabase/types.ts (19)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `a0cc12f` feat(compras): bonificacao de fornecedor pode ser revogada e reativada (#855)
 - 2026-12-06 `265d5c7` fix(nav): Portal do Fornecedor passa a aparecer no menu (#854)
 - 2026-12-06 `d9879c5` feat(admin): detalhe do alerta mostra o SQL e o conselho do scanner (#853)
 - 2026-12-06 `c3a18a0` fix(db): alerta de FK para de sugerir CASCADE para tudo (#852)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `8abf437` fix(auth): aviso de tentativas deixa de sair uma atras (#843)
 - 2026-12-06 `998073a` fix(auth): tentativas restantes do login contam as falhas reais (#842)
 - 2026-12-06 `ec76239` chore(banco): remove suggest_unspsc_code, classificacao chumbada sem chamador (#841)
-- 2026-12-06 `3e68cc1` fix(banco): le added/removed do scanner como numero no bloco de prova (#840)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

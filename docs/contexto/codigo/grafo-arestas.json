@@ -824,6 +824,7 @@
    "src/stores/slaSettingsStore.ts"
   ],
   "src/components/compras/SupplierBonificationsPanel.tsx": [
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

@@ -1691,7 +1691,7 @@
     "SupplierBonificationsPanel"
    ],
    "export_default": null,
-   "linhas": 247,
+   "linhas": 326,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -2729,7 +2729,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {

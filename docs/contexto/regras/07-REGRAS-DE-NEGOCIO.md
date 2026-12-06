@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `265d5c7a59` · branch `main` · 2026-12-06 15:17 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a0cc12f550` · branch `main` · 2026-12-06 15:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2640,6 +2640,7 @@ _nenhum item encontrado_
 | Nada para exportar | `src/components/compras/SourcingHistoryConsole.tsx` |
 | Sem base para análise | `src/components/compras/SourcingHistoryConsole.tsx` |
 | Sem base para varredura | `src/components/compras/SourcingHistoryConsole.tsx` |
+| Erro ao alterar a bonificação | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | Erro ao registrar bonificação | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | Usuário não autenticado | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | Erro na análise | `src/components/compras/SupplierRiskAnalysis.tsx` |
@@ -2775,13 +2776,13 @@ _nenhum item encontrado_
 | Erro ao criar devolução:  | `src/hooks/useDevolucoes.ts` |
 | Erro:  | `src/hooks/useDevolucoes.ts` |
 | Nada foi excluido: devolucao inexistente ou sem permissao para excluir. | `src/hooks/useDevolucoes.ts` |
-| Nada foi gravado: credito inexistente ou sem permissao para utiliza-lo. | `src/hooks/useDevolucoes.ts` |
-| … +386 linhas — lista completa em `context.json` | |
+| … +387 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
 | Valor comparado | Arquivo |
 |---|---|
+| `coordinator` | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | `granted` | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | `admin` | `src/components/security/PermissionMatrix.tsx` |
 | `admin` | `src/features/auth/hooks/useAuth.tsx` |
@@ -2798,7 +2799,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4602 testes em 386 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4609 testes em 387 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2989,6 +2990,7 @@ _nenhum item encontrado_
 | `supabase/functions/escalate-solicitacao/recipients.test.ts` | 8 | gerencia: notifica admin e coordinator do tenant, sem vazar outro tenant · gerencia: o proprio autor da acao nao recebe a notificacao · comprador: usa o comprador do pedido quando existe · comprador: sem pedido cai nos buyers do tenant, ignorando outro tenant … |
 | `supabase/functions/scim-v2/conformance.test.ts` | 8 | SCIM POST /Users — 201 with SCIM schema and Location header · SCIM GET /Users/:id — 200 with full User representation · SCIM GET /Users — ListResponse envelope conforms to RFC 7644 §3.4.2 · SCIM PATCH /Users/:id — updates displayName via Operations array … |
 | `tests-rls/rls-isolation.test.ts` | 8 | RLS · anon isolation (tabelas críticas) · anon não consegue ler linhas de public.%s · anon não consegue inserir em audit_logs · anon não consegue chamar RPC administrativa count_legacy_storage_urls … |
+| `src/components/compras/__tests__/bonificacaoRevogar.test.tsx` | 7 | SupplierBonificationsPanel — revogar e reativar · bonificacao ativa oferece Revogar · revogar pede confirmacao antes de gravar · confirmar desliga is_active da linha certa, sem apagar o registro … |
 | `src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx` | 7 | CotacaoManualModal trata a quantidade ofertada contra a pedida · oferta parcial nao e erro: salva a quantidade cotada e avisa na tela · acima do pedido sem justificativa nao salva e diz o porque · acima do pedido com justificativa nas observacoes salva a quantidade cotada … |
 | `src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx` | 7 | PagamentoMobileCard — teclado (UX-05 / etapa 233) · com onView, o cartao e um botao focavel e rotulado · Enter abre o pagamento · Espaco abre o pagamento (e nao rola a pagina) … |
 | `src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts` | 7 | QA-084/124 — abatimento por crédito confere linhas afetadas · o UPDATE do credito pede .select( · o UPDATE do pagamento pede .select( · 0 linhas no pagamento cai no MESMO caminho de estorno do credito … |
@@ -3101,8 +3103,7 @@ _nenhum item encontrado_
 | `src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx` | 4 | ChatArea - nome acess\u00edvel dos controles s\u00f3-\u00edcone · nomeia as a\u00e7\u00f5es do cabe\u00e7alho do contato · nomeia as a\u00e7\u00f5es do compositor de mensagem · n\u00e3o deixa nenhum bot\u00e3o do chat sem nome acess\u00edvel |
 | `src/features/pedidos/__tests__/exclusaoPedido.test.ts` | 4 | regra de exclusao de pedido · libera so o que ainda nao entrou no ciclo de recebimento · bloqueia a selecao inteira quando um pedido em andamento esta junto · a mensagem de exclusao parcial diz quantos sobraram e por que |
 | `src/features/pedidos/hooks/__tests__/usePedidos.itensFalha.test.tsx` | 4 | usePedidos - pedido nao pode ficar sem itens (etapa 170) · avisa que os itens NAO foram gravados quando o banco recusa o insert · segue com sucesso quando os itens foram gravados · registra em log o pedido criado sem lista de itens |
-| `src/features/pedidos/hooks/__tests__/usePedidos.numeroEmCorrida.test.tsx` | 4 | usePedidos - numero de pedido em corrida entre compradores (J4-05) · grava a OC com outro numero quando o numero gerado ja foi usado por outro comprador · desiste depois de 3 tentativas quando a colisao nao passa, sem loop infinito · sem colisao, grava na primeira tentativa |
-| … +86 linhas — lista completa em `context.json` | | |
+| … +87 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3172,6 +3173,7 @@ _nenhum item encontrado_
 | regra do painel de SLA e do relatorio (entrega <= previsao), e sem | `src/components/compras/PurchaseClimateWidget.tsx` |
 | `approval_history` nao pode aparecer como "nenhum fluxo iniciado" -- a tela | `src/components/compras/SolicitacaoCard.tsx` |
 | swipe passa a existir somente quando ha handler de verdade por tras dela. | `src/components/compras/SolicitacaoCard.tsx` |
+| desligar uma por engano muda numero que o negocio olha. | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | aparecia sempre vazio. As cotações reais da solicitaçao trazem preço, prazo | `src/components/compras/SupplierEcosystemSection.tsx` |
 | X = pedidos entregues no prazo / pedidos entregues que tinham data de previsao E data de | `src/components/compras/SupplierIntelligenceConsole.tsx` |
 | Y = media do desconto dos pedidos que tiveram desconto (hook: averageDiscountMeasured) | `src/components/compras/SupplierIntelligenceConsole.tsx` |
@@ -3444,5 +3446,4 @@ _nenhum item encontrado_
 | Get pending steps that have exceeded their deadline | `supabase/functions/check-approval-escalations/index.ts` |
 | Check for steps approaching deadline (send warning) | `supabase/functions/check-approval-escalations/index.ts` |
 | 4 hours before deadline | `supabase/functions/check-approval-escalations/index.ts` |
-| * Regras puras do alerta de vencimento de contrato. | `supabase/functions/check-expiry-alerts/contractExpiry.ts` |
-| … +67 linhas — lista completa em `context.json` | |
+| … +68 linhas — lista completa em `context.json` | |

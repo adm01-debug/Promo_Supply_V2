@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "265d5c7a596c19eb1f408f8938e0597670dc8bd2",
+  "sha": "a0cc12f550a9bbaa8cb24e9a13c3edbe82ef1596",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 15:17 UTC",
-  "files_total": 1849,
-  "code_files": 1672,
-  "code_lines": 270982,
+  "generated_at": "2026-12-06 15:26 UTC",
+  "files_total": 1850,
+  "code_files": 1673,
+  "code_lines": 271220,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c31f81371d3c0822",
+ "facts_hash": "ed81145d0cafd10f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 549,
    ".sql": 529,
-   ".tsx": 515,
+   ".tsx": 516,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -35663,7 +35663,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 364,
+  "components_count": 365,
   "hooks": [
    {
     "name": "useContacts",
@@ -36778,8 +36778,8 @@
   },
   {
    "module": "src/components",
-   "files": 326,
-   "lines": 59119,
+   "files": 327,
+   "lines": 59357,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -40011,6 +40011,9 @@
     ],
     "insert": [
      "src/components/compras/SupplierBonificationsPanel.tsx"
+    ],
+    "update": [
+     "src/components/compras/SupplierBonificationsPanel.tsx"
     ]
    },
    "supplier_compliance_summary": {
@@ -40974,6 +40977,9 @@
     "is_active",
     "scim_token_hash",
     "tenant_id"
+   ],
+   "supplier_bonifications": [
+    "id"
    ],
    "supplier_documents": [
     "fornecedor_id",
@@ -43619,6 +43625,10 @@
    },
    {
     "file": "src/components/compras/SupplierBonificationsPanel.tsx",
+    "msg": "Erro ao alterar a bonificação"
+   },
+   {
+    "file": "src/components/compras/SupplierBonificationsPanel.tsx",
     "msg": "Erro ao registrar bonificação"
    },
    {
@@ -45708,6 +45718,10 @@
   ],
   "role_checks": [
    {
+    "file": "src/components/compras/SupplierBonificationsPanel.tsx",
+    "value": "coordinator"
+   },
+   {
     "file": "src/components/notifications/NotificationSettingsPanel.tsx",
     "value": "granted"
    },
@@ -45876,6 +45890,10 @@
    {
     "file": "src/components/compras/SolicitacaoCard.tsx",
     "text": "swipe passa a existir somente quando ha handler de verdade por tras dela."
+   },
+   {
+    "file": "src/components/compras/SupplierBonificationsPanel.tsx",
+    "text": "desligar uma por engano muda numero que o negocio olha."
    },
    {
     "file": "src/components/compras/SupplierEcosystemSection.tsx",
@@ -64501,6 +64519,34 @@
    {
     "file": "src/components/compras/__tests__/aprovacaoNaoFechaSemGravar.test.tsx",
     "name": "fecha o modal quando a aprovacao foi gravada"
+   },
+   {
+    "file": "src/components/compras/__tests__/bonificacaoRevogar.test.tsx",
+    "name": "SupplierBonificationsPanel — revogar e reativar"
+   },
+   {
+    "file": "src/components/compras/__tests__/bonificacaoRevogar.test.tsx",
+    "name": "bonificacao ativa oferece Revogar"
+   },
+   {
+    "file": "src/components/compras/__tests__/bonificacaoRevogar.test.tsx",
+    "name": "revogar pede confirmacao antes de gravar"
+   },
+   {
+    "file": "src/components/compras/__tests__/bonificacaoRevogar.test.tsx",
+    "name": "confirmar desliga is_active da linha certa, sem apagar o registro"
+   },
+   {
+    "file": "src/components/compras/__tests__/bonificacaoRevogar.test.tsx",
+    "name": "bonificacao inativa oferece Reativar e grava is_active true na hora"
+   },
+   {
+    "file": "src/components/compras/__tests__/bonificacaoRevogar.test.tsx",
+    "name": "quem a RLS nao deixa gravar nao ve a coluna de acoes"
+   },
+   {
+    "file": "src/components/compras/__tests__/bonificacaoRevogar.test.tsx",
+    "name": "finance tambem so le"
    },
    {
     "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
@@ -109552,7 +109598,7 @@
   },
   "src/components/compras/SupplierBonificationsPanel.tsx": {
    "path": "src/components/compras/SupplierBonificationsPanel.tsx",
-   "lines": 247,
+   "lines": 326,
    "exports": [
     "const SupplierBonificationsPanel"
    ],
@@ -109568,6 +109614,10 @@
     {
      "table": "supplier_bonifications",
      "op": "insert"
+    },
+    {
+     "table": "supplier_bonifications",
+     "op": "update"
     }
    ],
    "table_cols": {
@@ -109576,9 +109626,13 @@
      "nome_fantasia",
      "razao_social",
      "status"
+    ],
+    "supplier_bonifications": [
+     "id"
     ]
    },
    "errors": [
+    "Erro ao alterar a bonificação",
     "Erro ao registrar bonificação",
     "Usuário não autenticado"
    ],
@@ -109588,6 +109642,12 @@
      "value": "ativo",
      "kind": "filtra"
     }
+   ],
+   "role_checks": [
+    "coordinator"
+   ],
+   "rule_comments": [
+    "desligar uma por engano muda numero que o negocio olha."
    ],
    "pagination": [
     "100"
@@ -109905,6 +109965,24 @@
     "PendingApprovalsList - gravacao recusada (QA J3-12)",
     "mantem o modal aberto quando a aprovacao nao foi gravada",
     "fecha o modal quando a aprovacao foi gravada"
+   ]
+  },
+  "src/components/compras/__tests__/bonificacaoRevogar.test.tsx": {
+   "path": "src/components/compras/__tests__/bonificacaoRevogar.test.tsx",
+   "lines": 159,
+   "is_test": true,
+   "rule_comments": [
+    "Desconto negociado com percentual errado ficava valendo para sempre e",
+    "A confirmacao diz o efeito no numero que o negocio olha."
+   ],
+   "tests": [
+    "SupplierBonificationsPanel — revogar e reativar",
+    "bonificacao ativa oferece Revogar",
+    "revogar pede confirmacao antes de gravar",
+    "confirmar desliga is_active da linha certa, sem apagar o registro",
+    "bonificacao inativa oferece Reativar e grava is_active true na hora",
+    "quem a RLS nao deixa gravar nao ve a coluna de acoes",
+    "finance tambem so le"
    ]
   },
   "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx": {
@@ -140811,10 +140889,20 @@
   }
  },
  "git": {
-  "sha": "265d5c7a596c19eb1f408f8938e0597670dc8bd2",
+  "sha": "a0cc12f550a9bbaa8cb24e9a13c3edbe82ef1596",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "a0cc12f",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(compras): bonificacao de fornecedor pode ser revogada e reativada (#855)",
+    "files": [
+     "src/components/compras/SupplierBonificationsPanel.tsx",
+     "src/components/compras/__tests__/bonificacaoRevogar.test.tsx"
+    ]
+   },
    {
     "sha": "265d5c7",
     "date": "2026-12-06",
@@ -141222,23 +141310,6 @@
      "src/hooks/criticalAlertsSeverity.ts",
      "src/hooks/useCriticalAlertsBadge.ts"
     ]
-   },
-   {
-    "sha": "316d9fc",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(pagamentos): trilha de auditoria financeira ganha tela em Pagamentos (#820)",
-    "files": [
-     "src/pages/pagamentos/Pagamentos.tsx",
-     "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
-     "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",
-     "src/pages/pagamentos/__tests__/pagamentosAbaAuditoria.test.tsx",
-     "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
-     "src/pages/pagamentos/__tests__/pagamentosStatusBanco.test.tsx",
-     "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
-     "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx",
-     "src/pages/pagamentos/trilhaFinanceira.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -141265,6 +141336,14 @@
    [
     "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql",
     2
+   ],
+   [
+    "src/components/compras/SupplierBonificationsPanel.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/bonificacaoRevogar.test.tsx",
+    1
    ],
    [
     "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
@@ -141312,14 +141391,6 @@
    ],
    [
     "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
     1
    ]
   ]
