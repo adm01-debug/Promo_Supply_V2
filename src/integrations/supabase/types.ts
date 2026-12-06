@@ -9463,6 +9463,7 @@ export type Database = {
         | "approve"
         | "reject"
         | "cancel"
+        | "block"
       audit_entity_type:
         | "solicitacao"
         | "cotacao"
@@ -9678,6 +9679,7 @@ export const Constants = {
         "approve",
         "reject",
         "cancel",
+        "block",
       ],
       audit_entity_type: [
         "solicitacao",

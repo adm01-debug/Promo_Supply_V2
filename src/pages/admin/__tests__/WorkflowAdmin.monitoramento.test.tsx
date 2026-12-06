@@ -27,6 +27,9 @@ vi.mock("@/integrations/supabase/client", () => ({
         },
         order: () => builder,
         limit: () => builder,
+        eq: () => builder,
+        ilike: () => builder,
+        not: () => builder,
         then: resposta.then.bind(resposta),
       };
       return builder;

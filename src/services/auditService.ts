@@ -162,6 +162,7 @@ export const actionTypeLabels: Record<AuditActionType, string> = {
   approve: 'Aprovação',
   reject: 'Rejeição',
   cancel: 'Cancelamento',
+  block: 'Bloqueio',
 };
 
 export const entityTypeLabels: Record<AuditEntityType, string> = {
@@ -186,4 +187,5 @@ export const actionTypeColors: Record<AuditActionType, string> = {
   approve: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20',
   reject: 'bg-orange-500/10 text-orange-600 border-orange-500/20',
   cancel: 'bg-yellow-500/10 text-yellow-600 border-yellow-500/20',
+  block: 'bg-red-500/10 text-red-600 border-red-500/20',
 };
