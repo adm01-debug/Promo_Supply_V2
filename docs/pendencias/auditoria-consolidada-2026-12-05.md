@@ -31,7 +31,7 @@ Categorias: **P** planejado e não iniciado · **A** iniciado e abandonado · **
 ### Integrações de fornecedor
 - XBZ: `cancelarPedido` sem tela (P) · imports/funções mortas de catálogo em `xbz-proxy:36-40`, `_shared/xbz_client.ts:310-402` (A)
 - SPOT: pedido via API pela metade — `createOrder` sem idempotência, sem `test` forçado, sem tela; linhas, maquetes, rastreio, cancelamento e `spot-session-ingest` não começaram (A/P) · ação inválida "groups" chegando de chamador externo, "Invalid session" intermitente (E)
-- ERP: `erp-sync` stub 501 com tela oferecendo sincronizar (A) · PunchOut (ver #7)
+- ERP: ~~`erp-sync` stub 501 com tela oferecendo sincronizar (A)~~ **fechado** — PR #769: `_shared/erp_connector.ts` faz o pull REST/JSON real (credencial AES-GCM, auth api_key/bearer/basic/oauth2, `settings.endpoints`/`settings.fields`), `erp-sync` grava `erp_sync_log` e devolve 200/422 em vez de 501; push continua recusado de proposito · PunchOut (ver #7)
 - Ponte PIM: backfill `pim_product_id` 0% (`estoque` 0/24, `solicitacoes` 0/296) (B) · script de reconciliação nunca rodado (P) · `supplier_external_id` faltando em 3.628 produtos no PIM (P) · front ainda lê `produtos`/`produto_fornecedores` (menu Catálogo, `useProdutos` em 4 telas, `guided-buying-ai`) (A) · drop de `produtos`/`produto_fornecedores` (B) · `pedido_itens` 7/7 sem congelamento fiscal (B, sem OC nova para provar)
 
 ### Fluxo de compra / aprovação / orçamento
@@ -46,6 +46,12 @@ Categorias: **P** planejado e não iniciado · **A** iniciado e abandonado · **
 
 ### Dados inventados na tela (fachadas)
 `BuscaAutomatica` "10.172 produtos" · `NegociacaoIA` economia/câmbio fixos · `Relatorios` gráfico de Saving e distribuição sempre vazios · `DashboardInsights` "98% documentação em dia" · barra em massa "~15% economia" · `VisualComparadorCotacoes` "IA 94%" · `ExecutiveAIInsights` "+18%", "R$ 142.500/ano", "ciclo subiu 12%" · `PriceVarianceAnalysis`/`KraljicMatrix`/`PurchaseClimateWidget` exemplos fixos · `SupplierThresholdConfig` 6 fornecedores fixos · `UrgentItemsList` "Notificar" só toast · `SavingsGoalPanel` meta só no navegador · `Pedidos` "4 Novas Movimentações" · `WorkflowAdmin` KPIs "0"/"--" + designer placeholder · `PedidoDetailsDialog` regra "boné" e aba auditoria vazia · `HistoricoCompras` drill-down inalcançável e gráfico mal rotulado · `RiskHeatMap` nota padrão 4.5 · calendário de entregas com tipo pelo índice · `Seguranca` card com literais · `AdminTelemetria` "undefined sucessos" + selo "100% VALIDADO" · rótulos "IA/Neural" em 6 telas · métricas de compradores carregadas só do navegador (`loadTargetsFromDb` sem chamador). (~25 itens, todos E)
+
+### Fechados nesta rodada
+
+- **Assinatura digital** (≈fachada → persistida): PR #768. `signature_requests`/`signature_records` com RLS **RESTRICTIVE** por tenant, RPC `assinar_documento` (SECURITY DEFINER + `search_path`), tela lista/cria/assina/baixa comprovante (JSON com hash SHA-256, assinante e PNG), anexo opcional e `expiry` via `expirar_solicitacoes_assinatura()`. Migration já aplicada em produção; PR aberta pela regra 8 (DDL).
+- **ERP `erp-sync`**: ver Integrações de fornecedor (PR #769).
+- **CORS do `dependency-health`**: teste de integração afirmava `*` com `ALLOWED_ORIGINS` configurada e derrubava o job de Deno; agora envia `Origin` e confere o eco (está nas duas PRs para destravar a main).
 
 ### Segurança / acesso
 - #5, #8, #9, #10, #11 acima
