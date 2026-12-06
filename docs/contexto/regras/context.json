@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0022eb5f5191b675ec6f1256439821e400ca04cc",
+  "sha": "cbaa3d311a85c733e6889e2a43606beab75028db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 07:32 UTC",
-  "files_total": 1832,
-  "code_files": 1655,
-  "code_lines": 267510,
+  "generated_at": "2026-12-06 07:48 UTC",
+  "files_total": 1833,
+  "code_files": 1656,
+  "code_lines": 267595,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "dbbfe8b3712b1427",
+ "facts_hash": "f8db72dbdf838c7f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,8 +278,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
+   ".sql": 514,
    ".tsx": 514,
-   ".sql": 513,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -27296,6 +27296,7 @@
    "supabase/migrations/20261206063000_fill_tenant_id_guarda_organization_id.sql",
    "supabase/migrations/20261206065000_cron_run_all_health_scans.sql",
    "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
+   "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -32265,6 +32266,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all privileges",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "anon",
+    "src": "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql"
    },
    {
     "kind": "revoke",
@@ -38374,8 +38383,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 434,
-   "lines": 41749,
+   "files": 435,
+   "lines": 41834,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -100083,6 +100092,14 @@
    },
    {
     "kind": "revoke",
+    "privs": "all privileges",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "anon",
+    "src": "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -139801,6 +139818,10 @@
    "path": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
    "lines": 193
   },
+  "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql": {
+   "path": "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql",
+   "lines": 85
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140378,10 +140399,19 @@
   }
  },
  "git": {
-  "sha": "0022eb5f5191b675ec6f1256439821e400ca04cc",
+  "sha": "cbaa3d311a85c733e6889e2a43606beab75028db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "cbaa3d3",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "security(banco): revoga grants do papel anon em todas as tabelas de public (#834)",
+    "files": [
+     "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql"
+    ]
+   },
    {
     "sha": "0022eb5",
     "date": "2026-12-06",
@@ -140805,16 +140835,6 @@
     "subject": "fix(dashboard): botao notificar dos itens urgentes avisa o comprador de verdade (#779)",
     "files": [
      "src/components/compras/UrgentItemsList.tsx"
-    ]
-   },
-   {
-    "sha": "6fc4403",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(relatorios): graficos de economia e distribuicao com dado real (#777)",
-    "files": [
-     "src/pages/relatorios/Relatorios.tsx",
-     "src/pages/relatorios/RelatoriosCharts.tsx"
     ]
    }
   ],
