@@ -23,7 +23,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Play, Shield, Settings2, History, AlertTriangle, CheckCircle2, Plus, Pencil } from "lucide-react";
+import { Play, Shield, Settings2, History, AlertTriangle, CheckCircle2, Clock, Plus, Pencil } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns/formatDistanceToNow";
 import { ptBR } from "date-fns/locale/pt-BR";
@@ -360,7 +360,7 @@ const WorkflowAdmin = () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">SLA de Aprovação</CardTitle>
-            <CheckCircle2 className="h-4 w-4 text-purple-500" />
+            <Clock className="h-4 w-4 text-purple-500" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">

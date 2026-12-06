@@ -157,7 +157,7 @@ export const SavingsChart = ({ data, economiaPct }: { data: Stats['economiaMensa
         <p className="text-[10px] font-black text-emerald-500 uppercase tracking-[0.2em] mt-1 opacity-80">Estimado menos aprovado, mês a mês</p>
       </div>
       <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-none px-4 py-1.5 font-black text-[10px]">
-        {economiaPct.toFixed(1)}% de economia
+        {economiaPct.toFixed(1)}% abaixo do estimado
       </Badge>
     </div>
     <div className="h-72">
