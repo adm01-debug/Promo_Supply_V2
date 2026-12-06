@@ -2,13 +2,19 @@ import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { abrirCanalPostgres } from "@/lib/realtime";
 import { useAuth } from "@/features/auth/hooks/useAuthContext";
+import { exigeAcao, SEVERIDADES_QUE_EXIGEM_ACAO } from "./criticalAlertsSeverity";
 
 const STORAGE_KEY = "critical_alerts_last_seen_at";
 
 /**
- * Conta alertas CRITICAL/EMERGENCY não resolvidos criados após a última visita
- * do usuário ao dashboard de saúde. Assina Realtime para incremento instantâneo
- * e reproduz um beep curto em novos alertas críticos.
+ * Conta alertas não resolvidos que exigem ação (EMERGENCY, CRITICAL e HIGH)
+ * criados após a última visita do usuário ao dashboard de saúde. Assina Realtime
+ * para incremento instantâneo e reproduz um beep curto nesses alertas.
+ *
+ * HIGH entra na conta porque é a severidade que o banco realmente usa: em
+ * 06/12/2026 produção tinha 487 alertas HIGH (2 abertos, entre eles
+ * xbz_sync_stalled) contra 4 CRITICAL, todos resolvidos desde 12/11 — o sininho
+ * ficava apagado com o sistema avisando que a integração estava parada.
  */
 export function useCriticalAlertsBadge() {
   const { tenantId } = useAuth();
@@ -27,7 +33,7 @@ export function useCriticalAlertsBadge() {
     let query = supabase
       .from("system_alerts")
       .select("id", { count: "exact", head: true })
-      .in("severity", ["CRITICAL", "EMERGENCY"])
+      .in("severity", [...SEVERIDADES_QUE_EXIGEM_ACAO])
       .is("resolved_at", null)
       .gt("created_at", lastSeen);
     if (tenantId) query = query.eq("tenant_id", tenantId);
@@ -58,8 +64,7 @@ export function useCriticalAlertsBadge() {
         (payload) => {
           const row = payload.new as { severity?: string; tenant_id?: string };
           if (tenantId && row.tenant_id && row.tenant_id !== tenantId) return;
-          const sev = (row.severity ?? "").toUpperCase();
-          if (sev === "CRITICAL" || sev === "EMERGENCY") {
+          if (exigeAcao(row.severity)) {
             setCount((prev) => prev + 1);
             playBeep();
           }
