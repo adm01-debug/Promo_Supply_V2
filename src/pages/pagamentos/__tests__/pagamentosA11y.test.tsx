@@ -36,6 +36,8 @@ vi.mock("@/features/empresas/hooks/useEmpresaFilter", () => ({
   useEmpresaFilter: () => ({ empresaIds: [] }),
 }));
 vi.mock("@/hooks/use-mobile", () => ({ useIsMobile: () => false }));
+// A aba de auditoria depende do papel real; aqui a tela e exercitada sem ela.
+vi.mock("@/features/auth", () => ({ useAuth: () => ({ hasRole: () => false }) }));
 
 vi.mock("@/components/pagamentos/PagamentoDetailModal", () => ({
   PagamentoDetailModal: ({ open, pagamento }: { open: boolean; pagamento: { id: string } | null }) =>

@@ -93,6 +93,91 @@ const RUNBOOKS: Record<string, Runbook> = {
       "Se rotacionado, atualizar a secret e reprocessar fila de alertas.",
     ],
   },
+  SYSTEM_ERROR: {
+    title: "Erro de aplicacao registrado (SYSTEM_ERROR)",
+    symptom:
+      "Uma edge function gravou log com level='error' em public.telemetry_logs; o gatilho trigger_check_telemetry_alerts chamou public.check_telemetry_alerts(), que grava a severidade HIGH fixa.",
+    impact:
+      "Um alerta aberto significa 'houve erro nas ultimas 24h', nao '1 problema pendente': public.resolve_stale_system_error_alerts(), chamada por public.cron_watchdog() (job 123 cron-watchdog-15min, */15 * * * *), fecha o alerta 24h depois de metadata.last_seen. Erros repetidos do mesmo (message, tenant_id) viram metadata.occurrences na mesma linha.",
+    steps: [
+      "Ler o prefixo [<funcao>] do titulo: ele vem de supabase/functions/_shared/logger.ts:63 e diz qual edge falhou (91% dos 468 alertas sao [spot-api]).",
+      "Conferir metadata.occurrences e metadata.last_seen: occurrences alto com last_seen antigo e rajada ja encerrada; last_seen recente e erro ativo.",
+      "Ler o erro original em public.telemetry_logs (level='error', mesma message e janela) - o alerta so traz o texto sanitizado por sanitizeContext (supabase/functions/_shared/logger.ts:87).",
+      "Para [spot-api], o resultado real da sincronizacao esta em public.spot_api_sync_log: o job 121 spot-api-sync-orders-30min usa net.http_post assincrono, entao 'succeeded' em cron.job_run_details nao prova que a SPOT respondeu.",
+      "Resolvida a causa, nao e preciso fechar a mao: o watchdog fecha 24h apos o ultimo evento.",
+    ],
+  },
+  xbz_sync_stalled: {
+    title: "Espelho XBZ parado",
+    symptom:
+      "public.xbz_sync_watchdog() - o unico objeto do banco que insere este alerta - nao viu dado novo nem batimento de tenant nas ultimas 2h (greatest(v_last_data, v_tenant_hb) contra t.xbz_last_sync_at).",
+    impact:
+      "Preco, estoque e pedidos XBZ exibidos em Compras ficam velhos. A condicao usa coalesce(c.is_active,true) sem checar deleted_at, entao credencial desativada por soft delete continua gerando alerta.",
+    steps: [
+      "Abrir /catalogo-xbz, aba Espelho: ela mostra a ultima sincronizacao real (src/pages/catalogo-xbz/XbzEspelhoTab.tsx:23,47; limite de 2h em xbzEspelho.ts:99).",
+      "Se a aba mostra o espelho em dia, o alerta e de outro tenant ou de credencial inativa - conferir metadata.tenant_id da linha.",
+      "Procurar erro de credencial/autenticacao em public.telemetry_logs na mesma janela.",
+      "Nunca resolver criando tabela, cron ou edge de catalogo neste projeto: produto, estoque e preco nascem no Promo Gifts V4 (AGENTS.md, secao Catalogo e fornecedores).",
+      "Voltando o dado, o proprio xbz_sync_watchdog fecha o alerta no tique seguinte.",
+    ],
+  },
+  stale_alerts: {
+    title: "Alertas antigos sem tratamento (stale_alerts)",
+    symptom:
+      "public.scan_stale_alerts() (SECURITY DEFINER) encontrou alertas abertos ha muito tempo e gravou um alerta HIGH sobre isso.",
+    impact:
+      "Esta familia e invisivel nas telas hoje: /admin/telemetria corta pelo .limit(50) sobre created_at desc (src/components/admin/telemetry/SystemAlertsView.tsx:30 - 73 alertas sao mais novos) e /admin/health filtra .is('resolved_at', null) (src/pages/admin/HealthDashboard.tsx:244-248). So abre por URL direta.",
+    steps: [
+      "Abrir pelo id: /admin/health/alerts/<id>.",
+      "Tratar os alertas citados em metadata antes de fechar este - ele e um resumo, nao a causa.",
+      "Conferir se o scanner continua agendado: o cron run-all-health-scans-hourly ('17 * * * *') cobre os 13 scanners, inclusive scan_stale_alerts() (modelo em supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql:114-126).",
+      "ATENCAO: o botao Resolver nao funciona hoje - public.resolve_alert() quebra com 'column \"action\" of relation \"audit_logs\" does not exist' (SQLSTATE 42703) e desfaz o UPDATE. Vale para SystemAlertsView.tsx:46 e HealthDashboard.tsx:282.",
+    ],
+  },
+  "migrate-helper": {
+    title: "Alerta fantasma da edge migrate-helper",
+    symptom:
+      "4 alertas HIGH gerados em 09-12/11/2026, quando public.check_telemetry_alerts() ainda nao tinha deduplicacao e gravava uma linha por evento.",
+    impact:
+      "Nenhum: a funcao migrate-helper foi removida do codigo e do projeto, e as 4 linhas estao fechadas com a nota de resolucao de 04/12 no proprio description.",
+    steps: [
+      "Nao ha acao: as 4 linhas estao resolvidas e a edge nao existe mais.",
+      "Se o tipo reaparecer, algum cliente voltou a chamar a edge - procurar o chamador em public.telemetry_logs pela mesma janela.",
+      "Ao conferir autoria de resolucao, lembrar que resolved_by e NULL em 100% da tabela (0 de 489 alertas resolvidos tem autor).",
+    ],
+  },
+};
+
+// Familias cujo alert_type carrega o nome do job/edge no final
+// (ex.: cron_heartbeat.stale.check-expiry-alerts). Resolvidas por prefixo,
+// porque busca por chave exata nunca casaria com elas.
+const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
+  "cron_heartbeat.stale.": {
+    title: "Batimento de rotina atrasado (cron_heartbeat)",
+    symptom:
+      "public.cron_watchdog() (job 123, */15) viu cron_heartbeats.last_run_at mais velho que a folga de 7200s em relacao ao ultimo run do job em cron.job_run_details. O sufixo do alert_type e a edge/rotina.",
+    impact:
+      "Em geral falso positivo: nas 12 ocorrencias medidas, created_at do alerta e metadata.last_job_run sao simultaneos (delta de -8,7 ms a +40,3 ms) e todas fecharam em ~900s no tique seguinte - corrida de agendamento, nao rotina parada. Entrega tambem e fraca: 4 de 12 com dispatch_status='delivered', 8 com 'no_subscribers'.",
+    steps: [
+      "Comparar created_at do alerta com metadata.last_job_run: diferenca de milissegundos e corrida de agendamento, pode ignorar.",
+      "So tratar como rotina parada se o alerta ficar aberto por mais de ~20 min (dois tiques do job 123).",
+      "Conferir o run real em cron.job_run_details pelo jobname do sufixo e o batimento em public.cron_heartbeats - as edges so chamam upsert_cron_heartbeat (supabase/functions/_shared/cronHealth.ts:5,23,32,41), nenhuma insere alerta.",
+      "Batimento compartilhado engana: os jobs 115 e 117 apontam para a mesma edge check-expiry-alerts, entao um batimento serve os dois e o alerta pode culpar o job errado (o comentario em public.cron_watchdog() promete prioridade por jobname, mas o SELECT nao implementa).",
+    ],
+  },
+  "cron_watchdog.stalled.": {
+    title: "Rotina sem execucao dentro do SLA (cron_watchdog)",
+    symptom:
+      "public.cron_watchdog() nao achou execucao do job dentro do SLA. O sufixo do alert_type e o jobname em cron.job.",
+    impact:
+      "Rotina de verdade parada atrasa o que ela entrega (cobranca de aprovacao, follow-up de cotacao, relatorio semanal). As 4 linhas existentes sao de 22/11/2026 e ja estao fechadas.",
+    steps: [
+      "Olhar metadata.last_run: null significa que o watchdog nunca viu execucao, e o SLA aplicado e greatest(periodo + 3600s, 600s) (supabase/migrations/20261205103000:109) - 10140 min para job semanal; o SLA de 3x o periodo vale so para job com historico.",
+      "Conferir no cron.job se o jobname do sufixo existe e esta active, e em cron.job_run_details se houve run.",
+      "Os jobs 113-120 fazem SELECT public._invoke_edge_function('<edge>') e o 121 usa public._invoke_spot_sync('getOrders'); a chamada e assincrona, entao 'succeeded' no cron nao prova que a edge respondeu - ler o log da propria edge.",
+      "Linha nova nesta familia merece investigacao; as antigas de 22/11 nao.",
+    ],
+  },
 };
 
 const GENERIC_RUNBOOK: Runbook = {
@@ -109,5 +194,10 @@ const GENERIC_RUNBOOK: Runbook = {
 
 export function getRunbook(alertType: string | null | undefined): Runbook {
   if (!alertType) return GENERIC_RUNBOOK;
-  return RUNBOOKS[alertType] ?? GENERIC_RUNBOOK;
+  const exato = RUNBOOKS[alertType];
+  if (exato) return exato;
+  const prefixo = Object.keys(RUNBOOKS_POR_PREFIXO)
+    .filter((p) => alertType.startsWith(p))
+    .sort((a, b) => b.length - a.length)[0];
+  return prefixo ? RUNBOOKS_POR_PREFIXO[prefixo] : GENERIC_RUNBOOK;
 }
