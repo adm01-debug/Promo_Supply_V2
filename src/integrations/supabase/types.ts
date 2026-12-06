@@ -8530,6 +8530,14 @@ export type Database = {
       }
     }
     Functions: {
+      set_savings_goal: {
+        Args: {
+          p_alerta_percentual: number
+          p_meta_mensal: number
+          p_tenant_id: string
+        }
+        Returns: Json
+      }
       _invoke_edge_function: { Args: { _name: string }; Returns: number }
       _invoke_spot_sync: { Args: { _action: string }; Returns: number }
       _invoke_xbz_sync: { Args: Record<PropertyKey, never>; Returns: number }
