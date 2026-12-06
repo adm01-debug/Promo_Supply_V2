@@ -10,6 +10,7 @@ import { XbzCredenciaisDialog } from './XbzCredenciaisDialog';
 import { XbzCatalogoTab } from './XbzCatalogoTab';
 import { XbzPedidosTab } from './XbzPedidosTab';
 import { XbzCarrinhoTab } from './XbzCarrinhoTab';
+import { XbzEspelhoTab } from './XbzEspelhoTab';
 import { XbzNetworkPanel } from './XbzNetworkPanel';
 
 const CatalogoXbz = () => {
@@ -109,6 +110,7 @@ const CatalogoXbz = () => {
               <TabsTrigger value="catalogo">Catálogo</TabsTrigger>
               <TabsTrigger value="carrinho">Carrinho</TabsTrigger>
               <TabsTrigger value="pedidos">Pedidos</TabsTrigger>
+              <TabsTrigger value="espelho">Espelho</TabsTrigger>
             </TabsList>
 
             <TabsContent value="catalogo">
@@ -125,6 +127,10 @@ const CatalogoXbz = () => {
 
             <TabsContent value="pedidos">
               <XbzPedidosTab showPrices={showPrices} canManagePortador={canGenerateOrders} />
+            </TabsContent>
+
+            <TabsContent value="espelho">
+              <XbzEspelhoTab showPrices={showPrices} />
             </TabsContent>
           </Tabs>
 
