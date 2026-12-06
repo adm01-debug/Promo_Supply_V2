@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "89b51de4820edb89cee2789c2003c90714490be7",
+  "commit": "c637b4a42c8f7ebc49a2d256c4151557f61dd7c9",
   "branch": "main",
-  "data_commit": "2026-12-06T04:54:03-03:00",
+  "data_commit": "2026-12-06T04:59:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "c637b4a",
+    "data": "2026-12-06",
+    "assunto": "security(banco): remove as 4 funcoes de teste de producao (#836)"
+   },
    {
     "sha": "89b51de",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "0670ed0",
     "data": "2026-12-05",
     "assunto": "feat(contratos): botao editar abre o modal de contrato e badge conta so ativos (#787)"
-   },
-   {
-    "sha": "761faf3",
-    "data": "2026-12-05",
-    "assunto": "feat(orcamentos): editar orcamento existente sem apagar e recriar (#786)"
    }
   ],
-  "arquivos_mudados_7d": 520,
+  "arquivos_mudados_7d": 521,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 136
+    "mudancas": 135
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 136
+    "mudancas": 135
    },
    {
     "arquivo": "AGENTS.md",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1833,
+  "arquivos_total": 1834,
   "arquivos_codigo": 1140,
   "linhas_codigo": 219957,
   "rotas": 59,
@@ -334,7 +334,7 @@
   "hooks": 99,
   "edge_functions": 42,
   "tabelas": 150,
-  "migrations": 436,
+  "migrations": 437,
   "cron_jobs": 82,
   "testes": 447,
   "workflows": 15,
