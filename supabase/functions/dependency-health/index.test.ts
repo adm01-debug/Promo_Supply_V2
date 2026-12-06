@@ -37,6 +37,11 @@ const FN_URL = `${SUPABASE_URL}/functions/v1/dependency-health`;
 // O criterio antigo (`status !== 401 && status !== 403`) lia o 401 da propria funcao
 // como "ambiente indisponivel", entao o teste se desativava exatamente quando a
 // autenticacao esta ligada.
+// A allowlist `ALLOWED_ORIGINS` esta configurada no projeto (o gateway nao devolve
+// `Access-Control-Allow-Origin` quando o request nao traz `Origin`), entao o teste
+// de CORS precisa mandar a origem que o front usa e afirmar o eco dela, nao `*`.
+const ORIGEM_TESTE = "https://promo-supply-v2.vercel.app";
+
 async function isSupabaseReachable(): Promise<boolean> {
   try {
     const controller = new AbortController();
@@ -53,7 +58,19 @@ async function isSupabaseReachable(): Promise<boolean> {
   }
 }
 
-const SUPABASE_AVAILABLE = await isSupabaseReachable();
+// Guard: no CI o step exporta VITE_SUPABASE_URL com fallback `http://localhost:54321` quando
+// o secret nao chega, e nesse endereco o proxy local do runner responde OPTIONS com 200 --
+// `isSupabaseReachable` sozinho lia isso como "ambiente no ar" e os testes integrados
+// disparavam contra um host que nao e o projeto. So vale rodar contra projeto Supabase real.
+const PROJETO_SUPABASE_REAL = (() => {
+  try {
+    return new URL(SUPABASE_URL).hostname.endsWith(".supabase.co");
+  } catch {
+    return false;
+  }
+})();
+
+const SUPABASE_AVAILABLE = PROJETO_SUPABASE_REAL && (await isSupabaseReachable());
 
 // Sem fallback literal: as credenciais so entram por secret.
 // QA_USER_* = usuario comum (GET e POST non-admin); QA_ADMIN_* = usuario admin (POST admin).

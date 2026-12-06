@@ -21,6 +21,7 @@
 | `check-cotacao-followup` | `cotacoes`, `notifications`, `profiles` |
 | `check-expiry-alerts` | `contracts`, `cotacoes`, `pagamentos`, `profiles`, `user_roles` |
 | `check-sla-alerts` | `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
+| `cotacao-followup-request` | `cotacoes`, `notifications` |
 | `dependency-health` | `audit_logs`, `dependency_health`, `dependency_health_history` |
 | `erp-credential-encrypt` | `user_tenants` |
 | `erp-sync` | `erp_connections`, `erp_sync_log` |
@@ -66,7 +67,7 @@
 | `contract_items` | `generate-contract-pdf` |
 | `contract_penalties` | `generate-contract-pdf` |
 | `contracts` | `check-expiry-alerts`, `generate-contract-pdf` |
-| `cotacoes` | `check-cotacao-followup`, `check-expiry-alerts`, `weekly-report`, `weekly-summary-report` |
+| `cotacoes` | `check-cotacao-followup`, `check-expiry-alerts`, `cotacao-followup-request`, `weekly-report`, `weekly-summary-report` |
 | `dependency_health` | `dependency-health` |
 | `dependency_health_history` | `dependency-health` |
 | `erp_connections` | `erp-sync` |
@@ -75,7 +76,7 @@
 | `fornecedores` | `guided-buying-ai` |
 | `health_scan_runs` | `health-dashboard` |
 | `integration_outbox` | `process-outbox` |
-| `notifications` | `check-cotacao-followup` |
+| `notifications` | `check-cotacao-followup`, `cotacao-followup-request` |
 | `pagamentos` | `check-expiry-alerts`, `check-sla-alerts`, `weekly-report` |
 | `pedidos` | `check-sla-alerts`, `escalate-solicitacao`, `weekly-report`, `weekly-summary-report` |
 | `produtos` | `guided-buying-ai` |
