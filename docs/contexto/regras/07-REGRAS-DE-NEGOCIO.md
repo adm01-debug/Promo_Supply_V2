@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b885508299` · branch `main` · 2026-12-06 12:51 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f5943b414e` · branch `main` · 2026-12-06 12:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2349,6 +2349,11 @@ _nenhum item encontrado_
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql` |
 | `delete from public.temp_file_snapshots where captured_at < now() - interval '30 days';` | `supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql` |
 | `where captured_at < now() - interval '30 days';` | `supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql` |
+| `AND a.state_change < now() - interval '2 minutes'` | `supabase/migrations/20261206200000_alerta_sem_coluna_status.sql` |
+| `AND created_at > now() - interval '1 hour'` | `supabase/migrations/20261206200000_alerta_sem_coluna_status.sql` |
+| `AND created_at > now() - interval '30 minutes'` | `supabase/migrations/20261206200000_alerta_sem_coluna_status.sql` |
+| `AND s.captured_at <= now() - interval '10 minutes'` | `supabase/migrations/20261206200000_alerta_sem_coluna_status.sql` |
+| `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261206200000_alerta_sem_coluna_status.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |

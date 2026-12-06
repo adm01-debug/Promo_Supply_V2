@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b885508299c399fda1f45c9341e99b7bae13cb58",
+  "commit": "f5943b414ec6e5ea1c397ce66830e88448f2f99c",
   "branch": "main",
-  "data_commit": "2026-12-06T09:47:21-03:00",
+  "data_commit": "2026-12-06T09:58:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "f5943b4",
+    "data": "2026-12-06",
+    "assunto": "fix(saude): alerta de spill e de transacao aberta sem a coluna status (#846)"
+   },
    {
     "sha": "b885508",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "5df1a3e",
     "data": "2026-12-06",
     "assunto": "chore(db): indices nas 13 FKs que estavam sem indice no lado filho (#807)"
-   },
-   {
-    "sha": "ced961c",
-    "data": "2026-12-06",
-    "assunto": "feat(dashboard): widget com a evolucao diaria de compras consolidada pelo banco (#813)"
    }
   ],
-  "arquivos_mudados_7d": 528,
+  "arquivos_mudados_7d": 529,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 305
+    "commits": 306
    },
    {
     "autor": "github-actions[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    },
    {
     "autor": "Claude",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1841,
+  "arquivos_total": 1842,
   "arquivos_codigo": 1140,
   "linhas_codigo": 220004,
   "rotas": 59,
@@ -334,7 +334,7 @@
   "hooks": 99,
   "edge_functions": 42,
   "tabelas": 150,
-  "migrations": 444,
+  "migrations": 445,
   "cron_jobs": 83,
   "testes": 447,
   "workflows": 15,

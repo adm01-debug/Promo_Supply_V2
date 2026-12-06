@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b885508299c399fda1f45c9341e99b7bae13cb58",
+  "sha": "f5943b414ec6e5ea1c397ce66830e88448f2f99c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 12:51 UTC",
-  "files_total": 1842,
-  "code_files": 1665,
-  "code_lines": 268834,
+  "generated_at": "2026-12-06 12:59 UTC",
+  "files_total": 1843,
+  "code_files": 1666,
+  "code_lines": 269090,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "6a55910ab892e408",
+ "facts_hash": "037ccbc148f6407e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 523,
+   ".sql": 524,
    ".tsx": 514,
    ".mjs": 71,
    ".py": 5,
@@ -21419,7 +21419,7 @@
     "args": "",
     "returns": "table(datname text, delta_files bigint, delta_bytes bigint, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+    "src": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN INSERT INTO public.temp_file_snapshots(datname, temp_files, temp_bytes, stats_reset) SELECT d.datname, d.temp_files, d.temp_bytes, d.stats_reset FROM pg_stat_database d WHERE d.datname = current_database(); FOR rec IN WITH curr AS ( SELECT s.datname, s.temp_files, s.temp_bytes, s.stats_reset, s.captured_at FROM public.temp_file_snapshots s WHERE s.datname = current_database() ORDER BY s.captured_at DESC LIMIT 1 ), prev AS ( SELECT s.datname, s.temp_files, s.temp_bytes, s.stats_reset, s.captured_at FROM public.temp_file_snapshots s WHERE s.datname = current_database() AND s.captured_at <= now() - interval '10 minutes' AND s.captured_at …",
@@ -21434,9 +21434,9 @@
    },
    "scan_idle_in_transaction": {
     "args": "",
-    "returns": "TABLE(pid int, idle_seconds numeric, aborted boolean, severity text)",
+    "returns": "table(pid integer, idle_seconds numeric, aborted boolean, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105624_e9839757-2d20-4362-9acb-6a4c4e20a482.sql",
+    "src": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN FOR rec IN SELECT a.pid, a.usename, a.application_name, a.state, (a.state = 'idle in transaction (aborted)') AS is_aborted, EXTRACT(EPOCH FROM (now() - a.state_change))::numeric AS idle_s, EXTRACT(EPOCH FROM (now() - a.xact_start))::numeric AS xact_age_s, a.query FROM pg_stat_activity a WHERE a.state IN ('idle in transaction', 'idle in transaction (aborted)') AND a.pid <> pg_backend_pid() AND a.backend_type = 'client backend' AND a.state_change < now() - interval '2 minutes' LOOP v_sev := CASE WHEN rec.is_aborted AND rec.idle_s >= 300 THEN 'CRITICAL' WHEN rec.idle_s >= 1800 THEN 'CRITICAL' WHEN rec.idle_s >= 600 THEN 'HIGH' ELSE 'MEDIU …",
@@ -27320,6 +27320,7 @@
    "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
    "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
    "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
+   "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -38422,8 +38423,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 444,
-   "lines": 42988,
+   "files": 445,
+   "lines": 43244,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63308,6 +63309,26 @@
    {
     "file": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
     "line": "where captured_at < now() - interval '30 days';"
+   },
+   {
+    "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+    "line": "AND a.state_change < now() - interval '2 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+    "line": "AND created_at > now() - interval '1 hour'"
+   },
+   {
+    "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+    "line": "AND created_at > now() - interval '30 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+    "line": "AND s.captured_at <= now() - interval '10 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+    "line": "AND s.captured_at >= now() - interval '3 hours'"
    },
    {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
@@ -88775,7 +88796,7 @@
     "args": "",
     "returns": "table(datname text, delta_files bigint, delta_bytes bigint, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+    "src": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN INSERT INTO public.temp_file_snapshots(datname, temp_files, temp_bytes, stats_reset) SELECT d.datname, d.temp_files, d.temp_bytes, d.stats_reset FROM pg_stat_database d WHERE d.datname = current_database(); FOR rec IN WITH curr AS ( SELECT s.datname, s.temp_files, s.temp_bytes, s.stats_reset, s.captured_at FROM public.temp_file_snapshots s WHERE s.datname = current_database() ORDER BY s.captured_at DESC LIMIT 1 ), prev AS ( SELECT s.datname, s.temp_files, s.temp_bytes, s.stats_reset, s.captured_at FROM public.temp_file_snapshots s WHERE s.datname = current_database() AND s.captured_at <= now() - interval '10 minutes' AND s.captured_at …",
@@ -88790,9 +88811,9 @@
    },
    "scan_idle_in_transaction": {
     "args": "",
-    "returns": "TABLE(pid int, idle_seconds numeric, aborted boolean, severity text)",
+    "returns": "table(pid integer, idle_seconds numeric, aborted boolean, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105624_e9839757-2d20-4362-9acb-6a4c4e20a482.sql",
+    "src": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN FOR rec IN SELECT a.pid, a.usename, a.application_name, a.state, (a.state = 'idle in transaction (aborted)') AS is_aborted, EXTRACT(EPOCH FROM (now() - a.state_change))::numeric AS idle_s, EXTRACT(EPOCH FROM (now() - a.xact_start))::numeric AS xact_age_s, a.query FROM pg_stat_activity a WHERE a.state IN ('idle in transaction', 'idle in transaction (aborted)') AND a.pid <> pg_backend_pid() AND a.backend_type = 'client backend' AND a.state_change < now() - interval '2 minutes' LOOP v_sev := CASE WHEN rec.is_aborted AND rec.idle_s >= 300 THEN 'CRITICAL' WHEN rec.idle_s >= 1800 THEN 'CRITICAL' WHEN rec.idle_s >= 600 THEN 'HIGH' ELSE 'MEDIU …",
@@ -139974,6 +139995,17 @@
    "path": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
    "lines": 163
   },
+  "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql": {
+   "path": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+   "lines": 256,
+   "temporal": [
+    "AND a.state_change < now() - interval '2 minutes'",
+    "AND created_at > now() - interval '1 hour'",
+    "AND created_at > now() - interval '30 minutes'",
+    "AND s.captured_at <= now() - interval '10 minutes'",
+    "AND s.captured_at >= now() - interval '3 hours'"
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140551,10 +140583,20 @@
   }
  },
  "git": {
-  "sha": "b885508299c399fda1f45c9341e99b7bae13cb58",
+  "sha": "f5943b414ec6e5ea1c397ce66830e88448f2f99c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "f5943b4",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(saude): alerta de spill e de transacao aberta sem a coluna status (#846)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql"
+    ]
+   },
    {
     "sha": "b885508",
     "date": "2026-12-06",
@@ -140974,20 +141016,13 @@
      "src/components/auditoria/__tests__/auditIntegrityPanel.test.tsx",
      "src/pages/auditoria/Auditoria.tsx"
     ]
-   },
-   {
-    "sha": "10068f9",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(compras): tipo do envio no calendario vem do pedido, nao do indice da lista (#791)",
-    "files": [
-     "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
-     "src/lib/__tests__/deliveryType.test.ts",
-     "src/lib/deliveryType.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "AGENTS.md",
+    5
+   ],
    [
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
     5
@@ -140997,27 +141032,11 @@
     5
    ],
    [
-    "AGENTS.md",
-    4
-   ],
-   [
     "src/pages/auth/Auth.tsx",
     2
    ],
    [
     "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql",
-    2
-   ],
-   [
-    "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
-    2
-   ],
-   [
-    "src/lib/__tests__/deliveryType.test.ts",
-    2
-   ],
-   [
-    "src/lib/deliveryType.ts",
     2
    ],
    [
@@ -141031,6 +141050,10 @@
    [
     "src/pages/admin/HealthDashboard.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+    1
    ],
    [
     "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
@@ -141066,6 +141089,14 @@
    ],
    [
     "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261206065000_cron_run_all_health_scans.sql",
     1
    ]
   ]
