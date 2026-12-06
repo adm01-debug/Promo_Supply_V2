@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { logger } from '@/lib/logger';
 import { PenaltyEscalationConfigPanel } from "@/components/compras/PenaltyEscalationConfigPanel";
 import { SupplierBonificationsPanel } from "@/components/compras/SupplierBonificationsPanel";
+import { BudgetAuditPanel } from "./BudgetAuditPanel";
+import { useAuth } from "@/features/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,7 +17,7 @@ import {
 } from "@/components/ui/select";
 import {
   ShieldAlert, AlertTriangle, CheckCircle2, XCircle, TrendingDown,
-  TrendingUp, Award, Ban, Star, Package, Clock, BarChart3,
+  TrendingUp, Award, Ban, Star, Package, Clock, BarChart3, Wallet,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatCurrency } from "@/lib/utils";
@@ -30,6 +32,7 @@ import {
 } from "./complianceHelpers";
 
 export default function ComplianceDashboard() {
+  const { isAdmin } = useAuth();
   const [data, setData] = useState<ComplianceData[]>([]);
   const [rules, setRules] = useState<EscalationRule[]>([]);
   const [loading, setLoading] = useState(true);
@@ -133,7 +136,7 @@ export default function ComplianceDashboard() {
         </div>
 
         <Tabs defaultValue="ranking" className="space-y-4">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className={isAdmin ? "grid w-full grid-cols-4" : "grid w-full grid-cols-3"}>
             <TabsTrigger value="ranking" className="gap-1">
               <BarChart3 className="w-4 h-4" />
               Ranking de Compliance
@@ -146,7 +149,19 @@ export default function ComplianceDashboard() {
               <Award className="w-4 h-4" />
               Bonificações
             </TabsTrigger>
+            {isAdmin ? (
+              <TabsTrigger value="orcamento" className="gap-1">
+                <Wallet className="w-4 h-4" />
+                Alterações de orçamento
+              </TabsTrigger>
+            ) : null}
           </TabsList>
+
+          {isAdmin ? (
+            <TabsContent value="orcamento" className="space-y-4">
+              <BudgetAuditPanel />
+            </TabsContent>
+          ) : null}
 
           {/* Ranking Tab */}
           <TabsContent value="ranking" className="space-y-4">
