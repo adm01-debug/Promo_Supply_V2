@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/input";
 import AlertSubscriptionsPanel from "./AlertSubscriptionsPanel";
 import ScanRunsSlaCard from "./ScanRunsSlaCard";
 import WebhookEventsPanel from "./WebhookEventsPanel";
+import CronHeartbeatsPanel from "./CronHeartbeatsPanel";
 
 
 
@@ -685,6 +686,8 @@ export default function HealthDashboard() {
         <ScanRunsSlaCard />
 
         <WebhookEventsPanel />
+
+        <CronHeartbeatsPanel />
 
 
 
