@@ -73,7 +73,7 @@ export const HistoricoSourcingTab = ({ purchaseRecords, searchTerm }: Props) => 
     [analyticsSource]
   );
 
-  // Step 4: Price benchmark Data
+  // Step 4: Neural Price Benchmark Data
   const priceBenchmarkData = useMemo(() => {
     if (!selectedRecord) return [];
     const chaveAlvo = productKeyOf(selectedRecord);
@@ -210,7 +210,7 @@ export const HistoricoSourcingTab = ({ purchaseRecords, searchTerm }: Props) => 
               <Button variant="ghost" size="sm" onClick={handleUndo} className="h-7 text-[10px] uppercase font-bold text-amber-500 hover:text-amber-600 hover:bg-amber-500/10">
                 <Undo2 className="w-3 h-3 mr-1" /> Desfazer
               </Button>
-              <Badge variant="outline" className="text-[10px] uppercase tracking-wider bg-primary/5 text-primary border-primary/20">Console de Sourcing</Badge>
+              <Badge variant="outline" className="text-[10px] uppercase tracking-wider bg-primary/5 text-primary border-primary/20">Elite Sourcing Console 10/10</Badge>
             </div>
           </div>
           
@@ -308,9 +308,9 @@ export const HistoricoSourcingTab = ({ purchaseRecords, searchTerm }: Props) => 
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-primary">
                   <Sparkles className="w-5 h-5 animate-pulse" />
-                  <h3 className="font-extrabold uppercase tracking-tight text-sm">Resumo do histórico</h3>
+                  <h3 className="font-extrabold uppercase tracking-tight text-sm">Neural Journey Insight</h3>
                 </div>
-                <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 text-[9px] font-bold">Histórico consolidado</Badge>
+                <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 text-[9px] font-bold">PERFECTION 10/10</Badge>
               </div>
               
               <div className="space-y-8 relative before:absolute before:left-4 before:top-4 before:bottom-4 before:w-px before:bg-gradient-to-b before:from-primary/50 before:via-border/50 before:to-transparent">
@@ -366,13 +366,13 @@ export const HistoricoSourcingTab = ({ purchaseRecords, searchTerm }: Props) => 
                 </div>
               </div>
 
-              {/* Step 4: Integrated Price Benchmark Widget */}
+              {/* Step 4: Integrated Neural Price Benchmark Widget */}
               <div className="p-4 rounded-xl bg-gradient-to-br from-blue-500/10 to-transparent border border-blue-500/20 shadow-sm space-y-3">
                 <div className="flex items-center justify-between">
                   <p className="text-[10px] font-bold uppercase text-blue-500 flex items-center gap-1">
                     <TrendingUp className="w-3 h-3" /> Price Benchmark
                   </p>
-                  <Badge variant="outline" className="bg-blue-500/10 text-blue-600 border-blue-500/10 text-[9px] font-bold">Comparativo de preços</Badge>
+                  <Badge variant="outline" className="bg-blue-500/10 text-blue-600 border-blue-500/10 text-[9px] font-bold">Neural Comparison</Badge>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1">
@@ -467,7 +467,7 @@ export const HistoricoSourcingTab = ({ purchaseRecords, searchTerm }: Props) => 
               <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4 border border-primary/20">
                 <Target className="w-10 h-10 text-primary animate-pulse" />
               </div>
-              <p className="text-sm font-extrabold uppercase tracking-tight">Console de Sourcing</p>
+              <p className="text-sm font-extrabold uppercase tracking-tight">Console de Inteligência</p>
               <p className="text-xs font-medium text-muted-foreground mt-2 max-w-[200px]">Selecione um registro para orbitar no universo de sourcing analítico</p>
             </div>
           )}

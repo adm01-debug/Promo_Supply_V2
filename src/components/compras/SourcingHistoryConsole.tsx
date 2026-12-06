@@ -285,9 +285,9 @@ export const SourcingHistoryConsole = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
           <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2 mb-2">
-            Console de Sourcing
+            Console de Sourcing Elite
             <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20">
-              <Sparkles className="w-3 h-3 mr-1" /> Dados das cotações
+              <Sparkles className="w-3 h-3 mr-1" /> Inteligência 10/10
             </Badge>
           </h2>
           <p className="text-muted-foreground text-lg">Ecossistema de compras, fornecedores e inteligência estratégica.</p>
@@ -304,7 +304,7 @@ export const SourcingHistoryConsole = () => {
               className="gap-2 bg-primary shadow-lg shadow-primary/20 hover:shadow-primary/40"
               onClick={() => exportarDossier(filteredRecords, "dossier-sourcing-elite", "sourcing filtrado")}
             >
-              <Download className="w-4 h-4" /> Exportar dossiê
+              <Download className="w-4 h-4" /> Exportar Dossier Elite 10/10
             </Button>
           </div>
           <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mt-1">Status: Sincronizado | Tempo real</p>
@@ -366,7 +366,7 @@ export const SourcingHistoryConsole = () => {
               )} 
               onClick={() => setViewMode("intelligence")}
             >
-              <Globe className="w-4 h-4" /> Visão geral
+              <Globe className="w-4 h-4" /> Inteligência
             </Button>
             <Button 
               variant="ghost" 
@@ -377,7 +377,7 @@ export const SourcingHistoryConsole = () => {
               )} 
               onClick={() => setViewMode("neural")}
             >
-              <Brain className="w-4 h-4" /> Previsões
+              <Brain className="w-4 h-4" /> Neural
             </Button>
           </div>
           
@@ -937,7 +937,7 @@ export const SourcingHistoryConsole = () => {
             </div>
           ) : viewMode === "neural" ? (
             <div className="space-y-6 animate-in fade-in zoom-in duration-500">
-              {/* Console de previsão de recompra */}
+              {/* Neural Prediction Console */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <Card className="p-6 border-primary/30 bg-primary/5 relative overflow-hidden group">
                   <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:rotate-12 transition-transform">
@@ -948,7 +948,7 @@ export const SourcingHistoryConsole = () => {
                       <Brain className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="font-black text-xl tracking-tight">Previsão de Recompra</h4>
+                      <h4 className="font-black text-xl tracking-tight">Predição de Recompra Neural</h4>
                       <p className="text-xs text-muted-foreground">Baseado em padrões históricos e sazonalidade</p>
                     </div>
                   </div>
@@ -967,7 +967,7 @@ export const SourcingHistoryConsole = () => {
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="text-xs font-black text-primary">{pred.confianca}% de confiança</div>
+                          <div className="text-xs font-black text-primary">{pred.confianca}% Confiança</div>
                           <Badge variant="outline" className="text-[8px] h-4 px-1">
                             {pred.tendencia === "subindo" ? "Preço subindo" : pred.tendencia === "caindo" ? "Preço caindo" : "Preço estável"}
                           </Badge>
@@ -1046,7 +1046,7 @@ export const SourcingHistoryConsole = () => {
               <Card className="p-6 border-border/40">
                 <div className="flex items-center justify-between mb-6">
                   <h4 className="font-black text-lg flex items-center gap-2">
-                    <Database className="w-5 h-5 text-primary" /> Matriz de Custo por Fornecedor
+                    <Database className="w-5 h-5 text-primary" /> Matriz de Inteligência de Custo
                   </h4>
                   <div className="flex gap-2">
                     <Button
@@ -1122,11 +1122,11 @@ export const SourcingHistoryConsole = () => {
                             "gap-1 py-1 px-2 font-bold animate-pulse", 
                             getReliabilityColor(supplier.qualityScore)
                           )}>
-                            <ShieldCheck className="w-3 h-3" /> {supplier.qualityScore.toFixed(1)} Índice de qualidade
+                            <ShieldCheck className="w-3 h-3" /> {supplier.qualityScore.toFixed(1)} Confiança IA
                           </Badge>
 
                         </TooltipTrigger>
-                        <TooltipContent>Índice calculado a partir das cotações e entregas no período</TooltipContent>
+                        <TooltipContent>Índice de Confiabilidade Neural</TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
                   </div>
@@ -1230,7 +1230,7 @@ export const SourcingHistoryConsole = () => {
         </ScrollArea>
       </Card>
 
-      {/* Footer de Insights */}
+      {/* Footer Inteligente / Insights 10/10 */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card className="p-4 border-emerald-500/20 bg-emerald-500/5 flex flex-col gap-3 relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-2 opacity-10 group-hover:scale-110 transition-transform">
@@ -1240,7 +1240,7 @@ export const SourcingHistoryConsole = () => {
             <div className="h-8 w-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600">
               <TrendingUp className="w-4 h-4" />
             </div>
-            <h5 className="font-bold text-emerald-900 dark:text-emerald-400 text-xs uppercase tracking-wider">Oportunidade de economia</h5>
+            <h5 className="font-bold text-emerald-900 dark:text-emerald-400 text-xs uppercase tracking-wider">Oportunidade IA</h5>
           </div>
           <div>
             <div className="text-2xl font-bold text-emerald-700">

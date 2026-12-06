@@ -154,10 +154,10 @@ export const SavingsChart = ({ data, economiaPct }: { data: Stats['economiaMensa
     <div className="flex items-center justify-between mb-8">
       <div>
         <h3 className="text-xl font-black uppercase tracking-tight">Otimização (Saving)</h3>
-        <p className="text-[10px] font-black text-emerald-500 uppercase tracking-[0.2em] mt-1 opacity-80">Economia Gerada via Cotação</p>
+        <p className="text-[10px] font-black text-emerald-500 uppercase tracking-[0.2em] mt-1 opacity-80">Estimado menos aprovado, mês a mês</p>
       </div>
       <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-none px-4 py-1.5 font-black text-[10px]">
-        +{economiaPct.toFixed(1)}% EFFICIENCY
+        {economiaPct.toFixed(1)}% de economia
       </Badge>
     </div>
     <div className="h-72">
@@ -186,7 +186,7 @@ export const DistributionCharts = ({ distribuicaoTipo, distribuicaoStatus }: { d
       <div className="flex items-center justify-between mb-8">
         <div>
           <h3 className="text-lg font-black uppercase tracking-tight">Mix de Suprimentos</h3>
-          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-1">Por Categoria de Gasto</p>
+          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-1">Volume de compra por categoria</p>
         </div>
         <PieChartIcon className="w-5 h-5 text-muted-foreground/50" />
       </div>

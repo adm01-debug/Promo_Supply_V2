@@ -31,7 +31,6 @@ import {
   CheckCircle2,
   Eye,
   Edit,
-  Pencil,
   Trash2,
   FileSignature,
   Building2,
@@ -126,7 +125,7 @@ export default function Contratos() {
               <div>
                 <h1 className="text-3xl font-black text-foreground tracking-tight uppercase leading-none">Contratos</h1>
                 <div className="flex items-center gap-2 mt-2">
-                   <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-widest">{activeContracts.length} Ativos</Badge>
+                   <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-widest">{contracts.length} Ativos</Badge>
                    <span className="text-[10px] text-muted-foreground uppercase font-black tracking-widest opacity-50">• Legal & Compliance</span>
                 </div>
               </div>
@@ -254,23 +253,12 @@ export default function Contratos() {
                         </span>
                       </TableCell>
                       <TableCell className="pr-8">
-                         {/* L03: este botao nao tinha acao -- e, por estar dentro da linha,
+                         {/* QA L03: este botao nao tinha acao -- e, por estar dentro da linha,
                              clicar nele abria o detalhe "por acidente", via onClick da <tr>.
-                             Agora ele abre a EDICAO: o ContractModal ja faz update + registro
-                             em contract_history; a pagina so nunca chamava o modal. */}
-                         <EliteButton
-                           variant="ghost"
-                           size="icon"
-                           aria-label={`Editar contrato ${contract.contract_number ?? ''}`.trim()}
-                           className="h-10 w-10 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
-                           onClick={(e) => {
-                             e.stopPropagation();
-                             setSelectedContract(contract);
-                             setIsEditModalOpen(true);
-                           }}
-                         >
-                           <Pencil className="w-4 h-4" />
-                         </EliteButton>
+                             Agora ele FAZ explicitamente a unica acao que existe hoje para
+                             contrato (abrir o detalhe) e anuncia isso. Edicao/renovacao de
+                             contrato nao esta implementada em lugar nenhum do codigo: por isso
+                             nao ha menu aqui, em vez de um menu com itens inertes. */}
                          <EliteButton
                            variant="ghost"
                            size="icon"
