@@ -152,7 +152,13 @@ async function xbzGet(
       payload = current;
       // `length` zero sem erro significa resposta publicada e ainda fora do
       // cache: grava antes de ler. (204 legitimo volta como `body` vazio.)
-      const semCorpoNoCache = current.body == null && !current.length && current.status != null;
+      //
+      // Nao exigir `status != null` aqui: o ramo "publicado e ainda nao
+      // gravado" de `xbz_api_result` devolve justamente `status: null` com
+      // `length: 0`. Exigindo status, a gravacao nunca era chamada e toda sync
+      // caia no throw 502 "sem resposta" com a XBZ tendo respondido 200
+      // (medido em 06/12/2026: 14 respostas 200 em 48h, 0 gravadas).
+      const semCorpoNoCache = current.body == null && !current.length && !current.error;
       if (semCorpoNoCache) {
         const gravado = await persistBody(reqId);
         if (!gravado) {
