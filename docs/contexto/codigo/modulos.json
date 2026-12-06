@@ -3170,9 +3170,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 38,
+   "arquivos": 39,
    "testes": 0,
-   "linhas": 3386,
+   "linhas": 3431,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3487,7 +3487,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 41,
+   "testes": 42,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -5346,7 +5346,7 @@
    "modulo": "pages/kanban",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 238,
+   "linhas": 233,
    "itens_menu": [
     "Kanban"
    ],
@@ -5406,7 +5406,6 @@
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
-    "date-fns",
     "lucide-react",
     "react-router-dom"
    ]

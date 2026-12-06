@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95119f71876644b1fcf027ce8f0eff3a6b1c1aff",
+  "commit": "a4327cb7dd6dc73fd48d5dd7bf10050de1817ea6",
   "branch": "main",
-  "data_commit": "2026-12-06T14:27:14-03:00",
+  "data_commit": "2026-12-06T14:42:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "a4327cb",
+    "data": "2026-12-06",
+    "assunto": "fix(kanban): alerta de prazo usa a data de necessidade do pedido (#858)"
+   },
    {
     "sha": "95119f7",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "0022eb5",
     "data": "2026-12-06",
     "assunto": "fix(banco): updated_at confiavel em 17 tabelas e scanner sem falso positivo (#833)"
-   },
-   {
-    "sha": "eace0b4",
-    "data": "2026-12-06",
-    "assunto": "fix(alertas): runbook para os 17 tipos que os scanners de saude geram (#831)"
    }
   ],
   "arquivos_mudados_7d": 543,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 119
+    "mudancas": 118
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/pages/historico",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 119
+    "mudancas": 118
    },
    {
     "arquivo": "AGENTS.md",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1853,
-  "arquivos_codigo": 1146,
-  "linhas_codigo": 220855,
+  "arquivos_total": 1855,
+  "arquivos_codigo": 1148,
+  "linhas_codigo": 220927,
   "rotas": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 152,
   "migrations": 450,
   "cron_jobs": 83,
-  "testes": 451,
+  "testes": 452,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 103
@@ -455,8 +455,8 @@
    "linhas": 10033
   },
   "src/lib": {
-   "arquivos": 79,
-   "linhas": 8805
+   "arquivos": 81,
+   "linhas": 8882
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 213,
-   "linhas": 46498
+   "linhas": 46493
   },
   "src/routes": {
    "arquivos": 2,

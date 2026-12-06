@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `95119f7187` · branch `main` · 2026-12-06 17:30 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a4327cb7dd` · branch `main` · 2026-12-06 17:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -208,6 +208,7 @@
 | `SEVERIDADES_QUE_EXIGEM_ACAO` (TS) | 'EMERGENCY', 'CRITICAL', 'HIGH' |  | `src/hooks/criticalAlertsSeverity.ts` |
 | `FeedbackType` (TS) | success \| error \| warning \| info \| notification \| click \| approval \| rejection |  | `src/hooks/useFeedback.ts` |
 | `WorkflowDLQOperationType` (TS) | create_workflow \| approve_step \| reject_step \| escalate |  | `src/hooks/useWorkflowDLQ.ts` |
+| `KanbanSlaStatus` (TS) | ok \| warning \| critical |  | `src/lib/kanbanSla.ts` |
 | `PrivateBucket` (TS) | documentos \| comprovantes |  | `src/lib/storageFiles.ts` |
 | `SLAStatus` (TS) | atrasado \| critico \| atencao \| no_prazo \| entregue |  | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `EstadoRotina` (TS) | ok \| atencao \| alerta |  | `src/pages/admin/cronHeartbeats.ts` |
@@ -276,7 +277,6 @@
 | status | valor `ignorado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx`<br>`escreve:src/pages/documentos/persistenciaFiscal.ts` |
 | status | valor `NON_COMPLIANT` para `overall_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auditoria/RlsCompliancePanel.tsx` |
 | status | valor `COMPLIANT` para `overall_status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/services/rlsAuditService.ts` |
-| status | valor `critical` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/AdvancedProcurementKPIs.tsx`<br>`compara:src/components/compras/BuyerPerformanceAlerts.tsx`<br>`compara:src/components/compras/PendingApprovalsList.tsx`<br>`compara:src/components/compras/PurchaseClimateWidget.tsx` |
 | status | valor `encontrado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/BuscaAutomatica.tsx`<br>`escreve:src/components/compras/BuscaAutomatica.tsx`<br>`escreve:src/pages/cotacao/cotacaoHelpers.ts` |
 | status | valor `idle` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/BuscaAutomatica.tsx`<br>`escreve:src/components/compras/BuscaAutomatica.tsx` |
 | status | valor `searching` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/BuscaAutomatica.tsx` |

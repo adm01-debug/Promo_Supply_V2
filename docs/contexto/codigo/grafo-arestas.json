@@ -3320,6 +3320,7 @@
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/kanbanSla.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/licitacoes/LicitacaoDetailDialog.tsx": [

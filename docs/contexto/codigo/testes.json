@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 451,
+ "total": 452,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 432
+  "unit": 433
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 335
+   "arquivos": 336
   },
   {
    "padrao": "outro",
@@ -2218,6 +2218,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/lib/__tests__/kanbanSla.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "src/lib/kanbanSla.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
    "tipo": "unit",
    "linhas": 67,
@@ -4237,6 +4246,7 @@
   "src/lib/imageCompression.ts": 1,
   "src/lib/invokeEdge.ts": 1,
   "src/lib/janelaAnalitica.ts": 1,
+  "src/lib/kanbanSla.ts": 1,
   "src/lib/logger.ts": 5,
   "src/lib/negotiationOutreach.ts": 1,
   "src/lib/paginacao.ts": 1,
