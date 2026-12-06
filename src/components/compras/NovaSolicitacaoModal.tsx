@@ -194,15 +194,15 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
       const { data, error } = await supabase.functions.invoke('process-solicitacao-neural', {
         body: { input: neuralInput }
       });
-      if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao processar o texto com a IA."));
+      if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao interpretar o texto."));
       const fields = (data?.fields ?? data) as Partial<NovaSolicitacaoData> | null | undefined;
       if (!fields || typeof fields !== "object" || Array.isArray(fields)) {
-        throw new Error("Resposta IA sem campos preenchíveis");
+        throw new Error("A interpretação do texto não retornou campos preenchíveis");
       }
       setFormData(prev => ({ ...prev, ...fields }));
-      toast.success("Dados preenchidos via IA com sucesso!");
+      toast.success("Dados preenchidos a partir do texto!");
     } catch (error) {
-      toast.error("Erro ao processar solicitação via IA.");
+      toast.error("Não foi possível interpretar o texto da solicitação.");
     } finally {
       setIsProcessingNeural(false);
     }
@@ -568,16 +568,16 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
               <div className="bg-violet-500/10 px-6 py-2 border-b border-violet-500/20 flex items-center justify-between">
                 <Label className="text-[10px] font-black uppercase text-violet-300 tracking-widest flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-violet-400" />
-                  Neural Draft (IA Instantânea)
+                  Preencher pelo texto
                 </Label>
-                <Badge variant="outline" className="text-[8px] border-violet-500/20 text-violet-400 bg-violet-500/5">EXPERIMENTAL</Badge>
+                <Badge variant="outline" className="text-[8px] border-violet-500/20 text-violet-400 bg-violet-500/5">Autopreenche</Badge>
               </div>
               <div className="p-6">
               <div className="relative">
                 <Textarea 
                   value={neuralInput}
                   onChange={(e) => setNeuralInput(e.target.value)}
-                  placeholder="Ex: Preciso de 50 monitores Dell para o RH com entrega até sexta-feira."
+                  placeholder="Ex: Preciso de 50 camisetas brancas para o RH com entrega até sexta-feira."
                   className="w-full h-24 bg-white/5 border-white/5 rounded-2xl resize-none text-white p-4 focus:border-violet-500 transition-colors"
                 />
                 <Button 
