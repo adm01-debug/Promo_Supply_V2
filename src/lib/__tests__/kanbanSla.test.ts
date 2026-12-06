@@ -1,0 +1,31 @@
+import { describe, it, expect } from "vitest";
+import { statusSlacanban } from "../kanbanSla";
+
+const agora = new Date("2026-12-06T12:00:00Z");
+const emDias = (d: number) => new Date(agora.getTime() + d * 86_400_000).toISOString();
+const horasAtras = (h: number) => new Date(agora.getTime() - h * 3_600_000).toISOString();
+
+describe("statusSlacanban", () => {
+  it("usa data_necessidade em vez da idade do card", () => {
+    // card recente, mas prazo venceu
+    expect(statusSlacanban({ status: "pendente", createdAt: horasAtras(1), dataNecessidade: emDias(-1), agora })).toBe("critical");
+    // card antigo, mas prazo ainda longe: antes ficava vermelho so pela idade
+    expect(statusSlacanban({ status: "pendente", createdAt: horasAtras(96), dataNecessidade: emDias(10), agora })).toBe("ok");
+  });
+
+  it("avisa quando o prazo chega em ate 48h", () => {
+    expect(statusSlacanban({ status: "em_cotacao", createdAt: horasAtras(1), dataNecessidade: emDias(1), agora })).toBe("warning");
+  });
+
+  it("sem data_necessidade cai na idade do card", () => {
+    expect(statusSlacanban({ status: "pendente", createdAt: horasAtras(60), agora })).toBe("warning");
+    expect(statusSlacanban({ status: "pendente", createdAt: horasAtras(80), agora })).toBe("critical");
+    expect(statusSlacanban({ status: "pendente", createdAt: horasAtras(10), agora })).toBe("ok");
+  });
+
+  it("ignora status encerrados e data invalida", () => {
+    expect(statusSlacanban({ status: "concluida", createdAt: horasAtras(500), dataNecessidade: emDias(-5), agora })).toBe("ok");
+    expect(statusSlacanban({ status: "cancelada", createdAt: horasAtras(500), agora })).toBe("ok");
+    expect(statusSlacanban({ status: "pendente", createdAt: horasAtras(80), dataNecessidade: "data-ruim", agora })).toBe("critical");
+  });
+});
