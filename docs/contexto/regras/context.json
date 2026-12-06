@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "507d5b52093f8122cb6e3ce802264696b8412a6c",
+  "sha": "de8650546ef0ef57272a4572f1d0ff61ce55a404",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 13:21 UTC",
-  "files_total": 1845,
-  "code_files": 1668,
-  "code_lines": 269516,
+  "generated_at": "2026-12-06 13:33 UTC",
+  "files_total": 1846,
+  "code_files": 1669,
+  "code_lines": 269837,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "b68b69f07c903dda",
+ "facts_hash": "7253af65d7da1dea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 526,
+   ".sql": 527,
    ".tsx": 514,
    ".mjs": 71,
    ".py": 5,
@@ -20586,19 +20586,15 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712113809_4893d687-0207-4f7e-bec3-07d06dea7e7a.sql",
+    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE r RECORD; v_alerts_created integer := 0; v_severity text; v_del_action text; v_upd_action text; v_suggested_del text; v_suggested_sql text; v_root_tables text[] := ARRAY['tenants','organizations','profiles','user_roles']; v_dedup_key text; BEGIN FOR r IN SELECT c.conname AS constraint_name, cl_child.relname AS child_table, cl_parent.relname AS parent_table, ns_parent.nspname AS parent_schema, c.confdeltype, c.confupdtype, (SELECT string_agg(att.attname, ',' ORDER BY u.ord) FROM unnest(c.conkey) WITH ORDINALITY AS u(attnum, ord) JOIN pg_attribute att ON att.attrelid = c.conrelid AND att.attnum = u.attnum ) AS child_cols FROM pg_constraint c JOIN pg_class cl_child ON cl_child.oid = c.c …",
+    "body": "DECLARE v_alerts_created integer := 0; rec RECORD; v_dedup_key text; BEGIN FOR rec IN SELECT t.severity, count(*)::int AS total, jsonb_agg( jsonb_build_object( 'child_table', t.child_table, 'constraint_name', t.constraint_name, 'parent', t.parent, 'delete_action', t.delete_action, 'update_action', t.update_action, 'suggested_sql', t.suggested_sql ) ORDER BY t.child_table, t.constraint_name ) FILTER (WHERE t.rn <= 20) AS amostra FROM ( SELECT l.*, row_number() OVER (PARTITION BY l.severity ORDER BY l.child_table, l.constraint_name) AS rn FROM public.scan_fk_without_cascade_listar() l ) t GROUP BY t.severity ORDER BY CASE t.severity WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 ELSE 3 END LOOP v_ded …",
     "raises": [],
     "tables": [
-     "CASCADE",
-     "pg_attribute",
-     "pg_class",
-     "pg_constraint",
-     "pg_namespace",
-     "system_alerts",
-     "unnest"
+     "explicito",
+     "scan_fk_without_cascade_listar",
+     "system_alerts"
     ]
    },
    "scan_partition_candidates": {
@@ -20936,7 +20932,7 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
+    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots', 'scan_connection_sat …",
@@ -22168,6 +22164,24 @@
     "tables": [
      "tenants",
      "v_settings"
+    ]
+   },
+   "scan_fk_without_cascade_listar": {
+    "args": "",
+    "returns": "table(\n  severity text,\n  child_table text,\n  constraint_name text,\n  parent text,\n  delete_action text,\n  update_action text,\n  suggested_sql text\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT CASE WHEN f.confdeltype = 'a' AND f.parent_table = ANY(ARRAY['tenants','organizations','profiles','user_roles']) THEN 'HIGH' WHEN f.confdeltype = 'a' THEN 'MEDIUM' ELSE 'LOW' END, f.child_table, f.constraint_name, f.parent_schema || '.' || f.parent_table, f.del_action, f.upd_action, format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %I.%I ON DELETE %s ON UPDATE CASCADE;', f.child_table, f.constraint_name, f.constraint_name, f.child_cols, f.parent_schema, f.parent_table, CASE WHEN f.confdeltype = 'a' THEN 'CASCADE' ELSE f.del_action END ) FROM ( SELECT c.conname AS constraint_name, cl_child.relname AS child_table, cl_parent.relname AS paren …",
+    "raises": [],
+    "tables": [
+     "CASCADE",
+     "pg_attribute",
+     "pg_class",
+     "pg_constraint",
+     "pg_namespace",
+     "unnest"
     ]
    },
    "execute_read_query": {
@@ -27291,6 +27305,7 @@
    "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
    "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
    "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
+   "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -32284,6 +32299,22 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_fk_without_cascade_listar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_fk_without_cascade_listar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql"
    },
    {
     "kind": "revoke",
@@ -37786,7 +37817,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 45942,
+   "lines": 45956,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -38393,8 +38424,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 447,
-   "lines": 43628,
+   "files": 448,
+   "lines": 43935,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63305,6 +63336,14 @@
     "line": "AND created_at > now() - interval '6 hours'"
    },
    {
+    "file": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    "line": "AND a.created_at > now() - interval '7 days'"
+   },
+   {
+    "file": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    "line": "and created_at > now() - interval '1 minute';"
+   },
+   {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
     "line": "DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';"
    },
@@ -87937,19 +87976,15 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712113809_4893d687-0207-4f7e-bec3-07d06dea7e7a.sql",
+    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE r RECORD; v_alerts_created integer := 0; v_severity text; v_del_action text; v_upd_action text; v_suggested_del text; v_suggested_sql text; v_root_tables text[] := ARRAY['tenants','organizations','profiles','user_roles']; v_dedup_key text; BEGIN FOR r IN SELECT c.conname AS constraint_name, cl_child.relname AS child_table, cl_parent.relname AS parent_table, ns_parent.nspname AS parent_schema, c.confdeltype, c.confupdtype, (SELECT string_agg(att.attname, ',' ORDER BY u.ord) FROM unnest(c.conkey) WITH ORDINALITY AS u(attnum, ord) JOIN pg_attribute att ON att.attrelid = c.conrelid AND att.attnum = u.attnum ) AS child_cols FROM pg_constraint c JOIN pg_class cl_child ON cl_child.oid = c.c …",
+    "body": "DECLARE v_alerts_created integer := 0; rec RECORD; v_dedup_key text; BEGIN FOR rec IN SELECT t.severity, count(*)::int AS total, jsonb_agg( jsonb_build_object( 'child_table', t.child_table, 'constraint_name', t.constraint_name, 'parent', t.parent, 'delete_action', t.delete_action, 'update_action', t.update_action, 'suggested_sql', t.suggested_sql ) ORDER BY t.child_table, t.constraint_name ) FILTER (WHERE t.rn <= 20) AS amostra FROM ( SELECT l.*, row_number() OVER (PARTITION BY l.severity ORDER BY l.child_table, l.constraint_name) AS rn FROM public.scan_fk_without_cascade_listar() l ) t GROUP BY t.severity ORDER BY CASE t.severity WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 ELSE 3 END LOOP v_ded …",
     "raises": [],
     "tables": [
-     "CASCADE",
-     "pg_attribute",
-     "pg_class",
-     "pg_constraint",
-     "pg_namespace",
-     "system_alerts",
-     "unnest"
+     "explicito",
+     "scan_fk_without_cascade_listar",
+     "system_alerts"
     ]
    },
    "scan_partition_candidates": {
@@ -88287,7 +88322,7 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
+    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots', 'scan_connection_sat …",
@@ -89519,6 +89554,24 @@
     "tables": [
      "tenants",
      "v_settings"
+    ]
+   },
+   "scan_fk_without_cascade_listar": {
+    "args": "",
+    "returns": "table(\n  severity text,\n  child_table text,\n  constraint_name text,\n  parent text,\n  delete_action text,\n  update_action text,\n  suggested_sql text\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT CASE WHEN f.confdeltype = 'a' AND f.parent_table = ANY(ARRAY['tenants','organizations','profiles','user_roles']) THEN 'HIGH' WHEN f.confdeltype = 'a' THEN 'MEDIUM' ELSE 'LOW' END, f.child_table, f.constraint_name, f.parent_schema || '.' || f.parent_table, f.del_action, f.upd_action, format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %I.%I ON DELETE %s ON UPDATE CASCADE;', f.child_table, f.constraint_name, f.constraint_name, f.child_cols, f.parent_schema, f.parent_table, CASE WHEN f.confdeltype = 'a' THEN 'CASCADE' ELSE f.del_action END ) FROM ( SELECT c.conname AS constraint_name, cl_child.relname AS child_table, cl_parent.relname AS paren …",
+    "raises": [],
+    "tables": [
+     "CASCADE",
+     "pg_attribute",
+     "pg_class",
+     "pg_constraint",
+     "pg_namespace",
+     "unnest"
     ]
    },
    "execute_read_query": {
@@ -95312,6 +95365,7 @@
    "scan_deadlocks_and_conflicts",
    "scan_duplicate_indexes",
    "scan_fk_without_cascade",
+   "scan_fk_without_cascade_listar",
    "scan_idle_in_transaction",
    "scan_invalid_and_duplicate_indexes",
    "scan_lock_waits",
@@ -100159,6 +100213,22 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_fk_without_cascade_listar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_fk_without_cascade_listar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql"
    },
    {
     "kind": "revoke",
@@ -124521,7 +124591,7 @@
   },
   "src/pages/admin/alertRunbooks.ts": {
    "path": "src/pages/admin/alertRunbooks.ts",
-   "lines": 413,
+   "lines": 426,
    "exports": [
     "type Runbook",
     "function getRunbook"
@@ -124651,7 +124721,7 @@
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
    "path": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-   "lines": 280,
+   "lines": 281,
    "is_test": true,
    "errors": [
     ");\n    expect(result.title).toBe("
@@ -139957,6 +140027,14 @@
    "path": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
    "lines": 160
   },
+  "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql": {
+   "path": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+   "lines": 307,
+   "temporal": [
+    "AND a.created_at > now() - interval '7 days'",
+    "and created_at > now() - interval '1 minute';"
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140534,10 +140612,22 @@
   }
  },
  "git": {
-  "sha": "507d5b52093f8122cb6e3ce802264696b8412a6c",
+  "sha": "de8650546ef0ef57272a4572f1d0ff61ce55a404",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "de86505",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(db): alerta de FK sem cascata agrupado por gravidade (#849)",
+    "files": [
+     "AGENTS.md",
+     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+     "src/pages/admin/alertRunbooks.ts",
+     "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql"
+    ]
+   },
    {
     "sha": "507d5b5",
     "date": "2026-12-06",
@@ -140955,33 +141045,20 @@
      "src/pages/compliance/__tests__/budgetAudit.test.ts",
      "src/pages/compliance/budgetAudit.ts"
     ]
-   },
-   {
-    "sha": "da96b91",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(admin): painel das integracoes recebidas no diagnostico do sistema (#809)",
-    "files": [
-     "src/pages/admin/HealthDashboard.tsx",
-     "src/pages/admin/WebhookEventsPanel.tsx",
-     "src/pages/admin/__tests__/HealthDashboard.test.tsx",
-     "src/pages/admin/__tests__/webhookEvents.test.ts",
-     "src/pages/admin/webhookEvents.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    7
+    8
    ],
    [
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    7
+    8
    ],
    [
     "src/pages/admin/alertRunbooks.ts",
-    7
+    8
    ],
    [
     "src/pages/auth/Auth.tsx",
@@ -140996,8 +141073,8 @@
     2
    ],
    [
-    "src/pages/admin/HealthDashboard.tsx",
-    2
+    "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+    1
    ],
    [
     "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `507d5b5209` · branch `main` · 2026-12-06 13:21 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `de8650546e` · branch `main` · 2026-12-06 13:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2355,6 +2355,8 @@ _nenhum item encontrado_
 | `AND s.captured_at <= now() - interval '10 minutes'` | `supabase/migrations/20261206200000_alerta_sem_coluna_status.sql` |
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261206200000_alerta_sem_coluna_status.sql` |
 | `AND created_at > now() - interval '6 hours'` | `supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql` |
+| `AND a.created_at > now() - interval '7 days'` | `supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql` |
+| `and created_at > now() - interval '1 minute';` | `supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |

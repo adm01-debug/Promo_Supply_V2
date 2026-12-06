@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): alerta de FK sem cascata agrupado por gravidade (#849)",
    "fix(saude): remove scanner duplicado e liga vigilancia de conexao e cache (#848)",
    "fix(saude): vigilancia de consulta lenta volta a rodar e entra na rodada (#847)",
    "fix(saude): alerta de spill e de transacao aberta sem a coluna status (#846)",
-   "fix(saude): liga vigilancia de transacao aberta e cobrador de SLA dos scanners (#845)",
-   "fix(saude): vigilancia de spill em disco volta a rodar e ganha runbook (#844)"
+   "fix(saude): liga vigilancia de transacao aberta e cobrador de SLA dos scanners (#845)"
   ]
  },
  "pr_template": null,
