@@ -102,6 +102,28 @@ jobs:
       - name: Run Vitest (Frontend)
         run: bun run test
 
+      # Suite de isolamento multi-tenant (tests-rls/): verifica que as 18 tabelas
+      # sensiveis recusam leitura anonima. O script `test:rls` existia no
+      # package.json desde 05/12/2026 e nenhum workflow o executava, entao uma
+      # policy de RLS aberta entrava na main sem ninguem ver. Sem os secrets a
+      # suite nao roda (o teste falha na importacao de proposito, para nao dar
+      # verde contra outro projeto); Dependabot nao recebe secret, e isentado
+      # igual ao RLS Audit quando o diff nao toca banco nem policy.
+      - name: Run RLS isolation suite
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ]; then
+            if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+              echo "::warning::Suite de RLS nao executada: run do Dependabot nao recebe VITE_SUPABASE_URL. Roda no push da main."
+              exit 0
+            fi
+            echo "::error::Suite de RLS exige VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY como secrets do repositorio"
+            exit 1
+          fi
+          bun run test:rls
+
       # Gate de tipos das edges. deno test nao faz type-check: sem este passo uma
       # regressao de tipo em supabase/functions/ entra na main sem ninguem ver.
       # Escopo: supabase/functions/*/index.ts (uma entrada por edge). Roda antes dos testes
