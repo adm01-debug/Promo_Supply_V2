@@ -32,14 +32,71 @@ function admin() {
   return adminClient;
 }
 
-/** Teto de espera pela resposta da XBZ (a edge espera entre chamadas curtas). */
-const XBZ_RPC_WAIT_MS = 50_000;
+/** Teto de espera pela resposta da XBZ (a edge espera entre chamadas curtas).
+ *  100s: a `consultaPedidos` (~3 MB de JSON) levou 51,0s e 50,7s em duas rodadas
+ *  seguidas em 05/12/2026. Com 50s a sync era dada como falha com a XBZ
+ *  respondendo 200 — o heartbeat nunca renovava e o `xbz_sync_stalled` ficava
+ *  aberto mesmo com o dado chegando a cada 30 min. */
+const XBZ_RPC_WAIT_MS = 100_000;
 const XBZ_RPC_POLL_MS = 250;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * GET na API da XBZ pelo banco (`public.xbz_api_enqueue` + `xbz_api_result`).
+ * Grava a resposta em `public.xbz_api_cache` pela edge, não pela função SQL.
+ *
+ * Medido em 05/12/2026: a mesma gravação feita pelo Management API (role
+ * `supabase_read_only_user`) é pulada em silêncio — `INSERT ... SELECT` que lê
+ * `net._http_response` não afeta linha nenhuma — e pela função `SECURITY DEFINER`
+ * o `SET LOCAL statement_timeout = 0` não segura o teto do pool. O service_role
+ * da edge não passa pelo teto do PostgREST e vê o erro.
+ */
+async function persistBody(reqId: number): Promise<boolean> {
+  const res = await admin().rpc("xbz_api_cache_put", { _req_id: reqId });
+  if (res.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${res.error.message}`);
+  return res.data === true;
+}
+
+/** Normaliza o id devolvido por `xbz_api_enqueue` (bigint pode chegar como string). */
+export function toRequestId(value: unknown): number | null {
+  if (typeof value === "number") return Number.isSafeInteger(value) && value > 0 ? value : null;
+  if (typeof value === "string" && /^\d+$/.test(value.trim())) {
+    const n = Number(value.trim());
+    return Number.isSafeInteger(n) && n > 0 ? n : null;
+  }
+  return null;
+}
+
+/** Fatia lida por vez: 256 KB e' o teto aceito por `xbz_api_body` e cabe no statement_timeout. */
+export const XBZ_BODY_CHUNK = 262_144;
+
+/**
+ * Baixa o corpo da resposta em fatias.
+ *
+ * Devolver o corpo inteiro no jsonb do `xbz_api_result` estourava o
+ * statement_timeout de 8s do PostgREST na consultaPedidos (~522 KB) e toda
+ * sync terminava em 504. O banco guarda o texto uma vez e o cliente le por
+ * `substr`, fatia a fatia.
+ */
+async function downloadBody(reqId: number, length: number): Promise<string> {
+  if (!length) return "";
+  let out = "";
+  for (let offset = 0; offset < length; offset += XBZ_BODY_CHUNK) {
+    const { data, error } = await admin().rpc("xbz_api_body", {
+      _req_id: reqId,
+      _from: offset,
+      _len: Math.min(XBZ_BODY_CHUNK, length - offset),
+    });
+    if (error) throw new XbzError(502, `Transporte XBZ indisponivel: ${error.message}`);
+    if (typeof data !== "string") break;
+    out += data;
+  }
+  return out;
+}
+
+/**
+ * GET na API da XBZ pelo banco (`xbz_api_enqueue` -> `xbz_api_result` ->
+ * `xbz_api_cache_put` -> `xbz_api_body`).
  *
  * O `fetch` do runtime das edge functions chega a XBZ e recebe HTTP 200 com
  * `Id: 0` — a XBZ nao reconhece a origem, e o resultado e indistinguivel de
@@ -60,13 +117,16 @@ async function xbzGet(
 
   const enq = await admin().rpc("xbz_api_enqueue", { _url: url });
   if (enq.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${enq.error.message}`);
-  const reqId = enq.data as number | null;
+  // O pg_net devolve bigint; dependendo do codificador, chega como string e
+  // `_req_id: "140019"` deixa de casar com `id = 140019` no WHERE.
+  const reqId = toRequestId(enq.data);
   if (!reqId) throw new XbzError(502, "Transporte XBZ indisponivel: pedido nao enfileirado");
 
   type Result = {
     status: number | null;
     body: string | null;
     error: string | null;
+    length?: number;
     pending?: boolean;
   };
   // Espera ate a resposta sair de `net._http_response`. O `pending` so' e'
@@ -74,26 +134,54 @@ async function xbzGet(
   // proximo laco e a resposta nunca chegava a ser lida.
   const deadline = Date.now() + XBZ_RPC_WAIT_MS;
   let payload: Result | null = null;
+  // Ultimo motivo de falha do polling: entra na mensagem do 504 para nao
+  // repetir meses de "sem resposta" quando o problema e' o transporte.
+  let lastError = "";
+  let polls = 0;
 
   while (Date.now() < deadline) {
     const res = await admin().rpc("xbz_api_result", { _req_id: reqId });
-    if (res.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${res.error.message}`);
+    polls++;
+    if (res.error) {
+      lastError = res.error.message;
+      await sleep(XBZ_RPC_POLL_MS);
+      continue;
+    }
     const current = res.data as Result | null;
     if (current && !current.pending) {
       payload = current;
+      // `length` zero sem erro significa resposta publicada e ainda fora do
+      // cache: grava antes de ler. (204 legitimo volta como `body` vazio.)
+      const semCorpoNoCache = current.body == null && !current.length && current.status != null;
+      if (semCorpoNoCache) {
+        const gravado = await persistBody(reqId);
+        if (!gravado) {
+          lastError = "resposta nao gravada no cache (xbz_api_cache_put)";
+          await sleep(XBZ_RPC_POLL_MS);
+          continue;
+        }
+        const confirm = await admin().rpc("xbz_api_result", { _req_id: reqId });
+        if (confirm.error) {
+          lastError = confirm.error.message;
+          await sleep(XBZ_RPC_POLL_MS);
+          continue;
+        }
+        payload = (confirm.data as Result | null) ?? current;
+      }
       break;
     }
     await sleep(XBZ_RPC_POLL_MS);
   }
 
   if (!payload) {
-    throw new XbzError(504, `XBZ sem resposta em ${Math.round(XBZ_RPC_WAIT_MS / 1000)}s`);
+    const motivo = lastError ? `; ultima falha: ${lastError}` : `; ${polls} consultas sem resposta`;
+    throw new XbzError(504, `XBZ sem resposta em ${Math.round(XBZ_RPC_WAIT_MS / 1000)}s (req ${reqId}${motivo})`);
   }
   if (payload.error || payload.status == null) {
     throw new XbzError(502, `Falha de rede na XBZ: ${payload.error ?? "sem resposta"}`);
   }
   // A XBZ devolve o JSON como string dentro do corpo (dupla codificacao).
-  let text = payload.body ?? "";
+  let text = payload.body ?? (await downloadBody(reqId, payload.length ?? 0));
   try {
     const once = JSON.parse(text);
     if (typeof once === "string") text = once;

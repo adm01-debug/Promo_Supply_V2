@@ -10,6 +10,12 @@
 -- Agora: sync e' fresca se a credencial da empresa tem pedido espelhado ha menos de
 -- 2 horas OU se a edge xbz-sync-pedidos rodou com sucesso para ela (heartbeat em
 -- xbz_pedidos.last_synced_at, renovado tambem quando a API volta vazia).
+--
+-- v2 (2026-12-05): o UPDATE de xbz_pedidos nao acerta zero linhas. Conta que nunca
+-- espelhou pedido (tabela vazia, ou edge gravando zero linhas por erro de consulta)
+-- renovava o heartbeat em zero linhas e o alerta ficava eterno com a API respondendo.
+-- A edge passa a gravar `tenants.xbz_last_sync_at` nesse caso e o watchdog aceita esse
+-- valor como heartbeat (maior dos dois).
 CREATE OR REPLACE FUNCTION public.xbz_sync_watchdog()
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -20,6 +26,7 @@ DECLARE
   v_cred record;
   v_pedidos int;
   v_last_data timestamptz;
+  v_tenant_hb timestamptz;
   v_open_alert uuid;
   v_stale_any boolean := false;
   v_motivos jsonb := '[]'::jsonb;
@@ -39,6 +46,12 @@ BEGIN
       INTO v_pedidos, v_last_data
       FROM public.xbz_pedidos p
      WHERE p.tenant_id = v_cred.tenant_id;
+
+    SELECT t.xbz_last_sync_at INTO v_tenant_hb
+      FROM public.tenants t
+     WHERE t.id = v_cred.tenant_id;
+
+    v_last_data := greatest(v_last_data, v_tenant_hb);
 
     IF v_pedidos = 0 OR v_last_data IS NULL THEN
       v_stale_any := true;
@@ -84,7 +97,7 @@ BEGIN
       WHEN v_credenciais = 0 THEN
         'Nenhuma credencial XBZ ativa esta cadastrada: o catalogo e os pedidos XBZ nao sincronizam. Cadastre em Catalogo XBZ > Credenciais.'
       WHEN jsonb_path_exists(v_motivos, '$[*] ? (@.motivo == "sem_pedidos_ou_falha_api")')
-        THEN 'Existe credencial XBZ ativa, mas nenhum pedido foi espelhado. A falha esta na edge xbz-sync-pedidos (token, permissao ou API), nao no cadastro.'
+        THEN 'Existe credencial XBZ ativa, mas nenhum pedido foi espelhado. A falha esta na edge xbz-sync-pedidos (token, permissao ou API), nao no cadastro. A conta nao tem pedido recente: o heartbeat do tenant confirma a cada 30 min que a leitura roda.'
       ELSE format(
         'Nenhum pedido XBZ novo ha mais de 2 horas em %s de %s empresa(s) com credencial ativa.',
         (SELECT count(*) FROM jsonb_array_elements(v_motivos)), v_credenciais)
@@ -169,9 +182,11 @@ BEGIN
         AND coalesce(c.is_active, true)
         AND c.tenant_id <> NEW.tenant_id
         AND NOT EXISTS (
-          SELECT 1 FROM public.xbz_pedidos p
+          SELECT 1
+          FROM public.xbz_pedidos p
+          LEFT JOIN public.tenants t ON t.id = c.tenant_id
           WHERE p.tenant_id = c.tenant_id
-            AND p.last_synced_at > now() - interval '2 hours'
+            AND greatest(p.last_synced_at, t.xbz_last_sync_at) > now() - interval '2 hours'
         )
     );
 
@@ -186,3 +201,44 @@ CREATE TRIGGER trg_xbz_pedidos_sync_heartbeat
 AFTER UPDATE OF last_synced_at ON public.xbz_pedidos
 FOR EACH ROW
 EXECUTE FUNCTION public.xbz_watchdog_resolve_por_tenant();
+
+-- Heartbeat do tenant (conta sem pedido nenhum ou edge gravando zero linhas):
+-- coluna nova, o watchdog le e a trigger de resolucao tambem considera.
+ALTER TABLE public.tenants ADD COLUMN IF NOT EXISTS xbz_last_sync_at timestamptz;
+
+COMMENT ON COLUMN public.tenants.xbz_last_sync_at IS
+  'Ultima execucao bem-sucedida da sync XBZ para esta empresa. Renovado pela edge xbz-sync-pedidos quando ela nao espelha pedido nenhum; xbz_sync_watchdog usa como heartbeat.';
+
+-- Trigger de resolucao tambem quando o heartbeat do tenant e' renovado.
+CREATE OR REPLACE FUNCTION public.xbz_watchdog_resolve_por_tenant_tenant()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $function$
+BEGIN
+  IF NEW.xbz_last_sync_at IS NULL
+     OR NEW.xbz_last_sync_at <= coalesce(OLD.xbz_last_sync_at, '-infinity'::timestamptz)
+     OR NEW.xbz_last_sync_at < now() - interval '2 hours' THEN
+    RETURN NEW;
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM public.system_alerts a
+    WHERE a.alert_type = 'xbz_sync_stalled'
+      AND a.resolved_at IS NULL
+  ) THEN
+    PERFORM public.xbz_sync_watchdog();
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.xbz_watchdog_resolve_por_tenant_tenant() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS trg_tenants_xbz_last_sync ON public.tenants;
+CREATE TRIGGER trg_tenants_xbz_last_sync
+AFTER UPDATE OF xbz_last_sync_at ON public.tenants
+FOR EACH ROW
+EXECUTE FUNCTION public.xbz_watchdog_resolve_por_tenant_tenant();
