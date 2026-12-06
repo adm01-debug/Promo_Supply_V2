@@ -15,6 +15,9 @@ import { Step1Identification, Step2Specifications, Step3Values } from '../solici
 vi.mock('@/hooks/useProdutos', () => ({
   useProdutos: () => ({ produtos: [], categorias: [] }),
 }));
+vi.mock('@/hooks/usePersonalizacoesDoProduto', () => ({
+  usePersonalizacoesDoProduto: () => ({ personalizacoes: [], isLoading: false }),
+}));
 vi.mock('@/features/solicitacoes', () => ({
   useSolicitacoes: () => ({ costCenters: [], loadingCostCenters: false }),
 }));

@@ -66,7 +66,7 @@ export function PriceComparator() {
     queryKey: ['price-comparator-products'],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('produtos')
+        .from('v_produtos_ativos')
         .select('id, nome, categoria_id')
         .limit(100);
       if (error) throw error;

@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { useProdutos, type Produto } from "@/hooks/useProdutos";
+import { usePersonalizacoesDoProduto } from "@/hooks/usePersonalizacoesDoProduto";
 import { useSolicitacoes } from "@/features/solicitacoes";
 import {
   Command,
@@ -164,6 +165,11 @@ export function Step1Identification({ formData, errors, updateField, empresas, p
 export function Step2Specifications({ formData, errors, updateField }: StepProps) {
   const { produtos, categorias } = useProdutos();
   const [open, setOpen] = useState(false);
+  // Produto escolhido no catalogo: descobre as tecnicas de personalizacao que o
+  // Gifts publica para ele. Texto livre nao tem produto, entao nao ha o que listar.
+  const [produtoSelecionado, setProdutoSelecionado] = useState<string | null>(null);
+  const { personalizacoes, isLoading: carregandoPersonalizacoes } =
+    usePersonalizacoesDoProduto(produtoSelecionado);
 
   const predictedDelivery = useMemo(() => {
     if (!formData.prazoEntrega) return null;
@@ -178,6 +184,7 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
 
   const onProductSelect = (p: Produto) => {
     updateField('produto', p.nome);
+    setProdutoSelecionado(p.id);
     if (p.preco_referencia) {
       updateField('valorEstimado', p.preco_referencia);
     }
@@ -322,6 +329,57 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
           {errors.prazoEntrega && <p id="prazoEntrega-erro" role="alert" className="text-[10px] text-rose-400 font-black uppercase tracking-tighter flex items-center gap-1.5"><AlertCircle className="w-3 h-3" />{errors.prazoEntrega}</p>}
         </div>
       </div>
+      {produtoSelecionado && (
+        <div className="space-y-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-3.5 h-3.5 text-violet-400" />
+            <span className="text-[10px] font-black uppercase text-zinc-500 tracking-widest">
+              Personalizações disponíveis
+            </span>
+            {personalizacoes.length > 0 && (
+              <Badge variant="outline" className="text-[8px] border-violet-500/20 text-violet-400">
+                {personalizacoes.length} técnica{personalizacoes.length > 1 ? 's' : ''}
+              </Badge>
+            )}
+          </div>
+          {carregandoPersonalizacoes ? (
+            <p className="text-[11px] text-muted-foreground flex items-center gap-2">
+              <Loader2 className="w-3 h-3 animate-spin" /> Carregando do catálogo…
+            </p>
+          ) : personalizacoes.length === 0 ? (
+            <p className="text-[11px] text-muted-foreground">
+              O catálogo não publica personalização para este produto.
+            </p>
+          ) : (
+            <div className="grid gap-2 sm:grid-cols-2">
+              {personalizacoes.map((tec) => (
+                <div
+                  key={tec.id}
+                  className="rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs font-bold text-white">{tec.tecnica_nome}</p>
+                    {tec.recomendada && (
+                      <Badge variant="outline" className="text-[8px] border-emerald-500/20 text-emerald-400">
+                        Recomendada
+                      </Badge>
+                    )}
+                  </div>
+                  <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-tight mt-0.5">
+                    {[
+                      tec.preco_base != null ? `Base ${formatCurrency(tec.preco_base)}` : null,
+                      tec.preco_por_cor != null ? `Cor ${formatCurrency(tec.preco_por_cor)}` : null,
+                      tec.preco_por_unidade != null ? `Un. ${formatCurrency(tec.preco_por_unidade)}` : null,
+                      tec.max_cores != null ? `até ${tec.max_cores} cor(es)` : null,
+                      tec.prazo_producao_dias != null ? `${tec.prazo_producao_dias} dias` : null,
+                    ].filter(Boolean).join(' · ') || 'Sem preço publicado'}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
       <div className="space-y-4">
         <span id="tipo-label" className="text-[10px] font-black uppercase text-zinc-500 tracking-widest block">Metodologia de Suprimento *</span>
         <div role="group" aria-labelledby="tipo-label" className="grid gap-3">

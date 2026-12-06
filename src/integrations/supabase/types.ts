@@ -8714,7 +8714,7 @@ export type Database = {
     Views: {
       v_produtos_ativos: {
         Row: {
-          ativo: boolean | null
+          ativo: boolean
           categoria_id: string | null
           categoria_nome: string | null
           codigo: string
@@ -8727,16 +8727,16 @@ export type Database = {
           fornecedor_preferencial_id: string | null
           gifts_product_id: string | null
           gifts_sincronizado_em: string | null
-          id: string | null
+          id: string
           imagem_url: string | null
-          nome: string | null
+          nome: string
           organization_id: string | null
           origem: string | null
           preco_medio: number | null
           preco_referencia: number | null
           tags: string[] | null
           ultimo_preco: number | null
-          unidade: string | null
+          unidade: string
           updated_at: string | null
         }
         ComputedFields: never
