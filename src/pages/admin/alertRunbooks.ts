@@ -346,6 +346,32 @@ const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
       "Consulta de catalogo ou do painel do Supabase nao conta como defeito do produto - pg_timezone_names ja esta excluida de proposito.",
     ],
   },
+  db_connection_saturation: {
+    title: "Conexoes do banco perto do limite",
+    symptom:
+      "public.scan_connection_saturation() comparou pg_stat_activity com max_connections. Abre HIGH a partir de 70% e CRITICAL a partir de 90%; metadata traz total_connections, max_connections, usage_pct, a quebra por estado (by_state) e as 5 aplicacoes com mais conexoes (top_apps). Nao tem guarda de repeticao: enquanto o uso ficar acima do limite, repete um alerta por hora de proposito.",
+    impact:
+      "Quando as conexoes acabam, o banco recusa a proxima: login, busca e aprovacao passam a dar erro para todo mundo ao mesmo tempo. Medido em 06/12/2026 o uso era de 15 de 60 conexoes (25%), entao alerta aqui e' mudanca de patamar, nao ruido.",
+    steps: [
+      "Olhar metadata.top_apps: uma aplicacao com dezenas de conexoes e' pool mal configurado ou processo que nao devolve conexao.",
+      "Olhar metadata.by_state: muita conexao em 'idle in transaction' e' o bug de BEGIN sem COMMIT - ver tambem o runbook de transacao aberta.",
+      "Sobrecarga real de trafego: usar o pooler (porta 6543, modo transaction) nas chamadas do front em vez de conexao direta.",
+      "Nunca subir max_connections como primeira reacao: cada conexao custa memoria e o banco pode ficar pior do que esta.",
+    ],
+  },
+  low_cache_hit_ratio: {
+    title: "Banco lendo do disco em vez da memoria",
+    symptom:
+      "public.scan_cache_hit_ratio() comparou leitura em cache com leitura em disco por tabela (pg_statio_user_tables) e achou taxa abaixo de 95% com pelo menos 10000 leituras. metadata traz a tabela, heap_ratio e idx_ratio; uma tabela alertada no maximo uma vez por dia.",
+    impact:
+      "Taxa baixa significa que a tabela nao cabe na memoria do banco: cada consulta nela vai ao disco e demora muito mais, mesmo com indice certo. Costuma anteceder a reclamacao de 'o sistema ficou lento' sem erro nenhum na tela.",
+    steps: [
+      "Ver o tamanho da tabela citada em metadata: tabela que cresceu e passou a nao caber e' retencao de dado faltando, nao falta de memoria.",
+      "idx_ratio baixo com heap_ratio alto aponta indice grande demais ou pouco usado - cruzar com o alerta de indice sem uso.",
+      "Tabela de log ou historico: aplicar retencao ou particionar antes de pensar em plano maior.",
+      "Se a tabela e' pequena e a taxa e' baixa, costuma ser acesso raro (cache frio) e nao defeito: resolver o alerta e seguir.",
+    ],
+  },
 };
 
 // Os 8 runbooks acima nasceram com chaves que nenhum scanner gera: o texto esta
