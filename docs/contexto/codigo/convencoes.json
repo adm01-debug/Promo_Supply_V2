@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): le added/removed do scanner como numero no bloco de prova (#840)",
    "security(banco): fecha o inventario SECURITY DEFINER das 75 funcoes restantes (#839)",
    "security(banco): atualiza no baseline a assinatura de 6 funcoes com parametro novo (#838)",
    "security(banco): limpa do baseline SECURITY DEFINER 5 funcoes ja removidas (#837)",
-   "security(banco): remove as 4 funcoes de teste de producao (#836)",
-   "security(banco): cron das duas rotinas de seguranca que nunca rodavam (#835)"
+   "security(banco): remove as 4 funcoes de teste de producao (#836)"
   ]
  },
  "pr_template": null,

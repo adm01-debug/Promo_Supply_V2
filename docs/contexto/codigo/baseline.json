@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "378cb72580b3e48a51b360349801c5fac1318a1c",
+  "commit": "3e68cc1b1de2e4436f0b6399c21221f7ca5c19b2",
   "branch": "main",
-  "data_commit": "2026-12-06T05:24:14-03:00",
+  "data_commit": "2026-12-06T05:27:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3e68cc1",
+    "data": "2026-12-06",
+    "assunto": "fix(banco): le added/removed do scanner como numero no bloco de prova (#840)"
+   },
    {
     "sha": "378cb72",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "10068f9",
     "data": "2026-12-05",
     "assunto": "fix(compras): tipo do envio no calendario vem do pedido, nao do indice da lista (#791)"
-   },
-   {
-    "sha": "9d09467",
-    "data": "2026-12-05",
-    "assunto": "fix(compras): drill-down dos graficos do historico abre com o mes clicado (#790)"
    }
   ],
   "arquivos_mudados_7d": 524,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 132
+    "mudancas": 131
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 132
+    "mudancas": 131
    },
    {
     "arquivo": "AGENTS.md",
