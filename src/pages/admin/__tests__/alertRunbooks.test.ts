@@ -180,7 +180,7 @@ describe('getRunbook nos alertas que o banco gera', () => {
   });
 });
 
-// Os alert_type que os 16 scanners de public.run_all_health_scans() geram, mais
+// Os alert_type que os 18 scanners de public.run_all_health_scans() geram, mais
 // os do cobrador de SLA (cron proprio scan-runs-sla-hourly),
 // extraidos do corpo vivo das funcoes em producao (06/12/2026). O cron horario
 // run-all-health-scans-hourly (job 126) passou a dispara-los.
@@ -207,6 +207,8 @@ const TIPOS_DOS_SCANNERS = [
   'scan_sla_late',
   'scan_sla_critical',
   'slow_query_hotspot',
+  'db_connection_saturation',
+  'low_cache_hit_ratio',
 ] as const;
 
 describe('getRunbook nos alertas dos scanners de saude', () => {
