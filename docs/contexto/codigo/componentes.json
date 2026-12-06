@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 332,
+ "total": 339,
  "orfaos": 12,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -1138,6 +1138,20 @@
    ],
    "export_default": null,
    "linhas": 324,
+   "dominio": "components/compras",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/compras/KpiSeriesPanel.tsx",
+   "exports": [
+    "KpiSeriesPanel"
+   ],
+   "export_default": "KpiSeriesPanel",
+   "linhas": 217,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -2579,6 +2593,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/security/SecretRotationPanel.tsx",
+   "exports": [
+    "SecretRotationPanel"
+   ],
+   "export_default": "SecretRotationPanel",
+   "linhas": 521,
+   "dominio": "components/security",
+   "hooks_locais": [],
+   "tabelas": [
+    "health_scan_runs",
+    "profiles",
+    "secret_rotation_schedule"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/security/SecurityLogsPanel.tsx",
    "exports": [
     "SecurityLogsPanel"
@@ -2681,7 +2713,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 29,
    "orfao": false
   },
   {
@@ -2712,7 +2744,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 176,
+   "usado_por": 183,
    "orfao": false
   },
   {
@@ -2747,7 +2779,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 171,
+   "usado_por": 176,
    "orfao": false
   },
   {
@@ -2781,7 +2813,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 166,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -2899,7 +2931,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "orfao": false
   },
   {
@@ -3170,7 +3202,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 73,
+   "usado_por": 77,
    "orfao": false
   },
   {
@@ -3213,7 +3245,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -3314,7 +3346,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -3404,7 +3436,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 45,
+   "usado_por": 50,
    "orfao": false
   },
   {
@@ -3548,7 +3580,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 54,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -3580,7 +3612,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -4260,6 +4292,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin/CronHeartbeatsPanel.tsx",
+   "exports": [
+    "CronHeartbeatsPanel"
+   ],
+   "export_default": "CronHeartbeatsPanel",
+   "linhas": 251,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [
+    "cron_heartbeats",
+    "system_alerts"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin/DependencyHealth.tsx",
    "exports": [
     "DependencyHealth"
@@ -4340,7 +4389,7 @@
     "HealthDashboard"
    ],
    "export_default": "HealthDashboard",
-   "linhas": 889,
+   "linhas": 895,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -4441,6 +4490,22 @@
    "edges": [
     "migrate-storage-paths"
    ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/WebhookEventsPanel.tsx",
+   "exports": [
+    "WebhookEventsPanel"
+   ],
+   "export_default": "WebhookEventsPanel",
+   "linhas": 191,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [
+    "webhook_events"
+   ],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },
@@ -4683,7 +4748,7 @@
     "CatalogoXbz"
    ],
    "export_default": "CatalogoXbz",
-   "linhas": 141,
+   "linhas": 147,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useXbzIntegration"
@@ -4743,6 +4808,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/catalogo-xbz/XbzEspelhoTab.tsx",
+   "exports": [
+    "XbzEspelhoTab"
+   ],
+   "export_default": null,
+   "linhas": 204,
+   "dominio": "pages/catalogo-xbz",
+   "hooks_locais": [],
+   "tabelas": [
+    "xbz_pedidos"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/catalogo-xbz/XbzNetworkPanel.tsx",
    "exports": [
     "XbzNetworkPanel",
@@ -4790,14 +4871,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/compliance/BudgetAuditPanel.tsx",
+   "exports": [
+    "BudgetAuditPanel"
+   ],
+   "export_default": null,
+   "linhas": 153,
+   "dominio": "pages/compliance",
+   "hooks_locais": [],
+   "tabelas": [
+    "budget_audit_logs"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/compliance/ComplianceDashboard.tsx",
    "exports": [
     "ComplianceDashboard"
    ],
    "export_default": "ComplianceDashboard",
-   "linhas": 381,
+   "linhas": 396,
    "dominio": "pages/compliance",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [
     "penalty_escalation_config",
     "supplier_compliance_summary"
@@ -4868,7 +4967,7 @@
     "ComprasDashboard"
    ],
    "export_default": "ComprasDashboard",
-   "linhas": 399,
+   "linhas": 401,
    "dominio": "pages/dashboard",
    "hooks_locais": [
     "useAccountFilters",
@@ -5266,9 +5365,10 @@
     "Pagamentos"
    ],
    "export_default": "Pagamentos",
-   "linhas": 341,
+   "linhas": 361,
    "dominio": "pages/pagamentos",
    "hooks_locais": [
+    "useAuth",
     "useEmpresaFilter",
     "useIsMobile",
     "usePagamentos",
@@ -5277,6 +5377,23 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
+   "exports": [
+    "TrilhaFinanceiraPanel"
+   ],
+   "export_default": "TrilhaFinanceiraPanel",
+   "linhas": 264,
+   "dominio": "pages/pagamentos",
+   "hooks_locais": [],
+   "tabelas": [
+    "financial_audit_logs",
+    "profiles"
+   ],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -5483,7 +5600,7 @@
     "Seguranca"
    ],
    "export_default": "Seguranca",
-   "linhas": 343,
+   "linhas": 364,
    "dominio": "pages/seguranca",
    "hooks_locais": [
     "useAuth",

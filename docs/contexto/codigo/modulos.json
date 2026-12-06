@@ -112,6 +112,7 @@
     "devolucoes",
     "estoque",
     "estoque_movimentacoes",
+    "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
     "fornecedores",
@@ -151,6 +152,7 @@
     "get_compras_dashboard_metrics",
     "get_compras_sla_metrics",
     "get_cost_center_performance_report",
+    "get_dashboard_kpis",
     "get_effective_approver",
     "get_fornecedores_kpis",
     "get_pagamentos_kpis",
@@ -424,15 +426,15 @@
   },
   {
    "modulo": "components/compras",
-   "arquivos": 107,
-   "testes": 52,
-   "linhas": 27275,
+   "arquivos": 109,
+   "testes": 53,
+   "linhas": 27616,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
    ],
    "rotas_http": [],
-   "componentes": 90,
+   "componentes": 91,
    "hooks_locais": [
     "useAccessibility",
     "useAccountFilters",
@@ -564,6 +566,7 @@
     "devolucoes",
     "estoque",
     "estoque_movimentacoes",
+    "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
     "fornecedores",
@@ -610,6 +613,7 @@
     "get_compras_dashboard_metrics",
     "get_compras_sla_metrics",
     "get_cost_center_performance_report",
+    "get_dashboard_kpis",
     "get_effective_approver",
     "get_fornecedores_kpis",
     "get_pagamentos_kpis",
@@ -671,7 +675,8 @@
     "rpcs": [
      "check_budget_availability",
      "generate_sequential_number",
-     "get_cost_center_performance_report"
+     "get_cost_center_performance_report",
+     "get_dashboard_kpis"
     ]
    },
    "importado_por_outros_modulos": [
@@ -1458,13 +1463,13 @@
   },
   {
    "modulo": "components/security",
-   "arquivos": 16,
-   "testes": 4,
-   "linhas": 3460,
+   "arquivos": 18,
+   "testes": 5,
+   "linhas": 4181,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 15,
+   "componentes": 16,
    "hooks_locais": [
     "useAuth",
     "useFeedback",
@@ -1489,6 +1494,7 @@
     "blocked_ips",
     "geo_access_logs",
     "geo_settings",
+    "health_scan_runs",
     "ip_whitelist",
     "login_attempts",
     "mfa_settings",
@@ -1497,6 +1503,7 @@
     "profiles",
     "rate_limit_logs",
     "role_permissions",
+    "secret_rotation_schedule",
     "security_logs",
     "user_roles",
     "user_tenants",
@@ -1521,7 +1528,10 @@
     "tabelas": [
      "blocked_countries",
      "geo_access_logs",
-     "role_permissions"
+     "health_scan_runs",
+     "profiles",
+     "role_permissions",
+     "secret_rotation_schedule"
     ],
     "rpcs": []
    },
@@ -1868,11 +1878,13 @@
     "pages/admin",
     "pages/auditoria",
     "pages/auth",
+    "pages/compliance",
     "pages/configuracoes",
     "pages/cotacao",
     "pages/gerar-ordem",
     "pages/kanban",
     "pages/negociacao-ia",
+    "pages/pagamentos",
     "pages/portal-fornecedor",
     "pages/recebimento",
     "pages/recompra",
@@ -2179,6 +2191,7 @@
     "devolucoes",
     "estoque",
     "estoque_movimentacoes",
+    "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
     "fornecedores",
@@ -2221,6 +2234,7 @@
     "get_compras_dashboard_metrics",
     "get_compras_sla_metrics",
     "get_cost_center_performance_report",
+    "get_dashboard_kpis",
     "get_effective_approver",
     "get_fornecedores_kpis",
     "get_pagamentos_kpis",
@@ -2490,9 +2504,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 65,
+   "arquivos": 66,
    "testes": 0,
-   "linhas": 12866,
+   "linhas": 12886,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2909,7 +2923,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 54,
+   "testes": 56,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3084,6 +3098,7 @@
     "pages/admin-telemetria",
     "pages/auth",
     "pages/catalogo-spot",
+    "pages/catalogo-xbz",
     "pages/compliance",
     "pages/configuracoes",
     "pages/contratos",
@@ -3094,6 +3109,7 @@
     "pages/gerar-ordem",
     "pages/kanban",
     "pages/negociacao-ia",
+    "pages/pagamentos",
     "pages/pedidos",
     "pages/portal-fornecedor",
     "pages/recebimento",
@@ -3217,6 +3233,7 @@
     "devolucoes",
     "estoque",
     "estoque_movimentacoes",
+    "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
     "fornecedores",
@@ -3259,6 +3276,7 @@
     "get_compras_dashboard_metrics",
     "get_compras_sla_metrics",
     "get_cost_center_performance_report",
+    "get_dashboard_kpis",
     "get_effective_approver",
     "get_fornecedores_kpis",
     "get_pagamentos_kpis",
@@ -3561,9 +3579,9 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 14,
-   "testes": 6,
-   "linhas": 6369,
+   "arquivos": 18,
+   "testes": 8,
+   "linhas": 7169,
    "itens_menu": [
     "Dep. Health",
     "Documentação",
@@ -3590,7 +3608,7 @@
     "/admin/workflows"
    ],
    "rotas_http": [],
-   "componentes": 13,
+   "componentes": 15,
    "hooks_locais": [
     "useAuth",
     "useEmpresaFilter",
@@ -3620,6 +3638,7 @@
     "alert_subscriptions",
     "audit_logs",
     "creditos_fornecedor",
+    "cron_heartbeats",
     "erp_connections",
     "erp_sync_log",
     "fiscal_events",
@@ -3637,6 +3656,7 @@
     "user_roles",
     "user_tenants",
     "v_system_health_overview",
+    "webhook_events",
     "workflow_instances",
     "workflow_sod_rules",
     "workflow_templates"
@@ -3677,6 +3697,7 @@
     ],
     "tabelas": [
      "alert_subscriptions",
+     "cron_heartbeats",
      "erp_connections",
      "erp_sync_log",
      "fiscal_events",
@@ -3688,6 +3709,7 @@
      "sso_configurations",
      "system_alerts",
      "v_system_health_overview",
+     "webhook_events",
      "workflow_instances",
      "workflow_sod_rules",
      "workflow_templates"
@@ -4213,13 +4235,13 @@
   },
   {
    "modulo": "pages/catalogo-xbz",
-   "arquivos": 11,
-   "testes": 7,
-   "linhas": 1657,
+   "arquivos": 13,
+   "testes": 8,
+   "linhas": 1972,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 7,
+   "componentes": 8,
    "hooks_locais": [
     "useCatalogoPim",
     "useCooldown",
@@ -4233,7 +4255,9 @@
     "telemetry",
     "xbz-proxy"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "xbz_pedidos"
+   ],
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
@@ -4245,7 +4269,9 @@
    "papeis": [],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "xbz_pedidos"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -4256,6 +4282,7 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks",
+    "integrations/supabase",
     "lib"
    ],
    "pacotes_externos": [
@@ -4265,13 +4292,13 @@
   },
   {
    "modulo": "pages/compliance",
-   "arquivos": 2,
-   "testes": 1,
-   "linhas": 448,
+   "arquivos": 4,
+   "testes": 2,
+   "linhas": 744,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
     "useAuth",
     "useFeedback",
@@ -4283,6 +4310,7 @@
    ],
    "tabelas": [
     "active_sessions",
+    "budget_audit_logs",
     "fornecedores",
     "penalty_escalation_config",
     "profiles",
@@ -4307,6 +4335,7 @@
    "diretos": {
     "edges": [],
     "tabelas": [
+     "budget_audit_logs",
      "penalty_escalation_config",
      "supplier_compliance_summary"
     ],
@@ -4318,10 +4347,12 @@
    "depende_de_modulos": [
     "components/compras",
     "components/ui",
+    "features/auth",
     "integrations/supabase",
     "lib"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "lucide-react"
    ]
   },
@@ -4591,7 +4622,7 @@
    "modulo": "pages/dashboard",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 423,
+   "linhas": 425,
    "itens_menu": [
     "Início",
     "Dashboard"
@@ -4688,6 +4719,7 @@
     "generate_sequential_number",
     "get_compras_dashboard_metrics",
     "get_compras_sla_metrics",
+    "get_dashboard_kpis",
     "get_effective_approver",
     "get_solicitacoes_kpis"
    ],
@@ -5549,13 +5581,13 @@
   },
   {
    "modulo": "pages/pagamentos",
-   "arquivos": 1,
-   "testes": 3,
-   "linhas": 341,
+   "arquivos": 3,
+   "testes": 6,
+   "linhas": 819,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
     "useAuth",
     "useEmpresaFilter",
@@ -5579,6 +5611,7 @@
     "active_sessions",
     "audit_logs",
     "creditos_fornecedor",
+    "financial_audit_logs",
     "fiscal_documents",
     "pagamentos",
     "payment_history",
@@ -5606,7 +5639,10 @@
    ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "financial_audit_logs",
+     "profiles"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -5618,12 +5654,15 @@
     "components/organisms",
     "components/pagamentos",
     "components/ui",
+    "features/auth",
     "features/empresas",
     "features/layout",
     "hooks",
+    "integrations/supabase",
     "lib"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "date-fns",
     "framer-motion",
     "lucide-react"
@@ -6150,7 +6189,7 @@
    "modulo": "pages/seguranca",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 343,
+   "linhas": 364,
    "itens_menu": [],
    "telas": [
     "/seguranca"
@@ -6185,6 +6224,7 @@
     "blocked_ips",
     "geo_access_logs",
     "geo_settings",
+    "health_scan_runs",
     "ip_whitelist",
     "login_attempts",
     "mfa_settings",
@@ -6196,6 +6236,7 @@
     "push_subscriptions",
     "rate_limit_logs",
     "role_permissions",
+    "secret_rotation_schedule",
     "security_logs",
     "user_roles",
     "user_tenants",
@@ -6660,6 +6701,7 @@
     "audit_logs",
     "blocked_countries",
     "blocked_ips",
+    "budget_audit_logs",
     "categorias",
     "category_strategies",
     "contact_notes",
@@ -6671,6 +6713,7 @@
     "cost_centers",
     "cotacoes",
     "creditos_fornecedor",
+    "cron_heartbeats",
     "dashboard_filter_favorites",
     "dashboard_layouts",
     "department_budgets",
@@ -6680,6 +6723,7 @@
     "erp_sync_log",
     "estoque",
     "estoque_movimentacoes",
+    "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
     "fornecedor_categorias",
@@ -6717,6 +6761,7 @@
     "repurchase_suggestions",
     "role_permissions",
     "savings_tracker",
+    "secret_rotation_schedule",
     "security_logs",
     "solicitacoes",
     "sourcing_awards",
@@ -6742,9 +6787,11 @@
     "user_tour_preferences",
     "v_system_health_overview",
     "webauthn_credentials",
+    "webhook_events",
     "workflow_instances",
     "workflow_sod_rules",
-    "workflow_templates"
+    "workflow_templates",
+    "xbz_pedidos"
    ],
    "rpcs": [
     "admin_scan_runs_sla_status",
@@ -6760,6 +6807,7 @@
     "get_compras_dashboard_metrics",
     "get_compras_sla_metrics",
     "get_cost_center_performance_report",
+    "get_dashboard_kpis",
     "get_effective_approver",
     "get_fornecedores_kpis",
     "get_my_permissions",
@@ -6995,7 +7043,7 @@
    "modulo": "stores",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 793,
+   "linhas": 807,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

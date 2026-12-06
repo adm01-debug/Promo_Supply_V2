@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c7f02280b4c7b1f527ed57dba8498f4dbf503819` (2026-12-06T00:52:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fa9c392f0bc597da17abbc2aeb3de057437e501d` (2026-12-06T02:45:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1016), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1042), SQL (496), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,36 +34,36 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1766 |
-| arquivos_codigo | 1093 |
-| linhas_codigo | 211854 |
+| arquivos_total | 1793 |
+| arquivos_codigo | 1119 |
+| linhas_codigo | 216257 |
 | rotas | 57 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 47 |
 | modulos | 89 |
-| componentes | 332 |
+| componentes | 339 |
 | hooks | 97 |
 | edge_functions | 41 |
-| tabelas | 147 |
-| migrations | 416 |
+| tabelas | 149 |
+| migrations | 417 |
 | cron_jobs | 80 |
-| testes | 425 |
+| testes | 436 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
 
 ## Onde ficam as coisas
 - telas: src/pages (23), src/components (1), src/routes (1)
-- componentes: src/components (216), src/pages (80), src/features (33)
+- componentes: src/components (218), src/pages (85), src/features (33)
 - hooks: src/hooks (64), src/features (14), src/components (11)
 - servicos_logica: src/lib (37), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (314), co-localizado (*.test) (51), outro (49)
+- testes: co-localizado (__tests__) (325), co-localizado (*.test) (51), outro (49)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
-- nomenclatura: {"componentes":"PascalCase (84%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
+- nomenclatura: {"componentes":"PascalCase (85%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -71,24 +71,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 1 | 6 |
-| components/compras | 0 | 1 | 107 | 85 | 9 | 61 |
+| components/compras | 0 | 1 | 109 | 85 | 9 | 62 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 9 | 13 | 1 | 10 |
-| components/security | 0 | 0 | 16 | 9 | 3 | 18 |
+| components/security | 0 | 0 | 18 | 9 | 3 | 20 |
 | components/ui | 0 | 0 | 61 | 12 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 5 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 1 | 4 |
-| features/layout | 0 | 0 | 33 | 82 | 9 | 57 |
+| features/layout | 0 | 0 | 33 | 82 | 9 | 58 |
 | features/solicitacoes | 0 | 0 | 8 | 13 | 1 | 13 |
-| hooks | 0 | 0 | 65 | 64 | 7 | 62 |
-| lib | 0 | 0 | 37 | 62 | 8 | 53 |
+| hooks | 0 | 0 | 66 | 64 | 7 | 62 |
+| lib | 0 | 0 | 37 | 62 | 8 | 54 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
-| pages/admin | 10 | 11 | 14 | 8 | 11 | 24 |
+| pages/admin | 10 | 11 | 18 | 8 | 11 | 26 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
 | pages/auth | 0 | 2 | 3 | 6 | 3 | 6 |
 | pages/catalogo-produtos | 1 | 1 | 1 | 3 | 1 | 7 |
 | pages/catalogo-spot | 0 | 0 | 6 | 10 | 4 | 1 |
-| pages/catalogo-xbz | 0 | 0 | 11 | 5 | 3 | 0 |
+| pages/catalogo-xbz | 0 | 0 | 13 | 5 | 3 | 1 |
 | pages/configuracoes | 1 | 1 | 1 | 11 | 1 | 13 |
 | pages/dashboard | 2 | 1 | 2 | 36 | 3 | 34 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
@@ -96,9 +96,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/historico | 0 | 0 | 8 | 13 | 1 | 10 |
 | pages/kanban | 1 | 1 | 1 | 3 | 1 | 7 |
 | pages/portal-fornecedor | 0 | 1 | 2 | 4 | 1 | 9 |
-| pages/seguranca | 0 | 1 | 1 | 12 | 4 | 22 |
+| pages/seguranca | 0 | 1 | 1 | 12 | 4 | 24 |
 | pages/solicitacoes | 1 | 1 | 2 | 24 | 2 | 17 |
-| routes | 27 | 31 | 2 | 108 | 27 | 97 |
+| routes | 27 | 31 | 2 | 108 | 27 | 103 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
 
 ## Rotas (url → arquivo)
@@ -298,7 +298,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, OPENROUTER_API_KEY, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL, VITE_BITRIX_WEBHOOK_URL
 
 ## Permissões / papéis
-- papéis no código: user (9), system (7), admin (5), assistant (1)
+- papéis no código: user (9), system (7), admin (6), assistant (1)
 - enums de papel: app_role: admin|coordinator|buyer|finance|viewer|supplier
 - guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 52 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha
 - feature flags: nenhuma
@@ -325,21 +325,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (151)
-- AGENTS.md (70)
+- docs/qa/05-PROGRESSO.md (144)
+- AGENTS.md (71)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - bun.lock (13)
 - package.json (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
-- src/hooks/useApprovalWorkflow.ts (9)
-- src/pages/solicitacoes/Solicitacoes.tsx (9)
 - docs/pendencias/_indice.md (8)
 - package-lock.json (8)
+- src/hooks/useApprovalWorkflow.ts (8)
 - src/hooks/useDevolucoes.ts (8)
-- src/pages/cotacao/Cotacao.tsx (8)
 - src/pages/gerar-ordem/GerarOrdem.tsx (8)
+- src/pages/historico/HistoricoCompras.tsx (8)
+- src/pages/solicitacoes/Solicitacoes.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -410,21 +410,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `fa9c392` fix(alertas): runbook dos 10 tipos de alerta que o banco gera (#822)
+- 2026-12-06 `fc4aece` fix(alertas): sininho conta tambem os alertas HIGH, que sao os que o banco gera (#821)
+- 2026-12-06 `316d9fc` feat(pagamentos): trilha de auditoria financeira ganha tela em Pagamentos (#820)
+- 2026-12-06 `b426e2e` feat(admin): painel das rotinas automaticas do banco (cron) no Health Dashboard (#817)
+- 2026-12-06 `9315336` feat(seguranca): calendario de rotacao de segredos na Central de Seguranca (#818)
+- 2026-12-06 `5df1a3e` chore(db): indices nas 13 FKs que estavam sem indice no lado filho (#807)
+- 2026-12-06 `ced961c` feat(dashboard): widget com a evolucao diaria de compras consolidada pelo banco (#813)
+- 2026-12-06 `8eae032` feat(compliance): aba com as alteracoes de orcamento gravadas pelo banco (#812)
+- 2026-12-06 `da96b91` feat(admin): painel das integracoes recebidas no diagnostico do sistema (#809)
+- 2026-12-06 `a8bc323` feat(xbz): aba com os pedidos espelhados pela sincronizacao (#808)
 - 2026-12-06 `c7f0228` feat(auditoria): painel que prova se a trilha de auditoria foi adulterada (#805)
 - 2026-12-05 `10068f9` fix(compras): tipo do envio no calendario vem do pedido, nao do indice da lista (#791)
 - 2026-12-05 `9d09467` fix(compras): drill-down dos graficos do historico abre com o mes clicado (#790)
 - 2026-12-05 `ef612b5` feat(pedidos): aba de historico do pedido mostra eventos reais do banco (#789)
 - 2026-12-05 `7f28142` fix(kanban): alerta de prazo usa data de necessidade em vez da idade do card (#788)
-- 2026-12-05 `0670ed0` feat(contratos): botao editar abre o modal de contrato e badge conta so ativos (#787)
-- 2026-12-05 `761faf3` feat(orcamentos): editar orcamento existente sem apagar e recriar (#786)
-- 2026-12-05 `9aa0e23` fix(compras): remove rotulos de IA/elite das telas de sourcing (#785)
-- 2026-12-05 `890f409` compras: historico de precos sem confianca inventada e sem rotulo de IA (#784)
-- 2026-12-05 `cd972e7` fix(compras): lead time do clima de compras mede tempo real de conclusao (#783)
-- 2026-12-05 `ee4d1aa` fix(pedidos): tira o contador e o rotulo inventados do cabecalho (#782)
-- 2026-12-05 `e7c6daf` fix(compras): matriz de risco para de inventar nota e pontualidade (#781)
-- 2026-12-05 `6e7ee2a` fix(dashboard): botao notificar dos itens urgentes avisa o comprador de verdade (#779)
-- 2026-12-05 `6fc4403` fix(relatorios): graficos de economia e distribuicao com dado real (#777)
-- 2026-12-05 `84f5282` fix(negociacao): tira economia e cambio inventados e soma a economia real das analises (#776)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

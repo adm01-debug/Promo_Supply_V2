@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 142,
+   "usado_por": 149,
    "usado_por_modulos": [
     "components/admin",
     "components/auditoria",
@@ -298,6 +298,7 @@
     "pages/admin-telemetria",
     "pages/auth",
     "pages/catalogo-spot",
+    "pages/catalogo-xbz",
     "pages/compliance",
     "pages/configuracoes",
     "pages/contratos",
@@ -308,6 +309,7 @@
     "pages/gerar-ordem",
     "pages/kanban",
     "pages/negociacao-ia",
+    "pages/pagamentos",
     "pages/pedidos",
     "pages/portal-fornecedor",
     "pages/recebimento",
@@ -445,7 +447,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/compras",
     "lib",
@@ -565,7 +567,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 89,
+   "usado_por": 90,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -1500,7 +1502,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 240,
+   "usado_por": 243,
    "usado_por_modulos": [
     "components/accessibility",
     "components/admin",
@@ -1721,7 +1723,7 @@
     "useDashboardLayoutStore"
    ],
    "export_default": null,
-   "linhas": 169,
+   "linhas": 183,
    "tabelas": [
     "dashboard_layouts"
    ],

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c7f02280b4c7b1f527ed57dba8498f4dbf503819",
+  "sha": "fa9c392f0bc597da17abbc2aeb3de057437e501d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 05:19 UTC",
-  "files_total": 1767,
-  "code_files": 1590,
-  "code_lines": 257230,
+  "generated_at": "2026-12-06 06:32 UTC",
+  "files_total": 1794,
+  "code_files": 1617,
+  "code_lines": 261711,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7634ab3b8e23ffe9",
+ "facts_hash": "b21c500876a37839",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 515,
-   ".tsx": 501,
-   ".sql": 495,
+   ".ts": 532,
+   ".tsx": 510,
+   ".sql": 496,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -25582,6 +25582,110 @@
     "src": "supabase/migrations/20261202060000_xbz_pedidos_retirada.sql"
    },
    {
+    "name": "idx_approval_delegations_delegado_id",
+    "table": "approval_delegations",
+    "columns": "delegado_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_approval_history_usuario_id",
+    "table": "approval_history",
+    "columns": "usuario_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_approval_rules_escalacao_para",
+    "table": "approval_rules",
+    "columns": "escalacao_para",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_approval_steps_aprovador_id",
+    "table": "approval_steps",
+    "columns": "aprovador_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_approval_steps_aprovador_efetivo_id",
+    "table": "approval_steps",
+    "columns": "aprovador_efetivo_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_devolucoes_aprovador_id",
+    "table": "devolucoes",
+    "columns": "aprovador_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_devolucoes_solicitante_id",
+    "table": "devolucoes",
+    "columns": "solicitante_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_entity_versions_changed_by",
+    "table": "entity_versions",
+    "columns": "changed_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_licitacoes_responsavel_id",
+    "table": "licitacoes",
+    "columns": "responsavel_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_receiving_checklists_inspector_id",
+    "table": "receiving_checklists",
+    "columns": "inspector_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_signature_records_signed_by",
+    "table": "signature_records",
+    "columns": "signed_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_signature_requests_contract_id",
+    "table": "signature_requests",
+    "columns": "contract_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
+    "name": "idx_signature_requests_requested_by",
+    "table": "signature_requests",
+    "columns": "requested_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+   },
+   {
     "name": "idx_spot_produtos_type_legacy",
     "table": "spot_produtos",
     "columns": "type_code_legacy",
@@ -26457,6 +26561,7 @@
    "supabase/migrations/20261205040000_guard_pedido_exclusao_com_checklist.sql",
    "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql",
    "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
+   "supabase/migrations/20261206040000_indices_fks_sem_indice.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -34350,7 +34455,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 353,
+  "components_count": 359,
   "hooks": [
    {
     "name": "useContacts",
@@ -35457,8 +35562,8 @@
   },
   {
    "module": "src/components",
-   "files": 315,
-   "lines": 56413,
+   "files": 321,
+   "lines": 57825,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -35475,6 +35580,7 @@
     "fiscal_documents",
     "fornecedores",
     "geo_access_logs",
+    "health_scan_runs",
     "order_contracts",
     "pagamentos",
     "payment_history",
@@ -35486,6 +35592,7 @@
     "profiles",
     "qualification_history",
     "role_permissions",
+    "secret_rotation_schedule",
     "solicitacoes",
     "sourcing_projects",
     "supplier_bonifications",
@@ -35539,10 +35646,10 @@
    "docs": [
     "PrefetchLink.tsx: Componente Link com prefetch automático de DADOS (React Query) e do CHUNK JS da rota destino, no hover/focus do usuário.",
     "ProductSupplierManager.tsx: Fornecedores de um produto: SOMENTE LEITURA. O dialogo \"Vincular Fornecedor\" gravava `preco_custo` e `codigo_no_fornecedor` em `produto_fornecedores`, e a lixeira da linha apagava o vinculo -- as duas coisas contra `docs/agentes/catalogo-e-fornecedores.md:19` (\"compras escreve **nada** de produto\") …",
+    "kpiSeries.ts: Regras puras da serie diaria de compras devolvida pela RPC get_dashboard_kpis (materialized view public.mv_dashboard_kpis, recalculada pelo cron job 19 as 04:20). numeric do Postgres chega como string no PostgREST quando passa da precisao do double, por isso todo valor passa por valorNumero antes de …",
     "dashboardInsightsCompliance.test.tsx: O card de \"Compliance de Fornecedores\" mostrava 98% fixo. Agora sai de supplier_documents: fornecedor ativo com documento pendente, rejeitado ou vencido nao conta como em dia.",
     "kanbanRecebimentoParcial.test.tsx: J5-06 e J5-07 do cahier de QA: pedido em recebimento parcial ('parcial') ou já despachado pelo fornecedor ('enviado') desaparecia do Kanban de /acompanhamento, e arrastar um card para \"Em Trânsito\" gravava 'enviado' — status que nenhuma coluna exibia, então o card evaporava depois do toast de sucess …",
-    "urgenciaAprovacaoTrilha.test.tsx: QA J3-24: os botoes Aprovar/Rejeitar do painel de urgencia gravavam `solicitacoes.status` direto. Passavam por cima do fluxo de aprovacao aberto (alcada e `approval_steps` ignorados) e nao deixavam registro de quem decidiu nem de qual valor foi autorizado — nenhuma trilha para auditoria depois.",
-    "executiveDashboardData.ts: Pure utilities for the Executive Dashboard (no fictional data). All derived data now comes from useExecutiveDashboardData."
+    "urgenciaAprovacaoTrilha.test.tsx: QA J3-24: os botoes Aprovar/Rejeitar do painel de urgencia gravavam `solicitacoes.status` direto. Passavam por cima do fluxo de aprovacao aberto (alcada e `approval_steps` ignorados) e nao deixavam registro de quem decidiu nem de qual valor foi autorizado — nenhuma trilha para auditoria depois."
    ],
    "deps": [
     "@dnd-kit/core",
@@ -35649,6 +35756,7 @@
     "src/components/compras/IAAdvisor.tsx",
     "src/components/compras/KPITargetsConfig.tsx",
     "src/components/compras/KanbanBoard.tsx",
+    "src/components/compras/KpiSeriesPanel.tsx",
     "src/components/compras/MainLayout.tsx",
     "src/components/compras/NeuralFollowUpMonitor.tsx",
     "src/components/compras/NovaSolicitacaoModal.tsx",
@@ -35666,8 +35774,7 @@
     "src/components/compras/RankingCotacoes.tsx",
     "src/components/compras/RiskHeatMap.tsx",
     "src/components/compras/SLABySupplierAnalysis.tsx",
-    "src/components/compras/SLADistributionChart.tsx",
-    "src/components/compras/SavingsGoalPanel.tsx"
+    "src/components/compras/SLADistributionChart.tsx"
    ]
   },
   {
@@ -36087,8 +36194,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 119,
-   "lines": 20600,
+   "files": 122,
+   "lines": 20741,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -36152,6 +36259,7 @@
    ],
    "exports": [
     "approvalWorkflowTypes.ts: ApprovalRule, ApprovalDelegation, ApprovalWorkflow, ApprovalWorkflowRelations, ApprovalWorkflowWithRelations, ApprovalStep",
+    "criticalAlertsSeverity.ts: SEVERIDADES_QUE_EXIGEM_ACAO, SeveridadeQueExigeAcao, exigeAcao",
     "use-mobile.tsx: useIsMobile",
     "use-toast.ts: reducer",
     "useAccountFilters.ts: useAccountFilters",
@@ -36189,16 +36297,15 @@
     "useMFA.ts: MFASettings, useMFA",
     "useMobileGestures.ts: useSwipeGesture, usePullToRefresh, useLongPress, useHapticFeedback",
     "useNProgress.ts: useNProgress",
-    "useNavigation.tsx: NavigationProvider, useNavigation",
-    "useOfflineSync.ts: useOfflineSync"
+    "useNavigation.tsx: NavigationProvider, useNavigation"
    ],
    "docs": [
+    "criticalAlertsSeverity.ts: Severidade de public.system_alerts: o CHECK do banco (system_alerts_severity_canonica_check) so exige MAIUSCULA, e a escada usada pelo painel de saude e EMERGENCY > CRITICAL > HIGH > MEDIUM > LOW > INFO (src/pages/admin/HealthDashboard.tsx:309). Daquela escada, estes tres sao os que pedem acao de al …",
     "useCatalogoPim.ts: useCatalogoPim Hook para leitura do catálogo de produtos e faixas de preço de personalização diretamente do PIM (Promo Gifts V4) via edge function external-db-bridge. Nenhum dado de catálogo é armazenado no Promo Supply V2 — a fonte canônica é o banco do Promo Gifts V4, acessado via views públicas: …",
     "useImageCompression.ts: Hook for image compression with progress and status tracking",
     "useOfflineSync.ts: Hook para sincronização offline Gerencia o estado de conexão e sincronização de dados pendentes",
     "usePrefetch.ts: Hook para prefetch de dados críticos Melhora a percepção de velocidade pré-carregando dados quando o usuário hover em links Prefetch keys must match the live query keys used by feature hooks so that the populated cache is consumed instead of producing a separate entry.",
-    "useApprovalRules.delegacaoCategorias.test.tsx: QA J3-25: `approval_delegations.categorias_permitidas` e jsonb. `saveDelegation` gravava `JSON.stringify([...])`, ou seja a string \"[\\\"cat\\\"]\" em vez do array, e os dois filtros de `get_effective_approver` (`= '[]'::jsonb` e `@> to_jsonb(p_categoria_id)`) ficavam falsos — a delegacao nunca casava e …",
-    "useApprovalWorkflow.delegacaoEmLote.test.tsx: QA-217: `getEffectiveApprover` era chamada dentro do laco de aprovadores, uma ida ao banco por aprovador, cada uma esperando a anterior (N+1 sequencial). Com 5 aprovadores e 150 ms de ida e volta, criar o workflow custava ~900 ms de espera so em delegacao. Estes testes cobram UMA rodada paralela, se …"
+    "useApprovalRules.delegacaoCategorias.test.tsx: QA J3-25: `approval_delegations.categorias_permitidas` e jsonb. `saveDelegation` gravava `JSON.stringify([...])`, ou seja a string \"[\\\"cat\\\"]\" em vez do array, e os dois filtros de `get_effective_approver` (`= '[]'::jsonb` e `@> to_jsonb(p_categoria_id)`) ficavam falsos — a delegacao nunca casava e …"
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -36229,6 +36336,7 @@
    ],
    "file_list": [
     "src/hooks/approvalWorkflowTypes.ts",
+    "src/hooks/criticalAlertsSeverity.ts",
     "src/hooks/use-mobile.tsx",
     "src/hooks/use-toast.ts",
     "src/hooks/useAccountFilters.ts",
@@ -36293,6 +36401,7 @@
     "src/hooks/useWebAuthn.ts",
     "src/hooks/useWorkflowDLQ.ts",
     "src/hooks/useXbzIntegration.ts",
+    "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
     "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
     "src/hooks/__tests__/hookConstants.test.ts",
     "src/hooks/__tests__/keyboardShortcutsData.test.ts",
@@ -36305,9 +36414,7 @@
     "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
     "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
     "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
-    "src/hooks/__tests__/useCatalogoPim.erro.test.ts",
-    "src/hooks/__tests__/useCotacoesDevolucoes.paginacao.test.tsx",
-    "src/hooks/__tests__/useDashboardKPIs.test.tsx"
+    "src/hooks/__tests__/useCatalogoPim.erro.test.ts"
    ]
   },
   {
@@ -36520,18 +36627,21 @@
   },
   {
    "module": "src/pages",
-   "files": 191,
-   "lines": 42482,
+   "files": 208,
+   "lines": 45318,
    "tables": [
     "alert_subscriptions",
     "approval_history",
+    "budget_audit_logs",
     "categorias",
     "contracts",
     "cost_centers",
     "cotacoes",
+    "cron_heartbeats",
     "erp_connections",
     "erp_sync_log",
     "estoque",
+    "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
     "fornecedor_categorias",
@@ -36561,9 +36671,11 @@
     "system_alerts",
     "tenants",
     "v_system_health_overview",
+    "webhook_events",
     "workflow_instances",
     "workflow_sod_rules",
-    "workflow_templates"
+    "workflow_templates",
+    "xbz_pedidos"
    ],
    "exports": [
     "NotFound.tsx: NotFound",
@@ -36571,6 +36683,7 @@
     "AcompanhamentoHelpers.ts: SLAStatus, AcompanhamentoPedido, SLAInfo, getStatusLabel, getTipoLabel, calcularSLA",
     "AlertDetail.tsx: AlertDetail",
     "AlertSubscriptionsPanel.tsx: AlertSubscriptionsPanel",
+    "CronHeartbeatsPanel.tsx: fetchHeartbeats, fetchAlertasAtraso, CronHeartbeatsPanel",
     "DependencyHealth.tsx: DependencyHealth",
     "DeveloperDocs.tsx: DeveloperDocs",
     "ERPConnections.tsx: ERPConnections",
@@ -36581,8 +36694,11 @@
     "ScanRunsSlaCard.tsx: ScanRunsSlaCard",
     "SourcingPipeline.tsx: SourcingPipeline",
     "StorageMigration.tsx: StorageMigration",
+    "WebhookEventsPanel.tsx: fetchWebhookEvents, WebhookEventsPanel",
     "WorkflowAdmin.tsx: WorkflowAdmin",
     "alertRunbooks.ts: Runbook, getRunbook",
+    "cronHeartbeats.ts: CronHeartbeatRow, CronAlertRow, EstadoRotina, RotinaResumo, inteiro, jobDoAlerta",
+    "webhookEvents.ts: WebhookEventRow, fonteBase, SeveridadeEvento, severidadeEvento, ResumoFonte, resumoPorFonte",
     "AdminTelemetria.tsx: AdminTelemetriaPage",
     "telemetriaHelpers.ts: TelemetryRow, SeverityFilter, TimeFilter, formatDuration, formatTime, getTimeThreshold",
     "Aprovacoes.tsx: Aprovacoes",
@@ -36601,19 +36717,15 @@
     "SpotSyncPanel.tsx: SpotSyncPanel",
     "spotHelpers.ts: SPOT_COLLECTIONS, SpotCategoryFilter, SPOT_CATEGORY_FILTERS, STATUS_CONFIG, openExternalSpotUrl, extractSpotProductId",
     "useSpotCatalog.ts: SPOT_QUOTA_CATALOGO_DIA, SPOT_SUPPLIER_CODE, SPOT_SUPPLIER_CODES, SpotCachedProduct, SpotCachedSku, SpotStockRow",
-    "CatalogoXbz.tsx: CatalogoXbz",
-    "XbzCarrinhoTab.tsx: XbzCarrinhoTab",
-    "XbzCatalogoTab.tsx: XbzCatalogoTab",
-    "XbzCredenciaisDialog.tsx: XbzCredenciaisDialog",
-    "XbzNetworkPanel.tsx: XbzNetworkPanelProps, XbzNetworkPanel"
+    "CatalogoXbz.tsx: CatalogoXbz"
    ],
    "docs": [
     "AlertDetail.tsx: Onda 40 — Detalhe de um alerta específico com timeline e runbook sugerido.",
     "AlertSubscriptionsPanel.tsx: Onda 41 — Painel de assinaturas + snooze de alertas.",
     "alertRunbooks.ts: Runbooks operacionais por alert_type. Cada entrada descreve: sintoma, impacto e passos sugeridos de remediação. Mantido como código para versionamento e revisão em PRs.",
+    "webhookEvents.ts: Regras puras do painel de eventos de integracao recebidos (`webhook_events`). Medido em producao em 06/12/2026: 289 linhas (17/11 a 26/11), sendo 285 `receive-os-sync` em `processed` e 3 em `failed` com `error_message` -- duas de `punchout` e uma de `punchout-setup`. A tabela tem policy de leitura s …",
     "aprovacoesData.ts: Agregacoes reais da tela de Aprovacoes (QA 099/100). Este modulo era \"Mock data and constants\": os 5 KPIs (3/28/2/4.2h/1), a serie Jul-Dez, a distribuicao 149/15/3/5, os gargalos e o historico SOL-2024-150 eram literais exibidos como se fossem medicao. Agora tudo deriva de approval_history / approva …",
-    "Aprovacoes.erro.test.tsx: QA-095/096/099: com a leitura de approval_history/approval_workflows/ approval_steps falhando, a tela mostrava 0 aprovadas / 0 rejeitadas / 0 escalacoes como se fosse medicao — o aviso de erro em cima dizia o contrario do numero logo ao lado.",
-    "xbzHelpers.ts: Helpers puros da integração XBZ (frontend). Espelham as regras do documento de análise da API XBZ v5."
+    "Aprovacoes.erro.test.tsx: QA-095/096/099: com a leitura de approval_history/approval_workflows/ approval_steps falhando, a tela mostrava 0 aprovadas / 0 rejeitadas / 0 escalacoes como se fosse medicao — o aviso de erro em cima dizia o contrario do numero logo ao lado."
    ],
    "deps": [
     "@mui/icons-material",
@@ -36666,6 +36778,7 @@
     "src/pages/acompanhamento/__tests__/statusKanban.test.ts",
     "src/pages/admin/AlertDetail.tsx",
     "src/pages/admin/AlertSubscriptionsPanel.tsx",
+    "src/pages/admin/CronHeartbeatsPanel.tsx",
     "src/pages/admin/DependencyHealth.tsx",
     "src/pages/admin/DeveloperDocs.tsx",
     "src/pages/admin/ERPConnections.tsx",
@@ -36676,14 +36789,19 @@
     "src/pages/admin/ScanRunsSlaCard.tsx",
     "src/pages/admin/SourcingPipeline.tsx",
     "src/pages/admin/StorageMigration.tsx",
+    "src/pages/admin/WebhookEventsPanel.tsx",
     "src/pages/admin/WorkflowAdmin.tsx",
     "src/pages/admin/alertRunbooks.ts",
+    "src/pages/admin/cronHeartbeats.ts",
+    "src/pages/admin/webhookEvents.ts",
     "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
     "src/pages/admin/__tests__/HealthDashboard.test.tsx",
     "src/pages/admin/__tests__/SourcingPipeline.kpis.test.tsx",
     "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "src/pages/admin/__tests__/cronHeartbeats.test.ts",
     "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
+    "src/pages/admin/__tests__/webhookEvents.test.ts",
     "src/pages/admin-telemetria/AdminTelemetria.tsx",
     "src/pages/admin-telemetria/telemetriaHelpers.ts",
     "src/pages/admin-telemetria/__tests__/telemetriaHelpers.test.ts",
@@ -36722,20 +36840,14 @@
     "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
     "src/pages/catalogo-xbz/XbzCredenciaisDialog.tsx",
+    "src/pages/catalogo-xbz/XbzEspelhoTab.tsx",
     "src/pages/catalogo-xbz/XbzNetworkPanel.tsx",
     "src/pages/catalogo-xbz/XbzPedidosTab.tsx",
     "src/pages/catalogo-xbz/XbzPortadorDialog.tsx",
     "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+    "src/pages/catalogo-xbz/xbzEspelho.ts",
     "src/pages/catalogo-xbz/xbzHelpers.ts",
-    "src/pages/catalogo-xbz/xbzNetworkHealth.ts",
-    "src/pages/catalogo-xbz/xbzNetworkTrend.ts",
-    "src/pages/catalogo-xbz/__tests__/xbzBusca.test.ts",
-    "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
-    "src/pages/catalogo-xbz/__tests__/xbzNetworkHealth.test.ts",
-    "src/pages/catalogo-xbz/__tests__/xbzNetworkTrend.test.ts",
-    "src/pages/catalogo-xbz/__tests__/xbzPagamento.test.ts",
-    "src/pages/catalogo-xbz/__tests__/xbzPortador.test.ts",
-    "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts"
+    "src/pages/catalogo-xbz/xbzNetworkHealth.ts"
    ]
   },
   {
@@ -36815,7 +36927,7 @@
   {
    "module": "src/stores",
    "files": 10,
-   "lines": 2345,
+   "lines": 2359,
    "tables": [
     "dashboard_layouts",
     "profiles"
@@ -37122,8 +37234,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 416,
-   "lines": 39534,
+   "files": 417,
+   "lines": 39612,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -37540,6 +37652,11 @@
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
     ]
    },
+   "budget_audit_logs": {
+    "select": [
+     "src/pages/compliance/BudgetAuditPanel.tsx"
+    ]
+   },
    "c": {
     "ref": [
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
@@ -37708,6 +37825,11 @@
      "src/hooks/useDevolucoes.ts"
     ]
    },
+   "cron_heartbeats": {
+    "select": [
+     "src/pages/admin/CronHeartbeatsPanel.tsx"
+    ]
+   },
    "dashboard_filter_favorites": {
     "select": [
      "src/hooks/useDashboardFilters.ts"
@@ -37843,6 +37965,11 @@
      "scripts/ai-context/cenarios.mjs"
     ]
    },
+   "financial_audit_logs": {
+    "select": [
+     "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx"
+    ]
+   },
    "fiscal_documents": {
     "select": [
      "src/components/pagamentos/ThreeWayMatchPanel.tsx",
@@ -37944,6 +38071,7 @@
    },
    "health_scan_runs": {
     "select": [
+     "src/components/security/SecretRotationPanel.tsx",
      "src/pages/admin/HealthDashboard.tsx",
      "src/pages/admin/ScanRunsSlaCard.tsx",
      "supabase/functions/health-dashboard/index.ts"
@@ -38274,6 +38402,7 @@
      "src/components/compras/DynamicApprovalMatrix.tsx",
      "src/components/compras/approval/ApprovalDelegationModal.tsx",
      "src/components/compras/approval/ApprovalRuleModal.tsx",
+     "src/components/security/SecretRotationPanel.tsx",
      "src/features/auth/hooks/useAuth.tsx",
      "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
      "src/features/solicitacoes/hooks/useNomesDeGestor.ts",
@@ -38282,6 +38411,7 @@
      "src/hooks/useBuyerPerformanceData.ts",
      "src/lib/storageFiles.ts",
      "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+     "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
      "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
      "src/stores/buyerAlertsStore.ts",
      "supabase/functions/_shared/destinatariosPorPapel.ts",
@@ -38406,6 +38536,20 @@
    "savings_tracker": {
     "select": [
      "src/pages/admin/SourcingPipeline.tsx"
+    ]
+   },
+   "secret_rotation_schedule": {
+    "select": [
+     "src/components/security/SecretRotationPanel.tsx"
+    ],
+    "update": [
+     "src/components/security/SecretRotationPanel.tsx"
+    ],
+    "insert": [
+     "src/components/security/SecretRotationPanel.tsx"
+    ],
+    "delete": [
+     "src/components/security/SecretRotationPanel.tsx"
     ]
    },
    "security_logs": {
@@ -38639,6 +38783,7 @@
     "select": [
      "src/components/admin/telemetry/SystemAlertsView.tsx",
      "src/hooks/useCriticalAlertsBadge.ts",
+     "src/pages/admin/CronHeartbeatsPanel.tsx",
      "src/pages/admin/HealthDashboard.tsx",
      "src/pages/admin/ScanRunsSlaCard.tsx",
      "supabase/functions/alert-dispatcher/index.ts",
@@ -38832,6 +38977,7 @@
    },
    "webhook_events": {
     "select": [
+     "src/pages/admin/WebhookEventsPanel.tsx",
      "supabase/functions/_shared/idempotency.ts"
     ],
     "upsert": [
@@ -38927,10 +39073,11 @@
     ]
    },
    "xbz_pedidos": {
-    "update": [
+    "select": [
+     "src/pages/catalogo-xbz/XbzEspelhoTab.tsx",
      "supabase/functions/xbz-sync-pedidos/index.ts"
     ],
-    "select": [
+    "update": [
      "supabase/functions/xbz-sync-pedidos/index.ts"
     ],
     "upsert": [
@@ -39012,6 +39159,15 @@
    ],
    "blocked_ips": [
     "id"
+   ],
+   "budget_audit_logs": [
+    "action",
+    "budget_id",
+    "created_at",
+    "id",
+    "new_data",
+    "old_data",
+    "user_id"
    ],
    "categorias": [
     "ativo",
@@ -39100,6 +39256,15 @@
     "saldo",
     "status"
    ],
+   "cron_heartbeats": [
+    "error_count",
+    "job_name",
+    "last_error",
+    "last_run_at",
+    "last_status",
+    "run_count",
+    "success_count"
+   ],
    "dashboard_filter_favorites": [
     "id",
     "user_id"
@@ -39157,6 +39322,17 @@
     "quantidade_atual",
     "ultimo_inventario",
     "updated_at"
+   ],
+   "financial_audit_logs": [
+    "action",
+    "created_at",
+    "entity_id",
+    "entity_type",
+    "id",
+    "ip_address",
+    "new_data",
+    "old_data",
+    "user_id"
    ],
    "fiscal_documents": [
     "chave_acesso",
@@ -39420,6 +39596,18 @@
     "permission_id",
     "role"
    ],
+   "secret_rotation_schedule": [
+    "description",
+    "id",
+    "last_notified_at",
+    "last_notified_bucket",
+    "last_rotated_at",
+    "next_due_at",
+    "notes",
+    "owner_user_id",
+    "rotation_days",
+    "secret_name"
+   ],
    "so_no_banco": [
     "id"
    ],
@@ -39584,7 +39772,9 @@
     "user_id"
    ],
    "webhook_events": [
+    "created_at",
     "error_message",
+    "id",
     "idempotency_key",
     "response_payload",
     "source",
@@ -39642,11 +39832,21 @@
     "tenant_id"
    ],
    "xbz_pedidos": [
+    "data_emissao",
+    "entrega_tipo_nome",
     "id_lote_debito_status",
+    "id_status",
+    "last_synced_at",
+    "lote_debito_status_cliente",
+    "nota_fiscal",
+    "ordem_de_compra",
     "pago",
     "pedido_numero",
+    "pronto_para_retirada",
     "status_logistico",
-    "tenant_id"
+    "tenant_id",
+    "transportadora_nome",
+    "valor_total"
    ]
   },
   "env": {
@@ -40270,6 +40470,9 @@
     "src/hooks/useBudgetManagement.ts",
     "src/lib/supabaseRpc.ts"
    ],
+   "get_dashboard_kpis": [
+    "src/components/compras/KpiSeriesPanel.tsx"
+   ],
    "get_effective_approver": [
     "src/hooks/useApprovalRules.ts",
     "src/lib/supabaseRpc.ts"
@@ -40812,22 +41015,18 @@
    "audit_logs_202609",
    "audit_logs_ancora",
    "audit_logs_legacy_20260712",
-   "budget_audit_logs",
    "budget_transactions",
    "checkpoint_snapshots",
-   "cron_heartbeats",
    "cron_watchdog_seen",
    "currencies",
    "deadlock_snapshots",
    "entity_versions",
    "erp_field_mappings",
    "exchange_rates",
-   "financial_audit_logs",
    "historico_compras",
    "organizations",
    "saved_filters",
    "scim_provisioning_log",
-   "secret_rotation_schedule",
    "security_definer_baseline",
    "sourcing_pipeline",
    "sourcing_response_answers",
@@ -41156,6 +41355,16 @@
     "rules": "type=number, min=1, max=8760"
    },
    {
+    "file": "src/components/security/SecretRotationPanel.tsx",
+    "field": "secret-dias",
+    "rules": "type=number, min=1"
+   },
+   {
+    "file": "src/components/security/SecretRotationPanel.tsx",
+    "field": "secret-ultima",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/ui/floating-input.tsx",
     "field": "inputId",
     "rules": "disabled, disabled"
@@ -41208,6 +41417,11 @@
     "values": "admin | buyer | coordinator | finance | viewer"
    },
    {
+    "file": "src/components/security/secretRotation.ts",
+    "name": "BucketVencimento",
+    "values": "vencido | vence_1d | vence_7d | vence_30d | ok | sem_prazo"
+   },
+   {
     "file": "src/components/ui/celebration-particles.tsx",
     "name": "CelebrationType",
     "values": "success | achievement | milestone | streak | level-up | purchase | savings | record | first-time"
@@ -41243,6 +41457,11 @@
     "values": "concluida | atual | pendente | rejeitada | pulada"
    },
    {
+    "file": "src/hooks/criticalAlertsSeverity.ts",
+    "name": "SEVERIDADES_QUE_EXIGEM_ACAO",
+    "values": "'EMERGENCY', 'CRITICAL', 'HIGH'"
+   },
+   {
     "file": "src/hooks/useFeedback.ts",
     "name": "FeedbackType",
     "values": "success | error | warning | info | notification | click | approval | rejection"
@@ -41268,6 +41487,21 @@
     "values": "atrasado | critico | atencao | no_prazo | entregue"
    },
    {
+    "file": "src/pages/admin/cronHeartbeats.ts",
+    "name": "EstadoRotina",
+    "values": "ok | atencao | alerta"
+   },
+   {
+    "file": "src/pages/admin/webhookEvents.ts",
+    "name": "SeveridadeEvento",
+    "values": "falha | pendente | ok"
+   },
+   {
+    "file": "src/pages/admin/webhookEvents.ts",
+    "name": "FiltroEvento",
+    "values": "todos | falha | pendente"
+   },
+   {
     "file": "src/pages/admin-telemetria/telemetriaHelpers.ts",
     "name": "SeverityFilter",
     "values": "all | slow | very_slow | error"
@@ -41281,6 +41515,11 @@
     "file": "src/pages/catalogo-spot/useSpotCatalog.ts",
     "name": "CacheFreshness",
     "values": "fresh | stale | missing"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzEspelho.ts",
+    "name": "FiltroPagamentoEspelho",
+    "values": "todos | pago | pendente"
    },
    {
     "file": "src/pages/catalogo-xbz/xbzHelpers.ts",
@@ -41308,6 +41547,16 @@
     "values": "unknown | degrading | stable | improving"
    },
    {
+    "file": "src/pages/compliance/budgetAudit.ts",
+    "name": "AcaoOrcamento",
+    "values": "criado | alterado | removido | desconhecida"
+   },
+   {
+    "file": "src/pages/compliance/budgetAudit.ts",
+    "name": "CAMPOS_VALOR",
+    "values": "'valor_total', 'valor_comprometido', 'valor_utilizado'"
+   },
+   {
     "file": "src/pages/documentos/conciliacaoFiscal.ts",
     "name": "MotivoConciliacao",
     "values": "vinculo-unico | sem-candidato | valor-em-outro-fornecedor | ambiguo | fornecedor-desconhecido"
@@ -41316,6 +41565,11 @@
     "file": "src/pages/documentos/persistenciaFiscal.ts",
     "name": "ModoAoExistir",
     "values": "atualizar | ignorar"
+   },
+   {
+    "file": "src/pages/pagamentos/trilhaFinanceira.ts",
+    "name": "AcaoTrilha",
+    "values": "INSERT | UPDATE | DELETE | OUTRA"
    },
    {
     "file": "src/pages/pedidos/pedidosHelpers.ts",
@@ -41933,6 +42187,10 @@
     "msg": "A entrega é registrada na tela de Recebimento, com a conferência da mercadoria."
    },
    {
+    "file": "src/components/compras/KpiSeriesPanel.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
     "file": "src/components/compras/NovaSolicitacaoModal.tsx",
     "msg": "Erro ao criar solicitação: "
    },
@@ -42191,6 +42449,10 @@
    {
     "file": "src/components/security/PermissionMatrix.tsx",
     "msg": "Erro ao salvar permissões"
+   },
+   {
+    "file": "src/components/security/SecretRotationPanel.tsx",
+    "msg": ";\nimport { Badge } from "
    },
    {
     "file": "src/components/ui/alert.tsx",
@@ -42941,6 +43203,10 @@
     "msg": "Webhook URL inválido (obrigatório https://)"
    },
    {
+    "file": "src/pages/admin/CronHeartbeatsPanel.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
     "file": "src/pages/admin/DependencyHealth.tsx",
     "msg": ";\nimport { Button } from "
    },
@@ -43055,6 +43321,10 @@
    {
     "file": "src/pages/admin/SSOConfig.tsx",
     "msg": "Informe um domínio válido (ex: empresa.com)"
+   },
+   {
+    "file": "src/pages/admin/WebhookEventsPanel.tsx",
+    "msg": ";\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "
    },
    {
     "file": "src/pages/admin/WorkflowAdmin.tsx",
@@ -43173,6 +43443,10 @@
     "msg": ";\nimport { Loader2, ShieldCheck } from "
    },
    {
+    "file": "src/pages/catalogo-xbz/XbzEspelhoTab.tsx",
+    "msg": ";\nimport { Skeleton } from "
+   },
+   {
     "file": "src/pages/catalogo-xbz/XbzNetworkPanel.tsx",
     "msg": ";\nimport { Progress } from "
    },
@@ -43183,6 +43457,10 @@
    {
     "file": "src/pages/catalogo-xbz/XbzPortadorDialog.tsx",
     "msg": ";\nimport { Loader2, Truck, UserX } from "
+   },
+   {
+    "file": "src/pages/compliance/BudgetAuditPanel.tsx",
+    "msg": ";\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "
    },
    {
     "file": "src/pages/compliance/ComplianceDashboard.tsx",
@@ -43327,6 +43605,10 @@
    {
     "file": "src/pages/orcamentos/Orcamentos.tsx",
     "msg": "Preencha departamento, ano e valor total."
+   },
+   {
+    "file": "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
+    "msg": ";\nimport { Badge } from "
    },
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
@@ -44067,6 +44349,10 @@
     "value": "granted"
    },
    {
+    "file": "src/pages/pagamentos/Pagamentos.tsx",
+    "value": "coordinator"
+   },
+   {
     "file": "supabase/functions/guided-buying-ai/index.ts",
     "value": "user"
    },
@@ -44339,6 +44625,14 @@
    {
     "file": "src/components/security/RateLimitDashboard.tsx",
     "text": "Subscribe to realtime rate limit alerts"
+   },
+   {
+    "file": "src/components/security/secretRotation.ts",
+    "text": "Dias inteiros até o vencimento; negativo quando já passou. */"
+   },
+   {
+    "file": "src/components/security/secretRotation.ts",
+    "text": "segredo entra sem prazo e a funcao de aviso nunca o alcanca."
    },
    {
     "file": "src/features/aprovacoes/decidirSolicitacao.ts",
@@ -44717,6 +45011,10 @@
     "text": "exibia 14/06 para \"2024-06-15\" e recusava \"hoje\" no prazo de entrega."
    },
    {
+    "file": "src/pages/admin/CronHeartbeatsPanel.tsx",
+    "text": "Guardas de lista: o painel vive dentro do HealthDashboard e nao pode"
+   },
+   {
     "file": "src/pages/admin/DeveloperDocs.tsx",
     "text": "**Validação Rigorosa:** Shared utilities para validação de esquemas \\`zod\\` em Edge Functions e chamadas RPC."
    },
@@ -44725,12 +45023,24 @@
     "text": "**Filtro por Tenant:** Cada query no banco de dados deve incluir implicitamente ou explicitamente o \\`tenant_id\\` do usuário logado."
    },
    {
+    "file": "src/pages/admin/WebhookEventsPanel.tsx",
+    "text": "Guarda de lista: o painel vive dentro do HealthDashboard e nao pode derrubar a"
+   },
+   {
     "file": "src/pages/admin/WorkflowAdmin.tsx",
     "text": "Dialog de Adicionar/Editar Regra SoD"
    },
    {
     "file": "src/pages/admin/WorkflowAdmin.tsx",
     "text": "Dialog Adicionar/Editar Regra SoD */}"
+   },
+   {
+    "file": "src/pages/admin/cronHeartbeats.ts",
+    "text": "casa os dois lados -- inventar aqui um limite de atraso daria numero"
+   },
+   {
+    "file": "src/pages/admin/cronHeartbeats.ts",
+    "text": "passou do prazo dela. Ultimo status diferente de 'success' tambem. Erro"
    },
    {
     "file": "src/pages/auditoria/Auditoria.tsx",
@@ -44795,6 +45105,14 @@
    {
     "file": "src/pages/catalogo-xbz/xbzNetworkTrend.ts",
     "text": "Mínimo de amostras para classificar tendência (metade cheia de cada lado). */"
+   },
+   {
+    "file": "src/pages/compliance/budgetAudit.ts",
+    "text": "Campos de valor que importam para o negocio, na ordem em que a tela mostra. */"
+   },
+   {
+    "file": "src/pages/compliance/budgetAudit.ts",
+    "text": "campo que nao mudou nao entra -- a tela nao deve inventar linha de mudanca."
    },
    {
     "file": "src/pages/cotacao/Cotacao.tsx",
@@ -44890,7 +45208,19 @@
    },
    {
     "file": "src/pages/pagamentos/Pagamentos.tsx",
+    "text": "Carregada so quando a aba abre: o painel fala direto com o Supabase e nao deve"
+   },
+   {
+    "file": "src/pages/pagamentos/Pagamentos.tsx",
     "text": "QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria"
+   },
+   {
+    "file": "src/pages/pagamentos/trilhaFinanceira.ts",
+    "text": "interpreta o que o banco gravou: nenhuma regra de negocio nova."
+   },
+   {
+    "file": "src/pages/pagamentos/trilhaFinanceira.ts",
+    "text": "Ruido tecnico: nao e alteracao que o negocio precise ver."
    },
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
@@ -52196,9 +52526,24 @@
     "value": "\"—\""
    },
    {
+    "file": "src/components/compras/kpiSeries.ts",
+    "name": "DIAS_JANELA_PADRAO",
+    "value": "90"
+   },
+   {
+    "file": "src/components/compras/kpiSeries.ts",
+    "name": "DIAS_SERIE_PARADA",
+    "value": "7"
+   },
+   {
     "file": "src/components/compras/executive/ExecutiveAIInsights.tsx",
     "name": "META_ECONOMIA_PCT",
     "value": "15"
+   },
+   {
+    "file": "src/components/security/secretRotation.ts",
+    "name": "DIAS_ROTACAO_PADRAO",
+    "value": "90"
    },
    {
     "file": "src/components/ui/sidebar.tsx",
@@ -52536,6 +52881,11 @@
     "value": "200"
    },
    {
+    "file": "src/pages/catalogo-xbz/xbzEspelho.ts",
+    "name": "ESPELHO_HORAS_LIMITE",
+    "value": "2"
+   },
+   {
     "file": "src/pages/catalogo-xbz/xbzHelpers.ts",
     "name": "XBZ_BUSCA_MIN",
     "value": "3"
@@ -52584,6 +52934,11 @@
     "file": "src/pages/documentos/persistenciaFiscal.ts",
     "name": "CODIGO_UNIQUE_VIOLATION",
     "value": "\"23505\""
+   },
+   {
+    "file": "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
+    "name": "TETO_TRILHA",
+    "value": "500"
    },
    {
     "file": "src/pages/pedidos/Pedidos.tsx",
@@ -56486,6 +56841,18 @@
     "kind": "escreve"
    },
    {
+    "file": "src/pages/admin/CronHeartbeatsPanel.tsx",
+    "field": "estado",
+    "value": "alerta",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/CronHeartbeatsPanel.tsx",
+    "field": "estado",
+    "value": "atencao",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/admin/DependencyHealth.tsx",
     "field": "status",
     "value": "ok",
@@ -56744,6 +57111,18 @@
     "kind": "filtra"
    },
    {
+    "file": "src/pages/admin/cronHeartbeats.ts",
+    "field": "estado",
+    "value": "alerta",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/cronHeartbeats.ts",
+    "field": "estado",
+    "value": "atencao",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/admin-telemetria/AdminTelemetria.tsx",
     "field": "status",
     "value": "success",
@@ -56879,6 +57258,12 @@
     "file": "src/pages/catalogo-xbz/XbzPedidosTab.tsx",
     "field": "status",
     "value": "pago",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzEspelho.ts",
+    "field": "status",
+    "value": "string",
     "kind": "compara"
    },
    {
@@ -57536,6 +57921,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/pagamentos/trilhaFinanceira.ts",
+    "field": "status",
+    "value": "Status",
+    "kind": "escreve"
+   },
+   {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "field": "status",
     "value": "cancelado",
@@ -58085,6 +58476,12 @@
     "file": "src/stores/dashboardLayoutStore.ts",
     "field": "type",
     "value": "ai",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/stores/dashboardLayoutStore.ts",
+    "field": "type",
+    "value": "chart",
     "kind": "escreve"
    },
    {
@@ -59770,6 +60167,12 @@
     "body": "("
    },
    {
+    "file": "src/components/compras/kpiSeries.ts",
+    "name": "valorNumero",
+    "params": "valor: number | string | null | undefined",
+    "body": "if (typeof valor === 'number') return Number.isFinite(valor) ? valor : 0; if (typeof valor === 'string') { const n = Number(valor); return Number.isFinite(n) ? n : 0; } return 0;"
+   },
+   {
     "file": "src/components/compras/executive/ExecutiveAIInsights.tsx",
     "name": "formatMoney",
     "params": "value: number",
@@ -59828,6 +60231,12 @@
     "name": "applyAdvancedFilters",
     "params": "pagamentos: Pagamento[], filters: PagamentoFiltersState",
     "body": "let result = pagamentos; const hoje = new Date(); if (filters.search) { const term = filters.search.toLowerCase(); result = result.filter(p => p.numero.toLowerCase().includes(term) || p.fornecedor?.razao_social?.toLowerCase().includes(term) || p.numero_nf?.toLowerCase().includes(term) ); } if (filters.status !== \"todos\") { result = result.filter(p => p.status === filters.status); } if (filters.formaPagamento !== \"todos\") { result = result.filter(p => p.forma_pagamento === filters.formaPagamento) …"
+   },
+   {
+    "file": "src/components/security/SecretRotationPanel.tsx",
+    "name": "invalidar",
+    "params": "",
+    "body": "void queryClient.invalidateQueries({ queryKey: ['secret-rotation-schedule'] });"
    },
    {
     "file": "src/components/settings/FeedbackSettingsPanel.tsx",
@@ -60016,6 +60425,12 @@
     "body": "if (!p.preco_referencia || !p.ultimo_preco || p.preco_referencia === 0) return null; return ((p.ultimo_preco - p.preco_referencia) / p.preco_referencia) * 100;"
    },
    {
+    "file": "src/pages/catalogo-xbz/xbzEspelho.ts",
+    "name": "valorEspelho",
+    "params": "valor: number | string | null | undefined",
+    "body": "if (typeof valor === 'number') return Number.isFinite(valor) ? valor : null; if (typeof valor !== 'string' || !valor.trim()) return null; const n = Number(valor); return Number.isFinite(n) ? n : null;"
+   },
+   {
     "file": "src/pages/catalogo-xbz/xbzHelpers.ts",
     "name": "cpfValido",
     "params": "valor: unknown",
@@ -60074,6 +60489,12 @@
     "name": "applyPeriodPreset",
     "params": "preset: string",
     "body": "setPeriodPreset(preset); const today = new Date(); switch (preset) { case \"7d\": setDateRange({ from: subDays(today, 7), to: today }); break; case \"30d\": setDateRange({ from: subDays(today, 30), to: today }); break; case \"90d\": setDateRange({ from: subDays(today, 90), to: today }); break; case \"thisMonth\": setDateRange({ from: startOfMonth(today), to: endOfMonth(today) }); break; case \"lastMonth\": { const lm = subMonths(today, 1); setDateRange({ from: startOfMonth(lm), to: endOfMonth(lm) }); brea …"
+   },
+   {
+    "file": "src/pages/pagamentos/trilhaFinanceira.ts",
+    "name": "valorDoPagamento",
+    "params": "row: Pick<TrilhaRow, 'old_data' | 'new_data'>",
+    "body": "const novo = objetoDoSnapshot(row.new_data); const antigo = objetoDoSnapshot(row.old_data); for (const bruto of [novo?.valor, antigo?.valor]) { if (typeof bruto === 'number' && Number.isFinite(bruto)) return bruto; if (typeof bruto === 'string' && bruto.trim() !== '' && Number.isFinite(Number(bruto))) { return Number(bruto); } } return null;"
    },
    {
     "file": "src/pages/recebimento/recebimentoHelpers.ts",
@@ -60334,6 +60755,10 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
+    "file": "src/components/compras/KpiSeriesPanel.tsx",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/components/compras/PurchaseClimateWidget.tsx",
     "line": "const DAY = 24 * 60 * 60 * 1000;"
    },
@@ -60512,6 +60937,14 @@
    {
     "file": "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
     "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/XbzEspelhoTab.tsx",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/pages/compliance/BudgetAuditPanel.tsx",
+    "line": "staleTime: 2 * 60 * 1000,"
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -62790,6 +63223,82 @@
     "name": "covers all 3 tipos"
    },
    {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "valorNumero"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "converte numeric em string sem perder centavos"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "trata nulo, vazio e texto invalido como zero"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "ordenarPorDia"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "ordena por data crescente"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "descarta linha sem dia em vez de posiciona-la no inicio"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "resumoSerie"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "soma pedidos, valor, entregues e cancelados da janela"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "calcula ticket medio pelo valor total do periodo, nao pela media dos ticket_medio diarios"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "nao divide por zero quando a janela nao teve pedido"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "separa o ultimo dia da serie do ultimo dia com pedido"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "percentuais de entrega e cancelamento saem sobre o total de pedidos"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "serie vazia nao inventa periodo"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "periodoPadrao"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "cobre a janela de 90 dias inclusive hoje, igual ao default da RPC"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "diasSemMovimento"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "conta os dias corridos desde o ultimo pedido"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "da zero quando houve pedido hoje"
+   },
+   {
+    "file": "src/components/compras/__tests__/kpiSeries.test.ts",
+    "name": "serie sem nenhum pedido nao e atraso, e serie vazia"
+   },
+   {
     "file": "src/components/compras/__tests__/matrizAlcadaListasReais.test.tsx",
     "name": "DynamicApprovalMatrix mostra pessoas e categorias reais"
    },
@@ -64800,6 +65309,126 @@
    {
     "file": "src/components/security/__tests__/permissionChanges.test.ts",
     "name": "devolve grupos vazios quando nao ha alteracoes"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "diasAteVencer"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "conta dias inteiros e fica negativo depois do vencimento"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "sem data ou com data invalida nao devolve zero"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "bucketDoVencimento"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "reproduz as faixas que o banco usa para notificar"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "acima de 30 dias o banco nao notifica, entao a tela mostra em dia"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "segredo sem prazo nao e confundido com em dia"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "proximoVencimento"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "faz a mesma conta do gatilho: ultima rotacao + periodicidade"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "sem uma das duas pontas nao inventa previsao"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "validarSegredo"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "formulario completo passa"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "exige nome"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "exige a data da ultima rotacao, porque o prazo sai dela"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "recusa data futura e data invalida"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "recusa periodicidade zero, negativa e absurda"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "avisosSegredo"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "sem responsavel o banco nao tem a quem notificar"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "resumoSegredos"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "conta vencidos, vencendo em 30 dias, sem responsavel e sem prazo"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "lista vazia nao inventa numero"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "ordenarSegredos"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "pior primeiro e, na mesma faixa, o que vence antes"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "nao altera a lista recebida"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "filtrarSegredos"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "busca por nome, descricao e observacao"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "busca vazia devolve tudo e termo sem resultado devolve nada"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "notificadosNaUltimaChecagem"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "le o campo notified do jsonb da execucao"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "sem execucao ou com results em outro formato devolve null, nao zero"
    },
    {
     "file": "src/components/ui/__tests__/calendarDayPickerV10.test.tsx",
@@ -67130,6 +67759,34 @@
     "name": "rejects invalid prioridade"
    },
    {
+    "file": "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
+    "name": "criticalAlertsSeverity"
+   },
+   {
+    "file": "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
+    "name": "cobre as tres severidades do topo da escada do painel de saude"
+   },
+   {
+    "file": "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
+    "name": "HIGH exige acao: e a severidade que o banco realmente grava"
+   },
+   {
+    "file": "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
+    "name": "EMERGENCY e CRITICAL continuam exigindo acao"
+   },
+   {
+    "file": "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
+    "name": "MEDIUM, LOW e INFO nao acendem o sininho"
+   },
+   {
+    "file": "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
+    "name": "normaliza caixa e espaco, como o CHECK canonico do banco"
+   },
+   {
+    "file": "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
+    "name": "nao quebra com valor ausente ou de outro tipo"
+   },
+   {
     "file": "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
     "name": "pre-check de CNPJ do fornecedor e por empresa (QA J9-04)"
    },
@@ -67840,6 +68497,26 @@
    {
     "file": "src/hooks/__tests__/useCotacoesDevolucoes.paginacao.test.tsx",
     "name": "com "
+   },
+   {
+    "file": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
+    "name": "useCriticalAlertsBadge"
+   },
+   {
+    "file": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
+    "name": "consulta as tres severidades que exigem acao, HIGH incluida"
+   },
+   {
+    "file": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
+    "name": "alerta HIGH que chega pelo Realtime incrementa o sininho"
+   },
+   {
+    "file": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
+    "name": "alerta INFO nao incrementa"
+   },
+   {
+    "file": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
+    "name": "marcar como visto zera a contagem"
    },
    {
     "file": "src/hooks/__tests__/useDashboardKPIs.test.tsx",
@@ -72398,6 +73075,154 @@
     "name": "generic runbook has symptom and impact"
    },
    {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "getRunbook nos alertas que o banco gera"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "nenhum tipo real cai no runbook genérico"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "todo tipo real tem sintoma, impacto e pelo menos 3 passos"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "resolve a familia de batimento pelo prefixo, qualquer que seja o job"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "resolve a familia de rotina parada pelo prefixo, qualquer que seja o job"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "nao confunde as duas familias de cron"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "prefixo parecido mas sem o ponto final nao casa"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "os 8 runbooks antigos continuam resolvendo por chave exata"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "inteiro"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "aceita bigint vindo como string"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "jobDoAlerta"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "extrai o job dos dois prefixos que o banco usa"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "ignora alerta de outro assunto e prefixo sem nome"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "minutosDesde"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "conta minutos e nao devolve negativo"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "data ausente ou invalida nao vira zero"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "estadoDaRotina"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "alerta aberto do watchdog manda"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "ultimo status diferente de success e alerta"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "erro em execucao passada com a ultima ok e atencao"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "sem status registrado nao passa por ok"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "rotina limpa fica ok"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "resumoRotinas"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "casa alerta do watchdog com o batimento do mesmo job"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "alerta ja resolvido conta no historico sem acender a rotina"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "alerta de job que nao tem batimento nao cria linha fantasma"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "ordena pior primeiro e, no empate, o mais tempo sem rodar"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "batimento sem execucao nenhuma nao finge idade"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "contagemEstados"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "conta por estado e aponta a rotina mais parada"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "lista vazia nao inventa rotina mais antiga"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "filtrarRotinas"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "busca por nome, status e texto do erro"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "ignora caixa e espaco, e busca vazia devolve tudo"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "termo sem resultado devolve lista vazia"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "idadeCurta"
+   },
+   {
+    "file": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "name": "escolhe a unidade pela idade"
+   },
+   {
     "file": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
     "name": "ERPConnections - stub do erp-sync nao vira sucesso (PR #654)"
    },
@@ -72408,6 +73233,58 @@
    {
     "file": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
     "name": "status de sucesso de verdade continua passando"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "fonteBase"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "corta o identificador que a fiscal embute no source"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "mantem o source simples e nomeia o ausente"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "severidadeEvento"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "classifica os status vistos em producao"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "status desconhecido nao vira sucesso"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "resumoPorFonte"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "poe a fonte com falha na frente, mesmo com menos chamadas"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "guarda a data mais recente e a mensagem da falha mais recente"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "fonte sem falha reporta zero e nenhum erro"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "sem evento nao inventa fonte"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "filtrarEventos"
+   },
+   {
+    "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
+    "name": "separa falhas e pendentes"
    },
    {
     "file": "src/pages/admin-telemetria/__tests__/telemetriaHelpers.test.ts",
@@ -73146,6 +74023,74 @@
     "name": "pagina enquanto a pagina vem cheia e para quando vem parcial"
    },
    {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "valorEspelho"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "converte numeric que o PostgREST serializa como string"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "nao inventa zero quando o valor nao existe"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "statusEspelhoLinha"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "junta as linhas do status da XBZ em uma"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "devolve vazio sem status, para a tela cair no rotulo por idStatus"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "filtrarEspelho"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "filtra por pagamento"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "busca por numero, ordem de compra e nota fiscal"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "sem termo devolve tudo"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "resumoEspelho"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "conta pagos, pendentes, retirada e nota fiscal e soma o valor real"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "espelho vazio nao tem sincronizacao"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "frescor do espelho"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "mede as horas desde a ultima sincronizacao"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "avisa acima de ${ESPELHO_HORAS_LIMITE}h e fica calado dentro da janela"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+    "name": "sem espelho nao alega atraso"
+   },
+   {
     "file": "src/pages/catalogo-xbz/__tests__/xbzNetworkHealth.test.ts",
     "name": "evaluateXbzNetworkHealth"
    },
@@ -73268,6 +74213,82 @@
    {
     "file": "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
     "name": "converte pt-BR e números"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "numeroOuNulo"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "aceita numero e numeric serializado como string"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "nao transforma ausencia em zero"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "acaoOrcamento"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "traduz as acoes do trigger"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "acao fora do esperado nao e classificada como criacao"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "mudancasDeValor"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "no INSERT mostra para onde foi, sem inventar o "
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "no UPDATE calcula o delta e ignora campo que nao mudou"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "UPDATE sem mudar valor nao gera linha de mudanca"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "no DELETE mostra o que havia"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "identificacaoOrcamento"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "usa centro de custo e periodo mensal"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "orcamento sem mes e anual"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "no DELETE le o old_data"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "sem dado nenhum cai no id, nunca em texto inventado"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "resumoAuditoriaOrcamento"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "soma aumento e reducao de teto apenas das alteracoes"
+   },
+   {
+    "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+    "name": "trilha vazia nao tem ultima alteracao"
    },
    {
     "file": "src/pages/compliance/__tests__/complianceHelpers.test.ts",
@@ -74718,6 +75739,18 @@
     "name": "o clique na linha continua abrindo o detalhe (mouse preservado)"
    },
    {
+    "file": "src/pages/pagamentos/__tests__/pagamentosAbaAuditoria.test.tsx",
+    "name": "Pagamentos - aba da trilha de auditoria financeira"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/pagamentosAbaAuditoria.test.tsx",
+    "name": "admin ve a aba e o painel carrega ao clicar"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/pagamentosAbaAuditoria.test.tsx",
+    "name": "quem nao tem o papel nao ve a aba"
+   },
+   {
     "file": "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
     "name": "Pagamentos - agendamento grava a data escolhida (UI-12)"
    },
@@ -74748,6 +75781,174 @@
    {
     "file": "src/pages/pagamentos/__tests__/pagamentosStatusBanco.test.tsx",
     "name": "a coluna de vencimento do cancelado nao afirma que ele esta vencido"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "objetoDoSnapshot"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "aceita objeto"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "recusa null, array, numero e string"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "acaoDaLinha"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "reconhece as tres operacoes do gatilho"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "cai em OUTRA quando a acao nao e conhecida"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "identificacaoDoPagamento"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "usa o numero do snapshot novo"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "cai no snapshot antigo quando a linha e DELETE"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "cai no inicio do id quando nao ha numero"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "nao usa numero vazio"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "valorDoPagamento"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "le numero"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "le numeric vindo como texto"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "cai no antigo no DELETE"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "devolve null sem valor utilizavel"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "diferencasEntre"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "lista apenas o que mudou"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "ignora ruido tecnico"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "mascara dados bancarios sem expor conteudo"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "no INSERT mostra os campos preenchidos"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "no DELETE mostra o que havia"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "trata vazio como ausente e nao inventa diferenca"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "usa o rotulo em portugues e o nome cru quando desconhecido"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "nao quebra com snapshot invalido"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "resumoTrilha"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "conta por acao, autores distintos e o registro mais recente"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "devolve zeros sem linha"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "ignora data invalida no ultimo registro"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "ordenarTrilha"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "ordena do mais novo para o mais antigo sem mutar a entrada"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "filtrarTrilha"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "devolve tudo com termo vazio"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "acha por numero do pagamento"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "acha por autor"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "acha por IP"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+    "name": "nao quebra sem mapa de nomes"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx",
+    "name": "TrilhaFinanceiraPanel"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx",
+    "name": "avisa que nada foi registrado quando a trilha esta vazia"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx",
+    "name": "lista a alteracao com autor, IP e valor do banco"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx",
+    "name": "mostra o que mudou e nao expoe a conta bancaria"
+   },
+   {
+    "file": "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx",
+    "name": "mostra o erro do banco em vez de tela vazia"
    },
    {
     "file": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
@@ -86787,6 +87988,10 @@
     "limit": "200"
    },
    {
+    "file": "src/components/security/SecretRotationPanel.tsx",
+    "limit": "1"
+   },
+   {
     "file": "src/features/aprovacoes/decidirSolicitacao.ts",
     "limit": "1"
    },
@@ -86855,6 +88060,10 @@
     "limit": "50"
    },
    {
+    "file": "src/pages/admin/CronHeartbeatsPanel.tsx",
+    "limit": "500"
+   },
+   {
     "file": "src/pages/admin/ERPConnections.tsx",
     "limit": "10"
    },
@@ -86883,12 +88092,28 @@
     "limit": "20"
    },
    {
+    "file": "src/pages/admin/WebhookEventsPanel.tsx",
+    "limit": "300"
+   },
+   {
+    "file": "src/pages/admin/alertRunbooks.ts",
+    "limit": "50"
+   },
+   {
     "file": "src/pages/admin-telemetria/AdminTelemetria.tsx",
     "limit": "500"
    },
    {
     "file": "src/pages/catalogo-spot/useSpotCatalog.ts",
     "limit": "40"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/XbzEspelhoTab.tsx",
+    "limit": "500"
+   },
+   {
+    "file": "src/pages/compliance/BudgetAuditPanel.tsx",
+    "limit": "200"
    },
    {
     "file": "src/pages/documentos/DocumentosFiscais.tsx",
@@ -88605,6 +89830,9 @@
       "escreve:supabase/functions/workflow-engine/index.ts",
       "filtra:src/pages/admin/WorkflowAdmin.tsx"
      ],
+     "string": [
+      "compara:src/pages/catalogo-xbz/xbzEspelho.ts"
+     ],
      "recebida_fornecedor": [
       "escreve:src/pages/devolucoes/DevolucoesModals.tsx"
      ],
@@ -88638,6 +89866,9 @@
      "rascunho": [
       "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
       "escreve:supabase/functions/punchout-receive/solicitation.ts"
+     ],
+     "Status": [
+      "escreve:src/pages/pagamentos/trilhaFinanceira.ts"
      ],
      "expired": [
       "compara:src/pages/portal-fornecedor/PortalFornecedor.tsx"
@@ -88903,6 +90134,16 @@
     "tenant_status": {
      "active": [
       "escreve:src/integrations/supabase/types.ts"
+     ]
+    },
+    "estado": {
+     "alerta": [
+      "compara:src/pages/admin/CronHeartbeatsPanel.tsx",
+      "compara:src/pages/admin/cronHeartbeats.ts"
+     ],
+     "atencao": [
+      "compara:src/pages/admin/CronHeartbeatsPanel.tsx",
+      "compara:src/pages/admin/cronHeartbeats.ts"
      ]
     },
     "supplier_status": {
@@ -91408,8 +92649,10 @@
    "scripts/rls-audit.ts",
    "scripts/supabase_snapshot/snapshot.py",
    "scripts/supabase_snapshot/test_snapshot.py",
+   "src/components/security/__tests__/secretRotation.test.ts",
    "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
    "src/hooks/useApprovalWorkflow.ts",
+   "src/pages/admin/cronHeartbeats.ts",
    "src/tests/integration/supabase-db.test.ts",
    "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
    "supabase/functions/_shared/idempotency.ts",
@@ -98320,13 +99563,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `criado` para `situacao` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:src/pages/documentos/persistenciaFiscal.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `NON_COMPLIANT` para `overall_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/auditoria/RlsCompliancePanel.tsx"
@@ -98485,16 +99721,6 @@
     "where": [
      "compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
      "escreve:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `todos` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/pagamentos/PagamentoAdvancedFilters.tsx",
-     "compara:src/features/cotacoes/hooks/useCotacoes.ts",
-     "compara:src/features/pedidos/hooks/usePedidos.ts",
-     "compara:src/hooks/useDevolucoes.ts"
     ]
    },
    {
@@ -98692,6 +99918,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `string` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/catalogo-xbz/xbzEspelho.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `recebida_fornecedor` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/pages/devolucoes/DevolucoesModals.tsx"
@@ -98749,6 +99982,13 @@
     "where": [
      "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
      "escreve:supabase/functions/punchout-receive/solicitation.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/pages/pagamentos/trilhaFinanceira.ts"
     ]
    },
    {
@@ -104054,6 +105294,22 @@
     "* Status (de UI) cujas colunas apenas exibem cards: arrastar para elas não grava nada."
    ]
   },
+  "src/components/compras/KpiSeriesPanel.tsx": {
+   "path": "src/components/compras/KpiSeriesPanel.tsx",
+   "lines": 217,
+   "exports": [
+    "function KpiSeriesPanel"
+   ],
+   "rpc": [
+    "get_dashboard_kpis"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/components/compras/MainLayout.tsx": {
    "path": "src/components/compras/MainLayout.tsx",
    "lines": 1
@@ -105380,6 +106636,39 @@
     "score += stockScore * 0.2;"
    ]
   },
+  "src/components/compras/kpiSeries.ts": {
+   "path": "src/components/compras/kpiSeries.ts",
+   "lines": 124,
+   "exports": [
+    "interface KpiSerieDia",
+    "function valorNumero",
+    "function ordenarPorDia",
+    "interface ResumoSerie",
+    "function resumoSerie",
+    "const DIAS_JANELA_PADRAO",
+    "function periodoPadrao",
+    "function diasSemMovimento",
+    "const DIAS_SERIE_PARADA"
+   ],
+   "params": [
+    {
+     "name": "DIAS_JANELA_PADRAO",
+     "value": "90"
+    },
+    {
+     "name": "DIAS_SERIE_PARADA",
+     "value": "7"
+    }
+   ],
+   "doc": "Regras puras da serie diaria de compras devolvida pela RPC get_dashboard_kpis (materialized view public.mv_dashboard_kpis, recalculada pelo cron job 19 as 04:20). numeric do Postgres chega como string no PostgREST quando passa da precisao do double, por isso todo valor passa por valorNumero antes de …",
+   "calc_fns": [
+    {
+     "name": "valorNumero",
+     "params": "valor: number | string | null | undefined",
+     "body": "if (typeof valor === 'number') return Number.isFinite(valor) ? valor : 0; if (typeof valor === 'string') { const n = Number(valor); return Number.isFinite(n) ? n : 0; } return 0;"
+    }
+   ]
+  },
   "src/components/compras/__tests__/PipelineChart.test.tsx": {
    "path": "src/components/compras/__tests__/PipelineChart.test.tsx",
    "lines": 74,
@@ -105742,6 +107031,32 @@
     "PE_LISO is valid",
     "FAB_PERSONALIZADO is valid",
     "covers all 3 tipos"
+   ]
+  },
+  "src/components/compras/__tests__/kpiSeries.test.ts": {
+   "path": "src/components/compras/__tests__/kpiSeries.test.ts",
+   "lines": 151,
+   "is_test": true,
+   "tests": [
+    "valorNumero",
+    "converte numeric em string sem perder centavos",
+    "trata nulo, vazio e texto invalido como zero",
+    "ordenarPorDia",
+    "ordena por data crescente",
+    "descarta linha sem dia em vez de posiciona-la no inicio",
+    "resumoSerie",
+    "soma pedidos, valor, entregues e cancelados da janela",
+    "calcula ticket medio pelo valor total do periodo, nao pela media dos ticket_medio diarios",
+    "nao divide por zero quando a janela nao teve pedido",
+    "separa o ultimo dia da serie do ultimo dia com pedido",
+    "percentuais de entrega e cancelamento saem sobre o total de pedidos",
+    "serie vazia nao inventa periodo",
+    "periodoPadrao",
+    "cobre a janela de 90 dias inclusive hoje, igual ao default da RPC",
+    "diasSemMovimento",
+    "conta os dias corridos desde o ultimo pedido",
+    "da zero quando houve pedido hoje",
+    "serie sem nenhum pedido nao e atraso, e serie vazia"
    ]
   },
   "src/components/compras/__tests__/matrizAlcadaListasReais.test.tsx": {
@@ -108604,6 +109919,91 @@
     "Subscribe to realtime rate limit alerts"
    ]
   },
+  "src/components/security/SecretRotationPanel.tsx": {
+   "path": "src/components/security/SecretRotationPanel.tsx",
+   "lines": 521,
+   "exports": [
+    "const fetchSegredos",
+    "const fetchResponsaveis",
+    "const fetchUltimaChecagem",
+    "const SecretRotationPanel"
+   ],
+   "tables": [
+    {
+     "table": "secret_rotation_schedule",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "health_scan_runs",
+     "op": "select"
+    },
+    {
+     "table": "secret_rotation_schedule",
+     "op": "update"
+    },
+    {
+     "table": "secret_rotation_schedule",
+     "op": "insert"
+    },
+    {
+     "table": "secret_rotation_schedule",
+     "op": "update"
+    },
+    {
+     "table": "secret_rotation_schedule",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "secret_rotation_schedule": [
+     "description",
+     "id",
+     "last_notified_at",
+     "last_notified_bucket",
+     "last_rotated_at",
+     "next_due_at",
+     "notes",
+     "owner_user_id",
+     "rotation_days",
+     "secret_name"
+    ],
+    "profiles": [
+     "full_name",
+     "user_id"
+    ],
+    "health_scan_runs": [
+     "results",
+     "started_at"
+    ]
+   },
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "html_constraints": [
+    {
+     "field": "secret-dias",
+     "rules": "type=number, min=1"
+    },
+    {
+     "field": "secret-ultima",
+     "rules": "type=date"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "void queryClient.invalidateQueries({ queryKey: ['secret-rotation-schedule'] });"
+    }
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/components/security/SecurityLogsPanel.tsx": {
    "path": "src/components/security/SecurityLogsPanel.tsx",
    "lines": 175,
@@ -108626,6 +110026,46 @@
      "name": "RolePermissionRole",
      "values": "admin | buyer | coordinator | finance | viewer"
     }
+   ]
+  },
+  "src/components/security/secretRotation.ts": {
+   "path": "src/components/security/secretRotation.ts",
+   "lines": 200,
+   "exports": [
+    "interface SecretRotationRow",
+    "type BucketVencimento",
+    "const DIAS_ROTACAO_PADRAO",
+    "function inteiro",
+    "function diasAteVencer",
+    "function bucketDoVencimento",
+    "const ROTULO_BUCKET",
+    "function proximoVencimento",
+    "interface FormularioSegredo",
+    "const FORMULARIO_VAZIO",
+    "function validarSegredo",
+    "function avisosSegredo",
+    "interface ResumoSegredos",
+    "function resumoSegredos",
+    "function ordenarSegredos",
+    "function filtrarSegredos",
+    "interface ExecucaoAviso",
+    "function notificadosNaUltimaChecagem"
+   ],
+   "enums": [
+    {
+     "name": "BucketVencimento",
+     "values": "vencido | vence_1d | vence_7d | vence_30d | ok | sem_prazo"
+    }
+   ],
+   "params": [
+    {
+     "name": "DIAS_ROTACAO_PADRAO",
+     "value": "90"
+    }
+   ],
+   "rule_comments": [
+    "Dias inteiros até o vencimento; negativo quando já passou. */",
+    "segredo entra sem prazo e a funcao de aviso nunca o alcanca."
    ]
   },
   "src/components/security/__tests__/MFASettings.saida.test.tsx": {
@@ -108677,6 +110117,44 @@
     "nao gera remocoes quando so ha inclusoes",
     "devolve grupos vazios quando nao ha alteracoes"
    ]
+  },
+  "src/components/security/__tests__/secretRotation.test.ts": {
+   "path": "src/components/security/__tests__/secretRotation.test.ts",
+   "lines": 199,
+   "is_test": true,
+   "tests": [
+    "diasAteVencer",
+    "conta dias inteiros e fica negativo depois do vencimento",
+    "sem data ou com data invalida nao devolve zero",
+    "bucketDoVencimento",
+    "reproduz as faixas que o banco usa para notificar",
+    "acima de 30 dias o banco nao notifica, entao a tela mostra em dia",
+    "segredo sem prazo nao e confundido com em dia",
+    "proximoVencimento",
+    "faz a mesma conta do gatilho: ultima rotacao + periodicidade",
+    "sem uma das duas pontas nao inventa previsao",
+    "validarSegredo",
+    "formulario completo passa",
+    "exige nome",
+    "exige a data da ultima rotacao, porque o prazo sai dela",
+    "recusa data futura e data invalida",
+    "recusa periodicidade zero, negativa e absurda",
+    "avisosSegredo",
+    "sem responsavel o banco nao tem a quem notificar",
+    "resumoSegredos",
+    "conta vencidos, vencendo em 30 dias, sem responsavel e sem prazo",
+    "lista vazia nao inventa numero",
+    "ordenarSegredos",
+    "pior primeiro e, na mesma faixa, o que vence antes",
+    "nao altera a lista recebida",
+    "filtrarSegredos",
+    "busca por nome, descricao e observacao",
+    "busca vazia devolve tudo e termo sem resultado devolve nada",
+    "notificadosNaUltimaChecagem",
+    "le o campo notified do jsonb da execucao",
+    "sem execucao ou com results em outro formato devolve null, nao zero"
+   ],
+   "uses_service_role": true
   },
   "src/components/settings/FeedbackSettingsPanel.tsx": {
    "path": "src/components/settings/FeedbackSettingsPanel.tsx",
@@ -112313,6 +113791,22 @@
     }
    ]
   },
+  "src/hooks/criticalAlertsSeverity.ts": {
+   "path": "src/hooks/criticalAlertsSeverity.ts",
+   "lines": 15,
+   "exports": [
+    "const SEVERIDADES_QUE_EXIGEM_ACAO",
+    "type SeveridadeQueExigeAcao",
+    "function exigeAcao"
+   ],
+   "enums": [
+    {
+     "name": "SEVERIDADES_QUE_EXIGEM_ACAO",
+     "values": "'EMERGENCY', 'CRITICAL', 'HIGH'"
+    }
+   ],
+   "doc": "Severidade de public.system_alerts: o CHECK do banco (system_alerts_severity_canonica_check) so exige MAIUSCULA, e a escada usada pelo painel de saude e EMERGENCY > CRITICAL > HIGH > MEDIUM > LOW > INFO (src/pages/admin/HealthDashboard.tsx:309). Daquela escada, estes tres sao os que pedem acao de al …"
+  },
   "src/hooks/use-mobile.tsx": {
    "path": "src/hooks/use-mobile.tsx",
    "lines": 20,
@@ -113159,7 +114653,7 @@
   },
   "src/hooks/useCriticalAlertsBadge.ts": {
    "path": "src/hooks/useCriticalAlertsBadge.ts",
-   "lines": 99,
+   "lines": 104,
    "exports": [
     "function useCriticalAlertsBadge"
    ],
@@ -115651,6 +117145,20 @@
     "useXbzIntegration"
    ]
   },
+  "src/hooks/__tests__/criticalAlertsSeverity.test.ts": {
+   "path": "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "criticalAlertsSeverity",
+    "cobre as tres severidades do topo da escada do painel de saude",
+    "HIGH exige acao: e a severidade que o banco realmente grava",
+    "EMERGENCY e CRITICAL continuam exigindo acao",
+    "MEDIUM, LOW e INFO nao acendem o sininho",
+    "normaliza caixa e espaco, como o CHECK canonico do banco",
+    "nao quebra com valor ausente ou de outro tipo"
+   ]
+  },
   "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts": {
    "path": "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
    "lines": 39,
@@ -115966,6 +117474,18 @@
     "useCotacoes · paginacao (PERF-01 / etapa 212)",
     "sem ",
     "com "
+   ]
+  },
+  "src/hooks/__tests__/useCriticalAlertsBadge.test.ts": {
+   "path": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
+   "lines": 85,
+   "is_test": true,
+   "tests": [
+    "useCriticalAlertsBadge",
+    "consulta as tres severidades que exigem acao, HIGH incluida",
+    "alerta HIGH que chega pelo Realtime incrementa o sininho",
+    "alerta INFO nao incrementa",
+    "marcar como visto zera a contagem"
    ]
   },
   "src/hooks/__tests__/useDashboardKPIs.test.tsx": {
@@ -119090,6 +120610,63 @@
     "slack.com"
    ]
   },
+  "src/pages/admin/CronHeartbeatsPanel.tsx": {
+   "path": "src/pages/admin/CronHeartbeatsPanel.tsx",
+   "lines": 251,
+   "exports": [
+    "const fetchHeartbeats",
+    "const fetchAlertasAtraso",
+    "default CronHeartbeatsPanel"
+   ],
+   "tables": [
+    {
+     "table": "cron_heartbeats",
+     "op": "select"
+    },
+    {
+     "table": "system_alerts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "cron_heartbeats": [
+     "error_count",
+     "job_name",
+     "last_error",
+     "last_run_at",
+     "last_status",
+     "run_count",
+     "success_count"
+    ],
+    "system_alerts": [
+     "alert_type",
+     "created_at",
+     "resolved_at",
+     "severity"
+    ]
+   },
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "alerta",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "atencao",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Guardas de lista: o painel vive dentro do HealthDashboard e nao pode"
+   ],
+   "pagination": [
+    "500"
+   ]
+  },
   "src/pages/admin/DependencyHealth.tsx": {
    "path": "src/pages/admin/DependencyHealth.tsx",
    "lines": 1338,
@@ -119372,7 +120949,7 @@
   },
   "src/pages/admin/HealthDashboard.tsx": {
    "path": "src/pages/admin/HealthDashboard.tsx",
-   "lines": 889,
+   "lines": 895,
    "exports": [
     "function HealthDashboard"
    ],
@@ -119684,6 +121261,39 @@
     "invoke("
    ]
   },
+  "src/pages/admin/WebhookEventsPanel.tsx": {
+   "path": "src/pages/admin/WebhookEventsPanel.tsx",
+   "lines": 191,
+   "exports": [
+    "const fetchWebhookEvents",
+    "default WebhookEventsPanel"
+   ],
+   "tables": [
+    {
+     "table": "webhook_events",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "webhook_events": [
+     "created_at",
+     "error_message",
+     "id",
+     "idempotency_key",
+     "source",
+     "status"
+    ]
+   },
+   "errors": [
+    ";\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "
+   ],
+   "rule_comments": [
+    "Guarda de lista: o painel vive dentro do HealthDashboard e nao pode derrubar a"
+   ],
+   "pagination": [
+    "300"
+   ]
+  },
   "src/pages/admin/WorkflowAdmin.tsx": {
    "path": "src/pages/admin/WorkflowAdmin.tsx",
    "lines": 690,
@@ -119770,12 +121380,82 @@
   },
   "src/pages/admin/alertRunbooks.ts": {
    "path": "src/pages/admin/alertRunbooks.ts",
-   "lines": 114,
+   "lines": 204,
    "exports": [
     "type Runbook",
     "function getRunbook"
    ],
-   "doc": "Runbooks operacionais por alert_type. Cada entrada descreve: sintoma, impacto e passos sugeridos de remediação. Mantido como código para versionamento e revisão em PRs."
+   "doc": "Runbooks operacionais por alert_type. Cada entrada descreve: sintoma, impacto e passos sugeridos de remediação. Mantido como código para versionamento e revisão em PRs.",
+   "pagination": [
+    "50"
+   ]
+  },
+  "src/pages/admin/cronHeartbeats.ts": {
+   "path": "src/pages/admin/cronHeartbeats.ts",
+   "lines": 191,
+   "exports": [
+    "interface CronHeartbeatRow",
+    "interface CronAlertRow",
+    "type EstadoRotina",
+    "interface RotinaResumo",
+    "function inteiro",
+    "function jobDoAlerta",
+    "function minutosDesde",
+    "function estadoDaRotina",
+    "function resumoRotinas",
+    "interface ContagemEstados",
+    "function contagemEstados",
+    "function filtrarRotinas",
+    "function idadeCurta"
+   ],
+   "enums": [
+    {
+     "name": "EstadoRotina",
+     "values": "ok | atencao | alerta"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "alerta",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "atencao",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "casa os dois lados -- inventar aqui um limite de atraso daria numero",
+    "passou do prazo dela. Ultimo status diferente de 'success' tambem. Erro"
+   ],
+   "uses_service_role": true
+  },
+  "src/pages/admin/webhookEvents.ts": {
+   "path": "src/pages/admin/webhookEvents.ts",
+   "lines": 71,
+   "exports": [
+    "interface WebhookEventRow",
+    "function fonteBase",
+    "type SeveridadeEvento",
+    "function severidadeEvento",
+    "interface ResumoFonte",
+    "function resumoPorFonte",
+    "type FiltroEvento",
+    "function filtrarEventos"
+   ],
+   "enums": [
+    {
+     "name": "SeveridadeEvento",
+     "values": "falha | pendente | ok"
+    },
+    {
+     "name": "FiltroEvento",
+     "values": "todos | falha | pendente"
+    }
+   ],
+   "doc": "Regras puras do painel de eventos de integracao recebidos (`webhook_events`). Medido em producao em 06/12/2026: 289 linhas (17/11 a 26/11), sendo 285 `receive-os-sync` em `processed` e 3 em `failed` com `error_message` -- duas de `punchout` e uma de `punchout-setup`. A tabela tem policy de leitura s …"
   },
   "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx": {
    "path": "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
@@ -119790,7 +121470,7 @@
   },
   "src/pages/admin/__tests__/HealthDashboard.test.tsx": {
    "path": "src/pages/admin/__tests__/HealthDashboard.test.tsx",
-   "lines": 96,
+   "lines": 98,
    "is_test": true,
    "errors": [
     ", alert_type: ",
@@ -119830,7 +121510,7 @@
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
    "path": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-   "lines": 115,
+   "lines": 182,
    "is_test": true,
    "errors": [
     ");\n    expect(result.title).toBe("
@@ -119854,7 +121534,51 @@
     "every known runbook has at least 2 steps",
     "every step is a non-empty string",
     "generic runbook has 4 steps",
-    "generic runbook has symptom and impact"
+    "generic runbook has symptom and impact",
+    "getRunbook nos alertas que o banco gera",
+    "nenhum tipo real cai no runbook genérico",
+    "todo tipo real tem sintoma, impacto e pelo menos 3 passos",
+    "resolve a familia de batimento pelo prefixo, qualquer que seja o job",
+    "resolve a familia de rotina parada pelo prefixo, qualquer que seja o job",
+    "nao confunde as duas familias de cron",
+    "prefixo parecido mas sem o ponto final nao casa",
+    "os 8 runbooks antigos continuam resolvendo por chave exata"
+   ]
+  },
+  "src/pages/admin/__tests__/cronHeartbeats.test.ts": {
+   "path": "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+   "lines": 216,
+   "is_test": true,
+   "tests": [
+    "inteiro",
+    "aceita bigint vindo como string",
+    "jobDoAlerta",
+    "extrai o job dos dois prefixos que o banco usa",
+    "ignora alerta de outro assunto e prefixo sem nome",
+    "minutosDesde",
+    "conta minutos e nao devolve negativo",
+    "data ausente ou invalida nao vira zero",
+    "estadoDaRotina",
+    "alerta aberto do watchdog manda",
+    "ultimo status diferente de success e alerta",
+    "erro em execucao passada com a ultima ok e atencao",
+    "sem status registrado nao passa por ok",
+    "rotina limpa fica ok",
+    "resumoRotinas",
+    "casa alerta do watchdog com o batimento do mesmo job",
+    "alerta ja resolvido conta no historico sem acender a rotina",
+    "alerta de job que nao tem batimento nao cria linha fantasma",
+    "ordena pior primeiro e, no empate, o mais tempo sem rodar",
+    "batimento sem execucao nenhuma nao finge idade",
+    "contagemEstados",
+    "conta por estado e aponta a rotina mais parada",
+    "lista vazia nao inventa rotina mais antiga",
+    "filtrarRotinas",
+    "busca por nome, status e texto do erro",
+    "ignora caixa e espaco, e busca vazia devolve tudo",
+    "termo sem resultado devolve lista vazia",
+    "idadeCurta",
+    "escolhe a unidade pela idade"
    ]
   },
   "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx": {
@@ -119865,6 +121589,26 @@
     "ERPConnections - stub do erp-sync nao vira sucesso (PR #654)",
     "resposta 2xx com status ",
     "status de sucesso de verdade continua passando"
+   ]
+  },
+  "src/pages/admin/__tests__/webhookEvents.test.ts": {
+   "path": "src/pages/admin/__tests__/webhookEvents.test.ts",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "fonteBase",
+    "corta o identificador que a fiscal embute no source",
+    "mantem o source simples e nomeia o ausente",
+    "severidadeEvento",
+    "classifica os status vistos em producao",
+    "status desconhecido nao vira sucesso",
+    "resumoPorFonte",
+    "poe a fonte com falha na frente, mesmo com menos chamadas",
+    "guarda a data mais recente e a mensagem da falha mais recente",
+    "fonte sem falha reporta zero e nenhum erro",
+    "sem evento nao inventa fonte",
+    "filtrarEventos",
+    "separa falhas e pendentes"
    ]
   },
   "src/pages/admin-telemetria/AdminTelemetria.tsx": {
@@ -120761,7 +122505,7 @@
   },
   "src/pages/catalogo-xbz/CatalogoXbz.tsx": {
    "path": "src/pages/catalogo-xbz/CatalogoXbz.tsx",
-   "lines": 141,
+   "lines": 147,
    "exports": [
     "default CatalogoXbz"
    ],
@@ -120800,6 +122544,46 @@
      "field": "xbz-pass",
      "rules": "type=password"
     }
+   ]
+  },
+  "src/pages/catalogo-xbz/XbzEspelhoTab.tsx": {
+   "path": "src/pages/catalogo-xbz/XbzEspelhoTab.tsx",
+   "lines": 204,
+   "exports": [
+    "const fetchEspelhoXbz",
+    "function XbzEspelhoTab"
+   ],
+   "tables": [
+    {
+     "table": "xbz_pedidos",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "xbz_pedidos": [
+     "data_emissao",
+     "entrega_tipo_nome",
+     "id_status",
+     "last_synced_at",
+     "lote_debito_status_cliente",
+     "nota_fiscal",
+     "ordem_de_compra",
+     "pago",
+     "pedido_numero",
+     "pronto_para_retirada",
+     "status_logistico",
+     "transportadora_nome",
+     "valor_total"
+    ]
+   },
+   "errors": [
+    ";\nimport { Skeleton } from "
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ],
+   "pagination": [
+    "500"
    ]
   },
   "src/pages/catalogo-xbz/XbzNetworkPanel.tsx": {
@@ -120883,6 +122667,49 @@
     "Teto de linhas por busca — espelha o limite que a aba já anunciava. */",
     "desabilita o botão — antes a tela apenas não fazia nada no clique.",
     "Mesmo campo do mínimo: o PIM não tem múltiplo separado (ver nota acima)."
+   ]
+  },
+  "src/pages/catalogo-xbz/xbzEspelho.ts": {
+   "path": "src/pages/catalogo-xbz/xbzEspelho.ts",
+   "lines": 105,
+   "exports": [
+    "interface XbzPedidoEspelho",
+    "type FiltroPagamentoEspelho",
+    "function valorEspelho",
+    "function statusEspelhoLinha",
+    "function filtrarEspelho",
+    "interface ResumoEspelho",
+    "function resumoEspelho",
+    "function horasDesdeSincronizacao",
+    "const ESPELHO_HORAS_LIMITE",
+    "function espelhoDesatualizado"
+   ],
+   "enums": [
+    {
+     "name": "FiltroPagamentoEspelho",
+     "values": "todos | pago | pendente"
+    }
+   ],
+   "params": [
+    {
+     "name": "ESPELHO_HORAS_LIMITE",
+     "value": "2"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "string",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Regras puras da aba \"Espelho\": a leitura da tabela `xbz_pedidos`, alimentada pelo cron `xbz-sync-pedidos-30min`. Medido em producao em 06/12/2026: 217 linhas espelhadas, ultima sincronizacao 04/12 15:57 UTC -- e nenhuma tela do sistema lia essa tabela. A aba \"Pedidos\" consulta a API da XBZ ao vivo, …",
+   "calc_fns": [
+    {
+     "name": "valorEspelho",
+     "params": "valor: number | string | null | undefined",
+     "body": "if (typeof valor === 'number') return Number.isFinite(valor) ? valor : null; if (typeof valor !== 'string' || !valor.trim()) return null; const n = Number(valor); return Number.isFinite(n) ? n : null;"
+    }
    ]
   },
   "src/pages/catalogo-xbz/xbzHelpers.ts": {
@@ -121071,6 +122898,30 @@
     "pagina enquanto a pagina vem cheia e para quando vem parcial"
    ]
   },
+  "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts": {
+   "path": "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "valorEspelho",
+    "converte numeric que o PostgREST serializa como string",
+    "nao inventa zero quando o valor nao existe",
+    "statusEspelhoLinha",
+    "junta as linhas do status da XBZ em uma",
+    "devolve vazio sem status, para a tela cair no rotulo por idStatus",
+    "filtrarEspelho",
+    "filtra por pagamento",
+    "busca por numero, ordem de compra e nota fiscal",
+    "sem termo devolve tudo",
+    "resumoEspelho",
+    "conta pagos, pendentes, retirada e nota fiscal e soma o valor real",
+    "espelho vazio nao tem sincronizacao",
+    "frescor do espelho",
+    "mede as horas desde a ultima sincronizacao",
+    "avisa acima de ${ESPELHO_HORAS_LIMITE}h e fica calado dentro da janela",
+    "sem espelho nao alega atraso"
+   ]
+  },
   "src/pages/catalogo-xbz/__tests__/xbzNetworkHealth.test.ts": {
    "path": "src/pages/catalogo-xbz/__tests__/xbzNetworkHealth.test.ts",
    "lines": 41,
@@ -121137,9 +122988,43 @@
     "converte pt-BR e números"
    ]
   },
+  "src/pages/compliance/BudgetAuditPanel.tsx": {
+   "path": "src/pages/compliance/BudgetAuditPanel.tsx",
+   "lines": 153,
+   "exports": [
+    "const fetchBudgetAudit",
+    "const BudgetAuditPanel"
+   ],
+   "tables": [
+    {
+     "table": "budget_audit_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "budget_audit_logs": [
+     "action",
+     "budget_id",
+     "created_at",
+     "id",
+     "new_data",
+     "old_data",
+     "user_id"
+    ]
+   },
+   "errors": [
+    ";\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "
+   ],
+   "temporal": [
+    "staleTime: 2 * 60 * 1000,"
+   ],
+   "pagination": [
+    "200"
+   ]
+  },
   "src/pages/compliance/ComplianceDashboard.tsx": {
    "path": "src/pages/compliance/ComplianceDashboard.tsx",
-   "lines": 381,
+   "lines": 396,
    "exports": [
     "function ComplianceDashboard"
    ],
@@ -121156,6 +123041,40 @@
    "errors": [
     "Erro ao carregar dados de compliance"
    ]
+  },
+  "src/pages/compliance/budgetAudit.ts": {
+   "path": "src/pages/compliance/budgetAudit.ts",
+   "lines": 128,
+   "exports": [
+    "interface BudgetAuditRow",
+    "const CAMPOS_VALOR",
+    "type CampoValor",
+    "function numeroOuNulo",
+    "function textoOuNulo",
+    "interface MudancaValor",
+    "function mudancasDeValor",
+    "function identificacaoOrcamento",
+    "type AcaoOrcamento",
+    "function acaoOrcamento",
+    "interface ResumoAuditoriaOrcamento",
+    "function resumoAuditoriaOrcamento",
+    "const ROTULO_CAMPO"
+   ],
+   "enums": [
+    {
+     "name": "AcaoOrcamento",
+     "values": "criado | alterado | removido | desconhecida"
+    },
+    {
+     "name": "CAMPOS_VALOR",
+     "values": "'valor_total', 'valor_comprometido', 'valor_utilizado'"
+    }
+   ],
+   "rule_comments": [
+    "Campos de valor que importam para o negocio, na ordem em que a tela mostra. */",
+    "campo que nao mudou nao entra -- a tela nao deve inventar linha de mudanca."
+   ],
+   "doc": "Regras puras da trilha de alteracoes de orcamento (`budget_audit_logs`). A tabela e alimentada pelo trigger `trigger_log_budget_changes` em `public.department_budgets` (ativo em producao, funcao `log_budget_changes`), que grava INSERT/UPDATE/DELETE com `old_data` e `new_data` completos. Medido em 06 …"
   },
   "src/pages/compliance/complianceHelpers.ts": {
    "path": "src/pages/compliance/complianceHelpers.ts",
@@ -121181,6 +123100,32 @@
      "params": "data: ComplianceData[]",
      "body": "const infractors = data.filter(d => d.penalty_count > 0 || d.late_deliveries > 0 || d.rejected_count > 0); const compliant = data.filter(d => d.on_time_rate >= 95 && d.penalty_count === 0); const totalPenaltyValue = data.reduce((s, d) => s + Number(d.total_penalty_value), 0); const avgOnTimeRate = data.length > 0 ? data.reduce((s, d) => s + Number(d.on_time_rate), 0) / data.length : 0; return { infractors, compliant, totalPenaltyValue, avgOnTimeRate };"
     }
+   ]
+  },
+  "src/pages/compliance/__tests__/budgetAudit.test.ts": {
+   "path": "src/pages/compliance/__tests__/budgetAudit.test.ts",
+   "lines": 115,
+   "is_test": true,
+   "tests": [
+    "numeroOuNulo",
+    "aceita numero e numeric serializado como string",
+    "nao transforma ausencia em zero",
+    "acaoOrcamento",
+    "traduz as acoes do trigger",
+    "acao fora do esperado nao e classificada como criacao",
+    "mudancasDeValor",
+    "no INSERT mostra para onde foi, sem inventar o ",
+    "no UPDATE calcula o delta e ignora campo que nao mudou",
+    "UPDATE sem mudar valor nao gera linha de mudanca",
+    "no DELETE mostra o que havia",
+    "identificacaoOrcamento",
+    "usa centro de custo e periodo mensal",
+    "orcamento sem mes e anual",
+    "no DELETE le o old_data",
+    "sem dado nenhum cai no id, nunca em texto inventado",
+    "resumoAuditoriaOrcamento",
+    "soma aumento e reducao de teto apenas das alteracoes",
+    "trilha vazia nao tem ultima alteracao"
    ]
   },
   "src/pages/compliance/__tests__/complianceHelpers.test.ts": {
@@ -121509,7 +123454,7 @@
   },
   "src/pages/dashboard/ComprasDashboard.tsx": {
    "path": "src/pages/dashboard/ComprasDashboard.tsx",
-   "lines": 399,
+   "lines": 401,
    "exports": [
     "default memo"
    ],
@@ -123143,7 +125088,7 @@
   },
   "src/pages/pagamentos/Pagamentos.tsx": {
    "path": "src/pages/pagamentos/Pagamentos.tsx",
-   "lines": 341,
+   "lines": 361,
    "exports": [
     "default Pagamentos"
    ],
@@ -123179,13 +125124,107 @@
      "kind": "compara"
     }
    ],
+   "role_checks": [
+    "coordinator"
+   ],
    "rule_comments": [
+    "Carregada so quando a aba abre: o painel fala direto com o Supabase e nao deve",
     "QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria"
+   ]
+  },
+  "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx": {
+   "path": "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
+   "lines": 264,
+   "exports": [
+    "const fetchTrilha",
+    "const fetchAutores",
+    "const TrilhaFinanceiraPanel"
+   ],
+   "tables": [
+    {
+     "table": "financial_audit_logs",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "financial_audit_logs": [
+     "action",
+     "created_at",
+     "entity_id",
+     "entity_type",
+     "id",
+     "ip_address",
+     "new_data",
+     "old_data",
+     "user_id"
+    ],
+    "profiles": [
+     "full_name",
+     "user_id"
+    ]
+   },
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "params": [
+    {
+     "name": "TETO_TRILHA",
+     "value": "500"
+    }
+   ]
+  },
+  "src/pages/pagamentos/trilhaFinanceira.ts": {
+   "path": "src/pages/pagamentos/trilhaFinanceira.ts",
+   "lines": 194,
+   "exports": [
+    "interface TrilhaRow",
+    "type AcaoTrilha",
+    "const ROTULO_ACAO",
+    "const ROTULO_CAMPO",
+    "interface Diferenca",
+    "interface ResumoTrilha",
+    "function objetoDoSnapshot",
+    "function acaoDaLinha",
+    "function identificacaoDoPagamento",
+    "function valorDoPagamento",
+    "function diferencasEntre",
+    "function resumoTrilha",
+    "function ordenarTrilha",
+    "function filtrarTrilha"
+   ],
+   "enums": [
+    {
+     "name": "AcaoTrilha",
+     "values": "INSERT | UPDATE | DELETE | OUTRA"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "Status",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "interpreta o que o banco gravou: nenhuma regra de negocio nova.",
+    "Ruido tecnico: nao e alteracao que o negocio precise ver."
+   ],
+   "doc": "Modulo puro da trilha de auditoria financeira (public.financial_audit_logs). A tabela e alimentada pelo gatilho `trg_audit_pagamentos` em public.pagamentos, que grava to_jsonb(OLD)/to_jsonb(NEW) a cada INSERT/UPDATE/DELETE. Aqui so se interpreta o que o banco gravou: nenhuma regra de negocio nova.",
+   "calc_fns": [
+    {
+     "name": "valorDoPagamento",
+     "params": "row: Pick<TrilhaRow, 'old_data' | 'new_data'>",
+     "body": "const novo = objetoDoSnapshot(row.new_data); const antigo = objetoDoSnapshot(row.old_data); for (const bruto of [novo?.valor, antigo?.valor]) { if (typeof bruto === 'number' && Number.isFinite(bruto)) return bruto; if (typeof bruto === 'string' && bruto.trim() !== '' && Number.isFinite(Number(bruto))) { return Number(bruto); } } return null;"
+    }
    ]
   },
   "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx": {
    "path": "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",
-   "lines": 87,
+   "lines": 89,
    "is_test": true,
    "temporal": [
     "data_vencimento: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString(),"
@@ -123198,9 +125237,19 @@
     "o clique na linha continua abrindo o detalhe (mouse preservado)"
    ]
   },
+  "src/pages/pagamentos/__tests__/pagamentosAbaAuditoria.test.tsx": {
+   "path": "src/pages/pagamentos/__tests__/pagamentosAbaAuditoria.test.tsx",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "Pagamentos - aba da trilha de auditoria financeira",
+    "admin ve a aba e o painel carrega ao clicar",
+    "quem nao tem o papel nao ve a aba"
+   ]
+  },
   "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx": {
    "path": "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
-   "lines": 112,
+   "lines": 114,
    "is_test": true,
    "rule_comments": [
     "O modal real tem calendario; aqui interessa apenas o contrato com a pagina."
@@ -123213,7 +125262,7 @@
   },
   "src/pages/pagamentos/__tests__/pagamentosStatusBanco.test.tsx": {
    "path": "src/pages/pagamentos/__tests__/pagamentosStatusBanco.test.tsx",
-   "lines": 101,
+   "lines": 103,
    "is_test": true,
    "rule_comments": [
     "o badge do status usa bg-muted; a coluna de vencimento repete o rotulo (mesmo padrao do PAGO)"
@@ -123228,6 +125277,62 @@
     "pagamento ",
     "a aba CANCELADOS lista o pagamento cancelado com o badge CANCELADO",
     "a coluna de vencimento do cancelado nao afirma que ele esta vencido"
+   ]
+  },
+  "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts": {
+   "path": "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+   "lines": 182,
+   "is_test": true,
+   "tests": [
+    "objetoDoSnapshot",
+    "aceita objeto",
+    "recusa null, array, numero e string",
+    "acaoDaLinha",
+    "reconhece as tres operacoes do gatilho",
+    "cai em OUTRA quando a acao nao e conhecida",
+    "identificacaoDoPagamento",
+    "usa o numero do snapshot novo",
+    "cai no snapshot antigo quando a linha e DELETE",
+    "cai no inicio do id quando nao ha numero",
+    "nao usa numero vazio",
+    "valorDoPagamento",
+    "le numero",
+    "le numeric vindo como texto",
+    "cai no antigo no DELETE",
+    "devolve null sem valor utilizavel",
+    "diferencasEntre",
+    "lista apenas o que mudou",
+    "ignora ruido tecnico",
+    "mascara dados bancarios sem expor conteudo",
+    "no INSERT mostra os campos preenchidos",
+    "no DELETE mostra o que havia",
+    "trata vazio como ausente e nao inventa diferenca",
+    "usa o rotulo em portugues e o nome cru quando desconhecido",
+    "nao quebra com snapshot invalido",
+    "resumoTrilha",
+    "conta por acao, autores distintos e o registro mais recente",
+    "devolve zeros sem linha",
+    "ignora data invalida no ultimo registro",
+    "ordenarTrilha",
+    "ordena do mais novo para o mais antigo sem mutar a entrada",
+    "filtrarTrilha",
+    "devolve tudo com termo vazio",
+    "acha por numero do pagamento",
+    "acha por autor",
+    "acha por IP",
+    "nao quebra sem mapa de nomes"
+   ]
+  },
+  "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx": {
+   "path": "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "TrilhaFinanceiraPanel",
+    "avisa que nada foi registrado quando a trilha esta vazia",
+    "lista a alteracao com autor, IP e valor do banco",
+    "mostra o que mudou e nao expoe a conta bancaria",
+    "mostra o erro do banco em vez de tela vazia"
    ]
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
@@ -124291,7 +126396,7 @@
   },
   "src/pages/seguranca/Seguranca.tsx": {
    "path": "src/pages/seguranca/Seguranca.tsx",
-   "lines": 343,
+   "lines": 364,
    "exports": [
     "default Seguranca"
    ],
@@ -125565,7 +127670,7 @@
   },
   "src/stores/dashboardLayoutStore.ts": {
    "path": "src/stores/dashboardLayoutStore.ts",
-   "lines": 169,
+   "lines": 183,
    "exports": [
     "interface DashboardWidget",
     "const useDashboardLayoutStore"
@@ -125681,6 +127786,11 @@
     {
      "field": "type",
      "value": "ai",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "chart",
      "kind": "escreve"
     }
    ],
@@ -125829,7 +127939,7 @@
    "params": [
     {
      "name": "DEFAULT_WIDGET_COUNT",
-     "value": "18"
+     "value": "19"
     }
    ],
    "tests": [
@@ -134206,6 +136316,10 @@
     "v_lease interval := interval '10 minutes';"
    ]
   },
+  "supabase/migrations/20261206040000_indices_fks_sem_indice.sql": {
+   "path": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql",
+   "lines": 78
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -134783,10 +136897,134 @@
   }
  },
  "git": {
-  "sha": "c7f02280b4c7b1f527ed57dba8498f4dbf503819",
+  "sha": "fa9c392f0bc597da17abbc2aeb3de057437e501d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "fa9c392",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): runbook dos 10 tipos de alerta que o banco gera (#822)",
+    "files": [
+     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+     "src/pages/admin/alertRunbooks.ts"
+    ]
+   },
+   {
+    "sha": "fc4aece",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): sininho conta tambem os alertas HIGH, que sao os que o banco gera (#821)",
+    "files": [
+     "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
+     "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
+     "src/hooks/criticalAlertsSeverity.ts",
+     "src/hooks/useCriticalAlertsBadge.ts"
+    ]
+   },
+   {
+    "sha": "316d9fc",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(pagamentos): trilha de auditoria financeira ganha tela em Pagamentos (#820)",
+    "files": [
+     "src/pages/pagamentos/Pagamentos.tsx",
+     "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
+     "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",
+     "src/pages/pagamentos/__tests__/pagamentosAbaAuditoria.test.tsx",
+     "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
+     "src/pages/pagamentos/__tests__/pagamentosStatusBanco.test.tsx",
+     "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
+     "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx",
+     "src/pages/pagamentos/trilhaFinanceira.ts"
+    ]
+   },
+   {
+    "sha": "b426e2e",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(admin): painel das rotinas automaticas do banco (cron) no Health Dashboard (#817)",
+    "files": [
+     "src/pages/admin/CronHeartbeatsPanel.tsx",
+     "src/pages/admin/HealthDashboard.tsx",
+     "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+     "src/pages/admin/cronHeartbeats.ts"
+    ]
+   },
+   {
+    "sha": "9315336",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): calendario de rotacao de segredos na Central de Seguranca (#818)",
+    "files": [
+     "src/components/security/SecretRotationPanel.tsx",
+     "src/components/security/__tests__/secretRotation.test.ts",
+     "src/components/security/secretRotation.ts",
+     "src/pages/seguranca/Seguranca.tsx"
+    ]
+   },
+   {
+    "sha": "5df1a3e",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "chore(db): indices nas 13 FKs que estavam sem indice no lado filho (#807)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
+    ]
+   },
+   {
+    "sha": "ced961c",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(dashboard): widget com a evolucao diaria de compras consolidada pelo banco (#813)",
+    "files": [
+     "src/components/compras/KpiSeriesPanel.tsx",
+     "src/components/compras/__tests__/kpiSeries.test.ts",
+     "src/components/compras/kpiSeries.ts",
+     "src/pages/dashboard/ComprasDashboard.tsx",
+     "src/stores/__tests__/dashboardLayoutStore.test.ts",
+     "src/stores/dashboardLayoutStore.ts"
+    ]
+   },
+   {
+    "sha": "8eae032",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(compliance): aba com as alteracoes de orcamento gravadas pelo banco (#812)",
+    "files": [
+     "src/pages/compliance/BudgetAuditPanel.tsx",
+     "src/pages/compliance/ComplianceDashboard.tsx",
+     "src/pages/compliance/__tests__/budgetAudit.test.ts",
+     "src/pages/compliance/budgetAudit.ts"
+    ]
+   },
+   {
+    "sha": "da96b91",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(admin): painel das integracoes recebidas no diagnostico do sistema (#809)",
+    "files": [
+     "src/pages/admin/HealthDashboard.tsx",
+     "src/pages/admin/WebhookEventsPanel.tsx",
+     "src/pages/admin/__tests__/HealthDashboard.test.tsx",
+     "src/pages/admin/__tests__/webhookEvents.test.ts",
+     "src/pages/admin/webhookEvents.ts"
+    ]
+   },
+   {
+    "sha": "a8bc323",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(xbz): aba com os pedidos espelhados pela sincronizacao (#808)",
+    "files": [
+     "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+     "src/pages/catalogo-xbz/XbzEspelhoTab.tsx",
+     "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
+     "src/pages/catalogo-xbz/xbzEspelho.ts"
+    ]
+   },
    {
     "sha": "c7f0228",
     "date": "2026-12-06",
@@ -134996,116 +137234,12 @@
      "src/lib/__tests__/paginatedFetch.test.ts",
      "src/lib/paginatedFetch.ts"
     ]
-   },
-   {
-    "sha": "8482a95",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(punchout): 'Testar Setup' valida o handshake e mostra o SetupRequest real (#760)",
-    "files": [
-     "src/pages/admin/PunchOutCatalogs.tsx"
-    ]
-   },
-   {
-    "sha": "c6532eb",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(admin): telemetria exibe falhas reais e remove o selo fake '100% VALIDADO' (#759)",
-    "files": [
-     "src/pages/admin-telemetria/AdminTelemetria.tsx"
-    ]
-   },
-   {
-    "sha": "66c91ef",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)",
-    "files": [
-     "src/components/compras/SourcingIntelligenceWidget.tsx",
-     "src/components/compras/SupplierEcosystemSection.tsx",
-     "src/pages/cotacao/Cotacao.tsx"
-    ]
-   },
-   {
-    "sha": "9f1e2d8",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(compras): tipa activeShape do donut de SLA com PieShape do recharts 3 (#754)",
-    "files": [
-     ".gitignore",
-     "src/components/compras/SLADistributionChart.tsx",
-     "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
-     "src/routes/AppRoutes.tsx",
-     "tests-e2e/visual-comparador-charts.spec.ts"
-    ]
-   },
-   {
-    "sha": "b7c92af",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra auditoria consolidada de pendencias de 05/12 (#753)",
-    "files": [
-     "docs/pendencias/auditoria-consolidada-2026-12-05.md"
-    ]
-   },
-   {
-    "sha": "befc3fd",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(xbz): sync sem movimento renova heartbeat e watchdog alerta por empresa (#747)",
-    "files": [
-     "AGENTS.md",
-     "supabase/functions/xbz-sync-pedidos/index.ts",
-     "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
-    ]
-   },
-   {
-    "sha": "b641043",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "chore(docs): AGENTS.md acompanha a contagem real de migrations (415) (#751)",
-    "files": [
-     "AGENTS.md"
-    ]
-   },
-   {
-    "sha": "8856776",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(triagem): chave da listagem volta a bater com o prefetch (destrava #729) (#732)",
-    "files": [
-     "src/components/compras/NovaSolicitacaoModal.tsx",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx",
-     "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql"
-    ]
-   },
-   {
-    "sha": "17a1ce3",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): watchdog compara heartbeat com o job casado pelo nome (#748)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql"
-    ]
-   },
-   {
-    "sha": "ed2e0d3",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): mensagem nunca vazia e watchdog sem falso positivo de heartbeat (#733)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "AGENTS.md",
-    4
+    "src/pages/admin/HealthDashboard.tsx",
+    2
    ],
    [
     "src/components/compras/PurchaseClimateWidget.tsx",
@@ -135120,67 +137254,67 @@
     2
    ],
    [
-    "src/pages/cotacao/Cotacao.tsx",
-    2
-   ],
-   [
-    "src/components/auditoria/AuditIntegrityPanel.tsx",
+    "src/pages/admin/__tests__/alertRunbooks.test.ts",
     1
    ],
    [
-    "src/components/auditoria/__tests__/auditIntegrityPanel.test.tsx",
+    "src/pages/admin/alertRunbooks.ts",
     1
    ],
    [
-    "src/pages/auditoria/Auditoria.tsx",
+    "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
     1
    ],
    [
-    "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
+    "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
     1
    ],
    [
-    "src/lib/__tests__/deliveryType.test.ts",
+    "src/hooks/criticalAlertsSeverity.ts",
     1
    ],
    [
-    "src/lib/deliveryType.ts",
+    "src/hooks/useCriticalAlertsBadge.ts",
     1
    ],
    [
-    "src/hooks/usePurchaseHistory.ts",
+    "src/pages/pagamentos/Pagamentos.tsx",
     1
    ],
    [
-    "src/pages/historico/HistoricoCompras.tsx",
+    "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
     1
    ],
    [
-    "src/pages/historico/HistoricoFornecedoresTab.tsx",
+    "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",
     1
    ],
    [
-    "src/pages/historico/HistoricoProdutosTab.tsx",
+    "src/pages/pagamentos/__tests__/pagamentosAbaAuditoria.test.tsx",
     1
    ],
    [
-    "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
+    "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
     1
    ],
    [
-    "src/pages/historico/drilldownFilter.ts",
+    "src/pages/pagamentos/__tests__/pagamentosStatusBanco.test.tsx",
     1
    ],
    [
-    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts",
     1
    ],
    [
-    "src/lib/__tests__/kanbanSla.test.ts",
+    "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx",
     1
    ],
    [
-    "src/lib/kanbanSla.ts",
+    "src/pages/pagamentos/trilhaFinanceira.ts",
+    1
+   ],
+   [
+    "src/pages/admin/CronHeartbeatsPanel.tsx",
     1
    ]
   ]

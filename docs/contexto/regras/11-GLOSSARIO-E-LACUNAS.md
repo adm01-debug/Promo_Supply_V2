@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c7f02280b4` · branch `main` · 2026-12-06 05:19 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `fa9c392f0b` · branch `main` · 2026-12-06 06:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -192,6 +192,7 @@
 | `FilterStatus` (TS) | all \| urgente \| escalado \| normal |  | `src/components/compras/pending-approvals/pendingApprovalsData.ts` |
 | `SlaPeriod` (TS) | 3m \| 6m \| 12m |  | `src/components/compras/sla-analysis/useSupplierSlaData.ts` |
 | `RolePermissionRole` (TS) | admin \| buyer \| coordinator \| finance \| viewer |  | `src/components/security/permissionChanges.ts` |
+| `BucketVencimento` (TS) | vencido \| vence_1d \| vence_7d \| vence_30d \| ok \| sem_prazo |  | `src/components/security/secretRotation.ts` |
 | `CelebrationType` (TS) | success \| achievement \| milestone \| streak \| level-up \| purchase \| savings \| record \| first-time |  | `src/components/ui/celebration-particles.tsx` |
 | `StatusType` (TS) | pending \| processing \| approved \| completed \| cancelled \| error \| warning \| info \| draft \| active \| inactive \| success \| neutral |  | `src/components/ui/indicators/StatusIndicator.tsx` |
 | `DecisaoSolicitacao` (TS) | aprovada \| rejeitada |  | `src/features/aprovacoes/decidirSolicitacao.ts` |
@@ -199,21 +200,29 @@
 | `SearchCategory` (TS) | all \| pages \| solicitacoes \| pedidos \| fornecedores \| pagamentos \| contratos |  | `src/features/layout/components/search/searchConfig.ts` |
 | `TransitionName` (TS) | fade \| slide-left \| slide-right \| slide-up \| slide-down \| zoom-in \| zoom-out \| flip-x \| flip-y \| parallax \| blur-scale \| none |  | `src/features/layout/transitions/presets.ts` |
 | `StatusEtapaAprovacao` (TS) | concluida \| atual \| pendente \| rejeitada \| pulada |  | `src/features/solicitacoes/fluxoAprovacao.ts` |
+| `SEVERIDADES_QUE_EXIGEM_ACAO` (TS) | 'EMERGENCY', 'CRITICAL', 'HIGH' |  | `src/hooks/criticalAlertsSeverity.ts` |
 | `FeedbackType` (TS) | success \| error \| warning \| info \| notification \| click \| approval \| rejection |  | `src/hooks/useFeedback.ts` |
 | `WorkflowDLQOperationType` (TS) | create_workflow \| approve_step \| reject_step \| escalate |  | `src/hooks/useWorkflowDLQ.ts` |
 | `KanbanSlaStatus` (TS) | ok \| warning \| critical |  | `src/lib/kanbanSla.ts` |
 | `PrivateBucket` (TS) | documentos \| comprovantes |  | `src/lib/storageFiles.ts` |
 | `SLAStatus` (TS) | atrasado \| critico \| atencao \| no_prazo \| entregue |  | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
+| `EstadoRotina` (TS) | ok \| atencao \| alerta |  | `src/pages/admin/cronHeartbeats.ts` |
+| `SeveridadeEvento` (TS) | falha \| pendente \| ok |  | `src/pages/admin/webhookEvents.ts` |
+| `FiltroEvento` (TS) | todos \| falha \| pendente |  | `src/pages/admin/webhookEvents.ts` |
 | `SeverityFilter` (TS) | all \| slow \| very_slow \| error |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
 | `TimeFilter` (TS) | 1h \| 6h \| 24h \| 7d \| custom |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
 | `CacheFreshness` (TS) | fresh \| stale \| missing |  | `src/pages/catalogo-spot/useSpotCatalog.ts` |
+| `FiltroPagamentoEspelho` (TS) | todos \| pago \| pendente |  | `src/pages/catalogo-xbz/xbzEspelho.ts` |
 | `PagamentoStatus` (TS) | pago \| pendente \| desconhecido |  | `src/pages/catalogo-xbz/xbzHelpers.ts` |
 | `XBZ_PERIODOS` (TS) | { value: 1, label: 'Recente (~2 meses)' }, { value: 2, label: 'Médio (~3 meses)' }, { value: 3, label: 'Longo (~6 meses)' }, |  | `src/pages/catalogo-xbz/xbzHelpers.ts` |
 | `XBZ_FILTROS_FINANCEIROS` (TS) | { value: 0, label: 'Todos' }, { value: 2, label: 'Somente pagos' }, { value: 3, label: 'Somente pendentes' }, |  | `src/pages/catalogo-xbz/xbzHelpers.ts` |
 | `XbzNetworkLevel` (TS) | collecting \| below \| warning \| healthy |  | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |
 | `XbzTrendDirection` (TS) | unknown \| degrading \| stable \| improving |  | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
+| `AcaoOrcamento` (TS) | criado \| alterado \| removido \| desconhecida |  | `src/pages/compliance/budgetAudit.ts` |
+| `CAMPOS_VALOR` (TS) | 'valor_total', 'valor_comprometido', 'valor_utilizado' |  | `src/pages/compliance/budgetAudit.ts` |
 | `MotivoConciliacao` (TS) | vinculo-unico \| sem-candidato \| valor-em-outro-fornecedor \| ambiguo \| fornecedor-desconhecido |  | `src/pages/documentos/conciliacaoFiscal.ts` |
 | `ModoAoExistir` (TS) | atualizar \| ignorar |  | `src/pages/documentos/persistenciaFiscal.ts` |
+| `AcaoTrilha` (TS) | INSERT \| UPDATE \| DELETE \| OUTRA |  | `src/pages/pagamentos/trilhaFinanceira.ts` |
 | `SaudeDoPrazoStatus` (TS) | entregue \| atrasado \| critico \| atencao \| no_prazo \| sem_prazo |  | `src/pages/pedidos/pedidosHelpers.ts` |
 | `AuditActionType` (TS) | create \| update \| delete \| view \| export \| login \| logout \| approve \| reject \| cancel |  | `src/services/auditTypes.ts` |
 | `AuditEntityType` (TS) | solicitacao \| cotacao \| pedido \| pagamento \| fornecedor \| usuario \| configuracao \| relatorio |  | `src/services/auditTypes.ts` |
@@ -261,7 +270,6 @@
 | status | valor `decidida` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
 | status | valor `atualizado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx`<br>`escreve:src/pages/documentos/persistenciaFiscal.ts` |
 | status | valor `ignorado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx`<br>`escreve:src/pages/documentos/persistenciaFiscal.ts` |
-| status | valor `criado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/documentos/persistenciaFiscal.ts` |
 | status | valor `NON_COMPLIANT` para `overall_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auditoria/RlsCompliancePanel.tsx` |
 | status | valor `COMPLIANT` para `overall_status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/services/rlsAuditService.ts` |
 | status | valor `encontrado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/BuscaAutomatica.tsx`<br>`escreve:src/components/compras/BuscaAutomatica.tsx`<br>`escreve:src/pages/cotacao/cotacaoHelpers.ts` |
@@ -283,7 +291,6 @@
 | status | valor `current` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/StatusTimeline.tsx`<br>`compara:src/components/ui/indicators/StepAndHealth.tsx` |
 | status | valor `applied` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/contract/ContractDetailsTabs.tsx`<br>`compara:supabase/functions/generate-contract-pdf/index.ts` |
 | status | valor `scheduled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts`<br>`escreve:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
-| status | valor `todos` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/pagamentos/PagamentoAdvancedFilters.tsx`<br>`compara:src/features/cotacoes/hooks/useCotacoes.ts`<br>`compara:src/features/pedidos/hooks/usePedidos.ts`<br>`compara:src/hooks/useDevolucoes.ts` |
 | status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx`<br>`escreve:src/components/ui/indicators/MiscIndicators.tsx` |
 | status | valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx` |
 | status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/StepAndHealth.tsx` |
@@ -310,6 +317,7 @@
 | status | valor `denied` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/FiscalDashboard.tsx` |
 | status | valor `suppressed_dedup` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/HealthDashboard.tsx`<br>`escreve:supabase/functions/alert-dispatcher/index.ts` |
 | status | valor `auto_resolved` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/HealthDashboard.tsx` |
+| status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/catalogo-xbz/xbzEspelho.ts` |
 | status | valor `recebida_fornecedor` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/devolucoes/DevolucoesModals.tsx` |
 | status | valor `reposicao_enviada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/devolucoes/DevolucoesModals.tsx` |
 | status | valor `validada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx`<br>`escreve:src/pages/documentos/DocumentosFiscais.tsx` |
@@ -318,6 +326,7 @@
 | status | valor `publicada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`escreve:src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
 | status | valor `encerrada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`escreve:src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
 | status | valor `rascunho` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`escreve:supabase/functions/punchout-receive/solicitation.ts` |
+| status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/pagamentos/trilhaFinanceira.ts` |
 | status | valor `sugerido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/recompra/RecompraInteligente.tsx`<br>`filtra:src/pages/recompra/RecompraInteligente.tsx` |
 | status | valor `descartado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/recompra/RecompraInteligente.tsx` |
 | status | valor `aceito` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/recompra/RecompraInteligente.tsx` |

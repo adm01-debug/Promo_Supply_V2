@@ -6,7 +6,7 @@
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 47,
-  "lazy": 77
+  "lazy": 79
  },
  "urls": [
   {
@@ -375,12 +375,14 @@
    "tabelas": [
     "active_sessions",
     "alert_subscriptions",
+    "cron_heartbeats",
     "health_scan_runs",
     "profiles",
     "system_alerts",
     "user_roles",
     "user_tenants",
-    "v_system_health_overview"
+    "v_system_health_overview",
+    "webhook_events"
    ],
    "rpcs": [
     "admin_scan_runs_sla_status",
@@ -398,7 +400,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -1192,7 +1194,8 @@
     "current_tenant_id",
     "generate_sequential_number",
     "get_compras_dashboard_metrics",
-    "get_compras_sla_metrics"
+    "get_compras_sla_metrics",
+    "get_dashboard_kpis"
    ],
    "edges": [
     "ai-demand-prediction",
@@ -1204,7 +1207,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -2045,6 +2048,7 @@
     "blocked_ips",
     "geo_access_logs",
     "geo_settings",
+    "health_scan_runs",
     "ip_whitelist",
     "login_attempts",
     "mfa_settings",
@@ -2056,6 +2060,7 @@
     "push_subscriptions",
     "rate_limit_logs",
     "role_permissions",
+    "secret_rotation_schedule",
     "security_logs",
     "user_roles",
     "user_tenants",
@@ -2077,7 +2082,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -2803,6 +2808,7 @@
   "InstallReportHelp": "src/components/admin/InstallReportHelp.tsx",
   "InstallReportPanel": "src/components/admin/InstallReportPanel.tsx",
   "KanbanWorkflow": "src/pages/kanban/KanbanWorkflow.tsx",
+  "KpiSeriesPanel": "src/components/compras/KpiSeriesPanel.tsx",
   "KraljicMatrix": "src/components/compras/executive/KraljicMatrix.tsx",
   "Licitacoes": "src/pages/licitacoes/Licitacoes.tsx",
   "NegociacaoIA": "src/pages/negociacao-ia/NegociacaoIA.tsx",
@@ -2837,6 +2843,7 @@
   "SupplierPerformance": "src/pages/fornecedores/SupplierPerformance.tsx",
   "SupplierRankingPanel": "src/components/compras/SupplierRankingPanel.tsx",
   "TrendAnalysisCharts": "src/components/compras/TrendAnalysisCharts.tsx",
+  "TrilhaFinanceiraPanel": "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
   "VisualComparadorChartsHarness": "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
   "WorkflowDesigner": "src/pages/admin/WorkflowAdmin.tsx",
   "XbzNetworkPanelHarness": "src/pages/dev/XbzNetworkPanelHarness.tsx"

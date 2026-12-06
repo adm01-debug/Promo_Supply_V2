@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 416,
+ "migrations": 417,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2420,6 +2420,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_approval_delegations_delegado_id",
+     "colunas": "delegado_id",
+     "unico": false
+    },
+    {
      "nome": "idx_approval_delegations_org",
      "colunas": "organization_id",
      "unico": false
@@ -2662,6 +2667,11 @@
      "unico": false
     },
     {
+     "nome": "idx_approval_history_usuario_id",
+     "colunas": "usuario_id",
+     "unico": false
+    },
+    {
      "nome": "idx_approval_history_workflow_id",
      "colunas": "workflow_id",
      "unico": false
@@ -2887,6 +2897,11 @@
      "unico": false
     },
     {
+     "nome": "idx_approval_rules_escalacao_para",
+     "colunas": "escalacao_para",
+     "unico": false
+    },
+    {
      "nome": "idx_approval_rules_org",
      "colunas": "organization_id",
      "unico": false
@@ -3087,6 +3102,16 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_approval_steps_aprovador_efetivo_id",
+     "colunas": "aprovador_efetivo_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_approval_steps_aprovador_id",
+     "colunas": "aprovador_id",
+     "unico": false
+    },
     {
      "nome": "idx_approval_steps_delegacao_id",
      "colunas": "delegacao_id",
@@ -4025,11 +4050,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "budget_transactions": {
    "colunas": {
@@ -6359,11 +6384,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "cron_watchdog_seen": {
    "colunas": {
@@ -7528,6 +7553,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_devolucoes_aprovador_id",
+     "colunas": "aprovador_id",
+     "unico": false
+    },
+    {
      "nome": "idx_devolucoes_fornecedor",
      "colunas": "fornecedor_id",
      "unico": false
@@ -7535,6 +7565,11 @@
     {
      "nome": "idx_devolucoes_pedido",
      "colunas": "pedido_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_devolucoes_solicitante_id",
+     "colunas": "solicitante_id",
      "unico": false
     },
     {
@@ -7663,6 +7698,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_entity_versions_changed_by",
+     "colunas": "changed_by",
+     "unico": false
+    },
     {
      "nome": "idx_versions_date",
      "colunas": "changed_at DESC",
@@ -8576,11 +8616,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "fiscal_documents": {
    "colunas": {
@@ -9763,7 +9803,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "health-dashboard"
    ],
@@ -10592,6 +10632,11 @@
     {
      "nome": "idx_licitacoes_organization_id",
      "colunas": "organization_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_licitacoes_responsavel_id",
+     "colunas": "responsavel_id",
      "unico": false
     },
     {
@@ -13477,7 +13522,7 @@
      "display_name"
     ]
    },
-   "usada_no_front": 13,
+   "usada_no_front": 15,
    "usada_em_edges": [
     "_shared",
     "check-cotacao-followup",
@@ -14453,6 +14498,11 @@
      "unico": false
     },
     {
+     "nome": "idx_receiving_checklists_inspector_id",
+     "colunas": "inspector_id",
+     "unico": false
+    },
+    {
      "nome": "idx_receiving_checklists_pedido_id",
      "colunas": "pedido_id",
      "unico": false
@@ -15305,13 +15355,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_secret_rotation_maintain"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "security_definer_baseline": {
    "colunas": {
@@ -15532,6 +15582,49 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "signature_records": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_signature_records_signed_by",
+     "colunas": "signed_by",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": null,
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "signature_requests": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_signature_requests_contract_id",
+     "colunas": "contract_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_signature_requests_requested_by",
+     "colunas": "requested_by",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": null,
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "solicitacoes": {
    "colunas": {
@@ -18933,7 +19026,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "alert-dispatcher",
     "health-dashboard",
@@ -20571,7 +20664,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "_shared"
    ],
@@ -22510,7 +22603,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "xbz-sync-pedidos"
    ],
@@ -22618,6 +22711,11 @@
    "nome": "get_cost_center_performance_report",
    "definida": true,
    "usada_em": 3
+  },
+  {
+   "nome": "get_dashboard_kpis",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "get_effective_approver",

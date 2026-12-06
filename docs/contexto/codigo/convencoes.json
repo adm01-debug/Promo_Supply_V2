@@ -8,8 +8,8 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (216)",
-   "src/pages (80)",
+   "src/components (218)",
+   "src/pages (85)",
    "src/features (33)"
   ],
   "hooks": [
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (314)",
+   "co-localizado (__tests__) (325)",
    "co-localizado (*.test) (51)",
    "outro (49)"
   ],
@@ -40,7 +40,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (84%)",
+  "componentes": "PascalCase (85%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (96%)",
   "edge_functions": "kebab-case (98%)",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (332)"
+  ".tsx (339)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(auditoria): painel que prova se a trilha de auditoria foi adulterada (#805)",
-   "fix(compras): tipo do envio no calendario vem do pedido, nao do indice da lista (#791)",
-   "fix(compras): drill-down dos graficos do historico abre com o mes clicado (#790)",
-   "feat(pedidos): aba de historico do pedido mostra eventos reais do banco (#789)",
-   "fix(kanban): alerta de prazo usa data de necessidade em vez da idade do card (#788)"
+   "fix(alertas): runbook dos 10 tipos de alerta que o banco gera (#822)",
+   "fix(alertas): sininho conta tambem os alertas HIGH, que sao os que o banco gera (#821)",
+   "feat(pagamentos): trilha de auditoria financeira ganha tela em Pagamentos (#820)",
+   "feat(admin): painel das rotinas automaticas do banco (cron) no Health Dashboard (#817)",
+   "feat(seguranca): calendario de rotacao de segredos na Central de Seguranca (#818)"
   ]
  },
  "pr_template": null,

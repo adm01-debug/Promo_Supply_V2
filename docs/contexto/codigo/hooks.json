@@ -331,7 +331,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 87,
+   "usado_por": 89,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -1080,7 +1080,7 @@
    "hooks_exportados": [
     "useCriticalAlertsBadge"
    ],
-   "linhas": 99,
+   "linhas": 104,
    "dominio": "hooks",
    "tabelas": [
     "system_alerts"
@@ -1098,7 +1098,7 @@
    "usado_por_arquivos": [
     "src/features/layout/components/AppSidebar.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDashboardFilters.ts",
@@ -2502,7 +2502,7 @@
    "hooks_exportados": [
     "useDashboardLayoutStore"
    ],
-   "linhas": 169,
+   "linhas": 183,
    "dominio": "stores",
    "tabelas": [
     "dashboard_layouts"

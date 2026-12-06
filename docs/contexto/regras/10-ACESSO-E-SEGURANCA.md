@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c7f02280b4` · branch `main` · 2026-12-06 05:19 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `fa9c392f0b` · branch `main` · 2026-12-06 06:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -184,7 +184,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = nenhuma migration do repo liga ou desliga RLS nessa tabela (ex.: tabela conhecida só pelo arquivo de tipos) — NÃO VERIFICADO; política listada numa linha `não encontrado` só vale se o RLS estiver ligado no banco real.
 
-## Onde o RLS é IGNORADO (service_role) — 60 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 62 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -198,8 +198,10 @@
 - `scripts/rls-audit.ts`
 - `scripts/supabase_snapshot/snapshot.py`
 - `scripts/supabase_snapshot/test_snapshot.py`
+- `src/components/security/__tests__/secretRotation.test.ts`
 - `src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx`
 - `src/hooks/useApprovalWorkflow.ts`
+- `src/pages/admin/cronHeartbeats.ts`
 - `src/tests/integration/supabase-db.test.ts`
 - `src/tests/security/leilao-reverso-trava-no-banco.test.ts`
 - `supabase/functions/_shared/idempotency.ts`
