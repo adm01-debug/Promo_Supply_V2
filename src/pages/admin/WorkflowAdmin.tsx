@@ -295,20 +295,22 @@ const WorkflowAdmin = () => {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Violações Bloqueadas</CardTitle>
+            <CardTitle className="text-sm font-medium">Workflows Travados</CardTitle>
             <AlertTriangle className="h-4 w-4 text-red-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">0</div>
+            <div className="text-2xl font-bold">{totalAbertas ?? "—"}</div>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">SLA de Aprovação</CardTitle>
+            <CardTitle className="text-sm font-medium">Mais Antiga em Aberto</CardTitle>
             <CheckCircle2 className="h-4 w-4 text-purple-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">--</div>
+            <div className="text-2xl font-bold">
+              {linhasInstancias.length > 0 ? desde(linhasInstancias[0].started_at) : "—"}
+            </div>
           </CardContent>
         </Card>
       </div>
