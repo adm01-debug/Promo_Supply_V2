@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, lazy, Suspense } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -40,6 +40,10 @@ import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
 import { PRIMEIRA_PAGINA, TETO_LISTA_SEM_PAGINACAO, avisoDeTeto } from '@/lib/paginacao';
+import { useAuth } from '@/features/auth';
+// Carregada so quando a aba abre: o painel fala direto com o Supabase e nao deve
+// entrar no bundle de quem nunca ve a trilha.
+const TrilhaFinanceiraPanel = lazy(() => import('./TrilhaFinanceiraPanel'));
 
 const Pagamentos = () => {
   const [filters, setFilters] = useState<PagamentoFiltersState>(INITIAL_FILTERS);
@@ -53,6 +57,11 @@ const Pagamentos = () => {
   // Reset bulk selection when the visible list changes so the "select all"
   // checkbox doesn't compare counts across tabs.
   useEffect(() => { setSelectedIds([]); }, [activeTab]);
+
+  // A trilha de auditoria financeira so e legivel por admin/coordinator: a policy
+  // "Admins can view all audit logs" em public.financial_audit_logs exige esse papel.
+  const { hasRole } = useAuth();
+  const podeVerTrilha = hasRole(['admin', 'coordinator']);
 
   const isMobile = useIsMobile();
   const { empresaIds } = useEmpresaFilter();
@@ -216,6 +225,11 @@ const Pagamentos = () => {
                 <TabsTrigger value="cancelados" className="rounded-xl px-8 font-black uppercase text-[10px] tracking-widest data-[state=active]:bg-background data-[state=active]:shadow-lg">
                   CANCELADOS ({pagamentosCancelados.length})
                 </TabsTrigger>
+                {podeVerTrilha && (
+                  <TabsTrigger value="auditoria" className="rounded-xl px-8 font-black uppercase text-[10px] tracking-widest data-[state=active]:bg-background data-[state=active]:shadow-lg">
+                    AUDITORIA
+                  </TabsTrigger>
+                )}
               </TabsList>
               
               {selectedIds.length > 0 && (
@@ -225,6 +239,11 @@ const Pagamentos = () => {
               )}
             </div>
 
+            {activeTab === 'auditoria' && podeVerTrilha ? (
+              <Suspense fallback={<TableSkeleton rows={5} />}>
+                <TrilhaFinanceiraPanel />
+              </Suspense>
+            ) : (
             <Card className="rounded-[2rem] border-border/40 bg-card/30 backdrop-blur-sm overflow-hidden shadow-2xl">
               <TooltipProvider>
                 <Table>
@@ -301,6 +320,7 @@ const Pagamentos = () => {
                 </Table>
               </TooltipProvider>
             </Card>
+            )}
           </Tabs>
         </div>
       </ElitePageWrapper>
