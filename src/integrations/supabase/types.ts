@@ -6796,99 +6796,6 @@ export type Database = {
           },
         ]
       }
-      signature_records: {
-        Row: {
-          content_sha256: string
-          created_at: string
-          id: string
-          ip_address: string | null
-          request_id: string
-          signature_png: string
-          signed_by: string | null
-          signer_email: string | null
-          signer_name: string | null
-          tenant_id: string
-          user_agent: string | null
-        }
-        Insert: {
-          content_sha256: string
-          created_at?: string
-          id?: string
-          ip_address?: string | null
-          request_id: string
-          signature_png: string
-          signed_by?: string | null
-          signer_email?: string | null
-          signer_name?: string | null
-          tenant_id: string
-          user_agent?: string | null
-        }
-        Update: {
-          content_sha256?: string
-          created_at?: string
-          id?: string
-          ip_address?: string | null
-          request_id?: string
-          signature_png?: string
-          signed_by?: string | null
-          signer_email?: string | null
-          signer_name?: string | null
-          tenant_id?: string
-          user_agent?: string | null
-        }
-        Relationships: []
-      }
-      signature_requests: {
-        Row: {
-          contract_id: string | null
-          created_at: string
-          document_name: string
-          document_type: string
-          expires_at: string
-          id: string
-          message: string | null
-          requested_by: string | null
-          signed_at: string | null
-          signer_email: string
-          signer_name: string | null
-          status: string
-          tenant_id: string
-          updated_at: string
-        }
-        Insert: {
-          contract_id?: string | null
-          created_at?: string
-          document_name: string
-          document_type?: string
-          expires_at?: string
-          id?: string
-          message?: string | null
-          requested_by?: string | null
-          signed_at?: string | null
-          signer_email: string
-          signer_name?: string | null
-          status?: string
-          tenant_id: string
-          updated_at?: string
-        }
-        Update: {
-          contract_id?: string | null
-          created_at?: string
-          document_name?: string
-          document_type?: string
-          expires_at?: string
-          id?: string
-          message?: string | null
-          requested_by?: string | null
-          signed_at?: string | null
-          signer_email?: string
-          signer_name?: string | null
-          status?: string
-          tenant_id?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
       spot_api_sync_log: {
         Row: {
           action: string | null
@@ -8894,29 +8801,6 @@ export type Database = {
           archived_partition: string
           moved_rows: number
         }[]
-      }
-      assinar_documento: {
-        Args: {
-          p_content_sha256: string
-          p_ip?: string
-          p_request_id: string
-          p_signature_png: string
-          p_signer_name?: string
-          p_user_agent?: string
-        }
-        Returns: string
-      }
-      audit_log_conteudo_canonico: {
-        Args: {
-          r: Omit<
-            Database["public"]["Tables"]["audit_logs"]["Row"],
-            Database["public"]["Tables"]["audit_logs"]["ComputedFields"]
-          >
-        }
-        Returns: string
-      }
-      audit_rls_policies: {
-        Args: Record<PropertyKey, never>
         Returns: {
           check_expression: string
           cmd: string
