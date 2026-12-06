@@ -385,6 +385,19 @@ const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
       "Aplicar o suggested_sql em migration, uma tabela por vez, e conferir depois que o DELETE do pai faz o que foi decidido.",
     ],
   },
+  db_missing_pk_or_replica_identity: {
+    title: "Tabela sem chave primaria utilizavel",
+    symptom:
+      "public.scan_tables_without_pk() varreu as tabelas permanentes de public e achou tabela sem chave primaria, ou com REPLICA IDENTITY quebrada (NOTHING, DEFAULT sem PK, ou apontando para indice invalido). CRITICAL quando a tabela esta numa publicacao de replicacao, quando a identity e' NOTHING ou quando passa de 1 milhao de linhas; HIGH nos outros casos. metadata traz table_name, finding, estimated_rows, replica_identity, in_publication e o fix_sql.",
+    impact:
+      "Sem chave primaria nao existe 'esta linha': editar ou excluir um registro pela tela pode pegar a linha errada ou nao pegar nenhuma, e duplicata entra sem ninguem barrar. Se a tabela estiver em replicacao, o UPDATE e o DELETE nem chegam ao destino - o relatorio fica desatualizado sem erro na tela.",
+    steps: [
+      "Olhar table_name e finding no metadata: tabela nova criada por migration sem PK e' o caso comum, e o conserto e' na migration.",
+      "Antes de aplicar o fix_sql de no_primary_key, conferir se a tabela ja tem coluna que identifica a linha (um id, um par de colunas unico): usar ela em vez de criar um id novo.",
+      "Se houver duplicata, o ADD PRIMARY KEY falha - limpar a duplicata primeiro, com o dono decidindo qual linha fica.",
+      "Tabela em publicacao (in_publication=true) e' prioridade: ate ela ter identity valida, alteracao nela nao replica.",
+    ],
+  },
 };
 
 // Os 8 runbooks acima nasceram com chaves que nenhum scanner gera: o texto esta
