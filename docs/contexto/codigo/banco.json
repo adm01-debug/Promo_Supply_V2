@@ -2691,7 +2691,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 6,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "check-approval-escalations",
     "escalate-solicitacao"

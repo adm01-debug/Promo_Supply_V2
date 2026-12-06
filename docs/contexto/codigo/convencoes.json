@@ -18,12 +18,12 @@
    "src/components (11)"
   ],
   "servicos_logica": [
-   "src/lib (35)",
+   "src/lib (37)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (310)",
+   "co-localizado (__tests__) (313)",
    "co-localizado (*.test) (51)",
    "outro (49)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "compras: historico de precos sem confianca inventada e sem rotulo de IA (#784)",
-   "fix(compras): lead time do clima de compras mede tempo real de conclusao (#783)",
-   "fix(pedidos): tira o contador e o rotulo inventados do cabecalho (#782)",
-   "fix(compras): matriz de risco para de inventar nota e pontualidade (#781)",
-   "fix(dashboard): botao notificar dos itens urgentes avisa o comprador de verdade (#779)"
+   "fix(compras): tipo do envio no calendario vem do pedido, nao do indice da lista (#791)",
+   "fix(compras): drill-down dos graficos do historico abre com o mes clicado (#790)",
+   "feat(pedidos): aba de historico do pedido mostra eventos reais do banco (#789)",
+   "fix(kanban): alerta de prazo usa data de necessidade em vez da idade do card (#788)",
+   "feat(contratos): botao editar abre o modal de contrato e badge conta so ativos (#787)"
   ]
  },
  "pr_template": null,

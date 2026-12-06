@@ -421,7 +421,7 @@
    "modulo": "components/compras",
    "arquivos": 107,
    "testes": 52,
-   "linhas": 27272,
+   "linhas": 27275,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -672,6 +672,7 @@
    "importado_por_outros_modulos": [
     "components/pagamentos",
     "hooks",
+    "lib",
     "pages/acompanhamento",
     "pages/aprovacoes",
     "pages/buyer",
@@ -2486,7 +2487,7 @@
    "modulo": "hooks",
    "arquivos": 65,
    "testes": 0,
-   "linhas": 12864,
+   "linhas": 12866,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3104,9 +3105,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 35,
+   "arquivos": 37,
    "testes": 0,
-   "linhas": 3300,
+   "linhas": 3363,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3374,6 +3375,7 @@
     "stores"
    ],
    "depende_de_modulos": [
+    "components/compras",
     "hooks",
     "integrations/supabase",
     "pages/acompanhamento",
@@ -3410,7 +3412,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 39,
+   "testes": 41,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -4407,7 +4409,7 @@
    "modulo": "pages/contratos",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 291,
+   "linhas": 303,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5154,9 +5156,9 @@
   },
   {
    "modulo": "pages/historico",
-   "arquivos": 7,
-   "testes": 5,
-   "linhas": 1367,
+   "arquivos": 8,
+   "testes": 6,
+   "linhas": 1416,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5232,7 +5234,7 @@
    "modulo": "pages/kanban",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 238,
+   "linhas": 235,
    "itens_menu": [
     "Kanban"
    ],
@@ -5292,7 +5294,6 @@
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
-    "date-fns",
     "lucide-react",
     "react-router-dom"
    ]
@@ -5460,7 +5461,7 @@
    "modulo": "pages/orcamentos",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 342,
+   "linhas": 423,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5625,7 +5626,7 @@
    "modulo": "pages/pedidos",
    "arquivos": 4,
    "testes": 6,
-   "linhas": 1151,
+   "linhas": 1223,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5655,6 +5656,7 @@
    ],
    "tabelas": [
     "active_sessions",
+    "approval_history",
     "audit_logs",
     "cotacoes",
     "creditos_fornecedor",
@@ -5692,6 +5694,7 @@
    "diretos": {
     "edges": [],
     "tabelas": [
+     "approval_history",
      "cotacoes",
      "notifications",
      "pedido_itens"

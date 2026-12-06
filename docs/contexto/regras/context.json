@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "890f40982c17cde027266269d36e89cffc500b28",
+  "sha": "10068f9aceb4dce25e3f59ace1d0701dfea09d30",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 01:38 UTC",
-  "files_total": 1759,
-  "code_files": 1582,
-  "code_lines": 256659,
+  "generated_at": "2026-12-06 03:07 UTC",
+  "files_total": 1765,
+  "code_files": 1588,
+  "code_lines": 257046,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7eb1b701f9b64716",
+ "facts_hash": "d655607dbdd965d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,8 +277,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 510,
-   ".tsx": 498,
+   ".ts": 515,
+   ".tsx": 499,
    ".sql": 495,
    ".mjs": 71,
    ".py": 5,
@@ -35458,7 +35458,7 @@
   {
    "module": "src/components",
    "files": 313,
-   "lines": 56228,
+   "lines": 56231,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -36088,7 +36088,7 @@
   {
    "module": "src/hooks",
    "files": 119,
-   "lines": 20598,
+   "lines": 20600,
    "tables": [
     "active_sessions",
     "allowed_countries",
@@ -36362,8 +36362,8 @@
   },
   {
    "module": "src/lib",
-   "files": 75,
-   "lines": 8678,
+   "files": 79,
+   "lines": 8798,
    "tables": [
     "profiles"
    ],
@@ -36372,6 +36372,7 @@
     "creditoFornecedor.ts: CreditoAtual, CreditoAbatido, calcularAbatimentoCredito, statusAlvoAbatimento, statusAbatimentoAlcancavel, mensagemAbatimentoBloqueado",
     "dateUtils.ts: parseLocalDate, formatDateBR",
     "dbMapping.ts: nullToUndefined, undefinedToNull, nullishOr, nullishStr, nullishNum, nullishBool",
+    "deliveryType.ts: resolveDeliveryType",
     "exportData.ts: exportToCSV, pedidoColumns, solicitacaoColumns, fornecedorColumns, cotacaoColumns, pagamentoColumns",
     "feedbackToast.ts: toast",
     "filterClearReporter.ts: FilterFieldDescriptor, ClearReport, buildClearReport, formatClearReportDescription",
@@ -36380,6 +36381,7 @@
     "imageCompression.ts: CompressionOptions, CompressedImage, supportsWebP, compressImage, compressImages, getCompressedPreviewUrl",
     "invokeEdge.ts: MENSAGEM_EDGE_PADRAO, mensagemDeErroDaEdge",
     "janelaAnalitica.ts: JANELA_ANALITICA_MESES, inicioDaJanelaAnalitica",
+    "kanbanSla.ts: KanbanSlaStatus, HORAS_ATENCAO_POR_IDADE, HORAS_CRITICO_POR_IDADE, statusSlacanban",
     "logger.ts: hashIdentifier, sanitizeContextDeep, logger",
     "mfaSessao.ts: sessaoExigeSegundoFator",
     "negotiationOutreach.ts: SugestaoNegociacao, ContextoNegociacao, normalizarTelefone, buildWhatsAppText, buildEmailAssunto, buildEmailCorpo",
@@ -36429,6 +36431,7 @@
     "vitest"
    ],
    "imports_modules": [
+    "src/components",
     "src/hooks",
     "src/integrations",
     "src/types"
@@ -36438,6 +36441,7 @@
     "src/lib/creditoFornecedor.ts",
     "src/lib/dateUtils.ts",
     "src/lib/dbMapping.ts",
+    "src/lib/deliveryType.ts",
     "src/lib/exportData.ts",
     "src/lib/feedbackToast.ts",
     "src/lib/filterClearReporter.ts",
@@ -36446,6 +36450,7 @@
     "src/lib/imageCompression.ts",
     "src/lib/invokeEdge.ts",
     "src/lib/janelaAnalitica.ts",
+    "src/lib/kanbanSla.ts",
     "src/lib/logger.ts",
     "src/lib/mfaSessao.ts",
     "src/lib/negotiationOutreach.ts",
@@ -36472,6 +36477,7 @@
     "src/lib/__tests__/clearFiltersShortcut.test.ts",
     "src/lib/__tests__/creditoFornecedor.test.ts",
     "src/lib/__tests__/dbMapping.test.ts",
+    "src/lib/__tests__/deliveryType.test.ts",
     "src/lib/__tests__/exportData.csv.test.ts",
     "src/lib/__tests__/exportData.test.ts",
     "src/lib/__tests__/feedbackToast.test.ts",
@@ -36481,6 +36487,7 @@
     "src/lib/__tests__/imageCompression.test.ts",
     "src/lib/__tests__/invokeEdge.test.ts",
     "src/lib/__tests__/janelaAnalitica.test.ts",
+    "src/lib/__tests__/kanbanSla.test.ts",
     "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
     "src/lib/__tests__/logger.fuzz.test.ts",
     "src/lib/__tests__/logger.test.ts",
@@ -36513,10 +36520,11 @@
   },
   {
    "module": "src/pages",
-   "files": 189,
-   "lines": 42218,
+   "files": 191,
+   "lines": 42480,
    "tables": [
     "alert_subscriptions",
+    "approval_history",
     "categorias",
     "contracts",
     "cost_centers",
@@ -37417,6 +37425,7 @@
      "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useApprovalHistory.ts",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
      "src/tests/integration/supabase-db.test.ts"
     ]
    },
@@ -38953,6 +38962,7 @@
    "approval_history": [
     "acao",
     "created_at",
+    "detalhes",
     "id",
     "solicitacao_id",
     "usuario_nome",
@@ -39323,6 +39333,7 @@
     "solicitacao_id",
     "status",
     "tenant_id",
+    "transportadora",
     "updated_at",
     "valor_frete",
     "valor_total"
@@ -41237,6 +41248,11 @@
     "file": "src/hooks/useWorkflowDLQ.ts",
     "name": "WorkflowDLQOperationType",
     "values": "create_workflow | approve_step | reject_step | escalate"
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "name": "KanbanSlaStatus",
+    "values": "ok | warning | critical"
    },
    {
     "file": "src/lib/storageFiles.ts",
@@ -43298,6 +43314,10 @@
     "msg": "Fornecedor sem telefone cadastrado"
    },
    {
+    "file": "src/pages/orcamentos/Orcamentos.tsx",
+    "msg": "Preencha departamento, ano e valor total."
+   },
+   {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "msg": "Erro ao atualizar produção: "
    },
@@ -44618,6 +44638,22 @@
     "text": "2. Pior, e é correção de negócio: risco de fornecedor e histórico de preço"
    },
    {
+    "file": "src/lib/kanbanSla.ts",
+    "text": "* Prazo do card no Kanban de solicitacoes."
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "text": "* A regra antiga media a IDADE do card em horas e pintava de vermelho acima de"
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "text": "72h / amarelo acima de 48h, ignorando `data_necessidade` -- o unico prazo que o"
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "text": "com o prazo estourado, e um pedido sem urgencia esperando 4 dias ficava vermelho"
+   },
+   {
     "file": "src/lib/mfaSessao.ts",
     "text": "apenas e o app nao pode abrir."
    },
@@ -44836,6 +44872,10 @@
    {
     "file": "src/pages/kanban/KanbanWorkflow.tsx",
     "text": "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la."
+   },
+   {
+    "file": "src/pages/kanban/KanbanWorkflow.tsx",
+    "text": "A regra mora em `src/lib/kanbanSla.ts` (pura e testada): o alerta agora vem"
    },
    {
     "file": "src/pages/pagamentos/Pagamentos.tsx",
@@ -52310,6 +52350,21 @@
     "value": "12"
    },
    {
+    "file": "src/lib/kanbanSla.ts",
+    "name": "HORAS_ATENCAO_POR_IDADE",
+    "value": "48"
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "name": "HORAS_CRITICO_POR_IDADE",
+    "value": "72"
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "name": "HORAS_JANELA_DE_AVISO",
+    "value": "48"
+   },
+   {
     "file": "src/lib/logger.ts",
     "name": "TELEMETRY_BATCH_INTERVAL_MS",
     "value": "5_000"
@@ -56180,6 +56235,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/kanbanSla.ts",
+    "field": "status",
+    "value": "concluida",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "field": "status",
+    "value": "cancelada",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/performance.ts",
     "field": "type",
     "value": "largest-contentful-paint",
@@ -57329,18 +57396,6 @@
     "file": "src/pages/kanban/KanbanWorkflow.tsx",
     "field": "situacao",
     "value": "erro",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/kanban/KanbanWorkflow.tsx",
-    "field": "status",
-    "value": "concluida",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/kanban/KanbanWorkflow.tsx",
-    "field": "status",
-    "value": "cancelada",
     "kind": "compara"
    },
    {
@@ -69414,6 +69469,26 @@
     "name": "is the inverse of nullsToUndefined for null/undefined fields"
    },
    {
+    "file": "src/lib/__tests__/deliveryType.test.ts",
+    "name": "resolveDeliveryType"
+   },
+   {
+    "file": "src/lib/__tests__/deliveryType.test.ts",
+    "name": "sem transportadora e sem frete e retirada"
+   },
+   {
+    "file": "src/lib/__tests__/deliveryType.test.ts",
+    "name": "com transportadora e um item e entrega"
+   },
+   {
+    "file": "src/lib/__tests__/deliveryType.test.ts",
+    "name": "pedido com varios itens em envio unico e parcial"
+   },
+   {
+    "file": "src/lib/__tests__/deliveryType.test.ts",
+    "name": "independe da posicao do pedido na lista"
+   },
+   {
     "file": "src/lib/__tests__/exportData.csv.test.ts",
     "name": "exportToCSV — números sem formatter"
    },
@@ -70076,6 +70151,26 @@
    {
     "file": "src/lib/__tests__/janelaAnalitica.test.ts",
     "name": "devolve ISO, que e o formato que o filtro gte do Supabase espera"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.test.ts",
+    "name": "statusSlacanban"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.test.ts",
+    "name": "usa data_necessidade em vez da idade do card"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.test.ts",
+    "name": "avisa quando o prazo chega em ate 48h"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.test.ts",
+    "name": "sem data_necessidade cai na idade do card"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.test.ts",
+    "name": "ignora status encerrados e data invalida"
    },
    {
     "file": "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
@@ -74426,6 +74521,22 @@
     "name": "monta o SourcingHistoryConsole quando a aba e selecionada"
    },
    {
+    "file": "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
+    "name": "filterDrilldownByMonth"
+   },
+   {
+    "file": "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
+    "name": "filtra pelo mes e pelo produto clicados"
+   },
+   {
+    "file": "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
+    "name": "filtra pelo mes e pelo fornecedor clicados"
+   },
+   {
+    "file": "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
+    "name": "mes sem compras devolve lista vazia"
+   },
+   {
     "file": "src/pages/historico/__tests__/HistoricoCompras.kpiSla.test.tsx",
     "name": "HistoricoCompras — KPI SLA On-Time"
    },
@@ -74544,6 +74655,10 @@
    {
     "file": "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx",
     "name": "apaga quando o usuario confirma"
+   },
+   {
+    "file": "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx",
+    "name": "abre a edicao com os valores atuais e salva o novo valor"
    },
    {
     "file": "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",
@@ -88067,12 +88182,13 @@
       "compara:src/components/compras/PurchaseClimateWidget.tsx",
       "compara:src/components/compras/SolicitacaoCard.tsx",
       "compara:src/hooks/useDevolucoes.ts",
+      "compara:src/lib/kanbanSla.ts",
       "compara:src/pages/kanban/KanbanWorkflow.tsx",
       "escreve:src/pages/devolucoes/DevolucoesModals.tsx"
      ],
      "cancelada": [
       "compara:src/components/compras/PurchaseClimateWidget.tsx",
-      "compara:src/pages/kanban/KanbanWorkflow.tsx",
+      "compara:src/lib/kanbanSla.ts",
       "compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql",
       "compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql",
       "compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql",
@@ -98120,16 +98236,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `critical` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/compras/AdvancedProcurementKPIs.tsx",
-     "compara:src/components/compras/BuyerPerformanceAlerts.tsx",
-     "compara:src/components/compras/PendingApprovalsList.tsx",
-     "compara:src/components/compras/PurchaseClimateWidget.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `encontrado` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/compras/BuscaAutomatica.tsx",
@@ -98205,16 +98311,6 @@
     "where": [
      "compara:src/components/compras/PurchaseClimateWidget.tsx",
      "compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/compras/SLADistributionChart.tsx",
-     "compara:src/pages/admin/DependencyHealth.tsx",
-     "compara:src/pages/admin/ScanRunsSlaCard.tsx",
-     "compara:supabase/functions/external-db-bridge/index.ts"
     ]
    },
    {
@@ -106066,7 +106162,7 @@
   },
   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts": {
    "path": "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
-   "lines": 187,
+   "lines": 190,
    "exports": [
     "interface DeliveryEvent",
     "const statusConfig",
@@ -106098,6 +106194,8 @@
      "id",
      "numero",
      "status",
+     "transportadora",
+     "valor_frete",
      "valor_total"
     ],
     "fornecedores": [
@@ -114625,7 +114723,7 @@
   },
   "src/hooks/usePurchaseHistory.ts": {
    "path": "src/hooks/usePurchaseHistory.ts",
-   "lines": 422,
+   "lines": 424,
    "exports": [
     "interface PurchaseRecord",
     "interface ProductHistory",
@@ -116575,6 +116673,13 @@
     "function undefinedsToNull"
    ]
   },
+  "src/lib/deliveryType.ts": {
+   "path": "src/lib/deliveryType.ts",
+   "lines": 18,
+   "exports": [
+    "function resolveDeliveryType"
+   ]
+  },
   "src/lib/exportData.ts": {
    "path": "src/lib/exportData.ts",
    "lines": 152,
@@ -116715,6 +116820,54 @@
    ],
    "rule_comments": [
     "2. Pior, e é correção de negócio: risco de fornecedor e histórico de preço"
+   ]
+  },
+  "src/lib/kanbanSla.ts": {
+   "path": "src/lib/kanbanSla.ts",
+   "lines": 45,
+   "exports": [
+    "type KanbanSlaStatus",
+    "const HORAS_ATENCAO_POR_IDADE",
+    "const HORAS_CRITICO_POR_IDADE",
+    "function statusSlacanban"
+   ],
+   "enums": [
+    {
+     "name": "KanbanSlaStatus",
+     "values": "ok | warning | critical"
+    }
+   ],
+   "params": [
+    {
+     "name": "HORAS_ATENCAO_POR_IDADE",
+     "value": "48"
+    },
+    {
+     "name": "HORAS_CRITICO_POR_IDADE",
+     "value": "72"
+    },
+    {
+     "name": "HORAS_JANELA_DE_AVISO",
+     "value": "48"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "concluida",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelada",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Prazo do card no Kanban de solicitacoes.",
+    "* A regra antiga media a IDADE do card em horas e pintava de vermelho acima de",
+    "72h / amarelo acima de 48h, ignorando `data_necessidade` -- o unico prazo que o",
+    "com o prazo estourado, e um pedido sem urgencia esperando 4 dias ficava vermelho"
    ]
   },
   "src/lib/logger.ts": {
@@ -117384,6 +117537,18 @@
     "is the inverse of nullsToUndefined for null/undefined fields"
    ]
   },
+  "src/lib/__tests__/deliveryType.test.ts": {
+   "path": "src/lib/__tests__/deliveryType.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "resolveDeliveryType",
+    "sem transportadora e sem frete e retirada",
+    "com transportadora e um item e entrega",
+    "pedido com varios itens em envio unico e parcial",
+    "independe da posicao do pedido na lista"
+   ]
+  },
   "src/lib/__tests__/exportData.csv.test.ts": {
    "path": "src/lib/__tests__/exportData.csv.test.ts",
    "lines": 86,
@@ -117640,6 +117805,22 @@
     "nao estoura em 29 de fevereiro de ano bissexto",
     "nao altera a data recebida",
     "devolve ISO, que e o formato que o filtro gte do Supabase espera"
+   ]
+  },
+  "src/lib/__tests__/kanbanSla.test.ts": {
+   "path": "src/lib/__tests__/kanbanSla.test.ts",
+   "lines": 32,
+   "is_test": true,
+   "rule_comments": [
+    "card recente, mas prazo venceu",
+    "card antigo, mas prazo ainda longe: antes ficava vermelho so pela idade"
+   ],
+   "tests": [
+    "statusSlacanban",
+    "usa data_necessidade em vez da idade do card",
+    "avisa quando o prazo chega em ate 48h",
+    "sem data_necessidade cai na idade do card",
+    "ignora status encerrados e data invalida"
    ]
   },
   "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts": {
@@ -121023,7 +121204,7 @@
   },
   "src/pages/contratos/Contratos.tsx": {
    "path": "src/pages/contratos/Contratos.tsx",
-   "lines": 291,
+   "lines": 303,
    "exports": [
     "function Contratos"
    ],
@@ -122386,7 +122567,7 @@
   },
   "src/pages/historico/HistoricoCompras.tsx": {
    "path": "src/pages/historico/HistoricoCompras.tsx",
-   "lines": 427,
+   "lines": 442,
    "exports": [
     "default HistoricoCompras"
    ],
@@ -122428,7 +122609,7 @@
   },
   "src/pages/historico/HistoricoFornecedoresTab.tsx": {
    "path": "src/pages/historico/HistoricoFornecedoresTab.tsx",
-   "lines": 140,
+   "lines": 149,
    "exports": [
     "const HistoricoFornecedoresTab"
    ],
@@ -122452,7 +122633,7 @@
   },
   "src/pages/historico/HistoricoProdutosTab.tsx": {
    "path": "src/pages/historico/HistoricoProdutosTab.tsx",
-   "lines": 147,
+   "lines": 159,
    "exports": [
     "const HistoricoProdutosTab"
    ],
@@ -122521,6 +122702,13 @@
     }
    ]
   },
+  "src/pages/historico/drilldownFilter.ts": {
+   "path": "src/pages/historico/drilldownFilter.ts",
+   "lines": 13,
+   "exports": [
+    "function filterDrilldownByMonth"
+   ]
+  },
   "src/pages/historico/__tests__/HistoricoCompras.consoleTab.test.tsx": {
    "path": "src/pages/historico/__tests__/HistoricoCompras.consoleTab.test.tsx",
    "lines": 55,
@@ -122528,6 +122716,17 @@
    "tests": [
     "HistoricoCompras - aba Console de Sourcing",
     "monta o SourcingHistoryConsole quando a aba e selecionada"
+   ]
+  },
+  "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx": {
+   "path": "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "filterDrilldownByMonth",
+    "filtra pelo mes e pelo produto clicados",
+    "filtra pelo mes e pelo fornecedor clicados",
+    "mes sem compras devolve lista vazia"
    ]
   },
   "src/pages/historico/__tests__/HistoricoCompras.kpiSla.test.tsx": {
@@ -122582,7 +122781,7 @@
   },
   "src/pages/kanban/KanbanWorkflow.tsx": {
    "path": "src/pages/kanban/KanbanWorkflow.tsx",
-   "lines": 238,
+   "lines": 235,
    "exports": [
     "default KanbanWorkflow"
    ],
@@ -122643,21 +122842,12 @@
      "field": "status",
      "value": "concluida",
      "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "cancelada",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "concluida",
-     "kind": "compara"
     }
    ],
    "rule_comments": [
     "Aprovar e rejeitar passam pela regra unica de `decidirSolicitacao`, que manda",
-    "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la."
+    "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la.",
+    "A regra mora em `src/lib/kanbanSla.ts` (pura e testada): o alerta agora vem"
    ],
    "pagination": [
     "200"
@@ -122849,20 +123039,24 @@
   },
   "src/pages/orcamentos/Orcamentos.tsx": {
    "path": "src/pages/orcamentos/Orcamentos.tsx",
-   "lines": 342,
+   "lines": 423,
    "exports": [
     "default Orcamentos"
+   ],
+   "errors": [
+    "Preencha departamento, ano e valor total."
    ]
   },
   "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx": {
    "path": "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx",
-   "lines": 57,
+   "lines": 75,
    "is_test": true,
    "doc": "L02 (anexo-L01-L02-05): a lixeira do orcamento apagava no clique, sem confirmacao. Agora abre um dialogo e so chama o delete quando o usuario confirma.",
    "tests": [
     "Orcamentos - exclusao com confirmacao",
     "nao apaga no clique da lixeira e pede confirmacao",
-    "apaga quando o usuario confirma"
+    "apaga quando o usuario confirma",
+    "abre a edicao com os valores atuais e salva o novo valor"
    ]
   },
   "src/pages/pagamentos/Pagamentos.tsx": {
@@ -122956,7 +123150,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 568,
+   "lines": 640,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -122970,6 +123164,14 @@
     },
     {
      "table": "pedido_itens",
+     "op": "select"
+    },
+    {
+     "table": "pedido_itens",
+     "op": "select"
+    },
+    {
+     "table": "approval_history",
      "op": "select"
     },
     {
@@ -122987,8 +123189,18 @@
    ],
    "table_cols": {
     "pedido_itens": [
+     "descricao",
      "id",
-     "pedido_id"
+     "pedido_id",
+     "quantidade"
+    ],
+    "approval_history": [
+     "acao",
+     "created_at",
+     "detalhes",
+     "id",
+     "solicitacao_id",
+     "usuario_nome"
     ],
     "cotacoes": [
      "follow_up_status",
@@ -134489,10 +134701,85 @@
   }
  },
  "git": {
-  "sha": "890f40982c17cde027266269d36e89cffc500b28",
+  "sha": "10068f9aceb4dce25e3f59ace1d0701dfea09d30",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "10068f9",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(compras): tipo do envio no calendario vem do pedido, nao do indice da lista (#791)",
+    "files": [
+     "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
+     "src/lib/__tests__/deliveryType.test.ts",
+     "src/lib/deliveryType.ts"
+    ]
+   },
+   {
+    "sha": "9d09467",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(compras): drill-down dos graficos do historico abre com o mes clicado (#790)",
+    "files": [
+     "src/hooks/usePurchaseHistory.ts",
+     "src/pages/historico/HistoricoCompras.tsx",
+     "src/pages/historico/HistoricoFornecedoresTab.tsx",
+     "src/pages/historico/HistoricoProdutosTab.tsx",
+     "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
+     "src/pages/historico/drilldownFilter.ts"
+    ]
+   },
+   {
+    "sha": "ef612b5",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(pedidos): aba de historico do pedido mostra eventos reais do banco (#789)",
+    "files": [
+     "src/pages/pedidos/PedidoDetailsDialog.tsx"
+    ]
+   },
+   {
+    "sha": "7f28142",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(kanban): alerta de prazo usa data de necessidade em vez da idade do card (#788)",
+    "files": [
+     "src/lib/__tests__/kanbanSla.test.ts",
+     "src/lib/kanbanSla.ts",
+     "src/pages/kanban/KanbanWorkflow.tsx"
+    ]
+   },
+   {
+    "sha": "0670ed0",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(contratos): botao editar abre o modal de contrato e badge conta so ativos (#787)",
+    "files": [
+     "src/pages/contratos/Contratos.tsx"
+    ]
+   },
+   {
+    "sha": "761faf3",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(orcamentos): editar orcamento existente sem apagar e recriar (#786)",
+    "files": [
+     "src/hooks/useBudgetManagement.ts",
+     "src/pages/orcamentos/Orcamentos.tsx",
+     "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx"
+    ]
+   },
+   {
+    "sha": "9aa0e23",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(compras): remove rotulos de IA/elite das telas de sourcing (#785)",
+    "files": [
+     "src/components/compras/SourcingHistoryConsole.tsx",
+     "src/pages/historico/HistoricoSourcingTab.tsx"
+    ]
+   },
    {
     "sha": "890f409",
     "date": "2026-12-05",
@@ -134732,114 +135019,15 @@
      "src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts",
      "src/components/compras/price-comparator/priceComparatorHelpers.ts"
     ]
-   },
-   {
-    "sha": "3210bcb",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: sugestao estrategica de negociacao e comparador passam a gravar a cotacao vencedora (#745)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "src/components/compras/PriceComparator.tsx",
-     "src/pages/negociacao-ia/NegociacaoIA.tsx",
-     "src/pages/negociacao-ia/__tests__/estrategiaNegociacaoGrava.test.tsx"
-    ]
-   },
-   {
-    "sha": "50de047",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: variacao de preco do dashboard executivo passa a usar as cotacoes reais (#744)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "src/components/compras/executive/PriceVarianceAnalysis.tsx",
-     "src/hooks/__tests__/usePriceVariance.test.tsx",
-     "src/hooks/usePriceVariance.ts"
-    ]
-   },
-   {
-    "sha": "24b883d",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: lockout deixa de falhar aberto quando a RPC nao responde e e revalidado no login (#743)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "src/hooks/__tests__/useAccountLockout.test.tsx",
-     "src/hooks/useAccountLockout.ts",
-     "src/pages/auth/Auth.tsx",
-     "src/pages/auth/__tests__/Auth.destino.test.tsx",
-     "src/pages/auth/__tests__/Auth.mfa.test.tsx",
-     "src/pages/auth/__tests__/Auth.novaSenha.test.tsx"
-    ]
-   },
-   {
-    "sha": "d3a3900",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: pede confirmacao antes de excluir orcamento e trata periodo Anual (#742)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "src/pages/orcamentos/Orcamentos.tsx",
-     "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx"
-    ]
-   },
-   {
-    "sha": "fa6a8a6",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "chore: limpa imports mortos de 8 paginas e usa a transicao com reduced-motion (L01/HIG-07) (#740)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "docs/qa/baseline-orfaos-componentes.json",
-     "src/pages/catalogo-spot/CatalogoSpot.tsx",
-     "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
-     "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
-     "src/pages/licitacoes/Licitacoes.tsx",
-     "src/pages/orcamentos/Orcamentos.tsx",
-     "src/pages/portal-fornecedor/PortalFornecedor.tsx",
-     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
-     "src/pages/seguranca/Seguranca.tsx"
-    ]
-   },
-   {
-    "sha": "6120a60",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: busca avancada escapa o termo do usuario no ilike e filtra por empresa (#741)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "src/features/layout/components/AdvancedSearch.tsx",
-     "src/features/layout/components/__tests__/AdvancedSearch.atalho.test.tsx",
-     "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx"
-    ]
-   },
-   {
-    "sha": "045ff98",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix: admin nao entra em rota que exige papel de fornecedor (#739)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "src/features/auth/__tests__/useAuth.test.tsx",
-     "src/features/auth/hooks/useAuth.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/auditoria-revalidacao-2026-11-29.md",
-    8
-   ],
    [
     "AGENTS.md",
     4
    ],
    [
     "src/components/compras/PurchaseClimateWidget.tsx",
-    2
-   ],
-   [
-    "src/pages/negociacao-ia/NegociacaoIA.tsx",
     2
    ],
    [
@@ -134855,55 +135043,63 @@
     2
    ],
    [
-    "src/components/compras/PriceComparator.tsx",
-    2
-   ],
-   [
-    "src/pages/orcamentos/Orcamentos.tsx",
-    2
-   ],
-   [
-    "src/components/compras/PriceHistoryModal.tsx",
+    "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
     1
    ],
    [
-    "src/components/compras/price-history/priceHistoryHelpers.ts",
+    "src/lib/__tests__/deliveryType.test.ts",
     1
    ],
    [
-    "src/pages/pedidos/Pedidos.tsx",
+    "src/lib/deliveryType.ts",
     1
    ],
    [
-    "src/pages/pedidos/PedidosKPIs.tsx",
+    "src/hooks/usePurchaseHistory.ts",
     1
    ],
    [
-    "src/components/compras/RiskHeatMap.tsx",
+    "src/pages/historico/HistoricoCompras.tsx",
     1
    ],
    [
-    "src/components/compras/UrgentItemsList.tsx",
+    "src/pages/historico/HistoricoFornecedoresTab.tsx",
     1
    ],
    [
-    "src/pages/relatorios/Relatorios.tsx",
+    "src/pages/historico/HistoricoProdutosTab.tsx",
     1
    ],
    [
-    "src/pages/relatorios/RelatoriosCharts.tsx",
+    "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
     1
    ],
    [
-    "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
+    "src/pages/historico/drilldownFilter.ts",
     1
    ],
    [
-    "src/components/compras/VisualComparadorCotacoes.tsx",
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
     1
    ],
    [
-    "src/components/compras/__tests__/visualComparadorParecer.test.tsx",
+    "src/lib/__tests__/kanbanSla.test.ts",
+    1
+   ],
+   [
+    "src/lib/kanbanSla.ts",
+    1
+   ],
+   [
+    "src/pages/kanban/KanbanWorkflow.tsx",
+    1
+   ],
+   [
+    "src/pages/contratos/Contratos.tsx",
+    1
+   ],
+   [
+    "src/hooks/useBudgetManagement.ts",
     1
    ]
   ]

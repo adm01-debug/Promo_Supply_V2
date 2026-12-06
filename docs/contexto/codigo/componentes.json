@@ -4817,7 +4817,7 @@
     "Contratos"
    ],
    "export_default": "Contratos",
-   "linhas": 291,
+   "linhas": 303,
    "dominio": "pages/contratos",
    "hooks_locais": [],
    "tabelas": [
@@ -5039,7 +5039,7 @@
     "HistoricoCompras"
    ],
    "export_default": "HistoricoCompras",
-   "linhas": 427,
+   "linhas": 442,
    "dominio": "pages/historico",
    "hooks_locais": [
     "useAccountFilters",
@@ -5072,7 +5072,7 @@
     "HistoricoFornecedoresTab"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 149,
    "dominio": "pages/historico",
    "hooks_locais": [],
    "tabelas": [],
@@ -5103,7 +5103,7 @@
     "HistoricoProdutosTab"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 159,
    "dominio": "pages/historico",
    "hooks_locais": [],
    "tabelas": [],
@@ -5145,7 +5145,7 @@
     "KanbanWorkflow"
    ],
    "export_default": "KanbanWorkflow",
-   "linhas": 238,
+   "linhas": 235,
    "dominio": "pages/kanban",
    "hooks_locais": [
     "useAuth"
@@ -5234,7 +5234,7 @@
     "Orcamentos"
    ],
    "export_default": "Orcamentos",
-   "linhas": 342,
+   "linhas": 423,
    "dominio": "pages/orcamentos",
    "hooks_locais": [
     "useBudgetManagement",
@@ -5272,12 +5272,13 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 568,
+   "linhas": 640,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "usePedidos"
    ],
    "tabelas": [
+    "approval_history",
     "cotacoes",
     "notifications",
     "pedido_itens"

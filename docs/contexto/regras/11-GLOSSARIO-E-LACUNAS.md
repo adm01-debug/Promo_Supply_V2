@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `890f40982c` · branch `main` · 2026-12-06 01:38 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `10068f9ace` · branch `main` · 2026-12-06 03:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -201,6 +201,7 @@
 | `StatusEtapaAprovacao` (TS) | concluida \| atual \| pendente \| rejeitada \| pulada |  | `src/features/solicitacoes/fluxoAprovacao.ts` |
 | `FeedbackType` (TS) | success \| error \| warning \| info \| notification \| click \| approval \| rejection |  | `src/hooks/useFeedback.ts` |
 | `WorkflowDLQOperationType` (TS) | create_workflow \| approve_step \| reject_step \| escalate |  | `src/hooks/useWorkflowDLQ.ts` |
+| `KanbanSlaStatus` (TS) | ok \| warning \| critical |  | `src/lib/kanbanSla.ts` |
 | `PrivateBucket` (TS) | documentos \| comprovantes |  | `src/lib/storageFiles.ts` |
 | `SLAStatus` (TS) | atrasado \| critico \| atencao \| no_prazo \| entregue |  | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `SeverityFilter` (TS) | all \| slow \| very_slow \| error |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
@@ -255,7 +256,6 @@
 |---|---|---|
 | status | valor `NON_COMPLIANT` para `overall_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auditoria/RlsCompliancePanel.tsx` |
 | status | valor `COMPLIANT` para `overall_status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/services/rlsAuditService.ts` |
-| status | valor `critical` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/AdvancedProcurementKPIs.tsx`<br>`compara:src/components/compras/BuyerPerformanceAlerts.tsx`<br>`compara:src/components/compras/PendingApprovalsList.tsx`<br>`compara:src/components/compras/PurchaseClimateWidget.tsx` |
 | status | valor `encontrado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/BuscaAutomatica.tsx`<br>`escreve:src/components/compras/BuscaAutomatica.tsx`<br>`escreve:src/pages/cotacao/cotacaoHelpers.ts` |
 | status | valor `idle` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/BuscaAutomatica.tsx`<br>`escreve:src/components/compras/BuscaAutomatica.tsx` |
 | status | valor `searching` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/BuscaAutomatica.tsx` |
@@ -266,7 +266,6 @@
 | status | valor `overdue` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/PendingApprovalsList.tsx`<br>`escreve:src/components/compras/pending-approvals/pendingApprovalsData.ts` |
 | status | valor `upcoming` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/StatusTimeline.tsx`<br>`escreve:src/components/compras/ProductionRoutingEngine.tsx`<br>`escreve:src/components/compras/StatusTimeline.tsx` |
 | status | valor `recebido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/PurchaseClimateWidget.tsx`<br>`compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
-| status | valor `ok` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/SLADistributionChart.tsx`<br>`compara:src/pages/admin/DependencyHealth.tsx`<br>`compara:src/pages/admin/ScanRunsSlaCard.tsx`<br>`compara:supabase/functions/external-db-bridge/index.ts` |
 | status | valor `ENTREGUE` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/SolicitacaoCard.tsx`<br>`compara:src/components/compras/SolicitacaoKanban.tsx` |
 | status | valor `EM_COTACAO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/SolicitacaoCard.tsx` |
 | status | valor `FORNECEDOR_SELECIONADO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/SolicitacaoCard.tsx` |

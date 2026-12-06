@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `890f40982c` · branch `main` · 2026-12-06 01:38 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `10068f9ace` · branch `main` · 2026-12-06 03:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1031,11 +1031,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `auto_resolved` | compara | `src/pages/admin/HealthDashboard.tsx` |
 | `status` | `awarded` | compara, escreve | `src/hooks/useSourcingWorkflow.ts`<br>`src/pages/sourcing/RFxDetails.tsx`<br>`src/pages/sourcing/Sourcing.tsx` |
 | `status` | `backlog` | compara | `src/pages/admin/SourcingPipeline.tsx` |
-| `status` | `cancelada` | compara, escreve | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/pages/kanban/KanbanWorkflow.tsx`<br>`src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>… +1 |
+| `status` | `cancelada` | compara, escreve | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/lib/kanbanSla.ts`<br>`src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>… +1 |
 | `status` | `cancelado` | compara, filtra | `src/components/pagamentos/PagamentoFinancialDashboard.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/pages/gerar-ordem/gerarOrdemHelpers.ts`<br>`src/pages/pagamentos/Pagamentos.tsx`<br>`src/pages/pedidos/PedidoDetailsDialog.tsx`<br>… +2 |
 | `status` | `cancelled` | compara | `src/components/compras/BulkPlanningConsole.tsx`<br>`src/pages/admin/SourcingPipeline.tsx`<br>`src/pages/sourcing/Sourcing.tsx` |
 | `status` | `completed` | compara, escreve | `src/components/compras/BulkPlanningConsole.tsx`<br>`src/components/compras/ProductionRoutingEngine.tsx`<br>`src/components/compras/StatusTimeline.tsx`<br>`src/components/settings/TourSettingsPanel.tsx`<br>`src/components/ui/indicators/StepAndHealth.tsx`<br>… +3 |
-| `status` | `concluida` | compara, escreve | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/components/compras/SolicitacaoCard.tsx`<br>`src/hooks/useDevolucoes.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
+| `status` | `concluida` | compara, escreve | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/components/compras/SolicitacaoCard.tsx`<br>`src/hooks/useDevolucoes.ts`<br>`src/lib/kanbanSla.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx`<br>… +1 |
 | `status` | `concluido` | compara, escreve | `src/components/compras/EnhancedPedidoTimeline.tsx`<br>`src/components/compras/PedidoTimeline.tsx`<br>`src/components/compras/timeline/timelineConfig.ts` |
 | `status` | `connecting` | compara | `src/components/ui/indicators/MiscIndicators.tsx` |
 | `status` | `credito_emitido` | compara, escreve | `src/hooks/useDevolucoes.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx` |
@@ -1226,6 +1226,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | StatusEtapaAprovacao | concluida \| atual \| pendente \| rejeitada \| pulada | `src/features/solicitacoes/fluxoAprovacao.ts` |
 | FeedbackType | success \| error \| warning \| info \| notification \| click \| approval \| rejection | `src/hooks/useFeedback.ts` |
 | WorkflowDLQOperationType | create_workflow \| approve_step \| reject_step \| escalate | `src/hooks/useWorkflowDLQ.ts` |
+| KanbanSlaStatus | ok \| warning \| critical | `src/lib/kanbanSla.ts` |
 | PrivateBucket | documentos \| comprovantes | `src/lib/storageFiles.ts` |
 | SLAStatus | atrasado \| critico \| atencao \| no_prazo \| entregue | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | SeverityFilter | all \| slow \| very_slow \| error | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
@@ -1863,6 +1864,9 @@ _nenhum item encontrado_
 | `BOM` | `'\uFEFF'` | `src/lib/exportData.ts` |
 | `MENSAGEM_EDGE_PADRAO` | `'Não foi possível concluir a operação.'` | `src/lib/invokeEdge.ts` |
 | `JANELA_ANALITICA_MESES` | `12` | `src/lib/janelaAnalitica.ts` |
+| `HORAS_ATENCAO_POR_IDADE` | `48` | `src/lib/kanbanSla.ts` |
+| `HORAS_CRITICO_POR_IDADE` | `72` | `src/lib/kanbanSla.ts` |
+| `HORAS_JANELA_DE_AVISO` | `48` | `src/lib/kanbanSla.ts` |
 | `TELEMETRY_BATCH_INTERVAL_MS` | `5_000` | `src/lib/logger.ts` |
 | `TELEMETRY_MAX_BATCH` | `20` | `src/lib/logger.ts` |
 | `TELEMETRY_RATE_WINDOW_MS` | `60_000` | `src/lib/logger.ts` |
@@ -2631,7 +2635,7 @@ _nenhum item encontrado_
 | Erro ao vincular ao estoque:  | `src/hooks/useEstoque.ts` |
 | Organization ID missing | `src/hooks/useEstoque.ts` |
 | CNPJ inválido. Verifique os dígitos verificadores. | `src/hooks/useFornecedores.ts` |
-| … +357 linhas — lista completa em `context.json` | |
+| … +358 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2652,7 +2656,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4299 testes em 364 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4314 testes em 367 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2899,6 +2903,8 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePriceVariance.test.tsx` | 5 | calcularVariacao · ignora produto com uma unica cotacao e calcula min, max e variacao · descarta preco nulo, zero e cotacao sem produto · PriceVarianceAnalysis … |
 | `src/hooks/__tests__/useWebAuthn.sessao.test.tsx` | 5 | useWebAuthn / authenticateWithPasskey (SEC-11) · nao anuncia sucesso quando o servidor nao devolve actionLink · nao anuncia sucesso quando o OTP falha · nao anuncia sucesso quando o OTP passa mas nao ha sessao … |
 | `src/i18n/__tests__/config.test.ts` | 5 | i18n mantem o atributo lang do documento igual ao idioma ativo · o atributo nao fica no pt-BR fixo do index.html: ele segue o idioma resolvido · cada idioma suportado vira a tag BCP-47 correspondente no documento · idioma fora da lista ou ausente cai no pt-BR, nunca em tag invalida … |
+| `src/lib/__tests__/deliveryType.test.ts` | 5 | resolveDeliveryType · sem transportadora e sem frete e retirada · com transportadora e um item e entrega · pedido com varios itens em envio unico e parcial … |
+| `src/lib/__tests__/kanbanSla.test.ts` | 5 | statusSlacanban · usa data_necessidade em vez da idade do card · avisa quando o prazo chega em ate 48h · sem data_necessidade cai na idade do card … |
 | `src/lib/__tests__/pushHandler.test.ts` | 5 | service worker de push · registra listener do evento push · exibe a notificacao com titulo vindo do payload da edge · abre a acao no clique e respeita action_url … |
 | `src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts` | 5 | Kanban de acompanhamento — o pedido avanca e o card nao volta · arrastar de $deDB para $paraColuna grava $gravaDB e o card fica la · o quadro nao e um beco sem saida: ha caminho de pendente ate em transito · pendente direto para Em Transito continua recusado, como o banco recusa … |
 | `src/pages/acompanhamento/__tests__/statusKanban.test.ts` | 5 | avaliarAlteracaoStatusKanban · bloqueia a entrega feita pelo Kanban · traduz as colunas válidas para o status do banco · recusa transição que o banco rejeitaria, com mensagem de negócio … |
@@ -2952,11 +2958,9 @@ _nenhum item encontrado_
 | `src/pages/catalogo-xbz/__tests__/xbzBusca.test.ts` | 4 | normalizeBusca / isBuscaValida · não substitui termo vazio pelo antigo hack  · apara espaços e limita a 100 caracteres · exige ao menos ${XBZ_BUSCA_MIN} caracteres após aparar |
 | `src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx` | 4 | ConfiguracoesCentroCusto · codigo unico (VAL-09) · barra o codigo ja usado e diz qual centro de custo o usa · traduz o 23505 quando o codigo existe em outra empresa · cria o centro de custo quando o codigo esta livre |
 | `src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx` | 4 | GerarOrdem - a cotacao vencedora manda, nao o ?cotacao= da URL (J4-24) · com ?cotacao= da perdedora, emite a OC para o fornecedor e o preco da vencedora · avisa na tela que o ?cotacao= divergente foi ignorado · sem ?cotacao= na URL nao ha aviso e a OC sai com a vencedora |
-| `src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx` | 4 | acao de excluir na lista de pedidos · some quando o pedido selecionado ja entrou no ciclo de recebimento · continua disponivel para pedido pendente · some na selecao mista de pendente com entregue |
-| `src/pages/pedidos/__tests__/pedidosA11y.test.tsx` | 4 | Pedidos - a\u00e7\u00e3o de linha acess\u00edvel por teclado · nomeia o bot\u00e3o s\u00f3-\u00edcone da linha com o pedido que ele abre · abre o detalhe do pedido ao clicar no bot\u00e3o da linha · preserva o clique na linha inteira para quem usa mouse |
-| `src/pages/pedidos/__tests__/pedidosExportacao.test.ts` | 4 | exportacao de pedidos · usa o conjunto canonico de colunas em vez de lista vazia · o objeto exportado declara todas as chaves de pedidoColumns · nao anuncia sucesso quando nao ha pedido para exportar |
-| `src/tests/contracts.test.ts` | 4 | NegotiationContract should validate correct payloads · NegotiationContract should reject invalid UUIDs · NegotiationContract should reject empty cotacoes · NegotiationContract should reject payload without solicitacao |
-| … +64 linhas — lista completa em `context.json` | | |
+| `src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx` | 4 | filterDrilldownByMonth · filtra pelo mes e pelo produto clicados · filtra pelo mes e pelo fornecedor clicados · mes sem compras devolve lista vazia |
+| `src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx` | 4 | Orcamentos - exclusao com confirmacao · nao apaga no clique da lixeira e pede confirmacao · apaga quando o usuario confirma · abre a edicao com os valores atuais e salva o novo valor |
+| … +67 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3139,6 +3143,10 @@ _nenhum item encontrado_
 | * Mesma regra da tela: delega ao formatador canonico (`lib/utils.ts`) para | `src/lib/exportData.ts` |
 | "Edge Function returned a non-2xx status code". A frase de negócio que a | `src/lib/invokeEdge.ts` |
 | 2. Pior, e é correção de negócio: risco de fornecedor e histórico de preço | `src/lib/janelaAnalitica.ts` |
+| * Prazo do card no Kanban de solicitacoes. | `src/lib/kanbanSla.ts` |
+| * A regra antiga media a IDADE do card em horas e pintava de vermelho acima de | `src/lib/kanbanSla.ts` |
+| 72h / amarelo acima de 48h, ignorando `data_necessidade` -- o unico prazo que o | `src/lib/kanbanSla.ts` |
+| com o prazo estourado, e um pedido sem urgencia esperando 4 dias ficava vermelho | `src/lib/kanbanSla.ts` |
 | apenas e o app nao pode abrir. | `src/lib/mfaSessao.ts` |
 | * Teto de linhas para listagem que NÃO pode paginar. | `src/lib/paginacao.ts` |
 | é pior que uma consulta grande. Mas deixar a consulta sem limite nenhum faz a | `src/lib/paginacao.ts` |
@@ -3194,6 +3202,7 @@ _nenhum item encontrado_
 | comprado, e o frete nao e mercadoria. Desconto IGUAL ao subtotal e valido | `src/pages/gerar-ordem/gerarOrdemHelpers.ts` |
 | Aprovar e rejeitar passam pela regra unica de `decidirSolicitacao`, que manda | `src/pages/kanban/KanbanWorkflow.tsx` |
 | RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la. | `src/pages/kanban/KanbanWorkflow.tsx` |
+| A regra mora em `src/lib/kanbanSla.ts` (pura e testada): o alerta agora vem | `src/pages/kanban/KanbanWorkflow.tsx` |
 | QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria | `src/pages/pagamentos/Pagamentos.tsx` |
 | * Monta o historico apenas com o que esta gravado: o follow-up do agendador na | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | pagina ja' baixada, entao escolher "Entregue" com 3 paginas mostrava apenas | `src/pages/pedidos/Pedidos.tsx` |
@@ -3293,9 +3302,4 @@ _nenhum item encontrado_
 | * O front usa isto no upload; a edge usa a mesma regra na validação. Mantê-las | `supabase/functions/process-invoice-idp/filePath.ts` |
 | Limite de 10 MB por documento — PDF/imagem de NF-e não passa disso. */ | `supabase/functions/process-invoice-idp/index.ts` |
 | mesmo UPDATE e nao pode se perder. O insert best-effort que existia | `supabase/functions/process-outbox/index.ts` |
-| no banco: este edge apenas preenche o formulario. | `supabase/functions/process-solicitacao-neural/index.ts` |
-| * Mesmo padrao de auth/rate-limit/fallback do ai-supplier-suggestion (auth JWT | `supabase/functions/process-solicitacao-neural/index.ts` |
-| de usuario autenticado, rate limit por usuario, fallback deterministico). | `supabase/functions/process-solicitacao-neural/index.ts` |
-| Contrato de entrada: apenas o texto livre do usuario. | `supabase/functions/process-solicitacao-neural/index.ts` |
-| browser em formato legivel. O front envia o plaintext (HTTPS) apenas no | `supabase/functions/punchout-encrypt/index.ts` |
-| … +33 linhas — lista completa em `context.json` | |
+| … +38 linhas — lista completa em `context.json` | |

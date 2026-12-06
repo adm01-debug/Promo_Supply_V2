@@ -945,7 +945,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/deliveryType.ts"
   ],
   "src/components/compras/enhanced-kpi/EnhancedKpiHelpers.tsx": [
    "src/components/ui/tooltip.tsx",
@@ -2320,6 +2321,9 @@
   "src/lib/creditoFornecedor.ts": [
    "src/lib/statusTransitionsBanco.ts"
   ],
+  "src/lib/deliveryType.ts": [
+   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts"
+  ],
   "src/lib/exportData.ts": [
    "src/lib/dateUtils.ts",
    "src/lib/utils.ts"
@@ -3115,7 +3119,8 @@
    "src/pages/historico/HistoricoHelpers.tsx",
    "src/pages/historico/HistoricoProdutosTab.tsx",
    "src/pages/historico/HistoricoRegistrosTab.tsx",
-   "src/pages/historico/HistoricoSourcingTab.tsx"
+   "src/pages/historico/HistoricoSourcingTab.tsx",
+   "src/pages/historico/drilldownFilter.ts"
   ],
   "src/pages/historico/HistoricoDrilldownModal.tsx": [
    "src/components/ui/dialog.tsx",
@@ -3166,6 +3171,9 @@
    "src/lib/sourcingAnalytics.ts",
    "src/lib/utils.ts"
   ],
+  "src/pages/historico/drilldownFilter.ts": [
+   "src/hooks/usePurchaseHistory.ts"
+  ],
   "src/pages/kanban/KanbanWorkflow.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -3175,6 +3183,7 @@
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/kanbanSla.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/licitacoes/LicitacaoDetailDialog.tsx": [
@@ -3239,6 +3248,7 @@
    "src/features/layout/transitions/index.ts",
    "src/features/solicitacoes/index.ts",
    "src/hooks/useBudgetManagement.ts",
+   "src/lib/feedbackToast.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/pagamentos/Pagamentos.tsx": [

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `890f40982c17cde027266269d36e89cffc500b28` (2026-12-05T21:15:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10068f9aceb4dce25e3f59ace1d0701dfea09d30` (2026-12-05T22:44:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1008), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1014), SQL (495), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1758 |
-| arquivos_codigo | 1085 |
-| linhas_codigo | 211283 |
+| arquivos_total | 1764 |
+| arquivos_codigo | 1091 |
+| linhas_codigo | 211670 |
 | rotas | 57 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 147 |
 | migrations | 416 |
 | cron_jobs | 80 |
-| testes | 421 |
+| testes | 424 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (23), src/components (1), src/routes (1)
 - componentes: src/components (215), src/pages (80), src/features (33)
 - hooks: src/hooks (64), src/features (14), src/components (11)
-- servicos_logica: src/lib (35), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (310), co-localizado (*.test) (51), outro (49)
+- servicos_logica: src/lib (37), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (313), co-localizado (*.test) (51), outro (49)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -81,7 +81,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | features/layout | 0 | 0 | 33 | 82 | 9 | 57 |
 | features/solicitacoes | 0 | 0 | 8 | 13 | 1 | 13 |
 | hooks | 0 | 0 | 65 | 64 | 7 | 62 |
-| lib | 0 | 0 | 35 | 62 | 8 | 53 |
+| lib | 0 | 0 | 37 | 62 | 8 | 53 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 10 | 11 | 14 | 8 | 11 | 24 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
@@ -93,7 +93,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dashboard | 2 | 1 | 2 | 36 | 3 | 34 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
 | pages/estoque | 1 | 1 | 1 | 5 | 1 | 8 |
-| pages/historico | 0 | 0 | 7 | 13 | 1 | 10 |
+| pages/historico | 0 | 0 | 8 | 13 | 1 | 10 |
 | pages/kanban | 1 | 1 | 1 | 3 | 1 | 7 |
 | pages/portal-fornecedor | 0 | 1 | 2 | 4 | 1 | 9 |
 | pages/seguranca | 0 | 1 | 1 | 12 | 4 | 22 |
@@ -318,14 +318,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
 - arquivos_nao_lidos_por_tamanho: 0
 - env_usadas_nao_declaradas: 0
-- ciclos_de_import: 1
+- ciclos_de_import: 2
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ci/inventario-types/banco.unit.mjs:18, scripts/ci/inventario-types/banco.unit.mjs:227, scripts/ci/inventario-types/identidade.unit.mjs:285
 
 ## Grafo de código (graphify)
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (158)
+- docs/qa/05-PROGRESSO.md (151)
 - AGENTS.md (70)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
@@ -410,6 +410,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-05 `10068f9` fix(compras): tipo do envio no calendario vem do pedido, nao do indice da lista (#791)
+- 2026-12-05 `9d09467` fix(compras): drill-down dos graficos do historico abre com o mes clicado (#790)
+- 2026-12-05 `ef612b5` feat(pedidos): aba de historico do pedido mostra eventos reais do banco (#789)
+- 2026-12-05 `7f28142` fix(kanban): alerta de prazo usa data de necessidade em vez da idade do card (#788)
+- 2026-12-05 `0670ed0` feat(contratos): botao editar abre o modal de contrato e badge conta so ativos (#787)
+- 2026-12-05 `761faf3` feat(orcamentos): editar orcamento existente sem apagar e recriar (#786)
+- 2026-12-05 `9aa0e23` fix(compras): remove rotulos de IA/elite das telas de sourcing (#785)
 - 2026-12-05 `890f409` compras: historico de precos sem confianca inventada e sem rotulo de IA (#784)
 - 2026-12-05 `cd972e7` fix(compras): lead time do clima de compras mede tempo real de conclusao (#783)
 - 2026-12-05 `ee4d1aa` fix(pedidos): tira o contador e o rotulo inventados do cabecalho (#782)
@@ -418,13 +425,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `6fc4403` fix(relatorios): graficos de economia e distribuicao com dado real (#777)
 - 2026-12-05 `84f5282` fix(negociacao): tira economia e cambio inventados e soma a economia real das analises (#776)
 - 2026-12-05 `b6213a6` fix(compras): parecer do comparador vem da cotacao real e perde o fornecedor de exemplo (#775)
-- 2026-12-05 `1d0b017` fix(compras): insights do dashboard calculam compliance e economia reais (#774)
-- 2026-12-05 `8cd19ad` fix(compras): clima de compras mede economia real e variacao contra 30 dias (#773)
-- 2026-12-05 `07698bd` fix(executivo): tira os numeros inventados dos insights e liga os botoes as rotas (#772)
-- 2026-12-05 `57cf158` fix(executivo): avisa quando o painel mostra um recorte em vez do total (#761)
-- 2026-12-05 `8482a95` fix(punchout): 'Testar Setup' valida o handshake e mostra o SetupRequest real (#760)
-- 2026-12-05 `c6532eb` fix(admin): telemetria exibe falhas reais e remove o selo fake '100% VALIDADO' (#759)
-- 2026-12-05 `66c91ef` fix(compras): sourcing e ecossistema mostram cotacao real, nao fornecedor ficticio (#758)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 664,
- "arestas": 2964,
+ "nos": 667,
+ "arestas": 2970,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
-   "importado_por": 99
+   "importado_por": 100
   },
   {
    "arquivo": "src/features/auth/index.ts",
@@ -141,15 +141,15 @@
    "importado_por": 15
   },
   {
+   "arquivo": "src/hooks/usePurchaseHistory.ts",
+   "importado_por": 15
+  },
+  {
    "arquivo": "src/hooks/useApprovalWorkflow.ts",
    "importado_por": 14
   },
   {
    "arquivo": "src/components/atoms/EliteButton.tsx",
-   "importado_por": 13
-  },
-  {
-   "arquivo": "src/hooks/usePurchaseHistory.ts",
    "importado_por": 13
   },
   {
@@ -166,8 +166,15 @@
   }
  ],
  "ciclos": {
-  "total": 1,
+  "total": 2,
   "maiores": [
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
+     "src/lib/deliveryType.ts"
+    ]
+   },
    {
     "tamanho": 2,
     "arquivos": [
@@ -204,7 +211,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
-   "depende_de": 19,
+   "depende_de": 20,
    "importado_por": 66
   },
   {
@@ -230,7 +237,7 @@
   {
    "modulo": "components/compras",
    "depende_de": 15,
-   "importado_por": 20
+   "importado_por": 21
   },
   {
    "modulo": "features/layout",

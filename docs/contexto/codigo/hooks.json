@@ -34,7 +34,7 @@
     "useMonthStats",
     "useUpcomingDeliveries"
    ],
-   "linhas": 187,
+   "linhas": 190,
    "dominio": "components/compras",
    "tabelas": [
     "fornecedores",
@@ -48,9 +48,10 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/compras/DeliveryCalendar.tsx"
+    "src/components/compras/DeliveryCalendar.tsx",
+    "src/lib/deliveryType.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -1933,7 +1934,7 @@
    "hooks_exportados": [
     "usePurchaseHistory"
    ],
-   "linhas": 422,
+   "linhas": 424,
    "dominio": "hooks",
    "tabelas": [
     "cost_centers",
@@ -1950,7 +1951,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/compras/SourcingHistoryConsole.tsx",
     "src/components/compras/SupplierIntelligenceConsole.tsx",
@@ -1960,9 +1961,10 @@
     "src/pages/historico/HistoricoHelpers.tsx",
     "src/pages/historico/HistoricoProdutosTab.tsx",
     "src/pages/historico/HistoricoRegistrosTab.tsx",
-    "src/pages/historico/HistoricoSourcingTab.tsx"
+    "src/pages/historico/HistoricoSourcingTab.tsx",
+    "src/pages/historico/drilldownFilter.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/useRealPushNotifications.ts",

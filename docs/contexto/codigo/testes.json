@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 421,
+ "total": 424,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 402
+  "unit": 405
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 310
+   "arquivos": 313
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2022,6 +2022,15 @@
    "casos": 50
   },
   {
+   "arquivo": "src/lib/__tests__/deliveryType.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "src/lib/deliveryType.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/lib/__tests__/exportData.csv.test.ts",
    "tipo": "unit",
    "linhas": 86,
@@ -2099,6 +2108,15 @@
     "src/lib/janelaAnalitica.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/lib/__tests__/kanbanSla.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "src/lib/kanbanSla.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
@@ -2842,6 +2860,16 @@
    "casos": 1
   },
   {
+   "arquivo": "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [
+    "src/hooks/usePurchaseHistory.ts",
+    "src/pages/historico/drilldownFilter.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/pages/historico/__tests__/HistoricoCompras.kpiSla.test.tsx",
    "tipo": "unit",
    "linhas": 86,
@@ -2897,11 +2925,11 @@
   {
    "arquivo": "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx",
    "tipo": "unit",
-   "linhas": 57,
+   "linhas": 75,
    "testa": [
     "src/pages/orcamentos/Orcamentos.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",
@@ -3939,7 +3967,7 @@
   "src/hooks/usePermissions.ts": 2,
   "src/hooks/usePrefetch.ts": 1,
   "src/hooks/usePriceVariance.ts": 1,
-  "src/hooks/usePurchaseHistory.ts": 4,
+  "src/hooks/usePurchaseHistory.ts": 5,
   "src/hooks/useRealPushNotifications.ts": 1,
   "src/hooks/useRealtimeSubscription.ts": 1,
   "src/hooks/useRecentlyViewed.ts": 1,
@@ -3955,6 +3983,7 @@
   "src/lib/clearFiltersShortcut.ts": 1,
   "src/lib/creditoFornecedor.ts": 2,
   "src/lib/dbMapping.ts": 1,
+  "src/lib/deliveryType.ts": 1,
   "src/lib/exportData.ts": 3,
   "src/lib/feedbackToast.ts": 11,
   "src/lib/filterClearReporter.ts": 1,
@@ -3962,6 +3991,7 @@
   "src/lib/imageCompression.ts": 1,
   "src/lib/invokeEdge.ts": 1,
   "src/lib/janelaAnalitica.ts": 1,
+  "src/lib/kanbanSla.ts": 1,
   "src/lib/logger.ts": 5,
   "src/lib/negotiationOutreach.ts": 1,
   "src/lib/paginacao.ts": 1,
@@ -4025,6 +4055,7 @@
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": 2,
   "src/pages/historico/HistoricoCompras.tsx": 3,
   "src/pages/historico/HistoricoHelpers.tsx": 2,
+  "src/pages/historico/drilldownFilter.ts": 1,
   "src/pages/negociacao-ia/NegociacaoIA.tsx": 2,
   "src/pages/orcamentos/Orcamentos.tsx": 1,
   "src/pages/pagamentos/Pagamentos.tsx": 3,
