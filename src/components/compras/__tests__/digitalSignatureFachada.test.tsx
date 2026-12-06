@@ -22,10 +22,18 @@ const toastSpy = vi.fn();
 
 vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: toastSpy }) }));
 
-// A tela agora le/grava public.signature_requests; o modulo real do client
-// quebra sem VITE_SUPABASE_URL no ambiente, e aqui o banco nao importa.
+// A tela agora le/grava public.signature_requests. O mock precisa ser
+// sintaticamente tipado porque o deno tambem type-checka os testes de edge.
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: () => ({ select: () => ({ eq: () => ({ order: async () => ({ data: [], error: null }) }) }) }) },
+  supabase: {
+    from: (): Record<string, unknown> => ({
+      select: (): Record<string, unknown> => ({
+        eq: (): Record<string, unknown> => ({
+          order: async (): Promise<unknown> => ({ data: [], error: null }),
+        }),
+      }),
+    }),
+  },
 }));
 vi.mock('@/features/auth', () => ({ useAuth: () => ({ user: null, tenantId: null }) }));
 
