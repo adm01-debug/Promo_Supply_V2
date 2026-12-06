@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "15b38c607dcd7d55ed48615801bcdcc9bf7babf6",
+  "sha": "97628cfac4aa543b570ec10af851d6b61f53bf5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 20:37 UTC",
+  "generated_at": "2026-12-06 23:03 UTC",
   "files_total": 1858,
   "code_files": 1681,
-  "code_lines": 271744,
+  "code_lines": 271755,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "0cc52aef2321cf30",
+ "facts_hash": "05f0c14690895592",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38275,7 +38275,7 @@
   {
    "module": "supabase/functions",
    "files": 143,
-   "lines": 22620,
+   "lines": 22631,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -133600,7 +133600,7 @@
   },
   "supabase/functions/_shared/xbz_client.ts": {
    "path": "supabase/functions/_shared/xbz_client.ts",
-   "lines": 654,
+   "lines": 660,
    "exports": [
     "const XBZ_BASE",
     "const XBZ_NULL_DATE",
@@ -133696,7 +133696,7 @@
   },
   "supabase/functions/_shared/xbz_client_corpo_test.ts": {
    "path": "supabase/functions/_shared/xbz_client_corpo_test.ts",
-   "lines": 66,
+   "lines": 71,
    "doc": "O corpo da resposta XBZ estourava o statement_timeout do PostgREST quando vinha inteiro no jsonb do `xbz_api_result` (consultaPedidos: 522.261 bytes) e a sync terminava em 504 mesmo com a XBZ respondendo 200. Guarda o contrato: leitura so' em fatias de ate' 256 KB via `xbz_api_body`, gravacao explic …"
   },
   "supabase/functions/_shared/xbz_client_polling_test.ts": {
@@ -141091,10 +141091,20 @@
   }
  },
  "git": {
-  "sha": "15b38c607dcd7d55ed48615801bcdcc9bf7babf6",
+  "sha": "97628cfac4aa543b570ec10af851d6b61f53bf5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "97628cf",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(edge): grava a resposta da XBZ tambem quando vem publicado sem status (#864)",
+    "files": [
+     "supabase/functions/_shared/xbz_client.ts",
+     "supabase/functions/_shared/xbz_client_corpo_test.ts"
+    ]
+   },
    {
     "sha": "15b38c6",
     "date": "2026-12-06",
@@ -141403,15 +141413,6 @@
     "files": [
      "supabase/migrations/20261206065000_cron_run_all_health_scans.sql"
     ]
-   },
-   {
-    "sha": "aa62bad",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(banco): gatilho compartilhado para de quebrar INSERT em 64 tabelas (#827)",
-    "files": [
-     "supabase/migrations/20261206063000_fill_tenant_id_guarda_organization_id.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -141434,6 +141435,14 @@
    [
     "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql",
     2
+   ],
+   [
+    "supabase/functions/_shared/xbz_client.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/xbz_client_corpo_test.ts",
+    1
    ],
    [
     "src/components/compras/__tests__/formulariosRotulos.test.tsx",
@@ -141485,14 +141494,6 @@
    ],
    [
     "src/features/layout/components/sla-settings/__tests__/knownSuppliers.test.ts",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/deliveryType.test.ts",
     1
    ]
   ]

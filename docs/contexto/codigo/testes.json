@@ -3686,7 +3686,7 @@
   {
    "arquivo": "supabase/functions/_shared/xbz_client_corpo_test.ts",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 71,
    "testa": [],
    "casos": 6
   },
