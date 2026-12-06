@@ -74,6 +74,7 @@ const StorageMigration = lazy(() => import("@/pages/admin/StorageMigration"));
 const HealthDashboard = lazy(() => import("@/pages/admin/HealthDashboard"));
 const AlertDetail = lazy(() => import("@/pages/admin/AlertDetail"));
 
+const Legal = lazy(() => import("@/pages/legal/Legal"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 /** Harness dev-only usado pelos testes E2E do painel de rede XBZ. */
@@ -101,6 +102,17 @@ export const AnimatedRoutes = () => {
           <Route path="/auth/nova-senha" element={
             <Suspense fallback={<PageLoader />}>
               <NovaSenha />
+            </Suspense>
+          } />
+          <Route path="/termos" element={
+            <Suspense fallback={<PageLoader />}>
+              <Legal />
+            </Suspense>
+          } />
+
+          <Route path="/privacidade" element={
+            <Suspense fallback={<PageLoader />}>
+              <Legal />
             </Suspense>
           } />
 
