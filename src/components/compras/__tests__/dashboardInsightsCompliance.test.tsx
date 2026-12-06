@@ -16,10 +16,10 @@ const docs = vi.hoisted(() => ({ docs: [] as { fornecedor_id: string; status: st
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (tabela: string) => {
-      if (tabela === 'fornecedores') {
-        return { select: () => ({ eq: async () => ({ data: [{ id: 'f1' }, { id: 'f2' }, { id: 'f3' }, { id: 'f4' }] }) }) };
+      if (tabela === 'v_fornecedores_ativos') {
+        return { select: async () => ({ data: [{ id: 'f1' }, { id: 'f2' }, { id: 'f3' }, { id: 'f4' }], error: null }) };
       }
-      return { select: async () => ({ data: docs.docs }) };
+      return { select: async () => ({ data: docs.docs, error: null }) };
     },
   },
 }));

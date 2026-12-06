@@ -137,9 +137,8 @@ export const SupplierRankingPanel = forwardRef<HTMLDivElement>((_props, ref) => 
     queryKey: ['supplier-ranking', periodDays],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('fornecedores')
-        .select('id, razao_social, avaliacao, status')
-        .eq('status', 'ativo');
+        .from('v_fornecedores_ativos')
+        .select('id, razao_social, avaliacao');
       if (error) throw error;
       return data || [];
     },

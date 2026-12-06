@@ -153,7 +153,7 @@ const ComprasDashboard = () => {
   const { data: suppliers = [] } = useQuery({
     queryKey: ['dashboard-filter-suppliers', currentFilters.supplier],
     queryFn: async () => {
-      const { data, error } = await supabase.from('fornecedores').select('id, razao_social').eq('status', 'ativo').order('razao_social');
+      const { data, error } = await supabase.from('v_fornecedores_ativos').select('id, razao_social').order('razao_social');
       if (error) throw error;
       return data;
     }

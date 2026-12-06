@@ -118,7 +118,7 @@ const Acompanhamento = () => {
   const { data: fornecedoresDB = [], isError: erroFornecedores, error: erroFornecedoresDetalhe, refetch: refetchFornecedores } = useQuery({
     queryKey: ['acompanhamento-fornecedores'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('fornecedores').select('id, razao_social, nome_fantasia');
+      const { data, error } = await supabase.from('v_fornecedores_ativos').select('id, razao_social, nome_fantasia');
       if (error) throw error;
       return data || [];
     },

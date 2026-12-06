@@ -52,7 +52,7 @@ export const DashboardInsights = () => {
     staleTime: 120_000,
     queryFn: async () => {
       const [fornRes, docRes] = await Promise.all([
-        supabase.from('fornecedores').select('id').eq('status', 'ativo'),
+        supabase.from('v_fornecedores_ativos').select('id'),
         supabase.from('supplier_documents').select('fornecedor_id, status'),
       ]);
       const ativos = new Set((fornRes.data || []).map((f) => f.id));

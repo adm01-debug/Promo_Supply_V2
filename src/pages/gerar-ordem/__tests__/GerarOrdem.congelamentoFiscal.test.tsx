@@ -77,7 +77,7 @@ vi.mock('@/integrations/supabase/client', () => {
     supabase: {
       from: (tabela: string) => {
         if (tabela === 'solicitacoes') return resultado(SOLICITACAO);
-        if (tabela === 'fornecedores') return resultado([FORNECEDOR]);
+        if (tabela === 'v_fornecedores_ativos') return resultado([FORNECEDOR]);
         if (tabela === 'tenants') return resultado({ name: 'Empresa', endereco_fiscal: null });
         return resultado(null);
       },

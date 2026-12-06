@@ -69,8 +69,8 @@ vi.mock('@/integrations/supabase/client', () => ({
       if (tabela === 'tenants') {
         return { select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: null, error: null }) }) }) };
       }
-      if (tabela === 'fornecedores') {
-        return { select: () => ({ eq: () => Promise.resolve({ data: FORNECEDORES, error: null }) }) };
+      if (tabela === 'v_fornecedores_ativos') {
+        return { select: () => Promise.resolve({ data: FORNECEDORES, error: null }) };
       }
       return { select: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }) };
     },
