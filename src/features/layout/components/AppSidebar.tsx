@@ -53,7 +53,7 @@ import { useAuth } from "@/features/auth";
 import type { AppRole } from "@/features/auth";
 import { useCriticalAlertsBadge } from "@/hooks/useCriticalAlertsBadge";
 import { useSidebarBadges } from "@/hooks/useSidebarBadges";
-import { PAPEIS_POR_HREF } from "@/routes/papeisPorRota";
+import { PAPEIS_POR_HREF, ROLES_PORTAL_FORNECEDOR } from "@/routes/papeisPorRota";
 
 interface NavItemDef {
   title: string;
@@ -124,6 +124,9 @@ const sections: NavSection[] = [
       { title: "Performance", icon: Users, href: "/supplier-performance" },
       { title: "Qualificação", icon: ShieldCheck, href: "/qualificacao-fornecedores" },
       { title: "Histórico", icon: ShoppingCart, href: "/historico-compras" },
+      // A rota /portal-fornecedor existia desde sempre e NENHUM link levava a
+      // ela: fornecedor logado so chegava digitando a URL.
+      { title: "Portal do Fornecedor", icon: Factory, href: "/portal-fornecedor", requiredRole: ROLES_PORTAL_FORNECEDOR },
     ],
   },
   {

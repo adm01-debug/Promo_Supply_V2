@@ -20,6 +20,17 @@ export const ROLES_APROVACAO: AppRole[] = ["admin", "coordinator", "finance"];
 export const ROLES_ORCAMENTO: AppRole[] = ["admin", "coordinator", "finance"];
 export const ROLES_ADMIN: AppRole[] = ["admin"];
 export const ROLES_LICITACAO: AppRole[] = ["admin", "coordinator"];
+/**
+ * O portal e a tela DO fornecedor: ele ve os proprios pedidos, cotacoes e
+ * contratos. O admin entra para dar suporte. Comprador nao entra.
+ *
+ * Nao entra em PAPEIS_POR_HREF: a rota declara os papeis em lista literal
+ * (`requiredRole={['supplier', 'admin']}`), que e o unico formato que o
+ * inventario de rotas (scripts/inventario/gerar-rotas.mjs:188) consegue ler.
+ * O item do menu usa esta constante e o teste
+ * menuPapeisCasamComRotas.test.ts exige que ela case com a lista da rota.
+ */
+export const ROLES_PORTAL_FORNECEDOR: AppRole[] = ["admin", "supplier"];
 
 /**
  * Mapa `href` → papéis, para o menu. Só precisa listar o que o menu mostra; a

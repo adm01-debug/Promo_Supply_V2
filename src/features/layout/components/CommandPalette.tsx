@@ -48,6 +48,7 @@ import { useTheme } from "next-themes";
 import { normalizeText } from "@/hooks/useFuseSearch";
 import { useAuth } from "@/features/auth";
 import { getShortcutsList } from "@/hooks/useKeyboardShortcuts";
+import { ROLES_PORTAL_FORNECEDOR } from "@/routes/papeisPorRota";
 import { useSidebarBadges } from "@/hooks/useSidebarBadges";
 
 interface CommandPaletteProps {
@@ -143,6 +144,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       { id: "aprovacoes", label: "Aprovações", icon: ClipboardCheck, href: "/aprovacoes", badge: badges?.aprovacoes ? { text: String(badges.aprovacoes), variant: "secondary" as const } : undefined, keywords: ["pendentes", "workflow"], group: "Navegação" },
       { id: "auditoria", label: "Auditoria", icon: History, href: "/auditoria", keywords: ["logs", "trilha"], group: "Navegação" },
       { id: "seguranca", label: "Segurança", icon: Shield, href: "/seguranca", keywords: ["mfa", "senhas"], group: "Navegação" },
+      { id: "portal-fornecedor", label: "Portal do Fornecedor", icon: Factory, href: "/portal-fornecedor", keywords: ["fornecedor", "portal", "meus pedidos"], group: "Navegação" },
     ];
     return items.map(item => ({
       ...item,
@@ -188,7 +190,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     // QA-044: /admin/docs exige requiredRole="admin"; para os demais papeis o
     // item so levava de volta ao dashboard sem explicacao.
     const configuracoes = settingsItems.filter(i => i.id !== "ajuda" || hasRole("admin"));
-    return [...navigationItems, ...actionItems, ...configuracoes];
+    // O portal e a tela DO fornecedor; comprador que clicasse bateria em acesso
+    // negado, como acontecia com /admin/docs antes do QA-044.
+    const navegacao = navigationItems.filter(
+      i => i.id !== "portal-fornecedor" || hasRole(ROLES_PORTAL_FORNECEDOR),
+    );
+    return [...navegacao, ...actionItems, ...configuracoes];
   }, [navigationItems, actionItems, settingsItems, hasRole]);
 
   // Create Fuse instance
