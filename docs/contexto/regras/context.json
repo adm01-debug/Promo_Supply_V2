@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f188f692636bc5962f85f1b0a9c05c161adfe96d",
+  "sha": "378cb72580b3e48a51b360349801c5fac1318a1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 08:20 UTC",
-  "files_total": 1837,
-  "code_files": 1660,
-  "code_lines": 268033,
+  "generated_at": "2026-12-06 08:24 UTC",
+  "files_total": 1838,
+  "code_files": 1661,
+  "code_lines": 268212,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "69c8730358d15df4",
+ "facts_hash": "7b729d1d2a68f5f2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 518,
+   ".sql": 519,
    ".tsx": 514,
    ".mjs": 71,
    ".py": 5,
@@ -27301,6 +27301,7 @@
    "supabase/migrations/20261206100000_remove_funcoes_de_teste_do_banco.sql",
    "supabase/migrations/20261206110000_limpa_baseline_secdef_de_funcoes_removidas.sql",
    "supabase/migrations/20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql",
+   "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -32278,6 +32279,22 @@
     "objkind": "tables",
     "roles": "anon",
     "src": "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sla_minutos_do_job",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "aprovador_pode_decidir_etapa",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql"
    },
    {
     "kind": "revoke",
@@ -38387,8 +38404,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 439,
-   "lines": 42234,
+   "files": 440,
+   "lines": 42413,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -100121,6 +100138,22 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "sla_minutos_do_job",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "aprovador_pode_decidir_etapa",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -139862,6 +139895,10 @@
    "path": "supabase/migrations/20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql",
    "lines": 85
   },
+  "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql": {
+   "path": "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql",
+   "lines": 179
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140439,10 +140476,19 @@
   }
  },
  "git": {
-  "sha": "f188f692636bc5962f85f1b0a9c05c161adfe96d",
+  "sha": "378cb72580b3e48a51b360349801c5fac1318a1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "378cb72",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "security(banco): fecha o inventario SECURITY DEFINER das 75 funcoes restantes (#839)",
+    "files": [
+     "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql"
+    ]
+   },
    {
     "sha": "f188f69",
     "date": "2026-12-06",
@@ -140866,16 +140912,6 @@
     "files": [
      "src/components/compras/SourcingHistoryConsole.tsx",
      "src/pages/historico/HistoricoSourcingTab.tsx"
-    ]
-   },
-   {
-    "sha": "890f409",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "compras: historico de precos sem confianca inventada e sem rotulo de IA (#784)",
-    "files": [
-     "src/components/compras/PriceHistoryModal.tsx",
-     "src/components/compras/price-history/priceHistoryHelpers.ts"
     ]
    }
   ],
