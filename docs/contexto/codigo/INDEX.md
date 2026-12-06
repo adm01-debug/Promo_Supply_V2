@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8abf437e9473defbcf6e10cdac7d70a022012e4e` (2026-12-06T08:45:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df149b8058b841f9e6715cbfc786bd926771a1be` (2026-12-06T09:09:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1063), SQL (521), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1063), SQL (522), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1839 |
+| arquivos_total | 1840 |
 | arquivos_codigo | 1140 |
-| linhas_codigo | 219960 |
+| linhas_codigo | 219974 |
 | rotas | 59 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 99 |
 | edge_functions | 42 |
 | tabelas | 150 |
-| migrations | 442 |
+| migrations | 443 |
 | cron_jobs | 82 |
 | testes | 447 |
 | workflows | 15 |
@@ -235,7 +235,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `cleanup-system-alerts` 45 3 * * * (20260711183647_cb1ddb07-f7db-40d3-bb0e-d42adfb914a0.sql)
 - `cleanup-telemetry-hourly` 30 * * * * (20260711153258_f292f3e6-aff3-4382-9b85-99a3edd5224b.sql)
 - `cleanup-telemetry-logs` 50 3 * * * (20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql)
-- `cleanup-temp-file-snapshots-daily` 20 3 * * * (20260712221049_be67ff27-0f0f-4271-9017-6ebe0acafe1b.sql)
+- `cleanup-temp-file-snapshots-daily` 35 3 * * * (20261206170000_revive_scan_de_spill_em_disco.sql)
 - `cleanup-wal-rate-snapshots-daily` 25 3 * * * (20260712221049_be67ff27-0f0f-4271-9017-6ebe0acafe1b.sql)
 - `cleanup-webhook-events-daily` 15 3 * * * (20260711183148_8694a780-0861-49f9-a337-d565e5e15ef4.sql)
 - `contract-expiry-check` 0 7 * * * → edge check-expiry-alerts (20261121153000_religa_crons_negocio_vault.sql)
@@ -332,7 +332,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (128)
-- AGENTS.md (72)
+- AGENTS.md (73)
 - src/integrations/supabase/types.ts (19)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - bun.lock (13)
@@ -416,6 +416,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `df149b8` fix(saude): vigilancia de spill em disco volta a rodar e ganha runbook (#844)
 - 2026-12-06 `8abf437` fix(auth): aviso de tentativas deixa de sair uma atras (#843)
 - 2026-12-06 `998073a` fix(auth): tentativas restantes do login contam as falhas reais (#842)
 - 2026-12-06 `ec76239` chore(banco): remove suggest_unspsc_code, classificacao chumbada sem chamador (#841)
@@ -430,7 +431,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `eace0b4` fix(alertas): runbook para os 17 tipos que os scanners de saude geram (#831)
 - 2026-12-06 `0006111` chore(banco): agenda os 13 scanners de saude de hora em hora (#830)
 - 2026-12-06 `aa62bad` fix(banco): gatilho compartilhado para de quebrar INSERT em 64 tabelas (#827)
-- 2026-12-06 `5eb0359` fix(alertas): resolve_alert grava trilha em security_logs e para de quebrar (#823)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

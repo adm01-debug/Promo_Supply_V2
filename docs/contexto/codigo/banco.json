@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 442,
+ "migrations": 443,
  "seeds": [],
  "avisos": [
-  "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "61 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -1454,8 +1454,8 @@
   },
   {
    "nome": "cleanup-temp-file-snapshots-daily",
-   "agenda": "20 3 * * *",
-   "migration": "20260712221049_be67ff27-0f0f-4271-9017-6ebe0acafe1b.sql"
+   "agenda": "35 3 * * *",
+   "migration": "20261206170000_revive_scan_de_spill_em_disco.sql"
   },
   {
    "nome": "cleanup-wal-rate-snapshots-daily",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8abf437e9473defbcf6e10cdac7d70a022012e4e",
+  "sha": "df149b8058b841f9e6715cbfc786bd926771a1be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 11:45 UTC",
-  "files_total": 1840,
-  "code_files": 1663,
-  "code_lines": 268363,
+  "generated_at": "2026-12-06 12:10 UTC",
+  "files_total": 1841,
+  "code_files": 1664,
+  "code_lines": 268641,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7700b5183706a58d",
+ "facts_hash": "ddf2768a61a2fefa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 521,
+   ".sql": 522,
    ".tsx": 514,
    ".mjs": 71,
    ".py": 5,
@@ -20968,10 +20968,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql",
+    "src": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts' ]; BEGIN INSERT INTO public.health_scan_runs (id, started_at, total_scanners) VALUES (v_run_id, v_star …",
+    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill' ]; BEGIN INSERT INTO public.health_scan_runs (id, started_at, total_scanners) …",
     "raises": [],
     "tables": [
      "health_scan_runs",
@@ -21417,12 +21417,12 @@
    },
    "scan_temp_files_spill": {
     "args": "",
-    "returns": "TABLE(datname text, delta_files bigint, delta_bytes bigint, severity text)",
+    "returns": "table(datname text, delta_files bigint, delta_bytes bigint, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105504_34c5b9f6-89bd-47ed-956a-449faeb0d993.sql",
+    "src": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN INSERT INTO public.temp_file_snapshots(datname, temp_files, temp_bytes, stats_reset) SELECT d.datname, d.temp_files, d.temp_bytes, d.stats_reset FROM pg_stat_database d WHERE d.datname = current_database(); FOR rec IN WITH curr AS ( SELECT * FROM public.temp_file_snapshots WHERE datname = current_database() ORDER BY captured_at DESC LIMIT 1 ), prev AS ( SELECT * FROM public.temp_file_snapshots WHERE datname = current_database() AND captured_at <= now() - interval '10 minutes' ORDER BY captured_at DESC LIMIT 1 ) SELECT curr.datname, (curr.temp_files - prev.temp_files) AS d_files, (curr.temp_bytes - prev.temp_bytes) AS d_bytes, curr.stat …",
+    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN INSERT INTO public.temp_file_snapshots(datname, temp_files, temp_bytes, stats_reset) SELECT d.datname, d.temp_files, d.temp_bytes, d.stats_reset FROM pg_stat_database d WHERE d.datname = current_database(); FOR rec IN WITH curr AS ( SELECT s.datname, s.temp_files, s.temp_bytes, s.stats_reset, s.captured_at FROM public.temp_file_snapshots s WHERE s.datname = current_database() ORDER BY s.captured_at DESC LIMIT 1 ), prev AS ( SELECT s.datname, s.temp_files, s.temp_bytes, s.stats_reset, s.captured_at FROM public.temp_file_snapshots s WHERE s.datname = current_database() AND s.captured_at <= now() - interval '10 minutes' AND s.captured_at …",
     "raises": [],
     "tables": [
      "curr",
@@ -26841,6 +26841,12 @@
     "src": "supabase/migrations/20261127170000_reduz_frequencia_cron_spot_stock.sql"
    },
    {
+    "job": "cleanup-temp-file-snapshots-daily",
+    "schedule": "35 3 * * *",
+    "body": "SELECT public.cleanup_old_temp_file_snapshots()",
+    "src": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql"
+   },
+   {
     "job": "cleanup-system-alerts",
     "schedule": "10 2 * * *",
     "body": "DELETE FROM public.system_alerts WHERE created_at < NOW() - INTERVAL '30 days'",
@@ -27306,6 +27312,7 @@
    "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql",
    "supabase/migrations/20261206140000_remove_funcao_unspsc_hardcoded.sql",
    "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
+   "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -37801,7 +37808,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 45856,
+   "lines": 45870,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -38408,8 +38415,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 442,
-   "lines": 42561,
+   "files": 443,
+   "lines": 42825,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63274,6 +63281,26 @@
    {
     "file": "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
     "line": "WHEN v_rec.last_failed_attempt < now() - interval '15 minutes' THEN 0"
+   },
+   {
+    "file": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+    "line": "AND created_at > now() - interval '1 hour'"
+   },
+   {
+    "file": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+    "line": "AND s.captured_at <= now() - interval '10 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+    "line": "AND s.captured_at >= now() - interval '3 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+    "line": "delete from public.temp_file_snapshots where captured_at < now() - interval '30 days';"
+   },
+   {
+    "file": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+    "line": "where captured_at < now() - interval '30 days';"
    },
    {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
@@ -88290,10 +88317,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql",
+    "src": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts' ]; BEGIN INSERT INTO public.health_scan_runs (id, started_at, total_scanners) VALUES (v_run_id, v_star …",
+    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill' ]; BEGIN INSERT INTO public.health_scan_runs (id, started_at, total_scanners) …",
     "raises": [],
     "tables": [
      "health_scan_runs",
@@ -88739,12 +88766,12 @@
    },
    "scan_temp_files_spill": {
     "args": "",
-    "returns": "TABLE(datname text, delta_files bigint, delta_bytes bigint, severity text)",
+    "returns": "table(datname text, delta_files bigint, delta_bytes bigint, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105504_34c5b9f6-89bd-47ed-956a-449faeb0d993.sql",
+    "src": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN INSERT INTO public.temp_file_snapshots(datname, temp_files, temp_bytes, stats_reset) SELECT d.datname, d.temp_files, d.temp_bytes, d.stats_reset FROM pg_stat_database d WHERE d.datname = current_database(); FOR rec IN WITH curr AS ( SELECT * FROM public.temp_file_snapshots WHERE datname = current_database() ORDER BY captured_at DESC LIMIT 1 ), prev AS ( SELECT * FROM public.temp_file_snapshots WHERE datname = current_database() AND captured_at <= now() - interval '10 minutes' ORDER BY captured_at DESC LIMIT 1 ) SELECT curr.datname, (curr.temp_files - prev.temp_files) AS d_files, (curr.temp_bytes - prev.temp_bytes) AS d_bytes, curr.stat …",
+    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN INSERT INTO public.temp_file_snapshots(datname, temp_files, temp_bytes, stats_reset) SELECT d.datname, d.temp_files, d.temp_bytes, d.stats_reset FROM pg_stat_database d WHERE d.datname = current_database(); FOR rec IN WITH curr AS ( SELECT s.datname, s.temp_files, s.temp_bytes, s.stats_reset, s.captured_at FROM public.temp_file_snapshots s WHERE s.datname = current_database() ORDER BY s.captured_at DESC LIMIT 1 ), prev AS ( SELECT s.datname, s.temp_files, s.temp_bytes, s.stats_reset, s.captured_at FROM public.temp_file_snapshots s WHERE s.datname = current_database() AND s.captured_at <= now() - interval '10 minutes' AND s.captured_at …",
     "raises": [],
     "tables": [
      "curr",
@@ -124526,7 +124553,7 @@
   },
   "src/pages/admin/alertRunbooks.ts": {
    "path": "src/pages/admin/alertRunbooks.ts",
-   "lines": 335,
+   "lines": 348,
    "exports": [
     "type Runbook",
     "function getRunbook"
@@ -124656,7 +124683,7 @@
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
    "path": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-   "lines": 272,
+   "lines": 273,
    "is_test": true,
    "errors": [
     ");\n    expect(result.title).toBe("
@@ -139925,6 +139952,17 @@
     "WHEN v_rec.last_failed_attempt < now() - interval '15 minutes' THEN 0"
    ]
   },
+  "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql": {
+   "path": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+   "lines": 264,
+   "temporal": [
+    "AND created_at > now() - interval '1 hour'",
+    "AND s.captured_at <= now() - interval '10 minutes'",
+    "AND s.captured_at >= now() - interval '3 hours'",
+    "delete from public.temp_file_snapshots where captured_at < now() - interval '30 days';",
+    "where captured_at < now() - interval '30 days';"
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140502,10 +140540,22 @@
   }
  },
  "git": {
-  "sha": "8abf437e9473defbcf6e10cdac7d70a022012e4e",
+  "sha": "df149b8058b841f9e6715cbfc786bd926771a1be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "df149b8",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(saude): vigilancia de spill em disco volta a rodar e ganha runbook (#844)",
+    "files": [
+     "AGENTS.md",
+     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+     "src/pages/admin/alertRunbooks.ts",
+     "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql"
+    ]
+   },
    {
     "sha": "8abf437",
     "date": "2026-12-06",
@@ -140926,32 +140976,23 @@
      "src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx",
      "src/pages/historico/drilldownFilter.ts"
     ]
-   },
-   {
-    "sha": "ef612b5",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(pedidos): aba de historico do pedido mostra eventos reais do banco (#789)",
-    "files": [
-     "src/pages/pedidos/PedidoDetailsDialog.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    3
+    4
    ],
    [
     "src/pages/admin/alertRunbooks.ts",
+    4
+   ],
+   [
+    "AGENTS.md",
     3
    ],
    [
     "src/pages/auth/Auth.tsx",
-    2
-   ],
-   [
-    "AGENTS.md",
     2
    ],
    [
@@ -141003,12 +141044,12 @@
     2
    ],
    [
-    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "src/pages/admin/HealthDashboard.tsx",
     2
    ],
    [
-    "src/pages/admin/HealthDashboard.tsx",
-    2
+    "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+    1
    ],
    [
     "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
