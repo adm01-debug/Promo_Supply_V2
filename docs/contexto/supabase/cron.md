@@ -32,3 +32,5 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 126 | run-all-health-scans-hourly | `17 * * * *` | sim | postgres | postgres | ` SELECT public.run_all_health_scans(); ` |
 | 127 | security-definer-drift-daily | `23 5 * * *` | sim | postgres | postgres | ` SELECT public.scan_security_definer_drift(); ` |
 | 128 | secret-rotation-due-daily | `53 5 * * *` | sim | postgres | postgres | ` SELECT public.check_secret_rotation_due(); ` |
+| 130 | cleanup-temp-file-snapshots-daily | `35 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_temp_file_snapshots()` |
+| 131 | scan-runs-sla-hourly | `47 * * * *` | sim | postgres | postgres | `SELECT public.scan_scan_runs_sla()` |

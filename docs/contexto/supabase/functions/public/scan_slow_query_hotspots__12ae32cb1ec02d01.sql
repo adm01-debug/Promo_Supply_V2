@@ -24,6 +24,10 @@ BEGIN
       AND s.mean_exec_time >= 500
       AND s.query !~* '^(vacuum|analyze|reindex|cluster|copy|set )'
       AND s.query !~* 'scan_slow_query_hotspots'
+      -- Funcao de catalogo do painel do Supabase: lenta por natureza (775 ms de
+      -- media em 130 chamadas, medido em 06/12/2026) e fora do alcance de quem
+      -- recebe o alerta.
+      AND s.query !~* 'pg_timezone_names'
       AND r.rolname NOT IN ('supabase_admin','postgres')
     ORDER BY s.mean_exec_time DESC
     LIMIT 20
@@ -39,10 +43,10 @@ BEGIN
     IF NOT EXISTS (
       SELECT 1 FROM public.system_alerts
       WHERE (metadata->>'dedupe_key') = v_dedupe_key
-        AND status = 'open'
+        AND resolved_at IS NULL
         AND created_at > now() - interval '6 hours'
     ) THEN
-      INSERT INTO public.system_alerts(alert_type, severity, title, message, metadata, status)
+      INSERT INTO public.system_alerts(alert_type, severity, title, message, metadata)
       VALUES (
         'slow_query_hotspot',
         v_sev,
@@ -62,8 +66,7 @@ BEGIN
           'fix_hint_sql',
             'EXPLAIN (ANALYZE, BUFFERS) <cole a query do diagnostic_sql aqui>;',
           'hint', 'Analise plano com EXPLAIN. Provavel Seq Scan em coluna sem indice, JOIN sem indice ou sort estourando work_mem.'
-        ),
-        'open'
+        )
       );
     END IF;
 

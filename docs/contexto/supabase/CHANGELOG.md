@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 18:33 UTC
+
+- **cron jobs** adicionado (2): `130:cleanup-temp-file-snapshots-daily`, `131:scan-runs-sla-hourly`
+- **edge functions** alterado (1): `health-dashboard`
+- **functions** adicionado (1): `public.scan_fk_without_cascade_listar()`
+- **functions** removido (2): `public.scan_cache_hit_ratio()`, `public.scan_connection_saturation()`
+- **functions** alterado (14): `public.admin_scan_runs_sla_status()`, `public.cleanup_old_temp_file_snapshots()`, `public.get_email_lockout_status(_email text)`, `public.log_login_attempt(_email text, _ip_address text, _user_agent text, _success boolean, _failure_reason text)`, `public.record_failed_login(_email text)`, `public.run_all_health_scans()`, `public.scan_cache_hit_ratio(min_ratio numeric, min_reads bigint)`, `public.scan_connection_saturation(warn_pct numeric, crit_pct numeric)`, `public.scan_fk_without_cascade()`, `public.scan_idle_in_transaction()`, `public.scan_scan_runs_sla()`, `public.scan_slow_query_hotspots()`, `public.scan_tables_without_pk(min_rows_critical bigint, allowlist text[])`, `public.scan_temp_files_spill()`
+- **migrations** adicionado (9): `20261206150000_tentativas_restantes_contam_falhas_reais`, `20261206170000_revive_scan_de_spill_em_disco`, `20261206190000_liga_vigilancias_ociosas`, `20261206200000_alerta_sem_coluna_status`, `20261206210000_scan_query_lenta_volta_a_rodar`, `20261206220000_remove_scanner_duplicado_e_liga_conexao_cache`, `20261206230000_fk_sem_cascata_um_alerta_por_gravidade`, `20261206240000_scan_sem_pk_volta_a_poder_gravar`, `20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego`
+
 ## 2026-12-06 09:55 UTC
 
 - **colunas** adicionado (3): `public.approval_workflows.motivo_sem_alcada`, `public.approval_workflows.sem_alcada_registrado_por`, `public.notification_preferences.supplier_sla_config`

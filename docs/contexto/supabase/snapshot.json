@@ -515,9 +515,9 @@
         "name": "health-dashboard",
         "slug": "health-dashboard",
         "status": "ACTIVE",
-        "updated_at": 1795809811593,
+        "updated_at": 1796565407392,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1794580655103,
@@ -34295,6 +34295,24 @@
           "jobname": "secret-rotation-due-daily",
           "schedule": "53 5 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_old_temp_file_snapshots()",
+          "database": "postgres",
+          "jobid": 130,
+          "jobname": "cleanup-temp-file-snapshots-daily",
+          "schedule": "35 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.scan_scan_runs_sla()",
+          "database": "postgres",
+          "jobid": 131,
+          "jobname": "scan-runs-sla-hourly",
+          "schedule": "47 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -34530,6 +34548,10 @@
               "hits": 1
             },
             {
+              "file": "src/pages/admin/alertRunbooks.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260712223752_fd6e126e-ba1a-41f4-8f3f-051290babd9b.sql",
               "hits": 1
             },
@@ -34560,9 +34582,13 @@
             {
               "file": "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.scan_scan_runs_sla"
@@ -36822,10 +36848,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "130:cleanup-temp-file-snapshots-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -38196,9 +38228,13 @@
             {
               "file": "supabase/migrations/20261205122300_hardening_workflow_lockout.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38209,7 +38245,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "001b0956bbbfe9e8",
+        "definition_sha": "d1e0e95506902446",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -39724,11 +39760,16 @@
             {
               "file": "supabase/migrations/20261205122300_hardening_workflow_lockout.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
+            "public.get_email_lockout_status",
             "public.hook_password_verification_attempt"
           ],
           "triggers": [],
@@ -40235,9 +40276,13 @@
             {
               "file": "supabase/migrations/20261205122300_hardening_workflow_lockout.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40486,9 +40531,33 @@
             {
               "file": "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 11,
           "cron": [
             "126:run-all-health-scans-hourly"
           ],
@@ -40501,7 +40570,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "032ea91116d62fd0",
+        "definition_sha": "585c075e8884f916",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -40697,58 +40766,27 @@
         "volatility": "volatile"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 2
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "69fb61b5b96d606d",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_cache_hit_ratio",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "min_ratio numeric, min_reads bigint",
         "callers": {
           "code": [
             {
+              "file": "src/pages/admin/alertRunbooks.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40810,58 +40848,27 @@
         "volatility": "volatile"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 2
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "57b4d2d2e43d9f1d",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_connection_saturation",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "warn_pct numeric, crit_pct numeric",
         "callers": {
           "code": [
             {
+              "file": "src/pages/admin/alertRunbooks.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41013,11 +41020,23 @@
         "callers": {
           "code": [
             {
+              "file": "src/pages/admin/alertRunbooks.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41028,7 +41047,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "bd219ce1006fdaa7",
+        "definition_sha": "b1d27c2e476b14fe",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41048,15 +41067,68 @@
         "callers": {
           "code": [
             {
+              "file": "src/pages/admin/alertRunbooks.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+              "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [
+            "public.scan_fk_without_cascade"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "8f982c1ef93fecf8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "scan_fk_without_cascade_listar",
+        "owner": "postgres",
+        "returns": "TABLE(severity text, child_table text, constraint_name text, parent text, coluna text, coluna_obrigatoria boolean, delete_action text, update_action text, suggested_sql text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/pages/admin/alertRunbooks.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260713105624_e9839757-2d20-4362-9acb-6a4c4e20a482.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41067,7 +41139,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "229502ca93cfdab7",
+        "definition_sha": "392ceedf6d2c317f",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41421,6 +41493,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/pages/admin/alertRunbooks.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260712223752_fd6e126e-ba1a-41f4-8f3f-051290babd9b.sql",
               "hits": 1
             },
@@ -41439,10 +41515,20 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
-          "cron": [],
+          "code_total_files": 8,
+          "cron": [
+            "131:scan-runs-sla-hourly"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -41631,15 +41717,27 @@
         "callers": {
           "code": [
             {
+              "file": "src/pages/admin/alertRunbooks.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260713105738_d761e68c-1321-43bc-b757-9ede7dc86517.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41650,7 +41748,7 @@
           "search_path=public, extensions, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "c1588aa7d2728ce6",
+        "definition_sha": "3a1ff49c2e3013e8",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41822,15 +41920,23 @@
         "callers": {
           "code": [
             {
+              "file": "src/pages/admin/alertRunbooks.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260712192008_74f174de-700f-4c1e-93fe-f8cea3ca8355.sql",
               "hits": 2
             },
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41841,7 +41947,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "e7bd7604ce25656a",
+        "definition_sha": "7b33625a4febaf9a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41854,7 +41960,7 @@
         "schema": "public",
         "security_definer": true,
         "strict": false,
-        "volatility": "stable"
+        "volatility": "volatile"
       },
       {
         "args": "warn_mb_per_min numeric, crit_mb_per_min numeric, warn_files_per_min numeric, crit_files_per_min numeric",
@@ -41900,15 +42006,27 @@
         "callers": {
           "code": [
             {
+              "file": "src/pages/admin/alertRunbooks.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260713105504_34c5b9f6-89bd-47ed-956a-449faeb0d993.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41919,7 +42037,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "358cf530da25ca41",
+        "definition_sha": "3dac7e93d966cf11",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -59140,6 +59258,60 @@
         "statements": 2,
         "statements_sha": "62088acf6a16db80",
         "version": "20261206140000"
+      },
+      {
+        "name": "tentativas_restantes_contam_falhas_reais",
+        "statements": 2,
+        "statements_sha": "fd2c757f32f7a6d0",
+        "version": "20261206150000"
+      },
+      {
+        "name": "revive_scan_de_spill_em_disco",
+        "statements": 6,
+        "statements_sha": "b58a93b84ab3846d",
+        "version": "20261206170000"
+      },
+      {
+        "name": "liga_vigilancias_ociosas",
+        "statements": 4,
+        "statements_sha": "757e8f9710cba3ba",
+        "version": "20261206190000"
+      },
+      {
+        "name": "alerta_sem_coluna_status",
+        "statements": 3,
+        "statements_sha": "137c895ff13a6479",
+        "version": "20261206200000"
+      },
+      {
+        "name": "scan_query_lenta_volta_a_rodar",
+        "statements": 3,
+        "statements_sha": "f3ba8863090fc595",
+        "version": "20261206210000"
+      },
+      {
+        "name": "remove_scanner_duplicado_e_liga_conexao_cache",
+        "statements": 4,
+        "statements_sha": "cd97b739b80de6fa",
+        "version": "20261206220000"
+      },
+      {
+        "name": "fk_sem_cascata_um_alerta_por_gravidade",
+        "statements": 6,
+        "statements_sha": "83e093f506d66438",
+        "version": "20261206230000"
+      },
+      {
+        "name": "scan_sem_pk_volta_a_poder_gravar",
+        "statements": 3,
+        "statements_sha": "c48d5ddc6b934517",
+        "version": "20261206240000"
+      },
+      {
+        "name": "sugestao_de_fk_deixa_de_ser_cascade_cego",
+        "statements": 7,
+        "statements_sha": "29b33f4c08fac3bb",
+        "version": "20261206260000"
       }
     ],
     "policies": [

@@ -27,7 +27,14 @@ DECLARE
     'scan_long_running_transactions',
     'scan_lock_waits',
     'scan_schema_hygiene',
-    'scan_stale_alerts'
+    'scan_stale_alerts',
+    'scan_temp_files_spill',
+    'scan_idle_in_transaction',
+    'scan_slow_query_hotspots',
+    'scan_connection_saturation',
+    'scan_cache_hit_ratio',
+    'scan_fk_without_cascade',
+    'scan_tables_without_pk'
   ];
 BEGIN
   INSERT INTO public.health_scan_runs (id, started_at, total_scanners)

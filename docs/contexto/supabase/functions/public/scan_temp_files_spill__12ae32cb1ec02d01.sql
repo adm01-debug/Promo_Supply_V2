@@ -15,18 +15,21 @@ BEGIN
   FROM pg_stat_database d
   WHERE d.datname = current_database();
 
-  -- 2) Compara com snapshot ~15min atrás (mesmo stats_reset)
+  -- 2) Compara com o snapshot anterior, desde que tenha no maximo 3 horas.
   FOR rec IN
     WITH curr AS (
-      SELECT * FROM public.temp_file_snapshots
-      WHERE datname = current_database()
-      ORDER BY captured_at DESC LIMIT 1
+      SELECT s.datname, s.temp_files, s.temp_bytes, s.stats_reset, s.captured_at
+        FROM public.temp_file_snapshots s
+       WHERE s.datname = current_database()
+       ORDER BY s.captured_at DESC LIMIT 1
     ),
     prev AS (
-      SELECT * FROM public.temp_file_snapshots
-      WHERE datname = current_database()
-        AND captured_at <= now() - interval '10 minutes'
-      ORDER BY captured_at DESC LIMIT 1
+      SELECT s.datname, s.temp_files, s.temp_bytes, s.stats_reset, s.captured_at
+        FROM public.temp_file_snapshots s
+       WHERE s.datname = current_database()
+         AND s.captured_at <= now() - interval '10 minutes'
+         AND s.captured_at >= now() - interval '3 hours'
+       ORDER BY s.captured_at DESC LIMIT 1
     )
     SELECT
       curr.datname,
@@ -40,7 +43,7 @@ BEGIN
     END IF;
 
     v_sev := CASE
-      WHEN rec.d_bytes >= 10*1024*1024*1024 THEN 'CRITICAL'
+      WHEN rec.d_bytes >= 10::bigint*1024*1024*1024 THEN 'CRITICAL'
       WHEN rec.d_bytes >= 1024*1024*1024    THEN 'HIGH'
       WHEN rec.d_bytes >= 100*1024*1024     THEN 'MEDIUM'
       ELSE NULL
@@ -53,15 +56,15 @@ BEGIN
     IF NOT EXISTS (
       SELECT 1 FROM public.system_alerts
       WHERE (metadata->>'dedupe_key') = v_dedupe_key
-        AND status = 'open'
+        AND resolved_at IS NULL
         AND created_at > now() - interval '1 hour'
     ) THEN
-      INSERT INTO public.system_alerts(alert_type, severity, title, message, metadata, status)
+      INSERT INTO public.system_alerts(alert_type, severity, title, message, metadata)
       VALUES (
         'temp_file_spill',
         v_sev,
         format('Spill em disco: %s em %s arquivos', pg_size_pretty(rec.d_bytes), rec.d_files),
-        format('Banco %s derramou %s (%s arquivos) nos últimos ~15 min. Provável falta de work_mem em sorts/hash joins.',
+        format('Banco %s derramou %s (%s arquivos) na ultima hora. Provavel falta de work_mem em sorts/hash joins.',
                rec.datname, pg_size_pretty(rec.d_bytes), rec.d_files),
         jsonb_build_object(
           'dedupe_key', v_dedupe_key,
@@ -69,9 +72,8 @@ BEGIN
           'delta_bytes', rec.d_bytes,
           'diagnostic_sql',
             'SELECT query, calls, temp_blks_read, temp_blks_written FROM pg_stat_statements ORDER BY temp_blks_written DESC LIMIT 20;',
-          'hint', 'Aumente work_mem por sessão (SET LOCAL work_mem) nas queries pesadas, ou crie índices para eliminar sorts/hashes grandes.'
-        ),
-        'open'
+          'hint', 'Aumente work_mem por sessao (SET LOCAL work_mem) nas queries pesadas, ou crie indices para eliminar sorts/hashes grandes.'
+        )
       );
     END IF;
 

@@ -445,3 +445,12 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261206120000 | [atualiza_assinatura_de_6_funcoes_no_baseline](migrations/20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql) | 2 |
 | 20261206130000 | [fecha_inventario_security_definer](migrations/20261206130000_fecha_inventario_security_definer.sql) | 5 |
 | 20261206140000 | [remove_funcao_unspsc_hardcoded](migrations/20261206140000_remove_funcao_unspsc_hardcoded.sql) | 2 |
+| 20261206150000 | [tentativas_restantes_contam_falhas_reais](migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql) | 2 |
+| 20261206170000 | [revive_scan_de_spill_em_disco](migrations/20261206170000_revive_scan_de_spill_em_disco.sql) | 6 |
+| 20261206190000 | [liga_vigilancias_ociosas](migrations/20261206190000_liga_vigilancias_ociosas.sql) | 4 |
+| 20261206200000 | [alerta_sem_coluna_status](migrations/20261206200000_alerta_sem_coluna_status.sql) | 3 |
+| 20261206210000 | [scan_query_lenta_volta_a_rodar](migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql) | 3 |
+| 20261206220000 | [remove_scanner_duplicado_e_liga_conexao_cache](migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql) | 4 |
+| 20261206230000 | [fk_sem_cascata_um_alerta_por_gravidade](migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql) | 6 |
+| 20261206240000 | [scan_sem_pk_volta_a_poder_gravar](migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql) | 3 |
+| 20261206260000 | [sugestao_de_fk_deixa_de_ser_cascade_cego](migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql) | 7 |
