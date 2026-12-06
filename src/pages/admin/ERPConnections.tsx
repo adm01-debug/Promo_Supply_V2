@@ -270,11 +270,10 @@ const ERPConnections = () => {
         body: { action: 'pull', connectionId, entity },
       });
       if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao iniciar a sincronização."));
-      // A edge `erp-sync` é stub: responde 501 com `status: 'pending'` e, num
-      // reenvio idêntico, o replay de idempotência devolve 200 com o mesmo
-      // payload (`_shared/idempotency.ts:54`). Como `functions-js` só falha em
-      // não-2xx, sem este guard o 2º clique virava toast verde de sucesso sem
-      // nenhuma sincronização ter acontecido.
+      // A edge devolve `status: 'failed'` com HTTP 422 quando a conexao nao
+      // tem endpoint configurado ou o ERP recusa a chamada. `functions-js` so
+      // falha em nao-2xx, entao o guard abaixo evita toast verde de sucesso
+      // sobre uma sincronizacao que nao importou nada.
       const resultado = data as { status?: string | null; message?: string | null } | null;
       if (resultado?.status && !['success', 'ok', 'completed'].includes(resultado.status)) {
         throw new Error(resultado.message || `Sincronização não executada (status '${resultado.status}').`);
@@ -282,7 +281,7 @@ const ERPConnections = () => {
       return data;
     },
     onSuccess: () => {
-      toast.success("Sincronização iniciada com sucesso");
+      toast.success("Sincronização concluída: registros importados do ERP");
       queryClient.invalidateQueries({ queryKey: ['erp-sync-logs'] });
     },
     onError: (error: Error) => {
@@ -299,8 +298,8 @@ const ERPConnections = () => {
             CONECTORES ERP
           </h1>
           <p className="text-muted-foreground mt-1">
-            Cadastro de conexões e histórico de tentativas. A sincronização com SAP S/4HANA, TOTVS
-            (Protheus/Datasul) e Oracle ainda não está implementada.
+            Importe produtos, clientes e pedidos de qualquer ERP com endpoint REST/JSON.
+            Cada conexão declara o endpoint e o mapeamento de campos em <code>settings</code>.
           </p>
         </div>
         <Button className="gap-2 bg-primary hover:bg-primary/90" onClick={openCreate}>
@@ -308,17 +307,17 @@ const ERPConnections = () => {
         </Button>
       </div>
 
-      <Alert variant="destructive">
+      <Alert>
         <AlertCircle className="h-4 w-4" />
-        <AlertTitle>Integração de ERP ainda não implementada</AlertTitle>
+        <AlertTitle>Como a sincronização funciona</AlertTitle>
         <AlertDescription>
-          Nada é enviado ao ERP e nada é importado dele: a função <code>erp-sync</code> responde 501 (não
-          implementado) e, num reenvio idêntico, repete esse mesmo resultado. Também não há
-          sincronização automática — não existe job agendado. O cadastro de conexões e o log abaixo
-          são gravados para quando a integração existir.
+          A leitura (pull) consulta o endpoint da entidade na conexão, aplica o mapeamento de
+          campos e grava o resultado em <code>erp_sync_log</code>. Sem endpoint configurado a
+          sincronização falha com a mensagem exata, em vez de reportar sucesso. O envio de dados
+          para o ERP (push) e a execução automática agendada ainda dependem de um adaptador por
+          tipo de ERP — o histórico abaixo mostra o que foi lido de verdade.
         </AlertDescription>
       </Alert>
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2 shadow-xl border-primary/10">
           <CardHeader className="border-b border-border/50 bg-muted/20">
@@ -575,21 +574,21 @@ const ERPConnections = () => {
               <div key={t.value} className="rounded-lg border p-4">
                 <p className="font-bold uppercase text-xs mb-2">{t.label}</p>
                 <p className="text-muted-foreground leading-relaxed text-xs">
-                  Previsto: autenticação via Basic Auth no endpoint base, com as entidades
-                  fornecedores (suppliers), ordem de compra (PO) e nota fiscal (invoice). Nada
-                  disso está implementado — nenhum código deste sistema chama esses endpoints.
+                  Leitura (pull) por REST/JSON: configure em <code>settings.endpoints</code> a URL de
+                  cada entidade (fornecedores, ordens de compra, notas fiscais) e em
+                  <code>settings.fields</code> o mapeamento dos campos. O envio (push) ainda não
+                  tem adaptador.
                 </p>
-                <code className="block mt-2 bg-muted/40 rounded p-2 text-[10px] text-muted-foreground break-all">
-                  https://host/api/v2/supplier (exemplo, nunca chamado)
-                </code>
               </div>
             ))}
             <p className="text-xs text-muted-foreground border-l-2 border-primary/30 pl-3">
               O contrato <code>ERPSyncContract</code> (action{' '}
               <code>push | pull | sync_po | sync_supplier | sync_invoice</code>) já é validado pela função{' '}
-              <code>erp-sync</code>, que hoje apenas registra a tentativa e responde 501 (não implementado).
-              As credenciais cadastradas aqui são armazenadas cifradas e, enquanto a integração não existir,
-              não são enviadas a lugar nenhum.
+              <code>erp-sync</code>, que executa a leitura (pull) no endpoint configurado, aplica o
+              mapeamento de campos e grava o resultado no histórico. Sem endpoint, ou em push, a
+              função responde 422 com a mensagem exata — nunca sucesso falso. As credenciais
+              cadastradas são armazenadas cifradas (AES-GCM, PSV2_ENCRYPTION_KEY) e só são
+              decifradas dentro da função no momento da chamada ao ERP.
             </p>
           </div>
           <DialogFooter>
