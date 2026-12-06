@@ -241,14 +241,15 @@ const HistoricoCompras = () => {
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
             <LayoutDashboard className="w-8 h-8 text-primary" />
-            Histórico Inteligente & Sourcing
+            Histórico de Compras & Sourcing
           </h1>
-          <p className="text-muted-foreground flex items-center gap-2">
-            Análise estratégica de compras por fornecedor e rastreabilidade de sourcing por cliente.
+          {/* div, não p: o Badge renderiza uma div e dentro de <p> quebra o HTML. */}
+          <div className="text-muted-foreground flex flex-wrap items-center gap-2">
+            <span>Análise estratégica de compras por fornecedor e rastreabilidade de sourcing por cliente.</span>
             <Badge variant="secondary" className="bg-muted text-muted-foreground border-border">
               Calculado dos pedidos registrados
             </Badge>
-          </p>
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <Button
