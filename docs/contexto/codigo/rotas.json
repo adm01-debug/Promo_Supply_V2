@@ -2143,6 +2143,7 @@
     "useAutoImageCompression",
     "useCallback",
     "useCallbackSemAlcada",
+    "useCatalogoPim",
     "useContext",
     "useEffect",
     "useEmpresaFilter",
@@ -2157,6 +2158,7 @@
     "useMotionValue",
     "useNavigate",
     "useNomesDeGestor",
+    "usePersonalizacoesDoProduto",
     "usePessoasDaEmpresa",
     "useProdutos",
     "usePullToRefresh",
@@ -2184,6 +2186,7 @@
     "useAuth",
     "useAutoImageCompression",
     "useCallbackSemAlcada",
+    "useCatalogoPim",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -2193,6 +2196,7 @@
     "useIsMobile",
     "useLongPress",
     "useNomesDeGestor",
+    "usePersonalizacoesDoProduto",
     "usePessoasDaEmpresa",
     "useProdutos",
     "usePullToRefresh",
@@ -2231,6 +2235,7 @@
     "get_solicitacoes_kpis"
    ],
    "edges": [
+    "external-db-bridge",
     "process-solicitacao-neural",
     "telemetry"
    ],
@@ -2239,7 +2244,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 119
   },
   {
    "protegida": true,

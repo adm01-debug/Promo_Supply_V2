@@ -1088,6 +1088,8 @@
    "src/components/ui/textarea.tsx",
    "src/features/solicitacoes/index.ts",
    "src/features/solicitacoes/pessoasDaEmpresa.ts",
+   "src/hooks/useCatalogoPim.ts",
+   "src/hooks/usePersonalizacoesDoProduto.ts",
    "src/hooks/useProdutos.ts",
    "src/lib/imageCompression.ts",
    "src/lib/utils.ts",
@@ -2292,6 +2294,9 @@
   "src/hooks/usePermissions.ts": [
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/usePersonalizacoesDoProduto.ts": [
+   "src/hooks/useCatalogoPim.ts"
   ],
   "src/hooks/usePrefetch.ts": [
    "src/features/auth/index.ts",

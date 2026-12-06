@@ -1533,9 +1533,11 @@
     "Step3Values"
    ],
    "export_default": null,
-   "linhas": 496,
+   "linhas": 569,
    "dominio": "components/compras",
    "hooks_locais": [
+    "useCatalogoPim",
+    "usePersonalizacoesDoProduto",
     "useProdutos",
     "useSolicitacoes"
    ],

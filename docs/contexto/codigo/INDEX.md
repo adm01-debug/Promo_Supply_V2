@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `da92d3c89d86cc2ba2399a0152ed3ff6fb383676` (2026-12-06T15:21:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15b38c607dcd7d55ed48615801bcdcc9bf7babf6` (2026-12-06T17:30:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1071), SQL (529), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1073), SQL (529), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1855 |
-| arquivos_codigo | 1148 |
-| linhas_codigo | 220932 |
+| arquivos_total | 1857 |
+| arquivos_codigo | 1150 |
+| linhas_codigo | 221334 |
 | rotas | 59 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 48 |
 | modulos | 90 |
 | componentes | 341 |
-| hooks | 99 |
+| hooks | 100 |
 | edge_functions | 42 |
 | tabelas | 152 |
 | migrations | 450 |
 | cron_jobs | 83 |
-| testes | 452 |
+| testes | 453 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
@@ -56,9 +56,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (24), src/components (1), src/routes (1)
 - componentes: src/components (219), src/pages (86), src/features (33)
-- hooks: src/hooks (66), src/features (14), src/components (11)
+- hooks: src/hooks (67), src/features (14), src/components (11)
 - servicos_logica: src/lib (39), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (336), outro (54), co-localizado (*.test) (51)
+- testes: co-localizado (__tests__) (337), outro (54), co-localizado (*.test) (51)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -71,17 +71,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 1 | 6 |
-| components/compras | 0 | 1 | 109 | 87 | 10 | 64 |
+| components/compras | 0 | 1 | 109 | 88 | 10 | 64 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 9 | 13 | 1 | 10 |
 | components/security | 0 | 0 | 18 | 9 | 3 | 20 |
 | components/ui | 0 | 0 | 61 | 12 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 5 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 1 | 4 |
-| features/layout | 0 | 0 | 33 | 84 | 10 | 60 |
+| features/layout | 0 | 0 | 33 | 85 | 10 | 60 |
 | features/solicitacoes | 0 | 0 | 8 | 14 | 1 | 13 |
-| hooks | 0 | 0 | 69 | 65 | 7 | 62 |
-| lib | 0 | 0 | 39 | 63 | 9 | 56 |
+| hooks | 0 | 0 | 70 | 66 | 7 | 62 |
+| lib | 0 | 0 | 39 | 64 | 9 | 56 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 10 | 11 | 18 | 8 | 11 | 26 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
@@ -98,8 +98,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/legal | 0 | 2 | 1 | 0 | 0 | 0 |
 | pages/portal-fornecedor | 1 | 1 | 2 | 4 | 1 | 9 |
 | pages/seguranca | 0 | 1 | 1 | 12 | 4 | 24 |
-| pages/solicitacoes | 1 | 1 | 2 | 25 | 2 | 17 |
-| routes | 27 | 31 | 2 | 110 | 28 | 106 |
+| pages/solicitacoes | 1 | 1 | 2 | 27 | 3 | 17 |
+| routes | 27 | 31 | 2 | 111 | 28 | 106 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
 
 ## Rotas (url → arquivo)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `15b38c6` feat(compras): mostra personalizacao do catalogo PIM na solicitacao (#862)
 - 2026-12-06 `da92d3c` fix(types): código compila com o types.ts gerado pelo banco (types-sync) (#859)
 - 2026-12-06 `a4327cb` fix(kanban): alerta de prazo usa a data de necessidade do pedido (#858)
 - 2026-12-06 `95119f7` fix(sla): regra por fornecedor usa o cadastro e drill-down do historico ligado (#857)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `5aedb02` fix(saude): vigilancia de consulta lenta volta a rodar e entra na rodada (#847)
 - 2026-12-06 `f5943b4` fix(saude): alerta de spill e de transacao aberta sem a coluna status (#846)
 - 2026-12-06 `b885508` fix(saude): liga vigilancia de transacao aberta e cobrador de SLA dos scanners (#845)
-- 2026-12-06 `df149b8` fix(saude): vigilancia de spill em disco volta a rodar e ganha runbook (#844)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

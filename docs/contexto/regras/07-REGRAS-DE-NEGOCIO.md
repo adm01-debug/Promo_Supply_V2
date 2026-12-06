@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `da92d3c89d` · branch `main` · 2026-12-06 18:22 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `15b38c607d` · branch `main` · 2026-12-06 20:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2803,7 +2803,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4609 testes em 390 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4612 testes em 391 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3107,7 +3107,7 @@ _nenhum item encontrado_
 | `src/features/layout/components/__tests__/AdvancedSearch.atalho.test.tsx` | 4 | AdvancedSearch - filtro ilike e atalho (G3/G8) · Ctrl+K nao abre a busca avancada (atalho pertence ao CommandPalette) · Ctrl+Shift+K abre a busca avancada · escapa os curingas do termo antes de mandar para o filtro ilike |
 | `src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx` | 4 | ChatArea - nome acess\u00edvel dos controles s\u00f3-\u00edcone · nomeia as a\u00e7\u00f5es do cabe\u00e7alho do contato · nomeia as a\u00e7\u00f5es do compositor de mensagem · n\u00e3o deixa nenhum bot\u00e3o do chat sem nome acess\u00edvel |
 | `src/features/pedidos/__tests__/exclusaoPedido.test.ts` | 4 | regra de exclusao de pedido · libera so o que ainda nao entrou no ciclo de recebimento · bloqueia a selecao inteira quando um pedido em andamento esta junto · a mensagem de exclusao parcial diz quantos sobraram e por que |
-| … +90 linhas — lista completa em `context.json` | | |
+| … +91 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3279,6 +3279,7 @@ _nenhum item encontrado_
 | Check if MFA is required for this session | `src/hooks/useMFA.ts` |
 | checagem no login e nao pode chamar este hook (ele depende de useAuth). | `src/hooks/useMFA.ts` |
 | Check if user has specific permission | `src/hooks/usePermissions.ts` |
+| * Personalizacao disponivel para um produto: SOMENTE LEITURA do PIM. | `src/hooks/usePersonalizacoesDoProduto.ts` |
 | * Prefetch keys must match the live query keys used by feature hooks so that | `src/hooks/usePrefetch.ts` |
 | * Vinculo produto <-> fornecedor: SOMENTE LEITURA em compras. | `src/hooks/useProdutoFornecedores.ts` |
 | * `docs/agentes/catalogo-e-fornecedores.md:19` e a regra do dono: o Promo Gifts | `src/hooks/useProdutoFornecedores.ts` |
@@ -3449,5 +3450,4 @@ _nenhum item encontrado_
 | M-05: rate-limit — IA custa tokens; 20 req/min por usuário. | `supabase/functions/ai-negotiation/index.ts` |
 | Standardized validation with auto-telemetry | `supabase/functions/ai-negotiation/index.ts` |
 | M-05: rate-limit por usuário (AI = custo de token elevado). | `supabase/functions/ai-supplier-risk/index.ts` |
-| Rule-based fallback: conservatively flag as medium risk with manual review required | `supabase/functions/ai-supplier-risk/index.ts` |
-| … +74 linhas — lista completa em `context.json` | |
+| … +75 linhas — lista completa em `context.json` | |

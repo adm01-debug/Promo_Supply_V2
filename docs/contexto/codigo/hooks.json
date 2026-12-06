@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 99,
+ "total": 100,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -1017,8 +1017,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 6,
    "usado_por_arquivos": [
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
+    "src/hooks/usePersonalizacoesDoProduto.ts",
     "src/pages/catalogo-spot/useSpotCatalog.ts",
     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
     "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -1852,6 +1854,26 @@
     "src/components/security/PermissionMatrix.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/usePersonalizacoesDoProduto.ts",
+   "hooks_exportados": [
+    "usePersonalizacoesDoProduto"
+   ],
+   "linhas": 100,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/usePrefetch.ts",

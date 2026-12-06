@@ -13,7 +13,7 @@
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (66)",
+   "src/hooks (67)",
    "src/features (14)",
    "src/components (11)"
   ],
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (336)",
+   "co-localizado (__tests__) (337)",
    "outro (54)",
    "co-localizado (*.test) (51)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(compras): mostra personalizacao do catalogo PIM na solicitacao (#862)",
    "fix(types): código compila com o types.ts gerado pelo banco (types-sync) (#859)",
    "fix(kanban): alerta de prazo usa a data de necessidade do pedido (#858)",
    "fix(sla): regra por fornecedor usa o cadastro e drill-down do historico ligado (#857)",
-   "feat(compras): bonificacao de fornecedor pode ser revogada e reativada (#855)",
-   "fix(nav): Portal do Fornecedor passa a aparecer no menu (#854)"
+   "feat(compras): bonificacao de fornecedor pode ser revogada e reativada (#855)"
   ]
  },
  "pr_template": null,
