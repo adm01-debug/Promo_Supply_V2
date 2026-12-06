@@ -375,13 +375,13 @@ const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
   fk_missing_cascade: {
     title: "Chaves estrangeiras sem politica de exclusao",
     symptom:
-      "public.scan_fk_without_cascade() varreu as FK de public e achou as que estao em ON DELETE NO ACTION (ou com UPDATE NO ACTION). O alerta e' um por gravidade, nao um por chave: HIGH quando o pai e' tenants/organizations/profiles/user_roles, MEDIUM nos outros pais, LOW quando so o UPDATE esta sem politica. metadata traz total, as 20 primeiras em amostra (cada uma com suggested_sql) e o diagnostic_sql que lista todas.",
+      "public.scan_fk_without_cascade() varreu as FK de public e achou as que estao em ON DELETE NO ACTION (ou com UPDATE NO ACTION). O alerta e' um por gravidade, nao um por chave: HIGH quando o pai e' tenants/organizations/profiles/user_roles, MEDIUM nos outros pais, LOW quando so o UPDATE esta sem politica. metadata traz total, as 20 primeiras em amostra (cada uma com coluna, se a coluna e obrigatoria e o suggested_sql ja com a politica certa daquele caso) e o diagnostic_sql que lista todas.",
     impact:
       "Sem politica de exclusao, apagar um cliente, uma empresa ou um usuario trava com erro de chave estrangeira, ou deixa registro orfao que aparece na tela sem dono. E' o que faz 'excluir' falhar sem explicacao e o que suja relatorio.",
     steps: [
       "Comecar pelo nivel HIGH: sao as FK que apontam para tenant/empresa/usuario, onde a exclusao e' pedida de verdade.",
       "Rodar o diagnostic_sql do metadata (public.scan_fk_without_cascade_listar()) para ver a lista completa do nivel.",
-      "Para cada tabela filha, decidir o comportamento antes de aplicar: CASCADE apaga o filho junto; SET NULL o mantem sem dono; RESTRICT barra de proposito. Documento fiscal congelado nunca deve cair em CASCADE.",
+      "O suggested_sql ja vem com a politica do caso e o motivo no comentario: RESTRICT quando o pai e tenant/empresa/usuario (exclusao tem de falhar alto, nao varrer o tenant em silencio), SET NULL quando a coluna aceita nulo, CASCADE so quando a coluna e obrigatoria. Documento fiscal congelado nunca deve cair em CASCADE.",
       "Aplicar o suggested_sql em migration, uma tabela por vez, e conferir depois que o DELETE do pai faz o que foi decidido.",
     ],
   },
