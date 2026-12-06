@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `10678c9efb` · branch `main` · 2026-12-06 13:45 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b89ca6151a` · branch `main` · 2026-12-06 13:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2793,7 +2793,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4582 testes em 385 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4592 testes em 386 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2935,6 +2935,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx` | 10 | useExecutiveDashboardData - recorte de periodo no SQL (etapa 215) · empurra o corte de data de solicitacoes, fiscal_documents e savings_tracker para o SQL · nao filtra pedidos por created_at (o recorte local usa data_emissao com fallback) · sem periodo definido nenhuma tabela recebe corte de data … |
 | `src/hooks/__tests__/useMFA.fonteUnica.test.tsx` | 10 | useMFA: fonte unica do estado de 2FA · espelho dizendo false com fator verificado = ATIVO (o botao Desativar existe) · espelho dizendo true sem fator nenhum = INATIVO (espelho orfao nao prende) · fator verificado de outro tipo (webauthn) tambem conta: o AAL sobe por ele … |
 | `src/hooks/__tests__/useWorkflowDLQ.test.ts` | 10 | useWorkflowDLQ · starts with empty queue · pushToDLQ adds entry and persists to localStorage · hydrates from localStorage on mount … |
+| `src/pages/admin/__tests__/AlertDetail.test.tsx` | 10 | AlertDetail · mostra o runbook proprio do alerta de FK sem cascata, nao o generico · mostra o runbook proprio do alerta de tabela sem chave primaria · lista os passos sugeridos do runbook … |
 | `src/pages/catalogo-xbz/__tests__/xbzNetworkTrend.test.ts` | 10 | pushTrendSample · ignora leituras duplicadas (mesmo total) · reinicia a janela quando os contadores são zerados · respeita o tamanho máximo da janela … |
 | `src/pages/recebimento/__tests__/recebimentoSync.test.tsx` | 10 | J6-19 - dois conferentes no mesmo pedido · nao apaga a quantidade que o outro recebedor acabou de gravar · grava quando a quantidade no banco e a mesma que a tela abriu · J6-16 - sync offline do recebimento … |
 | `src/tests/integration/contract-validation.test.ts` | 10 | Edge Function Contract Tests · Negotiation Workflow · should pass with valid data · should reject payload without cotacoes … |
@@ -3096,8 +3097,7 @@ _nenhum item encontrado_
 | `src/features/pedidos/__tests__/exclusaoPedido.test.ts` | 4 | regra de exclusao de pedido · libera so o que ainda nao entrou no ciclo de recebimento · bloqueia a selecao inteira quando um pedido em andamento esta junto · a mensagem de exclusao parcial diz quantos sobraram e por que |
 | `src/features/pedidos/hooks/__tests__/usePedidos.itensFalha.test.tsx` | 4 | usePedidos - pedido nao pode ficar sem itens (etapa 170) · avisa que os itens NAO foram gravados quando o banco recusa o insert · segue com sucesso quando os itens foram gravados · registra em log o pedido criado sem lista de itens |
 | `src/features/pedidos/hooks/__tests__/usePedidos.numeroEmCorrida.test.tsx` | 4 | usePedidos - numero de pedido em corrida entre compradores (J4-05) · grava a OC com outro numero quando o numero gerado ja foi usado por outro comprador · desiste depois de 3 tentativas quando a colisao nao passa, sem loop infinito · sem colisao, grava na primeira tentativa |
-| `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts` | 4 | recorte por id (QA J2-18) · a consulta filtra por id no servidor, sem depender da pagina · sem o recorte a consulta nao filtra id · a chave de cache separa a solicitacao do link da lista completa |
-| … +85 linhas — lista completa em `context.json` | | |
+| … +86 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

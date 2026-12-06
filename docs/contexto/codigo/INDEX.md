@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10678c9efb0e94fcd67265227e125d4b1c5944b0` (2026-12-06T10:43:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b89ca6151ab3cd3cad52eb65f1c28b3cb4fdc3cb` (2026-12-06T10:56:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1063), SQL (528), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1064), SQL (528), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1846 |
-| arquivos_codigo | 1140 |
-| linhas_codigo | 220074 |
+| arquivos_total | 1847 |
+| arquivos_codigo | 1141 |
+| linhas_codigo | 220238 |
 | rotas | 59 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 151 |
 | migrations | 449 |
 | cron_jobs | 83 |
-| testes | 447 |
+| testes | 448 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (219), src/pages (86), src/features (33)
 - hooks: src/hooks (66), src/features (14), src/components (11)
 - servicos_logica: src/lib (37), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (331), outro (54), co-localizado (*.test) (51)
+- testes: co-localizado (__tests__) (332), outro (54), co-localizado (*.test) (51)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -332,7 +332,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (125)
+- docs/qa/05-PROGRESSO.md (124)
 - AGENTS.md (77)
 - src/integrations/supabase/types.ts (19)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `b89ca61` fix(admin): card "Recentes do mesmo tipo" filtra pelo tipo do alerta (#851)
 - 2026-12-06 `10678c9` fix(db): vigilancia de tabela sem chave primaria volta a poder gravar (#850)
 - 2026-12-06 `de86505` fix(db): alerta de FK sem cascata agrupado por gravidade (#849)
 - 2026-12-06 `507d5b5` fix(saude): remove scanner duplicado e liga vigilancia de conexao e cache (#848)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `378cb72` security(banco): fecha o inventario SECURITY DEFINER das 75 funcoes restantes (#839)
 - 2026-12-06 `f188f69` security(banco): atualiza no baseline a assinatura de 6 funcoes com parametro novo (#838)
 - 2026-12-06 `c59d838` security(banco): limpa do baseline SECURITY DEFINER 5 funcoes ja removidas (#837)
-- 2026-12-06 `c637b4a` security(banco): remove as 4 funcoes de teste de producao (#836)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -752,7 +752,7 @@
    "nome": "health-dashboard",
    "entrada": "supabase/functions/health-dashboard/index.ts",
    "arquivos": 1,
-   "linhas": 156,
+   "linhas": 158,
    "verify_jwt": true,
    "metodos": [
     "GET",
