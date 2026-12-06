@@ -89,7 +89,7 @@ export const useBudgetManagement = () => {
   });
 
   const updateBudget = useMutation({
-    mutationFn: async ({ id, ...updates }: { id: string; valor_total?: number; valor_comprometido?: number; valor_utilizado?: number; departamento?: string; mes?: number | null; ano?: number }) => {
+    mutationFn: async ({ id, ...updates }: { id: string; valor_total?: number; valor_comprometido?: number; valor_utilizado?: number }) => {
       logger.info('Atualizando orçamento', { id, updates });
       const { error } = await supabase
         .from('department_budgets')

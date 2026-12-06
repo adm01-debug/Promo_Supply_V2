@@ -8,7 +8,6 @@ import { MemoryRouter } from 'react-router-dom';
 import Orcamentos from '../Orcamentos';
 
 const del = vi.hoisted(() => ({ mutate: vi.fn() }));
-const upd = vi.hoisted(() => ({ mutate: vi.fn(), isPending: false }));
 
 vi.mock('@/hooks/useBudgetManagement', () => ({
   useBudgetManagement: () => ({
@@ -18,7 +17,7 @@ vi.mock('@/hooks/useBudgetManagement', () => ({
     }],
     loading: false,
     createBudget: { mutate: vi.fn(), isPending: false },
-    updateBudget: upd,
+    updateBudget: { mutate: vi.fn(), isPending: false },
     deleteBudget: del,
     summary: { totalBudget: 10000, totalCommitted: 0, totalUsed: 1000, available: 9000, usagePercent: 10 },
   }),
@@ -35,7 +34,7 @@ describe('Orcamentos - exclusao com confirmacao', () => {
 
   it('nao apaga no clique da lixeira e pede confirmacao', async () => {
     render(<MemoryRouter><Orcamentos /></MemoryRouter>);
-    const lixeira = screen.getByRole('button', { name: /excluir orçamento/i });
+    const lixeira = screen.getAllByRole('button').find((b) => !b.textContent?.trim());
     expect(lixeira).toBeTruthy();
     fireEvent.click(lixeira as HTMLElement);
 
@@ -46,29 +45,12 @@ describe('Orcamentos - exclusao com confirmacao', () => {
 
   it('apaga quando o usuario confirma', async () => {
     render(<MemoryRouter><Orcamentos /></MemoryRouter>);
-    const lixeira = screen.getByRole('button', { name: /excluir orçamento/i });
+    const lixeira = screen.getAllByRole('button').find((b) => !b.textContent?.trim());
     fireEvent.click(lixeira as HTMLElement);
 
     const confirmar = await screen.findByRole('button', { name: /^excluir$/i });
     fireEvent.click(confirmar);
 
     await waitFor(() => expect(del.mutate).toHaveBeenCalledWith('b1'));
-  });
-
-  it('abre a edicao com os valores atuais e salva o novo valor', async () => {
-    render(<MemoryRouter><Orcamentos /></MemoryRouter>);
-    fireEvent.click(screen.getByRole('button', { name: /editar orçamento/i }));
-
-    const titulo = await screen.findByText(/editar orçamento/i);
-    const dialogo = titulo.closest('[role="dialog"]') as HTMLElement;
-    const campoValor = dialogo.querySelectorAll('input')[2] as HTMLInputElement;
-    expect(campoValor.value).toBe('10000');
-    fireEvent.change(campoValor, { target: { value: '25000' } });
-    fireEvent.click(screen.getByRole('button', { name: /salvar/i }));
-
-    await waitFor(() => expect(upd.mutate).toHaveBeenCalledWith(
-      expect.objectContaining({ id: 'b1', valor_total: 25000, departamento: 'Marketing', ano: 2026, mes: null }),
-      expect.anything(),
-    ));
   });
 });

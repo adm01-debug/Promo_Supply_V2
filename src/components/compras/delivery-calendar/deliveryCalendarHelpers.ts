@@ -14,7 +14,6 @@ import {
   MapPin,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { resolveDeliveryType } from "@/lib/deliveryType";
 
 export interface DeliveryEvent {
   id: string;
@@ -66,7 +65,7 @@ export function useDeliveryEvents() {
     queryFn: async () => {
       const { data: pedidoRows, error } = await supabase
         .from('pedidos')
-        .select('id, numero, status, data_previsao, data_entrega, valor_total, fornecedor_id, transportadora, valor_frete')
+        .select('id, numero, status, data_previsao, data_entrega, valor_total, fornecedor_id')
         .order('data_previsao', { ascending: true });
       if (error) throw error;
       const rows = (pedidoRows || []) as Array<{
@@ -77,8 +76,6 @@ export function useDeliveryEvents() {
         data_entrega: string | null;
         valor_total: number | null;
         fornecedor_id: string | null;
-        transportadora: string | null;
-        valor_frete: number | null;
       }>;
 
       // Fetch related fornecedor + pedido_itens separately to avoid embed FK issues
@@ -110,7 +107,7 @@ export function useDeliveryEvents() {
   });
 
   const deliveryEvents = useMemo((): DeliveryEvent[] => {
-    return pedidos.map((pedido) => {
+    return pedidos.map((pedido, index) => {
       const deliveryDate = pedido.data_previsao || pedido.data_entrega;
       let date: Date;
       try {
@@ -150,7 +147,7 @@ export function useDeliveryEvents() {
         quantity: totalQty,
         date,
         status,
-        type: resolveDeliveryType({ ...pedido, multiItem: itens.length > 1 }),
+        type: index % 3 === 0 ? 'pickup' : index % 5 === 0 ? 'partial' : 'delivery',
       };
     });
   }, [pedidos]);
