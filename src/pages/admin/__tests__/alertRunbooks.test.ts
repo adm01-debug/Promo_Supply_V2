@@ -201,6 +201,7 @@ const TIPOS_DOS_SCANNERS = [
   'schema_hygiene_updated_at',
   'stale_alerts',
   'health_scan_failure',
+  'temp_file_spill',
 ] as const;
 
 describe('getRunbook nos alertas dos scanners de saude', () => {
