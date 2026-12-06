@@ -26,8 +26,10 @@ import {
   AlertTitle,
 } from "@/components/ui/alert";
 import { cn, formatCurrency } from '@/lib/utils';
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/features/auth";
+import { toast } from "@/lib/feedbackToast";
 
 interface SavingsGoalConfig {
   metaMensal: number;
@@ -40,27 +42,84 @@ const DEFAULT_CONFIG: SavingsGoalConfig = {
 };
 
 const STORAGE_KEY = "savings-goal-config";
+const DB_SCOPE = "savings-goal-config";
 
 export const SavingsGoalPanel = () => {
+  const { user, tenantId } = useAuth();
+  const queryClient = useQueryClient();
   const [config, setConfig] = useState<SavingsGoalConfig>(DEFAULT_CONFIG);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [tempConfig, setTempConfig] = useState<SavingsGoalConfig>(DEFAULT_CONFIG);
   const [alertDismissed, setAlertDismissed] = useState(false);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        setConfig(JSON.parse(saved));
-      } catch (e) {
-        logger.error('Failed to parse savings goal config', { error: e });
+  // A meta vivia só no localStorage: trocava de navegador e o valor sumia, e o
+  // time inteiro via metas diferentes. Agora ela é persistida por usuário em
+  // user_filter_preferences (mesma tabela do filtro de conta), com migração
+  // one-shot do valor que ainda estiver no navegador.
+  const { data: savedConfig } = useQuery({
+    queryKey: ['savings-goal-config', user?.id],
+    enabled: !!user?.id,
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('user_filter_preferences')
+        .select('filters')
+        .eq('user_id', user!.id)
+        .eq('scope', DB_SCOPE)
+        .maybeSingle();
+      if (error) throw error;
+      const filtros = (data?.filters ?? null) as Partial<SavingsGoalConfig> | null;
+      if (filtros && typeof filtros === 'object') {
+        return { ...DEFAULT_CONFIG, ...filtros };
       }
-    }
-  }, []);
+
+      const legacy = localStorage.getItem(STORAGE_KEY);
+      if (legacy) {
+        try {
+          const parsed = JSON.parse(legacy) as Partial<SavingsGoalConfig>;
+          const merged = { ...DEFAULT_CONFIG, ...parsed };
+          await supabase
+            .from('user_filter_preferences')
+            .upsert([{ user_id: user!.id, scope: DB_SCOPE, filters: merged as never }], { onConflict: 'user_id,scope' });
+          localStorage.removeItem(STORAGE_KEY);
+          return merged;
+        } catch (e) {
+          logger.error('Failed to migrate savings goal config', { error: e });
+        }
+      }
+      return DEFAULT_CONFIG;
+    },
+  });
+
+  useEffect(() => {
+    if (savedConfig) setConfig(savedConfig);
+  }, [savedConfig]);
+
+  const saveConfig = useMutation({
+    mutationFn: async (next: SavingsGoalConfig) => {
+      if (!user?.id) {
+        // Sem sessão não há onde gravar: mantém o rascunho local, mas avisando.
+        throw new Error('Sessão expirada — entre novamente para salvar a meta.');
+      }
+      const { error } = await supabase
+        .from('user_filter_preferences')
+        .upsert([{ user_id: user.id, scope: DB_SCOPE, filters: next as never }], { onConflict: 'user_id,scope' });
+      if (error) throw error;
+      return next;
+    },
+    onSuccess: (next) => {
+      setConfig(next);
+      queryClient.setQueryData(['savings-goal-config', user?.id], next);
+      setSettingsOpen(false);
+      setAlertDismissed(false);
+      toast.success('Meta de economia salva.');
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
 
   // Real data from Supabase
   const { data: solicitacoes } = useQuery({
-    queryKey: ['savings-goal-solicitacoes'],
+    queryKey: ['savings-goal-solicitacoes', tenantId],
     queryFn: async () => {
       const startOfMonth = new Date();
       startOfMonth.setDate(1);
@@ -96,10 +155,11 @@ export const SavingsGoalPanel = () => {
   };
 
   const handleSaveSettings = () => {
-    setConfig(tempConfig);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tempConfig));
-    setSettingsOpen(false);
-    setAlertDismissed(false);
+    if (!Number.isFinite(tempConfig.metaMensal) || tempConfig.metaMensal <= 0) {
+      toast.error('Informe uma meta mensal maior que zero.');
+      return;
+    }
+    saveConfig.mutate(tempConfig);
   };
 
   const getStatusColor = () => {
@@ -285,8 +345,8 @@ export const SavingsGoalPanel = () => {
             <Button variant="outline" onClick={() => setSettingsOpen(false)}>
               Cancelar
             </Button>
-            <Button onClick={handleSaveSettings}>
-              Salvar Configuração
+            <Button onClick={handleSaveSettings} disabled={saveConfig.isPending}>
+              {saveConfig.isPending ? 'Salvando…' : 'Salvar Configuração'}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -8949,6 +8949,15 @@ export type Database = {
         Args: { p_empresa_ids?: string[]; p_organization_id: string }
         Returns: Json
       }
+      get_solicitacoes_compradores: {
+        Args: { p_ids: string[] }
+        Returns: {
+          solicitacao_id: string
+          comprador_id: string | null
+          comprador_nome: string | null
+          tenant_id: string | null
+        }[]
+      }
       get_solicitacoes_kpis: {
         Args: { p_empresa_ids?: string[]; p_organization_id: string }
         Returns: Json
