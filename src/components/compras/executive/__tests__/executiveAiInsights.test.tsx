@@ -15,15 +15,16 @@ const metrics: ExecutiveMetrics = {
   supplierCount: { value: 4, target: 50 },
   pendingApprovals: { value: 2, urgent: 1 },
   overdueOrders: { value: 0, critical: 0 },
-  contractCompliance: { value: 100, target: 90 },
+  contractCompliance: { value: 100, target: 90, contracted: 8, total: 8 },
   maverickSpend: { value: 0, percentage: 0 },
   tailSpend: { value: 12000, percentage: 12 },
 };
 
-const renderInsights = (onAction = vi.fn()) => {
+const renderInsights = (onAction = vi.fn(), metaEconomiaPct?: number) => {
   render(
     <ExecutiveAIInsights
       metrics={metrics}
+      metaEconomiaPct={metaEconomiaPct}
       spendByCategory={[{ name: 'Brindes', value: 40000, previousValue: 40000, percentage: 40, orders: 1, supplier: 'Fornecedor A', risk: 'low' }]}
       topSuppliers={[]}
       onAction={onAction}
@@ -57,5 +58,13 @@ describe('ExecutiveAIInsights', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /analisar histórico/i }));
     expect(onAction).toHaveBeenCalledWith('historico');
+  });
+
+  it('usa a meta de economia configurada pela empresa no potencial de negociação', () => {
+    renderInsights(vi.fn(), 30);
+
+    expect(screen.getByText(/abaixo da meta interna de 30%/)).toBeTruthy();
+    // (30 - 4)% de R$ 40.000 = R$ 10.400 de potencial.
+    expect(screen.getByText(/At\u00e9 R\$\s*10\.400/)).toBeTruthy();
   });
 });

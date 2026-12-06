@@ -12,6 +12,8 @@ interface ExecutiveAIInsightsProps {
   loading?: boolean;
   /** Rota executada pelo botão de cada insight. Recebe o id do insight. */
   onAction?: (insightId: string) => void;
+  /** Meta de economia da empresa (tenants.settings.savings_goal). */
+  metaEconomiaPct?: number;
 }
 
 interface Insight {
@@ -29,13 +31,19 @@ const formatMoney = (value: number) =>
     Number.isFinite(value) ? value : 0,
   );
 
-/** Meta interna de economia sobre o valor estimado das solicitações. */
-const META_ECONOMIA_PCT = 15;
+/** Meta interna de economia sobre o valor estimado das solicitações (padrão quando a empresa não configurou). */
+export const META_ECONOMIA_PCT_PADRAO = 15;
 
-export const ExecutiveAIInsights = ({ metrics, spendByCategory, topSuppliers, loading, onAction }: ExecutiveAIInsightsProps) => {
+export const ExecutiveAIInsights = ({ metrics, spendByCategory, topSuppliers, loading, onAction, metaEconomiaPct: metaConfigurada }: ExecutiveAIInsightsProps) => {
+  // Meta de economia efetiva: a da empresa, quando configurada.
+  const metaEconomiaPct = Number.isFinite(metaConfigurada) && (metaConfigurada as number) > 0
+    ? (metaConfigurada as number)
+    : META_ECONOMIA_PCT_PADRAO;
+
   const insights = useMemo(() => {
     if (loading) return [];
 
+    const META_ECONOMIA_PCT = metaEconomiaPct;
     const items: Insight[] = [];
 
     // 1. Oportunidade de negociação — potencial calculado sobre o gasto real
@@ -71,20 +79,21 @@ export const ExecutiveAIInsights = ({ metrics, spendByCategory, topSuppliers, lo
         type: 'warning',
         title: 'Gargalo de Aprovação',
         description: `${metrics.pendingApprovals.urgent} aprovação(ões) estão com prazo vencido. No total são ${metrics.pendingApprovals.value} pendentes esperando decisão.`,
-        impact: `${metrics.overdueOrders.value} pedido(s) atrasado(s)`,
+        impact: `${metrics.pendingApprovals.urgent} vencida(s)`,
         icon: Zap,
         action: 'Ver aprovações pendentes'
       });
     }
 
     // 3. Positive Performance
-    if (metrics.contractCompliance.value > 85) {
+    // Exige amostra mínima para não proclamar "excelente" com dois pedidos.
+    if (metrics.contractCompliance.total >= 5 && metrics.contractCompliance.value > 85) {
       items.push({
         id: 'compliance',
         type: 'positive',
         title: 'Excelente Compliance',
-        description: `A aderência a contratos está em ${metrics.contractCompliance.value}%. Isso reduz o maverick spend e garante as melhores condições comerciais.`,
-        impact: 'Alta Maturidade',
+        description: `A aderência a contratos está em ${metrics.contractCompliance.value}% (${metrics.contractCompliance.contracted} de ${metrics.contractCompliance.total} pedidos). Isso reduz o gasto fora de contrato e garante as melhores condições comerciais.`,
+        impact: `${metrics.contractCompliance.contracted}/${metrics.contractCompliance.total} em contrato`,
         icon: CheckCircle2
       });
     }
@@ -103,7 +112,7 @@ export const ExecutiveAIInsights = ({ metrics, spendByCategory, topSuppliers, lo
     }
 
     return items;
-  }, [metrics, spendByCategory, loading]);
+  }, [metrics, spendByCategory, loading, metaEconomiaPct]);
 
   const acaoDoInsight: Record<string, () => void> = {
     savings: () => onAction?.('cotacoes'),
@@ -122,7 +131,7 @@ export const ExecutiveAIInsights = ({ metrics, spendByCategory, topSuppliers, lo
           >
             <Sparkles className="h-8 w-8 text-violet-400 opacity-50" />
           </motion.div>
-          <p className="text-sm text-zinc-400 animate-pulse">IA analisando dados em tempo real...</p>
+          <p className="text-sm text-zinc-400 animate-pulse">Calculando indicadores...</p>
         </CardContent>
       </Card>
     );
