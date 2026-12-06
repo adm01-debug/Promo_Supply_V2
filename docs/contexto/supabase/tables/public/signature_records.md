@@ -44,6 +44,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_signature_records_signed_by | btree | signed_by | não | sim |  | `CREATE INDEX idx_signature_records_signed_by ON public.signature_records USING btree (signed_by)` |
 | idx_signature_records_tenant | btree | tenant_id, created_at | não | sim |  | `CREATE INDEX idx_signature_records_tenant ON public.signature_records USING btree (tenant_id, created_at DESC)` |
 | signature_records_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX signature_records_pkey ON public.signature_records USING btree (id)` |
 | signature_records_um_por_pedido | btree | request_id | sim | sim |  | `CREATE UNIQUE INDEX signature_records_um_por_pedido ON public.signature_records USING btree (request_id)` |

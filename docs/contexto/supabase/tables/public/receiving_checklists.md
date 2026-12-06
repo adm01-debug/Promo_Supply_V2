@@ -56,6 +56,7 @@
 |---|---|---|---|---|---|---|
 | idx_receiving_checklists_contract_id | btree | contract_id | não | sim |  | `CREATE INDEX idx_receiving_checklists_contract_id ON public.receiving_checklists USING btree (contract_id)` |
 | idx_receiving_checklists_fornecedor_id | btree | fornecedor_id | não | sim |  | `CREATE INDEX idx_receiving_checklists_fornecedor_id ON public.receiving_checklists USING btree (fornecedor_id)` |
+| idx_receiving_checklists_inspector_id | btree | inspector_id | não | sim |  | `CREATE INDEX idx_receiving_checklists_inspector_id ON public.receiving_checklists USING btree (inspector_id)` |
 | idx_receiving_checklists_pedido_id | btree | pedido_id | não | sim |  | `CREATE INDEX idx_receiving_checklists_pedido_id ON public.receiving_checklists USING btree (pedido_id)` |
 | idx_receiving_checklists_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_receiving_checklists_tenant_id ON public.receiving_checklists USING btree (tenant_id)` |
 | receiving_checklists_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX receiving_checklists_pkey ON public.receiving_checklists USING btree (id)` |
@@ -106,6 +107,5 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

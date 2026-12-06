@@ -32,16 +32,27 @@ BEGIN
     RAISE EXCEPTION 'alert not found or already resolved';
   END IF;
 
-  INSERT INTO public.audit_logs (
-    action, entity_type, entity_id, user_id, tenant_id, metadata
-  ) VALUES (
-    'alert_resolved', 'system_alert', _alert_id, auth.uid(), _row.tenant_id,
-    jsonb_build_object('note', _note, 'alert_type', _row.alert_type, 'severity', _row.severity)
-  );
+  -- Trilha em public.security_logs. Best-effort: falha aqui nao desfaz a resolucao.
+  BEGIN
+    PERFORM public.log_security_event(
+      auth.uid(),
+      'alert_resolved',
+      'Alerta ' || COALESCE(_row.alert_type, '(sem tipo)') || ' resolvido manualmente',
+      NULL,
+      NULL,
+      jsonb_build_object(
+        'alert_id',   _alert_id,
+        'alert_type', _row.alert_type,
+        'severity',   _row.severity,
+        'tenant_id',  _row.tenant_id,
+        'note',       _note
+      ),
+      'info'
+    );
+  EXCEPTION WHEN OTHERS THEN
+    NULL;
+  END;
 
   RETURN _row;
-EXCEPTION
-  WHEN undefined_table THEN
-    RETURN _row;
 END;
 $function$

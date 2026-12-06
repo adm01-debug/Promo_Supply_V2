@@ -40,6 +40,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | entity_versions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX entity_versions_pkey ON public.entity_versions USING btree (id)` |
+| idx_entity_versions_changed_by | btree | changed_by | não | sim |  | `CREATE INDEX idx_entity_versions_changed_by ON public.entity_versions USING btree (changed_by)` |
 | idx_versions_date | btree | changed_at | não | sim |  | `CREATE INDEX idx_versions_date ON public.entity_versions USING btree (changed_at DESC)` |
 | idx_versions_entity | btree | entity_type, entity_id | não | sim |  | `CREATE INDEX idx_versions_entity ON public.entity_versions USING btree (entity_type, entity_id)` |
 | unique_entity_version | btree | entity_type, entity_id, version_number | sim | sim |  | `CREATE UNIQUE INDEX unique_entity_version ON public.entity_versions USING btree (entity_type, entity_id, version_number)` |
@@ -77,6 +78,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

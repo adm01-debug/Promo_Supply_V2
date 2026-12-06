@@ -29,3 +29,6 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 121 | spot-api-sync-orders-30min | `*/30 * * * *` | sim | postgres | postgres | `SELECT public._invoke_spot_sync('getOrders');` |
 | 123 | cron-watchdog-15min | `*/15 * * * *` | sim | postgres | postgres | `SELECT public.cron_watchdog();` |
 | 124 | cleanup-spot-api-sync-log | `40 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_spot_sync_log()` |
+| 126 | run-all-health-scans-hourly | `17 * * * *` | sim | postgres | postgres | ` SELECT public.run_all_health_scans(); ` |
+| 127 | security-definer-drift-daily | `23 5 * * *` | sim | postgres | postgres | ` SELECT public.scan_security_definer_drift(); ` |
+| 128 | secret-rotation-due-daily | `53 5 * * *` | sim | postgres | postgres | ` SELECT public.check_secret_rotation_due(); ` |

@@ -23,6 +23,7 @@ Uso e tamanho em `stats.md`.
 | public.allowed_countries | idx_allowed_countries_added_by | btree | added_by | não | sim |  |
 | public.approval_delegations | approval_delegations_no_overlap | gist | delegante_id, tenant_id | não | sim | `(ativo = true)` |
 | public.approval_delegations | approval_delegations_pkey | btree | id | sim | sim |  |
+| public.approval_delegations | idx_approval_delegations_delegado_id | btree | delegado_id | não | sim |  |
 | public.approval_delegations | idx_approval_delegations_org | btree | organization_id | não | sim |  |
 | public.approval_delegations | idx_approval_delegations_tenant_id | btree | tenant_id | não | sim |  |
 | public.approval_hierarchy | approval_hierarchy_pkey | btree | id | sim | sim |  |
@@ -34,13 +35,17 @@ Uso e tamanho em `stats.md`.
 | public.approval_history | idx_approval_history_solicitacao_id | btree | solicitacao_id | não | sim |  |
 | public.approval_history | idx_approval_history_step_id | btree | step_id | não | sim |  |
 | public.approval_history | idx_approval_history_tenant_id | btree | tenant_id | não | sim |  |
+| public.approval_history | idx_approval_history_usuario_id | btree | usuario_id | não | sim |  |
 | public.approval_history | idx_approval_history_workflow_id | btree | workflow_id | não | sim |  |
 | public.approval_rules | approval_rules_pkey | btree | id | sim | sim |  |
 | public.approval_rules | idx_approval_rules_categoria_id | btree | categoria_id | não | sim |  |
 | public.approval_rules | idx_approval_rules_cost_center | btree | cost_center_id | não | sim |  |
+| public.approval_rules | idx_approval_rules_escalacao_para | btree | escalacao_para | não | sim |  |
 | public.approval_rules | idx_approval_rules_org | btree | organization_id | não | sim |  |
 | public.approval_rules | idx_approval_rules_tenant_id | btree | tenant_id | não | sim |  |
 | public.approval_steps | approval_steps_pkey | btree | id | sim | sim |  |
+| public.approval_steps | idx_approval_steps_aprovador_efetivo_id | btree | aprovador_efetivo_id | não | sim |  |
+| public.approval_steps | idx_approval_steps_aprovador_id | btree | aprovador_id | não | sim |  |
 | public.approval_steps | idx_approval_steps_delegacao_id | btree | delegacao_id | não | sim |  |
 | public.approval_steps | idx_approval_steps_organization_id | btree | organization_id | não | sim |  |
 | public.approval_steps | idx_approval_steps_tenant_id | btree | tenant_id | não | sim |  |
@@ -162,12 +167,15 @@ Uso e tamanho em `stats.md`.
 | public.devolucao_itens | idx_devolucao_itens_produto_id | btree | produto_id | não | sim |  |
 | public.devolucao_itens | idx_devolucao_itens_tenant_id | btree | tenant_id | não | sim |  |
 | public.devolucoes | devolucoes_pkey | btree | id | sim | sim |  |
+| public.devolucoes | idx_devolucoes_aprovador_id | btree | aprovador_id | não | sim |  |
 | public.devolucoes | idx_devolucoes_fornecedor | btree | fornecedor_id | não | sim |  |
 | public.devolucoes | idx_devolucoes_pedido | btree | pedido_id | não | sim |  |
+| public.devolucoes | idx_devolucoes_solicitante_id | btree | solicitante_id | não | sim |  |
 | public.devolucoes | idx_devolucoes_status | btree | status | não | sim |  |
 | public.devolucoes | idx_devolucoes_tenant_id | btree | tenant_id | não | sim |  |
 | public.devolucoes | uq_devolucoes_tenant_numero | btree | tenant_id, numero | sim | sim |  |
 | public.entity_versions | entity_versions_pkey | btree | id | sim | sim |  |
+| public.entity_versions | idx_entity_versions_changed_by | btree | changed_by | não | sim |  |
 | public.entity_versions | idx_versions_date | btree | changed_at | não | sim |  |
 | public.entity_versions | idx_versions_entity | btree | entity_type, entity_id | não | sim |  |
 | public.entity_versions | unique_entity_version | btree | entity_type, entity_id, version_number | sim | sim |  |
@@ -246,6 +254,7 @@ Uso e tamanho em `stats.md`.
 | public.licitacoes | idx_licitacoes_fornecedor_vencedor_id | btree | fornecedor_vencedor_id | não | sim |  |
 | public.licitacoes | idx_licitacoes_modalidade | btree | modalidade | não | sim |  |
 | public.licitacoes | idx_licitacoes_organization_id | btree | organization_id | não | sim |  |
+| public.licitacoes | idx_licitacoes_responsavel_id | btree | responsavel_id | não | sim |  |
 | public.licitacoes | idx_licitacoes_status | btree | status | não | sim |  |
 | public.licitacoes | idx_licitacoes_tenant_id | btree | tenant_id | não | sim |  |
 | public.licitacoes | licitacoes_pkey | btree | id | sim | sim |  |
@@ -368,6 +377,7 @@ Uso e tamanho em `stats.md`.
 | public.rate_limit_logs | rate_limit_logs_pkey | btree | id | sim | sim |  |
 | public.receiving_checklists | idx_receiving_checklists_contract_id | btree | contract_id | não | sim |  |
 | public.receiving_checklists | idx_receiving_checklists_fornecedor_id | btree | fornecedor_id | não | sim |  |
+| public.receiving_checklists | idx_receiving_checklists_inspector_id | btree | inspector_id | não | sim |  |
 | public.receiving_checklists | idx_receiving_checklists_pedido_id | btree | pedido_id | não | sim |  |
 | public.receiving_checklists | idx_receiving_checklists_tenant_id | btree | tenant_id | não | sim |  |
 | public.receiving_checklists | receiving_checklists_pkey | btree | id | sim | sim |  |
@@ -400,9 +410,12 @@ Uso e tamanho em `stats.md`.
 | public.security_logs | idx_security_logs_event | btree | event_type | não | sim |  |
 | public.security_logs | idx_security_logs_user | btree | user_id | não | sim |  |
 | public.security_logs | security_logs_pkey | btree | id | sim | sim |  |
+| public.signature_records | idx_signature_records_signed_by | btree | signed_by | não | sim |  |
 | public.signature_records | idx_signature_records_tenant | btree | tenant_id, created_at | não | sim |  |
 | public.signature_records | signature_records_pkey | btree | id | sim | sim |  |
 | public.signature_records | signature_records_um_por_pedido | btree | request_id | sim | sim |  |
+| public.signature_requests | idx_signature_requests_contract_id | btree | contract_id | não | sim |  |
+| public.signature_requests | idx_signature_requests_requested_by | btree | requested_by | não | sim |  |
 | public.signature_requests | idx_signature_requests_tenant_status | btree | tenant_id, status, created_at | não | sim |  |
 | public.signature_requests | signature_requests_pkey | btree | id | sim | sim |  |
 | public.solicitacoes | idx_solicitacoes_aprovador | btree | aprovador_id | não | sim |  |

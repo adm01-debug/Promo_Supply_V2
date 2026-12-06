@@ -29,6 +29,7 @@
 | 11 | `sound_enabled` | `boolean` | sim | `true` |  |  |
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 13 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 14 | `supplier_sla_config` | `jsonb` | não | `'{}'::jsonb` |  | Regras de SLA por fornecedor: chave = fornecedores.id, valor = { enabled, customThreshold } |
 
 
 ## Constraints
@@ -71,6 +72,5 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

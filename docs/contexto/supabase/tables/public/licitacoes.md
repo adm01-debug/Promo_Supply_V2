@@ -71,6 +71,7 @@
 | idx_licitacoes_fornecedor_vencedor_id | btree | fornecedor_vencedor_id | não | sim |  | `CREATE INDEX idx_licitacoes_fornecedor_vencedor_id ON public.licitacoes USING btree (fornecedor_vencedor_id)` |
 | idx_licitacoes_modalidade | btree | modalidade | não | sim |  | `CREATE INDEX idx_licitacoes_modalidade ON public.licitacoes USING btree (modalidade)` |
 | idx_licitacoes_organization_id | btree | organization_id | não | sim |  | `CREATE INDEX idx_licitacoes_organization_id ON public.licitacoes USING btree (organization_id)` |
+| idx_licitacoes_responsavel_id | btree | responsavel_id | não | sim |  | `CREATE INDEX idx_licitacoes_responsavel_id ON public.licitacoes USING btree (responsavel_id)` |
 | idx_licitacoes_status | btree | status | não | sim |  | `CREATE INDEX idx_licitacoes_status ON public.licitacoes USING btree (status)` |
 | idx_licitacoes_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_licitacoes_tenant_id ON public.licitacoes USING btree (tenant_id)` |
 | licitacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX licitacoes_pkey ON public.licitacoes USING btree (id)` |
@@ -122,6 +123,5 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

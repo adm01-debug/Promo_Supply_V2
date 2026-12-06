@@ -57,6 +57,8 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_signature_requests_contract_id | btree | contract_id | não | sim |  | `CREATE INDEX idx_signature_requests_contract_id ON public.signature_requests USING btree (contract_id)` |
+| idx_signature_requests_requested_by | btree | requested_by | não | sim |  | `CREATE INDEX idx_signature_requests_requested_by ON public.signature_requests USING btree (requested_by)` |
 | idx_signature_requests_tenant_status | btree | tenant_id, status, created_at | não | sim |  | `CREATE INDEX idx_signature_requests_tenant_status ON public.signature_requests USING btree (tenant_id, status, created_at DESC)` |
 | signature_requests_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX signature_requests_pkey ON public.signature_requests USING btree (id)` |
 

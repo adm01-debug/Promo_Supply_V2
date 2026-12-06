@@ -18,7 +18,6 @@ BEGIN
     WHERE n.nspname = 'public'
       AND c.relkind = 'r'
       AND c.relispartition = false
-      -- possui coluna updated_at
       AND EXISTS (
         SELECT 1 FROM pg_attribute a
         WHERE a.attrelid = c.oid
@@ -26,7 +25,11 @@ BEGIN
           AND a.attnum > 0
           AND NOT a.attisdropped
       )
-      -- NÃO possui trigger BEFORE UPDATE que chama update_updated_at_column
+      -- NAO possui gatilho BEFORE UPDATE que mantenha updated_at. Vale qualquer
+      -- funcao que escreva na coluna, nao so update_updated_at_column: havia 7
+      -- falsos positivos por causa disso (update_approval_updated_at,
+      -- update_saved_filters_updated_at, signature_requests_touch,
+      -- tg_secret_rotation_maintain, calc_checklist_overall_score).
       AND NOT EXISTS (
         SELECT 1
         FROM pg_trigger tg
@@ -35,11 +38,11 @@ BEGIN
           AND NOT tg.tgisinternal
           AND (tg.tgtype & 2) <> 0  -- BEFORE
           AND (tg.tgtype & 16) <> 0 -- UPDATE
-          AND p.proname = 'update_updated_at_column'
+          AND (p.proname = 'update_updated_at_column' OR p.prosrc ~* 'updated_at')
       )
   LOOP
     table_name := v_rec.tbl;
-    issue      := 'Coluna updated_at sem trigger BEFORE UPDATE update_updated_at_column()';
+    issue      := 'Coluna updated_at sem trigger BEFORE UPDATE que a mantenha';
     severity   := 'MEDIUM';
     RETURN NEXT;
 

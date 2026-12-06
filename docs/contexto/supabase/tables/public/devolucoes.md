@@ -67,8 +67,10 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | devolucoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX devolucoes_pkey ON public.devolucoes USING btree (id)` |
+| idx_devolucoes_aprovador_id | btree | aprovador_id | não | sim |  | `CREATE INDEX idx_devolucoes_aprovador_id ON public.devolucoes USING btree (aprovador_id)` |
 | idx_devolucoes_fornecedor | btree | fornecedor_id | não | sim |  | `CREATE INDEX idx_devolucoes_fornecedor ON public.devolucoes USING btree (fornecedor_id)` |
 | idx_devolucoes_pedido | btree | pedido_id | não | sim |  | `CREATE INDEX idx_devolucoes_pedido ON public.devolucoes USING btree (pedido_id)` |
+| idx_devolucoes_solicitante_id | btree | solicitante_id | não | sim |  | `CREATE INDEX idx_devolucoes_solicitante_id ON public.devolucoes USING btree (solicitante_id)` |
 | idx_devolucoes_status | btree | status | não | sim |  | `CREATE INDEX idx_devolucoes_status ON public.devolucoes USING btree (status)` |
 | idx_devolucoes_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_devolucoes_tenant_id ON public.devolucoes USING btree (tenant_id)` |
 | uq_devolucoes_tenant_numero | btree | tenant_id, numero | sim | sim |  | `CREATE UNIQUE INDEX uq_devolucoes_tenant_numero ON public.devolucoes USING btree (tenant_id, numero)` |
@@ -119,6 +121,5 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

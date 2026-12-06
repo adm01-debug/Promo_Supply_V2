@@ -14,7 +14,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.approval_history](tables/public/approval_history.md) | table | sim | 3 | 10 | não |  |
 | [public.approval_rules](tables/public/approval_rules.md) | table | sim | 5 | 20 | não |  |
 | [public.approval_steps](tables/public/approval_steps.md) | table | sim | 8 | 15 | sim |  |
-| [public.approval_workflows](tables/public/approval_workflows.md) | table | sim | 6 | 15 | sim |  |
+| [public.approval_workflows](tables/public/approval_workflows.md) | table | sim | 7 | 17 | sim |  |
 | [public.auction_bids](tables/public/auction_bids.md) | table | sim | 3 | 11 | não |  |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 19 | não |  |
 | [public.audit_logs_ancora](tables/public/audit_logs_ancora.md) | table | sim | 0 | 4 | não | Ancora da cadeia de hash de audit_logs: ultimo registro apagado pela retencao legal de 5 anos. ISO 27001 A.8.15. |
@@ -68,7 +68,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.login_attempts](tables/public/login_attempts.md) | table | sim | 2 | 7 | não |  |
 | [public.mfa_settings](tables/public/mfa_settings.md) | table | sim | 1 | 8 | não |  |
 | [public.negotiation_analyses](tables/public/negotiation_analyses.md) | table | sim | 2 | 10 | não |  |
-| [public.notification_preferences](tables/public/notification_preferences.md) | table | sim | 1 | 13 | não |  |
+| [public.notification_preferences](tables/public/notification_preferences.md) | table | sim | 1 | 14 | não |  |
 | [public.notifications](tables/public/notifications.md) | table | sim | 6 | 14 | não |  |
 | [public.order_contracts](tables/public/order_contracts.md) | table | sim | 2 | 5 | não |  |
 | [public.organizations](tables/public/organizations.md) | table | sim | 1 | 9 | não |  |

@@ -49,6 +49,7 @@
 | idx_approval_history_solicitacao_id | btree | solicitacao_id | não | sim |  | `CREATE INDEX idx_approval_history_solicitacao_id ON public.approval_history USING btree (solicitacao_id)` |
 | idx_approval_history_step_id | btree | step_id | não | sim |  | `CREATE INDEX idx_approval_history_step_id ON public.approval_history USING btree (step_id)` |
 | idx_approval_history_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_approval_history_tenant_id ON public.approval_history USING btree (tenant_id)` |
+| idx_approval_history_usuario_id | btree | usuario_id | não | sim |  | `CREATE INDEX idx_approval_history_usuario_id ON public.approval_history USING btree (usuario_id)` |
 | idx_approval_history_workflow_id | btree | workflow_id | não | sim |  | `CREATE INDEX idx_approval_history_workflow_id ON public.approval_history USING btree (workflow_id)` |
 
 
@@ -96,6 +97,5 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

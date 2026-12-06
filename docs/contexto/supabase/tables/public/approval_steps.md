@@ -59,6 +59,8 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | approval_steps_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX approval_steps_pkey ON public.approval_steps USING btree (id)` |
+| idx_approval_steps_aprovador_efetivo_id | btree | aprovador_efetivo_id | não | sim |  | `CREATE INDEX idx_approval_steps_aprovador_efetivo_id ON public.approval_steps USING btree (aprovador_efetivo_id)` |
+| idx_approval_steps_aprovador_id | btree | aprovador_id | não | sim |  | `CREATE INDEX idx_approval_steps_aprovador_id ON public.approval_steps USING btree (aprovador_id)` |
 | idx_approval_steps_delegacao_id | btree | delegacao_id | não | sim |  | `CREATE INDEX idx_approval_steps_delegacao_id ON public.approval_steps USING btree (delegacao_id)` |
 | idx_approval_steps_organization_id | btree | organization_id | não | sim |  | `CREATE INDEX idx_approval_steps_organization_id ON public.approval_steps USING btree (organization_id)` |
 | idx_approval_steps_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_approval_steps_tenant_id ON public.approval_steps USING btree (tenant_id)` |
@@ -160,6 +162,5 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

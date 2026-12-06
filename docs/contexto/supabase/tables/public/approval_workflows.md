@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 7 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -31,6 +31,8 @@
 | 13 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 14 | `organization_id` | `uuid` | sim |  |  |  |
 | 15 | `tenant_id` | `uuid` | não |  |  | rollback:default_tenant_zero:20261128195000 |
+| 16 | `motivo_sem_alcada` | `text` | sim |  |  | Por que a solicitacao entrou na fila de aprovacao sem regra de alcada nem gestor de centro de custo. |
+| 17 | `sem_alcada_registrado_por` | `uuid` | sim |  |  | Quem estava logado quando o sistema registrou a solicitacao sem alcada. |
 
 
 ## Constraints
@@ -77,6 +79,16 @@
 | roles | authenticated |
 | USING |  |
 | WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+
+### `Admins and coordinators can delete workflows`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)) AND (organization_id IN ( SELECT p.current_organization_id    FROM profiles p   WHERE (p.user_id = auth.uid()))))` |
+| WITH CHECK |  |
 
 ### `Admins and coordinators can update workflows`
 
@@ -143,6 +155,5 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

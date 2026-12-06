@@ -64,6 +64,7 @@
 | approval_rules_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX approval_rules_pkey ON public.approval_rules USING btree (id)` |
 | idx_approval_rules_categoria_id | btree | categoria_id | não | sim |  | `CREATE INDEX idx_approval_rules_categoria_id ON public.approval_rules USING btree (categoria_id)` |
 | idx_approval_rules_cost_center | btree | cost_center_id | não | sim |  | `CREATE INDEX idx_approval_rules_cost_center ON public.approval_rules USING btree (cost_center_id)` |
+| idx_approval_rules_escalacao_para | btree | escalacao_para | não | sim |  | `CREATE INDEX idx_approval_rules_escalacao_para ON public.approval_rules USING btree (escalacao_para)` |
 | idx_approval_rules_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_approval_rules_org ON public.approval_rules USING btree (organization_id)` |
 | idx_approval_rules_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_approval_rules_tenant_id ON public.approval_rules USING btree (tenant_id)` |
 
@@ -133,6 +134,5 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

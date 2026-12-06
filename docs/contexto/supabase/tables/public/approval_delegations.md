@@ -57,6 +57,7 @@
 |---|---|---|---|---|---|---|
 | approval_delegations_no_overlap | gist | delegante_id, tenant_id | não | sim | `(ativo = true)` | `CREATE INDEX approval_delegations_no_overlap ON public.approval_delegations USING gist (delegante_id, tenant_id, tstzrange(data_inicio, data_fim, '[)'::text)) WHERE (ativo = true)` |
 | approval_delegations_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX approval_delegations_pkey ON public.approval_delegations USING btree (id)` |
+| idx_approval_delegations_delegado_id | btree | delegado_id | não | sim |  | `CREATE INDEX idx_approval_delegations_delegado_id ON public.approval_delegations USING btree (delegado_id)` |
 | idx_approval_delegations_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_approval_delegations_org ON public.approval_delegations USING btree (organization_id)` |
 | idx_approval_delegations_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_approval_delegations_tenant_id ON public.approval_delegations USING btree (tenant_id)` |
 
@@ -136,6 +137,5 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
