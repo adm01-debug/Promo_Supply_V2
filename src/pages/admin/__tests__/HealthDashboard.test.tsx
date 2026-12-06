@@ -53,8 +53,10 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 describe("contratos do dashboard de saude", () => {
   it("preserva dias no pivot e trata campos nullable/JSON sem conversoes ocultas", async () => {
     let load: (() => Promise<unknown>) | undefined;
-    mocks.query.mockImplementation((options: { queryFn: () => Promise<unknown> }) => {
-      load = options.queryFn;
+    // A pagina tem mais de um useQuery (o painel de webhooks tambem consulta): sem
+    // filtrar pela chave, load virava a consulta do ultimo painel montado.
+    mocks.query.mockImplementation((options: { queryKey?: unknown[]; queryFn: () => Promise<unknown> }) => {
+      if (options.queryKey?.[1] === "health-dashboard") load = options.queryFn;
       return { data: undefined, isLoading: false, isError: false, refetch: mocks.refetch };
     });
     mocks.from.mockImplementation((table: string) => query(table === "v_system_health_overview"
