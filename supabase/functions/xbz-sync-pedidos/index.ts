@@ -171,17 +171,10 @@ async function syncTenant(
   if (history.length > 0) await admin.from("xbz_pedido_status_history").insert(history);
   if (alerts.length > 0) await admin.from("system_alerts").insert(alerts);
 
-<<<<<<< HEAD
-  // Pedido real chegou: o heartbeat do tenant nao e' mais necessario.
-  if (summary.upserted > 0) {
-    await admin.from("tenants").update({ xbz_last_sync_at: null }).eq("id", tenantId);
-  }
-=======
   // Heartbeat tambem no caminho com pedidos: conta que ja espelhou antes mas cuja
   // consulta agora volta cheia nao pode depender so' de `last_synced_at` gravado
   // por outro fluxo.
   await touchSyncedAt(admin, tenantId, logger);
->>>>>>> origin/claude/fix-xbz-heartbeat-tenant-051220-0000
 
   logger.info("sync XBZ concluído", {
     tenantId,
