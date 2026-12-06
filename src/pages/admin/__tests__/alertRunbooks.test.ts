@@ -244,3 +244,28 @@ describe('getRunbook nos alertas dos scanners de saude', () => {
     expect(getRunbook('scanner_que_nao_existe').title).toBe('Runbook genérico');
   });
 });
+
+// As duas rotinas de seguranca que existiam no banco e nunca tinham cron
+// (medido em producao 06/12/2026). Só o drift escreve em system_alerts; o aviso
+// de rotacao de segredo escreve em notifications, que nao usa runbook.
+describe('getRunbook no alerta de drift de SECURITY DEFINER', () => {
+  it('tem runbook proprio, nao o genérico', () => {
+    const r = getRunbook('security_definer_drift');
+    expect(r.title).not.toBe('Runbook genérico');
+    expect(r.symptom.length).toBeGreaterThan(0);
+    expect(r.impact.length).toBeGreaterThan(0);
+    expect(r.steps.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('os passos citam o baseline e a funcao que gera o alerta', () => {
+    const passos = getRunbook('security_definer_drift').steps.join(' ');
+    expect(passos).toContain('security_definer_baseline');
+    expect(passos).toContain('scan_security_definer_drift');
+  });
+
+  it('o sintoma diz de onde vem o alerta e como ele se repete', () => {
+    const sintoma = getRunbook('security_definer_drift').symptom;
+    expect(sintoma).toContain('security-definer-drift-daily');
+    expect(sintoma).toContain('metadata.added');
+  });
+});
