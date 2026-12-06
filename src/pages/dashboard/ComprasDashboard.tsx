@@ -66,6 +66,8 @@ interface UrgentDashboardItem {
   data_necessidade?: string | null;
   urgencia?: string | null;
   comprador?: string | null;
+  compradorId?: string | null;
+  tenantId?: string | null;
 }
 
 // Mesmos valores do filtro "Período" (get_compras_dashboard_metrics p_period)
@@ -110,6 +112,28 @@ const ComprasDashboard = () => {
 
   const navigate = useNavigate();
   const { kpis, pipeline, urgentItems, loading: kpisLoading } = useDashboardKPIs(currentFilters) as { kpis: DashboardKPIsExtended; pipeline: PipelineData; urgentItems: UrgentDashboardItem[]; loading: boolean };
+
+  // O "Notificar" precisava do comprador de cada solicitacao; a RPC do
+  // dashboard devolve so o item. Busca dono e tenant em lote, para o card.
+  const urgentIds = useMemo(() => urgentItems.map((item) => item.id).filter(Boolean), [urgentItems]);
+  const { data: compradores = {} } = useQuery({
+    queryKey: ['dashboard-urgent-compradores', urgentIds],
+    enabled: urgentIds.length > 0,
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('get_solicitacoes_compradores', { p_ids: urgentIds });
+      if (error) throw error;
+      const mapa: Record<string, { compradorId: string | null; compradorNome: string | null; tenantId: string | null }> = {};
+      for (const row of (data ?? []) as Array<{ solicitacao_id: string; comprador_id: string | null; comprador_nome: string | null; tenant_id: string | null }>) {
+        mapa[row.solicitacao_id] = {
+          compradorId: row.comprador_id,
+          compradorNome: row.comprador_nome,
+          tenantId: row.tenant_id,
+        };
+      }
+      return mapa;
+    },
+  });
   const loading = kpisLoading || accountFiltersLoading;
 
   useEffect(() => {
@@ -243,15 +267,20 @@ const ComprasDashboard = () => {
               </EliteButton>
             </div>
             {urgentItems.length > 0 ? (
-              <UrgentItemsList items={urgentItems.map((item) => ({
-                id: item.numero || item.id.substring(0, 8),
-                dbId: item.id,
-                produto: item.titulo || "Item sem título",
-                fornecedor: item.status || "Análise Pendente",
-                vencimento: item.data_necessidade ? formatDateBR(item.data_necessidade) : 'TBD',
-                urgencia: (item.urgencia || 'alto') as 'alto' | 'critico' | 'medio',
-                comprador: item.comprador ?? undefined
-              }))} />
+              <UrgentItemsList items={urgentItems.map((item) => {
+                const dono = compradores[item.id];
+                return {
+                  id: item.numero || item.id.substring(0, 8),
+                  dbId: item.id,
+                  produto: item.titulo || "Item sem título",
+                  fornecedor: item.status || "Análise Pendente",
+                  vencimento: item.data_necessidade ? formatDateBR(item.data_necessidade) : 'TBD',
+                  urgencia: (item.urgencia || 'alto') as 'alto' | 'critico' | 'medio',
+                  comprador: item.comprador ?? dono?.compradorNome ?? undefined,
+                  compradorId: dono?.compradorId ?? undefined,
+                  tenantId: dono?.tenantId ?? undefined,
+                };
+              })} />
             ) : (
               <p className="text-sm text-muted-foreground text-center py-12">Nenhum item urgente detectado.</p>
             )}

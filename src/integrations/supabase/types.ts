@@ -609,9 +609,11 @@ export type Database = {
           escalado_para: string | null
           etapa_atual: number
           id: string
+          motivo_sem_alcada: string | null
           organization_id: string | null
           prazo_limite: string | null
           rule_id: string | null
+          sem_alcada_registrado_por: string | null
           solicitacao_id: string | null
           status: string
           tenant_id: string
@@ -627,9 +629,11 @@ export type Database = {
           escalado_para?: string | null
           etapa_atual?: number
           id?: string
+          motivo_sem_alcada?: string | null
           organization_id?: string | null
           prazo_limite?: string | null
           rule_id?: string | null
+          sem_alcada_registrado_por?: string | null
           solicitacao_id?: string | null
           status?: string
           tenant_id: string
@@ -644,9 +648,11 @@ export type Database = {
           escalado_para?: string | null
           etapa_atual?: number
           id?: string
+          motivo_sem_alcada?: string | null
           organization_id?: string | null
           prazo_limite?: string | null
           rule_id?: string | null
+          sem_alcada_registrado_por?: string | null
           solicitacao_id?: string | null
           status?: string
           tenant_id?: string
@@ -6654,6 +6660,99 @@ export type Database = {
           },
         ]
       }
+      signature_records: {
+        Row: {
+          content_sha256: string
+          created_at: string
+          id: string
+          ip_address: string | null
+          request_id: string
+          signature_png: string
+          signed_by: string | null
+          signer_email: string | null
+          signer_name: string | null
+          tenant_id: string
+          user_agent: string | null
+        }
+        Insert: {
+          content_sha256: string
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          request_id: string
+          signature_png: string
+          signed_by?: string | null
+          signer_email?: string | null
+          signer_name?: string | null
+          tenant_id: string
+          user_agent?: string | null
+        }
+        Update: {
+          content_sha256?: string
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          request_id?: string
+          signature_png?: string
+          signed_by?: string | null
+          signer_email?: string | null
+          signer_name?: string | null
+          tenant_id?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
+      signature_requests: {
+        Row: {
+          contract_id: string | null
+          created_at: string
+          document_name: string
+          document_type: string
+          expires_at: string
+          id: string
+          message: string | null
+          requested_by: string | null
+          signed_at: string | null
+          signer_email: string
+          signer_name: string | null
+          status: string
+          tenant_id: string
+          updated_at: string
+        }
+        Insert: {
+          contract_id?: string | null
+          created_at?: string
+          document_name: string
+          document_type?: string
+          expires_at?: string
+          id?: string
+          message?: string | null
+          requested_by?: string | null
+          signed_at?: string | null
+          signer_email: string
+          signer_name?: string | null
+          status?: string
+          tenant_id: string
+          updated_at?: string
+        }
+        Update: {
+          contract_id?: string | null
+          created_at?: string
+          document_name?: string
+          document_type?: string
+          expires_at?: string
+          id?: string
+          message?: string | null
+          requested_by?: string | null
+          signed_at?: string | null
+          signer_email?: string
+          signer_name?: string | null
+          status?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       spot_api_sync_log: {
         Row: {
           action: string | null
@@ -7328,6 +7427,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["tenant_status"]
           uf?: string | null
           updated_at?: string
+          xbz_last_sync_at?: string | null
         }
         Update: {
           cnpj?: string | null
@@ -7353,6 +7453,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["tenant_status"]
           uf?: string | null
           updated_at?: string
+          xbz_last_sync_at?: string | null
         }
         Relationships: [
           {
@@ -8530,6 +8631,17 @@ export type Database = {
       }
     }
     Functions: {
+      assinar_documento: {
+        Args: {
+          p_content_sha256: string
+          p_ip?: string | null
+          p_request_id: string
+          p_signature_png: string
+          p_signer_name?: string | null
+          p_user_agent?: string | null
+        }
+        Returns: string
+      }
       _invoke_edge_function: { Args: { _name: string }; Returns: number }
       _invoke_spot_sync: { Args: { _action: string }; Returns: number }
       _invoke_xbz_sync: { Args: Record<PropertyKey, never>; Returns: number }
@@ -8918,6 +9030,7 @@ export type Database = {
           delegation_id: string
         }[]
       }
+      get_email_lockout_status: { Args: { _email: string }; Returns: Json }
       get_failed_login_count: {
         Args: { _email: string; _minutes?: number }
         Returns: number
@@ -8941,6 +9054,15 @@ export type Database = {
       get_pedidos_kpis: {
         Args: { p_empresa_ids?: string[]; p_organization_id: string }
         Returns: Json
+      }
+      get_solicitacoes_compradores: {
+        Args: { p_ids: string[] }
+        Returns: {
+          solicitacao_id: string
+          comprador_id: string | null
+          comprador_nome: string | null
+          tenant_id: string | null
+        }[]
       }
       get_solicitacoes_kpis: {
         Args: { p_empresa_ids?: string[]; p_organization_id: string }
