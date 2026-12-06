@@ -27,7 +27,7 @@ import { useDashboardLayoutStore, DashboardWidget } from '../dashboardLayoutStor
 import { supabase } from '@/integrations/supabase/client';
 
 const getStore = () => useDashboardLayoutStore.getState();
-const DEFAULT_WIDGET_COUNT = 18;
+const DEFAULT_WIDGET_COUNT = 19;
 
 describe('dashboardLayoutStore', () => {
   beforeEach(() => {

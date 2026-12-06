@@ -57,6 +57,7 @@ const RiskHeatMap = lazy(() => import("@/components/compras/RiskHeatMap").then(m
 const DashboardInsights = lazy(() => import("@/components/compras/DashboardInsights").then(m => ({ default: m.DashboardInsights })));
 const ActiveSourcingWidget = lazy(() => import("@/components/compras/ActiveSourcingWidget").then(m => ({ default: m.ActiveSourcingWidget })));
 const SourcingIntelligenceWidget = lazy(() => import("@/components/compras/SourcingIntelligenceWidget").then(m => ({ default: m.SourcingIntelligenceWidget })));
+const KpiSeriesPanel = lazy(() => import("@/components/compras/KpiSeriesPanel").then(m => ({ default: m.KpiSeriesPanel })));
 
 interface UrgentDashboardItem {
   id: string;
@@ -279,6 +280,7 @@ const ComprasDashboard = () => {
       case 'dashboard-insights': return <LazyPanel><DashboardInsights /></LazyPanel>;
       case 'active-sourcing': return <LazyPanel><ActiveSourcingWidget /></LazyPanel>;
       case 'sourcing-intelligence': return <LazyPanel><SourcingIntelligenceWidget /></LazyPanel>;
+      case 'kpi-serie-diaria': return <LazyPanel><KpiSeriesPanel /></LazyPanel>;
       default: return null;
     }
   }, [loading, kpis, pipeline, urgentItems, t, navigate, currentFilters.period]);
