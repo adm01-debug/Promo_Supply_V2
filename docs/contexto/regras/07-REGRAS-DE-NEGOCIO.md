@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a0cc12f550` · branch `main` · 2026-12-06 15:26 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `95119f7187` · branch `main` · 2026-12-06 17:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1075,7 +1075,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `aprovada` | compara, escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>… +7 |
 | `status` | `aprovado` | compara, escreve, filtra | `src/components/compras/OrderPreviewModal.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/usePagamentos.ts`<br>`src/pages/documentos/DocumentosFiscais.tsx`<br>… +2 |
 | `status` | `atencao` | compara, escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
-| `status` | `ativo` | compara, escreve, filtra | `src/components/compras/ContractModal.tsx`<br>`src/components/compras/DashboardInsights.tsx`<br>`src/components/compras/PriceComparator.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>… +18 |
+| `status` | `ativo` | compara, escreve, filtra | `src/components/compras/ContractModal.tsx`<br>`src/components/compras/DashboardInsights.tsx`<br>`src/components/compras/PriceComparator.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>… +19 |
 | `status` | `atrasado` | compara, escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts`<br>`src/pages/pedidos/pedidosHelpers.ts`<br>`supabase/functions/check-expiry-alerts/index.ts`<br>`supabase/functions/weekly-report/index.ts` |
 | `status` | `attempt` | escreve | `supabase/functions/spot-api/index.ts` |
 | `status` | `atual` | compara | `src/components/compras/EnhancedPedidoTimeline.tsx`<br>`src/components/compras/PedidoTimeline.tsx` |
@@ -2799,7 +2799,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (4609 testes em 387 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4604 testes em 389 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2897,7 +2897,6 @@ _nenhum item encontrado_
 | `src/pages/cotacao/__tests__/followUpManual.test.ts` | 17 | podeDispararFollowUp · exige cotacao registrada · libera cotacao pendente sem follow-up e usa o numero como referencia · sem numero usa o id como referencia … |
 | `supabase/functions/_shared/logLevel.test.ts` | 17 | normalizeLevel: matriz de entradas inválidas mapeia para DEFAULT_LEVEL · normalizeLevel: níveis canônicos aceitam variações case/whitespace · normalizeLevel: alias  · property: normalizeLevel é total e idempotente sobre 500 inputs aleatórios … |
 | `src/components/compras/__tests__/followUpReal.test.tsx` | 16 | descreverFollowUp · sem registro nao afirma envio · com registro usa o status e o atraso reais · sem atraso nao inventa  … |
-| `src/features/layout/components/sla-settings/__tests__/knownSuppliers.test.ts` | 16 | KNOWN_SUPPLIERS · is an array · has 6 supplier entries · every entry has id and name strings … |
 | `src/features/layout/transitions/__tests__/presets.test.ts` | 16 | PRESETS · has exactly 12 entries · covers all TransitionName values · every preset has initial, animate, exit, and transition … |
 | `src/lib/__tests__/safeDisplay.test.ts` | 16 | safeDisplay · retorna string original quando cabe no limite · trunca com ellipsis padrão respeitando o limite total · aceita ellipsis customizado … |
 | `src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx` | 16 | import de XML fiscal recusa arquivo que nao e NF-e (QA J7-26) · XML sem nNF nao grava nada e explica o que faltou · arquivo qualquer renomeado para .xml nao entra no acervo · XML sem chave de 44 digitos e sem valor total nao entra como validada … |
@@ -3065,6 +3064,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSupplierSlaConfig.test.ts` | 5 | useSupplierSlaConfig · usa o threshold global quando o fornecedor nao tem regra · usa o threshold proprio do fornecedor quando configurado · devolve null (sem alerta) quando os alertas do fornecedor estao desligados … |
 | `src/hooks/__tests__/useWebAuthn.sessao.test.tsx` | 5 | useWebAuthn / authenticateWithPasskey (SEC-11) · nao anuncia sucesso quando o servidor nao devolve actionLink · nao anuncia sucesso quando o OTP falha · nao anuncia sucesso quando o OTP passa mas nao ha sessao … |
 | `src/i18n/__tests__/config.test.ts` | 5 | i18n mantem o atributo lang do documento igual ao idioma ativo · o atributo nao fica no pt-BR fixo do index.html: ele segue o idioma resolvido · cada idioma suportado vira a tag BCP-47 correspondente no documento · idioma fora da lista ou ausente cai no pt-BR, nunca em tag invalida … |
+| `src/lib/__tests__/deliveryType.test.ts` | 5 | resolveDeliveryType · sem transportadora e sem frete e retirada · com transportadora e um item e entrega · pedido com varios itens em envio unico e parcial … |
 | `src/lib/__tests__/pushHandler.test.ts` | 5 | service worker de push · registra listener do evento push · exibe a notificacao com titulo vindo do payload da edge · abre a acao no clique e respeita action_url … |
 | `src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts` | 5 | Kanban de acompanhamento — o pedido avanca e o card nao volta · arrastar de $deDB para $paraColuna grava $gravaDB e o card fica la · o quadro nao e um beco sem saida: ha caminho de pendente ate em transito · pendente direto para Em Transito continua recusado, como o banco recusa … |
 | `src/pages/acompanhamento/__tests__/statusKanban.test.ts` | 5 | avaliarAlteracaoStatusKanban · bloqueia a entrega feita pelo Kanban · traduz as colunas válidas para o status do banco · recusa transição que o banco rejeitaria, com mensagem de negócio … |
@@ -3103,7 +3103,7 @@ _nenhum item encontrado_
 | `src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx` | 4 | ChatArea - nome acess\u00edvel dos controles s\u00f3-\u00edcone · nomeia as a\u00e7\u00f5es do cabe\u00e7alho do contato · nomeia as a\u00e7\u00f5es do compositor de mensagem · n\u00e3o deixa nenhum bot\u00e3o do chat sem nome acess\u00edvel |
 | `src/features/pedidos/__tests__/exclusaoPedido.test.ts` | 4 | regra de exclusao de pedido · libera so o que ainda nao entrou no ciclo de recebimento · bloqueia a selecao inteira quando um pedido em andamento esta junto · a mensagem de exclusao parcial diz quantos sobraram e por que |
 | `src/features/pedidos/hooks/__tests__/usePedidos.itensFalha.test.tsx` | 4 | usePedidos - pedido nao pode ficar sem itens (etapa 170) · avisa que os itens NAO foram gravados quando o banco recusa o insert · segue com sucesso quando os itens foram gravados · registra em log o pedido criado sem lista de itens |
-| … +87 linhas — lista completa em `context.json` | | |
+| … +89 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3230,6 +3230,8 @@ _nenhum item encontrado_
 | degradando como sempre degradou (papel nulo barra apenas as rotas com | `src/features/auth/hooks/useAuth.tsx` |
 | função com a regra da edge lendo o arquivo da edge. | `src/features/documentos/nomeArquivoFiscal.ts` |
 | * Decide para onde o botão de link de uma notificação deve levar. | `src/features/layout/destinoNotificacao.ts` |
+| * Lista de referencia usada apenas quando o cadastro de fornecedores responde vazio. | `src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx` |
+| Sem cadastro carregado (ou lista vazia) a tela nao pode ficar em branco: cai na | `src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx` |
 | * Regra de ciclo de vida da exclusao de pedido. | `src/features/pedidos/exclusaoPedido.ts` |
 | * Regra única de transição de status de pedido. | `src/features/pedidos/statusTransitions.ts` |
 | pedido cancelado seria mudança de regra de negócio e exigiria migration; não é | `src/features/pedidos/statusTransitions.ts` |
@@ -3444,6 +3446,4 @@ _nenhum item encontrado_
 | * Regra agora: | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
 | 4xx (exceto 429) não deve gerar retry — trata como erro terminal. | `supabase/functions/alert-dispatcher/index.ts` |
 | Get pending steps that have exceeded their deadline | `supabase/functions/check-approval-escalations/index.ts` |
-| Check for steps approaching deadline (send warning) | `supabase/functions/check-approval-escalations/index.ts` |
-| 4 hours before deadline | `supabase/functions/check-approval-escalations/index.ts` |
-| … +68 linhas — lista completa em `context.json` | |
+| … +70 linhas — lista completa em `context.json` | |

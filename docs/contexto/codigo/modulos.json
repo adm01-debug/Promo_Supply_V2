@@ -442,7 +442,7 @@
    "modulo": "components/compras",
    "arquivos": 109,
    "testes": 56,
-   "linhas": 28026,
+   "linhas": 28049,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -709,6 +709,7 @@
    "importado_por_outros_modulos": [
     "components/pagamentos",
     "hooks",
+    "lib",
     "pages/acompanhamento",
     "pages/aprovacoes",
     "pages/buyer",
@@ -2088,7 +2089,7 @@
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 14,
-   "linhas": 5397,
+   "linhas": 5443,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2294,7 +2295,9 @@
    ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "fornecedores"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -3093,7 +3096,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 10098,
+   "linhas": 9994,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3167,9 +3170,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 37,
+   "arquivos": 38,
    "testes": 0,
-   "linhas": 3368,
+   "linhas": 3386,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3447,6 +3450,7 @@
     "stores"
    ],
    "depende_de_modulos": [
+    "components/compras",
     "hooks",
     "integrations/supabase",
     "pages/acompanhamento",
@@ -3483,7 +3487,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 40,
+   "testes": 41,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -5264,9 +5268,9 @@
   },
   {
    "modulo": "pages/historico",
-   "arquivos": 7,
-   "testes": 5,
-   "linhas": 1368,
+   "arquivos": 8,
+   "testes": 6,
+   "linhas": 1421,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

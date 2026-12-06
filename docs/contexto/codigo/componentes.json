@@ -1478,7 +1478,7 @@
     "SavingsGoalPanel"
    ],
    "export_default": null,
-   "linhas": 335,
+   "linhas": 351,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -4145,10 +4145,12 @@
     "SupplierThresholdConfig"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 209,
    "dominio": "features/layout",
    "hooks_locais": [],
-   "tabelas": [],
+   "tabelas": [
+    "fornecedores"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -5190,7 +5192,7 @@
     "HistoricoCompras"
    ],
    "export_default": "HistoricoCompras",
-   "linhas": 428,
+   "linhas": 452,
    "dominio": "pages/historico",
    "hooks_locais": [
     "useAccountFilters",
@@ -5223,7 +5225,7 @@
     "HistoricoFornecedoresTab"
    ],
    "export_default": null,
-   "linhas": 140,
+   "linhas": 148,
    "dominio": "pages/historico",
    "hooks_locais": [],
    "tabelas": [],
@@ -5254,7 +5256,7 @@
     "HistoricoProdutosTab"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 155,
    "dominio": "pages/historico",
    "hooks_locais": [],
    "tabelas": [],

@@ -18,12 +18,12 @@
    "src/components (11)"
   ],
   "servicos_logica": [
-   "src/lib (37)",
+   "src/lib (38)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (333)",
+   "co-localizado (__tests__) (335)",
    "outro (54)",
    "co-localizado (*.test) (51)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(sla): regra por fornecedor usa o cadastro e drill-down do historico ligado (#857)",
    "feat(compras): bonificacao de fornecedor pode ser revogada e reativada (#855)",
    "fix(nav): Portal do Fornecedor passa a aparecer no menu (#854)",
    "feat(admin): detalhe do alerta mostra o SQL e o conselho do scanner (#853)",
-   "fix(db): alerta de FK para de sugerir CASCADE para tudo (#852)",
-   "fix(admin): card \"Recentes do mesmo tipo\" filtra pelo tipo do alerta (#851)"
+   "fix(db): alerta de FK para de sugerir CASCADE para tudo (#852)"
   ]
  },
  "pr_template": null,
