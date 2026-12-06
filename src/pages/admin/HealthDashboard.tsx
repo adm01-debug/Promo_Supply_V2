@@ -23,6 +23,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import AlertSubscriptionsPanel from "./AlertSubscriptionsPanel";
 import ScanRunsSlaCard from "./ScanRunsSlaCard";
+import WebhookEventsPanel from "./WebhookEventsPanel";
 
 
 
@@ -682,6 +683,8 @@ export default function HealthDashboard() {
         </Card>
 
         <ScanRunsSlaCard />
+
+        <WebhookEventsPanel />
 
 
 
