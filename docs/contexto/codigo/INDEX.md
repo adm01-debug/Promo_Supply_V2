@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5aedb02a2c8acb7bfab9835660db3a15ac08843c` (2026-12-06T10:10:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `507d5b52093f8122cb6e3ce802264696b8412a6c` (2026-12-06T10:20:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1063), SQL (525), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1063), SQL (526), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1843 |
+| arquivos_total | 1844 |
 | arquivos_codigo | 1140 |
-| linhas_codigo | 220018 |
+| linhas_codigo | 220046 |
 | rotas | 59 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 99 |
 | edge_functions | 42 |
 | tabelas | 150 |
-| migrations | 446 |
+| migrations | 447 |
 | cron_jobs | 83 |
 | testes | 447 |
 | workflows | 15 |
@@ -332,7 +332,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (128)
+- docs/qa/05-PROGRESSO.md (127)
 - AGENTS.md (76)
 - src/integrations/supabase/types.ts (19)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
@@ -345,8 +345,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_indice.md (8)
 - package-lock.json (8)
 - src/hooks/useDevolucoes.ts (8)
-- src/pages/cotacao/Cotacao.tsx (8)
-- src/pages/gerar-ordem/GerarOrdem.tsx (8)
+- src/pages/admin/__tests__/alertRunbooks.test.ts (8)
+- src/pages/admin/alertRunbooks.ts (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `507d5b5` fix(saude): remove scanner duplicado e liga vigilancia de conexao e cache (#848)
 - 2026-12-06 `5aedb02` fix(saude): vigilancia de consulta lenta volta a rodar e entra na rodada (#847)
 - 2026-12-06 `f5943b4` fix(saude): alerta de spill e de transacao aberta sem a coluna status (#846)
 - 2026-12-06 `b885508` fix(saude): liga vigilancia de transacao aberta e cobrador de SLA dos scanners (#845)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `c637b4a` security(banco): remove as 4 funcoes de teste de producao (#836)
 - 2026-12-06 `89b51de` security(banco): cron das duas rotinas de seguranca que nunca rodavam (#835)
 - 2026-12-06 `cbaa3d3` security(banco): revoga grants do papel anon em todas as tabelas de public (#834)
-- 2026-12-06 `0022eb5` fix(banco): updated_at confiavel em 17 tabelas e scanner sem falso positivo (#833)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5aedb02a2c8acb7bfab9835660db3a15ac08843c",
+  "commit": "507d5b52093f8122cb6e3ce802264696b8412a6c",
   "branch": "main",
-  "data_commit": "2026-12-06T10:10:48-03:00",
+  "data_commit": "2026-12-06T10:20:29-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "507d5b5",
+    "data": "2026-12-06",
+    "assunto": "fix(saude): remove scanner duplicado e liga vigilancia de conexao e cache (#848)"
+   },
    {
     "sha": "5aedb02",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "b426e2e",
     "data": "2026-12-06",
     "assunto": "feat(admin): painel das rotinas automaticas do banco (cron) no Health Dashboard (#817)"
-   },
-   {
-    "sha": "9315336",
-    "data": "2026-12-06",
-    "assunto": "feat(seguranca): calendario de rotacao de segredos na Central de Seguranca (#818)"
    }
   ],
-  "arquivos_mudados_7d": 530,
+  "arquivos_mudados_7d": 531,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 128
+    "mudancas": 127
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 56
+    "mudancas": 58
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 128
+    "mudancas": 127
    },
    {
     "arquivo": "AGENTS.md",
@@ -250,6 +250,14 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/admin/alertRunbooks.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 8
    },
@@ -267,14 +275,6 @@
    },
    {
     "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/admin/alertRunbooks.ts",
     "mudancas": 7
    },
    {
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1843,
+  "arquivos_total": 1844,
   "arquivos_codigo": 1140,
-  "linhas_codigo": 220018,
+  "linhas_codigo": 220046,
   "rotas": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -334,7 +334,7 @@
   "hooks": 99,
   "edge_functions": 42,
   "tabelas": 150,
-  "migrations": 446,
+  "migrations": 447,
   "cron_jobs": 83,
   "testes": 447,
   "workflows": 15,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 210,
-   "linhas": 45914
+   "linhas": 45942
   },
   "src/routes": {
    "arquivos": 2,

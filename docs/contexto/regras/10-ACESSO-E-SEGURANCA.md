@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `5aedb02a2c` · branch `main` · 2026-12-06 13:11 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `507d5b5209` · branch `main` · 2026-12-06 13:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -370,9 +370,7 @@
 - `sanitize_session_token`
 - `scan_autovacuum_starvation`
 - `scan_blocking_locks`
-- `scan_cache_hit_ratio`
 - `scan_checkpoint_health`
-- `scan_connection_saturation`
 - `scan_dangerous_statements`
 - `scan_deadlocks_and_conflicts`
 - `scan_duplicate_indexes`

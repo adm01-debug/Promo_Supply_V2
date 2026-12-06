@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "5aedb02a2c8acb7bfab9835660db3a15ac08843c",
+  "sha": "507d5b52093f8122cb6e3ce802264696b8412a6c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-06 13:11 UTC",
-  "files_total": 1844,
-  "code_files": 1667,
-  "code_lines": 269328,
+  "generated_at": "2026-12-06 13:21 UTC",
+  "files_total": 1845,
+  "code_files": 1668,
+  "code_lines": 269516,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "9ece26a347fcf8b2",
+ "facts_hash": "b68b69f07c903dda",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 549,
-   ".sql": 525,
+   ".sql": 526,
    ".tsx": 514,
    ".mjs": 71,
    ".py": 5,
@@ -20651,38 +20651,6 @@
      "v_alert_id"
     ]
    },
-   "scan_cache_hit_ratio": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_hits bigint; v_reads bigint; v_pct numeric; v_sev text; v_type text := 'db_cache_hit_low'; BEGIN SELECT sum(heap_blks_hit), sum(heap_blks_read) INTO v_hits, v_reads FROM pg_statio_user_tables; IF (v_hits + v_reads) < 100000 THEN RETURN jsonb_build_object('status','insufficient_samples'); END IF; v_pct := ROUND(v_hits::numeric / NULLIF(v_hits+v_reads,0) * 100, 3); IF v_pct >= 99 THEN RETURN jsonb_build_object('status','ok','pct',v_pct); END IF; v_sev := CASE WHEN v_pct < 90 THEN 'CRITICAL' WHEN v_pct < 95 THEN 'HIGH' ELSE 'MEDIUM' END; IF EXISTS (SELECT 1 FROM public.system_alerts WHERE alert_type = v_type AND resolved_at IS NULL AND created_at > now() - interval '30 minutes') THEN …",
-    "raises": [],
-    "tables": [
-     "pg_statio_user_tables",
-     "system_alerts",
-     "v_hits"
-    ]
-   },
-   "scan_connection_saturation": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_max int; v_used int; v_pct numeric; v_sev text; v_type text := 'db_connection_saturation'; BEGIN SELECT setting::int INTO v_max FROM pg_settings WHERE name='max_connections'; SELECT count(*) INTO v_used FROM pg_stat_activity WHERE datname = current_database(); v_pct := ROUND(v_used::numeric / NULLIF(v_max,0) * 100, 2); IF v_pct < 70 THEN RETURN jsonb_build_object('status','ok','pct',v_pct); END IF; v_sev := CASE WHEN v_pct >= 95 THEN 'CRITICAL' WHEN v_pct >= 85 THEN 'HIGH' ELSE 'MEDIUM' END; IF EXISTS (SELECT 1 FROM public.system_alerts WHERE alert_type = v_type AND resolved_at IS NULL AND created_at > now() - interval '30 minutes') THEN RETURN jsonb_build_object('status','deduped' …",
-    "raises": [],
-    "tables": [
-     "pg_settings",
-     "pg_stat_activity",
-     "system_alerts",
-     "v_max",
-     "v_used"
-    ]
-   },
    "scan_replication_lag": {
     "args": "warn_seconds int DEFAULT 30, crit_seconds int DEFAULT 120",
     "returns": "TABLE(\n  target text,\n  severity text,\n  lag_seconds numeric,\n  detail jsonb\n)",
@@ -20968,10 +20936,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
+    "src": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots' ]; BEGIN INSERT INTO …",
+    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots', 'scan_connection_sat …",
     "raises": [],
     "tables": [
      "health_scan_runs",
@@ -27322,6 +27290,7 @@
    "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
    "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
    "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
+   "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -37817,7 +37786,7 @@
   {
    "module": "src/pages",
    "files": 210,
-   "lines": 45914,
+   "lines": 45942,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -38424,8 +38393,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 446,
-   "lines": 43468,
+   "files": 447,
+   "lines": 43628,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -88033,38 +88002,6 @@
      "v_alert_id"
     ]
    },
-   "scan_cache_hit_ratio": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_hits bigint; v_reads bigint; v_pct numeric; v_sev text; v_type text := 'db_cache_hit_low'; BEGIN SELECT sum(heap_blks_hit), sum(heap_blks_read) INTO v_hits, v_reads FROM pg_statio_user_tables; IF (v_hits + v_reads) < 100000 THEN RETURN jsonb_build_object('status','insufficient_samples'); END IF; v_pct := ROUND(v_hits::numeric / NULLIF(v_hits+v_reads,0) * 100, 3); IF v_pct >= 99 THEN RETURN jsonb_build_object('status','ok','pct',v_pct); END IF; v_sev := CASE WHEN v_pct < 90 THEN 'CRITICAL' WHEN v_pct < 95 THEN 'HIGH' ELSE 'MEDIUM' END; IF EXISTS (SELECT 1 FROM public.system_alerts WHERE alert_type = v_type AND resolved_at IS NULL AND created_at > now() - interval '30 minutes') THEN …",
-    "raises": [],
-    "tables": [
-     "pg_statio_user_tables",
-     "system_alerts",
-     "v_hits"
-    ]
-   },
-   "scan_connection_saturation": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_max int; v_used int; v_pct numeric; v_sev text; v_type text := 'db_connection_saturation'; BEGIN SELECT setting::int INTO v_max FROM pg_settings WHERE name='max_connections'; SELECT count(*) INTO v_used FROM pg_stat_activity WHERE datname = current_database(); v_pct := ROUND(v_used::numeric / NULLIF(v_max,0) * 100, 2); IF v_pct < 70 THEN RETURN jsonb_build_object('status','ok','pct',v_pct); END IF; v_sev := CASE WHEN v_pct >= 95 THEN 'CRITICAL' WHEN v_pct >= 85 THEN 'HIGH' ELSE 'MEDIUM' END; IF EXISTS (SELECT 1 FROM public.system_alerts WHERE alert_type = v_type AND resolved_at IS NULL AND created_at > now() - interval '30 minutes') THEN RETURN jsonb_build_object('status','deduped' …",
-    "raises": [],
-    "tables": [
-     "pg_settings",
-     "pg_stat_activity",
-     "system_alerts",
-     "v_max",
-     "v_used"
-    ]
-   },
    "scan_replication_lag": {
     "args": "warn_seconds int DEFAULT 30, crit_seconds int DEFAULT 120",
     "returns": "TABLE(\n  target text,\n  severity text,\n  lag_seconds numeric,\n  detail jsonb\n)",
@@ -88350,10 +88287,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
+    "src": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots' ]; BEGIN INSERT INTO …",
+    "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots', 'scan_connection_sat …",
     "raises": [],
     "tables": [
      "health_scan_runs",
@@ -95370,9 +95307,7 @@
    "sanitize_session_token",
    "scan_autovacuum_starvation",
    "scan_blocking_locks",
-   "scan_cache_hit_ratio",
    "scan_checkpoint_health",
-   "scan_connection_saturation",
    "scan_dangerous_statements",
    "scan_deadlocks_and_conflicts",
    "scan_duplicate_indexes",
@@ -124586,7 +124521,7 @@
   },
   "src/pages/admin/alertRunbooks.ts": {
    "path": "src/pages/admin/alertRunbooks.ts",
-   "lines": 387,
+   "lines": 413,
    "exports": [
     "type Runbook",
     "function getRunbook"
@@ -124716,7 +124651,7 @@
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
    "path": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-   "lines": 278,
+   "lines": 280,
    "is_test": true,
    "errors": [
     ");\n    expect(result.title).toBe("
@@ -140018,6 +139953,10 @@
     "AND created_at > now() - interval '6 hours'"
    ]
   },
+  "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql": {
+   "path": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
+   "lines": 160
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -140595,10 +140534,22 @@
   }
  },
  "git": {
-  "sha": "5aedb02a2c8acb7bfab9835660db3a15ac08843c",
+  "sha": "507d5b52093f8122cb6e3ce802264696b8412a6c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "507d5b5",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(saude): remove scanner duplicado e liga vigilancia de conexao e cache (#848)",
+    "files": [
+     "AGENTS.md",
+     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+     "src/pages/admin/alertRunbooks.ts",
+     "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql"
+    ]
+   },
    {
     "sha": "5aedb02",
     "date": "2026-12-06",
@@ -141017,32 +140968,20 @@
      "src/pages/admin/__tests__/webhookEvents.test.ts",
      "src/pages/admin/webhookEvents.ts"
     ]
-   },
-   {
-    "sha": "a8bc323",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(xbz): aba com os pedidos espelhados pela sincronizacao (#808)",
-    "files": [
-     "src/pages/catalogo-xbz/CatalogoXbz.tsx",
-     "src/pages/catalogo-xbz/XbzEspelhoTab.tsx",
-     "src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts",
-     "src/pages/catalogo-xbz/xbzEspelho.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    6
+    7
    ],
    [
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    6
+    7
    ],
    [
     "src/pages/admin/alertRunbooks.ts",
-    6
+    7
    ],
    [
     "src/pages/auth/Auth.tsx",
@@ -141059,6 +140998,10 @@
    [
     "src/pages/admin/HealthDashboard.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
+    1
    ],
    [
     "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
@@ -141106,10 +141049,6 @@
    ],
    [
     "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261206065000_cron_run_all_health_scans.sql",
     1
    ]
   ]
