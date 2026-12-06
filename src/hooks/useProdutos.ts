@@ -20,9 +20,6 @@ export interface Produto {
   imagem_url: string | null;
   tags: string[] | null;
   fornecedor_preferencial_id: string | null;
-  gifts_product_id: string | null;
-  origem: string | null;
-  gifts_sincronizado_em: string | null;
   created_at: string;
   updated_at: string;
   // Joined
@@ -38,13 +35,13 @@ export function useProdutos() {
     queryFn: async () => {
       // Explicit columns: drops ~30% payload vs `*` on wide table.
       const { data, error } = await supabase
-        .from("v_produtos_ativos")
+        .from("produtos")
         .select(`
-          id, codigo, nome, descricao, unidade, categoria_id, categoria_nome,
+          id, codigo, nome, descricao, unidade, categoria_id,
           preco_medio, preco_referencia, ultimo_preco, estoque_minimo,
           codigo_unspsc, codigo_cnae, codigo_ncm, ativo, imagem_url, tags,
-          fornecedor_preferencial_id, gifts_product_id, origem,
-          gifts_sincronizado_em, created_at, updated_at,
+          fornecedor_preferencial_id, created_at, updated_at,
+          categorias(nome),
           fornecedores!produtos_fornecedor_preferencial_id_fkey(razao_social)
         `)
         .eq('organization_id', organizationId!)
@@ -52,6 +49,7 @@ export function useProdutos() {
       if (error) throw error;
       return (data || []).map((p) => ({
         ...p,
+        categoria_nome: (p as { categorias?: { nome?: string } | null }).categorias?.nome ?? null,
         fornecedor_nome: (p as { fornecedores?: { razao_social?: string } | null }).fornecedores?.razao_social ?? null,
       })) as Produto[];
     },

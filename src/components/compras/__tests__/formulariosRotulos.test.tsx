@@ -15,7 +15,17 @@ import { Step1Identification, Step2Specifications, Step3Values } from '../solici
 vi.mock('@/hooks/useProdutos', () => ({
   useProdutos: () => ({ produtos: [], categorias: [] }),
 }));
+vi.mock('@/hooks/useCatalogoPim', () => ({
+  useCatalogoPim: () => ({
+    loading: false,
+    error: null,
+    buscarProdutos: async () => [],
+    buscarProdutoPorId: async () => null,
+    buscarFaixasPreco: async () => [],
+  }),
+}));
 vi.mock('@/hooks/usePersonalizacoesDoProduto', () => ({
+  rotuloPersonalizacao: () => 'Personalização',
   usePersonalizacoesDoProduto: () => ({ personalizacoes: [], isLoading: false }),
 }));
 vi.mock('@/features/solicitacoes', () => ({

@@ -12,8 +12,12 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { useProdutos, type Produto } from "@/hooks/useProdutos";
-import { usePersonalizacoesDoProduto } from "@/hooks/usePersonalizacoesDoProduto";
+import { useProdutos } from "@/hooks/useProdutos";
+import { useCatalogoPim, type PimProdutoCatalogo } from "@/hooks/useCatalogoPim";
+import {
+  usePersonalizacoesDoProduto,
+  rotuloPersonalizacao,
+} from "@/hooks/usePersonalizacoesDoProduto";
 import { useSolicitacoes } from "@/features/solicitacoes";
 import {
   Command,
@@ -163,13 +167,25 @@ export function Step1Identification({ formData, errors, updateField, empresas, p
 }
 
 export function Step2Specifications({ formData, errors, updateField }: StepProps) {
-  const { produtos, categorias } = useProdutos();
+  const { categorias } = useProdutos();
+  const { buscarProdutos } = useCatalogoPim();
   const [open, setOpen] = useState(false);
-  // Produto escolhido no catalogo: descobre as tecnicas de personalizacao que o
-  // Gifts publica para ele. Texto livre nao tem produto, entao nao ha o que listar.
-  const [produtoSelecionado, setProdutoSelecionado] = useState<string | null>(null);
+  const [produtosPim, setProdutosPim] = useState<PimProdutoCatalogo[]>([]);
+  // Produto escolhido no catalogo: descobre as personalizacoes que o PIM
+  // publica para ele. Texto livre nao tem produto, entao nao ha o que listar.
+  const [produtoSelecionado, setProdutoSelecionado] = useState<PimProdutoCatalogo | null>(null);
   const { personalizacoes, isLoading: carregandoPersonalizacoes } =
-    usePersonalizacoesDoProduto(produtoSelecionado);
+    usePersonalizacoesDoProduto(produtoSelecionado?.pim_product_id ?? null);
+
+  useEffect(() => {
+    let vivo = true;
+    buscarProdutos({ limit: 100 }).then((lista) => {
+      if (vivo) setProdutosPim(lista);
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [buscarProdutos]);
 
   const predictedDelivery = useMemo(() => {
     if (!formData.prazoEntrega) return null;
@@ -182,14 +198,11 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
     return { label: 'Prazo Seguro (Histórico)', color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' };
   }, [formData.prazoEntrega]);
 
-  const onProductSelect = (p: Produto) => {
-    updateField('produto', p.nome);
-    setProdutoSelecionado(p.id);
-    if (p.preco_referencia) {
-      updateField('valorEstimado', p.preco_referencia);
-    }
-    if (p.categoria_id) {
-      updateField('categoriaId', p.categoria_id);
+  const onProductSelect = (p: PimProdutoCatalogo) => {
+    updateField('produto', p.name);
+    setProdutoSelecionado(p);
+    if (p.sale_price != null) {
+      updateField('valorEstimado', p.sale_price);
     }
     setOpen(false);
   };
@@ -252,11 +265,11 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
                       Usar termo pesquisado como nome
                     </Button>
                   </CommandEmpty>
-                  <CommandGroup heading="Sugestões do Catálogo">
-                    {produtos.filter(p => p.ativo).map((p) => (
+                  <CommandGroup heading="Catálogo (Promo Gifts)">
+                    {produtosPim.filter(p => !p.is_stockout).map((p) => (
                       <CommandItem
-                        key={p.id}
-                        value={p.nome}
+                        key={p.pim_variant_id ?? p.pim_product_id}
+                        value={`${p.name} ${p.sku}`}
                         onSelect={() => onProductSelect(p)}
                       >
                         <div className="flex items-center justify-between w-full">
@@ -264,19 +277,20 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
                             <Check
                               className={cn(
                                 "mr-2 h-4 w-4",
-                                formData.produto === p.nome ? "opacity-100" : "opacity-0"
+                                formData.produto === p.name ? "opacity-100" : "opacity-0"
                               )}
                             />
                             <div className="flex flex-col">
-                              <span>{p.nome}</span>
-                              <span className="text-xs text-muted-foreground">{p.codigo} — Ref: {p.preco_referencia != null ? formatCurrency(p.preco_referencia) : undefined}</span>
+                              <span>{p.name}</span>
+                              <span className="text-xs text-muted-foreground">
+                                {p.sku}{p.color_name ? ` · ${p.color_name}` : ''}
+                                {p.sale_price != null ? ` — Ref: ${formatCurrency(p.sale_price)}` : ''}
+                              </span>
                             </div>
                           </div>
-                          {p.preco_referencia && (
-                            <Badge variant="outline" className="text-[8px] border-violet-500/20 text-violet-400">
-                              Sugestão Neural
-                            </Badge>
-                          )}
+                          <Badge variant="outline" className="text-[8px] border-violet-500/20 text-violet-400">
+                            {p.supplier_name}
+                          </Badge>
                         </div>
                       </CommandItem>
                     ))}
@@ -338,7 +352,7 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
             </span>
             {personalizacoes.length > 0 && (
               <Badge variant="outline" className="text-[8px] border-violet-500/20 text-violet-400">
-                {personalizacoes.length} técnica{personalizacoes.length > 1 ? 's' : ''}
+                {personalizacoes.length} opção{personalizacoes.length > 1 ? 'ões' : ''}
               </Badge>
             )}
           </div>
@@ -357,23 +371,24 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
                   key={tec.id}
                   className="rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-bold text-white">{tec.tecnica_nome}</p>
-                    {tec.recomendada && (
-                      <Badge variant="outline" className="text-[8px] border-emerald-500/20 text-emerald-400">
-                        Recomendada
-                      </Badge>
-                    )}
+                  <p className="text-xs font-bold text-white">{rotuloPersonalizacao(tec)}</p>
+                  <div className="mt-1 space-y-0.5">
+                    {tec.faixas.map((f) => (
+                      <p
+                        key={`${f.qty_min}-${f.qty_max ?? 'inf'}`}
+                        className="text-[10px] text-zinc-400 font-bold uppercase tracking-tight flex justify-between gap-2"
+                      >
+                        <span>{f.qty_max == null ? `${f.qty_min}+ un.` : `${f.qty_min}–${f.qty_max} un.`}</span>
+                        <span className="text-violet-300">{formatCurrency(f.unit_cost)}/un.</span>
+                      </p>
+                    ))}
                   </div>
-                  <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-tight mt-0.5">
-                    {[
-                      tec.preco_base != null ? `Base ${formatCurrency(tec.preco_base)}` : null,
-                      tec.preco_por_cor != null ? `Cor ${formatCurrency(tec.preco_por_cor)}` : null,
-                      tec.preco_por_unidade != null ? `Un. ${formatCurrency(tec.preco_por_unidade)}` : null,
-                      tec.max_cores != null ? `até ${tec.max_cores} cor(es)` : null,
-                      tec.prazo_producao_dias != null ? `${tec.prazo_producao_dias} dias` : null,
-                    ].filter(Boolean).join(' · ') || 'Sem preço publicado'}
-                  </p>
+                  {tec.handling_cost != null && (
+                    <p className="text-[9px] text-zinc-600 font-bold uppercase tracking-tight mt-1">
+                      Preparo {formatCurrency(tec.handling_cost)}
+                      {tec.table_max_area_cm2 != null ? ` · área máx. ${tec.table_max_area_cm2} cm²` : ''}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

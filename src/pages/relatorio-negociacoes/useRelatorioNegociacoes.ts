@@ -104,7 +104,7 @@ export function useRelatorioNegociacoes(periodo: string) {
     queryKey: ["rel-neg-produtos", organizationId],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("v_produtos_ativos")
+        .from("produtos")
         .select("id, nome, categoria_id");
       if (error) throw error;
       return data || [];
