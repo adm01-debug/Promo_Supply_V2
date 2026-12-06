@@ -168,8 +168,9 @@ const GerarOrdem = () => {
     queryKey: ['gerar-ordem-fornecedores'],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('v_fornecedores_ativos')
-        .select('id, razao_social, nome_fantasia, cnpj, email, telefone, tipo');
+        .from('fornecedores')
+        .select('id, razao_social, nome_fantasia, cnpj, email, telefone, tipo')
+       .eq('status', 'ativo');
       if (error) throw error;
       return data || [];
     },

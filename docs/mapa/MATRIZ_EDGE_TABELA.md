@@ -43,7 +43,6 @@
 | `run-audit` | `security_definer_baseline`, `system_alerts` |
 | `scim-v2` | `sso_configurations` |
 | `send-push-notification` | `profiles`, `push_subscriptions`, `user_roles`, `user_tenants` |
-| `sincronizar-cadastros-singu` | `audit_logs` |
 | `spot-api` | `spot_api_sync_log`, `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
 | `spot-proxy` | `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
 | `system-simulation` | — |
@@ -64,7 +63,7 @@
 | `approval_history` | `check-approval-escalations`, `escalate-solicitacao` |
 | `approval_steps` | `check-approval-escalations` |
 | `approval_workflows` | `check-approval-escalations` |
-| `audit_logs` | `dependency-health`, `health-dashboard`, `sincronizar-cadastros-singu` |
+| `audit_logs` | `dependency-health`, `health-dashboard` |
 | `contract_items` | `generate-contract-pdf` |
 | `contract_penalties` | `generate-contract-pdf` |
 | `contracts` | `check-expiry-alerts`, `generate-contract-pdf` |

@@ -205,17 +205,6 @@ export function useFornecedores(filters?: FornecedorFilters) {
         .single();
 
       if (error) {
-        // O fornecedor é espelho do Singu V2 (fonte da verdade). O trigger
-        // `trg_fornecedores_recusa_cadastro_manual` recusa INSERT com CNPJ vindo
-        // da tela: cadastro manual criaria uma segunda verdade sobre a empresa.
-        const mensagem = `${error.message ?? ''} ${error.details ?? ''}`;
-        if (mensagem.includes('cadastrado no Singu')) {
-          logger.warn('Cadastro manual de fornecedor bloqueado: a fonte é o Singu', { input });
-          toast.error(
-            'Fornecedor é cadastrado no Singu e sincronizado automaticamente. Selecione o fornecedor existente ou cadastre-o no Singu.',
-          );
-          return null;
-        }
         logger.error('Erro ao inserir fornecedor no banco', { error, input });
         throw error;
       }

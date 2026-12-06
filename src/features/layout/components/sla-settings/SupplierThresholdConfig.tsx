@@ -37,14 +37,13 @@ export const SupplierThresholdConfig = ({
 }: SupplierThresholdConfigProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  // `v_fornecedores_ativos` ja entrega so os ativos (espelhados do Singu V2 +
-  // avulsos sem CNPJ), entao a tela nao repete o filtro de status.
   const { data: suppliers = [], isLoading } = useQuery({
     queryKey: ['sla-suppliers-ativos'],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('v_fornecedores_ativos')
+        .from('fornecedores')
         .select('id, razao_social, nome_fantasia')
+        .eq('status', 'ativo')
         .order('razao_social');
       if (error) throw error;
       return (data || []).map((f) => ({

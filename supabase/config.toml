@@ -68,9 +68,3 @@ verify_jwt = false
 # system-simulation, telemetry e process-outbox (a decisao acima vale) e spot-api
 # (isento logo acima: o cron manda x-cron-key sem Bearer). migrate-helper responde
 # 404 - nao existe em producao e segue bloqueada no script de deploy.
-
-# Cron de sincronizacao do espelho de fornecedores do Singu. Mesmo motivo do
-# spot-api: `_invoke_sincronizar_singu` manda x-sync-cron-key (lido do Vault) e
-# Bearer de service role; a funcao valida os dois no proprio codigo.
-[functions.sincronizar-cadastros-singu]
-verify_jwt = false

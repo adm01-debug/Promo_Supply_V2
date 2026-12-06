@@ -63,8 +63,9 @@ export function useSupplierSlaData(period: SlaPeriod) {
 
       const [fornRes, pedRes] = await Promise.all([
         supabase
-          .from('v_fornecedores_ativos')
-          .select('id, razao_social, nome_fantasia, prazo_medio_entrega, avaliacao')
+          .from('fornecedores')
+          .select('id, razao_social, nome_fantasia, prazo_medio_entrega, avaliacao, status')
+          .eq('status', 'ativo')
           .order('razao_social', { ascending: true }),
         supabase
           .from('pedidos')

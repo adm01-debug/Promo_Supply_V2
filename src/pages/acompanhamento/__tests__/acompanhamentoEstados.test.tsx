@@ -90,7 +90,7 @@ describe("Acompanhamento - falha de carga nao vira pipeline vazio nem KPI zerado
   });
 
   it("erro só nas tabelas de apoio (fornecedores) tambem nao passa por lista vazia", async () => {
-    estado.erroPorTabela.v_fornecedores_ativos = { message: "network error" };
+    estado.erroPorTabela.fornecedores = { message: "network error" };
     renderizar();
 
     const alerta = await screen.findByRole("alert");
