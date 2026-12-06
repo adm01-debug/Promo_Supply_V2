@@ -69,7 +69,7 @@ interface Stats {
   /**
    * `taxaEntrega` e `number | null`: antes era 95 fixo (`// Mock for now`) para
    * todo fornecedor com pedido. Sem pedido que tenha entrega E previsao nao ha
-   * como medir prazo, e a celula mostra "—" em vez de um numero inventado.
+   * como medir prazo, e a celula mostra "â€”" em vez de um numero inventado.
    */
   fornecedorPerformance: Array<{ nome: string; pedidos: number; volumeTotal: number; taxaEntrega: number | null; rating: number }>;
 }
@@ -85,7 +85,7 @@ export const KPICards = ({ stats, isLoading }: { stats: Stats; isLoading: boolea
 
   const items = [
     { label: 'Volume Total', value: formatCurrencyCompact(stats.totalVolume), sub: `${stats.totalPedidos} pedidos`, icon: DollarSign, color: 'text-primary', bg: 'bg-primary/10' },
-    { label: 'Eficiência', value: stats.totalPedidos, sub: 'no período', icon: Package, color: 'text-blue-500', bg: 'bg-blue-500/10' },
+    { label: 'EficiÃªncia', value: stats.totalPedidos, sub: 'no perÃ­odo', icon: Package, color: 'text-blue-500', bg: 'bg-blue-500/10' },
     { label: 'Economia', value: formatCurrencyCompact(stats.economiaTotal), sub: `${stats.economiaPct.toFixed(1)}% Saving`, icon: TrendingUp, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
     { label: 'Network', value: stats.fornAtivos, sub: `${stats.fornBemAvaliados} top-tier`, icon: Building2, color: 'text-purple-500', bg: 'bg-purple-500/10' },
   ];
@@ -153,11 +153,11 @@ export const SavingsChart = ({ data, economiaPct }: { data: Stats['economiaMensa
   <Card className="p-8 rounded-[2rem] border-border/40 bg-card/40 backdrop-blur-xl shadow-2xl overflow-hidden">
     <div className="flex items-center justify-between mb-8">
       <div>
-        <h3 className="text-xl font-black uppercase tracking-tight">Otimização (Saving)</h3>
-        <p className="text-[10px] font-black text-emerald-500 uppercase tracking-[0.2em] mt-1 opacity-80">Estimado menos aprovado, mês a mês</p>
+        <h3 className="text-xl font-black uppercase tracking-tight">OtimizaÃ§Ã£o (Saving)</h3>
+        <p className="text-[10px] font-black text-emerald-500 uppercase tracking-[0.2em] mt-1 opacity-80">Estimado menos aprovado, mÃªs a mÃªs</p>
       </div>
       <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-none px-4 py-1.5 font-black text-[10px]">
-        {economiaPct.toFixed(1)}% de economia
+        {economiaPct.toFixed(1)}% abaixo do estimado
       </Badge>
     </div>
     <div className="h-72">
@@ -173,7 +173,7 @@ export const SavingsChart = ({ data, economiaPct }: { data: Stats['economiaMensa
         </ResponsiveContainer>
       ) : (
         <div className="flex items-center justify-center h-full text-muted-foreground text-[10px] font-bold uppercase tracking-widest opacity-50 text-center px-6">
-          Nenhuma solicitação com valor aprovado menor que o estimado no período
+          Nenhuma solicitaÃ§Ã£o com valor aprovado menor que o estimado no perÃ­odo
         </div>
       )}
     </div>
@@ -205,7 +205,7 @@ export const DistributionCharts = ({ distribuicaoTipo, distribuicaoStatus }: { d
           </ResponsiveContainer>
         ) : (
           <div className="flex items-center justify-center h-full text-[10px] font-black uppercase tracking-widest opacity-40 text-center px-6">
-            Nenhuma solicitação no período
+            Nenhuma solicitaÃ§Ã£o no perÃ­odo
           </div>
         )}
       </div>
@@ -234,7 +234,7 @@ export const DistributionCharts = ({ distribuicaoTipo, distribuicaoStatus }: { d
           </ResponsiveContainer>
         ) : (
           <div className="flex items-center justify-center h-full text-[10px] font-black uppercase tracking-widest opacity-40 text-center px-6">
-            Nenhum pedido no período
+            Nenhum pedido no perÃ­odo
           </div>
         )}
       </div>
@@ -257,8 +257,8 @@ export const SupplierPerformanceTable = ({ data }: { data: Stats['fornecedorPerf
       <table className="w-full">
         <thead>
           <tr className="bg-muted/30 border-b border-border/10">
-            <th className="text-left py-6 px-8 text-[10px] font-black uppercase tracking-widest text-muted-foreground">Parceiro Estratégico</th>
-            <th className="text-center py-6 px-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">Transações</th>
+            <th className="text-left py-6 px-8 text-[10px] font-black uppercase tracking-widest text-muted-foreground">Parceiro EstratÃ©gico</th>
+            <th className="text-center py-6 px-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">TransaÃ§Ãµes</th>
             <th className="text-right py-6 px-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">Volume Equity</th>
             <th className="text-center py-6 px-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">SLA Score</th>
             <th className="text-right py-6 px-8"></th>
@@ -294,9 +294,9 @@ export const SupplierPerformanceTable = ({ data }: { data: Stats['fornecedorPerf
                 {f.taxaEntrega === null ? (
                   <span
                     className="text-[10px] font-black text-muted-foreground"
-                    title="Sem pedido com data de entrega e previsão para comparar"
+                    title="Sem pedido com data de entrega e previsÃ£o para comparar"
                   >
-                    —
+                    â€”
                   </span>
                 ) : (
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-success/10 text-success rounded-full text-[10px] font-black">

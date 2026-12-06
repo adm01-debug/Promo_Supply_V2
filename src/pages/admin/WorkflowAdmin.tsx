@@ -355,6 +355,9 @@ const WorkflowAdmin = () => {
               {violacoesFalharam ? "indisponível" : (violacoesBloqueadas ?? "…")}
             </div>
             <p className="text-xs text-muted-foreground">Tentativas de aprovação recusadas pela regra de SoD</p>
+            <p className="text-xs text-muted-foreground">
+              {totalAbertas === null ? "—" : `${totalAbertas} em aberto`}
+            </p>
           </CardContent>
         </Card>
         <Card>
@@ -370,6 +373,11 @@ const WorkflowAdmin = () => {
               {slaMedioHoras === null
                 ? "Nenhuma instância concluída ainda"
                 : "Média entre abertura e conclusão das instâncias"}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {linhasInstancias.length > 0
+                ? `Mais antiga em aberto ${desde(linhasInstancias[0].started_at)}`
+                : "Nenhuma instância em aberto"}
             </p>
           </CardContent>
         </Card>
