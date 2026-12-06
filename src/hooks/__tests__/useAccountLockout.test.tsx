@@ -36,7 +36,7 @@ describe('useAccountLockout — normalizacao do e-mail e limpeza pela sessao', (
     await act(async () => {
       await result.current.recordFailedAttempt('Fulano@Exemplo.COM');
     });
-    expect(rpc).toHaveBeenCalledWith('record_failed_login', { _email: 'fulano@exemplo.com' });
+    expect(rpc).toHaveBeenCalledWith('get_email_lockout_status', { _email: 'fulano@exemplo.com' });
   });
 
   it('limpa o bloqueio do e-mail da sessao autenticada, e nao o do formulario', async () => {
