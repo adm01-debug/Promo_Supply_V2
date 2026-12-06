@@ -269,6 +269,14 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
       
       if (solError) {
         logger.error('Erro ao inserir solicitação no banco', { error: solError });
+        // Trava de orcamento no banco (migration 20261205120000): o trigger recusa
+        // com P0001 e a mensagem ja explica o saldo. Sem isto o usuario leria o
+        // texto cru do Postgres.
+        const motivoOrcamento = /orcamento_insuficiente:\s*(.+)/i.exec(solError.message ?? '');
+        if (motivoOrcamento) {
+          toast.error(motivoOrcamento[1]);
+          return null;
+        }
         throw solError;
       }
 
