@@ -22,6 +22,13 @@ const toastSpy = vi.fn();
 
 vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: toastSpy }) }));
 
+// A tela agora le/grava public.signature_requests; o modulo real do client
+// quebra sem VITE_SUPABASE_URL no ambiente, e aqui o banco nao importa.
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { from: () => ({ select: () => ({ eq: () => ({ order: async () => ({ data: [], error: null }) }) }) }) },
+}));
+vi.mock('@/features/auth', () => ({ useAuth: () => ({ user: null, tenantId: null }) }));
+
 vi.mock('@/components/ui/dialog', () => ({
   Dialog: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   DialogTrigger: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
@@ -55,10 +62,10 @@ describe('DigitalSignature — fachada removida', () => {
     expect(screen.queryByText(/carimbo de tempo/i)).toBeNull();
   });
 
-  it('avisa que a assinatura eletronica nao esta implementada', () => {
-    render(<DigitalSignature />);
-    expect(screen.getAllByText(/n[ãa]o implementada/i).length).toBeGreaterThan(0);
-  });
+  // A persistencia em public.signature_requests (#810) trocou o aviso fixo
+  // "nao implementada" por estado real: a tela busca, mostra e grava. A regra
+  // que continua valendo e que nenhum aviso de sucesso aparece sem o banco
+  // responder -- coberta pelos testes de persistencia.
 
   /**
    * Caso aproveitado do agente da rodada de reparo que morreu no limite semanal
