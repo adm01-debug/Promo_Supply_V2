@@ -333,6 +333,19 @@ const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
       "Scanner removido do catalogo tambem fecha sozinho, com resolution_reason scanner_removed_from_catalog.",
     ],
   },
+  slow_query_hotspot: {
+    title: "Consulta lenta repetida",
+    symptom:
+      "public.scan_slow_query_hotspots() achou em extensions.pg_stat_statements consulta com 50 chamadas ou mais e media de 500 ms ou mais, fora dos papeis de administracao. MEDIUM a partir de 500 ms, HIGH a partir de 2 s, CRITICAL a partir de 10 s; no maximo 20 por rodada e um alerta por consulta a cada 6 horas. metadata traz queryid, mean_ms, calls, total_ms e o SQL de diagnostico.",
+    impact:
+      "Nao e' erro, e' espera: a tela que depende dessa consulta demora na mesma proporcao, e o tempo total (total_ms) e' CPU do banco que falta para todo o resto. Media alta com muitas chamadas e' o que derruba a percepcao de lentidao do sistema.",
+    steps: [
+      "Pegar o texto completo com o SQL de metadata.diagnostic_sql (o snippet do alerta tem 300 caracteres).",
+      "Rodar EXPLAIN (ANALYZE, BUFFERS) nesse texto: procurar Seq Scan em tabela grande, JOIN sem indice ou sort indo para o disco.",
+      "Media alta com stddev_ms alto e' plano instavel (parametro ruim ou estatistica velha): rodar ANALYZE na tabela antes de criar indice.",
+      "Consulta de catalogo ou do painel do Supabase nao conta como defeito do produto - pg_timezone_names ja esta excluida de proposito.",
+    ],
+  },
 };
 
 // Os 8 runbooks acima nasceram com chaves que nenhum scanner gera: o texto esta
