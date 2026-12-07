@@ -79,3 +79,28 @@ export function mensagemDuplicidadeCentroCusto(error: unknown, codigo: string): 
   }
   return MENSAGEM_CHAVE_DUPLICADA;
 }
+
+const TABELAS_QUE_USAM_CENTRO_CUSTO: Record<string, string> = {
+  solicitacoes: 'solicitações',
+  pagamentos: 'pagamentos',
+  department_budgets: 'orçamentos de departamento',
+  approval_rules: 'regras de aprovação',
+  approval_hierarchy: 'hierarquia de aprovação',
+};
+
+/**
+ * IDX-06: `cost_centers` e referenciado com NO ACTION por solicitacoes,
+ * pagamentos, department_budgets, approval_rules e approval_hierarchy (e por
+ * `parent_id`, de si mesmo). Excluir um centro em uso volta 23503 com o texto
+ * cru do Postgres; aqui vira orientacao para o comprador.
+ */
+export function mensagemExclusaoCentroCusto(error: unknown): string | null {
+  if (lerErro(error).code !== '23503') return null;
+  const tabelas = [...textoDoErro(error).matchAll(/table "([^"]+)"/g)].map((m) => m[1]);
+  const tabela = tabelas.find((t) => t !== 'cost_centers');
+  if (!tabela && tabelas.includes('cost_centers')) {
+    return 'Este centro de custo é o pai de outros centros de custo. Mude ou remova o vínculo dos filhos antes de excluir, ou desative este centro.';
+  }
+  const uso = tabela ? TABELAS_QUE_USAM_CENTRO_CUSTO[tabela] ?? `registros de "${tabela}"` : 'outros registros';
+  return `Este centro de custo não pode ser excluído porque está em uso por ${uso}. Desative-o (Editar > Ativo) em vez de excluir.`;
+}

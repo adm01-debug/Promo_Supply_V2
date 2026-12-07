@@ -30,9 +30,11 @@ import { formatCurrency } from '@/lib/utils';
 import {
   mensagemCodigoCentroCustoJaCadastrado,
   mensagemDuplicidadeCentroCusto,
+  mensagemExclusaoCentroCusto,
 } from '@/lib/unicidadeCadastro';
+import { ExtratoCentroCustoDialog } from './ExtratoCentroCustoDialog';
 import { 
-  Building2, Plus, Edit2, Trash2, Search, CheckCircle2, XCircle, Loader2
+  Building2, Plus, Edit2, Trash2, Search, CheckCircle2, XCircle, Loader2, History
 } from 'lucide-react';
 import { useQueryClient, useQuery } from '@tanstack/react-query';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -79,6 +81,7 @@ const ConfiguracoesCentroCusto = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingCC, setEditingCC] = useState<CostCenter | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [extratoCC, setExtratoCC] = useState<CostCenter | null>(null);
   const [form, setForm] = useState({ 
     name: '', 
     code: '', 
@@ -214,14 +217,14 @@ const ConfiguracoesCentroCusto = () => {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Deseja realmente excluir este centro de custo?')) return;
+    if (!confirm('Deseja realmente excluir este centro de custo? Os lançamentos do extrato de orçamento dele também serão apagados. Se ele já foi usado, prefira desativar.')) return;
     try {
       const { error } = await supabase.from('cost_centers').delete().eq('id', id);
       if (error) throw error;
       toast.success('Centro de custo excluído');
       queryClient.invalidateQueries({ queryKey: ['cost-centers'] });
     } catch (error: unknown) {
-      toast.error('Erro ao excluir: ' + (error as Error).message);
+      toast.error(mensagemExclusaoCentroCusto(error) ?? 'Erro ao excluir: ' + (error as Error).message);
     }
   };
 
@@ -402,6 +405,9 @@ const ConfiguracoesCentroCusto = () => {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
+                          <Button variant="ghost" size="icon" aria-label="Extrato do orçamento" title="Extrato do orçamento" onClick={() => setExtratoCC(cc)}>
+                            <History className="w-4 h-4" />
+                          </Button>
                           <Button variant="ghost" size="icon" onClick={() => handleOpenDialog(cc)}>
                             <Edit2 className="w-4 h-4" />
                           </Button>
@@ -417,8 +423,9 @@ const ConfiguracoesCentroCusto = () => {
             </Table>
           </div>
         </Card>
+        <ExtratoCentroCustoDialog centro={extratoCC} onClose={() => setExtratoCC(null)} />
       </PageTransition>
-    
+
   );
 };
 
