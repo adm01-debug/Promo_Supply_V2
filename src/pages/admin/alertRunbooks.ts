@@ -131,7 +131,6 @@ const RUNBOOKS: Record<string, Runbook> = {
       "Abrir pelo id: /admin/health/alerts/<id>.",
       "Tratar os alertas citados em metadata antes de fechar este - ele e um resumo, nao a causa.",
       "Conferir se o scanner continua agendado: o cron run-all-health-scans-hourly ('17 * * * *') cobre os 13 scanners, inclusive scan_stale_alerts() (modelo em supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql:114-126).",
-      "ATENCAO: o botao Resolver nao funciona hoje - public.resolve_alert() quebra com 'column \"action\" of relation \"audit_logs\" does not exist' (SQLSTATE 42703) e desfaz o UPDATE. Vale para SystemAlertsView.tsx:46 e HealthDashboard.tsx:282.",
     ],
   },
   "migrate-helper": {

@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { supabase } from "@/integrations/supabase/client";
+import ManutencaoParticoesCard from "./ManutencaoParticoesCard";
 import {
   contagemEstados,
   filtrarRotinas,
@@ -176,6 +177,8 @@ const CronHeartbeatsPanel = () => {
             </p>
           </div>
         </div>
+
+        <ManutencaoParticoesCard />
 
         <div className="relative">
           <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" aria-hidden="true" />
