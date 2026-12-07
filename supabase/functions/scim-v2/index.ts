@@ -6,6 +6,7 @@ import { z } from "https://esm.sh/zod@3.22.4";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { evaluateScimGate, sha256Hex } from "./auth.ts";
 import { BAN_DURATION_DESATIVADO, estaAtivo, interpretarActive } from "./active.ts";
+import { mensagemDeErro, operacaoDoPatch, registrarProvisionamento, type ScimOperacao, tenantDoToken } from "./log.ts";
 
 // RFC 7643 §4.1 — SCIM User resource schemas
 const ScimUserPostSchema = z.object({
@@ -42,6 +43,9 @@ serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: cors });
   }
+
+  // Trilha do provisionamento em andamento: o catch grava a falha com o que ja se sabe.
+  let registrarFalha: ((erro: unknown) => Promise<void>) | null = null;
 
   try {
     const authHeader = req.headers.get("Authorization");
@@ -83,7 +87,7 @@ serve(async (req) => {
     const tokenHash = await sha256Hex(token);
     const { data: configs, error: configError } = await supabaseAdmin
       .from("sso_configurations")
-      .select("id, scim_token_hash")
+      .select("id, tenant_id, scim_token_hash")
       .eq("is_active", true)
       .not("scim_token_hash", "is", null);
 
@@ -111,6 +115,28 @@ serve(async (req) => {
         headers: buildResponseHeaders(cors),
       });
     }
+
+    // Empresa dona do token (null no token global legado: sem empresa, sem trilha).
+    const tenantId = tenantDoToken(configs ?? [], tokenHash);
+    const registrar = (
+      operation: ScimOperacao,
+      email: string | null,
+      payload: Record<string, unknown>,
+      erro?: unknown,
+    ) =>
+      registrarProvisionamento(
+        supabaseAdmin,
+        tenantId
+          ? {
+            tenant_id: tenantId,
+            operation,
+            target_email: email,
+            status: erro === undefined ? "success" : "error",
+            error_message: erro === undefined ? null : mensagemDeErro(erro),
+            payload: { ...payload, via: gate.via },
+          }
+          : null,
+      );
 
     const url = new URL(req.url);
     const pathParts = url.pathname.split("/").filter(Boolean);
@@ -155,6 +181,7 @@ serve(async (req) => {
         const email = parsed.data.emails[0].value;
         const displayName = parsed.data.displayName ?? parsed.data.name?.formatted ?? email;
 
+        registrarFalha = (e) => registrar("create", email, {}, e);
         const { data, error } = await supabaseAdmin.auth.admin.createUser({
           email,
           email_confirm: true,
@@ -163,6 +190,8 @@ serve(async (req) => {
 
         if (error) throw error;
 
+        registrarFalha = null;
+        await registrar("create", email, { scim_user_id: data.user.id });
         const scimUser = mapSupabaseUserToSCIM(data.user);
         // RFC 7644 §3.3: 201 response MUST include a Location header
         const locationHeader = `${url.origin}${url.pathname.replace(/\/$/, "")}/Users/${data.user.id}`;
@@ -211,6 +240,8 @@ serve(async (req) => {
           }
         }
 
+        const operacaoPatch = operacaoDoPatch(activeUpdate);
+        registrarFalha = (e) => registrar(operacaoPatch, null, { scim_user_id: resourceId }, e);
         const { data, error } = await supabaseAdmin.auth.admin.updateUserById(resourceId, {
           user_metadata: metaUpdates,
           // INT-05: `active:false` revoga de verdade -- soft-ban do GoTrue bloqueia
@@ -219,6 +250,8 @@ serve(async (req) => {
         });
         if (error) throw error;
 
+        registrarFalha = null;
+        await registrar(operacaoPatch, data.user.email ?? null, { scim_user_id: resourceId });
         return new Response(JSON.stringify(mapSupabaseUserToSCIM(data.user)), {
           status: 200,
           headers: buildResponseHeaders(cors),
@@ -226,8 +259,15 @@ serve(async (req) => {
       }
 
       if (req.method === "DELETE" && resourceId) {
+        // O e-mail so existe antes da exclusao: le agora para a trilha (melhor-esforco).
+        const emailAntes = await supabaseAdmin.auth.admin.getUserById(resourceId)
+          .then((r) => r.data?.user?.email ?? null)
+          .catch(() => null);
+        registrarFalha = (e) => registrar("delete", emailAntes, { scim_user_id: resourceId }, e);
         const { error } = await supabaseAdmin.auth.admin.deleteUser(resourceId);
         if (error) throw error;
+        registrarFalha = null;
+        await registrar("delete", emailAntes, { scim_user_id: resourceId });
         // RFC 7644 §3.6: 204 No Content — empty body
         return new Response(null, {
           status: 204,
@@ -240,6 +280,7 @@ serve(async (req) => {
 
   } catch (error: unknown) {
     console.error("SCIM Error:", error);
+    if (registrarFalha) await registrarFalha(error);
     const message = error instanceof Error ? error.message : "SCIM request failed";
     // RFC 7644 §3.12: all errors must use the SCIM Error schema
     return scimErrorResponse(message, 400, cors);
