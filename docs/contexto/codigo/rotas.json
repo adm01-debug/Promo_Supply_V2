@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 59,
+  "urls": 60,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 48,
-  "lazy": 80
+  "itens_menu": 49,
+  "lazy": 81
  },
  "urls": [
   {
@@ -393,6 +393,7 @@
     "resolve_alert"
    ],
    "edges": [
+    "maintain-partitions",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -400,7 +401,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 36
   },
   {
    "protegida": true,
@@ -484,6 +485,7 @@
     "pedidos",
     "profiles",
     "punchout_catalogs",
+    "punchout_sessions",
     "user_roles",
     "user_tenants"
    ],
@@ -502,7 +504,56 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 39
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/scim-log",
+   "componente": "ScimProvisioningLog",
+   "arquivo": "src/pages/admin/ScimProvisioningLog.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useQuery",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "scim_provisioning_log",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -521,20 +572,71 @@
    "definida_em": "src/routes/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAlterarStatusProjeto",
+    "useAuth",
+    "useCallback",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useContext",
+    "useEffect",
+    "useExcluirEstrategia",
+    "useExcluirSaving",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useInvalidarPipeline",
     "useMemo",
-    "useQuery"
+    "useMutation",
+    "usePodeEditarEstrategias",
+    "usePodeGerirPipeline",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useSalvarEstrategia",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSourcingProjects",
+    "useState"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAlterarStatusProjeto",
+    "useAuth",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useExcluirEstrategia",
+    "useExcluirSaving",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePodeEditarEstrategias",
+    "usePodeGerirPipeline",
+    "useSalvarEstrategia",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSourcingProjects"
+   ],
    "tabelas": [
+    "active_sessions",
+    "categorias",
+    "category_strategies",
+    "profiles",
     "savings_tracker",
-    "sourcing_projects"
+    "sourcing_projects",
+    "user_roles",
+    "user_tenants"
    ],
-   "rpcs": [],
-   "edges": [],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "telemetry"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 6
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -719,7 +821,10 @@
     "profiles",
     "user_roles",
     "user_tenants",
+    "workflow_edges",
     "workflow_instances",
+    "workflow_logs",
+    "workflow_nodes",
     "workflow_sod_rules",
     "workflow_templates"
    ],
@@ -734,7 +839,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -1213,7 +1318,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 86
+   "arquivos_puxados": 87
   },
   {
    "protegida": true,
@@ -1276,6 +1381,7 @@
     "approval_steps",
     "approval_workflows",
     "audit_logs",
+    "budget_transactions",
     "cost_centers",
     "cotacoes",
     "profiles",
@@ -1299,7 +1405,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -1488,6 +1594,7 @@
     "useFeedbackPreferences",
     "useMemo",
     "useMotionValue",
+    "useMovimentacoesEstoque",
     "useMutation",
     "useNavigate",
     "useProdutos",
@@ -1502,6 +1609,7 @@
     "useEstoque",
     "useFeedback",
     "useFeedbackPreferences",
+    "useMovimentacoesEstoque",
     "useProdutos"
    ],
    "tabelas": [
@@ -2040,6 +2148,7 @@
    "definida_em": "src/routes/AppRoutes.tsx",
    "redireciona": null,
    "hooks": [
+    "useAccountLockouts",
     "useAllTourPreferences",
     "useAuth",
     "useCallback",
@@ -2063,6 +2172,7 @@
     "useWebAuthn"
    ],
    "hooks_locais": [
+    "useAccountLockouts",
     "useAllTourPreferences",
     "useAuth",
     "useFeedback",
@@ -2077,6 +2187,7 @@
     "useWebAuthn"
    ],
    "tabelas": [
+    "account_lockouts",
     "active_sessions",
     "allowed_countries",
     "blocked_countries",
@@ -2103,8 +2214,26 @@
     "webauthn_credentials"
    ],
    "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
     "current_tenant_id",
-    "get_my_permissions"
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_my_permissions",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
    ],
    "edges": [
     "check-sla-alerts",
@@ -2117,7 +2246,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 66
   },
   {
    "protegida": true,
@@ -2501,6 +2630,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/features/layout/components/AppSidebar.tsx",
    "resolve_para": "src/pages/admin/FiscalDashboard.tsx"
+  },
+  {
+   "rotulo": "Log SCIM",
+   "destino": "/admin/scim-log",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/ScimProvisioningLog.tsx"
   },
   {
    "rotulo": "Migração Storage",
@@ -2914,6 +3052,7 @@
   "SLADistributionChart": "src/components/compras/SLADistributionChart.tsx",
   "SSOConfig": "src/pages/admin/SSOConfig.tsx",
   "SavingsGoalPanel": "src/components/compras/SavingsGoalPanel.tsx",
+  "ScimProvisioningLog": "src/pages/admin/ScimProvisioningLog.tsx",
   "Seguranca": "src/pages/seguranca/Seguranca.tsx",
   "Solicitacoes": "src/pages/solicitacoes/Solicitacoes.tsx",
   "Sourcing": "src/pages/sourcing/Sourcing.tsx",

@@ -1894,14 +1894,14 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_account_lockouts_set_updated_at",
     "trg_normalize_email"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "active_sessions": {
    "colunas": {
@@ -4353,13 +4353,13 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "tr_budget_transaction_update"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "categorias": {
    "colunas": {
@@ -4495,7 +4495,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 6,
+   "usada_no_front": 8,
    "usada_em_edges": [],
    "triggers": [
     "update_categorias_updated_at"
@@ -5439,7 +5439,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "generate-contract-pdf"
    ],
@@ -9377,7 +9377,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -12040,7 +12040,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 7,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "check-expiry-alerts",
     "check-sla-alerts",
@@ -12870,7 +12870,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 24,
+   "usada_no_front": 25,
    "usada_em_edges": [
     "check-sla-alerts",
     "escalate-solicitacao",
@@ -13725,7 +13725,7 @@
      "display_name"
     ]
    },
-   "usada_no_front": 15,
+   "usada_no_front": 18,
    "usada_em_edges": [
     "_shared",
     "check-cotacao-followup",
@@ -14063,7 +14063,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "punchout-receive",
     "punchout-setup"
@@ -14746,7 +14746,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_calc_checklist_score"
@@ -15424,11 +15424,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "scim-v2"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "secret_rotation_schedule": {
    "colunas": {
@@ -17555,7 +17557,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -18147,11 +18149,11 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sourcing_responses": {
    "colunas": {
@@ -18300,7 +18302,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_sourcing_responses_set_updated_at"
@@ -18737,7 +18739,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "spot-api",
     "spot-proxy"
@@ -21596,7 +21598,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "workflow-engine"
    ],
@@ -21877,7 +21879,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "workflow-engine"
    ],
@@ -22004,7 +22006,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "workflow-engine"
    ],
@@ -22602,7 +22604,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "_shared",
     "xbz-proxy"
@@ -22879,7 +22881,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "xbz-sync-pedidos"
    ],
@@ -23269,7 +23271,7 @@
   {
    "nome": "check_budget_availability",
    "definida": true,
-   "usada_em": 4
+   "usada_em": 5
   },
   {
    "nome": "check_rate_limit",

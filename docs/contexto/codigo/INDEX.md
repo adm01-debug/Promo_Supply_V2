@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0d981ab1e9c9c822d457b29194697eece01f09ee` (2026-12-06T21:55:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d89c44d3779a4cbb5b29c96992424c97e91b4605` (2026-12-07T05:26:25Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1073), SQL (529), Markdown (103), JavaScript (74), JSON (25), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1178), SQL (529), Markdown (103), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,36 +34,36 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1857 |
-| arquivos_codigo | 1150 |
-| linhas_codigo | 221465 |
-| rotas | 59 |
+| arquivos_total | 1963 |
+| arquivos_codigo | 1255 |
+| linhas_codigo | 234509 |
+| rotas | 60 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
-| itens_menu | 48 |
+| itens_menu | 49 |
 | modulos | 90 |
-| componentes | 341 |
-| hooks | 100 |
+| componentes | 358 |
+| hooks | 106 |
 | edge_functions | 42 |
 | tabelas | 152 |
 | migrations | 450 |
 | cron_jobs | 83 |
-| testes | 453 |
+| testes | 514 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 103 |
 
 ## Onde ficam as coisas
-- telas: src/pages (24), src/components (1), src/routes (1)
-- componentes: src/components (219), src/pages (86), src/features (33)
-- hooks: src/hooks (67), src/features (14), src/components (11)
-- servicos_logica: src/lib (39), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (337), outro (54), co-localizado (*.test) (51)
+- telas: src/pages (25), src/components (1), src/routes (1)
+- componentes: src/components (223), src/pages (99), src/features (33)
+- hooks: src/hooks (73), src/features (14), src/components (11)
+- servicos_logica: src/lib (45), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (394), outro (57), co-localizado (*.test) (52)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
-- nomenclatura: {"componentes":"PascalCase (85%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
+- nomenclatura: {"componentes":"PascalCase (85%)","hooks":"use + PascalCase","servicos":"camelCase (97%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -71,35 +71,37 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 1 | 6 |
-| components/compras | 0 | 1 | 109 | 88 | 10 | 64 |
+| components/compras | 0 | 1 | 114 | 97 | 10 | 65 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 9 | 13 | 1 | 10 |
-| components/security | 0 | 0 | 18 | 9 | 3 | 20 |
+| components/security | 0 | 0 | 19 | 10 | 3 | 21 |
 | components/ui | 0 | 0 | 61 | 12 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 5 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 1 | 4 |
-| features/layout | 0 | 0 | 33 | 85 | 10 | 60 |
+| features/layout | 0 | 0 | 33 | 94 | 10 | 61 |
 | features/solicitacoes | 0 | 0 | 8 | 14 | 1 | 13 |
-| hooks | 0 | 0 | 70 | 66 | 7 | 62 |
-| lib | 0 | 0 | 39 | 64 | 9 | 56 |
+| hooks | 0 | 0 | 77 | 85 | 7 | 70 |
+| lib | 0 | 0 | 45 | 73 | 9 | 57 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
-| pages/admin | 10 | 11 | 18 | 8 | 11 | 26 |
+| pages/admin | 11 | 12 | 26 | 20 | 12 | 33 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
 | pages/auth | 0 | 2 | 3 | 6 | 3 | 6 |
 | pages/catalogo-produtos | 1 | 1 | 1 | 3 | 1 | 7 |
-| pages/catalogo-spot | 0 | 0 | 6 | 10 | 4 | 1 |
-| pages/catalogo-xbz | 0 | 0 | 13 | 5 | 3 | 1 |
-| pages/configuracoes | 1 | 1 | 1 | 12 | 1 | 13 |
-| pages/dashboard | 2 | 1 | 2 | 37 | 3 | 35 |
+| pages/catalogo-spot | 0 | 0 | 8 | 10 | 4 | 2 |
+| pages/catalogo-xbz | 0 | 0 | 16 | 8 | 3 | 7 |
+| pages/configuracoes | 1 | 1 | 2 | 12 | 1 | 14 |
+| pages/dashboard | 2 | 1 | 2 | 42 | 3 | 35 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
-| pages/estoque | 1 | 1 | 1 | 5 | 1 | 8 |
+| pages/estoque | 1 | 1 | 1 | 6 | 1 | 8 |
 | pages/historico | 0 | 0 | 8 | 13 | 1 | 10 |
 | pages/kanban | 1 | 1 | 1 | 3 | 1 | 7 |
 | pages/legal | 0 | 2 | 1 | 0 | 0 | 0 |
 | pages/portal-fornecedor | 1 | 1 | 2 | 4 | 1 | 9 |
-| pages/seguranca | 0 | 1 | 1 | 12 | 4 | 24 |
+| pages/recebimento | 0 | 0 | 6 | 3 | 1 | 7 |
+| pages/seguranca | 0 | 1 | 1 | 13 | 4 | 25 |
 | pages/solicitacoes | 1 | 1 | 2 | 27 | 3 | 17 |
-| routes | 27 | 31 | 2 | 111 | 28 | 106 |
+| pages/sourcing | 0 | 0 | 5 | 10 | 1 | 19 |
+| routes | 27 | 31 | 2 | 130 | 29 | 117 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
 
 ## Rotas (url → arquivo)
@@ -115,6 +117,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/admin/health` [tela] → src/pages/admin/HealthDashboard.tsx (protegida)
 - `/admin/health/alerts/:id` [tela] → src/pages/admin/AlertDetail.tsx (protegida)
 - `/admin/punchout` [tela] → src/pages/admin/PunchOutCatalogs.tsx (protegida)
+- `/admin/scim-log` [tela] → src/pages/admin/ScimProvisioningLog.tsx (protegida)
 - `/admin/sourcing-pipeline` [tela] → src/pages/admin/SourcingPipeline.tsx (protegida)
 - `/admin/sso` [tela] → src/pages/admin/SSOConfig.tsx (protegida)
 - `/admin/storage-migration` [tela] → src/pages/admin/StorageMigration.tsx (protegida)
@@ -189,7 +192,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `generate-contract-pdf` — tabelas: contract_items, contract_penalties, contracts; chamada por 1 arquivo(s) do front
 - `guided-buying-ai` — tabelas: fornecedores, produtos; chamada por 1 arquivo(s) do front
 - `health-dashboard` — tabelas: audit_logs, health_scan_runs, system_alerts, v_system_health_overview; chamada por 1 arquivo(s) do front
-- `maintain-partitions` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `maintain-partitions` — tabelas: -; chamada por 1 arquivo(s) do front
 - `migrate-storage-paths` — tabelas: profiles; chamada por 1 arquivo(s) do front
 - `process-invoice-idp` — tabelas: -; chamada por 1 arquivo(s) do front
 - `process-outbox` — tabelas: integration_outbox; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -199,7 +202,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `punchout-setup` — tabelas: punchout_catalogs, punchout_sessions, user_tenants; chamada por 1 arquivo(s) do front
 - `receive-os-sync` (verify_jwt=false) — tabelas: profiles, solicitacoes, tenants, user_tenants; chamada por 0 arquivo(s) do front
 - `run-audit` — tabelas: security_definer_baseline, system_alerts; chamada por 1 arquivo(s) do front
-- `scim-v2` (verify_jwt=false) — tabelas: sso_configurations; chamada por 1 arquivo(s) do front
+- `scim-v2` (verify_jwt=false) — tabelas: scim_provisioning_log, sso_configurations; chamada por 1 arquivo(s) do front
 - `send-push-notification` — tabelas: profiles, push_subscriptions, user_roles, user_tenants; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `spot-api` (verify_jwt=false) — tabelas: spot_api_sync_log, spot_pedidos, spot_sessions, tenants, user_roles, user_tenants; chamada por 1 arquivo(s) do front, por SQL/cron
 - `spot-proxy` — tabelas: spot_pedidos, spot_sessions, tenants, user_roles, user_tenants; chamada por 1 arquivo(s) do front
@@ -305,16 +308,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, OPENROUTER_API_KEY, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL, VITE_BITRIX_WEBHOOK_URL
 
 ## Permissões / papéis
-- papéis no código: user (9), admin (7), system (7), assistant (1)
+- papéis no código: admin (13), user (9), system (7), assistant (1), button (1)
 - enums de papel: app_role: admin|coordinator|buyer|finance|viewer|supplier
-- guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 52 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha, /privacidade, /termos
+- guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 53 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha, /privacidade, /termos
 - feature flags: nenhuma
 
 ## Alertas (baseline.json → alertas)
 - rotas_sem_arquivo: 0
 - componentes_ambiguos: 0
 - menu_sem_destino: 2 — ex.: Fechar -> close-modal, Mais -> more
-- edges_orfas: 6 — ex.: alert-dispatcher, fiscal-orchestrator, maintain-partitions
+- edges_orfas: 5 — ex.: alert-dispatcher, fiscal-orchestrator, process-outbox
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 1 — ex.: zz_prova_sem_pk_20261206
 - tabelas_usadas_sem_definicao: 0
@@ -332,21 +335,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (114)
-- AGENTS.md (77)
-- src/integrations/supabase/types.ts (20)
+- docs/qa/05-PROGRESSO.md (92)
+- AGENTS.md (74)
+- src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
-- bun.lock (12)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (12)
-- package.json (11)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (13)
+- src/pages/admin/alertRunbooks.ts (12)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (11)
-- src/pages/admin/alertRunbooks.ts (11)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
-- src/hooks/useApprovalWorkflow.ts (9)
+- bun.lock (9)
+- src/pages/cotacao/Cotacao.tsx (9)
 - src/pages/historico/HistoricoCompras.tsx (9)
-- docs/pendencias/_indice.md (8)
+- src/pages/historico/HistoricoProdutosTab.tsx (9)
 - package-lock.json (8)
-- src/hooks/useDevolucoes.ts (8)
+- package.json (8)
+- src/hooks/useApprovalWorkflow.ts (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -417,21 +420,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
-- 2026-12-06 `0d981ab` security(edge): CORS fail-closed quando ALLOWED_ORIGINS nao esta configurada (#871)
-- 2026-12-06 `74dec03` fix(a11y): promove as duas regras jsx-a11y de warn para error e corrige os 29 achados (#869)
-- 2026-12-06 `97628cf` fix(edge): grava a resposta da XBZ tambem quando vem publicado sem status (#864)
-- 2026-12-06 `15b38c6` feat(compras): mostra personalizacao do catalogo PIM na solicitacao (#862)
-- 2026-12-06 `da92d3c` fix(types): código compila com o types.ts gerado pelo banco (types-sync) (#859)
-- 2026-12-06 `a4327cb` fix(kanban): alerta de prazo usa a data de necessidade do pedido (#858)
-- 2026-12-06 `95119f7` fix(sla): regra por fornecedor usa o cadastro e drill-down do historico ligado (#857)
-- 2026-12-06 `a0cc12f` feat(compras): bonificacao de fornecedor pode ser revogada e reativada (#855)
-- 2026-12-06 `265d5c7` fix(nav): Portal do Fornecedor passa a aparecer no menu (#854)
-- 2026-12-06 `d9879c5` feat(admin): detalhe do alerta mostra o SQL e o conselho do scanner (#853)
-- 2026-12-06 `c3a18a0` fix(db): alerta de FK para de sugerir CASCADE para tudo (#852)
-- 2026-12-06 `b89ca61` fix(admin): card "Recentes do mesmo tipo" filtra pelo tipo do alerta (#851)
-- 2026-12-06 `10678c9` fix(db): vigilancia de tabela sem chave primaria volta a poder gravar (#850)
-- 2026-12-06 `de86505` fix(db): alerta de FK sem cascata agrupado por gravidade (#849)
-- 2026-12-06 `507d5b5` fix(saude): remove scanner duplicado e liga vigilancia de conexao e cache (#848)
+- 2026-12-07 `d89c44d` fix(seguranca): trocar realtime morto do painel de bloqueios por polling (#933)
+- 2026-12-07 `3971611` fix(compras): comparador deixa de afirmar ISO 9001 e IA sem dado (#925)
+- 2026-12-07 `8277d14` fix(recompra): mostra compras e intervalo reais em vez de falsa confianca (#924)
+- 2026-12-07 `acdd022` fix(guided-buying-ai): usar fornecedor_categorias no contexto de fornecedores (#922)
+- 2026-12-07 `fa59e84` fix(licitacoes): exige confirmacao e protege homologada ao excluir licitacao (#921)
+- 2026-12-07 `81a904d` fix(compras): analise de risco de fornecedor usa so dado real (#920)
+- 2026-12-07 `3b48150` feat(admin): botão de manutenção de partições e runbook stale_alerts atualizado (#912)
+- 2026-12-07 `2d22643` fix(compras): troca notas, quantidade, saving e risco geopolitico inventados por dado real (#911)
+- 2026-12-07 `02d87ab` fix(cotacao): trata cotacao expirada pelo cron na tela de cotacao (#908)
+- 2026-12-07 `36ea7d7` feat(assinatura): cancelar, reenviar e vincular contrato nas solicitações de assinatura (#901)
+- 2026-12-07 `2432e95` feat(scim): tela admin de histórico de provisionamento SCIM (#897)
+- 2026-12-07 `86997c7` feat(workflow): editor de etapas do template e cancelar instancia (#909)
+- 2026-12-07 `a15c845` fix(dependency-health): gravar tenant_id na trilha de auditoria do snapshot (#907)
+- 2026-12-07 `8917653` feat(recebimento): conferência de qualidade com nota calculada no recebimento (#906)
+- 2026-12-07 `3e5afba` feat(fornecedores): vincula categorias ao fornecedor e cadastra categorias (#905)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

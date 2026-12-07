@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 54,
+ "total": 60,
  "por_camada": {
   "integrations": 3,
-  "lib": 39,
+  "lib": 45,
   "python": 3,
   "schemas": 1,
   "services": 3,
@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 155,
+   "usado_por": 166,
    "usado_por_modulos": [
     "components/admin",
     "components/auditoria",
@@ -347,9 +347,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 25,
+   "usado_por": 27,
    "usado_por_modulos": [
     "components/admin",
+    "components/compras",
     "features/cotacoes",
     "features/pedidos",
     "features/solicitacoes",
@@ -364,6 +365,34 @@
     "stores"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/categoriasCadastro.ts",
+   "camada": "lib",
+   "exports": [
+    "DiffVinculos",
+    "TABELAS_COM_CATEGORIA",
+    "diffVinculos",
+    "mensagemExclusaoBloqueada",
+    "normalizarNomeCategoria",
+    "validarNomeCategoria"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -516,6 +545,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/devolucaoRastreio.ts",
+   "camada": "lib",
+   "exports": [
+    "RastreioDevolucaoErros",
+    "RastreioDevolucaoGravavel",
+    "RastreioDevolucaoInput",
+    "STATUS_EDITAVEIS_RASTREIO",
+    "devolucaoAceitaRastreio",
+    "validarRastreioDevolucao"
+   ],
+   "export_default": null,
+   "linhas": 60,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "pages/devolucoes"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/exportData.ts",
    "camada": "lib",
    "exports": [
@@ -569,7 +627,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 90,
+   "usado_por": 100,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -596,9 +654,11 @@
     "pages/devolucoes",
     "pages/documentos",
     "pages/estoque",
+    "pages/fornecedores",
     "pages/historico",
     "pages/kanban",
     "pages/negociacao-ia",
+    "pages/orcamentos",
     "pages/pagamentos",
     "pages/pedidos",
     "pages/portal-fornecedor",
@@ -608,7 +668,7 @@
     "pages/relatorios",
     "pages/sourcing"
    ],
-   "coberto_por_testes": 11,
+   "coberto_por_testes": 12,
    "orfao": false
   },
   {
@@ -734,7 +794,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components/compras",
     "hooks",
@@ -796,6 +856,46 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/kraljic.ts",
+   "camada": "lib",
+   "exports": [
+    "EstrategiaForm",
+    "EstrategiaPayload",
+    "IMPACT_LABEL",
+    "KRALJIC_QUADRANTS",
+    "KraljicQuadrant",
+    "QUADRANT_LABEL",
+    "RISK_LABEL",
+    "RISK_LEVELS",
+    "ResultadoForm",
+    "RiskLevel",
+    "SPEND_IMPACTS",
+    "SpendImpact",
+    "asImpact",
+    "asQuadrant",
+    "asRisk",
+    "montarEstrategia"
+   ],
+   "export_default": null,
+   "linhas": 77,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/compras",
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/logger.ts",
    "camada": "lib",
    "exports": [
@@ -815,7 +915,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 68,
+   "usado_por": 73,
    "usado_por_modulos": [
     "components/compras",
     "components/feedback",
@@ -1014,6 +1114,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/qualificacaoBloqueio.ts",
+   "camada": "lib",
+   "exports": [
+    "BloqueioQualificacao",
+    "DESBLOQUEIO",
+    "MOTIVO_BLOQUEIO_MAX",
+    "MOTIVO_BLOQUEIO_MIN",
+    "estaBloqueado",
+    "montarBloqueio",
+    "normalizarMotivoBloqueio"
+   ],
+   "export_default": null,
+   "linhas": 41,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "pages/qualificacao"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/query-client.ts",
    "camada": "lib",
    "exports": [
@@ -1063,9 +1193,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 8,
    "usado_por_modulos": [
-    "components/security",
     "features/layout",
     "hooks",
     "pages/admin"
@@ -1265,6 +1394,42 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/sourcingPipeline.ts",
+   "camada": "lib",
+   "exports": [
+    "PROJETO_STATUS",
+    "PROJETO_STATUS_LABEL",
+    "ProjetoForm",
+    "ProjetoPayload",
+    "ProjetoStatus",
+    "SAVING_TIPOS",
+    "SAVING_TIPO_LABEL",
+    "SavingForm",
+    "SavingPayload",
+    "SavingTipo",
+    "lerNumero",
+    "montarProjeto",
+    "montarSaving"
+   ],
+   "export_default": null,
+   "linhas": 130,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "pages/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/statusTransitionsBanco.ts",
    "camada": "lib",
    "exports": [
@@ -1313,7 +1478,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/compras",
     "components/pagamentos",
@@ -1338,13 +1503,15 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 10,
    "usado_por_modulos": [
     "features/layout",
     "features/pedidos",
     "features/solicitacoes",
     "hooks",
     "pages/catalogo-spot",
+    "pages/catalogo-xbz",
+    "pages/negociacao-ia",
     "services"
    ],
    "coberto_por_testes": 1,
@@ -1414,10 +1581,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/supplierSlaRules.ts",
@@ -1464,7 +1633,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/compras",
     "components/pagamentos",
@@ -1486,10 +1655,11 @@
     "mensagemCodigoFornecedorJaCadastrado",
     "mensagemDuplicidadeCentroCusto",
     "mensagemDuplicidadeFornecedor",
+    "mensagemExclusaoCentroCusto",
     "somenteDigitos"
    ],
    "export_default": null,
-   "linhas": 81,
+   "linhas": 106,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1532,7 +1702,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 243,
+   "usado_por": 248,
    "usado_por_modulos": [
     "components/accessibility",
     "components/admin",
@@ -1590,6 +1760,33 @@
     "pages/sourcing",
     "schemas",
     "stores"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/workflowEtapas.ts",
+   "camada": "lib",
+   "exports": [
+    "ArestaGrafo",
+    "EtapaGrafo",
+    "TIPOS_ETAPA",
+    "TipoEtapa",
+    "validarGrafoParaAtivar"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "pages/admin"
    ],
    "coberto_por_testes": 1,
    "orfao": false

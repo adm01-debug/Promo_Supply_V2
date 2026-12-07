@@ -1,68 +1,72 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 697,
- "arestas": 3109,
+ "nos": 741,
+ "arestas": 3337,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 244
+   "importado_por": 249
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 184
+   "importado_por": 195
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 178
+   "importado_por": 195
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 174
+   "importado_por": 181
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 162
-  },
-  {
-   "arquivo": "src/features/auth/index.ts",
-   "importado_por": 101
+   "importado_por": 173
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
-   "importado_por": 101
+   "importado_por": 112
+  },
+  {
+   "arquivo": "src/features/auth/index.ts",
+   "importado_por": 110
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 78
+   "importado_por": 88
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 73
+   "importado_por": 78
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 62
-  },
-  {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 61
+   "importado_por": 72
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 60
+   "importado_por": 68
+  },
+  {
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 68
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 60
+   "importado_por": 66
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 51
+   "importado_por": 57
   },
   {
    "arquivo": "supabase/functions/_shared/security.ts",
-   "importado_por": 47
+   "importado_por": 50
+  },
+  {
+   "arquivo": "src/components/ui/alert.tsx",
+   "importado_por": 37
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -70,6 +74,10 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
+   "importado_por": 32
+  },
+  {
+   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 32
   },
   {
@@ -85,23 +93,15 @@
    "importado_por": 31
   },
   {
-   "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 30
-  },
-  {
    "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 27
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 26
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 27
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
-   "importado_por": 25
-  },
-  {
-   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 25
   },
   {
@@ -109,12 +109,12 @@
    "importado_por": 20
   },
   {
-   "arquivo": "supabase/functions/_shared/rate_limit.ts",
-   "importado_por": 19
+   "arquivo": "src/lib/tenant.ts",
+   "importado_por": 20
   },
   {
-   "arquivo": "src/lib/tenant.ts",
-   "importado_por": 18
+   "arquivo": "supabase/functions/_shared/rate_limit.ts",
+   "importado_por": 19
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -145,7 +145,15 @@
    "importado_por": 15
   },
   {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 14
+  },
+  {
    "arquivo": "src/hooks/useApprovalWorkflow.ts",
+   "importado_por": 14
+  },
+  {
+   "arquivo": "src/types/legacyTypes.ts",
    "importado_por": 14
   },
   {
@@ -154,15 +162,7 @@
   },
   {
    "arquivo": "src/components/ui/checkbox.tsx",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "importado_por": 12
-  },
-  {
-   "arquivo": "src/lib/exportData.ts",
-   "importado_por": 12
+   "importado_por": 13
   }
  ],
  "ciclos": {
@@ -205,14 +205,13 @@
   "src/hooks/useFormDataProtection.ts",
   "src/hooks/useFormDirty.ts",
   "src/hooks/useUnsavedChangesWarning.ts",
-  "src/lib/secureStorage.ts",
-  "src/lib/supabaseRpc.ts"
+  "src/lib/secureStorage.ts"
  ],
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
    "depende_de": 20,
-   "importado_por": 67
+   "importado_por": 68
   },
   {
    "modulo": "components/ui",
@@ -240,14 +239,14 @@
    "importado_por": 21
   },
   {
+   "modulo": "features/auth",
+   "depende_de": 3,
+   "importado_por": 31
+  },
+  {
    "modulo": "features/layout",
    "depende_de": 15,
    "importado_por": 19
-  },
-  {
-   "modulo": "features/auth",
-   "depende_de": 3,
-   "importado_por": 29
   },
   {
    "modulo": "pages/pedidos",

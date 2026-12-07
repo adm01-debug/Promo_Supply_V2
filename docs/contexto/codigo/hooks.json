@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 100,
+ "total": 106,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -80,7 +80,7 @@
    "hooks_exportados": [
     "useSupplierScorecardData"
    ],
-   "linhas": 161,
+   "linhas": 159,
    "dominio": "components/compras",
    "tabelas": [
     "devolucoes",
@@ -99,7 +99,7 @@
    "usado_por_arquivos": [
     "src/components/compras/SupplierScorecard.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/components/compras/sla-analysis/useSupplierSlaData.ts",
@@ -331,7 +331,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 96,
+   "usado_por": 105,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -355,14 +355,14 @@
     "src/components/compras/SavingsGoalPanel.tsx",
     "src/components/compras/SourcingIntelligenceWidget.tsx",
     "src/components/compras/SupplierBonificationsPanel.tsx",
+    "src/components/compras/contract/ContractPenaltiesTab.tsx",
     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
     "src/components/compras/scorecard/supplierScorecardData.ts",
     "src/components/compras/sla-analysis/useSupplierSlaData.ts",
     "src/components/pagamentos/PagamentoDetailModal.tsx",
     "src/components/security/ActiveSessionsPanel.tsx",
     "src/components/security/BlockedCountriesPanel.tsx",
-    "src/components/security/GeoAccessLogsPanel.tsx",
-    "src/components/security/PasskeyManager.tsx"
+    "src/components/security/GeoAccessLogsPanel.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -371,7 +371,7 @@
    "hooks_exportados": [
     "useCotacoes"
    ],
-   "linhas": 275,
+   "linhas": 282,
    "dominio": "features/cotacoes",
    "tabelas": [
     "cotacoes",
@@ -780,6 +780,30 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useAccountLockouts.ts",
+   "hooks_exportados": [
+    "useAccountLockouts"
+   ],
+   "linhas": 52,
+   "dominio": "hooks",
+   "tabelas": [
+    "account_lockouts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/security/AccountLockoutsPanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useAlcadaSemRegra.ts",
    "hooks_exportados": [
     "useCallbackSemAlcada"
@@ -1029,6 +1053,65 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useCategorias.ts",
+   "hooks_exportados": [
+    "useCategorias"
+   ],
+   "linhas": 185,
+   "dominio": "hooks",
+   "tabelas": [
+    "categorias"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMemo",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/fornecedores/CategoriasDialog.tsx",
+    "src/pages/fornecedores/Fornecedores.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useCategoryStrategies.ts",
+   "hooks_exportados": [
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useExcluirEstrategia",
+    "usePodeEditarEstrategias",
+    "useSalvarEstrategia"
+   ],
+   "linhas": 103,
+   "dominio": "hooks",
+   "tabelas": [
+    "categorias",
+    "category_strategies"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/compras/executive/CategoryStrategyDialog.tsx",
+    "src/components/compras/executive/KraljicMatrix.tsx",
+    "src/pages/admin/SourcingPipelineDialogs.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useClearFiltersFlow.tsx",
    "hooks_exportados": [
     "useClearFiltersFlow"
@@ -1209,7 +1292,7 @@
     "useDevolucoes",
     "useDevolucoesKPIs"
    ],
-   "linhas": 546,
+   "linhas": 577,
    "dominio": "hooks",
    "tabelas": [
     "creditos_fornecedor",
@@ -1239,14 +1322,15 @@
     "src/pages/devolucoes/Devolucoes.tsx",
     "src/pages/devolucoes/DevolucoesModals.tsx"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/hooks/useEstoque.ts",
    "hooks_exportados": [
-    "useEstoque"
+    "useEstoque",
+    "useMovimentacoesEstoque"
    ],
-   "linhas": 109,
+   "linhas": 142,
    "dominio": "hooks",
    "tabelas": [
     "estoque",
@@ -1265,14 +1349,14 @@
    "usado_por_arquivos": [
     "src/pages/estoque/GestaoEstoque.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useExecutiveDashboardData.ts",
    "hooks_exportados": [
     "useExecutiveDashboardData"
    ],
-   "linhas": 701,
+   "linhas": 697,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1291,7 +1375,7 @@
     "src/components/compras/executive/ExecutiveChartsRow.tsx",
     "src/components/compras/executive/ExecutiveDrillDownModal.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useFeedback.ts",
@@ -1374,6 +1458,32 @@
    "usado_por": 0,
    "usado_por_arquivos": [],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useFornecedorCategorias.ts",
+   "hooks_exportados": [
+    "useFornecedorCategoriaIds",
+    "useSalvarFornecedorCategorias"
+   ],
+   "linhas": 82,
+   "dominio": "hooks",
+   "tabelas": [
+    "fornecedor_categorias"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/fornecedores/Fornecedores.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useFornecedores.ts",
@@ -1572,7 +1682,7 @@
     "useSourcingEventDetails",
     "useSourcingEvents"
    ],
-   "linhas": 449,
+   "linhas": 517,
    "dominio": "hooks",
    "tabelas": [
     "categorias",
@@ -1610,7 +1720,7 @@
     "src/pages/sourcing/RFxDetails.tsx",
     "src/pages/sourcing/Sourcing.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/useMFA.ts",
@@ -1983,7 +2093,7 @@
    "hooks_exportados": [
     "usePurchaseHistory"
    ],
-   "linhas": 422,
+   "linhas": 425,
    "dominio": "hooks",
    "tabelas": [
     "cost_centers",
@@ -2149,7 +2259,7 @@
    "hooks_exportados": [
     "useSecurityLogs"
    ],
-   "linhas": 312,
+   "linhas": 321,
    "dominio": "hooks",
    "tabelas": [
     "active_sessions",
@@ -2178,7 +2288,7 @@
     "src/components/security/SecurityLogsPanel.tsx",
     "src/pages/seguranca/Seguranca.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSessionIdleTimeout.ts",
@@ -2230,17 +2340,54 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useSourcingPipeline.ts",
+   "hooks_exportados": [
+    "useAlterarStatusProjeto",
+    "useExcluirSaving",
+    "usePodeGerirPipeline",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSourcingProjects"
+   ],
+   "linhas": 170,
+   "dominio": "hooks",
+   "tabelas": [
+    "savings_tracker",
+    "sourcing_projects"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useInvalidarPipeline",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/admin/SourcingPipeline.tsx",
+    "src/pages/admin/SourcingPipelineDialogs.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useSourcingWorkflow.ts",
    "hooks_exportados": [
     "useAuctionBids",
     "useSourcingWorkflow"
    ],
-   "linhas": 192,
+   "linhas": 376,
    "dominio": "hooks",
    "tabelas": [
     "auction_bids",
     "sourcing_awards",
-    "sourcing_events"
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_response_items",
+    "sourcing_responses"
    ],
    "rpcs": [],
    "edges": [],
@@ -2251,12 +2398,13 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/pages/sourcing/AuctionRoom.tsx",
-    "src/pages/sourcing/RFxDetails.tsx"
+    "src/pages/sourcing/RFxDetails.tsx",
+    "src/pages/sourcing/RegistrarPropostaDialog.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useSpotIntegration.ts",
@@ -2288,10 +2436,11 @@
    "hooks_exportados": [
     "useSupplierQualification"
    ],
-   "linhas": 84,
+   "linhas": 147,
    "dominio": "hooks",
    "tabelas": [
     "fornecedores",
+    "profiles",
     "qualification_requirements",
     "supplier_documents",
     "supplier_qualification_scores"
@@ -2299,6 +2448,7 @@
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useAuth",
     "useMutation",
     "useQuery",
     "useQueryClient"
@@ -2429,6 +2579,32 @@
     "src/hooks/useApprovalWorkflow.ts"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useXbzAuditoria.ts",
+   "hooks_exportados": [
+    "useXbzCarrinhoLog",
+    "useXbzHistoricoStatus"
+   ],
+   "linhas": 67,
+   "dominio": "hooks",
+   "tabelas": [
+    "profiles",
+    "xbz_carrinho_log",
+    "xbz_pedido_status_history"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/catalogo-xbz/XbzAuditoriaTab.tsx",
+    "src/pages/catalogo-xbz/XbzHistoricoPedidoDialog.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useXbzIntegration.ts",

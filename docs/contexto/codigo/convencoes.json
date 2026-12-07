@@ -3,29 +3,29 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (24)",
+   "src/pages (25)",
    "src/components (1)",
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (219)",
-   "src/pages (86)",
+   "src/components (223)",
+   "src/pages (99)",
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (67)",
+   "src/hooks (73)",
    "src/features (14)",
    "src/components (11)"
   ],
   "servicos_logica": [
-   "src/lib (39)",
+   "src/lib (45)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (337)",
-   "outro (54)",
-   "co-localizado (*.test) (51)"
+   "co-localizado (__tests__) (394)",
+   "outro (57)",
+   "co-localizado (*.test) (52)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -42,13 +42,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (85%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (96%)",
+  "servicos": "camelCase (97%)",
   "edge_functions": "kebab-case (98%)",
   "tabelas": "snake_case (87%)"
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (341)"
+  ".tsx (358)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "security(edge): CORS fail-closed quando ALLOWED_ORIGINS nao esta configurada (#871)",
-   "fix(a11y): promove as duas regras jsx-a11y de warn para error e corrige os 29 achados (#869)",
-   "fix(edge): grava a resposta da XBZ tambem quando vem publicado sem status (#864)",
-   "feat(compras): mostra personalizacao do catalogo PIM na solicitacao (#862)",
-   "fix(types): código compila com o types.ts gerado pelo banco (types-sync) (#859)"
+   "fix(seguranca): trocar realtime morto do painel de bloqueios por polling (#933)",
+   "fix(compras): comparador deixa de afirmar ISO 9001 e IA sem dado (#925)",
+   "fix(recompra): mostra compras e intervalo reais em vez de falsa confianca (#924)",
+   "fix(guided-buying-ai): usar fornecedor_categorias no contexto de fornecedores (#922)",
+   "fix(licitacoes): exige confirmacao e protege homologada ao excluir licitacao (#921)"
   ]
  },
  "pr_template": null,

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0d981ab1e9` · branch `main` · 2026-12-07 02:45 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d89c44d377` · branch `main` · 2026-12-07 06:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -453,6 +453,7 @@
 | /admin/health | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/health/alerts/:id | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/punchout | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
+| /admin/scim-log | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/sourcing-pipeline | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/sso | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/storage-migration | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |

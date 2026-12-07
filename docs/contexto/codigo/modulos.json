@@ -22,6 +22,9 @@
     "useAutoImageCompression",
     "useCallbackSemAlcada",
     "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
     "useClearFiltersFlow",
     "useCotacoes",
     "useCreditosFornecedor",
@@ -33,10 +36,12 @@
     "useDevolucoesKPIs",
     "useEmpresaFilter",
     "useEstoque",
+    "useExcluirEstrategia",
     "useExecutiveDashboardData",
     "useFeedback",
     "useFeedbackPreferences",
     "useFluxosAprovacao",
+    "useFornecedorCategoriaIds",
     "useFornecedores",
     "useFornecedoresKPIs",
     "useGlobalUndo",
@@ -49,6 +54,7 @@
     "useLicitacoes",
     "useLongPress",
     "useMonthStats",
+    "useMovimentacoesEstoque",
     "useNomesDeGestor",
     "useOnboardingTour",
     "usePagamentos",
@@ -57,6 +63,7 @@
     "usePedidosKPIs",
     "usePersonalizacoesDoProduto",
     "usePessoasDaEmpresa",
+    "usePodeEditarEstrategias",
     "usePrefetch",
     "usePriceHistoryAnalysis",
     "usePriceVariance",
@@ -67,6 +74,8 @@
     "useRealtimeSubscription",
     "useRenderProfiler",
     "useSLASettings",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSourcingEventDetails",
@@ -118,6 +127,7 @@
     "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
+    "fornecedor_categorias",
     "fornecedores",
     "licitacao_lances",
     "licitacao_propostas",
@@ -178,7 +188,8 @@
    ],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "button"
    ],
    "diretos": {
     "edges": [],
@@ -441,15 +452,15 @@
   },
   {
    "modulo": "components/compras",
-   "arquivos": 109,
-   "testes": 57,
-   "linhas": 28166,
+   "arquivos": 114,
+   "testes": 69,
+   "linhas": 29226,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
    ],
    "rotas_http": [],
-   "componentes": 91,
+   "componentes": 93,
    "hooks_locais": [
     "useAccessibility",
     "useAccountFilters",
@@ -463,6 +474,9 @@
     "useBuyerPerformanceData",
     "useCallbackSemAlcada",
     "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
     "useCelebration",
     "useClearFiltersFlow",
     "useCommandPalette",
@@ -478,10 +492,12 @@
     "useDevolucoesKPIs",
     "useEmpresaFilter",
     "useEstoque",
+    "useExcluirEstrategia",
     "useExecutiveDashboardData",
     "useFeedback",
     "useFeedbackPreferences",
     "useFluxosAprovacao",
+    "useFornecedorCategoriaIds",
     "useFornecedores",
     "useFornecedoresKPIs",
     "useGlobalUndo",
@@ -496,6 +512,7 @@
     "useLicitacoes",
     "useLongPress",
     "useMonthStats",
+    "useMovimentacoesEstoque",
     "useNavigation",
     "useNomesDeGestor",
     "useOfflineSync",
@@ -508,6 +525,7 @@
     "usePerformanceMonitor",
     "usePersonalizacoesDoProduto",
     "usePessoasDaEmpresa",
+    "usePodeEditarEstrategias",
     "usePrefetch",
     "usePriceHistoryAnalysis",
     "usePriceVariance",
@@ -520,6 +538,8 @@
     "useRecentlyViewed",
     "useRenderProfiler",
     "useSLASettings",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
     "useScrollRestoration",
     "useSessionIdleTimeout",
     "useSidebarBadges",
@@ -588,6 +608,7 @@
     "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
+    "fornecedor_categorias",
     "fornecedores",
     "licitacao_lances",
     "licitacao_propostas",
@@ -658,6 +679,7 @@
    "papeis": [
     "admin",
     "assistant",
+    "button",
     "user"
    ],
    "diretos": {
@@ -672,7 +694,6 @@
     "tabelas": [
      "approval_history",
      "approval_workflows",
-     "category_strategies",
      "contract_documents",
      "contract_history",
      "contract_items",
@@ -837,14 +858,18 @@
   },
   {
    "modulo": "components/fornecedores",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 290,
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 494,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
+    "useAuth",
+    "useCategorias",
+    "useFeedback",
+    "useFeedbackPreferences",
     "useHapticFeedback",
     "useIsMobile",
     "useLongPress",
@@ -852,14 +877,29 @@
     "useSwipeGesture"
    ],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
-   "rpcs": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "admin"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -1492,14 +1532,15 @@
   },
   {
    "modulo": "components/security",
-   "arquivos": 18,
-   "testes": 5,
-   "linhas": 4181,
+   "arquivos": 19,
+   "testes": 7,
+   "linhas": 4277,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 16,
+   "componentes": 17,
    "hooks_locais": [
+    "useAccountLockouts",
     "useAuth",
     "useFeedback",
     "useFeedbackPreferences",
@@ -1517,6 +1558,7 @@
     "webauthn-register"
    ],
    "tabelas": [
+    "account_lockouts",
     "active_sessions",
     "allowed_countries",
     "blocked_countries",
@@ -1539,8 +1581,26 @@
     "webauthn_credentials"
    ],
    "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
     "current_tenant_id",
-    "get_my_permissions"
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_my_permissions",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -1908,6 +1968,7 @@
     "pages/auditoria",
     "pages/auth",
     "pages/buyer",
+    "pages/catalogo-xbz",
     "pages/compliance",
     "pages/configuracoes",
     "pages/cotacao",
@@ -1916,6 +1977,7 @@
     "pages/negociacao-ia",
     "pages/pagamentos",
     "pages/portal-fornecedor",
+    "pages/qualificacao",
     "pages/recebimento",
     "pages/recompra",
     "pages/relatorio-negociacoes",
@@ -1941,7 +2003,7 @@
    "modulo": "features/cotacoes",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 277,
+   "linhas": 284,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2090,8 +2152,8 @@
   {
    "modulo": "features/layout",
    "arquivos": 33,
-   "testes": 14,
-   "linhas": 5443,
+   "testes": 15,
+   "linhas": 5466,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2107,6 +2169,9 @@
     "useAutoImageCompression",
     "useCallbackSemAlcada",
     "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
     "useCelebration",
     "useClearFiltersFlow",
     "useCommandPalette",
@@ -2122,10 +2187,12 @@
     "useDevolucoesKPIs",
     "useEmpresaFilter",
     "useEstoque",
+    "useExcluirEstrategia",
     "useExecutiveDashboardData",
     "useFeedback",
     "useFeedbackPreferences",
     "useFluxosAprovacao",
+    "useFornecedorCategoriaIds",
     "useFornecedores",
     "useFornecedoresKPIs",
     "useGlobalUndo",
@@ -2140,6 +2207,7 @@
     "useLicitacoes",
     "useLongPress",
     "useMonthStats",
+    "useMovimentacoesEstoque",
     "useNavigation",
     "useNomesDeGestor",
     "useOfflineSync",
@@ -2152,6 +2220,7 @@
     "usePerformanceMonitor",
     "usePersonalizacoesDoProduto",
     "usePessoasDaEmpresa",
+    "usePodeEditarEstrategias",
     "usePrefetch",
     "usePriceHistoryAnalysis",
     "usePriceVariance",
@@ -2164,6 +2233,8 @@
     "useRecentlyViewed",
     "useRenderProfiler",
     "useSLASettings",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
     "useScrollRestoration",
     "useSessionIdleTimeout",
     "useSidebarBadges",
@@ -2228,6 +2299,7 @@
     "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
+    "fornecedor_categorias",
     "fornecedores",
     "licitacao_lances",
     "licitacao_propostas",
@@ -2294,6 +2366,7 @@
    "papeis": [
     "admin",
     "assistant",
+    "button",
     "user"
    ],
    "diretos": {
@@ -2546,14 +2619,16 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 70,
+   "arquivos": 77,
    "testes": 0,
-   "linhas": 13262,
+   "linhas": 14593,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
+    "useAccountLockouts",
+    "useAlterarStatusProjeto",
     "useApprovalHistory",
     "useApprovalRules",
     "useApprovalWorkflow",
@@ -2564,6 +2639,9 @@
     "useBuyerPerformanceData",
     "useCallbackSemAlcada",
     "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
     "useContactNotes",
     "useCooldown",
     "useCreditosFornecedor",
@@ -2573,9 +2651,12 @@
     "useDevolucoesKPIs",
     "useEmpresaFilter",
     "useEstoque",
+    "useExcluirEstrategia",
+    "useExcluirSaving",
     "useExecutiveDashboardData",
     "useFeedback",
     "useFeedbackPreferences",
+    "useFornecedorCategoriaIds",
     "useFornecedores",
     "useFornecedoresKPIs",
     "useGlobalUndo",
@@ -2588,11 +2669,14 @@
     "useLicitacaoPropostas",
     "useLicitacoes",
     "useLongPress",
+    "useMovimentacoesEstoque",
     "useOfflineSync",
     "usePagamentos",
     "usePagamentosKPIs",
     "usePerformanceMonitor",
     "usePersonalizacoesDoProduto",
+    "usePodeEditarEstrategias",
+    "usePodeGerirPipeline",
     "usePrefetch",
     "usePriceVariance",
     "useProdutoFornecedores",
@@ -2603,12 +2687,18 @@
     "useRealtimeSubscription",
     "useRecentlyViewed",
     "useRenderProfiler",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
     "useSessionIdleTimeout",
     "useSidebarBadges",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSourcingEventDetails",
     "useSourcingEvents",
+    "useSourcingProjects",
     "useSourcingWorkflow",
     "useSpotIntegration",
     "useSwipeGesture",
@@ -2619,6 +2709,8 @@
     "useUnsavedChangesWarning",
     "useWebAuthn",
     "useWorkflowDLQ",
+    "useXbzCarrinhoLog",
+    "useXbzHistoricoStatus",
     "useXbzIntegration"
    ],
    "hooks_definidos": [
@@ -2626,6 +2718,7 @@
     "useToast",
     "useAccountFilters",
     "useAccountLockout",
+    "useAccountLockouts",
     "useCallbackSemAlcada",
     "useApprovalHistory",
     "useApprovalNotifications",
@@ -2635,6 +2728,12 @@
     "useBulkOperations",
     "useBuyerPerformanceData",
     "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useExcluirEstrategia",
+    "usePodeEditarEstrategias",
+    "useSalvarEstrategia",
     "useClearFiltersFlow",
     "useContactNotes",
     "useCooldown",
@@ -2646,12 +2745,15 @@
     "useDevolucoes",
     "useDevolucoesKPIs",
     "useEstoque",
+    "useMovimentacoesEstoque",
     "useExecutiveDashboardData",
     "useFeedback",
     "useFeedbackPreferences",
     "useFlashHighlight",
     "useFormDataProtection",
     "useFormDirty",
+    "useFornecedorCategoriaIds",
+    "useSalvarFornecedorCategorias",
     "useFornecedores",
     "useFornecedoresKPIs",
     "useFuseSearch",
@@ -2696,6 +2798,13 @@
     "useSecurityLogs",
     "useSessionIdleTimeout",
     "useSidebarBadges",
+    "useAlterarStatusProjeto",
+    "useExcluirSaving",
+    "usePodeGerirPipeline",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSourcingProjects",
     "useAuctionBids",
     "useSourcingWorkflow",
     "useSpotIntegration",
@@ -2706,6 +2815,8 @@
     "useUnsavedChangesWarning",
     "useWebAuthn",
     "useWorkflowDLQ",
+    "useXbzCarrinhoLog",
+    "useXbzHistoricoStatus",
     "useXbzIntegration"
    ],
    "edges": [
@@ -2718,6 +2829,7 @@
     "xbz-proxy"
    ],
    "tabelas": [
+    "account_lockouts",
     "active_sessions",
     "allowed_countries",
     "approval_delegations",
@@ -2729,6 +2841,7 @@
     "audit_logs",
     "blocked_ips",
     "categorias",
+    "category_strategies",
     "contact_notes",
     "contracts",
     "cost_centers",
@@ -2740,6 +2853,7 @@
     "devolucoes",
     "estoque",
     "estoque_movimentacoes",
+    "fornecedor_categorias",
     "fornecedores",
     "geo_settings",
     "ip_whitelist",
@@ -2763,6 +2877,7 @@
     "qualification_requirements",
     "rate_limit_logs",
     "role_permissions",
+    "savings_tracker",
     "security_logs",
     "solicitacoes",
     "sourcing_awards",
@@ -2771,6 +2886,8 @@
     "sourcing_event_questions",
     "sourcing_events",
     "sourcing_invitations",
+    "sourcing_projects",
+    "sourcing_response_items",
     "sourcing_responses",
     "supplier_documents",
     "supplier_qualification_scores",
@@ -2779,11 +2896,15 @@
     "user_roles",
     "user_tenants",
     "user_tour_preferences",
-    "webauthn_credentials"
+    "webauthn_credentials",
+    "xbz_carrinho_log",
+    "xbz_pedido_status_history"
    ],
    "rpcs": [
+    "admin_scan_runs_sla_status",
     "check_budget_availability",
     "clear_login_lockout",
+    "count_legacy_storage_urls",
     "current_tenant_id",
     "find_approval_rule",
     "generate_sequential_number",
@@ -2795,8 +2916,13 @@
     "get_fornecedores_kpis",
     "get_my_permissions",
     "get_pagamentos_kpis",
+    "get_pedidos_kpis",
     "get_solicitacoes_kpis",
-    "is_account_locked"
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -2821,6 +2947,7 @@
      "xbz-proxy"
     ],
     "tabelas": [
+     "account_lockouts",
      "active_sessions",
      "allowed_countries",
      "approval_delegations",
@@ -2832,6 +2959,7 @@
      "audit_logs",
      "blocked_ips",
      "categorias",
+     "category_strategies",
      "contact_notes",
      "contracts",
      "cost_centers",
@@ -2843,6 +2971,7 @@
      "devolucoes",
      "estoque",
      "estoque_movimentacoes",
+     "fornecedor_categorias",
      "fornecedores",
      "geo_settings",
      "ip_whitelist",
@@ -2866,6 +2995,7 @@
      "qualification_requirements",
      "rate_limit_logs",
      "role_permissions",
+     "savings_tracker",
      "security_logs",
      "solicitacoes",
      "sourcing_awards",
@@ -2874,13 +3004,17 @@
      "sourcing_event_questions",
      "sourcing_events",
      "sourcing_invitations",
+     "sourcing_projects",
+     "sourcing_response_items",
      "sourcing_responses",
      "supplier_documents",
      "supplier_qualification_scores",
      "system_alerts",
      "user_filter_preferences",
      "user_tour_preferences",
-     "webauthn_credentials"
+     "webauthn_credentials",
+     "xbz_carrinho_log",
+     "xbz_pedido_status_history"
     ],
     "rpcs": [
      "check_budget_availability",
@@ -2971,7 +3105,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 58,
+   "testes": 69,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3175,9 +3309,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 39,
+   "arquivos": 45,
    "testes": 0,
-   "linhas": 3431,
+   "linhas": 3860,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3192,6 +3326,9 @@
     "useAutoImageCompression",
     "useCallbackSemAlcada",
     "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
     "useClearFiltersFlow",
     "useCotacoes",
     "useCreditosFornecedor",
@@ -3203,10 +3340,12 @@
     "useDevolucoesKPIs",
     "useEmpresaFilter",
     "useEstoque",
+    "useExcluirEstrategia",
     "useExecutiveDashboardData",
     "useFeedback",
     "useFeedbackPreferences",
     "useFluxosAprovacao",
+    "useFornecedorCategoriaIds",
     "useFornecedores",
     "useFornecedoresKPIs",
     "useGlobalUndo",
@@ -3219,6 +3358,7 @@
     "useLicitacoes",
     "useLongPress",
     "useMonthStats",
+    "useMovimentacoesEstoque",
     "useNomesDeGestor",
     "useOnboardingTour",
     "usePagamentos",
@@ -3227,6 +3367,7 @@
     "usePedidosKPIs",
     "usePersonalizacoesDoProduto",
     "usePessoasDaEmpresa",
+    "usePodeEditarEstrategias",
     "usePriceHistoryAnalysis",
     "usePriceVariance",
     "useProdutoFornecedores",
@@ -3236,6 +3377,8 @@
     "useRealtimeSubscription",
     "useRenderProfiler",
     "useSLASettings",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSourcingEventDetails",
@@ -3287,6 +3430,7 @@
     "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
+    "fornecedor_categorias",
     "fornecedores",
     "licitacao_lances",
     "licitacao_propostas",
@@ -3355,7 +3499,8 @@
    ],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "button"
    ],
    "diretos": {
     "edges": [
@@ -3445,6 +3590,7 @@
     "pages/pagamentos",
     "pages/pedidos",
     "pages/portal-fornecedor",
+    "pages/qualificacao",
     "pages/recebimento",
     "pages/recompra",
     "pages/relatorio-negociacoes",
@@ -3493,7 +3639,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 42,
+   "testes": 48,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3636,14 +3782,15 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 18,
-   "testes": 9,
-   "linhas": 7616,
+   "arquivos": 26,
+   "testes": 18,
+   "linhas": 9095,
    "itens_menu": [
     "Dep. Health",
     "Documentação",
     "ERP Sync",
     "Fiscal",
+    "Log SCIM",
     "Migração Storage",
     "PunchOut",
     "Saúde do Sistema",
@@ -3659,21 +3806,34 @@
     "/admin/health",
     "/admin/health/alerts/:id",
     "/admin/punchout",
+    "/admin/scim-log",
     "/admin/sourcing-pipeline",
     "/admin/sso",
     "/admin/storage-migration",
     "/admin/workflows"
    ],
    "rotas_http": [],
-   "componentes": 15,
+   "componentes": 20,
    "hooks_locais": [
+    "useAlterarStatusProjeto",
     "useAuth",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
     "useEmpresaFilter",
+    "useExcluirEstrategia",
+    "useExcluirSaving",
     "useFeedback",
     "useFeedbackPreferences",
     "useFornecedores",
     "useFornecedoresKPIs",
+    "usePodeEditarEstrategias",
+    "usePodeGerirPipeline",
     "useRealtimeSubscription",
+    "useSalvarEstrategia",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSourcingProjects",
     "useToast"
    ],
    "hooks_definidos": [],
@@ -3683,6 +3843,7 @@
     "erp-sync",
     "external-db-bridge",
     "health-dashboard",
+    "maintain-partitions",
     "migrate-storage-paths",
     "process-solicitacao-neural",
     "punchout-encrypt",
@@ -3694,6 +3855,8 @@
     "active_sessions",
     "alert_subscriptions",
     "audit_logs",
+    "categorias",
+    "category_strategies",
     "creditos_fornecedor",
     "cron_heartbeats",
     "erp_connections",
@@ -3705,7 +3868,9 @@
     "pedidos",
     "profiles",
     "punchout_catalogs",
+    "punchout_sessions",
     "savings_tracker",
+    "scim_provisioning_log",
     "solicitacoes",
     "sourcing_projects",
     "sso_configurations",
@@ -3714,7 +3879,10 @@
     "user_tenants",
     "v_system_health_overview",
     "webhook_events",
+    "workflow_edges",
     "workflow_instances",
+    "workflow_logs",
+    "workflow_nodes",
     "workflow_sod_rules",
     "workflow_templates"
    ],
@@ -3746,6 +3914,7 @@
      "erp-sync",
      "external-db-bridge",
      "health-dashboard",
+     "maintain-partitions",
      "migrate-storage-paths",
      "process-solicitacao-neural",
      "punchout-encrypt",
@@ -3760,15 +3929,19 @@
      "erp_sync_log",
      "fiscal_events",
      "health_scan_runs",
+     "profiles",
      "punchout_catalogs",
-     "savings_tracker",
+     "punchout_sessions",
+     "scim_provisioning_log",
      "solicitacoes",
-     "sourcing_projects",
      "sso_configurations",
      "system_alerts",
      "v_system_health_overview",
      "webhook_events",
+     "workflow_edges",
      "workflow_instances",
+     "workflow_logs",
+     "workflow_nodes",
      "workflow_sod_rules",
      "workflow_templates"
     ],
@@ -3811,8 +3984,8 @@
   {
    "modulo": "pages/admin-telemetria",
    "arquivos": 2,
-   "testes": 1,
-   "linhas": 449,
+   "testes": 2,
+   "linhas": 472,
    "itens_menu": [
     "Telemetria"
    ],
@@ -4231,13 +4404,13 @@
   },
   {
    "modulo": "pages/catalogo-spot",
-   "arquivos": 6,
-   "testes": 8,
-   "linhas": 1447,
+   "arquivos": 8,
+   "testes": 10,
+   "linhas": 1625,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 4,
+   "componentes": 5,
    "hooks_locais": [
     "useCatalogoPim",
     "useDebouncedValue",
@@ -4264,7 +4437,8 @@
     "telemetry"
    ],
    "tabelas": [
-    "spot_api_sync_log"
+    "spot_api_sync_log",
+    "spot_pedidos"
    ],
    "rpcs": [],
    "buckets": [],
@@ -4280,7 +4454,8 @@
      "spot-api"
     ],
     "tabelas": [
-     "spot_api_sync_log"
+     "spot_api_sync_log",
+     "spot_pedidos"
     ],
     "rpcs": []
    },
@@ -4300,18 +4475,21 @@
   },
   {
    "modulo": "pages/catalogo-xbz",
-   "arquivos": 13,
-   "testes": 8,
-   "linhas": 1972,
+   "arquivos": 16,
+   "testes": 9,
+   "linhas": 2330,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 8,
+   "componentes": 10,
    "hooks_locais": [
+    "useAuth",
     "useCatalogoPim",
     "useCooldown",
     "useFeedback",
     "useFeedbackPreferences",
+    "useXbzCarrinhoLog",
+    "useXbzHistoricoStatus",
     "useXbzIntegration"
    ],
    "hooks_definidos": [],
@@ -4321,9 +4499,17 @@
     "xbz-proxy"
    ],
    "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants",
+    "xbz_carrinho_log",
+    "xbz_pedido_status_history",
     "xbz_pedidos"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "current_tenant_id"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -4331,7 +4517,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "admin"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -4346,6 +4534,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "features/auth",
     "hooks",
     "integrations/supabase",
     "lib"
@@ -4423,9 +4612,9 @@
   },
   {
    "modulo": "pages/configuracoes",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 359,
+   "arquivos": 2,
+   "testes": 3,
+   "linhas": 533,
    "itens_menu": [
     "Centros de Custo"
    ],
@@ -4433,7 +4622,7 @@
     "/configuracoes-centro-custo"
    ],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
     "useApprovalHistory",
     "useApprovalRules",
@@ -4460,6 +4649,7 @@
     "approval_steps",
     "approval_workflows",
     "audit_logs",
+    "budget_transactions",
     "cost_centers",
     "cotacoes",
     "profiles",
@@ -4488,10 +4678,13 @@
    "diretos": {
     "edges": [],
     "tabelas": [
+     "budget_transactions",
      "cost_centers",
      "profiles"
     ],
-    "rpcs": []
+    "rpcs": [
+     "check_budget_availability"
+    ]
    },
    "importado_por_outros_modulos": [
     "routes"
@@ -4513,7 +4706,7 @@
    "modulo": "pages/contratos",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 291,
+   "linhas": 303,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4538,6 +4731,7 @@
     "contracts",
     "fornecedores",
     "order_contracts",
+    "pagamentos",
     "profiles",
     "signature_records",
     "signature_requests",
@@ -4589,13 +4783,13 @@
   },
   {
    "modulo": "pages/cotacao",
-   "arquivos": 3,
-   "testes": 6,
-   "linhas": 987,
+   "arquivos": 4,
+   "testes": 7,
+   "linhas": 1211,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
     "useApprovalHistory",
     "useApprovalRules",
@@ -4712,12 +4906,15 @@
     "useApprovalWorkflow",
     "useAuth",
     "useCallbackSemAlcada",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
     "useClearFiltersFlow",
     "useDashboardFilters",
     "useDashboardKPIs",
     "useDashboardLayoutStore",
     "useDeliveryEvents",
     "useEmpresaFilter",
+    "useExcluirEstrategia",
     "useExecutiveDashboardData",
     "useFeedback",
     "useFeedbackPreferences",
@@ -4729,11 +4926,13 @@
     "useLongPress",
     "useMonthStats",
     "useOnboardingTour",
+    "usePodeEditarEstrategias",
     "usePriceVariance",
     "usePullToRefresh",
     "useRealtimeSubscription",
     "useRenderProfiler",
     "useSLASettings",
+    "useSalvarEstrategia",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSourcingEventDetails",
@@ -4808,7 +5007,8 @@
    ],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "button"
    ],
    "diretos": {
     "edges": [],
@@ -4892,13 +5092,13 @@
   },
   {
    "modulo": "pages/devolucoes",
-   "arquivos": 3,
-   "testes": 2,
-   "linhas": 629,
+   "arquivos": 4,
+   "testes": 3,
+   "linhas": 744,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useAuth",
     "useCreditosFornecedor",
@@ -4976,8 +5176,8 @@
   {
    "modulo": "pages/documentos",
    "arquivos": 4,
-   "testes": 4,
-   "linhas": 782,
+   "testes": 5,
+   "linhas": 784,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5037,7 +5237,7 @@
    "modulo": "pages/estoque",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 434,
+   "linhas": 518,
    "itens_menu": [
     "Estoque"
    ],
@@ -5051,6 +5251,7 @@
     "useEstoque",
     "useFeedback",
     "useFeedbackPreferences",
+    "useMovimentacoesEstoque",
     "useProdutos"
    ],
    "hooks_definidos": [],
@@ -5102,16 +5303,18 @@
    "modulo": "pages/fornecedores",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 567,
+   "linhas": 608,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 2,
    "hooks_locais": [
     "useAuth",
+    "useCategorias",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
+    "useFornecedorCategoriaIds",
     "useFornecedores",
     "useFornecedoresKPIs",
     "useHapticFeedback",
@@ -5120,6 +5323,7 @@
     "usePullToRefresh",
     "useRealtimeSubscription",
     "useSLASettings",
+    "useSalvarFornecedorCategorias",
     "useSupplierScorecardData",
     "useSwipeGesture",
     "useToast"
@@ -5133,9 +5337,11 @@
    "tabelas": [
     "active_sessions",
     "audit_logs",
+    "categorias",
     "cotacoes",
     "creditos_fornecedor",
     "devolucoes",
+    "fornecedor_categorias",
     "fornecedores",
     "pagamentos",
     "pedidos",
@@ -5276,7 +5482,7 @@
    "modulo": "pages/historico",
    "arquivos": 8,
    "testes": 6,
-   "linhas": 1445,
+   "linhas": 1466,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5454,9 +5660,9 @@
   },
   {
    "modulo": "pages/licitacoes",
-   "arquivos": 2,
-   "testes": 0,
-   "linhas": 479,
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 612,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5539,7 +5745,7 @@
    "modulo": "pages/negociacao-ia",
    "arquivos": 1,
    "testes": 2,
-   "linhas": 714,
+   "linhas": 713,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5615,7 +5821,7 @@
    "modulo": "pages/orcamentos",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 342,
+   "linhas": 423,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5965,13 +6171,14 @@
   {
    "modulo": "pages/qualificacao",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 269,
+   "testes": 1,
+   "linhas": 377,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
+    "useAuth",
     "useFeedback",
     "useFeedbackPreferences",
     "usePageTransition",
@@ -5982,13 +6189,19 @@
     "telemetry"
    ],
    "tabelas": [
+    "active_sessions",
     "fornecedores",
+    "profiles",
     "qualification_history",
     "qualification_requirements",
     "supplier_documents",
-    "supplier_qualification_scores"
+    "supplier_qualification_scores",
+    "user_roles",
+    "user_tenants"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "current_tenant_id"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -5996,7 +6209,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "admin"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -6008,8 +6223,10 @@
    "depende_de_modulos": [
     "components/compras",
     "components/ui",
+    "features/auth",
     "features/layout",
-    "hooks"
+    "hooks",
+    "lib"
    ],
    "pacotes_externos": [
     "framer-motion",
@@ -6018,13 +6235,13 @@
   },
   {
    "modulo": "pages/recebimento",
-   "arquivos": 4,
-   "testes": 4,
-   "linhas": 1282,
+   "arquivos": 6,
+   "testes": 5,
+   "linhas": 1662,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useAuth",
     "useFeedback",
@@ -6039,6 +6256,7 @@
     "pedido_itens",
     "pedidos",
     "profiles",
+    "receiving_checklists",
     "user_roles",
     "user_tenants"
    ],
@@ -6060,7 +6278,8 @@
     "edges": [],
     "tabelas": [
      "pedido_itens",
-     "pedidos"
+     "pedidos",
+     "receiving_checklists"
     ],
     "rpcs": [
      "generate_sequential_number"
@@ -6083,8 +6302,8 @@
   {
    "modulo": "pages/recompra",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 340,
+   "testes": 1,
+   "linhas": 341,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6235,10 +6454,15 @@
    "componentes": 2,
    "hooks_locais": [
     "useAuth",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useExcluirEstrategia",
     "useExecutiveDashboardData",
     "useFeedback",
     "useFeedbackPreferences",
     "useKPITargetsStore",
+    "usePodeEditarEstrategias",
+    "useSalvarEstrategia",
     "useSupplierSlaData",
     "useToast"
    ],
@@ -6249,6 +6473,7 @@
    ],
    "tabelas": [
     "active_sessions",
+    "categorias",
     "category_strategies",
     "fornecedores",
     "pedido_itens",
@@ -6270,7 +6495,8 @@
    ],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "button"
    ],
    "diretos": {
     "edges": [],
@@ -6307,7 +6533,7 @@
    "modulo": "pages/seguranca",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 364,
+   "linhas": 376,
    "itens_menu": [],
    "telas": [
     "/seguranca"
@@ -6315,6 +6541,7 @@
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
+    "useAccountLockouts",
     "useAllTourPreferences",
     "useAuth",
     "useFeedback",
@@ -6336,6 +6563,7 @@
     "webauthn-register"
    ],
    "tabelas": [
+    "account_lockouts",
     "active_sessions",
     "allowed_countries",
     "blocked_countries",
@@ -6362,8 +6590,26 @@
     "webauthn_credentials"
    ],
    "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
     "current_tenant_id",
-    "get_my_permissions"
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_my_permissions",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -6513,13 +6759,13 @@
   },
   {
    "modulo": "pages/sourcing",
-   "arquivos": 4,
+   "arquivos": 5,
    "testes": 4,
-   "linhas": 1901,
+   "linhas": 2233,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 4,
+   "componentes": 5,
    "hooks_locais": [
     "useAuctionBids",
     "useAuth",
@@ -6552,6 +6798,7 @@
     "sourcing_event_questions",
     "sourcing_events",
     "sourcing_invitations",
+    "sourcing_response_items",
     "sourcing_responses",
     "user_roles",
     "user_tenants"
@@ -6605,7 +6852,7 @@
    "modulo": "routes",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 270,
+   "linhas": 272,
    "itens_menu": [
     "Fornec.",
     "Aprovações",
@@ -6674,7 +6921,9 @@
     "useAccessibility",
     "useAccountFilters",
     "useAccountLockout",
+    "useAccountLockouts",
     "useAllTourPreferences",
+    "useAlterarStatusProjeto",
     "useApprovalHistory",
     "useApprovalNotifications",
     "useApprovalRules",
@@ -6687,6 +6936,9 @@
     "useBuyerPerformanceData",
     "useCallbackSemAlcada",
     "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
     "useCelebration",
     "useClearFiltersFlow",
     "useCommandPalette",
@@ -6704,10 +6956,13 @@
     "useDevolucoesKPIs",
     "useEmpresaFilter",
     "useEstoque",
+    "useExcluirEstrategia",
+    "useExcluirSaving",
     "useExecutiveDashboardData",
     "useFeedback",
     "useFeedbackPreferences",
     "useFluxosAprovacao",
+    "useFornecedorCategoriaIds",
     "useFornecedores",
     "useFornecedoresKPIs",
     "useGeoRestriction",
@@ -6724,6 +6979,7 @@
     "useLongPress",
     "useMFA",
     "useMonthStats",
+    "useMovimentacoesEstoque",
     "useNavigation",
     "useNomesDeGestor",
     "useOfflineSync",
@@ -6738,6 +6994,8 @@
     "usePermissions",
     "usePersonalizacoesDoProduto",
     "usePessoasDaEmpresa",
+    "usePodeEditarEstrategias",
+    "usePodeGerirPipeline",
     "usePortalFornecedorData",
     "usePrefetch",
     "usePriceHistoryAnalysis",
@@ -6752,6 +7010,11 @@
     "useRelatorioNegociacoes",
     "useRenderProfiler",
     "useSLASettings",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
     "useScrollRestoration",
     "useSecurityLogs",
     "useSessionIdleTimeout",
@@ -6760,6 +7023,7 @@
     "useSolicitacoesKPIs",
     "useSourcingEventDetails",
     "useSourcingEvents",
+    "useSourcingProjects",
     "useSourcingWorkflow",
     "useSpotIntegration",
     "useSpotProducts",
@@ -6781,6 +7045,8 @@
     "useUpcomingDeliveries",
     "useWebAuthn",
     "useWorkflowDLQ",
+    "useXbzCarrinhoLog",
+    "useXbzHistoricoStatus",
     "useXbzIntegration"
    ],
    "hooks_definidos": [],
@@ -6799,6 +7065,7 @@
     "generate-contract-pdf",
     "guided-buying-ai",
     "health-dashboard",
+    "maintain-partitions",
     "migrate-storage-paths",
     "process-invoice-idp",
     "process-solicitacao-neural",
@@ -6815,6 +7082,7 @@
     "xbz-proxy"
    ],
    "tabelas": [
+    "account_lockouts",
     "active_sessions",
     "alert_subscriptions",
     "allowed_countries",
@@ -6828,6 +7096,7 @@
     "blocked_countries",
     "blocked_ips",
     "budget_audit_logs",
+    "budget_transactions",
     "categorias",
     "category_strategies",
     "contact_notes",
@@ -6878,6 +7147,7 @@
     "produtos",
     "profiles",
     "punchout_catalogs",
+    "punchout_sessions",
     "push_subscriptions",
     "qualification_history",
     "qualification_requirements",
@@ -6887,6 +7157,7 @@
     "repurchase_suggestions",
     "role_permissions",
     "savings_tracker",
+    "scim_provisioning_log",
     "secret_rotation_schedule",
     "security_definer_baseline",
     "security_logs",
@@ -6900,8 +7171,10 @@
     "sourcing_events",
     "sourcing_invitations",
     "sourcing_projects",
+    "sourcing_response_items",
     "sourcing_responses",
     "spot_api_sync_log",
+    "spot_pedidos",
     "sso_configurations",
     "supplier_bonifications",
     "supplier_compliance_summary",
@@ -6917,9 +7190,14 @@
     "v_system_health_overview",
     "webauthn_credentials",
     "webhook_events",
+    "workflow_edges",
     "workflow_instances",
+    "workflow_logs",
+    "workflow_nodes",
     "workflow_sod_rules",
     "workflow_templates",
+    "xbz_carrinho_log",
+    "xbz_pedido_status_history",
     "xbz_pedidos"
    ],
    "rpcs": [
@@ -6946,6 +7224,7 @@
     "get_pedidos_kpis",
     "get_solicitacoes_compradores",
     "get_solicitacoes_kpis",
+    "has_role",
     "is_account_locked",
     "log_login_attempt",
     "record_failed_login",
@@ -6968,6 +7247,7 @@
    "papeis": [
     "admin",
     "assistant",
+    "button",
     "user"
    ],
    "diretos": {
