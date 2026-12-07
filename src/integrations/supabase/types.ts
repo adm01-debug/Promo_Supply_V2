@@ -1,11 +1,3 @@
-/**
- * Regras de SLA por fornecedor: chave = fornecedores.id (uuid), sem espacos,
- * entao os valores sao estruturalmente atribuiveis a Json.
- */
-export type SupplierSlaConfigJson = {
-  [supplierId: string]: { enabled: boolean; customThreshold?: number }
-}
-
 export type Json =
   | string
   | number
@@ -3816,7 +3808,7 @@ export type Database = {
           sla_warnings: boolean | null
           sound_enabled: boolean | null
           supplier_alerts: boolean | null
-          supplier_sla_config: SupplierSlaConfigJson
+          supplier_sla_config: NonNullable<Json>
           updated_at: string
           user_id: string
         }
@@ -3833,7 +3825,7 @@ export type Database = {
           sla_warnings?: boolean | null
           sound_enabled?: boolean | null
           supplier_alerts?: boolean | null
-          supplier_sla_config?: SupplierSlaConfigJson
+          supplier_sla_config?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -3849,7 +3841,7 @@ export type Database = {
           sla_warnings?: boolean | null
           sound_enabled?: boolean | null
           supplier_alerts?: boolean | null
-          supplier_sla_config?: SupplierSlaConfigJson
+          supplier_sla_config?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -7981,6 +7973,55 @@ export type Database = {
           },
         ]
       }
+      workflow_dlq: {
+        Row: {
+          atualizado_em: string
+          criado_em: string
+          criado_por: string | null
+          erro: string
+          falhou_em: string
+          id: string
+          next_retry_at: string
+          organization_id: string
+          payload: NonNullable<Json>
+          retry_count: number
+          status: string
+          tenant_id: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          criado_em?: string
+          criado_por?: string | null
+          erro?: string
+          falhou_em?: string
+          id?: string
+          next_retry_at?: string
+          organization_id: string
+          payload?: NonNullable<Json>
+          retry_count?: number
+          status?: string
+          tenant_id: string
+          tipo: string
+        }
+        Update: {
+          atualizado_em?: string
+          criado_em?: string
+          criado_por?: string | null
+          erro?: string
+          falhou_em?: string
+          id?: string
+          next_retry_at?: string
+          organization_id?: string
+          payload?: NonNullable<Json>
+          retry_count?: number
+          status?: string
+          tenant_id?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
       workflow_edges: {
         Row: {
           condition_expression: string | null
@@ -8700,25 +8741,6 @@ export type Database = {
       }
     }
     Functions: {
-      set_savings_goal: {
-        Args: {
-          p_alerta_percentual: number
-          p_meta_mensal: number
-          p_tenant_id: string
-        }
-        Returns: Json
-      }
-      assinar_documento: {
-        Args: {
-          p_content_sha256: string
-          p_ip?: string | null
-          p_request_id: string
-          p_signature_png: string
-          p_signer_name?: string | null
-          p_user_agent?: string | null
-        }
-        Returns: string
-      }
       _invoke_edge_function: { Args: { _name: string }; Returns: number }
       _invoke_spot_sync: { Args: { _action: string }; Returns: number }
       _invoke_xbz_sync: { Args: Record<PropertyKey, never>; Returns: number }
@@ -8801,6 +8823,17 @@ export type Database = {
           archived_partition: string
           moved_rows: number
         }[]
+      }
+      assinar_documento: {
+        Args: {
+          p_content_sha256: string
+          p_ip?: string
+          p_request_id: string
+          p_signature_png: string
+          p_signer_name?: string
+          p_user_agent?: string
+        }
+        Returns: string
       }
       audit_log_conteudo_canonico: {
         Args: {
@@ -9139,10 +9172,10 @@ export type Database = {
       get_solicitacoes_compradores: {
         Args: { p_ids: string[] }
         Returns: {
-          comprador_id: string | null
-          comprador_nome: string | null
+          comprador_id: string
+          comprador_nome: string
           solicitacao_id: string
-          tenant_id: string | null
+          tenant_id: string
         }[]
       }
       get_solicitacoes_kpis: {
@@ -9295,18 +9328,16 @@ export type Database = {
           wait_seconds: number
         }[]
       }
-      scan_cache_hit_ratio:
-        | { Args: Record<PropertyKey, never>; Returns: Json }
-        | {
-            Args: { min_ratio?: number; min_reads?: number }
-            Returns: {
-              alert_id: string
-              heap_ratio: number
-              idx_ratio: number
-              severity: string
-              table_name: string
-            }[]
-          }
+      scan_cache_hit_ratio: {
+        Args: { min_ratio?: number; min_reads?: number }
+        Returns: {
+          alert_id: string
+          heap_ratio: number
+          idx_ratio: number
+          severity: string
+          table_name: string
+        }[]
+      }
       scan_checkpoint_health: {
         Args: {
           crit_ckpt_per_min?: number
@@ -9323,19 +9354,17 @@ export type Database = {
           severity: string
         }[]
       }
-      scan_connection_saturation:
-        | { Args: Record<PropertyKey, never>; Returns: Json }
-        | {
-            Args: { crit_pct?: number; warn_pct?: number }
-            Returns: {
-              by_state: Json
-              max_connections: number
-              severity: string
-              top_apps: Json
-              total_connections: number
-              usage_pct: number
-            }[]
-          }
+      scan_connection_saturation: {
+        Args: { crit_pct?: number; warn_pct?: number }
+        Returns: {
+          by_state: Json
+          max_connections: number
+          severity: string
+          top_apps: Json
+          total_connections: number
+          usage_pct: number
+        }[]
+      }
       scan_dangerous_statements: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -9360,6 +9389,20 @@ export type Database = {
       scan_fk_without_cascade: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      scan_fk_without_cascade_listar: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          child_table: string
+          coluna: string
+          coluna_obrigatoria: boolean
+          constraint_name: string
+          delete_action: string
+          parent: string
+          severity: string
+          suggested_sql: string
+          update_action: string
+        }[]
       }
       scan_idle_in_transaction: {
         Args: Record<PropertyKey, never>
@@ -9579,6 +9622,14 @@ export type Database = {
           xid_age: number
         }[]
       }
+      set_savings_goal: {
+        Args: {
+          p_alerta_percentual: number
+          p_meta_mensal: number
+          p_tenant_id: string
+        }
+        Returns: Json
+      }
       simulate_scan_sla_loop: {
         Args: { p_scenarios?: number; p_seed?: number }
         Returns: Json
@@ -9588,37 +9639,10 @@ export type Database = {
         Args: { p_solicitacao_id: string; p_status: string }
         Returns: boolean
       }
-      suggest_unspsc_code: { Args: { item_name: string }; Returns: string }
       tenant_in_my_group: { Args: { _tenant_id: string }; Returns: boolean }
       tenants_in_my_group: {
         Args: Record<PropertyKey, never>
         Returns: string[]
-      }
-      test_no_defaults: {
-        Args: {
-          p_category_id: string
-          p_organization_id: string
-          p_period: string
-          p_supplier_id: string
-        }
-        Returns: Json
-      }
-      test_subselect: {
-        Args: {
-          p_category_id?: string
-          p_organization_id: string
-          p_period?: string
-        }
-        Returns: Json
-      }
-      test_with_defaults: {
-        Args: {
-          p_category_id?: string
-          p_organization_id: string
-          p_period?: string
-          p_supplier_id?: string
-        }
-        Returns: Json
       }
       upsert_cron_heartbeat: {
         Args: { p_error?: string; p_job_name: string; p_status: string }
@@ -9649,7 +9673,6 @@ export type Database = {
       xbz_api_result: { Args: { _req_id: number }; Returns: Json }
       xbz_cron_key_get: { Args: Record<PropertyKey, never>; Returns: string }
       xbz_sync_watchdog: { Args: Record<PropertyKey, never>; Returns: Json }
-      xbz_test_probe: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "coordinator" | "buyer" | "finance" | "viewer"
