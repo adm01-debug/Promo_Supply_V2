@@ -24,6 +24,7 @@ import { normalizeText } from "@/hooks/useFuseSearch";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { PriorityIndicator } from "@/components/ui/indicators/PriorityIndicator";
 import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import {
@@ -60,6 +61,7 @@ import { resolverTenantId } from "@/lib/tenant";
 import { useCallbackSemAlcada } from "@/hooks/useAlcadaSemRegra";
 import {
   PendingApprovalItem,
+  normalizarPrioridade,
   SortOption,
   FilterStatus,
   getTimeStatus,
@@ -165,6 +167,7 @@ export const PendingApprovalsList = () => {
         etapa_atual: step.etapa,
         total_etapas: workflow?.total_etapas || 1,
         urgente: solicitacao?.prioridade === 'urgente',
+        prioridade: normalizarPrioridade(solicitacao?.prioridade),
         escalado: !!step.delegacao_id,
         categoria: categoria?.nome || "Geral",
         aprovadores_anteriores: history.map(h => h.usuario_nome || 'Aprovador')
@@ -484,11 +487,10 @@ export const PendingApprovalsList = () => {
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                       <span className="font-mono text-sm text-primary font-medium">{approval.solicitacao_numero}</span>
                       <Badge variant="outline" className="text-xs">{approval.categoria}</Badge>
-                      {approval.urgente && (
-                        <Badge variant="destructive" className="text-[10px]">
-                          <AlertTriangle className="w-3 h-3 mr-1" />URGENTE
-                        </Badge>
-                      )}
+                      {/* Prioridade real da solicitacao. Antes so 'urgente' tinha
+                          sinal na tela; aprovacao de prioridade 'alta' parecia
+                          igual a uma 'baixa'. */}
+                      <PriorityIndicator priority={approval.prioridade} size="sm" animated={false} />
                       {approval.escalado && (
                         <Badge variant="outline" className="text-[10px] border-purple-500 text-purple-500">
                           <ArrowUpRight className="w-3 h-3 mr-1" />ESCALADO

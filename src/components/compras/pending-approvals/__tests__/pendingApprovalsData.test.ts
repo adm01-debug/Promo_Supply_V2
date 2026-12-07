@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { getTimeStatus, getTimeProgress } from '../pendingApprovalsData';
+import { getTimeStatus, getTimeProgress, normalizarPrioridade } from '../pendingApprovalsData';
 
 // ─── getTimeStatus ────────────────────────────────────────────────────────────
 
@@ -140,5 +140,23 @@ describe('getTimeProgress', () => {
     const start = new Date('2024-06-15T00:00:00Z').toISOString();
     const end = new Date('2024-06-16T00:00:00Z').toISOString();
     expect(typeof getTimeProgress(start, end)).toBe('number');
+  });
+});
+
+// ─── normalizarPrioridade ────────────────────────────────────────────────────
+
+describe('normalizarPrioridade', () => {
+  it('aceita os quatro valores do CHECK de solicitacoes.prioridade', () => {
+    expect(normalizarPrioridade('baixa')).toBe('baixa');
+    expect(normalizarPrioridade('media')).toBe('media');
+    expect(normalizarPrioridade('alta')).toBe('alta');
+    expect(normalizarPrioridade('urgente')).toBe('urgente');
+  });
+
+  it('cai em media para nulo, vazio ou valor fora do vocabulario', () => {
+    expect(normalizarPrioridade(null)).toBe('media');
+    expect(normalizarPrioridade(undefined)).toBe('media');
+    expect(normalizarPrioridade('')).toBe('media');
+    expect(normalizarPrioridade('critica')).toBe('media');
   });
 });
