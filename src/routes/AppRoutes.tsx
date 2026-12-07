@@ -58,6 +58,8 @@ const RecebimentoOffline = lazy(() => import("@/pages/recebimento/RecebimentoOff
 const AdminTelemetria = lazy(() => import("@/pages/admin-telemetria/AdminTelemetria"));
 const DependencyHealth = lazy(() => import("@/pages/admin/DependencyHealth"));
 const SSOConfig = lazy(() => import("@/pages/admin/SSOConfig"));
+const Usuarios = lazy(() => import("@/pages/admin/Usuarios"));
+const MeuPerfil = lazy(() => import("@/pages/perfil/MeuPerfil"));
 const ScimProvisioningLog = lazy(() => import("@/pages/admin/ScimProvisioningLog"));
 const Sourcing = lazy(() => import("@/pages/sourcing/Sourcing"));
 const PunchOutCatalogs = lazy(() => import("@/pages/admin/PunchOutCatalogs"));
@@ -160,6 +162,8 @@ export const AnimatedRoutes = () => {
             <Route path="/recebimento" element={<ProtectedRoute requiredRole={ROLES_ORDEM}><ModuleErrorBoundary module="pedidos"><RouteSkeleton variant="form"><RecebimentoOffline /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/telemetria" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><AdminTelemetria /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/dependency-health" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><DependencyHealth /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
+            <Route path="/admin/usuarios" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><Usuarios /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
+            <Route path="/perfil" element={<ModuleErrorBoundary module="default"><RouteSkeleton variant="form"><MeuPerfil /></RouteSkeleton></ModuleErrorBoundary>} />
             <Route path="/admin/sso" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="form"><SSOConfig /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/scim-log" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><ScimProvisioningLog /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/punchout" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><PunchOutCatalogs /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />

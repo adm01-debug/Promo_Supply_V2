@@ -154,6 +154,7 @@ const sections: NavSection[] = [
       { title: "Saúde do Sistema", icon: Activity, href: "/admin/health", requiredRole: 'admin' },
       { title: "Telemetria", icon: LineChart, href: "/admin/telemetria", requiredRole: 'admin' },
       { title: "Dep. Health", icon: Network, href: "/admin/dependency-health", requiredRole: 'admin' },
+      { title: "Usuários e Papéis", icon: Users, href: "/admin/usuarios", requiredRole: 'admin' },
       { title: "SSO / SCIM", icon: KeyRound, href: "/admin/sso", requiredRole: 'admin' },
       { title: "Migração Storage", icon: Database, href: "/admin/storage-migration", requiredRole: 'admin' },
       { title: "Log SCIM", icon: ScrollText, href: "/admin/scim-log", requiredRole: 'admin' },

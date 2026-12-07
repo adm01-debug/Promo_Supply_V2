@@ -110,6 +110,7 @@ FUNCTIONS=(
   "receive-os-sync"
   "escalate-solicitacao"
   "health-dashboard"
+  "admin-usuarios"
   "maintain-partitions"
   "process-solicitacao-neural"
 )
