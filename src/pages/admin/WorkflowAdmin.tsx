@@ -33,13 +33,25 @@ import { useAuth } from "@/features/auth";
 import { toast } from "@/lib/feedbackToast";
 import type { Database } from "@/integrations/supabase/types";
 import { calcularSlaMedioHoras, formatarHoras } from "@/lib/workflowSla";
+import { validarGrafoParaAtivar } from "@/lib/workflowEtapas";
+import WorkflowEtapasDialog from "./WorkflowEtapasDialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 type WorkflowTemplate = Database["public"]["Tables"]["workflow_templates"]["Row"];
 type SodRule = Database["public"]["Tables"]["workflow_sod_rules"]["Row"];
 type WorkflowInstanceRow = Database["public"]["Tables"]["workflow_instances"]["Row"];
 type MonitoringInstance = Pick<
   WorkflowInstanceRow,
-  "id" | "status" | "entity_type" | "entity_id" | "started_at" | "template_id" | "current_node_id"
+  "id" | "status" | "entity_type" | "entity_id" | "started_at" | "template_id" | "current_node_id" | "tenant_id"
 > & {
   template: { name: string } | null;
   node: { label: string } | null;
@@ -63,6 +75,8 @@ const WorkflowAdmin = () => {
   const [templateDescription, setTemplateDescription] = useState("");
   const [templateTrigger, setTemplateTrigger] = useState("request_created");
   const [templateActive, setTemplateActive] = useState(true);
+  const [etapasTemplate, setEtapasTemplate] = useState<WorkflowTemplate | null>(null);
+  const [instanciaParaCancelar, setInstanciaParaCancelar] = useState<MonitoringInstance | null>(null);
 
   type AppRole = "admin" | "coordinator" | "buyer" | "finance" | "viewer";
   const APP_ROLES: AppRole[] = ["admin", "coordinator", "buyer", "finance", "viewer"];
@@ -82,7 +96,7 @@ const WorkflowAdmin = () => {
     setTemplateName(t?.name ?? "");
     setTemplateDescription(t?.description ?? "");
     setTemplateTrigger(t?.trigger_type ?? "request_created");
-    setTemplateActive(t?.is_active ?? true);
+    setTemplateActive(t?.is_active ?? false);
   };
 
   const openRuleDialog = (mode: "new" | "edit", r?: SodRule) => {
@@ -99,6 +113,28 @@ const WorkflowAdmin = () => {
     if (!templateName.trim() || !tenantId) {
       toast.error("Informe um nome e esteja autenticado.");
       return;
+    }
+    // O motor aborta sem no 'start' (workflow-engine/index.ts): so ativa template com grafo valido.
+    const ativando = templateActive && (templateDialog === "new" || !editingTemplate?.is_active);
+    if (ativando) {
+      if (templateDialog === "new") {
+        toast.error("Um workflow novo nasce sem etapas: salve como Inativo, monte as etapas e depois ative.");
+        return;
+      }
+      const [nos, arestas] = await Promise.all([
+        supabase.from("workflow_nodes").select("id, type").eq("template_id", editingTemplate!.id),
+        supabase.from("workflow_edges").select("source_node_id, target_node_id").eq("template_id", editingTemplate!.id),
+      ]);
+      const erroGrafo = nos.error ?? arestas.error;
+      if (erroGrafo) {
+        toast.error(erroGrafo.message);
+        return;
+      }
+      const problemas = validarGrafoParaAtivar(nos.data ?? [], arestas.data ?? []);
+      if (problemas.length > 0) {
+        toast.error(`Não dá para ativar: ${problemas[0]} Ajuste em Etapas.`);
+        return;
+      }
     }
     const payload = {
       name: templateName.trim(),
@@ -119,6 +155,36 @@ const WorkflowAdmin = () => {
     toast.success(templateDialog === "edit" ? "Workflow atualizado." : "Workflow criado.");
     queryClient.invalidateQueries({ queryKey: ["workflow-templates"] });
     setTemplateDialog(null);
+  };
+
+  const cancelarInstancia = async () => {
+    const inst = instanciaParaCancelar;
+    if (!inst) return;
+    setInstanciaParaCancelar(null);
+    // Filtra por status em aberto: nao sobrescreve instancia que concluiu/falhou entre a listagem e o clique.
+    const { data, error } = await supabase
+      .from("workflow_instances")
+      .update({ status: "cancelled" })
+      .eq("id", inst.id)
+      .in("status", ["running", "pending"])
+      .select("id");
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    if (!data || data.length === 0) {
+      toast.error("A instância não está mais em aberto (ou você não tem permissão para cancelá-la).");
+    } else {
+      toast.success("Instância cancelada.");
+      await supabase.from("workflow_logs").insert({
+        instance_id: inst.id,
+        tenant_id: inst.tenant_id,
+        node_id: inst.current_node_id,
+        event_type: "cancelled",
+        message: "Instância cancelada manualmente no painel de workflows",
+      });
+    }
+    queryClient.invalidateQueries({ queryKey: ["workflow-instances"] });
   };
 
   const saveRule = async () => {
@@ -188,7 +254,7 @@ const WorkflowAdmin = () => {
       const { data, error, count } = await supabase
         .from("workflow_instances")
         .select(
-          "id, status, entity_type, entity_id, started_at, template_id, current_node_id, template:workflow_templates(name), node:workflow_nodes(label)",
+          "id, status, entity_type, entity_id, started_at, template_id, current_node_id, tenant_id, template:workflow_templates(name), node:workflow_nodes(label)",
           { count: "exact" },
         )
         .in("status", ["running", "pending"])
@@ -412,6 +478,7 @@ const WorkflowAdmin = () => {
                       </TableCell>
                       <TableCell>v{t.version}</TableCell>
                       <TableCell className="text-right">
+                        <Button variant="ghost" size="sm" onClick={() => setEtapasTemplate(t)}>Etapas</Button>
                         <Button variant="ghost" size="sm" onClick={() => openTemplateDialog("edit", t)}>Configurar</Button>
                       </TableCell>
                     </TableRow>
@@ -427,16 +494,6 @@ const WorkflowAdmin = () => {
               </Table>
             </CardContent>
           </Card>
-          
-          <div className="bg-slate-50 border border-dashed rounded-lg p-12 text-center">
-            <div className="max-w-md mx-auto space-y-4">
-              <Settings2 className="h-12 w-12 mx-auto text-slate-400" />
-              <h3 className="text-lg font-semibold">Workflow Designer Canvas</h3>
-              <p className="text-sm text-slate-500">
-                Selecione um template para abrir o editor visual e configurar os nós de decisão, aprovação e integrações ERP.
-              </p>
-            </div>
-          </div>
         </TabsContent>
 
         <TabsContent value="sod">
@@ -529,6 +586,7 @@ const WorkflowAdmin = () => {
                           <TableHead>Etapa atual</TableHead>
                           <TableHead>Status</TableHead>
                           <TableHead>Iniciada</TableHead>
+                          <TableHead className="text-right">Ações</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -543,6 +601,11 @@ const WorkflowAdmin = () => {
                               </Badge>
                             </TableCell>
                             <TableCell className="text-muted-foreground">{desde(inst.started_at)}</TableCell>
+                            <TableCell className="text-right">
+                              <Button variant="ghost" size="sm" onClick={() => setInstanciaParaCancelar(inst)}>
+                                Cancelar
+                              </Button>
+                            </TableCell>
                           </TableRow>
                         ))}
                       </TableBody>
@@ -615,6 +678,24 @@ const WorkflowAdmin = () => {
           </div>
         </TabsContent>
       </Tabs>
+
+      <WorkflowEtapasDialog template={etapasTemplate} onClose={() => setEtapasTemplate(null)} />
+
+      <AlertDialog open={instanciaParaCancelar !== null} onOpenChange={(o) => !o && setInstanciaParaCancelar(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Cancelar esta instância?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A instância de {instanciaParaCancelar?.template?.name ?? "workflow"} ({instanciaParaCancelar?.entity_type})
+              passa para “cancelled” e o fluxo para de andar. Isso não pode ser desfeito por esta tela.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Voltar</AlertDialogCancel>
+            <AlertDialogAction onClick={cancelarInstancia}>Cancelar instância</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Dialog Novo/Editar Workflow */}
       <Dialog open={templateDialog !== null} onOpenChange={(o) => !o && setTemplateDialog(null)}>
