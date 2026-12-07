@@ -23,21 +23,43 @@ import {
   formatDuration, formatTime, getTimeThreshold, computeStats, exportCSV, exportPDF,
 } from "./telemetriaHelpers";
 
+/** Bloco `summary` que a edge `system-simulation` devolve (simulation-engine.ts:33-45). */
+export type ResumoDaSimulacao = {
+  total: number;
+  success: number;
+  error: number;
+  /** O engine ja formata: `avgDuration.toFixed(2) + "ms"`. Nao e number. */
+  avgDuration: string;
+  details: Array<{ name: string; status: string; duration: number }>;
+};
+
+/**
+ * A edge responde `{ message, summary }` (system-simulation/index.ts:111-113) e
+ * a tela lia os contadores no topo de `data`: o toast dizia "undefined sucessos,
+ * undefined falhas", o card mostrava "sem cenarios" e `details.map` quebrava.
+ * Aqui o `summary` e desembrulhado e a resposta sem ele falha explicitamente.
+ */
+export const resumoDaSimulacao = (resposta: unknown): ResumoDaSimulacao => {
+  const summary = (resposta as { summary?: Partial<ResumoDaSimulacao> } | null)?.summary;
+  if (!summary || typeof summary.total !== 'number') {
+    throw new Error('Resposta da simulação sem o bloco `summary`.');
+  }
+  return {
+    total: summary.total,
+    success: summary.success ?? 0,
+    error: summary.error ?? 0,
+    avgDuration: summary.avgDuration ?? '-',
+    details: summary.details ?? [],
+  };
+};
+
 export default function AdminTelemetriaPage() {
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("all");
   const [timeFilter, setTimeFilter] = useState<TimeFilter>("24h");
   const [customDateFrom, setCustomDateFrom] = useState<Date | undefined>();
   const [customDateTo, setCustomDateTo] = useState<Date | undefined>();
   const [simulationLoading, setSimulationLoading] = useState(false);
-  const [simulationResult, setSimulationResult] = useState<{
-    success: number;
-    total: number;
-    avgDuration: number;
-    /** Falhas por cenario. Antes so existia `success`, e o toast mostrava
-     *  `data.error` (= undefined) como "undefined falhas". */
-    error?: number;
-    details: Array<{ name: string; status: string; duration: number }>;
-  } | null>(null);
+  const [simulationResult, setSimulationResult] = useState<ResumoDaSimulacao | null>(null);
 
   const { data: rows = [], isLoading, refetch, isRefetching } = useQuery<TelemetryRow[]>({
     queryKey: ["query-telemetry", severityFilter, timeFilter, customDateFrom?.toISOString(), customDateTo?.toISOString()],
@@ -69,8 +91,9 @@ export default function AdminTelemetriaPage() {
       
       if (error) throw error;
       
-      setSimulationResult(data);
-      toast.success(`Simulação concluída: ${data.success} sucessos, ${data.error} falhas.`);
+      const resumo = resumoDaSimulacao(data);
+      setSimulationResult(resumo);
+      toast.success(`Simulação concluída: ${resumo.success} sucessos, ${resumo.error} falhas.`);
     } catch (error) {
       logger.error('Simulation error', { error });
       toast.error("Falha ao executar simulação de sistema.");
@@ -165,7 +188,7 @@ export default function AdminTelemetriaPage() {
                 
                 <div className="mt-6 pt-6 border-t border-violet-500/10">
                   <div className="flex flex-wrap gap-2">
-                    {simulationResult.details.map((detail: { name: string; status: string; duration: number }, idx: number) => (
+                    {(simulationResult.details ?? []).map((detail: { name: string; status: string; duration: number }, idx: number) => (
                       <Badge
                         key={`${detail.name}-${idx}`}
                         variant={detail.status === 'success' ? 'secondary' : 'destructive'}
