@@ -1,3 +1,4 @@
+import { escapeIlike } from '@/lib/supabaseQuery';
 import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -157,7 +158,8 @@ const NegociacaoIA = () => {
     queryKey: ["fornecedores-contato-negociacao", nomesSugeridos],
     queryFn: async () => {
       const termos = nomesSugeridos
-        .map((nome) => nome.replace(/[,()*%\\]/g, " ").trim())
+        // O replace ad hoc nao cobria `_`, que no ilike casa qualquer caractere.
+        .map((nome) => escapeIlike(nome))
         .filter((nome) => nome.length > 1);
       if (termos.length === 0) return [];
 
