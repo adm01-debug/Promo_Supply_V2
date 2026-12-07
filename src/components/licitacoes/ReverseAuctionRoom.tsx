@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { formatCurrency } from '@/lib/utils';
+import { formatCurrency, cn } from '@/lib/utils';
 import { Gavel, Clock, Trophy, TrendingDown, Users, AlertCircle, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,6 +9,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useLicitacaoLances, Licitacao } from '@/hooks/useLicitacoes';
+import { useFlashHighlight } from '@/hooks/useFlashHighlight';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale/pt-BR';
 
@@ -150,6 +151,9 @@ export function ReverseAuctionRoom({ licitacao, fornecedores, fornecedoresLoadin
   }, [licitacao.data_encerramento]);
 
   const bestBid = licitacao.current_best_bid || licitacao.valor_estimado || 0;
+  // O melhor lance muda por Realtime enquanto a sala esta aberta: sem o
+  // destaque o fornecedor so percebe o novo preco se estiver olhando o numero.
+  const bestBidFlash = useFlashHighlight(bestBid);
   const nextMinBid = bestBid - (licitacao.lance_minimo_decremento || 0.01);
 
   // `encerrado` (atualizado pelo cronometro) e' o gatilho do recalculo: so com
@@ -203,7 +207,7 @@ export function ReverseAuctionRoom({ licitacao, fornecedores, fornecedoresLoadin
               </div>
               <div className="space-y-1">
                 <p className="text-xs text-muted-foreground uppercase font-semibold">Melhor Lance Atual</p>
-                <p className="text-2xl font-black text-primary">{formatCurrency(bestBid)}</p>
+                <p className={cn("text-2xl font-black text-primary rounded px-1 -mx-1", bestBidFlash)}>{formatCurrency(bestBid)}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-xs text-muted-foreground uppercase font-semibold">Tempo Restante</p>
