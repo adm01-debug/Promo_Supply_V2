@@ -61,7 +61,7 @@ vi.mock('@/integrations/supabase/client', () => {
 });
 
 vi.mock('@/features/auth', () => ({
-  useAuth: () => ({ user: { id: 'u1' }, tenantId: 't1' }),
+  useAuth: () => ({ user: { id: 'u1' }, tenantId: 't1', hasRole: () => true }),
 }));
 
 vi.mock('@/lib/feedbackToast', () => ({

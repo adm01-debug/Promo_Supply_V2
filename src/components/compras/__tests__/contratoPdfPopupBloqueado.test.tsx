@@ -35,7 +35,7 @@ vi.mock('@/integrations/supabase/client', () => {
   };
 });
 
-vi.mock('@/features/auth', () => ({ useAuth: () => ({ user: { id: 'u1' }, tenantId: 't1' }) }));
+vi.mock('@/features/auth', () => ({ useAuth: () => ({ user: { id: 'u1' }, tenantId: 't1', hasRole: () => true }) }));
 vi.mock('@/lib/feedbackToast', () => ({ toast: { error: vi.fn(), success: vi.fn(), warning: vi.fn() } }));
 vi.mock('@/components/ui/dialog', () => ({
   Dialog: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
