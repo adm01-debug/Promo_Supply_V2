@@ -43,6 +43,50 @@ export interface ManualCotacaoData {
   observacoes?: string;
 }
 
+/** Linha de `cotacoes` que o modal edita; so os campos que o formulario mostra. */
+export interface CotacaoEmEdicao {
+  fornecedor_id?: string | null;
+  valor_unitario?: number | null;
+  quantidade?: number | null;
+  prazo_entrega?: number | null;
+  valor_frete?: number | null;
+  condicao_pagamento?: string | null;
+  validade_proposta?: string | null;
+  observacoes?: string | null;
+}
+
+const FORM_VAZIO = {
+  fornecedor: '',
+  valorUnitario: '',
+  quantidadeDisponivel: '',
+  prazoEntrega: '',
+  frete: '0',
+  condicaoPagamento: 'a_vista',
+  validade: '',
+  observacoes: '',
+};
+
+// A condicao e gravada pelo rotulo ("60 dias"); texto livre antigo que nao
+// esta na lista volta cru, para salvar sem trocar a condicao em silencio.
+const chaveDaCondicao = (gravada?: string | null) => {
+  if (!gravada) return 'a_vista';
+  return Object.keys(CONDICAO_PAGAMENTO_ROTULOS).find((k) => CONDICAO_PAGAMENTO_ROTULOS[k] === gravada) ?? gravada;
+};
+
+const formDaCotacao = (c?: CotacaoEmEdicao | null) =>
+  c
+    ? {
+        fornecedor: c.fornecedor_id ?? '',
+        valorUnitario: c.valor_unitario != null ? String(c.valor_unitario) : '',
+        quantidadeDisponivel: c.quantidade != null ? String(c.quantidade) : '',
+        prazoEntrega: c.prazo_entrega != null ? String(c.prazo_entrega) : '',
+        frete: String(c.valor_frete ?? 0),
+        condicaoPagamento: chaveDaCondicao(c.condicao_pagamento),
+        validade: c.validade_proposta ? c.validade_proposta.slice(0, 10) : '',
+        observacoes: c.observacoes ?? '',
+      }
+    : FORM_VAZIO;
+
 interface CotacaoManualModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -55,6 +99,12 @@ interface CotacaoManualModalProps {
    * valor_total da cotacao deixa de ser o do pedido.
    */
   quantidadeSolicitada?: number;
+  /**
+   * Cotacao a editar: preenche o formulario e troca o titulo. O estado inicial
+   * vem so desta prop na montagem; para abrir outra cotacao, remonte o modal
+   * com outra `key`.
+   */
+  cotacao?: CotacaoEmEdicao | null;
 }
 
 export const CotacaoManualModal = ({ 
@@ -63,17 +113,12 @@ export const CotacaoManualModal = ({
   onSave, 
   fornecedores,
   quantidadeSolicitada,
+  cotacao,
 }: CotacaoManualModalProps) => {
-  const [formData, setFormData] = useState({
-    fornecedor: '',
-    valorUnitario: '',
-    quantidadeDisponivel: '',
-    prazoEntrega: '',
-    frete: '0',
-    condicaoPagamento: 'a_vista',
-    validade: '',
-    observacoes: '',
-  });
+  const [formData, setFormData] = useState(() => formDaCotacao(cotacao));
+  const editando = Boolean(cotacao);
+  const condicaoForaDaLista =
+    formData.condicaoPagamento in CONDICAO_PAGAMENTO_ROTULOS ? null : formData.condicaoPagamento;
 
   const pedida =
     Number.isFinite(quantidadeSolicitada) && (quantidadeSolicitada as number) > 0
@@ -138,16 +183,7 @@ export const CotacaoManualModal = ({
     });
 
     // Reset form
-    setFormData({
-      fornecedor: '',
-      valorUnitario: '',
-      quantidadeDisponivel: '',
-      prazoEntrega: '',
-      frete: '0',
-      condicaoPagamento: 'a_vista',
-      validade: '',
-      observacoes: '',
-    });
+    setFormData(FORM_VAZIO);
   };
 
   return (
@@ -156,7 +192,7 @@ export const CotacaoManualModal = ({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Save className="w-5 h-5 text-primary" />
-            Adicionar Cotação Manual
+            {editando ? 'Editar cotação' : 'Nova cotação'}
           </DialogTitle>
         </DialogHeader>
 
@@ -263,6 +299,9 @@ export const CotacaoManualModal = ({
                 <SelectItem value="30_dias">30 dias</SelectItem>
                 <SelectItem value="45_dias">45 dias</SelectItem>
                 <SelectItem value="60_dias">60 dias</SelectItem>
+                {condicaoForaDaLista && (
+                  <SelectItem value={condicaoForaDaLista}>{condicaoForaDaLista}</SelectItem>
+                )}
               </SelectContent>
             </Select>
           </div>

@@ -20,6 +20,10 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import ReactMarkdown from 'react-markdown';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { BuscaAutomatica } from "@/components/compras/BuscaAutomatica";
@@ -39,7 +43,7 @@ import { useCotacoes } from "@/features/cotacoes";
 import { useAuth } from "@/features/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
-import { adaptCotacoesFromDB, adaptFornecedoresToLegacy, buildQuoteAnalysis, fetchRegisteredQuotes, montarRenovacaoDeCotacao, separarCotacoesExpiradas, unirCotacoesPorId, type CotacaoAPI } from "./cotacaoHelpers";
+import { adaptCotacoesFromDB, adaptFornecedoresToLegacy, buildQuoteAnalysis, fetchRegisteredQuotes, montarRenovacaoDeCotacao, motivoBloqueioCotacao, separarCotacoesExpiradas, unirCotacoesPorId, type CotacaoAPI } from "./cotacaoHelpers";
 import { CotacoesExpiradasPanel } from "./CotacoesExpiradasPanel";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
@@ -83,7 +87,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   // (100 linhas mais recentes) nao achava solicitacao antiga aberta por link.
   const { solicitacoes, loading: loadingSolicitacoes, error: erroSolicitacoes, refetch: recarregarSolicitacao } = useSolicitacoes({ id: solicitacaoId });
   const { fornecedores } = useFornecedores();
-  const { cotacoes, createCotacao, selectCotacao, refetch: recarregarCotacoes } = useCotacoes({
+  const { cotacoes, createCotacao, updateCotacao, deleteCotacao, selectCotacao, refetch: recarregarCotacoes } = useCotacoes({
     solicitacao_id: solicitacaoId,
   });
   const { organizationId, hasRole } = useAuth();
@@ -97,6 +101,11 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [enviandoFollowUp, setEnviandoFollowUp] = useState(false);
   const [mostrarExpiradas, setMostrarExpiradas] = useState(false);
+  const [cotacaoEmEdicaoId, setCotacaoEmEdicaoId] = useState<string | null>(null);
+  // O modal so le a cotacao na montagem; trocar a key a cada abertura remonta com o formulario certo.
+  const [chaveDoModal, setChaveDoModal] = useState(0);
+  const [cotacaoParaExcluirId, setCotacaoParaExcluirId] = useState<string | null>(null);
+  const [excluindo, setExcluindo] = useState(false);
 
   const solicitacao = useMemo(
     () => solicitacoes.find(s => s.id === solicitacaoId),
@@ -157,6 +166,41 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
     }
     setFornecedorSelecionado(id);
   }, [cotacoes, selectCotacao]);
+
+  const motivoBloqueioDaCotacao = useCallback((id: string) => {
+    const doBanco = cotacoes.find(c => c.id === id);
+    if (!doBanco) return 'Cotação ainda não carregada do banco: recarregue a tela.';
+    return motivoBloqueioCotacao(
+      { selecionada: Boolean(doBanco.selecionada) || fornecedorSelecionado === id },
+      solicitacao?.status,
+    );
+  }, [cotacoes, fornecedorSelecionado, solicitacao?.status]);
+
+  const abrirModalManual = useCallback((cotacaoId: string | null) => {
+    setCotacaoEmEdicaoId(cotacaoId);
+    setChaveDoModal(k => k + 1);
+    setShowManualModal(true);
+  }, []);
+
+  const handleConfirmarExclusao = useCallback(async () => {
+    if (!cotacaoParaExcluirId || excluindo) return;
+    const bloqueio = motivoBloqueioDaCotacao(cotacaoParaExcluirId);
+    if (bloqueio) {
+      toast.error(bloqueio);
+      setCotacaoParaExcluirId(null);
+      return;
+    }
+    setExcluindo(true);
+    try {
+      // deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu.
+      if (await deleteCotacao(cotacaoParaExcluirId)) {
+        setCotacoesAPI(lista => lista.filter(c => c.id !== cotacaoParaExcluirId));
+        setCotacaoParaExcluirId(null);
+      }
+    } finally {
+      setExcluindo(false);
+    }
+  }, [cotacaoParaExcluirId, excluindo, motivoBloqueioDaCotacao, deleteCotacao]);
 
   const handleRenovarExpirada = useCallback(async (expirada: CotacaoAPI, validade: string) => {
     const criada = await createCotacao({
@@ -266,7 +310,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
             </div>
 
             <div className="flex items-center gap-3">
-              <EliteButton onClick={() => setShowManualModal(true)} className="h-11 px-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none shadow-lg shadow-violet-500/20 font-black text-[10px] tracking-widest uppercase">
+              <EliteButton onClick={() => abrirModalManual(null)} className="h-11 px-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none shadow-lg shadow-violet-500/20 font-black text-[10px] tracking-widest uppercase">
                 <Plus className="w-4 h-4 mr-2" /> ADD QUOTE
               </EliteButton>
             </div>
@@ -374,6 +418,11 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                       quantidade={solicitacao.quantidade}
                       onSelecionar={handleSelecionar}
                       selecionado={fornecedorSelecionado}
+                      acoes={podeRenovar ? {
+                        onEditar: abrirModalManual,
+                        onExcluir: setCotacaoParaExcluirId,
+                        motivoBloqueio: motivoBloqueioDaCotacao,
+                      } : undefined}
                     />
                   ) : (
                     <div className="py-20 text-center space-y-6">
@@ -469,11 +518,34 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
       </ElitePageWrapper>
 
       <CotacaoManualModal 
+        key={chaveDoModal}
+        cotacao={cotacoes.find(c => c.id === cotacaoEmEdicaoId) ?? null}
         open={showManualModal} 
         onOpenChange={setShowManualModal} 
         fornecedores={adaptFornecedoresToLegacy(fornecedores)}
         quantidadeSolicitada={solicitacao.quantidade}
         onSave={async (data) => {
+          if (cotacaoEmEdicaoId) {
+            const bloqueio = motivoBloqueioDaCotacao(cotacaoEmEdicaoId);
+            if (bloqueio) {
+              toast.error(bloqueio);
+              return;
+            }
+            // Mesmo calculo do createCotacao: total = unitario x quantidade cotada + frete.
+            const gravou = await updateCotacao(cotacaoEmEdicaoId, {
+              fornecedor_id: data.fornecedor_id,
+              valor_unitario: data.valorUnitario,
+              quantidade: data.quantidadeDisponivel,
+              valor_total: (data.valorUnitario * data.quantidadeDisponivel) + (data.frete || 0),
+              valor_frete: data.frete || 0,
+              prazo_entrega: data.prazoEntrega,
+              condicao_pagamento: data.condicaoPagamento,
+              validade_proposta: data.validadeProposta ?? null,
+              observacoes: data.observacoes ?? null,
+            });
+            if (gravou) setShowManualModal(false);
+            return;
+          }
           const criada = await createCotacao({
             solicitacao_id: solicitacao.id,
             fornecedor_id: data.fornecedor_id,
@@ -495,6 +567,29 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
         }} 
       />
       <PriceHistoryModal open={showHistoryModal} onOpenChange={setShowHistoryModal} />
+      <AlertDialog open={cotacaoParaExcluirId !== null} onOpenChange={(aberto) => { if (!aberto && !excluindo) setCotacaoParaExcluirId(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir cotação?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {(() => {
+                const c = allCotacoes.find(x => x.id === cotacaoParaExcluirId);
+                return c ? `A cotação de ${c.fornecedor} (${formatCurrency(c.total)}) será removida do comparativo. ` : '';
+              })()}
+              Isso não tem volta.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={excluindo}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={excluindo}
+              onClick={(e) => { e.preventDefault(); void handleConfirmarExclusao(); }}
+            >
+              {excluindo ? 'Excluindo...' : 'Excluir'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </ModuleErrorBoundary>
   );
 };
