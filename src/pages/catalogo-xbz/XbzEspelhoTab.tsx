@@ -8,9 +8,10 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Database, RefreshCw, Search } from 'lucide-react';
+import { Database, History, RefreshCw, Search } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { formatBRL, formatXbzDate, statusLogisticoLabel } from './xbzHelpers';
+import { XbzHistoricoPedidoDialog } from './XbzHistoricoPedidoDialog';
 import {
   ESPELHO_HORAS_LIMITE, espelhoDesatualizado, filtrarEspelho, resumoEspelho,
   statusEspelhoLinha, valorEspelho,
@@ -34,6 +35,7 @@ interface XbzEspelhoTabProps {
 export function XbzEspelhoTab({ showPrices }: XbzEspelhoTabProps) {
   const [busca, setBusca] = useState('');
   const [pagamento, setPagamento] = useState<FiltroPagamentoEspelho>('todos');
+  const [historicoDe, setHistoricoDe] = useState<string | null>(null);
 
   const { data, isLoading, isError, error, refetch, isRefetching } = useQuery({
     queryKey: ['xbz-pedidos-espelho'],
@@ -157,12 +159,13 @@ export function XbzEspelhoTab({ showPrices }: XbzEspelhoTabProps) {
                     <TableHead>Nota fiscal</TableHead>
                     <TableHead>Entrega</TableHead>
                     {showPrices ? <TableHead className="text-right">Total</TableHead> : null}
+                    <TableHead className="text-right">Histórico</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {visiveis.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={showPrices ? 8 : 7} className="py-6 text-center text-sm text-muted-foreground">
+                      <TableCell colSpan={showPrices ? 9 : 8} className="py-6 text-center text-sm text-muted-foreground">
                         Nenhum pedido espelhado corresponde aos filtros.
                       </TableCell>
                     </TableRow>
@@ -190,6 +193,19 @@ export function XbzEspelhoTab({ showPrices }: XbzEspelhoTabProps) {
                       {showPrices ? (
                         <TableCell className="text-right">{formatBRL(valorEspelho(p.valor_total))}</TableCell>
                       ) : null}
+                      <TableCell className="text-right">
+                        {p.pedido_numero ? (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setHistoricoDe(p.pedido_numero)}
+                            aria-label={`Ver histórico de status do pedido ${p.pedido_numero}`}
+                          >
+                            <History className="mr-2 h-4 w-4" aria-hidden="true" />
+                            Ver
+                          </Button>
+                        ) : '—'}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -198,6 +214,7 @@ export function XbzEspelhoTab({ showPrices }: XbzEspelhoTabProps) {
           </>
         )}
       </CardContent>
+      <XbzHistoricoPedidoDialog pedidoNumero={historicoDe} onClose={() => setHistoricoDe(null)} />
     </Card>
   );
 }
