@@ -2,10 +2,11 @@ import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { logger } from '@/lib/logger';
 import { mensagemDeErroDaEdge } from '@/lib/invokeEdge';
 import { SolicitacaoReviewStep } from "./solicitacao/SolicitacaoReviewStep";
+import { useUnsavedChangesWarning } from "@/hooks/useUnsavedChangesWarning";
 import { 
   Plus, Package, Check, Loader2,
   Building2, DollarSign, ShieldCheck, ArrowRight, ArrowLeft, AlertCircle, Upload, X, Search,
-  Undo2, Sparkles
+  Undo2, Sparkles, Trash2
 } from "lucide-react";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { useImageCompression } from "@/hooks/useImageCompression";
@@ -33,6 +34,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Step1Identification, Step2Specifications, Step3Values } from "./solicitacao/SolicitacaoFormSteps";
 import { montarEmpresas } from "@/features/solicitacoes/pessoasDaEmpresa";
 import { usePessoasDaEmpresa } from "@/features/solicitacoes/hooks/usePessoasDaEmpresa";
+
+const RASCUNHO_KEY = 'nova_solicitacao_draft';
+const RASCUNHO_MSG = 'Você tem um rascunho de solicitação preenchido. Fechar agora mantém o rascunho salvo, mas os campos da tela em andamento serão limpos. Deseja sair?';
 
 const initialFormData: NovaSolicitacaoData = {
   empresa: '',
@@ -158,11 +162,16 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
   // ser um estado proprio, e ele bloqueia.
   const [checagemDeSaldoFalhou, setChecagemDeSaldoFalhou] = useState(false);
   const [history, setHistory] = useState<NovaSolicitacaoData[]>([]);
+  const [temRascunho, setTemRascunho] = useState<boolean>(() => Boolean(localStorage.getItem(RASCUNHO_KEY)));
+  // Fechar a aba ou navegar para outra rota com o formulario preenchido tambem
+  // custa o trabalho nao enviado: o aviso do navegador cobre esse caminho.
+  useUnsavedChangesWarning(temRascunho, RASCUNHO_MSG);
   const isInternalUpdate = useRef(false);
 
   useEffect(() => {
     if (formData !== initialFormData && !isInternalUpdate.current) {
-      localStorage.setItem('nova_solicitacao_draft', JSON.stringify(formData));
+      localStorage.setItem(RASCUNHO_KEY, JSON.stringify(formData));
+      setTemRascunho(true);
     }
   }, [formData]);
 
@@ -380,7 +389,8 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
         toast.warning(aviso.titulo, { description: aviso.descricao, duration: 12000 });
       }
       
-      localStorage.removeItem('nova_solicitacao_draft');
+      localStorage.removeItem(RASCUNHO_KEY);
+      setTemRascunho(false);
       setFormData(initialFormData);
       setStep(1);
       setBudgetCheck(null);
@@ -415,6 +425,11 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
   };
 
   const handleOpenChange = (newOpen: boolean) => {
+    // Rascunho preenchido some ao fechar por engano (Esc, clique fora, X) e nao
+    // volta para a tela: o auto-save guarda no localStorage, mas o formulario
+    // reaberto parte do `initialFormData`. Perguntar antes e' a unica forma de
+    // o comprador nao perder os campos.
+    if (!newOpen && temRascunho && !window.confirm(RASCUNHO_MSG)) return;
     setOpen(newOpen);
     if (!newOpen) {
       setFormData(initialFormData);
@@ -423,6 +438,21 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
       setBudgetCheck(null);
       setCorrigindo(null);
     }
+  };
+
+  // O rascunho ficava preso para sempre: nada na tela apagava
+  // `nova_solicitacao_draft`, entao o selo "RASCUNHO" no botao nunca saia.
+  const handleDescartarRascunho = () => {
+    localStorage.removeItem(RASCUNHO_KEY);
+    setTemRascunho(false);
+    isInternalUpdate.current = true;
+    setFormData(initialFormData);
+    setHistory([]);
+    setStep(1);
+    setErrors({});
+    setBudgetCheck(null);
+    setTimeout(() => { isInternalUpdate.current = false; }, 100);
+    toast.success("Rascunho descartado");
   };
 
   // Aberto pelo comprador a partir de um pedido sem valor: o modal vira a tela
@@ -534,7 +564,7 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
         <Button className="relative">
           <Plus className="w-4 h-4 mr-2" />
           Nova Solicitação
-          {localStorage.getItem('nova_solicitacao_draft') && (
+          {temRascunho && (
             <Badge variant="destructive" className="absolute -top-2 -right-2 h-4 px-1 text-[8px] animate-bounce">RASCUNHO</Badge>
           )}
         </Button>
@@ -656,6 +686,16 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
               className="rounded-xl font-black text-[10px] uppercase tracking-widest text-zinc-500 hover:text-white hover:bg-white/5 h-12 px-6"
             >
               <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
+            </Button>
+          ) : temRascunho ? (
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={handleDescartarRascunho}
+              disabled={isSubmitting}
+              className="rounded-xl font-black text-[10px] uppercase tracking-widest text-zinc-500 hover:text-destructive hover:bg-destructive/10 h-12 px-6"
+            >
+              <Trash2 className="w-4 h-4 mr-2" /> Descartar rascunho
             </Button>
           ) : (
             <div />
