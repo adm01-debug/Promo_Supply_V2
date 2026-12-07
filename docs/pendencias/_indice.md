@@ -115,6 +115,9 @@ impacto; detalhes completos estao em `auditoria-implementacao-261120.md` (Anexos
 recebem registro quando gerada a decisao (evidencia de que ja funciona / escopo fora).
 
 
+| bch-02 | **Colisao de versao entre PRs abertas** -- o guard `check-migrations-unicas.unit.mjs` (verde no CI, 5 testes) so compara `supabase/migrations/` da propria branch. Duas PRs abertas podem cada uma adicionar uma versao nova e unica *sozinha* e colidirao na `main`. Medido em 07/12/2026: `20261207040000` em `#891` (`exchange_rates_escrita_admin`) e `#873` (`trava_orcamento_no_update`); `20261206280000` em `#870` (`dlq_de_aprovacao_no_banco`) e `#867` (`remove_cron_expiracao_duplicado`). A `version` e PK do ledger (`schema_migrations_pkey`), entao o segundo `db push` **pula o arquivo sem erro** e a mudanca nunca chega ao banco | PENDENTE: a PR que entrar depois renomeia. Estender o guard para consultar as branches com PR aberta exige `gh api` no workflow (regra 8) | `scripts/ci/check-migrations-unicas.unit.mjs:38`, `supabase_migrations.schema_migrations` |
+
+
 ## Higiene de codigo (HIG)
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
