@@ -76,6 +76,7 @@ const DeveloperDocs = lazy(() => import("@/pages/admin/DeveloperDocs"));
 const StorageMigration = lazy(() => import("@/pages/admin/StorageMigration"));
 const HealthDashboard = lazy(() => import("@/pages/admin/HealthDashboard"));
 const AlertDetail = lazy(() => import("@/pages/admin/AlertDetail"));
+const CambioCotacoes = lazy(() => import("@/pages/admin/CambioCotacoes"));
 
 const Legal = lazy(() => import("@/pages/legal/Legal"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
@@ -175,6 +176,7 @@ export const AnimatedRoutes = () => {
             <Route path="/admin/storage-migration" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><StorageMigration /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/health" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><HealthDashboard /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/health/alerts/:id" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><AlertDetail /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
+            <Route path="/admin/cambio" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><CambioCotacoes /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
 
             <Route path="/portal-fornecedor" element={<ProtectedRoute requiredRole={['supplier', 'admin']}><ModuleErrorBoundary module="fornecedores"><RouteSkeleton variant="dashboard"><PortalFornecedor /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/configuracoes-centro-custo" element={<ModuleErrorBoundary module="default"><RouteSkeleton variant="form"><ConfiguracoesCentroCusto /></RouteSkeleton></ModuleErrorBoundary>} />
