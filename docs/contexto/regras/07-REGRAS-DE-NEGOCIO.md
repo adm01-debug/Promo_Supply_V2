@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `21d93e163e` · branch `main` · 2026-12-07 07:39 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d1e9ba3610` · branch `main` · 2026-12-07 07:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1306,6 +1306,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TipoEtapa | start \| end \| approval \| condition \| action \| delay | `src/lib/workflowEtapas.ts` |
 | SLAStatus | atrasado \| critico \| atencao \| no_prazo \| entregue | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | EstadoRotina | ok \| atencao \| alerta | `src/pages/admin/cronHeartbeats.ts` |
+| StatusSaudeConexao | healthy \| degraded \| down \| checking | `src/pages/admin/erpSaudeConexoes.ts` |
 | SituacaoParticao | ok \| ignorada \| erro | `src/pages/admin/manutencaoParticoes.ts` |
 | SeveridadeSessao | ok \| falha \| aberta \| neutra | `src/pages/admin/punchoutSessions.ts` |
 | SeveridadeEvento | falha \| pendente \| ok | `src/pages/admin/webhookEvents.ts` |
@@ -2081,6 +2082,7 @@ _nenhum item encontrado_
 | `LIMITE_INSTANCIAS` | `100` | `src/pages/admin/WorkflowAdmin.tsx` |
 | `MARCACAO_VIOLACAO_SOD` | `"SoD Violation"` | `src/pages/admin/WorkflowAdmin.tsx` |
 | `ESPACO_Y` | `120` | `src/pages/admin/WorkflowEtapasDialog.tsx` |
+| `HORAS_ATE_DEGRADAR` | `24` | `src/pages/admin/erpSaudeConexoes.ts` |
 | `FILTRO_TODOS` | `'todos'` | `src/pages/admin/scimProvisioningLog.ts` |
 | `VERDE` | `"#10b981"` | `src/pages/aprovacoes/aprovacoesData.ts` |
 | `VERMELHO` | `"#ef4444"` | `src/pages/aprovacoes/aprovacoesData.ts` |
@@ -2931,7 +2933,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (5122 testes em 456 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5130 testes em 457 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3135,6 +3137,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/devolucaoRastreio.test.ts` | 8 | validarRastreioDevolucao · campos vazios viram null e nao geram erro (todos opcionais) · normaliza: trim na NF, espacos da transportadora e rastreio em maiuscula sem espaco · rejeita NF com caractere invalido ou acima de 30 caracteres … |
 | `src/lib/__tests__/invokeEdge.test.ts` | 8 | mensagemDeErroDaEdge · devolve o campo error do corpo da edge, nao a mensagem fixa em ingles · aceita corpo com a chave message quando nao ha error · cai na mensagem do proprio erro quando o corpo nao tem frase util … |
 | `src/lib/__tests__/saldoComprometidoFornecedor.test.ts` | 8 | migration do credito comprometido do fornecedor · e a ultima definicao de recalculate_saldo_comprometido, senao o corpo antigo prevalece · nao filtra pedidos por status aberto: recebimento sem pagamento nao libera credito · soma pagamento sem pedido apenas, senao a mesma divida conta duas vezes … |
+| `src/pages/admin/__tests__/erpSaudeConexoes.test.ts` | 8 | saudeDasConexoes · devolve lista vazia quando nao ha conexao · conexao desligada fica down, mesmo com sync recente · conexao ligada que nunca sincronizou fica degradada … |
 | `src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts` | 8 | agruparProdutosPim · junta as variantes em um produto com o menor preco e o estoque somado · produto sem estoque em nenhuma variante sai como sem estoque · uma variante com estoque basta para o produto estar em estoque … |
 | `src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts` | 8 | proximaQuantidadeCarrinho (QA-165 / L03) · soma e subtrai um a um · quantidade ausente conta como 1 (o portal nem sempre informa) · nao desce abaixo de 1 — para zerar existe o botao de remover … |
 | `src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts` | 8 | motivoBloqueioCotacao · libera cotacao nao selecionada em solicitacao ainda em cotacao · bloqueia a cotacao selecionada (preco congelado) · bloqueia toda cotacao quando a solicitacao ja virou pedido … |
@@ -3234,8 +3237,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCriticalAlertsBadge.test.ts` | 5 | useCriticalAlertsBadge · consulta as tres severidades que exigem acao, HIGH incluida · alerta HIGH que chega pelo Realtime incrementa o sininho · alerta INFO nao incrementa … |
 | `src/hooks/__tests__/useDevolucoes.estoque.test.tsx` | 5 | useDevolucoes · entrada no estoque da devolucao (NEG-12 / etapa 097) · da entrada no estoque do CD escolhido quando o fornecedor recebe a devolucao · nao da entrada quando a resolucao e reposicao (o item nao volta para a empresa) · avisa em vez de sumir com a entrada quando a devolucao nao tem CD de retorno … |
 | `src/hooks/__tests__/useFornecedores.paginacao.test.tsx` | 5 | useFornecedores · paginacao (PERF-01 / etapa 211) · sem  · com  · tipo  … |
-| `src/hooks/__tests__/useLicitacoes.tenantFallback.test.tsx` | 5 | useLicitacoes - fallback de empresa (etapa 200 / HK-11) · carrega a lista pela empresa quando o claim tenant_id nao vem no JWT · cria licitacao sem acusar login ausente quando so a empresa esta disponivel · prefere o tenant do claim quando ele existe, mesmo com empresa definida … |
-| … +156 linhas — lista completa em `context.json` | | |
+| … +157 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3491,6 +3493,7 @@ _nenhum item encontrado_
 | Dialog Adicionar/Editar Regra SoD */} | `src/pages/admin/WorkflowAdmin.tsx` |
 | casa os dois lados -- inventar aqui um limite de atraso daria numero | `src/pages/admin/cronHeartbeats.ts` |
 | passou do prazo dela. Ultimo status diferente de 'success' tambem. Erro | `src/pages/admin/cronHeartbeats.ts` |
+| - ligada e última sync acima do limite -> `degraded` | `src/pages/admin/erpSaudeConexoes.ts` |
 | Registra a visualização apenas para quem realmente enxerga a trilha (admin), | `src/pages/auditoria/Auditoria.tsx` |
 | Validation schemas | `src/pages/auth/Auth.tsx` |
 | nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em | `src/pages/auth/MfaDesafio.tsx` |
@@ -3578,5 +3581,4 @@ _nenhum item encontrado_
 | Used for automated permission validation. | `supabase/functions/_shared/contracts.ts` |
 | Non-blocking — log but never throw; heartbeat failure must not kill the cron run. | `supabase/functions/_shared/cronHealth.ts` |
 | vencimento de um cliente para o financeiro de outro -- estampar | `supabase/functions/_shared/destinatariosPorPapel.ts` |
-| * Regra de ouro: nada ? inventado. Se a conex?o n?o tem endpoint configurado, | `supabase/functions/_shared/erp_connector.ts` |
-| … +111 linhas — lista completa em `context.json` | |
+| … +112 linhas — lista completa em `context.json` | |

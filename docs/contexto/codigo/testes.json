@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 521,
+ "total": 522,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 502
+  "unit": 503
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 401
+   "arquivos": 402
   },
   {
    "padrao": "outro",
@@ -2931,6 +2931,15 @@
    "casos": 21
   },
   {
+   "arquivo": "src/pages/admin/__tests__/erpSaudeConexoes.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/pages/admin/erpSaudeConexoes.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
    "tipo": "unit",
    "linhas": 91,
@@ -4953,6 +4962,7 @@
   "src/pages/admin/WorkflowAdmin.tsx": 3,
   "src/pages/admin/alertRunbooks.ts": 2,
   "src/pages/admin/cronHeartbeats.ts": 1,
+  "src/pages/admin/erpSaudeConexoes.ts": 1,
   "src/pages/admin/manutencaoParticoes.ts": 1,
   "src/pages/admin/punchoutSessions.ts": 1,
   "src/pages/admin/scimProvisioningLog.ts": 1,

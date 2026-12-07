@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "21d93e163ecb49e4885d92cc9bb8894474c5d242",
+  "commit": "d1e9ba36107d8a8efa90373e381bb21718acdf94",
   "branch": "main",
-  "data_commit": "2026-12-07T04:28:30-03:00",
+  "data_commit": "2026-12-07T04:47:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d1e9ba3",
+    "data": "2026-12-07",
+    "assunto": "feat(admin): painel de saude das conexoes ERP (#953)"
+   },
    {
     "sha": "21d93e1",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "fa59e84",
     "data": "2026-12-07",
     "assunto": "fix(licitacoes): exige confirmacao e protege homologada ao excluir licitacao (#921)"
-   },
-   {
-    "sha": "81a904d",
-    "data": "2026-12-07",
-    "assunto": "fix(compras): analise de risco de fornecedor usa so dado real (#920)"
    }
   ],
-  "arquivos_mudados_7d": 716,
+  "arquivos_mudados_7d": 718,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 90
+    "mudancas": 93
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "arquivo": "AGENTS.md",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1972,
-  "arquivos_codigo": 1262,
-  "linhas_codigo": 235722,
+  "arquivos_total": 1974,
+  "arquivos_codigo": 1264,
+  "linhas_codigo": 235838,
   "rotas": 60,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 152,
   "migrations": 450,
   "cron_jobs": 83,
-  "testes": 521,
+  "testes": 522,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 105
@@ -463,8 +463,8 @@
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 258,
-   "linhas": 53059
+   "arquivos": 260,
+   "linhas": 53175
   },
   "src/routes": {
    "arquivos": 2,
@@ -637,16 +637,16 @@
    "linhas": 745
   },
   {
+   "arquivo": "src/pages/admin/ERPConnections.tsx",
+   "linhas": 731
+  },
+  {
    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
    "linhas": 727
   },
   {
    "arquivo": "src/pages/negociacao-ia/NegociacaoIA.tsx",
    "linhas": 713
-  },
-  {
-   "arquivo": "src/pages/admin/ERPConnections.tsx",
-   "linhas": 704
   },
   {
    "arquivo": "src/hooks/useExecutiveDashboardData.ts",
@@ -801,7 +801,6 @@
    "src/components/ui/form.tsx",
    "src/components/ui/indicators/ProgressAndTrend.tsx",
    "src/components/ui/indicators/StatusIndicator.tsx",
-   "src/components/ui/indicators/StepAndHealth.tsx",
    "src/components/ui/kbd.tsx",
    "src/components/ui/sidebar.tsx"
   ],

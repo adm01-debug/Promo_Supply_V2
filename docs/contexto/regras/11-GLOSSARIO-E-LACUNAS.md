@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `21d93e163e` · branch `main` · 2026-12-07 07:39 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d1e9ba3610` · branch `main` · 2026-12-07 07:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -222,6 +222,7 @@
 | `TipoEtapa` (TS) | start \| end \| approval \| condition \| action \| delay |  | `src/lib/workflowEtapas.ts` |
 | `SLAStatus` (TS) | atrasado \| critico \| atencao \| no_prazo \| entregue |  | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `EstadoRotina` (TS) | ok \| atencao \| alerta |  | `src/pages/admin/cronHeartbeats.ts` |
+| `StatusSaudeConexao` (TS) | healthy \| degraded \| down \| checking |  | `src/pages/admin/erpSaudeConexoes.ts` |
 | `SituacaoParticao` (TS) | ok \| ignorada \| erro |  | `src/pages/admin/manutencaoParticoes.ts` |
 | `SeveridadeSessao` (TS) | ok \| falha \| aberta \| neutra |  | `src/pages/admin/punchoutSessions.ts` |
 | `SeveridadeEvento` (TS) | falha \| pendente \| ok |  | `src/pages/admin/webhookEvents.ts` |
@@ -313,8 +314,6 @@
 | status | valor `scheduled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts`<br>`escreve:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
 | status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx`<br>`escreve:src/components/ui/indicators/MiscIndicators.tsx` |
 | status | valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx` |
-| status | valor `degraded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/StepAndHealth.tsx` |
-| status | valor `down` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/StepAndHealth.tsx` |
 | status | valor `read` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/layout/components/chat/MessageBubble.tsx`<br>`escreve:src/features/layout/components/SupplierChat.tsx` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/layout/components/SupplierChat.tsx` |
 | status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/FiscalDashboard.tsx`<br>`escreve:src/features/layout/components/chat/ChatArea.tsx`<br>`escreve:src/features/layout/components/chat/MessageBubble.tsx` |

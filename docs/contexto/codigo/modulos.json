@@ -3798,9 +3798,9 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 26,
-   "testes": 18,
-   "linhas": 9109,
+   "arquivos": 27,
+   "testes": 19,
+   "linhas": 9177,
    "itens_menu": [
     "Dep. Health",
     "Documentação",

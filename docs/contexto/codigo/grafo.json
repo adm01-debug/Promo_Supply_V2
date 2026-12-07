@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 741,
- "arestas": 3350,
+ "nos": 742,
+ "arestas": 3352,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -195,7 +195,6 @@
   "src/components/ui/form.tsx",
   "src/components/ui/indicators/ProgressAndTrend.tsx",
   "src/components/ui/indicators/StatusIndicator.tsx",
-  "src/components/ui/indicators/StepAndHealth.tsx",
   "src/components/ui/kbd.tsx",
   "src/components/ui/sidebar.tsx",
   "src/hooks/useBulkOperations.ts",
