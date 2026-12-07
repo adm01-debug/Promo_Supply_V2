@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { EliteImage } from "@/components/atoms/EliteImage";
 import {
   Package, Search, Tag, Building2, DollarSign,
   TrendingUp, TrendingDown, Grid3X3, List, ImageIcon, Eye
@@ -181,7 +182,13 @@ const CatalogoProdutos = () => {
               <Card key={p.id} className="p-0 overflow-hidden group hover:border-primary/50 transition-colors">
                 {p.imagem_url ? (
                   <div className="aspect-video w-full relative overflow-hidden bg-muted">
-                    <img src={p.imagem_url} alt={p.nome} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
+                    <EliteImage
+                      src={p.imagem_url}
+                      alt={p.nome}
+                      containerClassName="absolute inset-0"
+                      className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                      fallback={<ImageIcon className="w-8 h-8 text-muted-foreground/30" />}
+                    />
                   </div>
                 ) : (
                   <div className="aspect-video w-full flex items-center justify-center bg-muted/30">

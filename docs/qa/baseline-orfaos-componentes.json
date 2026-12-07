@@ -3,7 +3,6 @@
   "total_componentes": 256,
   "orfaos": [
     "src/components/animations/MotionComponents.tsx",
-    "src/components/atoms/EliteImage.tsx",
     "src/components/atoms/PreloadLink.tsx",
     "src/components/compras/HistoricoComprasModal.tsx",
     "src/components/compras/OrderPreviewModal.tsx",
