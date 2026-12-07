@@ -1,3 +1,4 @@
+import { rpcCheckLoginAccess } from '@/lib/supabaseRpc';
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { logger } from '@/lib/logger';
@@ -138,8 +139,32 @@ const Auth = () => {
       return;
     }
 
-    // Check if IP is blocked before attempting login
     const userAgent = navigator.userAgent;
+
+    // Bloqueio de IP e geo-restricao: as telas de /seguranca cadastravam e
+    // nenhum ponto do login lia. `check_login_access` decide no banco (o IP vem
+    // do header, nao do cliente) e barra apenas bloqueio DELIBERADO -- o
+    // auto-bloqueio por forca bruta continua so registrando, para 5 senhas
+    // erradas num IP de egresso compartilhado nao trancarem a empresa inteira.
+    // Falha de rede ou funcao ausente NAO barra ninguem (fail-open), mesmo
+    // critério de `checkLockout` acima.
+    const acesso = await rpcCheckLoginAccess(supabase);
+    if (acesso.data && acesso.data.allowed === false) {
+      setIsSubmitting(false);
+      await supabase.rpc('log_login_attempt', {
+        _email: loginEmail,
+        _ip_address: '',
+        _user_agent: userAgent,
+        _success: false,
+        _failure_reason: acesso.data.reason === 'pais' ? 'geo_bloqueado' : 'ip_bloqueado',
+      });
+      toast.error(
+        acesso.data.reason === 'pais'
+          ? 'Acesso bloqueado para o seu pais. Fale com o administrador.'
+          : 'Acesso bloqueado para a sua rede. Fale com o administrador.',
+      );
+      return;
+    }
     
     const { error, mfaPendente: exigeCodigo } = await signIn(loginEmail, loginPassword);
     setIsSubmitting(false);
