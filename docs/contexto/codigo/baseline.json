@@ -2,11 +2,86 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d89c44d3779a4cbb5b29c96992424c97e91b4605",
+  "commit": "d2c7b48f2cf46def4c19419a443083ba2a598e64",
   "branch": "main",
-  "data_commit": "2026-12-07T05:26:25Z",
+  "data_commit": "2026-12-07T04:08:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d2c7b48",
+    "data": "2026-12-07",
+    "assunto": "feat(auditoria): nota de conformidade no painel de SECURITY DEFINER (#950)"
+   },
+   {
+    "sha": "4d3c46b",
+    "data": "2026-12-07",
+    "assunto": "feat(compras): sugestao de fornecedor mostra o match com barra de confianca (#949)"
+   },
+   {
+    "sha": "de0abf7",
+    "data": "2026-12-07",
+    "assunto": "docs(qa): classificar orfaos de hooks e libs (#947)"
+   },
+   {
+    "sha": "e9126d8",
+    "data": "2026-12-07",
+    "assunto": "fix(solicitacoes): proteger e permitir descartar o rascunho (#946)"
+   },
+   {
+    "sha": "388a4fa",
+    "data": "2026-12-07",
+    "assunto": "feat(leilao): destacar o melhor lance quando ele muda ao vivo (#945)"
+   },
+   {
+    "sha": "5660928",
+    "data": "2026-12-07",
+    "assunto": "docs(qa): classifica os 12 orfaos da etapa 274 (#944)"
+   },
+   {
+    "sha": "f9789e7",
+    "data": "2026-12-07",
+    "assunto": "feat(catalogo): liga EliteImage com fallback nas vitrines de produto (#943)"
+   },
+   {
+    "sha": "00d20a1",
+    "data": "2026-12-07",
+    "assunto": "fix(cotacao): bloquear exclusão de cotação com pedido ligado (#942)"
+   },
+   {
+    "sha": "845a57a",
+    "data": "2026-12-07",
+    "assunto": "feat(pedidos): mostra prazo de entrega com SLAStatus no detalhe do pedido (#941)"
+   },
+   {
+    "sha": "dca80c5",
+    "data": "2026-12-07",
+    "assunto": "feat(auth): liga PasswordStrengthIndicator na definicao de nova senha (#940)"
+   },
+   {
+    "sha": "2de8b1b",
+    "data": "2026-12-07",
+    "assunto": "feat(compras): liga HistoricoComprasModal e OrderPreviewModal e fecha 2 pendencias do indice (#937)"
+   },
+   {
+    "sha": "0964659",
+    "data": "2026-12-07",
+    "assunto": "fix(fornecedores): mensagem de código duplicado usa os índices reais (#939)"
+   },
+   {
+    "sha": "fb65a4c",
+    "data": "2026-12-07",
+    "assunto": "feat(cotacao): editar e excluir cotação no comparativo (#938)"
+   },
+   {
+    "sha": "caaa915",
+    "data": "2026-12-07",
+    "assunto": "feat(notificacoes): deep link de pedido, contrato e triagem + liga idsDoMesmoCaminho (#934)"
+   },
+   {
+    "sha": "cc3af71",
+    "data": "2026-12-07",
+    "assunto": "fix(centro-custo): checa codigo duplicado so dentro da empresa (#936)"
+   },
    {
     "sha": "d89c44d",
     "data": "2026-12-07",
@@ -56,92 +131,13 @@
     "sha": "36ea7d7",
     "data": "2026-12-07",
     "assunto": "feat(assinatura): cancelar, reenviar e vincular contrato nas solicitações de assinatura (#901)"
-   },
-   {
-    "sha": "2432e95",
-    "data": "2026-12-07",
-    "assunto": "feat(scim): tela admin de histórico de provisionamento SCIM (#897)"
-   },
-   {
-    "sha": "86997c7",
-    "data": "2026-12-07",
-    "assunto": "feat(workflow): editor de etapas do template e cancelar instancia (#909)"
-   },
-   {
-    "sha": "a15c845",
-    "data": "2026-12-07",
-    "assunto": "fix(dependency-health): gravar tenant_id na trilha de auditoria do snapshot (#907)"
-   },
-   {
-    "sha": "8917653",
-    "data": "2026-12-07",
-    "assunto": "feat(recebimento): conferência de qualidade com nota calculada no recebimento (#906)"
-   },
-   {
-    "sha": "3e5afba",
-    "data": "2026-12-07",
-    "assunto": "feat(fornecedores): vincula categorias ao fornecedor e cadastra categorias (#905)"
-   },
-   {
-    "sha": "096a30d",
-    "data": "2026-12-07",
-    "assunto": "feat(centro-custo): extrato de budget_transactions e exclusao com mensagem clara (#904)"
-   },
-   {
-    "sha": "306017e",
-    "data": "2026-12-07",
-    "assunto": "fix(dashboard-executivo): troca numeros inventados por calculo dos pedidos reais (#902)"
-   },
-   {
-    "sha": "6ef009f",
-    "data": "2026-12-07",
-    "assunto": "feat(sourcing): edicao real da matriz de Kraljic e CRUD do pipeline de sourcing (#903)"
-   },
-   {
-    "sha": "824db72",
-    "data": "2026-12-07",
-    "assunto": "feat(contratos): multas e anexos com criar, editar, aplicar e excluir (#900)"
-   },
-   {
-    "sha": "d845f45",
-    "data": "2026-12-07",
-    "assunto": "feat(integracoes): telas somente leitura de sessoes PunchOut e espelho SPOT (#899)"
-   },
-   {
-    "sha": "46d6fae",
-    "data": "2026-12-07",
-    "assunto": "feat(xbz): telas de historico do pedido e auditoria das operacoes (#898)"
-   },
-   {
-    "sha": "5869e08",
-    "data": "2026-12-07",
-    "assunto": "feat(estoque): extrato de movimentações na tela de gestão de estoque (#884)"
-   },
-   {
-    "sha": "f185842",
-    "data": "2026-12-07",
-    "assunto": "feat(sourcing): comprador registra a proposta do fornecedor convidado no RFx (#896)"
-   },
-   {
-    "sha": "a050602",
-    "data": "2026-12-07",
-    "assunto": "fix(ui): remove botoes sem acao e liga os que tem backend (#895)"
-   },
-   {
-    "sha": "54334bd",
-    "data": "2026-12-07",
-    "assunto": "feat(sourcing): registrar lance na sala de leilao e atualizar lista por polling (#894)"
    }
   ],
-  "arquivos_mudados_7d": 696,
+  "arquivos_mudados_7d": 712,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 356
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 92
+    "mudancas": 362
    },
    {
     "pasta": "src/pages/admin",
@@ -149,39 +145,47 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 87
+    "mudancas": 85
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 79
    },
    {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 77
+   },
+   {
     "pasta": "AGENTS.md",
-    "mudancas": 74
+    "mudancas": 71
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 61
+    "mudancas": 63
    },
    {
     "pasta": "src/pages/historico",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "pasta": "src/pages/catalogo-spot",
     "mudancas": 38
    },
    {
-    "pasta": "src/features/solicitacoes",
+    "pasta": "src/pages/cotacao",
     "mudancas": 34
+   },
+   {
+    "pasta": "src/features/solicitacoes",
+    "mudancas": 33
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -190,20 +194,16 @@
    {
     "pasta": "src/components/security",
     "mudancas": 30
-   },
-   {
-    "pasta": "src/features/auth",
-    "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 92
+    "mudancas": 77
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 74
+    "mudancas": 71
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -215,15 +215,19 @@
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/admin/alertRunbooks.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 11
+   },
+   {
+    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
@@ -234,16 +238,16 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/cotacao/Cotacao.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/historico/HistoricoCompras.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/historico/HistoricoProdutosTab.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/pendencias/_indice.md",
+    "mudancas": 8
    },
    {
     "arquivo": "package-lock.json",
@@ -258,11 +262,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useDevolucoes.ts",
+    "arquivo": "src/pages/contratos/Contratos.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/historico/HistoricoCompras.tsx",
     "mudancas": 8
    },
    {
@@ -274,23 +282,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 8
+    "arquivo": "docs/qa/baseline-orfaos-componentes.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "mudancas": 7
    },
    {
     "arquivo": "src/components/compras/SolicitacaoCard.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/features/auth/hooks/useAuth.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/catalogo-spot/useSpotCatalog.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/contratos/Contratos.tsx",
     "mudancas": 7
    },
    {
@@ -322,24 +322,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1963,
-  "arquivos_codigo": 1255,
-  "linhas_codigo": 234509,
+  "arquivos_total": 1971,
+  "arquivos_codigo": 1261,
+  "linhas_codigo": 235610,
   "rotas": 60,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 49,
   "modulos": 90,
   "componentes": 358,
-  "hooks": 106,
+  "hooks": 107,
   "edge_functions": 42,
   "tabelas": 152,
   "migrations": 450,
   "cron_jobs": 83,
-  "testes": 514,
+  "testes": 520,
   "workflows": 15,
   "scripts": 52,
-  "docs_md": 103
+  "docs_md": 105
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -435,16 +435,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 350,
-   "linhas": 62530
+   "arquivos": 352,
+   "linhas": 62903
   },
   "src/features": {
-   "arquivos": 115,
-   "linhas": 14755
+   "arquivos": 117,
+   "linhas": 14972
   },
   "src/hooks": {
-   "arquivos": 146,
-   "linhas": 23958
+   "arquivos": 147,
+   "linhas": 24011
   },
   "src/i18n": {
    "arquivos": 3,
@@ -456,15 +456,15 @@
   },
   "src/lib": {
    "arquivos": 93,
-   "linhas": 9677
+   "linhas": 9718
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 257,
-   "linhas": 52612
+   "arquivos": 258,
+   "linhas": 53029
   },
   "src/routes": {
    "arquivos": 2,
@@ -629,8 +629,16 @@
    "linhas": 771
   },
   {
+   "arquivo": "src/pages/cotacao/Cotacao.tsx",
+   "linhas": 754
+  },
+  {
    "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
    "linhas": 745
+  },
+  {
+   "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
+   "linhas": 727
   },
   {
    "arquivo": "src/pages/negociacao-ia/NegociacaoIA.tsx",
@@ -649,20 +657,12 @@
    "linhas": 689
   },
   {
-   "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
-   "linhas": 687
-  },
-  {
    "arquivo": "supabase/functions/_shared/xbz_client.ts",
    "linhas": 660
-  },
-  {
-   "arquivo": "src/pages/recebimento/RecebimentoOffline.tsx",
-   "linhas": 658
   }
  ],
  "qualidade": {
-  "any": 205,
+  "any": 215,
   "console_log": 100,
   "ts_ignore": 0,
   "eslint_disable": 1,
@@ -794,15 +794,15 @@
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [
    "src/components/animations/MotionComponents.tsx",
-   "src/components/atoms/EliteImage.tsx",
    "src/components/atoms/PreloadLink.tsx",
-   "src/components/compras/HistoricoComprasModal.tsx",
-   "src/components/compras/OrderPreviewModal.tsx",
    "src/components/molecules/EliteFormField.tsx",
    "src/components/organisms/Organism.tsx",
-   "src/components/security/PasswordStrengthIndicator.tsx",
    "src/components/ui/chart.tsx",
    "src/components/ui/form.tsx",
+   "src/components/ui/indicators/PriorityIndicator.tsx",
+   "src/components/ui/indicators/ProgressAndTrend.tsx",
+   "src/components/ui/indicators/StatusIndicator.tsx",
+   "src/components/ui/indicators/StepAndHealth.tsx",
    "src/components/ui/kbd.tsx",
    "src/components/ui/sidebar.tsx"
   ],

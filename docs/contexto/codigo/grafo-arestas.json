@@ -160,6 +160,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/indicators/MiscIndicators.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
@@ -171,6 +172,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/indicators/MiscIndicators.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useFornecedores.ts",
    "src/integrations/supabase/client.ts",
@@ -578,6 +580,7 @@
    "src/features/solicitacoes/hooks/usePessoasDaEmpresa.ts",
    "src/features/solicitacoes/pessoasDaEmpresa.ts",
    "src/hooks/useImageCompression.ts",
+   "src/hooks/useUnsavedChangesWarning.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/imageCompression.ts",
@@ -1178,6 +1181,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
+   "src/hooks/useFlashHighlight.ts",
    "src/hooks/useLicitacoes.ts",
    "src/lib/utils.ts"
   ],
@@ -1729,13 +1733,6 @@
   "src/components/ui/sparkline.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/ui/status-indicators.tsx": [
-   "src/components/ui/indicators/MiscIndicators.tsx",
-   "src/components/ui/indicators/PriorityIndicator.tsx",
-   "src/components/ui/indicators/ProgressAndTrend.tsx",
-   "src/components/ui/indicators/StatusIndicator.tsx",
-   "src/components/ui/indicators/StepAndHealth.tsx"
-  ],
   "src/components/ui/switch.tsx": [
    "src/lib/utils.ts"
   ],
@@ -1819,8 +1816,13 @@
    "src/lib/logger.ts",
    "src/services/auditService.ts"
   ],
+  "src/features/cotacoes/hooks/useCotacoesComPedido.ts": [
+   "src/features/auth/index.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/features/cotacoes/index.ts": [
-   "src/features/cotacoes/hooks/useCotacoes.ts"
+   "src/features/cotacoes/hooks/useCotacoes.ts",
+   "src/features/cotacoes/hooks/useCotacoesComPedido.ts"
   ],
   "src/features/empresas/components/EmpresaBadge.tsx": [
    "src/components/ui/badge.tsx",
@@ -2909,6 +2911,7 @@
    "src/services/auditService.ts"
   ],
   "src/pages/auth/Auth.tsx": [
+   "src/components/security/PasswordStrengthIndicator.tsx",
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/floating-input.tsx",
@@ -2963,6 +2966,7 @@
    "src/lib/utils.ts"
   ],
   "src/pages/catalogo-produtos/CatalogoProdutos.tsx": [
+   "src/components/atoms/EliteImage.tsx",
    "src/components/compras/ProductSupplierManager.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2997,6 +3001,7 @@
    "src/pages/catalogo-spot/spotHelpers.ts"
   ],
   "src/pages/catalogo-spot/SpotCatalogTab.tsx": [
+   "src/components/atoms/EliteImage.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3257,6 +3262,7 @@
    "src/components/compras/SupplierEcosystemSection.tsx",
    "src/components/compras/VisualComparadorCotacoes.tsx",
    "src/components/organisms/ElitePageWrapper.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/illustrated-empty-state.tsx",
@@ -3415,6 +3421,7 @@
    "src/components/atoms/EliteButton.tsx",
    "src/components/compras/AISupplierSuggestion.tsx",
    "src/components/compras/FornecedorModal.tsx",
+   "src/components/compras/HistoricoComprasModal.tsx",
    "src/components/compras/PriceComparator.tsx",
    "src/components/compras/SupplierRiskAnalysis.tsx",
    "src/components/compras/executive/ExecutiveMetricCard.tsx",
@@ -3680,6 +3687,7 @@
    "src/pages/pagamentos/trilhaFinanceira.ts"
   ],
   "src/pages/pedidos/PedidoDetailsDialog.tsx": [
+   "src/components/compras/OrderPreviewModal.tsx",
    "src/components/compras/ProductionRoutingEngine.tsx",
    "src/components/compras/SupplierInteractionLog.tsx",
    "src/components/ui/badge.tsx",
@@ -3687,6 +3695,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/indicators/MiscIndicators.tsx",
    "src/components/ui/tabs.tsx",
    "src/features/pedidos/index.ts",
    "src/integrations/supabase/client.ts",
@@ -3715,6 +3724,7 @@
    "src/components/ui/table.tsx",
    "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/features/layout/components/ModuleErrorBoundary.tsx",
+   "src/features/layout/destinoNotificacao.ts",
    "src/features/pedidos/exclusaoPedido.ts",
    "src/features/pedidos/index.ts",
    "src/hooks/use-mobile.tsx",

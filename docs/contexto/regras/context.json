@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d89c44d3779a4cbb5b29c96992424c97e91b4605",
+  "sha": "d2c7b48f2cf46def4c19419a443083ba2a598e64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 06:58 UTC",
-  "files_total": 1964,
-  "code_files": 1786,
-  "code_lines": 284919,
+  "generated_at": "2026-12-07 07:28 UTC",
+  "files_total": 1972,
+  "code_files": 1792,
+  "code_lines": 286020,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "93b8642668a443e7",
+ "facts_hash": "812022d929be3166",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,8 +277,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 605,
-   ".tsx": 573,
+   ".ts": 609,
+   ".tsx": 575,
    ".sql": 529,
    ".mjs": 71,
    ".py": 5,
@@ -35673,7 +35673,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 389,
+  "components_count": 391,
   "hooks": [
    {
     "name": "useContacts",
@@ -35730,6 +35730,10 @@
    {
     "name": "useCotacoes",
     "file": "src/features/cotacoes/hooks/useCotacoes.ts"
+   },
+   {
+    "name": "useCotacoesComPedido",
+    "file": "src/features/cotacoes/hooks/useCotacoesComPedido.ts"
    },
    {
     "name": "useEmpresaFilter",
@@ -36872,8 +36876,8 @@
   },
   {
    "module": "src/components",
-   "files": 350,
-   "lines": 62530,
+   "files": 352,
+   "lines": 62903,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -36952,7 +36956,7 @@
     "ContractDetailsModal.tsx: ContractDetailsModal",
     "ContractModal.tsx: ContractModal",
     "CostCenterPerformanceAnalysis.tsx: CostCenterPerformanceAnalysis",
-    "CotacaoManualModal.tsx: CONDICAO_PAGAMENTO_ROTULOS, ManualCotacaoData, CotacaoManualModal",
+    "CotacaoManualModal.tsx: CONDICAO_PAGAMENTO_ROTULOS, ManualCotacaoData, CotacaoEmEdicao, CotacaoManualModal",
     "CriticalAlertsBar.tsx: CriticalAlertsBar",
     "DashboardInsights.tsx: DashboardInsights"
    ],
@@ -37034,6 +37038,7 @@
     "src/components/atoms/EliteButton.tsx",
     "src/components/atoms/EliteImage.tsx",
     "src/components/atoms/PreloadLink.tsx",
+    "src/components/atoms/__tests__/EliteImage.fallback.test.tsx",
     "src/components/auditoria/AuditIntegrityPanel.tsx",
     "src/components/auditoria/RlsCompliancePanel.tsx",
     "src/components/auditoria/SecurityDefinerPanel.tsx",
@@ -37086,8 +37091,7 @@
     "src/components/compras/ProductSupplierManager.tsx",
     "src/components/compras/ProductionRoutingEngine.tsx",
     "src/components/compras/PurchaseClimateWidget.tsx",
-    "src/components/compras/QualificationHistoryTimeline.tsx",
-    "src/components/compras/RankingCotacoes.tsx"
+    "src/components/compras/QualificationHistoryTimeline.tsx"
    ]
   },
   {
@@ -37183,14 +37187,16 @@
   },
   {
    "module": "src/features/cotacoes",
-   "files": 3,
-   "lines": 532,
+   "files": 5,
+   "lines": 682,
    "tables": [
     "cotacoes",
+    "pedidos",
     "solicitacoes"
    ],
    "exports": [
-    "useCotacoes.ts: Cotacao, CreateCotacaoInput, CotacaoFilters, useCotacoes"
+    "useCotacoes.ts: Cotacao, CreateCotacaoInput, CotacaoFilters, mensagemExclusaoCotacaoComPedido, useCotacoes",
+    "useCotacoesComPedido.ts: useCotacoesComPedido"
    ],
    "docs": [
     "useCotacoes.escrita.test.tsx: TST-06 (etapa 282): o caminho de ESCRITA de useCotacoes nunca era exercitado. O RLS filtra a linha em silencio (0 linhas, sem erro), entao updateCotacao, selectCotacao e deleteCotacao comemoravam sucesso sem gravar nada - e no caso da selecao a solicitacao ficava com a vencedora antiga desmarcada e …"
@@ -37211,7 +37217,9 @@
    "file_list": [
     "src/features/cotacoes/index.ts",
     "src/features/cotacoes/hooks/useCotacoes.ts",
-    "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx"
+    "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
+    "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
+    "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx"
    ]
   },
   {
@@ -37266,12 +37274,12 @@
   {
    "module": "src/features/layout",
    "files": 48,
-   "lines": 7094,
+   "lines": 7156,
    "tables": [
     "fornecedores"
    ],
    "exports": [
-    "destinoNotificacao.ts: DestinoNotificacao, resolverDestinoNotificacao",
+    "destinoNotificacao.ts: DestinoNotificacao, idsDoMesmoCaminho, resolverDestinoNotificacao",
     "AdvancedSearch.tsx: AdvancedSearch",
     "AppSidebar.tsx: isItemActive, AppSidebar, MobileSidebarTrigger",
     "Breadcrumbs.tsx: Breadcrumbs",
@@ -37388,7 +37396,7 @@
   {
    "module": "src/features/pedidos",
    "files": 14,
-   "lines": 1654,
+   "lines": 1659,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -37511,8 +37519,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 146,
-   "lines": 23958,
+   "files": 147,
+   "lines": 24011,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -37797,7 +37805,7 @@
   {
    "module": "src/lib",
    "files": 94,
-   "lines": 9697,
+   "lines": 9738,
    "tables": [
     "profiles"
    ],
@@ -37957,8 +37965,8 @@
   },
   {
    "module": "src/pages",
-   "files": 257,
-   "lines": 52612,
+   "files": 258,
+   "lines": 53029,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -39724,6 +39732,7 @@
      "src/components/compras/sla-analysis/useSupplierSlaData.ts",
      "src/components/mobile/BottomNavigation.tsx",
      "src/components/pagamentos/ThreeWayMatchPanel.tsx",
+     "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
      "src/features/empresas/hooks/useEmpresaFilter.ts",
      "src/features/pedidos/hooks/usePedidos.ts",
      "src/hooks/useBuyerPerformanceData.ts",
@@ -44394,10 +44403,6 @@
    },
    {
     "file": "src/features/cotacoes/hooks/useCotacoes.ts",
-    "msg": "Erro ao excluir: "
-   },
-   {
-    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
     "msg": "Erro ao selecionar: "
    },
    {
@@ -46541,6 +46546,10 @@
     "text": "* Funcao com permissao elevada que ninguem aprovou e' o caso grave: ela roda"
    },
    {
+    "file": "src/components/auditoria/securityDefinerDrift.ts",
+    "text": "orfa (2 pontos): a primeira e' superficie de ataque nova, a segunda e' apenas"
+   },
+   {
     "file": "src/components/compras/BulkPlanningConsole.tsx",
     "text": "react-query (src/hooks/useApprovalWorkflow.ts:557-566, dois com limit(500) e"
    },
@@ -46619,6 +46628,10 @@
    {
     "file": "src/components/compras/PurchaseClimateWidget.tsx",
     "text": "regra do painel de SLA e do relatorio (entrega <= previsao), e sem"
+   },
+   {
+    "file": "src/components/compras/RankingCotacoes.tsx",
+    "text": "Sem `acoes` o comparativo nao mostra Editar/Excluir (somente leitura). */"
    },
    {
     "file": "src/components/compras/RiskHeatMap.tsx",
@@ -46875,6 +46888,10 @@
    {
     "file": "src/features/layout/destinoNotificacao.ts",
     "text": "* Decide para onde o botão de link de uma notificação deve levar."
+   },
+   {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "text": "* Devolve `null` quando há mais de `limite` ids distintos: nesse caso o recorte"
    },
    {
     "file": "src/features/layout/components/chat/ChatArea.tsx",
@@ -47302,7 +47319,7 @@
    },
    {
     "file": "src/lib/unicidadeCadastro.ts",
-    "text": "usada na pre-checagem e (b) a traducao do 23505 em frase de negocio."
+    "text": "frase de negocio."
    },
    {
     "file": "src/lib/utils.ts",
@@ -47438,6 +47455,10 @@
    },
    {
     "file": "src/pages/cotacao/Cotacao.tsx",
+    "text": "deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu."
+   },
+   {
+    "file": "src/pages/cotacao/Cotacao.tsx",
     "text": "a oferta era parcial (saldo/lote minimo) e o comparativo passava"
    },
    {
@@ -47447,6 +47468,10 @@
    {
     "file": "src/pages/cotacao/cotacaoHelpers.ts",
     "text": "risco/prazo: so calcula o que os dados das cotacoes permitem afirmar."
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoHelpers.ts",
+    "text": "* Por que a cotacao nao pode ser editada nem excluida, ou `null` se pode. O preco"
    },
    {
     "file": "src/pages/cotacao/followUpManual.ts",
@@ -47554,11 +47579,31 @@
    },
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "text": "O SLAStatus e o unico com dado real no dominio (prazo de entrega do pedido)."
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "text": "* Monta o historico apenas com o que esta gravado: o follow-up do agendador na"
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "text": "Prazo de entrega: data_entrega so e preenchida quando o pedido chega (ver"
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "text": "usePedidos.updateStatus). Ate la, o prazo util e data_previsao comparada com"
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "text": "hoje. Pedido sem previsao nao tem prazo a exibir."
    },
    {
     "file": "src/pages/pedidos/Pedidos.tsx",
     "text": "pagina ja' baixada, entao escolher \"Entregue\" com 3 paginas mostrava apenas"
+   },
+   {
+    "file": "src/pages/pedidos/Pedidos.tsx",
+    "text": "O pedido aberto por notificação não pode desaparecer por causa de um filtro"
    },
    {
     "file": "src/pages/pedidos/pedidosHelpers.ts",
@@ -58271,6 +58316,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/features/layout/destinoNotificacao.ts",
+    "field": "tipo",
+    "value": "interno",
+    "kind": "compara"
+   },
+   {
     "file": "src/features/layout/components/AdvancedSearch.tsx",
     "field": "type",
     "value": "solicitacoes",
@@ -60212,6 +60263,12 @@
     "file": "src/pages/compliance/complianceHelpers.ts",
     "field": "supplier_status",
     "value": "bloqueado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/contratos/Contratos.tsx",
+    "field": "status",
+    "value": "active",
     "kind": "compara"
    },
    {
@@ -63235,6 +63292,12 @@
     "body": "if (!snap) { return { tone: \"unknown\", label: \"CI ?\", dotClass: \"bg-muted-foreground\", reasons: [\"Snapshot indisponível\"] }; } const reasons: string[] = []; const driftedPkgs = (snap.packages ?? []).filter((p) => p.driftDetected); const lockDrift = snap.lockfileDrift?.detected === true; const risk = snap.treeShaking?.riskLevel; const smoke = snap.smokeTest?.status; const generatedAt = snap.generatedAt ? new Date(snap.generatedAt).getTime() : null; const ageMs = generatedAt ? Date.now() - generat …"
    },
    {
+    "file": "src/components/auditoria/securityDefinerDrift.ts",
+    "name": "scoreConformidadeDrift",
+    "params": "r: { added: number; removed: number } | null",
+    "body": "if (!r) return null; const perda = Math.max(0, r.added) * 6 + Math.max(0, r.removed) * 2; return Math.max(0, Math.min(100, 100 - perda));"
+   },
+   {
     "file": "src/components/compras/DynamicApprovalMatrix.tsx",
     "name": "formatCurrency",
     "params": "value: number",
@@ -63285,7 +63348,7 @@
    {
     "file": "src/components/compras/RankingCotacoes.tsx",
     "name": "RankingCotacoes",
-    "params": "{ cotacoes, quantidade, onSelecionar, selecionado }: RankingCotacoesProps",
+    "params": "{ cotacoes, quantidade, onSelecionar, selecionado, acoes }: RankingCotacoesProps",
     "body": "const [weights, setWeights] = useState<ScoreWeights>({ preco: 60, prazo: 20, estoque: 20 }); const [justificativa, setJustificativa] = useState(\"\"); const [showJustifyModal, setShowJustifyModal] = useState(false); const [pendingSelectionId, setPendingSelectionId] = useState<string | null>(null); const confirmSelection = () => { if (pendingSelectionId) { onSelecionar(pendingSelectionId, justificativa); setShowJustifyModal(false); setPendingSelectionId(null); setJustificativa(\"\"); } }; const handl …"
    },
    {
@@ -63725,6 +63788,12 @@
     "name": "valorDoPagamento",
     "params": "row: Pick<TrilhaRow, 'old_data' | 'new_data'>",
     "body": "const novo = objetoDoSnapshot(row.new_data); const antigo = objetoDoSnapshot(row.old_data); for (const bruto of [novo?.valor, antigo?.valor]) { if (typeof bruto === 'number' && Number.isFinite(bruto)) return bruto; if (typeof bruto === 'string' && bruto.trim() !== '' && Number.isFinite(Number(bruto))) { return Number(bruto); } } return null;"
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "name": "calcularPrazo",
+    "params": "pedido: Pedido,",
+    "body": "diasRestantes: number; totalDays: number; entregue: boolean"
    },
    {
     "file": "src/pages/recebimento/recebimentoChecklist.ts",
@@ -65891,6 +65960,18 @@
     "name": "stiffness is 200 and damping is 25"
    },
    {
+    "file": "src/components/atoms/__tests__/EliteImage.fallback.test.tsx",
+    "name": "EliteImage"
+   },
+   {
+    "file": "src/components/atoms/__tests__/EliteImage.fallback.test.tsx",
+    "name": "mostra o fallback do dominio quando o pre-carregamento falha"
+   },
+   {
+    "file": "src/components/atoms/__tests__/EliteImage.fallback.test.tsx",
+    "name": "mantem a mensagem padrao quando nao ha fallback proprio"
+   },
+   {
     "file": "src/components/auditoria/__tests__/auditIntegrityPanel.test.tsx",
     "name": "AuditIntegrityPanel"
    },
@@ -66001,6 +66082,26 @@
    {
     "file": "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
     "name": "termo sem resultado devolve lista vazia, nao a lista toda"
+   },
+   {
+    "file": "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
+    "name": "scoreConformidadeDrift"
+   },
+   {
+    "file": "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
+    "name": "devolve null quando a varredura nunca rodou"
+   },
+   {
+    "file": "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
+    "name": "devolve 100 quando o inventario bate com o banco"
+   },
+   {
+    "file": "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
+    "name": "funcao sem aprovacao pesa mais que aprovacao orfa"
+   },
+   {
+    "file": "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
+    "name": "nao desce abaixo de 0"
    },
    {
     "file": "src/components/compras/__tests__/PipelineChart.test.tsx",
@@ -66365,6 +66466,34 @@
    {
     "file": "src/components/compras/__tests__/cotacaoManualCampos.test.tsx",
     "name": "o chamador repassa condicao, validade e observacoes para createCotacao"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx",
+    "name": "CotacaoManualModal em modo edicao"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx",
+    "name": "sem cotacao o titulo e de cotacao nova e o formulario vem vazio"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx",
+    "name": "com cotacao preenche o formulario e devolve os campos editados"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx",
+    "name": "condicao de texto livre fora da lista e preservada em vez de virar "
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx",
+    "name": "RankingCotacoes: Editar e Excluir"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx",
+    "name": "sem acoes nao mostra os botoes"
+   },
+   {
+    "file": "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx",
+    "name": "chama os callbacks com o id e desabilita com explicacao quando bloqueada"
    },
    {
     "file": "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
@@ -67141,6 +67270,26 @@
    {
     "file": "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
     "name": "escolher o produto do PIM mostra as opcoes com preco por faixa"
+   },
+   {
+    "file": "src/components/compras/__tests__/rascunhoSolicitacao.test.ts",
+    "name": "NovaSolicitacaoModal - rascunho protegido"
+   },
+   {
+    "file": "src/components/compras/__tests__/rascunhoSolicitacao.test.ts",
+    "name": "pede confirmacao antes de fechar com rascunho preenchido"
+   },
+   {
+    "file": "src/components/compras/__tests__/rascunhoSolicitacao.test.ts",
+    "name": "avisa o navegador na navegacao fora com rascunho"
+   },
+   {
+    "file": "src/components/compras/__tests__/rascunhoSolicitacao.test.ts",
+    "name": "oferece descartar o rascunho explicitamente"
+   },
+   {
+    "file": "src/components/compras/__tests__/rascunhoSolicitacao.test.ts",
+    "name": "o selo RASCUNHO usa estado reativo, nao leitura direta do localStorage"
    },
    {
     "file": "src/components/compras/__tests__/riskHeatMapSemGeopolitico.test.tsx",
@@ -70204,6 +70353,10 @@
    },
    {
     "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
+    "name": "deleteCotacao com FK de pedido (23503) avisa em PT-BR em vez do texto cru do Postgres"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
     "name": "selectCotacao recusada pelo RLS retorna false, nao anuncia vencedor e nao grava auditoria"
    },
    {
@@ -70225,6 +70378,22 @@
    {
     "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
     "name": "createCotacao com erro do banco retorna null e nao anuncia sucesso"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx",
+    "name": "useCotacoesComPedido"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx",
+    "name": "agrupa os numeros dos pedidos por cotacao, filtrando por empresa e pelas cotacoes exibidas"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx",
+    "name": "nao consulta sem cotacoes"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx",
+    "name": "expoe erro quando a consulta falha"
    },
    {
     "file": "src/features/documentos/__tests__/nomeArquivoFiscal.test.ts",
@@ -70361,6 +70530,22 @@
    {
     "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
     "name": "sem host do app, absoluta do mesmo dominio nao e confundida com interna"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "idsDoMesmoCaminho"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "junta ids repetidos do mesmo caminho, inclusive absoluta do proprio host"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "ignora outros caminhos e URLs bloqueadas"
+   },
+   {
+    "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
+    "name": "devolve null quando nao ha recorte possivel"
    },
    {
     "file": "src/features/layout/__tests__/menuMobile.test.tsx",
@@ -72821,6 +73006,22 @@
    {
     "file": "src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx",
     "name": "sinaliza recorte quando alguma consulta bate o teto de linhas"
+   },
+   {
+    "file": "src/hooks/__tests__/useFlashHighlight.test.ts",
+    "name": "useFlashHighlight"
+   },
+   {
+    "file": "src/hooks/__tests__/useFlashHighlight.test.ts",
+    "name": "nao destaca o valor da primeira renderizacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useFlashHighlight.test.ts",
+    "name": "destaca por 1,5 s quando o valor muda"
+   },
+   {
+    "file": "src/hooks/__tests__/useFlashHighlight.test.ts",
+    "name": "nao fica preso quando o valor muda de novo durante o destaque"
    },
    {
     "file": "src/hooks/__tests__/useFornecedorCategorias.test.tsx",
@@ -77060,6 +77261,14 @@
    },
    {
     "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
+    "name": "reconhece o 23505 de fornecedor pela coluna do Key (tenant_id, coluna) quando o nome do indice some"
+   },
+   {
+    "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
+    "name": "nao reconhece mais os nomes globais antigos, removidos pela migration 20261126180000"
+   },
+   {
+    "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
     "name": "cai na mensagem generica em 23505 de constraint desconhecida"
    },
    {
@@ -77069,6 +77278,14 @@
    {
     "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
     "name": "traduz 23505 de cost_centers_code_key com o codigo informado"
+   },
+   {
+    "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
+    "name": "traduz o 23505 do indice real por empresa (tenant_id, code) com mensagem de codigo ja existente na empresa"
+   },
+   {
+    "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
+    "name": "nao afirma que o codigo e unico no sistema inteiro"
    },
    {
     "file": "src/lib/__tests__/unicidadeCadastro.test.ts",
@@ -79484,11 +79701,23 @@
    },
    {
     "file": "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
-    "name": "ConfiguracoesCentroCusto · codigo unico (VAL-09)"
+    "name": "ConfiguracoesCentroCusto · codigo unico por empresa"
    },
    {
     "file": "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
-    "name": "barra o codigo ja usado e diz qual centro de custo o usa"
+    "name": "barra o codigo ja usado na mesma empresa e diz qual centro de custo o usa"
+   },
+   {
+    "file": "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
+    "name": "nao barra o mesmo codigo quando ele pertence a outra empresa do grupo"
+   },
+   {
+    "file": "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
+    "name": "a edicao nao se auto-bloqueia pelo proprio codigo e filtra pelo tenant do registro"
+   },
+   {
+    "file": "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
+    "name": "a edicao barra o codigo que ja e de outro centro da mesma empresa"
    },
    {
     "file": "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
@@ -79521,6 +79750,38 @@
    {
     "file": "src/pages/configuracoes/__tests__/saldoCentroCusto.test.ts",
     "name": "teto zerado na RPC conta como sem orcamento, mesmo com has_budget true"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+    "name": "motivoBloqueioCotacao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+    "name": "libera cotacao nao selecionada em solicitacao ainda em cotacao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+    "name": "bloqueia a cotacao selecionada (preco congelado)"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+    "name": "bloqueia toda cotacao quando a solicitacao ja virou pedido"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+    "name": "bloqueia a cotacao ligada a pedido, mesmo nao selecionada e com a solicitacao ainda aberta"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+    "name": "lista vazia de pedidos nao bloqueia"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+    "name": "mensagemExclusaoCotacaoComPedido"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+    "name": "traduz a FK de pedido (23503) e ignora outros erros"
    },
    {
     "file": "src/pages/cotacao/__tests__/cotacaoComparadores.test.ts",
@@ -96100,6 +96361,7 @@
      ],
      "interno": [
       "compara:src/features/layout/components/RealNotificationCenter.tsx",
+      "compara:src/features/layout/destinoNotificacao.ts",
       "escreve:src/features/layout/destinoNotificacao.ts"
      ],
      "externo": [
@@ -110720,7 +110982,7 @@
   },
   "src/components/atoms/EliteImage.tsx": {
    "path": "src/components/atoms/EliteImage.tsx",
-   "lines": 66,
+   "lines": 75,
    "exports": [
     "const EliteImage"
    ]
@@ -110730,6 +110992,16 @@
    "lines": 43,
    "exports": [
     "const PreloadLink"
+   ]
+  },
+  "src/components/atoms/__tests__/EliteImage.fallback.test.tsx": {
+   "path": "src/components/atoms/__tests__/EliteImage.fallback.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "EliteImage",
+    "mostra o fallback do dominio quando o pre-carregamento falha",
+    "mantem a mensagem padrao quando nao ha fallback proprio"
    ]
   },
   "src/components/auditoria/AuditIntegrityPanel.tsx": {
@@ -110777,7 +111049,7 @@
   },
   "src/components/auditoria/SecurityDefinerPanel.tsx": {
    "path": "src/components/auditoria/SecurityDefinerPanel.tsx",
-   "lines": 270,
+   "lines": 288,
    "exports": [
     "const SecurityDefinerPanel"
    ],
@@ -110822,7 +111094,7 @@
   },
   "src/components/auditoria/securityDefinerDrift.ts": {
    "path": "src/components/auditoria/securityDefinerDrift.ts",
-   "lines": 130,
+   "lines": 145,
    "exports": [
     "interface BaselineRow",
     "interface ScanRunRow",
@@ -110834,7 +111106,8 @@
     "function resumoUltimaVarredura",
     "interface ResumoBaseline",
     "function resumoBaseline",
-    "function filtrarBaseline"
+    "function filtrarBaseline",
+    "function scoreConformidadeDrift"
    ],
    "enums": [
     {
@@ -110844,9 +111117,17 @@
    ],
    "rule_comments": [
     "* Regras puras do inventario de funcoes com permissao elevada (SECURITY DEFINER).",
-    "* Funcao com permissao elevada que ninguem aprovou e' o caso grave: ela roda"
+    "* Funcao com permissao elevada que ninguem aprovou e' o caso grave: ela roda",
+    "orfa (2 pontos): a primeira e' superficie de ataque nova, a segunda e' apenas"
    ],
-   "doc": "Regras puras do inventario de funcoes com permissao elevada (SECURITY DEFINER). A tabela public.security_definer_baseline guarda o que foi aprovado; a funcao public.scan_security_definer_drift() compara com o schema, grava a execucao em health_scan_runs e abre alerta em system_alerts quando divergem …"
+   "doc": "Regras puras do inventario de funcoes com permissao elevada (SECURITY DEFINER). A tabela public.security_definer_baseline guarda o que foi aprovado; a funcao public.scan_security_definer_drift() compara com o schema, grava a execucao em health_scan_runs e abre alerta em system_alerts quando divergem …",
+   "calc_fns": [
+    {
+     "name": "scoreConformidadeDrift",
+     "params": "r: { added: number; removed: number } | null",
+     "body": "if (!r) return null; const perda = Math.max(0, r.added) * 6 + Math.max(0, r.removed) * 2; return Math.max(0, Math.min(100, 100 - perda));"
+    }
+   ]
   },
   "src/components/auditoria/__tests__/auditIntegrityPanel.test.tsx": {
    "path": "src/components/auditoria/__tests__/auditIntegrityPanel.test.tsx",
@@ -110862,7 +111143,7 @@
   },
   "src/components/auditoria/__tests__/securityDefinerDrift.test.ts": {
    "path": "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
-   "lines": 169,
+   "lines": 188,
    "is_test": true,
    "tests": [
     "semSchema",
@@ -110887,12 +111168,17 @@
     "busca por nome, assinatura, aprovador e justificativa",
     "ignora caixa e espaco em volta",
     "busca vazia devolve tudo",
-    "termo sem resultado devolve lista vazia, nao a lista toda"
+    "termo sem resultado devolve lista vazia, nao a lista toda",
+    "scoreConformidadeDrift",
+    "devolve null quando a varredura nunca rodou",
+    "devolve 100 quando o inventario bate com o banco",
+    "funcao sem aprovacao pesa mais que aprovacao orfa",
+    "nao desce abaixo de 0"
    ]
   },
   "src/components/compras/AISupplierSuggestion.tsx": {
    "path": "src/components/compras/AISupplierSuggestion.tsx",
-   "lines": 186,
+   "lines": 190,
    "exports": [
     "const AISupplierSuggestion"
    ],
@@ -111368,10 +111654,11 @@
   },
   "src/components/compras/CotacaoManualModal.tsx": {
    "path": "src/components/compras/CotacaoManualModal.tsx",
-   "lines": 308,
+   "lines": 347,
    "exports": [
     "const CONDICAO_PAGAMENTO_ROTULOS",
     "interface ManualCotacaoData",
+    "interface CotacaoEmEdicao",
     "const CotacaoManualModal"
    ],
    "errors": [
@@ -112179,7 +112466,7 @@
   },
   "src/components/compras/NovaSolicitacaoModal.tsx": {
    "path": "src/components/compras/NovaSolicitacaoModal.tsx",
-   "lines": 687,
+   "lines": 727,
    "exports": [
     "interface AvisoAnexosNaoEnviados",
     "const resumoAnexosNaoEnviados",
@@ -112720,14 +113007,17 @@
   },
   "src/components/compras/RankingCotacoes.tsx": {
    "path": "src/components/compras/RankingCotacoes.tsx",
-   "lines": 418,
+   "lines": 461,
    "exports": [
     "const RankingCotacoes"
+   ],
+   "rule_comments": [
+    "Sem `acoes` o comparativo nao mostra Editar/Excluir (somente leitura). */"
    ],
    "calc_fns": [
     {
      "name": "RankingCotacoes",
-     "params": "{ cotacoes, quantidade, onSelecionar, selecionado }: RankingCotacoesProps",
+     "params": "{ cotacoes, quantidade, onSelecionar, selecionado, acoes }: RankingCotacoesProps",
      "body": "const [weights, setWeights] = useState<ScoreWeights>({ preco: 60, prazo: 20, estoque: 20 }); const [justificativa, setJustificativa] = useState(\"\"); const [showJustifyModal, setShowJustifyModal] = useState(false); const [pendingSelectionId, setPendingSelectionId] = useState<string | null>(null); const confirmSelection = () => { if (pendingSelectionId) { onSelecionar(pendingSelectionId, justificativa); setShowJustifyModal(false); setPendingSelectionId(null); setJustificativa(\"\"); } }; const handl …"
     }
    ],
@@ -113780,6 +114070,20 @@
     "o chamador repassa condicao, validade e observacoes para createCotacao"
    ]
   },
+  "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx": {
+   "path": "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx",
+   "lines": 124,
+   "is_test": true,
+   "tests": [
+    "CotacaoManualModal em modo edicao",
+    "sem cotacao o titulo e de cotacao nova e o formulario vem vazio",
+    "com cotacao preenche o formulario e devolve os campos editados",
+    "condicao de texto livre fora da lista e preservada em vez de virar ",
+    "RankingCotacoes: Editar e Excluir",
+    "sem acoes nao mostra os botoes",
+    "chama os callbacks com o id e desabilita com explicacao quando bloqueada"
+   ]
+  },
   "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx": {
    "path": "src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx",
    "lines": 142,
@@ -114220,6 +114524,18 @@
     "Step2Specifications - personalizacao vem do PIM",
     "sem produto escolhido nao lista personalizacao",
     "escolher o produto do PIM mostra as opcoes com preco por faixa"
+   ]
+  },
+  "src/components/compras/__tests__/rascunhoSolicitacao.test.ts": {
+   "path": "src/components/compras/__tests__/rascunhoSolicitacao.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "NovaSolicitacaoModal - rascunho protegido",
+    "pede confirmacao antes de fechar com rascunho preenchido",
+    "avisa o navegador na navegacao fora com rascunho",
+    "oferece descartar o rascunho explicitamente",
+    "o selo RASCUNHO usa estado reativo, nao leitura direta do localStorage"
    ]
   },
   "src/components/compras/__tests__/riskHeatMapSemGeopolitico.test.tsx": {
@@ -116135,7 +116451,7 @@
   },
   "src/components/licitacoes/ReverseAuctionRoom.tsx": {
    "path": "src/components/licitacoes/ReverseAuctionRoom.tsx",
-   "lines": 428,
+   "lines": 432,
    "exports": [
     "interface FornecedorHabilitado",
     "interface ResultadoValidacaoLance",
@@ -117995,11 +118311,6 @@
     }
    ]
   },
-  "src/components/ui/status-indicators.tsx": {
-   "path": "src/components/ui/status-indicators.tsx",
-   "lines": 15,
-   "doc": "Barrel re-export for backward compatibility"
-  },
   "src/components/ui/switch.tsx": {
    "path": "src/components/ui/switch.tsx",
    "lines": 28
@@ -118980,15 +119291,16 @@
   },
   "src/features/cotacoes/index.ts": {
    "path": "src/features/cotacoes/index.ts",
-   "lines": 2
+   "lines": 3
   },
   "src/features/cotacoes/hooks/useCotacoes.ts": {
    "path": "src/features/cotacoes/hooks/useCotacoes.ts",
-   "lines": 282,
+   "lines": 296,
    "exports": [
     "type Cotacao",
     "interface CreateCotacaoInput",
     "interface CotacaoFilters",
+    "function mensagemExclusaoCotacaoComPedido",
     "function useCotacoes"
    ],
    "tables": [
@@ -119062,7 +119374,6 @@
     "Cotação expirada: renove a validade com o fornecedor antes de selecionar.",
     "Erro ao adicionar cotação: ",
     "Erro ao atualizar: ",
-    "Erro ao excluir: ",
     "Erro ao selecionar: ",
     "Nada foi excluído: cotação inexistente ou sem permissão.",
     "Nada foi gravado: cotação inexistente ou sem permissão.",
@@ -119089,9 +119400,33 @@
     "useCotacoes"
    ]
   },
+  "src/features/cotacoes/hooks/useCotacoesComPedido.ts": {
+   "path": "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
+   "lines": 42,
+   "exports": [
+    "function useCotacoesComPedido"
+   ],
+   "tables": [
+    {
+     "table": "pedidos",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "pedidos": [
+     "cotacao_id",
+     "id",
+     "numero",
+     "organization_id"
+    ]
+   },
+   "hooks": [
+    "useCotacoesComPedido"
+   ]
+  },
   "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx": {
    "path": "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
-   "lines": 248,
+   "lines": 263,
    "is_test": true,
    "doc": "TST-06 (etapa 282): o caminho de ESCRITA de useCotacoes nunca era exercitado. O RLS filtra a linha em silencio (0 linhas, sem erro), entao updateCotacao, selectCotacao e deleteCotacao comemoravam sucesso sem gravar nada - e no caso da selecao a solicitacao ficava com a vencedora antiga desmarcada e …",
    "tests": [
@@ -119099,12 +119434,24 @@
     "updateCotacao com 0 linhas afetadas retorna false e nao anuncia sucesso",
     "updateCotacao com a linha gravada continua retornando true",
     "deleteCotacao com 0 linhas afetadas retorna false e nao anuncia sucesso",
+    "deleteCotacao com FK de pedido (23503) avisa em PT-BR em vez do texto cru do Postgres",
     "selectCotacao recusada pelo RLS retorna false, nao anuncia vencedor e nao grava auditoria",
     "selectCotacao recusa cotacao expirada pelo cron sem tocar no banco",
     "selectCotacao grava a vencedora com status aprovada e desmarca as outras da solicitacao",
     "selectCotacao com workflow de alcada pendente nao anuncia aprovacao da solicitacao",
     "createCotacao grava o total calculado e o escopo da organizacao",
     "createCotacao com erro do banco retorna null e nao anuncia sucesso"
+   ]
+  },
+  "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx": {
+   "path": "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "useCotacoesComPedido",
+    "agrupa os numeros dos pedidos por cotacao, filtrando por empresa e pelas cotacoes exibidas",
+    "nao consulta sem cotacoes",
+    "expoe erro quando a consulta falha"
    ]
   },
   "src/features/documentos/nomeArquivoFiscal.ts": {
@@ -119179,9 +119526,10 @@
   },
   "src/features/layout/destinoNotificacao.ts": {
    "path": "src/features/layout/destinoNotificacao.ts",
-   "lines": 69,
+   "lines": 102,
    "exports": [
     "type DestinoNotificacao",
+    "function idsDoMesmoCaminho",
     "function resolverDestinoNotificacao"
    ],
    "status_values": [
@@ -119229,10 +119577,16 @@
      "field": "tipo",
      "value": "bloqueado",
      "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "interno",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
-    "* Decide para onde o botão de link de uma notificação deve levar."
+    "* Decide para onde o botão de link de uma notificação deve levar.",
+    "* Devolve `null` quando há mais de `limite` ids distintos: nesse caso o recorte"
    ],
    "percents": [
     "* seja: 100% dos links de notificação do sistema estavam mortos, sem aviso."
@@ -119277,7 +119631,7 @@
   },
   "src/features/layout/__tests__/destinoNotificacao.test.ts": {
    "path": "src/features/layout/__tests__/destinoNotificacao.test.ts",
-   "lines": 63,
+   "lines": 92,
    "is_test": true,
    "params": [
     {
@@ -119294,7 +119648,11 @@
     "protocolo perigoso continua bloqueado",
     "URL relativa de protocolo (//host) nao passa por interna",
     "texto que nao e caminho nem URL e bloqueado, nao navegado",
-    "sem host do app, absoluta do mesmo dominio nao e confundida com interna"
+    "sem host do app, absoluta do mesmo dominio nao e confundida com interna",
+    "idsDoMesmoCaminho",
+    "junta ids repetidos do mesmo caminho, inclusive absoluta do proprio host",
+    "ignora outros caminhos e URLs bloqueadas",
+    "devolve null quando nao ha recorte possivel"
    ]
   },
   "src/features/layout/__tests__/menuMobile.test.tsx": {
@@ -120209,7 +120567,7 @@
   },
   "src/features/pedidos/hooks/usePedidos.ts": {
    "path": "src/features/pedidos/hooks/usePedidos.ts",
-   "lines": 530,
+   "lines": 535,
    "exports": [
     "type Pedido",
     "type PedidoItem",
@@ -125780,6 +126138,17 @@
     "sinaliza recorte quando alguma consulta bate o teto de linhas"
    ]
   },
+  "src/hooks/__tests__/useFlashHighlight.test.ts": {
+   "path": "src/hooks/__tests__/useFlashHighlight.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "useFlashHighlight",
+    "nao destaca o valor da primeira renderizacao",
+    "destaca por 1,5 s quando o valor muda",
+    "nao fica preso quando o valor muda de novo durante o destaque"
+   ]
+  },
   "src/hooks/__tests__/useFornecedorCategorias.test.tsx": {
    "path": "src/hooks/__tests__/useFornecedorCategorias.test.tsx",
    "lines": 94,
@@ -127389,7 +127758,7 @@
   },
   "src/lib/unicidadeCadastro.ts": {
    "path": "src/lib/unicidadeCadastro.ts",
-   "lines": 106,
+   "lines": 109,
    "exports": [
     "function somenteDigitos",
     "const MENSAGEM_CHAVE_DUPLICADA",
@@ -127401,9 +127770,9 @@
     "function mensagemExclusaoCentroCusto"
    ],
    "rule_comments": [
-    "usada na pre-checagem e (b) a traducao do 23505 em frase de negocio."
+    "frase de negocio."
    ],
-   "doc": "`fornecedores.cnpj`, `fornecedores.codigo` e `cost_centers.code` sao UNIQUE globais no banco - nao incluem a empresa (tenant). Quando a segunda empresa usa o mesmo valor, o Postgres devolve 23505 citando um registro que a RLS esconde dela, entao o erro cru nao diz nada ao usuario. Aqui ficam (a) a n …"
+   "doc": "`fornecedores.cnpj`, `fornecedores.codigo` e `cost_centers.code` sao unicos POR EMPRESA no banco (indices `uq_fornecedores_tenant_cnpj`, `uq_fornecedores_tenant_codigo` e `uq_cost_centers_tenant_code`, todos `(tenant_id, coluna)`; as constraints globais `*_key` foram removidas pela migration 2026112 …"
   },
   "src/lib/utils.ts": {
    "path": "src/lib/utils.ts",
@@ -128681,7 +129050,7 @@
   },
   "src/lib/__tests__/unicidadeCadastro.test.ts": {
    "path": "src/lib/__tests__/unicidadeCadastro.test.ts",
-   "lines": 114,
+   "lines": 152,
    "is_test": true,
    "tests": [
     "unicidadeCadastro (VAL-09)",
@@ -128689,9 +129058,13 @@
     "cita o fornecedor dono do CNPJ quando o nome e conhecido",
     "explica o codigo de centro de custo com e sem o nome do dono",
     "traduz 23505 de CNPJ e de codigo de fornecedor sem vazar o texto do Postgres",
+    "reconhece o 23505 de fornecedor pela coluna do Key (tenant_id, coluna) quando o nome do indice some",
+    "nao reconhece mais os nomes globais antigos, removidos pela migration 20261126180000",
     "cai na mensagem generica em 23505 de constraint desconhecida",
     "nao intercepta erro que nao e de unicidade",
     "traduz 23505 de cost_centers_code_key com o codigo informado",
+    "traduz o 23505 do indice real por empresa (tenant_id, code) com mensagem de codigo ja existente na empresa",
+    "nao afirma que o codigo e unico no sistema inteiro",
     "mensagemCnpjJaCadastrado - escopo de empresa (QA J9-04)",
     "nao afirma que o CNPJ e unico no sistema inteiro",
     "diz que o limite e desta empresa, nos dois formatos",
@@ -131138,7 +131511,7 @@
   },
   "src/pages/auth/Auth.tsx": {
    "path": "src/pages/auth/Auth.tsx",
-   "lines": 599,
+   "lines": 621,
    "exports": [
     "const NovaSenhaPage",
     "default Auth"
@@ -131460,7 +131833,7 @@
   },
   "src/pages/catalogo-produtos/CatalogoProdutos.tsx": {
    "path": "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
-   "lines": 327,
+   "lines": 334,
    "exports": [
     "default CatalogoProdutos"
    ],
@@ -131495,7 +131868,7 @@
   },
   "src/pages/catalogo-spot/SpotCatalogTab.tsx": {
    "path": "src/pages/catalogo-spot/SpotCatalogTab.tsx",
-   "lines": 287,
+   "lines": 289,
    "exports": [
     "interface SpotCatalogTabProps",
     "const SpotCatalogTab"
@@ -132593,7 +132966,7 @@
   },
   "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx": {
    "path": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
-   "lines": 433,
+   "lines": 438,
    "exports": [
     "type SaldoDoCentroCusto",
     "const saldoExibidoDoCentroCusto",
@@ -132706,11 +133079,14 @@
   },
   "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx": {
    "path": "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
-   "lines": 129,
+   "lines": 197,
    "is_test": true,
    "tests": [
-    "ConfiguracoesCentroCusto · codigo unico (VAL-09)",
-    "barra o codigo ja usado e diz qual centro de custo o usa",
+    "ConfiguracoesCentroCusto · codigo unico por empresa",
+    "barra o codigo ja usado na mesma empresa e diz qual centro de custo o usa",
+    "nao barra o mesmo codigo quando ele pertence a outra empresa do grupo",
+    "a edicao nao se auto-bloqueia pelo proprio codigo e filtra pelo tenant do registro",
+    "a edicao barra o codigo que ja e de outro centro da mesma empresa",
     "traduz o 23505 quando o codigo existe em outra empresa",
     "cria o centro de custo quando o codigo esta livre"
    ]
@@ -132730,7 +133106,7 @@
   },
   "src/pages/contratos/Contratos.tsx": {
    "path": "src/pages/contratos/Contratos.tsx",
-   "lines": 303,
+   "lines": 313,
    "exports": [
     "function Contratos"
    ],
@@ -132750,12 +133126,17 @@
      "field": "status",
      "value": "active",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
     }
    ]
   },
   "src/pages/cotacao/Cotacao.tsx": {
    "path": "src/pages/cotacao/Cotacao.tsx",
-   "lines": 654,
+   "lines": 754,
    "exports": [
     "interface ResumoFollowUpCotacao",
     "function resumoFollowUpDaCotacao"
@@ -132778,6 +133159,7 @@
     "coordinator"
    ],
    "rule_comments": [
+    "deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu.",
     "a oferta era parcial (saldo/lote minimo) e o comparativo passava",
     "insert voltou erro/permissao negada (createCotacao -> null)."
    ],
@@ -132800,7 +133182,7 @@
   },
   "src/pages/cotacao/cotacaoHelpers.ts": {
    "path": "src/pages/cotacao/cotacaoHelpers.ts",
-   "lines": 334,
+   "lines": 361,
    "exports": [
     "interface QuoteAnalysis",
     "function buildQuoteAnalysis",
@@ -132808,6 +133190,7 @@
     "interface LegacyFornecedor",
     "function adaptFornecedoresToLegacy",
     "const STATUS_COTACAO_EXPIRADA",
+    "function motivoBloqueioCotacao",
     "const DIAS_VALIDADE_RENOVACAO",
     "function separarCotacoesExpiradas",
     "function validadeSugeridaRenovacao",
@@ -132888,7 +133271,8 @@
     }
    ],
    "rule_comments": [
-    "risco/prazo: so calcula o que os dados das cotacoes permitem afirmar."
+    "risco/prazo: so calcula o que os dados das cotacoes permitem afirmar.",
+    "* Por que a cotacao nao pode ser editada nem excluida, ou `null` se pode. O preco"
    ]
   },
   "src/pages/cotacao/followUpManual.ts": {
@@ -132921,6 +133305,21 @@
     "nao pode ser importado pelo bundle do front.",
     "(o front nao pode gravar notificacao de outro usuario).",
     "criou notificacao e nao pode carimbar envio que nao aconteceu."
+   ]
+  },
+  "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts": {
+   "path": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "tests": [
+    "motivoBloqueioCotacao",
+    "libera cotacao nao selecionada em solicitacao ainda em cotacao",
+    "bloqueia a cotacao selecionada (preco congelado)",
+    "bloqueia toda cotacao quando a solicitacao ja virou pedido",
+    "bloqueia a cotacao ligada a pedido, mesmo nao selecionada e com a solicitacao ainda aberta",
+    "lista vazia de pedidos nao bloqueia",
+    "mensagemExclusaoCotacaoComPedido",
+    "traduz a FK de pedido (23503) e ignora outros erros"
    ]
   },
   "src/pages/cotacao/__tests__/cotacaoComparadores.test.ts": {
@@ -133007,7 +133406,7 @@
   },
   "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx": {
    "path": "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
-   "lines": 151,
+   "lines": 152,
    "is_test": true,
    "rule_comments": [
     "`quantidade: solicitacao.quantidade`. Com oferta parcial (saldo/lote minimo)"
@@ -133020,7 +133419,7 @@
   },
   "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx": {
    "path": "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx",
-   "lines": 222,
+   "lines": 223,
    "is_test": true,
    "routes": [
     {
@@ -133860,7 +134259,7 @@
   },
   "src/pages/fornecedores/Fornecedores.tsx": {
    "path": "src/pages/fornecedores/Fornecedores.tsx",
-   "lines": 437,
+   "lines": 455,
    "exports": [
     "default Fornecedores"
    ],
@@ -135210,7 +135609,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 577,
+   "lines": 636,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -135278,7 +135677,18 @@
     }
    ],
    "rule_comments": [
-    "* Monta o historico apenas com o que esta gravado: o follow-up do agendador na"
+    "O SLAStatus e o unico com dado real no dominio (prazo de entrega do pedido).",
+    "* Monta o historico apenas com o que esta gravado: o follow-up do agendador na",
+    "Prazo de entrega: data_entrega so e preenchida quando o pedido chega (ver",
+    "usePedidos.updateStatus). Ate la, o prazo util e data_previsao comparada com",
+    "hoje. Pedido sem previsao nao tem prazo a exibir."
+   ],
+   "calc_fns": [
+    {
+     "name": "calcularPrazo",
+     "params": "pedido: Pedido,",
+     "body": "diasRestantes: number; totalDays: number; entregue: boolean"
+    }
    ],
    "pagination": [
     "1"
@@ -135286,7 +135696,7 @@
   },
   "src/pages/pedidos/Pedidos.tsx": {
    "path": "src/pages/pedidos/Pedidos.tsx",
-   "lines": 452,
+   "lines": 496,
    "exports": [
     "default Pedidos"
    ],
@@ -135297,7 +135707,8 @@
     }
    ],
    "rule_comments": [
-    "pagina ja' baixada, entao escolher \"Entregue\" com 3 paginas mostrava apenas"
+    "pagina ja' baixada, entao escolher \"Entregue\" com 3 paginas mostrava apenas",
+    "O pedido aberto por notificação não pode desaparecer por causa de um filtro"
    ]
   },
   "src/pages/pedidos/PedidosKPIs.tsx": {
@@ -136430,7 +136841,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 593,
+   "lines": 599,
    "exports": [
     "default Solicitacoes"
    ],
@@ -147483,10 +147894,184 @@
   }
  },
  "git": {
-  "sha": "d89c44d3779a4cbb5b29c96992424c97e91b4605",
+  "sha": "d2c7b48f2cf46def4c19419a443083ba2a598e64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "d2c7b48",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(auditoria): nota de conformidade no painel de SECURITY DEFINER (#950)",
+    "files": [
+     "src/components/auditoria/SecurityDefinerPanel.tsx",
+     "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
+     "src/components/auditoria/securityDefinerDrift.ts"
+    ]
+   },
+   {
+    "sha": "4d3c46b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(compras): sugestao de fornecedor mostra o match com barra de confianca (#949)",
+    "files": [
+     "src/components/compras/AISupplierSuggestion.tsx"
+    ]
+   },
+   {
+    "sha": "de0abf7",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(qa): classificar orfaos de hooks e libs (#947)",
+    "files": [
+     "docs/pendencias/_indice.md",
+     "docs/qa/orfaos-hooks-lib.md"
+    ]
+   },
+   {
+    "sha": "e9126d8",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(solicitacoes): proteger e permitir descartar o rascunho (#946)",
+    "files": [
+     "src/components/compras/NovaSolicitacaoModal.tsx",
+     "src/components/compras/__tests__/rascunhoSolicitacao.test.ts"
+    ]
+   },
+   {
+    "sha": "388a4fa",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(leilao): destacar o melhor lance quando ele muda ao vivo (#945)",
+    "files": [
+     "src/components/licitacoes/ReverseAuctionRoom.tsx",
+     "src/hooks/__tests__/useFlashHighlight.test.ts"
+    ]
+   },
+   {
+    "sha": "5660928",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(qa): classifica os 12 orfaos da etapa 274 (#944)",
+    "files": [
+     "docs/pendencias/_indice.md",
+     "docs/qa/orfaos-classificacao.md"
+    ]
+   },
+   {
+    "sha": "f9789e7",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(catalogo): liga EliteImage com fallback nas vitrines de produto (#943)",
+    "files": [
+     "docs/qa/baseline-orfaos-componentes.json",
+     "src/components/atoms/EliteImage.tsx",
+     "src/components/atoms/__tests__/EliteImage.fallback.test.tsx",
+     "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+     "src/pages/catalogo-spot/SpotCatalogTab.tsx"
+    ]
+   },
+   {
+    "sha": "00d20a1",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(cotacao): bloquear exclusão de cotação com pedido ligado (#942)",
+    "files": [
+     "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
+     "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx",
+     "src/features/cotacoes/hooks/useCotacoes.ts",
+     "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
+     "src/features/cotacoes/index.ts",
+     "src/pages/cotacao/Cotacao.tsx",
+     "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+     "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
+     "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx",
+     "src/pages/cotacao/cotacaoHelpers.ts"
+    ]
+   },
+   {
+    "sha": "845a57a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(pedidos): mostra prazo de entrega com SLAStatus no detalhe do pedido (#941)",
+    "files": [
+     "docs/qa/baseline-orfaos-componentes.json",
+     "src/components/ui/status-indicators.tsx",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx"
+    ]
+   },
+   {
+    "sha": "dca80c5",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(auth): liga PasswordStrengthIndicator na definicao de nova senha (#940)",
+    "files": [
+     "docs/qa/baseline-orfaos-componentes.json",
+     "src/pages/auth/Auth.tsx"
+    ]
+   },
+   {
+    "sha": "2de8b1b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(compras): liga HistoricoComprasModal e OrderPreviewModal e fecha 2 pendencias do indice (#937)",
+    "files": [
+     "docs/pendencias/_indice.md",
+     "docs/qa/baseline-orfaos-componentes.json",
+     "src/pages/fornecedores/Fornecedores.tsx",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx"
+    ]
+   },
+   {
+    "sha": "0964659",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(fornecedores): mensagem de código duplicado usa os índices reais (#939)",
+    "files": [
+     "src/lib/__tests__/unicidadeCadastro.test.ts",
+     "src/lib/unicidadeCadastro.ts"
+    ]
+   },
+   {
+    "sha": "fb65a4c",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(cotacao): editar e excluir cotação no comparativo (#938)",
+    "files": [
+     "src/components/compras/CotacaoManualModal.tsx",
+     "src/components/compras/RankingCotacoes.tsx",
+     "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx",
+     "src/pages/cotacao/Cotacao.tsx",
+     "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+     "src/pages/cotacao/cotacaoHelpers.ts"
+    ]
+   },
+   {
+    "sha": "caaa915",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(notificacoes): deep link de pedido, contrato e triagem + liga idsDoMesmoCaminho (#934)",
+    "files": [
+     "src/features/layout/__tests__/destinoNotificacao.test.ts",
+     "src/features/layout/destinoNotificacao.ts",
+     "src/features/pedidos/hooks/usePedidos.ts",
+     "src/pages/contratos/Contratos.tsx",
+     "src/pages/pedidos/Pedidos.tsx",
+     "src/pages/solicitacoes/Solicitacoes.tsx"
+    ]
+   },
+   {
+    "sha": "cc3af71",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(centro-custo): checa codigo duplicado so dentro da empresa (#936)",
+    "files": [
+     "src/lib/__tests__/unicidadeCadastro.test.ts",
+     "src/lib/unicidadeCadastro.ts",
+     "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+     "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx"
+    ]
+   },
    {
     "sha": "d89c44d",
     "date": "2026-12-07",
@@ -147694,310 +148279,87 @@
      "src/lib/categoriasCadastro.ts",
      "src/pages/fornecedores/Fornecedores.tsx"
     ]
-   },
-   {
-    "sha": "096a30d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(centro-custo): extrato de budget_transactions e exclusao com mensagem clara (#904)",
-    "files": [
-     "src/lib/__tests__/unicidadeCadastro.test.ts",
-     "src/lib/unicidadeCadastro.ts",
-     "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
-     "src/pages/configuracoes/ExtratoCentroCustoDialog.tsx",
-     "src/pages/configuracoes/__tests__/centroCustoExtratoExclusao.test.tsx"
-    ]
-   },
-   {
-    "sha": "306017e",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard-executivo): troca numeros inventados por calculo dos pedidos reais (#902)",
-    "files": [
-     "src/components/compras/ExecutiveDashboard.tsx",
-     "src/components/compras/executive/ExecutiveChartsRow.tsx",
-     "src/components/compras/executive/ExecutiveDrillDownModal.tsx",
-     "src/components/compras/executive/ExecutiveTablesRow.tsx",
-     "src/components/compras/executive/__tests__/executiveDrillDownModal.test.tsx",
-     "src/components/compras/executive/executiveDashboardData.ts",
-     "src/hooks/__tests__/executiveDashboardDerive.test.ts",
-     "src/hooks/__tests__/useExecutiveDashboardData.dadosReais.test.tsx",
-     "src/hooks/executiveDashboardDerive.ts",
-     "src/hooks/useExecutiveDashboardData.ts"
-    ]
-   },
-   {
-    "sha": "6ef009f",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(sourcing): edicao real da matriz de Kraljic e CRUD do pipeline de sourcing (#903)",
-    "files": [
-     "src/components/compras/executive/CategoryStrategyDialog.tsx",
-     "src/components/compras/executive/KraljicMatrix.tsx",
-     "src/components/compras/executive/__tests__/KraljicMatrix.test.tsx",
-     "src/hooks/__tests__/useSourcingPipeline.test.tsx",
-     "src/hooks/useCategoryStrategies.ts",
-     "src/hooks/useSourcingPipeline.ts",
-     "src/lib/__tests__/kraljic.test.ts",
-     "src/lib/__tests__/sourcingPipeline.test.ts",
-     "src/lib/kraljic.ts",
-     "src/lib/sourcingPipeline.ts",
-     "src/pages/admin/SourcingPipeline.tsx",
-     "src/pages/admin/SourcingPipelineDialogs.tsx",
-     "src/pages/admin/__tests__/SourcingPipeline.crud.test.tsx",
-     "src/pages/admin/__tests__/SourcingPipeline.kpis.test.tsx"
-    ]
-   },
-   {
-    "sha": "824db72",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(contratos): multas e anexos com criar, editar, aplicar e excluir (#900)",
-    "files": [
-     "src/components/compras/ContractDetailsModal.tsx",
-     "src/components/compras/__tests__/contratoAbasItensDocs.test.tsx",
-     "src/components/compras/__tests__/contratoMultasAnexos.test.tsx",
-     "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx",
-     "src/components/compras/contract/ContractDetailsTabs.tsx",
-     "src/components/compras/contract/ContractPenaltiesTab.tsx",
-     "src/components/compras/contract/contractPenaltyActions.ts"
-    ]
-   },
-   {
-    "sha": "d845f45",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(integracoes): telas somente leitura de sessoes PunchOut e espelho SPOT (#899)",
-    "files": [
-     "src/pages/admin/PunchOutCatalogs.tsx",
-     "src/pages/admin/PunchOutSessionsPanel.tsx",
-     "src/pages/admin/__tests__/PunchOutSessionsPanel.test.tsx",
-     "src/pages/admin/__tests__/punchoutSessions.test.ts",
-     "src/pages/admin/punchoutSessions.ts",
-     "src/pages/catalogo-spot/CatalogoSpot.tsx",
-     "src/pages/catalogo-spot/SpotPedidosEspelhoPanel.tsx",
-     "src/pages/catalogo-spot/__tests__/SpotPedidosEspelhoPanel.test.tsx",
-     "src/pages/catalogo-spot/__tests__/spotPedidosEspelho.test.ts",
-     "src/pages/catalogo-spot/spotPedidosEspelho.ts"
-    ]
-   },
-   {
-    "sha": "46d6fae",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(xbz): telas de historico do pedido e auditoria das operacoes (#898)",
-    "files": [
-     "src/hooks/__tests__/useXbzAuditoria.test.ts",
-     "src/hooks/useXbzAuditoria.ts",
-     "src/pages/catalogo-xbz/CatalogoXbz.tsx",
-     "src/pages/catalogo-xbz/XbzAuditoriaTab.tsx",
-     "src/pages/catalogo-xbz/XbzEspelhoTab.tsx",
-     "src/pages/catalogo-xbz/XbzHistoricoPedidoDialog.tsx",
-     "src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts",
-     "src/pages/catalogo-xbz/xbzAuditoria.ts"
-    ]
-   },
-   {
-    "sha": "5869e08",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(estoque): extrato de movimentações na tela de gestão de estoque (#884)",
-    "files": [
-     "src/hooks/__tests__/useMovimentacoesEstoque.test.tsx",
-     "src/hooks/useEstoque.ts",
-     "src/pages/estoque/GestaoEstoque.tsx",
-     "src/pages/estoque/__tests__/gestaoEstoqueFiltros.test.tsx"
-    ]
-   },
-   {
-    "sha": "f185842",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(sourcing): comprador registra a proposta do fornecedor convidado no RFx (#896)",
-    "files": [
-     "src/hooks/__tests__/useSourcingWorkflow.registrarProposta.test.tsx",
-     "src/hooks/useSourcingWorkflow.ts",
-     "src/pages/sourcing/RFxDetails.tsx",
-     "src/pages/sourcing/RegistrarPropostaDialog.tsx",
-     "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx"
-    ]
-   },
-   {
-    "sha": "a050602",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ui): remove botoes sem acao e liga os que tem backend (#895)",
-    "files": [
-     "src/components/compras/IAAdvisor.tsx",
-     "src/components/compras/__tests__/iaAdvisorAcao.test.tsx",
-     "src/features/layout/components/SupplierChat.tsx",
-     "src/features/layout/components/chat/ChatArea.tsx",
-     "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
-     "src/features/layout/components/chat/__tests__/chatAreaEmoji.test.tsx",
-     "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
-     "src/pages/documentos/DocumentosFiscais.tsx",
-     "src/pages/documentos/__tests__/importarPdfBotao.test.tsx",
-     "src/pages/negociacao-ia/NegociacaoIA.tsx",
-     "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx"
-    ]
-   },
-   {
-    "sha": "54334bd",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(sourcing): registrar lance na sala de leilao e atualizar lista por polling (#894)",
-    "files": [
-     "src/hooks/__tests__/useSourcingWorkflow.test.tsx",
-     "src/hooks/useSourcingWorkflow.ts",
-     "src/pages/sourcing/AuctionRoom.tsx",
-     "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx"
-    ]
-   },
-   {
-    "sha": "165d81b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(solicitacoes): dar destino real aos botoes do card ou escondê-los (#893)",
-    "files": [
-     "src/components/compras/SolicitacaoCard.tsx",
-     "src/components/compras/__tests__/solicitacaoCardBotoesDestino.test.tsx"
-    ]
-   },
-   {
-    "sha": "6a9d472",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(historico): detalhamento por mes do fornecedor abria sempre vazio (#881)",
-    "files": [
-     "src/hooks/usePurchaseHistory.ts",
-     "src/pages/historico/HistoricoFornecedoresTab.tsx",
-     "src/pages/historico/HistoricoProdutosTab.tsx",
-     "src/pages/historico/__tests__/drilldownFilter.test.ts",
-     "src/pages/historico/drilldownFilter.ts"
-    ]
-   },
-   {
-    "sha": "a88bf56",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(qualificacao): registrar e exibir bloqueio de fornecedor (#889)",
-    "files": [
-     "src/hooks/useSupplierQualification.ts",
-     "src/lib/__tests__/qualificacaoBloqueio.test.ts",
-     "src/lib/qualificacaoBloqueio.ts",
-     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
-     "src/pages/qualificacao/__tests__/bloqueioFornecedor.test.tsx"
-    ]
-   },
-   {
-    "sha": "c419fcb",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(devolucoes): registrar e exibir NF de devolucao, rastreio e transportadora (#888)",
-    "files": [
-     "src/hooks/__tests__/useDevolucoes.rastreio.test.tsx",
-     "src/hooks/useDevolucoes.ts",
-     "src/lib/__tests__/devolucaoRastreio.test.ts",
-     "src/lib/devolucaoRastreio.ts",
-     "src/pages/devolucoes/DevolucaoRastreioSection.tsx",
-     "src/pages/devolucoes/DevolucoesModals.tsx",
-     "src/pages/devolucoes/__tests__/DevolucaoRastreioSection.test.tsx"
-    ]
-   },
-   {
-    "sha": "c6919e2",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(licitacao): nota e ranking das propostas na tela (#887)",
-    "files": [
-     "src/hooks/useLicitacoes.ts",
-     "src/pages/licitacoes/LicitacaoDetailDialog.tsx",
-     "src/pages/licitacoes/__tests__/LicitacaoDetailDialog.score.test.tsx",
-     "src/pages/licitacoes/__tests__/licitacaoScore.test.ts",
-     "src/pages/licitacoes/licitacaoScore.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/hooks/useLicitacoes.ts",
+    "docs/qa/baseline-orfaos-componentes.json",
+    4
+   ],
+   [
+    "docs/pendencias/_indice.md",
+    3
+   ],
+   [
+    "src/pages/cotacao/Cotacao.tsx",
+    3
+   ],
+   [
+    "src/pages/cotacao/cotacaoHelpers.ts",
+    3
+   ],
+   [
+    "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
     2
    ],
    [
-    "src/hooks/useSourcingWorkflow.ts",
+    "src/features/cotacoes/hooks/useCotacoes.ts",
     2
    ],
    [
-    "src/components/security/RateLimitDashboard.tsx",
+    "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
+    2
+   ],
+   [
+    "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
+    2
+   ],
+   [
+    "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx",
+    2
+   ],
+   [
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    2
+   ],
+   [
+    "src/pages/fornecedores/Fornecedores.tsx",
+    2
+   ],
+   [
+    "src/lib/__tests__/unicidadeCadastro.test.ts",
+    2
+   ],
+   [
+    "src/lib/unicidadeCadastro.ts",
+    2
+   ],
+   [
+    "src/pages/contratos/Contratos.tsx",
+    2
+   ],
+   [
+    "src/components/auditoria/SecurityDefinerPanel.tsx",
     1
    ],
    [
-    "src/components/security/__tests__/RateLimitDashboard.polling.test.tsx",
+    "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useSecurityLogs.rateLimitPolling.test.tsx",
+    "src/components/auditoria/securityDefinerDrift.ts",
     1
    ],
    [
-    "src/hooks/useSecurityLogs.ts",
+    "src/components/compras/AISupplierSuggestion.tsx",
     1
    ],
    [
-    "src/components/compras/ComparadorCotacoes.tsx",
+    "docs/qa/orfaos-hooks-lib.md",
     1
    ],
    [
-    "src/components/compras/__tests__/comparadorEscolhaSemInventar.test.tsx",
-    1
-   ],
-   [
-    "src/pages/recompra/RecompraInteligente.tsx",
-    1
-   ],
-   [
-    "src/pages/recompra/__tests__/recompraComprasNoHistorico.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/guided-buying-ai/contexto_fornecedores.ts",
-    1
-   ],
-   [
-    "supabase/functions/guided-buying-ai/contexto_fornecedores_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/guided-buying-ai/index.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useLicitacoes.exclusao.test.tsx",
-    1
-   ],
-   [
-    "src/pages/licitacoes/Licitacoes.tsx",
-    1
-   ],
-   [
-    "src/pages/licitacoes/__tests__/Licitacoes.excluir.test.tsx",
-    1
-   ],
-   [
-    "src/components/compras/SupplierRiskAnalysis.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/supplierRiskInput.test.ts",
-    1
-   ],
-   [
-    "src/components/compras/supplierRiskInput.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-supplier-risk/index.ts",
+    "src/components/compras/NovaSolicitacaoModal.tsx",
     1
    ]
   ]

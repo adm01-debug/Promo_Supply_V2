@@ -309,13 +309,13 @@
     "EliteImage"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 75,
    "dominio": "components/atoms",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 2,
+   "orfao": false
   },
   {
    "arquivo": "src/components/atoms/PreloadLink.tsx",
@@ -366,7 +366,7 @@
     "SecurityDefinerPanel"
    ],
    "export_default": "SecurityDefinerPanel",
-   "linhas": 270,
+   "linhas": 288,
    "dominio": "components/auditoria",
    "hooks_locais": [],
    "tabelas": [
@@ -417,7 +417,7 @@
     "AISupplierSuggestion"
    ],
    "export_default": null,
-   "linhas": 186,
+   "linhas": 190,
    "dominio": "components/compras",
    "hooks_locais": [
     "useFornecedores"
@@ -714,11 +714,12 @@
    "arquivo": "src/components/compras/CotacaoManualModal.tsx",
    "exports": [
     "CONDICAO_PAGAMENTO_ROTULOS",
+    "CotacaoEmEdicao",
     "CotacaoManualModal",
     "ManualCotacaoData"
    ],
    "export_default": null,
-   "linhas": 308,
+   "linhas": 347,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1173,8 +1174,8 @@
     "pedidos"
    ],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/compras/IAAdvisor.tsx",
@@ -1260,12 +1261,13 @@
     "NovaSolicitacaoModal"
    ],
    "export_default": null,
-   "linhas": 687,
+   "linhas": 727,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
     "useImageCompression",
-    "usePessoasDaEmpresa"
+    "usePessoasDaEmpresa",
+    "useUnsavedChangesWarning"
    ],
    "tabelas": [
     "solicitacoes"
@@ -1287,8 +1289,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/compras/PedidoTimeline.tsx",
@@ -1483,7 +1485,7 @@
     "RankingCotacoes"
    ],
    "export_default": null,
-   "linhas": 418,
+   "linhas": 461,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -2000,9 +2002,10 @@
     "ReverseAuctionRoom"
    ],
    "export_default": null,
-   "linhas": 428,
+   "linhas": 432,
    "dominio": "components/licitacoes",
    "hooks_locais": [
+    "useFlashHighlight",
     "useLicitacaoLances"
    ],
    "tabelas": [],
@@ -2640,8 +2643,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/security/PermissionGate.tsx",
@@ -2800,7 +2803,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -3214,7 +3217,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -3228,8 +3231,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/ui/indicators/ProgressAndTrend.tsx",
@@ -3243,8 +3246,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/ui/indicators/StatusIndicator.tsx",
@@ -3259,8 +3262,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/ui/indicators/StepAndHealth.tsx",
@@ -3274,8 +3277,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/ui/input-otp.tsx",
@@ -4769,7 +4772,7 @@
     "NovaSenhaPage"
    ],
    "export_default": "Auth",
-   "linhas": 599,
+   "linhas": 621,
    "dominio": "pages/auth",
    "hooks_locais": [
     "useAccountLockout",
@@ -4868,7 +4871,7 @@
     "CatalogoProdutos"
    ],
    "export_default": "CatalogoProdutos",
-   "linhas": 327,
+   "linhas": 334,
    "dominio": "pages/catalogo-produtos",
    "hooks_locais": [
     "useProdutos"
@@ -4901,7 +4904,7 @@
     "SpotCatalogTabProps"
    ],
    "export_default": null,
-   "linhas": 287,
+   "linhas": 289,
    "dominio": "pages/catalogo-spot",
    "hooks_locais": [
     "useDebouncedValue",
@@ -5163,7 +5166,7 @@
     "SaldoDoCentroCusto"
    ],
    "export_default": "ConfiguracoesCentroCusto",
-   "linhas": 433,
+   "linhas": 438,
    "dominio": "pages/configuracoes",
    "hooks_locais": [
     "useAuth",
@@ -5199,7 +5202,7 @@
     "Contratos"
    ],
    "export_default": "Contratos",
-   "linhas": 303,
+   "linhas": 313,
    "dominio": "pages/contratos",
    "hooks_locais": [],
    "tabelas": [
@@ -5216,11 +5219,12 @@
     "ResumoFollowUpCotacao"
    ],
    "export_default": "Cotacao",
-   "linhas": 654,
+   "linhas": 754,
    "dominio": "pages/cotacao",
    "hooks_locais": [
     "useAuth",
     "useCotacoes",
+    "useCotacoesComPedido",
     "useFornecedores",
     "useSolicitacoes"
    ],
@@ -5397,7 +5401,7 @@
     "Fornecedores"
    ],
    "export_default": "Fornecedores",
-   "linhas": 437,
+   "linhas": 455,
    "dominio": "pages/fornecedores",
    "hooks_locais": [
     "useCategorias",
@@ -5720,7 +5724,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 577,
+   "linhas": 636,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "usePedidos"
@@ -5740,7 +5744,7 @@
     "Pedidos"
    ],
    "export_default": "Pedidos",
-   "linhas": 452,
+   "linhas": 496,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useEmpresaFilter",
@@ -5947,7 +5951,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 593,
+   "linhas": 599,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",

@@ -964,7 +964,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -1035,7 +1035,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -1120,7 +1120,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -2282,6 +2282,7 @@
     "useHapticFeedback",
     "useImageCompression",
     "useIsMobile",
+    "useLocation",
     "useLongPress",
     "useMemo",
     "useMotionValue",
@@ -2305,6 +2306,7 @@
     "useSwipeGesture",
     "useTransform",
     "useUndoStore",
+    "useUnsavedChangesWarning",
     "useWorkflowDLQ"
    ],
    "hooks_locais": [
@@ -2334,6 +2336,7 @@
     "useSolicitacoesKPIs",
     "useSwipeGesture",
     "useUndoStore",
+    "useUnsavedChangesWarning",
     "useWorkflowDLQ"
    ],
    "tabelas": [
@@ -2373,7 +2376,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,

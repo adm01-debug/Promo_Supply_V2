@@ -27,6 +27,7 @@
     "useCategoryStrategies",
     "useClearFiltersFlow",
     "useCotacoes",
+    "useCotacoesComPedido",
     "useCreditosFornecedor",
     "useDashboardFilters",
     "useDashboardKPIs",
@@ -85,6 +86,7 @@
     "useToast",
     "useUndoStore",
     "useUndoableAction",
+    "useUnsavedChangesWarning",
     "useUpcomingDeliveries",
     "useWorkflowDLQ"
    ],
@@ -353,8 +355,8 @@
   {
    "modulo": "components/atoms",
    "arquivos": 4,
-   "testes": 0,
-   "linhas": 187,
+   "testes": 1,
+   "linhas": 196,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -379,6 +381,8 @@
     "components/molecules",
     "pages",
     "pages/acompanhamento",
+    "pages/catalogo-produtos",
+    "pages/catalogo-spot",
     "pages/contratos",
     "pages/cotacao",
     "pages/dashboard",
@@ -401,7 +405,7 @@
    "modulo": "components/auditoria",
    "arquivos": 4,
    "testes": 2,
-   "linhas": 661,
+   "linhas": 694,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -453,8 +457,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 114,
-   "testes": 69,
-   "linhas": 29226,
+   "testes": 71,
+   "linhas": 29352,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -482,6 +486,7 @@
     "useCommandPalette",
     "useContactNotes",
     "useCotacoes",
+    "useCotacoesComPedido",
     "useCreditosFornecedor",
     "useCriticalAlertsBadge",
     "useDashboardFilters",
@@ -557,6 +562,7 @@
     "useUndoStore",
     "useUndoToast",
     "useUndoableAction",
+    "useUnsavedChangesWarning",
     "useUpcomingDeliveries",
     "useWorkflowDLQ"
    ],
@@ -954,7 +960,7 @@
    "modulo": "components/licitacoes",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 428,
+   "linhas": 432,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -963,6 +969,7 @@
     "useAuth",
     "useFeedback",
     "useFeedbackPreferences",
+    "useFlashHighlight",
     "useLicitacaoLances",
     "useLicitacaoPropostas",
     "useLicitacoes",
@@ -1625,6 +1632,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "pages/auth",
     "pages/seguranca"
    ],
    "depende_de_modulos": [
@@ -1700,9 +1708,9 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 61,
+   "arquivos": 60,
    "testes": 5,
-   "linhas": 7491,
+   "linhas": 7476,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2001,9 +2009,9 @@
   },
   {
    "modulo": "features/cotacoes",
-   "arquivos": 2,
-   "testes": 1,
-   "linhas": 284,
+   "arquivos": 3,
+   "testes": 2,
+   "linhas": 341,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2011,12 +2019,14 @@
    "hooks_locais": [
     "useAuth",
     "useCotacoes",
+    "useCotacoesComPedido",
     "useFeedback",
     "useFeedbackPreferences",
     "useRealtimeSubscription"
    ],
    "hooks_definidos": [
-    "useCotacoes"
+    "useCotacoes",
+    "useCotacoesComPedido"
    ],
    "edges": [
     "telemetry"
@@ -2025,6 +2035,7 @@
     "active_sessions",
     "audit_logs",
     "cotacoes",
+    "pedidos",
     "profiles",
     "solicitacoes",
     "user_roles",
@@ -2048,6 +2059,7 @@
     "edges": [],
     "tabelas": [
      "cotacoes",
+     "pedidos",
      "solicitacoes"
     ],
     "rpcs": [
@@ -2153,7 +2165,7 @@
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 15,
-   "linhas": 5466,
+   "linhas": 5499,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2177,6 +2189,7 @@
     "useCommandPalette",
     "useContactNotes",
     "useCotacoes",
+    "useCotacoesComPedido",
     "useCreditosFornecedor",
     "useCriticalAlertsBadge",
     "useDashboardFilters",
@@ -2251,6 +2264,7 @@
     "useUndoStore",
     "useUndoToast",
     "useUndoableAction",
+    "useUnsavedChangesWarning",
     "useUpcomingDeliveries",
     "useWorkflowDLQ"
    ],
@@ -2431,7 +2445,7 @@
    "modulo": "features/pedidos",
    "arquivos": 4,
    "testes": 10,
-   "linhas": 602,
+   "linhas": 607,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3105,7 +3119,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 69,
+   "testes": 70,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3311,7 +3325,7 @@
    "modulo": "lib",
    "arquivos": 45,
    "testes": 0,
-   "linhas": 3860,
+   "linhas": 3863,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3331,6 +3345,7 @@
     "useCategoryStrategies",
     "useClearFiltersFlow",
     "useCotacoes",
+    "useCotacoesComPedido",
     "useCreditosFornecedor",
     "useDashboardFilters",
     "useDashboardKPIs",
@@ -3388,6 +3403,7 @@
     "useToast",
     "useUndoStore",
     "useUndoableAction",
+    "useUnsavedChangesWarning",
     "useUpcomingDeliveries",
     "useWorkflowDLQ"
    ],
@@ -4197,7 +4213,7 @@
    "modulo": "pages/auth",
    "arquivos": 3,
    "testes": 4,
-   "linhas": 825,
+   "linhas": 847,
    "itens_menu": [],
    "telas": [
     "/auth",
@@ -4259,6 +4275,7 @@
    ],
    "depende_de_modulos": [
     "components/layout",
+    "components/security",
     "components/ui",
     "features/auth",
     "features/layout",
@@ -4342,7 +4359,7 @@
    "modulo": "pages/catalogo-produtos",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 327,
+   "linhas": 334,
    "itens_menu": [
     "Catálogo"
    ],
@@ -4392,6 +4409,7 @@
     "routes"
    ],
    "depende_de_modulos": [
+    "components/atoms",
     "components/compras",
     "components/ui",
     "hooks",
@@ -4406,7 +4424,7 @@
    "modulo": "pages/catalogo-spot",
    "arquivos": 8,
    "testes": 10,
-   "linhas": 1625,
+   "linhas": 1627,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4463,6 +4481,7 @@
     "routes"
    ],
    "depende_de_modulos": [
+    "components/atoms",
     "components/ui",
     "hooks",
     "integrations/supabase",
@@ -4614,7 +4633,7 @@
    "modulo": "pages/configuracoes",
    "arquivos": 2,
    "testes": 3,
-   "linhas": 533,
+   "linhas": 538,
    "itens_menu": [
     "Centros de Custo"
    ],
@@ -4706,7 +4725,7 @@
    "modulo": "pages/contratos",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 303,
+   "linhas": 313,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4778,14 +4797,15 @@
    "pacotes_externos": [
     "date-fns",
     "framer-motion",
-    "lucide-react"
+    "lucide-react",
+    "react-router-dom"
    ]
   },
   {
    "modulo": "pages/cotacao",
    "arquivos": 4,
-   "testes": 7,
-   "linhas": 1211,
+   "testes": 8,
+   "linhas": 1338,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4797,6 +4817,7 @@
     "useAuth",
     "useCallbackSemAlcada",
     "useCotacoes",
+    "useCotacoesComPedido",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -5303,7 +5324,7 @@
    "modulo": "pages/fornecedores",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 608,
+   "linhas": 626,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5406,6 +5427,7 @@
     "useAuth",
     "useCatalogoPim",
     "useCotacoes",
+    "useCotacoesComPedido",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -5672,6 +5694,7 @@
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
+    "useFlashHighlight",
     "useFornecedores",
     "useFornecedoresKPIs",
     "useLicitacaoLances",
@@ -5753,6 +5776,7 @@
    "hooks_locais": [
     "useAuth",
     "useCotacoes",
+    "useCotacoesComPedido",
     "useFeedback",
     "useFeedbackPreferences",
     "useRealtimeSubscription"
@@ -5768,6 +5792,7 @@
     "cotacoes",
     "fornecedores",
     "negotiation_analyses",
+    "pedidos",
     "profiles",
     "solicitacoes",
     "user_roles",
@@ -5994,7 +6019,7 @@
    "modulo": "pages/pedidos",
    "arquivos": 4,
    "testes": 6,
-   "linhas": 1160,
+   "linhas": 1263,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6090,7 +6115,8 @@
     "@tanstack/react-query",
     "date-fns",
     "framer-motion",
-    "lucide-react"
+    "lucide-react",
+    "react-router-dom"
    ]
   },
   {
@@ -6646,7 +6672,7 @@
    "modulo": "pages/solicitacoes",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 781,
+   "linhas": 787,
    "itens_menu": [
     "Solicitações"
    ],
@@ -6682,6 +6708,7 @@
     "useSolicitacoesKPIs",
     "useSwipeGesture",
     "useUndoStore",
+    "useUnsavedChangesWarning",
     "useWorkflowDLQ"
    ],
    "hooks_definidos": [],
@@ -6945,6 +6972,7 @@
     "useContactNotes",
     "useCooldown",
     "useCotacoes",
+    "useCotacoesComPedido",
     "useCreditosFornecedor",
     "useCriticalAlertsBadge",
     "useDashboardFilters",
@@ -6961,6 +6989,7 @@
     "useExecutiveDashboardData",
     "useFeedback",
     "useFeedbackPreferences",
+    "useFlashHighlight",
     "useFluxosAprovacao",
     "useFornecedorCategoriaIds",
     "useFornecedores",
@@ -7042,6 +7071,7 @@
     "useUndoStore",
     "useUndoToast",
     "useUndoableAction",
+    "useUnsavedChangesWarning",
     "useUpcomingDeliveries",
     "useWebAuthn",
     "useWorkflowDLQ",

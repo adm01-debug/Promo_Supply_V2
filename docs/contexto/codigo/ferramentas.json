@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1178)",
+   "TypeScript (1184)",
    "SQL (529)",
-   "Markdown (103)",
+   "Markdown (105)",
    "JavaScript (74)",
    "JSON (26)",
    "YAML (17)",
@@ -673,7 +673,7 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 6
+   "arquivos_md": 8
   },
   {
    "pasta": "docs/arsenal-auditoria",
@@ -853,6 +853,10 @@
    },
    {
     "host": "api.pwnedpasswords.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app.invalid",
     "arquivos": 1
    },
    {

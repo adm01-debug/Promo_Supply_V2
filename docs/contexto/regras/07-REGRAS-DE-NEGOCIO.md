@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d89c44d377` · branch `main` · 2026-12-07 06:58 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d2c7b48f2c` · branch `main` · 2026-12-07 07:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1502,6 +1502,10 @@ _nenhum item encontrado_
   ```
   if (!snap) { return { tone: "unknown", label: "CI ?", dotClass: "bg-muted-foreground", reasons: ["Snapshot indisponível"] }; } const reasons: string[] = []; const driftedPkgs = (snap.packages ?? []).filter((p) => p.driftDetected); const lockDrift = snap.lockfileDrift?.detected === true; const risk = snap.treeShaking?.riskLevel; const smoke = snap.smokeTest?.status; const generatedAt = snap.generatedAt ? new Date(snap.generatedAt).getTime() : null; const ageMs = generatedAt ? Date.now() - generat …
   ```
+- **scoreConformidadeDrift(r: { added: number; removed: number } | null)** — `src/components/auditoria/securityDefinerDrift.ts`
+  ```
+  if (!r) return null; const perda = Math.max(0, r.added) * 6 + Math.max(0, r.removed) * 2; return Math.max(0, Math.min(100, 100 - perda));
+  ```
 - **formatCurrency(value: number)** — `src/components/compras/DynamicApprovalMatrix.tsx`
   ```
   value >= 999999999 ? "∞" : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
@@ -1534,7 +1538,7 @@ _nenhum item encontrado_
   ```
   
   ```
-- **RankingCotacoes({ cotacoes, quantidade, onSelecionar, selecionado }: RankingCotacoesProps)** — `src/components/compras/RankingCotacoes.tsx`
+- **RankingCotacoes({ cotacoes, quantidade, onSelecionar, selecionado, acoes }: RankingCotacoesProps)** — `src/components/compras/RankingCotacoes.tsx`
   ```
   const [weights, setWeights] = useState<ScoreWeights>({ preco: 60, prazo: 20, estoque: 20 }); const [justificativa, setJustificativa] = useState(""); const [showJustifyModal, setShowJustifyModal] = useState(false); const [pendingSelectionId, setPendingSelectionId] = useState<string | null>(null); const confirmSelection = () => { if (pendingSelectionId) { onSelecionar(pendingSelectionId, justificativa); setShowJustifyModal(false); setPendingSelectionId(null); setJustificativa(""); } }; const handl …
   ```
@@ -1829,6 +1833,10 @@ _nenhum item encontrado_
 - **valorDoPagamento(row: Pick<TrilhaRow, 'old_data' | 'new_data'>)** — `src/pages/pagamentos/trilhaFinanceira.ts`
   ```
   const novo = objetoDoSnapshot(row.new_data); const antigo = objetoDoSnapshot(row.old_data); for (const bruto of [novo?.valor, antigo?.valor]) { if (typeof bruto === 'number' && Number.isFinite(bruto)) return bruto; if (typeof bruto === 'string' && bruto.trim() !== '' && Number.isFinite(Number(bruto))) { return Number(bruto); } } return null;
+  ```
+- **calcularPrazo(pedido: Pedido,)** — `src/pages/pedidos/PedidoDetailsDialog.tsx`
+  ```
+  diasRestantes: number; totalDays: number; entregue: boolean
   ```
 - **validarChecklist(draft: ChecklistDraft)** — `src/pages/recebimento/recebimentoChecklist.ts`
   ```
@@ -2838,7 +2846,6 @@ _nenhum item encontrado_
 | Cotação expirada: renove a validade com o fornecedor antes de selecionar. | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Erro ao adicionar cotação:  | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Erro ao atualizar:  | `src/features/cotacoes/hooks/useCotacoes.ts` |
-| Erro ao excluir:  | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Erro ao selecionar:  | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Nada foi excluído: cotação inexistente ou sem permissão. | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Nada foi gravado: cotação inexistente ou sem permissão. | `src/features/cotacoes/hooks/useCotacoes.ts` |
@@ -2894,7 +2901,8 @@ _nenhum item encontrado_
 | Erro ao atualizar orçamento | `src/hooks/useBudgetManagement.ts` |
 | Erro ao criar orçamento | `src/hooks/useBudgetManagement.ts` |
 | Erro ao remover orçamento | `src/hooks/useBudgetManagement.ts` |
-| … +452 linhas — lista completa em `context.json` | |
+| Já existe orçamento para este centro de custo/período | `src/hooks/useBudgetManagement.ts` |
+| … +451 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2923,7 +2931,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (5064 testes em 449 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5112 testes em 455 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2960,6 +2968,7 @@ _nenhum item encontrado_
 | `src/stores/__tests__/dashboardLayoutStore.test.ts` | 31 | dashboardLayoutStore · initial state · has default widgets · all default widgets are visible … |
 | `src/components/security/__tests__/secretRotation.test.ts` | 30 | diasAteVencer · conta dias inteiros e fica negativo depois do vencimento · sem data ou com data invalida nao devolve zero · bucketDoVencimento … |
 | `src/pages/admin/__tests__/cronHeartbeats.test.ts` | 29 | inteiro · aceita bigint vindo como string · jobDoAlerta · extrai o job dos dois prefixos que o banco usa … |
+| `src/components/auditoria/__tests__/securityDefinerDrift.test.ts` | 28 | semSchema · tira o schema e mantem os argumentos · nao corta nada quando o ponto esta dentro dos argumentos · assinatura ausente vira travessao … |
 | `src/components/ui/__tests__/enhanced-search-helpers.test.ts` | 28 | typeLabels · covers all 5 result types · solicitacao →  · pedido →  … |
 | `src/hooks/__tests__/keyboardShortcutsData.test.ts` | 28 | getShortcutsList · is a function · returns an array · returns 4 categories … |
 | `src/lib/__tests__/feedbackToast.test.ts` | 28 | toast · is defined · exposes success, error, warning, info, dismiss, promise, loading, custom · toast.success … |
@@ -2979,7 +2988,6 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/chartColors.test.ts` | 24 | chartPalette · has 8 color entries · covers all expected palette keys · every entry has light and dark variants … |
 | `src/hooks/__tests__/useToastReducer.test.ts` | 24 | reducer — ADD_TOAST · adds a toast to empty state · places new toast at the beginning · respects TOAST_LIMIT of 1 — oldest toast is dropped … |
 | `src/pages/portal-fornecedor/__tests__/portalFornecedorData.test.ts` | 24 | statusPedido · has 5 status keys · covers all expected status keys · every entry has a non-empty label … |
-| `src/components/auditoria/__tests__/securityDefinerDrift.test.ts` | 23 | semSchema · tira o schema e mantem os argumentos · nao corta nada quando o ponto esta dentro dos argumentos · assinatura ausente vira travessao … |
 | `src/components/compras/__tests__/kanbanTypeGuards.test.ts` | 23 | isKanbanStatus · returns true for all valid statuses · returns false for unknown string · returns false for null … |
 | `src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts` | 23 | generateQuotesFromSuppliers · passes product name and quantity through · returns one quote per supplier · quotes are sorted by totalPrice ascending when prices exist … |
 | `src/hooks/__tests__/permissionsConstants.test.ts` | 23 | moduleLabels · has 11 module entries · covers all expected module keys · every label is a non-empty string … |
@@ -3001,6 +3009,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security.test.ts` | 21 | security.isDangerous · detects <script tag · detects javascript: protocol · detects onerror= attribute … |
 | `src/pages/devolucoes/__tests__/devolucoesModals.test.ts` | 21 | MOTIVO_LABELS · has 7 motivo entries · covers all expected motivo keys · every label is a non-empty string … |
 | `src/components/ui/indicators/__tests__/statusConfigs.test.ts` | 20 | statusConfigs · has 13 status entries · covers all expected StatusType values · every entry has a non-empty label string … |
+| `src/lib/__tests__/unicidadeCadastro.test.ts` | 20 | unicidadeCadastro (VAL-09) · normaliza CNPJ mascarado para digitos · cita o fornecedor dono do CNPJ quando o nome e conhecido · explica o codigo de centro de custo com e sem o nome do dono … |
 | `src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx` | 20 | RFxDetails — botoes decorativos (J11-10) · nao oferece mais acao sem backend: convites, chat e cobranca por WhatsApp · o comparativo mostra as propostas que o evento ja carregou · comparativo sem proposta nenhuma mostra estado vazio, nao tabela em branco … |
 | `supabase/functions/_shared/external-bridge-allowlist.test.ts` | 20 | assertBridgeRequest: select em view do PIM na allowlist é permitido · assertBridgeRequest: tabela fora da allowlist retorna 403 · assertBridgeRequest: insert em view do PIM retorna 403 (operação não permitida) · assertBridgeRequest: limit acima de MAX_SELECT_LIMIT retorna 400 … |
 | `supabase/functions/receive-os-sync/mapping.test.ts` | 20 | tipo material e status pendente: unicos valores aceitos pelo schema vivo · external_ref = os_id: chave de idempotencia da origem · numero e tenant vem do chamador, nao do payload · titulo cita a OS e o produto … |
@@ -3028,7 +3037,6 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/followUpReal.test.tsx` | 16 | descreverFollowUp · sem registro nao afirma envio · com registro usa o status e o atraso reais · sem atraso nao inventa  … |
 | `src/features/layout/transitions/__tests__/presets.test.ts` | 16 | PRESETS · has exactly 12 entries · covers all TransitionName values · every preset has initial, animate, exit, and transition … |
 | `src/lib/__tests__/safeDisplay.test.ts` | 16 | safeDisplay · retorna string original quando cabe no limite · trunca com ellipsis padrão respeitando o limite total · aceita ellipsis customizado … |
-| `src/lib/__tests__/unicidadeCadastro.test.ts` | 16 | unicidadeCadastro (VAL-09) · normaliza CNPJ mascarado para digitos · cita o fornecedor dono do CNPJ quando o nome e conhecido · explica o codigo de centro de custo com e sem o nome do dono … |
 | `src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx` | 16 | import de XML fiscal recusa arquivo que nao e NF-e (QA J7-26) · XML sem nNF nao grava nada e explica o que faltou · arquivo qualquer renomeado para .xml nao entra no acervo · XML sem chave de 44 digitos e sem valor total nao entra como validada … |
 | `scripts/lib/seguranca-processo.test.mjs` | 15 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · resolverExecutavel pula diretorio homonimo e arquivo sem permissao de execucao, como o shell · resolverExecutavel devolve caminho absoluto mesmo com entrada relativa no PATH … |
 | `src/features/auth/__tests__/ProtectedRoute.test.tsx` | 15 | ProtectedRoute · falha de leitura dos dados da conta nao e  · com erro de leitura, nao diz que a conta esta sem empresa vinculada · oferece tentar de novo em vez de so Sair … |
@@ -3044,6 +3052,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/notifications.test.ts` | 14 | insertNotification resolve tenant por user_id, nao pela PK · insertNotification nao consulta profiles quando tenant_id vem na origem · insertNotification devolve sem_tenant quando o perfil nao tem tenant · insertNotificationsBatch resolve tenants por user_id … |
 | `src/components/compras/__tests__/dadosReaisScorecardPrevisaoRisco.test.tsx` | 13 | scorecard de fornecedores: sem nota inventada · fornecedor sem entrega, sem avaliacao e sem qualificacao fica  · nao existem mais metricas comunicacao/flexibilidade/preco nem tendencia · usa a avaliacao real do cadastro quando e o unico dado, e ordena sem-avaliacao por ultimo … |
 | `src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx` | 13 | SupplierIntelligenceConsole — nenhuma métrica inventada · não renderiza eixo de  · declara no subtítulo a conta que o código executa e diz que previsão de preço não existe · não promete mais do que garante: sem  … |
+| `src/features/layout/__tests__/destinoNotificacao.test.ts` | 13 | resolverDestinoNotificacao (QA-032/033) · caminho relativo vira navegacao interna (era 100% dos links em producao) · vazio, nulo e espaco em branco nao viram destino nenhum · URL absoluta do proprio host navega por dentro, sem abrir aba … |
 | `src/hooks/__tests__/useCatalogoPim.congelamento.test.ts` | 13 | buscarProdutoPorIdEstrito — codigo no fornecedor e por variante · filtra tambem por pim_variant_id quando a solicitacao tem variante · sem variante na solicitacao, nao inventa filtro de variante · variante vazia/nula nao entra como filtro … |
 | `src/i18n/__tests__/locales.test.ts` | 13 | chaves que a tela do catalogo usa existem de verdade · pt, en e es trazem catalog.title, catalog.subtitle e common.new com texto real · CatalogoProdutos.tsx chama exatamente essas chaves (senao elas ficam mortas) · pt, en e es cobrem as mesmas chaves … |
 | `src/lib/__tests__/logger.fuzz.test.ts` | 13 | logger (frontend) — fuzz & property · não lança para mensagens exóticas em nenhum nível válido · não lança quando o nível é chamado com API válida mas contexto exótico · níveis inválidos não quebram — chamador não deve conseguir invocar … |
@@ -3062,6 +3071,7 @@ _nenhum item encontrado_
 | `tests-e2e/xbz-network-panel.spec.ts` | 12 | Painel de rede XBZ · amostra insuficiente mantém estado neutro de coleta · economia abaixo do mínimo dispara o alerta automático · economia entre o mínimo e a meta exibe atenção sem alerta … |
 | `src/components/accessibility/__tests__/reducaoMovimento.test.tsx` | 11 | o interruptor Reduzir movimento chega no framer-motion · com o app recem-aberto o framer-motion usa o padrao (sem forcar reducao) · ligar o switch no painel muda o app inteiro na hora, sem recarregar · desligar o switch devolve a animacao do sistema … |
 | `src/components/compras/__tests__/supplierRiskInput.test.ts` | 11 | notaCadastrada · trata 0 (default do banco), null e lixo como sem nota · mantem nota real · montarHistoricoRisco … |
+| `src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx` | 11 | useCotacoes - escrita negada pelo RLS nao vira sucesso · updateCotacao com 0 linhas afetadas retorna false e nao anuncia sucesso · updateCotacao com a linha gravada continua retornando true · deleteCotacao com 0 linhas afetadas retorna false e nao anuncia sucesso … |
 | `src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts` | 11 | QA-016/017 — menu e rota exigem o mesmo papel · AppRoutes.tsx usa as constantes do modulo compartilhado, nao copias locais · o menu consome PAPEIS_POR_HREF no filtro de visibilidade · toda rota guardada que o menu oferece tem os mesmos papeis no mapa … |
 | `src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx` | 11 | useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso · approveStep com 0 linhas afetadas retorna false e nao comemora · approveStep com linha afetada registra a aprovacao · aprovar etapa fora de ordem e recusado e nao fecha o workflow … |
 | `src/lib/__tests__/sourcingPipeline.test.ts` | 11 | lerNumero · aceita ponto decimal e formato pt-BR · vazio vira null e lixo vira NaN · montarProjeto … |
@@ -3073,7 +3083,6 @@ _nenhum item encontrado_
 | `src/components/accessibility/__tests__/painelAcessibilidade.test.tsx` | 10 | o corpo do painel de acessibilidade funciona fora do Sheet · mostra os controles e o botao de restaurar padroes · o switch de fonte para dislexia muda o documento pelo provider · restaurar padroes desliga o que foi ligado no documento … |
 | `src/components/compras/approval/__tests__/alcadaListasReais.test.tsx` | 10 | ApprovalRuleModal usa pessoas e categorias reais · oferece profiles.user_id e nomes do banco, sem id ficticio · grava o user_id escolhido no aprovador da regra · sem pessoas visiveis avisa em vez de mostrar lista ficticia … |
 | `src/features/auth/__tests__/useAuth.test.tsx` | 10 | useAuth · should throw error when used outside AuthProvider · should provide initial loading state · should sign in successfully … |
-| `src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx` | 10 | useCotacoes - escrita negada pelo RLS nao vira sucesso · updateCotacao com 0 linhas afetadas retorna false e nao anuncia sucesso · updateCotacao com a linha gravada continua retornando true · deleteCotacao com 0 linhas afetadas retorna false e nao anuncia sucesso … |
 | `src/features/layout/__tests__/menuMobile.test.tsx` | 10 | o menu do celular fechado nao fica na ordem de tabulacao · o estado fechado esconde e desliga o ponteiro, nao so desloca o drawer · o drawer fechado sai da arvore de acessibilidade · a solucao nao e tabIndex -1 no container, que nao alcanca os filhos focaveis … |
 | `src/hooks/__tests__/useExecutiveDashboardData.dadosReais.test.tsx` | 10 | useExecutiveDashboardData - dados reais, sem multiplicador fixo · fornecedor: periodo anterior, economia, conformidade vem dos pedidos (nao 0.9 / 0.08 / 90) · comprador: ciclo medio e conformidade reais; sem entrega fica null (nao 4 dias / 96%) · categoria: valor anterior real da janela anterior, null quando nao ha (nao valor * 0.92) … |
 | `src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx` | 10 | useExecutiveDashboardData - recorte de periodo no SQL (etapa 215) · empurra o corte de data de solicitacoes, fiscal_documents e savings_tracker para o SQL · nao filtra pedidos por created_at (o recorte local usa data_emissao com fallback) · sem periodo definido nenhuma tabela recebe corte de data … |
@@ -3097,7 +3106,6 @@ _nenhum item encontrado_
 | `src/features/auth/__tests__/activeSession.test.ts` | 9 | registerActiveSession (QA 038) · grava o token curto que o trigger sanitize_session_token nao trunca e guarda o id · atualiza a linha existente em vez de criar outra sessao · cria linha nova quando a guardada nao pertence mais ao usuario … |
 | `src/features/auth/__tests__/useAuth.mfa.test.tsx` | 9 | useAuth: segundo fator no login · usuario sem fator entra normalmente (nada de passo extra) · usuario com fator verificado nao conclui o login sem o codigo · codigo errado mantem a sessao retida: revalidar com aal1 nao libera o app … |
 | `src/features/documentos/__tests__/nomeArquivoFiscal.test.ts` | 9 | higienizarNomeArquivoFiscal · troca tudo que a edge recusaria por underscore · nao deixa travessia sobreviver ao nome · nunca devolve nome vazio nem iniciado por ponto … |
-| `src/features/layout/__tests__/destinoNotificacao.test.ts` | 9 | resolverDestinoNotificacao (QA-032/033) · caminho relativo vira navegacao interna (era 100% dos links em producao) · vazio, nulo e espaco em branco nao viram destino nenhum · URL absoluta do proprio host navega por dentro, sem abrir aba … |
 | `src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx` | 9 | useApprovalWorkflow · checkEscalations (HK-04 / QA J3-17) · nao marca nenhum workflow como escalado a partir do navegador · nao insere etapa de aprovacao a partir do navegador · a chamada resolve sem erro, so relendo o estado do servidor … |
 | `src/hooks/__tests__/useDashboardKPIs.test.tsx` | 9 | useDashboardKPIs — parâmetro da organização · envia organizationId (grupo) como p_organization_id, nunca o tenantId · não chama a RPC sem organização no perfil · useDashboardKPIs — SLA vem da RPC, não de literal … |
 | `src/hooks/__tests__/usePagamentos.escrita.test.tsx` | 9 | usePagamentos - escrita negada pelo RLS nao vira sucesso · updatePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso · updatePagamento com a linha gravada continua retornando true · updatePagamento recusa transicao invalida sem tocar o banco … |
@@ -3129,6 +3137,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/saldoComprometidoFornecedor.test.ts` | 8 | migration do credito comprometido do fornecedor · e a ultima definicao de recalculate_saldo_comprometido, senao o corpo antigo prevalece · nao filtra pedidos por status aberto: recebimento sem pagamento nao libera credito · soma pagamento sem pedido apenas, senao a mesma divida conta duas vezes … |
 | `src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts` | 8 | agruparProdutosPim · junta as variantes em um produto com o menor preco e o estoque somado · produto sem estoque em nenhuma variante sai como sem estoque · uma variante com estoque basta para o produto estar em estoque … |
 | `src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts` | 8 | proximaQuantidadeCarrinho (QA-165 / L03) · soma e subtrai um a um · quantidade ausente conta como 1 (o portal nem sempre informa) · nao desce abaixo de 1 — para zerar existe o botao de remover … |
+| `src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts` | 8 | motivoBloqueioCotacao · libera cotacao nao selecionada em solicitacao ainda em cotacao · bloqueia a cotacao selecionada (preco congelado) · bloqueia toda cotacao quando a solicitacao ja virou pedido … |
 | `src/pages/devolucoes/__tests__/DevolucaoRastreioSection.test.tsx` | 8 | DevolucaoRastreioSection · exibe NF, transportadora e rastreio gravados · mostra traco quando nada foi informado e orienta o preenchimento · nao oferece edicao antes da aprovacao … |
 | `src/pages/documentos/__tests__/conciliacaoFiscal.test.ts` | 8 | conciliacao de NF-e com pedido · nao casa a nota com pedido de outro fornecedor so porque o valor e igual · deixa sem vinculo quando o valor so existe em pedido de outro fornecedor · nao escolhe quando dois pedidos do mesmo fornecedor tem o mesmo valor … |
 | `supabase/functions/_shared/xbz_pedido_map.test.ts` | 8 | mapPedido: lê os nomes reais do consultaPedidos (80 campos) · mapPedido: campos de retirada vao para coluna propria · mapPedido: retirada agendada e pronto=true sobrevivem; ausente nao vira false · mapPedido:  … |
@@ -3136,6 +3145,7 @@ _nenhum item encontrado_
 | `supabase/functions/scim-v2/conformance.test.ts` | 8 | SCIM POST /Users — 201 with SCIM schema and Location header · SCIM GET /Users/:id — 200 with full User representation · SCIM GET /Users — ListResponse envelope conforms to RFC 7644 §3.4.2 · SCIM PATCH /Users/:id — updates displayName via Operations array … |
 | `tests-rls/rls-isolation.test.ts` | 8 | RLS · anon isolation (tabelas críticas) · anon não consegue ler linhas de public.%s · anon não consegue inserir em audit_logs · anon não consegue chamar RPC administrativa count_legacy_storage_urls … |
 | `src/components/compras/__tests__/bonificacaoRevogar.test.tsx` | 7 | SupplierBonificationsPanel — revogar e reativar · bonificacao ativa oferece Revogar · revogar pede confirmacao antes de gravar · confirmar desliga is_active da linha certa, sem apagar o registro … |
+| `src/components/compras/__tests__/cotacaoManualEdicao.test.tsx` | 7 | CotacaoManualModal em modo edicao · sem cotacao o titulo e de cotacao nova e o formulario vem vazio · com cotacao preenche o formulario e devolve os campos editados · condicao de texto livre fora da lista e preservada em vez de virar  … |
 | `src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx` | 7 | CotacaoManualModal trata a quantidade ofertada contra a pedida · oferta parcial nao e erro: salva a quantidade cotada e avisa na tela · acima do pedido sem justificativa nao salva e diz o porque · acima do pedido com justificativa nas observacoes salva a quantidade cotada … |
 | `src/components/compras/executive/__tests__/KraljicMatrix.test.tsx` | 7 | Matriz de Kraljic sem dados fixos · sem linhas no banco mostra estado vazio e nenhuma categoria inventada · admin ve o CTA de cadastro; quem nao escreve so ve a orientacao · mostra a categoria real no quadrante do banco … |
 | `src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx` | 7 | PagamentoMobileCard — teclado (UX-05 / etapa 233) · com onView, o cartao e um botao focavel e rotulado · Enter abre o pagamento · Espaco abre o pagamento (e nao rola a pagina) … |
@@ -3151,6 +3161,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/storageFiles.test.ts` | 7 | storageFiles · monta o caminho {tenant}/{usuário}/... exigido pelas policies · aceita o caminho salvo (formato atual) · extrai o caminho da URL pública antiga do mesmo bucket … |
 | `src/pages/admin/__tests__/ScimProvisioningLog.test.tsx` | 7 | ScimProvisioningLog · lista as linhas reais com operacao, e-mail, status e erro · tabela vazia mostra estado vazio honesto, sem linha inventada · erro de leitura aparece como alerta, nao como lista vazia … |
 | `src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx` | 7 | aba de monitoramento de workflows lê o banco · mostra carregando enquanto a consulta não responde · mostra o erro do banco em vez de lista vazia quando a RLS nega o SELECT · mostra vazio honesto quando a consulta volta com zero linhas … |
+| `src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx` | 7 | ConfiguracoesCentroCusto · codigo unico por empresa · barra o codigo ja usado na mesma empresa e diz qual centro de custo o usa · nao barra o mesmo codigo quando ele pertence a outra empresa do grupo · a edicao nao se auto-bloqueia pelo proprio codigo e filtra pelo tenant do registro … |
 | `src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx` | 7 | GerarOrdem — congelamento fiscal (J10-17) · produto com NCM, IPI e codigo do fornecedor libera a emissao · consulta o PIM pela variante da solicitacao, nao so pelo produto · produto achado SEM NCM bloqueia a OC e diz o que falta … |
 | `src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts` | 7 | rotuloCondicaoPagamento (QA J4-12) · usa a condicao da cotacao quando existe · sem condicao, diz que nao foi informada em vez de inventar uma · documentos que vao ao fornecedor nao cravam a condicao (QA J4-12) … |
 | `src/pages/historico/__tests__/historicoColors.test.ts` | 7 | COLORS · is an array · has 5 color entries · every entry is a non-empty string … |
@@ -3202,6 +3213,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/contratoAbasItensDocs.test.tsx` | 5 | ContractDetailsModal - abas Itens e Docs (etapa 292) · todo gatilho de aba tem um conteudo correspondente · lista os itens do contrato e as ordens de compra vinculadas · lista os documentos e expoe o input de anexo … |
 | `src/components/compras/__tests__/contratoCamposRotulos.test.tsx` | 5 | ContractModal - nome acessivel dos campos (etapa 239) · associa os 3 rotulos de select ao gatilho certo · associa as duas janelas de data ao botao que as abre · todo label[for] do modal aponta para um elemento existente … |
 | `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 5 | FornecedorModal — categorias atendidas · sem a prop  · mostra as categorias ja vinculadas marcadas e entrega a selecao editada ao salvar · enquanto os vinculos carregam, as categorias ficam desabilitadas … |
+| `src/components/compras/__tests__/rascunhoSolicitacao.test.ts` | 5 | NovaSolicitacaoModal - rascunho protegido · pede confirmacao antes de fechar com rascunho preenchido · avisa o navegador na navegacao fora com rascunho · oferece descartar o rascunho explicitamente … |
 | `src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx` | 5 | SourcingIntelligenceBanner - LISTAR/CONECTAR deixa de ser botao morto (QA 253) · o CONECTAR leva o comprador a tela de catalogo de produtos · o LISTAR tambem navega quando o produto ja tem parceiros · sem produto vinculado, o bloco explica o vazio em vez de so mostrar o cabecalho … |
 | `src/components/compras/__tests__/sugestaoEstrategicaGrava.test.tsx` | 5 | StrategicQuoteTable - sugestao da IA grava a escolha (QA J2-15) · manda o id da cotacao mais economica para quem persiste · manda o id da entrega mais rapida, nao o da mais barata · manda o id do premium de qualidade … |
 | `src/components/compras/executive/__tests__/executiveAiInsights.test.tsx` | 5 | ExecutiveAIInsights · nao mostra numero inventado nem referencia a benchmark externo · calcula o potencial do insight de negociacao a partir do gasto real da categoria · liga o botao do insight a rota correspondente … |
@@ -3223,11 +3235,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useFornecedores.paginacao.test.tsx` | 5 | useFornecedores · paginacao (PERF-01 / etapa 211) · sem  · com  · tipo  … |
 | `src/hooks/__tests__/useLicitacoes.tenantFallback.test.tsx` | 5 | useLicitacoes - fallback de empresa (etapa 200 / HK-11) · carrega a lista pela empresa quando o claim tenant_id nao vem no JWT · cria licitacao sem acusar login ausente quando so a empresa esta disponivel · prefere o tenant do claim quando ele existe, mesmo com empresa definida … |
 | `src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx` | 5 | usePagamentos · bulkUpdateStatus (UI-01) · nao agenda pagamento pendente: recusa o lote e nao grava nada · agenda apenas os aprovados e reporta os bloqueados · grava a data escolhida quando o agendamento tem data … |
-| `src/hooks/__tests__/usePriceVariance.test.tsx` | 5 | calcularVariacao · ignora produto com uma unica cotacao e calcula min, max e variacao · descarta preco nulo, zero e cotacao sem produto · PriceVarianceAnalysis … |
-| `src/hooks/__tests__/useSupplierSlaConfig.test.ts` | 5 | useSupplierSlaConfig · usa o threshold global quando o fornecedor nao tem regra · usa o threshold proprio do fornecedor quando configurado · devolve null (sem alerta) quando os alertas do fornecedor estao desligados … |
-| `src/hooks/__tests__/useWebAuthn.sessao.test.tsx` | 5 | useWebAuthn / authenticateWithPasskey (SEC-11) · nao anuncia sucesso quando o servidor nao devolve actionLink · nao anuncia sucesso quando o OTP falha · nao anuncia sucesso quando o OTP passa mas nao ha sessao … |
-| `src/i18n/__tests__/config.test.ts` | 5 | i18n mantem o atributo lang do documento igual ao idioma ativo · o atributo nao fica no pt-BR fixo do index.html: ele segue o idioma resolvido · cada idioma suportado vira a tag BCP-47 correspondente no documento · idioma fora da lista ou ausente cai no pt-BR, nunca em tag invalida … |
-| … +149 linhas — lista completa em `context.json` | | |
+| … +155 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3277,6 +3285,7 @@ _nenhum item encontrado_
 | ficavam invisíveis: "2024-06-15" exibido como 14/06 e "hoje" recusado no prazo | `vitest.config.ts` |
 | * Regras puras do inventario de funcoes com permissao elevada (SECURITY DEFINER). | `src/components/auditoria/securityDefinerDrift.ts` |
 | * Funcao com permissao elevada que ninguem aprovou e' o caso grave: ela roda | `src/components/auditoria/securityDefinerDrift.ts` |
+| orfa (2 pontos): a primeira e' superficie de ataque nova, a segunda e' apenas | `src/components/auditoria/securityDefinerDrift.ts` |
 | react-query (src/hooks/useApprovalWorkflow.ts:557-566, dois com limit(500) e | `src/components/compras/BulkPlanningConsole.tsx` |
 | Falha de carga nao e lista vazia (mesma regra de src/pages/solicitacoes/Solicitacoes.tsx:293-308). | `src/components/compras/BulkPlanningConsole.tsx` |
 | Numeric validation: reject empty/NaN; reject decimals on integer fields | `src/components/compras/CotacaoManualModal.tsx` |
@@ -3297,6 +3306,7 @@ _nenhum item encontrado_
 | O indicador "SLA" se chama "Taxa de entrega no prazo", mas o valor era | `src/components/compras/PurchaseClimateWidget.tsx` |
 | relacao com prazo: uma operacao com muitos pedidos em transito pontuava | `src/components/compras/PurchaseClimateWidget.tsx` |
 | regra do painel de SLA e do relatorio (entrega <= previsao), e sem | `src/components/compras/PurchaseClimateWidget.tsx` |
+| Sem `acoes` o comparativo nao mostra Editar/Excluir (somente leitura). */ | `src/components/compras/RankingCotacoes.tsx` |
 | Risco geopolitico saiu: o cadastro nao tem pais de origem do fornecedor, e a regra | `src/components/compras/RiskHeatMap.tsx` |
 | `approval_history` nao pode aparecer como "nenhum fluxo iniciado" -- a tela | `src/components/compras/SolicitacaoCard.tsx` |
 | swipe passa a existir somente quando ha handler de verdade por tras dela. | `src/components/compras/SolicitacaoCard.tsx` |
@@ -3361,6 +3371,7 @@ _nenhum item encontrado_
 | degradando como sempre degradou (papel nulo barra apenas as rotas com | `src/features/auth/hooks/useAuth.tsx` |
 | função com a regra da edge lendo o arquivo da edge. | `src/features/documentos/nomeArquivoFiscal.ts` |
 | * Decide para onde o botão de link de uma notificação deve levar. | `src/features/layout/destinoNotificacao.ts` |
+| * Devolve `null` quando há mais de `limite` ids distintos: nesse caso o recorte | `src/features/layout/destinoNotificacao.ts` |
 | Emojis de uso comum em conversa de negocio; o emoji vai como texto na propria mensagem. */ | `src/features/layout/components/chat/ChatArea.tsx` |
 | * Lista de referencia usada apenas quando o cadastro de fornecedores responde vazio. | `src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx` |
 | Sem cadastro carregado (ou lista vazia) a tela nao pode ficar em branco: cai na | `src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx` |
@@ -3467,7 +3478,7 @@ _nenhum item encontrado_
 | validação dos formulários. `savings_tracker.actual_saving` é coluna GERADA | `src/lib/sourcingPipeline.ts` |
 | a tela usava ids inventados ('xbz', 'stricker'...) e nenhuma regra chegava ao | `src/lib/supplierSlaRules.ts` |
 | Threshold efetivo do fornecedor: regra propria > global; null quando desativado. */ | `src/lib/supplierSlaRules.ts` |
-| usada na pre-checagem e (b) a traducao do 23505 em frase de negocio. | `src/lib/unicidadeCadastro.ts` |
+| frase de negocio. | `src/lib/unicidadeCadastro.ts` |
 | exibia 14/06 para "2024-06-15" e recusava "hoje" no prazo de entrega. | `src/lib/utils.ts` |
 | Validacao pura do grafo de etapas de um template de workflow (sem Supabase, testavel). | `src/lib/workflowEtapas.ts` |
 | Regra vem do motor: supabase/functions/workflow-engine/index.ts busca o no 'start' com | `src/lib/workflowEtapas.ts` |
@@ -3501,9 +3512,11 @@ _nenhum item encontrado_
 | Mínimo de amostras para classificar tendência (metade cheia de cada lado). */ | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
 | Campos de valor que importam para o negocio, na ordem em que a tela mostra. */ | `src/pages/compliance/budgetAudit.ts` |
 | campo que nao mudou nao entra -- a tela nao deve inventar linha de mudanca. | `src/pages/compliance/budgetAudit.ts` |
+| deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu. | `src/pages/cotacao/Cotacao.tsx` |
 | a oferta era parcial (saldo/lote minimo) e o comparativo passava | `src/pages/cotacao/Cotacao.tsx` |
 | insert voltou erro/permissao negada (createCotacao -> null). | `src/pages/cotacao/Cotacao.tsx` |
 | risco/prazo: so calcula o que os dados das cotacoes permitem afirmar. | `src/pages/cotacao/cotacaoHelpers.ts` |
+| * Por que a cotacao nao pode ser editada nem excluida, ou `null` se pode. O preco | `src/pages/cotacao/cotacaoHelpers.ts` |
 | nao pode ser importado pelo bundle do front. | `src/pages/cotacao/followUpManual.ts` |
 | (o front nao pode gravar notificacao de outro usuario). | `src/pages/cotacao/followUpManual.ts` |
 | criou notificacao e nao pode carimbar envio que nao aconteceu. | `src/pages/cotacao/followUpManual.ts` |
@@ -3530,8 +3543,13 @@ _nenhum item encontrado_
 | QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria | `src/pages/pagamentos/Pagamentos.tsx` |
 | interpreta o que o banco gravou: nenhuma regra de negocio nova. | `src/pages/pagamentos/trilhaFinanceira.ts` |
 | Ruido tecnico: nao e alteracao que o negocio precise ver. | `src/pages/pagamentos/trilhaFinanceira.ts` |
+| O SLAStatus e o unico com dado real no dominio (prazo de entrega do pedido). | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | * Monta o historico apenas com o que esta gravado: o follow-up do agendador na | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
+| Prazo de entrega: data_entrega so e preenchida quando o pedido chega (ver | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
+| usePedidos.updateStatus). Ate la, o prazo util e data_previsao comparada com | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
+| hoje. Pedido sem previsao nao tem prazo a exibir. | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | pagina ja' baixada, entao escolher "Entregue" com 3 paginas mostrava apenas | `src/pages/pedidos/Pedidos.tsx` |
+| O pedido aberto por notificação não pode desaparecer por causa de um filtro | `src/pages/pedidos/Pedidos.tsx` |
 | * Saude do prazo de um pedido para a coluna da lista (QA 103, UI-06). | `src/pages/pedidos/pedidosHelpers.ts` |
 | olhar prazo, status ou data. Aqui o estado vem do dado: a mesma `calcularSLA` | `src/pages/pedidos/pedidosHelpers.ts` |
 | prazo (emissao -> previsao) ja foi consumido. Sem previsao nao ha medida - | `src/pages/pedidos/pedidosHelpers.ts` |
@@ -3561,14 +3579,4 @@ _nenhum item encontrado_
 | Non-blocking — log but never throw; heartbeat failure must not kill the cron run. | `supabase/functions/_shared/cronHealth.ts` |
 | vencimento de um cliente para o financeiro de outro -- estampar | `supabase/functions/_shared/destinatariosPorPapel.ts` |
 | * Regra de ouro: nada ? inventado. Se a conex?o n?o tem endpoint configurado, | `supabase/functions/_shared/erp_connector.ts` |
-| * Regra de ouro (A-01 · AUDITORIA_BACKEND_V2): a bridge só executa contra | `supabase/functions/_shared/external-bridge-allowlist.ts` |
-| O bridge é somente leitura — ver `ALLOWED_OPERATIONS` abaixo. | `supabase/functions/_shared/external-bridge-allowlist.ts` |
-| vistas do PIM (Promo Gifts V4) — somente leitura via external-db-bridge | `supabase/functions/_shared/external-bridge-allowlist.ts` |
-| Limite máximo por chamada — evita dump silencioso. */ | `supabase/functions/_shared/external-bridge-allowlist.ts` |
-| Resultado da validação; se `ok=false`, `reason` explica o motivo. */ | `supabase/functions/_shared/external-bridge-allowlist.ts` |
-| 1. Missing required fields | `supabase/functions/_shared/fuzzer.ts` |
-| INT-08: so replay de operacao concluida. Linha `failed` nao pode ser | `supabase/functions/_shared/idempotency.ts` |
-| Tamanho máximo do `context` serializado em JSON (bytes UTF-8). */ | `supabase/functions/_shared/logLevel.ts` |
-| Tamanho máximo de `url` (UTF-16 code units). */ | `supabase/functions/_shared/logLevel.ts` |
-| Tamanho máximo de `user_agent` (UTF-16 code units). */ | `supabase/functions/_shared/logLevel.ts` |
-| … +101 linhas — lista completa em `context.json` | |
+| … +111 linhas — lista completa em `context.json` | |

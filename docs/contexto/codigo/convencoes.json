@@ -14,7 +14,7 @@
   ],
   "hooks": [
    "src/hooks (73)",
-   "src/features (14)",
+   "src/features (15)",
    "src/components (11)"
   ],
   "servicos_logica": [
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (394)",
+   "co-localizado (__tests__) (400)",
    "outro (57)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(seguranca): trocar realtime morto do painel de bloqueios por polling (#933)",
-   "fix(compras): comparador deixa de afirmar ISO 9001 e IA sem dado (#925)",
-   "fix(recompra): mostra compras e intervalo reais em vez de falsa confianca (#924)",
-   "fix(guided-buying-ai): usar fornecedor_categorias no contexto de fornecedores (#922)",
-   "fix(licitacoes): exige confirmacao e protege homologada ao excluir licitacao (#921)"
+   "feat(auditoria): nota de conformidade no painel de SECURITY DEFINER (#950)",
+   "feat(compras): sugestao de fornecedor mostra o match com barra de confianca (#949)",
+   "docs(qa): classificar orfaos de hooks e libs (#947)",
+   "fix(solicitacoes): proteger e permitir descartar o rascunho (#946)",
+   "feat(leilao): destacar o melhor lance quando ele muda ao vivo (#945)"
   ]
  },
  "pr_template": null,

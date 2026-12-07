@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d89c44d3779a4cbb5b29c96992424c97e91b4605` (2026-12-07T05:26:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d2c7b48f2cf46def4c19419a443083ba2a598e64` (2026-12-07T04:08:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1178), SQL (529), Markdown (103), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1184), SQL (529), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1963 |
-| arquivos_codigo | 1255 |
-| linhas_codigo | 234509 |
+| arquivos_total | 1971 |
+| arquivos_codigo | 1261 |
+| linhas_codigo | 235610 |
 | rotas | 60 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 49 |
 | modulos | 90 |
 | componentes | 358 |
-| hooks | 106 |
+| hooks | 107 |
 | edge_functions | 42 |
 | tabelas | 152 |
 | migrations | 450 |
 | cron_jobs | 83 |
-| testes | 514 |
+| testes | 520 |
 | workflows | 15 |
 | scripts | 52 |
-| docs_md | 103 |
+| docs_md | 105 |
 
 ## Onde ficam as coisas
 - telas: src/pages (25), src/components (1), src/routes (1)
 - componentes: src/components (223), src/pages (99), src/features (33)
-- hooks: src/hooks (73), src/features (14), src/components (11)
+- hooks: src/hooks (73), src/features (15), src/components (11)
 - servicos_logica: src/lib (45), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (394), outro (57), co-localizado (*.test) (52)
+- testes: co-localizado (__tests__) (400), outro (57), co-localizado (*.test) (52)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -71,17 +71,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 1 | 6 |
-| components/compras | 0 | 1 | 114 | 97 | 10 | 65 |
+| components/compras | 0 | 1 | 114 | 99 | 10 | 65 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 9 | 13 | 1 | 10 |
 | components/security | 0 | 0 | 19 | 10 | 3 | 21 |
-| components/ui | 0 | 0 | 61 | 12 | 1 | 0 |
+| components/ui | 0 | 0 | 60 | 12 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 5 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 1 | 4 |
-| features/layout | 0 | 0 | 33 | 94 | 10 | 61 |
+| features/layout | 0 | 0 | 33 | 96 | 10 | 61 |
 | features/solicitacoes | 0 | 0 | 8 | 14 | 1 | 13 |
 | hooks | 0 | 0 | 77 | 85 | 7 | 70 |
-| lib | 0 | 0 | 45 | 73 | 9 | 57 |
+| lib | 0 | 0 | 45 | 75 | 9 | 57 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 11 | 12 | 26 | 20 | 12 | 33 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
@@ -99,9 +99,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/portal-fornecedor | 1 | 1 | 2 | 4 | 1 | 9 |
 | pages/recebimento | 0 | 0 | 6 | 3 | 1 | 7 |
 | pages/seguranca | 0 | 1 | 1 | 13 | 4 | 25 |
-| pages/solicitacoes | 1 | 1 | 2 | 27 | 3 | 17 |
+| pages/solicitacoes | 1 | 1 | 2 | 28 | 3 | 17 |
 | pages/sourcing | 0 | 0 | 5 | 10 | 1 | 19 |
-| routes | 27 | 31 | 2 | 130 | 29 | 117 |
+| routes | 27 | 31 | 2 | 133 | 29 | 117 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
 
 ## Rotas (url → arquivo)
@@ -303,7 +303,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, i18next, react-query, zod
-- hosts mais citados: wa.me, api.resend.com, ws.spotgifts.com.br, www.spotgifts.com.br, api.pwnedpasswords.com, erp.empresa.com, example.okta.com, fornecedor.com.br, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, openrouter.ai, raw.githubusercontent.com, xml.cxml.org
+- hosts mais citados: wa.me, api.resend.com, ws.spotgifts.com.br, www.spotgifts.com.br, api.pwnedpasswords.com, app.invalid, erp.empresa.com, example.okta.com, fornecedor.com.br, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, openrouter.ai, raw.githubusercontent.com, xml.cxml.org
 - webhooks recebidos: dependency-health, punchout-receive, receive-os-sync, scim-v2, spot-api, webauthn-authenticate
 - env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, OPENROUTER_API_KEY, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL, VITE_BITRIX_WEBHOOK_URL
 
@@ -323,7 +323,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 51 — ex.: active_sessions, approval_delegations, approval_hierarchy
 - rpcs_sem_definicao: 0
-- componentes_orfaos: 12 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/EliteImage.tsx, src/components/atoms/PreloadLink.tsx
+- componentes_orfaos: 12 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/PreloadLink.tsx, src/components/molecules/EliteFormField.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
 - arquivos_nao_lidos_por_tamanho: 0
@@ -335,21 +335,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (92)
-- AGENTS.md (74)
+- docs/qa/05-PROGRESSO.md (77)
+- AGENTS.md (71)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (13)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - src/pages/admin/alertRunbooks.ts (12)
-- src/features/solicitacoes/hooks/useSolicitacoes.ts (11)
+- src/pages/cotacao/Cotacao.tsx (11)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - bun.lock (9)
-- src/pages/cotacao/Cotacao.tsx (9)
-- src/pages/historico/HistoricoCompras.tsx (9)
 - src/pages/historico/HistoricoProdutosTab.tsx (9)
+- src/pages/solicitacoes/Solicitacoes.tsx (9)
+- docs/pendencias/_indice.md (8)
 - package-lock.json (8)
 - package.json (8)
-- src/hooks/useApprovalWorkflow.ts (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -416,25 +416,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1079 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (546 linhas)
-- subpastas de docs/: docs/pendencias (12), docs/agentes (11), docs/qa (6), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
+- subpastas de docs/: docs/pendencias (12), docs/agentes (11), docs/qa (8), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
 
 
 ## Últimos commits
-- 2026-12-07 `d89c44d` fix(seguranca): trocar realtime morto do painel de bloqueios por polling (#933)
-- 2026-12-07 `3971611` fix(compras): comparador deixa de afirmar ISO 9001 e IA sem dado (#925)
-- 2026-12-07 `8277d14` fix(recompra): mostra compras e intervalo reais em vez de falsa confianca (#924)
-- 2026-12-07 `acdd022` fix(guided-buying-ai): usar fornecedor_categorias no contexto de fornecedores (#922)
-- 2026-12-07 `fa59e84` fix(licitacoes): exige confirmacao e protege homologada ao excluir licitacao (#921)
-- 2026-12-07 `81a904d` fix(compras): analise de risco de fornecedor usa so dado real (#920)
-- 2026-12-07 `3b48150` feat(admin): botão de manutenção de partições e runbook stale_alerts atualizado (#912)
-- 2026-12-07 `2d22643` fix(compras): troca notas, quantidade, saving e risco geopolitico inventados por dado real (#911)
-- 2026-12-07 `02d87ab` fix(cotacao): trata cotacao expirada pelo cron na tela de cotacao (#908)
-- 2026-12-07 `36ea7d7` feat(assinatura): cancelar, reenviar e vincular contrato nas solicitações de assinatura (#901)
-- 2026-12-07 `2432e95` feat(scim): tela admin de histórico de provisionamento SCIM (#897)
-- 2026-12-07 `86997c7` feat(workflow): editor de etapas do template e cancelar instancia (#909)
-- 2026-12-07 `a15c845` fix(dependency-health): gravar tenant_id na trilha de auditoria do snapshot (#907)
-- 2026-12-07 `8917653` feat(recebimento): conferência de qualidade com nota calculada no recebimento (#906)
-- 2026-12-07 `3e5afba` feat(fornecedores): vincula categorias ao fornecedor e cadastra categorias (#905)
+- 2026-12-07 `d2c7b48` feat(auditoria): nota de conformidade no painel de SECURITY DEFINER (#950)
+- 2026-12-07 `4d3c46b` feat(compras): sugestao de fornecedor mostra o match com barra de confianca (#949)
+- 2026-12-07 `de0abf7` docs(qa): classificar orfaos de hooks e libs (#947)
+- 2026-12-07 `e9126d8` fix(solicitacoes): proteger e permitir descartar o rascunho (#946)
+- 2026-12-07 `388a4fa` feat(leilao): destacar o melhor lance quando ele muda ao vivo (#945)
+- 2026-12-07 `5660928` docs(qa): classifica os 12 orfaos da etapa 274 (#944)
+- 2026-12-07 `f9789e7` feat(catalogo): liga EliteImage com fallback nas vitrines de produto (#943)
+- 2026-12-07 `00d20a1` fix(cotacao): bloquear exclusão de cotação com pedido ligado (#942)
+- 2026-12-07 `845a57a` feat(pedidos): mostra prazo de entrega com SLAStatus no detalhe do pedido (#941)
+- 2026-12-07 `dca80c5` feat(auth): liga PasswordStrengthIndicator na definicao de nova senha (#940)
+- 2026-12-07 `2de8b1b` feat(compras): liga HistoricoComprasModal e OrderPreviewModal e fecha 2 pendencias do indice (#937)
+- 2026-12-07 `0964659` fix(fornecedores): mensagem de código duplicado usa os índices reais (#939)
+- 2026-12-07 `fb65a4c` feat(cotacao): editar e excluir cotação no comparativo (#938)
+- 2026-12-07 `caaa915` feat(notificacoes): deep link de pedido, contrato e triagem + liga idsDoMesmoCaminho (#934)
+- 2026-12-07 `cc3af71` fix(centro-custo): checa codigo duplicado so dentro da empresa (#936)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

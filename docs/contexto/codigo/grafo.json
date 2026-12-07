@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 741,
- "arestas": 3337,
+ "arestas": 3347,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 173
+   "importado_por": 174
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/features/auth/index.ts",
-   "importado_por": 110
+   "importado_por": 111
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -133,6 +133,10 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/components/ui/alert-dialog.tsx",
+   "importado_por": 15
+  },
+  {
    "arquivo": "src/hooks/useFornecedores.ts",
    "importado_por": 15
   },
@@ -143,10 +147,6 @@
   {
    "arquivo": "src/hooks/usePurchaseHistory.ts",
    "importado_por": 15
-  },
-  {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 14
   },
   {
    "arquivo": "src/hooks/useApprovalWorkflow.ts",
@@ -187,24 +187,21 @@
  "orfaos": [
   "public/push-handler.js",
   "src/components/animations/MotionComponents.tsx",
-  "src/components/atoms/EliteImage.tsx",
   "src/components/atoms/PreloadLink.tsx",
-  "src/components/compras/HistoricoComprasModal.tsx",
   "src/components/compras/MainLayout.tsx",
-  "src/components/compras/OrderPreviewModal.tsx",
   "src/components/molecules/EliteFormField.tsx",
   "src/components/organisms/Organism.tsx",
-  "src/components/security/PasswordStrengthIndicator.tsx",
   "src/components/ui/chart.tsx",
   "src/components/ui/form.tsx",
+  "src/components/ui/indicators/PriorityIndicator.tsx",
+  "src/components/ui/indicators/ProgressAndTrend.tsx",
+  "src/components/ui/indicators/StatusIndicator.tsx",
+  "src/components/ui/indicators/StepAndHealth.tsx",
   "src/components/ui/kbd.tsx",
   "src/components/ui/sidebar.tsx",
-  "src/components/ui/status-indicators.tsx",
   "src/hooks/useBulkOperations.ts",
-  "src/hooks/useFlashHighlight.ts",
   "src/hooks/useFormDataProtection.ts",
   "src/hooks/useFormDirty.ts",
-  "src/hooks/useUnsavedChangesWarning.ts",
   "src/lib/secureStorage.ts"
  ],
  "modulos_mais_acoplados": [
@@ -249,14 +246,14 @@
    "importado_por": 19
   },
   {
+   "modulo": "components/atoms",
+   "depende_de": 2,
+   "importado_por": 14
+  },
+  {
    "modulo": "pages/pedidos",
    "depende_de": 13,
    "importado_por": 2
-  },
-  {
-   "modulo": "components/atoms",
-   "depende_de": 2,
-   "importado_por": 12
   },
   {
    "modulo": "features/solicitacoes",
@@ -304,9 +301,9 @@
    "importado_por": 2
   },
   {
-   "modulo": "pages/contratos",
-   "depende_de": 8,
-   "importado_por": 2
+   "modulo": "pages/auth",
+   "depende_de": 9,
+   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"
