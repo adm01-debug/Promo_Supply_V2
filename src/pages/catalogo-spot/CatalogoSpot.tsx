@@ -21,6 +21,7 @@ import { formatCurrency } from "@/lib/utils";
 import { SpotFinancialTab } from './SpotFinancialTab';
 import { SpotCatalogTab } from './SpotCatalogTab';
 import { SpotSyncPanel } from './SpotSyncPanel';
+import { SpotPedidosEspelhoPanel } from './SpotPedidosEspelhoPanel';
 
 const CatalogoSpot = () => {
   const { loading, testConnection, getCart, getOrders, getFinancialDocs, addToCart, removeFromCart, updateCartQuantity, getCheckoutInfo } = useSpotIntegration();
@@ -292,6 +293,7 @@ const CatalogoSpot = () => {
 
           {/* PEDIDOS */}
           <TabsContent value="pedidos" className="space-y-4">
+            <SpotPedidosEspelhoPanel />
             <Card>
               <CardHeader className="flex flex-row items-center justify-between">
                 <div>
