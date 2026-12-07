@@ -112,12 +112,20 @@ export function useWorkflowDLQ() {
       setDlqEntries(loadLocal());
       return;
     }
-    const { data, error } = await db
-      .from(TABLE)
-      .select('id, tipo, payload, erro, retry_count, falhou_em, next_retry_at')
-      .eq('organization_id', organizationId)
-      .eq('status', 'pendente')
-      .order('falhou_em', { ascending: true });
+    let data: unknown = null;
+    let error: unknown = null;
+    try {
+      ({ data, error } = await db
+        .from(TABLE)
+        .select('id, tipo, payload, erro, retry_count, falhou_em, next_retry_at')
+        .eq('organization_id', organizationId)
+        .eq('status', 'pendente')
+        .order('falhou_em', { ascending: true }));
+    } catch (err) {
+      // Falha do cliente/tabela ausente e sincrona as vezes; o painel nunca pode
+      // derrubar a tela por causa do carregamento da fila.
+      error = err;
+    }
 
     if (error) {
       logger.error('useWorkflowDLQ: falha ao ler a fila do banco; mantendo o cache local', { error });
@@ -147,7 +155,12 @@ export function useWorkflowDLQ() {
         criado_por: user?.id ?? null,
         falhou_em: new Date(e.failedAt).toISOString(),
       }));
-      const { error: erroEnvio } = await db.from(TABLE).insert(novas);
+      let erroEnvio: unknown = null;
+      try {
+        ({ error: erroEnvio } = await db.from(TABLE).insert(novas));
+      } catch (err) {
+        erroEnvio = err;
+      }
       if (erroEnvio) {
         logger.warn('useWorkflowDLQ: entradas locais antigas nao subiram para o banco', {
           error: erroEnvio, quantidade: novas.length,
