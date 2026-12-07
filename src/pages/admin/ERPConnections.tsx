@@ -1,4 +1,4 @@
-﻿import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 import {
@@ -11,6 +11,7 @@ import {
   History,
   ExternalLink,
   ArrowRightLeft,
+  Activity,
   Trash2,
   KeyRound,
   FileText,
@@ -24,6 +25,8 @@ import { useAuth } from "@/features/auth";
 import { cn } from "@/lib/utils";
 import { mensagemDeErroDaEdge } from "@/lib/invokeEdge";
 import { ConnectionStatus, SyncStatus } from "@/components/ui/indicators/MiscIndicators";
+import { HealthCheck } from "@/components/ui/indicators/StepAndHealth";
+import { saudeDasConexoes } from "@/pages/admin/erpSaudeConexoes";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
@@ -298,6 +301,11 @@ const ERPConnections = () => {
     }
   });
 
+  // "degraded" = conexao ligada que esta atrasada: nunca sincronizou ou passou
+  // de 24h. Sem esse corte, uma conexao ativa e parada ha semanas aparecia
+  // "Online" igual a uma que sincronizou ha 5 minutos.
+  const saudeConexoes = saudeDasConexoes(connections);
+
   return (
     <div className="p-6 space-y-6 max-w-7xl mx-auto animate-fade-in">
       <div className="flex justify-between items-center">
@@ -426,6 +434,25 @@ const ERPConnections = () => {
         </Card>
 
         <div className="space-y-6">
+          <Card className="shadow-lg">
+            <CardHeader className="border-b border-border/50">
+              <div className="flex items-center gap-2">
+                <Activity className="h-5 w-5 text-primary" />
+                <CardTitle className="text-lg">Saúde das Conexões</CardTitle>
+              </div>
+              <CardDescription>
+                Cada conexão ativa que nunca sincronizou ou passou de 24h sem sync aparece como degradada.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="pt-6">
+              {!connections || connections.length === 0 ? (
+                <p className="text-sm text-muted-foreground text-center py-4">Nenhuma conexão cadastrada.</p>
+              ) : (
+                <HealthCheck items={saudeConexoes} />
+              )}
+            </CardContent>
+          </Card>
+
           <Card className="shadow-lg">
             <CardHeader className="border-b border-border/50">
               <div className="flex items-center gap-2">
