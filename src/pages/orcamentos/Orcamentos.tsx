@@ -15,10 +15,11 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
+import { toast } from '@/lib/feedbackToast';
 import { useBudgetManagement } from '@/hooks/useBudgetManagement';
 import { useSolicitacoes } from '@/features/solicitacoes';
 import { 
-  Wallet, Plus, TrendingUp, AlertTriangle, CheckCircle2, Trash2, PiggyBank, BarChart3, Loader2, PieChart
+  Wallet, Plus, TrendingUp, AlertTriangle, CheckCircle2, Trash2, Pencil, PiggyBank, BarChart3, Loader2, PieChart
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { 
@@ -41,6 +42,36 @@ const Orcamentos = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [budgetParaExcluir, setBudgetParaExcluir] = useState<{ id: string; label: string } | null>(null);
   const [form, setForm] = useState({ cost_center_id: '', centro_custo: '', departamento: '', ano: new Date().getFullYear().toString(), mes: '', valor_total: '' });
+  // Orcamento em edicao (null = dialog fechado). A lista so tinha criar e
+  // excluir: um valor digitado errado so saia do sistema apagando o orcamento
+  // inteiro e perdendo o historico de consumo dele.
+  const [emEdicao, setEmEdicao] = useState<{ id: string; departamento: string; ano: string; mes: string; valor_total: string } | null>(null);
+
+  const abrirEdicao = (b: { id: string; departamento: string | null; ano: number | null; mes: number | null; valor_total: number | string }) =>
+    setEmEdicao({
+      id: b.id,
+      departamento: b.departamento || '',
+      ano: b.ano ? String(b.ano) : String(new Date().getFullYear()),
+      mes: b.mes ? String(b.mes) : '',
+      valor_total: String(Number(b.valor_total) || 0),
+    });
+
+  const salvarEdicao = () => {
+    if (!emEdicao) return;
+    const valor = parseFloat(emEdicao.valor_total.replace(/[^\d,]/g, '').replace(',', '.'));
+    const ano = parseInt(emEdicao.ano, 10);
+    if (isNaN(valor) || isNaN(ano) || !emEdicao.departamento.trim()) {
+      toast.error('Preencha departamento, ano e valor total.');
+      return;
+    }
+    updateBudget.mutate({
+      id: emEdicao.id,
+      departamento: emEdicao.departamento.trim(),
+      ano,
+      mes: emEdicao.mes ? parseInt(emEdicao.mes, 10) : null,
+      valor_total: valor,
+    }, { onSuccess: () => setEmEdicao(null) });
+  };
 
   const handleCreate = () => {
     const valor = parseFloat(form.valor_total.replace(/[^\d,]/g, '').replace(',', '.'));
@@ -297,7 +328,17 @@ const Orcamentos = () => {
                       <Button
                         size="icon"
                         variant="ghost"
+                        className="text-muted-foreground hover:text-primary"
+                        onClick={() => abrirEdicao(budget)}
+                        aria-label={`Editar orçamento ${budget.centro_custo || budget.departamento}`}
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="ghost"
                         className="text-muted-foreground hover:text-destructive"
+                        aria-label={`Excluir orçamento ${budget.centro_custo || budget.departamento}`}
                         onClick={() => setBudgetParaExcluir({ id: budget.id, label: budget.centro_custo + ' - ' + mesLabel })}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -309,6 +350,46 @@ const Orcamentos = () => {
             })}
           </div>
         )}
+
+      <Dialog open={!!emEdicao} onOpenChange={(aberto) => { if (!aberto) setEmEdicao(null); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Editar Orçamento</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label>Departamento</Label>
+              <Input value={emEdicao?.departamento || ''} onChange={e => setEmEdicao(p => p && { ...p, departamento: e.target.value })} />
+            </div>
+            <div className="grid grid-cols-3 gap-4">
+              <div>
+                <Label>Ano</Label>
+                <Input type="number" value={emEdicao?.ano || ''} onChange={e => setEmEdicao(p => p && { ...p, ano: e.target.value })} />
+              </div>
+              <div>
+                <Label>Período</Label>
+                <Select value={emEdicao?.mes || 'anual'} onValueChange={v => setEmEdicao(p => p && { ...p, mes: v === 'anual' ? '' : v })}>
+                  <SelectTrigger><SelectValue placeholder="Anual" /></SelectTrigger>
+                  <SelectContent>
+                    {meses.map(m => <SelectItem key={m.value || 'anual'} value={m.value || 'anual'}>{m.label}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Valor Total (R$)</Label>
+                <Input value={emEdicao?.valor_total || ''} onChange={e => setEmEdicao(p => p && { ...p, valor_total: e.target.value })} />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setEmEdicao(null)}>Cancelar</Button>
+              <Button onClick={salvarEdicao} disabled={updateBudget.isPending}>
+                {updateBudget.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+                Salvar
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <AlertDialog open={!!budgetParaExcluir} onOpenChange={(aberto) => { if (!aberto) setBudgetParaExcluir(null); }}>
         <AlertDialogContent>
