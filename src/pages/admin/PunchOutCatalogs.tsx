@@ -15,6 +15,7 @@ import { Switch } from "@/components/ui/switch";
 import { useAuth } from "@/features/auth";
 import { useFornecedores } from "@/hooks/useFornecedores";
 import type { Database } from "@/integrations/supabase/types";
+import PunchOutSessionsPanel from "./PunchOutSessionsPanel";
 
 type PunchOutCatalog = Database['public']['Tables']['punchout_catalogs']['Row'];
 
@@ -235,6 +236,8 @@ const PunchOutCatalogs = () => {
           </Table>
         </CardContent>
       </Card>
+
+      <PunchOutSessionsPanel />
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent aria-describedby="dialog-desc" className="sm:max-w-xl max-h-[90vh] overflow-y-auto">
