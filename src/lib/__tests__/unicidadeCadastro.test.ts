@@ -5,6 +5,7 @@ import {
   mensagemCodigoCentroCustoJaCadastrado,
   mensagemDuplicidadeCentroCusto,
   mensagemDuplicidadeFornecedor,
+  mensagemExclusaoCentroCusto,
   somenteDigitos,
 } from '../unicidadeCadastro';
 
@@ -77,5 +78,36 @@ describe('mensagemCnpjJaCadastrado - escopo de empresa (QA J9-04)', () => {
   it('diz que o limite e desta empresa, nos dois formatos', () => {
     expect(mensagemCnpjJaCadastrado('Alfa Ltda')).toMatch(/desta empresa/i);
     expect(mensagemCnpjJaCadastrado(null)).toMatch(/desta empresa/i);
+  });
+});
+
+// IDX-06: excluir centro de custo em uso (FK NO ACTION) devolvia o texto cru do Postgres.
+describe('mensagemExclusaoCentroCusto (IDX-06)', () => {
+  const fk = (tabela: string) => ({
+    code: '23503',
+    message: `update or delete on table "cost_centers" violates foreign key constraint "x_fkey" on table "${tabela}"`,
+    details: `Key (id)=(1) is still referenced from table "${tabela}".`,
+  });
+
+  it('diz quem usa o centro e sugere desativar, sem texto cru do Postgres', () => {
+    const msg = mensagemExclusaoCentroCusto(fk('solicitacoes'));
+    expect(msg).toContain('solicitações');
+    expect(msg).toMatch(/Desative/);
+    expect(msg).not.toContain('violates foreign key');
+  });
+
+  it('cobre pagamentos, orcamentos e regras de aprovacao', () => {
+    expect(mensagemExclusaoCentroCusto(fk('pagamentos'))).toContain('pagamentos');
+    expect(mensagemExclusaoCentroCusto(fk('department_budgets'))).toContain('orçamentos');
+    expect(mensagemExclusaoCentroCusto(fk('approval_rules'))).toContain('regras de aprovação');
+  });
+
+  it('trata o vinculo pai/filho do proprio cost_centers', () => {
+    expect(mensagemExclusaoCentroCusto(fk('cost_centers'))).toMatch(/pai de outros/);
+  });
+
+  it('ignora erros que nao sao 23503', () => {
+    expect(mensagemExclusaoCentroCusto({ code: '42501', message: 'permission denied' })).toBeNull();
+    expect(mensagemExclusaoCentroCusto(new Error('falha'))).toBeNull();
   });
 });
