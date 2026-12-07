@@ -170,13 +170,19 @@ const STATUS_SOLICITACAO_COM_PEDIDO = ['em_andamento', 'concluida'];
 
 /**
  * Por que a cotacao nao pode ser editada nem excluida, ou `null` se pode. O preco
- * da vencedora e congelado no pedido (exigencia fiscal) e a solicitacao que ja
+ * da vencedora e congelado no pedido (exigencia fiscal), o banco recusa excluir
+ * cotacao com pedido ligado (`pedidos.cotacao_id`) e a solicitacao que ja
  * virou pedido nao reabre a comparacao.
  */
 export function motivoBloqueioCotacao(
   cotacao: { selecionada?: boolean },
   statusSolicitacao?: string | null,
+  numerosDePedido: string[] = [],
 ): string | null {
+  if (numerosDePedido.length > 0) {
+    const pedidos = numerosDePedido.length === 1 ? `ao pedido ${numerosDePedido[0]}` : `aos pedidos ${numerosDePedido.join(', ')}`;
+    return `Cotação ligada ${pedidos}: o preço está congelado no pedido e a cotação não pode ser alterada nem excluída.`;
+  }
   if (cotacao.selecionada) {
     return 'Cotação selecionada: o preço fica congelado para o pedido e não pode ser alterado nem excluído.';
   }

@@ -41,6 +41,20 @@ export interface CotacaoFilters {
   pageSize?: number;
 }
 
+/**
+ * `pedidos.cotacao_id` e FK NO ACTION para `cotacoes`: excluir cotacao que ja
+ * virou pedido volta 23503 com o texto cru do Postgres. Rede de seguranca da
+ * tela, que ja desabilita Excluir quando enxerga o pedido.
+ */
+export function mensagemExclusaoCotacaoComPedido(error: unknown): string | null {
+  if (!error || typeof error !== 'object') return null;
+  const { code, message, details } = error as { code?: string; message?: string; details?: string };
+  if (code !== '23503') return null;
+  const texto = `${message ?? ''} ${details ?? ''}`;
+  if (!texto.includes('pedidos')) return null;
+  return 'Esta cotação não pode ser excluída porque já existe pedido ligado a ela: o preço está congelado no pedido. Cancele ou trate o pedido antes.';
+}
+
 async function fetchCotacoesData(userId: string | undefined, organizationId: string | null | undefined, filters?: CotacaoFilters) {
   if (!userId || !organizationId) return { data: [] as Cotacao[], totalCount: 0 };
 
@@ -263,7 +277,7 @@ export function useCotacoes(filters?: CotacaoFilters) {
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('Erro fatal ao excluir cotação', { error: msg, cotacaoId: id });
-      toast.error('Erro ao excluir: ' + msg);
+      toast.error(mensagemExclusaoCotacaoComPedido(err) ?? 'Erro ao excluir: ' + msg);
       return false;
     }
   }, [invalidate]);
