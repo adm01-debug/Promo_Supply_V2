@@ -84,7 +84,7 @@ catalogo, Fase 2 execucao vertical por item.
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
 | ui-acomp-novos | "NOVA ATUALIZACAO" onClick vazio | CONCLUIDO (PR #185, merge 2026-11-20) | `Acompanhamento.tsx:198` |
-| elt-form-focus | borda de foco animada de `EliteFormField` usa `whileFocus` num `motion.div`, que nunca recebe foco — efeito nunca dispara | PENDENTE (2026-12-07): trocar por `:focus-within` ou `onFocus`/`onBlur` no input antes de usar o componente nos 8 formularios candidatos | `src/components/molecules/EliteFormField.tsx:58-63` |
+| elt-form-focus | borda de foco animada de `EliteFormField` usa `whileFocus` num `motion.div`, que nunca recebe foco — efeito nunca dispara | CONCLUIDO (PR #956): estado `focado` alimentado por `onFocus`/`onBlur` do input real, `animate={{ width: focado ? 100% : 0 }}`. Componente segue sem consumidor — ligar nos 8 formularios e trabalho separado | `src/components/molecules/EliteFormField.tsx:58-63` |
 | ui-orfao-guard | componente de `src/` sem importador | CONCLUIDO (2026-12-07): dos 12 originais, 5 ligados em telas (HistoricoCompras, OrderPreview, PasswordStrength, EliteImage, SLAStatus); os demais classificados em `docs/qa/orfaos-classificacao.md` (biblioteca, prototipo vazio, duplicado inferior). O CI continua reprovando orfao NOVO | `scripts/ci/check-orfaos-componentes.mjs` + `docs/qa/baseline-orfaos-componentes.json` + `docs/qa/orfaos-classificacao.md` |
 | ui-acomp-filtros | "FILTROS AVANCADOS" sem acao | CONCLUIDO (PR #185, merge 2026-11-20) | `Acompanhamento.tsx:298` |
 | ui-acomp-nfe | "VISUALIZAR NF-E" sem acao | CONCLUIDO (PR #184, merge 2026-11-20) | `Acompanhamento.tsx:450` |

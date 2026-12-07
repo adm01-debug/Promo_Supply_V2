@@ -28,8 +28,11 @@ export const EliteFormField: React.FC<EliteFormFieldProps> = ({
   error,
   description,
   className,
-  ...props
+  value,
+  onChange,
 }) => {
+  const [focado, setFocado] = React.useState(false);
+
   return (
     <motion.div 
       className={cn("space-y-2 w-full", className)}
@@ -51,14 +54,19 @@ export const EliteFormField: React.FC<EliteFormFieldProps> = ({
             "group-hover:border-primary/50",
             error && "border-destructive focus-visible:ring-destructive"
           )}
-          {...props}
+          value={value}
+          onChange={onChange}
+          onFocus={() => setFocado(true)}
+          onBlur={() => setFocado(false)}
         />
         
-        {/* Animated focus border */}
-        <motion.div 
+        {/* Animated focus border — o `whileFocus` do framer-motion so funciona em
+            elemento focavel; um div nunca recebe foco, entao o efeito nunca
+            disparava. O estado vem do input real. */}
+        <motion.div
           className="absolute bottom-0 left-0 h-[2px] bg-primary"
-          initial={{ width: 0 }}
-          whileFocus={{ width: '100%' }}
+          initial={false}
+          animate={{ width: focado ? '100%' : 0 }}
           transition={{ duration: 0.3 }}
         />
       </div>
