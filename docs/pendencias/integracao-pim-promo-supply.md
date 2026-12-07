@@ -83,10 +83,17 @@ não é alcançável daqui). Postgres 17.6, 417 tabelas, 196 views.
    recriação do ambiente apaga a integração. Falta versionar a definição
    corrigida no repo do PIM.
 
-- [ ] **Secret 🔒** — configurar `EXTERNAL_DB_URL`/`EXTERNAL_DB_KEY` na edge
-      function `external-db-bridge` (Promo Supply V2), apontando para o PIM.
-  Bloqueado: nenhum MCP disponível aqui escreve secret de edge function em
-  `lmypcdfsrgfftzhxawao`; e é item de regra 8 mesmo quando houver acesso.
+- [x] **Secret** — `EXTERNAL_DB_URL`/`EXTERNAL_DB_KEY` configurados na edge
+      function `external-db-bridge` (Promo Supply V2) em 2026-12-07, apontando
+      para o PIM (`doufsxqlfjyuvxuezpln`) com a chave **secreta** — opção (a) da
+      recomendação abaixo, nunca exposta ao navegador. Provado ponta a ponta
+      lendo as duas views com `@supabase/supabase-js` e essa chave:
+      `v_compras_catalogo` devolveu 20.970 linhas e `v_compras_precos_faixa`
+      426.267. A edge `external-db-bridge` está `ACTIVE` (v39) e sem JWT
+      responde 401 — não mais 500 `External database not configured`.
+  ~~Bloqueado: nenhum MCP disponível aqui escreve secret de edge function em
+  `lmypcdfsrgfftzhxawao`~~ — o MCP da Supabase Management API passou a
+  permitir, e os dois secrets já estão gravados em produção.
     **Achado que muda a decisão da Fase 2:** o plano previa usar a chave
     *publishable* (anon) do PIM em `EXTERNAL_DB_KEY`, contando com `GRANT SELECT`
     para `anon` nas views. Medido: `anon` **não** tem `SELECT` nas três views —
