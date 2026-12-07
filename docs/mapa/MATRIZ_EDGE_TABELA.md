@@ -41,7 +41,7 @@
 | `punchout-setup` | `punchout_catalogs`, `punchout_sessions`, `user_tenants` |
 | `receive-os-sync` | `profiles`, `solicitacoes`, `tenants`, `user_tenants` |
 | `run-audit` | `security_definer_baseline`, `system_alerts` |
-| `scim-v2` | `sso_configurations` |
+| `scim-v2` | `scim_provisioning_log`, `sso_configurations` |
 | `send-push-notification` | `profiles`, `push_subscriptions`, `user_roles`, `user_tenants` |
 | `spot-api` | `spot_api_sync_log`, `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
 | `spot-proxy` | `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
@@ -85,6 +85,7 @@
 | `punchout_sessions` | `punchout-receive`, `punchout-setup` |
 | `push_subscriptions` | `send-push-notification` |
 | `query_telemetry` | `external-db-bridge` |
+| `scim_provisioning_log` | `scim-v2` |
 | `security_definer_baseline` | `run-audit` |
 | `solicitacoes` | `check-approval-escalations`, `check-sla-alerts`, `escalate-solicitacao`, `punchout-receive`, `receive-os-sync`, `weekly-report`, `weekly-summary-report` |
 | `spot_api_sync_log` | `spot-api` |
