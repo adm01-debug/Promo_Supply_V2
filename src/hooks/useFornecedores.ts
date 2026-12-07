@@ -259,16 +259,20 @@ export function useFornecedores(filters?: FornecedorFilters) {
     try {
       logger.info('Excluindo fornecedor', { id });
 
-      // Credito, pagamento e pedido sao historico e dinheiro: a FK de
-      // creditos_fornecedor esta em CASCADE e apagaria o saldo junto com o
-      // fornecedor, entao a exclusao e recusada enquanto houver dependente.
-      const [creditos, pagamentos, pedidos] = await Promise.all([
+      // Credito, pagamento e pedido sao historico e dinheiro (FKs RESTRICT/NO
+      // ACTION no banco); documentos e historico de qualificacao sao o dossie de
+      // compliance (RESTRICT desde 20261207330000). A exclusao e recusada
+      // enquanto houver dependente, com o motivo na tela em vez de erro cru de FK.
+      const [creditos, pagamentos, pedidos, documentos, qualificacoes] = await Promise.all([
         supabase.from('creditos_fornecedor').select('id', { count: 'exact', head: true }).eq('fornecedor_id', id),
         supabase.from('pagamentos').select('id', { count: 'exact', head: true }).eq('fornecedor_id', id),
         supabase.from('pedidos').select('id', { count: 'exact', head: true }).eq('fornecedor_id', id),
+        supabase.from('supplier_documents').select('id', { count: 'exact', head: true }).eq('fornecedor_id', id),
+        supabase.from('qualification_history').select('id', { count: 'exact', head: true }).eq('fornecedor_id', id),
       ]);
 
-      const erroContagem = creditos.error ?? pagamentos.error ?? pedidos.error;
+      const erroContagem =
+        creditos.error ?? pagamentos.error ?? pedidos.error ?? documentos.error ?? qualificacoes.error;
       if (erroContagem) {
         logger.error('Nao foi possivel conferir dependencias do fornecedor', { error: erroContagem, id });
         toast.error('Nao foi possivel conferir o historico do fornecedor. Exclusao cancelada.');
@@ -279,6 +283,8 @@ export function useFornecedores(filters?: FornecedorFilters) {
         { rotulo: 'credito(s) de fornecedor', total: creditos.count ?? 0 },
         { rotulo: 'pagamento(s)', total: pagamentos.count ?? 0 },
         { rotulo: 'pedido(s)', total: pedidos.count ?? 0 },
+        { rotulo: 'documento(s) de compliance', total: documentos.count ?? 0 },
+        { rotulo: 'registro(s) do historico de qualificacao', total: qualificacoes.count ?? 0 },
       ].filter((item) => item.total > 0);
 
       if (dependentes.length > 0) {

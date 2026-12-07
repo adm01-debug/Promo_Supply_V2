@@ -6,7 +6,8 @@ import { useFornecedores } from '../useFornecedores';
 
 // Etapa QA 132 (DB-04 parte 2/4): creditos_fornecedor.fornecedor_id esta em
 // ON DELETE CASCADE, entao excluir o fornecedor apagava o saldo de credito
-// (dinheiro) junto. A exclusao agora confere credito, pagamento e pedido.
+// (dinheiro) junto. A exclusao agora confere credito, pagamento e pedido, e
+// (20261207330000) o dossie de compliance: supplier_documents e qualification_history.
 
 const toastError = vi.fn();
 const deletesExecutados: string[] = [];
@@ -91,6 +92,24 @@ describe('guarda de exclusao de fornecedor', () => {
     const mensagem = String(toastError.mock.calls[0][0]);
     expect(mensagem).toContain('1 pagamento(s)');
     expect(mensagem).toContain('3 pedido(s)');
+  });
+
+  it('recusa excluir fornecedor com dossie de compliance (documentos e historico de qualificacao)', async () => {
+    contagens = { supplier_documents: 4, qualification_history: 1 };
+
+    const { result } = renderHook(() => useFornecedores(), { wrapper });
+    await waitFor(() => expect(result.current).toBeTruthy());
+
+    let retorno: boolean | undefined;
+    await act(async () => {
+      retorno = await result.current.deleteFornecedor('f4');
+    });
+
+    expect(retorno).toBe(false);
+    expect(deletesExecutados).toEqual([]);
+    const mensagem = String(toastError.mock.calls[0][0]);
+    expect(mensagem).toContain('4 documento(s) de compliance');
+    expect(mensagem).toContain('1 registro(s) do historico de qualificacao');
   });
 
   it('exclui quando nao ha nenhum dependente', async () => {
