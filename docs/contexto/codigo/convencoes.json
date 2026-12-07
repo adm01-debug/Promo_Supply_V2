@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (412)",
+   "co-localizado (__tests__) (413)",
    "outro (58)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(banco): remove 20 indices btree redundantes por prefixo (IDX-07) (#932)",
    "fix(qualificacao): trilha de qualificação ganha produtor, isolamento por empresa e imutabilidade (#931)",
    "fix(banco): resolve_alert e get_effective_approver validam o tenant do chamador (#930)",
    "fix(rls): admin de profiles e user_roles passa a valer so no proprio grupo (#929)",
-   "fix(compliance): FK do dossie do fornecedor deixa de ser CASCADE (#928)",
-   "fix(auth): record_failed_login so aceita service_role ou o proprio e-mail (#926)"
+   "fix(compliance): FK do dossie do fornecedor deixa de ser CASCADE (#928)"
   ]
  },
  "pr_template": null,

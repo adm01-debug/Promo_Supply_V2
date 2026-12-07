@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 465,
+ "migrations": 466,
  "seeds": [],
  "avisos": [
   "69 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2182,11 +2182,6 @@
     {
      "nome": "idx_alert_subs_type",
      "colunas": "alert_type",
-     "unico": false
-    },
-    {
-     "nome": "idx_alert_subs_user",
-     "colunas": "user_id",
      "unico": false
     }
    ],
@@ -5736,11 +5731,6 @@
      "nome": "idx_contracts_supplier_created",
      "colunas": "supplier_id, created_at DESC",
      "unico": false
-    },
-    {
-     "nome": "idx_contracts_supplier_id",
-     "colunas": "supplier_id",
-     "unico": false
     }
    ],
    "fks": [
@@ -7181,11 +7171,6 @@
    ],
    "indices": [
     {
-     "nome": "idx_department_budgets_cost_center",
-     "colunas": "cost_center_id",
-     "unico": false
-    },
-    {
      "nome": "idx_dept_budgets_org",
      "colunas": "organization_id",
      "unico": false
@@ -7920,11 +7905,6 @@
      "nome": "idx_versions_date",
      "colunas": "changed_at DESC",
      "unico": false
-    },
-    {
-     "nome": "idx_versions_entity",
-     "colunas": "entity_type, entity_id",
-     "unico": false
     }
    ],
    "fks": [
@@ -8443,11 +8423,6 @@
    ],
    "indices": [
     {
-     "nome": "idx_estoque_org",
-     "colunas": "organization_id",
-     "unico": false
-    },
-    {
      "nome": "idx_estoque_produto",
      "colunas": "produto_id",
      "unico": false
@@ -8708,11 +8683,6 @@
     {
      "nome": "idx_exchange_rates_quote_currency",
      "colunas": "quote_currency",
-     "unico": false
-    },
-    {
-     "nome": "idx_fx_lookup",
-     "colunas": "base_currency, quote_currency, rate_date DESC",
      "unico": false
     }
    ],
@@ -10584,11 +10554,6 @@
     {
      "nome": "idx_licitacao_propostas_fornecedor_id",
      "colunas": "fornecedor_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_licitacao_propostas_licitacao",
-     "colunas": "licitacao_id",
      "unico": false
     }
    ],
@@ -15153,11 +15118,6 @@
     {
      "nome": "idx_saved_filters_entity_type",
      "colunas": "entity_type",
-     "unico": false
-    },
-    {
-     "nome": "idx_saved_filters_user_entity",
-     "colunas": "user_id, entity_type",
      "unico": false
     }
    ],
@@ -20624,11 +20584,6 @@
     {
      "nome": "idx_user_tenants_tenant_id",
      "colunas": "tenant_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_user_tenants_user",
-     "colunas": "user_id",
      "unico": false
     }
    ],
