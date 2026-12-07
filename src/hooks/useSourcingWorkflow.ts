@@ -38,11 +38,25 @@ export type AuctionBid = Database['public']['Tables']['auction_bids']['Row'] & {
 };
 
 /**
+ * `auction_bids` ainda nao esta na publication `supabase_realtime` (snapshot do banco), entao o
+ * canal postgres_changes nunca dispara; ate o DDL entrar a lista se atualiza por polling.
+ */
+export const AUCTION_BIDS_POLL_MS = 5_000;
+
+export type LanceInput = {
+  /** `auction_bids.invitation_id` e NOT NULL: o lance e sempre de um convidado do evento. */
+  invitationId: string;
+  fornecedorId: string;
+  amount: number;
+  lotId?: string | null;
+};
+
+/**
  * Lances do evento de sourcing: `auction_bids.event_id`.
  * Apenas `valid`/`winning` entram no ranking — `rejected`/`withdrawn` nao sao oferta viva.
  */
 export function useAuctionBids(eventId: string | null) {
-  const { user } = useAuth();
+  const { user, tenantId, organizationId } = useAuth();
   const queryClient = useQueryClient();
 
   const { data: bids = [], isLoading, error } = useQuery<AuctionBid[]>({
@@ -59,6 +73,62 @@ export function useAuctionBids(eventId: string | null) {
       return (data ?? []) as AuctionBid[];
     },
     enabled: !!user && !!eventId,
+    refetchInterval: AUCTION_BIDS_POLL_MS,
+  });
+
+  // Leilao reverso: o lance so vale se for menor que o melhor lance vivo (do mesmo lote).
+  // O melhor lance e relido do banco, nao do cache, para nao aceitar lance ja superado.
+  const registrarLance = useMutation({
+    mutationFn: async (input: LanceInput) => {
+      if (!eventId) throw new Error('Evento não identificado');
+      if (!user) throw new Error('Login necessário');
+      if (!input.invitationId || !input.fornecedorId) throw new Error('Escolha o fornecedor do lance');
+      if (!Number.isFinite(input.amount) || !(input.amount > 0)) {
+        throw new Error('O lance precisa ser maior que zero');
+      }
+      const amount = Math.round(input.amount * 100) / 100;
+      const lotId = input.lotId ?? null;
+
+      let melhorQuery = supabase
+        .from('auction_bids')
+        .select('amount')
+        .eq('event_id', eventId)
+        .in('status', ['valid', 'winning']);
+      melhorQuery = lotId ? melhorQuery.eq('lot_id', lotId) : melhorQuery.is('lot_id', null);
+      const { data: melhor, error: erroMelhor } = await melhorQuery
+        .order('amount', { ascending: true })
+        .limit(1);
+      if (erroMelhor) throw erroMelhor;
+      const melhorValor = (melhor as Array<{ amount: number }> | null)?.[0]?.amount;
+      if (melhorValor != null && amount >= melhorValor) {
+        throw new Error(
+          `O lance precisa ser menor que o melhor lance atual (${melhorValor.toLocaleString('pt-BR', {
+            minimumFractionDigits: 2,
+          })})`,
+        );
+      }
+
+      const { data, error: erroInsert } = await supabase
+        .from('auction_bids')
+        .insert({
+          event_id: eventId,
+          invitation_id: input.invitationId,
+          fornecedor_id: input.fornecedorId,
+          lot_id: lotId,
+          amount,
+          status: 'valid',
+          tenant_id: resolverTenantId(tenantId, organizationId),
+        })
+        .select('id')
+        .single();
+      if (erroInsert) throw erroInsert;
+      return data as { id: string };
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['auction-bids', eventId] });
+      toast.success('Lance registrado!');
+    },
+    onError: (err: Error) => toast.error('Erro: ' + err.message),
   });
 
   const subscribeToBids = useCallback(() => {
@@ -77,7 +147,7 @@ export function useAuctionBids(eventId: string | null) {
     };
   }, [eventId, queryClient]);
 
-  return { bids, isLoading, error: (error as Error | null) ?? null, subscribeToBids };
+  return { bids, isLoading, error: (error as Error | null) ?? null, subscribeToBids, registrarLance };
 }
 
 export type AdjudicacaoInput = {
