@@ -14,6 +14,7 @@ import { RotateCcw, Plus, X, Clock } from "lucide-react";
 import { format } from "date-fns/format";
 import { toast } from "@/lib/feedbackToast";
 import { formatCurrency, formatDate, generateUniqueKey } from "@/lib/utils";
+import { DevolucaoRastreioSection } from "./DevolucaoRastreioSection";
 
 export const MOTIVO_LABELS: Record<string, string> = {
   defeito: "Defeito de Fabricação",
@@ -260,8 +261,11 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
   );
 }
 
-export function DevolucaoDetailModal({ devolucao, open, onClose }: { devolucao: Devolucao | null; open: boolean; onClose: () => void }) {
-  const { updateStatus } = useDevolucoes();
+export function DevolucaoDetailModal({ devolucao: devolucaoSelecionada, open, onClose }: { devolucao: Devolucao | null; open: boolean; onClose: () => void }) {
+  const { devolucoes, updateStatus, atualizarRastreio } = useDevolucoes();
+  // A prop e um retrato do clique; a lista do hook e invalidada apos salvar o envio,
+  // entao o modal reflete NF/rastreio gravados sem precisar fechar e reabrir.
+  const devolucao = devolucoes.find(d => d.id === devolucaoSelecionada?.id) ?? devolucaoSelecionada;
   if (!devolucao) return null;
 
   const STATUS_MAP: Record<string, { label: string; color: string; icon: React.ElementType }> = {
@@ -326,6 +330,8 @@ export function DevolucaoDetailModal({ devolucao, open, onClose }: { devolucao: 
               <p>{devolucao.motivo_detalhe}</p>
             </div>
           )}
+
+          <DevolucaoRastreioSection devolucao={devolucao} onSalvar={atualizarRastreio} />
 
           <div className="space-y-2">
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Timeline</p>

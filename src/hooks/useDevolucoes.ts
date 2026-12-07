@@ -8,6 +8,7 @@ import { toast } from '@/lib/feedbackToast';
 import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
 import { escapeIlike } from '@/lib/supabaseQuery';
 import { calcularAbatimentoCredito } from '@/lib/creditoFornecedor';
+import { validarRastreioDevolucao, type RastreioDevolucaoInput } from '@/lib/devolucaoRastreio';
 import type { Database } from '@/integrations/supabase/types';
 
 export type Devolucao = Database['public']['Tables']['devolucoes']['Row'] & {
@@ -380,6 +381,36 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
     }
   }, [devolucoes, user, queryClient, tenantId, organizationId]);
 
+  const atualizarRastreio = useCallback(async (id: string, input: RastreioDevolucaoInput) => {
+    const { valores, erros } = validarRastreioDevolucao(input);
+    const primeiroErro = Object.values(erros)[0];
+    if (primeiroErro) { toast.error(primeiroErro); return false; }
+
+    try {
+      const { data: gravadas, error } = await supabase
+        .from('devolucoes')
+        .update(valores)
+        .eq('id', id)
+        .select('id');
+      if (error) throw error;
+
+      // UPDATE barrado por RLS devolve 0 linhas e nenhum erro (mesmo cuidado de updateStatus).
+      if (!gravadas || gravadas.length === 0) {
+        toast.error('Nada foi gravado: devolucao inexistente ou sem permissao para editar o envio.');
+        return false;
+      }
+
+      toast.success('Dados de envio da devolução salvos!');
+      queryClient.invalidateQueries({ queryKey: ['devolucoes'] });
+      return true;
+    } catch (err: unknown) {
+      // PostgrestError chega como objeto `{ message }` (nem sempre instancia de Error).
+      const mensagem = (err as { message?: string } | null)?.message || 'Erro desconhecido';
+      toast.error('Erro ao salvar dados de envio: ' + mensagem);
+      return false;
+    }
+  }, [queryClient]);
+
   const deleteDevolucao = useCallback(async (id: string) => {
     try {
       // Devolucao que ja gerou credito nao pode ser apagada: a FK de
@@ -427,7 +458,7 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
     enabled: !!user,
   });
 
-  return { devolucoes, totalCount, loading: isLoading, error: error?.message || null, refetch, createDevolucao, updateStatus, deleteDevolucao };
+  return { devolucoes, totalCount, loading: isLoading, error: error?.message || null, refetch, createDevolucao, updateStatus, atualizarRastreio, deleteDevolucao };
 }
 
 export function useCreditosFornecedor(fornecedorId?: string) {
