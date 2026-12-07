@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): promove as duas regras jsx-a11y de warn para error e corrige os 29 achados (#869)",
    "fix(edge): grava a resposta da XBZ tambem quando vem publicado sem status (#864)",
    "feat(compras): mostra personalizacao do catalogo PIM na solicitacao (#862)",
    "fix(types): código compila com o types.ts gerado pelo banco (types-sync) (#859)",
-   "fix(kanban): alerta de prazo usa a data de necessidade do pedido (#858)",
-   "fix(sla): regra por fornecedor usa o cadastro e drill-down do historico ligado (#857)"
+   "fix(kanban): alerta de prazo usa a data de necessidade do pedido (#858)"
   ]
  },
  "pr_template": null,

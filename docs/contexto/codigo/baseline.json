@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "97628cfac4aa543b570ec10af851d6b61f53bf5c",
+  "commit": "74dec03d32d1cc40c7adcfb24432a9352de451ef",
   "branch": "main",
-  "data_commit": "2026-12-06T19:41:39-03:00",
+  "data_commit": "2026-12-06T21:09:55-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "74dec03",
+    "data": "2026-12-06",
+    "assunto": "fix(a11y): promove as duas regras jsx-a11y de warn para error e corrige os 29 achados (#869)"
+   },
    {
     "sha": "97628cf",
     "data": "2026-12-06",
@@ -126,22 +131,17 @@
     "sha": "c59d838",
     "data": "2026-12-06",
     "assunto": "security(banco): limpa do baseline SECURITY DEFINER 5 funcoes ja removidas (#837)"
-   },
-   {
-    "sha": "c637b4a",
-    "data": "2026-12-06",
-    "assunto": "security(banco): remove as 4 funcoes de teste de producao (#836)"
    }
   ],
-  "arquivos_mudados_7d": 545,
+  "arquivos_mudados_7d": 552,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 305
+    "mudancas": 314
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 116
+    "mudancas": 115
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/pages/historico",
-    "mudancas": 42
+    "mudancas": 44
    },
    {
     "pasta": "src/features/solicitacoes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 116
+    "mudancas": 115
    },
    {
     "arquivo": "AGENTS.md",
@@ -282,20 +282,20 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/historico/HistoricoFornecedoresTab.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/historico/HistoricoProdutosTab.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/orcamentos/Orcamentos.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/_shared/xbz_client.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/ci/paridade-migrations-banco.allowlist.json",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 1857,
   "arquivos_codigo": 1150,
-  "linhas_codigo": 221345,
+  "linhas_codigo": 221440,
   "rotas": 59,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/components": {
    "arquivos": 328,
-   "linhas": 59682
+   "linhas": 59734
   },
   "src/features": {
    "arquivos": 114,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 213,
-   "linhas": 46493
+   "linhas": 46536
   },
   "src/routes": {
    "arquivos": 2,
@@ -613,12 +613,12 @@
    "linhas": 813
   },
   {
-   "arquivo": "supabase/functions/spot-proxy/index.ts",
-   "linhas": 771
+   "arquivo": "src/pages/sourcing/RFxCreate.tsx",
+   "linhas": 776
   },
   {
-   "arquivo": "src/pages/sourcing/RFxCreate.tsx",
-   "linhas": 766
+   "arquivo": "supabase/functions/spot-proxy/index.ts",
+   "linhas": 771
   },
   {
    "arquivo": "src/pages/admin/WorkflowAdmin.tsx",

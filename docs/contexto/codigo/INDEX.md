@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `97628cfac4aa543b570ec10af851d6b61f53bf5c` (2026-12-06T19:41:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `74dec03d32d1cc40c7adcfb24432a9352de451ef` (2026-12-06T21:09:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1857 |
 | arquivos_codigo | 1150 |
-| linhas_codigo | 221345 |
+| linhas_codigo | 221440 |
 | rotas | 59 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -332,7 +332,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (116)
+- docs/qa/05-PROGRESSO.md (115)
 - AGENTS.md (77)
 - src/integrations/supabase/types.ts (20)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
@@ -417,6 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-06 `74dec03` fix(a11y): promove as duas regras jsx-a11y de warn para error e corrige os 29 achados (#869)
 - 2026-12-06 `97628cf` fix(edge): grava a resposta da XBZ tambem quando vem publicado sem status (#864)
 - 2026-12-06 `15b38c6` feat(compras): mostra personalizacao do catalogo PIM na solicitacao (#862)
 - 2026-12-06 `da92d3c` fix(types): código compila com o types.ts gerado pelo banco (types-sync) (#859)
@@ -431,7 +432,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `de86505` fix(db): alerta de FK sem cascata agrupado por gravidade (#849)
 - 2026-12-06 `507d5b5` fix(saude): remove scanner duplicado e liga vigilancia de conexao e cache (#848)
 - 2026-12-06 `5aedb02` fix(saude): vigilancia de consulta lenta volta a rodar e entra na rodada (#847)
-- 2026-12-06 `f5943b4` fix(saude): alerta de spill e de transacao aberta sem a coluna status (#846)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

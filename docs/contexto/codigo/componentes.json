@@ -547,7 +547,7 @@
     "BuyerPerformanceAlerts"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 184,
    "dominio": "components/compras",
    "hooks_locais": [
     "useBuyerAlertsStore",
@@ -779,7 +779,7 @@
     "DeliveryCalendar"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 333,
    "dominio": "components/compras",
    "hooks_locais": [
     "useDeliveryEvents",
@@ -919,7 +919,7 @@
     "EnhancedPedidoTimeline"
    ],
    "export_default": null,
-   "linhas": 524,
+   "linhas": 532,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1164,7 +1164,7 @@
     "KanbanTipo"
    ],
    "export_default": null,
-   "linhas": 324,
+   "linhas": 325,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1328,7 +1328,7 @@
     "PipelineChart"
    ],
    "export_default": null,
-   "linhas": 277,
+   "linhas": 279,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1795,7 +1795,7 @@
     "SupplierScorecard"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 219,
    "dominio": "components/compras",
    "hooks_locais": [
     "useSupplierScorecardData"
@@ -1825,7 +1825,7 @@
     "UrgentItemsList"
    ],
    "export_default": null,
-   "linhas": 223,
+   "linhas": 231,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -2246,7 +2246,7 @@
     "PagamentoDetailModal"
    ],
    "export_default": null,
-   "linhas": 539,
+   "linhas": 547,
    "dominio": "components/pagamentos",
    "hooks_locais": [
     "useAuth"
@@ -5227,7 +5227,7 @@
     "HistoricoFornecedoresTab"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 160,
    "dominio": "pages/historico",
    "hooks_locais": [],
    "tabelas": [],
@@ -5258,7 +5258,7 @@
     "HistoricoProdutosTab"
    ],
    "export_default": null,
-   "linhas": 155,
+   "linhas": 167,
    "dominio": "pages/historico",
    "hooks_locais": [],
    "tabelas": [],
@@ -5459,7 +5459,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 568,
+   "linhas": 577,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "usePedidos"
@@ -5713,7 +5713,7 @@
     "ResultadoCriacaoRFx"
    ],
    "export_default": "RFxCreate",
-   "linhas": 766,
+   "linhas": 776,
    "dominio": "pages/sourcing",
    "hooks_locais": [
     "useAuth",
