@@ -133,7 +133,15 @@ export const UrgentItemsList = memo(({ items }: UrgentItemsListProps) => {
           return (
             <div
               key={item.id}
+              role="button"
+              tabIndex={0}
               onClick={() => handleItemClick(item)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleItemClick(item);
+                }
+              }}
               className={cn(
                 "flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-xl border transition-all duration-300 hover:shadow-lg group relative overflow-hidden bg-card/50 backdrop-blur-sm cursor-pointer",
                 config.bg.replace('/10', '/5'),

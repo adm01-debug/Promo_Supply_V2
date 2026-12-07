@@ -383,8 +383,16 @@ interface Props {
                   onChange={(e) => e.target.files?.[0] && handleUploadComprovante(e.target.files[0])}
                 />
                 <div
+                  role="button"
+                  tabIndex={0}
                   className="border-2 border-dashed rounded-lg p-4 text-center cursor-pointer hover:border-primary/50 transition-colors"
                   onClick={() => fileInputRef.current?.click()}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      fileInputRef.current?.click();
+                    }
+                  }}
                 >
                   {uploading ? (
                     <p className="text-sm text-muted-foreground animate-pulse">Enviando...</p>

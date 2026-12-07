@@ -129,8 +129,17 @@ export const BuyerPerformanceAlerts = () => {
               {alerts.map((alert) => (
                 <div
                   key={alert.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Marcar alerta de ${alert.buyerName} como lido`}
                   className={`p-3 rounded-lg cursor-pointer transition-colors hover:bg-accent/50 ${getAlertBgClass(alert.type, alert.read)}`}
                   onClick={() => markAlertAsRead(alert.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      markAlertAsRead(alert.id);
+                    }
+                  }}
                 >
                   <div className="flex items-start gap-3">
                     <AlertIcon type={alert.type} />

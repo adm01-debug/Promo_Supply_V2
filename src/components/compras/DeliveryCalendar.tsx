@@ -237,11 +237,19 @@ export function DeliveryCalendar() {
                 return (
                   <div
                     key={event.id}
+                    role="button"
+                    tabIndex={0}
                     className={cn(
                       "p-3 rounded-lg border cursor-pointer transition-colors hover:bg-muted/50",
                       event.status === 'delayed' && "border-red-500/30"
                     )}
                     onClick={() => setSelectedEvent(event)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedEvent(event);
+                      }
+                    }}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <Badge variant="outline" className="text-xs">#{event.orderId}</Badge>

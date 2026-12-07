@@ -195,7 +195,7 @@ export const SolicitacaoCard = ({
       <div className="flex flex-col gap-5">
         <div className="flex items-start gap-4">
           {selectable && (
-            <div className="shrink-0 pt-0.5" onClick={(e) => e.stopPropagation()}>
+            <div className="shrink-0 pt-0.5" role="presentation" onClick={(e) => e.stopPropagation()}>
               <Checkbox
                 checked={selected}
                 onCheckedChange={(checked) => onSelectChange?.(checked === true)}

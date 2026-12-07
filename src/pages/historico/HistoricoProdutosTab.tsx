@@ -48,7 +48,19 @@ export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSe
           {filteredProducts.length === 0 ? (
             <div className="p-8 text-center text-sm text-muted-foreground">Nenhum produto encontrado</div>
           ) : filteredProducts.map((product) => (
-            <div key={product.id} className={`p-4 cursor-pointer transition-colors hover:bg-accent/50 ${selectedProductId === product.id ? "bg-accent" : ""}`} onClick={() => onSelectProduct(product.id)}>
+            <div
+              key={product.id}
+              role="button"
+              tabIndex={0}
+              className={`p-4 cursor-pointer transition-colors hover:bg-accent/50 ${selectedProductId === product.id ? "bg-accent" : ""}`}
+              onClick={() => onSelectProduct(product.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectProduct(product.id);
+                }
+              }}
+            >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-foreground truncate">{product.name}</p>

@@ -154,7 +154,7 @@ export default function Licitacoes() {
                       {lic.data_abertura ? formatDate(lic.data_abertura) : '—'}
                     </TableCell>
                     <TableCell className="text-right">
-                      <div className="flex justify-end gap-1" onClick={e => e.stopPropagation()}>
+                      <div className="flex justify-end gap-1" role="presentation" onClick={e => e.stopPropagation()}>
                         {lic.is_live && (
                           <Button 
                             variant="destructive" 
