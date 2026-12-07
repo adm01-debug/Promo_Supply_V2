@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "51ccc04b10d3f98ba71a1b3403d5db3ef9451e6e",
+  "sha": "667da6ba7329a40424614dcd68f8438cd650470d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 08:01 UTC",
-  "files_total": 1976,
-  "code_files": 1796,
-  "code_lines": 286293,
+  "generated_at": "2026-12-07 08:16 UTC",
+  "files_total": 1977,
+  "code_files": 1797,
+  "code_lines": 286442,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "cb6ad36456a1095c",
+ "facts_hash": "2e199355ef987fc4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 611,
-   ".tsx": 577,
+   ".tsx": 578,
    ".sql": 529,
    ".mjs": 71,
    ".py": 5,
@@ -37965,8 +37965,8 @@
   },
   {
    "module": "src/pages",
-   "files": 260,
-   "lines": 53175,
+   "files": 261,
+   "lines": 53324,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -45521,6 +45521,14 @@
    {
     "file": "src/pages/catalogo-xbz/XbzAuditoriaTab.tsx",
     "msg": ";\nimport { Skeleton } from "
+   },
+   {
+    "file": "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
+    "msg": ";\nimport { AlertTriangle, Ban, Loader2 } from "
+   },
+   {
+    "file": "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
+    "msg": ">{erro}</p>\n          ) : null}\n        </div>\n\n        <DialogFooter>\n          <Button variant="
    },
    {
     "file": "src/pages/catalogo-xbz/XbzCredenciaisDialog.tsx",
@@ -132406,6 +132414,17 @@
     ";\nimport { Skeleton } from "
    ]
   },
+  "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx": {
+   "path": "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
+   "lines": 117,
+   "exports": [
+    "function XbzCancelarPedidoDialog"
+   ],
+   "errors": [
+    ";\nimport { AlertTriangle, Ban, Loader2 } from ",
+    ">{erro}</p>\n          ) : null}\n        </div>\n\n        <DialogFooter>\n          <Button variant="
+   ]
+  },
   "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx": {
    "path": "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
    "lines": 157,
@@ -132509,7 +132528,7 @@
   },
   "src/pages/catalogo-xbz/XbzPedidosTab.tsx": {
    "path": "src/pages/catalogo-xbz/XbzPedidosTab.tsx",
-   "lines": 145,
+   "lines": 177,
    "exports": [
     "function XbzPedidosTab"
    ],
@@ -148061,10 +148080,20 @@
   }
  },
  "git": {
-  "sha": "51ccc04b10d3f98ba71a1b3403d5db3ef9451e6e",
+  "sha": "667da6ba7329a40424614dcd68f8438cd650470d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "667da6b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(xbz): liga o cancelamento de pedido na tela de pedidos (resgate) (#957)",
+    "files": [
+     "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
+     "src/pages/catalogo-xbz/XbzPedidosTab.tsx"
+    ]
+   },
    {
     "sha": "51ccc04",
     "date": "2026-12-07",
@@ -148396,22 +148425,6 @@
      "supabase/functions/maintain-partitions/acesso_test.ts",
      "supabase/functions/maintain-partitions/index.ts"
     ]
-   },
-   {
-    "sha": "2d22643",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(compras): troca notas, quantidade, saving e risco geopolitico inventados por dado real (#911)",
-    "files": [
-     "src/components/compras/DemandPredictionPanel.tsx",
-     "src/components/compras/EnhancedBulkActionsBar.tsx",
-     "src/components/compras/RiskHeatMap.tsx",
-     "src/components/compras/SupplierScorecard.tsx",
-     "src/components/compras/__tests__/dadosReaisScorecardPrevisaoRisco.test.tsx",
-     "src/components/compras/__tests__/riskHeatMapSemGeopolitico.test.tsx",
-     "src/components/compras/demandPredictionData.ts",
-     "src/components/compras/scorecard/supplierScorecardData.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -148460,6 +148473,14 @@
     2
    ],
    [
+    "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
+    1
+   ],
+   [
+    "src/pages/catalogo-xbz/XbzPedidosTab.tsx",
+    1
+   ],
+   [
     "src/components/molecules/EliteFormField.tsx",
     1
    ],
@@ -148485,14 +148506,6 @@
    ],
    [
     "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
-    1
-   ],
-   [
-    "src/pages/fornecedores/fornecedorHelpers.ts",
-    1
-   ],
-   [
-    "src/components/compras/PendingApprovalsList.tsx",
     1
    ]
   ]

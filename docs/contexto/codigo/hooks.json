@@ -2653,9 +2653,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+    "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
     "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
     "src/pages/catalogo-xbz/XbzCredenciaisDialog.tsx",

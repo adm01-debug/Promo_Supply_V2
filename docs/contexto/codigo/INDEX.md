@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `51ccc04b10d3f98ba71a1b3403d5db3ef9451e6e` (2026-12-07T04:57:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `667da6ba7329a40424614dcd68f8438cd650470d` (2026-12-07T05:08:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1188), SQL (529), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1189), SQL (529), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,15 +34,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1975 |
-| arquivos_codigo | 1265 |
-| linhas_codigo | 235883 |
+| arquivos_total | 1976 |
+| arquivos_codigo | 1266 |
+| linhas_codigo | 236032 |
 | rotas | 60 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 49 |
 | modulos | 90 |
-| componentes | 358 |
+| componentes | 359 |
 | hooks | 107 |
 | edge_functions | 42 |
 | tabelas | 152 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (25), src/components (1), src/routes (1)
-- componentes: src/components (223), src/pages (99), src/features (33)
+- componentes: src/components (223), src/pages (100), src/features (33)
 - hooks: src/hooks (73), src/features (15), src/components (11)
 - servicos_logica: src/lib (45), src/stores (5), src/integrations (3)
 - testes: co-localizado (__tests__) (403), outro (57), co-localizado (*.test) (52)
@@ -63,7 +63,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
-- nomenclatura: {"componentes":"PascalCase (85%)","hooks":"use + PascalCase","servicos":"camelCase (97%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
+- nomenclatura: {"componentes":"PascalCase (86%)","hooks":"use + PascalCase","servicos":"camelCase (97%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -88,7 +88,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/auth | 0 | 2 | 3 | 6 | 3 | 6 |
 | pages/catalogo-produtos | 1 | 1 | 1 | 3 | 1 | 7 |
 | pages/catalogo-spot | 0 | 0 | 8 | 10 | 4 | 2 |
-| pages/catalogo-xbz | 0 | 0 | 16 | 8 | 3 | 7 |
+| pages/catalogo-xbz | 0 | 0 | 17 | 8 | 3 | 7 |
 | pages/configuracoes | 1 | 1 | 2 | 12 | 1 | 14 |
 | pages/dashboard | 2 | 1 | 2 | 42 | 3 | 35 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
@@ -337,7 +337,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (72)
 - AGENTS.md (69)
-- src/integrations/supabase/types.ts (18)
+- src/integrations/supabase/types.ts (17)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
@@ -420,6 +420,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `667da6b` feat(xbz): liga o cancelamento de pedido na tela de pedidos (resgate) (#957)
 - 2026-12-07 `51ccc04` fix(molecules): borda de foco do EliteFormField volta a animar (#956)
 - 2026-12-07 `286e13d` docs(qa): segunda varredura de orfaos por simbolo exportado (#955)
 - 2026-12-07 `d1e9ba3` feat(admin): painel de saude das conexoes ERP (#953)
@@ -434,7 +435,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `388a4fa` feat(leilao): destacar o melhor lance quando ele muda ao vivo (#945)
 - 2026-12-07 `5660928` docs(qa): classifica os 12 orfaos da etapa 274 (#944)
 - 2026-12-07 `f9789e7` feat(catalogo): liga EliteImage com fallback nas vitrines de produto (#943)
-- 2026-12-07 `00d20a1` fix(cotacao): bloquear exclusão de cotação com pedido ligado (#942)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

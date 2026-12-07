@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 358,
+ "total": 359,
  "orfaos": 10,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -2819,7 +2819,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "orfao": false
   },
   {
@@ -2885,7 +2885,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 195,
+   "usado_por": 196,
    "orfao": false
   },
   {
@@ -3037,7 +3037,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 72,
+   "usado_por": 73,
    "orfao": false
   },
   {
@@ -3308,7 +3308,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 88,
+   "usado_por": 89,
    "orfao": false
   },
   {
@@ -3351,7 +3351,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -4997,6 +4997,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
+   "exports": [
+    "XbzCancelarPedidoDialog"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "dominio": "pages/catalogo-xbz",
+   "hooks_locais": [
+    "useXbzIntegration"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
    "exports": [
     "XbzCarrinhoTab"
@@ -5098,7 +5114,7 @@
     "XbzPedidosTab"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 177,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useXbzIntegration"

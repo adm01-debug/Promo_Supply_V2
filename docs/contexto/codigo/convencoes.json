@@ -9,7 +9,7 @@
   ],
   "componentes": [
    "src/components (223)",
-   "src/pages (99)",
+   "src/pages (100)",
    "src/features (33)"
   ],
   "hooks": [
@@ -40,7 +40,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (85%)",
+  "componentes": "PascalCase (86%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (97%)",
   "edge_functions": "kebab-case (98%)",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (358)"
+  ".tsx (359)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(xbz): liga o cancelamento de pedido na tela de pedidos (resgate) (#957)",
    "fix(molecules): borda de foco do EliteFormField volta a animar (#956)",
    "docs(qa): segunda varredura de orfaos por simbolo exportado (#955)",
    "feat(admin): painel de saude das conexoes ERP (#953)",
-   "fix(ui): ProgressStatus parava de dividir por zero (#954)",
-   "fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)"
+   "fix(ui): ProgressStatus parava de dividir por zero (#954)"
   ]
  },
  "pr_template": null,

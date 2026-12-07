@@ -4494,13 +4494,13 @@
   },
   {
    "modulo": "pages/catalogo-xbz",
-   "arquivos": 16,
+   "arquivos": 17,
    "testes": 9,
-   "linhas": 2330,
+   "linhas": 2479,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 10,
+   "componentes": 11,
    "hooks_locais": [
     "useAuth",
     "useCatalogoPim",
