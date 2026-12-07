@@ -145,16 +145,25 @@ não é alcançável daqui). Postgres 17.6, 417 tabelas, 196 views.
 ### Fase 4 — Migração dos dados existentes
 
 - [x] **PR 4.1** — `scripts/migracao/reconcilia-produtos-pim.mjs` (somente
-      leitura, match por sku → sku_promo → supplier_reference → nome
-      normalizado) + README. Mergeada: PR #244
-      (squash `621a86cc20e5a44175b37bdfaff3984b83074e9c`).
-      **Execução contra dados reais ainda NÃO VERIFICADA** — nenhum MCP
-      disponível nesta sessão tem acesso SQL a `lmypcdfsrgfftzhxawao` ou
-      `doufsxqlfjyuvxuezpln` para rodar o script e confirmar a cobertura real.
-- [ ] **PR 4.2 🔒** — backfill de `pim_product_id` para os matches exatos
-      encontrados pela PR 4.1. Bloqueada: depende da PR 4.1 ter sido
-      executada contra dados reais, e é ela própria regra 8 (backfill em
-      produção).
+      leitura, match por `codigo` → `supplier_sku` via
+      `produto_fornecedores.codigo_no_fornecedor` → nome normalizado) + README.
+      Mergeada: PR #244 (squash `621a86cc20e5a44175b37bdfaff3984b83074e9c`).
+      **Executado contra dados reais em 2026-12-07.** O script estava quebrado
+      em produção e foi corrigido: consultava `produtos.sku`, `produtos.sku_promo`
+      e `product_variants.supplier_reference` — nenhuma dessas colunas existe
+      (as reais são `produtos.codigo` e `product_variants.supplier_sku`), então
+      morria com `400 column does not exist` antes de reconciliar qualquer linha.
+      Resultado medido: **12 produtos (todos de demonstração), 1 tenant,
+      `produto_fornecedores` vazio, 0 match exato, 1 provável (ambíguo),
+      11 sem match**. Não existe catálogo real para migrar nesta base.
+- [x] **PR 4.2** — backfill de `pim_product_id`. **Desbloqueada em auditoria:
+      não há o que fazer.** A condição era "matches exatos encontrados pela
+      PR 4.1", e a execução real achou **zero**. Rodar backfill aqui só
+      gravaria o match ambíguo de `COP-001`. O backfill volta a fazer sentido
+      quando o Supply receber catálogo real; aí é `UPDATE` por
+      `status='match_exato'` do CSV gerado pela 4.1 (regra 8, pedir aprovação
+      nessa hora). Estado atual dos alvos, medido: `estoque` 24 linhas,
+      `pedido_itens` 7 linhas — todos com `pim_product_id` nulo.
 
 ### Fase 5 — Remoção do catálogo local
 
