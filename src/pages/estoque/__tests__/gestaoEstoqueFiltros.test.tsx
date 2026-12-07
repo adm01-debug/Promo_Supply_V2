@@ -41,6 +41,7 @@ vi.mock("@/hooks/useEstoque", () => ({
     movimentar: { mutateAsync: vi.fn(), isPending: false },
     criarItemEstoque: { mutateAsync: vi.fn(), isPending: false },
   }),
+  useMovimentacoesEstoque: () => ({ data: [], isLoading: false, isError: false }),
 }));
 
 vi.mock("@/hooks/useProdutos", () => ({

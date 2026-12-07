@@ -31,6 +31,38 @@ export interface Movimentacao {
   usuario_id: string;
 }
 
+/** Uma linha do extrato. No banco `usuario_id` e `data_movimentacao` sao
+ *  nullable (snapshot `docs/contexto/supabase/tables/public/estoque_movimentacoes.md`),
+ *  ao contrario do que `Movimentacao` declara para o caminho de insert. */
+export type MovimentacaoExtrato = Omit<Movimentacao, 'usuario_id' | 'data_movimentacao'> & {
+  usuario_id: string | null;
+  data_movimentacao: string | null;
+};
+
+/** Extrato de uma linha de estoque. A tabela so recebia INSERT (aqui e em
+ *  useDevolucoes.ts:326) e nenhuma tela lia: o saldo aparecia em /estoque sem
+ *  responder quem tirou, quando e por que motivo. A policy de SELECT por
+ *  organizacao para `authenticated` ja existe; nao houve mudanca de banco. */
+export function useMovimentacoesEstoque(estoqueId: string | null) {
+  return useQuery({
+    queryKey: ["estoque-movimentacoes", estoqueId],
+    queryFn: async () => {
+      if (!estoqueId) return [];
+      const { data, error } = await supabase
+        .from("estoque_movimentacoes")
+        .select("id, estoque_id, tipo, quantidade, motivo, referencia_tipo, referencia_id, usuario_id, data_movimentacao")
+        .eq("estoque_id", estoqueId)
+        .order("data_movimentacao", { ascending: false })
+        .limit(100);
+
+      if (error) throw error;
+      return (data || []) as MovimentacaoExtrato[];
+    },
+    enabled: !!estoqueId,
+    staleTime: 30_000,
+  });
+}
+
 export function useEstoque() {
   const { organizationId } = useAuth();
   const queryClient = useQueryClient();
@@ -75,6 +107,7 @@ export function useEstoque() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["estoque", organizationId] });
+      queryClient.invalidateQueries({ queryKey: ["estoque-movimentacoes"] });
       toast.success("Movimentação registrada com sucesso!");
     },
     onError: (err: Error) => toast.error("Erro ao registrar movimentação: " + err.message),
