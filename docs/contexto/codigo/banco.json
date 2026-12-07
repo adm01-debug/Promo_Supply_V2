@@ -3935,6 +3935,7 @@
    },
    "usada_no_front": 3,
    "usada_em_edges": [
+    "admin-usuarios",
     "dependency-health",
     "health-dashboard"
    ],
@@ -13725,9 +13726,10 @@
      "display_name"
     ]
    },
-   "usada_no_front": 18,
+   "usada_no_front": 20,
    "usada_em_edges": [
     "_shared",
+    "admin-usuarios",
     "check-cotacao-followup",
     "check-expiry-alerts",
     "escalate-solicitacao",
@@ -15787,7 +15789,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "admin-usuarios"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -20127,6 +20131,7 @@
    },
    "usada_no_front": 3,
    "usada_em_edges": [
+    "admin-usuarios",
     "receive-os-sync",
     "spot-api",
     "spot-proxy",
@@ -20481,9 +20486,10 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "_shared",
+    "admin-usuarios",
     "check-expiry-alerts",
     "check-sla-alerts",
     "escalate-solicitacao",
@@ -23381,7 +23387,7 @@
   {
    "nome": "has_role",
    "definida": true,
-   "usada_em": 7
+   "usada_em": 8
   },
   {
    "nome": "is_account_locked",

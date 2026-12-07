@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a7d76f2a3e` · branch `main` · 2026-12-07 08:28 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c9c7d48d14` · branch `main` · 2026-12-07 08:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -225,6 +225,7 @@
 | `StatusSaudeConexao` (TS) | healthy \| degraded \| down \| checking |  | `src/pages/admin/erpSaudeConexoes.ts` |
 | `SituacaoParticao` (TS) | ok \| ignorada \| erro |  | `src/pages/admin/manutencaoParticoes.ts` |
 | `SeveridadeSessao` (TS) | ok \| falha \| aberta \| neutra |  | `src/pages/admin/punchoutSessions.ts` |
+| `PAPEIS_ATRIBUIVEIS` (TS) | 'admin', 'coordinator', 'buyer', 'finance', 'viewer' |  | `src/pages/admin/usuariosAdmin.ts` |
 | `SeveridadeEvento` (TS) | falha \| pendente \| ok |  | `src/pages/admin/webhookEvents.ts` |
 | `FiltroEvento` (TS) | todos \| falha \| pendente |  | `src/pages/admin/webhookEvents.ts` |
 | `SeverityFilter` (TS) | all \| slow \| very_slow \| error |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
@@ -326,6 +327,7 @@
 | status | valor `homologada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useLicitacoes.ts`<br>`compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`compara:src/pages/licitacoes/Licitacoes.tsx`<br>`escreve:src/hooks/useLicitacoes.ts` |
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useMFA.ts` |
 | status | valor `returned` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/usePurchaseHistory.ts` |
+| status | valor `descartada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useWorkflowDLQ.ts` |
 | status | valor `utilizado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/lib/creditoFornecedor.ts` |
 | status | valor `EM_TRANSITO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/acompanhamento/Acompanhamento.tsx` |
 | status | valor `sucess` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/acompanhamento/Acompanhamento.tsx` |
@@ -365,6 +367,8 @@
 | status | valor `reconciled` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useExecutiveDashboardData.ts` |
 | status | valor `matched` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx` |
 | status | valor `unmatched` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx` |
+| status | valor `ativos` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/usuariosAdmin.ts` |
+| status | valor `inativos` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/usuariosAdmin.ts` |
 | status | valor `carregando` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/Licitacoes.tsx`<br>`escreve:src/pages/licitacoes/Licitacoes.tsx` |
 | status | valor `suppressed_dedup` para `dispatch_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/alert-dispatcher/index.ts` |
 | status | valor `notificado` para `follow_up_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/check-cotacao-followup/index.ts`<br>`escreve:supabase/functions/cotacao-followup-request/index.ts` |
@@ -382,6 +386,7 @@
 | rls | `supplier_documents`: acessada do front (2 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/DashboardInsights.tsx`<br>`src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_qualification_scores`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/hooks/useSupplierQualification.ts`<br>`src/pages/portal-fornecedor/portalFornecedorData.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useOfflineSync.ts` |
+| dinâmico | 7 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useWorkflowDLQ.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/check-sla-alerts/index.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-bridge/index.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/migrate-storage-paths/index.ts` |

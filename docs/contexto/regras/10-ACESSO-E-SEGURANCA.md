@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a7d76f2a3e` · branch `main` · 2026-12-07 08:28 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c9c7d48d14` · branch `main` · 2026-12-07 08:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -188,7 +188,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = nenhuma migration do repo liga ou desliga RLS nessa tabela (ex.: tabela conhecida só pelo arquivo de tipos) — NÃO VERIFICADO; política listada numa linha `não encontrado` só vale se o RLS estiver ligado no banco real.
 
-## Onde o RLS é IGNORADO (service_role) — 66 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 69 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -207,6 +207,7 @@
 - `src/hooks/useApprovalWorkflow.ts`
 - `src/pages/admin/DeveloperDocs.tsx`
 - `src/pages/admin/cronHeartbeats.ts`
+- `src/pages/admin/usuariosAdmin.ts`
 - `src/services/rlsAuditService.ts`
 - `src/tests/integration/supabase-db.test.ts`
 - `src/tests/security/leilao-reverso-trava-no-banco.test.ts`
@@ -221,6 +222,8 @@
 - `supabase/functions/_shared/telemetry.ts`
 - `supabase/functions/_shared/xbz_auth.ts`
 - `supabase/functions/_shared/xbz_client.ts`
+- `supabase/functions/admin-usuarios/acoes.ts`
+- `supabase/functions/admin-usuarios/index.ts`
 - `supabase/functions/alert-dispatcher/index.ts`
 - `supabase/functions/check-approval-escalations/index.ts`
 - `supabase/functions/check-cotacao-followup/index.ts`
@@ -459,6 +462,7 @@
 | /admin/sso | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/storage-migration | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/telemetria | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
+| /admin/usuarios | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/workflows | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /app | ProtectedRoute |  | `scripts/ai-context/gerar.unit.mjs` |
 | /aprovacoes | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |

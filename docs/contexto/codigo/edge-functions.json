@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 42,
+ "total": 43,
  "verify_jwt_false": [
   "dependency-health",
   "punchout-receive",
@@ -64,6 +64,46 @@
   "supabase/functions/_shared/xbz_portador.ts"
  ],
  "edges": [
+  {
+   "nome": "admin-usuarios",
+   "entrada": "supabase/functions/admin-usuarios/index.ts",
+   "arquivos": 2,
+   "linhas": 350,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "audit_logs",
+    "profiles",
+    "security_logs",
+    "tenants",
+    "user_roles"
+   ],
+   "rpcs": [
+    "has_role"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "http.ts",
+    "security.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/admin/usuariosAdmin.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
   {
    "nome": "ai-demand-prediction",
    "entrada": "supabase/functions/ai-demand-prediction/index.ts",

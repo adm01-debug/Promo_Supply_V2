@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1189)",
+   "TypeScript (1199)",
    "SQL (529)",
    "Markdown (105)",
    "JavaScript (74)",
@@ -923,7 +923,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 13
+    "ocorrencias": 15
    },
    {
     "papel": "user",
@@ -939,6 +939,14 @@
    },
    {
     "papel": "button",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "sem_papel",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "todos",
     "ocorrencias": 1
    }
   ],
@@ -965,7 +973,7 @@
   "guards": [
    "src/features/auth/components/ProtectedRoute.tsx"
   ],
-  "rotas_protegidas": 53,
+  "rotas_protegidas": 55,
   "rotas_publicas": [
    "/__dev/visual-comparador",
    "/__dev/xbz-network-panel",

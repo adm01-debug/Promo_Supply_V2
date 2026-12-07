@@ -3,13 +3,13 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (25)",
+   "src/pages (27)",
    "src/components (1)",
    "src/routes (1)"
   ],
   "componentes": [
    "src/components (223)",
-   "src/pages (100)",
+   "src/pages (102)",
    "src/features (33)"
   ],
   "hooks": [
@@ -23,8 +23,8 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (403)",
-   "outro (57)",
+   "co-localizado (__tests__) (407)",
+   "outro (58)",
    "co-localizado (*.test) (52)"
   ],
   "edge_functions": "supabase/functions",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (359)"
+  ".tsx (361)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "docs(pim): doc da ponte reflete o contrato real (resgate) (#958)",
-   "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#923)",
-   "feat(xbz): liga o cancelamento de pedido na tela de pedidos (resgate) (#957)",
-   "fix(molecules): borda de foco do EliteFormField volta a animar (#956)",
-   "docs(qa): segunda varredura de orfaos por simbolo exportado (#955)"
+   "feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil (#962)",
+   "fix(spot): codigo 22 (Invalid session) passa a reautenticar (#961)",
+   "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#959)",
+   "feat(aprovacoes): fila de reprocessamento passa a viver no banco (#960)",
+   "docs(pim): doc da ponte reflete o contrato real (resgate) (#958)"
   ]
  },
  "pr_template": null,

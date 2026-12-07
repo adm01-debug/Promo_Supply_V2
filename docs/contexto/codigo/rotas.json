@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 60,
+  "urls": 62,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 49,
-  "lazy": 81
+  "itens_menu": 50,
+  "lazy": 83
  },
  "urls": [
   {
@@ -779,6 +779,63 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 22
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/usuarios",
+   "componente": "Usuarios",
+   "arquivo": "src/pages/admin/Usuarios.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "admin-usuarios",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "sem_papel",
+    "todos"
+   ],
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -1911,6 +1968,60 @@
   {
    "protegida": true,
    "wrappers": [
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/perfil",
+   "componente": "MeuPerfil",
+   "arquivo": "src/pages/perfil/MeuPerfil.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useMutation",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "admin-usuarios",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "sem_papel",
+    "todos"
+   ],
+   "arquivos_puxados": 23
+  },
+  {
+   "protegida": true,
+   "wrappers": [
     "ProtectedRoute",
     "ModuleErrorBoundary",
     "RouteSkeleton"
@@ -2698,6 +2809,15 @@
    "resolve_para": "src/pages/admin-telemetria/AdminTelemetria.tsx"
   },
   {
+   "rotulo": "Usuários e Papéis",
+   "destino": "/admin/usuarios",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/Usuarios.tsx"
+  },
+  {
    "rotulo": "Workflows",
    "destino": "/admin/workflows",
    "grupo": "Admin",
@@ -3034,6 +3154,7 @@
   "KraljicMatrix": "src/components/compras/executive/KraljicMatrix.tsx",
   "Legal": "src/pages/legal/Legal.tsx",
   "Licitacoes": "src/pages/licitacoes/Licitacoes.tsx",
+  "MeuPerfil": "src/pages/perfil/MeuPerfil.tsx",
   "NegociacaoIA": "src/pages/negociacao-ia/NegociacaoIA.tsx",
   "NotFound": "src/pages/NotFound.tsx",
   "NovaSenha": "src/pages/auth/Auth.tsx",
@@ -3068,6 +3189,7 @@
   "SupplierRankingPanel": "src/components/compras/SupplierRankingPanel.tsx",
   "TrendAnalysisCharts": "src/components/compras/TrendAnalysisCharts.tsx",
   "TrilhaFinanceiraPanel": "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
+  "Usuarios": "src/pages/admin/Usuarios.tsx",
   "VisualComparadorChartsHarness": "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
   "WorkflowDesigner": "src/pages/admin/WorkflowAdmin.tsx",
   "XbzNetworkPanelHarness": "src/pages/dev/XbzNetworkPanelHarness.tsx"

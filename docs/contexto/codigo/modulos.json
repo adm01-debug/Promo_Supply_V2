@@ -1807,6 +1807,7 @@
     "pages/orcamentos",
     "pages/pagamentos",
     "pages/pedidos",
+    "pages/perfil",
     "pages/portal-fornecedor",
     "pages/qualificacao",
     "pages/recebimento",
@@ -1984,6 +1985,7 @@
     "pages/kanban",
     "pages/negociacao-ia",
     "pages/pagamentos",
+    "pages/perfil",
     "pages/portal-fornecedor",
     "pages/qualificacao",
     "pages/recebimento",
@@ -2165,7 +2167,7 @@
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 15,
-   "linhas": 5499,
+   "linhas": 5500,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2635,7 +2637,7 @@
    "modulo": "hooks",
    "arquivos": 77,
    "testes": 0,
-   "linhas": 14593,
+   "linhas": 14758,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3119,7 +3121,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 70,
+   "testes": 71,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3307,6 +3309,7 @@
     "pages/negociacao-ia",
     "pages/pagamentos",
     "pages/pedidos",
+    "pages/perfil",
     "pages/portal-fornecedor",
     "pages/recebimento",
     "pages/recompra",
@@ -3605,6 +3608,7 @@
     "pages/orcamentos",
     "pages/pagamentos",
     "pages/pedidos",
+    "pages/perfil",
     "pages/portal-fornecedor",
     "pages/qualificacao",
     "pages/recebimento",
@@ -3798,9 +3802,9 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 27,
-   "testes": 19,
-   "linhas": 9199,
+   "arquivos": 29,
+   "testes": 21,
+   "linhas": 9776,
    "itens_menu": [
     "Dep. Health",
     "Documentação",
@@ -3812,6 +3816,7 @@
     "Saúde do Sistema",
     "Sourcing Pipeline",
     "SSO / SCIM",
+    "Usuários e Papéis",
     "Workflows"
    ],
    "telas": [
@@ -3826,10 +3831,11 @@
     "/admin/sourcing-pipeline",
     "/admin/sso",
     "/admin/storage-migration",
+    "/admin/usuarios",
     "/admin/workflows"
    ],
    "rotas_http": [],
-   "componentes": 20,
+   "componentes": 21,
    "hooks_locais": [
     "useAlterarStatusProjeto",
     "useAuth",
@@ -3854,6 +3860,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "admin-usuarios",
     "dependency-health",
     "erp-credential-encrypt",
     "erp-sync",
@@ -3921,10 +3928,13 @@
    ],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "sem_papel",
+    "todos"
    ],
    "diretos": {
     "edges": [
+     "admin-usuarios",
      "dependency-health",
      "erp-credential-encrypt",
      "erp-sync",
@@ -3952,6 +3962,7 @@
      "solicitacoes",
      "sso_configurations",
      "system_alerts",
+     "user_roles",
      "v_system_health_overview",
      "webhook_events",
      "workflow_edges",
@@ -3971,6 +3982,7 @@
     ]
    },
    "importado_por_outros_modulos": [
+    "pages/perfil",
     "routes"
    ],
    "depende_de_modulos": [
@@ -6120,6 +6132,71 @@
    ]
   },
   {
+   "modulo": "pages/perfil",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 116,
+   "itens_menu": [],
+   "telas": [
+    "/perfil"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "admin-usuarios",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "sem_papel",
+    "todos"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "profiles"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "integrations/supabase",
+    "lib",
+    "pages/admin"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
    "modulo": "pages/portal-fornecedor",
    "arquivos": 2,
    "testes": 2,
@@ -6879,7 +6956,7 @@
    "modulo": "routes",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 272,
+   "linhas": 276,
    "itens_menu": [
     "Fornec.",
     "Aprovações",
@@ -7081,6 +7158,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "admin-usuarios",
     "ai-demand-prediction",
     "ai-negotiation",
     "ai-supplier-risk",
@@ -7278,6 +7356,8 @@
     "admin",
     "assistant",
     "button",
+    "sem_papel",
+    "todos",
     "user"
    ],
    "diretos": {
@@ -7323,6 +7403,7 @@
     "pages/orcamentos",
     "pages/pagamentos",
     "pages/pedidos",
+    "pages/perfil",
     "pages/portal-fornecedor",
     "pages/qualificacao",
     "pages/recebimento",

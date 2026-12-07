@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "a7d76f2a3e8a4505cc0ca2856edac998e6d574d8",
+  "sha": "c9c7d48d14498e89e67eac69a9c9baa7bfed2a9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 08:28 UTC",
-  "files_total": 1977,
-  "code_files": 1797,
-  "code_lines": 286457,
+  "generated_at": "2026-12-07 08:51 UTC",
+  "files_total": 1987,
+  "code_files": 1807,
+  "code_lines": 288494,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "273864d7de1fa6ba",
+ "facts_hash": "2e7b3e3eebce9678",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,8 +277,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 611,
-   ".tsx": 578,
+   ".ts": 617,
+   ".tsx": 582,
    ".sql": 529,
    ".mjs": 71,
    ".py": 5,
@@ -33368,6 +33368,34 @@
   ],
   "edge_functions": [
    {
+    "name": "admin-usuarios",
+    "file": "supabase/functions/admin-usuarios/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "audit_logs",
+     "profiles",
+     "security_logs",
+     "tenants",
+     "user_roles",
+     "user_tenants"
+    ],
+    "env": [
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Edge Function: admin-usuarios (CRUD-01) Ativar/desativar usuario e ler o estado de ativacao. Papel (user_roles) e dados de perfil (profiles) o admin escreve direto pelo front, porque a RLS ja permite (\"Admins can manage all roles/profiles\"); o ban do GoTrue, nao: so a service_role altera. - Requer J …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "ai-demand-prediction",
     "file": "supabase/functions/ai-demand-prediction/index.ts",
     "methods": [
@@ -34959,6 +34987,15 @@
     "file": "src/routes/AppRoutes.tsx"
    },
    {
+    "path": "/admin/usuarios",
+    "component": "ModuleErrorBoundary",
+    "guard": "ProtectedRoute",
+    "roles": [
+     "admin"
+    ],
+    "file": "src/routes/AppRoutes.tsx"
+   },
+   {
     "path": "/admin/workflows",
     "component": "ModuleErrorBoundary",
     "guard": "ProtectedRoute",
@@ -35393,6 +35430,13 @@
     "path": "/pedidos",
     "component": "ModuleErrorBoundary",
     "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/routes/AppRoutes.tsx"
+   },
+   {
+    "path": "/perfil",
+    "component": "ModuleErrorBoundary",
+    "guard": "",
     "roles": [],
     "file": "src/routes/AppRoutes.tsx"
    },
@@ -36505,6 +36549,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/routes/AppRoutes.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/routes/AppRoutes.tsx"
    }
   ]
  },
@@ -37274,7 +37322,7 @@
   {
    "module": "src/features/layout",
    "files": 48,
-   "lines": 7156,
+   "lines": 7157,
    "tables": [
     "fornecedores"
    ],
@@ -37519,8 +37567,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 147,
-   "lines": 24011,
+   "files": 148,
+   "lines": 24389,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -37965,8 +38013,8 @@
   },
   {
    "module": "src/pages",
-   "files": 261,
-   "lines": 53346,
+   "files": 267,
+   "lines": 54528,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -38011,6 +38059,7 @@
     "supplier_qualification_scores",
     "system_alerts",
     "tenants",
+    "user_roles",
     "v_system_health_overview",
     "webhook_events",
     "workflow_edges",
@@ -38042,6 +38091,7 @@
     "SourcingPipeline.tsx: SourcingPipeline",
     "SourcingPipelineDialogs.tsx: SourcingProjetoDialog, SavingDialog",
     "StorageMigration.tsx: StorageMigration",
+    "Usuarios.tsx: Usuarios",
     "WebhookEventsPanel.tsx: fetchWebhookEvents, WebhookEventsPanel",
     "WorkflowAdmin.tsx: WorkflowAdmin",
     "WorkflowEtapasDialog.tsx: WorkflowEtapasDialog",
@@ -38051,6 +38101,7 @@
     "manutencaoParticoes.ts: ResultadoParticao, SituacaoParticao, LinhaManutencao, resumirManutencao",
     "punchoutSessions.ts: SessaoPunchOutRow, SeveridadeSessao, rotuloSessao, severidadeSessao, ResumoSessoes, resumirSessoes",
     "scimProvisioningLog.ts: ScimLogRow, ScimLogFiltros, FILTRO_TODOS, FILTROS_VAZIOS, OPERACOES, STATUS_LOG",
+    "usuariosAdmin.ts: PAPEIS_ATRIBUIVEIS, PapelAtribuivel, ehPapelAtribuivel, PerfilLinha, PapelLinha, StatusLinha",
     "webhookEvents.ts: WebhookEventRow, fonteBase, SeveridadeEvento, severidadeEvento, ResumoFonte, resumoPorFonte",
     "AdminTelemetria.tsx: ResumoDaSimulacao, resumoDaSimulacao, AdminTelemetriaPage",
     "telemetriaHelpers.ts: TelemetryRow, SeverityFilter, TimeFilter, formatDuration, formatTime, getTimeThreshold",
@@ -38059,9 +38110,7 @@
     "Auditoria.tsx: Auditoria",
     "Auth.tsx: NovaSenhaPage, Auth",
     "AuthBranding.tsx: AuthBackground, AuthBrandingPanel",
-    "MfaDesafio.tsx: MfaDesafio",
-    "BuyerComparisonView.tsx: BuyerComparisonView",
-    "BuyerPerformanceDashboard.tsx: BuyerPerformanceDashboard"
+    "MfaDesafio.tsx: MfaDesafio"
    ],
    "docs": [
     "AlertDetail.tsx: Onda 40 — Detalhe de um alerta específico com timeline e runbook sugerido.",
@@ -38137,6 +38186,7 @@
     "src/pages/admin/SourcingPipeline.tsx",
     "src/pages/admin/SourcingPipelineDialogs.tsx",
     "src/pages/admin/StorageMigration.tsx",
+    "src/pages/admin/Usuarios.tsx",
     "src/pages/admin/WebhookEventsPanel.tsx",
     "src/pages/admin/WorkflowAdmin.tsx",
     "src/pages/admin/WorkflowEtapasDialog.tsx",
@@ -38146,6 +38196,7 @@
     "src/pages/admin/manutencaoParticoes.ts",
     "src/pages/admin/punchoutSessions.ts",
     "src/pages/admin/scimProvisioningLog.ts",
+    "src/pages/admin/usuariosAdmin.ts",
     "src/pages/admin/webhookEvents.ts",
     "src/pages/admin/__tests__/AlertDetail.test.tsx",
     "src/pages/admin/__tests__/FiscalDashboard.kpis.test.tsx",
@@ -38155,6 +38206,7 @@
     "src/pages/admin/__tests__/ScimProvisioningLog.test.tsx",
     "src/pages/admin/__tests__/SourcingPipeline.crud.test.tsx",
     "src/pages/admin/__tests__/SourcingPipeline.kpis.test.tsx",
+    "src/pages/admin/__tests__/Usuarios.test.tsx",
     "src/pages/admin/__tests__/WorkflowAdmin.cancelarInstancia.test.tsx",
     "src/pages/admin/__tests__/WorkflowAdmin.etapas.test.tsx",
     "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
@@ -38165,6 +38217,7 @@
     "src/pages/admin/__tests__/manutencaoParticoes.test.ts",
     "src/pages/admin/__tests__/punchoutSessions.test.ts",
     "src/pages/admin/__tests__/scimProvisioningLog.test.ts",
+    "src/pages/admin/__tests__/usuariosAdmin.test.ts",
     "src/pages/admin/__tests__/webhookEvents.test.ts",
     "src/pages/admin-telemetria/AdminTelemetria.tsx",
     "src/pages/admin-telemetria/telemetriaHelpers.ts",
@@ -38187,17 +38240,13 @@
     "src/pages/buyer/buyerDashboardHelpers.tsx",
     "src/pages/buyer/__tests__/buyerDashboardHelpers.test.ts",
     "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
-    "src/pages/catalogo-spot/CatalogoSpot.tsx",
-    "src/pages/catalogo-spot/SpotCatalogTab.tsx",
-    "src/pages/catalogo-spot/SpotFinancialTab.tsx",
-    "src/pages/catalogo-spot/SpotPedidosEspelhoPanel.tsx",
-    "src/pages/catalogo-spot/SpotSyncPanel.tsx"
+    "src/pages/catalogo-spot/CatalogoSpot.tsx"
    ]
   },
   {
    "module": "src/routes",
    "files": 2,
-   "lines": 272,
+   "lines": 276,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AnimatedRoutes",
@@ -38324,7 +38373,7 @@
   {
    "module": "src/tests",
    "files": 12,
-   "lines": 1372,
+   "lines": 1380,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -38386,8 +38435,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 151,
-   "lines": 23145,
+   "files": 154,
+   "lines": 23609,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -38417,6 +38466,7 @@
     "query_telemetry",
     "scim_provisioning_log",
     "security_definer_baseline",
+    "security_logs",
     "solicitacoes",
     "spot_api_sync_log",
     "spot_pedidos",
@@ -38471,6 +38521,7 @@
     "xbz_crypto.ts: encryptSecret, decryptSecret, maskSecret",
     "xbz_pedido_map.ts: XbzPedidoRow, mapPedido, normalizePedidos",
     "xbz_portador.ts: somenteDigitos, cpfValido, normalizarPlaca, placaValida, mascararPortador, montarPortador",
+    "acoes.ts: BAN_DURATION_DESATIVADO, BAN_DURATION_ATIVO, Acao, estaAtivo, interpretarCorpo, PerfilGrupo",
     "dispatchStatus.ts: MAX_DELIVERY_ATTEMPTS, MAX_UNCONFIGURED_ATTEMPTS, DispatchStatus, DispatchInput, DispatchOutcome, classifyDispatch",
     "cotacaoFollowUp.ts: FOLLOW_UP_AFTER_HOURS, FOLLOW_UP_DEDUPE_HOURS, StaleCotacaoRow, cutoffIso, dedupeSinceIso, quoteMarker",
     "contractExpiry.ts: ContractRenewalType, ContractRow, ContractAlert, DEFAULT_NOTICE_DAYS, RELEVANT_CONTRACT_STATUSES, startOfUtcDay",
@@ -38480,8 +38531,7 @@
     "audit.ts: AuditAdminClient, AuditSnapshotInput, buildSnapshotAuditRow, recordSnapshotAudit",
     "recipients.ts: AdminClient, EscalationTarget, RecipientContext, diasDeEspera, resolveRecipients, buildMensagem",
     "contexto_fornecedores.ts: SELECT_FORNECEDORES_CONTEXTO, montarContextoFornecedores",
-    "acesso.ts: autorizarInvocacao",
-    "extraction.ts: ExtractedInvoice, SYSTEM_PROMPT, normalizeExtraction, faltamCamposObrigatorios, parseGatewayContent, extractionUnavailable"
+    "acesso.ts: autorizarInvocacao"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -38546,6 +38596,9 @@
     "supabase/functions/_shared/xbz_pedido_map.ts",
     "supabase/functions/_shared/xbz_portador.test.ts",
     "supabase/functions/_shared/xbz_portador.ts",
+    "supabase/functions/admin-usuarios/acoes.ts",
+    "supabase/functions/admin-usuarios/acoes_test.ts",
+    "supabase/functions/admin-usuarios/index.ts",
     "supabase/functions/ai-demand-prediction/index.ts",
     "supabase/functions/ai-negotiation/index.ts",
     "supabase/functions/ai-supplier-risk/index.ts",
@@ -38572,10 +38625,7 @@
     "supabase/functions/dependency-health/audit.test.ts",
     "supabase/functions/dependency-health/audit.ts",
     "supabase/functions/dependency-health/index.test.ts",
-    "supabase/functions/dependency-health/index.ts",
-    "supabase/functions/erp-credential-encrypt/index.ts",
-    "supabase/functions/erp-sync/idempotencia-escopo.test.ts",
-    "supabase/functions/erp-sync/index.ts"
+    "supabase/functions/dependency-health/index.ts"
    ]
   },
   {
@@ -38958,6 +39008,7 @@
     "insert": [
      "src/hooks/useApprovalWorkflow.ts",
      "src/services/auditService.ts",
+     "supabase/functions/admin-usuarios/index.ts",
      "supabase/functions/dependency-health/audit.ts",
      "tests-rls/rls-isolation.test.ts"
     ],
@@ -39828,12 +39879,15 @@
      "src/hooks/useXbzAuditoria.ts",
      "src/lib/storageFiles.ts",
      "src/pages/admin/PunchOutSessionsPanel.tsx",
+     "src/pages/admin/usuariosAdmin.ts",
      "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
      "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
+     "src/pages/perfil/MeuPerfil.tsx",
      "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
      "src/stores/buyerAlertsStore.ts",
      "supabase/functions/_shared/destinatariosPorPapel.ts",
      "supabase/functions/_shared/notifications.ts",
+     "supabase/functions/admin-usuarios/index.ts",
      "supabase/functions/check-cotacao-followup/index.ts",
      "supabase/functions/check-expiry-alerts/destinatarios.ts",
      "supabase/functions/escalate-solicitacao/index.ts",
@@ -39842,6 +39896,9 @@
      "supabase/functions/punchout-receive/index.ts",
      "supabase/functions/receive-os-sync/index.ts",
      "supabase/functions/send-push-notification/index.ts"
+    ],
+    "update": [
+     "src/pages/admin/usuariosAdmin.ts"
     ]
    },
    "punchout_catalogs": {
@@ -40004,6 +40061,9 @@
    "security_logs": {
     "select": [
      "src/hooks/useSecurityLogs.ts"
+    ],
+    "insert": [
+     "supabase/functions/admin-usuarios/index.ts"
     ]
    },
    "shared_nao_conta": {
@@ -40366,6 +40426,7 @@
      "src/components/compras/ExecutiveDashboard.tsx",
      "src/components/compras/SavingsGoalPanel.tsx",
      "src/pages/gerar-ordem/GerarOrdem.tsx",
+     "supabase/functions/admin-usuarios/index.ts",
      "supabase/functions/receive-os-sync/index.ts",
      "supabase/functions/spot-api/index.ts",
      "supabase/functions/spot-proxy/tenantPedido.ts"
@@ -40403,8 +40464,10 @@
    "user_roles": {
     "select": [
      "src/features/auth/hooks/useAuth.tsx",
+     "src/pages/admin/usuariosAdmin.ts",
      "supabase/functions/_shared/destinatariosPorPapel.ts",
      "supabase/functions/_shared/xbz_auth.ts",
+     "supabase/functions/admin-usuarios/index.ts",
      "supabase/functions/check-expiry-alerts/destinatarios.ts",
      "supabase/functions/check-sla-alerts/index.ts",
      "supabase/functions/escalate-solicitacao/recipients.ts",
@@ -40413,6 +40476,15 @@
      "supabase/functions/spot-proxy/index.ts",
      "supabase/functions/weekly-report/index.ts",
      "supabase/functions/weekly-summary-report/index.ts"
+    ],
+    "update": [
+     "src/pages/admin/usuariosAdmin.ts"
+    ],
+    "insert": [
+     "src/pages/admin/usuariosAdmin.ts"
+    ],
+    "delete": [
+     "src/pages/admin/usuariosAdmin.ts"
     ]
    },
    "user_tenants": {
@@ -41124,6 +41196,7 @@
     "email",
     "full_name",
     "id",
+    "phone",
     "tenant_id",
     "user_id"
    ],
@@ -41355,6 +41428,7 @@
     "id",
     "name",
     "nome_fantasia",
+    "organization_id",
     "razao_social",
     "settings",
     "status"
@@ -41365,6 +41439,7 @@
     "user_id"
    ],
    "user_roles": [
+    "id",
     "role",
     "user_id"
    ],
@@ -41819,6 +41894,7 @@
     "src/tests/integration/supabase-db.test.ts",
     "supabase/functions/_shared/security.ts",
     "supabase/functions/_shared/xbz_auth.ts",
+    "supabase/functions/admin-usuarios/index.ts",
     "supabase/functions/ai-demand-prediction/index.ts",
     "supabase/functions/ai-negotiation/index.ts",
     "supabase/functions/ai-supplier-risk/index.ts",
@@ -41864,6 +41940,7 @@
     "supabase/functions/_shared/telemetry.ts",
     "supabase/functions/_shared/xbz_auth.ts",
     "supabase/functions/_shared/xbz_client.ts",
+    "supabase/functions/admin-usuarios/index.ts",
     "supabase/functions/alert-dispatcher/index.ts",
     "supabase/functions/check-approval-escalations/index.ts",
     "supabase/functions/check-cotacao-followup/index.ts",
@@ -41912,6 +41989,7 @@
     "supabase/functions/_shared/telemetry.ts",
     "supabase/functions/_shared/xbz_auth.ts",
     "supabase/functions/_shared/xbz_client.ts",
+    "supabase/functions/admin-usuarios/index.ts",
     "supabase/functions/ai-demand-prediction/index.ts",
     "supabase/functions/ai-negotiation/index.ts",
     "supabase/functions/ai-supplier-risk/index.ts",
@@ -42167,6 +42245,7 @@
    "has_role": [
     "src/lib/supabaseRpc.ts",
     "supabase/functions/_shared/security.ts",
+    "supabase/functions/admin-usuarios/index.ts",
     "supabase/functions/dependency-health/index.ts",
     "supabase/functions/erp-credential-encrypt/index.ts",
     "supabase/functions/health-dashboard/index.ts",
@@ -42246,6 +42325,9 @@
    ]
   },
   "invokes": {
+   "admin-usuarios": [
+    "src/pages/admin/usuariosAdmin.ts"
+   ],
    "ai-demand-prediction": [
     "src/components/compras/DemandPredictionPanel.tsx"
    ],
@@ -42478,6 +42560,10 @@
    {
     "file": "src/hooks/useOfflineSync.ts",
     "count": 4
+   },
+   {
+    "file": "src/hooks/useWorkflowDLQ.ts",
+    "count": 7
    },
    {
     "file": "supabase/functions/check-sla-alerts/index.ts",
@@ -43267,6 +43353,11 @@
     "file": "src/pages/admin/punchoutSessions.ts",
     "name": "SeveridadeSessao",
     "values": "ok | falha | aberta | neutra"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "name": "PAPEIS_ATRIBUIVEIS",
+    "values": "'admin', 'coordinator', 'buyer', 'finance', 'viewer'"
    },
    {
     "file": "src/pages/admin/webhookEvents.ts",
@@ -45367,6 +45458,10 @@
     "msg": " className="
    },
    {
+    "file": "src/pages/admin/Usuarios.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
     "file": "src/pages/admin/WebhookEventsPanel.tsx",
     "msg": ";\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "
    },
@@ -45409,6 +45504,46 @@
    {
     "file": "src/pages/admin/WorkflowEtapasDialog.tsx",
     "msg": "Origem e destino devem ser etapas diferentes."
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "msg": "Não foi possível atribuir o papel: ${r.error.message}"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "msg": "Não foi possível ler o papel atual: ${atuais.error.message}"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "msg": "Não foi possível ler os papéis: ${papeis.error.message}"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "msg": "Não foi possível ler os perfis: ${perfis.error.message}"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "msg": "Não foi possível remover o papel: ${r.error.message}"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "msg": "Não foi possível salvar o perfil: ${r.error.message}"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "msg": "Não foi possível trocar o papel: ${r.error.message}"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "msg": "Sem permissão para alterar este perfil."
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "msg": "Sem permissão para alterar papéis."
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "msg": "Sem permissão para remover papéis."
    },
    {
     "file": "src/pages/admin-telemetria/AdminTelemetria.tsx",
@@ -46517,6 +46652,10 @@
     "value": "coordinator"
    },
    {
+    "file": "supabase/functions/admin-usuarios/index.ts",
+    "value": "admin"
+   },
+   {
     "file": "supabase/functions/guided-buying-ai/index.ts",
     "value": "user"
    },
@@ -47391,6 +47530,10 @@
     "text": "- ligada e última sync acima do limite -> `degraded`"
    },
    {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "text": "* Traduz \"usuario deve ficar com o papel X\" em operacoes minimas sobre as linhas"
+   },
+   {
     "file": "src/pages/auditoria/Auditoria.tsx",
     "text": "Registra a visualização apenas para quem realmente enxerga a trilha (admin),"
    },
@@ -47869,6 +48012,14 @@
    {
     "file": "supabase/functions/_shared/xbz_portador.ts",
     "text": "* Validação do portador (motorista/placa) para `/api/expedicaoautorizacao/Autorizar`."
+   },
+   {
+    "file": "supabase/functions/admin-usuarios/acoes.ts",
+    "text": "Data ilegivel nao pode virar \"desativado\": isso trancaria o usuario fora por"
+   },
+   {
+    "file": "supabase/functions/admin-usuarios/acoes.ts",
+    "text": "A edge usa service_role (ignora RLS), entao a regra tem de ser aplicada aqui."
    },
    {
     "file": "supabase/functions/ai-demand-prediction/index.ts",
@@ -55216,6 +55367,11 @@
     "value": "3"
    },
    {
+    "file": "src/hooks/useWorkflowDLQ.ts",
+    "name": "TABLE",
+    "value": "'workflow_dlq'"
+   },
+   {
     "file": "src/hooks/useXbzIntegration.ts",
     "name": "XBZ_CLIENT_TIMEOUT_MS",
     "value": "45_000"
@@ -55384,6 +55540,11 @@
     "file": "src/pages/admin/SourcingPipelineDialogs.tsx",
     "name": "SEM_VALOR",
     "value": "'__nenhum__'"
+   },
+   {
+    "file": "src/pages/admin/Usuarios.tsx",
+    "name": "SEM_PAPEL",
+    "value": "\"__sem_papel__\""
    },
    {
     "file": "src/pages/admin/WorkflowAdmin.tsx",
@@ -55754,6 +55915,26 @@
     "file": "supabase/functions/_shared/xbz_crypto.ts",
     "name": "ENC_VERSION",
     "value": "\"v1\""
+   },
+   {
+    "file": "supabase/functions/admin-usuarios/acoes.ts",
+    "name": "BAN_DURATION_DESATIVADO",
+    "value": "\"876000h\""
+   },
+   {
+    "file": "supabase/functions/admin-usuarios/acoes.ts",
+    "name": "BAN_DURATION_ATIVO",
+    "value": "\"none\""
+   },
+   {
+    "file": "supabase/functions/admin-usuarios/index.ts",
+    "name": "POR_PAGINA",
+    "value": "1000"
+   },
+   {
+    "file": "supabase/functions/admin-usuarios/index.ts",
+    "name": "MAX_PAGINAS",
+    "value": "10"
    },
    {
     "file": "supabase/functions/alert-dispatcher/dispatchStatus.ts",
@@ -59416,6 +59597,30 @@
     "kind": "escreve"
    },
    {
+    "file": "src/hooks/useWorkflowDLQ.ts",
+    "field": "status",
+    "value": "descartada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useWorkflowDLQ.ts",
+    "field": "status",
+    "value": "descartada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useWorkflowDLQ.ts",
+    "field": "status",
+    "value": "descartada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useWorkflowDLQ.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "filtra"
+   },
+   {
     "file": "src/hooks/useXbzIntegration.ts",
     "field": "status",
     "value": "number",
@@ -60139,6 +60344,24 @@
     "file": "src/pages/admin/scimProvisioningLog.ts",
     "field": "status",
     "value": "success",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "field": "estado",
+    "value": "todos",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "field": "estado",
+    "value": "ativos",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "field": "estado",
+    "value": "inativos",
     "kind": "compara"
    },
    {
@@ -61826,6 +62049,18 @@
     "field": "status",
     "value": "error",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/admin-usuarios/index.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/admin-usuarios/index.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/ai-demand-prediction/index.ts",
@@ -63690,6 +63925,24 @@
     "body": "if (!tenantId) { toast.error('Empresa não identificada'); return; } const bytes = new Uint8Array(32); crypto.getRandomValues(bytes); const token = 'scim_' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join(''); const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)); const hash = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join(''); const { error } = await supabase.from('sso_configurations').upsert({ tenant_id: tenantId, …"
    },
    {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "name": "validarAlteracaoDePapel",
+    "params": "args: { atorId: string; alvoId: string; papelAtual: PapelAtribuivel | null; novoPapel: PapelAtribuivel | null; totalAdmi",
+    "body": "const { atorId, alvoId, papelAtual, novoPapel, totalAdmins } = args; if (papelAtual === novoPapel) return 'O usuário já está com esse papel.'; if (atorId === alvoId) return 'Você não pode alterar o seu próprio papel.'; if (papelAtual === 'admin' && novoPapel !== 'admin' && totalAdmins <= 1) { return 'Este é o último administrador: promova outro antes de tirar o papel dele.'; } return null;"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "name": "aplicarPapel",
+    "params": "client: Cliente, userId: string, novo: PapelAtribuivel | null",
+    "body": "const atuais = await client.from('user_roles').select('id, user_id, role').eq('user_id', userId); if (atuais.error) throw new Error(`Não foi possível ler o papel atual: ${atuais.error.message}`); const plano = planejarTrocaDePapel((atuais.data ?? []) as PapelLinha[], novo); if (plano.atualizar) { const r = await client.from('user_roles').update({ role: plano.atualizar.role }).eq('id', plano.atualizar.id).select('id'); if (r.error) throw new Error(`Não foi possível trocar o papel: ${r.error.messa …"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "name": "validarPerfil",
+    "params": "form: PerfilForm",
+    "body": "valores: PerfilValores; erros: Partial<Record<keyof PerfilForm, string>>"
+   },
+   {
     "file": "src/pages/admin-telemetria/telemetriaHelpers.ts",
     "name": "computeStats",
     "params": "rows: TelemetryRow[]",
@@ -63904,6 +64157,12 @@
     "name": "placaValida",
     "params": "valor: unknown",
     "body": "return /^[A-Z]{3}\\d[A-Z0-9]\\d{2}$/.test(normalizarPlaca(valor));"
+   },
+   {
+    "file": "supabase/functions/admin-usuarios/acoes.ts",
+    "name": "podeDesativar",
+    "params": "alvoEhAdmin: boolean, adminsAtivosRestantes: number",
+    "body": "return !alvoEhAdmin || adminsAtivosRestantes > 0;"
    },
    {
     "file": "supabase/functions/alert-dispatcher/dispatchStatus.ts",
@@ -74062,6 +74321,34 @@
     "name": "anuncia sucesso quando a sessao existe de verdade"
    },
    {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts",
+    "name": "useWorkflowDLQ - persistencia no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts",
+    "name": "mostra as pendencias que outra pessoa gravou no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts",
+    "name": "grava a falha no banco com tenant e autor para outro navegador enxergar"
+   },
+   {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts",
+    "name": "troca o id provisorio pelo id do banco para o retry achar a linha"
+   },
+   {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts",
+    "name": "marca como descartada no banco quando o retry da certo"
+   },
+   {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts",
+    "name": "guarda a tentativa que falhou no banco, para o backoff valer entre abas"
+   },
+   {
+    "file": "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts",
+    "name": "sobe para o banco a pendencia que so existia no navegador, sem duplicar"
+   },
+   {
     "file": "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
     "name": "useWorkflowDLQ - estado compartilhado na pagina (QA J3-12)"
    },
@@ -78010,6 +78297,46 @@
     "name": "agrega estimated_spend dos projetos ativos ignorando concluidos"
    },
    {
+    "file": "src/pages/admin/__tests__/Usuarios.test.tsx",
+    "name": "tela de usuarios e papeis"
+   },
+   {
+    "file": "src/pages/admin/__tests__/Usuarios.test.tsx",
+    "name": "lista perfil, papel e estado reais; o proprio admin nao pode mexer em si"
+   },
+   {
+    "file": "src/pages/admin/__tests__/Usuarios.test.tsx",
+    "name": "estado de erro oferece nova tentativa"
+   },
+   {
+    "file": "src/pages/admin/__tests__/Usuarios.test.tsx",
+    "name": "falha da edge de status nao derruba a lista: mostra "
+   },
+   {
+    "file": "src/pages/admin/__tests__/Usuarios.test.tsx",
+    "name": "filtro por texto esconde quem nao bate e mostra vazio quando ninguem bate"
+   },
+   {
+    "file": "src/pages/admin/__tests__/Usuarios.test.tsx",
+    "name": "desativar pede confirmacao e so entao chama a edge"
+   },
+   {
+    "file": "src/pages/admin/__tests__/Usuarios.test.tsx",
+    "name": "reativar nao pede confirmacao"
+   },
+   {
+    "file": "src/pages/admin/__tests__/Usuarios.test.tsx",
+    "name": "trocar o papel atualiza a linha existente em user_roles"
+   },
+   {
+    "file": "src/pages/admin/__tests__/Usuarios.test.tsx",
+    "name": "editar perfil grava o formulario em profiles sem apagar o nome de exibicao"
+   },
+   {
+    "file": "src/pages/admin/__tests__/Usuarios.test.tsx",
+    "name": "perfil sem nome e barrado antes de ir ao banco"
+   },
+   {
     "file": "src/pages/admin/__tests__/WorkflowAdmin.cancelarInstancia.test.tsx",
     "name": "cancelar instância na aba de monitoramento"
    },
@@ -78516,6 +78843,138 @@
    {
     "file": "src/pages/admin/__tests__/scimProvisioningLog.test.ts",
     "name": "lista vazia zera tudo"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "montarUsuarios"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "junta perfil, papel e estado, e ordena por nome"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "sem resposta da edge de status, o estado e desconhecido, nunca "
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "papel legado duplicado mostra o de maior privilegio; papel fora do enum e ignorado"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "nome cai para exibicao, e-mail e por fim "
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "filtrarUsuarios"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "filtra por texto em nome, e-mail e departamento"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "filtra por papel, sem papel e estado"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "validarAlteracaoDePapel"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "permite promover e remover papel de outra pessoa"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "recusa mexer no proprio papel"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "recusa tirar admin do ultimo administrador, mas permite se houver outro"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "recusa quando nada muda"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "planejarTrocaDePapel"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "sem linha: insere"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "uma linha: atualiza a existente (nao empilha papeis)"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "linhas duplicadas: reaproveita a que ja tem o papel e remove o resto"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "null remove todas"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "aplicarPapel"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "atualiza a linha existente em vez de inserir outra"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "insere quando nao ha papel"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "remove o papel com null"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "RLS barrando (0 linhas) vira erro, nao sucesso silencioso"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "propaga erro do banco"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "salvarPerfil"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "grava os quatro campos do usuario alvo"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "0 linhas afetadas = sem permissao"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "validarPerfil"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "exige nome, normaliza vazio para null e confere o telefone"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "definirAtivo"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "chama a edge admin-usuarios com a acao e o alvo"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "traduz erro da edge em mensagem"
+   },
+   {
+    "file": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+    "name": "mostra a mensagem do corpo da edge no erro %i"
    },
    {
     "file": "src/pages/admin/__tests__/webhookEvents.test.ts",
@@ -81878,6 +82337,22 @@
     "name": "usa saudeDoPrazo e nao a posicao na lista"
    },
    {
+    "file": "src/pages/perfil/__tests__/MeuPerfil.test.tsx",
+    "name": "Meu perfil"
+   },
+   {
+    "file": "src/pages/perfil/__tests__/MeuPerfil.test.tsx",
+    "name": "carrega os dados do proprio usuario e grava so o proprio registro"
+   },
+   {
+    "file": "src/pages/perfil/__tests__/MeuPerfil.test.tsx",
+    "name": "telefone invalido nao chega ao banco"
+   },
+   {
+    "file": "src/pages/perfil/__tests__/MeuPerfil.test.tsx",
+    "name": "RLS barrando (0 linhas) mostra erro em vez de "
+   },
+   {
     "file": "src/pages/portal-fornecedor/__tests__/PortalFornecedor.convite.test.tsx",
     "name": "PortalFornecedor: convite de fornecedor (etapa 039 / SEC-06)"
    },
@@ -84487,6 +84962,10 @@
    },
    {
     "file": "src/tests/spot/spotApi.test.ts",
+    "name": "marca 22 (Invalid session) como reautenticável"
+   },
+   {
+    "file": "src/tests/spot/spotApi.test.ts",
     "name": "erro 14 e 70 não são retentáveis"
    },
    {
@@ -85975,6 +86454,10 @@
    },
    {
     "file": "src/pages/admin/StorageMigration.tsx",
+    "call": "invoke("
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
     "call": "invoke("
    },
    {
@@ -94524,6 +95007,14 @@
     "limit": "50"
    },
    {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "limit": "1000"
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
+    "limit": "2000"
+   },
+   {
     "file": "src/pages/admin-telemetria/AdminTelemetria.tsx",
     "limit": "500"
    },
@@ -95794,6 +96285,7 @@
       "filtra:src/components/mobile/BottomNavigation.tsx",
       "filtra:src/hooks/useApprovalWorkflow.ts",
       "filtra:src/hooks/useSidebarBadges.ts",
+      "filtra:src/hooks/useWorkflowDLQ.ts",
       "filtra:supabase/functions/check-cotacao-followup/index.ts",
       "filtra:supabase/functions/check-expiry-alerts/index.ts",
       "filtra:supabase/functions/check-sla-alerts/index.ts"
@@ -96267,6 +96759,9 @@
      "submitted": [
       "escreve:src/hooks/useSourcingWorkflow.ts"
      ],
+     "descartada": [
+      "escreve:src/hooks/useWorkflowDLQ.ts"
+     ],
      "number": [
       "compara:src/hooks/useXbzIntegration.ts"
      ],
@@ -96565,7 +97060,9 @@
      "admin": [
       "compara:src/components/security/PermissionMatrix.tsx",
       "compara:src/features/auth/hooks/useAuth.tsx",
+      "compara:supabase/functions/admin-usuarios/index.ts",
       "escreve:supabase/functions/check-expiry-alerts/destinatarios_test.ts",
+      "filtra:supabase/functions/admin-usuarios/index.ts",
       "filtra:supabase/functions/check-expiry-alerts/destinatarios.ts",
       "filtra:supabase/functions/check-sla-alerts/index.ts",
       "filtra:supabase/functions/send-push-notification/index.ts",
@@ -96682,6 +97179,15 @@
      "atencao": [
       "compara:src/pages/admin/CronHeartbeatsPanel.tsx",
       "compara:src/pages/admin/cronHeartbeats.ts"
+     ],
+     "todos": [
+      "escreve:src/pages/admin/usuariosAdmin.ts"
+     ],
+     "ativos": [
+      "compara:src/pages/admin/usuariosAdmin.ts"
+     ],
+     "inativos": [
+      "compara:src/pages/admin/usuariosAdmin.ts"
      ],
      "carregando": [
       "compara:src/pages/licitacoes/Licitacoes.tsx",
@@ -99255,6 +99761,7 @@
    "src/hooks/useApprovalWorkflow.ts",
    "src/pages/admin/DeveloperDocs.tsx",
    "src/pages/admin/cronHeartbeats.ts",
+   "src/pages/admin/usuariosAdmin.ts",
    "src/services/rlsAuditService.ts",
    "src/tests/integration/supabase-db.test.ts",
    "src/tests/security/leilao-reverso-trava-no-banco.test.ts",
@@ -99269,6 +99776,8 @@
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/_shared/xbz_auth.ts",
    "supabase/functions/_shared/xbz_client.ts",
+   "supabase/functions/admin-usuarios/acoes.ts",
+   "supabase/functions/admin-usuarios/index.ts",
    "supabase/functions/alert-dispatcher/index.ts",
    "supabase/functions/check-approval-escalations/index.ts",
    "supabase/functions/check-cotacao-followup/index.ts",
@@ -104926,6 +105435,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/routes/AppRoutes.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/routes/AppRoutes.tsx"
    }
   ],
   "protected_routes": [
@@ -105046,6 +105559,15 @@
    },
    {
     "path": "/admin/telemetria",
+    "component": "ModuleErrorBoundary",
+    "guard": "ProtectedRoute",
+    "roles": [
+     "admin"
+    ],
+    "file": "src/routes/AppRoutes.tsx"
+   },
+   {
+    "path": "/admin/usuarios",
     "component": "ModuleErrorBoundary",
     "guard": "ProtectedRoute",
     "roles": [
@@ -106810,6 +107332,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `descartada` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/hooks/useWorkflowDLQ.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `utilizado` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/lib/creditoFornecedor.ts"
@@ -107097,6 +107626,20 @@
    },
    {
     "kind": "status",
+    "msg": "valor `ativos` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/admin/usuariosAdmin.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `inativos` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/admin/usuariosAdmin.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `carregando` para `estado` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/licitacoes/Licitacoes.tsx",
@@ -107214,6 +107757,13 @@
     "msg": "4 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/useOfflineSync.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "7 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/hooks/useWorkflowDLQ.ts"
     ]
    },
    {
@@ -119882,7 +120432,7 @@
   },
   "src/features/layout/components/AppSidebar.tsx": {
    "path": "src/features/layout/components/AppSidebar.tsx",
-   "lines": 535,
+   "lines": 536,
    "exports": [
     "function isItemActive",
     "const AppSidebar",
@@ -119924,6 +120474,7 @@
     "/admin/docs",
     "/auth",
     "/fornecedores",
+    "/perfil",
     "/relatorios",
     "/seguranca",
     "/solicitacoes"
@@ -120168,6 +120719,7 @@
     "const UserMenu"
    ],
    "navigates": [
+    "/perfil",
     "/seguranca"
    ]
   },
@@ -125571,12 +126123,13 @@
   },
   "src/hooks/useWorkflowDLQ.ts": {
    "path": "src/hooks/useWorkflowDLQ.ts",
-   "lines": 155,
+   "lines": 320,
    "exports": [
     "type WorkflowDLQOperationType",
     "interface WorkflowDLQEntry",
     "function useWorkflowDLQ"
    ],
+   "dyn_from": 7,
    "errors": [
     "handler returned false"
    ],
@@ -125590,6 +126143,32 @@
     {
      "name": "MAX_RETRIES",
      "value": "3"
+    },
+    {
+     "name": "TABLE",
+     "value": "'workflow_dlq'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "descartada",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "descartada",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "descartada",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "filtra"
     }
    ],
    "hooks": [
@@ -126829,9 +127408,29 @@
     "anuncia sucesso quando a sessao existe de verdade"
    ]
   },
+  "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts": {
+   "path": "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts",
+   "lines": 154,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "'workflow_dead_letter_queue'"
+    }
+   ],
+   "tests": [
+    "useWorkflowDLQ - persistencia no banco",
+    "mostra as pendencias que outra pessoa gravou no banco",
+    "grava a falha no banco com tenant e autor para outro navegador enxergar",
+    "troca o id provisorio pelo id do banco para o retry achar a linha",
+    "marca como descartada no banco quando o retry da certo",
+    "guarda a tentativa que falhou no banco, para o backoff valer entre abas",
+    "sobe para o banco a pendencia que so existia no navegador, sem duplicar"
+   ]
+  },
   "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts": {
    "path": "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
-   "lines": 66,
+   "lines": 94,
    "is_test": true,
    "tests": [
     "useWorkflowDLQ - estado compartilhado na pagina (QA J3-12)",
@@ -126842,7 +127441,7 @@
   },
   "src/hooks/__tests__/useWorkflowDLQ.test.ts": {
    "path": "src/hooks/__tests__/useWorkflowDLQ.test.ts",
-   "lines": 157,
+   "lines": 188,
    "is_test": true,
    "tests": [
     "useWorkflowDLQ",
@@ -130603,6 +131202,22 @@
     "invoke("
    ]
   },
+  "src/pages/admin/Usuarios.tsx": {
+   "path": "src/pages/admin/Usuarios.tsx",
+   "lines": 339,
+   "exports": [
+    "default Usuarios"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "params": [
+    {
+     "name": "SEM_PAPEL",
+     "value": "\"__sem_papel__\""
+    }
+   ]
+  },
   "src/pages/admin/WebhookEventsPanel.tsx": {
    "path": "src/pages/admin/WebhookEventsPanel.tsx",
    "lines": 191,
@@ -131056,6 +131671,145 @@
    ],
    "doc": "Regras puras da tela \"Historico de provisionamento SCIM\". public.scim_provisioning_log recebe uma linha por POST/PATCH/DELETE que o IdP manda na edge scim-v2 (operation, target_email, status, error_message, payload). A tela so le: admin do grupo ve (policy scim_provisioning_log_select_grupo)."
   },
+  "src/pages/admin/usuariosAdmin.ts": {
+   "path": "src/pages/admin/usuariosAdmin.ts",
+   "lines": 238,
+   "exports": [
+    "const PAPEIS_ATRIBUIVEIS",
+    "type PapelAtribuivel",
+    "const ehPapelAtribuivel",
+    "interface PerfilLinha",
+    "interface PapelLinha",
+    "interface StatusLinha",
+    "interface UsuarioAdmin",
+    "function montarUsuarios",
+    "function filtrarUsuarios",
+    "function validarAlteracaoDePapel",
+    "interface PlanoDePapel",
+    "function planejarTrocaDePapel",
+    "function carregarPerfisEPapeis",
+    "function carregarStatus",
+    "function definirAtivo",
+    "function aplicarPapel",
+    "interface PerfilForm",
+    "type PerfilValores",
+    "function validarPerfil",
+    "function salvarPerfil"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select,update"
+    },
+    {
+     "table": "user_roles",
+     "op": "insert,select"
+    },
+    {
+     "table": "user_roles",
+     "op": "delete,select"
+    },
+    {
+     "table": "profiles",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "created_at",
+     "department",
+     "display_name",
+     "email",
+     "full_name",
+     "id",
+     "phone",
+     "user_id"
+    ],
+    "user_roles": [
+     "id",
+     "role",
+     "user_id"
+    ]
+   },
+   "invokes": [
+    "admin-usuarios"
+   ],
+   "errors": [
+    "Não foi possível atribuir o papel: ${r.error.message}",
+    "Não foi possível ler o papel atual: ${atuais.error.message}",
+    "Não foi possível ler os papéis: ${papeis.error.message}",
+    "Não foi possível ler os perfis: ${perfis.error.message}",
+    "Não foi possível remover o papel: ${r.error.message}",
+    "Não foi possível salvar o perfil: ${r.error.message}",
+    "Não foi possível trocar o papel: ${r.error.message}",
+    "Sem permissão para alterar este perfil.",
+    "Sem permissão para alterar papéis.",
+    "Sem permissão para remover papéis."
+   ],
+   "enums": [
+    {
+     "name": "PAPEIS_ATRIBUIVEIS",
+     "values": "'admin', 'coordinator', 'buyer', 'finance', 'viewer'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "todos",
+     "kind": "escreve"
+    },
+    {
+     "field": "estado",
+     "value": "ativos",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "inativos",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Traduz \"usuario deve ficar com o papel X\" em operacoes minimas sobre as linhas"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarAlteracaoDePapel",
+     "params": "args: { atorId: string; alvoId: string; papelAtual: PapelAtribuivel | null; novoPapel: PapelAtribuivel | null; totalAdmi",
+     "body": "const { atorId, alvoId, papelAtual, novoPapel, totalAdmins } = args; if (papelAtual === novoPapel) return 'O usuário já está com esse papel.'; if (atorId === alvoId) return 'Você não pode alterar o seu próprio papel.'; if (papelAtual === 'admin' && novoPapel !== 'admin' && totalAdmins <= 1) { return 'Este é o último administrador: promova outro antes de tirar o papel dele.'; } return null;"
+    },
+    {
+     "name": "aplicarPapel",
+     "params": "client: Cliente, userId: string, novo: PapelAtribuivel | null",
+     "body": "const atuais = await client.from('user_roles').select('id, user_id, role').eq('user_id', userId); if (atuais.error) throw new Error(`Não foi possível ler o papel atual: ${atuais.error.message}`); const plano = planejarTrocaDePapel((atuais.data ?? []) as PapelLinha[], novo); if (plano.atualizar) { const r = await client.from('user_roles').update({ role: plano.atualizar.role }).eq('id', plano.atualizar.id).select('id'); if (r.error) throw new Error(`Não foi possível trocar o papel: ${r.error.messa …"
+    },
+    {
+     "name": "validarPerfil",
+     "params": "form: PerfilForm",
+     "body": "valores: PerfilValores; erros: Partial<Record<keyof PerfilForm, string>>"
+    }
+   ],
+   "side_effects": [
+    "invoke("
+   ],
+   "pagination": [
+    "1000",
+    "2000"
+   ],
+   "uses_service_role": true
+  },
   "src/pages/admin/webhookEvents.ts": {
    "path": "src/pages/admin/webhookEvents.ts",
    "lines": 71,
@@ -131195,6 +131949,23 @@
     "KPIs do Sourcing Pipeline derivados do banco",
     "nao exibe numeros fixos quando nao ha projeto",
     "agrega estimated_spend dos projetos ativos ignorando concluidos"
+   ]
+  },
+  "src/pages/admin/__tests__/Usuarios.test.tsx": {
+   "path": "src/pages/admin/__tests__/Usuarios.test.tsx",
+   "lines": 193,
+   "is_test": true,
+   "tests": [
+    "tela de usuarios e papeis",
+    "lista perfil, papel e estado reais; o proprio admin nao pode mexer em si",
+    "estado de erro oferece nova tentativa",
+    "falha da edge de status nao derruba a lista: mostra ",
+    "filtro por texto esconde quem nao bate e mostra vazio quando ninguem bate",
+    "desativar pede confirmacao e so entao chama a edge",
+    "reativar nao pede confirmacao",
+    "trocar o papel atualiza a linha existente em user_roles",
+    "editar perfil grava o formulario em profiles sem apagar o nome de exibicao",
+    "perfil sem nome e barrado antes de ir ao banco"
    ]
   },
   "src/pages/admin/__tests__/WorkflowAdmin.cancelarInstancia.test.tsx": {
@@ -131398,6 +132169,46 @@
     "resumoScimLog",
     "conta sucesso, erro e so as destrutivas que concluiram",
     "lista vazia zera tudo"
+   ]
+  },
+  "src/pages/admin/__tests__/usuariosAdmin.test.ts": {
+   "path": "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+   "lines": 204,
+   "is_test": true,
+   "tests": [
+    "montarUsuarios",
+    "junta perfil, papel e estado, e ordena por nome",
+    "sem resposta da edge de status, o estado e desconhecido, nunca ",
+    "papel legado duplicado mostra o de maior privilegio; papel fora do enum e ignorado",
+    "nome cai para exibicao, e-mail e por fim ",
+    "filtrarUsuarios",
+    "filtra por texto em nome, e-mail e departamento",
+    "filtra por papel, sem papel e estado",
+    "validarAlteracaoDePapel",
+    "permite promover e remover papel de outra pessoa",
+    "recusa mexer no proprio papel",
+    "recusa tirar admin do ultimo administrador, mas permite se houver outro",
+    "recusa quando nada muda",
+    "planejarTrocaDePapel",
+    "sem linha: insere",
+    "uma linha: atualiza a existente (nao empilha papeis)",
+    "linhas duplicadas: reaproveita a que ja tem o papel e remove o resto",
+    "null remove todas",
+    "aplicarPapel",
+    "atualiza a linha existente em vez de inserir outra",
+    "insere quando nao ha papel",
+    "remove o papel com null",
+    "RLS barrando (0 linhas) vira erro, nao sucesso silencioso",
+    "propaga erro do banco",
+    "salvarPerfil",
+    "grava os quatro campos do usuario alvo",
+    "0 linhas afetadas = sem permissao",
+    "validarPerfil",
+    "exige nome, normaliza vazio para null e confere o telefone",
+    "definirAtivo",
+    "chama a edge admin-usuarios com a acao e o alvo",
+    "traduz erro da edge em mensagem",
+    "mostra a mensagem do corpo da edge no erro %i"
    ]
   },
   "src/pages/admin/__tests__/webhookEvents.test.ts": {
@@ -136045,6 +136856,36 @@
     "usa saudeDoPrazo e nao a posicao na lista"
    ]
   },
+  "src/pages/perfil/MeuPerfil.tsx": {
+   "path": "src/pages/perfil/MeuPerfil.tsx",
+   "lines": 116,
+   "exports": [
+    "default MeuPerfil"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "display_name",
+     "user_id"
+    ]
+   }
+  },
+  "src/pages/perfil/__tests__/MeuPerfil.test.tsx": {
+   "path": "src/pages/perfil/__tests__/MeuPerfil.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "tests": [
+    "Meu perfil",
+    "carrega os dados do proprio usuario e grava so o proprio registro",
+    "telefone invalido nao chega ao banco",
+    "RLS barrando (0 linhas) mostra erro em vez de "
+   ]
+  },
   "src/pages/portal-fornecedor/PortalFornecedor.tsx": {
    "path": "src/pages/portal-fornecedor/PortalFornecedor.tsx",
    "lines": 448,
@@ -137656,7 +138497,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 205,
+   "lines": 209,
    "exports": [
     "const AnimatedRoutes"
    ],
@@ -137909,6 +138750,20 @@
      ]
     },
     {
+     "path": "/admin/usuarios",
+     "component": "ModuleErrorBoundary",
+     "guard": "ProtectedRoute",
+     "roles": [
+      "admin"
+     ]
+    },
+    {
+     "path": "/perfil",
+     "component": "ModuleErrorBoundary",
+     "guard": "",
+     "roles": []
+    },
+    {
      "path": "/admin/sso",
      "component": "ModuleErrorBoundary",
      "guard": "ProtectedRoute",
@@ -138013,6 +138868,7 @@
     }
    ],
    "guards": [
+    "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
@@ -139109,7 +139965,7 @@
   },
   "src/tests/spot/spotApi.test.ts": {
    "path": "src/tests/spot/spotApi.test.ts",
-   "lines": 255,
+   "lines": 263,
    "is_test": true,
    "errors": [
     "nao achei ",
@@ -139127,6 +139983,7 @@
     "describeSpotError",
     "trata ausência de erro como sucesso",
     "marca 13 como reautenticável e w2 como retryable",
+    "marca 22 (Invalid session) como reautenticável",
     "erro 14 e 70 não são retentáveis",
     "usa fallback para códigos desconhecidos",
     "evaluateQuota",
@@ -140301,7 +141158,7 @@
   },
   "supabase/functions/_shared/spot_api.ts": {
    "path": "supabase/functions/_shared/spot_api.ts",
-   "lines": 267,
+   "lines": 268,
    "exports": [
     "const SPOT_DAILY_LIMITS",
     "const SPOT_QUOTA_RESERVE",
@@ -140721,6 +141578,138 @@
      "body": "return /^[A-Z]{3}\\d[A-Z0-9]\\d{2}$/.test(normalizarPlaca(valor));"
     }
    ]
+  },
+  "supabase/functions/admin-usuarios/acoes.ts": {
+   "path": "supabase/functions/admin-usuarios/acoes.ts",
+   "lines": 127,
+   "exports": [
+    "const BAN_DURATION_DESATIVADO",
+    "const BAN_DURATION_ATIVO",
+    "type Acao",
+    "function estaAtivo",
+    "function interpretarCorpo",
+    "interface PerfilGrupo",
+    "function mesmoGrupo",
+    "function podeDesativar",
+    "interface DadosAuditoria",
+    "function montarAuditLog",
+    "function montarSecurityLog"
+   ],
+   "params": [
+    {
+     "name": "BAN_DURATION_DESATIVADO",
+     "value": "\"876000h\""
+    },
+    {
+     "name": "BAN_DURATION_ATIVO",
+     "value": "\"none\""
+    }
+   ],
+   "rule_comments": [
+    "Data ilegivel nao pode virar \"desativado\": isso trancaria o usuario fora por",
+    "A edge usa service_role (ignora RLS), entao a regra tem de ser aplicada aqui."
+   ],
+   "doc": "CRUD-01: regras puras da edge `admin-usuarios` (ativar/desativar usuario). Ficam fora do `index.ts` para serem testaveis sem subir o servidor HTTP. O estado \"ativo\" do usuario e o ban do GoTrue (`banned_until`): ban no futuro bloqueia login e refresh de sessao. E o mesmo mecanismo que o SCIM usa (`s …",
+   "calc_fns": [
+    {
+     "name": "podeDesativar",
+     "params": "alvoEhAdmin: boolean, adminsAtivosRestantes: number",
+     "body": "return !alvoEhAdmin || adminsAtivosRestantes > 0;"
+    }
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/admin-usuarios/acoes_test.ts": {
+   "path": "supabase/functions/admin-usuarios/acoes_test.ts",
+   "lines": 113
+  },
+  "supabase/functions/admin-usuarios/index.ts": {
+   "path": "supabase/functions/admin-usuarios/index.ts",
+   "lines": 223,
+   "tables": [
+    {
+     "table": "tenants",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "audit_logs",
+     "op": "insert"
+    },
+    {
+     "table": "security_logs",
+     "op": "insert"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "tenants": [
+     "id",
+     "organization_id"
+    ],
+    "user_roles": [
+     "role",
+     "user_id"
+    ],
+    "profiles": [
+     "current_organization_id",
+     "tenant_id",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "has_role"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "POR_PAGINA",
+     "value": "1000"
+    },
+    {
+     "name": "MAX_PAGINAS",
+     "value": "10"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "filtra"
+    }
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "doc": "Edge Function: admin-usuarios (CRUD-01) Ativar/desativar usuario e ler o estado de ativacao. Papel (user_roles) e dados de perfil (profiles) o admin escreve direto pelo front, porque a RLS ja permite (\"Admins can manage all roles/profiles\"); o ban do GoTrue, nao: so a service_role altera. - Requer J …",
+   "uses_service_role": true
   },
   "supabase/functions/ai-demand-prediction/index.ts": {
    "path": "supabase/functions/ai-demand-prediction/index.ts",
@@ -148087,10 +149076,62 @@
   }
  },
  "git": {
-  "sha": "a7d76f2a3e8a4505cc0ca2856edac998e6d574d8",
+  "sha": "c9c7d48d14498e89e67eac69a9c9baa7bfed2a9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "c9c7d48",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil (#962)",
+    "files": [
+     "deploy_edge_functions_promo_supply.sh",
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "src/features/layout/components/AppSidebar.tsx",
+     "src/features/layout/components/CommandPalette.tsx",
+     "src/features/layout/components/UserMenu.tsx",
+     "src/pages/admin/Usuarios.tsx",
+     "src/pages/admin/__tests__/Usuarios.test.tsx",
+     "src/pages/admin/__tests__/usuariosAdmin.test.ts",
+     "src/pages/admin/usuariosAdmin.ts",
+     "src/pages/perfil/MeuPerfil.tsx",
+     "src/pages/perfil/__tests__/MeuPerfil.test.tsx",
+     "src/routes/AppRoutes.tsx",
+     "supabase/functions/admin-usuarios/acoes.ts",
+     "supabase/functions/admin-usuarios/acoes_test.ts",
+     "supabase/functions/admin-usuarios/index.ts"
+    ]
+   },
+   {
+    "sha": "5832ec3",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(spot): codigo 22 (Invalid session) passa a reautenticar (#961)",
+    "files": [
+     "src/tests/spot/spotApi.test.ts",
+     "supabase/functions/_shared/spot_api.ts"
+    ]
+   },
+   {
+    "sha": "09c8b45",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#959)",
+    "files": []
+   },
+   {
+    "sha": "5488a2f",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(aprovacoes): fila de reprocessamento passa a viver no banco (#960)",
+    "files": [
+     "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts",
+     "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
+     "src/hooks/__tests__/useWorkflowDLQ.test.ts",
+     "src/hooks/useWorkflowDLQ.ts"
+    ]
+   },
    {
     "sha": "a7d76f2",
     "date": "2026-12-07",
@@ -148380,49 +149421,6 @@
      "src/hooks/__tests__/useSecurityLogs.rateLimitPolling.test.tsx",
      "src/hooks/useSecurityLogs.ts"
     ]
-   },
-   {
-    "sha": "3971611",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(compras): comparador deixa de afirmar ISO 9001 e IA sem dado (#925)",
-    "files": [
-     "src/components/compras/ComparadorCotacoes.tsx",
-     "src/components/compras/__tests__/comparadorEscolhaSemInventar.test.tsx"
-    ]
-   },
-   {
-    "sha": "8277d14",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(recompra): mostra compras e intervalo reais em vez de falsa confianca (#924)",
-    "files": [
-     "src/pages/recompra/RecompraInteligente.tsx",
-     "src/pages/recompra/__tests__/recompraComprasNoHistorico.test.tsx"
-    ]
-   },
-   {
-    "sha": "acdd022",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(guided-buying-ai): usar fornecedor_categorias no contexto de fornecedores (#922)",
-    "files": [
-     "supabase/functions/guided-buying-ai/contexto_fornecedores.ts",
-     "supabase/functions/guided-buying-ai/contexto_fornecedores_test.ts",
-     "supabase/functions/guided-buying-ai/index.ts"
-    ]
-   },
-   {
-    "sha": "fa59e84",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(licitacoes): exige confirmacao e protege homologada ao excluir licitacao (#921)",
-    "files": [
-     "src/hooks/__tests__/useLicitacoes.exclusao.test.tsx",
-     "src/hooks/useLicitacoes.ts",
-     "src/pages/licitacoes/Licitacoes.tsx",
-     "src/pages/licitacoes/__tests__/Licitacoes.excluir.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -148471,39 +149469,39 @@
     2
    ],
    [
-    "docs/pendencias/integracao-pim-promo-supply.md",
+    "deploy_edge_functions_promo_supply.sh",
     1
    ],
    [
-    "scripts/migracao/README.md",
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
     1
    ],
    [
-    "scripts/migracao/reconcilia-produtos-pim.mjs",
+    "src/features/layout/components/AppSidebar.tsx",
     1
    ],
    [
-    "src/pages/admin/DeveloperDocs.tsx",
+    "src/features/layout/components/CommandPalette.tsx",
     1
    ],
    [
-    "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
+    "src/features/layout/components/UserMenu.tsx",
     1
    ],
    [
-    "src/pages/catalogo-xbz/XbzPedidosTab.tsx",
+    "src/pages/admin/Usuarios.tsx",
     1
    ],
    [
-    "src/components/molecules/EliteFormField.tsx",
+    "src/pages/admin/__tests__/Usuarios.test.tsx",
     1
    ],
    [
-    "src/components/molecules/__tests__/EliteFormField.test.tsx",
+    "src/pages/admin/__tests__/usuariosAdmin.test.ts",
     1
    ],
    [
-    "src/pages/admin/__tests__/erpSaudeConexoes.test.ts",
+    "src/pages/admin/usuariosAdmin.ts",
     1
    ]
   ]

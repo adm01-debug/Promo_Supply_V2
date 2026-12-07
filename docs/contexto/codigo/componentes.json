@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 359,
+ "total": 361,
  "orfaos": 10,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -2803,7 +2803,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -2819,7 +2819,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -2850,7 +2850,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 195,
+   "usado_por": 197,
    "orfao": false
   },
   {
@@ -2885,7 +2885,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 196,
+   "usado_por": 198,
    "orfao": false
   },
   {
@@ -2919,7 +2919,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 181,
+   "usado_por": 183,
    "orfao": false
   },
   {
@@ -3037,7 +3037,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 73,
+   "usado_por": 74,
    "orfao": false
   },
   {
@@ -3308,7 +3308,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 89,
+   "usado_por": 91,
    "orfao": false
   },
   {
@@ -3351,7 +3351,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 69,
+   "usado_por": 71,
    "orfao": false
   },
   {
@@ -3452,7 +3452,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 66,
+   "usado_por": 67,
    "orfao": false
   },
   {
@@ -3542,7 +3542,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "orfao": false
   },
   {
@@ -3665,7 +3665,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -3686,7 +3686,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -3911,7 +3911,7 @@
     "MobileSidebarTrigger"
    ],
    "export_default": null,
-   "linhas": 535,
+   "linhas": 536,
    "dominio": "features/layout",
    "hooks_locais": [
     "useAuth",
@@ -4673,6 +4673,22 @@
    "edges": [
     "migrate-storage-paths"
    ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/Usuarios.tsx",
+   "exports": [
+    "Usuarios"
+   ],
+   "export_default": "Usuarios",
+   "linhas": 339,
+   "dominio": "pages/admin",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },
@@ -5789,6 +5805,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/perfil/MeuPerfil.tsx",
+   "exports": [
+    "MeuPerfil"
+   ],
+   "export_default": "MeuPerfil",
+   "linhas": 116,
+   "dominio": "pages/perfil",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "profiles"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/portal-fornecedor/PortalFornecedor.tsx",
    "exports": [
     "PortalFornecedor"
@@ -6081,7 +6115,7 @@
     "AnimatedRoutes"
    ],
    "export_default": null,
-   "linhas": 205,
+   "linhas": 209,
    "dominio": "routes",
    "hooks_locais": [],
    "tabelas": [],

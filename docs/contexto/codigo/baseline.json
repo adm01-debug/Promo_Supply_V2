@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a7d76f2a3e8a4505cc0ca2856edac998e6d574d8",
+  "commit": "c9c7d48d14498e89e67eac69a9c9baa7bfed2a9a",
   "branch": "main",
-  "data_commit": "2026-12-07T05:20:45-03:00",
+  "data_commit": "2026-12-07T05:40:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "c9c7d48",
+    "data": "2026-12-07",
+    "assunto": "feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil (#962)"
+   },
+   {
+    "sha": "5832ec3",
+    "data": "2026-12-07",
+    "assunto": "fix(spot): codigo 22 (Invalid session) passa a reautenticar (#961)"
+   },
+   {
+    "sha": "09c8b45",
+    "data": "2026-12-07",
+    "assunto": "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#959)"
+   },
+   {
+    "sha": "5488a2f",
+    "data": "2026-12-07",
+    "assunto": "feat(aprovacoes): fila de reprocessamento passa a viver no banco (#960)"
+   },
    {
     "sha": "a7d76f2",
     "data": "2026-12-07",
@@ -111,61 +131,41 @@
     "sha": "2de8b1b",
     "data": "2026-12-07",
     "assunto": "feat(compras): liga HistoricoComprasModal e OrderPreviewModal e fecha 2 pendencias do indice (#937)"
-   },
-   {
-    "sha": "0964659",
-    "data": "2026-12-07",
-    "assunto": "fix(fornecedores): mensagem de código duplicado usa os índices reais (#939)"
-   },
-   {
-    "sha": "fb65a4c",
-    "data": "2026-12-07",
-    "assunto": "feat(cotacao): editar e excluir cotação no comparativo (#938)"
-   },
-   {
-    "sha": "caaa915",
-    "data": "2026-12-07",
-    "assunto": "feat(notificacoes): deep link de pedido, contrato e triagem + liga idsDoMesmoCaminho (#934)"
-   },
-   {
-    "sha": "cc3af71",
-    "data": "2026-12-07",
-    "assunto": "fix(centro-custo): checa codigo duplicado so dentro da empresa (#936)"
    }
   ],
-  "arquivos_mudados_7d": 726,
+  "arquivos_mudados_7d": 741,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 365
+    "mudancas": 361
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 94
+    "mudancas": 98
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 85
+    "mudancas": 88
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 79
+    "mudancas": 80
+   },
+   {
+    "pasta": "src/features/layout",
+    "mudancas": 73
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 72
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 70
-   },
-   {
-    "pasta": "src/features/layout",
-    "mudancas": 70
-   },
-   {
     "pasta": "AGENTS.md",
     "mudancas": 69
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 66
    },
    {
     "pasta": "src/lib/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/catalogo-spot",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/features/solicitacoes",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "src/components/security",
@@ -198,12 +198,12 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 70
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 69
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 66
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -214,12 +214,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/admin/alertRunbooks.ts",
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 11
+    "arquivo": "src/pages/admin/alertRunbooks.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
@@ -230,19 +230,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/historico/HistoricoProdutosTab.tsx",
+    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "arquivo": "src/pages/historico/HistoricoProdutosTab.tsx",
     "mudancas": 9
    },
    {
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "src/pages/orcamentos/Orcamentos.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 8
    },
    {
@@ -322,21 +322,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1976,
-  "arquivos_codigo": 1266,
-  "linhas_codigo": 236047,
-  "rotas": 60,
+  "arquivos_total": 1986,
+  "arquivos_codigo": 1276,
+  "linhas_codigo": 238084,
+  "rotas": 62,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 49,
-  "modulos": 90,
-  "componentes": 359,
+  "itens_menu": 50,
+  "modulos": 91,
+  "componentes": 361,
   "hooks": 107,
-  "edge_functions": 42,
+  "edge_functions": 43,
   "tabelas": 152,
   "migrations": 450,
   "cron_jobs": 83,
-  "testes": 523,
+  "testes": 528,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 105
@@ -440,11 +440,11 @@
   },
   "src/features": {
    "arquivos": 117,
-   "linhas": 14972
+   "linhas": 14973
   },
   "src/hooks": {
-   "arquivos": 147,
-   "linhas": 24011
+   "arquivos": 148,
+   "linhas": 24389
   },
   "src/i18n": {
    "arquivos": 3,
@@ -463,12 +463,12 @@
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 261,
-   "linhas": 53346
+   "arquivos": 267,
+   "linhas": 54528
   },
   "src/routes": {
    "arquivos": 2,
-   "linhas": 272
+   "linhas": 276
   },
   "src/schemas": {
    "arquivos": 2,
@@ -488,15 +488,15 @@
   },
   "src/tests": {
    "arquivos": 12,
-   "linhas": 1372
+   "linhas": 1380
   },
   "src/types": {
    "arquivos": 3,
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 151,
-   "linhas": 23145
+   "arquivos": 154,
+   "linhas": 23609
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -662,8 +662,8 @@
   }
  ],
  "qualidade": {
-  "any": 215,
-  "console_log": 100,
+  "any": 216,
+  "console_log": 101,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,

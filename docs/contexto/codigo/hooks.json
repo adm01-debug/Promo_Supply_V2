@@ -331,7 +331,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 106,
+   "usado_por": 109,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -2591,14 +2591,16 @@
    "hooks_exportados": [
     "useWorkflowDLQ"
    ],
-   "linhas": 155,
+   "linhas": 320,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useAuth",
     "useCallback",
-    "useEffect"
+    "useEffect",
+    "useRef"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -2606,7 +2608,7 @@
     "src/components/compras/approval/WorkflowDLQPanel.tsx",
     "src/hooks/useApprovalWorkflow.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useXbzAuditoria.ts",
