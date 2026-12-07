@@ -62,6 +62,14 @@ describe('describeSpotError', () => {
     expect(describeSpotError('w2')?.retryable).toBe(true);
     expect(describeSpotError('w2')?.reauth).toBe(false);
   });
+  it('marca 22 (Invalid session) como reautenticável', () => {
+    // Observado em producao no getOrders (12/2026): o token do portal cai e a
+    // SPOT responde {"ErrorCode":22,"ErrorMessage":"Invalid session."}. Fora do
+    // mapa o codigo virava "desconhecido nao-retentavel" e a edge nunca
+    // reautenticava, entao spot_pedidos ficava vazio mesmo com status success.
+    expect(describeSpotError(22)?.reauth).toBe(true);
+    expect(describeSpotError(22)?.message).toMatch(/inv[aá]lida/i);
+  });
   it('erro 14 e 70 não são retentáveis', () => {
     expect(describeSpotError('14')?.retryable).toBe(false);
     expect(describeSpotError('70')?.message).toMatch(/duplicada/i);
