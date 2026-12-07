@@ -8,6 +8,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { usePedidos } from "@/features/pedidos";
 import { useMemo, useState } from "react";
 import { format } from "date-fns/format";
+// Orfao desde a etapa 274: 7 indicadores prontos, nenhum importador.
+// O SLAStatus e o unico com dado real no dominio (prazo de entrega do pedido).
+// Os outros 6 continuam na baseline ate terem dado que os justifique.
+import { SLAStatus } from "@/components/ui/indicators/MiscIndicators";
+import { differenceInCalendarDays, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -91,6 +96,25 @@ export function montarInteracoesPedido(
     const quandoB = b.quando ? new Date(b.quando).getTime() : 0;
     return quandoB - quandoA;
   });
+}
+
+// Prazo de entrega: data_entrega so e preenchida quando o pedido chega (ver
+// usePedidos.updateStatus). Ate la, o prazo util e data_previsao comparada com
+// hoje. Pedido sem previsao nao tem prazo a exibir.
+function calcularPrazo(
+  pedido: Pedido,
+): { diasRestantes: number; totalDays: number; entregue: boolean } | null {
+  if (pedido.data_entrega) return { diasRestantes: 0, totalDays: 1, entregue: true };
+  const previsao = (pedido as { data_previsao?: string | null }).data_previsao;
+  if (!previsao) return null;
+  const hoje = new Date();
+  const alvo = parseISO(previsao);
+  const emitido = pedido.data_emissao ? parseISO(pedido.data_emissao) : hoje;
+  return {
+    diasRestantes: differenceInCalendarDays(alvo, hoje),
+    totalDays: Math.max(differenceInCalendarDays(alvo, emitido), 1),
+    entregue: false,
+  };
 }
 
 interface Props {
@@ -247,6 +271,26 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                    Emitido em: {format(new Date(pedido.data_emissao), 'dd MMM yyyy')}
                 </p>
               </div>
+                  {(() => {
+                    const prazo = calcularPrazo(pedido);
+                    if (!prazo) return null;
+                    if (prazo.entregue) {
+                      return (
+                        <p className="text-[10px] text-emerald-400 font-black uppercase tracking-[0.2em] mt-1 flex items-center gap-2">
+                          <CheckCircle2 className="w-3 h-3" />
+                          Entregue em: {pedido.data_entrega ? format(parseISO(pedido.data_entrega), 'dd MMM yyyy') : '—'}
+                        </p>
+                      );
+                    }
+                    return (
+                      <div className="mt-3 max-w-[260px]">
+                        <p className="text-[9px] text-zinc-500 font-black uppercase tracking-[0.2em] mb-1">
+                          Previsao de entrega: {format(parseISO((pedido as { data_previsao: string }).data_previsao), 'dd MMM yyyy')}
+                        </p>
+                        <SLAStatus daysRemaining={prazo.diasRestantes} totalDays={prazo.totalDays} size="sm" />
+                      </div>
+                    );
+                  })()}
             </div>
             <div className="flex items-center gap-3">
                <Badge className={cn("px-5 py-2 rounded-full font-black text-[10px] tracking-widest uppercase border-none", config.color)}>
