@@ -30,8 +30,9 @@
 --      prioridade urgente/diaria. Sai na `integration_outbox` (fila que o
 --      Supply ja tem) como `pagamento.solicitado`, idempotente por OC.
 --      Destino `env:FINANCE_INBOX_URL`: o worker `process-outbox` so entrega
---      quando o secret existir. Quando o kit de eventos (RB-004) chegar, a
---      troca e so de transporte; o envelope ja segue o formato do plano.
+--      quando o secret existir, assinado como o kit de eventos (RB-004,
+--      promo-tarefas): sem `PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE` nao envia.
+--      Envelope do kit: origem `supply`, `ids.supply_pedido_compra_id`.
 --   4. `auto_create_pagamento_on_delivery` passa a gerar o PEDIDO de
 --      pagamento (1 parcela, 100%, gatilho recebimento_conferido) quando a OC
 --      e entregue sem pedido anterior.
@@ -328,8 +329,9 @@ BEGIN
       'evento_id', v_evento_id,
       'tipo', 'pagamento.solicitado',
       'versao', 1,
-      'origem', 'promo_supply',
+      'origem', 'supply',
       'ocorrido_em', now(),
+      'ids', jsonb_build_object('supply_pedido_compra_id', v_ped.id::text),
       'idempotency_key', v_chave,
       'dados', jsonb_build_object(
         'compra', jsonb_build_object(

@@ -23,7 +23,7 @@ import { verifyCronSecret, buildCorsHeaders } from "../_shared/security.ts";
 import { fetchWithTimeout, FetchTimeoutError } from "../_shared/http.ts";
 import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
-import { ESPERA_DESTINO_MS, resolverDestino } from "./destino.ts";
+import { ESPERA_DESTINO_MS, prepararEnvio } from "./destino.ts";
 
 const MAX_RETRIES = 5;
 const BATCH_SIZE = 20;
@@ -67,10 +67,10 @@ serve(async (req) => {
   const results: Array<{ id: string; ok: boolean; error?: string; retries: number }> = [];
 
   for (const row of (rows ?? []) as OutboxRow[]) {
-    // RB-008: `env:NOME` sem secret configurado espera o destino existir, sem
-    // gastar tentativa nem virar 'dead' (ex.: pagamento.solicitado antes do
-    // recebedor do Finance estar no ar).
-    const destino = resolverDestino(row.endpoint, (nome) => Deno.env.get(nome));
+    // RB-008: `env:NOME` sem secret configurado, ou destino da malha sem o
+    // segredo de assinatura, espera sem gastar tentativa nem virar 'dead'
+    // (ex.: pagamento.solicitado antes do recebedor do Finance estar no ar).
+    const destino = await prepararEnvio(row, (nome) => Deno.env.get(nome));
     if ("aguardar" in destino) {
       await admin
         .from("integration_outbox")
@@ -86,8 +86,8 @@ serve(async (req) => {
     try {
       const res = await fetchWithTimeout(destino.url, {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...(row.headers ?? {}) },
-        body: JSON.stringify(row.payload),
+        headers: destino.headers,
+        body: destino.body,
         timeoutMs: 15_000,
       });
       if (!res.ok) throw new Error(`http_${res.status}`);
