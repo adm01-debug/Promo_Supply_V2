@@ -33,6 +33,7 @@ import {
   useSourcingWorkflow,
   type SourcingStatus,
 } from "@/hooks/useSourcingWorkflow";
+import { RegistrarPropostaDialog } from "./RegistrarPropostaDialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 
@@ -40,7 +41,8 @@ const RFxDetails = memo(() => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { event, loadingEvent } = useSourcingEventDetails(id || null);
-  const { alterarStatus, adjudicar } = useSourcingWorkflow(id || null);
+  const { alterarStatus, adjudicar, registrarProposta } = useSourcingWorkflow(id || null);
+  const [conviteProposta, setConviteProposta] = useState<string | null>(null);
   const [aba, setAba] = useState("overview");
   const [cancelamentoAberto, setCancelamentoAberto] = useState(false);
   const [adjudicacaoAberta, setAdjudicacaoAberta] = useState(false);
@@ -108,6 +110,14 @@ const RFxDetails = memo(() => {
   // no app alcancava — J11-28).
   const salaDisponivel =
     event.type === 'auction' && ['in_progress', 'evaluation', 'awarded'].includes(status);
+  // Convidados que ainda nao tem proposta (e nao declinaram): sao quem o comprador
+  // pode registrar enquanto o evento esta aberto.
+  const fornecedoresComProposta = new Set(respostas.map((r) => r.fornecedor_id));
+  const convidadosSemProposta = (event.invitations ?? []).filter(
+    (i) => !fornecedoresComProposta.has(i.fornecedor_id) && !i.declined_at && i.status !== 'declined',
+  );
+  const aceitaProposta = ['published', 'in_progress', 'evaluation'].includes(status);
+  const conviteEscolhido = convidadosSemProposta.find((i) => i.id === conviteProposta) ?? null;
   const semMaisTransicoes = (TRANSICOES_SOURCING[status] ?? []).length === 0;
   const respostaEscolhida = respostas.find((r) => r.id === respostaVencedora) ?? null;
   const valorEscolhido = respostaEscolhida?.total_preco ?? 0;
@@ -261,6 +271,29 @@ const RFxDetails = memo(() => {
                     <div className="text-center py-12 bg-muted/30 border-2 border-dashed rounded-lg">
                       <p className="text-muted-foreground">Aguardando as primeiras propostas dos fornecedores convidados.</p>
                     </div>
+                  )}
+
+                  {aceitaProposta && convidadosSemProposta.length > 0 && (
+                    <Card className="p-4 space-y-3">
+                      <h4 className="font-semibold text-sm">Convidados sem proposta</h4>
+                      {convidadosSemProposta.map((inv) => (
+                        <div key={inv.id} className="flex items-center justify-between gap-4">
+                          <div>
+                            <p className="text-sm font-medium">
+                              {inv.fornecedor?.razao_social || 'Fornecedor sem cadastro'}
+                            </p>
+                            <p className="text-xs text-muted-foreground">{inv.email_contato}</p>
+                          </div>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setConviteProposta(inv.id)}
+                          >
+                            Registrar proposta
+                          </Button>
+                        </div>
+                      ))}
+                    </Card>
                   )}
                 </div>
               </TabsContent>
@@ -456,6 +489,27 @@ const RFxDetails = memo(() => {
             </Card>
           </div>
         </div>
+
+        <RegistrarPropostaDialog
+          key={conviteProposta ?? 'fechado'}
+          open={!!conviteEscolhido}
+          onOpenChange={(aberto) => !aberto && setConviteProposta(null)}
+          convite={
+            conviteEscolhido
+              ? {
+                  id: conviteEscolhido.id,
+                  fornecedor_id: conviteEscolhido.fornecedor_id,
+                  razao_social: conviteEscolhido.fornecedor?.razao_social || 'Fornecedor sem cadastro',
+                }
+              : null
+          }
+          lotes={event.lots ?? []}
+          currency={event.currency}
+          pending={registrarProposta.isPending}
+          onSubmit={(input) =>
+            registrarProposta.mutate(input, { onSuccess: () => setConviteProposta(null) })
+          }
+        />
 
         <Dialog open={cancelamentoAberto} onOpenChange={setCancelamentoAberto}>
           <DialogContent>

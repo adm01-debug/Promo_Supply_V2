@@ -28,6 +28,7 @@ const estadoEvento = {
 const workflow = {
   alterarStatus: { mutate: vi.fn(), isPending: false },
   adjudicar: { mutate: vi.fn(), isPending: false },
+  registrarProposta: { mutate: vi.fn(), isPending: false },
 };
 
 vi.mock('@/hooks/useLicitacoes', () => ({
@@ -96,6 +97,7 @@ const tela = () =>
 beforeEach(() => {
   workflow.alterarStatus.mutate.mockReset();
   workflow.adjudicar.mutate.mockReset();
+  workflow.registrarProposta.mutate.mockReset();
   workflow.alterarStatus.isPending = false;
   workflow.adjudicar.isPending = false;
   estadoEvento.loadingEvent = false;
@@ -225,6 +227,81 @@ describe('RFxDetails — adjudicacao grava sourcing_awards (J11-11)', () => {
         savingEstimado: 100,
       },
       expect.objectContaining({ onSuccess: expect.any(Function) }),
+    );
+  });
+});
+
+describe('RFxDetails — comprador registra a proposta do convidado (CRUD-02)', () => {
+  const convites = [
+    { id: 'inv1', fornecedor_id: 'forn1', email_contato: 'a@alfa.com', status: 'pending', viewed_at: null, declined_at: null, fornecedor: { razao_social: 'Fornecedor Alfa' } },
+    { id: 'inv2', fornecedor_id: 'forn2', email_contato: 'b@beta.com', status: 'declined', viewed_at: null, declined_at: '2026-12-02T10:00:00Z', fornecedor: { razao_social: 'Fornecedor Beta' } },
+    { id: 'inv3', fornecedor_id: 'forn3', email_contato: 'c@gama.com', status: 'pending', viewed_at: null, declined_at: null, fornecedor: { razao_social: 'Fornecedor Gama' } },
+  ];
+  const lotes = [
+    { id: 'l1', nome: 'Caneta azul', descricao: null, quantidade: 10, preco_referencia: 3 },
+    { id: 'l2', nome: 'Caderno', descricao: null, quantidade: 2, preco_referencia: null },
+  ];
+  const abrirAbaRespostas = () => fireEvent.mouseDown(screen.getByRole('tab', { name: /Respostas/ }), { button: 0 });
+
+  it('lista so convidados sem proposta e que nao declinaram', () => {
+    estadoEvento.event = evento({
+      invitations: convites,
+      responses: [{ ...respostas[0], fornecedor_id: 'forn3' }],
+    });
+    tela();
+    abrirAbaRespostas();
+    expect(screen.getByText('Convidados sem proposta')).toBeInTheDocument();
+    expect(screen.getByText('a@alfa.com')).toBeInTheDocument();
+    expect(screen.queryByText('b@beta.com')).toBeNull();
+    expect(screen.queryByText('c@gama.com')).toBeNull();
+  });
+
+  it('nao oferece registro depois de adjudicado', () => {
+    estadoEvento.event = evento({ status: 'awarded', invitations: convites });
+    tela();
+    abrirAbaRespostas();
+    expect(screen.queryByText('Convidados sem proposta')).toBeNull();
+  });
+
+  it('exige preco em todos os lotes e manda itens, total e convite para a mutation', () => {
+    estadoEvento.event = evento({ invitations: convites, lots: lotes });
+    tela();
+    abrirAbaRespostas();
+    fireEvent.click(screen.getAllByText('Registrar proposta')[0]);
+
+    const registrar = screen.getAllByText('Registrar proposta').pop()!.closest('button')!;
+    expect(registrar).toBeDisabled();
+
+    fireEvent.change(screen.getByLabelText('Preço unitário', { selector: '#preco-l1' }), { target: { value: '2,5' } });
+    expect(registrar).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Preço unitário', { selector: '#preco-l2' }), { target: { value: '10' } });
+    expect(registrar).toBeEnabled();
+    expect(screen.getByText(/Total:/)).toHaveTextContent('R$ 45,00');
+
+    fireEvent.click(registrar);
+    expect(workflow.registrarProposta.mutate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        invitationId: 'inv1',
+        fornecedorId: 'forn1',
+        itens: [
+          expect.objectContaining({ lotId: 'l1', quantidade: 10, precoUnitario: 2.5 }),
+          expect.objectContaining({ lotId: 'l2', quantidade: 2, precoUnitario: 10 }),
+        ],
+      }),
+      expect.objectContaining({ onSuccess: expect.any(Function) }),
+    );
+  });
+
+  it('evento sem lotes pede o total direto', () => {
+    estadoEvento.event = evento({ invitations: convites, lots: [] });
+    tela();
+    abrirAbaRespostas();
+    fireEvent.click(screen.getAllByText('Registrar proposta')[0]);
+    fireEvent.change(screen.getByLabelText('Valor total da proposta'), { target: { value: '800' } });
+    fireEvent.click(screen.getAllByText('Registrar proposta').pop()!);
+    expect(workflow.registrarProposta.mutate).toHaveBeenCalledWith(
+      expect.objectContaining({ invitationId: 'inv1', itens: [], totalDireto: 800 }),
+      expect.anything(),
     );
   });
 });
