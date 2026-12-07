@@ -1,4 +1,5 @@
-import { verifyCronSecret, buildCorsHeaders } from "../_shared/security.ts";
+import { buildCorsHeaders } from "../_shared/security.ts";
+import { autorizarInvocacao } from "./acesso.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
@@ -17,8 +18,9 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: cors });
   }
-  const cronDenied = verifyCronSecret(req);
-  if (cronDenied) return cronDenied;
+  // Cron (CRON_SECRET) ou admin logado pelo painel de rotinas (acesso.ts).
+  const denied = await autorizarInvocacao(req);
+  if (denied) return denied;
 
   const requestId = req.headers.get("x-request-id") || crypto.randomUUID();
   let logger: EdgeLogger | undefined;
