@@ -19,6 +19,39 @@ export type DestinoNotificacao =
   | { tipo: "externo"; url: string }
   | { tipo: "bloqueado"; motivo: string };
 
+/**
+ * Agrupa `action_url` repetidos (medido em 2026-12-05: 253 notificações para 9
+ * destinos distintos — 91 em `/aprovacoes`, 90 em 6 pedidos) num filtro de `in`
+ * do PostgREST. Sem isso a URL de detalhe do pedido passaria de ~900 caracteres
+ * com poucas dezenas de notificações.
+ *
+ * Devolve `null` quando há mais de `limite` ids distintos: nesse caso o recorte
+ * no banco não compensa e o chamador cai no recorte em memória.
+ */
+export function idsDoMesmoCaminho(
+  urls: Array<string | null | undefined>,
+  pathname: string,
+  { limite = 25, hostDoApp = "" }: { limite?: number; hostDoApp?: string } = {},
+): string[] | null {
+  const ids = new Set<string>();
+  for (const raw of urls) {
+    if (!raw) continue;
+    const destino = resolverDestinoNotificacao(raw, hostDoApp);
+    if (!destino || destino.tipo !== "interno") continue;
+    let url: URL;
+    try {
+      url = new URL(destino.path, "http://app.invalid");
+    } catch {
+      continue;
+    }
+    if (url.pathname !== pathname) continue;
+    const id = url.searchParams.get("id");
+    if (id) ids.add(id);
+  }
+  if (ids.size === 0 || ids.size > limite) return null;
+  return [...ids];
+}
+
 /** Protocolos que nunca podem ser abertos a partir de um dado gravável. */
 const PROTOCOLOS_OK = new Set(["http:", "https:"]);
 
