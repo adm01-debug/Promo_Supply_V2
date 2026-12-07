@@ -27,6 +27,8 @@ import { saudeDoPrazo } from "@/pages/pedidos/pedidosHelpers";
 import { selecaoTemExclusaoBloqueada } from "@/features/pedidos/exclusaoPedido";
 import { format } from "date-fns/format";
 import { usePedidos, usePedidosKPIs, type Pedido } from "@/features/pedidos";
+import { useSearchParams } from "react-router-dom";
+import { idsDoMesmoCaminho } from "@/features/layout/destinoNotificacao";
 import { useEmpresaFilter } from "@/features/empresas/hooks/useEmpresaFilter";
 import { useFornecedores } from "@/hooks/useFornecedores";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -58,6 +60,24 @@ const Pedidos = () => {
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
   const [selectedPedido, setSelectedPedido] = useState<Pedido | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  // Deep link das notificações (`/pedidos?id=<uuid>`): 90 das 253 notificações de
+  // produção apontam para um pedido específico. O filtro no banco evita que o
+  // pedido deixe de aparecer por estar fora da primeira página.
+  const [searchParams, setSearchParams] = useSearchParams();
+  // Ao voltar de outra tela o navegador restaura o estado do centro de notificacoes,
+  // e `action_url` dos pedidos pode vir absoluta (`https://host/pedidos?id=`). Sem
+  // `idsDoMesmoCaminho` o `get('id')` de uma URL absoluta devolvia o id errado e o
+  // deep link abria o pedido de outra notificacao. O helper so aceita o caminho da
+  // propria tela, no host do app, e descarta host externo.
+  const idsDoLink = useMemo(
+    () => idsDoMesmoCaminho(
+      [`${window.location.pathname}${window.location.search}`],
+      '/pedidos',
+      { hostDoApp: window.location.host },
+    ),
+    [searchParams],
+  );
+  const pedidoIdDoLink = idsDoLink?.[0] ?? null;
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   // Pagina atual, 1-indexada: e o contrato dos hooks de listagem, que calculam
   // a fatia como `(page - 1) * pageSize`. Comecar em 0 fazia `page || 1` virar 1
@@ -77,13 +97,14 @@ const Pedidos = () => {
     pageSize: PEDIDOS_PAGE_SIZE,
       status: statusFilter !== 'all' ? statusFilter : undefined,
       fornecedor_id: fornecedorFilter !== 'all' ? fornecedorFilter : undefined,
+      ids: pedidoIdDoLink ? [pedidoIdDoLink] : undefined,
   });
 
   // Trocar de filtro com uma pagina adiante aberta levava a uma tela vazia: a
   // fatia pedida ao banco nao existe mais depois do recorte.
   useEffect(() => {
     setPage(PRIMEIRA_PAGINA);
-  }, [search, statusFilter, fornecedorFilter, empresaIds]);
+  }, [search, statusFilter, fornecedorFilter, empresaIds, pedidoIdDoLink]);
   const { kpis } = usePedidosKPIs();
   const { fornecedores } = useFornecedores();
 
@@ -127,6 +148,9 @@ const Pedidos = () => {
         (pedido.fornecedor?.razao_social?.toLowerCase().includes(search.toLowerCase()) ?? false);
       const matchStatus = statusFilter === 'all' || pedido.status === statusFilter;
       const matchFornecedor = fornecedorFilter === 'all' || pedido.fornecedor_id === fornecedorFilter;
+      // O pedido aberto por notificação não pode desaparecer por causa de um filtro
+      // que ficou gravado na URL anterior.
+      if (pedido.id === pedidoIdDoLink) return true;
       return matchSearch && matchStatus && matchFornecedor;
     });
     result.sort((a, b) => {
@@ -136,7 +160,7 @@ const Pedidos = () => {
       return sortDirection === 'asc' ? comparison : -comparison;
     });
     return result;
-  }, [pedidos, search, statusFilter, fornecedorFilter, sortField, sortDirection]);
+  }, [pedidos, search, statusFilter, fornecedorFilter, sortField, sortDirection, pedidoIdDoLink]);
 
   const handleSelectAll = useCallback(() => {
     setSelectedIds(selectedIds.length === filteredPedidos.length ? [] : filteredPedidos.map(p => p.id));
@@ -147,6 +171,26 @@ const Pedidos = () => {
   }, []);
 
   const handleViewDetails = (pedido: Pedido) => { setSelectedPedido(pedido); setDetailsOpen(true); };
+
+  // Abre o detalhe do pedido do deep link assim que ele chega, e limpa o `id` da
+  // URL quando o diálogo fecha — sem isso o pedido reabriria a cada remontagem.
+  const pedidoDoLink = useMemo(
+    () => (pedidoIdDoLink ? pedidos.find(p => p.id === pedidoIdDoLink) ?? null : null),
+    [pedidoIdDoLink, pedidos],
+  );
+  useEffect(() => {
+    if (!pedidoDoLink) return;
+    setSelectedPedido(pedidoDoLink);
+    setDetailsOpen(true);
+  }, [pedidoDoLink]);
+  const fecharDetalhes = (aberto: boolean) => {
+    setDetailsOpen(aberto);
+    if (!aberto && pedidoIdDoLink) {
+      const proximos = new URLSearchParams(searchParams);
+      proximos.delete('id');
+      setSearchParams(proximos, { replace: true });
+    }
+  };
 
   const handleExportPDF = () => {
     if (filteredPedidos.length === 0) {
@@ -443,7 +487,7 @@ const Pedidos = () => {
         }))}
       />
 
-      <PedidoDetailsDialog open={detailsOpen} onOpenChange={setDetailsOpen} pedido={selectedPedido} />
+      <PedidoDetailsDialog open={detailsOpen} onOpenChange={fecharDetalhes} pedido={selectedPedido} />
     </ModuleErrorBoundary>
   );
 };
