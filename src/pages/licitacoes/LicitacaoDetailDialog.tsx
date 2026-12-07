@@ -13,6 +13,7 @@ import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useLicitacaoPropostas, type Licitacao } from '@/hooks/useLicitacoes';
 import { cn, formatCurrency } from '@/lib/utils';
+import { calcularScorePreco, calcularScoreTotal, exigeNotaTecnica } from './licitacaoScore';
 
 const modalidadeLabels: Record<string, string> = {
   pregao: 'Pregão', concorrencia: 'Concorrência',
@@ -43,24 +44,35 @@ interface LicitacaoDetailDialogProps {
 export function LicitacaoDetailDialog({
   licitacao, open, onClose, onUpdate, fornecedores,
 }: LicitacaoDetailDialogProps) {
-  const { propostas, isLoading: loadingPropostas, addProposta, selectWinner } = useLicitacaoPropostas(licitacao.id);
+  const { propostas, isLoading: loadingPropostas, addProposta, avaliarProposta, selectWinner } = useLicitacaoPropostas(licitacao.id);
   const [addingProposta, setAddingProposta] = useState(false);
-  const [propostaForm, setPropostaForm] = useState({ fornecedor_id: '', valor_proposta: '', prazo_entrega: '', observacoes: '' });
+  const formVazio = { fornecedor_id: '', valor_proposta: '', prazo_entrega: '', observacoes: '', score_tecnico: '' };
+  const [propostaForm, setPropostaForm] = useState(formVazio);
+  const [notasTecnicas, setNotasTecnicas] = useState<Record<string, string>>({});
+  const comNotaTecnica = exigeNotaTecnica(licitacao.tipo);
 
   const handleAddProposta = async () => {
+    const scorePreco = calcularScorePreco(parseFloat(propostaForm.valor_proposta) || 0, licitacao.valor_estimado);
+    const scoreTecnico = parseFloat(propostaForm.score_tecnico) || 0;
     const result = await addProposta({
       fornecedor_id: propostaForm.fornecedor_id,
       valor_proposta: parseFloat(propostaForm.valor_proposta) || 0,
       prazo_entrega: parseInt(propostaForm.prazo_entrega, 10) || 0,
       observacoes: propostaForm.observacoes || null,
-      score_preco: (licitacao.valor_estimado || 0) > 0
-        ? Math.max(0, 100 - ((parseFloat(propostaForm.valor_proposta) || 0) / (licitacao.valor_estimado || 0) - 1) * 100)
-        : 50,
+      score_preco: scorePreco,
+      score_tecnico: scoreTecnico,
+      score_total: calcularScoreTotal(licitacao.tipo, scorePreco, scoreTecnico),
     });
     if (result) {
       setAddingProposta(false);
-      setPropostaForm({ fornecedor_id: '', valor_proposta: '', prazo_entrega: '', observacoes: '' });
+      setPropostaForm(formVazio);
     }
+  };
+
+  const handleAvaliar = async (p: (typeof propostas)[number]) => {
+    const nota = Math.min(100, Math.max(0, parseFloat(notasTecnicas[p.id]) || 0));
+    const ok = await avaliarProposta(p.id, nota, calcularScoreTotal(licitacao.tipo, p.score_preco, nota));
+    if (ok) setNotasTecnicas(n => { const { [p.id]: _, ...resto } = n; return resto; });
   };
 
   const canManage = ['rascunho', 'publicada', 'em_andamento'].includes(licitacao.status);
@@ -156,6 +168,7 @@ export function LicitacaoDetailDialog({
                   <TableHead>Fornecedor</TableHead>
                   <TableHead className="text-right">Valor</TableHead>
                   <TableHead className="hidden md:table-cell text-right">Prazo (dias)</TableHead>
+                  <TableHead className="text-right">Nota</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Ações</TableHead>
                 </TableRow>
@@ -169,12 +182,29 @@ export function LicitacaoDetailDialog({
                     </TableCell>
                     <TableCell className="text-right font-mono">{formatCurrency(p.valor_proposta)}</TableCell>
                     <TableCell className="hidden md:table-cell text-right">{p.prazo_entrega}</TableCell>
+                    <TableCell className="text-right font-mono" title={`Preço ${p.score_preco ?? 0} · Técnica ${p.score_tecnico ?? 0}`}>
+                      {(p.score_total ?? 0).toFixed(1)}
+                    </TableCell>
                     <TableCell>
                       <Badge variant={p.vencedora ? 'default' : p.desclassificada ? 'destructive' : 'secondary'}>
                         {p.vencedora ? 'Vencedora' : p.desclassificada ? 'Desclassificada' : p.status}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
+                      {comNotaTecnica && !p.vencedora && !p.desclassificada && licitacao.status !== 'homologada' && licitacao.status !== 'cancelada' && (
+                        <span className="inline-flex items-center gap-1 mr-2">
+                          <Input
+                            type="number" min={0} max={100} className="h-8 w-20"
+                            aria-label={`Nota técnica de ${p.fornecedor?.razao_social || 'fornecedor'}`}
+                            placeholder={String(p.score_tecnico ?? 0)}
+                            value={notasTecnicas[p.id] ?? ''}
+                            onChange={e => setNotasTecnicas(n => ({ ...n, [p.id]: e.target.value }))}
+                          />
+                          <Button size="sm" variant="outline" disabled={(notasTecnicas[p.id] ?? '') === ''} onClick={() => handleAvaliar(p)}>
+                            Avaliar
+                          </Button>
+                        </span>
+                      )}
                       {!p.vencedora && !p.desclassificada && licitacao.status === 'encerrada' && (
                         <Button size="sm" variant="outline" onClick={() => selectWinner(p.id, p.fornecedor_id, p.valor_proposta)}>
                           <Trophy className="w-3 h-3 mr-1" /> Homologar
@@ -212,6 +242,12 @@ export function LicitacaoDetailDialog({
                     <Label className="text-xs">Prazo Entrega (dias)</Label>
                     <Input type="number" value={propostaForm.prazo_entrega} onChange={e => setPropostaForm(f => ({ ...f, prazo_entrega: e.target.value }))} />
                   </div>
+                  {comNotaTecnica && (
+                    <div className="space-y-1">
+                      <Label className="text-xs">Nota técnica (0–100)</Label>
+                      <Input type="number" min={0} max={100} value={propostaForm.score_tecnico} onChange={e => setPropostaForm(f => ({ ...f, score_tecnico: e.target.value }))} />
+                    </div>
+                  )}
                   <div className="space-y-1">
                     <Label className="text-xs">Observações</Label>
                     <Input value={propostaForm.observacoes} onChange={e => setPropostaForm(f => ({ ...f, observacoes: e.target.value }))} />

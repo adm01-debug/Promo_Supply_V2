@@ -191,6 +191,21 @@ export function useLicitacaoPropostas(licitacaoId: string | null) {
     }
   }, [licitacaoId, invalidate]);
 
+  // Grava a nota tecnica e o total recalculado (preco ja gravado + tecnica, pelo tipo da licitacao).
+  const avaliarProposta = useCallback(async (propostaId: string, scoreTecnico: number, scoreTotal: number) => {
+    const { error } = await supabase
+      .from('licitacao_propostas')
+      .update({ score_tecnico: scoreTecnico, score_total: scoreTotal })
+      .eq('id', propostaId);
+    if (error) {
+      toast.error('Erro ao salvar avaliação: ' + error.message);
+      return false;
+    }
+    toast.success('Avaliação técnica salva');
+    invalidate();
+    return true;
+  }, [invalidate]);
+
   const selectWinner = useCallback(async (propostaId: string, fornecedorId: string, valor: number) => {
     if (!licitacaoId) return false;
     try {
@@ -243,7 +258,7 @@ export function useLicitacaoPropostas(licitacaoId: string | null) {
     }
   }, [licitacaoId, invalidate, queryClient]);
 
-  return { propostas, isLoading, addProposta, selectWinner, invalidate };
+  return { propostas, isLoading, addProposta, avaliarProposta, selectWinner, invalidate };
 }
 
 type SourcingEventRow = Database['public']['Tables']['sourcing_events']['Row'];
