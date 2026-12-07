@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3585bb9fd4` · branch `main` · 2026-12-07 13:04 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b6a13a23d8` · branch `main` · 2026-12-07 13:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -18,11 +18,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `saved_filters` | Users can update own filters | UPDATE | public | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
 | `saved_filters` | Users can delete own filters | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `user_roles` | Users can view their own roles | SELECT | authenticated | permissive | `auth.uid() = user_id` |  |
-| `user_roles` | Admins can manage all roles | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `profiles` | Users can update their own profile | UPDATE | authenticated | permissive | `auth.uid() = user_id` |  |
 | `profiles` | Users can insert their own profile | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
-| `profiles` | Admins can view all profiles | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `profiles` | Admins can manage all profiles | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `dashboard_filter_favorites` | Users can view their own filter favorites | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `dashboard_filter_favorites` | Users can create their own filter favorites | INSERT | public | permissive |  | `auth.uid() = user_id` |
 | `dashboard_filter_favorites` | Users can update their own filter favorites | UPDATE | public | permissive | `auth.uid() = user_id` |  |
@@ -79,7 +76,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `approval_delegations` | Users can create delegations from themselves | INSERT | public | permissive |  | `auth.uid() = delegante_id OR has_role(auth.uid(), 'admin'::app_role)` |
 | `approval_delegations` | Users can update their own delegations | UPDATE | public | permissive | `auth.uid() = delegante_id OR has_role(auth.uid(), 'admin'::app_role)` |  |
 | `approval_delegations` | Users can delete their own delegations | DELETE | public | permissive | `auth.uid() = delegante_id OR has_role(auth.uid(), 'admin'::app_role)` |  |
-| `profiles` | Users can view their own profile | SELECT | authenticated | permissive | `auth.uid() = user_id OR has_role(auth.uid(), 'admin'::app_role)` |  |
 | `notifications` | Users can create own notifications | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
 | `blocked_ips` | Admins can view blocked IPs | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `ip_whitelist` | Admins can view IP whitelist | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -360,6 +356,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `signature_records` | assinatura_insere_registro | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND signed_by = auth.uid()` |
 | `rate_limit_logs` | Authenticated insert rate limit logs | INSERT | authenticated | permissive |  | `auth.uid() IS NOT NULL` |
 | `geo_access_logs` | Authenticated can insert geo access logs | INSERT | public | permissive |  | `auth.uid() IS NOT NULL` |
+| `profiles` | Admins can manage all profiles | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `profiles` | Admins can view all profiles | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `profiles` | Users can view their own profile | SELECT | authenticated | permissive | `(auth.uid() = user_id) OR public.has_role(auth.uid(), 'admin'::app_role)` |  |
+| `user_roles` | Admins can manage all roles | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -841,9 +841,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `set_savings_goal` | Meta mensal invalida | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
 | `set_savings_goal` | Limite de alerta deve ficar entre 0 e 100 | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
 | `set_savings_goal` | Empresa nao encontrada | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
-| `resolve_alert` | auth required | `supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql` |
-| `resolve_alert` | admin role required | `supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql` |
-| `resolve_alert` | alert not found or already resolved | `supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql` |
 | `validate_pagamento_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `validate_pedido_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -860,6 +857,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_fornecedores_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
 | `get_pagamentos_kpis` | forbidden | `supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql` |
 | `record_failed_login` | e-mail invalido | `supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql` |
+| `resolve_alert` | auth required | `supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql` |
+| `resolve_alert` | admin role required | `supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql` |
+| `resolve_alert` | alert not found or already resolved | `supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2962,7 +2962,7 @@ _nenhum item encontrado_
 | Erro ao criar orçamento | `src/hooks/useBudgetManagement.ts` |
 | Erro ao remover orçamento | `src/hooks/useBudgetManagement.ts` |
 | Já existe orçamento para este centro de custo/período | `src/hooks/useBudgetManagement.ts` |
-| … +469 linhas — lista completa em `context.json` | |
+| … +470 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

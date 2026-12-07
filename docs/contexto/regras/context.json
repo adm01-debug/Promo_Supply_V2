@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3585bb9fd4bfef50f1ba8c1cd26e6782febd66b7",
+  "sha": "b6a13a23d844d6d8643a4073b0f8f2b3b6b7a4f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 13:04 UTC",
-  "files_total": 2020,
-  "code_files": 1840,
-  "code_lines": 291695,
+  "generated_at": "2026-12-07 13:17 UTC",
+  "files_total": 2024,
+  "code_files": 1844,
+  "code_lines": 292119,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "84cb6f4a21ea7924",
+ "facts_hash": "ac5251c8742e2e58",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 622,
    ".tsx": 586,
-   ".sql": 553,
+   ".sql": 557,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -14853,16 +14853,6 @@
     "src": "supabase/migrations/20251216162747_c7d5b816-cc67-4a20-8eac-aeda17c1db98.sql"
    },
    {
-    "name": "Admins can manage all roles",
-    "table": "user_roles",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20251216162747_c7d5b816-cc67-4a20-8eac-aeda17c1db98.sql"
-   },
-   {
     "name": "Users can update their own profile",
     "table": "profiles",
     "cmd": "UPDATE",
@@ -14880,26 +14870,6 @@
     "mode": "permissive",
     "using": "",
     "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql"
-   },
-   {
-    "name": "Admins can view all profiles",
-    "table": "profiles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql"
-   },
-   {
-    "name": "Admins can manage all profiles",
-    "table": "profiles",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
     "src": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql"
    },
    {
@@ -15461,16 +15431,6 @@
     "using": "auth.uid() = delegante_id OR has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-   },
-   {
-    "name": "Users can view their own profile",
-    "table": "profiles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id OR has_role(auth.uid(), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260305235259_6352128a-66c0-4236-b4ef-0533ffe26b4a.sql"
    },
    {
     "name": "Users can create own notifications",
@@ -18271,6 +18231,46 @@
     "using": "",
     "check": "auth.uid() IS NOT NULL",
     "src": "supabase/rollbacks/20261207280000_revert_assinatura_e_logs_sem_escrita_livre.sql"
+   },
+   {
+    "name": "Admins can manage all profiles",
+    "table": "profiles",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "name": "Admins can view all profiles",
+    "table": "profiles",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "name": "Users can view their own profile",
+    "table": "profiles",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(auth.uid() = user_id) OR public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "name": "Admins can manage all roles",
+    "table": "user_roles",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
    }
   ],
   "triggers": [
@@ -19692,10 +19692,10 @@
     ]
    },
    "get_effective_approver": {
-    "args": "p_approver_id UUID, p_categoria_id UUID DEFAULT NULL, p_valor NUMERIC DEFAULT NULL",
-    "returns": "TABLE(approver_id UUID, delegation_id UUID)",
+    "args": "p_approver_id uuid, p_categoria_id uuid DEFAULT NULL::uuid, p_valor numeric DEFAULT NULL::numeric",
+    "returns": "TABLE(approver_id uuid, delegation_id uuid)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
+    "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN RETURN QUERY SELECT COALESCE(d.delegado_id, p_approver_id) as approver_id, d.id as delegation_id FROM (SELECT p_approver_id as uid) base LEFT JOIN public.approval_delegations d ON d.delegante_id = p_approver_id AND d.ativo = true AND now() BETWEEN d.data_inicio AND d.data_fim AND (d.categorias_permitidas = '[]'::jsonb OR p_categoria_id IS NULL OR d.categorias_permitidas @> to_jsonb(p_categoria_id)) AND (d.valor_maximo IS NULL OR p_valor IS NULL OR p_valor <= d.valor_maximo) ORDER BY d.created_at DESC LIMIT 1; END;",
@@ -21101,7 +21101,7 @@
     "args": "_alert_id uuid, _note text DEFAULT NULL::text",
     "returns": "public.system_alerts",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql",
+    "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE _row public.system_alerts; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'auth required'; END IF; IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'admin role required'; END IF; UPDATE public.system_alerts SET resolved_at = now(), resolved_by = auth.uid(), metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object( 'resolution_note', _note, 'resolved_by_email', (SELECT email FROM auth.users WHERE id = auth.uid()) ) WHERE id = _alert_id AND resolved_at IS NULL RETURNING * INTO _row; IF _row.id IS NULL THEN RAISE EXCEPTION 'alert not found or already resolved'; END IF; BEGIN PERFORM public.log_security_event( auth.uid(), 'alert_resolved', 'Alerta ' || COALESCE( …",
@@ -27403,6 +27403,8 @@
    "supabase/migrations/20261207310000_kpis_pagamentos_exige_papel.sql",
    "supabase/migrations/20261207320000_record_failed_login_so_o_proprio_email.sql",
    "supabase/migrations/20261207330000_dossie_compliance_fornecedor_restrict.sql",
+   "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql",
+   "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -27474,6 +27476,8 @@
    "supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql",
    "supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql",
    "supabase/rollbacks/20261207330000_revert_dossie_compliance_fornecedor_restrict.sql",
+   "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql",
+   "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -32595,6 +32599,62 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "perfil_no_meu_grupo",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "perfil_no_meu_grupo",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "perfil_no_meu_grupo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolve_alert",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolve_alert",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_effective_approver",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_effective_approver",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -33213,21 +33273,6 @@
     "src": "supabase/migrations/20261206020000_savings_goal_por_empresa.sql"
    },
    {
-    "function": "resolve_alert",
-    "msg": "auth required",
-    "src": "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql"
-   },
-   {
-    "function": "resolve_alert",
-    "msg": "admin role required",
-    "src": "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql"
-   },
-   {
-    "function": "resolve_alert",
-    "msg": "alert not found or already resolved",
-    "src": "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql"
-   },
-   {
     "function": "validate_pagamento_status_transition",
     "msg": "Transição de status inválida: % → %",
     "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
@@ -33306,6 +33351,21 @@
     "function": "record_failed_login",
     "msg": "e-mail invalido",
     "src": "supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql"
+   },
+   {
+    "function": "resolve_alert",
+    "msg": "auth required",
+    "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "function": "resolve_alert",
+    "msg": "admin role required",
+    "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "function": "resolve_alert",
+    "msg": "alert not found or already resolved",
+    "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
    }
   ],
   "seed": [
@@ -39027,8 +39087,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 462,
-   "lines": 45868,
+   "files": 464,
+   "lines": 46172,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39119,8 +39179,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 71,
-   "lines": 4434,
+   "files": 73,
+   "lines": 4554,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39197,7 +39257,9 @@
     "supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql",
     "supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql",
     "supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql",
-    "supabase/rollbacks/20261207330000_revert_dossie_compliance_fornecedor_restrict.sql"
+    "supabase/rollbacks/20261207330000_revert_dossie_compliance_fornecedor_restrict.sql",
+    "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql",
+    "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
    ]
   },
   {
@@ -46877,6 +46939,10 @@
    {
     "file": "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql",
     "msg": ";\n\n  IF _def IS NULL THEN\n    RAISE EXCEPTION "
+   },
+   {
+    "file": "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+    "msg": "\n     AND pg_get_function_identity_arguments(p.oid) = "
    },
    {
     "file": "public/locales/en/translation.json#common.error",
@@ -87333,16 +87399,6 @@
     "src": "supabase/migrations/20251216162747_c7d5b816-cc67-4a20-8eac-aeda17c1db98.sql"
    },
    {
-    "name": "Admins can manage all roles",
-    "table": "user_roles",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20251216162747_c7d5b816-cc67-4a20-8eac-aeda17c1db98.sql"
-   },
-   {
     "name": "Users can update their own profile",
     "table": "profiles",
     "cmd": "UPDATE",
@@ -87360,26 +87416,6 @@
     "mode": "permissive",
     "using": "",
     "check": "auth.uid() = user_id",
-    "src": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql"
-   },
-   {
-    "name": "Admins can view all profiles",
-    "table": "profiles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql"
-   },
-   {
-    "name": "Admins can manage all profiles",
-    "table": "profiles",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
     "src": "supabase/migrations/20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql"
    },
    {
@@ -87941,16 +87977,6 @@
     "using": "auth.uid() = delegante_id OR has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-   },
-   {
-    "name": "Users can view their own profile",
-    "table": "profiles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id OR has_role(auth.uid(), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260305235259_6352128a-66c0-4236-b4ef-0533ffe26b4a.sql"
    },
    {
     "name": "Users can create own notifications",
@@ -90751,6 +90777,46 @@
     "using": "",
     "check": "auth.uid() IS NOT NULL",
     "src": "supabase/rollbacks/20261207280000_revert_assinatura_e_logs_sem_escrita_livre.sql"
+   },
+   {
+    "name": "Admins can manage all profiles",
+    "table": "profiles",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "name": "Admins can view all profiles",
+    "table": "profiles",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "name": "Users can view their own profile",
+    "table": "profiles",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(auth.uid() = user_id) OR public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "name": "Admins can manage all roles",
+    "table": "user_roles",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
    }
   ],
   "db_triggers": [
@@ -92172,10 +92238,10 @@
     ]
    },
    "get_effective_approver": {
-    "args": "p_approver_id UUID, p_categoria_id UUID DEFAULT NULL, p_valor NUMERIC DEFAULT NULL",
-    "returns": "TABLE(approver_id UUID, delegation_id UUID)",
+    "args": "p_approver_id uuid, p_categoria_id uuid DEFAULT NULL::uuid, p_valor numeric DEFAULT NULL::numeric",
+    "returns": "TABLE(approver_id uuid, delegation_id uuid)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
+    "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN RETURN QUERY SELECT COALESCE(d.delegado_id, p_approver_id) as approver_id, d.id as delegation_id FROM (SELECT p_approver_id as uid) base LEFT JOIN public.approval_delegations d ON d.delegante_id = p_approver_id AND d.ativo = true AND now() BETWEEN d.data_inicio AND d.data_fim AND (d.categorias_permitidas = '[]'::jsonb OR p_categoria_id IS NULL OR d.categorias_permitidas @> to_jsonb(p_categoria_id)) AND (d.valor_maximo IS NULL OR p_valor IS NULL OR p_valor <= d.valor_maximo) ORDER BY d.created_at DESC LIMIT 1; END;",
@@ -93581,7 +93647,7 @@
     "args": "_alert_id uuid, _note text DEFAULT NULL::text",
     "returns": "public.system_alerts",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql",
+    "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE _row public.system_alerts; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'auth required'; END IF; IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'admin role required'; END IF; UPDATE public.system_alerts SET resolved_at = now(), resolved_by = auth.uid(), metadata = COALESCE(metadata, '{}'::jsonb) || jsonb_build_object( 'resolution_note', _note, 'resolved_by_email', (SELECT email FROM auth.users WHERE id = auth.uid()) ) WHERE id = _alert_id AND resolved_at IS NULL RETURNING * INTO _row; IF _row.id IS NULL THEN RAISE EXCEPTION 'alert not found or already resolved'; END IF; BEGIN PERFORM public.log_security_event( auth.uid(), 'alert_resolved', 'Alerta ' || COALESCE( …",
@@ -95447,21 +95513,6 @@
     "src": "supabase/migrations/20261206020000_savings_goal_por_empresa.sql"
    },
    {
-    "function": "resolve_alert",
-    "msg": "auth required",
-    "src": "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql"
-   },
-   {
-    "function": "resolve_alert",
-    "msg": "admin role required",
-    "src": "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql"
-   },
-   {
-    "function": "resolve_alert",
-    "msg": "alert not found or already resolved",
-    "src": "supabase/migrations/20261206060000_resolve_alert_sem_audit_logs.sql"
-   },
-   {
     "function": "validate_pagamento_status_transition",
     "msg": "Transição de status inválida: % → %",
     "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
@@ -95540,6 +95591,21 @@
     "function": "record_failed_login",
     "msg": "e-mail invalido",
     "src": "supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql"
+   },
+   {
+    "function": "resolve_alert",
+    "msg": "auth required",
+    "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "function": "resolve_alert",
+    "msg": "admin role required",
+    "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "function": "resolve_alert",
+    "msg": "alert not found or already resolved",
+    "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
    }
   ],
   "db_generated": [
@@ -99402,22 +99468,22 @@
    "profiles": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin')",
-     "authenticated: public.has_role(auth.uid(), 'admin')",
-     "authenticated: auth.uid() = user_id OR has_role(auth.uid(), 'admin'::app_role)",
      "authenticated: tenant_id = public.current_tenant_id()",
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)",
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)",
+     "authenticated: (auth.uid() = user_id) OR public.has_role(auth.uid(), 'admin'::app_role)"
     ],
     "INSERT": [
      "authenticated: auth.uid() = user_id",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
     ],
     "UPDATE": [
      "authenticated: auth.uid() = user_id",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
     ],
     "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
     ]
    },
    "punchout_catalogs": {
@@ -100162,16 +100228,16 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: auth.uid() = user_id",
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
     ],
     "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
     ],
     "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
     ],
     "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
     ]
    },
    "user_tenants": {
@@ -105761,6 +105827,62 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261207320000_record_failed_login_so_o_proprio_email.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "perfil_no_meu_grupo",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "perfil_no_meu_grupo",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "perfil_no_meu_grupo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "resolve_alert",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "resolve_alert",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_effective_approver",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_effective_approver",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
    },
    {
     "kind": "revoke",
@@ -149937,6 +150059,17 @@
    "path": "supabase/migrations/20261207330000_dossie_compliance_fornecedor_restrict.sql",
    "lines": 114
   },
+  "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql": {
+   "path": "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql",
+   "lines": 148
+  },
+  "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql": {
+   "path": "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+   "lines": 156,
+   "errors": [
+    "\n     AND pg_get_function_identity_arguments(p.oid) = "
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -150321,6 +150454,14 @@
    "path": "supabase/rollbacks/20261207330000_revert_dossie_compliance_fornecedor_restrict.sql",
    "lines": 53
   },
+  "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql": {
+   "path": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql",
+   "lines": 33
+  },
+  "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql": {
+   "path": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+   "lines": 87
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -150567,10 +150708,32 @@
   }
  },
  "git": {
-  "sha": "3585bb9fd4bfef50f1ba8c1cd26e6782febd66b7",
+  "sha": "b6a13a23d844d6d8643a4073b0f8f2b3b6b7a4f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "b6a13a2",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(banco): resolve_alert e get_effective_approver validam o tenant do chamador (#930)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+     "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+    ]
+   },
+   {
+    "sha": "086ccb4",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(rls): admin de profiles e user_roles passa a valer so no proprio grupo (#929)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql",
+     "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
+    ]
+   },
    {
     "sha": "3585bb9",
     "date": "2026-12-07",
@@ -150896,35 +151059,12 @@
      "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
      "src/components/auditoria/securityDefinerDrift.ts"
     ]
-   },
-   {
-    "sha": "4d3c46b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(compras): sugestao de fornecedor mostra o match com barra de confianca (#949)",
-    "files": [
-     "src/components/compras/AISupplierSuggestion.tsx"
-    ]
-   },
-   {
-    "sha": "de0abf7",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(qa): classificar orfaos de hooks e libs (#947)",
-    "files": [
-     "docs/pendencias/_indice.md",
-     "docs/qa/orfaos-hooks-lib.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    12
-   ],
-   [
-    "docs/pendencias/_indice.md",
-    3
+    14
    ],
    [
     "src/features/layout/components/AppSidebar.tsx",
@@ -150935,8 +151075,28 @@
     2
    ],
    [
+    "docs/pendencias/_indice.md",
+    2
+   ],
+   [
     "src/pages/admin/ERPConnections.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql",
+    1
    ],
    [
     "src/hooks/__tests__/useFornecedores.exclusao.test.tsx",
@@ -150980,22 +151140,6 @@
    ],
    [
     "supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261207280000_assinatura_e_logs_sem_escrita_livre.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261207280000_revert_assinatura_e_logs_sem_escrita_livre.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261207270000_user_tenants_escrita_so_is_default.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261207270000_revert_user_tenants_escrita_so_is_default.sql",
     1
    ]
   ]

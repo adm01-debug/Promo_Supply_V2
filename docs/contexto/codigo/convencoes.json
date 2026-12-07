@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): resolve_alert e get_effective_approver validam o tenant do chamador (#930)",
+   "fix(rls): admin de profiles e user_roles passa a valer so no proprio grupo (#929)",
    "fix(compliance): FK do dossie do fornecedor deixa de ser CASCADE (#928)",
    "fix(auth): record_failed_login so aceita service_role ou o proprio e-mail (#926)",
-   "fix(banco): KPIs de pagamentos exigem papel de leitura de pagamentos (#927)",
-   "fix(banco): scan_blocking_locks e scan_temp_file_usage voltam a poder gravar alerta (#917)",
-   "fix(banco): fecha escrita livre em assinatura, rate_limit_logs e geo_access_logs (#915)"
+   "fix(banco): KPIs de pagamentos exigem papel de leitura de pagamentos (#927)"
   ]
  },
  "pr_template": null,
