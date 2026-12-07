@@ -81,6 +81,7 @@ const SPOT_ERROR_MAP: Readonly<Record<string, Omit<SpotErrorInfo, "code">>> = Ob
   w2: { message: "Erro interno do servidor SPOT — tentando novamente.", reauth: false, retryable: true },
   "12": { message: "Token ausente na requisição.", reauth: true, retryable: false },
   "13": { message: "Sessão SPOT expirada — reautenticando.", reauth: true, retryable: false },
+  "22": { message: "Sessão SPOT inválida — reautenticando.", reauth: true, retryable: false },
   "14": { message: "Limite diário de requisições atingido na API SPOT. Reset à meia-noite (UTC-3).", reauth: false, retryable: false },
   "15": { message: "Problema na conta SPOT — contate o gerente Stricker.", reauth: false, retryable: false },
   "70": { message: "Referência interna duplicada — gere uma nova referência para o pedido.", reauth: false, retryable: false },
