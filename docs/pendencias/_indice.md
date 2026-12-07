@@ -78,6 +78,8 @@ catalogo, Fase 2 execucao vertical por item.
 | hk-push | `useRealPushNotifications` VAPID placeholder | CONCLUIDO — VAPID vem do env (`VITE_VAPID_PUBLIC_KEY`); sem key não registra (evita gravar endpoints inalcançáveis); SW com handler `push` entregue (#234) | #228 + #234 / `useRealPushNotifications.ts:85-95`, `public/push-handler.js` |
 | hk-idle | `useSessionIdleTimeout` catch vazio | DESCARTADO (manter - best-effort intencional: signOut nunca lanca unhandled) | `useSessionIdleTimeout.ts:28-30` |
 
+| hk-orfaos | hooks e libs de `src/` sem importador (`useFlashHighlight`, `useUnsavedChangesWarning`, `useFormDataProtection`, `useFormDirty`, `secureStorage`) | CONCLUIDO: os dois primeiros ligados (PR #945, #946); os demais registrados como biblioteca/duplicado sem problema real a resolver | `docs/qa/orfaos-hooks-lib.md` |
+
 ## Front - componentes/telas (A6) sem acao
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
