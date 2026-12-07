@@ -8,6 +8,7 @@ import { CategoriasDialog } from "@/components/fornecedores/CategoriasDialog";
 import { AISupplierSuggestion } from "@/components/compras/AISupplierSuggestion";
 import { SupplierRiskAnalysis } from "@/components/compras/SupplierRiskAnalysis";
 import { PriceComparator } from "@/components/compras/PriceComparator";
+import { RatingStars } from "@/components/ui/indicators/MiscIndicators";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -332,10 +333,12 @@ const Fornecedores = () => {
                             </Badge>
                           </TableCell>
                           <TableCell className="text-center">
-                             <div className="flex items-center justify-center gap-1">
-                               {[...Array(5)].map((_, i) => (
-                                 <Star key={i} className={cn("w-3.5 h-3.5 transition-all", i < fornecedor.rating ? "text-amber-400 fill-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]" : "text-white/5")} />
-                               ))}
+                             {/* O `Math.round` do adaptador apagava a fração — 4.1 virava 4 e
+                                 4.7 virava 5, justo os dois limites que o cartão mobile usa
+                                 para escolher a cor. `RatingStars` mostra o número exato ao
+                                 lado das estrelas, como o cartão já fazia. */}
+                             <div className="flex items-center justify-center">
+                               <RatingStars rating={fornecedor.rating} showValue size="sm" />
                              </div>
                           </TableCell>
                           <TableCell className="text-center">
