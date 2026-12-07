@@ -433,7 +433,7 @@
   {
    "arquivo": "scripts/migracao/reconcilia-produtos-pim.mjs",
    "descricao": "* reconcilia-produtos-pim.mjs",
-   "linhas": 368,
+   "linhas": 361,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

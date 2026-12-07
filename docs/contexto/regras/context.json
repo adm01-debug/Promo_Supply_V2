@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "667da6ba7329a40424614dcd68f8438cd650470d",
+  "sha": "a7d76f2a3e8a4505cc0ca2856edac998e6d574d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 08:16 UTC",
+  "generated_at": "2026-12-07 08:28 UTC",
   "files_total": 1977,
   "code_files": 1797,
-  "code_lines": 286442,
+  "code_lines": 286457,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "2e199355ef987fc4",
+ "facts_hash": "273864d7de1fa6ba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -36612,7 +36612,7 @@
   {
    "module": "scripts",
    "files": 84,
-   "lines": 30682,
+   "lines": 30675,
    "tables": [
     "a",
     "a_tabela",
@@ -37966,7 +37966,7 @@
   {
    "module": "src/pages",
    "files": 261,
-   "lines": 53324,
+   "lines": 53346,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -47349,6 +47349,10 @@
    {
     "file": "src/pages/admin/CronHeartbeatsPanel.tsx",
     "text": "Guardas de lista: o painel vive dentro do HealthDashboard e nao pode"
+   },
+   {
+    "file": "src/pages/admin/DeveloperDocs.tsx",
+    "text": "Operações Suportadas:** apenas \\`select\\`. \\`insert\\`, \\`update\\`, \\`delete\\` e"
    },
    {
     "file": "src/pages/admin/DeveloperDocs.tsx",
@@ -99249,6 +99253,7 @@
    "src/components/security/__tests__/secretRotation.test.ts",
    "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
    "src/hooks/useApprovalWorkflow.ts",
+   "src/pages/admin/DeveloperDocs.tsx",
    "src/pages/admin/cronHeartbeats.ts",
    "src/services/rlsAuditService.ts",
    "src/tests/integration/supabase-db.test.ts",
@@ -110116,7 +110121,7 @@
   },
   "scripts/migracao/reconcilia-produtos-pim.mjs": {
    "path": "scripts/migracao/reconcilia-produtos-pim.mjs",
-   "lines": 368,
+   "lines": 361,
    "errors": [
     "falha ao consultar ${tabela} em ${baseUrl}: ${resp.status} ${resp.statusText} - ${await resp.text()}",
     "variaveis de ambiente ausentes: ${faltando.join("
@@ -129917,7 +129922,7 @@
   },
   "src/pages/admin/DeveloperDocs.tsx": {
    "path": "src/pages/admin/DeveloperDocs.tsx",
-   "lines": 407,
+   "lines": 429,
    "exports": [
     "default DeveloperDocs"
    ],
@@ -129931,12 +129936,14 @@
     "process-solicitacao-neural"
    ],
    "rule_comments": [
+    "Operações Suportadas:** apenas \\`select\\`. \\`insert\\`, \\`update\\`, \\`delete\\` e",
     "**Validação Rigorosa:** Shared utilities para validação de esquemas \\`zod\\` em Edge Functions e chamadas RPC.",
     "**Filtro por Tenant:** Cada query no banco de dados deve incluir implicitamente ou explicitamente o \\`tenant_id\\` do usuário logado."
    ],
    "side_effects": [
     "invoke("
-   ]
+   ],
+   "uses_service_role": true
   },
   "src/pages/admin/ERPConnections.tsx": {
    "path": "src/pages/admin/ERPConnections.tsx",
@@ -148080,10 +148087,31 @@
   }
  },
  "git": {
-  "sha": "667da6ba7329a40424614dcd68f8438cd650470d",
+  "sha": "a7d76f2a3e8a4505cc0ca2856edac998e6d574d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "a7d76f2",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(pim): doc da ponte reflete o contrato real (resgate) (#958)",
+    "files": [
+     "docs/pendencias/integracao-pim-promo-supply.md",
+     "scripts/migracao/README.md",
+     "scripts/migracao/reconcilia-produtos-pim.mjs",
+     "src/pages/admin/DeveloperDocs.tsx"
+    ]
+   },
+   {
+    "sha": "04f2829",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#923)",
+    "files": [
+     "docs/pendencias/_indice.md"
+    ]
+   },
    {
     "sha": "667da6b",
     "date": "2026-12-07",
@@ -148395,42 +148423,12 @@
      "src/pages/licitacoes/Licitacoes.tsx",
      "src/pages/licitacoes/__tests__/Licitacoes.excluir.test.tsx"
     ]
-   },
-   {
-    "sha": "81a904d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(compras): analise de risco de fornecedor usa so dado real (#920)",
-    "files": [
-     "src/components/compras/SupplierRiskAnalysis.tsx",
-     "src/components/compras/__tests__/supplierRiskInput.test.ts",
-     "src/components/compras/supplierRiskInput.ts",
-     "supabase/functions/ai-supplier-risk/index.ts"
-    ]
-   },
-   {
-    "sha": "3b48150",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(admin): botão de manutenção de partições e runbook stale_alerts atualizado (#912)",
-    "files": [
-     "docs/pendencias/edge-maintain.md",
-     "src/pages/admin/CronHeartbeatsPanel.tsx",
-     "src/pages/admin/ManutencaoParticoesCard.tsx",
-     "src/pages/admin/__tests__/ManutencaoParticoesCard.test.tsx",
-     "src/pages/admin/__tests__/manutencaoParticoes.test.ts",
-     "src/pages/admin/alertRunbooks.ts",
-     "src/pages/admin/manutencaoParticoes.ts",
-     "supabase/functions/maintain-partitions/acesso.ts",
-     "supabase/functions/maintain-partitions/acesso_test.ts",
-     "supabase/functions/maintain-partitions/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
-    4
+    5
    ],
    [
     "docs/qa/baseline-orfaos-componentes.json",
@@ -148473,6 +148471,22 @@
     2
    ],
    [
+    "docs/pendencias/integracao-pim-promo-supply.md",
+    1
+   ],
+   [
+    "scripts/migracao/README.md",
+    1
+   ],
+   [
+    "scripts/migracao/reconcilia-produtos-pim.mjs",
+    1
+   ],
+   [
+    "src/pages/admin/DeveloperDocs.tsx",
+    1
+   ],
+   [
     "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
     1
    ],
@@ -148490,22 +148504,6 @@
    ],
    [
     "src/pages/admin/__tests__/erpSaudeConexoes.test.ts",
-    1
-   ],
-   [
-    "src/pages/admin/erpSaudeConexoes.ts",
-    1
-   ],
-   [
-    "src/components/ui/indicators/ProgressAndTrend.tsx",
-    1
-   ],
-   [
-    "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx",
-    1
-   ],
-   [
-    "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
     1
    ]
   ]

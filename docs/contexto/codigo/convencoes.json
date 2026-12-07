@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pim): doc da ponte reflete o contrato real (resgate) (#958)",
+   "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#923)",
    "feat(xbz): liga o cancelamento de pedido na tela de pedidos (resgate) (#957)",
    "fix(molecules): borda de foco do EliteFormField volta a animar (#956)",
-   "docs(qa): segunda varredura de orfaos por simbolo exportado (#955)",
-   "feat(admin): painel de saude das conexoes ERP (#953)",
-   "fix(ui): ProgressStatus parava de dividir por zero (#954)"
+   "docs(qa): segunda varredura de orfaos por simbolo exportado (#955)"
   ]
  },
  "pr_template": null,

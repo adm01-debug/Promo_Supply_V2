@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `667da6ba7329a40424614dcd68f8438cd650470d` (2026-12-07T05:08:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a7d76f2a3e8a4505cc0ca2856edac998e6d574d8` (2026-12-07T05:20:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1976 |
 | arquivos_codigo | 1266 |
-| linhas_codigo | 236032 |
+| linhas_codigo | 236047 |
 | rotas | 60 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -335,16 +335,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (72)
+- docs/qa/05-PROGRESSO.md (70)
 - AGENTS.md (69)
 - src/integrations/supabase/types.ts (17)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - src/pages/cotacao/Cotacao.tsx (11)
+- docs/pendencias/_indice.md (10)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
-- docs/pendencias/_indice.md (9)
 - src/pages/historico/HistoricoProdutosTab.tsx (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
 - bun.lock (8)
@@ -420,6 +420,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `a7d76f2` docs(pim): doc da ponte reflete o contrato real (resgate) (#958)
+- 2026-12-07 `04f2829` docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#923)
 - 2026-12-07 `667da6b` feat(xbz): liga o cancelamento de pedido na tela de pedidos (resgate) (#957)
 - 2026-12-07 `51ccc04` fix(molecules): borda de foco do EliteFormField volta a animar (#956)
 - 2026-12-07 `286e13d` docs(qa): segunda varredura de orfaos por simbolo exportado (#955)
@@ -433,8 +435,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `de0abf7` docs(qa): classificar orfaos de hooks e libs (#947)
 - 2026-12-07 `e9126d8` fix(solicitacoes): proteger e permitir descartar o rascunho (#946)
 - 2026-12-07 `388a4fa` feat(leilao): destacar o melhor lance quando ele muda ao vivo (#945)
-- 2026-12-07 `5660928` docs(qa): classifica os 12 orfaos da etapa 274 (#944)
-- 2026-12-07 `f9789e7` feat(catalogo): liga EliteImage com fallback nas vitrines de produto (#943)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

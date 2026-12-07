@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `667da6ba73` · branch `main` · 2026-12-07 08:16 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a7d76f2a3e` · branch `main` · 2026-12-07 08:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3485,6 +3485,7 @@ _nenhum item encontrado_
 | Validacao pura do grafo de etapas de um template de workflow (sem Supabase, testavel). | `src/lib/workflowEtapas.ts` |
 | Regra vem do motor: supabase/functions/workflow-engine/index.ts busca o no 'start' com | `src/lib/workflowEtapas.ts` |
 | Guardas de lista: o painel vive dentro do HealthDashboard e nao pode | `src/pages/admin/CronHeartbeatsPanel.tsx` |
+| Operações Suportadas:** apenas \`select\`. \`insert\`, \`update\`, \`delete\` e | `src/pages/admin/DeveloperDocs.tsx` |
 | **Validação Rigorosa:** Shared utilities para validação de esquemas \`zod\` em Edge Functions e chamadas RPC. | `src/pages/admin/DeveloperDocs.tsx` |
 | **Filtro por Tenant:** Cada query no banco de dados deve incluir implicitamente ou explicitamente o \`tenant_id\` do usuário logado. | `src/pages/admin/DeveloperDocs.tsx` |
 | * Somente leitura. Lista as sessões PunchOut gravadas por punchout-setup e | `src/pages/admin/PunchOutSessionsPanel.tsx` |
@@ -3580,5 +3581,4 @@ _nenhum item encontrado_
 | * Registry of contracts per function name for automated testing/validation. | `supabase/functions/_shared/contracts.ts` |
 | Used for automated permission validation. | `supabase/functions/_shared/contracts.ts` |
 | Non-blocking — log but never throw; heartbeat failure must not kill the cron run. | `supabase/functions/_shared/cronHealth.ts` |
-| vencimento de um cliente para o financeiro de outro -- estampar | `supabase/functions/_shared/destinatariosPorPapel.ts` |
-| … +112 linhas — lista completa em `context.json` | |
+| … +113 linhas — lista completa em `context.json` | |

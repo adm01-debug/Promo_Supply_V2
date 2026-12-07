@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `667da6ba73` · branch `main` · 2026-12-07 08:16 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a7d76f2a3e` · branch `main` · 2026-12-07 08:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -188,7 +188,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = nenhuma migration do repo liga ou desliga RLS nessa tabela (ex.: tabela conhecida só pelo arquivo de tipos) — NÃO VERIFICADO; política listada numa linha `não encontrado` só vale se o RLS estiver ligado no banco real.
 
-## Onde o RLS é IGNORADO (service_role) — 65 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 66 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -205,6 +205,7 @@
 - `src/components/security/__tests__/secretRotation.test.ts`
 - `src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx`
 - `src/hooks/useApprovalWorkflow.ts`
+- `src/pages/admin/DeveloperDocs.tsx`
 - `src/pages/admin/cronHeartbeats.ts`
 - `src/services/rlsAuditService.ts`
 - `src/tests/integration/supabase-db.test.ts`
