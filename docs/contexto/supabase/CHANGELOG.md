@@ -2,6 +2,22 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-07 09:52 UTC
+
+- **colunas** adicionado (13): `public.workflow_dlq.atualizado_em`, `public.workflow_dlq.criado_em`, `public.workflow_dlq.criado_por`, `public.workflow_dlq.erro`, `public.workflow_dlq.falhou_em`, `public.workflow_dlq.id`, `public.workflow_dlq.next_retry_at`, `public.workflow_dlq.organization_id`, `public.workflow_dlq.payload`, `public.workflow_dlq.retry_count`, `public.workflow_dlq.status`, `public.workflow_dlq.tenant_id`, `public.workflow_dlq.tipo`
+- **constraints** adicionado (4): `public.workflow_dlq.workflow_dlq_pkey`, `public.workflow_dlq.workflow_dlq_retry_nao_negativo`, `public.workflow_dlq.workflow_dlq_status_valido`, `public.workflow_dlq.workflow_dlq_tipo_valido`
+- **constraints** alterado (1): `public.alert_subscriptions.alert_subscriptions_channel_check`
+- **edge functions** adicionado (1): `admin-usuarios`
+- **edge functions** alterado (42): `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `health-dashboard`, `maintain-partitions`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `send-push-notification`, `spot-api`, `spot-proxy`, `system-simulation`, `telemetry`, `webauthn-authenticate`, `webauthn-register`, `weekly-report`, `weekly-summary-report`, `workflow-engine` … (+2)
+- **functions** adicionado (1): `public.check_login_access(_country_code text)`
+- **functions** alterado (5): `public.check_budget_availability(p_cost_center_id uuid, p_valor numeric, p_data date)`, `public.fx_convert(_amount numeric, _from character, _to character, _date date)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_ip_whitelisted(_ip_address text)`, `public.resolve_alert(_alert_id uuid, _note text)`
+- **grants** adicionado (2): `public.workflow_dlq:authenticated`, `public.workflow_dlq:service_role`
+- **indexes** adicionado (2): `public.idx_workflow_dlq_pendentes`, `public.workflow_dlq_pkey`
+- **lints** adicionado (4): `policy_auth_fn_not_wrapped:public.exchange_rates.exchange_rates_admin_insert`, `policy_auth_fn_not_wrapped:public.exchange_rates.exchange_rates_admin_update`, `policy_auth_fn_not_wrapped:public.workflow_dlq.workflow_dlq_insert_proprio`, `rpc_anon_executable:public.check_login_access(_country_code text)`
+- **migrations** adicionado (3): `20261207041000_exchange_rates_escrita_admin`, `20261207220000_alert_subscriptions_aceita_canal_webhook`, `20261207230000_bloqueio_ip_barra_login`
+- **policies (RLS)** adicionado (5): `public.exchange_rates.exchange_rates_admin_insert`, `public.exchange_rates.exchange_rates_admin_update`, `public.workflow_dlq.workflow_dlq_insert_proprio`, `public.workflow_dlq.workflow_dlq_select_grupo`, `public.workflow_dlq.workflow_dlq_update_grupo`
+- **tabelas** adicionado (1): `public.workflow_dlq`
+
 ## 2026-12-06 18:33 UTC
 
 - **cron jobs** adicionado (2): `130:cleanup-temp-file-snapshots-daily`, `131:scan-runs-sla-hourly`

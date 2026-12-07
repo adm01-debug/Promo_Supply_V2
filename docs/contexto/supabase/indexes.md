@@ -570,6 +570,8 @@ Uso e tamanho em `stats.md`.
 | public.workflow_audit_log | idx_workflow_audit_log_task_id | btree | task_id | não | sim |  |
 | public.workflow_audit_log | idx_workflow_audit_log_tenant_id | btree | tenant_id | não | sim |  |
 | public.workflow_audit_log | workflow_audit_log_pkey | btree | id | sim | sim |  |
+| public.workflow_dlq | idx_workflow_dlq_pendentes | btree | tenant_id, next_retry_at | não | sim | `(status = 'pendente'::text)` |
+| public.workflow_dlq | workflow_dlq_pkey | btree | id | sim | sim |  |
 | public.workflow_edges | idx_workflow_edges_source_target | btree | source_node_id, target_node_id | não | sim |  |
 | public.workflow_edges | idx_workflow_edges_target_node_id | btree | target_node_id | não | sim |  |
 | public.workflow_edges | idx_workflow_edges_template_id | btree | template_id | não | sim |  |

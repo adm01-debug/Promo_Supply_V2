@@ -35,7 +35,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| alert_subscriptions_channel_check | CHECK | `CHECK (channel = ANY (ARRAY['inapp'::text, 'email'::text, 'slack'::text]))` |  |  | sim |
+| alert_subscriptions_channel_check | CHECK | `CHECK (channel = ANY (ARRAY['inapp'::text, 'email'::text, 'slack'::text, 'webhook'::text]))` |  |  | sim |
 | alert_subscriptions_min_severity_check | CHECK | `CHECK (min_severity = ANY (ARRAY['EMERGENCY'::text, 'CRITICAL'::text, 'HIGH'::text, 'MEDIUM'::text, 'LOW'::text, 'INFO'::text]))` |  |  | sim |
 | alert_subscriptions_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | alert_subscriptions_user_id_alert_type_channel_key | UNIQUE | `UNIQUE (user_id, alert_type, channel)` |  |  | sim |

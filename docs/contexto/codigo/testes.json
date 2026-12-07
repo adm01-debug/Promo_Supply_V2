@@ -4302,11 +4302,11 @@
   {
    "arquivo": "supabase/functions/_shared/notifications.test.ts",
    "tipo": "unit",
-   "linhas": 289,
+   "linhas": 344,
    "testa": [
     "supabase/functions/_shared/notifications.ts"
    ],
-   "casos": 14
+   "casos": 17
   },
   {
    "arquivo": "supabase/functions/_shared/punchout_crypto.test.ts",

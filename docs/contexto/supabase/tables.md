@@ -51,7 +51,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.erp_sync_log](tables/public/erp_sync_log.md) | table | sim | 3 | 13 | não |  |
 | [public.estoque](tables/public/estoque.md) | table | sim | 4 | 12 | não |  |
 | [public.estoque_movimentacoes](tables/public/estoque_movimentacoes.md) | table | sim | 2 | 11 | não |  |
-| [public.exchange_rates](tables/public/exchange_rates.md) | table | sim | 1 | 7 | não |  |
+| [public.exchange_rates](tables/public/exchange_rates.md) | table | sim | 3 | 7 | não |  |
 | [public.financial_audit_logs](tables/public/financial_audit_logs.md) | table | sim | 1 | 9 | não |  |
 | [public.fiscal_documents](tables/public/fiscal_documents.md) | table | sim | 3 | 28 | não |  |
 | [public.fiscal_events](tables/public/fiscal_events.md) | table | sim | 3 | 16 | não |  |
@@ -137,6 +137,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.webhook_events](tables/public/webhook_events.md) | table | sim | 1 | 9 | não |  |
 | [public.workflow_approvals](tables/public/workflow_approvals.md) | table | sim | 3 | 10 | não |  |
 | [public.workflow_audit_log](tables/public/workflow_audit_log.md) | table | sim | 3 | 9 | não |  |
+| [public.workflow_dlq](tables/public/workflow_dlq.md) | table | sim | 3 | 13 | não | Dead-letter queue das operacoes de aprovacao que falharam na API. Substitui o localStorage do hook useWorkflowDLQ para a pendencia sobreviver ao navegador. |
 | [public.workflow_edges](tables/public/workflow_edges.md) | table | sim | 3 | 7 | não |  |
 | [public.workflow_instances](tables/public/workflow_instances.md) | table | sim | 3 | 11 | não |  |
 | [public.workflow_logs](tables/public/workflow_logs.md) | table | sim | 3 | 8 | não |  |

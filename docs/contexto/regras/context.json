@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "667de726a971aca4cf71e124ec243976a74d1b8b",
+  "sha": "73fa56a658397076a92e5461efe80d77abcb98e9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 09:27 UTC",
-  "files_total": 1993,
-  "code_files": 1813,
-  "code_lines": 289292,
+  "generated_at": "2026-12-07 09:52 UTC",
+  "files_total": 1995,
+  "code_files": 1815,
+  "code_lines": 289421,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "d58a121360f4e32d",
+ "facts_hash": "1dde763d479f9c02",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 619,
    ".tsx": 584,
-   ".sql": 531,
+   ".sql": 533,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -11812,7 +11812,8 @@
      }
     ],
     "constraints": [
-     "UNIQUE (user_id, alert_type, channel)"
+     "UNIQUE (user_id, alert_type, channel)",
+     "constraint alert_subscriptions_channel_check CHECK (channel = ANY (ARRAY['inapp'::text, 'email'::text, 'slack'::text]))"
     ],
     "src": "supabase/migrations/20260712203402_8caedee0-72c7-46f6-a9de-d05ff1d8446b.sql",
     "comment": "",
@@ -27389,6 +27390,7 @@
    "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
    "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
    "supabase/migrations/20261207041000_exchange_rates_escrita_admin.sql",
+   "supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -27449,6 +27451,7 @@
    "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql",
    "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql",
    "supabase/rollbacks/20261207041000_revert_exchange_rates_escrita_admin.sql",
+   "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -38519,7 +38522,7 @@
   {
    "module": "supabase/functions",
    "files": 154,
-   "lines": 23609,
+   "lines": 23678,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -38713,8 +38716,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 451,
-   "lines": 44627,
+   "files": 452,
+   "lines": 44672,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38805,8 +38808,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 60,
-   "lines": 3903,
+   "files": 61,
+   "lines": 3918,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38872,7 +38875,8 @@
     "supabase/rollbacks/20261202060000_revert_xbz_pedidos_retirada.sql",
     "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql",
     "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql",
-    "supabase/rollbacks/20261207041000_revert_exchange_rates_escrita_admin.sql"
+    "supabase/rollbacks/20261207041000_revert_exchange_rates_escrita_admin.sql",
+    "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql"
    ]
   },
   {
@@ -54209,6 +54213,11 @@
     "table": "alert_subscriptions",
     "column": "(tabela)",
     "rule": "UNIQUE (user_id, alert_type, channel)"
+   },
+   {
+    "table": "alert_subscriptions",
+    "column": "(tabela)",
+    "rule": "constraint alert_subscriptions_channel_check CHECK (channel = ANY (ARRAY['inapp'::text, 'email'::text, 'slack'::text]))"
    },
    {
     "table": "security_definer_baseline",
@@ -85822,6 +85831,18 @@
    {
     "file": "supabase/functions/_shared/notifications.test.ts",
     "name": "021: no lote, o link invalido de um nao derruba os outros"
+   },
+   {
+    "file": "supabase/functions/_shared/notifications.test.ts",
+    "name": "lote de alerta dispara push para cada destinatario inscrito"
+   },
+   {
+    "file": "supabase/functions/_shared/notifications.test.ts",
+    "name": "lote com prioridade baixa nao dispara push"
+   },
+   {
+    "file": "supabase/functions/_shared/notifications.test.ts",
+    "name": "lote que falha no insert nao dispara push"
    },
    {
     "file": "supabase/functions/_shared/security.timing.test.ts",
@@ -141324,9 +141345,13 @@
   },
   "supabase/functions/_shared/notifications.test.ts": {
    "path": "supabase/functions/_shared/notifications.test.ts",
-   "lines": 289,
+   "lines": 344,
    "is_test": true,
    "errors": [
+    " },\n      { ...baseNotif, user_id: ",
+    " },\n    ]);\n    assertEquals(r.inserted, 0);\n    assertEquals(chamadas.length, 0, ",
+    " },\n    ]);\n    assertEquals(r.inserted, 1);\n    assertEquals(chamadas.length, 0);\n  });\n});\n\nDeno.test(",
+    " },\n    ]);\n    assertEquals(r.inserted, 2);\n    assertEquals(inserted.length, 2);\n    assertEquals(chamadas.length, 2, ",
     ", title: "
    ],
    "doc": "Regressão: `insertNotification`/`insertNotificationsBatch` resolviam o `tenant_id` por `profiles.id` (PK própria) em vez de `profiles.user_id`. Em prod só 8 dos 12 perfis têm `id = user_id`, então o alerta era descartado como `sem_tenant` para os demais. Rodar: deno test supabase/functions/_shared/n …",
@@ -141344,12 +141369,15 @@
     "021: caminho relativo legitimo e gravado como veio",
     "021: URL relativa de protocolo (//host) tambem cai",
     "021: notificacao sem action_url continua igual (nenhuma coluna a mais)",
-    "021: no lote, o link invalido de um nao derruba os outros"
+    "021: no lote, o link invalido de um nao derruba os outros",
+    "lote de alerta dispara push para cada destinatario inscrito",
+    "lote com prioridade baixa nao dispara push",
+    "lote que falha no insert nao dispara push"
    ]
   },
   "supabase/functions/_shared/notifications.ts": {
    "path": "supabase/functions/_shared/notifications.ts",
-   "lines": 199,
+   "lines": 213,
    "exports": [
     "interface NotificationTarget",
     "interface NotificationResult",
@@ -148979,6 +149007,10 @@
    "path": "supabase/migrations/20261207041000_exchange_rates_escrita_admin.sql",
    "lines": 59
   },
+  "supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql": {
+   "path": "supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql",
+   "lines": 45
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -149314,6 +149346,10 @@
    "path": "supabase/rollbacks/20261207041000_revert_exchange_rates_escrita_admin.sql",
    "lines": 7
   },
+  "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql": {
+   "path": "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql",
+   "lines": 15
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -149560,10 +149596,23 @@
   }
  },
  "git": {
-  "sha": "667de726a971aca4cf71e124ec243976a74d1b8b",
+  "sha": "73fa56a658397076a92e5461efe80d77abcb98e9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "73fa56a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(alertas): libera canal webhook e faz alerta em lote gerar push (#878)",
+    "files": [
+     "AGENTS.md",
+     "supabase/functions/_shared/notifications.test.ts",
+     "supabase/functions/_shared/notifications.ts",
+     "supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql",
+     "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql"
+    ]
+   },
    {
     "sha": "667de72",
     "date": "2026-12-07",
@@ -149893,20 +149942,6 @@
      "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
      "src/pages/cotacao/cotacaoHelpers.ts"
     ]
-   },
-   {
-    "sha": "caaa915",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(notificacoes): deep link de pedido, contrato e triagem + liga idsDoMesmoCaminho (#934)",
-    "files": [
-     "src/features/layout/__tests__/destinoNotificacao.test.ts",
-     "src/features/layout/destinoNotificacao.ts",
-     "src/features/pedidos/hooks/usePedidos.ts",
-     "src/pages/contratos/Contratos.tsx",
-     "src/pages/pedidos/Pedidos.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -149917,6 +149952,10 @@
    [
     "docs/qa/baseline-orfaos-componentes.json",
     4
+   ],
+   [
+    "AGENTS.md",
+    2
    ],
    [
     "src/features/layout/components/AppSidebar.tsx",
@@ -149955,7 +149994,19 @@
     2
    ],
    [
-    "AGENTS.md",
+    "supabase/functions/_shared/notifications.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/notifications.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql",
     1
    ],
    [
@@ -149972,22 +150023,6 @@
    ],
    [
     "src/pages/admin/cambio.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261207041000_exchange_rates_escrita_admin.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261207041000_revert_exchange_rates_escrita_admin.sql",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "deploy_edge_functions_promo_supply.sh",
     1
    ]
   ]
