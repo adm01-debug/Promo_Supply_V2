@@ -41,6 +41,14 @@ import {
 } from "./recebimentoHelpers";
 import type { CamposStatusPedido } from "./recebimentoHelpers";
 import { createComplementaryOrder } from "./pedidoComplementar";
+import {
+  CHECKLIST_VAZIO,
+  formatarNota,
+  registrarChecklist,
+  validarChecklist,
+  NOTA_MAXIMA,
+  type ChecklistDraft,
+} from "./recebimentoChecklist";
 
 const atualizarPedido = async (pedidoId: string, campos: CamposStatusPedido) =>
   await supabase.from("pedidos").update(campos).eq("id", pedidoId);
@@ -100,6 +108,7 @@ export default function RecebimentoOffline() {
   const [syncing, setSyncing] = useState(false);
   const [offlineEntries, setOfflineEntries] = useState<ReceivingEntry[]>(getOfflineEntries);
   const [generateComplementary, setGenerateComplementary] = useState(true);
+  const [checklist, setChecklist] = useState<ChecklistDraft>(CHECKLIST_VAZIO);
 
   // Online/offline detection
   useEffect(() => {
@@ -207,6 +216,7 @@ export default function RecebimentoOffline() {
     setReceivedQty(initial);
     setItemNotes(notes);
     setGeneralNote("");
+    setChecklist(CHECKLIST_VAZIO);
   };
 
   const totalOrdered = selectedOrder?.itens.reduce((s, i) => s + i.quantidade, 0) || 0;
@@ -216,6 +226,12 @@ export default function RecebimentoOffline() {
 
   const handleSave = useCallback(async () => {
     if (!selectedOrder) return;
+    // Conferencia de qualidade incompleta barra ANTES de gravar o recebimento.
+    const erroChecklist = isOnline ? validarChecklist(checklist) : null;
+    if (erroChecklist) {
+      toast.error(erroChecklist);
+      return;
+    }
     setSaving(true);
 
     const entry: ReceivingEntry = {
@@ -282,6 +298,17 @@ export default function RecebimentoOffline() {
         entry.synced = true;
         toast.success(isComplete ? "Recebimento completo registrado!" : "Recebimento parcial registrado!");
 
+        if (checklist.enabled) {
+          const resultado = await registrarChecklist(selectedOrder.id, checklist, user?.id ?? null);
+          if (resultado.ok) {
+            toast.success(
+              `Conferência de qualidade registrada: nota ${formatarNota(resultado.overall)}/${NOTA_MAXIMA}${resultado.rejected ? " (rejeitada)" : ""}`,
+            );
+          } else {
+            toast.warning(`Recebimento salvo, mas a conferência de qualidade falhou: ${resultado.error}`);
+          }
+        }
+
         if (!isComplete && totalReceived > 0 && generateComplementary) {
           const result = await createComplementaryOrder(selectedOrder, receivedQty);
           if (result.created) {
@@ -315,7 +342,7 @@ export default function RecebimentoOffline() {
     }
 
     setSaving(false);
-  }, [selectedOrder, receivedQty, itemNotes, generalNote, isOnline, isComplete, totalReceived, offlineEntries, fetchOrders, generateComplementary]);
+  }, [selectedOrder, receivedQty, itemNotes, generalNote, isOnline, isComplete, totalReceived, offlineEntries, fetchOrders, generateComplementary, checklist, user?.id]);
 
   /**
    * Dados minimos do pedido para o sync: quantidade pedida (para decidir o status) e
@@ -620,6 +647,8 @@ export default function RecebimentoOffline() {
             isComplete={isComplete}
             generateComplementary={generateComplementary}
             onSetGenerateComplementary={setGenerateComplementary}
+            checklist={checklist}
+            onSetChecklist={setChecklist}
           />
         )}
       </div>
