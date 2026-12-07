@@ -9,7 +9,7 @@
   ],
   "componentes": [
    "src/components (223)",
-   "src/pages (103)",
+   "src/pages (104)",
    "src/features (33)"
   ],
   "hooks": [
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (410)",
+   "co-localizado (__tests__) (411)",
    "outro (58)",
    "co-localizado (*.test) (52)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (362)"
+  ".tsx (363)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(banco): remove check_escalation orfa que trava aprovacoes (#890)",
+   "feat(saude-banco): painel de saude do banco para o admin (#886)",
    "feat(seguranca): bloqueio de IP e de pais passam a barrar o login (#883)",
    "feat(alertas): libera canal webhook e faz alerta em lote gerar push (#878)",
-   "feat(cambio): tela de cotação de câmbio em /admin/cambio (admin cadastra e edita) (#891)",
-   "chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)",
-   "feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil (#962)"
+   "feat(cambio): tela de cotação de câmbio em /admin/cambio (admin cadastra e edita) (#891)"
   ]
  },
  "pr_template": null,

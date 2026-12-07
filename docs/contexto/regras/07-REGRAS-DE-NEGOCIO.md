@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f095976eb3` · branch `main` · 2026-12-07 10:17 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4a7effaed5` · branch `main` · 2026-12-07 10:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1250,9 +1250,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `estado` | `inativos` | compara | `src/pages/admin/usuariosAdmin.ts` |
 | `estado` | `ok` | compara, escreve | `src/pages/licitacoes/Licitacoes.tsx` |
 | `estado` | `todos` | escreve | `src/pages/admin/usuariosAdmin.ts` |
+| `last_status` | `succeeded` | compara | `src/pages/admin/dbHealthSnapshot.ts` |
 | `supplier_status` | `bloqueado` | compara | `src/pages/compliance/complianceHelpers.ts` |
-| `dispatch_status` | `suppressed_dedup` | escreve | `supabase/functions/alert-dispatcher/index.ts` |
-| … +6 linhas — lista completa em `context.json` | | | |
+| … +7 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1307,6 +1307,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TipoEtapa | start \| end \| approval \| condition \| action \| delay | `src/lib/workflowEtapas.ts` |
 | SLAStatus | atrasado \| critico \| atencao \| no_prazo \| entregue | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | EstadoRotina | ok \| atencao \| alerta | `src/pages/admin/cronHeartbeats.ts` |
+| Nivel | ok \| atencao \| critico | `src/pages/admin/dbHealthSnapshot.ts` |
 | StatusSaudeConexao | healthy \| degraded \| down \| checking | `src/pages/admin/erpSaudeConexoes.ts` |
 | SituacaoParticao | ok \| ignorada \| erro | `src/pages/admin/manutencaoParticoes.ts` |
 | SeveridadeSessao | ok \| falha \| aberta \| neutra | `src/pages/admin/punchoutSessions.ts` |
@@ -2024,6 +2025,7 @@ _nenhum item encontrado_
 | `gainNode.gain.setValueAtTime(volume * 0.3, audioContext.currentTime);` | `src/lib/feedbackToast.ts` |
 | `const indice = Math.max(0, Math.min(100, pontualidade * 0.45 + qualidade * 0.45 + (100 - devolucao) * 0.1));` | `src/lib/sourcingAnalytics.ts` |
 | `const indice = round1(qualidade * 0.4 + s.onTimeRate * 0.35 + preco * 0.25);` | `src/lib/sourcingAnalytics.ts` |
+| `/** Wraparound de transacao: 100% e parada total do banco para escrita. */` | `src/pages/admin/dbHealthSnapshot.ts` |
 | `* recebeu uma linha. Lidas direto, mostravam 100% do teto como disponivel.` | `src/pages/configuracoes/ConfiguracoesCentroCusto.tsx` |
 | `/** 100 no valor estimado, cai 1 ponto por 1% acima dele; abaixo do estimado nao passa de 100. */` | `src/pages/licitacoes/licitacaoScore.ts` |
 | `* cada terceiro pedido a barra virava 40% ambar com o rotulo ATENCAO, sem` | `src/pages/pedidos/pedidosHelpers.ts` |
@@ -2953,7 +2955,7 @@ _nenhum item encontrado_
 | Erro ao criar orçamento | `src/hooks/useBudgetManagement.ts` |
 | Erro ao remover orçamento | `src/hooks/useBudgetManagement.ts` |
 | Já existe orçamento para este centro de custo/período | `src/hooks/useBudgetManagement.ts` |
-| … +468 linhas — lista completa em `context.json` | |
+| … +469 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2983,7 +2985,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (5214 testes em 465 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5222 testes em 466 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3190,6 +3192,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/devolucaoRastreio.test.ts` | 8 | validarRastreioDevolucao · campos vazios viram null e nao geram erro (todos opcionais) · normaliza: trim na NF, espacos da transportadora e rastreio em maiuscula sem espaco · rejeita NF com caractere invalido ou acima de 30 caracteres … |
 | `src/lib/__tests__/invokeEdge.test.ts` | 8 | mensagemDeErroDaEdge · devolve o campo error do corpo da edge, nao a mensagem fixa em ingles · aceita corpo com a chave message quando nao ha error · cai na mensagem do proprio erro quando o corpo nao tem frase util … |
 | `src/lib/__tests__/saldoComprometidoFornecedor.test.ts` | 8 | migration do credito comprometido do fornecedor · e a ultima definicao de recalculate_saldo_comprometido, senao o corpo antigo prevalece · nao filtra pedidos por status aberto: recebimento sem pagamento nao libera credito · soma pagamento sem pedido apenas, senao a mesma divida conta duas vezes … |
+| `src/pages/admin/__tests__/dbHealthSnapshot.test.ts` | 8 | dbHealthSnapshot · percentualConexoes soma ativas, ociosas e idle in transaction · limiares de conexao: 70% atencao, 85% critico · wraparound: 50% atencao, 75% critico, nulo nao alerta … |
 | `src/pages/admin/__tests__/erpSaudeConexoes.test.ts` | 8 | saudeDasConexoes · devolve lista vazia quando nao ha conexao · conexao desligada fica down, mesmo com sync recente · conexao ligada que nunca sincronizou fica degradada … |
 | `src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts` | 8 | agruparProdutosPim · junta as variantes em um produto com o menor preco e o estoque somado · produto sem estoque em nenhuma variante sai como sem estoque · uma variante com estoque basta para o produto estar em estoque … |
 | `src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts` | 8 | proximaQuantidadeCarrinho (QA-165 / L03) · soma e subtrai um a um · quantidade ausente conta como 1 (o portal nem sempre informa) · nao desce abaixo de 1 — para zerar existe o botao de remover … |
@@ -3286,8 +3289,7 @@ _nenhum item encontrado_
 | `src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx` | 5 | ChatArea — menu do contato navega de verdade · ChatArea — acao de ligar usa o telefone cadastrado · sem telefone, o botao fica desabilitado · com telefone, o botao habilita e anuncia o numero … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx` | 5 | usePedidos - exclusao guardada por checklist de recebimento · recusa excluir pedido com checklist de recebimento · bulkDelete recusa o lote inteiro quando algum pedido tem checklist · erro na contagem de checklist cancela a exclusao … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.filtrosServidor.test.tsx` | 5 | filtros de pedidos no servidor (etapa 213) · empurra status e fornecedor para a consulta · sem filtro nao acrescenta eq de status nem de fornecedor · a tela de pedidos manda os filtros para o hook … |
-| `src/features/solicitacoes/hooks/__tests__/useNomesDeGestor.test.tsx` | 5 | useNomesDeGestor · resolve o nome do perfil por profiles.user_id · cai no e-mail quando o perfil nao tem nome nem display_name · deduplica ids, descarta vazio e nao consulta sem id … |
-| … +165 linhas — lista completa em `context.json` | | |
+| … +166 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

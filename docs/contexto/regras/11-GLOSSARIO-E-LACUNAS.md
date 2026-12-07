@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f095976eb3` · branch `main` · 2026-12-07 10:17 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4a7effaed5` · branch `main` · 2026-12-07 10:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -223,6 +223,7 @@
 | `TipoEtapa` (TS) | start \| end \| approval \| condition \| action \| delay |  | `src/lib/workflowEtapas.ts` |
 | `SLAStatus` (TS) | atrasado \| critico \| atencao \| no_prazo \| entregue |  | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `EstadoRotina` (TS) | ok \| atencao \| alerta |  | `src/pages/admin/cronHeartbeats.ts` |
+| `Nivel` (TS) | ok \| atencao \| critico |  | `src/pages/admin/dbHealthSnapshot.ts` |
 | `StatusSaudeConexao` (TS) | healthy \| degraded \| down \| checking |  | `src/pages/admin/erpSaudeConexoes.ts` |
 | `SituacaoParticao` (TS) | ok \| ignorada \| erro |  | `src/pages/admin/manutencaoParticoes.ts` |
 | `SeveridadeSessao` (TS) | ok \| falha \| aberta \| neutra |  | `src/pages/admin/punchoutSessions.ts` |
@@ -371,6 +372,7 @@
 | status | valor `ativos` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/usuariosAdmin.ts` |
 | status | valor `inativos` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/usuariosAdmin.ts` |
 | status | valor `carregando` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/Licitacoes.tsx`<br>`escreve:src/pages/licitacoes/Licitacoes.tsx` |
+| status | valor `succeeded` para `last_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/dbHealthSnapshot.ts` |
 | status | valor `suppressed_dedup` para `dispatch_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/alert-dispatcher/index.ts` |
 | status | valor `notificado` para `follow_up_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/check-cotacao-followup/index.ts`<br>`escreve:supabase/functions/cotacao-followup-request/index.ts` |
 | status | valor `dispatch_error` para `sefaz_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/fiscal-orchestrator/index.ts`<br>`escreve:supabase/functions/fiscal-orchestrator/index.ts` |

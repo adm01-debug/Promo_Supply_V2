@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 531,
+ "total": 532,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 512
+  "unit": 513
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 410
+   "arquivos": 411
   },
   {
    "padrao": "outro",
@@ -2967,6 +2967,15 @@
    "casos": 21
   },
   {
+   "arquivo": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/pages/admin/dbHealthSnapshot.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/pages/admin/__tests__/erpSaudeConexoes.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -5048,6 +5057,7 @@
   "src/pages/admin/alertRunbooks.ts": 2,
   "src/pages/admin/cambio.ts": 1,
   "src/pages/admin/cronHeartbeats.ts": 1,
+  "src/pages/admin/dbHealthSnapshot.ts": 1,
   "src/pages/admin/erpSaudeConexoes.ts": 1,
   "src/pages/admin/manutencaoParticoes.ts": 1,
   "src/pages/admin/punchoutSessions.ts": 1,

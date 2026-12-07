@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 750,
- "arestas": 3409,
+ "nos": 752,
+ "arestas": 3418,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 250
+   "importado_por": 251
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 199
+   "importado_por": 200
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 197
+   "importado_por": 198
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 184
+   "importado_por": 185
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 179
+   "importado_por": 180
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "arquivo": "supabase/functions/_shared/security.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "arquivo": "src/components/ui/progress.tsx",

@@ -2676,6 +2676,16 @@
    "src/pages/admin/ManutencaoParticoesCard.tsx",
    "src/pages/admin/cronHeartbeats.ts"
   ],
+  "src/pages/admin/DbHealthPanel.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts",
+   "src/pages/admin/dbHealthSnapshot.ts"
+  ],
   "src/pages/admin/DependencyHealth.tsx": [
    "src/components/admin/DateFnsUsagePanel.tsx",
    "src/components/admin/InstallReportHelp.tsx",
@@ -2742,6 +2752,7 @@
    "src/lib/realtime.ts",
    "src/pages/admin/AlertSubscriptionsPanel.tsx",
    "src/pages/admin/CronHeartbeatsPanel.tsx",
+   "src/pages/admin/DbHealthPanel.tsx",
    "src/pages/admin/ScanRunsSlaCard.tsx",
    "src/pages/admin/WebhookEventsPanel.tsx"
   ],

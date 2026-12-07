@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "usado_por_modulos": [
     "components/admin",
     "components/auditoria",
@@ -1708,7 +1708,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 249,
+   "usado_por": 250,
    "usado_por_modulos": [
     "components/accessibility",
     "components/admin",

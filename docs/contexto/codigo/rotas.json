@@ -434,6 +434,7 @@
     "alerts_noisy_scanners",
     "alerts_severity_timeseries",
     "current_tenant_id",
+    "get_db_health_snapshot",
     "resolve_alert"
    ],
    "edges": [
@@ -445,7 +446,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,

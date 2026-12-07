@@ -3806,9 +3806,9 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 31,
-   "testes": 23,
-   "linhas": 10268,
+   "arquivos": 33,
+   "testes": 24,
+   "linhas": 10497,
    "itens_menu": [
     "Câmbio",
     "Dep. Health",
@@ -3841,7 +3841,7 @@
     "/admin/workflows"
    ],
    "rotas_http": [],
-   "componentes": 22,
+   "componentes": 23,
    "hooks_locais": [
     "useAlterarStatusProjeto",
     "useAuth",
@@ -3926,6 +3926,7 @@
     "current_tenant_id",
     "fx_convert",
     "generate_sequential_number",
+    "get_db_health_snapshot",
     "get_fornecedores_kpis",
     "resolve_alert"
    ],
@@ -3990,6 +3991,7 @@
      "alerts_severity_timeseries",
      "count_legacy_storage_urls",
      "fx_convert",
+     "get_db_health_snapshot",
      "resolve_alert"
     ]
    },
@@ -7356,6 +7358,7 @@
     "get_compras_sla_metrics",
     "get_cost_center_performance_report",
     "get_dashboard_kpis",
+    "get_db_health_snapshot",
     "get_effective_approver",
     "get_email_lockout_status",
     "get_fornecedores_kpis",

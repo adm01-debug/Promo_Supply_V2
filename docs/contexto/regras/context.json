@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f095976eb3ce39dfdccf2f18ee7ed26fa7641ff5",
+  "sha": "4a7effaed5eed8d236847db40ec7b7541c3d3793",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 10:17 UTC",
-  "files_total": 1998,
-  "code_files": 1818,
-  "code_lines": 289800,
+  "generated_at": "2026-12-07 10:54 UTC",
+  "files_total": 2005,
+  "code_files": 1825,
+  "code_lines": 290216,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f821be8f184f1672",
+ "facts_hash": "59ad7cdd4b6c751d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,9 +277,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 619,
-   ".tsx": 585,
-   ".sql": 535,
+   ".ts": 621,
+   ".tsx": 586,
+   ".sql": 539,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -19702,22 +19702,6 @@
      "approval_delegations"
     ]
    },
-   "check_escalation": {
-    "args": "",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_workflow RECORD; v_rule RECORD; BEGIN FOR v_workflow IN SELECT w.*, r.escalacao_para, r.tempo_limite_horas FROM public.approval_workflows w JOIN public.approval_rules r ON r.id = w.rule_id WHERE w.status = 'pending' AND r.escalacao_automatica = true AND w.prazo_limite < now() AND w.escalado_em IS NULL LOOP UPDATE public.approval_workflows SET status = 'escalated', escalado_em = now(), escalado_para = v_workflow.escalacao_para, updated_at = now() WHERE id = v_workflow.id; INSERT INTO public.approval_steps ( workflow_id, etapa, aprovador_id, prazo_limite ) VALUES ( v_workflow.id, v_workflow.etapa_atual + 1, v_workflow.escalacao_para, now() + (v_workflow.tempo_limite_horas || ' hours' …",
-    "raises": [],
-    "tables": [
-     "approval_history",
-     "approval_rules",
-     "approval_steps",
-     "approval_workflows"
-    ]
-   },
    "update_approval_updated_at": {
     "args": "",
     "returns": "TRIGGER",
@@ -22483,6 +22467,22 @@
      "v_comprometido",
      "v_tem_fonte",
      "v_utilizado"
+    ]
+   },
+   "check_escalation": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_workflow RECORD; v_rule RECORD; BEGIN FOR v_workflow IN SELECT w.*, r.escalacao_para, r.tempo_limite_horas FROM public.approval_workflows w JOIN public.approval_rules r ON r.id = w.rule_id WHERE w.status = 'pending' AND r.escalacao_automatica = true AND w.prazo_limite < now() AND w.escalado_em IS NULL LOOP UPDATE public.approval_workflows SET status = 'escalated', escalado_em = now(), escalado_para = v_workflow.escalacao_para, updated_at = now() WHERE id = v_workflow.id; INSERT INTO public.approval_steps ( workflow_id, etapa, aprovador_id, prazo_limite ) VALUES ( v_workflow.id, v_workflow.etapa_atual + 1, v_workflow.escalacao_para, now() + (v_workflow.tempo_limite_horas || ' hours' …",
+    "raises": [],
+    "tables": [
+     "approval_history",
+     "approval_rules",
+     "approval_steps",
+     "approval_workflows"
     ]
    },
    "Returns": {
@@ -27392,6 +27392,8 @@
    "supabase/migrations/20261207041000_exchange_rates_escrita_admin.sql",
    "supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql",
    "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql",
+   "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql",
+   "supabase/migrations/20261207250000_remove_check_escalation_orfa.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -27454,6 +27456,8 @@
    "supabase/rollbacks/20261207041000_revert_exchange_rates_escrita_admin.sql",
    "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql",
    "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql",
+   "supabase/rollbacks/20261207240000_revert_saude_banco_admin_executa_snapshot.sql",
+   "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -32439,6 +32443,30 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "get_db_health_snapshot",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_db_health_snapshot",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_db_health_snapshot",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -32788,6 +32816,30 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_db_health_snapshot",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261207240000_revert_saude_banco_admin_executa_snapshot.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_escalation",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_escalation",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql"
    }
   ],
   "raises": [
@@ -35804,6 +35856,26 @@
     "file": "scripts/regras_negocio/test_generate.py"
    },
    {
+    "kind": "cron (código)",
+    "detail": "* * * * *",
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts"
+   },
+   {
+    "kind": "cron (código)",
+    "detail": "* * * * *",
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts"
+   },
+   {
+    "kind": "cron (código)",
+    "detail": "* * * * *",
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts"
+   },
+   {
+    "kind": "cron (código)",
+    "detail": "* * * * *",
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts"
+   },
+   {
     "kind": "GitHub Actions cron",
     "detail": "34 9 * * 1",
     "file": ".github/workflows/branch-hygiene-audit.yml"
@@ -38129,8 +38201,8 @@
   },
   {
    "module": "src/pages",
-   "files": 272,
-   "lines": 55402,
+   "files": 275,
+   "lines": 55704,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -38196,6 +38268,7 @@
     "AlertSubscriptionsPanel.tsx: AlertSubscriptionsPanel",
     "CambioCotacoes.tsx: CambioCotacoes",
     "CronHeartbeatsPanel.tsx: fetchHeartbeats, fetchAlertasAtraso, CronHeartbeatsPanel",
+    "DbHealthPanel.tsx: fetchDbHealthSnapshot, DbHealthPanel",
     "DependencyHealth.tsx: DependencyHealth",
     "DeveloperDocs.tsx: DeveloperDocs",
     "ERPConnections.tsx: ERPConnections",
@@ -38217,6 +38290,7 @@
     "alertRunbooks.ts: Runbook, getRunbook",
     "cambio.ts: TAXA_LIMITE_EXCLUSIVO, FONTE_MANUAL, CotacaoForm, normalizarMoeda, parseTaxa, validarCotacao",
     "cronHeartbeats.ts: CronHeartbeatRow, CronAlertRow, EstadoRotina, RotinaResumo, inteiro, jobDoAlerta",
+    "dbHealthSnapshot.ts: Nivel, DbHealthSnapshot, percentualConexoes, nivelConexoes, nivelWraparound, nivelCacheHit",
     "erpSaudeConexoes.ts: StatusSaudeConexao, SaudeConexao, HORAS_ATE_DEGRADAR, saudeDasConexoes",
     "manutencaoParticoes.ts: ResultadoParticao, SituacaoParticao, LinhaManutencao, resumirManutencao",
     "punchoutSessions.ts: SessaoPunchOutRow, SeveridadeSessao, rotuloSessao, severidadeSessao, ResumoSessoes, resumirSessoes",
@@ -38226,17 +38300,15 @@
     "AdminTelemetria.tsx: ResumoDaSimulacao, resumoDaSimulacao, AdminTelemetriaPage",
     "telemetriaHelpers.ts: TelemetryRow, SeverityFilter, TimeFilter, formatDuration, formatTime, getTimeThreshold",
     "Aprovacoes.tsx: Aprovacoes",
-    "aprovacoesData.ts: JANELA_MESES, ResumoAprovacoes, inicioDaJanela, dentroDaJanela, tempoMedioDecisaoHoras, resumirAprovacoes",
-    "Auditoria.tsx: Auditoria",
-    "Auth.tsx: NovaSenhaPage, Auth"
+    "aprovacoesData.ts: JANELA_MESES, ResumoAprovacoes, inicioDaJanela, dentroDaJanela, tempoMedioDecisaoHoras, resumirAprovacoes"
    ],
    "docs": [
     "AlertDetail.tsx: Onda 40 — Detalhe de um alerta específico com timeline e runbook sugerido.",
     "AlertSubscriptionsPanel.tsx: Onda 41 — Painel de assinaturas + snooze de alertas.",
     "alertRunbooks.ts: Runbooks operacionais por alert_type. Cada entrada descreve: sintoma, impacto e passos sugeridos de remediação. Mantido como código para versionamento e revisão em PRs.",
     "cambio.ts: Regras puras da tela /admin/cambio (cotacao de cambio). Espelham o schema de public.exchange_rates: rate numeric(18,8) => ate 10 digitos inteiros e 8 decimais.",
-    "manutencaoParticoes.ts: Resposta da edge maintain-partitions (supabase/functions/maintain-partitions/index.ts): { results: [{ table, result, error?, skipped? }] }, status 207 quando alguma tabela falha.",
-    "punchoutSessions.ts: Regras puras do painel \"Sessões PunchOut\" (leitura de public.punchout_sessions). O CHECK da tabela aceita 4 status: opened, completed, cancelled, error (punchout_sessions_status_check). O painel só rotula; não infere estado."
+    "dbHealthSnapshot.ts: Leitura do jsonb de public.get_db_health_snapshot(). O banco devolve numeros crus; aqui ficam os limiares que viram semaforo na tela.",
+    "manutencaoParticoes.ts: Resposta da edge maintain-partitions (supabase/functions/maintain-partitions/index.ts): { results: [{ table, result, error?, skipped? }] }, status 207 quando alguma tabela falha."
    ],
    "deps": [
     "@mui/icons-material",
@@ -38291,6 +38363,7 @@
     "src/pages/admin/AlertSubscriptionsPanel.tsx",
     "src/pages/admin/CambioCotacoes.tsx",
     "src/pages/admin/CronHeartbeatsPanel.tsx",
+    "src/pages/admin/DbHealthPanel.tsx",
     "src/pages/admin/DependencyHealth.tsx",
     "src/pages/admin/DeveloperDocs.tsx",
     "src/pages/admin/ERPConnections.tsx",
@@ -38312,6 +38385,7 @@
     "src/pages/admin/alertRunbooks.ts",
     "src/pages/admin/cambio.ts",
     "src/pages/admin/cronHeartbeats.ts",
+    "src/pages/admin/dbHealthSnapshot.ts",
     "src/pages/admin/erpSaudeConexoes.ts",
     "src/pages/admin/manutencaoParticoes.ts",
     "src/pages/admin/punchoutSessions.ts",
@@ -38334,6 +38408,7 @@
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
     "src/pages/admin/__tests__/cambio.test.ts",
     "src/pages/admin/__tests__/cronHeartbeats.test.ts",
+    "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
     "src/pages/admin/__tests__/erpSaudeConexoes.test.ts",
     "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
     "src/pages/admin/__tests__/manutencaoParticoes.test.ts",
@@ -38355,10 +38430,7 @@
     "src/pages/auth/MfaDesafio.tsx",
     "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx",
     "src/pages/auth/__tests__/Auth.destino.test.tsx",
-    "src/pages/auth/__tests__/Auth.mfa.test.tsx",
-    "src/pages/auth/__tests__/Auth.novaSenha.test.tsx",
-    "src/pages/auth/__tests__/MfaDesafio.test.tsx",
-    "src/pages/buyer/BuyerComparisonView.tsx"
+    "src/pages/auth/__tests__/Auth.mfa.test.tsx"
    ]
   },
   {
@@ -38748,8 +38820,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 453,
-   "lines": 44850,
+   "files": 455,
+   "lines": 44902,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38840,8 +38912,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 62,
-   "lines": 3927,
+   "files": 64,
+   "lines": 3989,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38909,7 +38981,9 @@
     "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql",
     "supabase/rollbacks/20261207041000_revert_exchange_rates_escrita_admin.sql",
     "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql",
-    "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql"
+    "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql",
+    "supabase/rollbacks/20261207240000_revert_saude_banco_admin_executa_snapshot.sql",
+    "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql"
    ]
   },
   {
@@ -42355,6 +42429,9 @@
    "get_dashboard_kpis": [
     "src/components/compras/KpiSeriesPanel.tsx"
    ],
+   "get_db_health_snapshot": [
+    "src/pages/admin/DbHealthPanel.tsx"
+   ],
    "get_effective_approver": [
     "src/hooks/useApprovalRules.ts",
     "src/lib/supabaseRpc.ts"
@@ -43493,6 +43570,11 @@
     "file": "src/pages/admin/cronHeartbeats.ts",
     "name": "EstadoRotina",
     "values": "ok | atencao | alerta"
+   },
+   {
+    "file": "src/pages/admin/dbHealthSnapshot.ts",
+    "name": "Nivel",
+    "values": "ok | atencao | critico"
    },
    {
     "file": "src/pages/admin/erpSaudeConexoes.ts",
@@ -45490,6 +45572,10 @@
    },
    {
     "file": "src/pages/admin/CronHeartbeatsPanel.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/pages/admin/DbHealthPanel.tsx",
     "msg": ";\nimport { Badge } from "
    },
    {
@@ -60533,6 +60619,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/admin/dbHealthSnapshot.ts",
+    "field": "last_status",
+    "value": "succeeded",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/admin/manutencaoParticoes.ts",
     "field": "situacao",
     "value": "erro",
@@ -65857,6 +65949,10 @@
    {
     "file": "src/lib/sourcingAnalytics.ts",
     "line": "const indice = round1(qualidade * 0.4 + s.onTimeRate * 0.35 + preco * 0.25);"
+   },
+   {
+    "file": "src/pages/admin/dbHealthSnapshot.ts",
+    "line": "/** Wraparound de transacao: 100% e parada total do banco para escrita. */"
    },
    {
     "file": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
@@ -79029,6 +79125,38 @@
     "name": "escolhe a unidade pela idade"
    },
    {
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+    "name": "dbHealthSnapshot"
+   },
+   {
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+    "name": "percentualConexoes soma ativas, ociosas e idle in transaction"
+   },
+   {
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+    "name": "limiares de conexao: 70% atencao, 85% critico"
+   },
+   {
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+    "name": "wraparound: 50% atencao, 75% critico, nulo nao alerta"
+   },
+   {
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+    "name": "cache hit: <95 atencao, <90 critico, nulo nao alerta"
+   },
+   {
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+    "name": "idle in transaction: 1 atencao, 5 critico"
+   },
+   {
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+    "name": "nivelGeral assume o pior dos indicadores"
+   },
+   {
+    "file": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+    "name": "cronsComFalha ignora inativos e os que terminaram com sucesso"
+   },
+   {
     "file": "src/pages/admin/__tests__/erpSaudeConexoes.test.ts",
     "name": "saudeDasConexoes"
    },
@@ -91782,22 +91910,6 @@
      "approval_delegations"
     ]
    },
-   "check_escalation": {
-    "args": "",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_workflow RECORD; v_rule RECORD; BEGIN FOR v_workflow IN SELECT w.*, r.escalacao_para, r.tempo_limite_horas FROM public.approval_workflows w JOIN public.approval_rules r ON r.id = w.rule_id WHERE w.status = 'pending' AND r.escalacao_automatica = true AND w.prazo_limite < now() AND w.escalado_em IS NULL LOOP UPDATE public.approval_workflows SET status = 'escalated', escalado_em = now(), escalado_para = v_workflow.escalacao_para, updated_at = now() WHERE id = v_workflow.id; INSERT INTO public.approval_steps ( workflow_id, etapa, aprovador_id, prazo_limite ) VALUES ( v_workflow.id, v_workflow.etapa_atual + 1, v_workflow.escalacao_para, now() + (v_workflow.tempo_limite_horas || ' hours' …",
-    "raises": [],
-    "tables": [
-     "approval_history",
-     "approval_rules",
-     "approval_steps",
-     "approval_workflows"
-    ]
-   },
    "update_approval_updated_at": {
     "args": "",
     "returns": "TRIGGER",
@@ -94563,6 +94675,22 @@
      "v_comprometido",
      "v_tem_fonte",
      "v_utilizado"
+    ]
+   },
+   "check_escalation": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_workflow RECORD; v_rule RECORD; BEGIN FOR v_workflow IN SELECT w.*, r.escalacao_para, r.tempo_limite_horas FROM public.approval_workflows w JOIN public.approval_rules r ON r.id = w.rule_id WHERE w.status = 'pending' AND r.escalacao_automatica = true AND w.prazo_limite < now() AND w.escalado_em IS NULL LOOP UPDATE public.approval_workflows SET status = 'escalated', escalado_em = now(), escalado_para = v_workflow.escalacao_para, updated_at = now() WHERE id = v_workflow.id; INSERT INTO public.approval_steps ( workflow_id, etapa, aprovador_id, prazo_limite ) VALUES ( v_workflow.id, v_workflow.etapa_atual + 1, v_workflow.escalacao_para, now() + (v_workflow.tempo_limite_horas || ' hours' …",
+    "raises": [],
+    "tables": [
+     "approval_history",
+     "approval_rules",
+     "approval_steps",
+     "approval_workflows"
     ]
    },
    "Returns": {
@@ -97561,6 +97689,11 @@
       "escreve:src/pages/licitacoes/Licitacoes.tsx"
      ]
     },
+    "last_status": {
+     "succeeded": [
+      "compara:src/pages/admin/dbHealthSnapshot.ts"
+     ]
+    },
     "supplier_status": {
      "bloqueado": [
       "compara:src/pages/compliance/complianceHelpers.ts"
@@ -100140,6 +100273,7 @@
    "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
    "src/hooks/useApprovalWorkflow.ts",
    "src/pages/admin/DeveloperDocs.tsx",
+   "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
    "src/pages/admin/cronHeartbeats.ts",
    "src/pages/admin/usuariosAdmin.ts",
    "src/services/rlsAuditService.ts",
@@ -105212,6 +105346,30 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "get_db_health_snapshot",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_db_health_snapshot",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_db_health_snapshot",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -105561,6 +105719,30 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_db_health_snapshot",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261207240000_revert_saude_banco_admin_executa_snapshot.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_escalation",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_escalation",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql"
    }
   ],
   "guards": [
@@ -108059,6 +108241,13 @@
     "where": [
      "compara:src/pages/licitacoes/Licitacoes.tsx",
      "escreve:src/pages/licitacoes/Licitacoes.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `succeeded` para `last_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/admin/dbHealthSnapshot.ts"
     ]
    },
    {
@@ -130922,6 +131111,20 @@
     "500"
    ]
   },
+  "src/pages/admin/DbHealthPanel.tsx": {
+   "path": "src/pages/admin/DbHealthPanel.tsx",
+   "lines": 158,
+   "exports": [
+    "const fetchDbHealthSnapshot",
+    "function DbHealthPanel"
+   ],
+   "rpc": [
+    "get_db_health_snapshot"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ]
+  },
   "src/pages/admin/DependencyHealth.tsx": {
    "path": "src/pages/admin/DependencyHealth.tsx",
    "lines": 1338,
@@ -131206,7 +131409,7 @@
   },
   "src/pages/admin/HealthDashboard.tsx": {
    "path": "src/pages/admin/HealthDashboard.tsx",
-   "lines": 895,
+   "lines": 898,
    "exports": [
     "function HealthDashboard"
    ],
@@ -132065,6 +132268,38 @@
    ],
    "uses_service_role": true
   },
+  "src/pages/admin/dbHealthSnapshot.ts": {
+   "path": "src/pages/admin/dbHealthSnapshot.ts",
+   "lines": 68,
+   "exports": [
+    "type Nivel",
+    "interface DbHealthSnapshot",
+    "const percentualConexoes",
+    "const nivelConexoes",
+    "const nivelWraparound",
+    "const nivelCacheHit",
+    "const nivelIdleEmTransacao",
+    "const nivelGeral",
+    "const cronsComFalha"
+   ],
+   "enums": [
+    {
+     "name": "Nivel",
+     "values": "ok | atencao | critico"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "last_status",
+     "value": "succeeded",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Leitura do jsonb de public.get_db_health_snapshot(). O banco devolve numeros crus; aqui ficam os limiares que viram semaforo na tela.",
+   "percents": [
+    "/** Wraparound de transacao: 100% e parada total do banco para escrita. */"
+   ]
+  },
   "src/pages/admin/erpSaudeConexoes.ts": {
    "path": "src/pages/admin/erpSaudeConexoes.ts",
    "lines": 41,
@@ -132678,6 +132913,28 @@
     "idadeCurta",
     "escolhe a unidade pela idade"
    ]
+  },
+  "src/pages/admin/__tests__/dbHealthSnapshot.test.ts": {
+   "path": "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "cron": [
+    "* * * * *",
+    "* * * * *",
+    "* * * * *",
+    "* * * * *"
+   ],
+   "tests": [
+    "dbHealthSnapshot",
+    "percentualConexoes soma ativas, ociosas e idle in transaction",
+    "limiares de conexao: 70% atencao, 85% critico",
+    "wraparound: 50% atencao, 75% critico, nulo nao alerta",
+    "cache hit: <95 atencao, <90 critico, nulo nao alerta",
+    "idle in transaction: 1 atencao, 5 critico",
+    "nivelGeral assume o pior dos indicadores",
+    "cronsComFalha ignora inativos e os que terminaram com sucesso"
+   ],
+   "uses_service_role": true
   },
   "src/pages/admin/__tests__/erpSaudeConexoes.test.ts": {
    "path": "src/pages/admin/__tests__/erpSaudeConexoes.test.ts",
@@ -149142,6 +149399,14 @@
     "VALUES ('203.0.113.8', 'Auto-blocked: Too many failed login attempts', now() + interval '1 hour', NULL)"
    ]
   },
+  "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql": {
+   "path": "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql",
+   "lines": 29
+  },
+  "supabase/migrations/20261207250000_remove_check_escalation_orfa.sql": {
+   "path": "supabase/migrations/20261207250000_remove_check_escalation_orfa.sql",
+   "lines": 23
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -149485,6 +149750,14 @@
    "path": "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql",
    "lines": 9
   },
+  "supabase/rollbacks/20261207240000_revert_saude_banco_admin_executa_snapshot.sql": {
+   "path": "supabase/rollbacks/20261207240000_revert_saude_banco_admin_executa_snapshot.sql",
+   "lines": 4
+  },
+  "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql": {
+   "path": "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql",
+   "lines": 58
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -149731,10 +150004,36 @@
   }
  },
  "git": {
-  "sha": "f095976eb3ce39dfdccf2f18ee7ed26fa7641ff5",
+  "sha": "4a7effaed5eed8d236847db40ec7b7541c3d3793",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "4a7effa",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "chore(banco): remove check_escalation orfa que trava aprovacoes (#890)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261207250000_remove_check_escalation_orfa.sql",
+     "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql"
+    ]
+   },
+   {
+    "sha": "383d2a3",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(saude-banco): painel de saude do banco para o admin (#886)",
+    "files": [
+     "AGENTS.md",
+     "src/pages/admin/DbHealthPanel.tsx",
+     "src/pages/admin/HealthDashboard.tsx",
+     "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+     "src/pages/admin/dbHealthSnapshot.ts",
+     "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql",
+     "supabase/rollbacks/20261207240000_revert_saude_banco_admin_executa_snapshot.sql"
+    ]
+   },
    {
     "sha": "f095976",
     "date": "2026-12-07",
@@ -150055,41 +150354,19 @@
      "docs/qa/baseline-orfaos-componentes.json",
      "src/pages/auth/Auth.tsx"
     ]
-   },
-   {
-    "sha": "2de8b1b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(compras): liga HistoricoComprasModal e OrderPreviewModal e fecha 2 pendencias do indice (#937)",
-    "files": [
-     "docs/pendencias/_indice.md",
-     "docs/qa/baseline-orfaos-componentes.json",
-     "src/pages/fornecedores/Fornecedores.tsx",
-     "src/pages/pedidos/PedidoDetailsDialog.tsx"
-    ]
-   },
-   {
-    "sha": "0964659",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(fornecedores): mensagem de código duplicado usa os índices reais (#939)",
-    "files": [
-     "src/lib/__tests__/unicidadeCadastro.test.ts",
-     "src/lib/unicidadeCadastro.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/pendencias/_indice.md",
+    "AGENTS.md",
     5
    ],
    [
-    "docs/qa/baseline-orfaos-componentes.json",
+    "docs/pendencias/_indice.md",
     4
    ],
    [
-    "AGENTS.md",
+    "docs/qa/baseline-orfaos-componentes.json",
     3
    ],
    [
@@ -150113,12 +150390,36 @@
     2
    ],
    [
-    "src/pages/fornecedores/Fornecedores.tsx",
-    2
+    "supabase/migrations/20261207250000_remove_check_escalation_orfa.sql",
+    1
    ],
    [
-    "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    2
+    "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql",
+    1
+   ],
+   [
+    "src/pages/admin/DbHealthPanel.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/HealthDashboard.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
+    1
+   ],
+   [
+    "src/pages/admin/dbHealthSnapshot.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261207240000_revert_saude_banco_admin_executa_snapshot.sql",
+    1
    ],
    [
     "src/lib/supabaseRpc.ts",
@@ -150134,30 +150435,6 @@
    ],
    [
     "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql",
-    1
-   ],
-   [
-    "supabase/functions/_shared/notifications.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/notifications.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql",
-    1
-   ],
-   [
-    "src/pages/admin/CambioCotacoes.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/__tests__/CambioCotacoes.test.tsx",
     1
    ]
   ]

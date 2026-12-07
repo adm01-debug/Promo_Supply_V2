@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 362,
+ "total": 363,
  "orfaos": 10,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -2819,7 +2819,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -2850,7 +2850,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 197,
+   "usado_por": 198,
    "orfao": false
   },
   {
@@ -2885,7 +2885,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 199,
+   "usado_por": 200,
    "orfao": false
   },
   {
@@ -2919,7 +2919,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 184,
+   "usado_por": 185,
    "orfao": false
   },
   {
@@ -3542,7 +3542,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -4436,6 +4436,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin/DbHealthPanel.tsx",
+   "exports": [
+    "DbHealthPanel"
+   ],
+   "export_default": "DbHealthPanel",
+   "linhas": 158,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin/DependencyHealth.tsx",
    "exports": [
     "DependencyHealth"
@@ -4516,7 +4530,7 @@
     "HealthDashboard"
    ],
    "export_default": "HealthDashboard",
-   "linhas": 895,
+   "linhas": 898,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [
