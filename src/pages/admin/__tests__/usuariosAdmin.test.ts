@@ -191,4 +191,13 @@ describe("definirAtivo", () => {
     invoke.mockResolvedValue({ data: null, error: { message: "falhou" } });
     await expect(definirAtivo(client, "u1", true)).rejects.toThrow("falhou");
   });
+  it.each([
+    [403, "Você só pode gerenciar usuários do seu grupo."],
+    [409, "Não é possível desativar o último administrador ativo."],
+  ])("mostra a mensagem do corpo da edge no erro %i", async (status, mensagem) => {
+    const { client, invoke } = clienteFalso([]);
+    const error = { name: "FunctionsHttpError", message: `Edge returned ${status}`, context: { json: async () => ({ error: mensagem }) } };
+    invoke.mockResolvedValue({ data: null, error });
+    await expect(definirAtivo(client, "u1", false)).rejects.toThrow(mensagem);
+  });
 });

@@ -12,7 +12,7 @@
 
 | Função | Tabelas |
 |---|---|
-| `admin-usuarios` | — |
+| `admin-usuarios` | `audit_logs`, `profiles`, `security_logs`, `tenants`, `user_roles` |
 | `ai-demand-prediction` | — |
 | `ai-negotiation` | — |
 | `ai-supplier-risk` | — |
@@ -64,7 +64,7 @@
 | `approval_history` | `check-approval-escalations`, `escalate-solicitacao` |
 | `approval_steps` | `check-approval-escalations` |
 | `approval_workflows` | `check-approval-escalations` |
-| `audit_logs` | `dependency-health`, `health-dashboard` |
+| `audit_logs` | `admin-usuarios`, `dependency-health`, `health-dashboard` |
 | `contract_items` | `generate-contract-pdf` |
 | `contract_penalties` | `generate-contract-pdf` |
 | `contracts` | `check-expiry-alerts`, `generate-contract-pdf` |
@@ -81,12 +81,13 @@
 | `pagamentos` | `check-expiry-alerts`, `check-sla-alerts`, `weekly-report` |
 | `pedidos` | `check-sla-alerts`, `escalate-solicitacao`, `weekly-report`, `weekly-summary-report` |
 | `produtos` | `guided-buying-ai` |
-| `profiles` | `check-cotacao-followup`, `check-expiry-alerts`, `escalate-solicitacao`, `migrate-storage-paths`, `punchout-receive`, `receive-os-sync`, `send-push-notification` |
+| `profiles` | `admin-usuarios`, `check-cotacao-followup`, `check-expiry-alerts`, `escalate-solicitacao`, `migrate-storage-paths`, `punchout-receive`, `receive-os-sync`, `send-push-notification` |
 | `punchout_catalogs` | `punchout-receive`, `punchout-setup` |
 | `punchout_sessions` | `punchout-receive`, `punchout-setup` |
 | `push_subscriptions` | `send-push-notification` |
 | `query_telemetry` | `external-db-bridge` |
 | `security_definer_baseline` | `run-audit` |
+| `security_logs` | `admin-usuarios` |
 | `solicitacoes` | `check-approval-escalations`, `check-sla-alerts`, `escalate-solicitacao`, `punchout-receive`, `receive-os-sync`, `weekly-report`, `weekly-summary-report` |
 | `spot_api_sync_log` | `spot-api` |
 | `spot_pedidos` | `spot-api`, `spot-proxy` |
@@ -94,8 +95,8 @@
 | `sso_configurations` | `scim-v2` |
 | `system_alerts` | `alert-dispatcher`, `health-dashboard`, `run-audit`, `xbz-sync-pedidos` |
 | `telemetry_logs` | `telemetry` |
-| `tenants` | `receive-os-sync`, `spot-api`, `spot-proxy`, `xbz-sync-pedidos` |
-| `user_roles` | `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
+| `tenants` | `admin-usuarios`, `receive-os-sync`, `spot-api`, `spot-proxy`, `xbz-sync-pedidos` |
+| `user_roles` | `admin-usuarios`, `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
 | `user_tenants` | `erp-credential-encrypt`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `send-push-notification`, `spot-api`, `spot-proxy` |
 | `v_system_health_overview` | `health-dashboard` |
 | `webauthn_challenges` | `webauthn-authenticate`, `webauthn-register` |

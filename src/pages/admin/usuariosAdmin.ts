@@ -5,7 +5,8 @@
  * O que a RLS do snapshot permite: `user_roles` -> "Admins can manage all roles" (ALL);
  * `profiles` -> "Admins can manage all profiles" (ALL) e "Users can update their own
  * profile" (UPDATE). Ativar/desativar e o ban do GoTrue, que so a edge `admin-usuarios`
- * (service_role) altera.
+ * (service_role) altera, restrito ao grupo do admin (403), sem desativar o ultimo admin
+ * ativo (409) e com registro em `audit_logs`.
  *
  * O app le o papel com `.maybeSingle()` (useAuth.tsx), entao o modelo e UM papel por
  * usuario: trocar papel e atualizar a linha existente, nao empilhar linhas.

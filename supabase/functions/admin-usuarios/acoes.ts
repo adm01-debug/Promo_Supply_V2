@@ -43,3 +43,84 @@ export function interpretarCorpo(corpo: unknown): Acao | { erro: string } {
   }
   return { erro: "Ação desconhecida." };
 }
+
+/**
+ * Escopo de grupo (empresa). Espelha `public.perfil_no_meu_grupo` +
+ * `public.tenant_in_my_group` da migration 20261207340000 (#929): o grupo do admin e o
+ * `current_organization_id` do perfil dele; o alvo esta no grupo se o tenant dele
+ * pertence a esse grupo, se o perfil aponta para o grupo, ou se ainda nao tem grupo
+ * nenhum (cadastro novo, tenant_id e current_organization_id nulos).
+ * A edge usa service_role (ignora RLS), entao a regra tem de ser aplicada aqui.
+ */
+export interface PerfilGrupo {
+  tenantId: string | null;
+  orgId: string | null;
+  /** `tenants.organization_id` do `tenantId` do alvo; null se nao ha tenant ou ele nao existe. */
+  orgDoTenant: string | null;
+}
+
+export function mesmoGrupo(grupoAdmin: string | null, alvo: PerfilGrupo): boolean {
+  if (alvo.tenantId === null && alvo.orgId === null) return true;
+  if (grupoAdmin === null) return false;
+  return alvo.orgDoTenant === grupoAdmin || alvo.orgId === grupoAdmin;
+}
+
+/**
+ * Ultimo admin: desativar um admin so e permitido se sobrar outro admin ativo.
+ * `adminsAtivosRestantes` conta os admins ativos EXCLUINDO o alvo.
+ */
+export function podeDesativar(alvoEhAdmin: boolean, adminsAtivosRestantes: number): boolean {
+  return !alvoEhAdmin || adminsAtivosRestantes > 0;
+}
+
+export interface DadosAuditoria {
+  adminId: string;
+  adminEmail: string | null;
+  alvoId: string;
+  ativoAntes: boolean;
+  ativoDepois: boolean;
+  tenantId: string | null;
+  orgId: string | null;
+}
+
+/**
+ * Linha de `public.audit_logs` para uma mudanca de estado. `tenant_id` e NOT NULL e o
+ * gatilho `fill_tenant_id_from_profile` nao preenche sem `auth.uid()` (service_role),
+ * entao vem daqui. Sem tenant devolve null e o chamador cai em `security_logs`.
+ * Enums: action_type `block` (desativar) / `update` (ativar); entity_type `usuario`.
+ */
+export function montarAuditLog(d: DadosAuditoria): Record<string, unknown> | null {
+  if (!d.tenantId) return null;
+  return {
+    user_id: d.adminId,
+    user_email: d.adminEmail,
+    action_type: d.ativoDepois ? "update" : "block",
+    entity_type: "usuario",
+    entity_id: d.alvoId,
+    entity_description: d.ativoDepois ? "Usuário ativado" : "Usuário desativado",
+    old_values: { ativo: d.ativoAntes },
+    new_values: { ativo: d.ativoDepois },
+    metadata: { origem: "admin-usuarios", acao: "definir_ativo", admin_user_id: d.adminId, alvo_user_id: d.alvoId },
+    tenant_id: d.tenantId,
+    organization_id: d.orgId,
+  };
+}
+
+/** Linha de `public.security_logs` (sem coluna de tenant: o tenant vai no metadata). */
+export function montarSecurityLog(d: DadosAuditoria): Record<string, unknown> {
+  return {
+    user_id: d.adminId,
+    event_type: "admin_usuarios_definir_ativo",
+    event_description: d.ativoDepois ? "Usuário ativado" : "Usuário desativado",
+    severity: "warning",
+    metadata: {
+      origem: "admin-usuarios",
+      admin_user_id: d.adminId,
+      alvo_user_id: d.alvoId,
+      ativo_antes: d.ativoAntes,
+      ativo_depois: d.ativoDepois,
+      tenant_id: d.tenantId,
+      organization_id: d.orgId,
+    },
+  };
+}
