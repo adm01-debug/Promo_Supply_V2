@@ -56,12 +56,10 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
 
 interface ExecutiveChartsRowProps {
   showComparison: boolean;
-  filteredCategorySpend: Array<{ name: string; value: number; previousValue: number; percentage: number; orders: number; supplier: string }>;
-  onCategoryDrillDown: (category: { name: string; value: number; previousValue: number; percentage: number; orders: number; supplier: string }) => void;
+  filteredCategorySpend: Array<{ name: string; value: number; previousValue: number | null; percentage: number; orders: number; supplier: string }>;
+  onCategoryDrillDown: (category: { name: string; value: number; previousValue: number | null; percentage: number; orders: number; supplier: string }) => void;
   monthlyTrend: MonthlyPoint[];
   comparisonTrend: ComparisonPoint[];
-  selectedCategory: string;
-  selectedSupplier: string;
 }
 
 export const ExecutiveChartsRow = ({ 
@@ -70,35 +68,13 @@ export const ExecutiveChartsRow = ({
   onCategoryDrillDown,
   monthlyTrend,
   comparisonTrend,
-  selectedCategory,
-  selectedSupplier
 }: ExecutiveChartsRowProps) => {
-  const filteredTrend = useMemo(() => {
-    // If no specific filter, return default
-    if (selectedCategory === 'all' && selectedSupplier === 'all') return comparisonTrend;
-    
-    // In a real app, this would be an API call with filters
-    // For now, we simulate by applying a multiplier based on the selection to show visual change
-    const multiplier = (selectedCategory !== 'all' ? 0.4 : 1) * (selectedSupplier !== 'all' ? 0.3 : 1);
-    
-    return comparisonTrend.map(item => ({
-      ...item,
-      currentSpend: item.currentSpend * multiplier,
-      previousSpend: item.previousSpend * multiplier,
-      currentSavings: item.currentSavings * multiplier,
-      previousSavings: item.previousSavings * multiplier,
-    }));
-  }, [selectedCategory, selectedSupplier, comparisonTrend]);
-
-  const filteredMonthlyTrend = useMemo(() => {
-    if (selectedCategory === 'all' && selectedSupplier === 'all') return monthlyTrend;
-    const multiplier = (selectedCategory !== 'all' ? 0.4 : 1) * (selectedSupplier !== 'all' ? 0.3 : 1);
-    return monthlyTrend.map(item => ({
-      ...item,
-      spend: item.spend * multiplier,
-      savings: item.savings * multiplier,
-    }));
-  }, [selectedCategory, selectedSupplier, monthlyTrend]);
+  // Variação do gasto: 6 meses atuais contra os 6 anteriores (pedidos reais). Sem base, sem selo.
+  const spendChange = useMemo(() => {
+    const current = comparisonTrend.reduce((sum, m) => sum + m.currentSpend, 0);
+    const previous = comparisonTrend.reduce((sum, m) => sum + m.previousSpend, 0);
+    return previous > 0 ? ((current - previous) / previous) * 100 : null;
+  }, [comparisonTrend]);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -131,7 +107,7 @@ export const ExecutiveChartsRow = ({
             <div className="h-[300px] w-full mt-4">
               <ResponsiveContainer width="100%" height="100%">
                 {showComparison ? (
-                  <ComposedChart data={filteredTrend} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <ComposedChart data={comparisonTrend} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="currentSpendGradient" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.2} />
@@ -176,7 +152,7 @@ export const ExecutiveChartsRow = ({
                     />
                   </ComposedChart>
                 ) : (
-                  <AreaChart data={filteredMonthlyTrend} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <AreaChart data={monthlyTrend} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                     <defs>
                       <linearGradient id="spendGradient" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.2} />
@@ -216,10 +192,18 @@ export const ExecutiveChartsRow = ({
               </div>
               {showComparison ? 'Market Share por Categoria' : 'Composição de Carteira'}
             </CardTitle>
-            <div className="flex items-center gap-1.5 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full">
-              <TrendingUp className="h-3 w-3" />
-              +12.4% vs LTM
-            </div>
+            {spendChange !== null && (
+              <div
+                data-testid="executivo-variacao-gasto"
+                className={cn(
+                  'flex items-center gap-1.5 text-[10px] font-bold px-2 py-1 rounded-full',
+                  spendChange >= 0 ? 'text-emerald-400 bg-emerald-500/10' : 'text-rose-400 bg-rose-500/10',
+                )}
+              >
+                <TrendingUp className={cn('h-3 w-3', spendChange < 0 && 'rotate-180')} />
+                {spendChange >= 0 ? '+' : ''}{spendChange.toFixed(1)}% vs 6M anteriores
+              </div>
+            )}
           </CardHeader>
           <CardContent>
             <div className="h-[300px] w-full mt-4">

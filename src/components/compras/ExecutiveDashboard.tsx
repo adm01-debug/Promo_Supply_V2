@@ -54,13 +54,15 @@ export const ExecutiveDashboard = () => {
     topSuppliers: realTopSuppliers,
     buyerPerformance: realBuyerPerformance,
     pendingItems: realPendingItems,
-    monthlyTrend: realMonthlyTrend,
+    chartMonthlyTrend: realChartMonthlyTrend,
+    chartComparisonTrend: realChartComparisonTrend,
     comparisonTrend: realComparisonTrend,
+    ordersLastMonthToDate,
     allCategories: realAllCategories,
     allSuppliers: realAllSuppliers,
     loading: realDataLoading,
     recorteAtingido
-  } = useExecutiveDashboardData();
+  } = useExecutiveDashboardData({ category: selectedCategory, supplier: selectedSupplier });
 
   // Meta de economia da empresa (tenants.settings.savings_goal). Sem configuração,
   // cai no padrão de 15% usado pelo card de insights.
@@ -107,27 +109,28 @@ export const ExecutiveDashboard = () => {
     return {
       totalSpend: {
         value: rm.totalSpend.value,
-        previousValue: previous || rm.totalSpend.value,
-        change: previous && current ? calculateChange(current, previous) : 0,
+        // Sem gasto na janela anterior não há base: o cartão esconde baseline e variação.
+        previousValue: previous || undefined,
+        change: previous ? calculateChange(current, previous) : undefined,
         target: rm.totalSpend.target
       },
       savings: {
         value: rm.savings.value,
-        previousValue: prevSav || rm.savings.value,
-        change: prevSav && curSav ? calculateChange(curSav, prevSav) : 0,
+        previousValue: prevSav || undefined,
+        change: prevSav ? calculateChange(curSav, prevSav) : undefined,
         target: rm.savings.target
       },
       savingsPercent: rm.savingsPercent,
       ordersThisMonth: {
         value: rm.ordersThisMonth.value,
-        previousValue: Math.max(1, rm.ordersThisMonth.value * 0.85),
-        change: 0,
+        // Mês anterior até o mesmo dia (pedidos.data_emissao); sem pedido no mês anterior, sem baseline.
+        previousValue: ordersLastMonthToDate ?? undefined,
+        change: ordersLastMonthToDate ? calculateChange(rm.ordersThisMonth.value, ordersLastMonthToDate) : undefined,
         target: rm.ordersThisMonth.target
       },
       contractCompliance: {
+        // Contrato só tem o status de hoje (sem histórico): não há período anterior honesto.
         value: rm.contractCompliance.value,
-        previousValue: rm.contractCompliance.value,
-        change: 0,
         target: rm.contractCompliance.target,
         contracted: rm.contractCompliance.contracted,
         total: rm.contractCompliance.total,
@@ -136,21 +139,17 @@ export const ExecutiveDashboard = () => {
       supplierCount: { value: rm.supplierCount.value, target: rm.supplierCount.target },
       pendingApprovals: {
         value: rm.pendingApprovals.value,
-        previousValue: Math.max(1, rm.pendingApprovals.value),
-        change: 0,
         urgent: rm.pendingApprovals.urgent
       },
       overdueOrders: {
         value: rm.overdueOrders.value,
-        previousValue: Math.max(1, rm.overdueOrders.value),
-        change: 0,
         critical: rm.overdueOrders.critical
       },
     // Maverick/tail spend (pdv sem contrato ativo, derivado do banco)
       maverickSpend: { value: rm.maverickSpend.value, percentage: rm.maverickSpend.percentage },
       tailSpend: { value: rm.tailSpend.value, percentage: rm.tailSpend.percentage },
     };
-  }, [realMetrics, realComparisonTrend]);
+  }, [realMetrics, realComparisonTrend, ordersLastMonthToDate]);
 
   useRealtimeSubscription({ tables: ['pedidos', 'solicitacoes', 'cotacoes', 'pagamentos'] });
 
@@ -327,8 +326,6 @@ export const ExecutiveDashboard = () => {
           <ExecutiveMetricCard
             title="Contract Compliance"
             value={activeMetrics.contractCompliance.value}
-            previousValue={activeMetrics.contractCompliance.previousValue}
-            change={activeMetrics.contractCompliance.change}
             target={activeMetrics.contractCompliance.target}
             icon={ShieldCheck}
             format="percent"
@@ -356,10 +353,8 @@ export const ExecutiveDashboard = () => {
                 showComparison={showComparison} 
                 filteredCategorySpend={filteredCategorySpend} 
                 onCategoryDrillDown={handleCategoryDrillDown} 
-                monthlyTrend={realMonthlyTrend || []} 
-                comparisonTrend={realComparisonTrend || []} 
-                selectedCategory={selectedCategory} 
-                selectedSupplier={selectedSupplier} 
+                monthlyTrend={realChartMonthlyTrend || []} 
+                comparisonTrend={realChartComparisonTrend || []} 
               />
               <PriceVarianceAnalysis />
            </div>

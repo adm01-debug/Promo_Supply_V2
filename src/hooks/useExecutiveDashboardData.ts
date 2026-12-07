@@ -7,9 +7,23 @@ import {
   type KpiSnapshot,
   type QuarterRow,
 } from '@/components/compras/procurement-kpis/deriveKpiSnapshot';
+import {
+  aggregateEntities,
+  buildComparisonTrend,
+  buildCycleTrend,
+  buildMonthlyTrend,
+  monthIndex,
+  ordersPreviousMonthToDate,
+  windowBases,
+  type ComparisonPoint,
+  type MonthlyPoint,
+  type PedidoRow,
+  type SolicitacaoRow,
+} from './executiveDashboardDerive';
+
+export type { ComparisonPoint, MonthlyPoint };
 
 const QUARTER_LABELS = ['Q1', 'Q2', 'Q3', 'Q4'];
-const round1 = (value: number) => Math.round(value * 10) / 10;
 
 export interface ExecutiveMetrics {
   totalSpend: { value: number; target: number };
@@ -26,25 +40,11 @@ export interface ExecutiveMetrics {
   tailSpend: { value: number; percentage: number };
 }
 
-export interface MonthlyPoint {
-  month: string;
-  spend: number;
-  savings: number;
-  orders: number;
-}
-
-export interface ComparisonPoint {
-  month: string;
-  currentSpend: number;
-  previousSpend: number;
-  currentSavings: number;
-  previousSavings: number;
-}
-
 export interface CategorySpendItem {
   name: string;
   value: number;
-  previousValue: number;
+  /** Gasto da categoria nos 6 meses anteriores; null quando não houve solicitação nessa janela. */
+  previousValue: number | null;
   percentage: number;
   orders: number;
   supplier: string;
@@ -54,21 +54,25 @@ export interface CategorySpendItem {
 export interface SupplierItem {
   name: string;
   spend: number;
-  previousSpend: number;
+  previousSpend: number | null;
   orders: number;
-  savings: number;
-  compliance: number;
+  /** Economia (estimado - aprovado) das solicitações dos pedidos; null sem base. */
+  savings: number | null;
+  /** % de entregas no prazo (data_entrega <= data_previsao); null sem entrega medida. */
+  compliance: number | null;
   categories: string[];
 }
 
 export interface BuyerItem {
   name: string;
   orders: number;
-  previousOrders: number;
-  savings: number;
-  previousSavings: number;
-  avgCycle: number;
-  compliance: number;
+  previousOrders: number | null;
+  savings: number | null;
+  previousSavings: number | null;
+  /** Dias médios entre criação e entrega; null sem pedido entregue. */
+  avgCycle: number | null;
+  /** % de entregas no prazo (data_entrega <= data_previsao); null sem entrega medida. */
+  compliance: number | null;
   categories: string[];
   suppliers: string[];
 }
@@ -84,8 +88,6 @@ export interface PendingItem {
   supplier: string;
 }
 
-const MONTH_LABELS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-
 const startOfMonth = () => {
   const d = new Date();
   d.setDate(1);
@@ -93,9 +95,18 @@ const startOfMonth = () => {
   return d.toISOString();
 };
 
-export function useExecutiveDashboardData(options?: { periodDays?: number }) {
+export interface ExecutiveDashboardOptions {
+  periodDays?: number;
+  /** Nome da categoria/fornecedor a aplicar nas séries dos gráficos (`chartMonthlyTrend`/`chartComparisonTrend`). */
+  category?: string;
+  supplier?: string;
+}
+
+export function useExecutiveDashboardData(options?: ExecutiveDashboardOptions) {
   const { organizationId } = useAuth();
   const periodDays = options?.periodDays && options.periodDays > 0 ? options.periodDays : null;
+  const categoryFilter = options?.category && options.category !== 'all' ? options.category : null;
+  const supplierFilter = options?.supplier && options.supplier !== 'all' ? options.supplier : null;
   const cutoffDate = useMemo(
     () => (periodDays ? new Date(Date.now() - periodDays * 86_400_000).toISOString().slice(0, 10) : null),
     [periodDays],
@@ -114,7 +125,7 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
     queryKey: ['exec-pedidos', organizationId],
     queryFn: () => {
       if (!organizationId) return [];
-      return fetchAllRows<{ id: string; status: string; valor_total: number; fornecedor_id: string | null; data_emissao: string; data_previsao: string | null; data_entrega: string | null; comprador_id: string | null; numero: string; created_at: string; solicitacao_id: string | null }>('pedidos', 'id, status, valor_total, fornecedor_id, data_emissao, data_previsao, data_entrega, comprador_id, numero, created_at, solicitacao_id', {
+      return fetchAllRows<PedidoRow>('pedidos', 'id, status, valor_total, fornecedor_id, data_emissao, data_previsao, data_entrega, comprador_id, numero, created_at, solicitacao_id', {
         filters: [{ column: 'organization_id', operator: 'eq', value: organizationId }]
       });
     },
@@ -126,7 +137,7 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
     queryKey: ['exec-solicitacoes', organizationId, cutoffDate],
     queryFn: () => {
       if (!organizationId) return [];
-      return fetchAllRows<{ id: string; status: string; valor_estimado: number | null; valor_aprovado: number | null; created_at: string; data_conclusao: string | null; categoria_id: string | null; solicitante_id: string | null; fornecedor_id: string | null }>('solicitacoes', 'id, status, valor_estimado, valor_aprovado, created_at, data_conclusao, categoria_id, solicitante_id, fornecedor_id', {
+      return fetchAllRows<SolicitacaoRow>('solicitacoes', 'id, status, valor_estimado, valor_aprovado, created_at, data_conclusao, categoria_id, solicitante_id, fornecedor_id', {
         filters: [
           { column: 'organization_id', operator: 'eq', value: organizationId },
           ...(cutoffDate ? [{ column: 'created_at', operator: 'gte', value: cutoffDate }] : []),
@@ -375,7 +386,8 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
     };
   }, [pedidos, solicitacoes, fornecedores, contracts, categorias]);
 
-  // Spend by category (enriched)
+  // Gasto por categoria: solicitações dos últimos 6 meses contra os 6 meses anteriores
+  // (mesma janela do comparisonTrend). Sem solicitação na janela anterior, previousValue é null.
   const spendByCategory = useMemo<CategorySpendItem[]>(() => {
     const sol = solicitacoes || [];
     const cats = categorias || [];
@@ -383,28 +395,39 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
     const forn = fornecedores || [];
     const catMap = new Map(cats.map(c => [c.id, { nome: c.nome, cor: c.cor }]));
     const supplierNameById = new Map(forn.map(f => [f.id, f.razao_social]));
+    const { current, previous } = windowBases(new Date());
 
-    const byCategory: Record<string, { value: number; orders: number }> = {};
+    const byCategory: Record<string, { value: number; orders: number; prev: number; prevOrders: number }> = {};
     sol.forEach(s => {
+      const idx = monthIndex(s.created_at);
+      const isCurrent = idx >= current && idx < current + 6;
+      const isPrevious = idx >= previous && idx < current;
+      if (!isCurrent && !isPrevious) return;
       const catName = s.categoria_id && catMap.has(s.categoria_id)
         ? catMap.get(s.categoria_id)!.nome
         : 'Sem Categoria';
       const amount = (Number(s.valor_aprovado ?? s.valor_estimado) || 0);
-      byCategory[catName] = byCategory[catName]
-        ? { value: byCategory[catName].value + amount, orders: byCategory[catName].orders + 1 }
-        : { value: amount, orders: 1 };
+      const acc = byCategory[catName] || { value: 0, orders: 0, prev: 0, prevOrders: 0 };
+      if (isCurrent) {
+        acc.value += amount;
+        acc.orders += 1;
+      } else {
+        acc.prev += amount;
+        acc.prevOrders += 1;
+      }
+      byCategory[catName] = acc;
     });
 
-    const total = Object.values(byCategory).reduce((sum, c) => sum + c.value, 0) || 1;
+    const current6m = Object.entries(byCategory).filter(([, c]) => c.orders > 0);
+    const total = current6m.reduce((sum, [, c]) => sum + c.value, 0) || 1;
 
-    return Object.entries(byCategory)
+    return current6m
       .map(([name, c]) => {
-        const prev = c.value * 0.92;
         const supplier = ped.find(p => p.fornecedor_id) ? (supplierNameById.get(ped.find(p => p.fornecedor_id)!.fornecedor_id!) || 'Fornecedor') : 'Fornecedor';
         return {
           name,
           value: Math.round(c.value),
-          previousValue: Math.round(prev),
+          previousValue: c.prevOrders > 0 ? Math.round(c.prev) : null,
           percentage: Math.round((c.value / total) * 1000) / 10,
           orders: c.orders,
           supplier,
@@ -415,7 +438,8 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
       .slice(0, 8);
   }, [solicitacoes, categorias, pedidos, fornecedores]);
 
-  // Top suppliers by volume (shape SupplierItem)
+  // Top suppliers by volume (últimos 6 meses; anterior = 6 meses antes). Economia, ciclo e
+  // pontualidade saem dos pedidos/solicitações do próprio fornecedor; sem base, null.
   const topSuppliers = useMemo<SupplierItem[]>(() => {
     const ped = pedidos || [];
     const sol = solicitacoes || [];
@@ -431,114 +455,85 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
       catsBySupplier[s.fornecedor_id].add(catMap.get(s.categoria_id) || 'Sem Categoria');
     });
 
-    const bySupplier: Record<string, { spend: number; orders: number }> = {};
-    ped.forEach(p => {
-      if (!p.fornecedor_id) return;
-      const existing = bySupplier[p.fornecedor_id] || { spend: 0, orders: 0 };
-      existing.spend += Number(p.valor_total) || 0;
-      existing.orders += 1;
-      bySupplier[p.fornecedor_id] = existing;
-    });
+    const bySupplier = aggregateEntities(ped, p => p.fornecedor_id, sol, new Date());
+    const roundOrNull = (v: number | null) => (v === null ? null : Math.round(v));
 
-    return Object.entries(bySupplier)
+    return [...bySupplier.entries()]
       .map(([fid, v]) => ({
         name: supplierNameById.get(fid) || 'Fornecedor',
         spend: Math.round(v.spend),
-        previousSpend: Math.round(v.spend * 0.9),
+        previousSpend: roundOrNull(v.previousSpend),
         orders: v.orders,
-        savings: Math.round(v.spend * 0.08),
-        compliance: 90,
+        savings: roundOrNull(v.savings),
+        compliance: v.compliance,
         categories: Array.from(catsBySupplier[fid] || new Set<string>()).slice(0, 4),
       }))
       .sort((a, b) => b.spend - a.spend)
       .slice(0, 5);
   }, [pedidos, solicitacoes, fornecedores, categorias]);
 
-  // Monthly trend (last 6 months, grouped by data_emissao)
-  const monthlyTrend = useMemo<MonthlyPoint[]>(() => {
-    const ped = pedidos || [];
-    const sol = solicitacoes || [];
-    const buckets: MonthlyPoint[] = [];
-    const now = new Date();
-    for (let i = 5; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      buckets.push({ month: MONTH_LABELS[d.getMonth()], spend: 0, savings: 0, orders: 0 });
-    }
-    const monthIndex = (dateStr: string) => {
-      const d = new Date(dateStr);
-      return d.getFullYear() * 12 + d.getMonth();
-    };
-    const baseIndex = monthIndex(new Date(now.getFullYear(), now.getMonth() - 5, 1).toISOString());
-    ped.forEach(p => {
-      const idx = monthIndex(p.data_emissao || p.created_at) - baseIndex;
-      if (idx >= 0 && idx < 6) {
-        buckets[idx].spend += Number(p.valor_total) || 0;
-        buckets[idx].orders += 1;
-      }
-    });
-    sol.forEach(s => {
-      const idx = monthIndex(s.created_at) - baseIndex;
-      if (idx >= 0 && idx < 6) {
-        const val = Number(s.valor_aprovado ?? s.valor_estimado) || 0;
-        buckets[idx].savings += val * 0.08;
-      }
-    });
-    return buckets.map(b => ({ ...b, spend: Math.round(b.spend), savings: Math.round(b.savings) }));
-  }, [pedidos, solicitacoes]);
+  // Séries mensais (6 meses): gasto por data_emissao, economia = estimado - aprovado por mês da solicitação.
+  const monthlyTrend = useMemo<MonthlyPoint[]>(
+    () => buildMonthlyTrend(pedidos || [], solicitacoes || [], new Date()),
+    [pedidos, solicitacoes],
+  );
 
   // Comparison trend: current vs previous 6-month window
-  const comparisonTrend = useMemo<ComparisonPoint[]>(() => {
+  const comparisonTrend = useMemo<ComparisonPoint[]>(
+    () => buildComparisonTrend(pedidos || [], solicitacoes || [], new Date()),
+    [pedidos, solicitacoes],
+  );
+
+  // Séries dos gráficos com o filtro de categoria/fornecedor aplicado sobre os pedidos e
+  // solicitações reais (antes era um multiplicador fixo de 40%/30% do total).
+  const { chartMonthlyTrend, chartComparisonTrend } = useMemo(() => {
+    if (!categoryFilter && !supplierFilter) {
+      return { chartMonthlyTrend: monthlyTrend, chartComparisonTrend: comparisonTrend };
+    }
     const ped = pedidos || [];
     const sol = solicitacoes || [];
-    const buckets: ComparisonPoint[] = [];
+    const solById = new Map(sol.map(s => [s.id, s]));
+    const catNameById = new Map((categorias || []).map(c => [c.id, c.nome]));
+    const supplierNameById = new Map((fornecedores || []).map(f => [f.id, f.razao_social]));
+    const categoryOf = (s: SolicitacaoRow | undefined) => (s?.categoria_id && catNameById.get(s.categoria_id)) || 'Sem Categoria';
+    const supplierOf = (id: string | null) => (id ? supplierNameById.get(id) || 'Fornecedor' : null);
+
+    const pedFiltered = ped.filter(p =>
+      (!supplierFilter || supplierOf(p.fornecedor_id) === supplierFilter) &&
+      (!categoryFilter || categoryOf(p.solicitacao_id ? solById.get(p.solicitacao_id) : undefined) === categoryFilter),
+    );
+    const solFiltered = sol.filter(s =>
+      (!supplierFilter || supplierOf(s.fornecedor_id) === supplierFilter) &&
+      (!categoryFilter || categoryOf(s) === categoryFilter),
+    );
     const now = new Date();
-    const monthIndex = (dateStr: string) => {
-      const d = new Date(dateStr);
-      return d.getFullYear() * 12 + d.getMonth();
+    return {
+      chartMonthlyTrend: buildMonthlyTrend(pedFiltered, solFiltered, now),
+      chartComparisonTrend: buildComparisonTrend(pedFiltered, solFiltered, now),
     };
-    const currentBase = monthIndex(new Date(now.getFullYear(), now.getMonth() - 5, 1).toISOString());
-    const previousBase = currentBase - 6;
+  }, [categoryFilter, supplierFilter, monthlyTrend, comparisonTrend, pedidos, solicitacoes, categorias, fornecedores]);
 
-    for (let i = 0; i < 6; i++) {
-      const d = new Date(now.getFullYear(), now.getMonth() - (5 - i), 1);
-      buckets.push({ month: MONTH_LABELS[d.getMonth()], currentSpend: 0, previousSpend: 0, currentSavings: 0, previousSavings: 0 });
-    }
-    ped.forEach(p => {
-      const idx = monthIndex(p.data_emissao || p.created_at);
-      const value = Number(p.valor_total) || 0;
-      const cur = idx - currentBase;
-      if (cur >= 0 && cur < 6) buckets[cur].currentSpend += value;
-      const prev = idx - previousBase;
-      if (prev >= 0 && prev < 6) buckets[prev].previousSpend += value;
-    });
-    sol.forEach(s => {
-      const idx = monthIndex(s.created_at);
-      const est = Number(s.valor_estimado) || 0;
-      const apr = Number(s.valor_aprovado ?? s.valor_estimado) || 0;
-      const saving = est > apr ? est - apr : 0;
-      const cur = idx - currentBase;
-      if (cur >= 0 && cur < 6) buckets[cur].currentSavings += saving;
-      const prev = idx - previousBase;
-      if (prev >= 0 && prev < 6) buckets[prev].previousSavings += saving;
-    });
-    return buckets.map(b => ({ ...b, currentSpend: Math.round(b.currentSpend), previousSpend: Math.round(b.previousSpend), currentSavings: Math.round(b.currentSavings), previousSavings: Math.round(b.previousSavings) }));
-  }, [pedidos, solicitacoes]);
+  // Dias médios de ciclo por mês de entrega (alimenta o KPI de ciclo de compra).
+  const cycleTrend = useMemo(() => buildCycleTrend(pedidos || [], new Date()), [pedidos]);
 
-  // Buyer performance
+  // Base real do card "Pedidos no mês": pedidos do mês anterior até o mesmo dia.
+  const ordersLastMonthToDate = useMemo(
+    () => ordersPreviousMonthToDate(pedidos || [], new Date()),
+    [pedidos],
+  );
+
+  // Buyer performance (últimos 6 meses; anterior = 6 meses antes)
   const buyerPerformance = useMemo<BuyerItem[]>(() => {
     const ped = pedidos || [];
     const catMap = new Map((categorias || []).map(c => [c.id, c.nome]));
     const fornMap = new Map((fornecedores || []).map(f => [f.id, f.razao_social]));
-    const byBuyer: Record<string, { orders: number; spend: number; late: number; cycle: number[]; cats: Set<string>; sups: Set<string> }> = {};
-    ped.forEach(p => {
-      if (!p.comprador_id) return;
-      const existing = byBuyer[p.comprador_id] || { orders: 0, spend: 0, late: 0, cycle: [], cats: new Set<string>(), sups: new Set<string>() };
-      existing.orders += 1;
-      existing.spend += Number(p.valor_total) || 0;
-      if (p.data_previsao && p.data_previsao < new Date().toISOString().split('T')[0] && !['entregue', 'cancelado'].includes(p.status)) existing.late += 1;
-      if (p.fornecedor_id) existing.sups.add(fornMap.get(p.fornecedor_id) || 'Fornecedor');
-      byBuyer[p.comprador_id] = existing;
-    });
+    const byBuyer = aggregateEntities(
+      ped,
+      p => p.comprador_id,
+      solicitacoes || [],
+      new Date(),
+      p => (p.fornecedor_id ? fornMap.get(p.fornecedor_id) || 'Fornecedor' : null),
+    );
     const solCatByUser: Record<string, Set<string>> = {};
     (solicitacoes || []).forEach(s => {
       if (s.solicitante_id && s.categoria_id) {
@@ -546,22 +541,20 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
         solCatByUser[s.solicitante_id].add(catMap.get(s.categoria_id) || 'Sem Categoria');
       }
     });
+    const roundOrNull = (v: number | null) => (v === null ? null : Math.round(v));
 
-    return Object.entries(byBuyer)
-      .map(([uid, v]) => {
-        const compliance = v.late > 0 ? Math.max(60, 100 - v.late * 5) : 96;
-        return {
-          name: nameByUser.get(uid) || 'Usuário',
-          orders: v.orders,
-          previousOrders: Math.max(1, Math.round(v.orders * 0.85)),
-          savings: Math.round(v.spend * 0.08),
-          previousSavings: Math.round(v.spend * 0.07),
-          avgCycle: 4,
-          compliance,
-          categories: Array.from(solCatByUser[uid] || new Set<string>()).slice(0, 4),
-          suppliers: Array.from(v.sups).slice(0, 4),
-        };
-      })
+    return [...byBuyer.entries()]
+      .map(([uid, v]) => ({
+        name: nameByUser.get(uid) || 'Usuário',
+        orders: v.orders,
+        previousOrders: v.previousOrders,
+        savings: roundOrNull(v.savings),
+        previousSavings: roundOrNull(v.previousSavings),
+        avgCycle: v.avgCycle,
+        compliance: v.compliance,
+        categories: Array.from(solCatByUser[uid] || new Set<string>()).slice(0, 4),
+        suppliers: Array.from(v.suppliers).slice(0, 4),
+      }))
       .sort((a, b) => b.orders - a.orders)
       .slice(0, 5);
   }, [pedidos, solicitacoes, categorias, fornecedores, nameByUser]);
@@ -654,7 +647,7 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
       expiringContractCount: summary.expiringContractCount,
       expiredContractCount: summary.expiredContractCount,
       avgCycleDays: metrics.avgCycleTime.value,
-      cycleTrend: monthlyTrend.map(m => ({ month: m.month, days: m.orders > 0 ? round1(m.spend / m.orders) : 0 })),
+      cycleTrend,
       savings: metrics.savings.value,
       savingsPercent: metrics.savingsPercent,
       top5Concentration: summary.top5Concentration,
@@ -665,7 +658,7 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
       savingsActual,
       savingsByQuarter,
     });
-  }, [fiscalDocs, savingsRows, summary, metrics, monthlyTrend]);
+  }, [fiscalDocs, savingsRows, summary, metrics, cycleTrend]);
 
   const loading = l1 || l2 || l3 || l4 || l5 || l6 || l7 || l8 || l9;
 
@@ -686,6 +679,9 @@ export function useExecutiveDashboardData(options?: { periodDays?: number }) {
     topSuppliers,
     monthlyTrend,
     comparisonTrend,
+    chartMonthlyTrend,
+    chartComparisonTrend,
+    ordersLastMonthToDate,
     buyerPerformance,
     pendingItems,
     allCategories,
