@@ -8,8 +8,10 @@
     "src/components/molecules/EliteFormField.tsx",
     "src/components/organisms/Organism.tsx",
     "src/components/ui/form.tsx",
+    "src/components/ui/indicators/PriorityIndicator.tsx",
+    "src/components/ui/indicators/ProgressAndTrend.tsx",
+    "src/components/ui/indicators/StepAndHealth.tsx",
     "src/components/ui/kbd.tsx",
-    "src/components/ui/sidebar.tsx",
-    "src/components/ui/status-indicators.tsx"
+    "src/components/ui/sidebar.tsx"
   ]
 }
