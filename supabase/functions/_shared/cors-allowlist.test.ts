@@ -22,8 +22,24 @@ const comEnv = (valor: string | undefined, fn: () => void) => {
 const originDe = (origin: string) =>
   buildCorsHeaders(new Request('https://x/funcao', { headers: { Origin: origin } }))['Access-Control-Allow-Origin'];
 
-Deno.test('sem ALLOWED_ORIGINS (dev/preview) libera qualquer origem', () => {
-  comEnv(undefined, () => assertEquals(originDe(ORIGEM), '*'));
+// Auditoria 05/12 item #5: sem ALLOWED_ORIGINS o fallback era `*` para QUALQUER
+// origem — perder o secret numa rotacao abria as 41 edges em silencio. Agora o
+// ramo sem env e fail-closed e so o dev local recebe Allow-Origin.
+Deno.test('sem ALLOWED_ORIGINS nenhuma origem remota recebe Allow-Origin', () => {
+  comEnv(undefined, () => {
+    assertEquals(originDe(ORIGEM), undefined);
+    assertEquals(originDe('https://attacker.example'), undefined);
+  });
+});
+
+Deno.test('sem ALLOWED_ORIGINS o dev local continua passando', () => {
+  comEnv(undefined, () => {
+    assertEquals(originDe('http://localhost:8080'), 'http://localhost:8080');
+    assertEquals(originDe('http://127.0.0.1:5173'), 'http://127.0.0.1:5173');
+    assertEquals(originDe('http://[::1]:3000'), 'http://[::1]:3000');
+    // nao basta conter "localhost": o host tem de ser exatamente o local
+    assertEquals(originDe('https://localhost.attacker.example'), undefined);
+  });
 });
 
 Deno.test('ALLOWED_ORIGINS exata: origem da lista passa, outra e bloqueada', () => {
@@ -50,7 +66,7 @@ Deno.test('curinga nao casa o dominio raiz nem origem invalida', () => {
 });
 
 // QA-INT12: `responses` deixou de usar a constante estatica e deriva o CORS da
-// requisicao, igual as edges. Sem `req` continua devolvendo curao (dev/preview).
+// requisicao, igual as edges. Sem `req` nao ha origem para liberar (fail-closed).
 Deno.test('responses deriva o CORS da requisicao', () => {
   comEnv('https://app.exemplo.com', () => {
     const permitido = new Request('https://x/f', { headers: { Origin: 'https://app.exemplo.com' } });
@@ -69,8 +85,9 @@ Deno.test('responses deriva o CORS da requisicao', () => {
     );
   });
   comEnv(undefined, () => {
-    assertEquals(responses.success({ ok: true }).headers.get('Access-Control-Allow-Origin'), '*');
-    assertEquals(responses.error('falhou').headers.get('Access-Control-Allow-Origin'), '*');
+    // Sem env e sem req nao ha origem para liberar (fail-closed).
+    assertEquals(responses.success({ ok: true }).headers.get('Access-Control-Allow-Origin'), null);
+    assertEquals(responses.error('falhou').headers.get('Access-Control-Allow-Origin'), null);
   });
 });
 
