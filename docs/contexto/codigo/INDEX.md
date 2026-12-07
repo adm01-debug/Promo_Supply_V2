@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b6a13a23d844d6d8643a4073b0f8f2b3b6b7a4f8` (2026-12-07T13:01:04Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `13a14fe8c215aea05a1fae726be2e49593e28a9e` (2026-12-07T13:14:30Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1208), SQL (557), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1208), SQL (559), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2023 |
+| arquivos_total | 2025 |
 | arquivos_codigo | 1285 |
 | linhas_codigo | 239447 |
 | rotas | 63 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 107 |
 | edge_functions | 43 |
 | tabelas | 153 |
-| migrations | 464 |
+| migrations | 465 |
 | cron_jobs | 83 |
 | testes | 533 |
 | workflows | 15 |
@@ -340,8 +340,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (83)
-- docs/qa/05-PROGRESSO.md (51)
+- AGENTS.md (84)
+- docs/qa/05-PROGRESSO.md (50)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
@@ -425,6 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `13a14fe` fix(qualificacao): trilha de qualificação ganha produtor, isolamento por empresa e imutabilidade (#931)
 - 2026-12-07 `b6a13a2` fix(banco): resolve_alert e get_effective_approver validam o tenant do chamador (#930)
 - 2026-12-07 `086ccb4` fix(rls): admin de profiles e user_roles passa a valer so no proprio grupo (#929)
 - 2026-12-07 `3585bb9` fix(compliance): FK do dossie do fornecedor deixa de ser CASCADE (#928)
@@ -439,7 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `f095976` feat(seguranca): bloqueio de IP e de pais passam a barrar o login (#883)
 - 2026-12-07 `73fa56a` feat(alertas): libera canal webhook e faz alerta em lote gerar push (#878)
 - 2026-12-07 `667de72` feat(cambio): tela de cotação de câmbio em /admin/cambio (admin cadastra e edita) (#891)
-- 2026-12-07 `a29a421` chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

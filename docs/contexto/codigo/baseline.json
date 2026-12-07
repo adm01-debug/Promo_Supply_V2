@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6a13a23d844d6d8643a4073b0f8f2b3b6b7a4f8",
+  "commit": "13a14fe8c215aea05a1fae726be2e49593e28a9e",
   "branch": "main",
-  "data_commit": "2026-12-07T13:01:04Z",
+  "data_commit": "2026-12-07T13:14:30Z",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "13a14fe",
+    "data": "2026-12-07",
+    "assunto": "fix(qualificacao): trilha de qualificação ganha produtor, isolamento por empresa e imutabilidade (#931)"
+   },
    {
     "sha": "b6a13a2",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "286e13d",
     "data": "2026-12-07",
     "assunto": "docs(qa): segunda varredura de orfaos por simbolo exportado (#955)"
-   },
-   {
-    "sha": "d1e9ba3",
-    "data": "2026-12-07",
-    "assunto": "feat(admin): painel de saude das conexoes ERP (#953)"
    }
   ],
-  "arquivos_mudados_7d": 779,
+  "arquivos_mudados_7d": 781,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "src/pages/historico",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2023,
+  "arquivos_total": 2025,
   "arquivos_codigo": 1285,
   "linhas_codigo": 239447,
   "rotas": 63,
@@ -334,7 +334,7 @@
   "hooks": 107,
   "edge_functions": 43,
   "tabelas": 153,
-  "migrations": 464,
+  "migrations": 465,
   "cron_jobs": 83,
   "testes": 533,
   "workflows": 15,

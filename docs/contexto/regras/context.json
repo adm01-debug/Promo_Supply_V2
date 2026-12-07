@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b6a13a23d844d6d8643a4073b0f8f2b3b6b7a4f8",
+  "sha": "13a14fe8c215aea05a1fae726be2e49593e28a9e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 13:17 UTC",
-  "files_total": 2024,
-  "code_files": 1844,
-  "code_lines": 292119,
+  "generated_at": "2026-12-07 13:28 UTC",
+  "files_total": 2026,
+  "code_files": 1846,
+  "code_lines": 292398,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ac5251c8742e2e58",
+ "facts_hash": "c1c66538a45f6d45",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -279,7 +279,7 @@
   "languages": {
    ".ts": 622,
    ".tsx": 586,
-   ".sql": 557,
+   ".sql": 559,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -26470,6 +26470,14 @@
     "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
    },
    {
+    "name": "idx_qualification_history_created_at",
+    "table": "qualification_history",
+    "columns": "created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
     "name": "idx_spot_produtos_type_legacy",
     "table": "spot_produtos",
     "columns": "type_code_legacy",
@@ -27405,6 +27413,7 @@
    "supabase/migrations/20261207330000_dossie_compliance_fornecedor_restrict.sql",
    "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql",
    "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+   "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -27478,6 +27487,7 @@
    "supabase/rollbacks/20261207330000_revert_dossie_compliance_fornecedor_restrict.sql",
    "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql",
    "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+   "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -32655,6 +32665,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "qualification_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "qualification_history",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_historico_documento_qualificacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_historico_nota_qualificacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -33084,6 +33126,14 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, delete, truncate",
+    "object": "qualification_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql"
    }
   ],
   "raises": [
@@ -39087,8 +39137,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 464,
-   "lines": 46172,
+   "files": 465,
+   "lines": 46426,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39179,8 +39229,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 73,
-   "lines": 4554,
+   "files": 74,
+   "lines": 4579,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39259,7 +39309,8 @@
     "supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql",
     "supabase/rollbacks/20261207330000_revert_dossie_compliance_fornecedor_restrict.sql",
     "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql",
-    "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+    "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+    "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql"
    ]
   },
   {
@@ -105886,6 +105937,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "qualification_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "qualification_history",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_historico_documento_qualificacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_historico_nota_qualificacao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -106315,6 +106398,14 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, delete, truncate",
+    "object": "qualification_history",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql"
    }
   ],
   "guards": [
@@ -150070,6 +150161,10 @@
     "\n     AND pg_get_function_identity_arguments(p.oid) = "
    ]
   },
+  "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql": {
+   "path": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql",
+   "lines": 254
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -150462,6 +150557,10 @@
    "path": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
    "lines": 87
   },
+  "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql": {
+   "path": "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql",
+   "lines": 25
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -150708,10 +150807,21 @@
   }
  },
  "git": {
-  "sha": "b6a13a23d844d6d8643a4073b0f8f2b3b6b7a4f8",
+  "sha": "13a14fe8c215aea05a1fae726be2e49593e28a9e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "13a14fe",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(qualificacao): trilha de qualificação ganha produtor, isolamento por empresa e imutabilidade (#931)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql",
+     "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql"
+    ]
+   },
    {
     "sha": "b6a13a2",
     "date": "2026-12-07",
@@ -151048,23 +151158,12 @@
     "files": [
      "src/pages/admin/ERPConnections.tsx"
     ]
-   },
-   {
-    "sha": "d2c7b48",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): nota de conformidade no painel de SECURITY DEFINER (#950)",
-    "files": [
-     "src/components/auditoria/SecurityDefinerPanel.tsx",
-     "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
-     "src/components/auditoria/securityDefinerDrift.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    14
+    15
    ],
    [
     "src/features/layout/components/AppSidebar.tsx",
@@ -151081,6 +151180,14 @@
    [
     "src/pages/admin/ERPConnections.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql",
+    1
    ],
    [
     "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
@@ -151132,14 +151239,6 @@
    ],
    [
     "supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql",
     1
    ]
   ]

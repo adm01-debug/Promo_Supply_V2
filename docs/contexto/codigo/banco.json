@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 464,
+ "migrations": 465,
  "seeds": [],
  "avisos": [
   "69 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -288,6 +288,8 @@
   "recalculate_saldo_comprometido",
   "record_failed_login",
   "refresh_mv_dashboard_kpis",
+  "registrar_historico_documento_qualificacao",
+  "registrar_historico_nota_qualificacao",
   "resolve_alert",
   "resolve_stale_system_error_alerts",
   "run_all_health_scans",
@@ -1163,6 +1165,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "a_qualification_history_documento",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "supplier_documents",
+   "funcao": "registrar_historico_documento_qualificacao"
+  },
+  {
    "nome": "trg_supplier_documents_set_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1175,6 +1184,20 @@
    "evento": "insert",
    "tabela": "supplier_qualification_scores",
    "funcao": "fill_tenant_id_from_supplier"
+  },
+  {
+   "nome": "qualification_history_nota_insert",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "supplier_qualification_scores",
+   "funcao": "registrar_historico_nota_qualificacao"
+  },
+  {
+   "nome": "qualification_history_nota_update",
+   "quando": "after",
+   "evento": "update",
+   "tabela": "supplier_qualification_scores",
+   "funcao": "registrar_historico_nota_qualificacao"
   },
   {
    "nome": "trg_supplier_qualification_scores_set_updated_at",
@@ -14183,9 +14206,20 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "tenant_isolation_qualification_history",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
+    {
+     "nome": "idx_qualification_history_created_at",
+     "colunas": "created_at DESC",
+     "unico": false
+    },
     {
      "nome": "idx_qualification_history_fornecedor_id",
      "colunas": "fornecedor_id",
@@ -19296,6 +19330,7 @@
    "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
+    "a_qualification_history_documento",
     "trg_supplier_documents_set_updated_at"
    ],
    "sem_rls": false,
@@ -19352,6 +19387,8 @@
    "usada_em_edges": [],
    "triggers": [
     "a_fill_tenant_id_supplier",
+    "qualification_history_nota_insert",
+    "qualification_history_nota_update",
     "trg_supplier_qualification_scores_set_updated_at"
    ],
    "sem_rls": false,
