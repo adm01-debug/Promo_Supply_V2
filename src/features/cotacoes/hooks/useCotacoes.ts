@@ -173,6 +173,13 @@ export function useCotacoes(filters?: CotacaoFilters) {
   const selectCotacao = useCallback(async (id: string, justificativa?: string) => {
     try {
       const cotacao = cotacoes.find(c => c.id === id);
+      // O cron check-expiry-alerts marca 'expirada' quando a validade vence e o
+      // banco nao deixa sair desse status: aprovar o preco vencido falharia no
+      // trigger depois de desmarcar a vencedora anterior.
+      if (cotacao?.status === 'expirada') {
+        toast.error('Cotação expirada: renove a validade com o fornecedor antes de selecionar.');
+        return false;
+      }
       logger.info('Selecionando cotação vencedora', { cotacaoId: id, solicitacaoId: cotacao?.solicitacao_id });
       if (cotacao?.solicitacao_id) {
         const { error: erroLimpeza } = await supabase.from('cotacoes').update({ selecionada: false }).eq('solicitacao_id', cotacao.solicitacao_id);

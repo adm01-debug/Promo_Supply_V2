@@ -161,6 +161,23 @@ describe('useCotacoes - escrita negada pelo RLS nao vira sucesso', () => {
     expect(h.audit.logApprove).not.toHaveBeenCalled();
   });
 
+  it('selectCotacao recusa cotacao expirada pelo cron sem tocar no banco', async () => {
+    // check-expiry-alerts grava 'expirada' e o trigger do banco nao deixa sair
+    // desse status: gravar so desmarcaria a vencedora anterior e falharia depois.
+    h.estado.lista = [{ ...cotacao, status: 'expirada' }];
+    h.estado.afetadas = [{ id: 'cot-1' }];
+    const { result } = renderHook(() => useCotacoes(), { wrapper });
+    await waitFor(() => expect(result.current.cotacoes).toHaveLength(1));
+
+    let ok: boolean | undefined;
+    await act(async () => { ok = await result.current.selectCotacao('cot-1', 'melhor preco'); });
+
+    expect(ok).toBe(false);
+    expect(h.estado.operacoes.filter((o) => o.op === 'update')).toHaveLength(0);
+    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('expirada'));
+    expect(h.audit.logApprove).not.toHaveBeenCalled();
+  });
+
   it('selectCotacao grava a vencedora com status aprovada e desmarca as outras da solicitacao', async () => {
     h.estado.afetadas = [{ id: 'cot-1' }];
     const { result } = renderHook(() => useCotacoes(), { wrapper });

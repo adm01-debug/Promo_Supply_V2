@@ -73,7 +73,7 @@ vi.mock('@/features/cotacoes', () => ({
 }));
 
 vi.mock('@/hooks/useFornecedores', () => ({ useFornecedores: () => ({ fornecedores: [] }) }));
-vi.mock('@/features/auth', () => ({ useAuth: () => ({ organizationId: 'org-1' }) }));
+vi.mock('@/features/auth', () => ({ useAuth: () => ({ organizationId: 'org-1', hasRole: () => true }) }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: () => ({}) } }));
 vi.mock('@/lib/feedbackToast', () => ({
   toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() },
