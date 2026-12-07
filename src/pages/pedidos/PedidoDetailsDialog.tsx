@@ -19,6 +19,7 @@ import { cn, formatCurrency } from "@/lib/utils";
 import { emitHubEvent } from "@/lib/hubEvents";
 import { ProductionRoutingEngine, SourcingIntelligenceBanner } from "@/components/compras/ProductionRoutingEngine";
 import { SupplierInteractionLog, type InteracaoFornecedor } from "@/components/compras/SupplierInteractionLog";
+import { OrderPreviewModal } from "@/components/compras/OrderPreviewModal";
 import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
@@ -103,6 +104,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
   const { updateStatus } = usePedidos();
   const queryClient = useQueryClient();
   const [showRedespachoModal, setShowRedespachoModal] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
 
   const handleOpenEmail = () => {
     if (!pedido?.fornecedor?.email) {
@@ -249,6 +251,14 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
               </div>
             </div>
             <div className="flex items-center gap-3">
+               <Button
+                 variant="outline"
+                 onClick={() => setShowPreview(true)}
+                 aria-label="Imprimir pedido"
+                 className="h-10 rounded-xl bg-white/[0.03] border-white/10 font-black text-[9px] uppercase tracking-widest hover:bg-white/10"
+               >
+                 <FileText className="w-3.5 h-3.5 mr-2" /> IMPRIMIR
+               </Button>
                <Badge className={cn("px-5 py-2 rounded-full font-black text-[10px] tracking-widest uppercase border-none", config.color)}>
                  {config.label}
                </Badge>
@@ -571,6 +581,11 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
         onClose={() => setShowRedespachoModal(false)}
         pedidoId={pedido.id}
         fornecedorId={pedido.fornecedor?.id}
+      />
+      <OrderPreviewModal
+        open={showPreview}
+        onOpenChange={setShowPreview}
+        pedido={pedido}
       />
     </Dialog>
   );

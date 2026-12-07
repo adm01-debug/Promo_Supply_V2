@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { FornecedorModal } from "@/components/compras/FornecedorModal";
+import { HistoricoComprasModal } from "@/components/compras/HistoricoComprasModal";
 import { FornecedorMobileCard } from "@/components/fornecedores/FornecedorMobileCard";
 import { CategoriasDialog } from "@/components/fornecedores/CategoriasDialog";
 import { AISupplierSuggestion } from "@/components/compras/AISupplierSuggestion";
@@ -31,7 +32,8 @@ import {
   Network,
   ShieldCheck,
   Zap,
-  Tags
+  Tags,
+  History
 } from "lucide-react";
 import { useFornecedores, useFornecedoresKPIs } from "@/hooks/useFornecedores";
 import { useCategorias } from "@/hooks/useCategorias";
@@ -60,6 +62,9 @@ const Fornecedores = () => {
   const pageSize = 20;
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedFornecedor, setSelectedFornecedor] = useState<LegacyFornecedor | null>(null);
+  // `HistoricoComprasModal` existia desde antes, completo, mas nenhuma tela o abria.
+  const [historicoAberto, setHistoricoAberto] = useState(false);
+  const [fornecedorDoHistorico, setFornecedorDoHistorico] = useState<LegacyFornecedor | null>(null);
 
   // O rótulo legado da tela não é o valor da coluna: `adaptToLegacy` traduz
   // internacional→IMPORTADORA, local→DISTRIBUIDORA, o resto→FABRICANTE.
@@ -360,6 +365,14 @@ const Fornecedores = () => {
                                    </Button>
                                  </DropdownMenuTrigger>
                                  <DropdownMenuContent align="end" className="w-52">
+                                   <DropdownMenuItem
+                                     onClick={() => {
+                                       setFornecedorDoHistorico(fornecedor);
+                                       setHistoricoAberto(true);
+                                     }}
+                                   >
+                                     <History className="w-3.5 h-3.5 mr-2" /> Histórico de compras
+                                   </DropdownMenuItem>
                                    <DropdownMenuItem onClick={() => handleOpenModal(fornecedor)}>
                                      <Pencil className="w-3.5 h-3.5 mr-2" /> Editar cadastro
                                    </DropdownMenuItem>
@@ -429,6 +442,11 @@ const Fornecedores = () => {
         categoriasCarregando={carregandoVinculos}
       />
       <CategoriasDialog open={categoriasOpen} onOpenChange={setCategoriasOpen} />
+      <HistoricoComprasModal
+        open={historicoAberto}
+        onOpenChange={setHistoricoAberto}
+        fornecedor={fornecedorDoHistorico}
+      />
     </ModuleErrorBoundary>
   );
 };
