@@ -133,7 +133,7 @@ export default function Contratos() {
             </div>
 
             <div className="flex items-center gap-3">
-              <DigitalSignature />
+              <DigitalSignature contratos={contracts.map((c) => ({ id: c.id, label: `${c.contract_number} - ${c.title}` }))} />
               <EliteButton variant="default" onClick={() => setIsCreateModalOpen(true)} className="h-11 px-6">
                 <Plus className="w-4 h-4 mr-2" /> NOVO CONTRATO
               </EliteButton>

@@ -35,8 +35,8 @@ describe('statusConfig', () => {
     expect(statusConfig.signed.label).toBe('Assinado');
   });
 
-  it('rejected label is "Rejeitado"', () => {
-    expect(statusConfig.rejected.label).toBe('Rejeitado');
+  it('rejected label is "Cancelado"', () => {
+    expect(statusConfig.rejected.label).toBe('Cancelado');
   });
 
   it('expired label is "Expirado"', () => {
