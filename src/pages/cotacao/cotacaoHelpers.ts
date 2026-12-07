@@ -165,6 +165,27 @@ export function adaptFornecedoresToLegacy(fornecedores: FornecedorRow[]): Legacy
 /** Valor que o cron `check-expiry-alerts` grava em `cotacoes.status` ao vencer a validade. */
 export const STATUS_COTACAO_EXPIRADA = 'expirada';
 
+/** Status da solicitacao em que a compra ja virou pedido (`PEDIDO_GERADO` -> `em_andamento`). */
+const STATUS_SOLICITACAO_COM_PEDIDO = ['em_andamento', 'concluida'];
+
+/**
+ * Por que a cotacao nao pode ser editada nem excluida, ou `null` se pode. O preco
+ * da vencedora e congelado no pedido (exigencia fiscal) e a solicitacao que ja
+ * virou pedido nao reabre a comparacao.
+ */
+export function motivoBloqueioCotacao(
+  cotacao: { selecionada?: boolean },
+  statusSolicitacao?: string | null,
+): string | null {
+  if (cotacao.selecionada) {
+    return 'Cotação selecionada: o preço fica congelado para o pedido e não pode ser alterado nem excluído.';
+  }
+  if (statusSolicitacao && STATUS_SOLICITACAO_COM_PEDIDO.includes(statusSolicitacao)) {
+    return 'A solicitação já virou pedido: as cotações ficam congeladas.';
+  }
+  return null;
+}
+
 /** Dias de validade sugeridos ao renovar uma cotacao expirada. */
 export const DIAS_VALIDADE_RENOVACAO = 7;
 

@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
-import { Trophy, Check, AlertTriangle, Truck, Settings2, Sparkles, MessageSquare, ArrowUpRight, ArrowDownRight, TrendingDown, Clock } from "lucide-react";
+import { Trophy, Check, AlertTriangle, Truck, Settings2, Sparkles, MessageSquare, ArrowUpRight, ArrowDownRight, TrendingDown, Clock, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn, formatCurrency } from '@/lib/utils';
 import {
@@ -43,6 +43,13 @@ interface RankingCotacoesProps {
   quantidade: number;
   onSelecionar: (id: string, justificativa?: string) => void;
   selecionado: string | null;
+  /** Sem `acoes` o comparativo nao mostra Editar/Excluir (somente leitura). */
+  acoes?: {
+    onEditar: (id: string) => void;
+    onExcluir: (id: string) => void;
+    /** Motivo que impede editar/excluir a cotacao, ou `null` se pode. */
+    motivoBloqueio: (id: string) => string | null;
+  };
 }
 
 interface ScoreWeights {
@@ -57,7 +64,7 @@ const medalConfig = [
   { bg: 'bg-orange-400/10', border: 'border-orange-500/30', text: 'text-orange-400', icon: '🥉', label: 'Bronze Value' },
 ];
 
-export const RankingCotacoes = ({ cotacoes, quantidade, onSelecionar, selecionado }: RankingCotacoesProps) => {
+export const RankingCotacoes = ({ cotacoes, quantidade, onSelecionar, selecionado, acoes }: RankingCotacoesProps) => {
   const [weights, setWeights] = useState<ScoreWeights>({
     preco: 60,
     prazo: 20,
@@ -360,6 +367,42 @@ export const RankingCotacoes = ({ cotacoes, quantidade, onSelecionar, selecionad
                       'SELECT'
                     )}
                   </Button>
+                  {acoes && (() => {
+                    const bloqueio = acoes.motivoBloqueio(cotacao.id);
+                    return (
+                      <div className="flex flex-col items-end gap-1.5 max-w-[14rem]">
+                        <div className="flex gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={Boolean(bloqueio)}
+                            title={bloqueio ?? 'Editar cotação'}
+                            aria-label={`Editar cotação de ${cotacao.fornecedor}`}
+                            onClick={() => acoes.onEditar(cotacao.id)}
+                            className="h-9 px-3 rounded-xl border-white/10 bg-white/[0.02] text-zinc-300 text-[10px] font-black uppercase tracking-widest"
+                          >
+                            <Pencil className="w-3.5 h-3.5 mr-1.5" />
+                            Editar
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={Boolean(bloqueio)}
+                            title={bloqueio ?? 'Excluir cotação'}
+                            aria-label={`Excluir cotação de ${cotacao.fornecedor}`}
+                            onClick={() => acoes.onExcluir(cotacao.id)}
+                            className="h-9 px-3 rounded-xl border-rose-500/30 bg-rose-500/5 text-rose-400 hover:bg-rose-500/10 text-[10px] font-black uppercase tracking-widest"
+                          >
+                            <Trash2 className="w-3.5 h-3.5 mr-1.5" />
+                            Excluir
+                          </Button>
+                        </div>
+                        {bloqueio && (
+                          <p className="text-[9px] leading-snug text-right font-bold text-zinc-500">{bloqueio}</p>
+                        )}
+                      </div>
+                    );
+                  })()}
                   {index === 0 && !isSelected && (
                     <div className="flex items-center gap-1.5 text-[9px] font-black text-emerald-400 uppercase tracking-widest animate-pulse">
                       <Sparkles className="w-3 h-3" />
