@@ -5,6 +5,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 interface EliteImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   containerClassName?: string;
+  /** Renderizado quando a imagem falha (ex.: icone de placeholder do dominio). */
+  fallback?: React.ReactNode;
 }
 
 /**
@@ -16,12 +18,15 @@ export const EliteImage: React.FC<EliteImageProps> = ({
   alt, 
   className, 
   containerClassName,
+  fallback,
   ...props 
 }) => {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
 
   useEffect(() => {
+    setLoaded(false);
+    setError(false);
     if (!src) return;
     const img = new Image();
     img.src = src;
@@ -56,9 +61,13 @@ export const EliteImage: React.FC<EliteImageProps> = ({
       />
 
       {error && (
-        <div className="absolute inset-0 flex items-center justify-center bg-muted/20 text-muted-foreground text-[10px] font-bold uppercase tracking-widest">
-          Erro ao carregar
-        </div>
+        fallback ? (
+          <div className="absolute inset-0 flex items-center justify-center">{fallback}</div>
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-muted/20 text-muted-foreground text-[10px] font-bold uppercase tracking-widest">
+            Erro ao carregar
+          </div>
+        )
       )}
     </div>
   );

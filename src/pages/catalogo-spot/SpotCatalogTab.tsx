@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { EliteImage } from "@/components/atoms/EliteImage";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -227,11 +228,12 @@ export const SpotCatalogTab = ({ onAddToCart, disabled = false }: SpotCatalogTab
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3 flex-1">
                   {product.main_image_url && (
-                    <img
+                    <EliteImage
                       src={product.main_image_url}
                       alt={`Produto SPOT ${product.name}`}
                       loading="lazy"
-                      className="h-32 w-full object-contain rounded-md bg-muted"
+                      containerClassName="h-32 w-full rounded-md bg-muted"
+                      className="h-32 w-full object-contain rounded-md"
                     />
                   )}
 

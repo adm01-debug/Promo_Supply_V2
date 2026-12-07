@@ -3,7 +3,6 @@
   "total_componentes": 265,
   "orfaos": [
     "src/components/animations/MotionComponents.tsx",
-    "src/components/atoms/EliteImage.tsx",
     "src/components/atoms/PreloadLink.tsx",
     "src/components/molecules/EliteFormField.tsx",
     "src/components/organisms/Organism.tsx",
