@@ -15,6 +15,9 @@ BEGIN
     RAISE EXCEPTION 'admin role required';
   END IF;
 
+  -- Mesmo escopo da policy "Admins update system alerts": alerta do proprio grupo
+  -- ou alerta global (tenant_id IS NULL). De outro grupo cai em "not found", sem
+  -- confirmar que o alerta existe.
   UPDATE public.system_alerts
      SET resolved_at = now(),
          resolved_by = auth.uid(),
@@ -26,6 +29,7 @@ BEGIN
                        )
    WHERE id = _alert_id
      AND resolved_at IS NULL
+     AND (tenant_id IS NULL OR public.tenant_in_my_group(tenant_id))
   RETURNING * INTO _row;
 
   IF _row.id IS NULL THEN

@@ -52,7 +52,6 @@
 |---|---|---|---|---|---|---|
 | estoque_organization_id_produto_id_localizacao_key | btree | organization_id, produto_id, localizacao | sim | sim |  | `CREATE UNIQUE INDEX estoque_organization_id_produto_id_localizacao_key ON public.estoque USING btree (organization_id, produto_id, localizacao)` |
 | estoque_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX estoque_pkey ON public.estoque USING btree (id)` |
-| idx_estoque_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_estoque_org ON public.estoque USING btree (organization_id)` |
 | idx_estoque_produto | btree | produto_id | não | sim |  | `CREATE INDEX idx_estoque_produto ON public.estoque USING btree (produto_id)` |
 
 

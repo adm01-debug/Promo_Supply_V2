@@ -46,10 +46,10 @@ BEGIN
     IF NOT EXISTS (
       SELECT 1 FROM public.system_alerts
       WHERE (metadata->>'dedupe_key') = v_dedupe_key
-        AND status = 'open'
+        AND resolved_at IS NULL
         AND created_at > now() - interval '15 minutes'
     ) THEN
-      INSERT INTO public.system_alerts(alert_type, severity, title, message, metadata, status)
+      INSERT INTO public.system_alerts(alert_type, severity, title, message, metadata)
       VALUES (
         'blocking_lock',
         v_sev,
@@ -67,8 +67,7 @@ BEGIN
           'fix_sql_cancel', 'SELECT pg_cancel_backend(' || rec.blocker_pid || ');',
           'fix_sql_terminate', 'SELECT pg_terminate_backend(' || rec.blocker_pid || ');',
           'hint', 'Cancele antes de terminar. Investigue transações longas/idle-in-transaction do app.'
-        ),
-        'open'
+        )
       );
     END IF;
 

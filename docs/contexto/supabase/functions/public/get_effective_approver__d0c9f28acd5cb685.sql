@@ -12,6 +12,7 @@ BEGIN
   FROM (SELECT p_approver_id as uid) base
   LEFT JOIN public.approval_delegations d ON 
     d.delegante_id = p_approver_id
+    AND (auth.uid() IS NULL OR public.tenant_in_my_group(d.tenant_id))
     AND d.ativo = true
     AND now() BETWEEN d.data_inicio AND d.data_fim
     AND (d.categorias_permitidas = '[]'::jsonb OR p_categoria_id IS NULL OR d.categorias_permitidas @> to_jsonb(p_categoria_id))

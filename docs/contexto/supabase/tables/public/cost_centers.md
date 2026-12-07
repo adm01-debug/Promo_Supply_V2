@@ -62,7 +62,6 @@
 | cost_centers_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX cost_centers_pkey ON public.cost_centers USING btree (id)` |
 | idx_cost_centers_manager | btree | manager_id | não | sim |  | `CREATE INDEX idx_cost_centers_manager ON public.cost_centers USING btree (manager_id)` |
 | idx_cost_centers_parent | btree | parent_id | não | sim |  | `CREATE INDEX idx_cost_centers_parent ON public.cost_centers USING btree (parent_id)` |
-| idx_cost_centers_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_cost_centers_tenant_id ON public.cost_centers USING btree (tenant_id)` |
 | uq_cost_centers_tenant_code | btree | tenant_id, code | sim | sim |  | `CREATE UNIQUE INDEX uq_cost_centers_tenant_code ON public.cost_centers USING btree (tenant_id, code)` |
 
 

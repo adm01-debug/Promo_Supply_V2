@@ -81,7 +81,7 @@
 | public.produto_fornecedores | produto_fornecedores_fornecedor_id_fkey | fornecedor_id | CASCADE |
 | public.produtos | produtos_fornecedor_preferencial_id_fkey | fornecedor_preferencial_id | NO ACTION |
 | public.punchout_catalogs | punchout_catalogs_fornecedor_id_fkey | fornecedor_id | CASCADE |
-| public.qualification_history | qualification_history_fornecedor_id_fkey | fornecedor_id | CASCADE |
+| public.qualification_history | qualification_history_fornecedor_id_fkey | fornecedor_id | RESTRICT |
 | public.receiving_checklists | receiving_checklists_fornecedor_id_fkey | fornecedor_id | NO ACTION |
 | public.repurchase_suggestions | repurchase_suggestions_fornecedor_id_fkey | fornecedor_id | NO ACTION |
 | public.solicitacoes | solicitacoes_fornecedor_id_fkey | fornecedor_id | NO ACTION |
@@ -89,7 +89,7 @@
 | public.sourcing_invitations | sourcing_invitations_fornecedor_id_fkey | fornecedor_id | NO ACTION |
 | public.sourcing_responses | sourcing_responses_fornecedor_id_fkey | fornecedor_id | NO ACTION |
 | public.supplier_bonifications | supplier_bonifications_fornecedor_id_fkey | fornecedor_id | NO ACTION |
-| public.supplier_documents | supplier_documents_fornecedor_id_fkey | fornecedor_id | CASCADE |
+| public.supplier_documents | supplier_documents_fornecedor_id_fkey | fornecedor_id | RESTRICT |
 | public.supplier_qualification_scores | supplier_qualification_scores_fornecedor_id_fkey | fornecedor_id | CASCADE |
 
 
@@ -105,7 +105,6 @@
 | idx_fornecedores_razao_social | btree | razao_social | não | sim |  | `CREATE INDEX idx_fornecedores_razao_social ON public.fornecedores USING btree (razao_social)` |
 | idx_fornecedores_status | btree | status | não | sim |  | `CREATE INDEX idx_fornecedores_status ON public.fornecedores USING btree (status)` |
 | idx_fornecedores_telefone | btree | telefone | não | sim | `(telefone IS NOT NULL)` | `CREATE INDEX idx_fornecedores_telefone ON public.fornecedores USING btree (telefone) WHERE (telefone IS NOT NULL)` |
-| idx_fornecedores_tenant | btree | tenant_id | não | sim |  | `CREATE INDEX idx_fornecedores_tenant ON public.fornecedores USING btree (tenant_id)` |
 | idx_fornecedores_tipo | btree | tipo | não | sim |  | `CREATE INDEX idx_fornecedores_tipo ON public.fornecedores USING btree (tipo)` |
 | uq_fornecedores_tenant_cnpj | btree | tenant_id, cnpj | sim | sim | `(cnpj IS NOT NULL)` | `CREATE UNIQUE INDEX uq_fornecedores_tenant_cnpj ON public.fornecedores USING btree (tenant_id, cnpj) WHERE (cnpj IS NOT NULL)` |
 | uq_fornecedores_tenant_codigo | btree | tenant_id, codigo | sim | sim |  | `CREATE UNIQUE INDEX uq_fornecedores_tenant_codigo ON public.fornecedores USING btree (tenant_id, codigo)` |

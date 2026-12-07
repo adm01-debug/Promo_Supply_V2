@@ -184,7 +184,7 @@
 | public.punchout_sessions | created_solicitacao_id | public.solicitacoes | id | NO ACTION | NO ACTION |
 | public.punchout_sessions | tenant_id | public.tenants | id | CASCADE | NO ACTION |
 | public.punchout_sessions | user_id | auth.users | id | CASCADE | NO ACTION |
-| public.qualification_history | fornecedor_id | public.fornecedores | id | CASCADE | NO ACTION |
+| public.qualification_history | fornecedor_id | public.fornecedores | id | RESTRICT | NO ACTION |
 | public.rate_limit_logs | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.receiving_checklists | contract_id | public.contracts | id | NO ACTION | NO ACTION |
 | public.receiving_checklists | fornecedor_id | public.fornecedores | id | NO ACTION | NO ACTION |
@@ -262,7 +262,7 @@
 | public.supplier_bonifications | contract_id | public.contracts | id | NO ACTION | NO ACTION |
 | public.supplier_bonifications | fornecedor_id | public.fornecedores | id | NO ACTION | NO ACTION |
 | public.supplier_bonifications | tenant_id | public.tenants | id | NO ACTION | NO ACTION |
-| public.supplier_documents | fornecedor_id | public.fornecedores | id | CASCADE | NO ACTION |
+| public.supplier_documents | fornecedor_id | public.fornecedores | id | RESTRICT | NO ACTION |
 | public.supplier_documents | requirement_id | public.qualification_requirements | id | CASCADE | NO ACTION |
 | public.supplier_documents | tenant_id | public.tenants | id | NO ACTION | NO ACTION |
 | public.supplier_qualification_scores | fornecedor_id | public.fornecedores | id | CASCADE | NO ACTION |

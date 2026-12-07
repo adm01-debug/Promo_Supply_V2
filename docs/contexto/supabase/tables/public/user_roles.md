@@ -48,8 +48,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(auth.uid(), 'admin'::app_role)` |
-| WITH CHECK |  |
+| USING | `(has_role(auth.uid(), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.user_id = user_roles.user_id) AND perfil_no_meu_grupo(p.tenant_id, p.current_organization_id)))))` |
+| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.user_id = user_roles.user_id) AND perfil_no_meu_grupo(p.tenant_id, p.current_organization_id)))))` |
 
 ### `Users can view their own roles`
 

@@ -74,8 +74,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(auth.uid(), 'admin'::app_role)` |
-| WITH CHECK |  |
+| USING | `(has_role(auth.uid(), 'admin'::app_role) AND perfil_no_meu_grupo(tenant_id, current_organization_id))` |
+| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) AND perfil_no_meu_grupo(tenant_id, current_organization_id))` |
 
 ### `Admins can view all profiles`
 
@@ -84,7 +84,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(auth.uid(), 'admin'::app_role)` |
+| USING | `(has_role(auth.uid(), 'admin'::app_role) AND perfil_no_meu_grupo(tenant_id, current_organization_id))` |
 | WITH CHECK |  |
 
 ### `Users can insert their own profile`
@@ -114,7 +114,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` |
+| USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
 ### `profiles_tenant_isolation`

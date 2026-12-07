@@ -74,7 +74,6 @@
 | idx_produtos_cnae | btree | codigo_cnae | não | sim |  | `CREATE INDEX idx_produtos_cnae ON public.produtos USING btree (codigo_cnae)` |
 | idx_produtos_fornecedor_preferencial_id | btree | fornecedor_preferencial_id | não | sim |  | `CREATE INDEX idx_produtos_fornecedor_preferencial_id ON public.produtos USING btree (fornecedor_preferencial_id)` |
 | idx_produtos_org_ativo_nome | btree | organization_id, ativo, nome | não | sim |  | `CREATE INDEX idx_produtos_org_ativo_nome ON public.produtos USING btree (organization_id, ativo, nome)` |
-| idx_produtos_tenant | btree | tenant_id | não | sim |  | `CREATE INDEX idx_produtos_tenant ON public.produtos USING btree (tenant_id)` |
 | idx_produtos_unspsc | btree | codigo_unspsc | não | sim |  | `CREATE INDEX idx_produtos_unspsc ON public.produtos USING btree (codigo_unspsc)` |
 | produtos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX produtos_pkey ON public.produtos USING btree (id)` |
 | uq_produtos_tenant_codigo | btree | tenant_id, codigo | sim | sim |  | `CREATE UNIQUE INDEX uq_produtos_tenant_codigo ON public.produtos USING btree (tenant_id, codigo)` |

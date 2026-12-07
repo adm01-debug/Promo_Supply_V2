@@ -97,7 +97,6 @@
 | idx_solicitacoes_pim_product_id | btree | pim_product_id | não | sim |  | `CREATE INDEX idx_solicitacoes_pim_product_id ON public.solicitacoes USING btree (pim_product_id)` |
 | idx_solicitacoes_produto_id | btree | produto_id | não | sim |  | `CREATE INDEX idx_solicitacoes_produto_id ON public.solicitacoes USING btree (produto_id)` |
 | idx_solicitacoes_solicitante | btree | solicitante_id | não | sim |  | `CREATE INDEX idx_solicitacoes_solicitante ON public.solicitacoes USING btree (solicitante_id)` |
-| idx_solicitacoes_tenant | btree | tenant_id | não | sim |  | `CREATE INDEX idx_solicitacoes_tenant ON public.solicitacoes USING btree (tenant_id)` |
 | idx_solicitacoes_tenant_priority | btree | tenant_id, prioridade | não | sim |  | `CREATE INDEX idx_solicitacoes_tenant_priority ON public.solicitacoes USING btree (tenant_id, prioridade)` |
 | solicitacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX solicitacoes_pkey ON public.solicitacoes USING btree (id)` |
 | uq_solicitacoes_tenant_numero | btree | tenant_id, numero | sim | sim |  | `CREATE UNIQUE INDEX uq_solicitacoes_tenant_numero ON public.solicitacoes USING btree (tenant_id, numero)` |

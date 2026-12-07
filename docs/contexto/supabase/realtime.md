@@ -13,10 +13,15 @@
 |---|---|---|
 | supabase_realtime | public.approval_steps | default |
 | supabase_realtime | public.approval_workflows | default |
+| supabase_realtime | public.auction_bids | default |
+| supabase_realtime | public.contact_notes | default |
 | supabase_realtime | public.contracts | default |
 | supabase_realtime | public.cotacoes | default |
+| supabase_realtime | public.creditos_fornecedor | default |
+| supabase_realtime | public.devolucoes | default |
 | supabase_realtime | public.fornecedores | default |
 | supabase_realtime | public.licitacao_lances | default |
+| supabase_realtime | public.notifications | default |
 | supabase_realtime | public.pagamentos | default |
 | supabase_realtime | public.pedidos | default |
 | supabase_realtime | public.solicitacoes | default |

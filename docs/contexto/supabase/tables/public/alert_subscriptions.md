@@ -49,7 +49,6 @@
 | alert_subscriptions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX alert_subscriptions_pkey ON public.alert_subscriptions USING btree (id)` |
 | alert_subscriptions_user_id_alert_type_channel_key | btree | user_id, alert_type, channel | sim | sim |  | `CREATE UNIQUE INDEX alert_subscriptions_user_id_alert_type_channel_key ON public.alert_subscriptions USING btree (user_id, alert_type, channel)` |
 | idx_alert_subs_type | btree | alert_type | não | sim | `(alert_type IS NOT NULL)` | `CREATE INDEX idx_alert_subs_type ON public.alert_subscriptions USING btree (alert_type) WHERE (alert_type IS NOT NULL)` |
-| idx_alert_subs_user | btree | user_id | não | sim |  | `CREATE INDEX idx_alert_subs_user ON public.alert_subscriptions USING btree (user_id)` |
 
 
 ## Policies (RLS)

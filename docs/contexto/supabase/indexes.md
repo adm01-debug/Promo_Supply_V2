@@ -15,7 +15,6 @@ Uso e tamanho em `stats.md`.
 | public.alert_subscriptions | alert_subscriptions_pkey | btree | id | sim | sim |  |
 | public.alert_subscriptions | alert_subscriptions_user_id_alert_type_channel_key | btree | user_id, alert_type, channel | sim | sim |  |
 | public.alert_subscriptions | idx_alert_subs_type | btree | alert_type | não | sim | `(alert_type IS NOT NULL)` |
-| public.alert_subscriptions | idx_alert_subs_user | btree | user_id | não | sim |  |
 | public.aliquotas_tributarias | aliquotas_tributarias_pkey | btree | id | sim | sim |  |
 | public.aliquotas_tributarias | idx_aliquotas_lookup | btree | organization_id, regime, uf_destino, ncm | não | sim |  |
 | public.allowed_countries | allowed_countries_country_code_key | btree | country_code | sim | sim |  |
@@ -118,13 +117,10 @@ Uso e tamanho em `stats.md`.
 | public.contracts | idx_contracts_currency | btree | currency | não | sim |  |
 | public.contracts | idx_contracts_organization_id | btree | organization_id | não | sim |  |
 | public.contracts | idx_contracts_supplier_created | btree | supplier_id, created_at | não | sim |  |
-| public.contracts | idx_contracts_supplier_id | btree | supplier_id | não | sim |  |
-| public.contracts | idx_contracts_tenant_id | btree | tenant_id | não | sim |  |
 | public.contracts | uq_contracts_tenant_contract_number | btree | tenant_id, contract_number | sim | sim |  |
 | public.cost_centers | cost_centers_pkey | btree | id | sim | sim |  |
 | public.cost_centers | idx_cost_centers_manager | btree | manager_id | não | sim |  |
 | public.cost_centers | idx_cost_centers_parent | btree | parent_id | não | sim |  |
-| public.cost_centers | idx_cost_centers_tenant_id | btree | tenant_id | não | sim |  |
 | public.cost_centers | uq_cost_centers_tenant_code | btree | tenant_id, code | sim | sim |  |
 | public.cotacoes | cotacoes_pkey | btree | id | sim | sim |  |
 | public.cotacoes | idx_cotacoes_avaliador_id | btree | avaliador_id | não | sim |  |
@@ -134,7 +130,6 @@ Uso e tamanho em `stats.md`.
 | public.cotacoes | idx_cotacoes_fornecedor_created | btree | fornecedor_id, created_at | não | sim |  |
 | public.cotacoes | idx_cotacoes_org_status | btree | organization_id, status | não | sim |  |
 | public.cotacoes | idx_cotacoes_solicitacao_fornecedor | btree | solicitacao_id, fornecedor_id | não | sim |  |
-| public.cotacoes | idx_cotacoes_tenant | btree | tenant_id | não | sim |  |
 | public.cotacoes | uq_cotacoes_tenant_numero | btree | tenant_id, numero | sim | sim |  |
 | public.creditos_fornecedor | creditos_fornecedor_pkey | btree | id | sim | sim |  |
 | public.creditos_fornecedor | idx_creditos_fornecedor | btree | fornecedor_id | não | sim |  |
@@ -152,7 +147,6 @@ Uso e tamanho em `stats.md`.
 | public.deadlock_snapshots | deadlock_snapshots_pkey | btree | id | sim | sim |  |
 | public.deadlock_snapshots | idx_deadlock_snapshots_captured_at_brin | brin | captured_at | não | sim |  |
 | public.department_budgets | department_budgets_pkey | btree | id | sim | sim |  |
-| public.department_budgets | idx_department_budgets_cost_center | btree | cost_center_id | não | sim |  |
 | public.department_budgets | idx_department_budgets_tenant_id | btree | tenant_id | não | sim |  |
 | public.department_budgets | idx_dept_budgets_org | btree | organization_id | não | sim |  |
 | public.department_budgets | idx_unique_budget_period | btree | cost_center_id, ano | sim | sim |  |
@@ -172,12 +166,10 @@ Uso e tamanho em `stats.md`.
 | public.devolucoes | idx_devolucoes_pedido | btree | pedido_id | não | sim |  |
 | public.devolucoes | idx_devolucoes_solicitante_id | btree | solicitante_id | não | sim |  |
 | public.devolucoes | idx_devolucoes_status | btree | status | não | sim |  |
-| public.devolucoes | idx_devolucoes_tenant_id | btree | tenant_id | não | sim |  |
 | public.devolucoes | uq_devolucoes_tenant_numero | btree | tenant_id, numero | sim | sim |  |
 | public.entity_versions | entity_versions_pkey | btree | id | sim | sim |  |
 | public.entity_versions | idx_entity_versions_changed_by | btree | changed_by | não | sim |  |
 | public.entity_versions | idx_versions_date | btree | changed_at | não | sim |  |
-| public.entity_versions | idx_versions_entity | btree | entity_type, entity_id | não | sim |  |
 | public.entity_versions | unique_entity_version | btree | entity_type, entity_id, version_number | sim | sim |  |
 | public.erp_connections | erp_connections_pkey | btree | id | sim | sim |  |
 | public.erp_connections | idx_erp_connections_tenant | btree | tenant_id | não | sim |  |
@@ -189,7 +181,6 @@ Uso e tamanho em `stats.md`.
 | public.erp_sync_log | idx_erp_sync_status_date | btree | connection_id, status, created_at | não | sim |  |
 | public.estoque | estoque_organization_id_produto_id_localizacao_key | btree | organization_id, produto_id, localizacao | sim | sim |  |
 | public.estoque | estoque_pkey | btree | id | sim | sim |  |
-| public.estoque | idx_estoque_org | btree | organization_id | não | sim |  |
 | public.estoque | idx_estoque_produto | btree | produto_id | não | sim |  |
 | public.estoque_movimentacoes | estoque_movimentacoes_pkey | btree | id | sim | sim |  |
 | public.estoque_movimentacoes | idx_estoque_movimentacoes_usuario_id | btree | usuario_id | não | sim |  |
@@ -198,7 +189,6 @@ Uso e tamanho em `stats.md`.
 | public.exchange_rates | exchange_rates_base_currency_quote_currency_rate_date_sourc_key | btree | base_currency, quote_currency, rate_date, source | sim | sim |  |
 | public.exchange_rates | exchange_rates_pkey | btree | id | sim | sim |  |
 | public.exchange_rates | idx_exchange_rates_quote_currency | btree | quote_currency | não | sim |  |
-| public.exchange_rates | idx_fx_lookup | btree | base_currency, quote_currency, rate_date | não | sim |  |
 | public.financial_audit_logs | financial_audit_logs_pkey | btree | id | sim | sim |  |
 | public.financial_audit_logs | idx_financial_audit_logs_user_id | btree | user_id | não | sim |  |
 | public.fiscal_documents | fiscal_documents_pkey | btree | id | sim | sim |  |
@@ -223,7 +213,6 @@ Uso e tamanho em `stats.md`.
 | public.fornecedores | idx_fornecedores_razao_social | btree | razao_social | não | sim |  |
 | public.fornecedores | idx_fornecedores_status | btree | status | não | sim |  |
 | public.fornecedores | idx_fornecedores_telefone | btree | telefone | não | sim | `(telefone IS NOT NULL)` |
-| public.fornecedores | idx_fornecedores_tenant | btree | tenant_id | não | sim |  |
 | public.fornecedores | idx_fornecedores_tipo | btree | tipo | não | sim |  |
 | public.fornecedores | uq_fornecedores_tenant_cnpj | btree | tenant_id, cnpj | sim | sim | `(cnpj IS NOT NULL)` |
 | public.fornecedores | uq_fornecedores_tenant_codigo | btree | tenant_id, codigo | sim | sim |  |
@@ -247,7 +236,6 @@ Uso e tamanho em `stats.md`.
 | public.licitacao_lances | idx_licitacao_lances_tenant_id | btree | tenant_id | não | sim |  |
 | public.licitacao_lances | licitacao_lances_pkey | btree | id | sim | sim |  |
 | public.licitacao_propostas | idx_licitacao_propostas_fornecedor_id | btree | fornecedor_id | não | sim |  |
-| public.licitacao_propostas | idx_licitacao_propostas_licitacao | btree | licitacao_id | não | sim |  |
 | public.licitacao_propostas | idx_licitacao_propostas_tenant_id | btree | tenant_id | não | sim |  |
 | public.licitacao_propostas | licitacao_propostas_licitacao_id_fornecedor_id_key | btree | licitacao_id, fornecedor_id | sim | sim |  |
 | public.licitacao_propostas | licitacao_propostas_pkey | btree | id | sim | sim |  |
@@ -256,7 +244,6 @@ Uso e tamanho em `stats.md`.
 | public.licitacoes | idx_licitacoes_organization_id | btree | organization_id | não | sim |  |
 | public.licitacoes | idx_licitacoes_responsavel_id | btree | responsavel_id | não | sim |  |
 | public.licitacoes | idx_licitacoes_status | btree | status | não | sim |  |
-| public.licitacoes | idx_licitacoes_tenant_id | btree | tenant_id | não | sim |  |
 | public.licitacoes | licitacoes_pkey | btree | id | sim | sim |  |
 | public.licitacoes | uq_licitacoes_tenant_numero | btree | tenant_id, numero | sim | sim |  |
 | public.login_attempts | brin_login_attempts_created | brin | created_at | não | sim |  |
@@ -275,7 +262,6 @@ Uso e tamanho em `stats.md`.
 | public.notification_preferences | notification_preferences_user_id_key | btree | user_id | sim | sim |  |
 | public.notifications | idx_notifications_pending_email | btree | created_at | não | sim | `(sent_email = false)` |
 | public.notifications | idx_notifications_pending_push | btree | created_at | não | sim | `(sent_push = false)` |
-| public.notifications | idx_notifications_tenant | btree | tenant_id | não | sim |  |
 | public.notifications | idx_notifications_tenant_created | btree | tenant_id, created_at | não | sim |  |
 | public.notifications | idx_notifications_user_created | btree | user_id, created_at | não | sim |  |
 | public.notifications | idx_notifications_user_unread_created | btree | user_id, created_at | não | sim | `(read = false)` |
@@ -293,7 +279,6 @@ Uso e tamanho em `stats.md`.
 | public.pagamentos | idx_pagamentos_fornecedor | btree | fornecedor_id | não | sim |  |
 | public.pagamentos | idx_pagamentos_org_status_due | btree | organization_id, status, data_vencimento | não | sim |  |
 | public.pagamentos | idx_pagamentos_pedido_id | btree | pedido_id | não | sim |  |
-| public.pagamentos | idx_pagamentos_tenant | btree | tenant_id | não | sim |  |
 | public.pagamentos | idx_pagamentos_vencimento_status | btree | data_vencimento, status | não | sim |  |
 | public.pagamentos | pagamentos_pkey | btree | id | sim | sim |  |
 | public.pagamentos | uq_pagamentos_tenant_numero | btree | tenant_id, numero | sim | sim |  |
@@ -323,7 +308,6 @@ Uso e tamanho em `stats.md`.
 | public.pedidos | idx_pedidos_fornecedor_created | btree | fornecedor_id, created_at | não | sim |  |
 | public.pedidos | idx_pedidos_org_status_created | btree | organization_id, status, created_at | não | sim |  |
 | public.pedidos | idx_pedidos_solicitacao_id | btree | solicitacao_id | não | sim |  |
-| public.pedidos | idx_pedidos_tenant | btree | tenant_id | não | sim |  |
 | public.pedidos | idx_pedidos_tenant_status | btree | tenant_id, status | não | sim |  |
 | public.pedidos | pedidos_pkey | btree | id | sim | sim |  |
 | public.pedidos | uq_pedidos_tenant_numero | btree | tenant_id, numero | sim | sim |  |
@@ -340,7 +324,6 @@ Uso e tamanho em `stats.md`.
 | public.produtos | idx_produtos_cnae | btree | codigo_cnae | não | sim |  |
 | public.produtos | idx_produtos_fornecedor_preferencial_id | btree | fornecedor_preferencial_id | não | sim |  |
 | public.produtos | idx_produtos_org_ativo_nome | btree | organization_id, ativo, nome | não | sim |  |
-| public.produtos | idx_produtos_tenant | btree | tenant_id | não | sim |  |
 | public.produtos | idx_produtos_unspsc | btree | codigo_unspsc | não | sim |  |
 | public.produtos | produtos_pkey | btree | id | sim | sim |  |
 | public.produtos | uq_produtos_tenant_codigo | btree | tenant_id, codigo | sim | sim |  |
@@ -362,6 +345,7 @@ Uso e tamanho em `stats.md`.
 | public.punchout_sessions | punchout_sessions_pkey | btree | id | sim | sim |  |
 | public.push_subscriptions | push_subscriptions_pkey | btree | id | sim | sim |  |
 | public.push_subscriptions | push_subscriptions_user_id_endpoint_key | btree | user_id, endpoint | sim | sim |  |
+| public.qualification_history | idx_qualification_history_created_at | btree | created_at | não | sim |  |
 | public.qualification_history | idx_qualification_history_fornecedor_id | btree | fornecedor_id | não | sim |  |
 | public.qualification_history | qualification_history_pkey | btree | id | sim | sim |  |
 | public.qualification_requirements | qualification_requirements_pkey | btree | id | sim | sim |  |
@@ -392,7 +376,6 @@ Uso e tamanho em `stats.md`.
 | public.role_permissions | role_permissions_role_permission_id_key | btree | role, permission_id | sim | sim |  |
 | public.saved_filters | idx_saved_filters_default | btree | user_id, entity_type, is_default | não | sim | `(is_default = true)` |
 | public.saved_filters | idx_saved_filters_entity_type | btree | entity_type | não | sim |  |
-| public.saved_filters | idx_saved_filters_user_entity | btree | user_id, entity_type | não | sim |  |
 | public.saved_filters | saved_filters_pkey | btree | id | sim | sim |  |
 | public.saved_filters | unique_filter_name_per_user_entity | btree | user_id, entity_type, name | sim | sim |  |
 | public.savings_tracker | idx_savings_tracker_project_id | btree | project_id | não | sim |  |
@@ -429,7 +412,6 @@ Uso e tamanho em `stats.md`.
 | public.solicitacoes | idx_solicitacoes_pim_product_id | btree | pim_product_id | não | sim |  |
 | public.solicitacoes | idx_solicitacoes_produto_id | btree | produto_id | não | sim |  |
 | public.solicitacoes | idx_solicitacoes_solicitante | btree | solicitante_id | não | sim |  |
-| public.solicitacoes | idx_solicitacoes_tenant | btree | tenant_id | não | sim |  |
 | public.solicitacoes | idx_solicitacoes_tenant_priority | btree | tenant_id, prioridade | não | sim |  |
 | public.solicitacoes | solicitacoes_pkey | btree | id | sim | sim |  |
 | public.solicitacoes | uq_solicitacoes_tenant_numero | btree | tenant_id, numero | sim | sim |  |
@@ -546,7 +528,6 @@ Uso e tamanho em `stats.md`.
 | public.user_roles | user_roles_user_id_role_key | btree | user_id, role | sim | sim |  |
 | public.user_tenants | idx_user_tenants_one_default | btree | user_id | sim | sim | `(is_default = true)` |
 | public.user_tenants | idx_user_tenants_tenant_id | btree | tenant_id | não | sim |  |
-| public.user_tenants | idx_user_tenants_user | btree | user_id | não | sim |  |
 | public.user_tenants | user_tenants_pkey | btree | user_id, tenant_id | sim | sim |  |
 | public.user_tour_preferences | user_tour_preferences_pkey | btree | id | sim | sim |  |
 | public.user_tour_preferences | user_tour_preferences_user_id_tour_key_key | btree | user_id, tour_key | sim | sim |  |

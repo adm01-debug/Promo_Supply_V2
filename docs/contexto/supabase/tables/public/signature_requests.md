@@ -71,9 +71,9 @@
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(auth.uid() IS NOT NULL)` |
-| WITH CHECK | `(auth.uid() IS NOT NULL)` |
+| roles | authenticated |
+| USING | `((auth.uid() IS NOT NULL) AND (status = ANY (ARRAY['pending'::text, 'expired'::text])))` |
+| WITH CHECK | `((auth.uid() IS NOT NULL) AND (status = ANY (ARRAY['pending'::text, 'rejected'::text])) AND (signed_at IS NULL))` |
 
 ### `assinatura_cria_solicitacao`
 
@@ -81,9 +81,9 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING |  |
-| WITH CHECK | `((auth.uid() IS NOT NULL) AND (requested_by = auth.uid()))` |
+| WITH CHECK | `((auth.uid() IS NOT NULL) AND (requested_by = auth.uid()) AND (status = 'pending'::text) AND (signed_at IS NULL))` |
 
 ### `assinatura_leitura_autenticada_requests`
 
@@ -117,5 +117,15 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | INSERT, SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| contract_id | authenticated | UPDATE |
+| expires_at | authenticated | UPDATE |
+| message | authenticated | UPDATE |
+| status | authenticated | UPDATE |

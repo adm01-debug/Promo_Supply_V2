@@ -15,7 +15,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.approval_rules](tables/public/approval_rules.md) | table | sim | 5 | 20 | não |  |
 | [public.approval_steps](tables/public/approval_steps.md) | table | sim | 8 | 15 | sim |  |
 | [public.approval_workflows](tables/public/approval_workflows.md) | table | sim | 7 | 17 | sim |  |
-| [public.auction_bids](tables/public/auction_bids.md) | table | sim | 3 | 11 | não |  |
+| [public.auction_bids](tables/public/auction_bids.md) | table | sim | 3 | 11 | sim |  |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 19 | não |  |
 | [public.audit_logs_ancora](tables/public/audit_logs_ancora.md) | table | sim | 0 | 4 | não | Ancora da cadeia de hash de audit_logs: ultimo registro apagado pela retencao legal de 5 anos. ISO 27001 A.8.15. |
 | [public.blocked_countries](tables/public/blocked_countries.md) | table | sim | 2 | 7 | não |  |
@@ -25,7 +25,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.categorias](tables/public/categorias.md) | table | sim | 5 | 10 | não |  |
 | [public.category_strategies](tables/public/category_strategies.md) | table | sim | 4 | 12 | não |  |
 | [public.checkpoint_snapshots](tables/public/checkpoint_snapshots.md) | table | sim | 1 | 12 | não |  |
-| [public.contact_notes](tables/public/contact_notes.md) | table | sim | 5 | 8 | não |  |
+| [public.contact_notes](tables/public/contact_notes.md) | table | sim | 5 | 8 | sim |  |
 | [public.contract_documents](tables/public/contract_documents.md) | table | sim | 4 | 9 | não |  |
 | [public.contract_history](tables/public/contract_history.md) | table | sim | 3 | 9 | não |  |
 | [public.contract_items](tables/public/contract_items.md) | table | sim | 4 | 10 | não |  |
@@ -33,7 +33,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contracts](tables/public/contracts.md) | table | sim | 5 | 31 | sim |  |
 | [public.cost_centers](tables/public/cost_centers.md) | table | sim | 4 | 14 | não |  |
 | [public.cotacoes](tables/public/cotacoes.md) | table | sim | 3 | 32 | sim |  |
-| [public.creditos_fornecedor](tables/public/creditos_fornecedor.md) | table | sim | 2 | 16 | não |  |
+| [public.creditos_fornecedor](tables/public/creditos_fornecedor.md) | table | sim | 2 | 16 | sim |  |
 | [public.cron_heartbeats](tables/public/cron_heartbeats.md) | table | sim | 2 | 8 | não | Health monitoring for scheduled cron edge functions. Each job upserts a row after each run. |
 | [public.cron_watchdog_seen](tables/public/cron_watchdog_seen.md) | table | sim | 0 | 3 | não | Ancora de primeira observacao de cada job do pg_cron. Permite ao cron_watchdog distinguir job recem-agendado de job quebrado sem historico. |
 | [public.currencies](tables/public/currencies.md) | table | sim | 1 | 6 | não |  |
@@ -44,7 +44,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dependency_health](tables/public/dependency_health.md) | table | sim | 2 | 4 | não |  |
 | [public.dependency_health_history](tables/public/dependency_health_history.md) | table | sim | 2 | 7 | não |  |
 | [public.devolucao_itens](tables/public/devolucao_itens.md) | table | sim | 3 | 14 | não |  |
-| [public.devolucoes](tables/public/devolucoes.md) | table | sim | 3 | 24 | não |  |
+| [public.devolucoes](tables/public/devolucoes.md) | table | sim | 3 | 24 | sim |  |
 | [public.entity_versions](tables/public/entity_versions.md) | table | sim | 2 | 8 | não |  |
 | [public.erp_connections](tables/public/erp_connections.md) | table | sim | 1 | 11 | não |  |
 | [public.erp_field_mappings](tables/public/erp_field_mappings.md) | table | sim | 1 | 7 | não |  |
@@ -57,7 +57,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.fiscal_events](tables/public/fiscal_events.md) | table | sim | 3 | 16 | não |  |
 | [public.fornecedor_categorias](tables/public/fornecedor_categorias.md) | table | sim | 3 | 5 | não |  |
 | [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 28 | sim |  |
-| [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 2 | 8 | não |  |
+| [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 1 | 8 | não |  |
 | [public.geo_settings](tables/public/geo_settings.md) | table | sim | 2 | 5 | não |  |
 | [public.health_scan_runs](tables/public/health_scan_runs.md) | table | sim | 1 | 14 | não |  |
 | [public.integration_outbox](tables/public/integration_outbox.md) | table | sim | 3 | 14 | não |  |
@@ -69,7 +69,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.mfa_settings](tables/public/mfa_settings.md) | table | sim | 1 | 8 | não |  |
 | [public.negotiation_analyses](tables/public/negotiation_analyses.md) | table | sim | 2 | 10 | não |  |
 | [public.notification_preferences](tables/public/notification_preferences.md) | table | sim | 1 | 14 | não |  |
-| [public.notifications](tables/public/notifications.md) | table | sim | 6 | 14 | não |  |
+| [public.notifications](tables/public/notifications.md) | table | sim | 6 | 14 | sim |  |
 | [public.order_contracts](tables/public/order_contracts.md) | table | sim | 2 | 5 | não |  |
 | [public.organizations](tables/public/organizations.md) | table | sim | 1 | 9 | não |  |
 | [public.pagamentos](tables/public/pagamentos.md) | table | sim | 4 | 24 | sim |  |
@@ -85,10 +85,10 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.punchout_catalogs](tables/public/punchout_catalogs.md) | table | sim | 1 | 12 | não |  |
 | [public.punchout_sessions](tables/public/punchout_sessions.md) | table | sim | 3 | 13 | não |  |
 | [public.push_subscriptions](tables/public/push_subscriptions.md) | table | sim | 1 | 7 | não |  |
-| [public.qualification_history](tables/public/qualification_history.md) | table | sim | 2 | 8 | não |  |
+| [public.qualification_history](tables/public/qualification_history.md) | table | sim | 3 | 8 | não |  |
 | [public.qualification_requirements](tables/public/qualification_requirements.md) | table | sim | 2 | 11 | não |  |
 | [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 2 | 13 | não |  |
-| [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 2 | 10 | não |  |
+| [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 1 | 10 | não |  |
 | [public.receiving_checklists](tables/public/receiving_checklists.md) | table | sim | 3 | 19 | não |  |
 | [public.repurchase_suggestions](tables/public/repurchase_suggestions.md) | table | sim | 2 | 15 | não |  |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 2 | 5 | não |  |
@@ -98,7 +98,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.secret_rotation_schedule](tables/public/secret_rotation_schedule.md) | table | sim | 1 | 12 | não |  |
 | [public.security_definer_baseline](tables/public/security_definer_baseline.md) | table | sim | 1 | 8 | não |  |
 | [public.security_logs](tables/public/security_logs.md) | table | sim | 2 | 9 | não |  |
-| [public.signature_records](tables/public/signature_records.md) | table | sim | 3 | 11 | não |  |
+| [public.signature_records](tables/public/signature_records.md) | table | sim | 2 | 11 | não |  |
 | [public.signature_requests](tables/public/signature_requests.md) | table | sim | 4 | 14 | não |  |
 | [public.solicitacoes](tables/public/solicitacoes.md) | table | sim | 9 | 34 | sim |  |
 | [public.sourcing_awards](tables/public/sourcing_awards.md) | table | sim | 3 | 13 | não |  |

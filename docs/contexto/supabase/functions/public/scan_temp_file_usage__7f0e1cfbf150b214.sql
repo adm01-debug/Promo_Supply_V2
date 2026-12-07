@@ -58,16 +58,16 @@ BEGIN
   IF EXISTS (
     SELECT 1 FROM public.system_alerts
     WHERE alert_type = 'db_temp_file_spill'
-      AND entity_id = v_datname
+      AND (metadata->>'datname') = v_datname
       AND created_at > v_now - v_dedupe
   ) THEN RETURN; END IF;
 
-  INSERT INTO public.system_alerts (alert_type, severity, message, metadata, entity_id)
+  INSERT INTO public.system_alerts (alert_type, severity, message, metadata)
   VALUES (
     'db_temp_file_spill',
     v_severity,
-    format('Temp file spill em %s: %.2f MB/min, %.2f arquivos/min (work_mem possivelmente insuficiente)',
-           v_datname, v_mb_per_min, v_files_per_min),
+    format('Temp file spill em %s: %s MB/min, %s arquivos/min (work_mem possivelmente insuficiente)',
+           v_datname, round(v_mb_per_min, 2), round(v_files_per_min, 2)),
     jsonb_build_object(
       'datname', v_datname,
       'mb_per_min', round(v_mb_per_min, 2),
@@ -80,8 +80,7 @@ BEGIN
       'suggested_action',
         'Investigar top consumers em pg_stat_statements. Considerar aumentar work_mem (sessão/role) para queries pesadas ou adicionar índice para eliminar sort.',
       'wave', 14
-    ),
-    v_datname
+    )
   );
 END;
 $function$

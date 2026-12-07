@@ -78,7 +78,6 @@
 | idx_pagamentos_fornecedor | btree | fornecedor_id | não | sim |  | `CREATE INDEX idx_pagamentos_fornecedor ON public.pagamentos USING btree (fornecedor_id)` |
 | idx_pagamentos_org_status_due | btree | organization_id, status, data_vencimento | não | sim |  | `CREATE INDEX idx_pagamentos_org_status_due ON public.pagamentos USING btree (organization_id, status, data_vencimento)` |
 | idx_pagamentos_pedido_id | btree | pedido_id | não | sim |  | `CREATE INDEX idx_pagamentos_pedido_id ON public.pagamentos USING btree (pedido_id)` |
-| idx_pagamentos_tenant | btree | tenant_id | não | sim |  | `CREATE INDEX idx_pagamentos_tenant ON public.pagamentos USING btree (tenant_id)` |
 | idx_pagamentos_vencimento_status | btree | data_vencimento, status | não | sim |  | `CREATE INDEX idx_pagamentos_vencimento_status ON public.pagamentos USING btree (data_vencimento, status)` |
 | pagamentos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX pagamentos_pkey ON public.pagamentos USING btree (id)` |
 | uq_pagamentos_tenant_numero | btree | tenant_id, numero | sim | sim |  | `CREATE UNIQUE INDEX uq_pagamentos_tenant_numero ON public.pagamentos USING btree (tenant_id, numero)` |

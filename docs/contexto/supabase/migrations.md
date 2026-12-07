@@ -457,3 +457,16 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207041000 | [exchange_rates_escrita_admin](migrations/20261207041000_exchange_rates_escrita_admin.sql) | 5 |
 | 20261207220000 | [alert_subscriptions_aceita_canal_webhook](migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql) | 3 |
 | 20261207230000 | [bloqueio_ip_barra_login](migrations/20261207230000_bloqueio_ip_barra_login.sql) | 4 |
+| 20261207240000 | [saude_banco_admin_executa_snapshot](migrations/20261207240000_saude_banco_admin_executa_snapshot.sql) | 4 |
+| 20261207250000 | [remove_check_escalation_orfa](migrations/20261207250000_remove_check_escalation_orfa.sql) | 2 |
+| 20261207260000 | [realtime_publica_tabelas_que_o_front_assina](migrations/20261207260000_realtime_publica_tabelas_que_o_front_assina.sql) | 2 |
+| 20261207270000 | [user_tenants_escrita_so_is_default](migrations/20261207270000_user_tenants_escrita_so_is_default.sql) | 4 |
+| 20261207280000 | [assinatura_e_logs_sem_escrita_livre](migrations/20261207280000_assinatura_e_logs_sem_escrita_livre.sql) | 17 |
+| 20261207300000 | [scan_locks_e_temp_file_gravam_alerta](migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql) | 3 |
+| 20261207310000 | [kpis_pagamentos_exige_papel](migrations/20261207310000_kpis_pagamentos_exige_papel.sql) | 4 |
+| 20261207320000 | [record_failed_login_so_o_proprio_email](migrations/20261207320000_record_failed_login_so_o_proprio_email.sql) | 4 |
+| 20261207330000 | [dossie_compliance_fornecedor_restrict](migrations/20261207330000_dossie_compliance_fornecedor_restrict.sql) | 4 |
+| 20261207340000 | [rls_admin_profiles_user_roles_escopo_tenant](migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql) | 13 |
+| 20261207350000 | [resolve_alert_e_get_effective_approver_escopo_tenant](migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql) | 7 |
+| 20261207360000 | [qualificacao_historico_com_produtor_e_tenant](migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql) | 16 |
+| 20261207370000 | [indices_redundantes](migrations/20261207370000_indices_redundantes.sql) | 23 |

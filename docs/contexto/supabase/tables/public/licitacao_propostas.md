@@ -53,7 +53,6 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_licitacao_propostas_fornecedor_id | btree | fornecedor_id | não | sim |  | `CREATE INDEX idx_licitacao_propostas_fornecedor_id ON public.licitacao_propostas USING btree (fornecedor_id)` |
-| idx_licitacao_propostas_licitacao | btree | licitacao_id | não | sim |  | `CREATE INDEX idx_licitacao_propostas_licitacao ON public.licitacao_propostas USING btree (licitacao_id)` |
 | idx_licitacao_propostas_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_licitacao_propostas_tenant_id ON public.licitacao_propostas USING btree (tenant_id)` |
 | licitacao_propostas_licitacao_id_fornecedor_id_key | btree | licitacao_id, fornecedor_id | sim | sim |  | `CREATE UNIQUE INDEX licitacao_propostas_licitacao_id_fornecedor_id_key ON public.licitacao_propostas USING btree (licitacao_id, fornecedor_id)` |
 | licitacao_propostas_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX licitacao_propostas_pkey ON public.licitacao_propostas USING btree (id)` |

@@ -6,6 +6,8 @@ CREATE OR REPLACE FUNCTION public.record_failed_login(_email text)
 AS $function$
 DECLARE
   v_email text := lower(btrim(coalesce(_email, '')));
+  v_caller text := lower(btrim(coalesce(auth.email(), '')));
+  v_role   text := coalesce(auth.role(), current_user);
   lockout_record RECORD;
   new_failed_attempts INTEGER;
   new_lockout_count INTEGER;
@@ -14,6 +16,14 @@ DECLARE
 BEGIN
   IF v_email = '' OR position('@' in v_email) < 2 THEN
     RAISE EXCEPTION 'e-mail invalido' USING ERRCODE = '22023';
+  END IF;
+
+  IF NOT (
+    v_role = 'service_role'
+    OR (v_caller <> '' AND v_caller = v_email)
+  ) THEN
+    RAISE EXCEPTION 'sem permissao para registrar falha de login de outra conta'
+      USING ERRCODE = '42501';
   END IF;
 
   -- Get or create lockout record

@@ -88,7 +88,6 @@
 | idx_pedidos_fornecedor_created | btree | fornecedor_id, created_at | não | sim |  | `CREATE INDEX idx_pedidos_fornecedor_created ON public.pedidos USING btree (fornecedor_id, created_at DESC)` |
 | idx_pedidos_org_status_created | btree | organization_id, status, created_at | não | sim |  | `CREATE INDEX idx_pedidos_org_status_created ON public.pedidos USING btree (organization_id, status, created_at DESC)` |
 | idx_pedidos_solicitacao_id | btree | solicitacao_id | não | sim |  | `CREATE INDEX idx_pedidos_solicitacao_id ON public.pedidos USING btree (solicitacao_id)` |
-| idx_pedidos_tenant | btree | tenant_id | não | sim |  | `CREATE INDEX idx_pedidos_tenant ON public.pedidos USING btree (tenant_id)` |
 | idx_pedidos_tenant_status | btree | tenant_id, status | não | sim |  | `CREATE INDEX idx_pedidos_tenant_status ON public.pedidos USING btree (tenant_id, status)` |
 | pedidos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX pedidos_pkey ON public.pedidos USING btree (id)` |
 | uq_pedidos_tenant_numero | btree | tenant_id, numero | sim | sim |  | `CREATE UNIQUE INDEX uq_pedidos_tenant_numero ON public.pedidos USING btree (tenant_id, numero)` |

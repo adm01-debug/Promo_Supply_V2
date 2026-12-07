@@ -163,7 +163,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.fornecedores | Role-restricted supplier access | SELECT | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'finance'::app_role)))` |  |
 | public.fornecedores | tenant_isolation_fornecedores | ALL | RESTRICTIVE | authenticated | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | public.geo_access_logs | Admins can view geo access logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.geo_access_logs | Authenticated can insert geo access logs | INSERT | PERMISSIVE | public |  | `(auth.uid() IS NOT NULL)` |
 | public.geo_settings | Admins can manage geo settings | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.geo_settings | Authenticated users can view geo settings | SELECT | PERMISSIVE | public | `(auth.uid() IS NOT NULL)` |  |
 | public.health_scan_runs | Admins can read health_scan_runs | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -221,11 +220,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.produtos | Admin coordinator can manage produtos | ALL | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` |
 | public.produtos | Buyers coordinators admins can manage products | ALL | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role)))` | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role)))` |
 | public.produtos | tenant_isolation_produtos | SELECT | PERMISSIVE | authenticated | `tenant_in_my_group(tenant_id)` |  |
-| public.profiles | Admins can manage all profiles | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.profiles | Admins can view all profiles | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.profiles | Admins can manage all profiles | ALL | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND perfil_no_meu_grupo(tenant_id, current_organization_id))` | `(has_role(auth.uid(), 'admin'::app_role) AND perfil_no_meu_grupo(tenant_id, current_organization_id))` |
+| public.profiles | Admins can view all profiles | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND perfil_no_meu_grupo(tenant_id, current_organization_id))` |  |
 | public.profiles | Users can insert their own profile | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
 | public.profiles | Users can update their own profile | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
-| public.profiles | Users can view their own profile | SELECT | PERMISSIVE | authenticated | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.profiles | Users can view their own profile | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.profiles | profiles_tenant_isolation | SELECT | PERMISSIVE | authenticated | `tenant_in_my_group(tenant_id)` |  |
 | public.punchout_catalogs | Admins and coordinators manage PunchOut catalogs within tenant | ALL | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` |
 | public.punchout_sessions | punchout_sessions_escrita_ordem | ALL | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'finance'::app_role)))` | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'finance'::app_role)))` |
@@ -234,12 +233,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.push_subscriptions | Users can manage their own subscriptions | ALL | PERMISSIVE | public | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
 | public.qualification_history | Role-restricted qualification history insert | INSERT | PERMISSIVE | authenticated |  | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)) AND (performed_by = auth.uid()))` |
 | public.qualification_history | Role-restricted qualification history select | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))` |  |
+| public.qualification_history | tenant_isolation_qualification_history | ALL | RESTRICTIVE | authenticated | `(EXISTS ( SELECT 1    FROM fornecedores f   WHERE ((f.id = qualification_history.fornecedor_id) AND tenant_in_my_group(f.tenant_id))))` | `(EXISTS ( SELECT 1    FROM fornecedores f   WHERE ((f.id = qualification_history.fornecedor_id) AND tenant_in_my_group(f.tenant_id))))` |
 | public.qualification_requirements | Admin and coordinator can manage requirements | ALL | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'coordinator'::app_role])))))` |  |
 | public.qualification_requirements | Procurement roles can view qualification requirements | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))` |  |
 | public.query_telemetry | Admins can manage telemetry | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.query_telemetry | Authenticated users can insert own telemetry | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
 | public.rate_limit_logs | Admins can view rate limit logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.rate_limit_logs | Authenticated insert rate limit logs | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() IS NOT NULL)` |
 | public.receiving_checklists | Buyers coordinators admins can manage checklists | ALL | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))` | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))` |
 | public.receiving_checklists | Role-restricted checklists select | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'finance'::app_role))` |  |
 | public.receiving_checklists | tenant_isolation_receiving_checklists | ALL | RESTRICTIVE | authenticated | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
@@ -261,11 +260,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.security_definer_baseline | Admins can view baseline | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.security_logs | Admins can view security logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.security_logs | Only admins can insert security logs | INSERT | PERMISSIVE | authenticated |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
-| public.signature_records | assinatura_insere_registro | INSERT | PERMISSIVE | public |  | `((auth.uid() IS NOT NULL) AND (signed_by = auth.uid()))` |
 | public.signature_records | assinatura_leitura_registros | SELECT | PERMISSIVE | public | `(auth.uid() IS NOT NULL)` |  |
 | public.signature_records | tenant_isolation_signature_records | ALL | RESTRICTIVE | public | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
-| public.signature_requests | assinatura_atualiza_solicitacao | UPDATE | PERMISSIVE | public | `(auth.uid() IS NOT NULL)` | `(auth.uid() IS NOT NULL)` |
-| public.signature_requests | assinatura_cria_solicitacao | INSERT | PERMISSIVE | public |  | `((auth.uid() IS NOT NULL) AND (requested_by = auth.uid()))` |
+| public.signature_requests | assinatura_atualiza_solicitacao | UPDATE | PERMISSIVE | authenticated | `((auth.uid() IS NOT NULL) AND (status = ANY (ARRAY['pending'::text, 'expired'::text])))` | `((auth.uid() IS NOT NULL) AND (status = ANY (ARRAY['pending'::text, 'rejected'::text])) AND (signed_at IS NULL))` |
+| public.signature_requests | assinatura_cria_solicitacao | INSERT | PERMISSIVE | authenticated |  | `((auth.uid() IS NOT NULL) AND (requested_by = auth.uid()) AND (status = 'pending'::text) AND (signed_at IS NULL))` |
 | public.signature_requests | assinatura_leitura_autenticada_requests | SELECT | PERMISSIVE | public | `(auth.uid() IS NOT NULL)` |  |
 | public.signature_requests | tenant_isolation_signature_requests | ALL | RESTRICTIVE | public | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | public.solicitacoes | Only admins can delete requests | DELETE | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -343,7 +341,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_filter_preferences | ufp_own_select | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_filter_preferences | ufp_own_update | UPDATE | PERMISSIVE | public | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
 | public.user_organizations | Users can see their own memberships | SELECT | PERMISSIVE | public | `(user_id = auth.uid())` |  |
-| public.user_roles | Admins can manage all roles | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.user_roles | Admins can manage all roles | ALL | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.user_id = user_roles.user_id) AND perfil_no_meu_grupo(p.tenant_id, p.current_organization_id)))))` | `(has_role(auth.uid(), 'admin'::app_role) AND (EXISTS ( SELECT 1    FROM profiles p   WHERE ((p.user_id = user_roles.user_id) AND perfil_no_meu_grupo(p.tenant_id, p.current_organization_id)))))` |
 | public.user_roles | Users can view their own roles | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.user_tenants | Users can toggle their own default tenant | UPDATE | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
 | public.user_tenants | user_tenants own rows | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |

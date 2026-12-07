@@ -42,7 +42,6 @@
 | exchange_rates_base_currency_quote_currency_rate_date_sourc_key | btree | base_currency, quote_currency, rate_date, source | sim | sim |  | `CREATE UNIQUE INDEX exchange_rates_base_currency_quote_currency_rate_date_sourc_key ON public.exchange_rates USING btree (base_currency, quote_currency, rate_date, source)` |
 | exchange_rates_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX exchange_rates_pkey ON public.exchange_rates USING btree (id)` |
 | idx_exchange_rates_quote_currency | btree | quote_currency | não | sim |  | `CREATE INDEX idx_exchange_rates_quote_currency ON public.exchange_rates USING btree (quote_currency)` |
-| idx_fx_lookup | btree | base_currency, quote_currency, rate_date | não | sim |  | `CREATE INDEX idx_fx_lookup ON public.exchange_rates USING btree (base_currency, quote_currency, rate_date DESC)` |
 
 
 ## Policies (RLS)

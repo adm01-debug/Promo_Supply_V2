@@ -54,7 +54,6 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | department_budgets_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX department_budgets_pkey ON public.department_budgets USING btree (id)` |
-| idx_department_budgets_cost_center | btree | cost_center_id | não | sim |  | `CREATE INDEX idx_department_budgets_cost_center ON public.department_budgets USING btree (cost_center_id)` |
 | idx_department_budgets_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_department_budgets_tenant_id ON public.department_budgets USING btree (tenant_id)` |
 | idx_dept_budgets_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_dept_budgets_org ON public.department_budgets USING btree (organization_id)` |
 | idx_unique_budget_period | btree | cost_center_id, ano | sim | sim |  | `CREATE UNIQUE INDEX idx_unique_budget_period ON public.department_budgets USING btree (cost_center_id, ano, COALESCE(mes, 0))` |

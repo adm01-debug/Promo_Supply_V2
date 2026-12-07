@@ -39,7 +39,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| supplier_documents_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| supplier_documents_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | supplier_documents_fornecedor_id_requirement_id_key | UNIQUE | `UNIQUE (fornecedor_id, requirement_id)` |  |  | sim |
 | supplier_documents_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | supplier_documents_requirement_id_fkey | FOREIGN KEY | `FOREIGN KEY (requirement_id) REFERENCES qualification_requirements(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
@@ -94,6 +94,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
+| a_qualification_history_documento | AFTER | UPDATE | ROW | enabled | public.registrar_historico_documento_qualificacao |
 | recalculate_qualification_on_document_change | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.trigger_recalculate_qualification_score |
 | trg_supplier_documents_set_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

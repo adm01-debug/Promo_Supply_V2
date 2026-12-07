@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -30,7 +30,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| qualification_history_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| qualification_history_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | qualification_history_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
@@ -38,6 +38,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_qualification_history_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_qualification_history_created_at ON public.qualification_history USING btree (created_at DESC)` |
 | idx_qualification_history_fornecedor_id | btree | fornecedor_id | não | sim |  | `CREATE INDEX idx_qualification_history_fornecedor_id ON public.qualification_history USING btree (fornecedor_id)` |
 | qualification_history_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX qualification_history_pkey ON public.qualification_history USING btree (id)` |
 
@@ -64,6 +65,16 @@
 | USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))` |
 | WITH CHECK |  |
 
+### `tenant_isolation_qualification_history`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM fornecedores f   WHERE ((f.id = qualification_history.fornecedor_id) AND tenant_in_my_group(f.tenant_id))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM fornecedores f   WHERE ((f.id = qualification_history.fornecedor_id) AND tenant_in_my_group(f.tenant_id))))` |
+
 
 ## Triggers
 
@@ -74,5 +85,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

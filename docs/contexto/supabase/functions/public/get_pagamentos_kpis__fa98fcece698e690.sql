@@ -12,6 +12,16 @@ BEGIN
         RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501';
     END IF;
 
+    -- Mesmos papeis das policies de SELECT de public.pagamentos.
+    IF NOT (
+        public.has_role(auth.uid(), 'admin'::app_role)
+        OR public.has_role(auth.uid(), 'finance'::app_role)
+        OR public.has_role(auth.uid(), 'coordinator'::app_role)
+        OR public.has_role(auth.uid(), 'buyer'::app_role)
+    ) THEN
+        RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501';
+    END IF;
+
     SELECT jsonb_build_object(
         'total', COUNT(*),
         'pendentes', COUNT(*) FILTER (WHERE status IN ('pendente', 'aprovado', 'agendado')),

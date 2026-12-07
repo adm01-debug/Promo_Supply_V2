@@ -95,6 +95,8 @@
 |---|---|---|---|---|---|
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
 | a_fill_tenant_id_supplier | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_supplier |
+| qualification_history_nota_insert | AFTER | INSERT | ROW | enabled | public.registrar_historico_nota_qualificacao |
+| qualification_history_nota_update | AFTER | UPDATE | ROW | enabled | public.registrar_historico_nota_qualificacao |
 | trg_supplier_qualification_scores_set_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

@@ -7,7 +7,7 @@
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
 | policies | 6 |
-| realtime (publication) | não |
+| realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
 
@@ -46,7 +46,6 @@
 |---|---|---|---|---|---|---|
 | idx_notifications_pending_email | btree | created_at | não | sim | `(sent_email = false)` | `CREATE INDEX idx_notifications_pending_email ON public.notifications USING btree (created_at) WHERE (sent_email = false)` |
 | idx_notifications_pending_push | btree | created_at | não | sim | `(sent_push = false)` | `CREATE INDEX idx_notifications_pending_push ON public.notifications USING btree (created_at) WHERE (sent_push = false)` |
-| idx_notifications_tenant | btree | tenant_id | não | sim |  | `CREATE INDEX idx_notifications_tenant ON public.notifications USING btree (tenant_id)` |
 | idx_notifications_tenant_created | btree | tenant_id, created_at | não | sim |  | `CREATE INDEX idx_notifications_tenant_created ON public.notifications USING btree (tenant_id, created_at DESC)` |
 | idx_notifications_user_created | btree | user_id, created_at | não | sim |  | `CREATE INDEX idx_notifications_user_created ON public.notifications USING btree (user_id, created_at DESC)` |
 | idx_notifications_user_unread_created | btree | user_id, created_at | não | sim | `(read = false)` | `CREATE INDEX idx_notifications_user_unread_created ON public.notifications USING btree (user_id, created_at DESC) WHERE (read = false)` |

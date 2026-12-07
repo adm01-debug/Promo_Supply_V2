@@ -84,7 +84,6 @@
 | idx_cotacoes_fornecedor_created | btree | fornecedor_id, created_at | não | sim |  | `CREATE INDEX idx_cotacoes_fornecedor_created ON public.cotacoes USING btree (fornecedor_id, created_at DESC)` |
 | idx_cotacoes_org_status | btree | organization_id, status | não | sim |  | `CREATE INDEX idx_cotacoes_org_status ON public.cotacoes USING btree (organization_id, status)` |
 | idx_cotacoes_solicitacao_fornecedor | btree | solicitacao_id, fornecedor_id | não | sim |  | `CREATE INDEX idx_cotacoes_solicitacao_fornecedor ON public.cotacoes USING btree (solicitacao_id, fornecedor_id)` |
-| idx_cotacoes_tenant | btree | tenant_id | não | sim |  | `CREATE INDEX idx_cotacoes_tenant ON public.cotacoes USING btree (tenant_id)` |
 | uq_cotacoes_tenant_numero | btree | tenant_id, numero | sim | sim |  | `CREATE UNIQUE INDEX uq_cotacoes_tenant_numero ON public.cotacoes USING btree (tenant_id, numero)` |
 
 

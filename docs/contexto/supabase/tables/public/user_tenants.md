@@ -38,7 +38,6 @@
 |---|---|---|---|---|---|---|
 | idx_user_tenants_one_default | btree | user_id | sim | sim | `(is_default = true)` | `CREATE UNIQUE INDEX idx_user_tenants_one_default ON public.user_tenants USING btree (user_id) WHERE (is_default = true)` |
 | idx_user_tenants_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_user_tenants_tenant_id ON public.user_tenants USING btree (tenant_id)` |
-| idx_user_tenants_user | btree | user_id | não | sim |  | `CREATE INDEX idx_user_tenants_user ON public.user_tenants USING btree (user_id)` |
 | user_tenants_pkey | btree | user_id, tenant_id | sim | sim |  | `CREATE UNIQUE INDEX user_tenants_pkey ON public.user_tenants USING btree (user_id, tenant_id)` |
 
 
@@ -96,5 +95,12 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| is_default | authenticated | UPDATE |
