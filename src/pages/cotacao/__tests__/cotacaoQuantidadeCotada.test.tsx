@@ -48,6 +48,7 @@ vi.mock('@/hooks/useFornecedores', () => ({
   useFornecedores: () => ({ fornecedores: [{ id: 'forn-1', razao_social: 'Alfa LTDA', nome_fantasia: 'Alfa' }] }),
 }));
 vi.mock('@/features/cotacoes', () => ({
+  useCotacoesComPedido: () => ({ pedidosPorCotacao: {}, verificando: false, erroVerificacao: null }),
   useCotacoes: () => ({
     cotacoes: [],
     createCotacao: vi.fn(async (input: Record<string, unknown>) => {

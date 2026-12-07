@@ -148,6 +148,21 @@ describe('useCotacoes - escrita negada pelo RLS nao vira sucesso', () => {
     expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('Nada foi excluído'));
   });
 
+  it('deleteCotacao com FK de pedido (23503) avisa em PT-BR em vez do texto cru do Postgres', async () => {
+    h.estado.erro = {
+      code: '23503',
+      message: 'update or delete on table "cotacoes" violates foreign key constraint "pedidos_cotacao_id_fkey" on table "pedidos"',
+    } as unknown as { message: string };
+    const { result } = renderHook(() => useCotacoes(), { wrapper });
+
+    let ok: boolean | undefined;
+    await act(async () => { ok = await result.current.deleteCotacao('cot-1'); });
+
+    expect(ok).toBe(false);
+    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('já existe pedido ligado'));
+    expect(h.toast.error).not.toHaveBeenCalledWith(expect.stringContaining('violates'));
+  });
+
   it('selectCotacao recusada pelo RLS retorna false, nao anuncia vencedor e nao grava auditoria', async () => {
     const { result } = renderHook(() => useCotacoes(), { wrapper });
     await waitFor(() => expect(result.current.cotacoes).toHaveLength(1));

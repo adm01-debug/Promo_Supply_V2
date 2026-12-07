@@ -39,7 +39,7 @@ import { SupplierEcosystemSection } from "@/components/compras/SupplierEcosystem
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { useSolicitacoes } from "@/features/solicitacoes";
 import { useFornecedores } from "@/hooks/useFornecedores";
-import { useCotacoes } from "@/features/cotacoes";
+import { useCotacoes, useCotacoesComPedido } from "@/features/cotacoes";
 import { useAuth } from "@/features/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
@@ -91,6 +91,8 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
     solicitacao_id: solicitacaoId,
   });
   const { organizationId, hasRole } = useAuth();
+  const idsDasCotacoes = useMemo(() => cotacoes.map(c => c.id), [cotacoes]);
+  const { pedidosPorCotacao, verificando: verificandoPedidos, erroVerificacao: erroPedidos } = useCotacoesComPedido(idsDasCotacoes);
   
   const [isAiAnalyzing, setIsAiAnalyzing] = useState(false);
   const [aiAnalysis, setAiAnalysis] = useState<string | null>(null);
@@ -170,11 +172,14 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   const motivoBloqueioDaCotacao = useCallback((id: string) => {
     const doBanco = cotacoes.find(c => c.id === id);
     if (!doBanco) return 'Cotação ainda não carregada do banco: recarregue a tela.';
+    if (verificandoPedidos) return 'Verificando se há pedido ligado à cotação…';
+    if (erroPedidos) return erroPedidos;
     return motivoBloqueioCotacao(
       { selecionada: Boolean(doBanco.selecionada) || fornecedorSelecionado === id },
       solicitacao?.status,
+      pedidosPorCotacao[id],
     );
-  }, [cotacoes, fornecedorSelecionado, solicitacao?.status]);
+  }, [cotacoes, fornecedorSelecionado, solicitacao?.status, pedidosPorCotacao, verificandoPedidos, erroPedidos]);
 
   const abrirModalManual = useCallback((cotacaoId: string | null) => {
     setCotacaoEmEdicaoId(cotacaoId);

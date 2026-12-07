@@ -69,6 +69,7 @@ vi.mock('@/features/solicitacoes', () => ({
 }));
 
 vi.mock('@/features/cotacoes', () => ({
+  useCotacoesComPedido: () => ({ pedidosPorCotacao: {}, verificando: false, erroVerificacao: null }),
   useCotacoes: () => ({ cotacoes: [], createCotacao: vi.fn(), selectCotacao: vi.fn() }),
 }));
 
