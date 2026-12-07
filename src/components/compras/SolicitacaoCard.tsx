@@ -63,24 +63,27 @@ const APRESENTACAO_ETAPA: Record<StatusEtapaAprovacao, { rotulo: string; bolinha
 const statusActions: Record<string, {
   // `param` overrides the default `id` query key. Used when the destination
   // page expects a specific param name (e.g. `/gerar-ordem?solicitacao=`).
-  primary: { label: string; icon: React.ElementType; href?: string; param?: string } | null;
-  secondary: { label: string; icon: React.ElementType } | null;
+  // Todo botao precisa de destino: sem `href` ele nao e renderizado (antes
+  // aparecia um botao sem handler). O secundario so existe quando leva a uma
+  // tela diferente da do primario.
+  primary: { label: string; icon: React.ElementType; href: string; param?: string } | null;
+  secondary: { label: string; icon: React.ElementType; href: string; param?: string } | null;
 }> = {
   AGUARDANDO_COTACAO: {
     primary: { label: 'Quote Now', icon: BarChart3, href: '/cotacao' },
-    secondary: { label: 'View', icon: Eye },
+    secondary: null,
   },
   EM_COTACAO: {
     primary: { label: 'View Quotes', icon: BarChart3, href: '/cotacao' },
-    secondary: { label: 'Select', icon: Check },
+    secondary: null,
   },
   FORNECEDOR_SELECIONADO: {
     primary: { label: 'Generate PO', icon: FileText, href: '/gerar-ordem', param: 'solicitacao' },
-    secondary: { label: 'View', icon: Eye },
+    secondary: { label: 'View', icon: Eye, href: '/cotacao' },
   },
   AGUARDANDO_PAGAMENTO: {
     primary: { label: 'Pay Now', icon: FileText, href: '/pagamentos' },
-    secondary: { label: 'View', icon: Eye },
+    secondary: { label: 'View', icon: Eye, href: '/cotacao' },
   },
   PAGO: {
     primary: { label: 'Track Order', icon: Eye, href: '/pedidos' },
@@ -94,7 +97,7 @@ const statusActions: Record<string, {
     primary: { label: 'View Order', icon: Eye, href: '/pedidos' },
     secondary: null,
   },
-  ENTREGUE: { primary: { label: 'View Details', icon: Eye }, secondary: null },
+  ENTREGUE: { primary: { label: 'View Details', icon: Eye, href: '/pedidos' }, secondary: null },
 };
 
 export const SolicitacaoCard = ({ 
@@ -393,36 +396,29 @@ export const SolicitacaoCard = ({
           <div className="flex-1" />
 
           {actions?.secondary && (
-            <Button variant="ghost" size="sm" className="h-10 px-4 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 font-black text-[10px] tracking-widest uppercase">
-              <actions.secondary.icon className="w-4 h-4 mr-2" />
-              {actions.secondary.label}
+            <Button variant="ghost" size="sm" asChild className="h-10 px-4 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 font-black text-[10px] tracking-widest uppercase">
+              <Link to={`${actions.secondary.href}?${actions.secondary.param ?? 'id'}=${solicitacao.id}`}>
+                <actions.secondary.icon className="w-4 h-4 mr-2" />
+                {actions.secondary.label}
+              </Link>
             </Button>
           )}
           
           {actions?.primary && (
             <Button 
               size="sm" 
-              asChild={!!actions.primary.href}
+              asChild
               className={cn(
                 "h-10 px-6 rounded-xl font-black text-[10px] tracking-[0.15em] uppercase border-none shadow-lg shadow-violet-500/20",
                 solicitacao.status === 'AGUARDANDO_COTACAO' ? "bg-emerald-600 hover:bg-emerald-500 shadow-emerald-500/20" : "bg-violet-600 hover:bg-violet-500"
               )}
             >
-              {actions.primary.href ? (
-                <Link to={`${actions.primary.href}?${actions.primary.param ?? 'id'}=${solicitacao.id}`}>
-                  <span className="inline-flex items-center gap-2">
-                    <actions.primary.icon className="w-4 h-4" />
-                    {actions.primary.label}
-                  </span>
-                </Link>
-              ) : (
-                <button>
-                  <span className="inline-flex items-center gap-2">
-                    <actions.primary.icon className="w-4 h-4" />
-                    {actions.primary.label}
-                  </span>
-                </button>
-              )}
+              <Link to={`${actions.primary.href}?${actions.primary.param ?? 'id'}=${solicitacao.id}`}>
+                <span className="inline-flex items-center gap-2">
+                  <actions.primary.icon className="w-4 h-4" />
+                  {actions.primary.label}
+                </span>
+              </Link>
             </Button>
           )}
         </div>
