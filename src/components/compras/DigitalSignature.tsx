@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback, MouseEvent } from 'react';
-import { Pen, FileSignature, Check, X, Download, Send, Loader2, User, Calendar, Shield, RefreshCw } from 'lucide-react';
+import { Pen, FileSignature, Check, X, Download, Send, Loader2, User, Calendar, Shield, RefreshCw, Ban } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -17,6 +17,17 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import {
   Select,
   SelectContent,
@@ -43,7 +54,15 @@ import {
   documentTypeConfig,
 } from './digital-signature/signatureHelpers';
 
-export function DigitalSignature() {
+export interface ContratoParaAssinatura {
+  id: string;
+  label: string;
+}
+
+const SEM_CONTRATO = '__sem_contrato__';
+const PRAZO_DIAS = 7;
+
+export function DigitalSignature({ contratos = [] }: { contratos?: ContratoParaAssinatura[] } = {}) {
   const { toast } = useToast();
   const { user, tenantId } = useAuth();
   const [open, setOpen] = useState(false);
@@ -65,6 +84,7 @@ export function DigitalSignature() {
     signerEmail: '',
     signerName: '',
     message: '',
+    contractId: '',
   });
 
   // Canvas drawing functions
@@ -141,6 +161,7 @@ export function DigitalSignature() {
       signerName: r.signer_name ?? undefined,
       signerEmail: r.signer_email,
       expiresAt: r.expires_at,
+      contractId: r.contract_id ?? undefined,
     })));
   }, [user, tenantId]);
 
@@ -189,13 +210,14 @@ export function DigitalSignature() {
         signer_name: newRequest.signerName || null,
         message: newRequest.message || null,
         requested_by: user.id,
+        contract_id: newRequest.documentType === 'contract' && newRequest.contractId ? newRequest.contractId : null,
       });
       if (error) throw error;
       toast({
         title: 'Solicitação registrada',
         description: `${newRequest.documentName} aguardando assinatura de ${newRequest.signerEmail}.`,
       });
-      setNewRequest({ documentName: '', documentType: 'contract', signerEmail: '', signerName: '', message: '' });
+      setNewRequest({ documentName: '', documentType: 'contract', signerEmail: '', signerName: '', message: '', contractId: '' });
       await loadRequests();
       setActiveTab('requests');
     } catch (err) {
@@ -252,6 +274,63 @@ export function DigitalSignature() {
       logger.error('Erro ao registrar assinatura', { error: err });
       const msg = err instanceof Error ? err.message : String((err as { message?: string })?.message ?? err);
       toast({ title: 'Erro ao registrar assinatura', description: msg, variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Cancelar: a tabela so aceita pending/signed/rejected/expired (CHECK) e nao ha
+  // DELETE por policy (trilha de auditoria), entao cancelar = status 'rejected'.
+  // O filtro status='pending' impede cancelar o que ja foi assinado.
+  const handleCancelRequest = async (request: SignatureRequest) => {
+    setLoading(true);
+    try {
+      const { data, error } = await supabase
+        .from('signature_requests')
+        .update({ status: 'rejected' })
+        .eq('id', request.id)
+        .eq('status', 'pending')
+        .select('id');
+      if (error) throw error;
+      if (!data || data.length === 0) {
+        toast({ title: 'Solicitação não está mais pendente', description: 'Atualizamos a lista.', variant: 'destructive' });
+      } else {
+        toast({ title: 'Solicitação cancelada', description: `${request.documentName} não pode mais ser assinado.` });
+      }
+      await loadRequests();
+    } catch (err) {
+      logger.error('Erro ao cancelar solicitação de assinatura', { error: err });
+      toast({ title: 'Erro ao cancelar solicitação', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Reenviar: nao ha envio de e-mail no sistema; reenviar renova o prazo (e reabre
+  // a que expirou) para o assinante poder assinar, e avisa isso com honestidade.
+  const handleResendRequest = async (request: SignatureRequest) => {
+    setLoading(true);
+    try {
+      const novoPrazo = new Date(Date.now() + PRAZO_DIAS * 24 * 60 * 60 * 1000).toISOString();
+      const { data, error } = await supabase
+        .from('signature_requests')
+        .update({ status: 'pending', expires_at: novoPrazo })
+        .eq('id', request.id)
+        .in('status', ['pending', 'expired'])
+        .select('id');
+      if (error) throw error;
+      if (!data || data.length === 0) {
+        toast({ title: 'Solicitação não pode ser reenviada', description: 'Ela já foi assinada ou cancelada.', variant: 'destructive' });
+      } else {
+        toast({
+          title: 'Prazo renovado',
+          description: `${request.documentName} segue pendente por mais ${PRAZO_DIAS} dias. O sistema não envia e-mail: avise ${request.signerEmail ?? 'o assinante'}.`,
+        });
+      }
+      await loadRequests();
+    } catch (err) {
+      logger.error('Erro ao reenviar solicitação de assinatura', { error: err });
+      toast({ title: 'Erro ao reenviar solicitação', variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -378,6 +457,16 @@ export function DigitalSignature() {
                                 {new Date(request.requestedAt).toLocaleDateString('pt-BR')}
                               </span>
                             </div>
+                            {request.contractId && (
+                              <p className="text-xs text-muted-foreground mt-1">
+                                Contrato: {contratos.find((c) => c.id === request.contractId)?.label ?? 'vinculado'}
+                              </p>
+                            )}
+                            {(request.status === 'pending' || request.status === 'expired') && (
+                              <p className="text-xs text-muted-foreground mt-1">
+                                Prazo até {new Date(request.expiresAt).toLocaleDateString('pt-BR')}
+                              </p>
+                            )}
                             {request.signedAt && (
                               <p className="text-xs text-success mt-1">
                                 Assinado em {new Date(request.signedAt).toLocaleDateString('pt-BR')} às{' '}
@@ -385,7 +474,7 @@ export function DigitalSignature() {
                               </p>
                             )}
                           </div>
-                          <div className="flex gap-2">
+                          <div className="flex flex-wrap justify-end gap-2">
                             {request.status === 'pending' && (
                               <Button 
                                 size="sm" 
@@ -395,11 +484,43 @@ export function DigitalSignature() {
                                 Assinar
                               </Button>
                             )}
-                            {/* Nada e persistido nesta tela, logo nao existe documento
-                                assinado para baixar: o botao fica desabilitado e com
-                                nome acessivel em vez de ser um clique que nao faz nada.
-                                Achado do teste do agente anterior (sem onClick e sem
-                                nome, ele passava por controle funcional). */}
+                            {(request.status === 'pending' || request.status === 'expired') && (
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={loading}
+                                onClick={() => handleResendRequest(request)}
+                              >
+                                <RefreshCw className="h-4 w-4 mr-1" />
+                                Reenviar
+                              </Button>
+                            )}
+                            {request.status === 'pending' && (
+                              <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                  <Button variant="outline" size="sm" disabled={loading}>
+                                    <Ban className="h-4 w-4 mr-1" />
+                                    Cancelar solicitação
+                                  </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                  <AlertDialogHeader>
+                                    <AlertDialogTitle>Cancelar a solicitação?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                      {request.documentName} deixa de aceitar assinatura. O registro
+                                      continua no histórico.
+                                    </AlertDialogDescription>
+                                  </AlertDialogHeader>
+                                  <AlertDialogFooter>
+                                    <AlertDialogCancel>Voltar</AlertDialogCancel>
+                                    <AlertDialogAction onClick={() => handleCancelRequest(request)}>
+                                      Confirmar cancelamento
+                                    </AlertDialogAction>
+                                  </AlertDialogFooter>
+                                </AlertDialogContent>
+                              </AlertDialog>
+                            )}
+                            {/* Comprovante so existe depois de assinado (signature_records). */}
                             <Button
                               variant="outline"
                               size="sm"
@@ -546,7 +667,7 @@ export function DigitalSignature() {
                   <Label>Tipo de Documento</Label>
                   <Select 
                     value={newRequest.documentType} 
-                    onValueChange={(v) => setNewRequest({ ...newRequest, documentType: v as SignatureRequest['documentType'] })}
+                    onValueChange={(v) => setNewRequest({ ...newRequest, documentType: v as SignatureRequest['documentType'], contractId: v === 'contract' ? newRequest.contractId : '' })}
                   >
                     <SelectTrigger className="mt-1">
                       <SelectValue />
@@ -559,6 +680,34 @@ export function DigitalSignature() {
                     </SelectContent>
                   </Select>
                 </div>
+
+                {newRequest.documentType === 'contract' && contratos.length > 0 && (
+                  <div>
+                    <Label>Contrato vinculado (opcional)</Label>
+                    <Select
+                      value={newRequest.contractId || SEM_CONTRATO}
+                      onValueChange={(v) => {
+                        const contractId = v === SEM_CONTRATO ? '' : v;
+                        const label = contratos.find((c) => c.id === contractId)?.label ?? '';
+                        setNewRequest({
+                          ...newRequest,
+                          contractId,
+                          documentName: newRequest.documentName || label,
+                        });
+                      }}
+                    >
+                      <SelectTrigger className="mt-1" aria-label="Contrato vinculado">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value={SEM_CONTRATO}>Sem contrato</SelectItem>
+                        {contratos.map((c) => (
+                          <SelectItem key={c.id} value={c.id}>{c.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
 
                 <Separator />
 

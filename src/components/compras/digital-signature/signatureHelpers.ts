@@ -11,12 +11,13 @@ export interface SignatureRequest {
   signerName?: string;
   signerEmail?: string;
   expiresAt: string;
+  contractId?: string;
 }
 
 export const statusConfig = {
   pending: { label: 'Pendente', color: 'bg-warning/10 text-warning dark:bg-warning/15 dark:text-warning', icon: Pen },
   signed: { label: 'Assinado', color: 'bg-success/10 text-success dark:bg-success/15 dark:text-success', icon: Check },
-  rejected: { label: 'Rejeitado', color: 'bg-destructive/10 text-destructive dark:bg-destructive/15 dark:text-destructive', icon: X },
+  rejected: { label: 'Cancelado', color: 'bg-destructive/10 text-destructive dark:bg-destructive/15 dark:text-destructive', icon: X },
   expired: { label: 'Expirado', color: 'bg-muted text-muted-foreground', icon: Calendar },
 };
 
