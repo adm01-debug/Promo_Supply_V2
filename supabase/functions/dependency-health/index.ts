@@ -1,6 +1,7 @@
 import { buildCorsHeaders, safeErrorMessage } from "../_shared/security.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 import { safeTruncate } from "../_shared/logLevel.ts";
+import { recordSnapshotAudit } from "./audit.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -739,39 +740,29 @@ async function handlePost(
 
   // Audit log: record snapshot recompute
   const driftCountForAudit = packages.filter((p) => p.driftDetected).length;
-  const { error: auditErr } = await admin.from("audit_logs").insert({
-    action_type: "update",
-    entity_type: "configuracao",
-    entity_id: "dependency_health",
-    entity_description: "Dependency health snapshot recomputed",
-    user_id: userData.user.id,
-    user_email: userData.user.email ?? null,
-    user_name: (userData.user.user_metadata as Record<string, unknown> | null)
+  const auditErr = await recordSnapshotAudit(admin, userData.user, {
+    userId: userData.user.id,
+    userEmail: userData.user.email ?? null,
+    userName: (userData.user.user_metadata as Record<string, unknown> | null)
       ?.full_name as string ??
       userData.user.email ?? null,
-    ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    ipAddress: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
       null,
-    user_agent: req.headers.get("user-agent") ?? null,
-    new_values: {
-      generatedAt: now,
-      updated_at: now,
-      drift_count: driftCountForAudit,
-      barrel_imports: treeShaking?.barrelImportsFound ?? 0,
-      packages: packages.map((p) => ({
-        name: p.name,
-        spec: p.spec,
-        locked: p.locked,
-        driftDetected: p.driftDetected,
-      })),
-    },
-    metadata: {
-      source: "edge:dependency-health POST",
-      github_repo_raw_base: GITHUB_REPO_RAW_BASE,
-      tree_shaking_source: treeShaking?.note ?? null,
-      tree_shaking_risk: treeShaking?.riskLevel ?? null,
-    },
+    userAgent: req.headers.get("user-agent") ?? null,
+    generatedAt: now,
+    driftCount: driftCountForAudit,
+    barrelImports: treeShaking?.barrelImportsFound ?? 0,
+    packages: packages.map((p) => ({
+      name: p.name,
+      spec: p.spec,
+      locked: p.locked,
+      driftDetected: p.driftDetected,
+    })),
+    githubRepoRawBase: GITHUB_REPO_RAW_BASE,
+    treeShakingNote: treeShaking?.note ?? null,
+    treeShakingRisk: treeShaking?.riskLevel ?? null,
   });
-  if (auditErr) console.error("audit insert failed:", auditErr.message);
+  if (auditErr) console.error("audit insert failed:", auditErr);
 
   // Append to history + prune to last 30
   const driftCount = driftCountForAudit;
@@ -805,10 +796,13 @@ async function handlePost(
   const url = new URL(req.url);
   if (url.searchParams.get("dispatchCi") === "true") {
     const ciDispatch = await dispatchWorkflow(GITHUB_REPO_RAW_BASE);
-    return json({ ...payload, ciDispatch }, cors);
+    return json(
+      { ...payload, ciDispatch, ...(auditErr ? { auditError: auditErr } : {}) },
+      cors,
+    );
   }
 
-  return json(payload, cors);
+  return json(auditErr ? { ...payload, auditError: auditErr } : payload, cors);
 }
 
 Deno.serve(async (req) => {
