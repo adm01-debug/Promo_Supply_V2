@@ -178,11 +178,26 @@ export function ComparadorCotacoes({ cotacoes, quantidade, onSelecionar }: Compa
 
   const getRecommendation = (id: string) => {
     if (id === analysis?.bestOverall) {
-      if (id === analysis.bestPrice) return "Melhor custo-benefício com o menor preço do mercado.";
+      if (id === analysis.bestPrice) return "Melhor custo-benefício com o menor preço entre as cotações recebidas.";
       if (id === analysis.bestDelivery) return "Opção mais equilibrada para quem tem urgência na entrega.";
-      return "Fornecedor com a maior pontuação técnica e comercial combinada.";
+      return "Maior pontuação combinada de preço, prazo e estoque.";
     }
     return null;
+  };
+
+  // Motivos tirados só das cotações recebidas; cada um vale para o vencedor.
+  const getMotivos = (cotacao: Cotacao) => {
+    const motivos: string[] = [];
+    if (cotacao.id === analysis?.bestPrice) {
+      motivos.push(`Menor preço total entre as cotações: ${formatCurrency(cotacao.total)}`);
+    }
+    if (cotacao.id === analysis?.bestDelivery) {
+      motivos.push(`Menor prazo entre as cotações: ${cotacao.prazoEntrega} dias`);
+    }
+    if (cotacao.quantidadeDisponivel >= quantidade) {
+      motivos.push(`Estoque cobre a quantidade pedida (${quantidade})`);
+    }
+    return motivos;
   };
 
   const metrics: ComparisonMetric[] = [
@@ -341,6 +356,8 @@ export function ComparadorCotacoes({ cotacoes, quantidade, onSelecionar }: Compa
 
   if (!analysis) return null;
 
+  const melhor = cotacoes.find(c => c.id === analysis.bestOverall);
+
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
@@ -447,15 +464,15 @@ export function ComparadorCotacoes({ cotacoes, quantidade, onSelecionar }: Compa
                   <CardHeader className="pb-2">
                     <div className="flex items-center gap-2 text-warning">
                       <Trophy className="w-4 h-4" />
-                      <CardTitle className="text-sm font-bold">Escolha da IA</CardTitle>
+                      <CardTitle className="text-sm font-bold">Melhor pontuação</CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    {cotacoes.find(c => c.id === analysis.bestOverall) && (
+                    {melhor && (
                       <div className="space-y-3">
                         <div>
                           <p className="font-bold text-lg leading-none">
-                            {cotacoes.find(c => c.id === analysis.bestOverall)?.fornecedor}
+                            {melhor.fornecedor}
                           </p>
                           <Badge className="mt-2 bg-warning text-foreground border-none">
                             Score {getScore(analysis.bestOverall)}/100
@@ -465,14 +482,12 @@ export function ComparadorCotacoes({ cotacoes, quantidade, onSelecionar }: Compa
                           "{getRecommendation(analysis.bestOverall)}"
                         </p>
                         <div className="space-y-2">
-                          <div className="flex items-center gap-2 text-[11px]">
-                            <Check className="w-3 h-3 text-success" />
-                            <span>Menor tempo de resposta histórico</span>
-                          </div>
-                          <div className="flex items-center gap-2 text-[11px]">
-                            <Check className="w-3 h-3 text-success" />
-                            <span>Qualidade garantida (ISO 9001)</span>
-                          </div>
+                          {getMotivos(melhor).map(motivo => (
+                            <div key={motivo} className="flex items-center gap-2 text-[11px]">
+                              <Check className="w-3 h-3 text-success" />
+                              <span>{motivo}</span>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     )}
