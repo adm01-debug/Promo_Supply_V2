@@ -43,6 +43,7 @@ function renderArea() {
                 onMessageChange={vi.fn()}
                 onKeyPress={vi.fn()}
                 onSendMessage={vi.fn()}
+                onInsertEmoji={vi.fn()}
               />
               <Sonda />
             </>
@@ -126,6 +127,7 @@ describe("ChatArea — acao de ligar usa o telefone cadastrado", () => {
           onMessageChange={vi.fn()}
           onKeyPress={vi.fn()}
           onSendMessage={vi.fn()}
+          onInsertEmoji={vi.fn()}
         />
       </MemoryRouter>,
     );

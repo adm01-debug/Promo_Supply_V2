@@ -316,12 +316,14 @@ const DocumentosFiscais = () => {
                 </label>
                 <label>
                   <input type="file" accept=".pdf,image/*" className="hidden" onChange={handlePdfUpload} disabled={isProcessingPdf} />
-                  <Button disabled={isProcessingPdf} className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700">
-                    {isProcessingPdf ? (
-                      <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Processando...</>
-                    ) : (
-                      <><BrainCircuit className="h-4 w-4 mr-2" /> Importar PDF (IA)</>
-                    )}
+                  <Button asChild className={`bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700${isProcessingPdf ? " pointer-events-none opacity-50" : ""}`}>
+                    <span className="inline-flex items-center gap-2">
+                      {isProcessingPdf ? (
+                        <><Loader2 className="h-4 w-4 animate-spin" /> Processando...</>
+                      ) : (
+                        <><BrainCircuit className="h-4 w-4" /> Importar PDF (IA)</>
+                      )}
+                    </span>
                   </Button>
                 </label>
               </div>

@@ -55,4 +55,12 @@ describe('NegociacaoIA - indicadores', () => {
     // a economia exibida e a soma das analises reais (3.500), nao um numero fixo
     expect((await screen.findAllByText(/3\.500/)).length).toBeGreaterThan(0);
   });
+
+  it('nao tem botao "Saber mais" sem destino no card de otimizacao', async () => {
+    renderPage();
+    await screen.findByText(/Otimização Avançada/i);
+
+    expect(screen.queryByRole('button', { name: /Saber mais/i })).toBeNull();
+    expect(screen.queryByRole('link', { name: /Saber mais/i })).toBeNull();
+  });
 });

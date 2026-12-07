@@ -333,6 +333,7 @@ export function SupplierChat() {
                 onMessageChange={handleMessageChange}
                 onKeyPress={handleKeyPress}
                 onSendMessage={handleSendMessage}
+                onInsertEmoji={(emoji) => setNewMessage((atual) => atual + emoji)}
               />
             </div>
           </div>

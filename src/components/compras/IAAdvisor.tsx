@@ -9,9 +9,11 @@ interface IAAdvisorProps {
     value: number;
     total: number;
   };
+  /** Filtra a lista de solicitacoes pelas pendentes de cotacao. */
+  onVerPendentes: () => void;
 }
 
-export const IAAdvisor = ({ stats }: IAAdvisorProps) => {
+export const IAAdvisor = ({ stats, onVerPendentes }: IAAdvisorProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: -20 }}
@@ -36,14 +38,16 @@ export const IAAdvisor = ({ stats }: IAAdvisorProps) => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Button variant="outline" className="bg-white/5 border-white/10 text-white font-black text-[10px] uppercase tracking-widest px-6 h-10 rounded-xl hover:bg-white/10">
-            Ver Insights
-          </Button>
-          <Button className="bg-violet-600 hover:bg-violet-500 text-white font-black text-[10px] uppercase tracking-widest px-6 h-10 rounded-xl shadow-lg shadow-violet-500/20 border-none">
-            Ação Rápida
-          </Button>
-        </div>
+        {stats.pending > 0 && (
+          <div className="flex items-center gap-3">
+            <Button
+              onClick={onVerPendentes}
+              className="bg-violet-600 hover:bg-violet-500 text-white font-black text-[10px] uppercase tracking-widest px-6 h-10 rounded-xl shadow-lg shadow-violet-500/20 border-none"
+            >
+              Ver pendentes
+            </Button>
+          </div>
+        )}
       </div>
     </motion.div>
   );

@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { 
   Sparkles, TrendingDown, TrendingUp, AlertTriangle, CheckCircle, 
   Loader2, Brain, Target, DollarSign, History, Clock,
-  ArrowRight, ShieldCheck, Zap, Info, MessageSquare, Mail, Calculator
+  ShieldCheck, Zap, Info, MessageSquare, Mail, Calculator
 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -699,9 +699,6 @@ const NegociacaoIA = () => {
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     Nossa IA analisa padrões de preços históricos e comportamento de fornecedores para garantir a melhor margem.
                   </p>
-                  <Button variant="ghost" size="sm" className="text-xs font-bold text-purple-600 hover:bg-purple-600/10">
-                    Saber mais <ArrowRight className="h-3 w-3 ml-2" />
-                  </Button>
                 </div>
               </CardContent>
             </Card>
