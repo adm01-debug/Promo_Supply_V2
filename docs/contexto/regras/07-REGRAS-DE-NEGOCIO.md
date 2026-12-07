@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1cfe62fb7d` · branch `main` · 2026-12-07 12:04 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2d31e28f95` · branch `main` · 2026-12-07 12:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -857,8 +857,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_compras_sla_metrics` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
 | `get_pedidos_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
 | `get_solicitacoes_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
-| `get_pagamentos_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
 | `get_fornecedores_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
+| `get_pagamentos_kpis` | forbidden | `supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2991,7 +2991,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (5222 testes em 466 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5226 testes em 467 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3295,7 +3295,7 @@ _nenhum item encontrado_
 | `src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx` | 5 | ChatArea — menu do contato navega de verdade · ChatArea — acao de ligar usa o telefone cadastrado · sem telefone, o botao fica desabilitado · com telefone, o botao habilita e anuncia o numero … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx` | 5 | usePedidos - exclusao guardada por checklist de recebimento · recusa excluir pedido com checklist de recebimento · bulkDelete recusa o lote inteiro quando algum pedido tem checklist · erro na contagem de checklist cancela a exclusao … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.filtrosServidor.test.tsx` | 5 | filtros de pedidos no servidor (etapa 213) · empurra status e fornecedor para a consulta · sem filtro nao acrescenta eq de status nem de fornecedor · a tela de pedidos manda os filtros para o hook … |
-| … +166 linhas — lista completa em `context.json` | | |
+| … +167 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

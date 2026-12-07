@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (411)",
+   "co-localizado (__tests__) (412)",
    "outro (58)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): KPIs de pagamentos exigem papel de leitura de pagamentos (#927)",
    "fix(banco): scan_blocking_locks e scan_temp_file_usage voltam a poder gravar alerta (#917)",
    "fix(banco): fecha escrita livre em assinatura, rate_limit_logs e geo_access_logs (#915)",
    "fix(banco): user_tenants deixa o usuario gravar so is_default (#913)",
-   "fix(banco): publica no Realtime as 5 tabelas que o front assina e nao chegam (#914)",
-   "chore(banco): remove check_escalation orfa que trava aprovacoes (#890)"
+   "fix(banco): publica no Realtime as 5 tabelas que o front assina e nao chegam (#914)"
   ]
  },
  "pr_template": null,
