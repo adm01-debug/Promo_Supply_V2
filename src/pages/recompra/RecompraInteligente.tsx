@@ -151,7 +151,8 @@ const RecompraInteligente = () => {
             preco_estimado: Math.round(avgPrice * avgQty * 100) / 100,
             frequencia_dias: avgInterval,
             proxima_compra_estimada: nextDate.toISOString().split("T")[0],
-            confianca_score: Math.min(95, 50 + sorted.length * 10),
+            // Coluna sem DDL: guarda a contagem real de compras (nao e porcentagem de confianca).
+            confianca_score: sorted.length,
             status: "sugerido",
           });
         }
@@ -275,9 +276,9 @@ const RecompraInteligente = () => {
                   <TableHead>Fornecedor</TableHead>
                   <TableHead className="text-center">Qtd Sugerida</TableHead>
                   <TableHead className="text-right">Preço Est.</TableHead>
-                  <TableHead className="text-center">Frequência</TableHead>
+                  <TableHead className="text-center">Intervalo médio</TableHead>
                   <TableHead>Próxima Compra</TableHead>
-                  <TableHead className="text-center">Confiança</TableHead>
+                  <TableHead className="text-center">Compras no histórico</TableHead>
                   <TableHead></TableHead>
                 </TableRow>
               </TableHeader>
@@ -303,8 +304,8 @@ const RecompraInteligente = () => {
                         ) : "-"}
                       </TableCell>
                       <TableCell className="text-center">
-                        <Badge variant={Number(s.confianca_score) > 70 ? "default" : "secondary"}>
-                          {Number(s.confianca_score).toFixed(0)}%
+                        <Badge variant="secondary">
+                          {Number(s.confianca_score).toFixed(0)} compras
                         </Badge>
                       </TableCell>
                       <TableCell>
