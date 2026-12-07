@@ -25,6 +25,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
+import { avisosDeBase, montarHistoricoRisco, notaCadastrada } from './supplierRiskInput';
 
 interface RiskFactor {
   category: string;
@@ -75,6 +76,7 @@ export function SupplierRiskAnalysis() {
   const [loading, setLoading] = useState(false);
   const [selectedSupplier, setSelectedSupplier] = useState<string>('');
   const [analysis, setAnalysis] = useState<RiskAnalysisResponse | null>(null);
+  const [avisos, setAvisos] = useState<string[]>([]);
 
   const { data: fornecedores = [] } = useQuery({
     queryKey: ['supplier-risk-fornecedores'],
@@ -107,26 +109,16 @@ export function SupplierRiskAnalysis() {
       if (!supplier) throw new Error('Fornecedor não encontrado');
 
       // Fetch real purchase history from pedidos
-      const { data: pedidos } = await supabase
+      const { data: pedidos, error: pedidosError } = await supabase
         .from('pedidos')
-        .select('data_emissao, valor_total, data_previsao, data_entrega')
+        .select('data_emissao, valor_total, data_previsao, data_entrega, status')
         .eq('fornecedor_id', selectedSupplier)
         .order('data_emissao', { ascending: false })
         .limit(10);
+      if (pedidosError) throw pedidosError;
 
-      const purchaseHistory = (pedidos || []).map(p => ({
-        date: p.data_emissao,
-        value: Number(p.valor_total),
-        onTime: p.data_entrega && p.data_previsao ? p.data_entrega <= p.data_previsao : true,
-        quality: Number(supplier.avaliacao || 4),
-      }));
-
-      const marketData = {
-        industryAvgDelivery: 92,
-        marketGrowth: 5.2,
-        competitorCount: fornecedores.length,
-        priceVolatility: 'medium',
-      };
+      const historico = pedidos || [];
+      const purchaseHistory = montarHistoricoRisco(historico);
 
       const { data, error } = await supabase.functions.invoke('ai-supplier-risk', {
         body: {
@@ -135,16 +127,16 @@ export function SupplierRiskAnalysis() {
             name: supplier.nome_fantasia || supplier.razao_social,
             cnpj: supplier.cnpj,
             type: supplier.tipo,
-            rating: supplier.avaliacao,
+            rating: notaCadastrada(supplier.avaliacao),
             ramos: supplier.segmento,
           },
           purchaseHistory,
-          marketData,
         },
       });
 
       if (error) throw error;
 
+      setAvisos(avisosDeBase(historico, supplier.avaliacao));
       setAnalysis(data as RiskAnalysisResponse);
       toast({
         title: 'Análise concluída',
@@ -165,6 +157,7 @@ export function SupplierRiskAnalysis() {
   const resetAnalysis = () => {
     setSelectedSupplier('');
     setAnalysis(null);
+    setAvisos([]);
   };
 
   const riskConfig = analysis ? riskLevelConfig[analysis.riskLevel] || riskLevelConfig.medium : null;
@@ -233,7 +226,7 @@ export function SupplierRiskAnalysis() {
                       <div className="flex-1">
                         <p className="font-medium">Analisando riscos...</p>
                         <p className="text-sm text-muted-foreground">
-                          A IA está avaliando dados financeiros, histórico e indicadores de mercado.
+                          A IA está avaliando o histórico de pedidos e a nota de avaliação cadastrada deste fornecedor.
                         </p>
                       </div>
                     </div>
@@ -244,6 +237,19 @@ export function SupplierRiskAnalysis() {
           ) : (
             <ScrollArea className="flex-1">
               <div className="space-y-6 pr-4">
+                {avisos.length > 0 && (
+                  <Card className="border-warning/40 bg-warning/10" role="alert">
+                    <CardContent className="pt-6 flex items-start gap-3">
+                      <AlertTriangle className="h-5 w-5 text-warning shrink-0 mt-0.5" />
+                      <div className="text-sm space-y-1">
+                        <p className="font-medium">A análise não tem base suficiente</p>
+                        {avisos.map((a) => (
+                          <p key={a} className="text-muted-foreground">{a}</p>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
                 {/* Overall Score */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <Card className={cn("col-span-1", riskConfig?.bgLight)}>
