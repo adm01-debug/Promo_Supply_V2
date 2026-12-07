@@ -65,10 +65,10 @@ export function mensagemCodigoCentroCustoJaCadastrado(codigo: string, nome?: str
 export function mensagemDuplicidadeFornecedor(error: unknown): string | null {
   if (lerErro(error).code !== '23505') return null;
   const texto = textoDoErro(error);
-  if (texto.includes('fornecedores_cnpj_key') || texto.includes('(cnpj)')) {
+  if (texto.includes('uq_fornecedores_tenant_cnpj') || /\bcnpj\)=/.test(texto)) {
     return mensagemCnpjJaCadastrado();
   }
-  if (texto.includes('fornecedores_codigo_key') || texto.includes('(codigo)')) {
+  if (texto.includes('uq_fornecedores_tenant_codigo') || /\bcodigo\)=/.test(texto)) {
     return mensagemCodigoFornecedorJaCadastrado();
   }
   return MENSAGEM_CHAVE_DUPLICADA;
