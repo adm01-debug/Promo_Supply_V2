@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a7effaed5eed8d236847db40ec7b7541c3d3793",
+  "commit": "f9c7fda267cfa0d52fefda51f254de144ee985b2",
   "branch": "main",
-  "data_commit": "2026-12-07T10:19:10Z",
+  "data_commit": "2026-12-07T10:58:10Z",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "f9c7fda",
+    "data": "2026-12-07",
+    "assunto": "fix(banco): user_tenants deixa o usuario gravar so is_default (#913)"
+   },
+   {
+    "sha": "ab0ee30",
+    "data": "2026-12-07",
+    "assunto": "fix(banco): publica no Realtime as 5 tabelas que o front assina e nao chegam (#914)"
+   },
    {
     "sha": "4a7effa",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "de0abf7",
     "data": "2026-12-07",
     "assunto": "docs(qa): classificar orfaos de hooks e libs (#947)"
-   },
-   {
-    "sha": "e9126d8",
-    "data": "2026-12-07",
-    "assunto": "fix(solicitacoes): proteger e permitir descartar o rascunho (#946)"
-   },
-   {
-    "sha": "388a4fa",
-    "data": "2026-12-07",
-    "assunto": "feat(leilao): destacar o melhor lance quando ele muda ao vivo (#945)"
    }
   ],
-  "arquivos_mudados_7d": 759,
+  "arquivos_mudados_7d": 763,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 74
+    "mudancas": 76
    },
    {
     "pasta": "src/features/layout",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 58
    },
    {
     "pasta": "src/pages/historico",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 74
+    "mudancas": 76
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 58
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2004,
+  "arquivos_total": 2008,
   "arquivos_codigo": 1284,
   "linhas_codigo": 239379,
   "rotas": 63,
@@ -334,7 +334,7 @@
   "hooks": 107,
   "edge_functions": 43,
   "tabelas": 153,
-  "migrations": 455,
+  "migrations": 457,
   "cron_jobs": 83,
   "testes": 532,
   "workflows": 15,

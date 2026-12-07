@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): user_tenants deixa o usuario gravar so is_default (#913)",
+   "fix(banco): publica no Realtime as 5 tabelas que o front assina e nao chegam (#914)",
    "chore(banco): remove check_escalation orfa que trava aprovacoes (#890)",
    "feat(saude-banco): painel de saude do banco para o admin (#886)",
-   "feat(seguranca): bloqueio de IP e de pais passam a barrar o login (#883)",
-   "feat(alertas): libera canal webhook e faz alerta em lote gerar push (#878)",
-   "feat(cambio): tela de cotação de câmbio em /admin/cambio (admin cadastra e edita) (#891)"
+   "feat(seguranca): bloqueio de IP e de pais passam a barrar o login (#883)"
   ]
  },
  "pr_template": null,
