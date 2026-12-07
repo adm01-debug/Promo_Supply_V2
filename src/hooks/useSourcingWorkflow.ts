@@ -163,6 +163,36 @@ export type AdjudicacaoInput = {
   savingEstimado?: number | null;
 };
 
+export type PropostaItemInput = {
+  /** `sourcing_event_lots.id`; `sourcing_response_items` tem UNIQUE (response_id, lot_id). */
+  lotId: string;
+  quantidade: number;
+  /** `preco_unitario` tem CHECK >= 0. */
+  precoUnitario: number;
+  prazoDias?: number | null;
+};
+
+export type RegistrarPropostaInput = {
+  /** `sourcing_invitations.id` (NOT NULL em `sourcing_responses.invitation_id`). */
+  invitationId: string;
+  fornecedorId: string;
+  itens: PropostaItemInput[];
+  /** Usado so quando o evento nao tem lotes: o total vem informado direto. */
+  totalDireto?: number | null;
+  observacoes?: string | null;
+};
+
+const arredondar2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Total da proposta = soma de preco_unitario x quantidade dos lotes (ou o total direto). */
+export function calcularTotalProposta(
+  itens: PropostaItemInput[],
+  totalDireto?: number | null,
+): number {
+  if (itens.length === 0) return arredondar2(totalDireto ?? 0);
+  return arredondar2(itens.reduce((acc, i) => acc + i.precoUnitario * i.quantidade, 0));
+}
+
 export function useSourcingWorkflow(eventId: string | null) {
   const { user, tenantId, organizationId } = useAuth();
   const queryClient = useQueryClient();
@@ -257,5 +287,89 @@ export function useSourcingWorkflow(eventId: string | null) {
     onError: (err: Error) => toast.error('Erro: ' + err.message),
   });
 
-  return { alterarStatus, adjudicar };
+  // Lado do fornecedor: nada no app gravava sourcing_responses (so SELECT), entao a
+  // adjudicacao nunca tinha o que escolher. O comprador registra aqui a proposta
+  // recebida (e-mail, telefone, portal externo) em nome do convidado.
+  const registrarProposta = useMutation({
+    mutationFn: async (input: RegistrarPropostaInput) => {
+      if (!eventId) throw new Error('Evento não identificado');
+      if (!user) throw new Error('Login necessário');
+      const total = calcularTotalProposta(input.itens, input.totalDireto);
+      if (!(total > 0)) throw new Error('Informe o valor da proposta (maior que zero)');
+      if (input.itens.some((i) => !(i.precoUnitario >= 0) || !(i.quantidade > 0))) {
+        throw new Error('Preço unitário e quantidade precisam ser válidos');
+      }
+      const tenant = resolverTenantId(tenantId, organizationId);
+
+      // UNIQUE (event_id, fornecedor_id): a segunda proposta do mesmo fornecedor falharia
+      // com erro de constraint; avisamos antes, em portugues.
+      const { data: existente, error: erroExistente } = await supabase
+        .from('sourcing_responses')
+        .select('id')
+        .eq('event_id', eventId)
+        .eq('fornecedor_id', input.fornecedorId)
+        .limit(1);
+      if (erroExistente) throw erroExistente;
+      if (existente && existente.length > 0) {
+        throw new Error('Este fornecedor já tem proposta registrada neste evento');
+      }
+
+      const agora = new Date().toISOString();
+      const { data: resposta, error: erroResposta } = await supabase
+        .from('sourcing_responses')
+        .insert({
+          event_id: eventId,
+          invitation_id: input.invitationId,
+          fornecedor_id: input.fornecedorId,
+          total_preco: total,
+          observacoes: input.observacoes?.trim() || null,
+          submitted_at: agora,
+          tenant_id: tenant,
+        })
+        .select('id')
+        .single();
+      if (erroResposta) throw erroResposta;
+      const responseId = (resposta as { id: string }).id;
+
+      if (input.itens.length > 0) {
+        const { error: erroItens } = await supabase.from('sourcing_response_items').insert(
+          input.itens.map((i) => ({
+            response_id: responseId,
+            lot_id: i.lotId,
+            preco_unitario: arredondar2(i.precoUnitario),
+            preco_total: arredondar2(i.precoUnitario * i.quantidade),
+            prazo_dias: i.prazoDias ?? null,
+            tenant_id: tenant,
+          })),
+        );
+        if (erroItens) {
+          // Sem os itens a proposta fica sem detalhe: desfaz o cabecalho para nao deixar
+          // uma resposta "fantasma" que o comprador poderia adjudicar.
+          await supabase.from('sourcing_responses').delete().eq('id', responseId);
+          throw erroItens;
+        }
+      }
+
+      const { error: erroConvite } = await supabase
+        .from('sourcing_invitations')
+        .update({ status: 'submitted' })
+        .eq('id', input.invitationId);
+      if (erroConvite) {
+        throw new Error(
+          `Proposta gravada, mas o convite não foi marcado como respondido: ${erroConvite.message}`,
+        );
+      }
+      return { id: responseId, total };
+    },
+    onSuccess: () => {
+      invalidate();
+      toast.success('Proposta registrada!');
+    },
+    onError: (err: Error) => {
+      invalidate();
+      toast.error('Erro: ' + err.message);
+    },
+  });
+
+  return { alterarStatus, adjudicar, registrarProposta };
 }
