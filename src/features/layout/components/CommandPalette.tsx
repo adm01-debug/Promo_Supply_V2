@@ -177,7 +177,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       group: "Configurações"
     },
     { id: "notificacoes", label: "Notificações", icon: Bell, action: () => navigate("/seguranca"), keywords: ["alertas", "avisos"], group: "Configurações" },
-    { id: "perfil", label: "Meu Perfil", icon: User, action: () => navigate("/seguranca"), keywords: ["conta", "usuário"], group: "Configurações" },
+    { id: "perfil", label: "Meu Perfil", icon: User, action: () => navigate("/perfil"), keywords: ["conta", "usuário"], group: "Configurações" },
     { id: "ajuda", label: "Ajuda & Suporte", icon: HelpCircle, action: () => navigate("/admin/docs"), shortcut: atalhosReais.get("Mostrar atalhos"), keywords: ["help", "faq", "documentação", "docs"], group: "Configurações" },
     { id: "sair", label: "Sair", icon: LogOut, action: () => { void signOut().then(() => navigate("/auth")); }, keywords: ["logout", "desconectar"], group: "Configurações" },
   ].map(item => ({

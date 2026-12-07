@@ -12,6 +12,7 @@
 
 | Função | Tabelas |
 |---|---|
+| `admin-usuarios` | — |
 | `ai-demand-prediction` | — |
 | `ai-negotiation` | — |
 | `ai-supplier-risk` | — |
