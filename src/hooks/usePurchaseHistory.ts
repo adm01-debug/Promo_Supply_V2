@@ -82,7 +82,9 @@ export interface SupplierHistory {
   bestDiscount: number;
   productCount: number;
   returnRate: number;
-  monthlyVolume: { month: string; value: number; orders: number }[];
+  /** `month` e o rotulo do eixo ("mar."); `monthKey` e a chave AAAA-MM que o
+   *  drill-down usa para filtrar. Sem ela o detalhamento abria sempre vazio. */
+  monthlyVolume: { month: string; monthKey: string; value: number; orders: number }[];
 }
 
 // ── Status Mapping (DB → UI) ──
@@ -374,6 +376,7 @@ export function usePurchaseHistory() {
           .sort(([a], [b]) => a.localeCompare(b))
           .map(([month, data]) => ({
             month: new Date(month + "-01").toLocaleDateString("pt-BR", { month: "short" }),
+            monthKey: month,
             value: data.value,
             orders: data.orders,
           }));

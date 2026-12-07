@@ -1,3 +1,4 @@
+import { mesDoCliqueNoGrafico } from './drilldownFilter';
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
@@ -98,13 +99,13 @@ export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSe
           </div>
           {selectedProduct.priceHistory.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-primary" />Evolução de Preço</h3>
+              <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-primary" />Evolução de Preço<span className="text-xs font-normal text-muted-foreground">(clique em um ponto para ver as compras daquele mês)</span></h3>
               <ResponsiveContainer width="100%" height={200}>
                 <LineChart
                   data={selectedProduct.priceHistory}
                   onClick={(state) => {
-                    const mes = state?.activeLabel;
-                    if (onDrilldownMonth && typeof mes === 'string' && mes) onDrilldownMonth(mes, selectedProduct.id);
+                    const mes = mesDoCliqueNoGrafico(state);
+                    if (onDrilldownMonth && mes) onDrilldownMonth(mes, selectedProduct.id);
                   }}
                 >
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
