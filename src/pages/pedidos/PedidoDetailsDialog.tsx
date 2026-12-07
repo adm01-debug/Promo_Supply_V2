@@ -20,6 +20,7 @@ import { emitHubEvent } from "@/lib/hubEvents";
 import { ProductionRoutingEngine, SourcingIntelligenceBanner } from "@/components/compras/ProductionRoutingEngine";
 import { SupplierInteractionLog, type InteracaoFornecedor } from "@/components/compras/SupplierInteractionLog";
 import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
+import { OrderPreviewModal } from "@/components/compras/OrderPreviewModal";
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pendente: { label: 'PENDENTE', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20', icon: Clock },
@@ -103,6 +104,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
   const { updateStatus } = usePedidos();
   const queryClient = useQueryClient();
   const [showRedespachoModal, setShowRedespachoModal] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
 
   const handleOpenEmail = () => {
     if (!pedido?.fornecedor?.email) {
@@ -562,6 +564,9 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
         </div>
 
         <div className="p-8 pt-0 flex justify-end gap-3">
+           <Button variant="outline" onClick={() => setShowPreview(true)} className="rounded-xl bg-white/[0.03] border-white/10 font-black text-[10px] uppercase tracking-widest hover:bg-white/10">
+             <FileText className="w-3.5 h-3.5 mr-2" /> IMPRIMIR PEDIDO
+           </Button>
            <Button variant="ghost" onClick={() => onOpenChange(false)} className="rounded-xl font-black text-[10px] uppercase tracking-widest text-zinc-500 hover:text-white hover:bg-white/5">FECHAR BRIEFING</Button>
            <Button onClick={() => setShowRedespachoModal(true)} className="rounded-xl px-8 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none font-black text-[10px] uppercase tracking-widest shadow-lg shadow-violet-500/20">AUTORIZAR REDESPACHO</Button>
         </div>
@@ -571,6 +576,11 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
         onClose={() => setShowRedespachoModal(false)}
         pedidoId={pedido.id}
         fornecedorId={pedido.fornecedor?.id}
+      />
+      <OrderPreviewModal
+        open={showPreview}
+        onOpenChange={setShowPreview}
+        pedido={pedido}
       />
     </Dialog>
   );
