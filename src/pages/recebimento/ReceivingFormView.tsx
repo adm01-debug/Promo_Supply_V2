@@ -12,6 +12,8 @@ import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn, formatCurrency } from '@/lib/utils';
 import type { PendingOrder } from "./recebimentoHelpers";
+import { ReceivingChecklistCard } from "./ReceivingChecklistCard";
+import type { ChecklistDraft } from "./recebimentoChecklist";
 
 interface ReceivingFormViewProps {
   order: PendingOrder;
@@ -31,6 +33,8 @@ interface ReceivingFormViewProps {
   isComplete: boolean;
   generateComplementary: boolean;
   onSetGenerateComplementary: (value: boolean) => void;
+  checklist: ChecklistDraft;
+  onSetChecklist: (draft: ChecklistDraft) => void;
 }
 
 export function ReceivingFormView({
@@ -38,6 +42,7 @@ export function ReceivingFormView({
   onBack, onSetReceivedQty, onSetItemNotes, onSetGeneralNote, onSave,
   totalOrdered, totalReceived, progress,
   isComplete, generateComplementary, onSetGenerateComplementary,
+  checklist, onSetChecklist,
 }: ReceivingFormViewProps) {
   const isPartial = totalReceived > 0 && !isComplete;
   return (
@@ -156,6 +161,13 @@ export function ReceivingFormView({
       </div>
 
       <Separator />
+
+      <ReceivingChecklistCard
+        pedidoId={order.id}
+        draft={checklist}
+        onChange={onSetChecklist}
+        isOnline={isOnline}
+      />
 
       <div className="space-y-2">
         <Label className="text-sm">Observações Gerais</Label>
