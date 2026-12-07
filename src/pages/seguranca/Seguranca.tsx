@@ -1,4 +1,4 @@
-import { Shield, Ban, ShieldCheck, Monitor, FileText, LogIn, Activity, Key, Settings, Lock, Fingerprint, Globe, KeyRound, Bell, GraduationCap, ShieldBan, MapPin, ShieldAlert, CalendarClock } from 'lucide-react';
+import { Shield, LockKeyhole, Ban, ShieldCheck, Monitor, FileText, LogIn, Activity, Key, Settings, Lock, Fingerprint, Globe, KeyRound, Bell, GraduationCap, ShieldBan, MapPin, ShieldAlert, CalendarClock } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -13,6 +13,7 @@ import { PasswordResetRequestsPanel } from '@/components/security/PasswordResetR
 import { ActiveSessionsPanel } from '@/components/security/ActiveSessionsPanel';
 import { SecurityLogsPanel } from '@/components/security/SecurityLogsPanel';
 import { LoginAttemptsPanel } from '@/components/security/LoginAttemptsPanel';
+import { AccountLockoutsPanel } from '@/components/security/AccountLockoutsPanel';
 import { RateLimitDashboard } from '@/components/security/RateLimitDashboard';
 import { PermissionMatrix } from '@/components/security/PermissionMatrix';
 import { SecretRotationPanel } from '@/components/security/SecretRotationPanel';
@@ -192,6 +193,12 @@ const Seguranca = () => {
               </TabsTrigger>
             </PermissionGate>
             {isAdmin && (
+              <TabsTrigger value="lockouts" className="flex items-center gap-2">
+                <LockKeyhole className="w-4 h-4" />
+                <span className="hidden sm:inline">Contas Bloqueadas</span>
+              </TabsTrigger>
+            )}
+            {isAdmin && (
               <TabsTrigger value="permissions" className="flex items-center gap-2">
                 <Lock className="w-4 h-4" />
                 <span className="hidden sm:inline">Permissões</span>
@@ -316,6 +323,11 @@ const Seguranca = () => {
           </TabsContent>
 
           {/* Login Attempts Tab */}
+          {isAdmin && (
+            <TabsContent value="lockouts">
+              <AccountLockoutsPanel />
+            </TabsContent>
+          )}
           <TabsContent value="logins">
             <LoginAttemptsPanel />
           </TabsContent>
