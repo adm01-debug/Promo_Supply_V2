@@ -13,11 +13,27 @@ export interface PendingApprovalItem {
   total_etapas: number;
   aprovadores_anteriores: string[];
   urgente: boolean;
+  /**
+   * Prioridade crua de `solicitacoes.prioridade`
+   * (`baixa | media | alta | urgente`). `urgente` continua existindo porque o
+   * filtro e o contador da tela so olham esse corte; o campo novo permite
+   * mostrar a faixa real em vez de esconder `alta` e `media`.
+   */
+  prioridade: 'baixa' | 'media' | 'alta' | 'urgente';
   escalado: boolean;
 }
 
 export type SortOption = 'prazo' | 'valor' | 'data';
 export type FilterStatus = 'all' | 'urgente' | 'escalado' | 'normal';
+
+/**
+ * `solicitacoes.prioridade` e' `text` no banco (CHECK baixa|media|alta|urgente),
+ * entao o tipo gerado nao estreita. Normaliza aqui para a UI nunca receber
+ * string solta — valor desconhecido cai em 'media'.
+ */
+export function normalizarPrioridade(valor: string | null | undefined): PendingApprovalItem['prioridade'] {
+  return valor === 'baixa' || valor === 'media' || valor === 'alta' || valor === 'urgente' ? valor : 'media';
+}
 
 export const getTimeStatus = (prazoLimite: string) => {
   const now = new Date();
