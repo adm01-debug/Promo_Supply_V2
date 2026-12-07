@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d1e9ba3610` · branch `main` · 2026-12-07 07:48 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `51ccc04b10` · branch `main` · 2026-12-07 08:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2933,7 +2933,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (5130 testes em 457 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5136 testes em 458 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3179,6 +3179,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/pendingApprovalsEstados.test.tsx` | 6 | PendingApprovalsList - falha e carga nao viram  · mostra o erro da consulta em vez de  · o botao de nova tentativa refaz as duas buscas da tela · enquanto carrega, nao afirma que nao ha nada pendente … |
 | `src/components/compras/__tests__/solicitacaoCardBotoesDestino.test.tsx` | 6 | SolicitacaoCard - todo botao de acao leva a um destino · ENTREGUE: View Details e um link para /pedidos com a solicitacao · FORNECEDOR_SELECIONADO: View abre a cotacao da solicitacao · AGUARDANDO_PAGAMENTO: View abre a cotacao da solicitacao … |
 | `src/components/fornecedores/__tests__/CategoriasDialog.test.tsx` | 6 | CategoriasDialog · cria categoria pelo formulario e limpa o campo · renomeia pela linha (Enter grava) · arquivada aparece marcada e o botao oferece reativar; ativa oferece arquivar … |
+| `src/components/molecules/__tests__/EliteFormField.test.tsx` | 6 | EliteFormField · renderiza label associado ao input · mostra a descricao quando nao ha erro · mostra o erro e esconde a descricao … |
 | `src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx` | 6 | PedidoMobileCard - cartao acessivel pelo teclado (etapa 235) · o cartao expoe papel de botao, nome e entra na tabulacao · Enter abre os detalhes · espaco abre os detalhes … |
 | `src/components/ui/indicators/__tests__/ProgressStatus.test.tsx` | 6 | ProgressStatus · mostra a porcentagem inteira de uma fracao normal · total zero nao vira NaN% · total zero com current maior tambem nao vira Infinity% … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx` | 6 | usePedidos - exclusao so em pedido pendente ou cancelado · bulkDelete manda o filtro de status junto com os ids · bulkDelete sem nenhuma linha removida falha e explica o motivo · bulkDelete parcial avisa quantos ficaram de fora e nao comemora … |
@@ -3236,8 +3237,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCatalogoPim.erro.test.ts` | 5 | buscarProdutoPorIdEstrito (etapa 169) · propaga o erro da bridge em vez de devolver null · devolve o produto e consulta a view de catalogo filtrada por pim_product_id · devolve null quando o produto nao existe na view, sem erro … |
 | `src/hooks/__tests__/useCriticalAlertsBadge.test.ts` | 5 | useCriticalAlertsBadge · consulta as tres severidades que exigem acao, HIGH incluida · alerta HIGH que chega pelo Realtime incrementa o sininho · alerta INFO nao incrementa … |
 | `src/hooks/__tests__/useDevolucoes.estoque.test.tsx` | 5 | useDevolucoes · entrada no estoque da devolucao (NEG-12 / etapa 097) · da entrada no estoque do CD escolhido quando o fornecedor recebe a devolucao · nao da entrada quando a resolucao e reposicao (o item nao volta para a empresa) · avisa em vez de sumir com a entrada quando a devolucao nao tem CD de retorno … |
-| `src/hooks/__tests__/useFornecedores.paginacao.test.tsx` | 5 | useFornecedores · paginacao (PERF-01 / etapa 211) · sem  · com  · tipo  … |
-| … +157 linhas — lista completa em `context.json` | | |
+| … +158 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

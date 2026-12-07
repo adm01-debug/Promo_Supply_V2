@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d1e9ba36107d8a8efa90373e381bb21718acdf94",
+  "commit": "51ccc04b10d3f98ba71a1b3403d5db3ef9451e6e",
   "branch": "main",
-  "data_commit": "2026-12-07T04:47:08-03:00",
+  "data_commit": "2026-12-07T04:57:12-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "51ccc04",
+    "data": "2026-12-07",
+    "assunto": "fix(molecules): borda de foco do EliteFormField volta a animar (#956)"
+   },
+   {
+    "sha": "286e13d",
+    "data": "2026-12-07",
+    "assunto": "docs(qa): segunda varredura de orfaos por simbolo exportado (#955)"
+   },
    {
     "sha": "d1e9ba3",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "8277d14",
     "data": "2026-12-07",
     "assunto": "fix(recompra): mostra compras e intervalo reais em vez de falsa confianca (#924)"
-   },
-   {
-    "sha": "acdd022",
-    "data": "2026-12-07",
-    "assunto": "fix(guided-buying-ai): usar fornecedor_categorias no contexto de fornecedores (#922)"
-   },
-   {
-    "sha": "fa59e84",
-    "data": "2026-12-07",
-    "assunto": "fix(licitacoes): exige confirmacao e protege homologada ao excluir licitacao (#921)"
    }
   ],
-  "arquivos_mudados_7d": 718,
+  "arquivos_mudados_7d": 720,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 73
+    "mudancas": 72
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 73
+    "mudancas": 72
    },
    {
     "arquivo": "AGENTS.md",
@@ -214,12 +214,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "arquivo": "src/pages/admin/alertRunbooks.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/admin/alertRunbooks.ts",
-    "mudancas": 12
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
@@ -234,7 +234,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "docs/pendencias/_indice.md",
     "mudancas": 9
    },
    {
@@ -246,7 +246,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/pendencias/_indice.md",
+    "arquivo": "bun.lock",
     "mudancas": 8
    },
    {
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1974,
-  "arquivos_codigo": 1264,
-  "linhas_codigo": 235838,
+  "arquivos_total": 1975,
+  "arquivos_codigo": 1265,
+  "linhas_codigo": 235883,
   "rotas": 60,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 152,
   "migrations": 450,
   "cron_jobs": 83,
-  "testes": 522,
+  "testes": 523,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 105
@@ -435,8 +435,8 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 353,
-   "linhas": 62985
+   "arquivos": 354,
+   "linhas": 63030
   },
   "src/features": {
    "arquivos": 117,

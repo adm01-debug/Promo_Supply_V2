@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (402)",
+   "co-localizado (__tests__) (403)",
    "outro (57)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(molecules): borda de foco do EliteFormField volta a animar (#956)",
+   "docs(qa): segunda varredura de orfaos por simbolo exportado (#955)",
    "feat(admin): painel de saude das conexoes ERP (#953)",
    "fix(ui): ProgressStatus parava de dividir por zero (#954)",
-   "fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)",
-   "feat(compras): indicador de prioridade real nas aprovacoes pendentes (#952)",
-   "feat(erp): status e sincronizacao dos conectores usam os indicadores prontos (#951)"
+   "fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)"
   ]
  },
  "pr_template": null,

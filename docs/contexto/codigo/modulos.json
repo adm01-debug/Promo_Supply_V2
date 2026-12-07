@@ -1093,8 +1093,8 @@
   {
    "modulo": "components/molecules",
    "arquivos": 2,
-   "testes": 0,
-   "linhas": 104,
+   "testes": 1,
+   "linhas": 112,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
