@@ -7,6 +7,7 @@ import { validateBody, errorResponse } from "../_shared/validation.ts";
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { getAuthUser } from "../_shared/security.ts";
+import { montarContextoFornecedores, SELECT_FORNECEDORES_CONTEXTO } from "./contexto_fornecedores.ts";
 
 const requestSchema = z.object({
   message: z.string().min(1),
@@ -68,11 +69,15 @@ serve(async (req) => {
       .eq("tenant_id", tenantId)
       .limit(20);
 
-    const { data: suppliers } = await supabaseAdmin
+    const { data: suppliersRaw, error: suppliersError } = await supabaseAdmin
       .from("fornecedores")
-      .select("razao_social, nome_fantasia, categorias_atendidas")
+      .select(SELECT_FORNECEDORES_CONTEXTO)
       .eq("tenant_id", tenantId)
       .limit(10);
+    if (suppliersError) {
+      logger.error("guided-buying-ai: falha ao ler fornecedores", { code: suppliersError.code, message: suppliersError.message });
+    }
+    const suppliers = montarContextoFornecedores(suppliersRaw as Parameters<typeof montarContextoFornecedores>[0]);
 
     // System prompt for Guided Buying
     const systemPrompt = `
@@ -85,7 +90,7 @@ serve(async (req) => {
       Instruções:
       1. Seja proativo e profissional.
       2. Se o usuário quiser comprar algo, verifique se temos no catálogo.
-      3. Se não tivermos, sugira categorias ou fornecedores que possam atender.
+      3. Se não tivermos, sugira categorias ou fornecedores que possam atender. Só cite um fornecedor para uma categoria quando ela estiver na lista "categorias" dele; sem vínculo, diga que não há fornecedor cadastrado para essa categoria, sem supor pelo nome.
       4. No final, se as informações forem suficientes, sugira criar uma "Solicitação de Compra".
       
       Formato de Resposta:
