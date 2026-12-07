@@ -69,7 +69,12 @@ export interface ActiveSession {
   created_at: string;
 }
 
-export const useSecurityLogs = () => {
+export interface UseSecurityLogsOptions {
+  /** Intervalo (ms) de atualizacao dos rate_limit_logs; pausa com a aba oculta. Omitido = sem polling. */
+  rateLimitPollMs?: number;
+}
+
+export const useSecurityLogs = ({ rateLimitPollMs }: UseSecurityLogsOptions = {}) => {
   const { user, isAdmin } = useAuth();
   const queryClient = useQueryClient();
 
@@ -136,7 +141,7 @@ export const useSecurityLogs = () => {
   });
 
   // Fetch rate limit logs (admin only)
-  const { data: rateLimitLogs, isLoading: rateLoading } = useQuery({
+  const { data: rateLimitLogs, isLoading: rateLoading, error: rateLimitError } = useQuery({
     queryKey: ['rate-limit-logs'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -149,6 +154,9 @@ export const useSecurityLogs = () => {
       return data as RateLimitLog[];
     },
     enabled: !!user && isAdmin,
+    // rate_limit_logs nao esta na publication do realtime: atualiza por polling (pausa em aba oculta).
+    refetchInterval: rateLimitPollMs,
+    refetchIntervalInBackground: false,
   });
 
   // Fetch active sessions
@@ -298,6 +306,7 @@ export const useSecurityLogs = () => {
     blockedIPs,
     ipWhitelist,
     rateLimitLogs,
+    rateLimitError,
     activeSessions,
     isLoading: logsLoading || attemptsLoading || blockedLoading || whitelistLoading || rateLoading || sessionsLoading,
     blockIP,
