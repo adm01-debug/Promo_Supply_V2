@@ -14,7 +14,12 @@ interface FornecedorModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   fornecedor?: Fornecedor | null;
-  onSave: (fornecedor: Partial<Fornecedor>) => void | Promise<unknown>;
+  onSave: (fornecedor: Partial<Fornecedor>, categoriaIds?: string[]) => void | Promise<unknown>;
+  /** Categorias ativas para o vinculo fornecedor x categoria. Sem a lista, o bloco nao aparece. */
+  categorias?: Array<{ id: string; nome: string }>;
+  /** Categorias que o fornecedor ja atende (vindas de `fornecedor_categorias`). */
+  categoriaIdsIniciais?: string[];
+  categoriasCarregando?: boolean;
 }
 
 const ramosDisponiveis = [
@@ -23,8 +28,18 @@ const ramosDisponiveis = [
   "Eletrônicos", "Chaveiros", "Brindes Ecológicos"
 ];
 
-export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: FornecedorModalProps) => {
+export const FornecedorModal = ({
+  open,
+  onOpenChange,
+  fornecedor,
+  onSave,
+  categorias,
+  categoriaIdsIniciais,
+  categoriasCarregando = false,
+}: FornecedorModalProps) => {
   const [isSaving, setIsSaving] = useState(false);
+  const [categoriaIds, setCategoriaIds] = useState<string[]>([]);
+  const categoriasChave = (categoriaIdsIniciais ?? []).join(",");
   const [formData, setFormData] = useState({
     razao_social: "",
     nome_fantasia: "",
@@ -65,6 +80,13 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
     }
   }, [fornecedor, open]);
 
+  useEffect(() => {
+    setCategoriaIds(categoriasChave ? categoriasChave.split(",") : []);
+  }, [categoriasChave, fornecedor, open]);
+
+  const alternarCategoria = (id: string) =>
+    setCategoriaIds((atuais) => (atuais.includes(id) ? atuais.filter((c) => c !== id) : [...atuais, id]));
+
   const handleAddRamo = (ramo: string) => {
     if (!formData.ramos.includes(ramo)) {
       setFormData({ ...formData, ramos: [...formData.ramos, ramo] });
@@ -87,7 +109,7 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
       vendeProduto: formData.vendeProduto || undefined,
     };
     try {
-      await onSave(dataToSave as Partial<Fornecedor>);
+      await onSave(dataToSave as Partial<Fornecedor>, categorias ? categoriaIds : undefined);
       onOpenChange(false);
     } catch {
       // Surface a fallback toast in case onSave doesn't show one.
@@ -221,6 +243,44 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
               ))}
             </div>
           </div>
+
+          {categorias && (
+            <div className="space-y-2">
+              <p id="categorias-atendidas-label" className="text-sm font-medium leading-none">Categorias atendidas</p>
+              {categorias.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  Nenhuma categoria ativa cadastrada. Crie em "Categorias" na lista de fornecedores.
+                </p>
+              ) : (
+                <div
+                  role="group"
+                  aria-labelledby="categorias-atendidas-label"
+                  aria-busy={categoriasCarregando}
+                  className="flex flex-wrap gap-2"
+                >
+                  {categorias.map((categoria) => {
+                    const marcada = categoriaIds.includes(categoria.id);
+                    return (
+                      <Button
+                        key={categoria.id}
+                        type="button"
+                        size="sm"
+                        variant={marcada ? "default" : "outline"}
+                        aria-pressed={marcada}
+                        disabled={categoriasCarregando}
+                        onClick={() => alternarCategoria(categoria.id)}
+                      >
+                        {categoria.nome}
+                      </Button>
+                    );
+                  })}
+                </div>
+              )}
+              <p className="text-xs text-muted-foreground">
+                Usadas para sugerir fornecedores ao criar uma cotação (RFx) da categoria.
+              </p>
+            </div>
+          )}
 
           <div className="space-y-2">
             <Label htmlFor="vendeProduto">Tipo de Produto *</Label>

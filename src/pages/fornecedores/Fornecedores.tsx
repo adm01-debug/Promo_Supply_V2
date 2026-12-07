@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { FornecedorModal } from "@/components/compras/FornecedorModal";
 import { FornecedorMobileCard } from "@/components/fornecedores/FornecedorMobileCard";
+import { CategoriasDialog } from "@/components/fornecedores/CategoriasDialog";
 import { AISupplierSuggestion } from "@/components/compras/AISupplierSuggestion";
 import { SupplierRiskAnalysis } from "@/components/compras/SupplierRiskAnalysis";
 import { PriceComparator } from "@/components/compras/PriceComparator";
@@ -29,9 +30,13 @@ import {
   Building2,
   Network,
   ShieldCheck,
-  Zap
+  Zap,
+  Tags
 } from "lucide-react";
 import { useFornecedores, useFornecedoresKPIs } from "@/hooks/useFornecedores";
+import { useCategorias } from "@/hooks/useCategorias";
+import { useFornecedorCategoriaIds, useSalvarFornecedorCategorias } from "@/hooks/useFornecedorCategorias";
+import { toast } from "@/lib/feedbackToast";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
@@ -71,6 +76,20 @@ const Fornecedores = () => {
     pageSize,
   });
   const { kpis } = useFornecedoresKPIs();
+  const [categoriasOpen, setCategoriasOpen] = useState(false);
+  const { categorias } = useCategorias();
+  const categoriasAtivas = useMemo(
+    () => categorias.filter((c) => c.ativo !== false).map(({ id, nome }) => ({ id, nome })),
+    [categorias],
+  );
+  const salvarCategoriasDoFornecedor = useSalvarFornecedorCategorias();
+  const { categoriaIds: categoriaIdsDoFornecedor, loading: carregandoVinculos } = useFornecedorCategoriaIds(
+    modalOpen ? selectedFornecedor?.id : null,
+  );
+
+  // Fornecedor existente cujos vinculos nao carregaram: esconde o bloco (e nao grava), senao
+  // salvar mandaria "nenhuma categoria" e apagaria os vinculos que o banco tem.
+  const vinculosIndisponiveis = !!selectedFornecedor && !carregandoVinculos && categoriaIdsDoFornecedor === undefined;
 
   useEffect(() => { setPage(1); }, [search, tipoFilter]);
 
@@ -105,11 +124,14 @@ const Fornecedores = () => {
     }
   };
 
-  const handleSaveFornecedor = async (data: Partial<LegacyFornecedor>) => {
+  const handleSaveFornecedor = async (data: Partial<LegacyFornecedor>, categoriaIds?: string[]) => {
+    // `createFornecedor` devolve o registro (ou null) e `updateFornecedor` devolve boolean;
+    // os dois ja avisam o erro do cadastro, entao so grava o vinculo se o cadastro passou.
+    let fornecedorId: string | null = null;
     if (selectedFornecedor) {
       const dbRecord = dbFornecedores.find(f => f.id === selectedFornecedor.id);
       if (dbRecord) {
-        await updateFornecedor(dbRecord.id, {
+        const ok = await updateFornecedor(dbRecord.id, {
           razao_social: data.razao_social || dbRecord.razao_social,
           nome_fantasia: data.nome_fantasia,
           cnpj: data.cnpj,
@@ -119,9 +141,10 @@ const Fornecedores = () => {
                 data.tipo === 'DISTRIBUIDORA' ? 'local' : 'nacional',
           segmento: data.ramos?.[0],
         });
+        if (ok) fornecedorId = dbRecord.id;
       }
     } else {
-      await createFornecedor({
+      const criado = await createFornecedor({
         razao_social: data.razao_social || 'Novo Fornecedor',
         nome_fantasia: data.nome_fantasia,
         cnpj: data.cnpj,
@@ -131,6 +154,17 @@ const Fornecedores = () => {
               data.tipo === 'DISTRIBUIDORA' ? 'local' : 'nacional',
         segmento: data.ramos?.[0],
       });
+      fornecedorId = criado?.id ?? null;
+    }
+    if (fornecedorId && categoriaIds) {
+      try {
+        await salvarCategoriasDoFornecedor(fornecedorId, categoriaIds);
+      } catch (err: unknown) {
+        toast.error(
+          'Fornecedor salvo, mas as categorias não foram gravadas: ' +
+            (err instanceof Error ? err.message : 'erro desconhecido'),
+        );
+      }
     }
     setModalOpen(false);
   };
@@ -164,6 +198,9 @@ const Fornecedores = () => {
 
             <div className="flex items-center gap-3">
               <AISupplierSuggestion />
+              <Button variant="outline" onClick={() => setCategoriasOpen(true)} className="h-11 px-6 rounded-xl font-black text-[10px] tracking-widest uppercase">
+                <Tags className="w-4 h-4 mr-2" /> Categorias
+              </Button>
               <EliteButton onClick={() => handleOpenModal()} className="h-11 px-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none shadow-lg shadow-violet-500/20 font-black text-[10px] tracking-widest uppercase">
                 <Plus className="w-4 h-4 mr-2" /> NOVO PARCEIRO
               </EliteButton>
@@ -387,7 +424,11 @@ const Fornecedores = () => {
         onOpenChange={setModalOpen} 
         fornecedor={selectedFornecedor}
         onSave={handleSaveFornecedor}
+        categorias={vinculosIndisponiveis ? undefined : categoriasAtivas}
+        categoriaIdsIniciais={categoriaIdsDoFornecedor}
+        categoriasCarregando={carregandoVinculos}
       />
+      <CategoriasDialog open={categoriasOpen} onOpenChange={setCategoriasOpen} />
     </ModuleErrorBoundary>
   );
 };
