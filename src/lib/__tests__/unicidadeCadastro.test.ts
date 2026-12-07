@@ -61,6 +61,27 @@ describe('unicidadeCadastro (VAL-09)', () => {
     expect(msg).toContain('CC-001');
     expect(msg).not.toContain('duplicate key');
   });
+
+  it('traduz o 23505 do indice real por empresa (tenant_id, code) com mensagem de codigo ja existente na empresa', () => {
+    const msg = mensagemDuplicidadeCentroCusto(
+      {
+        code: '23505',
+        message: 'duplicate key value violates unique constraint "uq_cost_centers_tenant_code"',
+        details: 'Key (tenant_id, code)=(11111111-1111-1111-1111-111111111111, CC-001) already exists.',
+      },
+      'CC-001',
+    );
+    expect(msg).toContain('CC-001');
+    expect(msg).toMatch(/desta empresa/i);
+    expect(msg).not.toBe(MENSAGEM_CHAVE_DUPLICADA);
+    expect(msg).not.toContain('duplicate key');
+  });
+
+  it('nao afirma que o codigo e unico no sistema inteiro', () => {
+    expect(mensagemCodigoCentroCustoJaCadastrado('CC-001', 'Marketing')).not.toMatch(/uma vez no sistema/i);
+    expect(mensagemCodigoCentroCustoJaCadastrado('CC-001')).not.toMatch(/uma vez no sistema/i);
+    expect(MENSAGEM_CHAVE_DUPLICADA).not.toMatch(/do sistema/i);
+  });
 });
 // QA J9-04: o texto antigo afirmava "Cada CNPJ so pode existir uma vez no
 // sistema". Falso: o indice unico e `uq_fornecedores_tenant_cnpj (tenant_id,

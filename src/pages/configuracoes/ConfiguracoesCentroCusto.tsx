@@ -164,17 +164,22 @@ const ConfiguracoesCentroCusto = () => {
       return;
     }
 
-    // cost_centers.code e UNIQUE global (cost_centers_code_key nao inclui a
-    // empresa): a checagem pega o duplicado visivel e o 23505 do catch cobre o
-    // de outra empresa, que a RLS esconde desta consulta.
+    // cost_centers.code e unico POR EMPRESA (uq_cost_centers_tenant_code,
+    // (tenant_id, code)), mas a RLS e por grupo: sem filtrar a empresa, o codigo de
+    // outra empresa do grupo bloquearia o cadastro sem motivo. Na edicao vale o
+    // tenant do proprio registro; sem tenant conhecido nao ha como filtrar, e o 23505
+    // do catch cobre o duplicado real. Nao usar resolverTenantId aqui: ele lanca sem
+    // empresa e quebraria a edicao.
     const codigo = form.code.trim();
+    const tenantDaChecagem = editingCC?.tenant_id ?? tenantId ?? organizationId;
     setIsSaving(true);
     try {
-      const { data: codigoExistente, error: erroChecagem } = await supabase
+      let consulta = supabase
         .from('cost_centers')
         .select('id, name')
-        .eq('code', codigo)
-        .maybeSingle();
+        .eq('code', codigo);
+      if (tenantDaChecagem) consulta = consulta.eq('tenant_id', tenantDaChecagem);
+      const { data: codigoExistente, error: erroChecagem } = await consulta.maybeSingle();
       if (erroChecagem) {
         logger.warn('Nao foi possivel checar codigo de centro de custo duplicado', { error: erroChecagem });
       } else if (codigoExistente && codigoExistente.id !== editingCC?.id) {
