@@ -420,7 +420,7 @@ const Solicitacoes = () => {
             />
           </div>
 
-          <IAAdvisor stats={stats} />
+          <IAAdvisor stats={stats} onVerPendentes={() => setStatusFilter("AGUARDANDO_COTACAO")} />
 
           <BulkPlanningConsole />
 

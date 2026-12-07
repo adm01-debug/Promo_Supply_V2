@@ -1,7 +1,6 @@
 import {
   MessageCircle,
   Send,
-  Paperclip,
   Phone,
   Video,
   Building2,
@@ -21,6 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -57,6 +57,9 @@ interface ChatContact {
   fornecedorId: string;
 }
 
+/** Emojis de uso comum em conversa de negocio; o emoji vai como texto na propria mensagem. */
+const EMOJIS_RAPIDOS = ["👍", "👎", "✅", "❌", "🙏", "👏", "😀", "🙂", "😉", "🤝", "📦", "🚚", "📅", "💰", "⏰", "⚠️"];
+
 interface ChatAreaProps {
   selectedContact: ChatContact | null;
   messages: Message[];
@@ -68,6 +71,7 @@ interface ChatAreaProps {
   onMessageChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
   onKeyPress: (e: React.KeyboardEvent) => void;
   onSendMessage: () => void;
+  onInsertEmoji: (emoji: string) => void;
 }
 
 export function ChatArea({
@@ -81,6 +85,7 @@ export function ChatArea({
   onMessageChange,
   onKeyPress,
   onSendMessage,
+  onInsertEmoji,
 }: ChatAreaProps) {
   const navigate = useNavigate();
 
@@ -273,12 +278,6 @@ export function ChatArea({
       {/* Ultra-premium Input Area */}
       <div className="p-5 border-t bg-gradient-to-t from-card to-card/90 backdrop-blur-2xl relative z-20">
         <div className="flex items-center gap-4">
-          <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-            <Button aria-label="Anexar arquivo" variant="ghost" size="icon" className="h-11 w-11 rounded-full bg-muted/40 hover:bg-primary/10 hover:text-primary transition-all shadow-inner border border-white/5">
-              <Paperclip className="w-5 h-5" />
-            </Button>
-          </motion.div>
-          
           <div className="flex-1 relative group">
             <Textarea
               placeholder="Digite sua mensagem de negócio..."
@@ -293,9 +292,30 @@ export function ChatArea({
               disabled={sendingMessage}
             />
             <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center">
-              <Button aria-label="Inserir emoji" variant="ghost" size="icon" className="h-9 w-9 rounded-full opacity-40 hover:opacity-100 hover:bg-primary/10 transition-all">
-                <Smile className="w-5 h-5" />
-              </Button>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button aria-label="Inserir emoji" variant="ghost" size="icon" className="h-9 w-9 rounded-full opacity-40 hover:opacity-100 hover:bg-primary/10 transition-all">
+                    <Smile className="w-5 h-5" />
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent align="end" className="w-56 p-2">
+                  <div className="grid grid-cols-8 gap-1">
+                    {EMOJIS_RAPIDOS.map((emoji) => (
+                      <Button
+                        key={emoji}
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Inserir ${emoji}`}
+                        className="h-7 w-7 text-base"
+                        onClick={() => onInsertEmoji(emoji)}
+                      >
+                        {emoji}
+                      </Button>
+                    ))}
+                  </div>
+                </PopoverContent>
+              </Popover>
             </div>
           </div>
 

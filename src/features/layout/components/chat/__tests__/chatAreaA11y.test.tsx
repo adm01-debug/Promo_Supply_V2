@@ -27,6 +27,7 @@ const renderArea = () =>
       onMessageChange={vi.fn()}
       onKeyPress={vi.fn()}
         onSendMessage={vi.fn()}
+        onInsertEmoji={vi.fn()}
       />
     </MemoryRouter>,
   );
@@ -47,7 +48,8 @@ describe("ChatArea - nome acess\u00edvel dos controles s\u00f3-\u00edcone", () =
   it("nomeia as a\u00e7\u00f5es do compositor de mensagem", () => {
     renderArea();
 
-    expect(screen.getByRole("button", { name: "Anexar arquivo" })).toBeInTheDocument();
+    // Sem anexo: contact_notes so guarda texto, entao o botao "Anexar arquivo" nao existe.
+    expect(screen.queryByRole("button", { name: "Anexar arquivo" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Inserir emoji" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Enviar mensagem" })).toBeInTheDocument();
   });
@@ -56,7 +58,7 @@ describe("ChatArea - nome acess\u00edvel dos controles s\u00f3-\u00edcone", () =
     renderArea();
 
     const botoes = screen.getAllByRole("button");
-    expect(botoes.length).toBeGreaterThanOrEqual(6);
+    expect(botoes.length).toBeGreaterThanOrEqual(5);
     for (const botao of botoes) {
       expect(botao).toHaveAccessibleName();
     }
