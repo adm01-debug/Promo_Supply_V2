@@ -12,7 +12,20 @@ interface Props {
   pendingItems: PendingItem[];
 }
 
+// Variação do item contra os 6 meses anteriores; null quando não há base de comparação.
+const variacaoDoItem = (drillDown: DrillDownData | null): number | null => {
+  if (!drillDown || drillDown.type === 'pending') return null;
+  const d = drillDown.data;
+  const [atual, anterior] =
+    drillDown.type === 'category' ? [d.value, d.previousValue]
+    : drillDown.type === 'supplier' ? [d.spend, d.previousSpend]
+    : [d.orders, d.previousOrders];
+  if (atual === undefined || !anterior) return null;
+  return ((atual - anterior) / anterior) * 100;
+};
+
 export const ExecutiveDrillDownModal = ({ drillDown, onClose, pendingItems = [] }: Props) => {
+  const variacao = variacaoDoItem(drillDown);
   return (
     <Dialog open={!!drillDown} onOpenChange={() => onClose()}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-2xl bg-background/95 backdrop-blur-xl border-primary/10 shadow-2xl rounded-3xl overflow-hidden p-0">
@@ -75,8 +88,8 @@ export const ExecutiveDrillDownModal = ({ drillDown, onClose, pendingItems = [] 
                 <div className="grid grid-cols-2 gap-4">
                   {[
                     { label: 'Volume Negociado', value: formatCurrency(drillDown.data.spend), icon: DollarSign },
-                    { label: 'Savings Realizados', value: formatCurrency(drillDown.data.savings), icon: TrendingUp, color: 'text-success' },
-                    { label: 'Compliance Histórico', value: `${drillDown.data.compliance}%`, icon: ShieldCheck },
+                    { label: 'Savings Realizados', value: drillDown.data.savings == null ? '—' : formatCurrency(drillDown.data.savings), icon: TrendingUp, color: 'text-success' },
+                    { label: 'Compliance Histórico', value: drillDown.data.compliance == null ? '—' : `${drillDown.data.compliance}%`, icon: ShieldCheck },
                     { label: 'Total de Pedidos', value: drillDown.data.orders, icon: Package }
                   ].map((stat, i) => (
                     <motion.div 
@@ -97,9 +110,9 @@ export const ExecutiveDrillDownModal = ({ drillDown, onClose, pendingItems = [] 
                 <div className="grid grid-cols-2 gap-4">
                   {[
                     { label: 'Produtividade', value: `${drillDown.data.orders} Pedidos`, icon: Target },
-                    { label: 'Economia Direta', value: formatCurrency(drillDown.data.savings), icon: TrendingUp, color: 'text-success' },
-                    { label: 'Ciclo Médio', value: `${drillDown.data.avgCycle} Dias`, icon: Clock },
-                    { label: 'Nível de Rigor', value: `${drillDown.data.compliance}%`, icon: ShieldCheck }
+                    { label: 'Economia Direta', value: drillDown.data.savings == null ? '—' : formatCurrency(drillDown.data.savings), icon: TrendingUp, color: 'text-success' },
+                    { label: 'Ciclo Médio', value: drillDown.data.avgCycle == null ? '—' : `${drillDown.data.avgCycle} Dias`, icon: Clock },
+                    { label: 'Nível de Rigor', value: drillDown.data.compliance == null ? '—' : `${drillDown.data.compliance}%`, icon: ShieldCheck }
                   ].map((stat, i) => (
                     <motion.div 
                       key={stat.label}
@@ -156,9 +169,15 @@ export const ExecutiveDrillDownModal = ({ drillDown, onClose, pendingItems = [] 
                 <div className="pt-4 border-t border-dashed">
                   <div className="p-4 rounded-xl bg-primary/5 border border-primary/10 flex items-start gap-3">
                     <TrendingUp className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      Esta análise considera dados históricos consolidados dos últimos 6 meses. 
-                      Tendência de crescimento projetada em <span className="text-primary font-bold">+8.4%</span> para o próximo trimestre com base no pipeline atual.
+                    <p data-testid="executivo-drilldown-variacao" className="text-xs leading-relaxed text-muted-foreground">
+                      Esta análise considera os últimos 6 meses.{' '}
+                      {variacao === null ? (
+                        'Sem dados nos 6 meses anteriores para comparar.'
+                      ) : (
+                        <>
+                          Variação de <span className="text-primary font-bold">{variacao > 0 ? '+' : ''}{variacao.toFixed(1)}%</span> frente aos 6 meses anteriores.
+                        </>
+                      )}
                     </p>
                   </div>
                 </div>
