@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d2c7b48f2c` · branch `main` · 2026-12-07 07:28 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `21d93e163e` · branch `main` · 2026-12-07 07:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2931,7 +2931,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (5112 testes em 455 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5122 testes em 456 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -2954,9 +2954,9 @@ _nenhum item encontrado_
 | `src/features/solicitacoes/schemas/__tests__/solicitacao.schemas.test.ts` | 37 | SolicitacaoStatusSchema · has exactly 7 valid status values · rejects unknown status · rejects empty string … |
 | `src/pages/cotacao/__tests__/cotacaoHelpers.test.ts` | 37 | adaptFornecedoresToLegacy · maps a basic fornecedor row correctly · returns empty array for empty input · falls back to razao_social when nome_fantasia is null … |
 | `src/pages/devolucoes/__tests__/devolucoesData.test.ts` | 37 | STATUS_MAP · has exactly 10 status keys · covers all expected status keys · every entry has a non-empty label string … |
+| `src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts` | 37 | fornecedorHelpers · adaptToLegacy · maps id correctly · uses nome_fantasia when present … |
 | `src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts` | 37 | objetoDoSnapshot · aceita objeto · recusa null, array, numero e string · acaoDaLinha … |
 | `src/components/pagamentos/__tests__/applyAdvancedFilters.test.ts` | 36 | applyAdvancedFilters — no filters · returns all items when all filters are default · returns empty array when input is empty · applyAdvancedFilters — search filter … |
-| `src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts` | 36 | fornecedorHelpers · adaptToLegacy · maps id correctly · uses nome_fantasia when present … |
 | `src/pages/compliance/__tests__/complianceHelpers.test.ts` | 33 | actionTypeLabels · has entries for warning, standard_fine, double_fine, temp_block, permanent_block · each entry has label, color, and icon · warning label is  … |
 | `src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts` | 32 | SUPPLIER_COLORS · has 6 supplier entries · all values are non-empty strings · SUPPLIER_PALETTE … |
 | `src/features/auth/schemas/__tests__/auth.schemas.test.ts` | 32 | RegimeTributarioSchema · accepts simples_nacional · accepts lucro_presumido · accepts lucro_real … |
@@ -2984,6 +2984,7 @@ _nenhum item encontrado_
 | `src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts` | 25 | validarRFx · aceita o lançamento completo e válido · cobra título e data de fechamento · recusa data de fechamento no passado … |
 | `src/types/__tests__/legacyTypes.test.ts` | 25 | getTipoLabel · returns  · returns  · returns  … |
 | `src/components/compras/delivery-calendar/__tests__/deliveryCalendarHelpers.test.ts` | 24 | statusConfig · has 4 status entries · has entry for %s · each entry has label, color, textColor, and icon … |
+| `src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts` | 24 | getTimeStatus · returns  · returns text-destructive color for overdue · returns bg-destructive bgColor for overdue … |
 | `src/components/compras/timeline/__tests__/timelineConfig.test.ts` | 24 | iconesPorEtapa · has 10 entries · includes solicitacao key · includes aprovacao key … |
 | `src/components/ui/__tests__/chartColors.test.ts` | 24 | chartPalette · has 8 color entries · covers all expected palette keys · every entry has light and dark variants … |
 | `src/hooks/__tests__/useToastReducer.test.ts` | 24 | reducer — ADD_TOAST · adds a toast to empty state · places new toast at the beginning · respects TOAST_LIMIT of 1 — oldest toast is dropped … |
@@ -3000,7 +3001,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/queryClient.test.ts` | 22 | stale-time constants · DEFAULT_STALE_TIME is 30 seconds (30_000 ms) · REFERENCE_STALE_TIME is 5 minutes (300_000 ms) · STATIC_STALE_TIME is 30 minutes (1_800_000 ms) … |
 | `src/pages/buyer/__tests__/buyerDashboardHelpers.test.ts` | 22 | COLORS · has 4 color values · all values are non-empty strings · first color is the CSS variable primary … |
 | `src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts` | 22 | mapearProdutoPim (etapa 166) · o codigo do fornecedor e o teto de linhas sao os esperados · mapeia a linha real do PIM para o produto da tela · preco vem de cost_price (compras paga o fornecedor), nunca de sale_price … |
-| `src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts` | 21 | getTimeStatus · returns  · returns text-destructive color for overdue · returns bg-destructive bgColor for overdue … |
 | `src/components/compras/price-history/__tests__/priceHistoryHelpers.test.ts` | 21 | CHART_COLORS · has 6 color entries · all entries are non-empty strings · first color uses CSS variable syntax … |
 | `src/components/compras/procurement-kpis/__tests__/deriveKpiSnapshot.test.ts` | 21 | deriveKpiSnapshot - sem dados · nao inventa valores quando o banco esta vazio · usa as metas do modulo, nao numeros fixos de tela · deriveKpiSnapshot - ROI … |
 | `src/features/auth/types/__tests__/authRoles.test.ts` | 21 | roleLabels · covers all 6 roles · has exactly 6 entries · all labels are non-empty strings … |
@@ -3177,6 +3177,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/solicitacaoCardBotoesDestino.test.tsx` | 6 | SolicitacaoCard - todo botao de acao leva a um destino · ENTREGUE: View Details e um link para /pedidos com a solicitacao · FORNECEDOR_SELECIONADO: View abre a cotacao da solicitacao · AGUARDANDO_PAGAMENTO: View abre a cotacao da solicitacao … |
 | `src/components/fornecedores/__tests__/CategoriasDialog.test.tsx` | 6 | CategoriasDialog · cria categoria pelo formulario e limpa o campo · renomeia pela linha (Enter grava) · arquivada aparece marcada e o botao oferece reativar; ativa oferece arquivar … |
 | `src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx` | 6 | PedidoMobileCard - cartao acessivel pelo teclado (etapa 235) · o cartao expoe papel de botao, nome e entra na tabulacao · Enter abre os detalhes · espaco abre os detalhes … |
+| `src/components/ui/indicators/__tests__/ProgressStatus.test.tsx` | 6 | ProgressStatus · mostra a porcentagem inteira de uma fracao normal · total zero nao vira NaN% · total zero com current maior tambem nao vira Infinity% … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx` | 6 | usePedidos - exclusao so em pedido pendente ou cancelado · bulkDelete manda o filtro de status junto com os ids · bulkDelete sem nenhuma linha removida falha e explica o motivo · bulkDelete parcial avisa quantos ficaram de fora e nao comemora … |
 | `src/hooks/__tests__/useCategorias.test.tsx` | 6 | useCategorias · cria categoria com tenant e organizacao e recusa nome repetido · renomeia e arquiva/reativa pelo UPDATE · avisa falta de permissao quando a RLS devolve 0 linhas no UPDATE … |
 | `src/hooks/__tests__/useCotacoesDevolucoes.paginacao.test.tsx` | 6 | useDevolucoes · paginacao (PERF-01 / etapa 212) · sem  · com  · useCotacoes · paginacao (PERF-01 / etapa 212) … |
@@ -3234,8 +3235,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDevolucoes.estoque.test.tsx` | 5 | useDevolucoes · entrada no estoque da devolucao (NEG-12 / etapa 097) · da entrada no estoque do CD escolhido quando o fornecedor recebe a devolucao · nao da entrada quando a resolucao e reposicao (o item nao volta para a empresa) · avisa em vez de sumir com a entrada quando a devolucao nao tem CD de retorno … |
 | `src/hooks/__tests__/useFornecedores.paginacao.test.tsx` | 5 | useFornecedores · paginacao (PERF-01 / etapa 211) · sem  · com  · tipo  … |
 | `src/hooks/__tests__/useLicitacoes.tenantFallback.test.tsx` | 5 | useLicitacoes - fallback de empresa (etapa 200 / HK-11) · carrega a lista pela empresa quando o claim tenant_id nao vem no JWT · cria licitacao sem acusar login ausente quando so a empresa esta disponivel · prefere o tenant do claim quando ele existe, mesmo com empresa definida … |
-| `src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx` | 5 | usePagamentos · bulkUpdateStatus (UI-01) · nao agenda pagamento pendente: recusa o lote e nao grava nada · agenda apenas os aprovados e reporta os bloqueados · grava a data escolhida quando o agendamento tem data … |
-| … +155 linhas — lista completa em `context.json` | | |
+| … +156 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

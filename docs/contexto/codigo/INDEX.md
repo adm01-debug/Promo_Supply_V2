@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d2c7b48f2cf46def4c19419a443083ba2a598e64` (2026-12-07T04:08:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `21d93e163ecb49e4885d92cc9bb8894474c5d242` (2026-12-07T04:28:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1184), SQL (529), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1185), SQL (529), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1971 |
-| arquivos_codigo | 1261 |
-| linhas_codigo | 235610 |
+| arquivos_total | 1972 |
+| arquivos_codigo | 1262 |
+| linhas_codigo | 235722 |
 | rotas | 60 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 152 |
 | migrations | 450 |
 | cron_jobs | 83 |
-| testes | 520 |
+| testes | 521 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 105 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (223), src/pages (99), src/features (33)
 - hooks: src/hooks (73), src/features (15), src/components (11)
 - servicos_logica: src/lib (45), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (400), outro (57), co-localizado (*.test) (52)
+- testes: co-localizado (__tests__) (401), outro (57), co-localizado (*.test) (52)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -323,7 +323,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 51 — ex.: active_sessions, approval_delegations, approval_hierarchy
 - rpcs_sem_definicao: 0
-- componentes_orfaos: 12 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/PreloadLink.tsx, src/components/molecules/EliteFormField.tsx
+- componentes_orfaos: 11 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/PreloadLink.tsx, src/components/molecules/EliteFormField.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
 - arquivos_nao_lidos_por_tamanho: 0
@@ -335,8 +335,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (77)
-- AGENTS.md (71)
+- docs/qa/05-PROGRESSO.md (74)
+- AGENTS.md (69)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
@@ -348,8 +348,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/historico/HistoricoProdutosTab.tsx (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
 - docs/pendencias/_indice.md (8)
-- package-lock.json (8)
-- package.json (8)
+- src/hooks/useApprovalWorkflow.ts (8)
+- src/pages/contratos/Contratos.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -420,6 +420,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `21d93e1` fix(ui): ProgressStatus parava de dividir por zero (#954)
+- 2026-12-07 `88bb3b2` fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)
+- 2026-12-07 `2ce5839` feat(compras): indicador de prioridade real nas aprovacoes pendentes (#952)
+- 2026-12-07 `8da0a1a` feat(erp): status e sincronizacao dos conectores usam os indicadores prontos (#951)
 - 2026-12-07 `d2c7b48` feat(auditoria): nota de conformidade no painel de SECURITY DEFINER (#950)
 - 2026-12-07 `4d3c46b` feat(compras): sugestao de fornecedor mostra o match com barra de confianca (#949)
 - 2026-12-07 `de0abf7` docs(qa): classificar orfaos de hooks e libs (#947)
@@ -431,10 +435,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `845a57a` feat(pedidos): mostra prazo de entrega com SLAStatus no detalhe do pedido (#941)
 - 2026-12-07 `dca80c5` feat(auth): liga PasswordStrengthIndicator na definicao de nova senha (#940)
 - 2026-12-07 `2de8b1b` feat(compras): liga HistoricoComprasModal e OrderPreviewModal e fecha 2 pendencias do indice (#937)
-- 2026-12-07 `0964659` fix(fornecedores): mensagem de código duplicado usa os índices reais (#939)
-- 2026-12-07 `fb65a4c` feat(cotacao): editar e excluir cotação no comparativo (#938)
-- 2026-12-07 `caaa915` feat(notificacoes): deep link de pedido, contrato e triagem + liga idsDoMesmoCaminho (#934)
-- 2026-12-07 `cc3af71` fix(centro-custo): checa codigo duplicado so dentro da empresa (#936)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

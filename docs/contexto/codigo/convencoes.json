@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (400)",
+   "co-localizado (__tests__) (401)",
    "outro (57)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(auditoria): nota de conformidade no painel de SECURITY DEFINER (#950)",
-   "feat(compras): sugestao de fornecedor mostra o match com barra de confianca (#949)",
-   "docs(qa): classificar orfaos de hooks e libs (#947)",
-   "fix(solicitacoes): proteger e permitir descartar o rascunho (#946)",
-   "feat(leilao): destacar o melhor lance quando ele muda ao vivo (#945)"
+   "fix(ui): ProgressStatus parava de dividir por zero (#954)",
+   "fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)",
+   "feat(compras): indicador de prioridade real nas aprovacoes pendentes (#952)",
+   "feat(erp): status e sincronizacao dos conectores usam os indicadores prontos (#951)",
+   "feat(auditoria): nota de conformidade no painel de SECURITY DEFINER (#950)"
   ]
  },
  "pr_template": null,

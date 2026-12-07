@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 520,
+ "total": 521,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 501
+  "unit": 502
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 400
+   "arquivos": 401
   },
   {
    "padrao": "outro",
@@ -1050,11 +1050,11 @@
   {
    "arquivo": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
    "tipo": "unit",
-   "linhas": 145,
+   "linhas": 162,
    "testa": [
     "src/components/compras/pending-approvals/pendingApprovalsData.ts"
    ],
-   "casos": 19
+   "casos": 21
   },
   {
    "arquivo": "src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts",
@@ -1272,6 +1272,15 @@
     "src/components/ui/enhanced-search-helpers.ts"
    ],
    "casos": 24
+  },
+  {
+   "arquivo": "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "src/components/ui/indicators/ProgressAndTrend.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/ui/indicators/__tests__/statusConfigs.test.ts",
@@ -3509,12 +3518,12 @@
   {
    "arquivo": "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
    "tipo": "unit",
-   "linhas": 208,
+   "linhas": 216,
    "testa": [
     "src/hooks/useFornecedores.ts",
     "src/pages/fornecedores/fornecedorHelpers.ts"
    ],
-   "casos": 31
+   "casos": 32
   },
   {
    "arquivo": "src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts",
@@ -4804,6 +4813,7 @@
   "src/components/ui/celebration-particles.tsx": 1,
   "src/components/ui/chart.tsx": 1,
   "src/components/ui/enhanced-search-helpers.ts": 1,
+  "src/components/ui/indicators/ProgressAndTrend.tsx": 1,
   "src/components/ui/indicators/StatusIndicator.tsx": 1,
   "src/components/ui/tooltip.tsx": 3,
   "src/features/aprovacoes/decidirSolicitacao.ts": 1,

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 358,
- "orfaos": 12,
+ "orfaos": 11,
  "nomes_duplicados": {
   "AnimatedCounter": [
    "src/components/animations/MotionComponents.tsx",
@@ -1346,7 +1346,7 @@
     "PendingApprovalsList"
    ],
    "export_default": null,
-   "linhas": 631,
+   "linhas": 633,
    "dominio": "components/compras",
    "hooks_locais": [
     "useApprovalNotifications",
@@ -3217,7 +3217,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -3226,13 +3226,13 @@
     "PriorityIndicator"
    ],
    "export_default": null,
-   "linhas": 66,
+   "linhas": 80,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/indicators/ProgressAndTrend.tsx",
@@ -3241,7 +3241,7 @@
     "TrendIndicator"
    ],
    "export_default": null,
-   "linhas": 93,
+   "linhas": 94,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -4461,7 +4461,7 @@
     "ERPConnections"
    ],
    "export_default": "ERPConnections",
-   "linhas": 690,
+   "linhas": 704,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth"
@@ -5401,7 +5401,7 @@
     "Fornecedores"
    ],
    "export_default": "Fornecedores",
-   "linhas": 455,
+   "linhas": 458,
    "dominio": "pages/fornecedores",
    "hooks_locais": [
     "useCategorias",

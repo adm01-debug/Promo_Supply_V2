@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d2c7b48f2cf46def4c19419a443083ba2a598e64",
+  "sha": "21d93e163ecb49e4885d92cc9bb8894474c5d242",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 07:28 UTC",
-  "files_total": 1972,
-  "code_files": 1792,
-  "code_lines": 286020,
+  "generated_at": "2026-12-07 07:39 UTC",
+  "files_total": 1973,
+  "code_files": 1793,
+  "code_lines": 286132,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "812022d929be3166",
+ "facts_hash": "7fc8f88219a7e092",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 609,
-   ".tsx": 575,
+   ".tsx": 576,
    ".sql": 529,
    ".mjs": 71,
    ".py": 5,
@@ -35673,7 +35673,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 391,
+  "components_count": 392,
   "hooks": [
    {
     "name": "useContacts",
@@ -36876,8 +36876,8 @@
   },
   {
    "module": "src/components",
-   "files": 352,
-   "lines": 62903,
+   "files": 353,
+   "lines": 62985,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -37966,7 +37966,7 @@
   {
    "module": "src/pages",
    "files": 258,
-   "lines": 53029,
+   "lines": 53059,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -68236,6 +68236,18 @@
     "name": "returns a number"
    },
    {
+    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
+    "name": "normalizarPrioridade"
+   },
+   {
+    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
+    "name": "aceita os quatro valores do CHECK de solicitacoes.prioridade"
+   },
+   {
+    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
+    "name": "cai em media para nulo, vazio ou valor fora do vocabulario"
+   },
+   {
     "file": "src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts",
     "name": "generateQuotesFromSuppliers"
    },
@@ -69786,6 +69798,30 @@
    {
     "file": "src/components/ui/__tests__/enhanced-search-helpers.test.ts",
     "name": "all keys have name and weight"
+   },
+   {
+    "file": "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx",
+    "name": "ProgressStatus"
+   },
+   {
+    "file": "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx",
+    "name": "mostra a porcentagem inteira de uma fracao normal"
+   },
+   {
+    "file": "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx",
+    "name": "total zero nao vira NaN%"
+   },
+   {
+    "file": "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx",
+    "name": "total zero com current maior tambem nao vira Infinity%"
+   },
+   {
+    "file": "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx",
+    "name": "nao passa de 100% quando current excede total"
+   },
+   {
+    "file": "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx",
+    "name": "mostra o label quando informado"
    },
    {
     "file": "src/components/ui/indicators/__tests__/statusConfigs.test.ts",
@@ -80705,7 +80741,11 @@
    },
    {
     "file": "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
-    "name": "rounds avaliacao to integer for rating"
+    "name": "preserva a fracao da avaliacao em rating"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
+    "name": "limita rating ao intervalo 0-5"
    },
    {
     "file": "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
@@ -112696,7 +112736,7 @@
   },
   "src/components/compras/PendingApprovalsList.tsx": {
    "path": "src/components/compras/PendingApprovalsList.tsx",
-   "lines": 631,
+   "lines": 633,
    "exports": [
     "const PendingApprovalsList"
    ],
@@ -115725,11 +115765,12 @@
   },
   "src/components/compras/pending-approvals/pendingApprovalsData.ts": {
    "path": "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-   "lines": 59,
+   "lines": 75,
    "exports": [
     "interface PendingApprovalItem",
     "type SortOption",
     "type FilterStatus",
+    "function normalizarPrioridade",
     "const getTimeStatus",
     "const getTimeProgress"
    ],
@@ -115796,7 +115837,7 @@
   },
   "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts": {
    "path": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-   "lines": 145,
+   "lines": 162,
    "is_test": true,
    "tests": [
     "getTimeStatus",
@@ -115819,7 +115860,10 @@
     "returns 100 when current time is past the deadline",
     "returns 0 when current time is before the start",
     "returns value between 0 and 100",
-    "returns a number"
+    "returns a number",
+    "normalizarPrioridade",
+    "aceita os quatro valores do CHECK de solicitacoes.prioridade",
+    "cai em media para nulo, vazio ou valor fora do vocabulario"
    ]
   },
   "src/components/compras/price-comparator/priceComparatorHelpers.ts": {
@@ -118532,14 +118576,14 @@
   },
   "src/components/ui/indicators/PriorityIndicator.tsx": {
    "path": "src/components/ui/indicators/PriorityIndicator.tsx",
-   "lines": 66,
+   "lines": 80,
    "exports": [
     "const PriorityIndicator"
    ]
   },
   "src/components/ui/indicators/ProgressAndTrend.tsx": {
    "path": "src/components/ui/indicators/ProgressAndTrend.tsx",
-   "lines": 93,
+   "lines": 94,
    "exports": [
     "const ProgressStatus",
     "function TrendIndicator"
@@ -118638,6 +118682,19 @@
      "value": "down",
      "kind": "compara"
     }
+   ]
+  },
+  "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx": {
+   "path": "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx",
+   "lines": 32,
+   "is_test": true,
+   "tests": [
+    "ProgressStatus",
+    "mostra a porcentagem inteira de uma fracao normal",
+    "total zero nao vira NaN%",
+    "total zero com current maior tambem nao vira Infinity%",
+    "nao passa de 100% quando current excede total",
+    "mostra o label quando informado"
    ]
   },
   "src/components/ui/indicators/__tests__/statusConfigs.test.ts": {
@@ -129806,7 +129863,7 @@
   },
   "src/pages/admin/ERPConnections.tsx": {
    "path": "src/pages/admin/ERPConnections.tsx",
-   "lines": 690,
+   "lines": 704,
    "exports": [
     "default ERPConnections"
    ],
@@ -134259,7 +134316,7 @@
   },
   "src/pages/fornecedores/Fornecedores.tsx": {
    "path": "src/pages/fornecedores/Fornecedores.tsx",
-   "lines": 455,
+   "lines": 458,
    "exports": [
     "default Fornecedores"
    ],
@@ -134305,7 +134362,7 @@
   },
   "src/pages/fornecedores/fornecedorHelpers.ts": {
    "path": "src/pages/fornecedores/fornecedorHelpers.ts",
-   "lines": 72,
+   "lines": 77,
    "exports": [
     "interface LegacyFornecedor",
     "const adaptToLegacy",
@@ -134338,7 +134395,7 @@
   },
   "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts": {
    "path": "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
-   "lines": 208,
+   "lines": 216,
    "is_test": true,
    "tests": [
     "fornecedorHelpers",
@@ -134360,7 +134417,8 @@
     "maps telefone to both telefone and whatsapp",
     "sets apiIntegrada true when integrado_api is true",
     "sets apiIntegrada false when integrado_api is null",
-    "rounds avaliacao to integer for rating",
+    "preserva a fracao da avaliacao em rating",
+    "limita rating ao intervalo 0-5",
     "defaults rating to 0 when avaliacao is null",
     "sets totalMes to 0",
     "sets ultimaCompra to dash",
@@ -147894,10 +147952,52 @@
   }
  },
  "git": {
-  "sha": "d2c7b48f2cf46def4c19419a443083ba2a598e64",
+  "sha": "21d93e163ecb49e4885d92cc9bb8894474c5d242",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "21d93e1",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ui): ProgressStatus parava de dividir por zero (#954)",
+    "files": [
+     "src/components/ui/indicators/ProgressAndTrend.tsx",
+     "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx"
+    ]
+   },
+   {
+    "sha": "88bb3b2",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)",
+    "files": [
+     "src/pages/fornecedores/Fornecedores.tsx",
+     "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
+     "src/pages/fornecedores/fornecedorHelpers.ts"
+    ]
+   },
+   {
+    "sha": "2ce5839",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(compras): indicador de prioridade real nas aprovacoes pendentes (#952)",
+    "files": [
+     "src/components/compras/PendingApprovalsList.tsx",
+     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
+     "src/components/compras/pending-approvals/pendingApprovalsData.ts",
+     "src/components/ui/indicators/PriorityIndicator.tsx"
+    ]
+   },
+   {
+    "sha": "8da0a1a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(erp): status e sincronizacao dos conectores usam os indicadores prontos (#951)",
+    "files": [
+     "src/pages/admin/ERPConnections.tsx"
+    ]
+   },
    {
     "sha": "d2c7b48",
     "date": "2026-12-07",
@@ -148222,63 +148322,6 @@
      "supabase/functions/scim-v2/log.ts",
      "supabase/functions/scim-v2/log_test.ts"
     ]
-   },
-   {
-    "sha": "86997c7",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(workflow): editor de etapas do template e cancelar instancia (#909)",
-    "files": [
-     "src/lib/__tests__/workflowEtapas.test.ts",
-     "src/lib/workflowEtapas.ts",
-     "src/pages/admin/WorkflowAdmin.tsx",
-     "src/pages/admin/WorkflowEtapasDialog.tsx",
-     "src/pages/admin/__tests__/WorkflowAdmin.cancelarInstancia.test.tsx",
-     "src/pages/admin/__tests__/WorkflowAdmin.etapas.test.tsx"
-    ]
-   },
-   {
-    "sha": "a15c845",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(dependency-health): gravar tenant_id na trilha de auditoria do snapshot (#907)",
-    "files": [
-     "supabase/functions/dependency-health/audit.test.ts",
-     "supabase/functions/dependency-health/audit.ts",
-     "supabase/functions/dependency-health/index.ts"
-    ]
-   },
-   {
-    "sha": "8917653",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(recebimento): conferência de qualidade com nota calculada no recebimento (#906)",
-    "files": [
-     "src/pages/recebimento/RecebimentoOffline.tsx",
-     "src/pages/recebimento/ReceivingChecklistCard.tsx",
-     "src/pages/recebimento/ReceivingFormView.tsx",
-     "src/pages/recebimento/__tests__/recebimentoChecklist.test.tsx",
-     "src/pages/recebimento/recebimentoChecklist.ts"
-    ]
-   },
-   {
-    "sha": "3e5afba",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(fornecedores): vincula categorias ao fornecedor e cadastra categorias (#905)",
-    "files": [
-     "src/components/compras/FornecedorModal.tsx",
-     "src/components/compras/__tests__/fornecedorModalCategorias.test.tsx",
-     "src/components/fornecedores/CategoriasDialog.tsx",
-     "src/components/fornecedores/__tests__/CategoriasDialog.test.tsx",
-     "src/hooks/__tests__/useCategorias.test.tsx",
-     "src/hooks/__tests__/useFornecedorCategorias.test.tsx",
-     "src/hooks/useCategorias.ts",
-     "src/hooks/useFornecedorCategorias.ts",
-     "src/lib/__tests__/categoriasCadastro.test.ts",
-     "src/lib/categoriasCadastro.ts",
-     "src/pages/fornecedores/Fornecedores.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -148297,6 +148340,10 @@
    [
     "src/pages/cotacao/cotacaoHelpers.ts",
     3
+   ],
+   [
+    "src/pages/fornecedores/Fornecedores.tsx",
+    2
    ],
    [
     "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
@@ -148323,10 +148370,6 @@
     2
    ],
    [
-    "src/pages/fornecedores/Fornecedores.tsx",
-    2
-   ],
-   [
     "src/lib/__tests__/unicidadeCadastro.test.ts",
     2
    ],
@@ -148339,27 +148382,27 @@
     2
    ],
    [
-    "src/components/auditoria/SecurityDefinerPanel.tsx",
+    "src/components/ui/indicators/ProgressAndTrend.tsx",
     1
    ],
    [
-    "src/components/auditoria/__tests__/securityDefinerDrift.test.ts",
+    "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx",
     1
    ],
    [
-    "src/components/auditoria/securityDefinerDrift.ts",
+    "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
     1
    ],
    [
-    "src/components/compras/AISupplierSuggestion.tsx",
+    "src/pages/fornecedores/fornecedorHelpers.ts",
     1
    ],
    [
-    "docs/qa/orfaos-hooks-lib.md",
+    "src/components/compras/PendingApprovalsList.tsx",
     1
    ],
    [
-    "src/components/compras/NovaSolicitacaoModal.tsx",
+    "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
     1
    ]
   ]

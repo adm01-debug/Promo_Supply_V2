@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d2c7b48f2cf46def4c19419a443083ba2a598e64",
+  "commit": "21d93e163ecb49e4885d92cc9bb8894474c5d242",
   "branch": "main",
-  "data_commit": "2026-12-07T04:08:15-03:00",
+  "data_commit": "2026-12-07T04:28:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "21d93e1",
+    "data": "2026-12-07",
+    "assunto": "fix(ui): ProgressStatus parava de dividir por zero (#954)"
+   },
+   {
+    "sha": "88bb3b2",
+    "data": "2026-12-07",
+    "assunto": "fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)"
+   },
+   {
+    "sha": "2ce5839",
+    "data": "2026-12-07",
+    "assunto": "feat(compras): indicador de prioridade real nas aprovacoes pendentes (#952)"
+   },
+   {
+    "sha": "8da0a1a",
+    "data": "2026-12-07",
+    "assunto": "feat(erp): status e sincronizacao dos conectores usam os indicadores prontos (#951)"
+   },
    {
     "sha": "d2c7b48",
     "data": "2026-12-07",
@@ -111,37 +131,17 @@
     "sha": "81a904d",
     "data": "2026-12-07",
     "assunto": "fix(compras): analise de risco de fornecedor usa so dado real (#920)"
-   },
-   {
-    "sha": "3b48150",
-    "data": "2026-12-07",
-    "assunto": "feat(admin): botão de manutenção de partições e runbook stale_alerts atualizado (#912)"
-   },
-   {
-    "sha": "2d22643",
-    "data": "2026-12-07",
-    "assunto": "fix(compras): troca notas, quantidade, saving e risco geopolitico inventados por dado real (#911)"
-   },
-   {
-    "sha": "02d87ab",
-    "data": "2026-12-07",
-    "assunto": "fix(cotacao): trata cotacao expirada pelo cron na tela de cotacao (#908)"
-   },
-   {
-    "sha": "36ea7d7",
-    "data": "2026-12-07",
-    "assunto": "feat(assinatura): cancelar, reenviar e vincular contrato nas solicitações de assinatura (#901)"
    }
   ],
-  "arquivos_mudados_7d": 712,
+  "arquivos_mudados_7d": 716,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 362
+    "mudancas": 365
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 89
+    "mudancas": 90
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,18 +153,18 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 77
+    "mudancas": 74
    },
    {
-    "pasta": "AGENTS.md",
-    "mudancas": 71
+    "pasta": "src/components/ui",
+    "mudancas": 72
    },
    {
     "pasta": "src/features/layout",
     "mudancas": 70
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "AGENTS.md",
     "mudancas": 69
    },
    {
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 77
+    "mudancas": 74
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 71
+    "mudancas": 69
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -250,14 +250,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/hooks/useApprovalWorkflow.ts",
     "mudancas": 8
    },
@@ -283,6 +275,14 @@
    },
    {
     "arquivo": "docs/qa/baseline-orfaos-componentes.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 7
    },
    {
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1971,
-  "arquivos_codigo": 1261,
-  "linhas_codigo": 235610,
+  "arquivos_total": 1972,
+  "arquivos_codigo": 1262,
+  "linhas_codigo": 235722,
   "rotas": 60,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
   "tabelas": 152,
   "migrations": 450,
   "cron_jobs": 83,
-  "testes": 520,
+  "testes": 521,
   "workflows": 15,
   "scripts": 52,
   "docs_md": 105
@@ -435,8 +435,8 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 352,
-   "linhas": 62903
+   "arquivos": 353,
+   "linhas": 62985
   },
   "src/features": {
    "arquivos": 117,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 258,
-   "linhas": 53029
+   "linhas": 53059
   },
   "src/routes": {
    "arquivos": 2,
@@ -645,12 +645,12 @@
    "linhas": 713
   },
   {
-   "arquivo": "src/hooks/useExecutiveDashboardData.ts",
-   "linhas": 697
+   "arquivo": "src/pages/admin/ERPConnections.tsx",
+   "linhas": 704
   },
   {
-   "arquivo": "src/pages/admin/ERPConnections.tsx",
-   "linhas": 690
+   "arquivo": "src/hooks/useExecutiveDashboardData.ts",
+   "linhas": 697
   },
   {
    "arquivo": "src/hooks/useApprovalWorkflow.ts",
@@ -799,7 +799,6 @@
    "src/components/organisms/Organism.tsx",
    "src/components/ui/chart.tsx",
    "src/components/ui/form.tsx",
-   "src/components/ui/indicators/PriorityIndicator.tsx",
    "src/components/ui/indicators/ProgressAndTrend.tsx",
    "src/components/ui/indicators/StatusIndicator.tsx",
    "src/components/ui/indicators/StepAndHealth.tsx",

@@ -458,7 +458,7 @@
    "modulo": "components/compras",
    "arquivos": 114,
    "testes": 71,
-   "linhas": 29352,
+   "linhas": 29370,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -1709,8 +1709,8 @@
   {
    "modulo": "components/ui",
    "arquivos": 60,
-   "testes": 5,
-   "linhas": 7476,
+   "testes": 6,
+   "linhas": 7491,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3800,7 +3800,7 @@
    "modulo": "pages/admin",
    "arquivos": 26,
    "testes": 18,
-   "linhas": 9095,
+   "linhas": 9109,
    "itens_menu": [
     "Dep. Health",
     "Documentação",
@@ -5324,7 +5324,7 @@
    "modulo": "pages/fornecedores",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 626,
+   "linhas": 634,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
