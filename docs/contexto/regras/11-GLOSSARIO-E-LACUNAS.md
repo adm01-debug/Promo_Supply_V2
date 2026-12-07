@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c9c7d48d14` · branch `main` · 2026-12-07 08:51 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a29a421515` · branch `main` · 2026-12-07 08:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -157,6 +157,7 @@
 | `webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `workflow_approvals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `workflow_audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `workflow_dlq` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | types.ts |
 | `workflow_edges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `workflow_instances` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `workflow_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -463,7 +464,8 @@
 - `xbz_api_cache.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 162/166 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …
+- `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- 163/167 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …
 
 ## Regras manuais presentes
 

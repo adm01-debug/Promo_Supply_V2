@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c9c7d48d14` · branch `main` · 2026-12-07 08:51 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a29a421515` · branch `main` · 2026-12-07 08:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -665,7 +665,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ip_whitelist` | `id` | PK; default gen_random_uuid() |
 | `ip_whitelist` | `ip_address` | obrigatório; único |
 | `ip_whitelist` | `created_by` | FK → users.id |
-| … +1066 linhas — lista completa em `context.json` | | |
+| … +1078 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -923,6 +923,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `signature_requests` | `status` | `expired`, `pending`, `rejected`, `signed` | `pending` |
 | `supplier_documents` | `status` | **livre (sem enum/CHECK)** |  |
 | `supplier_qualification_scores` | `qualification_status` | **livre (sem enum/CHECK)** |  |
+| `workflow_dlq` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
 

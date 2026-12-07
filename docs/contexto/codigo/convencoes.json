@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)",
    "feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil (#962)",
    "fix(spot): codigo 22 (Invalid session) passa a reautenticar (#961)",
    "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#959)",
-   "feat(aprovacoes): fila de reprocessamento passa a viver no banco (#960)",
-   "docs(pim): doc da ponte reflete o contrato real (resgate) (#958)"
+   "feat(aprovacoes): fila de reprocessamento passa a viver no banco (#960)"
   ]
  },
  "pr_template": null,

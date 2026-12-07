@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c9c7d48d14498e89e67eac69a9c9baa7bfed2a9a` (2026-12-07T05:40:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a29a421515df98b8ef55c71c295c12957139f4e3` (2026-12-07T05:56:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1986 |
 | arquivos_codigo | 1276 |
-| linhas_codigo | 238084 |
+| linhas_codigo | 238115 |
 | rotas | 62 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -45,7 +45,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 361 |
 | hooks | 107 |
 | edge_functions | 43 |
-| tabelas | 152 |
+| tabelas | 153 |
 | migrations | 450 |
 | cron_jobs | 83 |
 | testes | 528 |
@@ -340,8 +340,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - AGENTS.md (69)
-- docs/qa/05-PROGRESSO.md (66)
-- src/integrations/supabase/types.ts (17)
+- docs/qa/05-PROGRESSO.md (65)
+- src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - src/pages/admin/alertRunbooks.ts (12)
@@ -424,6 +424,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `a29a421` chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)
 - 2026-12-07 `c9c7d48` feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil (#962)
 - 2026-12-07 `5832ec3` fix(spot): codigo 22 (Invalid session) passa a reautenticar (#961)
 - 2026-12-07 `09c8b45` docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#959)
@@ -438,7 +439,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `88bb3b2` fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)
 - 2026-12-07 `2ce5839` feat(compras): indicador de prioridade real nas aprovacoes pendentes (#952)
 - 2026-12-07 `8da0a1a` feat(erp): status e sincronizacao dos conectores usam os indicadores prontos (#951)
-- 2026-12-07 `d2c7b48` feat(auditoria): nota de conformidade no painel de SECURITY DEFINER (#950)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

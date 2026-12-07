@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c9c7d48d14498e89e67eac69a9c9baa7bfed2a9a",
+  "sha": "a29a421515df98b8ef55c71c295c12957139f4e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 08:51 UTC",
+  "generated_at": "2026-12-07 08:58 UTC",
   "files_total": 1987,
   "code_files": 1807,
-  "code_lines": 288494,
+  "code_lines": 288525,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "2e7b3e3eebce9678",
+ "facts_hash": "e3c77cc9c2f799e6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -14699,6 +14699,105 @@
     "src": "src/integrations/supabase/types.ts",
     "comment": "",
     "origin": "types.ts"
+   },
+   "workflow_dlq": {
+    "columns": [
+     {
+      "name": "atualizado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "criado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "criado_por",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "erro",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "falhou_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "next_retry_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "organization_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "payload",
+      "type": "NonNullable<Json> not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "retry_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "status",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tenant_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tipo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
    }
   },
   "policies": [
@@ -22385,7 +22484,7 @@
      "v_utilizado"
     ]
    },
-   "Args": {
+   "Returns": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -22396,7 +22495,7 @@
     "raises": [],
     "tables": []
    },
-   "Returns": {
+   "Args": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -22495,6 +22594,28 @@
     "raises": [],
     "tables": []
    },
+   "scan_cache_hit_ratio": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "scan_connection_saturation": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "sla_minutos_do_job": {
     "args": "",
     "returns": "?",
@@ -22507,61 +22628,6 @@
     "tables": []
    },
    "solicitacao_retem_orcamento": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "suggest_unspsc_code": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "test_no_defaults": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "test_subselect": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "test_with_defaults": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "xbz_test_probe": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -37828,7 +37894,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 10033,
+   "lines": 10064,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -42818,6 +42884,7 @@
    "user_organizations",
    "wal_rate_snapshots",
    "workflow_audit_log",
+   "workflow_dlq",
    "workflow_tasks",
    "xbz_api_cache",
    "xbz_cores",
@@ -55167,6 +55234,66 @@
    {
     "table": "supplier_qualification_scores",
     "column": "updated_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "atualizado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "criado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "erro",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "falhou_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "next_retry_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "organization_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "payload",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "retry_count",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "status",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "tenant_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_dlq",
+    "column": "tipo",
     "rule": "obrigatório"
    }
   ],
@@ -94181,7 +94308,7 @@
      "v_utilizado"
     ]
    },
-   "Args": {
+   "Returns": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -94192,7 +94319,7 @@
     "raises": [],
     "tables": []
    },
-   "Returns": {
+   "Args": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -94291,6 +94418,28 @@
     "raises": [],
     "tables": []
    },
+   "scan_cache_hit_ratio": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "scan_connection_saturation": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "sla_minutos_do_job": {
     "args": "",
     "returns": "?",
@@ -94303,61 +94452,6 @@
     "tables": []
    },
    "solicitacao_retem_orcamento": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "suggest_unspsc_code": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "test_no_defaults": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "test_subselect": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "test_with_defaults": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "xbz_test_probe": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -95784,6 +95878,14 @@
     {
      "table": "supplier_qualification_scores",
      "column": "qualification_status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "string not null"
+    },
+    {
+     "table": "workflow_dlq",
+     "column": "status",
      "enum": "",
      "allowed": [],
      "default": "",
@@ -99506,6 +99608,13 @@
     "DELETE": [
      "authenticated: public.tenant_in_my_group(tenant_id)"
     ]
+   },
+   "workflow_dlq": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "workflow_edges": {
     "rls": "enabled",
@@ -105919,7 +106028,8 @@
    "xbz_produtos",
    "xbz_produto_fiscal",
    "supplier_documents",
-   "supplier_qualification_scores"
+   "supplier_qualification_scores",
+   "workflow_dlq"
   ],
   "tenant_missing": [],
   "tenant_cov": 0.54,
@@ -106519,6 +106629,11 @@
    "supplier_qualification_scores": [
     "created_at",
     "updated_at"
+   ],
+   "workflow_dlq": [
+    "atualizado_em",
+    "criado_em",
+    "criado_por"
    ]
   },
   "pii": [
@@ -108069,7 +108184,8 @@
    "`xbz_api_cache.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "162/166 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …"
+   "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "163/167 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …"
   ]
  },
  "manual": [],
@@ -127566,7 +127682,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9974,
+   "lines": 10005,
    "exports": [
     "type SupplierSlaConfigJson",
     "type Json",
@@ -149076,10 +149192,19 @@
   }
  },
  "git": {
-  "sha": "c9c7d48d14498e89e67eac69a9c9baa7bfed2a9a",
+  "sha": "a29a421515df98b8ef55c71c295c12957139f4e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "a29a421",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "c9c7d48",
     "date": "2026-12-07",
@@ -149409,18 +149534,6 @@
      "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
      "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx"
     ]
-   },
-   {
-    "sha": "d89c44d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): trocar realtime morto do painel de bloqueios por polling (#933)",
-    "files": [
-     "src/components/security/RateLimitDashboard.tsx",
-     "src/components/security/__tests__/RateLimitDashboard.polling.test.tsx",
-     "src/hooks/__tests__/useSecurityLogs.rateLimitPolling.test.tsx",
-     "src/hooks/useSecurityLogs.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -149469,6 +149582,10 @@
     2
    ],
    [
+    "src/integrations/supabase/types.ts",
+    1
+   ],
+   [
     "deploy_edge_functions_promo_supply.sh",
     1
    ],
@@ -149498,10 +149615,6 @@
    ],
    [
     "src/pages/admin/__tests__/usuariosAdmin.test.ts",
-    1
-   ],
-   [
-    "src/pages/admin/usuariosAdmin.ts",
     1
    ]
   ]

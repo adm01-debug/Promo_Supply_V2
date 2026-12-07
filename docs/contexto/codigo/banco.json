@@ -21489,6 +21489,34 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "workflow_dlq": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "colunas_types": {
+    "atualizado_em": "string",
+    "criado_em": "string",
+    "criado_por": "string | null",
+    "erro": "string",
+    "falhou_em": "string",
+    "id": "string",
+    "next_retry_at": "string",
+    "organization_id": "string",
+    "payload": "NonNullable<Json>",
+    "retry_count": "number",
+    "status": "string",
+    "tenant_id": "string",
+    "tipo": "string"
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "workflow_edges": {
    "colunas": {
     "condition_expression": {
