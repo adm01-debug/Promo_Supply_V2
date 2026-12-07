@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 361,
+ "total": 362,
  "orfaos": 10,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -2885,7 +2885,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 198,
+   "usado_por": 199,
    "orfao": false
   },
   {
@@ -2919,7 +2919,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 183,
+   "usado_por": 184,
    "orfao": false
   },
   {
@@ -3037,7 +3037,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 74,
+   "usado_por": 75,
    "orfao": false
   },
   {
@@ -3308,7 +3308,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 91,
+   "usado_por": 92,
    "orfao": false
   },
   {
@@ -3351,7 +3351,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 71,
+   "usado_por": 72,
    "orfao": false
   },
   {
@@ -3452,7 +3452,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 67,
+   "usado_por": 68,
    "orfao": false
   },
   {
@@ -3542,7 +3542,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 58,
+   "usado_por": 59,
    "orfao": false
   },
   {
@@ -3686,7 +3686,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 69,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -3911,7 +3911,7 @@
     "MobileSidebarTrigger"
    ],
    "export_default": null,
-   "linhas": 536,
+   "linhas": 538,
    "dominio": "features/layout",
    "hooks_locais": [
     "useAuth",
@@ -4396,6 +4396,23 @@
    ],
    "tabelas": [
     "alert_subscriptions"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/CambioCotacoes.tsx",
+   "exports": [
+    "CambioCotacoes"
+   ],
+   "export_default": "CambioCotacoes",
+   "linhas": 433,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [
+    "currencies",
+    "exchange_rates"
    ],
    "edges": [],
    "usado_por": 1,
@@ -6115,7 +6132,7 @@
     "AnimatedRoutes"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 211,
    "dominio": "routes",
    "hooks_locais": [],
    "tabelas": [],

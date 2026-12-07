@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 450,
+ "migrations": 451,
  "seeds": [],
  "avisos": [
   "67 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -6698,11 +6698,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "dashboard_filter_favorites": {
    "colunas": {
@@ -8662,6 +8662,18 @@
      "tipo": "permissive"
     },
     {
+     "nome": "exchange_rates_admin_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "exchange_rates_admin_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "exchange_rates_authenticated_read",
      "comando": "select",
      "para": "authenticated",
@@ -8698,11 +8710,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "financial_audit_logs": {
    "colunas": {
@@ -23346,6 +23358,11 @@
    "nome": "find_approval_rule",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "fx_convert",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "generate_sequential_number",

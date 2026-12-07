@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 62,
+  "urls": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 50,
-  "lazy": 83
+  "itens_menu": 51,
+  "lazy": 84
  },
  "urls": [
   {
@@ -157,6 +157,50 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/cambio",
+   "componente": "CambioCotacoes",
+   "arquivo": "src/pages/admin/CambioCotacoes.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useQuery",
+    "useQueryClient",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "currencies",
+    "exchange_rates"
+   ],
+   "rpcs": [
+    "fx_convert"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -2710,6 +2754,15 @@
    "resolve_para": "src/routes/papeisPorRota.ts"
   },
   {
+   "rotulo": "Câmbio",
+   "destino": "/admin/cambio",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/CambioCotacoes.tsx"
+  },
+  {
    "rotulo": "Dep. Health",
    "destino": "/admin/dependency-health",
    "grupo": "Admin",
@@ -3121,6 +3174,7 @@
   "Auth": "src/pages/auth/Auth.tsx",
   "BuyerPerformanceDashboard": "src/pages/buyer/BuyerPerformanceDashboard.tsx",
   "BuyerPerformancePanel": "src/components/compras/BuyerPerformancePanel.tsx",
+  "CambioCotacoes": "src/pages/admin/CambioCotacoes.tsx",
   "CatalogoProdutos": "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
   "CatalogoSpot": "src/pages/catalogo-spot/CatalogoSpot.tsx",
   "CatalogoXbz": "src/pages/catalogo-xbz/CatalogoXbz.tsx",

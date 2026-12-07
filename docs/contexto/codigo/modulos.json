@@ -2167,7 +2167,7 @@
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 15,
-   "linhas": 5500,
+   "linhas": 5502,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3802,10 +3802,11 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 29,
-   "testes": 21,
-   "linhas": 9776,
+   "arquivos": 31,
+   "testes": 23,
+   "linhas": 10268,
    "itens_menu": [
+    "Câmbio",
     "Dep. Health",
     "Documentação",
     "ERP Sync",
@@ -3820,6 +3821,7 @@
     "Workflows"
    ],
    "telas": [
+    "/admin/cambio",
     "/admin/dependency-health",
     "/admin/docs",
     "/admin/erp",
@@ -3835,7 +3837,7 @@
     "/admin/workflows"
    ],
    "rotas_http": [],
-   "componentes": 21,
+   "componentes": 22,
    "hooks_locais": [
     "useAlterarStatusProjeto",
     "useAuth",
@@ -3882,8 +3884,10 @@
     "category_strategies",
     "creditos_fornecedor",
     "cron_heartbeats",
+    "currencies",
     "erp_connections",
     "erp_sync_log",
+    "exchange_rates",
     "fiscal_events",
     "fornecedores",
     "health_scan_runs",
@@ -3916,6 +3920,7 @@
     "alerts_severity_timeseries",
     "count_legacy_storage_urls",
     "current_tenant_id",
+    "fx_convert",
     "generate_sequential_number",
     "get_fornecedores_kpis",
     "resolve_alert"
@@ -3951,8 +3956,10 @@
      "alert_subscriptions",
      "audit_logs",
      "cron_heartbeats",
+     "currencies",
      "erp_connections",
      "erp_sync_log",
+     "exchange_rates",
      "fiscal_events",
      "health_scan_runs",
      "profiles",
@@ -3978,6 +3985,7 @@
      "alerts_noisy_scanners",
      "alerts_severity_timeseries",
      "count_legacy_storage_urls",
+     "fx_convert",
      "resolve_alert"
     ]
    },
@@ -6956,7 +6964,7 @@
    "modulo": "routes",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 276,
+   "linhas": 278,
    "itens_menu": [
     "Fornec.",
     "Aprovações",
@@ -7217,6 +7225,7 @@
     "cotacoes",
     "creditos_fornecedor",
     "cron_heartbeats",
+    "currencies",
     "dashboard_filter_favorites",
     "dashboard_layouts",
     "department_budgets",
@@ -7226,6 +7235,7 @@
     "erp_sync_log",
     "estoque",
     "estoque_movimentacoes",
+    "exchange_rates",
     "financial_audit_logs",
     "fiscal_documents",
     "fiscal_events",
@@ -7319,6 +7329,7 @@
     "count_legacy_storage_urls",
     "current_tenant_id",
     "find_approval_rule",
+    "fx_convert",
     "generate_sequential_number",
     "get_compras_dashboard_metrics",
     "get_compras_sla_metrics",

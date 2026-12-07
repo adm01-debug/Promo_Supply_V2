@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a29a421515` · branch `main` · 2026-12-07 08:58 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `667de726a9` · branch `main` · 2026-12-07 09:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1472,6 +1472,8 @@ _nenhum item encontrado_
 | `warning` | type=number, min=1, max=30 | `src/features/layout/components/SLASettingsPanel.tsx` |
 | `critical` | type=number, min=1, max=30 | `src/features/layout/components/SLASettingsPanel.tsx` |
 | `interval` | type=number, min=1, max=60 | `src/features/layout/components/SLASettingsPanel.tsx` |
+| `cambio-teste-data` | type=date | `src/pages/admin/CambioCotacoes.tsx` |
+| `cambio-data` | type=date | `src/pages/admin/CambioCotacoes.tsx` |
 | `scim-de` | type=date, max=filtros.ate \|\| undefined | `src/pages/admin/ScimProvisioningLog.tsx` |
 | `scim-ate` | type=date, min=filtros.de \|\| undefined | `src/pages/admin/ScimProvisioningLog.tsx` |
 | `sv-data` | type=date | `src/pages/admin/SourcingPipelineDialogs.tsx` |
@@ -1749,9 +1751,25 @@ _nenhum item encontrado_
   ```
   if (valor === null || valor === undefined) return "—"; if (typeof valor === "boolean") return valor ? "sim" : "nao"; if (typeof valor === "object") return JSON.stringify(valor); return String(valor);
   ```
+- **converter()** — `src/pages/admin/CambioCotacoes.tsx`
+  ```
+  const valor = parseTaxa(teste.valor); if (!teste.de || !teste.para || !Number.isFinite(valor) || valor < 0) { toast.error("Informe valor, moeda de origem e moeda de destino."); return; } setConvertendo(true); setResultado(null); try { const { data, error } = await supabase.rpc("fx_convert", { _amount: valor, _from: teste.de, _to: teste.para, _date: teste.data, }); if (error) throw error; if (data === null || data === undefined) { setResultado(`Sem cotação ${teste.de} → ${teste.para} até ${format …
+  ```
 - **generateScimToken()** — `src/pages/admin/SSOConfig.tsx`
   ```
   if (!tenantId) { toast.error('Empresa não identificada'); return; } const bytes = new Uint8Array(32); crypto.getRandomValues(bytes); const token = 'scim_' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join(''); const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token)); const hash = Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join(''); const { error } = await supabase.from('sso_configurations').upsert({ tenant_id: tenantId, …
+  ```
+- **parseTaxa(texto: string)** — `src/pages/admin/cambio.ts`
+  ```
+  const limpo = texto.trim().replace(/\s/g, ""); if (!limpo) return NaN; const ponto = limpo.includes(",") ? limpo.replace(/\./g, "").replace(",", ".") : limpo; return /^\d+(\.\d+)?$/.test(ponto) ? Number(ponto) : NaN;
+  ```
+- **dataValida(iso: string)** — `src/pages/admin/cambio.ts`
+  ```
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false; const d = new Date(`${iso}T00:00:00Z`); return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === iso;
+  ```
+- **validarCotacao(f: CotacaoForm)** — `src/pages/admin/cambio.ts`
+  ```
+  if (!f.base || !f.quote) return "Escolha a moeda base e a moeda cotada."; if (normalizarMoeda(f.base) === normalizarMoeda(f.quote)) return "A moeda base e a cotada precisam ser diferentes."; const taxa = parseTaxa(f.taxa); if (!Number.isFinite(taxa) || taxa <= 0) return "Informe uma taxa maior que zero."; if (taxa >= TAXA_LIMITE_EXCLUSIVO) return "Taxa acima do limite aceito pelo banco (10 digitos inteiros)."; if (!dataValida(f.data)) return "Informe uma data valida."; return null;
   ```
 - **validarAlteracaoDePapel(args: { atorId: string; alvoId: string; papelAtual: PapelAtribuivel | null; novoPapel: PapelAtribuivel | null; totalAdmi)** — `src/pages/admin/usuariosAdmin.ts`
   ```
@@ -2094,6 +2112,8 @@ _nenhum item encontrado_
 | `ERRO_ASSINATURA_RPC` | `"PGRST202"` | `src/lib/rpcEmpresaFilter.ts` |
 | `DAY_MS` | `86_400_000` | `src/lib/sourcingAnalytics.ts` |
 | `HORAS_POR_DIA` | `24` | `src/lib/workflowSla.ts` |
+| `LIMITE_LISTA` | `200` | `src/pages/admin/CambioCotacoes.tsx` |
+| `TODOS` | `"todos"` | `src/pages/admin/CambioCotacoes.tsx` |
 | `CI_COOLDOWN_MS` | `30_000` | `src/pages/admin/DependencyHealth.tsx` |
 | `LIMITE` | `200` | `src/pages/admin/PunchOutSessionsPanel.tsx` |
 | `LIMITE_LINHAS` | `200` | `src/pages/admin/ScimProvisioningLog.tsx` |
@@ -2102,6 +2122,8 @@ _nenhum item encontrado_
 | `LIMITE_INSTANCIAS` | `100` | `src/pages/admin/WorkflowAdmin.tsx` |
 | `MARCACAO_VIOLACAO_SOD` | `"SoD Violation"` | `src/pages/admin/WorkflowAdmin.tsx` |
 | `ESPACO_Y` | `120` | `src/pages/admin/WorkflowEtapasDialog.tsx` |
+| `TAXA_LIMITE_EXCLUSIVO` | `1e10` | `src/pages/admin/cambio.ts` |
+| `FONTE_MANUAL` | `"manual"` | `src/pages/admin/cambio.ts` |
 | `HORAS_ATE_DEGRADAR` | `24` | `src/pages/admin/erpSaudeConexoes.ts` |
 | `FILTRO_TODOS` | `'todos'` | `src/pages/admin/scimProvisioningLog.ts` |
 | `VERDE` | `"#10b981"` | `src/pages/aprovacoes/aprovacoesData.ts` |
@@ -2930,7 +2952,7 @@ _nenhum item encontrado_
 | Erro ao criar orçamento | `src/hooks/useBudgetManagement.ts` |
 | Erro ao remover orçamento | `src/hooks/useBudgetManagement.ts` |
 | Já existe orçamento para este centro de custo/período | `src/hooks/useBudgetManagement.ts` |
-| … +464 linhas — lista completa em `context.json` | |
+| … +468 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2960,7 +2982,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (5191 testes em 462 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5206 testes em 464 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3143,6 +3165,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSourcingWorkflow.registrarProposta.test.tsx` | 9 | calcularTotalProposta · soma preco unitario x quantidade e arredonda a 2 casas · sem lotes usa o total direto; sem nada, zero · registrarProposta … |
 | `src/lib/__tests__/exportData.csv.test.ts` | 9 | exportToCSV — números sem formatter · inteiro sai sem casas decimais · inteiro grande usa separador de milhar pt-BR · decimal sai com vírgula e no máximo 2 casas (caso real 67.46268656716418) … |
 | `src/lib/__tests__/realtime.test.ts` | 9 | padrao antigo (controle) · supabase.channel com nome fixo quebra na segunda montagem · abrirCanalPostgres · nao reaproveita canal ja inscrito ao montar duas vezes … |
+| `src/pages/admin/__tests__/CambioCotacoes.test.tsx` | 9 | CambioCotacoes · estado vazio: sem moedas avisa e bloqueia o cadastro · estado vazio de cotacoes explica que nao ha conversao · lista cotacoes com data e taxa formatadas … |
 | `src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts` | 9 | valorHistoricoLabel · traduz o codigo de pagamento gravado como texto · junta as linhas do status logistico e nao inventa valor para vazio · rotulos … |
 | `src/pages/dashboard/__tests__/ComprasDashboard.vencimento.test.tsx` | 9 | ComprasDashboard — vencimento das urgências · roda no fuso do Brasil (pré-condição do teste) · data_necessidade  · ComprasDashboard — distribuição de SLA … |
 | `src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx` | 9 | Pedidos - falha de carga nao vira lista vazia (QA 250) · mostra o erro da consulta e o botao de nova tentativa no lugar da lista · o botao de nova tentativa chama o refetch do hook · sem erro a lista renderiza normalmente … |
@@ -3226,6 +3249,7 @@ _nenhum item encontrado_
 | `src/pages/acompanhamento/__tests__/acompanhamentoA11y.test.tsx` | 6 | Acompanhamento - filtros de SLA acessiveis pelo teclado (etapa 234) · cartao filtravel expoe papel de botao, nome e estado inicial do filtro · Enter aplica o filtro e espaco limpa de volta · cartoes que nao filtram continuam sem papel de botao … |
 | `src/pages/acompanhamento/__tests__/acompanhamentoEstados.test.tsx` | 6 | Acompanhamento - falha de carga nao vira pipeline vazio nem KPI zerado (QA 252) · mostra o erro da consulta de pedidos e um botao de nova tentativa · o botao de nova tentativa refaz a busca · erro só nas tabelas de apoio (fornecedores) tambem nao passa por lista vazia … |
 | `src/pages/admin/__tests__/WorkflowAdmin.etapas.test.tsx` | 6 | editor de etapas do template · template sem etapas: avisa que não pode ativar e adiciona o Início com tenant do template · lista etapas e conexões do banco e remove uma etapa pelo id · ativar template exige grafo válido … |
+| `src/pages/admin/__tests__/cambio.test.ts` | 6 | cambio - regras da cotacao · aceita virgula e ponto como separador decimal · form valido passa · recusa par igual, taxa zero, taxa acima de numeric(18,8) e data impossivel … |
 | `src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx` | 6 | Aprovacoes — leitura que falha nao pode virar numero (QA-095/096/099) · sem erro e sem dado, zero continua sendo zero (a operacao de fato esta vazia) · com erro e nenhuma linha, os cartoes mostram — em vez de 0 · o detalhe do erro aparece para o suporte … |
 | `src/pages/auth/__tests__/Auth.novaSenha.test.tsx` | 6 | Auth: recuperacao de senha (etapa 035 / AUT-03) · sem email digitado, nao dispara o link e explica o que falta · com email digitado, envia o link apontando para a rota de nova senha · link expirado ou invalido avisa em vez de mostrar o formulario … |
 | `src/pages/auth/__tests__/MfaDesafio.test.tsx` | 6 | MfaDesafio (passo do segundo fator no login) · codigo correto verifica no Supabase e conclui o login · codigo errado nao autentica: erro na tela e nenhum acesso liberado · errar 3 vezes encerra a sessao em vez de deixa-la meio-aberta … |
@@ -3262,9 +3286,7 @@ _nenhum item encontrado_
 | `src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx` | 5 | usePedidos - exclusao guardada por checklist de recebimento · recusa excluir pedido com checklist de recebimento · bulkDelete recusa o lote inteiro quando algum pedido tem checklist · erro na contagem de checklist cancela a exclusao … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.filtrosServidor.test.tsx` | 5 | filtros de pedidos no servidor (etapa 213) · empurra status e fornecedor para a consulta · sem filtro nao acrescenta eq de status nem de fornecedor · a tela de pedidos manda os filtros para o hook … |
 | `src/features/solicitacoes/hooks/__tests__/useNomesDeGestor.test.tsx` | 5 | useNomesDeGestor · resolve o nome do perfil por profiles.user_id · cai no e-mail quando o perfil nao tem nome nem display_name · deduplica ids, descarta vazio e nao consulta sem id … |
-| `src/hooks/__tests__/approvalAprovadores.test.ts` | 5 | resolverAprovadoresRegra · le user_id da forma gravada pela UI · le id de regra gravada por SQL/backfill · descarta entrada sem identificador e lista ausente … |
-| `src/hooks/__tests__/useApprovalHistory.test.ts` | 5 | useApprovalHistory · fetchHistory returns sorted history for a workflow · fetchHistory returns [] on error · fetchAllHistory populates allHistory state … |
-| … +162 linhas — lista completa em `context.json` | | |
+| … +164 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a29a421515` · branch `main` · 2026-12-07 08:58 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `667de726a9` · branch `main` · 2026-12-07 09:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -451,6 +451,7 @@
 |---|---|---|---|
 | /acompanhamento | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |
 | /admin | ProtectedRoute | admin | `scripts/ci/inventario-types/rotas.unit.mjs` |
+| /admin/cambio | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/dependency-health | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/docs | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
 | /admin/erp | ProtectedRoute | admin | `src/routes/AppRoutes.tsx` |
@@ -565,6 +566,8 @@ Middleware matcher (Next.js): nenhum
 | Tabela | Problema | Arquivos |
 |---|---|---|
 | `blocked_countries` | acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/security/BlockedCountriesPanel.tsx` |
+| `exchange_rates` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
+| `exchange_rates` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
 | `geo_access_logs` | acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/security/GeoAccessLogsPanel.tsx` |
 | `qualification_history` | acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/QualificationHistoryTimeline.tsx` |
 | `qualification_requirements` | acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useSupplierQualification.ts` |

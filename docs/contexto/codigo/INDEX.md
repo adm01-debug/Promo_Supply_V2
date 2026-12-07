@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a29a421515df98b8ef55c71c295c12957139f4e3` (2026-12-07T05:56:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `667de726a971aca4cf71e124ec243976a74d1b8b` (2026-12-07T09:14:44Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1199), SQL (529), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1203), SQL (531), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1986 |
-| arquivos_codigo | 1276 |
-| linhas_codigo | 238115 |
-| rotas | 62 |
+| arquivos_total | 1992 |
+| arquivos_codigo | 1280 |
+| linhas_codigo | 238816 |
+| rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
-| itens_menu | 50 |
+| itens_menu | 51 |
 | modulos | 91 |
-| componentes | 361 |
+| componentes | 362 |
 | hooks | 107 |
 | edge_functions | 43 |
 | tabelas | 153 |
-| migrations | 450 |
+| migrations | 451 |
 | cron_jobs | 83 |
-| testes | 528 |
+| testes | 530 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 105 |
 
 ## Onde ficam as coisas
-- telas: src/pages (27), src/components (1), src/routes (1)
-- componentes: src/components (223), src/pages (102), src/features (33)
+- telas: src/pages (28), src/components (1), src/routes (1)
+- componentes: src/components (223), src/pages (103), src/features (33)
 - hooks: src/hooks (73), src/features (15), src/components (11)
 - servicos_logica: src/lib (45), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (407), outro (58), co-localizado (*.test) (52)
+- testes: co-localizado (__tests__) (409), outro (58), co-localizado (*.test) (52)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -83,7 +83,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 0 | 0 | 77 | 85 | 7 | 70 |
 | lib | 0 | 0 | 45 | 75 | 9 | 57 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
-| pages/admin | 12 | 13 | 29 | 20 | 13 | 33 |
+| pages/admin | 13 | 14 | 31 | 20 | 13 | 35 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
 | pages/auth | 0 | 2 | 3 | 6 | 3 | 6 |
 | pages/catalogo-produtos | 1 | 1 | 1 | 3 | 1 | 7 |
@@ -102,7 +102,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/seguranca | 0 | 1 | 1 | 13 | 4 | 25 |
 | pages/solicitacoes | 1 | 1 | 2 | 28 | 3 | 17 |
 | pages/sourcing | 0 | 0 | 5 | 10 | 1 | 19 |
-| routes | 27 | 31 | 2 | 133 | 30 | 117 |
+| routes | 27 | 31 | 2 | 133 | 30 | 119 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
 
 ## Rotas (url → arquivo)
@@ -111,6 +111,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/__dev/xbz-network-panel` [tela] → src/pages/dev/XbzNetworkPanelHarness.tsx
 - `/*` [tela] → src/pages/NotFound.tsx
 - `/acompanhamento` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/admin/cambio` [tela] → src/pages/admin/CambioCotacoes.tsx (protegida)
 - `/admin/dependency-health` [tela] → src/pages/admin/DependencyHealth.tsx (protegida)
 - `/admin/docs` [tela] → src/pages/admin/DeveloperDocs.tsx (protegida)
 - `/admin/erp` [tela] → src/pages/admin/ERPConnections.tsx (protegida)
@@ -314,7 +315,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Permissões / papéis
 - papéis no código: admin (15), user (9), system (7), assistant (1), button (1), sem_papel (1), todos (1)
 - enums de papel: app_role: admin|coordinator|buyer|finance|viewer|supplier
-- guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 55 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha, /privacidade, /termos
+- guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 56 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha, /privacidade, /termos
 - feature flags: nenhuma
 
 ## Alertas (baseline.json → alertas)
@@ -339,8 +340,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (69)
-- docs/qa/05-PROGRESSO.md (65)
+- AGENTS.md (70)
+- docs/qa/05-PROGRESSO.md (64)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
@@ -424,6 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `667de72` feat(cambio): tela de cotação de câmbio em /admin/cambio (admin cadastra e edita) (#891)
 - 2026-12-07 `a29a421` chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)
 - 2026-12-07 `c9c7d48` feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil (#962)
 - 2026-12-07 `5832ec3` fix(spot): codigo 22 (Invalid session) passa a reautenticar (#961)
@@ -438,7 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `21d93e1` fix(ui): ProgressStatus parava de dividir por zero (#954)
 - 2026-12-07 `88bb3b2` fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)
 - 2026-12-07 `2ce5839` feat(compras): indicador de prioridade real nas aprovacoes pendentes (#952)
-- 2026-12-07 `8da0a1a` feat(erp): status e sincronizacao dos conectores usam os indicadores prontos (#951)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
