@@ -531,6 +531,8 @@
     "profiles",
     "punchout_catalogs",
     "punchout_sessions",
+    "qualification_history",
+    "supplier_documents",
     "user_roles",
     "user_tenants"
    ],

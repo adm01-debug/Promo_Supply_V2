@@ -2041,11 +2041,11 @@
   {
    "arquivo": "src/hooks/__tests__/useFornecedores.exclusao.test.tsx",
    "tipo": "unit",
-   "linhas": 110,
+   "linhas": 129,
    "testa": [
     "src/hooks/useFornecedores.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useFornecedores.kpisInvalidados.test.tsx",

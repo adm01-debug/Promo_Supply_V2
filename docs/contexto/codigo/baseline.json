@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd6f7f0500e0f39b65b2a2b61654404e4db72407",
+  "commit": "3585bb9fd4bfef50f1ba8c1cd26e6782febd66b7",
   "branch": "main",
-  "data_commit": "2026-12-07T12:14:14Z",
+  "data_commit": "2026-12-07T12:27:37Z",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3585bb9",
+    "data": "2026-12-07",
+    "assunto": "fix(compliance): FK do dossie do fornecedor deixa de ser CASCADE (#928)"
+   },
    {
     "sha": "fd6f7f0",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "88bb3b2",
     "data": "2026-12-07",
     "assunto": "fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)"
-   },
-   {
-    "sha": "2ce5839",
-    "data": "2026-12-07",
-    "assunto": "feat(compras): indicador de prioridade real nas aprovacoes pendentes (#952)"
    }
   ],
-  "arquivos_mudados_7d": 772,
+  "arquivos_mudados_7d": 775,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -145,14 +145,14 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 87
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 82
+    "mudancas": 88
    },
    {
     "pasta": "AGENTS.md",
+    "mudancas": 81
+   },
+   {
+    "pasta": "supabase/functions/_shared",
     "mudancas": 80
    },
    {
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "pasta": "src/pages/historico",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 80
+    "mudancas": 81
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -218,20 +218,20 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "docs/pendencias/_indice.md",
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 10
    },
    {
     "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/pendencias/_indice.md",
+    "mudancas": 9
    },
    {
     "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2017,
+  "arquivos_total": 2019,
   "arquivos_codigo": 1285,
-  "linhas_codigo": 239422,
+  "linhas_codigo": 239447,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -334,7 +334,7 @@
   "hooks": 107,
   "edge_functions": 43,
   "tabelas": 153,
-  "migrations": 461,
+  "migrations": 462,
   "cron_jobs": 83,
   "testes": 533,
   "workflows": 15,
@@ -444,7 +444,7 @@
   },
   "src/hooks": {
    "arquivos": 148,
-   "linhas": 24389
+   "linhas": 24414
   },
   "src/i18n": {
    "arquivos": 3,

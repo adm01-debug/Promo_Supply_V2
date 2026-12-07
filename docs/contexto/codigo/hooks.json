@@ -1517,13 +1517,15 @@
     "useFornecedores",
     "useFornecedoresKPIs"
    ],
-   "linhas": 377,
+   "linhas": 383,
    "dominio": "hooks",
    "tabelas": [
     "creditos_fornecedor",
     "fornecedores",
     "pagamentos",
-    "pedidos"
+    "pedidos",
+    "qualification_history",
+    "supplier_documents"
    ],
    "rpcs": [
     "generate_sequential_number",
