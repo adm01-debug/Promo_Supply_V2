@@ -1590,6 +1590,7 @@
    "rpcs": [
     "admin_scan_runs_sla_status",
     "check_budget_availability",
+    "check_login_access",
     "clear_login_lockout",
     "count_legacy_storage_urls",
     "current_tenant_id",
@@ -2919,6 +2920,7 @@
    "rpcs": [
     "admin_scan_runs_sla_status",
     "check_budget_availability",
+    "check_login_access",
     "clear_login_lockout",
     "count_legacy_storage_urls",
     "current_tenant_id",
@@ -3328,7 +3330,7 @@
    "modulo": "lib",
    "arquivos": 45,
    "testes": 0,
-   "linhas": 3863,
+   "linhas": 3878,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3485,6 +3487,7 @@
     "admin_scan_runs_sla_status",
     "assinar_documento",
     "check_budget_availability",
+    "check_login_access",
     "clear_login_lockout",
     "count_legacy_storage_urls",
     "current_tenant_id",
@@ -3531,6 +3534,7 @@
     "rpcs": [
      "admin_scan_runs_sla_status",
      "check_budget_availability",
+     "check_login_access",
      "clear_login_lockout",
      "count_legacy_storage_urls",
      "current_tenant_id",
@@ -4232,8 +4236,8 @@
   {
    "modulo": "pages/auth",
    "arquivos": 3,
-   "testes": 4,
-   "linhas": 847,
+   "testes": 5,
+   "linhas": 872,
    "itens_menu": [],
    "telas": [
     "/auth",
@@ -4264,12 +4268,27 @@
     "webauthn_credentials"
    ],
    "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "check_login_access",
     "clear_login_lockout",
+    "count_legacy_storage_urls",
     "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
     "get_email_lockout_status",
+    "get_fornecedores_kpis",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
     "is_account_locked",
     "log_login_attempt",
-    "record_failed_login"
+    "record_failed_login",
+    "resolve_alert"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -6703,6 +6722,7 @@
    "rpcs": [
     "admin_scan_runs_sla_status",
     "check_budget_availability",
+    "check_login_access",
     "clear_login_lockout",
     "count_legacy_storage_urls",
     "current_tenant_id",
@@ -7325,6 +7345,7 @@
     "alerts_severity_timeseries",
     "assinar_documento",
     "check_budget_availability",
+    "check_login_access",
     "clear_login_lockout",
     "count_legacy_storage_urls",
     "current_tenant_id",

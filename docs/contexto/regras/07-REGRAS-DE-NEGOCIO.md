@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `73fa56a658` · branch `main` · 2026-12-07 09:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f095976eb3` · branch `main` · 2026-12-07 10:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2531,6 +2531,7 @@ _nenhum item encontrado_
 | `and created_at > now() - interval '1 minute';` | `supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql` |
 | `v_dedup_window interval := interval '24 hours';` | `supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql` |
 | `AND a.created_at > now() - interval '7 days'` | `supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql` |
+| `VALUES ('203.0.113.8', 'Auto-blocked: Too many failed login attempts', now() + interval '1 hour', NULL)` | `supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -2982,7 +2983,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (5209 testes em 464 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5214 testes em 465 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3286,7 +3287,7 @@ _nenhum item encontrado_
 | `src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx` | 5 | usePedidos - exclusao guardada por checklist de recebimento · recusa excluir pedido com checklist de recebimento · bulkDelete recusa o lote inteiro quando algum pedido tem checklist · erro na contagem de checklist cancela a exclusao … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.filtrosServidor.test.tsx` | 5 | filtros de pedidos no servidor (etapa 213) · empurra status e fornecedor para a consulta · sem filtro nao acrescenta eq de status nem de fornecedor · a tela de pedidos manda os filtros para o hook … |
 | `src/features/solicitacoes/hooks/__tests__/useNomesDeGestor.test.tsx` | 5 | useNomesDeGestor · resolve o nome do perfil por profiles.user_id · cai no e-mail quando o perfil nao tem nome nem display_name · deduplica ids, descarta vazio e nao consulta sem id … |
-| … +164 linhas — lista completa em `context.json` | | |
+| … +165 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3528,6 +3529,7 @@ _nenhum item encontrado_
 | * Trunca uma string em no máximo `maxUnits` UTF-16 code units SEM quebrar | `src/lib/safeTruncate.ts` |
 | Handles sanitization, security validation and audit logging. | `src/lib/security.ts` |
 | validação dos formulários. `savings_tracker.actual_saving` é coluna GERADA | `src/lib/sourcingPipeline.ts` |
+| false quando o header de IP nao chegou -- a decisao nao pode barrar nada. */ | `src/lib/supabaseRpc.ts` |
 | a tela usava ids inventados ('xbz', 'stricker'...) e nenhuma regra chegava ao | `src/lib/supplierSlaRules.ts` |
 | Threshold efetivo do fornecedor: regra propria > global; null quando desativado. */ | `src/lib/supplierSlaRules.ts` |
 | frase de negocio. | `src/lib/unicidadeCadastro.ts` |
@@ -3548,6 +3550,7 @@ _nenhum item encontrado_
 | * Traduz "usuario deve ficar com o papel X" em operacoes minimas sobre as linhas | `src/pages/admin/usuariosAdmin.ts` |
 | Registra a visualização apenas para quem realmente enxerga a trilha (admin), | `src/pages/auditoria/Auditoria.tsx` |
 | Validation schemas | `src/pages/auth/Auth.tsx` |
+| do header, nao do cliente) e barra apenas bloqueio DELIBERADO -- o | `src/pages/auth/Auth.tsx` |
 | nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em | `src/pages/auth/MfaDesafio.tsx` |
 | de novo. A regra fica em `proximaQuantidadeCarrinho`, testada em separado. | `src/pages/catalogo-spot/CatalogoSpot.tsx` |
 | * Somente leitura. Mostra o espelho de pedidos que o cron spot-api-sync-orders-30min | `src/pages/catalogo-spot/SpotPedidosEspelhoPanel.tsx` |
@@ -3629,6 +3632,4 @@ _nenhum item encontrado_
 | Warning must be >= critical | `src/stores/slaSettingsStore.ts` |
 | `priority`, `action_url` e `action_label` sem nenhuma validacao (index.ts | `supabase/functions/_shared/contracts.ts` |
 | Mesma regra do gate de gravacao (`_shared/actionUrl.ts`): so caminho do app. | `supabase/functions/_shared/contracts.ts` |
-| * Registry of contracts per function name for automated testing/validation. | `supabase/functions/_shared/contracts.ts` |
-| Used for automated permission validation. | `supabase/functions/_shared/contracts.ts` |
-| … +116 linhas — lista completa em `context.json` | |
+| … +118 linhas — lista completa em `context.json` | |

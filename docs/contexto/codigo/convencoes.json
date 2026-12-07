@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (409)",
+   "co-localizado (__tests__) (410)",
    "outro (58)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(seguranca): bloqueio de IP e de pais passam a barrar o login (#883)",
    "feat(alertas): libera canal webhook e faz alerta em lote gerar push (#878)",
    "feat(cambio): tela de cotação de câmbio em /admin/cambio (admin cadastra e edita) (#891)",
    "chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)",
-   "feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil (#962)",
-   "fix(spot): codigo 22 (Invalid session) passa a reautenticar (#961)"
+   "feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil (#962)"
   ]
  },
  "pr_template": null,

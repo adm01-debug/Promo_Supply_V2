@@ -2966,6 +2966,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
+   "src/lib/supabaseRpc.ts",
    "src/lib/utils.ts",
    "src/pages/auth/AuthBranding.tsx",
    "src/pages/auth/MfaDesafio.tsx"

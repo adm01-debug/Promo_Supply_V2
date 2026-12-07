@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "73fa56a658397076a92e5461efe80d77abcb98e9",
+  "sha": "f095976eb3ce39dfdccf2f18ee7ed26fa7641ff5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 09:52 UTC",
-  "files_total": 1995,
-  "code_files": 1815,
-  "code_lines": 289421,
+  "generated_at": "2026-12-07 10:17 UTC",
+  "files_total": 1998,
+  "code_files": 1818,
+  "code_lines": 289800,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "1dde763d479f9c02",
+ "facts_hash": "f821be8f184f1672",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,8 +278,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 619,
-   ".tsx": 584,
-   ".sql": 533,
+   ".tsx": 585,
+   ".sql": 535,
    ".mjs": 71,
    ".py": 5,
    ".js": 3
@@ -27391,6 +27391,7 @@
    "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
    "supabase/migrations/20261207041000_exchange_rates_escrita_admin.sql",
    "supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql",
+   "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -27452,6 +27453,7 @@
    "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql",
    "supabase/rollbacks/20261207041000_revert_exchange_rates_escrita_admin.sql",
    "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql",
+   "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -32421,6 +32423,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "check_login_access",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_login_access",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -34847,6 +34865,13 @@
     "component": "div",
     "guard": "",
     "roles": [],
+    "file": "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx"
+   },
+   {
+    "path": "/",
+    "component": "div",
+    "guard": "",
+    "roles": [],
     "file": "src/pages/auth/__tests__/Auth.destino.test.tsx"
    },
    {
@@ -35132,6 +35157,13 @@
     "guard": "",
     "roles": [],
     "file": "src/features/auth/__tests__/ProtectedRoute.test.tsx"
+   },
+   {
+    "path": "/auth",
+    "component": "Auth",
+    "guard": "",
+    "roles": [],
+    "file": "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx"
    },
    {
     "path": "/auth",
@@ -37937,7 +37969,7 @@
   {
    "module": "src/lib",
    "files": 94,
-   "lines": 9738,
+   "lines": 9753,
    "tables": [
     "profiles"
    ],
@@ -38097,8 +38129,8 @@
   },
   {
    "module": "src/pages",
-   "files": 271,
-   "lines": 55225,
+   "files": 272,
+   "lines": 55402,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -38321,12 +38353,12 @@
     "src/pages/auth/Auth.tsx",
     "src/pages/auth/AuthBranding.tsx",
     "src/pages/auth/MfaDesafio.tsx",
+    "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx",
     "src/pages/auth/__tests__/Auth.destino.test.tsx",
     "src/pages/auth/__tests__/Auth.mfa.test.tsx",
     "src/pages/auth/__tests__/Auth.novaSenha.test.tsx",
     "src/pages/auth/__tests__/MfaDesafio.test.tsx",
-    "src/pages/buyer/BuyerComparisonView.tsx",
-    "src/pages/buyer/BuyerPerformanceDashboard.tsx"
+    "src/pages/buyer/BuyerComparisonView.tsx"
    ]
   },
   {
@@ -38716,8 +38748,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 452,
-   "lines": 44672,
+   "files": 453,
+   "lines": 44850,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38808,8 +38840,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 61,
-   "lines": 3918,
+   "files": 62,
+   "lines": 3927,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -38876,7 +38908,8 @@
     "supabase/rollbacks/20261203010000_revert_congelamento_fiscal_imutavel.sql",
     "supabase/rollbacks/20261203040000_revert_trilha_auditoria_imutavel.sql",
     "supabase/rollbacks/20261207041000_revert_exchange_rates_escrita_admin.sql",
-    "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql"
+    "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql",
+    "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql"
    ]
   },
   {
@@ -42235,6 +42268,9 @@
     "src/hooks/useBudgetManagement.ts",
     "src/lib/supabaseRpc.ts",
     "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx"
+   ],
+   "check_login_access": [
+    "src/lib/supabaseRpc.ts"
    ],
    "check_rate_limit": [
     "supabase/functions/_shared/rate_limit.ts"
@@ -47597,6 +47633,10 @@
     "text": "validação dos formulários. `savings_tracker.actual_saving` é coluna GERADA"
    },
    {
+    "file": "src/lib/supabaseRpc.ts",
+    "text": "false quando o header de IP nao chegou -- a decisao nao pode barrar nada. */"
+   },
+   {
     "file": "src/lib/supplierSlaRules.ts",
     "text": "a tela usava ids inventados ('xbz', 'stricker'...) e nenhuma regra chegava ao"
    },
@@ -47675,6 +47715,10 @@
    {
     "file": "src/pages/auth/Auth.tsx",
     "text": "Validation schemas"
+   },
+   {
+    "file": "src/pages/auth/Auth.tsx",
+    "text": "do header, nao do cliente) e barra apenas bloqueio DELIBERADO -- o"
    },
    {
     "file": "src/pages/auth/MfaDesafio.tsx",
@@ -65609,6 +65653,10 @@
     "line": "AND a.created_at > now() - interval '7 days'"
    },
    {
+    "file": "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql",
+    "line": "VALUES ('203.0.113.8', 'Auto-blocked: Too many failed login attempts', now() + interval '1 hour', NULL)"
+   },
+   {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
     "line": "DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';"
    },
@@ -79579,6 +79627,26 @@
    {
     "file": "src/pages/aprovacoes/__tests__/aprovacoesData.test.ts",
     "name": "consome as agregacoes reais nos cards e graficos"
+   },
+   {
+    "file": "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx",
+    "name": "Auth: bloqueio de IP e de pais barram o login"
+   },
+   {
+    "file": "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx",
+    "name": "IP bloqueado pelo admin nao chega a tentar a senha"
+   },
+   {
+    "file": "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx",
+    "name": "pais bloqueado mostra o motivo certo"
+   },
+   {
+    "file": "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx",
+    "name": "acesso liberado segue o login normal"
+   },
+   {
+    "file": "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx",
+    "name": "erro na consulta nao tranca o usuario legitimo (fail-open)"
    },
    {
     "file": "src/pages/auth/__tests__/Auth.destino.test.tsx",
@@ -105128,6 +105196,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "check_login_access",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_login_access",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -108095,6 +108179,13 @@
      "src/components/compras/scorecard/supplierScorecardData.ts",
      "src/hooks/useSupplierQualification.ts",
      "src/pages/portal-fornecedor/portalFornecedorData.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `check_login_access` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/lib/supabaseRpc.ts"
     ]
    },
    {
@@ -128745,7 +128836,7 @@
   },
   "src/lib/supabaseRpc.ts": {
    "path": "src/lib/supabaseRpc.ts",
-   "lines": 246,
+   "lines": 261,
    "exports": [
     "interface BudgetAvailability",
     "interface KpiMetrics",
@@ -128765,6 +128856,8 @@
     "function rpcGetPagamentosKpis",
     "function rpcFindApprovalRule",
     "function rpcGetEffectiveApprover",
+    "interface LoginAccess",
+    "function rpcCheckLoginAccess",
     "function rpcIsAccountLocked",
     "function rpcRecordFailedLogin",
     "function rpcClearLoginLockout",
@@ -128778,6 +128871,7 @@
    "rpc": [
     "admin_scan_runs_sla_status",
     "check_budget_availability",
+    "check_login_access",
     "clear_login_lockout",
     "count_legacy_storage_urls",
     "current_tenant_id",
@@ -128798,6 +128892,9 @@
    ],
    "errors": [
     ", params) as unknown as RpcResult<void>;\n}\n\nexport function rpcCountLegacyStorageUrls(supabase: SupabaseClient): RpcResult<number> {\n  return supabase.rpc("
+   ],
+   "rule_comments": [
+    "false quando o header de IP nao chegou -- a decisao nao pode barrar nada. */"
    ],
    "doc": "Strongly-typed wrappers for Supabase RPC calls (F-034). Each function is typed with the exact parameter and return shapes, eliminating the `unknown` cast that raw `.rpc()` calls produce. Call sites can migrate incrementally by importing from here instead of calling supabase.rpc() directly.",
    "calc_fns": [
@@ -132991,7 +133088,7 @@
   },
   "src/pages/auth/Auth.tsx": {
    "path": "src/pages/auth/Auth.tsx",
-   "lines": 621,
+   "lines": 646,
    "exports": [
     "const NovaSenhaPage",
     "default Auth"
@@ -133036,7 +133133,8 @@
     }
    ],
    "rule_comments": [
-    "Validation schemas"
+    "Validation schemas",
+    "do header, nao do cliente) e barra apenas bloqueio DELIBERADO -- o"
    ],
    "temporal": [
     "const timer = setTimeout(async () => { const { data } = await supabase.auth.getSession(); if (!ativo) return; setEstadoSessao(data.session ? 'ok' : 'invalida'); …"
@@ -133068,6 +133166,32 @@
    ],
    "rule_comments": [
     "nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em"
+   ]
+  },
+  "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx": {
+   "path": "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx",
+   "lines": 152,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/auth",
+     "component": "Auth",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/",
+     "component": "div",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "Auth: bloqueio de IP e de pais barram o login",
+    "IP bloqueado pelo admin nao chega a tentar a senha",
+    "pais bloqueado mostra o motivo certo",
+    "acesso liberado segue o login normal",
+    "erro na consulta nao tranca o usuario legitimo (fail-open)"
    ]
   },
   "src/pages/auth/__tests__/Auth.destino.test.tsx": {
@@ -149011,6 +149135,13 @@
    "path": "supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql",
    "lines": 45
   },
+  "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql": {
+   "path": "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql",
+   "lines": 178,
+   "temporal": [
+    "VALUES ('203.0.113.8', 'Auto-blocked: Too many failed login attempts', now() + interval '1 hour', NULL)"
+   ]
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -149350,6 +149481,10 @@
    "path": "supabase/rollbacks/20261207220000_revert_alert_subscriptions_aceita_canal_webhook.sql",
    "lines": 15
   },
+  "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql": {
+   "path": "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql",
+   "lines": 9
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -149596,10 +149731,24 @@
   }
  },
  "git": {
-  "sha": "73fa56a658397076a92e5461efe80d77abcb98e9",
+  "sha": "f095976eb3ce39dfdccf2f18ee7ed26fa7641ff5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "f095976",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): bloqueio de IP e de pais passam a barrar o login (#883)",
+    "files": [
+     "AGENTS.md",
+     "src/lib/supabaseRpc.ts",
+     "src/pages/auth/Auth.tsx",
+     "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx",
+     "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql",
+     "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql"
+    ]
+   },
    {
     "sha": "73fa56a",
     "date": "2026-12-07",
@@ -149928,20 +150077,6 @@
      "src/lib/__tests__/unicidadeCadastro.test.ts",
      "src/lib/unicidadeCadastro.ts"
     ]
-   },
-   {
-    "sha": "fb65a4c",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(cotacao): editar e excluir cotação no comparativo (#938)",
-    "files": [
-     "src/components/compras/CotacaoManualModal.tsx",
-     "src/components/compras/RankingCotacoes.tsx",
-     "src/components/compras/__tests__/cotacaoManualEdicao.test.tsx",
-     "src/pages/cotacao/Cotacao.tsx",
-     "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
-     "src/pages/cotacao/cotacaoHelpers.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -149955,6 +150090,10 @@
    ],
    [
     "AGENTS.md",
+    3
+   ],
+   [
+    "src/pages/auth/Auth.tsx",
     2
    ],
    [
@@ -149978,20 +150117,24 @@
     2
    ],
    [
-    "src/pages/cotacao/Cotacao.tsx",
-    2
-   ],
-   [
-    "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
-    2
-   ],
-   [
-    "src/pages/cotacao/cotacaoHelpers.ts",
-    2
-   ],
-   [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
     2
+   ],
+   [
+    "src/lib/supabaseRpc.ts",
+    1
+   ],
+   [
+    "src/pages/auth/__tests__/Auth.bloqueioIp.test.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261207230000_revert_bloqueio_ip_barra_login.sql",
+    1
    ],
    [
     "supabase/functions/_shared/notifications.test.ts",
@@ -150015,14 +150158,6 @@
    ],
    [
     "src/pages/admin/__tests__/CambioCotacoes.test.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/__tests__/cambio.test.ts",
-    1
-   ],
-   [
-    "src/pages/admin/cambio.ts",
     1
    ]
   ]

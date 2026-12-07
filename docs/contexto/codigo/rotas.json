@@ -1048,12 +1048,27 @@
     "webauthn_credentials"
    ],
    "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "check_login_access",
     "clear_login_lockout",
+    "count_legacy_storage_urls",
     "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
     "get_email_lockout_status",
+    "get_fornecedores_kpis",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
     "is_account_locked",
     "log_login_attempt",
-    "record_failed_login"
+    "record_failed_login",
+    "resolve_alert"
    ],
    "edges": [
     "telemetry",
@@ -1065,7 +1080,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -1119,12 +1134,27 @@
     "webauthn_credentials"
    ],
    "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "check_login_access",
     "clear_login_lockout",
+    "count_legacy_storage_urls",
     "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
     "get_email_lockout_status",
+    "get_fornecedores_kpis",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
     "is_account_locked",
     "log_login_attempt",
-    "record_failed_login"
+    "record_failed_login",
+    "resolve_alert"
    ],
    "edges": [
     "telemetry",
@@ -1136,7 +1166,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -2371,6 +2401,7 @@
    "rpcs": [
     "admin_scan_runs_sla_status",
     "check_budget_availability",
+    "check_login_access",
     "clear_login_lockout",
     "count_legacy_storage_urls",
     "current_tenant_id",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `73fa56a658397076a92e5461efe80d77abcb98e9` (2026-12-07T09:29:20Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f095976eb3ce39dfdccf2f18ee7ed26fa7641ff5` (2026-12-07T09:48:50Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1203), SQL (533), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1204), SQL (535), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1994 |
-| arquivos_codigo | 1280 |
-| linhas_codigo | 238885 |
+| arquivos_total | 1997 |
+| arquivos_codigo | 1281 |
+| linhas_codigo | 239077 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 107 |
 | edge_functions | 43 |
 | tabelas | 153 |
-| migrations | 452 |
+| migrations | 453 |
 | cron_jobs | 83 |
-| testes | 530 |
+| testes | 531 |
 | workflows | 15 |
 | scripts | 52 |
 | docs_md | 105 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (223), src/pages (103), src/features (33)
 - hooks: src/hooks (73), src/features (15), src/components (11)
 - servicos_logica: src/lib (45), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (409), outro (58), co-localizado (*.test) (52)
+- testes: co-localizado (__tests__) (410), outro (58), co-localizado (*.test) (52)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -340,8 +340,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (71)
-- docs/qa/05-PROGRESSO.md (63)
+- AGENTS.md (72)
+- docs/qa/05-PROGRESSO.md (62)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
@@ -425,6 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `f095976` feat(seguranca): bloqueio de IP e de pais passam a barrar o login (#883)
 - 2026-12-07 `73fa56a` feat(alertas): libera canal webhook e faz alerta em lote gerar push (#878)
 - 2026-12-07 `667de72` feat(cambio): tela de cotação de câmbio em /admin/cambio (admin cadastra e edita) (#891)
 - 2026-12-07 `a29a421` chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)
@@ -439,7 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `286e13d` docs(qa): segunda varredura de orfaos por simbolo exportado (#955)
 - 2026-12-07 `d1e9ba3` feat(admin): painel de saude das conexoes ERP (#953)
 - 2026-12-07 `21d93e1` fix(ui): ProgressStatus parava de dividir por zero (#954)
-- 2026-12-07 `88bb3b2` fix(fornecedores): rating de confianca deixa de arredondar a nota (#948)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

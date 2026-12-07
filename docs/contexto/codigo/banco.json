@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 452,
+ "migrations": 453,
  "seeds": [],
  "avisos": [
   "67 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -196,6 +196,7 @@
   "calculate_cotacao_scores",
   "check_budget_availability",
   "check_escalation",
+  "check_login_access",
   "check_rate_limit",
   "check_secret_rotation_due",
   "check_telemetry_alerts",
@@ -23318,6 +23319,11 @@
    "nome": "check_budget_availability",
    "definida": true,
    "usada_em": 5
+  },
+  {
+   "nome": "check_login_access",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "check_rate_limit",
