@@ -22,8 +22,13 @@ imagem). Três critérios de corte:
 
 ### Fase 0 — Reversão temporária
 
-- [ ] **PR 0.1** — revert da PR #230 (proxy de catálogo/cores/fiscalSt XBZ).
-  Bloqueada: só pode entrar depois da Fase 2 (bridge) estar no ar.
+- [x] **PR 0.1** — revert do proxy de catálogo/cores/fiscalSt da XBZ.
+      **Já estava feito** no momento desta auditoria: `xbz-proxy/index.ts:55-58`
+      registra que `catalogo`, `cores` e `fiscalSt` saíram em 02/12/2026 e que a
+      aba lê pela `external-db-bridge` desde então. A condição de desbloqueio
+      ("Fase 2 no ar") passou a valer de fato com os secrets configurados na
+      PR #892 — antes disso a ponte respondia 500 e o revert teria deixado o
+      comprador sem catálogo.
 
 ### Fase 1 — Views de compra no PIM 🔒
 
@@ -34,7 +39,19 @@ imagem). Três critérios de corte:
       personalização) no PIM. Mesmo caso da 1.1: existia, devolvia 0 linhas,
       corrigida junto. A 3ª view do mesmo autor, `v_compras_precos_variante`
       (62 colunas, sem uso no front ainda), recebeu a mesma correção.
-- [ ] **PR 1.3** — backfill de `supplier_external_id` no PIM. Medido em
+- [x] **PR 1.3** — backfill de `supplier_external_id` no PIM. **Entregue na PR
+      [#4555](https://github.com/adm01-debug/Promo_Gifts_V4/pull/4555)** do repo
+      Promo Gifts V4 (regra 8: `create function` + `cron.schedule` em produção).
+      A migration original (`20261121223000`) rodou **uma única vez** em
+      21/11/2026 e não tinha cron: todo import posterior ficou sem o id. Medido
+      em 07/12/2026: 7.147 variantes sem id, 7.006 dos 20.970 itens de
+      `v_compras_catalogo` sem o campo. A nova migration agrega uma 3ª fonte
+      (`supplier_sku`, só quando aponta para um único `IdProduto`) e vira cron
+      de 6h; testada em produção com rollback, o gap cai de 7.147 para 6.944.
+      Os 6.944 restantes **não são preenchíveis** por `UPDATE`: o
+      `supplier_products_raw` deles não carrega `IdProduto` em nenhuma linha com
+      o mesmo SKU — exige re-sync do lado do fornecedor.
+      Medição original, mantida para histórico:
       25/11/2026: `products` 4.500/8.398 preenchidos, `product_variants`
       14.031/20.987. **Não é derivável:** em 100% das linhas com as duas
       colunas, `supplier_external_id` ≠ `supplier_reference` (o id externo é o
@@ -83,10 +100,17 @@ não é alcançável daqui). Postgres 17.6, 417 tabelas, 196 views.
    recriação do ambiente apaga a integração. Falta versionar a definição
    corrigida no repo do PIM.
 
-- [ ] **Secret 🔒** — configurar `EXTERNAL_DB_URL`/`EXTERNAL_DB_KEY` na edge
-      function `external-db-bridge` (Promo Supply V2), apontando para o PIM.
-  Bloqueado: nenhum MCP disponível aqui escreve secret de edge function em
-  `lmypcdfsrgfftzhxawao`; e é item de regra 8 mesmo quando houver acesso.
+- [x] **Secret** — `EXTERNAL_DB_URL`/`EXTERNAL_DB_KEY` configurados na edge
+      function `external-db-bridge` (Promo Supply V2) em 2026-12-07, apontando
+      para o PIM (`doufsxqlfjyuvxuezpln`) com a chave **secreta** — opção (a) da
+      recomendação abaixo, nunca exposta ao navegador. Provado ponta a ponta
+      lendo as duas views com `@supabase/supabase-js` e essa chave:
+      `v_compras_catalogo` devolveu 20.970 linhas e `v_compras_precos_faixa`
+      426.267. A edge `external-db-bridge` está `ACTIVE` (v39) e sem JWT
+      responde 401 — não mais 500 `External database not configured`.
+  ~~Bloqueado: nenhum MCP disponível aqui escreve secret de edge function em
+  `lmypcdfsrgfftzhxawao`~~ — o MCP da Supabase Management API passou a
+  permitir, e os dois secrets já estão gravados em produção.
     **Achado que muda a decisão da Fase 2:** o plano previa usar a chave
     *publishable* (anon) do PIM em `EXTERNAL_DB_KEY`, contando com `GRANT SELECT`
     para `anon` nas views. Medido: `anon` **não** tem `SELECT` nas três views —
@@ -138,30 +162,58 @@ não é alcançável daqui). Postgres 17.6, 417 tabelas, 196 views.
 ### Fase 4 — Migração dos dados existentes
 
 - [x] **PR 4.1** — `scripts/migracao/reconcilia-produtos-pim.mjs` (somente
-      leitura, match por sku → sku_promo → supplier_reference → nome
-      normalizado) + README. Mergeada: PR #244
-      (squash `621a86cc20e5a44175b37bdfaff3984b83074e9c`).
-      **Execução contra dados reais ainda NÃO VERIFICADA** — nenhum MCP
-      disponível nesta sessão tem acesso SQL a `lmypcdfsrgfftzhxawao` ou
-      `doufsxqlfjyuvxuezpln` para rodar o script e confirmar a cobertura real.
-- [ ] **PR 4.2 🔒** — backfill de `pim_product_id` para os matches exatos
-      encontrados pela PR 4.1. Bloqueada: depende da PR 4.1 ter sido
-      executada contra dados reais, e é ela própria regra 8 (backfill em
-      produção).
+      leitura, match por `codigo` → `supplier_sku` via
+      `produto_fornecedores.codigo_no_fornecedor` → nome normalizado) + README.
+      Mergeada: PR #244 (squash `621a86cc20e5a44175b37bdfaff3984b83074e9c`).
+      **Executado contra dados reais em 2026-12-07.** O script estava quebrado
+      em produção e foi corrigido: consultava `produtos.sku`, `produtos.sku_promo`
+      e `product_variants.supplier_reference` — nenhuma dessas colunas existe
+      (as reais são `produtos.codigo` e `product_variants.supplier_sku`), então
+      morria com `400 column does not exist` antes de reconciliar qualquer linha.
+      Resultado medido: **12 produtos (todos de demonstração), 1 tenant,
+      `produto_fornecedores` vazio, 0 match exato, 1 provável (ambíguo),
+      11 sem match**. Não existe catálogo real para migrar nesta base.
+- [x] **PR 4.2** — backfill de `pim_product_id`. **Desbloqueada em auditoria:
+      não há o que fazer.** A condição era "matches exatos encontrados pela
+      PR 4.1", e a execução real achou **zero**. Rodar backfill aqui só
+      gravaria o match ambíguo de `COP-001`. O backfill volta a fazer sentido
+      quando o Supply receber catálogo real; aí é `UPDATE` por
+      `status='match_exato'` do CSV gerado pela 4.1 (regra 8, pedir aprovação
+      nessa hora). Estado atual dos alvos, medido: `estoque` 24 linhas,
+      `pedido_itens` 7 linhas — todos com `pim_product_id` nulo.
 
 ### Fase 5 — Remoção do catálogo local
 
-- [ ] **PR 5.1a** — remove código de catálogo do front (telas, componentes,
-      hooks que hoje leem catálogo local).
-- [ ] **PR 5.1b** — remove código de catálogo das edge functions.
-  5.1a/5.1b bloqueadas: plano exige esperar a Fase 2 estar no ar primeiro.
-- [ ] **PR 5.2 🔒** — drop das tabelas de catálogo local (`produtos_externos`,
-      `fornecedores_externos` etc.) em `lmypcdfsrgfftzhxawao`. Bloqueada até a
-      Fase 4 (backfill) estar concluída; depois disso, regra 8 (deleção de
-      dado em produção).
-- [ ] **PR 5.3** — regeneração de documentação (`DeveloperDocs.tsx` e afins)
-      refletindo o novo contrato da bridge.
-- [ ] **PR 5.4 🔒** — D-3: desligamento do fluxo direto com SPOT/Stricker.
+- [x] **PR 5.1a** — remove código de catálogo do front. **Já estava feito:**
+      `useSpotCatalog.ts:182` lê `v_compras_catalogo` pela `external-db-bridge`;
+      `XbzCatalogoTab` e `xbzCatalogoPim.ts` idem. O que sobrou de referência a
+      `spot_produtos`/`spot_skus`/`spot_estoque` em `src/` é comentário de
+      histórico e teste de regressão, não leitura.
+- [x] **PR 5.1b** — remove código de catálogo das edge functions. **Já estava
+      feito:** `spot-api/index.ts:1-9` registra que `syncCatalog`,
+      `syncCustomization` e `syncStock` e o espelho local deixaram de existir;
+      `xbz-proxy/index.ts:55-58` idem para `catalogo`/`cores`/`fiscalSt`.
+- [x] **PR 5.2** — drop das tabelas de catálogo local. **Já executado:**
+      consulta a `information_schema.tables` em produção (2026-12-07) mostra
+      que **nenhuma** das 6 existe mais — `spot_produtos`, `spot_skus`,
+      `spot_estoque`, `spot_customization_options`, `produtos_externos`,
+      `fornecedores_externos`. Os crons que sobraram são só de transação
+      (`spot-api-sync-orders-30min`, `xbz-sync-pedidos-30min`,
+      `xbz-sync-watchdog-hourly`, `cleanup-spot-api-sync-log`), não de catálogo.
+- [x] **PR 5.3** — regeneração de documentação refletindo o contrato real da
+      bridge. **Entregue na PR #892.** `DeveloperDocs.tsx` descrevia
+      `insert`/`update`/`delete`/`rpc` e alvos genéricos (`legacy_orders`);
+      `external-bridge-allowlist.ts` só tem `select` e duas views do PIM.
+      A seção agora lista os 2 alvos reais, exige `Authorization: Bearer <jwt>`,
+      documenta os secrets `EXTERNAL_DB_URL`/`EXTERNAL_DB_KEY` e os erros
+      400/401/403/429/500. Diagrama de sequência mantido.
+- [x] **PR 5.4** — D-3: desligamento do fluxo direto com SPOT/Stricker.
+      **Já estava feito:** `spot-proxy/index.ts:30-34` registra que `search`,
+      `catalog`, `product` e `stock` saíram em 02/12/2026; `spot-api/index.ts:1-9`
+      idem para `syncCatalog`/`syncCustomization`/`syncStock`. O que resta de
+      "Stricker" no código é transacional (pedidos, SLA, rótulo de fornecedor)
+      ou o `supplier_code` usado para filtrar a view do PIM — nenhuma leitura
+      de catálogo direto.
 
 ## Decisões registradas (D-1 a D-6)
 

@@ -53,32 +53,42 @@ await supabase.from('solicitacoes').insert({ ...fields, user_id: user.id });
 
 ## 🛠️ Contratos da Edge Function: \`external-db-bridge\`
 
-Esta função atua como um proxy seguro para bancos de dados externos (ERP, Legados).
+A ponte é **somente leitura** e serve a um único destino: as views de compra do
+PIM (Promo Gifts V4, projeto \`doufsxqlfjyuvxuezpln\`). Toda consulta exige JWT
+de usuário autenticado — a chave secreta do PIM fica só no servidor.
 
-### 1. Request Format
+### 1. Alvos autorizados
+
+| Alvo | Tipo | Para quê |
+|---|---|---|
+| \`v_compras_catalogo\` | view | catálogo de produtos para compras (PR 1.1) |
+| \`v_compras_precos_faixa\` | view | faixas de preço de personalização (PR 1.2) |
+
+A lista vive em \`supabase/functions/_shared/external-bridge-allowlist.ts\`.
+Qualquer outro nome é recusado com **403 antes de tocar no PIM**.
+
+### 2. Request Format
 **Endpoint:** \`POST /functions/v1/external-db-bridge\`
+**Header obrigatório:** \`Authorization: Bearer <jwt do usuário>\`
 
 \`\`\`json
 {
-  "operation": "select", 
-  "table": "legacy_orders",
-  "selectColumns": "id, status, total",
+  "operation": "select",
+  "table": "v_compras_catalogo",
+  "selectColumns": "pim_product_id, sku, name",
   "limit": 10,
   "offset": 0,
   "filters": {
-    "status": { "operator": "eq", "value": "pending" }
+    "sku": { "operator": "eq", "value": "CE-96005" }
   }
 }
 \`\`\`
 
-**Operações Suportadas:**
-- \`select\`: Busca registros.
-- \`insert\`: Cria novos registros (requer campo \`data\`).
-- \`update\`: Atualiza (requer \`data\` e \`filters\`).
-- \`delete\`: Remove (requer \`filters\`).
-- \`rpc\`: Executa funções no banco externo (requer \`rpcName\` e \`params\`).
+**Operações Suportadas:** apenas \`select\`. \`insert\`, \`update\`, \`delete\` e
+\`rpc\` **não existem mais** — foram removidas da allowlist. Compras não escreve
+catálogo: produto, custo, preço e estoque nascem no PIM.
 
-### 2. Response Format
+### 3. Response Format
 \`\`\`json
 {
   "data": [...],
@@ -91,10 +101,22 @@ Esta função atua como um proxy seguro para bancos de dados externos (ERP, Lega
 }
 \`\`\`
 
-### 3. Tratamento de Erros
-- **400 Bad Request**: Parâmetros inválidos ou erro de sintaxe SQL no banco externo.
-- **401 Unauthorized**: Token JWT inválido ou ausente.
-- **500 Internal Error**: Erro de configuração (ex: \`EXTERNAL_DB_URL\` não definida).
+### 4. Tratamento de Erros
+- **400 Bad Request**: parâmetro fora do contrato (operador de filtro não permitido, tabela não selecionável).
+- **401 Unauthorized**: JWT ausente ou inválido.
+- **403 Forbidden**: \`table\`/\`operation\` fora da allowlist.
+- **429 Too Many Requests**: rate limit por usuário.
+- **500 Internal Error**: \`EXTERNAL_DB_URL\`/\`EXTERNAL_DB_KEY\` ausentes no projeto.
+
+### 5. Configuração (secrets da edge)
+
+| Secret | Valor |
+|---|---|
+| \`EXTERNAL_DB_URL\` | URL do projeto PIM |
+| \`EXTERNAL_DB_KEY\` | chave **secreta** \`service_role\` do PIM |
+
+Sem os dois a função responde 500 \`External database not configured\`. A chave
+nunca é exposta ao navegador: o front só chama a edge.
 
 ---
 
