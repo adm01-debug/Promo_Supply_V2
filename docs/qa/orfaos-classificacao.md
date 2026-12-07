@@ -54,12 +54,45 @@ borda precisa ser controlada por `:focus-within` ou por um `onFocus`/`onBlur` no
 `ui/status-indicators.tsx` era re-export puro (14 linhas), zero importadores, todos os alvos existentes.
 Removido no #941; os arquivos reais preservados.
 
+## Segunda varredura — indicadores de UI
+
+Levantamento feito depois do #941, procurando **por símbolo exportado** e não por
+arquivo: um arquivo pode estar importado e ainda assim ter exports sem uso.
+O método anterior (grep pelo nome do arquivo) acusou falso positivo em
+`SpendAnalytics`, que é carregado via `lazy(() => import(...).then(m => ...))`.
+
+### Ligados nesta rodada
+
+| Símbolo | Onde | PR |
+|---|---|---|
+| `RatingStars` | tabela de fornecedores | #948 |
+| `ConfidenceMeter` | `AISupplierSuggestion` | #949 |
+| `SecurityScore` | `SecurityDefinerPanel` | #950 |
+| `ConnectionStatus`, `SyncStatus` | `ERPConnections` | #951 |
+| `PriorityIndicator` | `PendingApprovalsList` | #952 |
+| `HealthCheck` | `ERPConnections` | #953 |
+
+### Biblioteca — primitivas de animação
+
+`components/animations/MotionComponents.tsx` exporta 18 símbolos; 16 não têm
+consumidor (`MotionCard`, `MotionButton`, `FadeIn`, `ScaleIn`, `SlideIn`,
+`StaggerContainer`, `StaggerItem`, `FloatingElement`, `ShimmerEffect`,
+`AnimatedList`, `AnimatedListItem`, `HoverScale`, `AttentionPulse`,
+`SuccessCheck`, `LoadingSpinner`, `EntranceAnimation`). São primitivas
+genéricas, com `motionVariants.ts` e testes próprios ao lado — não é feature
+inacabada. `AnimatedCounter` e `PageTransition`, do mesmo arquivo, já estão em
+uso (4 e 8 arquivos). Fica na baseline.
+
+`ProgressAndTrend.tsx`: `TrendIndicator` já é usado em `PipelineChart.tsx`;
+`ProgressStatus` ficou sem consumidor **e tinha um defeito real** — sem guarda
+de divisão, `total = 0` produzia `NaN%` e a barra desaparecia. Corrigido
+(`total > 0 ? ... : 0`); fica na baseline pronta para uso.
 ## Situacao
 
 | Classe | Qtd | Acao |
 |---|---|---|
 | Ligados | 5 | feito |
-| Biblioteca | 4 | fica na baseline |
+| Biblioteca | 5 | fica na baseline (MotionComponents adicionado) |
 | Prototipo / defeituoso | 4 | fica na baseline, documento explica |
 | Barrel removido | 1 | removido |
 | **Total original** | **12** | |
