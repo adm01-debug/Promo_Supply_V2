@@ -1,4 +1,4 @@
--- Reversao de 20261207040000_exchange_rates_escrita_admin.sql.
+-- Reversao de 20261207041000_exchange_rates_escrita_admin.sql.
 -- NAO e' aplicada automaticamente: fica fora de supabase/migrations/ de proposito.
 -- Volta exchange_rates a so-leitura (so a policy exchange_rates_authenticated_read).
 
