@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { PageTransition } from '@/features/layout/transitions';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -41,6 +41,36 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 // Sem isso o form gravava a string "none" e o Postgres rejeitava com 22P02.
 const NON_PARENT = "__none__";
 
+/** Resposta de `check_budget_availability` que esta tela consome. */
+export type SaldoDoCentroCusto = {
+  has_budget?: boolean | null;
+  budget_total?: number | string | null;
+  budget_available?: number | string | null;
+};
+
+/**
+ * `cost_centers.committed_amount/used_amount` sao colunas mortas: o unico
+ * gatilho que as alimenta dispara em `budget_transactions`, tabela que nunca
+ * recebeu uma linha. Lidas direto, mostravam 100% do teto como disponivel.
+ * A fonte certa e `check_budget_availability`, a MESMA funcao que trava a
+ * solicitacao (linha anual de `department_budgets`, teto mensal quando existe,
+ * fallback para o cadastro quando nao ha orcamento do periodo).
+ */
+export const saldoExibidoDoCentroCusto = (
+  saldo: SaldoDoCentroCusto | undefined,
+  tetoCadastrado: number | null | undefined,
+) => {
+  const teto = Number(tetoCadastrado ?? 0);
+  if (!saldo) return { apurado: false, temOrcamento: false, teto, disponivel: null as number | null };
+  const temOrcamento = saldo.has_budget !== false && Number(saldo.budget_total ?? 0) > 0;
+  return {
+    apurado: true,
+    temOrcamento,
+    teto: temOrcamento ? Number(saldo.budget_total ?? 0) : teto,
+    disponivel: temOrcamento ? Number(saldo.budget_available ?? 0) : null,
+  };
+};
+
 const ConfiguracoesCentroCusto = () => {
   const { costCenters, loadingCostCenters } = useSolicitacoes();
   const { tenantId, organizationId } = useAuth();
@@ -67,6 +97,28 @@ const ConfiguracoesCentroCusto = () => {
       if (error) throw error;
       return data;
     }
+  });
+
+  const idsDosCentros = useMemo(
+    () => costCenters.map(cc => cc.id).sort(),
+    [costCenters],
+  );
+  const { data: saldos } = useQuery({
+    queryKey: ['centros-custo-saldo', idsDosCentros],
+    enabled: idsDosCentros.length > 0,
+    queryFn: async () => {
+      const pares = await Promise.all(
+        idsDosCentros.map(async (id) => {
+          const { data, error } = await supabase.rpc('check_budget_availability', {
+            p_cost_center_id: id,
+            p_valor: 0,
+          });
+          if (error) throw error;
+          return [id, data as unknown as SaldoDoCentroCusto] as const;
+        }),
+      );
+      return new Map(pares);
+    },
   });
 
   const filteredCCs = costCenters.filter(cc => 
@@ -313,13 +365,28 @@ const ConfiguracoesCentroCusto = () => {
                       </TableCell>
                       <TableCell>
                         <div className="text-sm">
-                          {formatCurrency(cc.total_budget)}
+                          {formatCurrency(saldoExibidoDoCentroCusto(saldos?.get(cc.id), cc.total_budget).teto)}
                         </div>
                       </TableCell>
                       <TableCell>
-                        <div className={`text-sm font-bold ${(cc.total_budget || 0) - (cc.committed_amount || 0) - (cc.used_amount || 0) < 0 ? 'text-destructive' : 'text-emerald-600'}`}>
-                          {formatCurrency((cc.total_budget || 0) - (cc.committed_amount || 0) - (cc.used_amount || 0))}
-                        </div>
+                        {(() => {
+                          const s = saldoExibidoDoCentroCusto(saldos?.get(cc.id), cc.total_budget);
+                          if (!s.apurado) {
+                            return <div className="text-sm text-muted-foreground">Apurando...</div>;
+                          }
+                          if (!s.temOrcamento) {
+                            return (
+                              <div className="text-sm text-muted-foreground" title="Centro de custo sem orcamento cadastrado para o periodo">
+                                Sem orcamento
+                              </div>
+                            );
+                          }
+                          return (
+                            <div className={`text-sm font-bold ${(s.disponivel ?? 0) < 0 ? 'text-destructive' : 'text-emerald-600'}`}>
+                              {formatCurrency(s.disponivel ?? 0)}
+                            </div>
+                          );
+                        })()}
                       </TableCell>
                       <TableCell>{cc.manager?.full_name || '-'}</TableCell>
                       <TableCell>
