@@ -18,7 +18,8 @@ export const ProgressStatus = ({
   current, total, label, showPercentage = true,
   size = "default", variant = "default", animated = true, className,
 }: ProgressStatusProps) => {
-  const percentage = Math.round((current / total) * 100);
+  // total = 0 daria NaN e a barra sumiria com o texto "NaN%".
+  const percentage = total > 0 ? Math.min(Math.round((current / total) * 100), 100) : 0;
   const variantColors = {
     default: "bg-primary", success: "bg-success", warning: "bg-warning",
     destructive: "bg-destructive", gradient: "bg-gradient-to-r from-primary via-primary/70 to-primary/50",
