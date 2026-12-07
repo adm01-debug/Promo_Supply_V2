@@ -384,13 +384,16 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                  <BuscaAutomatica status={buscaStatus} resultados={cotacoesAPI} />
               </Card>
 
-              {solicitacao.produto_id && (
-                <SupplierEcosystemSection 
-                  produtoId={solicitacao.produto_id} 
-                  produtoNome={solicitacao.titulo} 
-                  solicitacaoId={solicitacao.id}
-                />
-              )}
+              {/* O gate era `solicitacao.produto_id`, coluna que nenhum fluxo de
+                  criacao de solicitacao grava (nem os 2 inserts do front, nem as
+                  2 edges, nem os 9 triggers da tabela): o bloco nunca entrava na
+                  arvore. O componente so precisa da solicitacao e ja trata
+                  carregando e lista vazia. */}
+              <SupplierEcosystemSection
+                produtoId={solicitacao.produto_id}
+                produtoNome={solicitacao.titulo}
+                solicitacaoId={solicitacao.id}
+              />
 
               <NeuralFollowUpMonitor 
                 supplierName={allCotacoes[0]?.fornecedor || "Strategic Partner"} 

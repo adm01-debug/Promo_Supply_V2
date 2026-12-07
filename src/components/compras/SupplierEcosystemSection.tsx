@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Building2, DollarSign, Clock, Star, ArrowRight, Package } from "lucide-react";
+import { Building2, DollarSign, Clock, Star, ArrowRight, Package, History } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
@@ -15,6 +15,47 @@ interface SupplierEcosystemSectionProps {
 
 const formatarBRL = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+/** Cotacao do mesmo fornecedor em OUTRA solicitacao. */
+export type CotacaoAnterior = {
+  fornecedor_id: string | null;
+  valor_unitario: number | string | null;
+  created_at?: string | null;
+};
+
+export type HistoricoDoFornecedor = {
+  /** Quantas vezes o fornecedor cotou em outras solicitacoes. */
+  cotacoesAnteriores: number;
+  /** Media do preco unitario dessas cotacoes (ignora valor nulo). */
+  precoMedio: number | null;
+  /** Variacao do preco atual contra a media historica, em %. */
+  variacao: number | null;
+};
+
+/**
+ * O recorte deste card: o que as outras quatro visoes da tela de cotacao
+ * (StrategicQuoteTable, ComparadorCotacoes, VisualComparadorCotacoes e
+ * RankingCotacoes) nao mostram -- se o fornecedor ja cotou antes e se o preco
+ * desta vez esta acima ou abaixo do que ele costuma cobrar.
+ */
+export const historicoDoFornecedor = (
+  anteriores: CotacaoAnterior[],
+  fornecedorId: string | null | undefined,
+  precoAtual: number | string | null | undefined,
+): HistoricoDoFornecedor => {
+  if (!fornecedorId) return { cotacoesAnteriores: 0, precoMedio: null, variacao: null };
+  const doFornecedor = anteriores.filter((c) => c.fornecedor_id === fornecedorId);
+  const precos = doFornecedor
+    .map((c) => Number(c.valor_unitario))
+    .filter((v) => Number.isFinite(v) && v > 0);
+  const precoMedio = precos.length > 0 ? precos.reduce((a, b) => a + b, 0) / precos.length : null;
+  const atual = Number(precoAtual);
+  const variacao =
+    precoMedio && precoMedio > 0 && Number.isFinite(atual) && atual > 0
+      ? ((atual - precoMedio) / precoMedio) * 100
+      : null;
+  return { cotacoesAnteriores: doFornecedor.length, precoMedio, variacao };
+};
 
 export const SupplierEcosystemSection = ({ produtoId, produtoNome, solicitacaoId }: SupplierEcosystemSectionProps) => {
   // Antes lia `produto_fornecedores`, que em produçao tem 0 linhas: o bloco
@@ -40,6 +81,31 @@ export const SupplierEcosystemSection = ({ produtoId, produtoNome, solicitacaoId
       return data;
     },
     enabled: !!solicitacaoId,
+  });
+
+  // Os fornecedores desta solicitacao, para buscar o historico deles.
+  const idsFornecedores = [
+    ...new Set(
+      (ecossistema as Array<{ fornecedor?: { id?: string } | null }>)
+        .map((item) => item.fornecedor?.id)
+        .filter((id): id is string => !!id),
+    ),
+  ].sort();
+
+  const { data: anteriores = [] } = useQuery({
+    queryKey: ["historico-cotacoes-fornecedor", solicitacaoId, idsFornecedores],
+    enabled: !!solicitacaoId && idsFornecedores.length > 0,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("cotacoes")
+        .select("fornecedor_id, valor_unitario, created_at")
+        .in("fornecedor_id", idsFornecedores)
+        .neq("solicitacao_id", solicitacaoId as string)
+        .order("created_at", { ascending: false })
+        .limit(500);
+      if (error) throw error;
+      return (data ?? []) as CotacaoAnterior[];
+    },
   });
 
   if (isLoading) return <div className="h-40 w-full animate-pulse bg-white/5 rounded-3xl" />;
@@ -110,6 +176,32 @@ export const SupplierEcosystemSection = ({ produtoId, produtoNome, solicitacaoId
                     </p>
                   </div>
                 </div>
+
+                {(() => {
+                  const h = historicoDoFornecedor(anteriores, fornecedor?.id, item.valor_unitario);
+                  if (h.cotacoesAnteriores === 0) {
+                    return (
+                      <p className="mt-4 pt-4 border-t border-white/5 text-[10px] font-black text-zinc-600 uppercase tracking-widest">
+                        Primeira cotação deste fornecedor
+                      </p>
+                    );
+                  }
+                  return (
+                    <div className="mt-4 pt-4 border-t border-white/5 space-y-1">
+                      <span className="text-[9px] font-black text-zinc-600 uppercase tracking-widest flex items-center gap-1">
+                        <History className="w-3 h-3" /> Histórico ({h.cotacoesAnteriores} cotação(ões))
+                      </span>
+                      <p className="text-xs font-black text-zinc-300">
+                        {h.precoMedio != null ? `Média ${formatarBRL(h.precoMedio)}` : 'Sem preço anterior'}
+                        {h.variacao != null && (
+                          <span className={cn('ml-2', h.variacao > 0 ? 'text-rose-400' : 'text-emerald-400')}>
+                            {h.variacao > 0 ? '+' : ''}{h.variacao.toFixed(1)}% agora
+                          </span>
+                        )}
+                      </p>
+                    </div>
+                  );
+                })()}
               </motion.div>
               );
             })
