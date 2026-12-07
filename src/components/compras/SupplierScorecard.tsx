@@ -1,8 +1,5 @@
 import { useState, useMemo } from "react";
 import {
-  TrendingUp,
-  TrendingDown,
-  Minus,
   Star,
   Clock,
   Package,
@@ -34,12 +31,6 @@ import {
   getRiskBadge,
 } from "./scorecard/supplierScorecardData";
 
-const TrendIcon = ({ trend }: { trend: SupplierScore['trend'] }) => {
-  if (trend === 'up') return <TrendingUp className="w-4 h-4 text-emerald-400" />;
-  if (trend === 'down') return <TrendingDown className="w-4 h-4 text-rose-400" />;
-  return <Minus className="w-4 h-4 text-zinc-500" />;
-};
-
 export const SupplierScorecard = () => {
   const [selectedPeriod, setSelectedPeriod] = useState("30");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -50,6 +41,11 @@ export const SupplierScorecard = () => {
   const filteredSuppliers = useMemo(() =>
     suppliers.filter(s => selectedCategory === "all" || s.category === selectedCategory),
     [suppliers, selectedCategory]
+  );
+
+  const avaliados = useMemo(
+    () => filteredSuppliers.filter((s): s is SupplierScore & { overallScore: number } => s.overallScore !== null),
+    [filteredSuppliers]
   );
 
   const categories = useMemo(() => [...new Set(suppliers.map(s => s.category))], [suppliers]);
@@ -97,7 +93,7 @@ export const SupplierScorecard = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         {[
-          { label: "Avg Partner Score", val: filteredSuppliers.length > 0 ? Math.round(filteredSuppliers.reduce((acc, s) => acc + s.overallScore, 0) / filteredSuppliers.length) : '—', icon: Award, color: "text-emerald-400" },
+          { label: "Avg Partner Score", val: avaliados.length > 0 ? Math.round(avaliados.reduce((acc, s) => acc + s.overallScore, 0) / avaliados.length) : '—', icon: Award, color: "text-emerald-400" },
           { label: "Low Risk Partners", val: filteredSuppliers.filter(s => s.riskLevel === 'low').length, icon: CheckCircle, color: "text-emerald-400" },
           { label: "Moderate Risk", val: filteredSuppliers.filter(s => s.riskLevel === 'medium' || s.riskLevel === 'high').length, icon: AlertTriangle, color: "text-amber-400" },
           { label: "Critical Partners", val: filteredSuppliers.filter(s => s.riskLevel === 'critical').length, icon: XCircle, color: "text-rose-400" }
@@ -127,7 +123,6 @@ export const SupplierScorecard = () => {
           <div className="space-y-4">
             {filteredSuppliers.map((supplier, index) => {
               const riskBadge = getRiskBadge(supplier.riskLevel);
-              const scoreDiff = supplier.overallScore - supplier.previousScore;
 
               return (
                 <div
@@ -167,42 +162,41 @@ export const SupplierScorecard = () => {
                       </div>
                       <div className="flex items-center gap-6 text-[10px] text-zinc-500 font-black uppercase tracking-widest">
                         <span className="flex items-center gap-1.5"><Package className="w-3 h-3" /> {supplier.ordersCompleted} Orders</span>
-                        <span className="flex items-center gap-1.5"><Clock className="w-3 h-3" /> {supplier.avgDeliveryDays.toFixed(1)} Days Avg</span>
+                        <span className="flex items-center gap-1.5"><Clock className="w-3 h-3" /> {supplier.avgDeliveryDays === null ? '—' : supplier.avgDeliveryDays.toFixed(1)} Days Avg</span>
                         <span className="flex items-center gap-1.5"><AlertTriangle className="w-3 h-3" /> {supplier.defectRate}% Defect Rate</span>
                       </div>
                     </div>
 
                     <div className="text-right">
-                      <div className={cn("text-3xl font-black", getScoreColor(supplier.overallScore))}>
-                        {supplier.overallScore}
-                      </div>
-                      <div className="flex items-center justify-end gap-1 text-[10px] font-black uppercase tracking-widest mt-1">
-                        <TrendIcon trend={supplier.trend} />
-                        <span className={cn(
-                          scoreDiff > 0 ? "text-emerald-400" : scoreDiff < 0 ? "text-rose-400" : "text-zinc-500"
-                        )}>
-                          {scoreDiff > 0 ? `+${scoreDiff}` : scoreDiff}
-                        </span>
-                      </div>
+                      {supplier.overallScore === null ? (
+                        <div className="text-xs font-black uppercase tracking-widest text-zinc-500">Sem avaliação</div>
+                      ) : (
+                        <div className={cn("text-3xl font-black", getScoreColor(supplier.overallScore))}>
+                          {supplier.overallScore}
+                        </div>
+                      )}
                     </div>
                   </div>
 
                   {selectedSupplier?.id === supplier.id && (
-                    <div className="mt-6 pt-6 border-t border-white/5 grid grid-cols-2 md:grid-cols-6 gap-6">
+                    <div className="mt-6 pt-6 border-t border-white/5 grid grid-cols-2 md:grid-cols-3 gap-6">
                       {Object.entries(supplier.metrics).map(([key, value]) => {
                         const labels: Record<string, string> = {
                           slaCompliance: "SLA",
                           deliveryTime: "Delivery",
                           quality: "Quality",
-                          pricing: "Price",
-                          communication: "Comms",
-                          flexibility: "Flex",
                         };
                         return (
                           <div key={key} className="space-y-2">
                             <p className="text-[9px] font-black text-zinc-600 uppercase tracking-[0.2em]">{labels[key]}</p>
-                            <p className={cn("text-xl font-black", getScoreColor(value))}>{value}</p>
-                            <Progress value={value} className="h-1 bg-white/5" />
+                            {value === null ? (
+                              <p className="text-sm font-black text-zinc-500">Sem dados</p>
+                            ) : (
+                              <>
+                                <p className={cn("text-xl font-black", getScoreColor(value))}>{value}</p>
+                                <Progress value={value} className="h-1 bg-white/5" />
+                              </>
+                            )}
                           </div>
                         );
                       })}
