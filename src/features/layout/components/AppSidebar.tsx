@@ -41,7 +41,8 @@ import {
   KeyRound,
   LineChart,
   Network,
-  ScrollText
+  ScrollText,
+  ArrowRightLeft
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
@@ -156,6 +157,7 @@ const sections: NavSection[] = [
       { title: "Dep. Health", icon: Network, href: "/admin/dependency-health", requiredRole: 'admin' },
       { title: "Usuários e Papéis", icon: Users, href: "/admin/usuarios", requiredRole: 'admin' },
       { title: "SSO / SCIM", icon: KeyRound, href: "/admin/sso", requiredRole: 'admin' },
+      { title: "Câmbio", icon: ArrowRightLeft, href: "/admin/cambio", requiredRole: 'admin' },
       { title: "Migração Storage", icon: Database, href: "/admin/storage-migration", requiredRole: 'admin' },
       { title: "Log SCIM", icon: ScrollText, href: "/admin/scim-log", requiredRole: 'admin' },
     ],
