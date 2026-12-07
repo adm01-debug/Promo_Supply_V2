@@ -7,11 +7,19 @@ import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Textarea } from '@/components/ui/textarea';
+import {
+  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
+} from '@/components/ui/dialog';
+import { useAuth } from '@/features/auth';
+import {
+  estaBloqueado, normalizarMotivoBloqueio, MOTIVO_BLOQUEIO_MAX, MOTIVO_BLOQUEIO_MIN,
+} from '@/lib/qualificacaoBloqueio';
 import { useSupplierQualification } from '@/hooks/useSupplierQualification';
 import { QualificationHistoryTimeline } from '@/components/compras/QualificationHistoryTimeline';
 import { 
   ShieldCheck, FileCheck, AlertTriangle, Clock, CheckCircle2, XCircle, 
-  FileText, Award, TrendingUp, Filter
+  FileText, Award, TrendingUp, Filter, Ban, Unlock
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -30,7 +38,15 @@ const docStatusConfig: Record<string, { label: string; variant: 'default' | 'sec
 };
 
 const QualificacaoFornecedores = () => {
-  const { requirements, scores, documents, suppliers, loading, updateDocumentStatus } = useSupplierQualification();
+  const {
+    requirements, scores, documents, suppliers, loading, updateDocumentStatus,
+    nomesBloqueadores, bloquearFornecedor, desbloquearFornecedor,
+  } = useSupplierQualification();
+  const { hasRole } = useAuth();
+  // Espelha a RLS de supplier_qualification_scores (escrita so para admin e coordenador).
+  const podeBloquear = hasRole(['admin', 'coordinator']);
+  const [alvoBloqueio, setAlvoBloqueio] = useState<{ scoreId: string; nome: string } | null>(null);
+  const [motivo, setMotivo] = useState('');
   const [selectedSupplier, setSelectedSupplier] = useState<string>('all');
   const [activeTab, setActiveTab] = useState('overview');
 
@@ -48,6 +64,19 @@ const QualificacaoFornecedores = () => {
     qualified: scores.filter(s => s.qualification_status === 'qualified').length,
     pending: scores.filter(s => s.qualification_status === 'pending').length,
     disqualified: scores.filter(s => s.qualification_status === 'disqualified').length,
+  };
+
+  const fecharBloqueio = () => {
+    setAlvoBloqueio(null);
+    setMotivo('');
+  };
+
+  const confirmarBloqueio = () => {
+    if (!alvoBloqueio || !normalizarMotivoBloqueio(motivo)) return;
+    bloquearFornecedor.mutate(
+      { scoreId: alvoBloqueio.scoreId, motivo },
+      { onSuccess: fecharBloqueio },
+    );
   };
 
   if (loading) {
@@ -130,6 +159,10 @@ const QualificacaoFornecedores = () => {
                 {filteredScores.map((score) => {
                   const config = statusConfig[score.qualification_status] || statusConfig["pending"];
                   const StatusIcon = config.icon;
+                  const bloqueado = estaBloqueado(score);
+                  const quemBloqueou = score.blocked_by
+                    ? nomesBloqueadores[score.blocked_by] || 'outro usuário'
+                    : null;
                   return (
                     <Card key={score.id} className="p-5">
                       <div className="flex flex-col md:flex-row md:items-center gap-4">
@@ -142,15 +175,35 @@ const QualificacaoFornecedores = () => {
                               <StatusIcon className="w-3 h-3 mr-1" />
                               {config.label}
                             </Badge>
+                            {bloqueado && (
+                              <Badge className="bg-destructive/10 text-destructive border-red-500/20" variant="outline">
+                                <Ban className="w-3 h-3 mr-1" />
+                                Bloqueado
+                              </Badge>
+                            )}
                           </div>
                           <div className="flex items-center gap-6 text-sm text-muted-foreground">
                             <span>📄 {score.documents_approved} aprovados</span>
                             <span>⏳ {score.documents_pending} pendentes</span>
                             <span>❌ {score.documents_expired} expirados</span>
+                            <span>🚫 {score.documents_rejected ?? 0} rejeitados</span>
                             {score.next_expiry_date && (
                               <span>📅 Próx. venc: {new Date(score.next_expiry_date).toLocaleDateString('pt-BR')}</span>
                             )}
                           </div>
+                          {bloqueado && (
+                            <div
+                              role="alert"
+                              className="mt-3 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm"
+                            >
+                              <p className="font-medium text-destructive">Motivo do bloqueio</p>
+                              <p className="text-foreground whitespace-pre-wrap break-words">{score.blocked_reason}</p>
+                              <p className="mt-1 text-xs text-muted-foreground">
+                                Em {new Date(score.blocked_at as string).toLocaleString('pt-BR')}
+                                {quemBloqueou && ` por ${quemBloqueou}`}
+                              </p>
+                            </div>
+                          )}
                         </div>
                         <div className="w-full md:w-48 space-y-1">
                           <div className="flex items-center justify-between text-sm">
@@ -163,6 +216,30 @@ const QualificacaoFornecedores = () => {
                             <span>Comp: {Math.round(Number(score.compliance_score))}%</span>
                             <span>Val: {Math.round(Number(score.expiry_score))}%</span>
                           </div>
+                          {podeBloquear && (
+                            bloqueado ? (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="mt-2 w-full"
+                                disabled={desbloquearFornecedor.isPending}
+                                onClick={() => desbloquearFornecedor.mutate({ scoreId: score.id })}
+                              >
+                                <Unlock className="w-4 h-4 mr-1" />
+                                Desbloquear
+                              </Button>
+                            ) : (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="mt-2 w-full text-destructive border-red-300 hover:bg-destructive/5"
+                                onClick={() => setAlvoBloqueio({ scoreId: score.id, nome: getSupplierName(score.fornecedor_id) })}
+                              >
+                                <Ban className="w-4 h-4 mr-1" />
+                                Bloquear
+                              </Button>
+                            )
+                          )}
                         </div>
                       </div>
                     </Card>
@@ -260,6 +337,37 @@ const QualificacaoFornecedores = () => {
             <QualificationHistoryTimeline fornecedorId={selectedSupplier !== 'all' ? selectedSupplier : undefined} />
           </TabsContent>
         </Tabs>
+
+        <Dialog open={!!alvoBloqueio} onOpenChange={(aberto) => !aberto && fecharBloqueio()}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Bloquear {alvoBloqueio?.nome}</DialogTitle>
+              <DialogDescription>
+                Informe o motivo. Ele fica registrado com a data e o seu usuário.
+              </DialogDescription>
+            </DialogHeader>
+            <Textarea
+              value={motivo}
+              onChange={(e) => setMotivo(e.target.value)}
+              placeholder="Motivo do bloqueio (obrigatório)"
+              maxLength={MOTIVO_BLOQUEIO_MAX}
+              aria-label="Motivo do bloqueio"
+            />
+            {motivo.length > 0 && !normalizarMotivoBloqueio(motivo) && (
+              <p className="text-xs text-destructive">Descreva o motivo com ao menos {MOTIVO_BLOQUEIO_MIN} caracteres.</p>
+            )}
+            <DialogFooter>
+              <Button variant="outline" onClick={fecharBloqueio}>Cancelar</Button>
+              <Button
+                variant="destructive"
+                disabled={!normalizarMotivoBloqueio(motivo) || bloquearFornecedor.isPending}
+                onClick={confirmarBloqueio}
+              >
+                Confirmar bloqueio
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </PageTransition>
     
   );
