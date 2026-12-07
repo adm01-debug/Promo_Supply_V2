@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ba3f4eb726a3a121f7533383a7b335bc083eeff9",
+  "sha": "0d46b8014efd4bd76bb16b050381da28dc75718c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 13:34 UTC",
+  "generated_at": "2026-12-07 13:45 UTC",
   "files_total": 2029,
   "code_files": 1849,
-  "code_lines": 292741,
+  "code_lines": 292784,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "8de1ae59ff033927",
+ "facts_hash": "8608ddf8fc3e7c03",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38233,7 +38233,7 @@
   {
    "module": "src/hooks",
    "files": 148,
-   "lines": 24414,
+   "lines": 24457,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -45645,10 +45645,6 @@
    {
     "file": "src/hooks/useFornecedores.ts",
     "msg": "Email inválido."
-   },
-   {
-    "file": "src/hooks/useFornecedores.ts",
-    "msg": "Erro ao atualizar: "
    },
    {
     "file": "src/hooks/useFornecedores.ts",
@@ -74387,6 +74383,18 @@
    {
     "file": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
     "name": "nao consulta CNPJ quando o fornecedor e cadastrado sem CNPJ"
+   },
+   {
+    "file": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
+    "name": "useFornecedores · updateFornecedor (duplicidade na edicao)"
+   },
+   {
+    "file": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
+    "name": "traduz o 23505 do CNPJ em vez de mostrar erro generico"
+   },
+   {
+    "file": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
+    "name": "mantem a mensagem generica para erro que nao e duplicidade"
    },
    {
     "file": "src/hooks/__tests__/useFuseSearch.test.ts",
@@ -125634,7 +125642,6 @@
    "errors": [
     "CNPJ inválido. Verifique os dígitos verificadores.",
     "Email inválido.",
-    "Erro ao atualizar: ",
     "Erro ao excluir: ",
     "Fornecedor com historico nao pode ser excluido: ${dependentes\n            .map((item) => ",
     "Nao foi possivel conferir o historico do fornecedor. Exclusao cancelada.",
@@ -128447,7 +128454,7 @@
   },
   "src/hooks/__tests__/useFornecedores.unicidade.test.tsx": {
    "path": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
-   "lines": 177,
+   "lines": 220,
    "is_test": true,
    "tests": [
     "useFornecedores · createFornecedor (VAL-09)",
@@ -128456,7 +128463,10 @@
     "mantem o cadastro funcionando quando nao ha duplicidade",
     "nao bloqueia o cadastro quando a pre-checagem falha por outro motivo",
     "recorta a pre-checagem de CNPJ pela empresa do usuario",
-    "nao consulta CNPJ quando o fornecedor e cadastrado sem CNPJ"
+    "nao consulta CNPJ quando o fornecedor e cadastrado sem CNPJ",
+    "useFornecedores · updateFornecedor (duplicidade na edicao)",
+    "traduz o 23505 do CNPJ em vez de mostrar erro generico",
+    "mantem a mensagem generica para erro que nao e duplicidade"
    ]
   },
   "src/hooks/__tests__/useFuseSearch.test.ts": {
@@ -151010,10 +151020,20 @@
   }
  },
  "git": {
-  "sha": "ba3f4eb726a3a121f7533383a7b335bc083eeff9",
+  "sha": "0d46b8014efd4bd76bb16b050381da28dc75718c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0d46b80",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(fornecedores): edição traduz CNPJ ou código duplicado em vez de erro genérico (#973)",
+    "files": [
+     "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
+     "src/hooks/useFornecedores.ts"
+    ]
+   },
    {
     "sha": "ba3f4eb",
     "date": "2026-12-07",
@@ -151352,24 +151372,16 @@
      "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
      "src/pages/fornecedores/fornecedorHelpers.ts"
     ]
-   },
-   {
-    "sha": "2ce5839",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(compras): indicador de prioridade real nas aprovacoes pendentes (#952)",
-    "files": [
-     "src/components/compras/PendingApprovalsList.tsx",
-     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-     "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-     "src/components/ui/indicators/PriorityIndicator.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
     16
+   ],
+   [
+    "src/hooks/useFornecedores.ts",
+    2
    ],
    [
     "src/features/layout/components/AppSidebar.tsx",
@@ -151382,6 +151394,10 @@
    [
     "docs/pendencias/_indice.md",
     2
+   ],
+   [
+    "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
+    1
    ],
    [
     "src/lib/__tests__/indicesRedundantesIdx07.test.ts",
@@ -151424,10 +151440,6 @@
     1
    ],
    [
-    "src/hooks/useFornecedores.ts",
-    1
-   ],
-   [
     "supabase/migrations/20261207330000_dossie_compliance_fornecedor_restrict.sql",
     1
    ],
@@ -151441,10 +151453,6 @@
    ],
    [
     "supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql",
-    1
-   ],
-   [
-    "src/lib/__tests__/kpisPagamentosExigePapel.test.ts",
     1
    ]
   ]

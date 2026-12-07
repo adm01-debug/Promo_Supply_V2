@@ -2077,12 +2077,12 @@
   {
    "arquivo": "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
    "tipo": "unit",
-   "linhas": 177,
+   "linhas": 220,
    "testa": [
     "src/hooks/useFornecedores.ts",
     "src/lib/feedbackToast.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useFuseSearch.test.ts",

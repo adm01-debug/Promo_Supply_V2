@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ba3f4eb726` · branch `main` · 2026-12-07 13:34 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0d46b8014e` · branch `main` · 2026-12-07 13:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2962,7 +2962,7 @@ _nenhum item encontrado_
 | Erro ao criar orçamento | `src/hooks/useBudgetManagement.ts` |
 | Erro ao remover orçamento | `src/hooks/useBudgetManagement.ts` |
 | Já existe orçamento para este centro de custo/período | `src/hooks/useBudgetManagement.ts` |
-| … +470 linhas — lista completa em `context.json` | |
+| … +469 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2992,7 +2992,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
 
-## K. Testes como especificação (5232 testes em 468 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5235 testes em 468 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3148,6 +3148,7 @@ _nenhum item encontrado_
 | `src/features/layout/__tests__/menuMobile.test.tsx` | 10 | o menu do celular fechado nao fica na ordem de tabulacao · o estado fechado esconde e desliga o ponteiro, nao so desloca o drawer · o drawer fechado sai da arvore de acessibilidade · a solucao nao e tabIndex -1 no container, que nao alcanca os filhos focaveis … |
 | `src/hooks/__tests__/useExecutiveDashboardData.dadosReais.test.tsx` | 10 | useExecutiveDashboardData - dados reais, sem multiplicador fixo · fornecedor: periodo anterior, economia, conformidade vem dos pedidos (nao 0.9 / 0.08 / 90) · comprador: ciclo medio e conformidade reais; sem entrega fica null (nao 4 dias / 96%) · categoria: valor anterior real da janela anterior, null quando nao ha (nao valor * 0.92) … |
 | `src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx` | 10 | useExecutiveDashboardData - recorte de periodo no SQL (etapa 215) · empurra o corte de data de solicitacoes, fiscal_documents e savings_tracker para o SQL · nao filtra pedidos por created_at (o recorte local usa data_emissao com fallback) · sem periodo definido nenhuma tabela recebe corte de data … |
+| `src/hooks/__tests__/useFornecedores.unicidade.test.tsx` | 10 | useFornecedores · createFornecedor (VAL-09) · consulta o CNPJ sem mascara e barra antes do insert quando ja existe · traduz o 23505 de CNPJ quando o conflito vem de outra empresa (RLS esconde) · mantem o cadastro funcionando quando nao ha duplicidade … |
 | `src/hooks/__tests__/useMFA.fonteUnica.test.tsx` | 10 | useMFA: fonte unica do estado de 2FA · espelho dizendo false com fator verificado = ATIVO (o botao Desativar existe) · espelho dizendo true sem fator nenhum = INATIVO (espelho orfao nao prende) · fator verificado de outro tipo (webauthn) tambem conta: o AAL sobe por ele … |
 | `src/hooks/__tests__/useSourcingPipeline.test.tsx` | 10 | escrita do pipeline de sourcing · projeto novo e gravado com o tenant do usuario · sem tenant nem organizacao falha em vez de gravar linha sem empresa · editar atualiza pelo id e nunca reenvia tenant_id … |
 | `src/hooks/__tests__/useWorkflowDLQ.test.ts` | 10 | useWorkflowDLQ · starts with empty queue · pushToDLQ adds entry and persists to localStorage · hydrates from localStorage on mount … |
@@ -3220,7 +3221,6 @@ _nenhum item encontrado_
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts` | 7 | busca de solicitacoes no servidor (etapa 213) · procura por titulo, numero, descricao e departamento · sem termo de busca nao monta o or · escapa curingas do termo para nao virar coringa do ilike … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx` | 7 | useSolicitacoes — aprovar e rejeitar sao decisao de alcada (QA J3-24) · updateStatus para aprovada passa pela regra e nao grava status cru · com fluxo de aprovacao aberto a lista nao decide e manda para Aprovacoes · decisao gravada sem trilha avisa em vez de comemorar … |
 | `src/hooks/__tests__/criticalAlertsSeverity.test.ts` | 7 | criticalAlertsSeverity · cobre as tres severidades do topo da escada do painel de saude · HIGH exige acao: e a severidade que o banco realmente grava · EMERGENCY e CRITICAL continuam exigindo acao … |
-| `src/hooks/__tests__/useFornecedores.unicidade.test.tsx` | 7 | useFornecedores · createFornecedor (VAL-09) · consulta o CNPJ sem mascara e barra antes do insert quando ja existe · traduz o 23505 de CNPJ quando o conflito vem de outra empresa (RLS esconde) · mantem o cadastro funcionando quando nao ha duplicidade … |
 | `src/hooks/__tests__/useRealtimeSubscription.channel.test.tsx` | 7 | useRealtimeSubscription (HK-02) · nao reinscreve o canal quando o consumidor repassa um array novo com o mesmo conteudo · reinscreve quando a lista de tabelas muda de verdade · useRealtimeSubscription - fallback de empresa (HK-11) … |
 | `src/hooks/__tests__/useWorkflowDLQ.banco.test.ts` | 7 | useWorkflowDLQ - persistencia no banco · mostra as pendencias que outra pessoa gravou no banco · grava a falha no banco com tenant e autor para outro navegador enxergar · troca o id provisorio pelo id do banco para o retry achar a linha … |
 | `src/lib/__tests__/janelaAnalitica.test.ts` | 7 | inicioDaJanelaAnalitica (etapa 216) · a janela e de 12 meses · volta exatamente 12 meses · atravessa a virada do ano … |
