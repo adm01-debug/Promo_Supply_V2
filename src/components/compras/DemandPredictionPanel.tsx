@@ -26,6 +26,7 @@ import { startOfMonth } from 'date-fns/startOfMonth';
 import { endOfMonth } from 'date-fns/endOfMonth';
 import { isWithinInterval } from 'date-fns/isWithinInterval';
 import { formatCurrency } from "@/lib/utils";
+import { somarDemandaDoMes, type PedidoComItens } from './demandPredictionData';
 
 interface Prediction {
   month: string;
@@ -105,9 +106,9 @@ export function DemandPredictionPanel() {
     const { data: pedidos } = useQuery({
       queryKey: ['demand-prediction-pedidos', organizationId, historicoDesde],
       queryFn: () =>
-        fetchAllRows<{ valor_total: number; data_emissao: string }>(
+        fetchAllRows<PedidoComItens>(
           'pedidos',
-          'valor_total, data_emissao',
+          'valor_total, data_emissao, pedido_itens(quantidade)',
           { filters: [{ column: 'data_emissao', operator: 'gte', value: historicoDesde }] },
         ),
     staleTime: 60_000,
@@ -131,8 +132,7 @@ export function DemandPredictionPanel() {
 
       return {
         month: monthLabel,
-        totalValue: monthPedidos.reduce((sum, p) => sum + (Number(p.valor_total) || 0), 0),
-        totalQuantity: monthPedidos.length * 10, // Simulated quantity if not in DB
+        ...somarDemandaDoMes(monthPedidos),
       };
     });
   }, [pedidos]);

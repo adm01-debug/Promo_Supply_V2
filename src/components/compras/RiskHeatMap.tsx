@@ -8,8 +8,7 @@ import {
   DollarSign,
   Clock,
   Package,
-  Users,
-  MapPin
+  Users
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -38,7 +37,6 @@ interface RiskData {
     quality: number;
     delivery: number;
     concentration: number;
-    geopolitical: number;
   };
   overallRisk: number;
   trend: 'improving' | 'worsening' | 'stable';
@@ -52,8 +50,7 @@ const riskCategories = [
   { key: 'operational', label: 'Ops', icon: Zap, description: 'Operational capacity & processes' },
   { key: 'quality', label: 'Quality', icon: Shield, description: 'Compliance & defect history' },
   { key: 'delivery', label: 'Logistics', icon: Clock, description: 'SLA & On-time performance' },
-  { key: 'concentration', label: 'Reliance', icon: Package, description: 'Supplier dependency ratio' },
-  { key: 'geopolitical', label: 'Geo-Risk', icon: MapPin, description: 'Regional & international risk' }
+  { key: 'concentration', label: 'Reliance', icon: Package, description: 'Supplier dependency ratio' }
 ];
 
 const getRiskColor = (value: number) => {
@@ -117,13 +114,15 @@ export const RiskHeatMap = () => {
       const concentrationRisk = Math.min(100, spendPercent * 3);
       const financialRisk = nota === null ? 100 : Math.round(Math.max(10, 40 - nota * 5));
       const operationalRisk = Math.round(Math.max(15, deliveryRisk * 0.8 + qualityRisk * 0.2));
-      const geopoliticalRisk = f.categorias?.nome === 'Eletrônicos' || f.categorias?.nome === 'Tecnologia' ? 60 : 15;
-      const overallRisk = Math.round(financialRisk * 0.15 + operationalRisk * 0.25 + qualityRisk * 0.2 + deliveryRisk * 0.2 + concentrationRisk * 0.1 + geopoliticalRisk * 0.1);
+      // Risco geopolitico saiu: o cadastro nao tem pais de origem do fornecedor, e a regra
+      // antiga (60 se a categoria era Eletronicos/Tecnologia, senao 15) nao media nada.
+      // Os pesos restantes (somam 0,9) sao renormalizados para a nota geral seguir em 0-100.
+      const overallRisk = Math.round((financialRisk * 0.15 + operationalRisk * 0.25 + qualityRisk * 0.2 + deliveryRisk * 0.2 + concentrationRisk * 0.1) / 0.9);
       return {
         supplierId: f.id,
         supplierName: f.razao_social,
         category: f.categorias?.nome || 'General',
-        risks: { financial: financialRisk, operational: operationalRisk, quality: qualityRisk, delivery: deliveryRisk, concentration: concentrationRisk, geopolitical: geopoliticalRisk },
+        risks: { financial: financialRisk, operational: operationalRisk, quality: qualityRisk, delivery: deliveryRisk, concentration: concentrationRisk },
         overallRisk,
         trend: overallRisk > 40 ? 'worsening' : overallRisk < 20 ? 'improving' : 'stable',
         semNota: nota === null,

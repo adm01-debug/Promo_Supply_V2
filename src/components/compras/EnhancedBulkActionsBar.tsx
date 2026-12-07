@@ -13,7 +13,6 @@ import {
   ChevronUp,
   Package,
   DollarSign,
-  TrendingUp,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -118,7 +117,7 @@ export function EnhancedBulkActionsBar({
                 exit={{ height: 0, opacity: 0 }}
                 className="border-b border-white/5 bg-white/[0.02] p-6"
               >
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 bg-violet-500/10 rounded-xl flex items-center justify-center text-violet-400">
                       <Package className="w-5 h-5" />
@@ -135,15 +134,6 @@ export function EnhancedBulkActionsBar({
                     <div>
                       <p className="text-[10px] font-black uppercase text-zinc-500 tracking-widest">Impacto Financeiro</p>
                       <p className="text-white font-black text-lg">{formatCurrency(totalValue)}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-amber-500/10 rounded-xl flex items-center justify-center text-amber-400">
-                      <TrendingUp className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] font-black uppercase text-zinc-500 tracking-widest">Previsão de Saving</p>
-                      <p className="text-white font-black text-lg">~ {formatCurrency(totalValue * 0.15)}</p>
                     </div>
                   </div>
                 </div>

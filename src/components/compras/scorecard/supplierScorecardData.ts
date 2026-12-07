@@ -6,24 +6,44 @@ export interface SupplierScore {
   id: string;
   name: string;
   category: string;
-  overallScore: number;
-  previousScore: number;
+  /** null = sem dado nenhum para avaliar (o fornecedor nao entra na media nem no ranking). */
+  overallScore: number | null;
+  /** Cada metrica e null quando nao ha dado real; nunca um valor-padrao inventado. */
   metrics: {
-    slaCompliance: number;
-    deliveryTime: number;
-    quality: number;
-    pricing: number;
-    communication: number;
-    flexibility: number;
+    slaCompliance: number | null;
+    deliveryTime: number | null;
+    quality: number | null;
   };
-  riskLevel: 'low' | 'medium' | 'high' | 'critical';
+  riskLevel: 'low' | 'medium' | 'high' | 'critical' | 'unrated';
   riskFactors: string[];
   ordersCompleted: number;
-  avgDeliveryDays: number;
+  avgDeliveryDays: number | null;
   defectRate: number;
   lastOrderDate: string;
-  trend: 'up' | 'down' | 'stable';
   certifications: string[];
+}
+
+const PESOS = { slaCompliance: 0.25, deliveryTime: 0.2, quality: 0.25 } as const;
+
+/** Media ponderada so das metricas que existem (pesos renormalizados); null se nenhuma existir. */
+export function calcularNotaGeral(metrics: SupplierScore['metrics']): number | null {
+  let soma = 0;
+  let pesos = 0;
+  for (const chave of Object.keys(PESOS) as (keyof typeof PESOS)[]) {
+    const valor = metrics[chave];
+    if (valor === null) continue;
+    soma += valor * PESOS[chave];
+    pesos += PESOS[chave];
+  }
+  return pesos > 0 ? Math.round(soma / pesos) : null;
+}
+
+export function classificarRisco(overallScore: number | null): SupplierScore['riskLevel'] {
+  if (overallScore === null) return 'unrated';
+  if (overallScore < 50) return 'critical';
+  if (overallScore < 65) return 'high';
+  if (overallScore < 80) return 'medium';
+  return 'low';
 }
 
 export function useSupplierScorecardData(periodDays: number) {
@@ -37,7 +57,7 @@ export function useSupplierScorecardData(periodDays: number) {
       const [fornRes, pedRes, qualRes, devRes] = await Promise.all([
         supabase.from('fornecedores').select('id, razao_social, segmento, avaliacao, prazo_medio_entrega, status'),
         supabase.from('pedidos').select('id, fornecedor_id, status, valor_total, data_entrega, data_previsao, created_at').gte('created_at', cutoff),
-        supabase.from('supplier_qualification_scores').select('fornecedor_id, overall_score, compliance_score, document_score, expiry_score, qualification_status'),
+        supabase.from('supplier_qualification_scores').select('fornecedor_id, overall_score, qualification_status'),
         supabase.from('devolucoes').select('id, fornecedor_id, status').gte('created_at', cutoff),
       ]);
 
@@ -63,50 +83,29 @@ export function useSupplierScorecardData(periodDays: number) {
             return real <= prev;
           }).length;
 
-          const slaCompliance = deliveredOrders.length > 0 ? Math.round((onTime / deliveredOrders.length) * 100) : 80;
+          const slaCompliance = deliveredOrders.length > 0 ? Math.round((onTime / deliveredOrders.length) * 100) : null;
 
           const avgDays = deliveredOrders.length > 0
             ? deliveredOrders.reduce((sum, p) => {
                 const diff = (new Date(p.data_entrega!).getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);
                 return sum + Math.max(0, diff);
               }, 0) / deliveredOrders.length
-            : f.prazo_medio_entrega || 10;
+            : f.prazo_medio_entrega || null;
 
-          const quality = fQual ? Math.round(fQual.overall_score) : Math.round((f.avaliacao || 3) * 20);
+          const quality = fQual ? Math.round(fQual.overall_score) : f.avaliacao ? Math.round(f.avaliacao * 20) : null;
           const defectRate = totalOrders > 0 ? Math.round((fDevs.length / totalOrders) * 100 * 10) / 10 : 0;
-          const communication = fQual ? Math.round(fQual.compliance_score) : 70;
-          const flexibility = fQual ? Math.round(fQual.document_score) : 70;
-          const deliveryTime = Math.max(0, Math.min(100, Math.round(100 - (avgDays - 3) * 3)));
-          const pricing = fQual ? Math.round(fQual.expiry_score) : 75;
+          const deliveryTime = avgDays === null ? null : Math.max(0, Math.min(100, Math.round(100 - (avgDays - 3) * 3)));
 
-          const overallScore = Math.round(
-            slaCompliance * 0.25 +
-            deliveryTime * 0.20 +
-            quality * 0.25 +
-            pricing * 0.15 +
-            communication * 0.08 +
-            flexibility * 0.07
-          );
-
-          const previousScore = Math.round((f.avaliacao || 3) * 20);
-
-          let riskLevel: SupplierScore['riskLevel'] = 'low';
-          if (overallScore < 50) riskLevel = 'critical';
-          else if (overallScore < 65) riskLevel = 'high';
-          else if (overallScore < 80) riskLevel = 'medium';
+          const metrics = { slaCompliance, deliveryTime, quality };
+          const overallScore = calcularNotaGeral(metrics);
+          const riskLevel = classificarRisco(overallScore);
 
           const riskFactors: string[] = [];
-          if (slaCompliance < 70) riskFactors.push('SLA abaixo do esperado');
-          if (avgDays > 15) riskFactors.push('Lead time elevado');
+          if (slaCompliance !== null && slaCompliance < 70) riskFactors.push('SLA abaixo do esperado');
+          if (avgDays !== null && avgDays > 15) riskFactors.push('Lead time elevado');
           if (defectRate > 3) riskFactors.push('Taxa de defeito alta');
           if (totalOrders === 0) riskFactors.push('Sem pedidos recentes');
           if (fQual?.qualification_status === 'blocked') riskFactors.push('Fornecedor bloqueado');
-
-          const trend: SupplierScore['trend'] = overallScore > previousScore + 2
-            ? 'up'
-            : overallScore < previousScore - 2
-              ? 'down'
-              : 'stable';
 
           const lastOrder = [...fPedidos].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())[0];
 
@@ -115,20 +114,18 @@ export function useSupplierScorecardData(periodDays: number) {
             name: f.razao_social,
             category: f.segmento || 'Geral',
             overallScore,
-            previousScore,
-            metrics: { slaCompliance, deliveryTime, quality, pricing, communication, flexibility },
+            metrics,
             riskLevel,
             riskFactors,
             ordersCompleted,
-            avgDeliveryDays: Math.round(avgDays * 10) / 10,
+            avgDeliveryDays: avgDays === null ? null : Math.round(avgDays * 10) / 10,
             defectRate,
             lastOrderDate: lastOrder?.created_at || '',
-            trend,
             certifications: [],
           };
         })
-        .filter(s => s.ordersCompleted > 0 || s.overallScore > 0)
-        .sort((a, b) => b.overallScore - a.overallScore);
+        .filter(s => s.lastOrderDate !== '' || s.overallScore !== null)
+        .sort((a, b) => (b.overallScore ?? -1) - (a.overallScore ?? -1));
     },
     enabled: !!user,
     staleTime: 60_000,
@@ -155,6 +152,7 @@ export const getRiskBadge = (risk: SupplierScore['riskLevel']) => {
     medium: { label: "Médio", className: "bg-warning/10 text-warning border-amber-500/20" },
     high: { label: "Alto", className: "bg-warning/10 text-warning border-orange-500/20" },
     critical: { label: "Crítico", className: "bg-destructive/10 text-destructive border-red-500/20" },
+    unrated: { label: "Sem avaliação", className: "bg-muted text-muted-foreground border-border" },
   };
   return config[risk];
 };
