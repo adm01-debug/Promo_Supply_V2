@@ -23,6 +23,7 @@ import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/features/auth";
 import { cn } from "@/lib/utils";
 import { mensagemDeErroDaEdge } from "@/lib/invokeEdge";
+import { ConnectionStatus, SyncStatus } from "@/components/ui/indicators/MiscIndicators";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
@@ -263,7 +264,15 @@ const ERPConnections = () => {
     }
   };
 
+  // `useMutation` nao expoe as variaveis em andamento para a linha; guardar o
+  // id da conexao em curso permite mostrar "Sincronizando..." so nela.
+  const [sincronizandoId, setSincronizandoId] = useState<string | null>(null);
+
   const syncMutation = useMutation({
+    onMutate: ({ connectionId }: { connectionId: string; entity: string }) => {
+      setSincronizandoId(connectionId);
+    },
+    onSettled: () => setSincronizandoId(null),
     mutationFn: async ({ connectionId, entity }: { connectionId: string, entity: string }) => {
       // M-02: tenant agora é resolvido no servidor a partir do JWT (user_tenants).
       const { data, error } = await supabase.functions.invoke('erp-sync', {
@@ -374,7 +383,13 @@ const ERPConnections = () => {
                       <Badge variant="secondary" className="text-[10px] uppercase font-bold">{conn.auth_type}</Badge>
                     </TableCell>
                     <TableCell className="text-xs text-muted-foreground">
-                      {conn.last_sync_at ? new Date(conn.last_sync_at).toLocaleString('pt-BR') : 'Nunca'}
+                      {/* A coluna mistura duas informacoes: se a sincronizacao esta
+                          rodando agora e quando foi a ultima bem-sucedida. */}
+                      <SyncStatus
+                        size="sm"
+                        isSyncing={sincronizandoId === conn.id}
+                        lastSynced={conn.last_sync_at ? new Date(conn.last_sync_at) : undefined}
+                      />
                     </TableCell>
                     <TableCell>
                       <button
@@ -382,8 +397,7 @@ const ERPConnections = () => {
                         className="flex items-center gap-2 cursor-pointer select-none"
                         title={conn.is_active ? "Clique para desativar" : "Clique para ativar"}
                       >
-                        <div className={cn("h-2 w-2 rounded-full", conn.is_active ? "bg-success animate-pulse" : "bg-muted")} />
-                        <span className="text-xs font-medium">{conn.is_active ? 'Online' : 'Offline'}</span>
+                        <ConnectionStatus status={conn.is_active ? 'online' : 'offline'} size="sm" />
                       </button>
                     </TableCell>
                     <TableCell className="text-right pr-6 space-x-2">
