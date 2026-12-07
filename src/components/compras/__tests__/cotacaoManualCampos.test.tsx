@@ -172,7 +172,9 @@ describe('CotacaoManualModal entrega os campos que coleta', () => {
 
   it('o chamador repassa condicao, validade e observacoes para createCotacao', () => {
     const fonte = readFileSync(resolve(process.cwd(), 'src/pages/cotacao/Cotacao.tsx'), 'utf8');
-    const bloco = fonte.slice(fonte.indexOf('createCotacao({'), fonte.indexOf('},', fonte.indexOf('createCotacao({')));
+    // Ha mais de uma chamada createCotacao (renovar cotacao expirada); o modal manual e a que repassa a condicao.
+    const inicio = fonte.indexOf('createCotacao({', fonte.indexOf('onSave={async (data)'));
+    const bloco = fonte.slice(inicio, fonte.indexOf('},', inicio));
     expect(bloco).toContain('condicao_pagamento: data.condicaoPagamento');
     expect(bloco).toContain('validade_proposta: data.validadeProposta');
     expect(bloco).toContain('observacoes: data.observacoes');
