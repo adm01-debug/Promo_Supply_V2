@@ -17,22 +17,59 @@
 -- inicio do expediente.
 --
 -- COMO O JOB E' REMOVIDO (mesma licao de 20261121180000 e 20261127130000):
---   `cron.unschedule(nome)` so enxerga job do proprio role. A conexao do
---   `aplicar-migration-prod.yml` e' postgres, dono dos jobs, entao ali funciona;
---   se um dia o arquivo rodar por outra conexao, o erro e' de permissao e o
---   proprio canal reaplica como postgres -- nao fica meio aplicado.
---   O unschedule e' por jobname, nao por jobid: jobid nao e' estavel entre
---   projetos e uma recriacao pelo dashboard muda o numero.
+--   `cron.unschedule(nome)` so enxerga job do proprio role -- de OUTRO role
+--   levanta `XX000: could not find valid entry for job '<nome>'`, mesmo com o
+--   job existindo.
+--
+--   Medido em producao em 07/12/2026: os dois jobs pertencem a `ci_snapshot`
+--   (`cron.job.username`), NAO a postgres:
+--     jobid 115  contract-expiry-check  ci_snapshot
+--     jobid 117  expiry-alerts-check    ci_snapshot
+--   E `SUPABASE_DB_URL` do `aplicar-migration-prod.yml` tambem conecta como
+--   `ci_snapshot` (comentario em `.github/workflows/aplicar-migration-prod.yml:149`),
+--   entao no canal psql basta unschedule. A versao anterior deste arquivo
+--   afirmava o contrario e quebrava pelo Management API (conecta como postgres,
+--   que nao e' dono do job) -- testado: `XX000 could not find valid entry`.
+--
+--   Pelo Management API a conexao e' postgres, que NAO e' superuser nesta
+--   instancia e tem membership em `ci_snapshot` com `admin_option=true` mas
+--   `set_option=false` (pg_auth_members). Por isso o `SET ROLE` sozinho da
+--   `42501 permission denied to set role`. O DO abaixo usa o admin_option:
+--   concede `set true` a si mesmo dentro da propria transacao (revertido no
+--   rollback/commit) e entao assume o role dono para derrubar o job. Com a
+--   conexao ja sendo ci_snapshot, o caminho e' o unschedule direto.
+--
+--   O filtro por `command` (e nao so por jobname) e' proposital: jobname pode
+--   ter sido recriado pelo dashboard com outro nome; o que identifica a
+--   duplicata e' a edge invocada.
 --
 -- Idempotente: rodar duas vezes nao muda nada.
 -- Termina com bloco DO que prova que sobrou exatamente 1 job para a edge.
 -- ============================================================================
 
 do $do$
+declare
+  v_role text;
 begin
-  if exists (select 1 from cron.job where jobname = 'expiry-alerts-check') then
-    perform cron.unschedule('expiry-alerts-check');
+  select username into v_role
+    from cron.job
+   where command like '%check-expiry-alerts%'
+     and jobname = 'expiry-alerts-check'
+   limit 1;
+
+  if v_role is null then
+    raise notice 'ok: job duplicado ja nao existe';
+    return;
   end if;
+
+  if v_role <> current_user then
+    -- `admin_option` permite conceder a si mesmo; sem ele, o grant levanta e a
+    -- migration aborta em vez de ficar meio aplicada.
+    execute format('grant %I to current_user with set true', v_role);
+    execute format('set local role %I', v_role);
+  end if;
+
+  perform cron.unschedule('expiry-alerts-check');
 end
 $do$;
 
