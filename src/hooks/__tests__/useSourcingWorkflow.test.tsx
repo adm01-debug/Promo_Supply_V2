@@ -56,6 +56,10 @@ function criarChain(registro: Chamada, resolver: () => Promise<unknown>) {
       registro.filtros.push([col, val]);
       return chain;
     },
+    is(col: string, val: unknown) {
+      registro.filtros.push([col, val]);
+      return chain;
+    },
     order(col: string, opts: unknown) {
       (registro.ordem ??= []).push([col, opts]);
       return chain;
@@ -280,5 +284,72 @@ describe('useAuctionBids (J11-12)', () => {
     await waitFor(() => expect(result.current.error).not.toBeNull());
     expect(result.current.bids).toHaveLength(0);
     expect(result.current.error?.message).toMatch(/permission denied/);
+  });
+});
+
+describe('useAuctionBids.registrarLance (CRUD-03)', () => {
+  const lance = { invitationId: 'inv1', fornecedorId: 'forn1', amount: 7500 };
+
+  it('grava em auction_bids com as colunas NOT NULL (invitation_id, tenant_id) quando menor que o melhor lance', async () => {
+    estado.selectBids = { data: [{ amount: 8000 }], error: null };
+    estado.insertAward = { data: { id: 'bid1' }, error: null };
+    const { result } = renderHook(() => useAuctionBids('e1'), { wrapper: wrapperComClient() });
+
+    await result.current.registrarLance.mutateAsync({ ...lance, lotId: 'lot1' });
+
+    const insert = insertsDe('auction_bids')[0].payload!;
+    expect(insert).toMatchObject({
+      event_id: 'e1',
+      invitation_id: 'inv1',
+      fornecedor_id: 'forn1',
+      lot_id: 'lot1',
+      amount: 7500,
+      status: 'valid',
+      tenant_id: 't1',
+    });
+  });
+
+  it('aceita o primeiro lance (sem lance anterior) e grava lot_id nulo', async () => {
+    estado.selectBids = { data: [], error: null };
+    estado.insertAward = { data: { id: 'bid1' }, error: null };
+    const { result } = renderHook(() => useAuctionBids('e1'), { wrapper: wrapperComClient() });
+
+    await result.current.registrarLance.mutateAsync(lance);
+
+    expect(insertsDe('auction_bids')[0].payload?.lot_id).toBeNull();
+  });
+
+  it('recusa lance igual ou maior que o melhor lance sem gravar', async () => {
+    estado.selectBids = { data: [{ amount: 8000 }], error: null };
+    const { result } = renderHook(() => useAuctionBids('e1'), { wrapper: wrapperComClient() });
+
+    await expect(
+      result.current.registrarLance.mutateAsync({ ...lance, amount: 8000 }),
+    ).rejects.toThrow(/menor que o melhor lance/);
+    await expect(
+      result.current.registrarLance.mutateAsync({ ...lance, amount: 9000 }),
+    ).rejects.toThrow(/menor que o melhor lance/);
+    expect(insertsDe('auction_bids')).toHaveLength(0);
+  });
+
+  it('recusa valor zero, negativo ou NaN sem tocar no banco', async () => {
+    const { result } = renderHook(() => useAuctionBids('e1'), { wrapper: wrapperComClient() });
+    const antes = chamadas.length;
+
+    for (const amount of [0, -5, Number.NaN]) {
+      await expect(result.current.registrarLance.mutateAsync({ ...lance, amount })).rejects.toThrow(
+        /maior que zero/,
+      );
+    }
+    expect(insertsDe('auction_bids')).toHaveLength(0);
+    expect(chamadas.slice(antes).some((c) => c.op === 'select' && c.filtros.some(([c2]) => c2 === 'amount'))).toBe(false);
+  });
+
+  it('propaga erro do banco (RLS) em vez de fingir sucesso', async () => {
+    estado.selectBids = { data: [], error: null };
+    estado.insertAward = { data: null, error: new Error('new row violates row-level security policy') };
+    const { result } = renderHook(() => useAuctionBids('e1'), { wrapper: wrapperComClient() });
+
+    await expect(result.current.registrarLance.mutateAsync(lance)).rejects.toThrow(/row-level security/);
   });
 });

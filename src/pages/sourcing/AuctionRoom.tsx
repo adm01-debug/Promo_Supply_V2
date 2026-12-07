@@ -3,6 +3,9 @@ import { useParams, useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { 
   ArrowLeft, 
   Gavel, 
@@ -46,8 +49,11 @@ const AuctionRoom = () => {
   // J11-12: a sala lia `licitacao_lances` filtrando por `licitacao_id` com um
   // `sourcing_events.id` — FK de outra tabela, logo a lista nunca casava. Os lances
   // do evento moram em `auction_bids.event_id`.
-  const { bids, isLoading: loadingBids, error: bidsError, subscribeToBids } = useAuctionBids(id || null);
+  const { bids, isLoading: loadingBids, error: bidsError, subscribeToBids, registrarLance } = useAuctionBids(id || null);
   const [timeLeft, setTimeLeft] = useState("");
+  const [invitationId, setInvitationId] = useState("");
+  const [lotId, setLotId] = useState("");
+  const [valorLance, setValorLance] = useState("");
 
   useEffect(() => {
     const cleanup = subscribeToBids();
@@ -94,6 +100,29 @@ const AuctionRoom = () => {
   }, [bids]);
 
   const aoVivo = event?.status === 'in_progress';
+  const encerrado = timeLeft === 'ENCERRADO';
+
+  // So convidados que nao recusaram nem expiraram podem ter lance registrado.
+  const convidados = useMemo(
+    () =>
+      (event?.invitations ?? []).filter(
+        (inv) => inv.fornecedor_id && inv.status !== 'declined' && inv.status !== 'expired',
+      ),
+    [event?.invitations],
+  );
+  const lotes = event?.lots ?? [];
+
+  const enviarLance = () => {
+    const convite = convidados.find((c) => c.id === invitationId);
+    if (!convite) return;
+    // Aceita "1.234,56" e "1234.56"; vazio/NaN cai na validacao do hook (maior que zero).
+    const texto = valorLance.trim();
+    const amount = Number(texto.includes(',') ? texto.replace(/\./g, '').replace(',', '.') : texto);
+    registrarLance.mutate(
+      { invitationId: convite.id, fornecedorId: convite.fornecedor_id, amount, lotId: lotId || null },
+      { onSuccess: () => setValorLance('') },
+    );
+  };
 
   if (loadingEvent) return <Skeleton className="h-96 w-full" />;
 
@@ -181,8 +210,79 @@ const AuctionRoom = () => {
               </Card>
             </div>
 
+            {aoVivo && !encerrado ? (
+              <Card className="p-4">
+                <h3 className="font-semibold mb-3 flex items-center gap-2">
+                  <Gavel className="w-4 h-4" />
+                  Registrar lance
+                </h3>
+                <form
+                  className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    enviarLance();
+                  }}
+                >
+                  <div className="space-y-1">
+                    <Label htmlFor="lance-fornecedor">Fornecedor</Label>
+                    <Select value={invitationId} onValueChange={setInvitationId}>
+                      <SelectTrigger id="lance-fornecedor">
+                        <SelectValue placeholder="Selecione" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {convidados.map((c) => (
+                          <SelectItem key={c.id} value={c.id}>
+                            {c.fornecedor?.razao_social ?? c.nome_contato ?? c.email_contato}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  {lotes.length > 0 && (
+                    <div className="space-y-1">
+                      <Label htmlFor="lance-lote">Lote</Label>
+                      <Select value={lotId} onValueChange={setLotId}>
+                        <SelectTrigger id="lance-lote">
+                          <SelectValue placeholder="Todos / sem lote" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {lotes.map((l) => (
+                            <SelectItem key={l.id} value={l.id}>
+                              {l.nome}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
+                  <div className="space-y-1">
+                    <Label htmlFor="lance-valor">Valor do lance</Label>
+                    <Input
+                      id="lance-valor"
+                      inputMode="decimal"
+                      placeholder={bestBid === null ? '0,00' : `menor que ${bestBid.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`}
+                      value={valorLance}
+                      onChange={(e) => setValorLance(e.target.value)}
+                    />
+                  </div>
+                  <Button type="submit" disabled={!invitationId || !valorLance.trim() || registrarLance.isPending}>
+                    {registrarLance.isPending ? 'Enviando...' : 'Registrar lance'}
+                  </Button>
+                </form>
+                {convidados.length === 0 && (
+                  <p className="text-[10px] text-muted-foreground mt-2">
+                    Nenhum fornecedor convidado ativo neste evento.
+                  </p>
+                )}
+              </Card>
+            ) : (
+              <Card className="p-4 text-xs text-muted-foreground">
+                Lances só podem ser registrados enquanto o leilão está ao vivo.
+              </Card>
+            )}
+
             <Card className="p-6">
-              <h3 className="font-semibold mb-6">Curva de Lances (Real-time)</h3>
+              <h3 className="font-semibold mb-6">Curva de Lances (atualiza a cada 5s)</h3>
               <div className="h-[350px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={chartData}>

@@ -4,8 +4,9 @@
  * enquanto a tela anunciava "AO VIVO" e mostrava o budget do evento como "Melhor Lance".
  * O card de anti-sniping prometia prorrogacao automatica que nao existe no sistema.
  */
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import type React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // O ResponsiveContainer do recharts mede o container com ResizeObserver; o jsdom do repo nao traz a API.
@@ -28,6 +29,7 @@ const estadoBids = {
   isLoading: false,
   error: null as Error | null,
   subscribeToBids: vi.fn(() => () => {}),
+  registrarLance: { mutate: vi.fn(), isPending: false },
 };
 
 const useAuctionBidsMock = vi.fn((_eventId: string | null) => estadoBids);
@@ -38,6 +40,22 @@ vi.mock('@/hooks/useLicitacoes', () => ({
 
 vi.mock('@/hooks/useSourcingWorkflow', () => ({
   useAuctionBids: (eventId: string | null) => useAuctionBidsMock(eventId),
+}));
+
+// Radix Select nao abre no jsdom; um <select> nativo exercita o mesmo contrato (value/onValueChange).
+vi.mock('@/components/ui/select', () => ({
+  Select: ({ value, onValueChange, children }: { value: string; onValueChange: (v: string) => void; children: React.ReactNode }) => (
+    <select value={value} onChange={(e) => onValueChange(e.target.value)}>
+      <option value="">(nenhum)</option>
+      {children}
+    </select>
+  ),
+  SelectTrigger: () => null,
+  SelectValue: () => null,
+  SelectContent: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  SelectItem: ({ value, children }: { value: string; children: React.ReactNode }) => (
+    <option value={value}>{children}</option>
+  ),
 }));
 
 import AuctionRoom from '../AuctionRoom';
@@ -51,7 +69,11 @@ const evento = (over: Record<string, unknown> = {}) => ({
   currency: 'BRL',
   budget_estimate: 10000,
   closes_at: '2026-12-31T23:59:00Z',
-  invitations: [{ id: 'inv1' }, { id: 'inv2' }],
+  invitations: [
+    { id: 'inv1', fornecedor_id: 'forn1', status: 'viewed', fornecedor: { razao_social: 'Fornecedor Alfa' } },
+    { id: 'inv2', fornecedor_id: 'forn2', status: 'declined', fornecedor: { razao_social: 'Fornecedor Beta' } },
+  ],
+  lots: [],
   ...over,
 });
 
@@ -71,6 +93,8 @@ beforeEach(() => {
   estadoBids.bids = [];
   estadoBids.isLoading = false;
   estadoBids.error = null;
+  estadoBids.registrarLance.mutate.mockClear();
+  estadoBids.registrarLance.isPending = false;
 });
 
 describe('AuctionRoom — lances vem de auction_bids (J11-12)', () => {
@@ -93,7 +117,7 @@ describe('AuctionRoom — lances vem de auction_bids (J11-12)', () => {
     ];
     tela();
 
-    expect(screen.getByText('Fornecedor Alfa')).toBeInTheDocument();
+    expect(screen.getByText('Fornecedor Alfa', { selector: 'span' })).toBeInTheDocument();
     expect(screen.getAllByText(/8\.500,00/).length).toBeGreaterThan(0);
     expect(screen.getByText('Lances Válidos')).toBeInTheDocument();
   });
@@ -148,5 +172,47 @@ describe('AuctionRoom — anti-sniping nao e prometido (J11-14)', () => {
     expect(screen.queryByText(/Anti-Sniping/i)).toBeNull();
     expect(screen.queryByText(/estenderão o leilão/i)).toBeNull();
     expect(screen.getByText(/Não há prorrogação automática/i)).toBeInTheDocument();
+  });
+});
+
+describe('AuctionRoom — registrar lance (CRUD-03)', () => {
+  it('evento ao vivo mostra o formulario com botao desabilitado ate escolher fornecedor e valor', () => {
+    tela();
+    expect(screen.getByRole('heading', { name: 'Registrar lance' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Registrar lance' })).toBeDisabled();
+  });
+
+  it('digitar o valor sem escolher fornecedor continua sem permitir o envio', () => {
+    tela();
+    fireEvent.change(screen.getByLabelText('Valor do lance'), { target: { value: '7.500,50' } });
+    expect(screen.getByRole('button', { name: 'Registrar lance' })).toBeDisabled();
+    expect(estadoBids.registrarLance.mutate).not.toHaveBeenCalled();
+  });
+
+  it('envia o lance do convidado escolhido, com o valor em pt-BR convertido para numero', () => {
+    tela();
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'inv1' } });
+    fireEvent.change(screen.getByLabelText('Valor do lance'), { target: { value: '7.500,50' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Registrar lance' }));
+
+    expect(estadoBids.registrarLance.mutate).toHaveBeenCalledTimes(1);
+    expect(estadoBids.registrarLance.mutate.mock.calls[0][0]).toEqual({
+      invitationId: 'inv1',
+      fornecedorId: 'forn1',
+      amount: 7500.5,
+      lotId: null,
+    });
+  });
+
+  it('convidado que recusou nao aparece como opcao de lance', () => {
+    tela();
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['(nenhum)', 'Fornecedor Alfa']);
+  });
+
+  it('evento fora de in_progress nao oferece formulario', () => {
+    estadoEvento.event = evento({ status: 'evaluation' });
+    tela();
+    expect(screen.queryByRole('button', { name: 'Registrar lance' })).toBeNull();
+    expect(screen.getByText(/Lances só podem ser registrados enquanto o leilão está ao vivo/)).toBeInTheDocument();
   });
 });
