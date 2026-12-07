@@ -7,7 +7,6 @@
     "src/components/atoms/PreloadLink.tsx",
     "src/components/molecules/EliteFormField.tsx",
     "src/components/organisms/Organism.tsx",
-    "src/components/security/PasswordStrengthIndicator.tsx",
     "src/components/ui/form.tsx",
     "src/components/ui/kbd.tsx",
     "src/components/ui/sidebar.tsx",

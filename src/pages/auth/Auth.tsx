@@ -13,6 +13,7 @@ import { ThemeToggle } from '@/features/layout/components/ThemeToggle';
 import { toast } from '@/lib/feedbackToast';
 import { z } from 'zod';
 import { cn } from '@/lib/utils';
+import { PasswordStrengthIndicator } from '@/components/security/PasswordStrengthIndicator';
 
 // Validation schemas
 const loginSchema = z.object({
@@ -453,6 +454,9 @@ export const NovaSenhaPage = () => {
   const [confirm, setConfirm] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // `PasswordStrengthIndicator` ja existia em `components/security` com a
+  // checagem de senha vazada (HIBP), mas nenhuma tela o abria.
+  const [isPasswordLeaked, setIsPasswordLeaked] = useState(false);
 
   useEffect(() => {
     let ativo = true;
@@ -491,10 +495,14 @@ export const NovaSenhaPage = () => {
       return;
     }
 
+    if (isPasswordLeaked) {
+      setErrors({ password: 'Esta senha apareceu em vazamentos públicos. Escolha outra.' });
+      return;
+    }
+
     setIsSubmitting(true);
     const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
     setIsSubmitting(false);
-
     if (error) {
       logger.error('Falha ao definir nova senha', { error });
       toast.error('Não foi possível alterar a senha. O link pode ter expirado — solicite outro.');
@@ -570,9 +578,23 @@ export const NovaSenhaPage = () => {
               disabled={isSubmitting}
             />
 
+            <PasswordStrengthIndicator
+              password={password}
+              onStrengthChange={(_forte, vazada) => setIsPasswordLeaked(vazada)}
+            />
+
             <p className="text-[11px] text-zinc-500">
               A senha precisa ter ao menos 8 caracteres.
             </p>
+
+            {isPasswordLeaked && (
+              <Alert variant="destructive">
+                <AlertTriangle className="h-4 w-4" />
+                <AlertDescription>
+                  Esta senha apareceu em vazamentos públicos. Escolha outra.
+                </AlertDescription>
+              </Alert>
+            )}
 
             <Button
               type="submit"
