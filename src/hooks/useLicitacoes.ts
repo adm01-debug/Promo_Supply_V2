@@ -16,6 +16,44 @@ export type LicitacaoProposta = Database['public']['Tables']['licitacao_proposta
   fornecedor?: { razao_social: string; cnpj: string | null } | null;
 };
 
+export type DependentesLicitacao = {
+  propostas: number;
+  lances: number;
+  homologada: boolean;
+  temVencedor: boolean;
+};
+
+/**
+ * Conta o que as FKs ON DELETE CASCADE (`licitacao_propostas`, `licitacao_lances`) levariam
+ * junto e se a licitação guarda a escolha do fornecedor. Lança em qualquer erro de leitura
+ * (quem chama não pode tratar falha como "zero dependentes").
+ */
+export async function contarDependentesLicitacao(id: string): Promise<DependentesLicitacao> {
+  const [propostas, lances, vencedoras, licitacao] = await Promise.all([
+    supabase.from('licitacao_propostas').select('id', { count: 'exact', head: true }).eq('licitacao_id', id),
+    supabase.from('licitacao_lances').select('id', { count: 'exact', head: true }).eq('licitacao_id', id),
+    supabase.from('licitacao_propostas').select('id', { count: 'exact', head: true }).eq('licitacao_id', id).eq('vencedora', true),
+    supabase.from('licitacoes').select('status, fornecedor_vencedor_id').eq('id', id).maybeSingle(),
+  ]);
+  const erro = propostas.error || lances.error || vencedoras.error || licitacao.error;
+  if (erro) throw erro;
+  if (propostas.count == null || lances.count == null || vencedoras.count == null || !licitacao.data) {
+    throw new Error('não foi possível conferir propostas e lances da licitação');
+  }
+  return {
+    propostas: propostas.count,
+    lances: lances.count,
+    homologada: licitacao.data.status === 'homologada',
+    temVencedor: vencedoras.count > 0 || licitacao.data.fornecedor_vencedor_id != null,
+  };
+}
+
+/** Texto de recusa quando a licitação guarda a prova da escolha do fornecedor; `null` = pode apagar. */
+export function motivoBloqueioExclusao(d: DependentesLicitacao): string | null {
+  if (!d.homologada && !d.temVencedor) return null;
+  return 'Licitação homologada ou com proposta vencedora não pode ser excluída: ela guarda como o fornecedor foi escolhido. Para encerrar sem apagar, abra a licitação e use "Cancelar".';
+}
+
 export function useLicitacoes() {
   const { user, tenantId, organizationId } = useAuth();
   const queryClient = useQueryClient();
@@ -100,13 +138,28 @@ export function useLicitacoes() {
 
   const deleteLicitacao = useCallback(async (id: string) => {
     try {
-      const { error } = await supabase.from('licitacoes').delete().eq('id', id);
+      // Trava de UI (não há trigger BEFORE DELETE no banco): reconta na hora de apagar e
+      // FALHA FECHADO — erro na contagem recusa a exclusão em vez de assumir "zero".
+      const dependentes = await contarDependentesLicitacao(id);
+      const bloqueio = motivoBloqueioExclusao(dependentes);
+      if (bloqueio) {
+        toast.error(bloqueio);
+        return false;
+      }
+      const { data, error } = await supabase.from('licitacoes').delete().eq('id', id).select('id');
       if (error) throw error;
+      if (!data || data.length === 0) {
+        toast.error('Nenhuma licitação foi excluída (sem permissão ou já removida).');
+        invalidate();
+        return false;
+      }
       toast.success('Licitação excluída!');
       invalidate();
       return true;
     } catch (err: unknown) {
-      toast.error('Erro: ' + (err instanceof Error ? err.message : 'desconhecido'));
+      // PostgrestError não é `Error`: sem ler `.message` o motivo do banco virava "desconhecido".
+      const motivo = (err as { message?: unknown } | null)?.message;
+      toast.error('Erro: ' + (typeof motivo === 'string' && motivo ? motivo : 'desconhecido'));
       return false;
     }
   }, [invalidate]);

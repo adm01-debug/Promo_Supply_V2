@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import { Gavel, Plus, Search, Eye, Trophy, Trash2, FileText, Filter, DollarSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -13,7 +13,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { PageHeader } from '@/components/ui/page-header';
 import { ModuleErrorBoundary } from '@/features/layout/components/ModuleErrorBoundary';
-import { useLicitacoes } from '@/hooks/useLicitacoes';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
+  useLicitacoes, contarDependentesLicitacao, motivoBloqueioExclusao, type DependentesLicitacao,
+} from '@/hooks/useLicitacoes';
 import { useFornecedores } from '@/hooks/useFornecedores';
 import { LicitacaoDetailDialog, modalidadeLabels, statusConfig } from './LicitacaoDetailDialog';
 import { ReverseAuctionRoom } from '@/components/licitacoes/ReverseAuctionRoom';
@@ -26,6 +32,11 @@ export default function Licitacoes() {
   const [createOpen, setCreateOpen] = useState(false);
   const [detailId, setDetailId] = useState<string | null>(null);
   const [activeAuctionId, setActiveAuctionId] = useState<string | null>(null);
+  const [excluirId, setExcluirId] = useState<string | null>(null);
+  const [excluindo, setExcluindo] = useState(false);
+  const [dependentes, setDependentes] = useState<
+    { estado: 'carregando' } | { estado: 'erro' } | { estado: 'ok'; dados: DependentesLicitacao }
+  >({ estado: 'carregando' });
   const [newForm, setNewForm] = useState({
     titulo: '', descricao: '', modalidade: 'pregao', tipo: 'menor_preco',
     valor_estimado: '', data_abertura: '', data_encerramento: '', objeto: '',
@@ -41,6 +52,28 @@ export default function Licitacoes() {
     if (filterStatus !== 'todos') result = result.filter(l => l.status === filterStatus);
     return result;
   }, [licitacoes, search, filterStatus]);
+
+  const licitacaoParaExcluir = licitacoes.find(l => l.id === excluirId) ?? null;
+
+  useEffect(() => {
+    if (!excluirId) return;
+    let ativo = true;
+    setDependentes({ estado: 'carregando' });
+    contarDependentesLicitacao(excluirId)
+      .then(dados => { if (ativo) setDependentes({ estado: 'ok', dados }); })
+      .catch(() => { if (ativo) setDependentes({ estado: 'erro' }); });
+    return () => { ativo = false; };
+  }, [excluirId]);
+
+  const bloqueioExclusao = dependentes.estado === 'ok' ? motivoBloqueioExclusao(dependentes.dados) : null;
+
+  const handleConfirmarExclusao = async () => {
+    if (!excluirId) return;
+    setExcluindo(true);
+    const ok = await deleteLicitacao(excluirId);
+    setExcluindo(false);
+    if (ok) setExcluirId(null);
+  };
 
   const kpis = useMemo(() => ({
     total: licitacoes.length,
@@ -166,7 +199,7 @@ export default function Licitacoes() {
                           </Button>
                         )}
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => setDetailId(lic.id)} aria-label="Ver detalhes"><Eye className="w-4 h-4" /></Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => deleteLicitacao(lic.id)} aria-label="Excluir"><Trash2 className="w-4 h-4" /></Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => setExcluirId(lic.id)} aria-label="Excluir"><Trash2 className="w-4 h-4" /></Button>
                       </div>
                     </TableCell>
                   </TableRow>
@@ -213,6 +246,36 @@ export default function Licitacoes() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <AlertDialog open={!!excluirId} onOpenChange={(aberto) => { if (!aberto && !excluindo) setExcluirId(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir licitação?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {dependentes.estado === 'carregando' && 'Conferindo propostas e lances da licitação...'}
+              {dependentes.estado === 'erro' && 'Não foi possível conferir as propostas desta licitação. Tente de novo antes de excluir.'}
+              {dependentes.estado === 'ok' && (bloqueioExclusao ?? (
+                <>
+                  Esta ação apaga {licitacaoParaExcluir ? `${licitacaoParaExcluir.numero} - ${licitacaoParaExcluir.titulo}` : 'a licitação'}{' '}
+                  e <strong>{dependentes.dados.propostas} proposta(s)</strong>
+                  {dependentes.dados.lances > 0 && <> e <strong>{dependentes.dados.lances} lance(s)</strong></>} dos fornecedores. Não há como desfazer.
+                  Para encerrar sem apagar, abra a licitação e use "Cancelar".
+                </>
+              ))}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={excluindo}>Voltar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={excluindo || dependentes.estado !== 'ok' || !!bloqueioExclusao}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={(e) => { e.preventDefault(); void handleConfirmarExclusao(); }}
+            >
+              {excluindo ? 'Excluindo...' : 'Excluir definitivamente'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {selectedLicitacao && (
         <LicitacaoDetailDialog licitacao={selectedLicitacao} open={!!detailId} onClose={() => setDetailId(null)} onUpdate={updateLicitacao} fornecedores={fornecedores} />
