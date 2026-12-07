@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 457,
+ "migrations": 459,
  "seeds": [],
  "avisos": [
   "68 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -9746,14 +9746,7 @@
   "geo_access_logs": {
    "colunas": {},
    "rls": false,
-   "policies": [
-    {
-     "nome": "Authenticated can insert geo access logs",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "brin_geo_access_logs_created",
@@ -14499,12 +14492,6 @@
      "comando": "insert",
      "para": "public",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Authenticated insert rate limit logs",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -15891,12 +15878,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "assinatura_insere_registro",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "assinatura_leitura_registros",
      "comando": "select",
      "para": "public",
@@ -16056,13 +16037,13 @@
     {
      "nome": "assinatura_atualiza_solicitacao",
      "comando": "update",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
      "nome": "assinatura_cria_solicitacao",
      "comando": "insert",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f9c7fda267` · branch `main` · 2026-12-07 11:38 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1cfe62fb7d` · branch `main` · 2026-12-07 12:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -65,7 +65,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `active_sessions` | Users can update their own sessions | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | `rate_limit_logs` | Authenticated can insert rate limit logs | INSERT | public | permissive |  | `(auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())) OR user_id IS NULL` |
 | `security_logs` | Authenticated can insert security logs | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())` |
-| `geo_access_logs` | Authenticated can insert geo access logs | INSERT | public | permissive |  | `auth.uid() IS NOT NULL` |
 | `webauthn_challenges` | Users can view their own challenges | SELECT | public | permissive | `(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())` |  |
 | `webauthn_challenges` | Users can create their own challenges | INSERT | public | permissive |  | `(auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())) OR (auth.email() IS NOT NULL AND (email IS NULL OR email = auth.email()))` |
 | `webauthn_challenges` | Users can delete their own challenges | DELETE | public | permissive | `(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())` |  |
@@ -121,7 +120,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `qualification_history` | Role-restricted qualification history insert | INSERT | authenticated | permissive |  | `(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')) AND performed_by = auth.uid()` |
 | `contract_items` | Role-restricted contract items select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')` |  |
 | `contract_penalties` | Role-restricted contract penalties select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')` |  |
-| `rate_limit_logs` | Authenticated insert rate limit logs | INSERT | authenticated | permissive |  | `auth.uid() IS NOT NULL` |
 | `contract_documents` | Role-restricted contract documents select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')` |  |
 | `approval_rules` | Role-restricted approval rules select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')` |  |
 | `supplier_qualification_scores` | Role-restricted qualification scores select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'finance')` |  |
@@ -309,10 +307,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `signature_requests` | tenant_isolation_signature_requests | ALL | public | restrictive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | `signature_records` | tenant_isolation_signature_records | ALL | public | restrictive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | `signature_requests` | assinatura_leitura_autenticada_requests | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `signature_requests` | assinatura_cria_solicitacao | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND requested_by = auth.uid()` |
-| `signature_requests` | assinatura_atualiza_solicitacao | UPDATE | public | permissive | `auth.uid() IS NOT NULL` | `auth.uid() IS NOT NULL` |
 | `signature_records` | assinatura_leitura_registros | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
-| `signature_records` | assinatura_insere_registro | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND signed_by = auth.uid()` |
 | `notifications` | tenant_isolation_notifications | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `category_strategies` | tenant_isolation | ALL | authenticated | permissive | `organization_id = public.get_my_organization()` |  |
 | `sso_configurations` | SSO configurations isolated by tenant | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
@@ -360,6 +355,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `cron_heartbeats` | Authenticated users can read cron heartbeats | SELECT | authenticated | permissive | `true` |  |
 | `entity_versions` | Authenticated can view versions | SELECT | authenticated | permissive | `true` |  |
 | `entity_versions` | Authenticated can insert versions | INSERT | authenticated | permissive |  | `(changed_by IS NULL) OR (auth.uid() = changed_by)` |
+| `signature_requests` | assinatura_cria_solicitacao | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND requested_by = auth.uid()` |
+| `signature_requests` | assinatura_atualiza_solicitacao | UPDATE | public | permissive | `auth.uid() IS NOT NULL` | `auth.uid() IS NOT NULL` |
+| `signature_records` | assinatura_insere_registro | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND signed_by = auth.uid()` |
+| `rate_limit_logs` | Authenticated insert rate limit logs | INSERT | authenticated | permissive |  | `auth.uid() IS NOT NULL` |
+| `geo_access_logs` | Authenticated can insert geo access logs | INSERT | public | permissive |  | `auth.uid() IS NOT NULL` |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -2534,6 +2534,11 @@ _nenhum item encontrado_
 | `v_dedup_window interval := interval '24 hours';` | `supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql` |
 | `AND a.created_at > now() - interval '7 days'` | `supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql` |
 | `VALUES ('203.0.113.8', 'Auto-blocked: Too many failed login attempts', now() + interval '1 hour', NULL)` | `supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql` |
+| `AND created_at > now() - interval '15 minutes'` | `supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql` |
+| `DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours';` | `supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql` |
+| `and created_at > now() - interval '15 minutes';` | `supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql` |
+| `v_dedupe interval := interval '24 hours';` | `supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql` |
+| `values (now() - interval '1 second', current_database(), v_curr.temp_files, v_curr.temp_bytes, v_curr.stats_reset);` | `supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -2546,8 +2551,9 @@ _nenhum item encontrado_
 | `DELETE FROM public.wal_rate_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `WHERE created_at < now() - interval '180 days'` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `WHERE created_at < now() - interval '90 days'` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| `await page.waitForSelector('input[type="email"]', { timeout: 15_000 });` | `tests-e2e/global-setup.ts` |
-| `await page.waitForURL((url) => !url.pathname.startsWith('/auth'), { timeout: 15_000 });` | `tests-e2e/global-setup.ts` |
+| `AND created_at > now() - interval '15 minutes'` | `supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql` |
+| `DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours';` | `supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql` |
+| … +3 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

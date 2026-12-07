@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9c7fda267cfa0d52fefda51f254de144ee985b2",
+  "commit": "1cfe62fb7d5e3436b18efbf686b4a6685ffd1b1b",
   "branch": "main",
-  "data_commit": "2026-12-07T10:58:10Z",
+  "data_commit": "2026-12-07T11:40:22Z",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1cfe62f",
+    "data": "2026-12-07",
+    "assunto": "fix(banco): scan_blocking_locks e scan_temp_file_usage voltam a poder gravar alerta (#917)"
+   },
+   {
+    "sha": "36de0a8",
+    "data": "2026-12-07",
+    "assunto": "fix(banco): fecha escrita livre em assinatura, rate_limit_logs e geo_access_logs (#915)"
+   },
    {
     "sha": "f9c7fda",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "d2c7b48",
     "data": "2026-12-07",
     "assunto": "feat(auditoria): nota de conformidade no painel de SECURITY DEFINER (#950)"
-   },
-   {
-    "sha": "4d3c46b",
-    "data": "2026-12-07",
-    "assunto": "feat(compras): sugestao de fornecedor mostra o match com barra de confianca (#949)"
-   },
-   {
-    "sha": "de0abf7",
-    "data": "2026-12-07",
-    "assunto": "docs(qa): classificar orfaos de hooks e libs (#947)"
    }
   ],
-  "arquivos_mudados_7d": 763,
+  "arquivos_mudados_7d": 767,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 88
+    "mudancas": 87
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 76
+    "mudancas": 78
    },
    {
     "pasta": "src/features/layout",
@@ -169,19 +169,19 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 56
    },
    {
     "pasta": "src/pages/historico",
     "mudancas": 43
    },
    {
-    "pasta": "src/pages/catalogo-spot",
-    "mudancas": 35
-   },
-   {
     "pasta": "src/pages/catalogo-xbz",
     "mudancas": 34
+   },
+   {
+    "pasta": "src/pages/catalogo-spot",
+    "mudancas": 33
    },
    {
     "pasta": "src/features/solicitacoes",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 76
+    "mudancas": 78
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 56
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -214,12 +214,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "arquivo": "src/pages/admin/alertRunbooks.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/admin/alertRunbooks.ts",
-    "mudancas": 12
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
@@ -242,10 +242,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useApprovalWorkflow.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/historico/HistoricoProdutosTab.tsx",
     "mudancas": 8
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useApprovalWorkflow.ts",
     "mudancas": 7
    },
    {
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2008,
+  "arquivos_total": 2012,
   "arquivos_codigo": 1284,
   "linhas_codigo": 239379,
   "rotas": 63,
@@ -334,7 +334,7 @@
   "hooks": 107,
   "edge_functions": 43,
   "tabelas": 153,
-  "migrations": 457,
+  "migrations": 459,
   "cron_jobs": 83,
   "testes": 532,
   "workflows": 15,
