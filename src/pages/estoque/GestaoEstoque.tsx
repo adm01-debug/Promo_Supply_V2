@@ -16,12 +16,21 @@ import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
 import { PageHeader } from "@/components/ui/page-header";
-import { useEstoque, type EstoqueItem } from "@/hooks/useEstoque";
+import { useEstoque, useMovimentacoesEstoque, type EstoqueItem } from "@/hooks/useEstoque";
 import { useProdutos } from "@/hooks/useProdutos";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Progress } from "@/components/ui/progress";
-import { cn } from "@/lib/utils";
+import { cn, formatDateTime } from "@/lib/utils";
 import { toast } from "@/lib/feedbackToast";
+
+/** Os 5 valores do CHECK `estoque_movimentacoes_tipo_check` no banco. */
+const TIPO_MOV: Record<string, { rotulo: string; classe: string }> = {
+  entrada: { rotulo: "Entrada", classe: "border-success/40 text-success" },
+  saida: { rotulo: "Saída", classe: "border-destructive/40 text-destructive" },
+  ajuste: { rotulo: "Ajuste", classe: "border-warning/40 text-warning" },
+  transferencia: { rotulo: "Transferência", classe: "border-primary/40 text-primary" },
+  reserva: { rotulo: "Reserva", classe: "border-muted-foreground/40 text-muted-foreground" },
+};
 
 const GestaoEstoque = () => {
   const { estoque, isLoading, movimentar, criarItemEstoque } = useEstoque();
@@ -33,6 +42,8 @@ const GestaoEstoque = () => {
   const [filtrosOpen, setFiltrosOpen] = useState(false);
   const [filtroLocalizacao, setFiltroLocalizacao] = useState("all");
   const [filtroSituacao, setFiltroSituacao] = useState<"todas" | "abaixo" | "ok">("todas");
+  const [extratoItem, setExtratoItem] = useState<EstoqueItem | null>(null);
+  const extrato = useMovimentacoesEstoque(extratoItem?.id ?? null);
   
   const [formData, setFormData] = useState({
     produto_id: "",
@@ -265,16 +276,27 @@ const GestaoEstoque = () => {
                         {Number(item.estoque_minimo || 0).toLocaleString()}
                       </TableCell>
                       <TableCell>
-                        <Button 
-                          variant="ghost" 
-                          size="icon"
-                          onClick={() => {
-                            setSelectedItem(item);
-                            setMovimentacaoOpen(true);
-                          }}
-                        >
-                          <ClipboardList className="h-4 w-4" />
-                        </Button>
+                        <div className="flex items-center justify-end gap-1">
+                          <Button 
+                            variant="ghost" 
+                            size="icon"
+                            title="Movimentação manual"
+                            onClick={() => {
+                              setSelectedItem(item);
+                              setMovimentacaoOpen(true);
+                            }}
+                          >
+                            <ClipboardList className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            title="Extrato de movimentações"
+                            onClick={() => setExtratoItem(item)}
+                          >
+                            <History className="h-4 w-4" />
+                          </Button>
+                        </div>
                       </TableCell>
                     </TableRow>
                   );
@@ -325,6 +347,68 @@ const GestaoEstoque = () => {
             <Button onClick={handleCreate} disabled={criarItemEstoque.isPending}>
               {criarItemEstoque.isPending ? "Criando..." : "Confirmar"}
             </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Extrato de movimentações: a tabela `estoque_movimentacoes` ja recebia
+          entrada/saida/ajuste (inclusive das devolucoes) e nenhuma tela lia. */}
+      <Dialog open={!!extratoItem} onOpenChange={(aberto) => !aberto && setExtratoItem(null)}>
+        <DialogContent className="sm:max-w-[760px]">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <History className="h-4 w-4 text-primary" />
+              Extrato de Movimentações: {extratoItem?.produto_nome || extratoItem?.localizacao}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-2">
+            {extrato.isLoading ? (
+              <div className="py-10 text-center text-sm text-muted-foreground">Carregando movimentações...</div>
+            ) : extrato.isError ? (
+              <div className="py-10 text-center text-sm text-destructive">
+                Não foi possível carregar o extrato: {(extrato.error as Error)?.message}
+              </div>
+            ) : (extrato.data || []).length === 0 ? (
+              <div className="py-10 text-center text-sm text-muted-foreground">
+                Nenhuma movimentação registrada para este item.
+              </div>
+            ) : (
+              <ScrollArea className="max-h-[420px]">
+                <Table aria-label="Extrato de movimentações do estoque">
+                  <TableHeader>
+                    <TableRow className="bg-muted/30">
+                      <TableHead className="text-xs">Data</TableHead>
+                      <TableHead className="text-xs">Tipo</TableHead>
+                      <TableHead className="text-xs text-right">Qtd</TableHead>
+                      <TableHead className="text-xs">Motivo</TableHead>
+                      <TableHead className="text-xs">Origem</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {(extrato.data || []).map((mov) => (
+                      <TableRow key={mov.id}>
+                        <TableCell className="text-xs whitespace-nowrap">
+                          {mov.data_movimentacao ? formatDateTime(mov.data_movimentacao) : "—"}
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          <Badge variant="outline" className={cn("text-xs", TIPO_MOV[mov.tipo]?.classe)}>
+                            {TIPO_MOV[mov.tipo]?.rotulo || mov.tipo}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-xs text-right font-medium">
+                          {Number(mov.quantidade).toLocaleString("pt-BR")}
+                        </TableCell>
+                        <TableCell className="text-xs">{mov.motivo || "—"}</TableCell>
+                        <TableCell className="text-xs text-muted-foreground">{mov.referencia_tipo || "manual"}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </ScrollArea>
+            )}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setExtratoItem(null)}>Fechar</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
