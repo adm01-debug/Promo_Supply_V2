@@ -3,17 +3,18 @@ import {
   MENSAGEM_CHAVE_DUPLICADA,
   mensagemCnpjJaCadastrado,
   mensagemCodigoCentroCustoJaCadastrado,
+  mensagemCodigoFornecedorJaCadastrado,
   mensagemDuplicidadeCentroCusto,
   mensagemDuplicidadeFornecedor,
   mensagemExclusaoCentroCusto,
   somenteDigitos,
 } from '../unicidadeCadastro';
 
-function erro23505(constraint: string) {
+function erro23505(constraint: string, details = 'Key already exists.') {
   return {
     code: '23505',
     message: `duplicate key value violates unique constraint "${constraint}"`,
-    details: 'Key already exists.',
+    details,
   };
 }
 
@@ -36,12 +37,28 @@ describe('unicidadeCadastro (VAL-09)', () => {
   });
 
   it('traduz 23505 de CNPJ e de codigo de fornecedor sem vazar o texto do Postgres', () => {
-    const cnpj = mensagemDuplicidadeFornecedor(erro23505('fornecedores_cnpj_key'));
+    const cnpj = mensagemDuplicidadeFornecedor(erro23505('uq_fornecedores_tenant_cnpj'));
     expect(cnpj).toBe(mensagemCnpjJaCadastrado());
     expect(cnpj).not.toContain('duplicate key');
-    const codigo = mensagemDuplicidadeFornecedor(erro23505('fornecedores_codigo_key'));
+    const codigo = mensagemDuplicidadeFornecedor(erro23505('uq_fornecedores_tenant_codigo'));
     expect(codigo).toContain('código único');
     expect(codigo).not.toContain('duplicate key');
+  });
+
+  it('reconhece o 23505 de fornecedor pela coluna do Key (tenant_id, coluna) quando o nome do indice some', () => {
+    const porCnpj = mensagemDuplicidadeFornecedor(
+      erro23505('outro_nome', 'Key (tenant_id, cnpj)=(t1, 12345678000190) already exists.'),
+    );
+    expect(porCnpj).toBe(mensagemCnpjJaCadastrado());
+    const porCodigo = mensagemDuplicidadeFornecedor(
+      erro23505('outro_nome', 'Key (tenant_id, codigo)=(t1, FOR-1) already exists.'),
+    );
+    expect(porCodigo).toBe(mensagemCodigoFornecedorJaCadastrado());
+  });
+
+  it('nao reconhece mais os nomes globais antigos, removidos pela migration 20261126180000', () => {
+    expect(mensagemDuplicidadeFornecedor(erro23505('fornecedores_cnpj_key'))).toBe(MENSAGEM_CHAVE_DUPLICADA);
+    expect(mensagemDuplicidadeFornecedor(erro23505('fornecedores_codigo_key'))).toBe(MENSAGEM_CHAVE_DUPLICADA);
   });
 
   it('cai na mensagem generica em 23505 de constraint desconhecida', () => {
