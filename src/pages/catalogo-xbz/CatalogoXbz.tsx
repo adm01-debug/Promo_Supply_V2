@@ -5,15 +5,18 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { KeyRound, Loader2, Plug } from 'lucide-react';
+import { useAuth } from '@/features/auth';
 import { useXbzIntegration, type XbzCredentialStatus, type XbzDashboard } from '@/hooks/useXbzIntegration';
 import { XbzCredenciaisDialog } from './XbzCredenciaisDialog';
 import { XbzCatalogoTab } from './XbzCatalogoTab';
 import { XbzPedidosTab } from './XbzPedidosTab';
 import { XbzCarrinhoTab } from './XbzCarrinhoTab';
 import { XbzEspelhoTab } from './XbzEspelhoTab';
+import { XbzAuditoriaTab } from './XbzAuditoriaTab';
 import { XbzNetworkPanel } from './XbzNetworkPanel';
 
 const CatalogoXbz = () => {
+  const { hasRole } = useAuth();
   const { loading, getCredentialStatus, testConnection, getDashboard } = useXbzIntegration();
   const [status, setStatus] = useState<XbzCredentialStatus | null>(null);
   const [dashboard, setDashboard] = useState<XbzDashboard | null>(null);
@@ -32,6 +35,7 @@ const CatalogoXbz = () => {
   const showPrices = permissions?.WebExibePreco !== false;
   const canWrite = permissions?.WebCarrinhoInserir !== false;
   const canGenerateOrders = Boolean(permissions?.WebPedidoEnviar);
+  const canAudit = hasRole(['admin', 'coordinator']);
 
 
   const handleTest = useCallback(async () => {
@@ -111,6 +115,7 @@ const CatalogoXbz = () => {
               <TabsTrigger value="carrinho">Carrinho</TabsTrigger>
               <TabsTrigger value="pedidos">Pedidos</TabsTrigger>
               <TabsTrigger value="espelho">Espelho</TabsTrigger>
+              {canAudit ? <TabsTrigger value="auditoria">Auditoria</TabsTrigger> : null}
             </TabsList>
 
             <TabsContent value="catalogo">
@@ -132,6 +137,12 @@ const CatalogoXbz = () => {
             <TabsContent value="espelho">
               <XbzEspelhoTab showPrices={showPrices} />
             </TabsContent>
+
+            {canAudit ? (
+              <TabsContent value="auditoria">
+                <XbzAuditoriaTab />
+              </TabsContent>
+            ) : null}
           </Tabs>
 
           <XbzNetworkPanel />
