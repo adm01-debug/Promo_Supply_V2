@@ -3555,11 +3555,11 @@
   {
    "arquivo": "supabase/functions/_shared/cors-allowlist.test.ts",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 98,
    "testa": [
     "supabase/functions/_shared/security.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/cors-sem-constante.test.ts",

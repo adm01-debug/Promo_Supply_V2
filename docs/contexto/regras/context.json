@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "74dec03d32d1cc40c7adcfb24432a9352de451ef",
+  "sha": "0d981ab1e9c9c822d457b29194697eece01f09ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-07 00:27 UTC",
+  "generated_at": "2026-12-07 02:45 UTC",
   "files_total": 1858,
   "code_files": 1681,
-  "code_lines": 271850,
+  "code_lines": 271875,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ed2584fec8ffa082",
+ "facts_hash": "4504ebc297019074",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38275,7 +38275,7 @@
   {
    "module": "supabase/functions",
    "files": 143,
-   "lines": 22631,
+   "lines": 22656,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -46935,7 +46935,7 @@
    },
    {
     "file": "supabase/functions/_shared/security.ts",
-    "text": "Fallback para `*` apenas em dev/preview quando o env não é definido."
+    "text": "`Allow-Origin` — nunca `*`: perder o secret numa rotação não pode abrir as"
    },
    {
     "file": "supabase/functions/_shared/security.ts",
@@ -81109,7 +81109,11 @@
    },
    {
     "file": "supabase/functions/_shared/cors-allowlist.test.ts",
-    "name": "sem ALLOWED_ORIGINS (dev/preview) libera qualquer origem"
+    "name": "sem ALLOWED_ORIGINS nenhuma origem remota recebe Allow-Origin"
+   },
+   {
+    "file": "supabase/functions/_shared/cors-allowlist.test.ts",
+    "name": "sem ALLOWED_ORIGINS o dev local continua passando"
    },
    {
     "file": "supabase/functions/_shared/cors-allowlist.test.ts",
@@ -132543,7 +132547,7 @@
   },
   "supabase/functions/_shared/cors-allowlist.test.ts": {
    "path": "supabase/functions/_shared/cors-allowlist.test.ts",
-   "lines": 81,
+   "lines": 98,
    "is_test": true,
    "env": [
     "ALLOWED_ORIGINS"
@@ -132556,7 +132560,8 @@
    ],
    "doc": "Allowlist de CORS (QA 045): cobre o furo do comparador de curinga e o comportamento de buildCorsHeaders com e sem ALLOWED_ORIGINS. Rodar: deno test supabase/functions/_shared/cors-allowlist.test.ts",
    "tests": [
-    "sem ALLOWED_ORIGINS (dev/preview) libera qualquer origem",
+    "sem ALLOWED_ORIGINS nenhuma origem remota recebe Allow-Origin",
+    "sem ALLOWED_ORIGINS o dev local continua passando",
     "ALLOWED_ORIGINS exata: origem da lista passa, outra e bloqueada",
     "curinga *.dominio casa subdominio e NAO casa sufixo sem o ponto",
     "curinga nao casa o dominio raiz nem origem invalida",
@@ -133295,7 +133300,7 @@
   },
   "supabase/functions/_shared/security.ts": {
    "path": "supabase/functions/_shared/security.ts",
-   "lines": 421,
+   "lines": 429,
    "exports": [
     "type SupabaseClientLike",
     "const buildCorsHeaders",
@@ -133355,7 +133360,7 @@
    "rule_comments": [
     "* Contrato estrutural mínimo do client Supabase usado pelas helpers de",
     "(`user_tenants`) — o header, se presente, é apenas logado como aviso e",
-    "Fallback para `*` apenas em dev/preview quando o env não é definido.",
+    "`Allow-Origin` — nunca `*`: perder o secret numa rotação não pode abrir as",
     "Mantido apenas para não quebrar callers legados durante a migração.",
     "minimo que usamos. O cast na fronteira evita casar tipos nominais (a classe",
     "alternar entre múltiplas empresas do grupo, deve passar `preferredTenantId`"
@@ -141091,10 +141096,20 @@
   }
  },
  "git": {
-  "sha": "74dec03d32d1cc40c7adcfb24432a9352de451ef",
+  "sha": "0d981ab1e9c9c822d457b29194697eece01f09ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0d981ab",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "security(edge): CORS fail-closed quando ALLOWED_ORIGINS nao esta configurada (#871)",
+    "files": [
+     "supabase/functions/_shared/cors-allowlist.test.ts",
+     "supabase/functions/_shared/security.ts"
+    ]
+   },
    {
     "sha": "74dec03",
     "date": "2026-12-06",
@@ -141418,16 +141433,6 @@
     "files": [
      "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
     ]
-   },
-   {
-    "sha": "eace0b4",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): runbook para os 17 tipos que os scanners de saude geram (#831)",
-    "files": [
-     "src/pages/admin/__tests__/alertRunbooks.test.ts",
-     "src/pages/admin/alertRunbooks.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -141437,11 +141442,11 @@
    ],
    [
     "src/pages/admin/alertRunbooks.ts",
-    9
+    8
    ],
    [
     "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    8
+    7
    ],
    [
     "src/pages/historico/HistoricoFornecedoresTab.tsx",
@@ -141458,6 +141463,14 @@
    [
     "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql",
     2
+   ],
+   [
+    "supabase/functions/_shared/cors-allowlist.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/security.ts",
+    1
    ],
    [
     "eslint.config.js",
@@ -141501,14 +141514,6 @@
    ],
    [
     "src/components/pagamentos/PagamentoDetailModal.tsx",
-    1
-   ],
-   [
-    "src/pages/licitacoes/Licitacoes.tsx",
-    1
-   ],
-   [
-    "src/pages/pedidos/PedidoDetailsDialog.tsx",
     1
    ]
   ]
