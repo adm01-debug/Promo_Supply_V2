@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { SecurityScore } from '@/components/ui/indicators/MiscIndicators';
 import { supabase } from '@/integrations/supabase/client';
 import { formatDateBR } from '@/lib/dateUtils';
 import { runSecurityDefinerDriftScan } from '@/services/rlsAuditService';
@@ -15,6 +16,7 @@ import {
   filtrarBaseline,
   gravidadeDoDrift,
   resumoBaseline,
+  scoreConformidadeDrift,
   resumoUltimaVarredura,
   semSchema,
   type BaselineRow,
@@ -77,6 +79,14 @@ export const SecurityDefinerPanel = () => {
   const historico = useMemo(() => resumoUltimaVarredura(ultima.data), [ultima.data]);
   const resultado = varredura.data ?? null;
   const gravidade = resultado ? gravidadeDoDrift(resultado) : null;
+  // Usa a varredura mais recente: a manual (se acabou de rodar) ou a automatica
+  // gravada em health_scan_runs. Sem nenhuma das duas nao ha nota.
+  const drift = resultado
+    ? { added: resultado.added, removed: resultado.removed }
+    : historico.executou
+      ? { added: historico.added ?? 0, removed: historico.removed ?? 0 }
+      : null;
+  const score = scoreConformidadeDrift(drift);
 
   const cabecalho = (
     <CardHeader className="flex flex-row items-start justify-between gap-4 space-y-0">
@@ -183,6 +193,14 @@ export const SecurityDefinerPanel = () => {
             <p className="text-xs text-muted-foreground">
               aprovação mais recente: {dataHora(resumo.aprovadoMaisRecente)}
             </p>
+            {/* Nota do inventario: 100 so quando a varredura mais recente nao achou
+                divergencia. Sem varredura registrada nao existe nota — o componente
+                nao e' renderizado. */}
+            {score !== null ? (
+              <div className="mt-2">
+                <SecurityScore score={score} size="sm" />
+              </div>
+            ) : null}
           </div>
           <div className="rounded-lg border border-border p-3">
             <p className="text-xs text-muted-foreground">Última varredura automática</p>

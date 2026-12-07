@@ -3,6 +3,7 @@ import {
   filtrarBaseline,
   gravidadeDoDrift,
   resumoBaseline,
+  scoreConformidadeDrift,
   resumoUltimaVarredura,
   semSchema,
   type BaselineRow,
@@ -164,5 +165,24 @@ describe('filtrarBaseline', () => {
 
   it('termo sem resultado devolve lista vazia, nao a lista toda', () => {
     expect(filtrarBaseline(linhas, 'nao-existe')).toHaveLength(0);
+  });
+});
+
+describe('scoreConformidadeDrift', () => {
+  it('devolve null quando a varredura nunca rodou', () => {
+    expect(scoreConformidadeDrift(null)).toBeNull();
+  });
+
+  it('devolve 100 quando o inventario bate com o banco', () => {
+    expect(scoreConformidadeDrift({ added: 0, removed: 0 })).toBe(100);
+  });
+
+  it('funcao sem aprovacao pesa mais que aprovacao orfa', () => {
+    expect(scoreConformidadeDrift({ added: 1, removed: 0 })).toBe(94);
+    expect(scoreConformidadeDrift({ added: 0, removed: 1 })).toBe(98);
+  });
+
+  it('nao desce abaixo de 0', () => {
+    expect(scoreConformidadeDrift({ added: 50, removed: 50 })).toBe(0);
   });
 });

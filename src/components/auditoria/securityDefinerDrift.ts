@@ -127,3 +127,19 @@ export function filtrarBaseline(linhas: BaselineRow[], busca: string): BaselineR
       .some((campo) => (campo ?? '').toLowerCase().includes(termo)),
   );
 }
+
+
+/**
+ * Nota 0-100 de conformidade do inventario SECURITY DEFINER.
+ *
+ * Parte de 100 e desconta o peso de cada tipo de divergencia. Funcao que roda
+ * ignorando a RLS sem estar no inventario pesa mais (6 pontos) do que aprovacao
+ * orfa (2 pontos): a primeira e' superficie de ataque nova, a segunda e' apenas
+ * inventario desatualizado. `null` quando a varredura nunca rodou — melhor nao
+ * mostrar nota do que mostrar 100 sem ter medido.
+ */
+export function scoreConformidadeDrift(r: { added: number; removed: number } | null): number | null {
+  if (!r) return null;
+  const perda = Math.max(0, r.added) * 6 + Math.max(0, r.removed) * 2;
+  return Math.max(0, Math.min(100, 100 - perda));
+}
