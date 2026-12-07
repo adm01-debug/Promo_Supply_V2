@@ -6,7 +6,10 @@ type Db = any;
 /**
  * EDG-07: prioridades que merecem push. O resto continua so in-app.
  */
-const PUSH_PRIORITIES = new Set(["high", "critical"]);
+// `alert-dispatcher` grava `urgent` para severidade CRITICAL
+// (alert-dispatcher/index.ts:379), e sem ele na lista o alerta mais grave do
+// sistema era o unico a nao gerar push.
+const PUSH_PRIORITIES = new Set(["high", "critical", "urgent"]);
 
 /**
  * Alvo de notificação in-app. `tenant_id` é obrigatório na tabela `notifications`
@@ -128,7 +131,15 @@ export async function insertNotificationsBatch(
   if (resolvidos.length === 0) return { inserted: 0, skipped };
 
   const { error } = await supabase.from("notifications").insert(resolvidos);
-  return error ? { inserted: 0, skipped: skipped + resolvidos.length } : { inserted: resolvidos.length, skipped };
+  if (error) return { inserted: 0, skipped: skipped + resolvidos.length };
+
+  // A versao unitaria chama `maybeSendPush` desde a EDG-07; o lote nao chamava,
+  // entao nenhum alerta do `alert-dispatcher` -- o unico que usa o lote --
+  // gerava push. `maybeSendPush` nunca lanca e curto-circuita por prioridade,
+  // preferencia e inscricao, por isso vai em paralelo sem try/catch aqui.
+  await Promise.all(resolvidos.map((n) => maybeSendPush(supabase, n, n.tenant_id)));
+
+  return { inserted: resolvidos.length, skipped };
 }
 
   /**
@@ -181,7 +192,10 @@ export async function insertNotificationsBatch(
           title: notif.title,
           message: notif.message,
           type: notif.type,
-          priority: notif.priority,
+          // `send-push-notification` so aceita low|medium|high|critical
+          // (send-push-notification/index.ts:13). `urgent` fica gravado na
+          // notificacao in-app e vira `critical` no push.
+          priority: notif.priority === "urgent" ? "critical" : notif.priority,
           data: { ...(notif.data ?? {}), tenant_id: tenantId },
           action_url: notif.action_url,
           action_label: notif.action_label,
