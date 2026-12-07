@@ -25,6 +25,7 @@ import AlertSubscriptionsPanel from "./AlertSubscriptionsPanel";
 import ScanRunsSlaCard from "./ScanRunsSlaCard";
 import WebhookEventsPanel from "./WebhookEventsPanel";
 import CronHeartbeatsPanel from "./CronHeartbeatsPanel";
+import DbHealthPanel from "./DbHealthPanel";
 
 
 
@@ -686,6 +687,8 @@ export default function HealthDashboard() {
         <ScanRunsSlaCard />
 
         <WebhookEventsPanel />
+
+        <DbHealthPanel />
 
         <CronHeartbeatsPanel />
 
