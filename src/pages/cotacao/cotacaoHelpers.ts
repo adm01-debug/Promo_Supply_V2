@@ -17,6 +17,11 @@ interface FornecedorRow {
 
 interface CotacaoRow {
   id: string;
+  numero?: string | null;
+  status?: string | null;
+  fornecedor_id?: string | null;
+  validade_proposta?: string | null;
+  observacoes?: string | null;
   fornecedor?: { nome_fantasia?: string | null; razao_social?: string | null } | null;
   valor_unitario?: number | null;
   quantidade?: number | null;
@@ -105,6 +110,12 @@ export interface CotacaoAPI {
   score_prazo?: number;
   score_qualidade?: number;
   score_total?: number;
+  numero?: string;
+  /** `cotacoes.status` do banco; o cron `check-expiry-alerts` grava 'expirada'. */
+  statusCotacao?: string;
+  validadeProposta?: string;
+  /** Verdadeiro quando o cron expirou a cotacao: nao entra em comparacao nem selecao. */
+  expirada?: boolean;
 }
 
 export interface LegacyFornecedor {
@@ -151,15 +162,86 @@ export function adaptFornecedoresToLegacy(fornecedores: FornecedorRow[]): Legacy
   }));
 }
 
+/** Valor que o cron `check-expiry-alerts` grava em `cotacoes.status` ao vencer a validade. */
+export const STATUS_COTACAO_EXPIRADA = 'expirada';
+
+/** Dias de validade sugeridos ao renovar uma cotacao expirada. */
+export const DIAS_VALIDADE_RENOVACAO = 7;
+
+/**
+ * Separa as cotacoes vigentes das que o cron expirou. Expirada nao entra no
+ * comparador, no ranking nem na analise: o preco venceu e o fornecedor precisa
+ * reconfirmar.
+ */
+export function separarCotacoesExpiradas(cotacoes: CotacaoAPI[]): {
+  ativas: CotacaoAPI[];
+  expiradas: CotacaoAPI[];
+} {
+  const ativas: CotacaoAPI[] = [];
+  const expiradas: CotacaoAPI[] = [];
+  for (const c of cotacoes) (c.expirada ? expiradas : ativas).push(c);
+  return { ativas, expiradas };
+}
+
+/** `yyyy-mm-dd` (valor de `<input type="date">`) a `dias` de `hoje`, no fuso local. */
+export function validadeSugeridaRenovacao(hoje: Date = new Date(), dias: number = DIAS_VALIDADE_RENOVACAO): string {
+  const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + dias);
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${mm}-${dd}`;
+}
+
+/** `Expirada em dd/mm` a partir da validade gravada (`yyyy-mm-dd`); sem data, so `Expirada`. */
+export function rotuloExpiracao(validadeProposta?: string | null): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(validadeProposta ?? '');
+  return m ? `Expirada em ${m[3]}/${m[2]}` : 'Expirada';
+}
+
+/**
+ * `expirada` e estado terminal no banco (`validate_cotacao_status_transition`
+ * nao admite sair dele), entao "renovar" cria uma NOVA cotacao pendente a partir
+ * da expirada, que continua como historico. O preco copiado e o antigo: a tela
+ * avisa que o fornecedor precisa reconfirmar.
+ */
+export function montarRenovacaoDeCotacao(
+  expirada: CotacaoAPI,
+  validadeProposta: string,
+): {
+  fornecedor_id?: string;
+  valor_unitario: number;
+  quantidade: number;
+  valor_frete: number;
+  prazo_entrega?: number;
+  condicao_pagamento?: string;
+  validade_proposta: string;
+  observacoes: string;
+} {
+  return {
+    fornecedor_id: expirada.fornecedor_id,
+    valor_unitario: expirada.valorUnitario,
+    quantidade: expirada.quantidadeDisponivel,
+    valor_frete: expirada.frete,
+    prazo_entrega: expirada.prazoEntrega > 0 ? expirada.prazoEntrega : undefined,
+    condicao_pagamento: expirada.condicaoPagamento || undefined,
+    validade_proposta: validadeProposta,
+    observacoes: `Renovação da cotação ${expirada.numero ?? expirada.id} (expirada). Preço copiado: reconfirmar com o fornecedor.`,
+  };
+}
+
 export function adaptCotacoesFromDB(cotacoes: CotacaoRow[]): CotacaoAPI[] {
   return cotacoes.map(c => {
     const valorFrete = nullishNum(c.valor_frete);
     return {
       id: c.id,
+      numero: c.numero ?? undefined,
+      statusCotacao: c.status ?? undefined,
+      expirada: c.status === STATUS_COTACAO_EXPIRADA,
+      validadeProposta: c.validade_proposta ?? undefined,
       fornecedor: nullishStr(
         c.fornecedor?.nome_fantasia ?? c.fornecedor?.razao_social,
         'Fornecedor',
       ),
+      fornecedor_id: c.fornecedor_id ?? undefined,
       status: 'encontrado' as const,
       valorUnitario: nullishNum(c.valor_unitario),
       quantidadeDisponivel: nullishNum(c.quantidade),
@@ -209,7 +291,7 @@ export async function fetchRegisteredQuotes(
   if (!organizationId) return [];
   const { data, error } = await supabase
     .from('cotacoes')
-    .select('id, fornecedor_id, valor_unitario, quantidade, valor_frete, prazo_entrega, condicao_pagamento, valor_total, selecionada, score_preco, score_prazo, score_qualidade, score_total, fornecedor:fornecedores(nome_fantasia, razao_social)')
+    .select('id, numero, status, validade_proposta, fornecedor_id, valor_unitario, quantidade, valor_frete, prazo_entrega, condicao_pagamento, valor_total, selecionada, score_preco, score_prazo, score_qualidade, score_total, fornecedor:fornecedores(nome_fantasia, razao_social)')
     .eq('solicitacao_id', solicitacaoId)
     .eq('organization_id', organizationId)
     .not('valor_unitario', 'is', null);
@@ -224,6 +306,10 @@ export async function fetchRegisteredQuotes(
     };
     return {
       id: c.id,
+      numero: c.numero ?? undefined,
+      statusCotacao: c.status ?? undefined,
+      expirada: c.status === STATUS_COTACAO_EXPIRADA,
+      validadeProposta: c.validade_proposta ?? undefined,
       fornecedor:
         registro.fornecedor?.nome_fantasia ??
         registro.fornecedor?.razao_social ??

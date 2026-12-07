@@ -57,7 +57,7 @@ vi.mock('@/features/cotacoes', () => ({
     selectCotacao: vi.fn(),
   }),
 }));
-vi.mock('@/features/auth', () => ({ useAuth: () => ({ organizationId: 'org-1' }) }));
+vi.mock('@/features/auth', () => ({ useAuth: () => ({ organizationId: 'org-1', hasRole: () => true }) }));
 
 // Filhos que nao participam do caminho da cotacao manual.
 vi.mock('@/components/compras/BuscaAutomatica', () => ({ BuscaAutomatica: () => null }));

@@ -85,6 +85,20 @@ describe('fetchRegisteredQuotes', () => {
     expect(estado.chamadas).toContainEqual({ metodo: 'eq', args: ['organization_id', 'org-1'] });
   });
 
+  it('seleciona status e validade para a tela distinguir a cotacao expirada pelo cron', async () => {
+    estado.resposta = {
+      data: [{ ...linhaDoBanco('a'), status: 'expirada', validade_proposta: '2026-12-01' }, { ...linhaDoBanco('b'), status: 'pendente' }],
+      error: null,
+    };
+
+    const cotacoes = await fetchRegisteredQuotes('sol-1', 7, 'org-1');
+
+    expect(cotacoes.map((c) => c.expirada)).toEqual([true, false]);
+    expect(cotacoes[0].validadeProposta).toBe('2026-12-01');
+    const select = estado.chamadas.find((c) => c.metodo === 'select');
+    expect(String(select?.args[0])).toMatch(/\bstatus\b.*\bvalidade_proposta\b/);
+  });
+
   it('sem organizacao nao consulta o banco, como o hook desabilitado', async () => {
     const semOrganizacao = await fetchRegisteredQuotes('sol-1', 7, null);
     const indefinida = await fetchRegisteredQuotes('sol-1', 7, undefined);
@@ -116,13 +130,13 @@ describe('unirCotacoesPorId', () => {
 describe('Cotacao.tsx', () => {
   const fonte = () => readFileSync(resolve(process.cwd(), 'src/pages/cotacao/Cotacao.tsx'), 'utf8');
 
-  it('entrega o conjunto completo (hook + busca) aos dois comparadores', () => {
+  it('entrega as cotacoes vigentes (hook + busca, sem expiradas) aos dois comparadores', () => {
     const linhas = fonte()
       .split('\n')
       .filter((linha) => linha.includes('<ComparadorCotacoes') || linha.includes('<VisualComparadorCotacoes'));
 
     expect(linhas).toHaveLength(2);
-    linhas.forEach((linha) => expect(linha).toContain('cotacoes={allCotacoes}'));
+    linhas.forEach((linha) => expect(linha).toContain('cotacoes={cotacoesAtivas}'));
   });
 
   it('busca as cotacoes registradas com a organizacao da sessao', () => {

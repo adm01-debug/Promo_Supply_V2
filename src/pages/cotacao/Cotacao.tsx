@@ -39,7 +39,8 @@ import { useCotacoes } from "@/features/cotacoes";
 import { useAuth } from "@/features/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
-import { adaptCotacoesFromDB, adaptFornecedoresToLegacy, buildQuoteAnalysis, fetchRegisteredQuotes, unirCotacoesPorId, type CotacaoAPI } from "./cotacaoHelpers";
+import { adaptCotacoesFromDB, adaptFornecedoresToLegacy, buildQuoteAnalysis, fetchRegisteredQuotes, montarRenovacaoDeCotacao, separarCotacoesExpiradas, unirCotacoesPorId, type CotacaoAPI } from "./cotacaoHelpers";
+import { CotacoesExpiradasPanel } from "./CotacoesExpiradasPanel";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
@@ -85,7 +86,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   const { cotacoes, createCotacao, selectCotacao, refetch: recarregarCotacoes } = useCotacoes({
     solicitacao_id: solicitacaoId,
   });
-  const { organizationId } = useAuth();
+  const { organizationId, hasRole } = useAuth();
   
   const [isAiAnalyzing, setIsAiAnalyzing] = useState(false);
   const [aiAnalysis, setAiAnalysis] = useState<string | null>(null);
@@ -95,6 +96,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   const [fornecedorSelecionado, setFornecedorSelecionado] = useState<string | null>(null);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [enviandoFollowUp, setEnviandoFollowUp] = useState(false);
+  const [mostrarExpiradas, setMostrarExpiradas] = useState(false);
 
   const solicitacao = useMemo(
     () => solicitacoes.find(s => s.id === solicitacaoId),
@@ -103,14 +105,19 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
 
   const adaptedCotacoes = useMemo(() => adaptCotacoesFromDB(cotacoes), [cotacoes]);
   const allCotacoes = useMemo(() => unirCotacoesPorId(adaptedCotacoes, cotacoesAPI), [adaptedCotacoes, cotacoesAPI]);
-  const followUp = useMemo(() => resumoFollowUpDaCotacao(cotacoes[0]), [cotacoes]);
+  // Cotacao que o cron expirou (`check-expiry-alerts`) sai da comparacao, do
+  // ranking e da analise; aparece so no painel de expiradas.
+  const { ativas: cotacoesAtivas, expiradas: cotacoesExpiradas } = useMemo(() => separarCotacoesExpiradas(allCotacoes), [allCotacoes]);
+  const cotacoesDbAtivas = useMemo(() => cotacoes.filter(c => c.status !== 'expirada'), [cotacoes]);
+  const followUp = useMemo(() => resumoFollowUpDaCotacao(cotacoesDbAtivas[0]), [cotacoesDbAtivas]);
+  const podeRenovar = hasRole(['admin', 'coordinator', 'buyer']);
 
   // Cotacao vencedora primeiro (mesma ordem de allCotacoes) e depois as demais:
   // o painel cobra a cotacao que o comprador esta analisando.
   const cotacaoDoFollowUp = useMemo(() => {
-    if (!fornecedorSelecionado) return cotacoes[0];
-    return cotacoes.find(c => c.id === fornecedorSelecionado) ?? cotacoes[0];
-  }, [cotacoes, fornecedorSelecionado]);
+    if (!fornecedorSelecionado) return cotacoesDbAtivas[0];
+    return cotacoesDbAtivas.find(c => c.id === fornecedorSelecionado) ?? cotacoesDbAtivas[0];
+  }, [cotacoesDbAtivas, fornecedorSelecionado]);
 
   const decidirFollowUp = useMemo(() => podeDispararFollowUp(cotacaoDoFollowUp), [cotacaoDoFollowUp]);
 
@@ -151,11 +158,19 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
     setFornecedorSelecionado(id);
   }, [cotacoes, selectCotacao]);
 
+  const handleRenovarExpirada = useCallback(async (expirada: CotacaoAPI, validade: string) => {
+    const criada = await createCotacao({
+      solicitacao_id: solicitacaoId,
+      ...montarRenovacaoDeCotacao(expirada, validade),
+    });
+    return Boolean(criada);
+  }, [createCotacao, solicitacaoId]);
+
   const handleAiAnalyze = useCallback(async () => {
-    if (!solicitacao || allCotacoes.length === 0) return;
+    if (!solicitacao || cotacoesAtivas.length === 0) return;
     setIsAiAnalyzing(true);
     try {
-      const result = buildQuoteAnalysis(allCotacoes);
+      const result = buildQuoteAnalysis(cotacoesAtivas);
       setAiAnalysis(
         result
           ? result.lines.map((line, index) => `${index + 1}. ${line}`).join('\n\n')
@@ -165,7 +180,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
     } finally {
       setIsAiAnalyzing(false);
     }
-  }, [solicitacao, allCotacoes]);
+  }, [solicitacao, cotacoesAtivas]);
 
   useEffect(() => {
     if (buscaStatus === 'done' && cotacoesAPI.length > 0) handleAiAnalyze();
@@ -335,7 +350,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
             )}
           </AnimatePresence>
 
-          <StrategicQuoteTable cotacoes={allCotacoes} quantidade={solicitacao.quantidade} onSelecionar={handleSelecionar} />
+          <StrategicQuoteTable cotacoes={cotacoesAtivas} quantidade={solicitacao.quantidade} onSelecionar={handleSelecionar} />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-10">
@@ -345,17 +360,17 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                     <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 shadow-inner">
                       <Trophy className="w-6 h-6" />
                     </div>
-                    <h3 className="font-black uppercase tracking-tight text-white text-lg">Quotation Benchmarking ({allCotacoes.length})</h3>
+                    <h3 className="font-black uppercase tracking-tight text-white text-lg">Quotation Benchmarking ({cotacoesAtivas.length})</h3>
                   </div>
                   <div className="flex gap-3">
-                    <ComparadorCotacoes cotacoes={allCotacoes} quantidade={solicitacao.quantidade} onSelecionar={handleSelecionar} />
-                    <VisualComparadorCotacoes cotacoes={allCotacoes} quantidade={solicitacao.quantidade} onSelecionar={handleSelecionar} />
+                    <ComparadorCotacoes cotacoes={cotacoesAtivas} quantidade={solicitacao.quantidade} onSelecionar={handleSelecionar} />
+                    <VisualComparadorCotacoes cotacoes={cotacoesAtivas} quantidade={solicitacao.quantidade} onSelecionar={handleSelecionar} />
                   </div>
                 </div>
                 <div className="p-8">
-                  {allCotacoes.length > 0 ? (
+                  {cotacoesAtivas.length > 0 ? (
                     <RankingCotacoes 
-                      cotacoes={allCotacoes}
+                      cotacoes={cotacoesAtivas}
                       quantidade={solicitacao.quantidade}
                       onSelecionar={handleSelecionar}
                       selecionado={fornecedorSelecionado}
@@ -374,6 +389,14 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                 </div>
               </Card>
 
+              <CotacoesExpiradasPanel
+                expiradas={cotacoesExpiradas}
+                mostrar={mostrarExpiradas}
+                onAlternar={() => setMostrarExpiradas(v => !v)}
+                podeRenovar={podeRenovar}
+                onRenovar={handleRenovarExpirada}
+              />
+
               <Card className="p-8 rounded-[2.5rem] border-white/5 bg-white/[0.02] backdrop-blur-2xl shadow-xl overflow-hidden">
                  <div className="flex items-center gap-4 mb-8">
                     <div className="p-2.5 rounded-xl bg-violet-500/10 text-violet-400">
@@ -381,7 +404,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                     </div>
                     <h3 className="font-black uppercase tracking-tight text-white">Automated Inquiry Status</h3>
                  </div>
-                 <BuscaAutomatica status={buscaStatus} resultados={cotacoesAPI} />
+                 <BuscaAutomatica status={buscaStatus} resultados={cotacoesAPI.filter(c => !c.expirada)} />
               </Card>
 
               {/* O gate era `solicitacao.produto_id`, coluna que nenhum fluxo de
@@ -396,7 +419,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
               />
 
               <NeuralFollowUpMonitor 
-                supplierName={allCotacoes[0]?.fornecedor || "Strategic Partner"} 
+                supplierName={cotacoesAtivas[0]?.fornecedor || "Strategic Partner"} 
                 itemName={solicitacao.titulo}
                 ultimoFollowUpEm={followUp.ultimoFollowUpEm}
                 followUpStatus={followUp.followUpStatus}
