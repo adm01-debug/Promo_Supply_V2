@@ -21,6 +21,7 @@ const h = vi.hoisted(() => ({
   cnpjCadastrado: null as null | { id: string; razao_social: string },
   erroChecagem: null as unknown,
   erroInsert: null as unknown,
+  erroUpdate: null as unknown,
   cnpjsConsultados: [] as string[],
   filtrosDaChecagem: [] as Array<[string, unknown]>,
   inseridos: [] as Array<Record<string, unknown>>,
@@ -64,6 +65,7 @@ vi.mock('@/integrations/supabase/client', () => ({
           };
         },
       }),
+      update: () => ({ eq: () => Promise.resolve({ error: h.erroUpdate }) }),
       insert: (payload: Record<string, unknown>) => {
         if (table === 'fornecedores') h.inseridos.push(payload);
         return {
@@ -101,6 +103,7 @@ describe('useFornecedores · createFornecedor (VAL-09)', () => {
     h.cnpjCadastrado = null;
     h.erroChecagem = null;
     h.erroInsert = null;
+    h.erroUpdate = null;
     h.cnpjsConsultados.length = 0;
     h.filtrosDaChecagem.length = 0;
     h.inseridos.length = 0;
@@ -173,5 +176,44 @@ describe('useFornecedores · createFornecedor (VAL-09)', () => {
 
     expect(h.cnpjsConsultados).toEqual([]);
     expect(h.inseridos).toHaveLength(1);
+  });
+});
+
+describe('useFornecedores · updateFornecedor (duplicidade na edicao)', () => {
+  beforeEach(() => {
+    h.erroUpdate = null;
+    vi.mocked(toast.error).mockClear();
+  });
+
+  async function editar(updates: Parameters<ReturnType<typeof useFornecedores>['updateFornecedor']>[1]) {
+    const { result } = renderHook(() => useFornecedores(), { wrapper });
+    let retorno: unknown;
+    await act(async () => {
+      retorno = await result.current.updateFornecedor('f1', updates);
+    });
+    return retorno;
+  }
+
+  it('traduz o 23505 do CNPJ em vez de mostrar erro generico', async () => {
+    h.erroUpdate = {
+      code: '23505',
+      message: 'duplicate key value violates unique constraint "uq_fornecedores_tenant_cnpj"',
+    };
+
+    const retorno = await editar({ cnpj: '11222333000181' } as never);
+
+    expect(retorno).toBe(false);
+    expect(toast.error).toHaveBeenCalledTimes(1);
+    expect(String(vi.mocked(toast.error).mock.calls[0][0])).toContain('CNPJ');
+    expect(String(vi.mocked(toast.error).mock.calls[0][0])).not.toContain('Erro desconhecido');
+  });
+
+  it('mantem a mensagem generica para erro que nao e duplicidade', async () => {
+    h.erroUpdate = { code: '42501', message: 'permission denied' };
+
+    const retorno = await editar({ razao_social: 'Alfa' } as never);
+
+    expect(retorno).toBe(false);
+    expect(String(vi.mocked(toast.error).mock.calls[0][0])).toContain('Erro ao atualizar');
   });
 });

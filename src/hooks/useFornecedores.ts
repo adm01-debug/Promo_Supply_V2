@@ -249,7 +249,7 @@ export function useFornecedores(filters?: FornecedorFilters) {
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('Erro fatal ao atualizar fornecedor', { error: errorMessage, id });
-      toast.error('Erro ao atualizar: ' + errorMessage);
+      toast.error(mensagemDuplicidadeFornecedor(err) ?? 'Erro ao atualizar: ' + errorMessage);
       return false;
     }
   }, [queryClient]);
