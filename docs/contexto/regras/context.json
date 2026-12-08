@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "910da9c0df03bca627f2a130c3f7094813e5622b",
+  "sha": "7e89d7c894e333736a6ad4859ceab169e423acde",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-08 17:26 UTC",
-  "files_total": 2053,
-  "code_files": 1871,
-  "code_lines": 295015,
+  "generated_at": "2026-12-08 21:21 UTC",
+  "files_total": 2055,
+  "code_files": 1873,
+  "code_lines": 295347,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "28cf0ff2d013ec36",
+ "facts_hash": "85397895affe0217",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "languages": {
    ".ts": 636,
    ".tsx": 588,
-   ".sql": 567,
+   ".sql": 569,
    ".mjs": 72,
    ".py": 5,
    ".js": 3
@@ -22420,6 +22420,24 @@
      "v_tenant"
     ]
    },
+   "scan_fk_orfaos_listar": {
+    "args": "",
+    "returns": "table(\n  tabela text,\n  constraint_name text,\n  pai text,\n  colunas text,\n  validada boolean,\n  orfaos bigint\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare r record; v_orfaos bigint; begin for r in select c.conname, cl.relname as tabela, cp.relnamespace::regnamespace::text || '.' || cp.relname as pai, cp.oid::regclass as pai_rel, c.conrelid::regclass as filho_rel, c.convalidated, (select string_agg(format('c.%I', ca.attname), ', ' order by u.ord) from unnest(c.conkey) with ordinality as u(attnum, ord) join pg_attribute ca on ca.attrelid = c.conrelid and ca.attnum = u.attnum ) as filho_cols, (select string_agg(format('p.%I', pa.attname), ', ' order by u.ord) from unnest(c.confkey) with ordinality as u(attnum, ord) join pg_attribute pa on pa.attrelid = c.confrelid and pa.attnum = u.attnum ) as pai_cols, (select string_agg(format('c.%I = p …",
+    "raises": [],
+    "tables": [
+     "pg_attribute",
+     "pg_class",
+     "pg_constraint",
+     "pg_namespace",
+     "unnest",
+     "v_orfaos"
+    ]
+   },
    "execute_read_query": {
     "args": "p_sql text",
     "returns": "jsonb",
@@ -27739,6 +27757,7 @@
    "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql",
    "supabase/migrations/20261207370000_indices_redundantes.sql",
    "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+   "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -27816,6 +27835,7 @@
    "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql",
    "supabase/rollbacks/20261207370000_revert_indices_redundantes.sql",
    "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql",
+   "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -33073,6 +33093,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "scan_fk_orfaos_listar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_fk_orfaos_listar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -34261,6 +34297,10 @@
     "stmt": "EXECUTE format( 'ALTER TABLE public.%I ADD CONSTRAINT %I FOREIGN KEY (%I) REFERENCES public.%I(id) ON DELETE RESTRICT%s', r.tabela, c.conname, r.coluna, r.alvo, CASE WHEN c.convalidated THEN '' ELSE ' NOT VALID' END );"
    },
    {
+    "src": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+    "stmt": "execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);"
+   },
+   {
     "src": "supabase/rollbacks/20261126164500_revert_fks_aprovador_auth_users.sql",
     "stmt": "EXECUTE format('ALTER TABLE public.%I DROP CONSTRAINT %I', r.tabela, v_nome);"
    },
@@ -34299,6 +34339,10 @@
    {
     "src": "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql",
     "stmt": "execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s ON DELETE NO ACTION ON UPDATE NO ACTION NOT VALID', r.child_table, r.constraint_name, r.constraint_name, r.cols, …"
+   },
+   {
+    "src": "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
+    "stmt": "execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s (%s) ON DELETE %s ON UPDATE NO ACTION NOT VALID', r.tabela, c.conname, c.conname, c.filho_cols, c.pai_rel, c.pai …"
    }
   ]
  },
@@ -39637,8 +39681,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 470,
-   "lines": 47587,
+   "files": 471,
+   "lines": 47838,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39729,8 +39773,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 77,
-   "lines": 4810,
+   "files": 78,
+   "lines": 4891,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39813,7 +39857,8 @@
     "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
     "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql",
     "supabase/rollbacks/20261207370000_revert_indices_redundantes.sql",
-    "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql"
+    "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql",
+    "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql"
    ]
   },
   {
@@ -95777,6 +95822,24 @@
      "v_tenant"
     ]
    },
+   "scan_fk_orfaos_listar": {
+    "args": "",
+    "returns": "table(\n  tabela text,\n  constraint_name text,\n  pai text,\n  colunas text,\n  validada boolean,\n  orfaos bigint\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare r record; v_orfaos bigint; begin for r in select c.conname, cl.relname as tabela, cp.relnamespace::regnamespace::text || '.' || cp.relname as pai, cp.oid::regclass as pai_rel, c.conrelid::regclass as filho_rel, c.convalidated, (select string_agg(format('c.%I', ca.attname), ', ' order by u.ord) from unnest(c.conkey) with ordinality as u(attnum, ord) join pg_attribute ca on ca.attrelid = c.conrelid and ca.attnum = u.attnum ) as filho_cols, (select string_agg(format('p.%I', pa.attname), ', ' order by u.ord) from unnest(c.confkey) with ordinality as u(attnum, ord) join pg_attribute pa on pa.attrelid = c.confrelid and pa.attnum = u.attnum ) as pai_cols, (select string_agg(format('c.%I = p …",
+    "raises": [],
+    "tables": [
+     "pg_attribute",
+     "pg_class",
+     "pg_constraint",
+     "pg_namespace",
+     "unnest",
+     "v_orfaos"
+    ]
+   },
    "execute_read_query": {
     "args": "p_sql text",
     "returns": "jsonb",
@@ -101862,6 +101925,7 @@
    "scan_dangerous_statements",
    "scan_deadlocks_and_conflicts",
    "scan_duplicate_indexes",
+   "scan_fk_orfaos_listar",
    "scan_fk_without_cascade",
    "scan_fk_without_cascade_listar",
    "scan_idle_in_transaction",
@@ -107035,6 +107099,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "scan_fk_orfaos_listar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_fk_orfaos_listar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -110383,6 +110463,13 @@
    },
    {
     "kind": "ddl dinâmico",
+    "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);`",
+    "where": [
+     "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
     "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `EXECUTE format('ALTER TABLE public.%I DROP CONSTRAINT %I', r.tabela, v_nome);`",
     "where": [
      "supabase/rollbacks/20261126164500_revert_fks_aprovador_auth_users.sql"
@@ -110428,6 +110515,13 @@
     "msg": "2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s ON DELETE NO ACTION ON UPDATE NO ACTION', r.child_table, r.constraint_name, r.constraint_name, r.cols, r.confrel …` · `execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s ON DELETE NO ACTION ON UPDATE NO ACTION NOT VALID', r.child_table, r.constraint_name, r.constraint_name, r.cols, …`",
     "where": [
      "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
+    "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s (%s) ON DELETE %s ON UPDATE NO ACTION NOT VALID', r.tabela, c.conname, c.conname, c.filho_cols, c.pai_rel, c.pai …`",
+    "where": [
+     "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql"
     ]
    },
    {
@@ -151698,6 +151792,10 @@
    "path": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
    "lines": 214
   },
+  "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql": {
+   "path": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+   "lines": 251
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -152106,6 +152204,10 @@
    "path": "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql",
    "lines": 149
   },
+  "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql": {
+   "path": "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
+   "lines": 81
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -152352,10 +152454,21 @@
   }
  },
  "git": {
-  "sha": "910da9c0df03bca627f2a130c3f7094813e5622b",
+  "sha": "7e89d7c894e333736a6ad4859ceab169e423acde",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "7e89d7c",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(banco): politica explicita em toda FK sem cascata cega e inventario de orfao (#980)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+     "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql"
+    ]
+   },
    {
     "sha": "910da9c",
     "date": "2026-12-08",
@@ -152725,24 +152838,12 @@
     "author": "adm01-debug",
     "subject": "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#959)",
     "files": []
-   },
-   {
-    "sha": "5488a2f",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(aprovacoes): fila de reprocessamento passa a viver no banco (#960)",
-    "files": [
-     "src/hooks/__tests__/useWorkflowDLQ.banco.test.ts",
-     "src/hooks/__tests__/useWorkflowDLQ.compartilhado.test.ts",
-     "src/hooks/__tests__/useWorkflowDLQ.test.ts",
-     "src/hooks/useWorkflowDLQ.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    21
+    22
    ],
    [
     "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
@@ -152771,6 +152872,14 @@
    [
     "src/routes/AppRoutes.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
+    1
    ],
    [
     "supabase/migrations/20261206280000_dlq_de_aprovacao_no_banco.sql",
@@ -152810,14 +152919,6 @@
    ],
    [
     "docs/ci/README.md",
-    1
-   ],
-   [
-    ".promo-tarefas.lock",
-    1
-   ],
-   [
-    "scripts/automation.config.json",
     1
    ]
   ]
