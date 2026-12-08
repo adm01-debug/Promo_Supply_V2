@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): fecha o meta-alerta stale_alerts quando a causa deixa de existir (#868)",
    "fix(fornecedores): edição traduz CNPJ ou código duplicado em vez de erro genérico (#973)",
    "chore(banco): remove 20 indices btree redundantes por prefixo (IDX-07) (#932)",
    "fix(qualificacao): trilha de qualificação ganha produtor, isolamento por empresa e imutabilidade (#931)",
-   "fix(banco): resolve_alert e get_effective_approver validam o tenant do chamador (#930)",
-   "fix(rls): admin de profiles e user_roles passa a valer so no proprio grupo (#929)"
+   "fix(banco): resolve_alert e get_effective_approver validam o tenant do chamador (#930)"
   ]
  },
  "pr_template": null,

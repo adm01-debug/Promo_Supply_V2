@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0d46b8014e` · branch `main` · 2026-12-07 13:45 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4cc795f201` · branch `main` · 2026-12-08 12:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2534,6 +2534,7 @@ _nenhum item encontrado_
 | `and created_at > now() - interval '1 minute';` | `supabase/migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql` |
 | `v_dedup_window interval := interval '24 hours';` | `supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql` |
 | `AND a.created_at > now() - interval '7 days'` | `supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql` |
+| `and s.created_at < now() - interval '24 hours'` | `supabase/migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql` |
 | `VALUES ('203.0.113.8', 'Auto-blocked: Too many failed login attempts', now() + interval '1 hour', NULL)` | `supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql` |
 | `AND created_at > now() - interval '15 minutes'` | `supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql` |
 | `DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours';` | `supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql` |
@@ -2553,8 +2554,7 @@ _nenhum item encontrado_
 | `WHERE created_at < now() - interval '180 days'` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `WHERE created_at < now() - interval '90 days'` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `AND created_at > now() - interval '15 minutes'` | `supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql` |
-| `DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours';` | `supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql` |
-| … +3 linhas — lista completa em `context.json` | |
+| … +4 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

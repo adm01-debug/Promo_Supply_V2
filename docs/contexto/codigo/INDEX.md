@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0d46b8014efd4bd76bb16b050381da28dc75718c` (2026-12-07T13:42:47Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4cc795f20121ea6bd26eb6d88e1da0d6ec180c54` (2026-12-08T09:28:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1209), SQL (561), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1209), SQL (562), Markdown (105), JavaScript (74), JSON (26), YAML (17), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2028 |
+| arquivos_total | 2029 |
 | arquivos_codigo | 1286 |
 | linhas_codigo | 239533 |
 | rotas | 63 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 107 |
 | edge_functions | 43 |
 | tabelas | 153 |
-| migrations | 466 |
+| migrations | 467 |
 | cron_jobs | 83 |
 | testes | 534 |
 | workflows | 15 |
@@ -341,7 +341,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - AGENTS.md (84)
-- docs/qa/05-PROGRESSO.md (50)
+- docs/qa/05-PROGRESSO.md (49)
 - src/integrations/supabase/types.ts (17)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
@@ -425,6 +425,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `4cc795f` fix(banco): fecha o meta-alerta stale_alerts quando a causa deixa de existir (#868)
 - 2026-12-07 `0d46b80` fix(fornecedores): edição traduz CNPJ ou código duplicado em vez de erro genérico (#973)
 - 2026-12-07 `ba3f4eb` chore(banco): remove 20 indices btree redundantes por prefixo (IDX-07) (#932)
 - 2026-12-07 `13a14fe` fix(qualificacao): trilha de qualificação ganha produtor, isolamento por empresa e imutabilidade (#931)
@@ -439,7 +440,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `ab0ee30` fix(banco): publica no Realtime as 5 tabelas que o front assina e nao chegam (#914)
 - 2026-12-07 `4a7effa` chore(banco): remove check_escalation orfa que trava aprovacoes (#890)
 - 2026-12-07 `383d2a3` feat(saude-banco): painel de saude do banco para o admin (#886)
-- 2026-12-07 `f095976` feat(seguranca): bloqueio de IP e de pais passam a barrar o login (#883)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
