@@ -50,13 +50,13 @@ begin
 
   update public.workflow_templates e set tenant_id = '00000000-0000-0000-0000-000000000000'
     from public.fk_tenant_zero_movidas m
-   where m.tabela = 'workflow_templates' and e.template_key = m.id;
+   where m.tabela = 'workflow_templates' and e.id = m.id::uuid;
   get diagnostics v_volta = row_count;
   v_total := v_total + v_volta;
 
   update public.workflow_sod_rules e set tenant_id = '00000000-0000-0000-0000-000000000000'
     from public.fk_tenant_zero_movidas m
-   where m.tabela = 'workflow_sod_rules' and e.regra = m.id;
+   where m.tabela = 'workflow_sod_rules' and e.id = m.id::uuid;
   get diagnostics v_volta = row_count;
   v_total := v_total + v_volta;
 
