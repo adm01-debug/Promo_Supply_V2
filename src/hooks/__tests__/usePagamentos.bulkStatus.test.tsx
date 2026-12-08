@@ -5,8 +5,8 @@ import React from 'react';
 import { usePagamentos } from '../usePagamentos';
 
 // Etapa QA 076/077 (UI-01): bulkUpdateStatus gravava o status sem validar a
-// maquina de estados, permitindo levar 'pendente' direto para 'agendado' e
-// pular a aprovacao do pagamento.
+// maquina de estados. RB-008: aprovar/agendar/pagar e do Finance; o Supply so
+// mexe em status que nao sao de pagamento.
 
 const toastError = vi.fn();
 const toastSuccess = vi.fn();
@@ -71,61 +71,39 @@ describe('usePagamentos · bulkUpdateStatus (UI-01)', () => {
     updatesAplicados.length = 0;
   });
 
-  it('nao agenda pagamento pendente: recusa o lote e nao grava nada', async () => {
+  // RB-008: aprovar, agendar e pagar sairam do Supply. O lote e recusado
+  // antes de tocar o banco (a trava a0_guard_pagamento_supply_so_pede tambem recusa).
+  it.each(['aprovado', 'agendado', 'pago', 'parcial'])('recusa levar o lote para %s e nao grava nada', async (status) => {
     const { result } = renderHook(() => usePagamentos(), { wrapper });
     await waitFor(() => expect(result.current.pagamentos).toHaveLength(2));
 
     let ok: boolean | undefined;
     await act(async () => {
-      ok = await result.current.bulkUpdateStatus(['p1'], 'agendado');
+      ok = await result.current.bulkUpdateStatus(['p1', 'p2'], status);
     });
 
     expect(ok).toBe(false);
     expect(updatesAplicados).toHaveLength(0);
-    expect(toastError).toHaveBeenCalledWith(expect.stringContaining('Nenhum pagamento pode ir para agendado'));
+    expect(toastError).toHaveBeenCalledWith(expect.stringContaining('O Supply só pede o pagamento'));
   });
 
-  it('agenda apenas os aprovados e reporta os bloqueados', async () => {
+  it('o hook nao expoe mais aprovar nem marcar pago', async () => {
+    const { result } = renderHook(() => usePagamentos(), { wrapper });
+    await waitFor(() => expect(result.current.pagamentos).toHaveLength(2));
+    expect(result.current).not.toHaveProperty('markAsPaid');
+    expect(result.current).not.toHaveProperty('approvePagamento');
+  });
+
+  it('cancelar continua com o Supply e respeita a maquina de estados', async () => {
     const { result } = renderHook(() => usePagamentos(), { wrapper });
     await waitFor(() => expect(result.current.pagamentos).toHaveLength(2));
 
     let ok: boolean | undefined;
     await act(async () => {
-      ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'agendado');
+      ok = await result.current.bulkUpdateStatus(['p1'], 'cancelado');
     });
 
     expect(ok).toBe(true);
-    expect(updatesAplicados).toHaveLength(1);
-    expect(updatesAplicados[0].ids).toEqual(['p2']);
-    expect(updatesAplicados[0].updates.status).toBe('agendado');
-    expect(toastError).toHaveBeenCalledWith(expect.stringContaining('PAG-1'));
+    expect(updatesAplicados).toEqual([{ updates: { status: 'cancelado' }, ids: ['p1'] }]);
   });
-
-      // Etapa 247 (UI-12): a data escolhida no calendario era descartada.
-      it('grava a data escolhida quando o agendamento tem data', async () => {
-        const { result } = renderHook(() => usePagamentos(), { wrapper });
-        await waitFor(() => expect(result.current.pagamentos).toHaveLength(2));
-
-        await act(async () => {
-          await result.current.bulkUpdateStatus(['p2'], 'agendado', '2026-12-15');
-        });
-
-        expect(updatesAplicados).toHaveLength(1);
-        expect(updatesAplicados[0].updates).toMatchObject({
-          status: 'agendado',
-          data_agendamento: '2026-12-15',
-        });
-      });
-
-      it('nao inventa data de agendamento quando nenhuma foi escolhida', async () => {
-        const { result } = renderHook(() => usePagamentos(), { wrapper });
-        await waitFor(() => expect(result.current.pagamentos).toHaveLength(2));
-
-        await act(async () => {
-          await result.current.bulkUpdateStatus(['p2'], 'agendado');
-        });
-
-        expect(updatesAplicados).toHaveLength(1);
-        expect(updatesAplicados[0].updates).not.toHaveProperty('data_agendamento');
-      });
 });

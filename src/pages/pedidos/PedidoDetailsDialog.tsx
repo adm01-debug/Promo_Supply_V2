@@ -26,6 +26,7 @@ import { ProductionRoutingEngine, SourcingIntelligenceBanner } from "@/component
 import { SupplierInteractionLog, type InteracaoFornecedor } from "@/components/compras/SupplierInteractionLog";
 import { OrderPreviewModal } from "@/components/compras/OrderPreviewModal";
 import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
+import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDialog";
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pendente: { label: 'PENDENTE', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20', icon: Clock },
@@ -617,6 +618,8 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
 
         <div className="p-8 pt-0 flex justify-end gap-3">
            <Button variant="ghost" onClick={() => onOpenChange(false)} className="rounded-xl font-black text-[10px] uppercase tracking-widest text-zinc-500 hover:text-white hover:bg-white/5">FECHAR BRIEFING</Button>
+           {/* RB-008: Compras pede o pagamento; o Financeiro aprova e paga. */}
+           <PedirPagamentoBotao pedido={pedido} />
            <Button onClick={() => setShowRedespachoModal(true)} className="rounded-xl px-8 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none font-black text-[10px] uppercase tracking-widest shadow-lg shadow-violet-500/20">AUTORIZAR REDESPACHO</Button>
         </div>
       </DialogContent>

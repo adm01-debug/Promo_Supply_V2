@@ -114,6 +114,21 @@
       ]
     },
     {
+      "id": "promo-tarefas-vendor-hash",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-promo-tarefas.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-promo-tarefas.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "DEC-01/RB-008: cópia do promo-tarefas (vendor-sync); confere o hash do .promo-tarefas.lock. Coberto no CI por src/test/vendor/promo-tarefas-lock.test.ts (vitest). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-cac78e0a4578fcbb",
       "kind": "legacy",
       "files": [
