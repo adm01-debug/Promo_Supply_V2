@@ -8,7 +8,7 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (224)",
+   "src/components (223)",
    "src/pages (104)",
    "src/features (33)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (364)"
+  ".tsx (363)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)",
    "fix(spot): provisiona a credencial que religa a sincronizacao SPOT (#974)",
    "feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)",
    "fix(banco): fecha o meta-alerta stale_alerts quando a causa deixa de existir (#868)",
-   "fix(fornecedores): edição traduz CNPJ ou código duplicado em vez de erro genérico (#973)",
-   "chore(banco): remove 20 indices btree redundantes por prefixo (IDX-07) (#932)"
+   "fix(fornecedores): edição traduz CNPJ ou código duplicado em vez de erro genérico (#973)"
   ]
  },
  "pr_template": null,

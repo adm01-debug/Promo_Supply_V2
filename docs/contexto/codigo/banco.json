@@ -23436,7 +23436,7 @@
   {
    "nome": "generate_sequential_number",
    "definida": true,
-   "usada_em": 12
+   "usada_em": 11
   },
   {
    "nome": "get_compras_dashboard_metrics",

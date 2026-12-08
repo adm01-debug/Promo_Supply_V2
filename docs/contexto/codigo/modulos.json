@@ -1346,13 +1346,13 @@
   },
   {
    "modulo": "components/pagamentos",
-   "arquivos": 9,
+   "arquivos": 8,
    "testes": 4,
-   "linhas": 1739,
+   "linhas": 1636,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 9,
+   "componentes": 8,
    "hooks_locais": [
     "useAuth",
     "useEmpresaFilter",
@@ -1374,7 +1374,6 @@
    ],
    "tabelas": [
     "active_sessions",
-    "audit_logs",
     "creditos_fornecedor",
     "fiscal_documents",
     "pagamentos",
@@ -1386,7 +1385,6 @@
    ],
    "rpcs": [
     "current_tenant_id",
-    "generate_sequential_number",
     "get_pagamentos_kpis"
    ],
    "buckets": [],
@@ -2651,7 +2649,7 @@
    "modulo": "hooks",
    "arquivos": 78,
    "testes": 0,
-   "linhas": 14841,
+   "linhas": 14785,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6028,7 +6026,6 @@
    ],
    "tabelas": [
     "active_sessions",
-    "audit_logs",
     "creditos_fornecedor",
     "financial_audit_logs",
     "fiscal_documents",
@@ -6041,7 +6038,6 @@
    ],
    "rpcs": [
     "current_tenant_id",
-    "generate_sequential_number",
     "get_pagamentos_kpis"
    ],
    "buckets": [],

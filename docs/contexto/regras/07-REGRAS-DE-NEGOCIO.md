@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1c3530860d` · branch `main` · 2026-12-08 13:42 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `bf5a1aa956` · branch `main` · 2026-12-08 14:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2911,7 +2911,6 @@ _nenhum item encontrado_
 | Permita as notificações primeiro. | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | Crédito não aplicado | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | Nada foi gravado no crédito: registro inexistente ou sem permissão. | `src/components/pagamentos/PagamentoDetailModal.tsx` |
-| Selecione uma data | `src/components/pagamentos/PagamentoScheduleModal.tsx` |
 |  className= | `src/components/pedidos/SolicitarPagamentoDialog.tsx` |
 | Sem Conexão | `src/components/pwa/PWAInstallPrompt.tsx` |
 | Erro ao liberar conta:  | `src/components/security/AccountLockoutsPanel.tsx` |
@@ -3015,7 +3014,8 @@ _nenhum item encontrado_
 | Resposta vazia do external-db-bridge | `src/hooks/useCatalogoPim.ts` |
 | Não foi possível atualizar a categoria:  | `src/hooks/useCategorias.ts` |
 | Não foi possível conferir o uso da categoria. Exclusão cancelada. | `src/hooks/useCategorias.ts` |
-| … +468 linhas — lista completa em `context.json` | |
+| Não foi possível criar a categoria:  | `src/hooks/useCategorias.ts` |
+| … +465 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3049,7 +3049,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `coordinator` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 
-## K. Testes como especificação (5256 testes em 472 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5254 testes em 472 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3229,7 +3229,6 @@ _nenhum item encontrado_
 | `src/features/documentos/__tests__/nomeArquivoFiscal.test.ts` | 9 | higienizarNomeArquivoFiscal · troca tudo que a edge recusaria por underscore · nao deixa travessia sobreviver ao nome · nunca devolve nome vazio nem iniciado por ponto … |
 | `src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx` | 9 | useApprovalWorkflow · checkEscalations (HK-04 / QA J3-17) · nao marca nenhum workflow como escalado a partir do navegador · nao insere etapa de aprovacao a partir do navegador · a chamada resolve sem erro, so relendo o estado do servidor … |
 | `src/hooks/__tests__/useDashboardKPIs.test.tsx` | 9 | useDashboardKPIs — parâmetro da organização · envia organizationId (grupo) como p_organization_id, nunca o tenantId · não chama a RPC sem organização no perfil · useDashboardKPIs — SLA vem da RPC, não de literal … |
-| `src/hooks/__tests__/usePagamentos.escrita.test.tsx` | 9 | usePagamentos - escrita negada pelo RLS nao vira sucesso · updatePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso · updatePagamento com a linha gravada continua retornando true · updatePagamento recusa transicao invalida sem tocar o banco … |
 | `src/hooks/__tests__/useSourcingWorkflow.registrarProposta.test.tsx` | 9 | calcularTotalProposta · soma preco unitario x quantidade e arredonda a 2 casas · sem lotes usa o total direto; sem nada, zero · registrarProposta … |
 | `src/lib/__tests__/exportData.csv.test.ts` | 9 | exportToCSV — números sem formatter · inteiro sai sem casas decimais · inteiro grande usa separador de milhar pt-BR · decimal sai com vírgula e no máximo 2 casas (caso real 67.46268656716418) … |
 | `src/lib/__tests__/pedidoPagamento.test.ts` | 9 | RB-008 · regras do pedido de pagamento · fabricado: 50/50 com saldo so apos triagem aprovada (DD-48) · recusa soma diferente de 100% · recusa sinal acima de 50% quando ha saldo de triagem … |
@@ -3279,6 +3278,7 @@ _nenhum item encontrado_
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts` | 7 | busca de solicitacoes no servidor (etapa 213) · procura por titulo, numero, descricao e departamento · sem termo de busca nao monta o or · escapa curingas do termo para nao virar coringa do ilike … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx` | 7 | useSolicitacoes — aprovar e rejeitar sao decisao de alcada (QA J3-24) · updateStatus para aprovada passa pela regra e nao grava status cru · com fluxo de aprovacao aberto a lista nao decide e manda para Aprovacoes · decisao gravada sem trilha avisa em vez de comemorar … |
 | `src/hooks/__tests__/criticalAlertsSeverity.test.ts` | 7 | criticalAlertsSeverity · cobre as tres severidades do topo da escada do painel de saude · HIGH exige acao: e a severidade que o banco realmente grava · EMERGENCY e CRITICAL continuam exigindo acao … |
+| `src/hooks/__tests__/usePagamentos.escrita.test.tsx` | 7 | usePagamentos - escrita negada pelo RLS nao vira sucesso · updatePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso · updatePagamento com a linha gravada continua retornando true · updatePagamento recusa transicao invalida sem tocar o banco … |
 | `src/hooks/__tests__/useRealtimeSubscription.channel.test.tsx` | 7 | useRealtimeSubscription (HK-02) · nao reinscreve o canal quando o consumidor repassa um array novo com o mesmo conteudo · reinscreve quando a lista de tabelas muda de verdade · useRealtimeSubscription - fallback de empresa (HK-11) … |
 | `src/hooks/__tests__/useWorkflowDLQ.banco.test.ts` | 7 | useWorkflowDLQ - persistencia no banco · mostra as pendencias que outra pessoa gravou no banco · grava a falha no banco com tenant e autor para outro navegador enxergar · troca o id provisorio pelo id do banco para o retry achar a linha … |
 | `src/lib/__tests__/janelaAnalitica.test.ts` | 7 | inicioDaJanelaAnalitica (etapa 216) · a janela e de 12 meses · volta exatamente 12 meses · atravessa a virada do ano … |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1c3530860d150ca8bb7e761fe147a2faebf490fd",
+  "commit": "bf5a1aa956d948701063844eca34cf0396ad99fb",
   "branch": "main",
-  "data_commit": "2026-12-08T10:23:35-03:00",
+  "data_commit": "2026-12-08T11:10:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "bf5a1aa",
+    "data": "2026-12-08",
+    "assunto": "chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)"
+   },
    {
     "sha": "1c35308",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "09c8b45",
     "data": "2026-12-07",
     "assunto": "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#959)"
-   },
-   {
-    "sha": "5488a2f",
-    "data": "2026-12-07",
-    "assunto": "feat(aprovacoes): fila de reprocessamento passa a viver no banco (#960)"
    }
   ],
-  "arquivos_mudados_7d": 812,
+  "arquivos_mudados_7d": 813,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 92
+    "mudancas": 93
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 85
+    "mudancas": 84
    },
    {
     "pasta": "src/features/layout",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "pasta": "src/pages/historico",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 85
+    "mudancas": 84
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,15 +322,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2049,
-  "arquivos_codigo": 1304,
-  "linhas_codigo": 240846,
+  "arquivos_total": 2048,
+  "arquivos_codigo": 1303,
+  "linhas_codigo": 240645,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 51,
   "modulos": 91,
-  "componentes": 364,
+  "componentes": 363,
   "hooks": 108,
   "edge_functions": 43,
   "tabelas": 153,
@@ -443,8 +443,8 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 357,
-   "linhas": 63206
+   "arquivos": 356,
+   "linhas": 63103
   },
   "src/features": {
    "arquivos": 117,
@@ -452,7 +452,7 @@
   },
   "src/hooks": {
    "arquivos": 150,
-   "linhas": 24615
+   "linhas": 24526
   },
   "src/i18n": {
    "arquivos": 3,
@@ -472,7 +472,7 @@
   },
   "src/pages": {
    "arquivos": 275,
-   "linhas": 55648
+   "linhas": 55639
   },
   "src/routes": {
    "arquivos": 2,
@@ -812,7 +812,6 @@
    "src/components/atoms/PreloadLink.tsx",
    "src/components/molecules/EliteFormField.tsx",
    "src/components/organisms/Organism.tsx",
-   "src/components/pagamentos/PagamentoScheduleModal.tsx",
    "src/components/ui/chart.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/indicators/ProgressAndTrend.tsx",

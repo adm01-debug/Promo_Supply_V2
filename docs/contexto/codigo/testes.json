@@ -2184,11 +2184,11 @@
   {
    "arquivo": "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
    "tipo": "unit",
-   "linhas": 216,
+   "linhas": 183,
    "testa": [
     "src/hooks/usePagamentos.ts"
    ],
-   "casos": 8
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/usePagamentos.exclusao.test.tsx",
@@ -3814,7 +3814,7 @@
   {
    "arquivo": "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",
    "tipo": "unit",
-   "linhas": 89,
+   "linhas": 86,
    "testa": [
     "src/pages/pagamentos/Pagamentos.tsx"
    ],
@@ -3823,7 +3823,7 @@
   {
    "arquivo": "src/pages/pagamentos/__tests__/pagamentosAbaAuditoria.test.tsx",
    "tipo": "unit",
-   "linhas": 68,
+   "linhas": 65,
    "testa": [
     "src/pages/pagamentos/Pagamentos.tsx"
    ],
@@ -3841,7 +3841,7 @@
   {
    "arquivo": "src/pages/pagamentos/__tests__/pagamentosStatusBanco.test.tsx",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 100,
    "testa": [
     "src/pages/pagamentos/Pagamentos.tsx"
    ],

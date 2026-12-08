@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1c3530860d150ca8bb7e761fe147a2faebf490fd` (2026-12-08T10:23:35-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bf5a1aa956d948701063844eca34cf0396ad99fb` (2026-12-08T11:10:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1226), SQL (563), Markdown (105), JavaScript (75), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1225), SQL (563), Markdown (105), JavaScript (75), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,15 +34,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2049 |
-| arquivos_codigo | 1304 |
-| linhas_codigo | 240846 |
+| arquivos_total | 2048 |
+| arquivos_codigo | 1303 |
+| linhas_codigo | 240645 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 51 |
 | modulos | 91 |
-| componentes | 364 |
+| componentes | 363 |
 | hooks | 108 |
 | edge_functions | 43 |
 | tabelas | 153 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
-- componentes: src/components (224), src/pages (104), src/features (33)
+- componentes: src/components (223), src/pages (104), src/features (33)
 - hooks: src/hooks (74), src/features (15), src/components (11)
 - servicos_logica: src/lib (46), src/stores (5), src/integrations (3)
 - testes: co-localizado (__tests__) (417), outro (59), co-localizado (*.test) (52)
@@ -73,7 +73,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/admin | 0 | 0 | 8 | 4 | 1 | 6 |
 | components/compras | 0 | 1 | 114 | 100 | 10 | 65 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
-| components/pagamentos | 0 | 0 | 9 | 13 | 1 | 10 |
+| components/pagamentos | 0 | 0 | 8 | 13 | 1 | 9 |
 | components/security | 0 | 0 | 19 | 10 | 3 | 21 |
 | components/ui | 0 | 0 | 60 | 12 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 5 | 0 | 1 | 3 |
@@ -328,7 +328,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 51 — ex.: active_sessions, approval_delegations, approval_hierarchy
 - rpcs_sem_definicao: 6 — ex.: eventos_finalizar, eventos_receber, eventos_reservar_lote
-- componentes_orfaos: 11 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/PreloadLink.tsx, src/components/molecules/EliteFormField.tsx
+- componentes_orfaos: 10 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/PreloadLink.tsx, src/components/molecules/EliteFormField.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
 - arquivos_nao_lidos_por_tamanho: 0
@@ -340,8 +340,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (85)
-- docs/qa/05-PROGRESSO.md (47)
+- AGENTS.md (84)
+- docs/qa/05-PROGRESSO.md (46)
 - src/integrations/supabase/types.ts (17)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
@@ -426,6 +426,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `bf5a1aa` chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)
 - 2026-12-08 `1c35308` fix(spot): provisiona a credencial que religa a sincronizacao SPOT (#974)
 - 2026-12-08 `65ee9b1` feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)
 - 2026-12-08 `4cc795f` fix(banco): fecha o meta-alerta stale_alerts quando a causa deixa de existir (#868)
@@ -440,7 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `1cfe62f` fix(banco): scan_blocking_locks e scan_temp_file_usage voltam a poder gravar alerta (#917)
 - 2026-12-07 `36de0a8` fix(banco): fecha escrita livre em assinatura, rate_limit_logs e geo_access_logs (#915)
 - 2026-12-07 `f9c7fda` fix(banco): user_tenants deixa o usuario gravar so is_default (#913)
-- 2026-12-07 `ab0ee30` fix(banco): publica no Realtime as 5 tabelas que o front assina e nao chegam (#914)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

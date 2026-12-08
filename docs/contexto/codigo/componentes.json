@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 364,
- "orfaos": 11,
+ "total": 363,
+ "orfaos": 10,
  "nomes_duplicados": {
   "AnimatedCounter": [
    "src/components/animations/MotionComponents.tsx",
@@ -2373,20 +2373,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/pagamentos/PagamentoScheduleModal.tsx",
-   "exports": [
-    "PagamentoScheduleModal"
-   ],
-   "export_default": null,
-   "linhas": 103,
-   "dominio": "components/pagamentos",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/pagamentos/ThreeWayMatchPanel.tsx",
    "exports": [
     "ThreeWayMatchPanel"
@@ -2870,7 +2856,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 198,
+   "usado_por": 197,
    "orfao": false
   },
   {
@@ -2905,7 +2891,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 201,
+   "usado_por": 200,
    "orfao": false
   },
   {
@@ -2920,7 +2906,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -3057,7 +3043,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 76,
+   "usado_por": 75,
    "orfao": false
   },
   {
@@ -3371,7 +3357,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 72,
+   "usado_por": 71,
    "orfao": false
   },
   {

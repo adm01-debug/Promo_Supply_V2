@@ -1745,7 +1745,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 251,
+   "usado_por": 250,
    "usado_por_modulos": [
     "components/accessibility",
     "components/admin",
@@ -1913,7 +1913,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "usado_por_modulos": [
     "features/cotacoes",
     "features/pedidos",

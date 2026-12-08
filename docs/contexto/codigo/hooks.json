@@ -726,7 +726,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 16,
+   "usado_por": 15,
    "usado_por_arquivos": [
     "src/components/admin/InstallReportPanel.tsx",
     "src/components/compras/AdvancedProcurementKPIs.tsx",
@@ -737,7 +737,6 @@
     "src/components/compras/SupplierRiskAnalysis.tsx",
     "src/components/pagamentos/PagamentoDetailModal.tsx",
     "src/components/pagamentos/PagamentoExportPanel.tsx",
-    "src/components/pagamentos/PagamentoScheduleModal.tsx",
     "src/components/pwa/PWAInstallPrompt.tsx",
     "src/components/ui/toaster.tsx",
     "src/hooks/useRealPushNotifications.ts",
@@ -1884,14 +1883,13 @@
     "usePagamentos",
     "usePagamentosKPIs"
    ],
-   "linhas": 420,
+   "linhas": 364,
    "dominio": "hooks",
    "tabelas": [
     "pagamentos",
     "payment_history"
    ],
    "rpcs": [
-    "generate_sequential_number",
     "get_pagamentos_kpis"
    ],
    "edges": [],
@@ -1905,7 +1903,7 @@
     "useRealtimeSubscription"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/pagamentos/PagamentoAdvancedFilters.tsx",
     "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
@@ -1914,7 +1912,6 @@
     "src/components/pagamentos/PagamentoFinancialDashboard.tsx",
     "src/components/pagamentos/PagamentoMobileCard.tsx",
     "src/components/pagamentos/PagamentoNotificationsWidget.tsx",
-    "src/components/pagamentos/PagamentoScheduleModal.tsx",
     "src/components/pagamentos/ThreeWayMatchPanel.tsx",
     "src/pages/pagamentos/Pagamentos.tsx"
    ],
