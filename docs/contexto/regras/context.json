@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "7e89d7c894e333736a6ad4859ceab169e423acde",
+  "sha": "57bf5852951a2a57e6c02df1d87a379580b5db9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-08 21:21 UTC",
+  "generated_at": "2026-12-08 21:48 UTC",
   "files_total": 2055,
   "code_files": 1873,
   "code_lines": 295347,
@@ -152454,10 +152454,19 @@
   }
  },
  "git": {
-  "sha": "7e89d7c894e333736a6ad4859ceab169e423acde",
+  "sha": "57bf5852951a2a57e6c02df1d87a379580b5db9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "57bf585",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(banco): resolved_by e' uuid em system_alerts (#981)",
+    "files": [
+     "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql"
+    ]
+   },
    {
     "sha": "7e89d7c",
     "date": "2026-12-08",
@@ -152831,19 +152840,16 @@
      "src/tests/spot/spotApi.test.ts",
      "supabase/functions/_shared/spot_api.ts"
     ]
-   },
-   {
-    "sha": "09c8b45",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#959)",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
     22
+   ],
+   [
+    "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+    2
    ],
    [
     "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
@@ -152872,10 +152878,6 @@
    [
     "src/routes/AppRoutes.tsx",
     2
-   ],
-   [
-    "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
-    1
    ],
    [
     "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",

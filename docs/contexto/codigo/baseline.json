@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7e89d7c894e333736a6ad4859ceab169e423acde",
+  "commit": "57bf5852951a2a57e6c02df1d87a379580b5db9a",
   "branch": "main",
-  "data_commit": "2026-12-08T18:14:59-03:00",
+  "data_commit": "2026-12-08T18:43:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "57bf585",
+    "data": "2026-12-08",
+    "assunto": "fix(banco): resolved_by e' uuid em system_alerts (#981)"
+   },
    {
     "sha": "7e89d7c",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "f095976",
     "data": "2026-12-07",
     "assunto": "feat(seguranca): bloqueio de IP e de pais passam a barrar o login (#883)"
-   },
-   {
-    "sha": "73fa56a",
-    "data": "2026-12-07",
-    "assunto": "feat(alertas): libera canal webhook e faz alerta em lote gerar push (#878)"
    }
   ],
   "arquivos_mudados_7d": 818,
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
