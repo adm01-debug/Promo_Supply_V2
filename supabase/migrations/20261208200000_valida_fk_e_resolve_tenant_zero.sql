@@ -106,20 +106,20 @@ begin
   with mud as (
     update public.workflow_templates set tenant_id = v_tenant
      where tenant_id = '00000000-0000-0000-0000-000000000000'
-    returning template_key
+    returning id
   )
   insert into public.fk_tenant_zero_movidas (id, tabela, tenant_destino)
-  select template_key, 'workflow_templates', v_tenant from mud;
+  select id::text, 'workflow_templates', v_tenant from mud;
   get diagnostics v_tmpl = row_count;
   v_zerado := v_zerado || jsonb_build_object('tabela', 'workflow_templates', 'movidas', v_tmpl);
 
   with mud as (
     update public.workflow_sod_rules set tenant_id = v_tenant
      where tenant_id = '00000000-0000-0000-0000-000000000000'
-    returning regra
+    returning id
   )
   insert into public.fk_tenant_zero_movidas (id, tabela, tenant_destino)
-  select regra, 'workflow_sod_rules', v_tenant from mud;
+  select id::text, 'workflow_sod_rules', v_tenant from mud;
   get diagnostics v_sod = row_count;
   v_zerado := v_zerado || jsonb_build_object('tabela', 'workflow_sod_rules', 'movidas', v_sod);
 
