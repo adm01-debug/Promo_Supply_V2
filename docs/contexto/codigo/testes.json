@@ -4758,7 +4758,7 @@
   {
    "arquivo": "supabase/functions/telemetry/index.test.ts",
    "tipo": "unit",
-   "linhas": 150,
+   "linhas": 183,
    "testa": [],
    "casos": 4
   },

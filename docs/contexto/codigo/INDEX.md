@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bf5a1aa956d948701063844eca34cf0396ad99fb` (2026-12-08T11:10:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `849dc82d2cf743bbbdd9f52327f2f1cc77182260` (2026-12-08T12:21:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2048 |
 | arquivos_codigo | 1303 |
-| linhas_codigo | 240645 |
+| linhas_codigo | 240678 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -340,8 +340,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (84)
-- docs/qa/05-PROGRESSO.md (46)
+- AGENTS.md (83)
+- docs/qa/05-PROGRESSO.md (45)
 - src/integrations/supabase/types.ts (17)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
@@ -426,6 +426,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `849dc82` fix(telemetry): teste 401 repete em 503/504 de cold start (#977)
 - 2026-12-08 `bf5a1aa` chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)
 - 2026-12-08 `1c35308` fix(spot): provisiona a credencial que religa a sincronizacao SPOT (#974)
 - 2026-12-08 `65ee9b1` feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)
@@ -440,7 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `2d31e28` fix(banco): KPIs de pagamentos exigem papel de leitura de pagamentos (#927)
 - 2026-12-07 `1cfe62f` fix(banco): scan_blocking_locks e scan_temp_file_usage voltam a poder gravar alerta (#917)
 - 2026-12-07 `36de0a8` fix(banco): fecha escrita livre em assinatura, rate_limit_logs e geo_access_logs (#915)
-- 2026-12-07 `f9c7fda` fix(banco): user_tenants deixa o usuario gravar so is_default (#913)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

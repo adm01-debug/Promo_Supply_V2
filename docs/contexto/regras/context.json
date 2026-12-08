@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "bf5a1aa956d948701063844eca34cf0396ad99fb",
+  "sha": "849dc82d2cf743bbbdd9f52327f2f1cc77182260",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-08 14:20 UTC",
+  "generated_at": "2026-12-08 15:47 UTC",
   "files_total": 2049,
   "code_files": 1867,
-  "code_lines": 294489,
+  "code_lines": 294522,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ee07e959ac0adf69",
+ "facts_hash": "732f1efe4d940efb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39412,7 +39412,7 @@
   {
    "module": "supabase/functions",
    "files": 163,
-   "lines": 24445,
+   "lines": 24478,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -148508,13 +148508,27 @@
   },
   "supabase/functions/telemetry/index.test.ts": {
    "path": "supabase/functions/telemetry/index.test.ts",
-   "lines": 150,
+   "lines": 183,
    "is_test": true,
    "env": [
     "QA_USER_EMAIL",
     "QA_USER_PASSWORD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "TENTATIVAS_POST",
+     "value": "3"
+    },
+    {
+     "name": "ESPERA_ENTRE_TENTATIVAS_MS",
+     "value": "2000"
+    },
+    {
+     "name": "TIMEOUT_CHAMADA_MS",
+     "value": "20_000"
+    }
    ],
    "doc": "Deno tests for the telemetry edge function. Coverage: • POST no auth → 401 • POST auth + { batch: [...] } → 200 + inserted count == batch.length • POST auth + single entry → 200 + inserted == 1 • POST auth + entry sem message → 200 + inserted == 0 (filtrado, sem 400)",
    "temporal": [
@@ -152266,10 +152280,19 @@
   }
  },
  "git": {
-  "sha": "bf5a1aa956d948701063844eca34cf0396ad99fb",
+  "sha": "849dc82d2cf743bbbdd9f52327f2f1cc77182260",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "849dc82",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(telemetry): teste 401 repete em 503/504 de cold start (#977)",
+    "files": [
+     "supabase/functions/telemetry/index.test.ts"
+    ]
+   },
    {
     "sha": "bf5a1aa",
     "date": "2026-12-08",
@@ -152641,17 +152664,6 @@
      "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
      "src/pages/catalogo-xbz/XbzPedidosTab.tsx"
     ]
-   },
-   {
-    "sha": "51ccc04",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(molecules): borda de foco do EliteFormField volta a animar (#956)",
-    "files": [
-     "docs/pendencias/_indice.md",
-     "src/components/molecules/EliteFormField.tsx",
-     "src/components/molecules/__tests__/EliteFormField.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -152680,8 +152692,8 @@
     2
    ],
    [
-    "docs/pendencias/_indice.md",
-    2
+    "supabase/functions/telemetry/index.test.ts",
+    1
    ],
    [
     "src/components/pagamentos/PagamentoScheduleModal.tsx",
