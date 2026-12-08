@@ -22,8 +22,6 @@ vi.mock("@/hooks/usePagamentos", () => ({
     loading: false,
     error: null,
     refetch: vi.fn(),
-    markAsPaid: vi.fn(),
-    approvePagamento: vi.fn(),
     bulkUpdateStatus: vi.fn(),
   }),
   usePagamentosKPIs: () => ({
@@ -45,7 +43,6 @@ vi.mock("@/components/pagamentos/PagamentoDetailModal", () => ({
 }));
 vi.mock("@/components/pagamentos/PagamentoAdvancedKPIs", () => ({ PagamentoAdvancedKPIs: () => null }));
 vi.mock("@/components/pagamentos/PagamentoFinancialDashboard", () => ({ PagamentoFinancialDashboard: () => null }));
-vi.mock("@/components/pagamentos/PagamentoScheduleModal", () => ({ PagamentoScheduleModal: () => null }));
 vi.mock("@/components/pagamentos/PagamentoNotificationsWidget", () => ({ PagamentoNotificationsWidget: () => null }));
 vi.mock("@/components/pagamentos/PagamentoExportPanel", () => ({ PagamentoExportPanel: () => null }));
 vi.mock("@/components/pagamentos/PagamentoMobileCard", () => ({ PagamentoMobileCard: () => null }));

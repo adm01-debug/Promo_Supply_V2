@@ -180,37 +180,4 @@ describe('usePagamentos - escrita negada pelo RLS nao vira sucesso', () => {
     expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('Nada foi gravado'));
   });
 
-  it('createPagamento grava o escopo e o numero sequencial do banco', async () => {
-    h.estado.afetadas = [{ id: 'pg-novo' }];
-    const result = await montar();
-
-    let criado: unknown;
-    await act(async () => {
-      criado = await result.current.createPagamento({
-        fornecedor_id: 'for-1', valor: 150, data_vencimento: '2026-12-01', numero_nf: 'NF-9',
-      });
-    });
-
-    expect(criado).toMatchObject({ id: 'pg-novo' });
-    const gravacao = h.estado.operacoes[h.estado.operacoes.length - 1];
-    expect(gravacao.op).toBe('insert');
-    expect(gravacao.valores).toMatchObject({
-      numero: 'PAG-0003', valor: 150, created_by: 'u1', organization_id: 'org-1', tenant_id: 'org-1',
-    });
-    expect(h.audit.logCreate).toHaveBeenCalled();
-  });
-
-  it('createPagamento com erro do banco retorna null e nao anuncia sucesso', async () => {
-    h.estado.erro = { message: 'permission denied' };
-    const result = await montar();
-
-    let criado: unknown = 'x';
-    await act(async () => {
-      criado = await result.current.createPagamento({ fornecedor_id: 'for-1', valor: 150, data_vencimento: '2026-12-01' });
-    });
-
-    expect(criado).toBeNull();
-    expect(h.toast.success).not.toHaveBeenCalled();
-    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('Erro ao registrar pagamento'));
-  });
 });
