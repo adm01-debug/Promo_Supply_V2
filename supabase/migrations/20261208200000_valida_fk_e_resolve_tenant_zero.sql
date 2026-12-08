@@ -24,7 +24,7 @@
 -- Trilha da reatribuicao: permite a reversao exata ------------------------------
 
 create table if not exists public.fk_tenant_zero_movidas (
-  id             uuid primary key,
+  id             text primary key,
   tabela         text not null,
   tenant_destino uuid not null,
   movido_em      timestamptz not null default now(),
@@ -96,30 +96,30 @@ begin
   with mud as (
     update public.unspsc_codes set tenant_id = v_tenant
      where tenant_id = '00000000-0000-0000-0000-000000000000'
-    returning id
+    returning code
   )
   insert into public.fk_tenant_zero_movidas (id, tabela, tenant_destino)
-  select id, 'unspsc_codes', v_tenant from mud;
+  select code, 'unspsc_codes', v_tenant from mud;
   get diagnostics v_unspsc = row_count;
   v_zerado := v_zerado || jsonb_build_object('tabela', 'unspsc_codes', 'movidas', v_unspsc);
 
   with mud as (
     update public.workflow_templates set tenant_id = v_tenant
      where tenant_id = '00000000-0000-0000-0000-000000000000'
-    returning id
+    returning template_key
   )
   insert into public.fk_tenant_zero_movidas (id, tabela, tenant_destino)
-  select id, 'workflow_templates', v_tenant from mud;
+  select template_key, 'workflow_templates', v_tenant from mud;
   get diagnostics v_tmpl = row_count;
   v_zerado := v_zerado || jsonb_build_object('tabela', 'workflow_templates', 'movidas', v_tmpl);
 
   with mud as (
     update public.workflow_sod_rules set tenant_id = v_tenant
      where tenant_id = '00000000-0000-0000-0000-000000000000'
-    returning id
+    returning regra
   )
   insert into public.fk_tenant_zero_movidas (id, tabela, tenant_destino)
-  select id, 'workflow_sod_rules', v_tenant from mud;
+  select regra, 'workflow_sod_rules', v_tenant from mud;
   get diagnostics v_sod = row_count;
   v_zerado := v_zerado || jsonb_build_object('tabela', 'workflow_sod_rules', 'movidas', v_sod);
 
