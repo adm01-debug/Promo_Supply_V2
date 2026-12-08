@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d6b148dee3c0cdcdb415ebdb03029cd225f7b978",
+  "commit": "910da9c0df03bca627f2a130c3f7094813e5622b",
   "branch": "main",
-  "data_commit": "2026-12-08T14:10:40-03:00",
+  "data_commit": "2026-12-08T14:22:01-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "910da9c",
+    "data": "2026-12-08",
+    "assunto": "fix(migration): FK de pai raiz entra como NOT VALID quando ha orfao pre-existente (#979)"
+   },
    {
     "sha": "d6b148d",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "667de72",
     "data": "2026-12-07",
     "assunto": "feat(cambio): tela de cotação de câmbio em /admin/cambio (admin cadastra e edita) (#891)"
-   },
-   {
-    "sha": "a29a421",
-    "data": "2026-12-07",
-    "assunto": "chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)"
    }
   ],
   "arquivos_mudados_7d": 817,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 83
+    "mudancas": 82
    },
    {
     "pasta": "src/features/layout",
@@ -168,12 +168,12 @@
     "mudancas": 65
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
+    "pasta": "src/pages/historico",
     "mudancas": 43
    },
    {
-    "pasta": "src/pages/historico",
-    "mudancas": 43
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 42
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 83
+    "mudancas": 82
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
