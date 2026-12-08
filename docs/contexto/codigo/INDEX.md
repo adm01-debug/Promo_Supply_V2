@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `65ee9b19c627f4bc182b9fb25fea947decac295a` (2026-12-08T10:00:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1c3530860d150ca8bb7e761fe147a2faebf490fd` (2026-12-08T10:23:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1226), SQL (563), Markdown (105), JavaScript (75), JSON (26), YAML (17), Shell (7), CSS (6)
+- linguagens: TypeScript (1226), SQL (563), Markdown (105), JavaScript (75), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2048 |
+| arquivos_total | 2049 |
 | arquivos_codigo | 1304 |
 | linhas_codigo | 240846 |
 | rotas | 63 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 468 |
 | cron_jobs | 83 |
 | testes | 539 |
-| workflows | 15 |
+| workflows | 16 |
 | scripts | 53 |
 | docs_md | 105 |
 
@@ -341,7 +341,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - AGENTS.md (85)
-- docs/qa/05-PROGRESSO.md (48)
+- docs/qa/05-PROGRESSO.md (47)
 - src/integrations/supabase/types.ts (17)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
@@ -370,6 +370,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `paridade-banco.yml` — Paridade migrations x banco (semanal) (push, schedule, workflow_dispatch; cron 0 9 * * 1)
 - `provisionar-secret-champions-webhook.yml` — Provisionar secret do webhook Promo Champions (workflow_dispatch)
 - `provisionar-secret-design-sync.yml` — Provisionar secret do webhook Promo Design (workflow_dispatch)
+- `provisionar-secret-spot-api-key.yml` — Provisionar SPOT_API_ACCESS_KEY da edge spot-api (workflow_dispatch)
 - `provisionar-vapid.yml` — Provisionar VAPID na edge de push (workflow_dispatch)
 - `types-sync.yml` — types-sync (push, schedule, workflow_dispatch; cron 7 * * * *)
 
@@ -425,6 +426,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `1c35308` fix(spot): provisiona a credencial que religa a sincronizacao SPOT (#974)
 - 2026-12-08 `65ee9b1` feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)
 - 2026-12-08 `4cc795f` fix(banco): fecha o meta-alerta stale_alerts quando a causa deixa de existir (#868)
 - 2026-12-07 `0d46b80` fix(fornecedores): edição traduz CNPJ ou código duplicado em vez de erro genérico (#973)
@@ -439,7 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `36de0a8` fix(banco): fecha escrita livre em assinatura, rate_limit_logs e geo_access_logs (#915)
 - 2026-12-07 `f9c7fda` fix(banco): user_tenants deixa o usuario gravar so is_default (#913)
 - 2026-12-07 `ab0ee30` fix(banco): publica no Realtime as 5 tabelas que o front assina e nao chegam (#914)
-- 2026-12-07 `4a7effa` chore(banco): remove check_escalation orfa que trava aprovacoes (#890)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

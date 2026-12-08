@@ -8,7 +8,7 @@
    "Markdown (105)",
    "JavaScript (75)",
    "JSON (26)",
-   "YAML (17)",
+   "YAML (18)",
    "Shell (7)",
    "CSS (6)"
   ],
@@ -550,6 +550,29 @@
    "actions": []
   },
   {
+   "arquivo": ".github/workflows/provisionar-secret-spot-api-key.yml",
+   "nome": "Provisionar SPOT_API_ACCESS_KEY da edge spot-api",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "provisionar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SPOT_API_ACCESS_KEY",
+    "SUPABASE_ACCESS_TOKEN",
+    "VITE_SUPABASE_PROJECT_ID"
+   ],
+   "actions": []
+  },
+  {
    "arquivo": ".github/workflows/provisionar-vapid.yml",
    "nome": "Provisionar VAPID na edge de push",
    "gatilhos": [
@@ -778,6 +801,7 @@
    "QA_ADMIN_PASSWORD",
    "QA_USER_EMAIL",
    "QA_USER_PASSWORD",
+   "SPOT_API_ACCESS_KEY",
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
    "SUPABASE_SERVICE_ROLE_KEY",
