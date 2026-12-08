@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)",
    "fix: valida FK orfa e reatribui tenant zero ao unico tenant real (#982)",
    "fix(banco): resolved_by e' uuid em system_alerts (#981)",
    "feat(banco): politica explicita em toda FK sem cascata cega e inventario de orfao (#980)",
-   "fix(migration): FK de pai raiz entra como NOT VALID quando ha orfao pre-existente (#979)",
-   "chore(banco): workflow_dlq entra no repo — a tabela existe em producao sem migration (#971)"
+   "fix(migration): FK de pai raiz entra como NOT VALID quando ha orfao pre-existente (#979)"
   ]
  },
  "pr_template": null,

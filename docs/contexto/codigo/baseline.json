@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "69117a5c5a0b32bd8de9061f98d873ff59a87913",
+  "commit": "1129e4f86f03c324f486f09b2498fb7b0625eb10",
   "branch": "main",
-  "data_commit": "2026-12-08T19:15:05-03:00",
+  "data_commit": "2026-12-08T19:51:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1129e4f",
+    "data": "2026-12-08",
+    "assunto": "fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)"
+   },
    {
     "sha": "69117a5",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "4a7effa",
     "data": "2026-12-07",
     "assunto": "chore(banco): remove check_escalation orfa que trava aprovacoes (#890)"
-   },
-   {
-    "sha": "383d2a3",
-    "data": "2026-12-07",
-    "assunto": "feat(saude-banco): painel de saude do banco para o admin (#886)"
    }
   ],
   "arquivos_mudados_7d": 820,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 83
+    "mudancas": 82
    },
    {
     "pasta": "src/features/layout",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 83
+    "mudancas": 82
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",

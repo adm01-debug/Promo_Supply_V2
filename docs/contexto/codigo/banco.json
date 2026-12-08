@@ -9316,7 +9316,7 @@
   "fk_tenant_zero_movidas": {
    "colunas": {
     "id": {
-     "tipo": "uuid",
+     "tipo": "text",
      "nn": false,
      "pk": true,
      "default": null,
