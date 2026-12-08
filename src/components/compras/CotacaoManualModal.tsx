@@ -107,10 +107,10 @@ interface CotacaoManualModalProps {
   cotacao?: CotacaoEmEdicao | null;
 }
 
-export const CotacaoManualModal = ({ 
-  open, 
-  onOpenChange, 
-  onSave, 
+export const CotacaoManualModal = ({
+  open,
+  onOpenChange,
+  onSave,
   fornecedores,
   quantidadeSolicitada,
   cotacao,
@@ -200,8 +200,8 @@ export const CotacaoManualModal = ({
           {/* Fornecedor */}
           <div className="space-y-2">
             <Label htmlFor="cotacao-fornecedor">Fornecedor *</Label>
-            <Select 
-              value={formData.fornecedor} 
+            <Select
+              value={formData.fornecedor}
               onValueChange={(v) => setFormData(prev => ({ ...prev, fornecedor: v }))}
             >
               <SelectTrigger id="cotacao-fornecedor" className="bg-background">
@@ -287,8 +287,8 @@ export const CotacaoManualModal = ({
           {/* Condição de Pagamento */}
           <div className="space-y-2">
             <Label htmlFor="cotacao-condicao">Condição de Pagamento *</Label>
-            <Select 
-              value={formData.condicaoPagamento} 
+            <Select
+              value={formData.condicaoPagamento}
               onValueChange={(v) => setFormData(prev => ({ ...prev, condicaoPagamento: v }))}
             >
               <SelectTrigger id="cotacao-condicao" className="bg-background">
