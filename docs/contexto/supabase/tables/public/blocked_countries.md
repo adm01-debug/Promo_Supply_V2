@@ -29,7 +29,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| blocked_countries_blocked_by_fkey | FOREIGN KEY | `FOREIGN KEY (blocked_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| blocked_countries_blocked_by_fkey | FOREIGN KEY | `FOREIGN KEY (blocked_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | blocked_countries_country_code_key | UNIQUE | `UNIQUE (country_code)` |  |  | sim |
 | blocked_countries_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 

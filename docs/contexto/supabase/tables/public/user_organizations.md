@@ -28,9 +28,9 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| user_organizations_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| user_organizations_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | user_organizations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| user_organizations_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| user_organizations_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | user_organizations_user_id_organization_id_key | UNIQUE | `UNIQUE (user_id, organization_id)` |  |  | sim |
 
 

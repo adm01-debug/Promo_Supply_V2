@@ -4,7 +4,7 @@
 |---|---|
 | nome | spot-api |
 | status | ACTIVE |
-| versão | 76 |
+| versão | 79 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/spot-api/index.ts |
 | import_map |  |

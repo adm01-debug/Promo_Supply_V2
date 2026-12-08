@@ -36,23 +36,23 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| cost_centers_manager_id_fkey | FOREIGN KEY | `FOREIGN KEY (manager_id) REFERENCES profiles(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
-| cost_centers_parent_id_fkey | FOREIGN KEY | `FOREIGN KEY (parent_id) REFERENCES cost_centers(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| cost_centers_manager_id_fkey | FOREIGN KEY | `FOREIGN KEY (manager_id) REFERENCES profiles(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
+| cost_centers_parent_id_fkey | FOREIGN KEY | `FOREIGN KEY (parent_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
 | cost_centers_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| cost_centers_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID` | NO ACTION | NO ACTION | não |
+| cost_centers_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.approval_hierarchy | approval_hierarchy_cost_center_id_fkey | cost_center_id | NO ACTION |
-| public.approval_rules | approval_rules_cost_center_id_fkey | cost_center_id | NO ACTION |
+| public.approval_hierarchy | approval_hierarchy_cost_center_id_fkey | cost_center_id | RESTRICT |
+| public.approval_rules | approval_rules_cost_center_id_fkey | cost_center_id | RESTRICT |
 | public.budget_transactions | budget_transactions_cost_center_id_fkey | cost_center_id | CASCADE |
 | public.cost_centers | cost_centers_parent_id_fkey | parent_id | SET NULL |
-| public.department_budgets | department_budgets_cost_center_id_fkey | cost_center_id | NO ACTION |
-| public.pagamentos | pagamentos_cost_center_id_fkey | cost_center_id | NO ACTION |
-| public.solicitacoes | solicitacoes_cost_center_id_fkey | cost_center_id | NO ACTION |
+| public.department_budgets | department_budgets_cost_center_id_fkey | cost_center_id | RESTRICT |
+| public.pagamentos | pagamentos_cost_center_id_fkey | cost_center_id | RESTRICT |
+| public.solicitacoes | solicitacoes_cost_center_id_fkey | cost_center_id | RESTRICT |
 
 
 ## Índices

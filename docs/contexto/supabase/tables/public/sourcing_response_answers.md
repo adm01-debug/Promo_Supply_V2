@@ -32,10 +32,10 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | sourcing_response_answers_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| sourcing_response_answers_question_id_fkey | FOREIGN KEY | `FOREIGN KEY (question_id) REFERENCES sourcing_event_questions(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| sourcing_response_answers_response_id_fkey | FOREIGN KEY | `FOREIGN KEY (response_id) REFERENCES sourcing_responses(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| sourcing_response_answers_question_id_fkey | FOREIGN KEY | `FOREIGN KEY (question_id) REFERENCES sourcing_event_questions(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| sourcing_response_answers_response_id_fkey | FOREIGN KEY | `FOREIGN KEY (response_id) REFERENCES sourcing_responses(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | sourcing_response_answers_response_id_question_id_key | UNIQUE | `UNIQUE (response_id, question_id)` |  |  | sim |
-| sourcing_response_answers_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_response_answers_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

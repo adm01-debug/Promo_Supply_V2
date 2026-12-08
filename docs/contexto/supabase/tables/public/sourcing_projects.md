@@ -35,10 +35,10 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| sourcing_projects_category_id_fkey | FOREIGN KEY | `FOREIGN KEY (category_id) REFERENCES categorias(id)` | NO ACTION | NO ACTION | sim |
-| sourcing_projects_owner_id_fkey | FOREIGN KEY | `FOREIGN KEY (owner_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_projects_category_id_fkey | FOREIGN KEY | `FOREIGN KEY (category_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| sourcing_projects_owner_id_fkey | FOREIGN KEY | `FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | sourcing_projects_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| sourcing_projects_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_projects_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

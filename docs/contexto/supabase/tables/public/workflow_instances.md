@@ -33,10 +33,10 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| workflow_instances_current_node_id_fkey | FOREIGN KEY | `FOREIGN KEY (current_node_id) REFERENCES workflow_nodes(id)` | NO ACTION | NO ACTION | sim |
+| workflow_instances_current_node_id_fkey | FOREIGN KEY | `FOREIGN KEY (current_node_id) REFERENCES workflow_nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | workflow_instances_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| workflow_instances_template_id_fkey | FOREIGN KEY | `FOREIGN KEY (template_id) REFERENCES workflow_templates(id)` | NO ACTION | NO ACTION | sim |
-| workflow_instances_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| workflow_instances_template_id_fkey | FOREIGN KEY | `FOREIGN KEY (template_id) REFERENCES workflow_templates(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| workflow_instances_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

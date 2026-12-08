@@ -40,28 +40,28 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.aliquotas_tributarias | aliquotas_tributarias_organization_id_fkey | organization_id | CASCADE |
-| public.approval_delegations | approval_delegations_organization_id_fkey | organization_id | NO ACTION |
-| public.approval_rules | approval_rules_organization_id_fkey | organization_id | NO ACTION |
-| public.approval_steps | approval_steps_organization_id_fkey | organization_id | NO ACTION |
-| public.approval_workflows | approval_workflows_organization_id_fkey | organization_id | NO ACTION |
-| public.audit_logs | audit_logs_organization_id_fkey | organization_id | NO ACTION |
-| public.categorias | categorias_organization_id_fkey | organization_id | NO ACTION |
-| public.category_strategies | category_strategies_organization_id_fkey | organization_id | NO ACTION |
-| public.contracts | contracts_organization_id_fkey | organization_id | NO ACTION |
-| public.cotacoes | cotacoes_organization_id_fkey | organization_id | NO ACTION |
-| public.dashboard_filter_favorites | dashboard_filter_favorites_organization_id_fkey | organization_id | NO ACTION |
-| public.department_budgets | department_budgets_organization_id_fkey | organization_id | NO ACTION |
-| public.fiscal_documents | fiscal_documents_organization_id_fkey | organization_id | NO ACTION |
-| public.fornecedores | fornecedores_organization_id_fkey | organization_id | NO ACTION |
-| public.licitacoes | licitacoes_organization_id_fkey | organization_id | NO ACTION |
-| public.pagamentos | pagamentos_organization_id_fkey | organization_id | NO ACTION |
-| public.pedidos | pedidos_organization_id_fkey | organization_id | NO ACTION |
-| public.produtos | produtos_organization_id_fkey | organization_id | NO ACTION |
-| public.profiles | profiles_current_organization_id_fkey | current_organization_id | NO ACTION |
-| public.solicitacoes | solicitacoes_organization_id_fkey | organization_id | NO ACTION |
-| public.sourcing_events | sourcing_events_organization_id_fkey | organization_id | NO ACTION |
-| public.sourcing_pipeline | sourcing_pipeline_organization_id_fkey | organization_id | NO ACTION |
-| public.spend_forecasts | spend_forecasts_organization_id_fkey | organization_id | NO ACTION |
+| public.approval_delegations | approval_delegations_organization_id_fkey | organization_id | RESTRICT |
+| public.approval_rules | approval_rules_organization_id_fkey | organization_id | RESTRICT |
+| public.approval_steps | approval_steps_organization_id_fkey | organization_id | RESTRICT |
+| public.approval_workflows | approval_workflows_organization_id_fkey | organization_id | RESTRICT |
+| public.audit_logs | audit_logs_organization_id_fkey | organization_id | RESTRICT |
+| public.categorias | categorias_organization_id_fkey | organization_id | RESTRICT |
+| public.category_strategies | category_strategies_organization_id_fkey | organization_id | RESTRICT |
+| public.contracts | contracts_organization_id_fkey | organization_id | RESTRICT |
+| public.cotacoes | cotacoes_organization_id_fkey | organization_id | RESTRICT |
+| public.dashboard_filter_favorites | dashboard_filter_favorites_organization_id_fkey | organization_id | RESTRICT |
+| public.department_budgets | department_budgets_organization_id_fkey | organization_id | RESTRICT |
+| public.fiscal_documents | fiscal_documents_organization_id_fkey | organization_id | RESTRICT |
+| public.fornecedores | fornecedores_organization_id_fkey | organization_id | RESTRICT |
+| public.licitacoes | licitacoes_organization_id_fkey | organization_id | RESTRICT |
+| public.pagamentos | pagamentos_organization_id_fkey | organization_id | RESTRICT |
+| public.pedidos | pedidos_organization_id_fkey | organization_id | RESTRICT |
+| public.produtos | produtos_organization_id_fkey | organization_id | RESTRICT |
+| public.profiles | profiles_current_organization_id_fkey | current_organization_id | RESTRICT |
+| public.solicitacoes | solicitacoes_organization_id_fkey | organization_id | RESTRICT |
+| public.sourcing_events | sourcing_events_organization_id_fkey | organization_id | RESTRICT |
+| public.sourcing_pipeline | sourcing_pipeline_organization_id_fkey | organization_id | RESTRICT |
+| public.spend_forecasts | spend_forecasts_organization_id_fkey | organization_id | RESTRICT |
 | public.tenants | tenants_organization_id_fkey | organization_id | SET NULL |
 | public.user_organizations | user_organizations_organization_id_fkey | organization_id | CASCADE |
 

@@ -32,19 +32,19 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | workflow_nodes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| workflow_nodes_template_id_fkey | FOREIGN KEY | `FOREIGN KEY (template_id) REFERENCES workflow_templates(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| workflow_nodes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| workflow_nodes_template_id_fkey | FOREIGN KEY | `FOREIGN KEY (template_id) REFERENCES workflow_templates(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| workflow_nodes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.workflow_approvals | workflow_approvals_node_id_fkey | node_id | NO ACTION |
+| public.workflow_approvals | workflow_approvals_node_id_fkey | node_id | RESTRICT |
 | public.workflow_edges | workflow_edges_source_node_id_fkey | source_node_id | CASCADE |
 | public.workflow_edges | workflow_edges_target_node_id_fkey | target_node_id | CASCADE |
-| public.workflow_instances | workflow_instances_current_node_id_fkey | current_node_id | NO ACTION |
-| public.workflow_logs | workflow_logs_node_id_fkey | node_id | NO ACTION |
+| public.workflow_instances | workflow_instances_current_node_id_fkey | current_node_id | RESTRICT |
+| public.workflow_logs | workflow_logs_node_id_fkey | node_id | RESTRICT |
 
 
 ## Índices

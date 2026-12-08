@@ -39,7 +39,7 @@
 | alert_subscriptions_min_severity_check | CHECK | `CHECK (min_severity = ANY (ARRAY['EMERGENCY'::text, 'CRITICAL'::text, 'HIGH'::text, 'MEDIUM'::text, 'LOW'::text, 'INFO'::text]))` |  |  | sim |
 | alert_subscriptions_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | alert_subscriptions_user_id_alert_type_channel_key | UNIQUE | `UNIQUE (user_id, alert_type, channel)` |  |  | sim |
-| alert_subscriptions_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| alert_subscriptions_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Índices

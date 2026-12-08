@@ -41,11 +41,11 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| licitacao_propostas_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)` | NO ACTION | NO ACTION | sim |
-| licitacao_propostas_licitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (licitacao_id) REFERENCES licitacoes(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| licitacao_propostas_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| licitacao_propostas_licitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (licitacao_id) REFERENCES licitacoes(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | licitacao_propostas_licitacao_id_fornecedor_id_key | UNIQUE | `UNIQUE (licitacao_id, fornecedor_id)` |  |  | sim |
 | licitacao_propostas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| licitacao_propostas_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| licitacao_propostas_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

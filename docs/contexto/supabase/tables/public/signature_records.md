@@ -34,9 +34,9 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | signature_records_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| signature_records_request_id_fkey | FOREIGN KEY | `FOREIGN KEY (request_id) REFERENCES signature_requests(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| signature_records_signed_by_fkey | FOREIGN KEY | `FOREIGN KEY (signed_by) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
-| signature_records_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| signature_records_request_id_fkey | FOREIGN KEY | `FOREIGN KEY (request_id) REFERENCES signature_requests(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| signature_records_signed_by_fkey | FOREIGN KEY | `FOREIGN KEY (signed_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
+| signature_records_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | signature_records_um_por_pedido | UNIQUE | `UNIQUE (request_id)` |  |  | sim |
 
 

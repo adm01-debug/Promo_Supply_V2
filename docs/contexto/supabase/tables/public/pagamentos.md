@@ -40,29 +40,39 @@
 | 22 | `cost_center_id` | `uuid` | sim |  |  |  |
 | 23 | `tenant_id` | `uuid` | não |  |  |  |
 | 24 | `data_agendamento` | `date` | sim |  |  | Data escolhida pelo financeiro ao agendar o pagamento (status agendado). data_pagamento continua sendo a data efetiva do pagamento. |
+| 25 | `parcela` | `smallint` | sim |  |  |  |
+| 26 | `gatilho` | `text` | sim |  |  | RB-008: quando a parcela pode ser paga. entrada \| triagem_aprovada (saldo do fabricado, DD-48) \| recebimento_conferido (liso) \| coleta_liberada (gravacao externa). |
+| 27 | `percentual` | `numeric(5,2)` | sim |  |  |  |
+| 28 | `prioridade` | `text` | sim |  |  |  |
+| 29 | `banco_pagador` | `text` | sim |  |  |  |
+| 30 | `idempotency_key` | `text` | sim |  |  | RB-008: <pedido_id>:<parcela>. Preenchida = parcela ja pedida ao Finance; so o Finance (service_role) altera. |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| pagamentos_aprovador_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| pagamentos_cost_center_id_fkey | FOREIGN KEY | `FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id)` | NO ACTION | NO ACTION | sim |
-| pagamentos_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| pagamentos_aprovador_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pagamentos_cost_center_id_fkey | FOREIGN KEY | `FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pagamentos_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pagamentos_forma_pagamento_check | CHECK | `CHECK (forma_pagamento = ANY (ARRAY['boleto'::text, 'pix'::text, 'transferencia'::text, 'cartao'::text, 'cheque'::text]))` |  |  | sim |
-| pagamentos_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)` | NO ACTION | NO ACTION | sim |
-| pagamentos_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
-| pagamentos_pedido_id_fkey | FOREIGN KEY | `FOREIGN KEY (pedido_id) REFERENCES pedidos(id)` | NO ACTION | NO ACTION | sim |
+| pagamentos_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pagamentos_gatilho_check | CHECK | `CHECK (gatilho IS NULL OR (gatilho = ANY (ARRAY['entrada'::text, 'triagem_aprovada'::text, 'recebimento_conferido'::text, 'coleta_liberada'::text])))` |  |  | sim |
+| pagamentos_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pagamentos_parcela_check | CHECK | `CHECK (parcela IS NULL OR parcela >= 1 AND parcela <= 12)` |  |  | sim |
+| pagamentos_pedido_id_fkey | FOREIGN KEY | `FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pagamentos_percentual_check | CHECK | `CHECK (percentual IS NULL OR percentual > 0::numeric AND percentual <= 100::numeric)` |  |  | sim |
 | pagamentos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| pagamentos_prioridade_check | CHECK | `CHECK (prioridade IS NULL OR (prioridade = ANY (ARRAY['urgente'::text, 'diaria'::text])))` |  |  | sim |
 | pagamentos_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'agendado'::text, 'pago'::text, 'parcial'::text, 'cancelado'::text, 'atrasado'::text]))` |  |  | sim |
-| pagamentos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| pagamentos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.contract_penalties | contract_penalties_pagamento_id_fkey | pagamento_id | NO ACTION |
+| public.contract_penalties | contract_penalties_pagamento_id_fkey | pagamento_id | RESTRICT |
 | public.creditos_fornecedor | creditos_fornecedor_utilizado_em_pagamento_id_fkey | utilizado_em_pagamento_id | SET NULL |
 | public.payment_history | payment_history_pagamento_id_fkey | pagamento_id | RESTRICT |
 
@@ -80,6 +90,8 @@
 | idx_pagamentos_pedido_id | btree | pedido_id | não | sim |  | `CREATE INDEX idx_pagamentos_pedido_id ON public.pagamentos USING btree (pedido_id)` |
 | idx_pagamentos_vencimento_status | btree | data_vencimento, status | não | sim |  | `CREATE INDEX idx_pagamentos_vencimento_status ON public.pagamentos USING btree (data_vencimento, status)` |
 | pagamentos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX pagamentos_pkey ON public.pagamentos USING btree (id)` |
+| uq_pagamentos_idempotency_key | btree | idempotency_key | sim | sim | `(idempotency_key IS NOT NULL)` | `CREATE UNIQUE INDEX uq_pagamentos_idempotency_key ON public.pagamentos USING btree (idempotency_key) WHERE (idempotency_key IS NOT NULL)` |
+| uq_pagamentos_pedido_parcela | btree | pedido_id, parcela | sim | sim | `(parcela IS NOT NULL)` | `CREATE UNIQUE INDEX uq_pagamentos_pedido_parcela ON public.pagamentos USING btree (pedido_id, parcela) WHERE (parcela IS NOT NULL)` |
 | uq_pagamentos_tenant_numero | btree | tenant_id, numero | sim | sim |  | `CREATE UNIQUE INDEX uq_pagamentos_tenant_numero ON public.pagamentos USING btree (tenant_id, numero)` |
 
 
@@ -130,6 +142,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| a0_guard_pagamento_supply_so_pede | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.guard_pagamento_supply_so_pede |
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
 | trg_audit_pagamentos | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_pagamento_changes |
 | trg_sync_budget_payment | AFTER | INSERT OR UPDATE | ROW | enabled | public.sync_budget_on_payment |

@@ -454,6 +454,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261206230000 | [fk_sem_cascata_um_alerta_por_gravidade](migrations/20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql) | 6 |
 | 20261206240000 | [scan_sem_pk_volta_a_poder_gravar](migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql) | 3 |
 | 20261206260000 | [sugestao_de_fk_deixa_de_ser_cascade_cego](migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql) | 7 |
+| 20261206280000 | [dlq_de_aprovacao_no_banco](migrations/20261206280000_dlq_de_aprovacao_no_banco.sql) | 17 |
+| 20261206290000 | [stale_alerts_fecha_quando_origem_resolve](migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql) | 2 |
+| 20261207010000 | [supply_pede_pagamento_ao_finance](migrations/20261207010000_supply_pede_pagamento_ao_finance.sql) | 18 |
 | 20261207041000 | [exchange_rates_escrita_admin](migrations/20261207041000_exchange_rates_escrita_admin.sql) | 5 |
 | 20261207220000 | [alert_subscriptions_aceita_canal_webhook](migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql) | 3 |
 | 20261207230000 | [bloqueio_ip_barra_login](migrations/20261207230000_bloqueio_ip_barra_login.sql) | 4 |
@@ -470,3 +473,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207350000 | [resolve_alert_e_get_effective_approver_escopo_tenant](migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql) | 7 |
 | 20261207360000 | [qualificacao_historico_com_produtor_e_tenant](migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql) | 16 |
 | 20261207370000 | [indices_redundantes](migrations/20261207370000_indices_redundantes.sql) | 23 |
+| 20261208170000 | [fecha_inventario_secdef_e_fk_de_pai_raiz](migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql) | 6 |
+| 20261208190000 | [politica_explicita_em_toda_fk_sem_cascata_cego](migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql) | 6 |

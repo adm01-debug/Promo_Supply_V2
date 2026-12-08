@@ -36,7 +36,7 @@
 | erp_connections_auth_type_check | CHECK | `CHECK (auth_type = ANY (ARRAY['basic'::text, 'oauth2'::text, 'apikey'::text, 'token'::text]))` |  |  | sim |
 | erp_connections_erp_type_check | CHECK | `CHECK (erp_type = ANY (ARRAY['sap_s4'::text, 'totvs_protheus'::text, 'totvs_datasul'::text, 'oracle_ebs'::text, 'custom'::text]))` |  |  | sim |
 | erp_connections_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| erp_connections_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| erp_connections_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

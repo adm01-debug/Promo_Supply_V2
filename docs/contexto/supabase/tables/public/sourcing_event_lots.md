@@ -34,20 +34,20 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| sourcing_event_lots_event_id_fkey | FOREIGN KEY | `FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| sourcing_event_lots_event_id_fkey | FOREIGN KEY | `FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | sourcing_event_lots_ordem_nonneg | CHECK | `CHECK (ordem >= 0)` |  |  | sim |
 | sourcing_event_lots_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | sourcing_event_lots_preco_ref_nonneg | CHECK | `CHECK (preco_referencia IS NULL OR preco_referencia >= 0::numeric)` |  |  | sim |
 | sourcing_event_lots_quantidade_positive | CHECK | `CHECK (quantidade > 0::numeric)` |  |  | sim |
-| sourcing_event_lots_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_event_lots_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.auction_bids | auction_bids_lot_id_fkey | lot_id | NO ACTION |
-| public.sourcing_awards | sourcing_awards_lot_id_fkey | lot_id | NO ACTION |
+| public.auction_bids | auction_bids_lot_id_fkey | lot_id | RESTRICT |
+| public.sourcing_awards | sourcing_awards_lot_id_fkey | lot_id | RESTRICT |
 | public.sourcing_response_items | sourcing_response_items_lot_id_fkey | lot_id | CASCADE |
 
 

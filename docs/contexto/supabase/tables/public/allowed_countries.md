@@ -28,7 +28,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| allowed_countries_added_by_fkey | FOREIGN KEY | `FOREIGN KEY (added_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| allowed_countries_added_by_fkey | FOREIGN KEY | `FOREIGN KEY (added_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | allowed_countries_country_code_key | UNIQUE | `UNIQUE (country_code)` |  |  | sim |
 | allowed_countries_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 

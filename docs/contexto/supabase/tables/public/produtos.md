@@ -47,11 +47,11 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| produtos_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id)` | NO ACTION | NO ACTION | sim |
-| produtos_fornecedor_preferencial_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_preferencial_id) REFERENCES fornecedores(id)` | NO ACTION | NO ACTION | sim |
-| produtos_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
+| produtos_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| produtos_fornecedor_preferencial_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_preferencial_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| produtos_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | produtos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| produtos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| produtos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -60,9 +60,9 @@
 |---|---|---|---|
 | public.devolucao_itens | devolucao_itens_produto_id_fkey | produto_id | SET NULL |
 | public.estoque | estoque_produto_id_fkey | produto_id | CASCADE |
-| public.pedido_itens | pedido_itens_produto_id_fkey | produto_id | NO ACTION |
+| public.pedido_itens | pedido_itens_produto_id_fkey | produto_id | RESTRICT |
 | public.produto_fornecedores | produto_fornecedores_produto_id_fkey | produto_id | CASCADE |
-| public.repurchase_suggestions | repurchase_suggestions_produto_id_fkey | produto_id | NO ACTION |
+| public.repurchase_suggestions | repurchase_suggestions_produto_id_fkey | produto_id | RESTRICT |
 | public.solicitacoes | solicitacoes_produto_id_fkey | produto_id | SET NULL |
 
 

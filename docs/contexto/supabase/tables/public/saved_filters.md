@@ -33,7 +33,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | saved_filters_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| saved_filters_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| saved_filters_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | unique_filter_name_per_user_entity | UNIQUE | `UNIQUE (user_id, entity_type, name)` |  |  | sim |
 
 

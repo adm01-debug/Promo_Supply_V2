@@ -29,12 +29,12 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| approval_hierarchy_cost_center_id_fkey | FOREIGN KEY | `FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id)` | NO ACTION | NO ACTION | sim |
+| approval_hierarchy_cost_center_id_fkey | FOREIGN KEY | `FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | approval_hierarchy_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| approval_hierarchy_superior_id_fkey | FOREIGN KEY | `FOREIGN KEY (superior_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| approval_hierarchy_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| approval_hierarchy_superior_id_fkey | FOREIGN KEY | `FOREIGN KEY (superior_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| approval_hierarchy_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | approval_hierarchy_user_id_cost_center_id_key | UNIQUE | `UNIQUE (user_id, cost_center_id)` |  |  | sim |
-| approval_hierarchy_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| approval_hierarchy_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

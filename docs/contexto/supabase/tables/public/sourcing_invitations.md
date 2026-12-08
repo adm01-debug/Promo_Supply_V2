@@ -36,11 +36,11 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| sourcing_invitations_event_id_fkey | FOREIGN KEY | `FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| sourcing_invitations_event_id_fkey | FOREIGN KEY | `FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | sourcing_invitations_event_id_fornecedor_id_key | UNIQUE | `UNIQUE (event_id, fornecedor_id)` |  |  | sim |
-| sourcing_invitations_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_invitations_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | sourcing_invitations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| sourcing_invitations_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_invitations_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | sourcing_invitations_token_key | UNIQUE | `UNIQUE (token)` |  |  | sim |
 
 
@@ -48,8 +48,8 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.auction_bids | auction_bids_invitation_id_fkey | invitation_id | NO ACTION |
-| public.sourcing_responses | sourcing_responses_invitation_id_fkey | invitation_id | NO ACTION |
+| public.auction_bids | auction_bids_invitation_id_fkey | invitation_id | RESTRICT |
+| public.sourcing_responses | sourcing_responses_invitation_id_fkey | invitation_id | RESTRICT |
 
 
 ## Índices

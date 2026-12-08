@@ -301,7 +301,7 @@
         "status": "ACTIVE",
         "updated_at": 1796633451695,
         "verify_jwt": true,
-        "version": 1
+        "version": 2
       },
       {
         "created_at": 1785935820451,
@@ -311,9 +311,9 @@
         "name": "ai-demand-prediction",
         "slug": "ai-demand-prediction",
         "status": "ACTIVE",
-        "updated_at": 1796636270010,
+        "updated_at": 1796735065893,
         "verify_jwt": true,
-        "version": 49
+        "version": 51
       },
       {
         "created_at": 1785935824160,
@@ -323,9 +323,9 @@
         "name": "ai-negotiation",
         "slug": "ai-negotiation",
         "status": "ACTIVE",
-        "updated_at": 1796636272670,
+        "updated_at": 1796735068744,
         "verify_jwt": true,
-        "version": 49
+        "version": 51
       },
       {
         "created_at": 1785935827299,
@@ -337,7 +337,7 @@
         "status": "ACTIVE",
         "updated_at": 1796633140860,
         "verify_jwt": true,
-        "version": 40
+        "version": 41
       },
       {
         "created_at": 1785935830982,
@@ -347,9 +347,9 @@
         "name": "ai-supplier-suggestion",
         "slug": "ai-supplier-suggestion",
         "status": "ACTIVE",
-        "updated_at": 1796636276973,
+        "updated_at": 1796735073106,
         "verify_jwt": true,
-        "version": 50
+        "version": 52
       },
       {
         "created_at": 1785935866015,
@@ -361,7 +361,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636279459,
         "verify_jwt": true,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935869432,
@@ -373,7 +373,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636281762,
         "verify_jwt": true,
-        "version": 43
+        "version": 44
       },
       {
         "created_at": 1785935872814,
@@ -385,7 +385,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636284130,
         "verify_jwt": true,
-        "version": 43
+        "version": 44
       },
       {
         "created_at": 1785935876556,
@@ -397,7 +397,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636286635,
         "verify_jwt": true,
-        "version": 41
+        "version": 42
       },
       {
         "created_at": 1785935879464,
@@ -409,7 +409,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636289046,
         "verify_jwt": true,
-        "version": 43
+        "version": 44
       },
       {
         "created_at": 1796537212513,
@@ -421,7 +421,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636291331,
         "verify_jwt": true,
-        "version": 4
+        "version": 5
       },
       {
         "created_at": 1785935910356,
@@ -431,9 +431,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1796636971520,
+        "updated_at": 1796736253556,
         "verify_jwt": false,
-        "version": 86
+        "version": 89
       },
       {
         "created_at": 1795210713630,
@@ -445,7 +445,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605969385,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785935841869,
@@ -455,9 +455,9 @@
         "name": "erp-sync",
         "slug": "erp-sync",
         "status": "ACTIVE",
-        "updated_at": 1796636297814,
+        "updated_at": 1796735090940,
         "verify_jwt": true,
-        "version": 47
+        "version": 49
       },
       {
         "created_at": 1795374141517,
@@ -469,7 +469,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636300141,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785935927495,
@@ -481,7 +481,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605977620,
         "verify_jwt": true,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935838150,
@@ -491,9 +491,9 @@
         "name": "fiscal-orchestrator",
         "slug": "fiscal-orchestrator",
         "status": "ACTIVE",
-        "updated_at": 1796636304297,
+        "updated_at": 1796735097222,
         "verify_jwt": true,
-        "version": 48
+        "version": 50
       },
       {
         "created_at": 1785935858385,
@@ -505,7 +505,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605984332,
         "verify_jwt": true,
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1785935862710,
@@ -515,9 +515,9 @@
         "name": "guided-buying-ai",
         "slug": "guided-buying-ai",
         "status": "ACTIVE",
-        "updated_at": 1796636308491,
+        "updated_at": 1796735101841,
         "verify_jwt": true,
-        "version": 51
+        "version": 53
       },
       {
         "created_at": 1794580652434,
@@ -529,7 +529,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605990803,
         "verify_jwt": true,
-        "version": 27
+        "version": 28
       },
       {
         "created_at": 1794580655103,
@@ -541,7 +541,7 @@
         "status": "ACTIVE",
         "updated_at": 1796633171701,
         "verify_jwt": true,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935923731,
@@ -553,7 +553,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605996091,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1785935855305,
@@ -565,7 +565,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605998829,
         "verify_jwt": true,
-        "version": 40
+        "version": 41
       },
       {
         "created_at": 1785935883056,
@@ -575,9 +575,9 @@
         "name": "process-outbox",
         "slug": "process-outbox",
         "status": "ACTIVE",
-        "updated_at": 1796606001648,
+        "updated_at": 1796735111782,
         "verify_jwt": false,
-        "version": 31
+        "version": 33
       },
       {
         "created_at": 1795183975258,
@@ -587,9 +587,9 @@
         "name": "process-solicitacao-neural",
         "slug": "process-solicitacao-neural",
         "status": "ACTIVE",
-        "updated_at": 1796636319688,
+        "updated_at": 1796735114402,
         "verify_jwt": true,
-        "version": 38
+        "version": 40
       },
       {
         "created_at": 1795005314879,
@@ -601,7 +601,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606007111,
         "verify_jwt": true,
-        "version": 30
+        "version": 31
       },
       {
         "created_at": 1785935851193,
@@ -611,9 +611,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1796636971520,
+        "updated_at": 1796736253556,
         "verify_jwt": false,
-        "version": 76
+        "version": 79
       },
       {
         "created_at": 1785935848102,
@@ -625,7 +625,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606012457,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1795462093958,
@@ -635,9 +635,9 @@
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1796636971520,
+        "updated_at": 1796736253556,
         "verify_jwt": false,
-        "version": 56
+        "version": 59
       },
       {
         "created_at": 1785935914012,
@@ -649,7 +649,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606018086,
         "verify_jwt": false,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1785935900512,
@@ -659,9 +659,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1796636971520,
+        "updated_at": 1796736253556,
         "verify_jwt": false,
-        "version": 83
+        "version": 86
       },
       {
         "created_at": 1785935903898,
@@ -671,9 +671,9 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1796636335059,
+        "updated_at": 1796735131292,
         "verify_jwt": true,
-        "version": 48
+        "version": 50
       },
       {
         "created_at": 1794580657952,
@@ -683,9 +683,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1796636971520,
+        "updated_at": 1796736253556,
         "verify_jwt": false,
-        "version": 76
+        "version": 79
       },
       {
         "created_at": 1785935930982,
@@ -697,7 +697,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606029150,
         "verify_jwt": true,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935919139,
@@ -707,9 +707,9 @@
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1796636341929,
+        "updated_at": 1796735138743,
         "verify_jwt": false,
-        "version": 46
+        "version": 48
       },
       {
         "created_at": 1785935906684,
@@ -719,9 +719,9 @@
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1796636344278,
+        "updated_at": 1796743798091,
         "verify_jwt": false,
-        "version": 47
+        "version": 50
       },
       {
         "created_at": 1785935896372,
@@ -731,9 +731,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1796636971520,
+        "updated_at": 1796736253556,
         "verify_jwt": false,
-        "version": 72
+        "version": 75
       },
       {
         "created_at": 1785935893295,
@@ -745,7 +745,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606040183,
         "verify_jwt": true,
-        "version": 32
+        "version": 33
       },
       {
         "created_at": 1785935886703,
@@ -757,7 +757,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636350665,
         "verify_jwt": true,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935890032,
@@ -769,7 +769,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636353016,
         "verify_jwt": true,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935834498,
@@ -779,9 +779,9 @@
         "name": "workflow-engine",
         "slug": "workflow-engine",
         "status": "ACTIVE",
-        "updated_at": 1796636355367,
+        "updated_at": 1796735152215,
         "verify_jwt": true,
-        "version": 50
+        "version": 52
       },
       {
         "created_at": 1794580660511,
@@ -793,7 +793,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606050706,
         "verify_jwt": true,
-        "version": 48
+        "version": 49
       },
       {
         "created_at": 1794580663042,
@@ -805,7 +805,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606053610,
         "verify_jwt": true,
-        "version": 49
+        "version": 50
       }
     ],
     "enabled": true,
@@ -11768,6 +11768,84 @@
         "schema": "public",
         "table": "pagamentos",
         "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "parcela",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "smallint"
+      },
+      {
+        "comment": "RB-008: quando a parcela pode ser paga. entrada | triagem_aprovada (saldo do fabricado, DD-48) | recebimento_conferido (liso) | coleta_liberada (gravacao externa).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gatilho",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "percentual",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "numeric(5,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prioridade",
+        "nullable": true,
+        "position": 28,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "banco_pagador",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "text"
+      },
+      {
+        "comment": "RB-008: <pedido_id>:<parcela>. Preenchida = parcela ja pedida ao Finance; so o Finance (service_role) altera.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "idempotency_key",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "text"
       },
       {
         "comment": null,
@@ -24077,10 +24155,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "active_sessions_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24096,10 +24174,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "active_sessions_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24185,10 +24263,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "alert_subscriptions_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24204,10 +24282,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "aliquotas_tributarias_organization_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24240,10 +24318,10 @@
           "added_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (added_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (added_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "allowed_countries_added_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24293,10 +24371,10 @@
           "delegado_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (delegado_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (delegado_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_delegations_delegado_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24312,10 +24390,10 @@
           "delegante_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (delegante_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (delegante_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_delegations_delegante_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24349,10 +24427,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_delegations_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24385,10 +24463,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_delegations_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24422,10 +24500,10 @@
           "cost_center_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id)",
+        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_hierarchy_cost_center_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24458,10 +24536,10 @@
           "superior_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (superior_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (superior_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_hierarchy_superior_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24477,10 +24555,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_hierarchy_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24514,10 +24592,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_hierarchy_user_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24567,10 +24645,10 @@
           "solicitacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "approval_history_solicitacao_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24586,10 +24664,10 @@
           "step_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (step_id) REFERENCES approval_steps(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (step_id) REFERENCES approval_steps(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "approval_history_step_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24605,10 +24683,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_history_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24624,10 +24702,10 @@
           "usuario_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (usuario_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (usuario_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "approval_history_usuario_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24643,10 +24721,10 @@
           "workflow_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (workflow_id) REFERENCES approval_workflows(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (workflow_id) REFERENCES approval_workflows(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "approval_history_workflow_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24662,10 +24740,10 @@
           "categoria_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id)",
+        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_rules_categoria_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24681,10 +24759,10 @@
           "cost_center_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id)",
+        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_rules_cost_center_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24700,10 +24778,10 @@
           "escalacao_para"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (escalacao_para) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (escalacao_para) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_rules_escalacao_para_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24719,10 +24797,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_rules_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24755,10 +24833,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_rules_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24774,10 +24852,10 @@
           "aprovador_efetivo_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (aprovador_efetivo_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (aprovador_efetivo_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_steps_aprovador_efetivo_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24793,10 +24871,10 @@
           "aprovador_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (aprovador_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_steps_aprovador_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24812,10 +24890,10 @@
           "delegacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (delegacao_id) REFERENCES approval_delegations(id)",
+        "definition": "FOREIGN KEY (delegacao_id) REFERENCES approval_delegations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_steps_delegacao_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24831,10 +24909,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_steps_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24884,10 +24962,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_steps_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24903,10 +24981,10 @@
           "workflow_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (workflow_id) REFERENCES approval_workflows(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (workflow_id) REFERENCES approval_workflows(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "approval_steps_workflow_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24922,10 +25000,10 @@
           "categoria_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id)",
+        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_workflows_categoria_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24941,10 +25019,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_workflows_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24977,10 +25055,10 @@
           "rule_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (rule_id) REFERENCES approval_rules(id)",
+        "definition": "FOREIGN KEY (rule_id) REFERENCES approval_rules(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_workflows_rule_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -24996,10 +25074,10 @@
           "solicitacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "approval_workflows_solicitacao_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25032,10 +25110,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "approval_workflows_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25051,10 +25129,10 @@
           "event_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "auction_bids_event_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25070,10 +25148,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "auction_bids_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25089,10 +25167,10 @@
           "invitation_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (invitation_id) REFERENCES sourcing_invitations(id)",
+        "definition": "FOREIGN KEY (invitation_id) REFERENCES sourcing_invitations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "auction_bids_invitation_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25108,10 +25186,10 @@
           "lot_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (lot_id) REFERENCES sourcing_event_lots(id)",
+        "definition": "FOREIGN KEY (lot_id) REFERENCES sourcing_event_lots(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "auction_bids_lot_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25144,10 +25222,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "auction_bids_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25163,10 +25241,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "audit_logs_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25200,10 +25278,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "audit_logs_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25219,10 +25297,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "audit_logs_user_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25272,10 +25350,10 @@
           "blocked_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (blocked_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (blocked_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "blocked_countries_blocked_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25325,10 +25403,10 @@
           "blocked_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (blocked_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (blocked_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "blocked_ips_blocked_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25378,10 +25456,10 @@
           "budget_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (budget_id) REFERENCES department_budgets(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (budget_id) REFERENCES department_budgets(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "budget_audit_logs_budget_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25414,10 +25492,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "budget_audit_logs_user_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25433,10 +25511,10 @@
           "cost_center_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "budget_transactions_cost_center_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25452,10 +25530,10 @@
           "created_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "budget_transactions_created_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25488,10 +25566,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "budget_transactions_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25524,10 +25602,10 @@
           "codigo_unspsc"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (codigo_unspsc) REFERENCES unspsc_codes(code)",
+        "definition": "FOREIGN KEY (codigo_unspsc) REFERENCES unspsc_codes(code) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "categorias_codigo_unspsc_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "code"
         ],
@@ -25543,10 +25621,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "categorias_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25579,10 +25657,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "categorias_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25591,17 +25669,17 @@
         "schema": "public",
         "table": "categorias",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
           "categoria_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "category_strategies_categoria_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25634,10 +25712,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "category_strategies_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25704,10 +25782,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "category_strategies_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25740,10 +25818,10 @@
           "author_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (author_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (author_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contact_notes_author_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25759,10 +25837,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "contact_notes_fornecedor_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25795,10 +25873,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contact_notes_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25814,10 +25892,10 @@
           "contract_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "contract_documents_contract_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25850,10 +25928,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contract_documents_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25869,10 +25947,10 @@
           "contract_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "contract_history_contract_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25905,10 +25983,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contract_history_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25924,10 +26002,10 @@
           "contract_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "contract_items_contract_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25960,10 +26038,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contract_items_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25979,10 +26057,10 @@
           "contract_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "contract_penalties_contract_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -25998,10 +26076,10 @@
           "pagamento_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pagamento_id) REFERENCES pagamentos(id)",
+        "definition": "FOREIGN KEY (pagamento_id) REFERENCES pagamentos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contract_penalties_pagamento_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26017,10 +26095,10 @@
           "pedido_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id)",
+        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contract_penalties_pedido_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26053,10 +26131,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contract_penalties_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26072,10 +26150,10 @@
           "currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) NOT VALID",
+        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
         "name": "contracts_currency_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "code"
         ],
@@ -26091,10 +26169,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contracts_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26127,10 +26205,10 @@
           "supplier_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (supplier_id) REFERENCES fornecedores(id) ON DELETE RESTRICT",
+        "definition": "FOREIGN KEY (supplier_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contracts_supplier_id_fkey",
         "on_delete": "RESTRICT",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26146,10 +26224,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contracts_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26165,10 +26243,10 @@
           "manager_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (manager_id) REFERENCES profiles(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (manager_id) REFERENCES profiles(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "cost_centers_manager_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26184,10 +26262,10 @@
           "parent_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (parent_id) REFERENCES cost_centers(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (parent_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "cost_centers_parent_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26220,10 +26298,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "cost_centers_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26232,17 +26310,17 @@
         "schema": "public",
         "table": "cost_centers",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
           "avaliador_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (avaliador_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (avaliador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "cotacoes_avaliador_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26258,10 +26336,10 @@
           "currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) NOT VALID",
+        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
         "name": "cotacoes_currency_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "code"
         ],
@@ -26277,10 +26355,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "cotacoes_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26296,10 +26374,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "cotacoes_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26332,10 +26410,10 @@
           "solicitacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON DELETE RESTRICT",
+        "definition": "FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "cotacoes_solicitacao_id_fkey",
         "on_delete": "RESTRICT",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26368,10 +26446,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "cotacoes_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26387,10 +26465,10 @@
           "devolucao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (devolucao_id) REFERENCES devolucoes(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (devolucao_id) REFERENCES devolucoes(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "creditos_fornecedor_devolucao_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26406,10 +26484,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE RESTRICT",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "creditos_fornecedor_fornecedor_id_fkey",
         "on_delete": "RESTRICT",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26442,10 +26520,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "creditos_fornecedor_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26461,10 +26539,10 @@
           "utilizado_em_pagamento_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (utilizado_em_pagamento_id) REFERENCES pagamentos(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (utilizado_em_pagamento_id) REFERENCES pagamentos(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "creditos_fornecedor_utilizado_em_pagamento_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26548,10 +26626,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "dashboard_filter_favorites_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26619,10 +26697,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "dashboard_layouts_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26655,10 +26733,10 @@
           "cost_center_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id)",
+        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "department_budgets_cost_center_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26674,10 +26752,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "department_budgets_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26710,10 +26788,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "department_budgets_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26722,7 +26800,7 @@
         "schema": "public",
         "table": "department_budgets",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -26763,10 +26841,10 @@
           "updated_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "dependency_health_updated_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26782,10 +26860,10 @@
           "created_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "dependency_health_history_created_by_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26818,10 +26896,10 @@
           "devolucao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (devolucao_id) REFERENCES devolucoes(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (devolucao_id) REFERENCES devolucoes(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "devolucao_itens_devolucao_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26837,10 +26915,10 @@
           "pedido_item_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pedido_item_id) REFERENCES pedido_itens(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (pedido_item_id) REFERENCES pedido_itens(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "devolucao_itens_pedido_item_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26873,10 +26951,10 @@
           "produto_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "devolucao_itens_produto_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26892,10 +26970,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "devolucao_itens_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26911,10 +26989,10 @@
           "aprovador_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (aprovador_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "devolucoes_aprovador_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26930,10 +27008,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "devolucoes_fornecedor_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26949,10 +27027,10 @@
           "pedido_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "devolucoes_pedido_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -26985,10 +27063,10 @@
           "solicitante_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (solicitante_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (solicitante_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "devolucoes_solicitante_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27004,10 +27082,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "devolucoes_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27023,10 +27101,10 @@
           "changed_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (changed_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (changed_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "entity_versions_changed_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27129,10 +27207,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "erp_connections_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27167,10 +27245,10 @@
           "connection_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (connection_id) REFERENCES erp_connections(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (connection_id) REFERENCES erp_connections(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "erp_field_mappings_connection_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27220,10 +27298,10 @@
           "connection_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (connection_id) REFERENCES erp_connections(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (connection_id) REFERENCES erp_connections(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "erp_sync_log_connection_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27290,10 +27368,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "erp_sync_log_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27345,10 +27423,10 @@
           "produto_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "estoque_produto_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27364,10 +27442,10 @@
           "estoque_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (estoque_id) REFERENCES estoque(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (estoque_id) REFERENCES estoque(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "estoque_movimentacoes_estoque_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27417,10 +27495,10 @@
           "usuario_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (usuario_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (usuario_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "estoque_movimentacoes_usuario_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27436,10 +27514,10 @@
           "base_currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (base_currency) REFERENCES currencies(code) NOT VALID",
+        "definition": "FOREIGN KEY (base_currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
         "name": "exchange_rates_base_currency_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "code"
         ],
@@ -27492,10 +27570,10 @@
           "quote_currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (quote_currency) REFERENCES currencies(code) NOT VALID",
+        "definition": "FOREIGN KEY (quote_currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
         "name": "exchange_rates_quote_currency_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "code"
         ],
@@ -27528,10 +27606,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "financial_audit_logs_user_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27547,10 +27625,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "fiscal_documents_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27566,10 +27644,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "fiscal_documents_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27585,10 +27663,10 @@
           "pedido_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id)",
+        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "fiscal_documents_pedido_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27621,10 +27699,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "fiscal_documents_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27657,10 +27735,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "fiscal_events_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27676,10 +27754,10 @@
           "categoria_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "fornecedor_categorias_categoria_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27713,10 +27791,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "fornecedor_categorias_fornecedor_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27766,10 +27844,10 @@
           "created_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "fornecedores_created_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27785,10 +27863,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "fornecedores_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27855,10 +27933,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "fornecedores_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -27867,7 +27945,7 @@
         "schema": "public",
         "table": "fornecedores",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -27942,10 +28020,10 @@
           "updated_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "geo_settings_updated_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28012,10 +28090,10 @@
           "created_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "ip_whitelist_created_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28065,10 +28143,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "licitacao_lances_fornecedor_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28084,10 +28162,10 @@
           "licitacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (licitacao_id) REFERENCES licitacoes(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (licitacao_id) REFERENCES licitacoes(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "licitacao_lances_licitacao_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28120,10 +28198,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "licitacao_lances_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28156,10 +28234,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "licitacao_propostas_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28175,10 +28253,10 @@
           "licitacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (licitacao_id) REFERENCES licitacoes(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (licitacao_id) REFERENCES licitacoes(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "licitacao_propostas_licitacao_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28229,10 +28307,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "licitacao_propostas_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28248,10 +28326,10 @@
           "fornecedor_vencedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_vencedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_vencedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "licitacoes_fornecedor_vencedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28267,10 +28345,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "licitacoes_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28303,10 +28381,10 @@
           "responsavel_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (responsavel_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (responsavel_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "licitacoes_responsavel_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28322,10 +28400,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "licitacoes_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28375,10 +28453,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "mfa_settings_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28411,10 +28489,10 @@
           "cotacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (cotacao_id) REFERENCES cotacoes(id)",
+        "definition": "FOREIGN KEY (cotacao_id) REFERENCES cotacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "negotiation_analyses_cotacao_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28447,10 +28525,10 @@
           "solicitacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id)",
+        "definition": "FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "negotiation_analyses_solicitacao_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28517,10 +28595,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "notifications_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28536,10 +28614,10 @@
           "contract_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "order_contracts_contract_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28590,10 +28668,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "order_contracts_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28643,10 +28721,10 @@
           "aprovador_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (aprovador_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pagamentos_aprovador_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28662,10 +28740,10 @@
           "cost_center_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id)",
+        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pagamentos_cost_center_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28681,10 +28759,10 @@
           "created_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pagamentos_created_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28717,10 +28795,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pagamentos_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28733,13 +28811,30 @@
       },
       {
         "columns": [
+          "gatilho"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (gatilho IS NULL OR (gatilho = ANY (ARRAY['entrada'::text, 'triagem_aprovada'::text, 'recebimento_conferido'::text, 'coleta_liberada'::text])))",
+        "name": "pagamentos_gatilho_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pagamentos_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28752,13 +28847,30 @@
       },
       {
         "columns": [
+          "parcela"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (parcela IS NULL OR parcela >= 1 AND parcela <= 12)",
+        "name": "pagamentos_parcela_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "pedido_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id)",
+        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pagamentos_pedido_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28767,6 +28879,23 @@
         "schema": "public",
         "table": "pagamentos",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "percentual"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (percentual IS NULL OR percentual > 0::numeric AND percentual <= 100::numeric)",
+        "name": "pagamentos_percentual_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -28784,6 +28913,23 @@
         "schema": "public",
         "table": "pagamentos",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "prioridade"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (prioridade IS NULL OR (prioridade = ANY (ARRAY['urgente'::text, 'diaria'::text])))",
+        "name": "pagamentos_prioridade_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -28808,10 +28954,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pagamentos_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28861,10 +29007,10 @@
           "reviewed_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (reviewed_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (reviewed_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "password_reset_requests_reviewed_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28897,10 +29043,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "password_reset_requests_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28916,10 +29062,10 @@
           "pagamento_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pagamento_id) REFERENCES pagamentos(id) ON DELETE RESTRICT",
+        "definition": "FOREIGN KEY (pagamento_id) REFERENCES pagamentos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "payment_history_pagamento_id_fkey",
         "on_delete": "RESTRICT",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28952,10 +29098,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "payment_history_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -28971,10 +29117,10 @@
           "pedido_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "pedido_itens_pedido_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29007,10 +29153,10 @@
           "produto_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id)",
+        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedido_itens_produto_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29026,10 +29172,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedido_itens_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29045,10 +29191,10 @@
           "unspsc_code"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (unspsc_code) REFERENCES unspsc_codes(code)",
+        "definition": "FOREIGN KEY (unspsc_code) REFERENCES unspsc_codes(code) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedido_itens_unspsc_code_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "code"
         ],
@@ -29064,10 +29210,10 @@
           "aprovador_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (aprovador_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedidos_aprovador_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29083,10 +29229,10 @@
           "comprador_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (comprador_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (comprador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedidos_comprador_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29102,10 +29248,10 @@
           "cotacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (cotacao_id) REFERENCES cotacoes(id)",
+        "definition": "FOREIGN KEY (cotacao_id) REFERENCES cotacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedidos_cotacao_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29121,10 +29267,10 @@
           "currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) NOT VALID",
+        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
         "name": "pedidos_currency_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "code"
         ],
@@ -29140,10 +29286,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedidos_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29159,10 +29305,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedidos_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29195,10 +29341,10 @@
           "solicitacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id)",
+        "definition": "FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedidos_solicitacao_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29231,10 +29377,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedidos_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29250,10 +29396,10 @@
           "contract_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "penalty_escalation_config_contract_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29286,10 +29432,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "penalty_escalation_config_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29357,10 +29503,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "produto_fornecedores_fornecedor_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29393,10 +29539,10 @@
           "produto_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "produto_fornecedores_produto_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29430,10 +29576,10 @@
           "categoria_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id)",
+        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "produtos_categoria_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29449,10 +29595,10 @@
           "fornecedor_preferencial_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_preferencial_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_preferencial_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "produtos_fornecedor_preferencial_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29468,10 +29614,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "produtos_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29504,10 +29650,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "produtos_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29523,10 +29669,10 @@
           "current_organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (current_organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (current_organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "profiles_current_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29542,10 +29688,10 @@
           "empresa_default_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (empresa_default_id) REFERENCES tenants(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (empresa_default_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "profiles_empresa_default_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29595,10 +29741,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "profiles_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29614,10 +29760,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "profiles_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29650,10 +29796,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "punchout_catalogs_fornecedor_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29703,10 +29849,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "punchout_catalogs_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29739,10 +29885,10 @@
           "catalog_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (catalog_id) REFERENCES punchout_catalogs(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (catalog_id) REFERENCES punchout_catalogs(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "punchout_sessions_catalog_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29758,10 +29904,10 @@
           "created_solicitacao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (created_solicitacao_id) REFERENCES solicitacoes(id)",
+        "definition": "FOREIGN KEY (created_solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "punchout_sessions_created_solicitacao_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29811,10 +29957,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "punchout_sessions_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29830,10 +29976,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "punchout_sessions_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29884,10 +30030,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE RESTRICT",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "qualification_history_fornecedor_id_fkey",
         "on_delete": "RESTRICT",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29971,10 +30117,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "rate_limit_logs_user_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -29990,10 +30136,10 @@
           "contract_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id)",
+        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "receiving_checklists_contract_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30009,10 +30155,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "receiving_checklists_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30028,10 +30174,10 @@
           "inspector_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (inspector_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (inspector_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "receiving_checklists_inspector_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30047,10 +30193,10 @@
           "pedido_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE RESTRICT",
+        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "receiving_checklists_pedido_id_fkey",
         "on_delete": "RESTRICT",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30083,10 +30229,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "receiving_checklists_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30102,10 +30248,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) NOT VALID",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
         "name": "repurchase_suggestions_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30138,10 +30284,10 @@
           "produto_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) NOT VALID",
+        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
         "name": "repurchase_suggestions_produto_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30157,10 +30303,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "repurchase_suggestions_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30169,17 +30315,17 @@
         "schema": "public",
         "table": "repurchase_suggestions",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
           "ultimo_pedido_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (ultimo_pedido_id) REFERENCES pedidos(id) NOT VALID",
+        "definition": "FOREIGN KEY (ultimo_pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
         "name": "repurchase_suggestions_ultimo_pedido_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30195,10 +30341,10 @@
           "created_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "role_permissions_created_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30214,10 +30360,10 @@
           "permission_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (permission_id) REFERENCES permissions(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (permission_id) REFERENCES permissions(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "role_permissions_permission_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30285,10 +30431,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "saved_filters_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30340,10 +30486,10 @@
           "project_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (project_id) REFERENCES sourcing_projects(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (project_id) REFERENCES sourcing_projects(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "savings_tracker_project_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30359,10 +30505,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "savings_tracker_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30395,10 +30541,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "scim_provisioning_log_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30414,10 +30560,10 @@
           "owner_user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "secret_rotation_schedule_owner_user_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30535,10 +30681,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "security_logs_user_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30571,10 +30717,10 @@
           "request_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (request_id) REFERENCES signature_requests(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (request_id) REFERENCES signature_requests(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "signature_records_request_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30590,10 +30736,10 @@
           "signed_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (signed_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (signed_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "signature_records_signed_by_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30609,10 +30755,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "signature_records_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30645,10 +30791,10 @@
           "contract_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "signature_requests_contract_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30715,10 +30861,10 @@
           "requested_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (requested_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (requested_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "signature_requests_requested_by_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30768,10 +30914,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "signature_requests_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30787,10 +30933,10 @@
           "aprovador_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (aprovador_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "solicitacoes_aprovador_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30806,10 +30952,10 @@
           "categoria_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id)",
+        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "solicitacoes_categoria_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30825,10 +30971,10 @@
           "cost_center_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id)",
+        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "solicitacoes_cost_center_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30844,10 +30990,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "solicitacoes_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30863,10 +31009,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "solicitacoes_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30916,10 +31062,10 @@
           "produto_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "solicitacoes_produto_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30935,10 +31081,10 @@
           "solicitante_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (solicitante_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (solicitante_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "solicitacoes_solicitante_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -30971,10 +31117,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "solicitacoes_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31007,10 +31153,10 @@
           "approved_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (approved_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (approved_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_awards_approved_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31026,10 +31172,10 @@
           "event_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sourcing_awards_event_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31045,10 +31191,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_awards_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31064,10 +31210,10 @@
           "lot_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (lot_id) REFERENCES sourcing_event_lots(id)",
+        "definition": "FOREIGN KEY (lot_id) REFERENCES sourcing_event_lots(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_awards_lot_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31083,10 +31229,10 @@
           "pedido_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id)",
+        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_awards_pedido_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31136,10 +31282,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_awards_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31172,10 +31318,10 @@
           "winner_response_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (winner_response_id) REFERENCES sourcing_responses(id)",
+        "definition": "FOREIGN KEY (winner_response_id) REFERENCES sourcing_responses(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_awards_winner_response_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31191,10 +31337,10 @@
           "event_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sourcing_event_criteria_event_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31227,10 +31373,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_event_criteria_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31246,10 +31392,10 @@
           "event_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sourcing_event_lots_event_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31333,10 +31479,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_event_lots_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31352,10 +31498,10 @@
           "event_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sourcing_event_questions_event_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31388,10 +31534,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_event_questions_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31424,10 +31570,10 @@
           "category_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (category_id) REFERENCES categorias(id)",
+        "definition": "FOREIGN KEY (category_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_events_category_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31497,10 +31643,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_events_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31516,10 +31662,10 @@
           "owner_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_events_owner_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31552,10 +31698,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_events_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31571,10 +31717,10 @@
           "event_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sourcing_invitations_event_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31608,10 +31754,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_invitations_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31644,10 +31790,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_invitations_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31680,10 +31826,10 @@
           "categoria_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id)",
+        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_pipeline_categoria_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31699,10 +31845,10 @@
           "comprador_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (comprador_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (comprador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_pipeline_comprador_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31718,10 +31864,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_pipeline_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31771,10 +31917,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_pipeline_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31790,10 +31936,10 @@
           "category_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (category_id) REFERENCES categorias(id)",
+        "definition": "FOREIGN KEY (category_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_projects_category_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31809,10 +31955,10 @@
           "owner_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_projects_owner_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31845,10 +31991,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_projects_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31881,10 +32027,10 @@
           "question_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (question_id) REFERENCES sourcing_event_questions(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (question_id) REFERENCES sourcing_event_questions(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sourcing_response_answers_question_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31900,10 +32046,10 @@
           "response_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (response_id) REFERENCES sourcing_responses(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (response_id) REFERENCES sourcing_responses(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sourcing_response_answers_response_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31937,10 +32083,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_response_answers_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -31956,10 +32102,10 @@
           "lot_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (lot_id) REFERENCES sourcing_event_lots(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (lot_id) REFERENCES sourcing_event_lots(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sourcing_response_items_lot_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32043,10 +32189,10 @@
           "response_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (response_id) REFERENCES sourcing_responses(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (response_id) REFERENCES sourcing_responses(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sourcing_response_items_response_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32080,10 +32226,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_response_items_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32116,10 +32262,10 @@
           "event_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sourcing_responses_event_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32153,10 +32299,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_responses_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32172,10 +32318,10 @@
           "invitation_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (invitation_id) REFERENCES sourcing_invitations(id)",
+        "definition": "FOREIGN KEY (invitation_id) REFERENCES sourcing_invitations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_responses_invitation_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32225,10 +32371,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "sourcing_responses_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32261,10 +32407,10 @@
           "categoria_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id)",
+        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "spend_forecasts_categoria_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32280,10 +32426,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id)",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "spend_forecasts_organization_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32316,10 +32462,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "spend_forecasts_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32386,10 +32532,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE RESTRICT",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "spot_pedidos_tenant_id_fkey",
         "on_delete": "RESTRICT",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32456,10 +32602,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "sso_configurations_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32493,10 +32639,10 @@
           "contract_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id)",
+        "definition": "FOREIGN KEY (contract_id) REFERENCES contracts(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "supplier_bonifications_contract_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32512,10 +32658,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "supplier_bonifications_fornecedor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32548,10 +32694,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "supplier_bonifications_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32567,10 +32713,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE RESTRICT",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "supplier_documents_fornecedor_id_fkey",
         "on_delete": "RESTRICT",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32621,10 +32767,10 @@
           "requirement_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (requirement_id) REFERENCES qualification_requirements(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (requirement_id) REFERENCES qualification_requirements(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "supplier_documents_requirement_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32640,10 +32786,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "supplier_documents_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32659,10 +32805,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "supplier_qualification_scores_fornecedor_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32712,10 +32858,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "supplier_qualification_scores_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32834,10 +32980,10 @@
           "default_currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (default_currency) REFERENCES currencies(code)",
+        "definition": "FOREIGN KEY (default_currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tenants_default_currency_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "code"
         ],
@@ -32853,10 +32999,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "tenants_organization_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32923,10 +33069,10 @@
           "parent_code"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (parent_code) REFERENCES unspsc_codes(code)",
+        "definition": "FOREIGN KEY (parent_code) REFERENCES unspsc_codes(code) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "unspsc_codes_parent_code_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "code"
         ],
@@ -32959,10 +33105,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
         "name": "unspsc_codes_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -32995,10 +33141,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "user_filter_preferences_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33032,10 +33178,10 @@
           "organization_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "user_organizations_organization_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33068,10 +33214,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "user_organizations_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33122,10 +33268,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "user_roles_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33177,10 +33323,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "user_tenants_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33196,10 +33342,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE NOT VALID",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID",
         "name": "user_tenants_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33232,10 +33378,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE NOT VALID",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID",
         "name": "user_tour_preferences_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33303,10 +33449,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "webauthn_challenges_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33356,10 +33502,10 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "webauthn_credentials_user_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33427,10 +33573,10 @@
           "approver_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (approver_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (approver_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_approvals_approver_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33446,10 +33592,10 @@
           "instance_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "workflow_approvals_instance_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33465,10 +33611,10 @@
           "node_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (node_id) REFERENCES workflow_nodes(id)",
+        "definition": "FOREIGN KEY (node_id) REFERENCES workflow_nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_approvals_node_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33501,10 +33647,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_approvals_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33520,10 +33666,10 @@
           "actor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (actor_id) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (actor_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_audit_log_actor_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33539,10 +33685,10 @@
           "instance_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "workflow_audit_log_instance_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33575,10 +33721,10 @@
           "task_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (task_id) REFERENCES workflow_tasks(id) ON DELETE SET NULL",
+        "definition": "FOREIGN KEY (task_id) REFERENCES workflow_tasks(id) ON UPDATE CASCADE ON DELETE SET NULL",
         "name": "workflow_audit_log_task_id_fkey",
         "on_delete": "SET NULL",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33594,10 +33740,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "workflow_audit_log_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33698,10 +33844,10 @@
           "source_node_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (source_node_id) REFERENCES workflow_nodes(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (source_node_id) REFERENCES workflow_nodes(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "workflow_edges_source_node_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33717,10 +33863,10 @@
           "target_node_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (target_node_id) REFERENCES workflow_nodes(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (target_node_id) REFERENCES workflow_nodes(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "workflow_edges_target_node_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33736,10 +33882,10 @@
           "template_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (template_id) REFERENCES workflow_templates(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (template_id) REFERENCES workflow_templates(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "workflow_edges_template_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33755,10 +33901,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_edges_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33774,10 +33920,10 @@
           "current_node_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (current_node_id) REFERENCES workflow_nodes(id)",
+        "definition": "FOREIGN KEY (current_node_id) REFERENCES workflow_nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_instances_current_node_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33810,10 +33956,10 @@
           "template_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (template_id) REFERENCES workflow_templates(id)",
+        "definition": "FOREIGN KEY (template_id) REFERENCES workflow_templates(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_instances_template_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33829,10 +33975,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_instances_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33848,10 +33994,10 @@
           "instance_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "workflow_logs_instance_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33867,10 +34013,10 @@
           "node_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (node_id) REFERENCES workflow_nodes(id)",
+        "definition": "FOREIGN KEY (node_id) REFERENCES workflow_nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_logs_node_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33903,10 +34049,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_logs_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33939,10 +34085,10 @@
           "template_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (template_id) REFERENCES workflow_templates(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (template_id) REFERENCES workflow_templates(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "workflow_nodes_template_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33958,10 +34104,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_nodes_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -34011,10 +34157,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID",
         "name": "workflow_sod_rules_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -34030,10 +34176,10 @@
           "assigned_to_user"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (assigned_to_user) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (assigned_to_user) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_tasks_assigned_to_user_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -34049,10 +34195,10 @@
           "completed_by"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (completed_by) REFERENCES auth.users(id)",
+        "definition": "FOREIGN KEY (completed_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_tasks_completed_by_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -34068,10 +34214,10 @@
           "instance_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "workflow_tasks_instance_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -34121,10 +34267,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "workflow_tasks_tenant_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -34157,10 +34303,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
         "name": "workflow_templates_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -35838,7 +35984,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8bcd954e0026c2d7",
+        "definition_sha": "4fa045ed3f98492a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -36232,9 +36378,13 @@
             {
               "file": "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38053,10 +38203,6 @@
               "hits": 2
             },
             {
-              "file": "src/hooks/usePagamentos.ts",
-              "hits": 1
-            },
-            {
               "file": "src/lib/supabaseRpc.ts",
               "hits": 1
             },
@@ -38083,13 +38229,17 @@
             {
               "file": "supabase/migrations/20261124144000_numero_solicitacao_atomico.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+              "hits": 1
             }
           ],
           "code_total_files": 15,
           "cron": [],
           "db": [
             "public.assign_numero_solicitacao",
-            "public.auto_create_pagamento_on_delivery"
+            "public.registrar_pedido_pagamento"
           ],
           "triggers": [],
           "views": []
@@ -39144,6 +39294,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.pagamentos.a0_guard_pagamento_supply_so_pede"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b0453402f61219fd",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_pagamento_supply_so_pede",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261201210100_guard_pedido_exclusao_por_status.sql",
               "hits": 1
             },
@@ -39664,7 +39851,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 98,
+          "code_total_files": 100,
           "cron": [],
           "db": [
             "public.admin_scan_runs_sla_status",
@@ -39676,6 +39863,7 @@
             "public.get_pagamentos_kpis",
             "public.guard_solicitacao_escrita",
             "public.resolve_alert",
+            "public.solicitar_pagamento_pedido",
             "public.verificar_integridade_audit_logs"
           ],
           "triggers": [],
@@ -40709,9 +40897,13 @@
             {
               "file": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -40746,9 +40938,13 @@
             {
               "file": "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -40772,6 +40968,48 @@
         "name": "registrar_historico_nota_qualificacao",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_pedido_id uuid, p_parcelas jsonb, p_prioridade text, p_cost_center_id uuid, p_banco_pagador text, p_forma_pagamento text, p_solicitante uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+              "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.auto_create_pagamento_on_delivery",
+            "public.solicitar_pagamento_pedido"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c158fe5c9e3311a3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_pedido_pagamento",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -41208,9 +41446,13 @@
             {
               "file": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41290,9 +41532,13 @@
             {
               "file": "supabase/migrations/20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41444,6 +41690,41 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "6055df9bf70698f2",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "scan_fk_orfaos_listar",
+        "owner": "postgres",
+        "returns": "TABLE(tabela text, constraint_name text, pai text, colunas text, validada boolean, orfaos bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "src/pages/admin/alertRunbooks.ts",
               "hits": 1
             },
@@ -41501,9 +41782,17 @@
             {
               "file": "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+              "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.scan_fk_without_cascade"
@@ -42067,9 +42356,13 @@
             {
               "file": "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [
             "127:security-definer-drift-daily"
           ],
@@ -42202,9 +42495,13 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -42215,7 +42512,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "9ce7b8cfb2eb8f4f",
+        "definition_sha": "63b467183d82f923",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42955,6 +43252,45 @@
         "volatility": "stable"
       },
       {
+        "args": "p_pedido_id uuid, p_parcelas jsonb, p_prioridade text, p_cost_center_id uuid, p_banco_pagador text, p_forma_pagamento text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "bdf6502326cbc809",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "solicitar_pagamento_pedido",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -43157,7 +43493,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 34,
+          "code_total_files": 36,
           "cron": [],
           "db": [
             "public.assinar_documento",
@@ -43168,7 +43504,8 @@
             "public.get_effective_approver",
             "public.get_solicitacoes_compradores",
             "public.perfil_no_meu_grupo",
-            "public.resolve_alert"
+            "public.resolve_alert",
+            "public.solicitar_pagamento_pedido"
           ],
           "triggers": [],
           "views": []
@@ -50246,6 +50583,18 @@
         "table": "integration_outbox"
       },
       {
+        "columns": [],
+        "definition": "CREATE UNIQUE INDEX uq_integration_outbox_idempotency_key ON public.integration_outbox USING btree (((payload ->> 'idempotency_key'::text))) WHERE (payload ? 'idempotency_key'::text)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_integration_outbox_idempotency_key",
+        "predicate": "(payload ? 'idempotency_key'::text)",
+        "schema": "public",
+        "table": "integration_outbox"
+      },
+      {
         "columns": [
           "created_by"
         ],
@@ -50993,6 +51342,35 @@
         "method": "btree",
         "name": "pagamentos_pkey",
         "predicate": null,
+        "schema": "public",
+        "table": "pagamentos"
+      },
+      {
+        "columns": [
+          "idempotency_key"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_pagamentos_idempotency_key ON public.pagamentos USING btree (idempotency_key) WHERE (idempotency_key IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_pagamentos_idempotency_key",
+        "predicate": "(idempotency_key IS NOT NULL)",
+        "schema": "public",
+        "table": "pagamentos"
+      },
+      {
+        "columns": [
+          "pedido_id",
+          "parcela"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_pagamentos_pedido_parcela ON public.pagamentos USING btree (pedido_id, parcela) WHERE (parcela IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_pagamentos_pedido_parcela",
+        "predicate": "(parcela IS NOT NULL)",
         "schema": "public",
         "table": "pagamentos"
       },
@@ -59588,6 +59966,24 @@
         "version": "20261206260000"
       },
       {
+        "name": "dlq_de_aprovacao_no_banco",
+        "statements": 17,
+        "statements_sha": "e00c36deba777c7a",
+        "version": "20261206280000"
+      },
+      {
+        "name": "stale_alerts_fecha_quando_origem_resolve",
+        "statements": 2,
+        "statements_sha": "c2884b6ddb632ab1",
+        "version": "20261206290000"
+      },
+      {
+        "name": "supply_pede_pagamento_ao_finance",
+        "statements": 18,
+        "statements_sha": "d43efb894b0420f7",
+        "version": "20261207010000"
+      },
+      {
         "name": "exchange_rates_escrita_admin",
         "statements": 5,
         "statements_sha": "0d985443d2968d49",
@@ -59682,6 +60078,18 @@
         "statements": 23,
         "statements_sha": "d3b1fb6241588b55",
         "version": "20261207370000"
+      },
+      {
+        "name": "fecha_inventario_secdef_e_fk_de_pai_raiz",
+        "statements": 6,
+        "statements_sha": "7ff4ed1acf67b3e3",
+        "version": "20261208170000"
+      },
+      {
+        "name": "politica_explicita_em_toda_fk_sem_cascata_cego",
+        "statements": 6,
+        "statements_sha": "8a7bf753d64e9d4d",
+        "version": "20261208190000"
       }
     ],
     "policies": [
@@ -68262,6 +68670,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "organizations",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER a0_guard_pagamento_supply_so_pede BEFORE INSERT OR DELETE OR UPDATE ON pagamentos FOR EACH ROW EXECUTE FUNCTION guard_pagamento_supply_so_pede()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.guard_pagamento_supply_so_pede",
+        "level": "ROW",
+        "name": "a0_guard_pagamento_supply_so_pede",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pagamentos",
         "timing": "BEFORE"
       },
       {

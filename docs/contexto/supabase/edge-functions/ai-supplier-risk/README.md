@@ -4,7 +4,7 @@
 |---|---|
 | nome | ai-supplier-risk |
 | status | ACTIVE |
-| versão | 40 |
+| versão | 41 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-risk/index.ts |
 | import_map |  |

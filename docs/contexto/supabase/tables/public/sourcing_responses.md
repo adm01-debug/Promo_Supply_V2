@@ -35,13 +35,13 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| sourcing_responses_event_id_fkey | FOREIGN KEY | `FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| sourcing_responses_event_id_fkey | FOREIGN KEY | `FOREIGN KEY (event_id) REFERENCES sourcing_events(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | sourcing_responses_event_id_fornecedor_id_key | UNIQUE | `UNIQUE (event_id, fornecedor_id)` |  |  | sim |
-| sourcing_responses_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)` | NO ACTION | NO ACTION | sim |
-| sourcing_responses_invitation_id_fkey | FOREIGN KEY | `FOREIGN KEY (invitation_id) REFERENCES sourcing_invitations(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_responses_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| sourcing_responses_invitation_id_fkey | FOREIGN KEY | `FOREIGN KEY (invitation_id) REFERENCES sourcing_invitations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | sourcing_responses_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | sourcing_responses_ranking_positive | CHECK | `CHECK (ranking IS NULL OR ranking > 0)` |  |  | sim |
-| sourcing_responses_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_responses_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | sourcing_responses_total_preco_nonneg | CHECK | `CHECK (total_preco IS NULL OR total_preco >= 0::numeric)` |  |  | sim |
 
 
@@ -49,7 +49,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.sourcing_awards | sourcing_awards_winner_response_id_fkey | winner_response_id | NO ACTION |
+| public.sourcing_awards | sourcing_awards_winner_response_id_fkey | winner_response_id | RESTRICT |
 | public.sourcing_response_answers | sourcing_response_answers_response_id_fkey | response_id | CASCADE |
 | public.sourcing_response_items | sourcing_response_items_response_id_fkey | response_id | CASCADE |
 

@@ -228,6 +228,7 @@ Uso e tamanho em `stats.md`.
 | public.integration_outbox | idx_outbox_tenant | btree | tenant_id, created_at | não | sim |  |
 | public.integration_outbox | idx_outbox_worker | btree | status, next_attempt_at | não | sim | `(status = ANY (ARRAY['pending'::text, 'retrying'::text]))` |
 | public.integration_outbox | integration_outbox_pkey | btree | id | sim | sim |  |
+| public.integration_outbox | uq_integration_outbox_idempotency_key | btree |  | sim | sim | `(payload ? 'idempotency_key'::text)` |
 | public.ip_whitelist | idx_ip_whitelist_created_by | btree | created_by | não | sim |  |
 | public.ip_whitelist | ip_whitelist_ip_address_key | btree | ip_address | sim | sim |  |
 | public.ip_whitelist | ip_whitelist_pkey | btree | id | sim | sim |  |
@@ -281,6 +282,8 @@ Uso e tamanho em `stats.md`.
 | public.pagamentos | idx_pagamentos_pedido_id | btree | pedido_id | não | sim |  |
 | public.pagamentos | idx_pagamentos_vencimento_status | btree | data_vencimento, status | não | sim |  |
 | public.pagamentos | pagamentos_pkey | btree | id | sim | sim |  |
+| public.pagamentos | uq_pagamentos_idempotency_key | btree | idempotency_key | sim | sim | `(idempotency_key IS NOT NULL)` |
+| public.pagamentos | uq_pagamentos_pedido_parcela | btree | pedido_id, parcela | sim | sim | `(parcela IS NOT NULL)` |
 | public.pagamentos | uq_pagamentos_tenant_numero | btree | tenant_id, numero | sim | sim |  |
 | public.password_reset_requests | idx_password_reset_requests_email | btree | email | não | sim |  |
 | public.password_reset_requests | idx_password_reset_requests_email_lower | btree |  | não | sim |  |

@@ -56,17 +56,17 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| solicitacoes_aprovador_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| solicitacoes_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id)` | NO ACTION | NO ACTION | sim |
-| solicitacoes_cost_center_id_fkey | FOREIGN KEY | `FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id)` | NO ACTION | NO ACTION | sim |
-| solicitacoes_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)` | NO ACTION | NO ACTION | sim |
-| solicitacoes_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
+| solicitacoes_aprovador_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| solicitacoes_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| solicitacoes_cost_center_id_fkey | FOREIGN KEY | `FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| solicitacoes_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| solicitacoes_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | solicitacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | solicitacoes_prioridade_check | CHECK | `CHECK (prioridade = ANY (ARRAY['baixa'::text, 'media'::text, 'alta'::text, 'urgente'::text]))` |  |  | sim |
-| solicitacoes_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
-| solicitacoes_solicitante_id_fkey | FOREIGN KEY | `FOREIGN KEY (solicitante_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| solicitacoes_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
+| solicitacoes_solicitante_id_fkey | FOREIGN KEY | `FOREIGN KEY (solicitante_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | solicitacoes_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'em_cotacao'::text, 'aprovada'::text, 'rejeitada'::text, 'em_andamento'::text, 'concluida'::text, 'cancelada'::text]))` |  |  | sim |
-| solicitacoes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| solicitacoes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | solicitacoes_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['material'::text, 'servico'::text, 'equipamento'::text, 'urgente'::text, 'contrato'::text]))` |  |  | sim |
 
 
@@ -77,9 +77,9 @@
 | public.approval_history | approval_history_solicitacao_id_fkey | solicitacao_id | SET NULL |
 | public.approval_workflows | approval_workflows_solicitacao_id_fkey | solicitacao_id | CASCADE |
 | public.cotacoes | cotacoes_solicitacao_id_fkey | solicitacao_id | RESTRICT |
-| public.negotiation_analyses | negotiation_analyses_solicitacao_id_fkey | solicitacao_id | NO ACTION |
-| public.pedidos | pedidos_solicitacao_id_fkey | solicitacao_id | NO ACTION |
-| public.punchout_sessions | punchout_sessions_created_solicitacao_id_fkey | created_solicitacao_id | NO ACTION |
+| public.negotiation_analyses | negotiation_analyses_solicitacao_id_fkey | solicitacao_id | RESTRICT |
+| public.pedidos | pedidos_solicitacao_id_fkey | solicitacao_id | RESTRICT |
+| public.punchout_sessions | punchout_sessions_created_solicitacao_id_fkey | created_solicitacao_id | RESTRICT |
 
 
 ## Índices

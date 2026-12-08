@@ -30,10 +30,10 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | workflow_edges_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| workflow_edges_source_node_id_fkey | FOREIGN KEY | `FOREIGN KEY (source_node_id) REFERENCES workflow_nodes(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| workflow_edges_target_node_id_fkey | FOREIGN KEY | `FOREIGN KEY (target_node_id) REFERENCES workflow_nodes(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| workflow_edges_template_id_fkey | FOREIGN KEY | `FOREIGN KEY (template_id) REFERENCES workflow_templates(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| workflow_edges_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| workflow_edges_source_node_id_fkey | FOREIGN KEY | `FOREIGN KEY (source_node_id) REFERENCES workflow_nodes(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| workflow_edges_target_node_id_fkey | FOREIGN KEY | `FOREIGN KEY (target_node_id) REFERENCES workflow_nodes(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| workflow_edges_template_id_fkey | FOREIGN KEY | `FOREIGN KEY (template_id) REFERENCES workflow_templates(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| workflow_edges_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

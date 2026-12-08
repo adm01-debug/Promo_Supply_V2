@@ -54,11 +54,11 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| contracts_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) NOT VALID` | NO ACTION | NO ACTION | não |
-| contracts_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
+| contracts_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
+| contracts_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | contracts_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| contracts_supplier_id_fkey | FOREIGN KEY | `FOREIGN KEY (supplier_id) REFERENCES fornecedores(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
-| contracts_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| contracts_supplier_id_fkey | FOREIGN KEY | `FOREIGN KEY (supplier_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| contracts_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -71,9 +71,9 @@
 | public.contract_penalties | contract_penalties_contract_id_fkey | contract_id | CASCADE |
 | public.order_contracts | order_contracts_contract_id_fkey | contract_id | CASCADE |
 | public.penalty_escalation_config | penalty_escalation_config_contract_id_fkey | contract_id | CASCADE |
-| public.receiving_checklists | receiving_checklists_contract_id_fkey | contract_id | NO ACTION |
+| public.receiving_checklists | receiving_checklists_contract_id_fkey | contract_id | RESTRICT |
 | public.signature_requests | signature_requests_contract_id_fkey | contract_id | SET NULL |
-| public.supplier_bonifications | supplier_bonifications_contract_id_fkey | contract_id | NO ACTION |
+| public.supplier_bonifications | supplier_bonifications_contract_id_fkey | contract_id | RESTRICT |
 
 
 ## Índices

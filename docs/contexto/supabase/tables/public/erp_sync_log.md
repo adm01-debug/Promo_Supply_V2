@@ -35,11 +35,11 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| erp_sync_log_connection_id_fkey | FOREIGN KEY | `FOREIGN KEY (connection_id) REFERENCES erp_connections(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| erp_sync_log_connection_id_fkey | FOREIGN KEY | `FOREIGN KEY (connection_id) REFERENCES erp_connections(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | erp_sync_log_direction_check | CHECK | `CHECK (direction = ANY (ARRAY['inbound'::text, 'outbound'::text]))` |  |  | sim |
 | erp_sync_log_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | erp_sync_log_status_check | CHECK | `CHECK (status = ANY (ARRAY['success'::text, 'error'::text, 'retry'::text, 'pending'::text]))` |  |  | sim |
-| erp_sync_log_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| erp_sync_log_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Índices

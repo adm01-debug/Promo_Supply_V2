@@ -49,30 +49,30 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| pedidos_aprovador_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| pedidos_comprador_id_fkey | FOREIGN KEY | `FOREIGN KEY (comprador_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| pedidos_cotacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (cotacao_id) REFERENCES cotacoes(id)` | NO ACTION | NO ACTION | sim |
-| pedidos_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) NOT VALID` | NO ACTION | NO ACTION | não |
-| pedidos_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id)` | NO ACTION | NO ACTION | sim |
-| pedidos_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
+| pedidos_aprovador_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pedidos_comprador_id_fkey | FOREIGN KEY | `FOREIGN KEY (comprador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pedidos_cotacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (cotacao_id) REFERENCES cotacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pedidos_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
+| pedidos_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pedidos_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| pedidos_solicitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id)` | NO ACTION | NO ACTION | sim |
+| pedidos_solicitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'enviado'::text, 'em_transito'::text, 'entregue'::text, 'parcial'::text, 'cancelado'::text]))` |  |  | sim |
-| pedidos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| pedidos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.contract_penalties | contract_penalties_pedido_id_fkey | pedido_id | NO ACTION |
+| public.contract_penalties | contract_penalties_pedido_id_fkey | pedido_id | RESTRICT |
 | public.devolucoes | devolucoes_pedido_id_fkey | pedido_id | SET NULL |
-| public.fiscal_documents | fiscal_documents_pedido_id_fkey | pedido_id | NO ACTION |
-| public.pagamentos | pagamentos_pedido_id_fkey | pedido_id | NO ACTION |
+| public.fiscal_documents | fiscal_documents_pedido_id_fkey | pedido_id | RESTRICT |
+| public.pagamentos | pagamentos_pedido_id_fkey | pedido_id | RESTRICT |
 | public.pedido_itens | pedido_itens_pedido_id_fkey | pedido_id | CASCADE |
 | public.receiving_checklists | receiving_checklists_pedido_id_fkey | pedido_id | RESTRICT |
-| public.repurchase_suggestions | repurchase_suggestions_ultimo_pedido_id_fkey | ultimo_pedido_id | NO ACTION |
-| public.sourcing_awards | sourcing_awards_pedido_id_fkey | pedido_id | NO ACTION |
+| public.repurchase_suggestions | repurchase_suggestions_ultimo_pedido_id_fkey | ultimo_pedido_id | RESTRICT |
+| public.sourcing_awards | sourcing_awards_pedido_id_fkey | pedido_id | RESTRICT |
 
 
 ## Índices

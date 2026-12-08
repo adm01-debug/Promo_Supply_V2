@@ -34,7 +34,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| secret_rotation_schedule_owner_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| secret_rotation_schedule_owner_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
 | secret_rotation_schedule_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | secret_rotation_schedule_rotation_days_check | CHECK | `CHECK (rotation_days >= 7 AND rotation_days <= 730)` |  |  | sim |
 | secret_rotation_schedule_secret_name_key | UNIQUE | `UNIQUE (secret_name)` |  |  | sim |

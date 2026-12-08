@@ -47,6 +47,7 @@
 | idx_outbox_tenant | btree | tenant_id, created_at | não | sim |  | `CREATE INDEX idx_outbox_tenant ON public.integration_outbox USING btree (tenant_id, created_at DESC)` |
 | idx_outbox_worker | btree | status, next_attempt_at | não | sim | `(status = ANY (ARRAY['pending'::text, 'retrying'::text]))` | `CREATE INDEX idx_outbox_worker ON public.integration_outbox USING btree (status, next_attempt_at) WHERE (status = ANY (ARRAY['pending'::text, 'retrying'::text]))` |
 | integration_outbox_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX integration_outbox_pkey ON public.integration_outbox USING btree (id)` |
+| uq_integration_outbox_idempotency_key | btree |  | sim | sim | `(payload ? 'idempotency_key'::text)` | `CREATE UNIQUE INDEX uq_integration_outbox_idempotency_key ON public.integration_outbox USING btree (((payload ->> 'idempotency_key'::text))) WHERE (payload ? 'idempotency_key'::text)` |
 
 
 ## Policies (RLS)

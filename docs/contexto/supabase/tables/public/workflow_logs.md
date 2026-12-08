@@ -30,10 +30,10 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| workflow_logs_instance_id_fkey | FOREIGN KEY | `FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| workflow_logs_node_id_fkey | FOREIGN KEY | `FOREIGN KEY (node_id) REFERENCES workflow_nodes(id)` | NO ACTION | NO ACTION | sim |
+| workflow_logs_instance_id_fkey | FOREIGN KEY | `FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| workflow_logs_node_id_fkey | FOREIGN KEY | `FOREIGN KEY (node_id) REFERENCES workflow_nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | workflow_logs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| workflow_logs_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| workflow_logs_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

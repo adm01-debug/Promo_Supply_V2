@@ -42,7 +42,7 @@
 |---|---|---|---|---|---|
 | spot_pedidos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | spot_pedidos_spot_order_id_key | UNIQUE | `UNIQUE (spot_order_id)` |  |  | sim |
-| spot_pedidos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
+| spot_pedidos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

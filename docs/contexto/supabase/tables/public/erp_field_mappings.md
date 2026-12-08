@@ -30,7 +30,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | erp_field_mappings_connection_id_entity_source_field_key | UNIQUE | `UNIQUE (connection_id, entity, source_field)` |  |  | sim |
-| erp_field_mappings_connection_id_fkey | FOREIGN KEY | `FOREIGN KEY (connection_id) REFERENCES erp_connections(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| erp_field_mappings_connection_id_fkey | FOREIGN KEY | `FOREIGN KEY (connection_id) REFERENCES erp_connections(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | erp_field_mappings_entity_check | CHECK | `CHECK (entity = ANY (ARRAY['fornecedor'::text, 'pedido'::text, 'pagamento'::text, 'nota_fiscal'::text, 'solicitacao'::text]))` |  |  | sim |
 | erp_field_mappings_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 

@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|
 | estoque_organization_id_produto_id_localizacao_key | UNIQUE | `UNIQUE (organization_id, produto_id, localizacao)` |  |  | sim |
 | estoque_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| estoque_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| estoque_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

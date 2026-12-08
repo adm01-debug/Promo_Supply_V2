@@ -37,8 +37,8 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | savings_tracker_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| savings_tracker_project_id_fkey | FOREIGN KEY | `FOREIGN KEY (project_id) REFERENCES sourcing_projects(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| savings_tracker_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| savings_tracker_project_id_fkey | FOREIGN KEY | `FOREIGN KEY (project_id) REFERENCES sourcing_projects(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| savings_tracker_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

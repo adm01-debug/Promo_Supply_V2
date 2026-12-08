@@ -37,12 +37,12 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| workflow_tasks_assigned_to_user_fkey | FOREIGN KEY | `FOREIGN KEY (assigned_to_user) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| workflow_tasks_completed_by_fkey | FOREIGN KEY | `FOREIGN KEY (completed_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| workflow_tasks_instance_id_fkey | FOREIGN KEY | `FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| workflow_tasks_assigned_to_user_fkey | FOREIGN KEY | `FOREIGN KEY (assigned_to_user) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| workflow_tasks_completed_by_fkey | FOREIGN KEY | `FOREIGN KEY (completed_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| workflow_tasks_instance_id_fkey | FOREIGN KEY | `FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | workflow_tasks_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | workflow_tasks_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'completed'::text, 'rejected'::text, 'cancelled'::text]))` |  |  | sim |
-| workflow_tasks_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| workflow_tasks_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

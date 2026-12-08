@@ -36,12 +36,12 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| profiles_current_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (current_organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
-| profiles_empresa_default_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_default_id) REFERENCES tenants(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| profiles_current_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (current_organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| profiles_empresa_default_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_default_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
 | profiles_phone_e164_chk | CHECK | `CHECK (phone IS NULL OR phone ~ '^\+[1-9]\d{9,14}$'::text) NOT VALID` |  |  | não |
 | profiles_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| profiles_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
-| profiles_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| profiles_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| profiles_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | profiles_user_id_key | UNIQUE | `UNIQUE (user_id)` |  |  | sim |
 
 

@@ -32,26 +32,26 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| categorias_codigo_unspsc_fkey | FOREIGN KEY | `FOREIGN KEY (codigo_unspsc) REFERENCES unspsc_codes(code)` | NO ACTION | NO ACTION | sim |
-| categorias_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
+| categorias_codigo_unspsc_fkey | FOREIGN KEY | `FOREIGN KEY (codigo_unspsc) REFERENCES unspsc_codes(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| categorias_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | categorias_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| categorias_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID` | NO ACTION | NO ACTION | não |
+| categorias_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.approval_rules | approval_rules_categoria_id_fkey | categoria_id | NO ACTION |
-| public.approval_workflows | approval_workflows_categoria_id_fkey | categoria_id | NO ACTION |
+| public.approval_rules | approval_rules_categoria_id_fkey | categoria_id | RESTRICT |
+| public.approval_workflows | approval_workflows_categoria_id_fkey | categoria_id | RESTRICT |
 | public.category_strategies | category_strategies_categoria_id_fkey | categoria_id | CASCADE |
 | public.fornecedor_categorias | fornecedor_categorias_categoria_id_fkey | categoria_id | CASCADE |
-| public.produtos | produtos_categoria_id_fkey | categoria_id | NO ACTION |
-| public.solicitacoes | solicitacoes_categoria_id_fkey | categoria_id | NO ACTION |
-| public.sourcing_events | sourcing_events_category_id_fkey | category_id | NO ACTION |
-| public.sourcing_pipeline | sourcing_pipeline_categoria_id_fkey | categoria_id | NO ACTION |
-| public.sourcing_projects | sourcing_projects_category_id_fkey | category_id | NO ACTION |
-| public.spend_forecasts | spend_forecasts_categoria_id_fkey | categoria_id | NO ACTION |
+| public.produtos | produtos_categoria_id_fkey | categoria_id | RESTRICT |
+| public.solicitacoes | solicitacoes_categoria_id_fkey | categoria_id | RESTRICT |
+| public.sourcing_events | sourcing_events_category_id_fkey | category_id | RESTRICT |
+| public.sourcing_pipeline | sourcing_pipeline_categoria_id_fkey | categoria_id | RESTRICT |
+| public.sourcing_projects | sourcing_projects_category_id_fkey | category_id | RESTRICT |
+| public.spend_forecasts | spend_forecasts_categoria_id_fkey | categoria_id | RESTRICT |
 
 
 ## Índices

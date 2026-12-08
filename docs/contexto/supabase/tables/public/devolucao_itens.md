@@ -36,11 +36,11 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| devolucao_itens_devolucao_id_fkey | FOREIGN KEY | `FOREIGN KEY (devolucao_id) REFERENCES devolucoes(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| devolucao_itens_pedido_item_id_fkey | FOREIGN KEY | `FOREIGN KEY (pedido_item_id) REFERENCES pedido_itens(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| devolucao_itens_devolucao_id_fkey | FOREIGN KEY | `FOREIGN KEY (devolucao_id) REFERENCES devolucoes(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| devolucao_itens_pedido_item_id_fkey | FOREIGN KEY | `FOREIGN KEY (pedido_item_id) REFERENCES pedido_itens(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
 | devolucao_itens_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| devolucao_itens_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
-| devolucao_itens_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| devolucao_itens_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
+| devolucao_itens_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

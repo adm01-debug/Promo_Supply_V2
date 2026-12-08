@@ -4,42 +4,60 @@ CREATE OR REPLACE FUNCTION public.scan_stale_alerts()
  SECURITY DEFINER
  SET search_path TO 'public', 'pg_catalog'
 AS $function$
-DECLARE
+declare
   v_rec record;
   v_dedup_hours int := 24;
-BEGIN
-  FOR v_rec IN
-    SELECT
-      s.alert_type AS a_type,
-      s.severity   AS a_sev,
-      count(*)     AS cnt,
-      ROUND(EXTRACT(EPOCH FROM (now() - min(s.created_at))) / 3600, 1) AS oldest_h
-    FROM public.system_alerts s
-    WHERE s.resolved_at IS NULL
-      AND s.severity IN ('HIGH','CRITICAL','EMERGENCY')
-      AND s.created_at < now() - interval '24 hours'
-      AND s.alert_type <> 'stale_alerts'
-    GROUP BY s.alert_type, s.severity
-  LOOP
+begin
+  -- 1) Fecha o meta-alerta cuja origem ja nao esta mais aberta. Roda antes do
+  --    loop para que um alerta resolvido agora nao gere mensagem nova.
+  --    `stale_alerts` e' excluido do UPDATE por tipo: um stale_alerts nunca e'
+  --    origem de outro.
+  update public.system_alerts sa
+     set resolved_at = now()
+   where sa.alert_type = 'stale_alerts'
+     and sa.resolved_at is null
+     and sa.metadata ? 'source_alert_type'
+     and not exists (
+       select 1
+         from public.system_alerts src
+        where src.alert_type = sa.metadata->>'source_alert_type'
+          and src.severity   = sa.metadata->>'source_severity'
+          and src.resolved_at is null
+     );
+
+  -- 2) Mesmo loop de antes: reporta e cria o que continua stale.
+  for v_rec in
+    select
+      s.alert_type as a_type,
+      s.severity   as a_sev,
+      count(*)     as cnt,
+      round(extract(epoch from (now() - min(s.created_at))) / 3600, 1) as oldest_h
+    from public.system_alerts s
+    where s.resolved_at is null
+      and s.severity in ('HIGH','CRITICAL','EMERGENCY')
+      and s.created_at < now() - interval '24 hours'
+      and s.alert_type <> 'stale_alerts'
+    group by s.alert_type, s.severity
+  loop
     alert_type   := v_rec.a_type;
     severity     := v_rec.a_sev;
     stale_count  := v_rec.cnt;
     oldest_hours := v_rec.oldest_h;
-    RETURN NEXT;
+    return next;
 
-    IF NOT EXISTS (
-      SELECT 1 FROM public.system_alerts sa
-      WHERE sa.alert_type = 'stale_alerts'
-        AND (sa.metadata->>'source_alert_type') = v_rec.a_type
-        AND (sa.metadata->>'source_severity')   = v_rec.a_sev
-        AND sa.created_at > now() - (v_dedup_hours || ' hours')::interval
-    ) THEN
-      INSERT INTO public.system_alerts (alert_type, severity, title, description, metadata)
-      VALUES (
+    if not exists (
+      select 1 from public.system_alerts sa
+      where sa.alert_type = 'stale_alerts'
+        and (sa.metadata->>'source_alert_type') = v_rec.a_type
+        and (sa.metadata->>'source_severity')   = v_rec.a_sev
+        and sa.created_at > now() - (v_dedup_hours || ' hours')::interval
+    ) then
+      insert into public.system_alerts (alert_type, severity, title, description, metadata)
+      values (
         'stale_alerts',
         'HIGH',
-        format('[HIGH] %s alerta(s) %s/%s aberto(s) há >24h', v_rec.cnt, v_rec.a_type, v_rec.a_sev),
-        format('Há %s alertas do tipo %s (%s) sem resolução, o mais antigo com %s horas.',
+        format('[HIGH] %s alerta(s) %s/%s aberto(s) ha >24h', v_rec.cnt, v_rec.a_type, v_rec.a_sev),
+        format('Ha %s alertas do tipo %s (%s) sem resolucao, o mais antigo com %s horas.',
                v_rec.cnt, v_rec.a_type, v_rec.a_sev, v_rec.oldest_h),
         jsonb_build_object(
           'source_alert_type', v_rec.a_type,
@@ -48,9 +66,9 @@ BEGIN
           'oldest_hours',      v_rec.oldest_h
         )
       );
-    END IF;
-  END LOOP;
+    end if;
+  end loop;
 
-  RETURN;
-END;
+  return;
+end
 $function$

@@ -36,14 +36,14 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| signature_requests_contract_id_fkey | FOREIGN KEY | `FOREIGN KEY (contract_id) REFERENCES contracts(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| signature_requests_contract_id_fkey | FOREIGN KEY | `FOREIGN KEY (contract_id) REFERENCES contracts(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
 | signature_requests_document_name_check | CHECK | `CHECK (length(btrim(document_name)) > 0)` |  |  | sim |
 | signature_requests_document_type_check | CHECK | `CHECK (document_type = ANY (ARRAY['contract'::text, 'order'::text, 'quote'::text, 'other'::text]))` |  |  | sim |
 | signature_requests_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| signature_requests_requested_by_fkey | FOREIGN KEY | `FOREIGN KEY (requested_by) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| signature_requests_requested_by_fkey | FOREIGN KEY | `FOREIGN KEY (requested_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
 | signature_requests_signer_email_check | CHECK | `CHECK (POSITION(('@'::text) IN (signer_email)) > 1)` |  |  | sim |
 | signature_requests_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'signed'::text, 'rejected'::text, 'expired'::text]))` |  |  | sim |
-| signature_requests_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| signature_requests_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

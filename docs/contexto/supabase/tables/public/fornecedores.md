@@ -52,12 +52,12 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | fornecedores_avaliacao_check | CHECK | `CHECK (avaliacao >= 0::numeric AND avaliacao <= 5::numeric)` |  |  | sim |
-| fornecedores_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| fornecedores_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
+| fornecedores_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| fornecedores_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | fornecedores_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | fornecedores_status_check | CHECK | `CHECK (status = ANY (ARRAY['ativo'::text, 'inativo'::text, 'bloqueado'::text, 'pendente'::text]))` |  |  | sim |
 | fornecedores_telefone_e164_chk | CHECK | `CHECK (telefone IS NULL OR telefone ~ '^\+[1-9]\d{9,14}$'::text) NOT VALID` |  |  | não |
-| fornecedores_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID` | NO ACTION | NO ACTION | não |
+| fornecedores_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | fornecedores_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['nacional'::text, 'internacional'::text, 'local'::text]))` |  |  | sim |
 
 
@@ -65,30 +65,30 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.auction_bids | auction_bids_fornecedor_id_fkey | fornecedor_id | NO ACTION |
+| public.auction_bids | auction_bids_fornecedor_id_fkey | fornecedor_id | RESTRICT |
 | public.contact_notes | contact_notes_fornecedor_id_fkey | fornecedor_id | CASCADE |
 | public.contracts | contracts_supplier_id_fkey | supplier_id | RESTRICT |
-| public.cotacoes | cotacoes_fornecedor_id_fkey | fornecedor_id | NO ACTION |
+| public.cotacoes | cotacoes_fornecedor_id_fkey | fornecedor_id | RESTRICT |
 | public.creditos_fornecedor | creditos_fornecedor_fornecedor_id_fkey | fornecedor_id | RESTRICT |
 | public.devolucoes | devolucoes_fornecedor_id_fkey | fornecedor_id | SET NULL |
-| public.fiscal_documents | fiscal_documents_fornecedor_id_fkey | fornecedor_id | NO ACTION |
+| public.fiscal_documents | fiscal_documents_fornecedor_id_fkey | fornecedor_id | RESTRICT |
 | public.fornecedor_categorias | fornecedor_categorias_fornecedor_id_fkey | fornecedor_id | CASCADE |
 | public.licitacao_lances | licitacao_lances_fornecedor_id_fkey | fornecedor_id | CASCADE |
-| public.licitacao_propostas | licitacao_propostas_fornecedor_id_fkey | fornecedor_id | NO ACTION |
-| public.licitacoes | licitacoes_fornecedor_vencedor_id_fkey | fornecedor_vencedor_id | NO ACTION |
-| public.pagamentos | pagamentos_fornecedor_id_fkey | fornecedor_id | NO ACTION |
-| public.pedidos | pedidos_fornecedor_id_fkey | fornecedor_id | NO ACTION |
+| public.licitacao_propostas | licitacao_propostas_fornecedor_id_fkey | fornecedor_id | RESTRICT |
+| public.licitacoes | licitacoes_fornecedor_vencedor_id_fkey | fornecedor_vencedor_id | RESTRICT |
+| public.pagamentos | pagamentos_fornecedor_id_fkey | fornecedor_id | RESTRICT |
+| public.pedidos | pedidos_fornecedor_id_fkey | fornecedor_id | RESTRICT |
 | public.produto_fornecedores | produto_fornecedores_fornecedor_id_fkey | fornecedor_id | CASCADE |
-| public.produtos | produtos_fornecedor_preferencial_id_fkey | fornecedor_preferencial_id | NO ACTION |
+| public.produtos | produtos_fornecedor_preferencial_id_fkey | fornecedor_preferencial_id | RESTRICT |
 | public.punchout_catalogs | punchout_catalogs_fornecedor_id_fkey | fornecedor_id | CASCADE |
 | public.qualification_history | qualification_history_fornecedor_id_fkey | fornecedor_id | RESTRICT |
-| public.receiving_checklists | receiving_checklists_fornecedor_id_fkey | fornecedor_id | NO ACTION |
-| public.repurchase_suggestions | repurchase_suggestions_fornecedor_id_fkey | fornecedor_id | NO ACTION |
-| public.solicitacoes | solicitacoes_fornecedor_id_fkey | fornecedor_id | NO ACTION |
-| public.sourcing_awards | sourcing_awards_fornecedor_id_fkey | fornecedor_id | NO ACTION |
-| public.sourcing_invitations | sourcing_invitations_fornecedor_id_fkey | fornecedor_id | NO ACTION |
-| public.sourcing_responses | sourcing_responses_fornecedor_id_fkey | fornecedor_id | NO ACTION |
-| public.supplier_bonifications | supplier_bonifications_fornecedor_id_fkey | fornecedor_id | NO ACTION |
+| public.receiving_checklists | receiving_checklists_fornecedor_id_fkey | fornecedor_id | RESTRICT |
+| public.repurchase_suggestions | repurchase_suggestions_fornecedor_id_fkey | fornecedor_id | RESTRICT |
+| public.solicitacoes | solicitacoes_fornecedor_id_fkey | fornecedor_id | RESTRICT |
+| public.sourcing_awards | sourcing_awards_fornecedor_id_fkey | fornecedor_id | RESTRICT |
+| public.sourcing_invitations | sourcing_invitations_fornecedor_id_fkey | fornecedor_id | RESTRICT |
+| public.sourcing_responses | sourcing_responses_fornecedor_id_fkey | fornecedor_id | RESTRICT |
+| public.supplier_bonifications | supplier_bonifications_fornecedor_id_fkey | fornecedor_id | RESTRICT |
 | public.supplier_documents | supplier_documents_fornecedor_id_fkey | fornecedor_id | RESTRICT |
 | public.supplier_qualification_scores | supplier_qualification_scores_fornecedor_id_fkey | fornecedor_id | CASCADE |
 

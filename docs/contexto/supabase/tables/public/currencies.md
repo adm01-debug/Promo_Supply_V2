@@ -35,12 +35,12 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.contracts | contracts_currency_fkey | currency | NO ACTION |
-| public.cotacoes | cotacoes_currency_fkey | currency | NO ACTION |
-| public.exchange_rates | exchange_rates_base_currency_fkey | base_currency | NO ACTION |
-| public.exchange_rates | exchange_rates_quote_currency_fkey | quote_currency | NO ACTION |
-| public.pedidos | pedidos_currency_fkey | currency | NO ACTION |
-| public.tenants | tenants_default_currency_fkey | default_currency | NO ACTION |
+| public.contracts | contracts_currency_fkey | currency | RESTRICT |
+| public.cotacoes | cotacoes_currency_fkey | currency | RESTRICT |
+| public.exchange_rates | exchange_rates_base_currency_fkey | base_currency | RESTRICT |
+| public.exchange_rates | exchange_rates_quote_currency_fkey | quote_currency | RESTRICT |
+| public.pedidos | pedidos_currency_fkey | currency | RESTRICT |
+| public.tenants | tenants_default_currency_fkey | default_currency | RESTRICT |
 
 
 ## Índices

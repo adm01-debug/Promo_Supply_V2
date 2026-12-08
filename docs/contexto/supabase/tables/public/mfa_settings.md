@@ -31,7 +31,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | mfa_settings_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| mfa_settings_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| mfa_settings_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | mfa_settings_user_id_key | UNIQUE | `UNIQUE (user_id)` |  |  | sim |
 
 

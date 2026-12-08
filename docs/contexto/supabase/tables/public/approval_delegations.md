@@ -35,12 +35,12 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| approval_delegations_delegado_id_fkey | FOREIGN KEY | `FOREIGN KEY (delegado_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| approval_delegations_delegante_id_fkey | FOREIGN KEY | `FOREIGN KEY (delegante_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| approval_delegations_delegado_id_fkey | FOREIGN KEY | `FOREIGN KEY (delegado_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| approval_delegations_delegante_id_fkey | FOREIGN KEY | `FOREIGN KEY (delegante_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | approval_delegations_no_overlap | EXCLUDE | `EXCLUDE USING gist (delegante_id WITH =, tenant_id WITH =, tstzrange(data_inicio, data_fim, '[)'::text) WITH &&) WHERE (ativo = true)` |  |  | sim |
-| approval_delegations_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
+| approval_delegations_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | approval_delegations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| approval_delegations_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| approval_delegations_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | approval_delegations_valid_range | CHECK | `CHECK (data_fim > data_inicio)` |  |  | sim |
 
 
@@ -48,7 +48,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.approval_steps | approval_steps_delegacao_id_fkey | delegacao_id | NO ACTION |
+| public.approval_steps | approval_steps_delegacao_id_fkey | delegacao_id | RESTRICT |
 
 
 ## Índices

@@ -35,7 +35,7 @@
 |---|---|---|---|---|---|
 | sso_configurations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | sso_configurations_protocol_check | CHECK | `CHECK (protocol = ANY (ARRAY['saml'::text, 'oidc'::text]))` |  |  | sim |
-| sso_configurations_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| sso_configurations_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | sso_configurations_tenant_id_protocol_key | UNIQUE | `UNIQUE (tenant_id, protocol)` |  |  | sim |
 
 

@@ -33,14 +33,14 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| sourcing_response_items_lot_id_fkey | FOREIGN KEY | `FOREIGN KEY (lot_id) REFERENCES sourcing_event_lots(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| sourcing_response_items_lot_id_fkey | FOREIGN KEY | `FOREIGN KEY (lot_id) REFERENCES sourcing_event_lots(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | sourcing_response_items_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | sourcing_response_items_prazo_nonneg | CHECK | `CHECK (prazo_dias IS NULL OR prazo_dias >= 0)` |  |  | sim |
 | sourcing_response_items_preco_total_nonneg | CHECK | `CHECK (preco_total >= 0::numeric)` |  |  | sim |
 | sourcing_response_items_preco_unitario_nonneg | CHECK | `CHECK (preco_unitario >= 0::numeric)` |  |  | sim |
-| sourcing_response_items_response_id_fkey | FOREIGN KEY | `FOREIGN KEY (response_id) REFERENCES sourcing_responses(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| sourcing_response_items_response_id_fkey | FOREIGN KEY | `FOREIGN KEY (response_id) REFERENCES sourcing_responses(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | sourcing_response_items_response_id_lot_id_key | UNIQUE | `UNIQUE (response_id, lot_id)` |  |  | sim |
-| sourcing_response_items_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_response_items_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | sourcing_response_items_validade_nonneg | CHECK | `CHECK (validade_dias IS NULL OR validade_dias >= 0)` |  |  | sim |
 
 

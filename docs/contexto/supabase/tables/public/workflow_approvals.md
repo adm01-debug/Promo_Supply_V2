@@ -32,11 +32,11 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| workflow_approvals_approver_id_fkey | FOREIGN KEY | `FOREIGN KEY (approver_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| workflow_approvals_instance_id_fkey | FOREIGN KEY | `FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| workflow_approvals_node_id_fkey | FOREIGN KEY | `FOREIGN KEY (node_id) REFERENCES workflow_nodes(id)` | NO ACTION | NO ACTION | sim |
+| workflow_approvals_approver_id_fkey | FOREIGN KEY | `FOREIGN KEY (approver_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| workflow_approvals_instance_id_fkey | FOREIGN KEY | `FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| workflow_approvals_node_id_fkey | FOREIGN KEY | `FOREIGN KEY (node_id) REFERENCES workflow_nodes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | workflow_approvals_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| workflow_approvals_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| workflow_approvals_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

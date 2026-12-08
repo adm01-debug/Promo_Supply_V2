@@ -30,18 +30,18 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | unspsc_codes_level_check | CHECK | `CHECK (level >= 1 AND level <= 4)` |  |  | sim |
-| unspsc_codes_parent_code_fkey | FOREIGN KEY | `FOREIGN KEY (parent_code) REFERENCES unspsc_codes(code)` | NO ACTION | NO ACTION | sim |
+| unspsc_codes_parent_code_fkey | FOREIGN KEY | `FOREIGN KEY (parent_code) REFERENCES unspsc_codes(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | unspsc_codes_pkey | PRIMARY KEY | `PRIMARY KEY (code)` |  |  | sim |
-| unspsc_codes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID` | NO ACTION | NO ACTION | não |
+| unspsc_codes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
 
 
 ## Referenciada por (FKs de outras tabelas)
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.categorias | categorias_codigo_unspsc_fkey | codigo_unspsc | NO ACTION |
-| public.pedido_itens | pedido_itens_unspsc_code_fkey | unspsc_code | NO ACTION |
-| public.unspsc_codes | unspsc_codes_parent_code_fkey | parent_code | NO ACTION |
+| public.categorias | categorias_codigo_unspsc_fkey | codigo_unspsc | RESTRICT |
+| public.pedido_itens | pedido_itens_unspsc_code_fkey | unspsc_code | RESTRICT |
+| public.unspsc_codes | unspsc_codes_parent_code_fkey | parent_code | RESTRICT |
 
 
 ## Índices

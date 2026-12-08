@@ -39,11 +39,11 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| supplier_documents_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
+| supplier_documents_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | supplier_documents_fornecedor_id_requirement_id_key | UNIQUE | `UNIQUE (fornecedor_id, requirement_id)` |  |  | sim |
 | supplier_documents_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| supplier_documents_requirement_id_fkey | FOREIGN KEY | `FOREIGN KEY (requirement_id) REFERENCES qualification_requirements(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| supplier_documents_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| supplier_documents_requirement_id_fkey | FOREIGN KEY | `FOREIGN KEY (requirement_id) REFERENCES qualification_requirements(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| supplier_documents_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

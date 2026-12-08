@@ -33,10 +33,10 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| estoque_movimentacoes_estoque_id_fkey | FOREIGN KEY | `FOREIGN KEY (estoque_id) REFERENCES estoque(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| estoque_movimentacoes_estoque_id_fkey | FOREIGN KEY | `FOREIGN KEY (estoque_id) REFERENCES estoque(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | estoque_movimentacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | estoque_movimentacoes_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['entrada'::text, 'saida'::text, 'ajuste'::text, 'transferencia'::text, 'reserva'::text]))` |  |  | sim |
-| estoque_movimentacoes_usuario_id_fkey | FOREIGN KEY | `FOREIGN KEY (usuario_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| estoque_movimentacoes_usuario_id_fkey | FOREIGN KEY | `FOREIGN KEY (usuario_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

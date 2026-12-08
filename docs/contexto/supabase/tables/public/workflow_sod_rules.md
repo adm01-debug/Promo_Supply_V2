@@ -32,7 +32,7 @@
 |---|---|---|---|---|---|
 | workflow_sod_rules_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | workflow_sod_rules_severity_check | CHECK | `CHECK (severity = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'critical'::text]))` |  |  | sim |
-| workflow_sod_rules_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
+| workflow_sod_rules_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID` | CASCADE | CASCADE | não |
 
 
 ## Índices

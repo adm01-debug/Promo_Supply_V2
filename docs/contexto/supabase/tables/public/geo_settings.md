@@ -29,7 +29,7 @@
 |---|---|---|---|---|---|
 | geo_settings_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | geo_settings_restriction_mode_check | CHECK | `CHECK (restriction_mode = ANY (ARRAY['whitelist'::text, 'blacklist'::text]))` |  |  | sim |
-| geo_settings_updated_by_fkey | FOREIGN KEY | `FOREIGN KEY (updated_by) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| geo_settings_updated_by_fkey | FOREIGN KEY | `FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

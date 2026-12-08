@@ -45,8 +45,8 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | tenants_cnpj_valid | CHECK | `CHECK (cnpj IS NULL OR is_valid_cnpj(cnpj)) NOT VALID` |  |  | não |
-| tenants_default_currency_fkey | FOREIGN KEY | `FOREIGN KEY (default_currency) REFERENCES currencies(code)` | NO ACTION | NO ACTION | sim |
-| tenants_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
+| tenants_default_currency_fkey | FOREIGN KEY | `FOREIGN KEY (default_currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| tenants_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
 | tenants_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | tenants_slug_key | UNIQUE | `UNIQUE (slug)` |  |  | sim |
 
@@ -55,85 +55,85 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.active_sessions | active_sessions_tenant_id_fkey | tenant_id | NO ACTION |
-| public.approval_delegations | approval_delegations_tenant_id_fkey | tenant_id | NO ACTION |
-| public.approval_hierarchy | approval_hierarchy_tenant_id_fkey | tenant_id | NO ACTION |
-| public.approval_history | approval_history_tenant_id_fkey | tenant_id | NO ACTION |
-| public.approval_rules | approval_rules_tenant_id_fkey | tenant_id | NO ACTION |
-| public.approval_steps | approval_steps_tenant_id_fkey | tenant_id | NO ACTION |
-| public.approval_workflows | approval_workflows_tenant_id_fkey | tenant_id | NO ACTION |
-| public.auction_bids | auction_bids_tenant_id_fkey | tenant_id | NO ACTION |
-| public.audit_logs | audit_logs_tenant_id_fkey | tenant_id | NO ACTION |
-| public.budget_transactions | budget_transactions_tenant_id_fkey | tenant_id | NO ACTION |
-| public.categorias | categorias_tenant_id_fkey | tenant_id | NO ACTION |
-| public.category_strategies | category_strategies_tenant_id_fkey | tenant_id | NO ACTION |
-| public.contact_notes | contact_notes_tenant_id_fkey | tenant_id | NO ACTION |
-| public.contract_documents | contract_documents_tenant_id_fkey | tenant_id | NO ACTION |
-| public.contract_history | contract_history_tenant_id_fkey | tenant_id | NO ACTION |
-| public.contract_items | contract_items_tenant_id_fkey | tenant_id | NO ACTION |
-| public.contract_penalties | contract_penalties_tenant_id_fkey | tenant_id | NO ACTION |
-| public.contracts | contracts_tenant_id_fkey | tenant_id | NO ACTION |
-| public.cost_centers | cost_centers_tenant_id_fkey | tenant_id | NO ACTION |
-| public.cotacoes | cotacoes_tenant_id_fkey | tenant_id | NO ACTION |
-| public.creditos_fornecedor | creditos_fornecedor_tenant_id_fkey | tenant_id | NO ACTION |
-| public.department_budgets | department_budgets_tenant_id_fkey | tenant_id | NO ACTION |
-| public.devolucao_itens | devolucao_itens_tenant_id_fkey | tenant_id | NO ACTION |
-| public.devolucoes | devolucoes_tenant_id_fkey | tenant_id | NO ACTION |
+| public.active_sessions | active_sessions_tenant_id_fkey | tenant_id | RESTRICT |
+| public.approval_delegations | approval_delegations_tenant_id_fkey | tenant_id | RESTRICT |
+| public.approval_hierarchy | approval_hierarchy_tenant_id_fkey | tenant_id | RESTRICT |
+| public.approval_history | approval_history_tenant_id_fkey | tenant_id | RESTRICT |
+| public.approval_rules | approval_rules_tenant_id_fkey | tenant_id | RESTRICT |
+| public.approval_steps | approval_steps_tenant_id_fkey | tenant_id | RESTRICT |
+| public.approval_workflows | approval_workflows_tenant_id_fkey | tenant_id | RESTRICT |
+| public.auction_bids | auction_bids_tenant_id_fkey | tenant_id | RESTRICT |
+| public.audit_logs | audit_logs_tenant_id_fkey | tenant_id | RESTRICT |
+| public.budget_transactions | budget_transactions_tenant_id_fkey | tenant_id | RESTRICT |
+| public.categorias | categorias_tenant_id_fkey | tenant_id | RESTRICT |
+| public.category_strategies | category_strategies_tenant_id_fkey | tenant_id | RESTRICT |
+| public.contact_notes | contact_notes_tenant_id_fkey | tenant_id | RESTRICT |
+| public.contract_documents | contract_documents_tenant_id_fkey | tenant_id | RESTRICT |
+| public.contract_history | contract_history_tenant_id_fkey | tenant_id | RESTRICT |
+| public.contract_items | contract_items_tenant_id_fkey | tenant_id | RESTRICT |
+| public.contract_penalties | contract_penalties_tenant_id_fkey | tenant_id | RESTRICT |
+| public.contracts | contracts_tenant_id_fkey | tenant_id | RESTRICT |
+| public.cost_centers | cost_centers_tenant_id_fkey | tenant_id | RESTRICT |
+| public.cotacoes | cotacoes_tenant_id_fkey | tenant_id | RESTRICT |
+| public.creditos_fornecedor | creditos_fornecedor_tenant_id_fkey | tenant_id | RESTRICT |
+| public.department_budgets | department_budgets_tenant_id_fkey | tenant_id | RESTRICT |
+| public.devolucao_itens | devolucao_itens_tenant_id_fkey | tenant_id | RESTRICT |
+| public.devolucoes | devolucoes_tenant_id_fkey | tenant_id | RESTRICT |
 | public.erp_connections | erp_connections_tenant_id_fkey | tenant_id | CASCADE |
 | public.erp_sync_log | erp_sync_log_tenant_id_fkey | tenant_id | CASCADE |
-| public.fiscal_documents | fiscal_documents_tenant_id_fkey | tenant_id | NO ACTION |
-| public.fiscal_events | fiscal_events_tenant_id_fkey | tenant_id | NO ACTION |
-| public.fornecedores | fornecedores_tenant_id_fkey | tenant_id | NO ACTION |
-| public.licitacao_lances | licitacao_lances_tenant_id_fkey | tenant_id | NO ACTION |
-| public.licitacao_propostas | licitacao_propostas_tenant_id_fkey | tenant_id | NO ACTION |
-| public.licitacoes | licitacoes_tenant_id_fkey | tenant_id | NO ACTION |
-| public.notifications | notifications_tenant_id_fkey | tenant_id | NO ACTION |
-| public.order_contracts | order_contracts_tenant_id_fkey | tenant_id | NO ACTION |
-| public.pagamentos | pagamentos_tenant_id_fkey | tenant_id | NO ACTION |
-| public.payment_history | payment_history_tenant_id_fkey | tenant_id | NO ACTION |
-| public.pedido_itens | pedido_itens_tenant_id_fkey | tenant_id | NO ACTION |
-| public.pedidos | pedidos_tenant_id_fkey | tenant_id | NO ACTION |
-| public.penalty_escalation_config | penalty_escalation_config_tenant_id_fkey | tenant_id | NO ACTION |
-| public.produtos | produtos_tenant_id_fkey | tenant_id | NO ACTION |
+| public.fiscal_documents | fiscal_documents_tenant_id_fkey | tenant_id | RESTRICT |
+| public.fiscal_events | fiscal_events_tenant_id_fkey | tenant_id | RESTRICT |
+| public.fornecedores | fornecedores_tenant_id_fkey | tenant_id | RESTRICT |
+| public.licitacao_lances | licitacao_lances_tenant_id_fkey | tenant_id | RESTRICT |
+| public.licitacao_propostas | licitacao_propostas_tenant_id_fkey | tenant_id | RESTRICT |
+| public.licitacoes | licitacoes_tenant_id_fkey | tenant_id | RESTRICT |
+| public.notifications | notifications_tenant_id_fkey | tenant_id | RESTRICT |
+| public.order_contracts | order_contracts_tenant_id_fkey | tenant_id | RESTRICT |
+| public.pagamentos | pagamentos_tenant_id_fkey | tenant_id | RESTRICT |
+| public.payment_history | payment_history_tenant_id_fkey | tenant_id | RESTRICT |
+| public.pedido_itens | pedido_itens_tenant_id_fkey | tenant_id | RESTRICT |
+| public.pedidos | pedidos_tenant_id_fkey | tenant_id | RESTRICT |
+| public.penalty_escalation_config | penalty_escalation_config_tenant_id_fkey | tenant_id | RESTRICT |
+| public.produtos | produtos_tenant_id_fkey | tenant_id | RESTRICT |
 | public.profiles | profiles_empresa_default_id_fkey | empresa_default_id | SET NULL |
-| public.profiles | profiles_tenant_id_fkey | tenant_id | NO ACTION |
+| public.profiles | profiles_tenant_id_fkey | tenant_id | RESTRICT |
 | public.punchout_catalogs | punchout_catalogs_tenant_id_fkey | tenant_id | CASCADE |
 | public.punchout_sessions | punchout_sessions_tenant_id_fkey | tenant_id | CASCADE |
-| public.receiving_checklists | receiving_checklists_tenant_id_fkey | tenant_id | NO ACTION |
-| public.repurchase_suggestions | repurchase_suggestions_tenant_id_fkey | tenant_id | NO ACTION |
-| public.savings_tracker | savings_tracker_tenant_id_fkey | tenant_id | NO ACTION |
+| public.receiving_checklists | receiving_checklists_tenant_id_fkey | tenant_id | RESTRICT |
+| public.repurchase_suggestions | repurchase_suggestions_tenant_id_fkey | tenant_id | RESTRICT |
+| public.savings_tracker | savings_tracker_tenant_id_fkey | tenant_id | RESTRICT |
 | public.scim_provisioning_log | scim_provisioning_log_tenant_id_fkey | tenant_id | CASCADE |
 | public.signature_records | signature_records_tenant_id_fkey | tenant_id | CASCADE |
 | public.signature_requests | signature_requests_tenant_id_fkey | tenant_id | CASCADE |
-| public.solicitacoes | solicitacoes_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_awards | sourcing_awards_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_event_criteria | sourcing_event_criteria_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_event_lots | sourcing_event_lots_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_event_questions | sourcing_event_questions_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_events | sourcing_events_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_invitations | sourcing_invitations_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_pipeline | sourcing_pipeline_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_projects | sourcing_projects_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_response_answers | sourcing_response_answers_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_response_items | sourcing_response_items_tenant_id_fkey | tenant_id | NO ACTION |
-| public.sourcing_responses | sourcing_responses_tenant_id_fkey | tenant_id | NO ACTION |
-| public.spend_forecasts | spend_forecasts_tenant_id_fkey | tenant_id | NO ACTION |
+| public.solicitacoes | solicitacoes_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_awards | sourcing_awards_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_event_criteria | sourcing_event_criteria_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_event_lots | sourcing_event_lots_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_event_questions | sourcing_event_questions_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_events | sourcing_events_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_invitations | sourcing_invitations_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_pipeline | sourcing_pipeline_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_projects | sourcing_projects_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_response_answers | sourcing_response_answers_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_response_items | sourcing_response_items_tenant_id_fkey | tenant_id | RESTRICT |
+| public.sourcing_responses | sourcing_responses_tenant_id_fkey | tenant_id | RESTRICT |
+| public.spend_forecasts | spend_forecasts_tenant_id_fkey | tenant_id | RESTRICT |
 | public.spot_pedidos | spot_pedidos_tenant_id_fkey | tenant_id | RESTRICT |
 | public.sso_configurations | sso_configurations_tenant_id_fkey | tenant_id | CASCADE |
-| public.supplier_bonifications | supplier_bonifications_tenant_id_fkey | tenant_id | NO ACTION |
-| public.supplier_documents | supplier_documents_tenant_id_fkey | tenant_id | NO ACTION |
-| public.supplier_qualification_scores | supplier_qualification_scores_tenant_id_fkey | tenant_id | NO ACTION |
-| public.unspsc_codes | unspsc_codes_tenant_id_fkey | tenant_id | NO ACTION |
+| public.supplier_bonifications | supplier_bonifications_tenant_id_fkey | tenant_id | RESTRICT |
+| public.supplier_documents | supplier_documents_tenant_id_fkey | tenant_id | RESTRICT |
+| public.supplier_qualification_scores | supplier_qualification_scores_tenant_id_fkey | tenant_id | RESTRICT |
+| public.unspsc_codes | unspsc_codes_tenant_id_fkey | tenant_id | RESTRICT |
 | public.user_tenants | user_tenants_tenant_id_fkey | tenant_id | CASCADE |
-| public.workflow_approvals | workflow_approvals_tenant_id_fkey | tenant_id | NO ACTION |
+| public.workflow_approvals | workflow_approvals_tenant_id_fkey | tenant_id | RESTRICT |
 | public.workflow_audit_log | workflow_audit_log_tenant_id_fkey | tenant_id | CASCADE |
-| public.workflow_edges | workflow_edges_tenant_id_fkey | tenant_id | NO ACTION |
-| public.workflow_instances | workflow_instances_tenant_id_fkey | tenant_id | NO ACTION |
-| public.workflow_logs | workflow_logs_tenant_id_fkey | tenant_id | NO ACTION |
-| public.workflow_nodes | workflow_nodes_tenant_id_fkey | tenant_id | NO ACTION |
+| public.workflow_edges | workflow_edges_tenant_id_fkey | tenant_id | RESTRICT |
+| public.workflow_instances | workflow_instances_tenant_id_fkey | tenant_id | RESTRICT |
+| public.workflow_logs | workflow_logs_tenant_id_fkey | tenant_id | RESTRICT |
+| public.workflow_nodes | workflow_nodes_tenant_id_fkey | tenant_id | RESTRICT |
 | public.workflow_sod_rules | workflow_sod_rules_tenant_id_fkey | tenant_id | CASCADE |
 | public.workflow_tasks | workflow_tasks_tenant_id_fkey | tenant_id | CASCADE |
-| public.workflow_templates | workflow_templates_tenant_id_fkey | tenant_id | NO ACTION |
+| public.workflow_templates | workflow_templates_tenant_id_fkey | tenant_id | RESTRICT |
 
 
 ## Índices

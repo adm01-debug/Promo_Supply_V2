@@ -37,14 +37,14 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| approval_steps_aprovador_efetivo_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_efetivo_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| approval_steps_aprovador_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
-| approval_steps_delegacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (delegacao_id) REFERENCES approval_delegations(id)` | NO ACTION | NO ACTION | sim |
-| approval_steps_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
+| approval_steps_aprovador_efetivo_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_efetivo_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| approval_steps_aprovador_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| approval_steps_delegacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (delegacao_id) REFERENCES approval_delegations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| approval_steps_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | approval_steps_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | approval_steps_status_check | CHECK | `CHECK (status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'skipped'::text]))` |  |  | sim |
-| approval_steps_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
-| approval_steps_workflow_id_fkey | FOREIGN KEY | `FOREIGN KEY (workflow_id) REFERENCES approval_workflows(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| approval_steps_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| approval_steps_workflow_id_fkey | FOREIGN KEY | `FOREIGN KEY (workflow_id) REFERENCES approval_workflows(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

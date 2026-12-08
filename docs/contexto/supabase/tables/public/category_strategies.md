@@ -34,13 +34,13 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| category_strategies_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| category_strategies_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | category_strategies_kraljic_quadrant_check | CHECK | `CHECK (kraljic_quadrant = ANY (ARRAY['strategic'::text, 'leverage'::text, 'bottleneck'::text, 'routine'::text]))` |  |  | sim |
-| category_strategies_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
+| category_strategies_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | category_strategies_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | category_strategies_risk_level_check | CHECK | `CHECK (risk_level = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'critical'::text]))` |  |  | sim |
 | category_strategies_spend_impact_check | CHECK | `CHECK (spend_impact = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text]))` |  |  | sim |
-| category_strategies_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| category_strategies_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

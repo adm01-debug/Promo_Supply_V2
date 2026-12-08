@@ -29,9 +29,9 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| budget_audit_logs_budget_id_fkey | FOREIGN KEY | `FOREIGN KEY (budget_id) REFERENCES department_budgets(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| budget_audit_logs_budget_id_fkey | FOREIGN KEY | `FOREIGN KEY (budget_id) REFERENCES department_budgets(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | budget_audit_logs_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| budget_audit_logs_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| budget_audit_logs_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

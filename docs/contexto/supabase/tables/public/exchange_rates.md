@@ -29,10 +29,10 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| exchange_rates_base_currency_fkey | FOREIGN KEY | `FOREIGN KEY (base_currency) REFERENCES currencies(code) NOT VALID` | NO ACTION | NO ACTION | não |
+| exchange_rates_base_currency_fkey | FOREIGN KEY | `FOREIGN KEY (base_currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
 | exchange_rates_base_currency_quote_currency_rate_date_sourc_key | UNIQUE | `UNIQUE (base_currency, quote_currency, rate_date, source)` |  |  | sim |
 | exchange_rates_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| exchange_rates_quote_currency_fkey | FOREIGN KEY | `FOREIGN KEY (quote_currency) REFERENCES currencies(code) NOT VALID` | NO ACTION | NO ACTION | não |
+| exchange_rates_quote_currency_fkey | FOREIGN KEY | `FOREIGN KEY (quote_currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
 
 
 ## Índices

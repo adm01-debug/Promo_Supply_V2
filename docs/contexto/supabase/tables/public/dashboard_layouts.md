@@ -30,7 +30,7 @@
 |---|---|---|---|---|---|
 | dashboard_layouts_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | dashboard_layouts_user_id_dashboard_id_key | UNIQUE | `UNIQUE (user_id, dashboard_id)` |  |  | sim |
-| dashboard_layouts_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| dashboard_layouts_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Índices

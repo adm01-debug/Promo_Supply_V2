@@ -44,14 +44,14 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | sourcing_events_budget_nonneg | CHECK | `CHECK (budget_estimate IS NULL OR budget_estimate >= 0::numeric)` |  |  | sim |
-| sourcing_events_category_id_fkey | FOREIGN KEY | `FOREIGN KEY (category_id) REFERENCES categorias(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_events_category_id_fkey | FOREIGN KEY | `FOREIGN KEY (category_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | sourcing_events_currency_iso | CHECK | `CHECK (currency ~ '^[A-Z]{3}$'::text) NOT VALID` |  |  | não |
 | sourcing_events_dates_order | CHECK | `CHECK ((starts_at IS NULL OR closes_at > starts_at) AND (evaluation_deadline IS NULL OR evaluation_deadline >= closes_at) AND (award_deadline IS NULL OR evaluation_deadline IS NULL OR award_deadline >= evaluation_deadline)) NOT VALID` |  |  | não |
 | sourcing_events_numero_key | UNIQUE | `UNIQUE (numero)` |  |  | sim |
-| sourcing_events_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id)` | NO ACTION | NO ACTION | sim |
-| sourcing_events_owner_id_fkey | FOREIGN KEY | `FOREIGN KEY (owner_id) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_events_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| sourcing_events_owner_id_fkey | FOREIGN KEY | `FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | sourcing_events_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| sourcing_events_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| sourcing_events_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

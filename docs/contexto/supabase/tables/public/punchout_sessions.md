@@ -36,12 +36,12 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | punchout_sessions_buyer_cookie_key | UNIQUE | `UNIQUE (buyer_cookie)` |  |  | sim |
-| punchout_sessions_catalog_id_fkey | FOREIGN KEY | `FOREIGN KEY (catalog_id) REFERENCES punchout_catalogs(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| punchout_sessions_created_solicitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (created_solicitacao_id) REFERENCES solicitacoes(id)` | NO ACTION | NO ACTION | sim |
+| punchout_sessions_catalog_id_fkey | FOREIGN KEY | `FOREIGN KEY (catalog_id) REFERENCES punchout_catalogs(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| punchout_sessions_created_solicitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (created_solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | punchout_sessions_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | punchout_sessions_status_check | CHECK | `CHECK (status = ANY (ARRAY['opened'::text, 'completed'::text, 'cancelled'::text, 'error'::text]))` |  |  | sim |
-| punchout_sessions_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
-| punchout_sessions_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| punchout_sessions_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
+| punchout_sessions_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Índices

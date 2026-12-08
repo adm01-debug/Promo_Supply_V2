@@ -33,7 +33,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | workflow_templates_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| workflow_templates_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) NOT VALID` | NO ACTION | NO ACTION | não |
+| workflow_templates_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -41,7 +41,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.workflow_edges | workflow_edges_template_id_fkey | template_id | CASCADE |
-| public.workflow_instances | workflow_instances_template_id_fkey | template_id | NO ACTION |
+| public.workflow_instances | workflow_instances_template_id_fkey | template_id | RESTRICT |
 | public.workflow_nodes | workflow_nodes_template_id_fkey | template_id | CASCADE |
 
 

@@ -32,7 +32,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | user_tour_preferences_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| user_tour_preferences_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
+| user_tour_preferences_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID` | CASCADE | CASCADE | não |
 | user_tour_preferences_user_id_tour_key_key | UNIQUE | `UNIQUE (user_id, tour_key)` |  |  | sim |
 
 

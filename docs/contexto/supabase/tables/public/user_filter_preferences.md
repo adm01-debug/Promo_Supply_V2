@@ -29,7 +29,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | user_filter_preferences_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| user_filter_preferences_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| user_filter_preferences_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | user_filter_preferences_user_id_scope_key | UNIQUE | `UNIQUE (user_id, scope)` |  |  | sim |
 
 

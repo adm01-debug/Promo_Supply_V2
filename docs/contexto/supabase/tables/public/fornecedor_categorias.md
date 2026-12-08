@@ -27,9 +27,9 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| fornecedor_categorias_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| fornecedor_categorias_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | fornecedor_categorias_fornecedor_id_categoria_id_key | UNIQUE | `UNIQUE (fornecedor_id, categoria_id)` |  |  | sim |
-| fornecedor_categorias_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| fornecedor_categorias_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | fornecedor_categorias_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
