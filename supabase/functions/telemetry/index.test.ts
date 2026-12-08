@@ -72,22 +72,55 @@ if (!HAS_QA_CREDS) {
 }
 
 async function signIn(): Promise<string | null> {
-  const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
-    method: "POST",
-    headers: baseHeaders,
-    body: JSON.stringify({ email: QA_EMAIL, password: QA_PASSWORD }),
-  });
-  const body = await res.json().catch(() => null);
-  if (!res.ok || !body?.access_token) return null;
-  return body.access_token as string;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+      method: "POST",
+      headers: baseHeaders,
+      body: JSON.stringify({ email: QA_EMAIL, password: QA_PASSWORD }),
+      signal: AbortSignal.timeout(TIMEOUT_CHAMADA_MS),
+    });
+    const body = await res.json().catch(() => null);
+    if (!res.ok || !body?.access_token) return null;
+    return body.access_token as string;
+  } catch {
+    return null;
+  }
 }
+
+// Gateways do Supabase devolvem 503/504 e chegam a segurar a conexao enquanto a edge
+// esta' em cold start logo depois de um deploy -- isso nao e' resposta da funcao.
+// Repetir com espera curta separa infra fora do ar de regressao de codigo: 401 continua
+// sendo 401, nao passou a ser aceito.
+const TENTATIVAS_POST = 3;
+const ESPERA_ENTRE_TENTATIVAS_MS = 2000;
+const TIMEOUT_CHAMADA_MS = 20_000;
 
 async function post(token: string | null, payload: unknown) {
   const headers: Record<string, string> = { ...baseHeaders };
   if (token) headers["Authorization"] = `Bearer ${token}`;
-  const res = await fetch(FN_URL, { method: "POST", headers, body: JSON.stringify(payload) });
-  const body = await res.json().catch(() => ({}));
-  return { status: res.status, body };
+  let ultimo: { status: number; body: Record<string, unknown> } = { status: 0, body: {} };
+  for (let tentativa = 1; tentativa <= TENTATIVAS_POST; tentativa++) {
+    let res: Response;
+    try {
+      res = await fetch(FN_URL, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(TIMEOUT_CHAMADA_MS),
+      });
+    } catch (erro) {
+      if (tentativa === TENTATIVAS_POST) throw erro;
+      await new Promise((r) => setTimeout(r, ESPERA_ENTRE_TENTATIVAS_MS));
+      continue;
+    }
+    const body = await res.json().catch(() => ({}));
+    ultimo = { status: res.status, body };
+    if (res.status < 500) return ultimo;
+    if (tentativa < TENTATIVAS_POST) {
+      await new Promise((r) => setTimeout(r, ESPERA_ENTRE_TENTATIVAS_MS));
+    }
+  }
+  return ultimo;
 }
 
 Deno.test({
