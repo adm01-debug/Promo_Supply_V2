@@ -34,6 +34,12 @@
 --    nenhuma das 87 e DEFERRABLE (a prova abaixo reprova se aparecer alguma), e
 --    ON UPDATE CASCADE so age se a PK do pai mudar, o que nao acontece com UUID gerado.
 --    O SQL de cada linha vem do proprio scanner, com o comentario do porquê.
+--    Orfao pre-existente: o ADD CONSTRAINT valida os dados na hora e aborta tudo
+--    se houver linha orfa (foi o que aconteceu no primeiro apply -- unspsc_codes
+--    tinha tenant_id inexistente). Nesse caso a constraint entra como NOT VALID:
+--    a politica passa a valer para toda escrita nova e o alerta fecha, mas o
+--    historico orfao NAO e' apagado nem alterado aqui -- limpar o dado e' decisao
+--    do dono, tabela por tabela.
 --
 -- Idempotente: NOT EXISTS no insert, DELETE por assinatura, e o ALTER TABLE le a lista
 -- viva (depois da primeira rodada o scanner nao devolve mais HIGH).
@@ -83,6 +89,8 @@ declare
   r            record;
   v_deferrable integer;
   v_aplicadas  integer := 0;
+  v_nao_validada integer := 0;
+  v_sql_nv     text;
   v_rastro     jsonb := '[]'::jsonb;
 begin
   select count(*) into v_deferrable
@@ -101,8 +109,21 @@ begin
   end if;
 
   for r in select * from public.scan_fk_without_cascade_listar() where severity = 'HIGH' loop
-    execute r.suggested_sql;
-    v_aplicadas := v_aplicadas + 1;
+    begin
+      execute r.suggested_sql;
+      v_aplicadas := v_aplicadas + 1;
+    exception when foreign_key_violation then
+      -- Linha orfa pre-existente. ADD CONSTRAINT valida os dados na hora; com
+      -- NOT VALID o Postgres aceita a politica sem validar, e toda insercao
+      -- nova ja passa a ser checada. O orfao NAO e' apagado nem alterado:
+      -- resolver o dado em si e' outra decisao, com o dono, tabela por tabela.
+      -- (o suggested_sql vem com comentario no fim, entao a marca entra antes
+      -- do primeiro ponto-e-virgula, nao no fim do texto)
+      v_sql_nv := overlay(r.suggested_sql placing ' NOT VALID' from position(';' in r.suggested_sql) for 0);
+      execute v_sql_nv;
+      v_nao_validada := v_nao_validada + 1;
+      raise warning 'FK % de %.% NAO VALIDADA: %', r.constraint_name, r.child_table, r.parent, sqlerrm;
+    end;
     -- Rastro para a reversao: sem a lista, reverter seria adivinhacao.
     v_rastro := v_rastro || jsonb_build_object(
       'child_table', r.child_table,
@@ -112,7 +133,7 @@ begin
   end loop;
 
   perform set_config('app.fk_pai_raiz_aplicadas', v_rastro::text, false);
-  raise notice 'FK de pai raiz com politica explicita: % constraint(s)', v_aplicadas;
+  raise notice 'FK de pai raiz com politica explicita: % constraint(s); % NAO VALIDADA(s) por orfao pre-existente', v_aplicadas, v_nao_validada;
 end
 $aplica$;
 

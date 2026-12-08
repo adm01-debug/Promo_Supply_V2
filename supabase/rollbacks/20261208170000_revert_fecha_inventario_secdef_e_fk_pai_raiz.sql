@@ -71,10 +71,21 @@ begin
            from jsonb_array_elements(v_lista) as item
        )
   loop
-    execute format(
-      'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s ON DELETE NO ACTION ON UPDATE NO ACTION',
-      r.child_table, r.constraint_name, r.constraint_name, r.cols, r.confrelid::regclass
-    );
+    begin
+      execute format(
+        'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s ON DELETE NO ACTION ON UPDATE NO ACTION',
+        r.child_table, r.constraint_name, r.constraint_name, r.cols, r.confrelid::regclass
+      );
+    exception when foreign_key_violation then
+      -- Reverter nao pode ser mais rigido que aplicar: se a tabela ja tinha
+      -- linha orfa, o estado anterior a migration era NOT VALID e e' esse que
+      -- volta. O dado orfao continua intacto.
+      execute format(
+        'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s ON DELETE NO ACTION ON UPDATE NO ACTION NOT VALID',
+        r.child_table, r.constraint_name, r.constraint_name, r.cols, r.confrelid::regclass
+      );
+      raise warning 'FK % revertida como NOT VALID (orfao pre-existente)', r.constraint_name;
+    end;
     v_revertidas := v_revertidas + 1;
   end loop;
   raise notice 'FK de pai raiz revertidas para NO ACTION: %', v_revertidas;
