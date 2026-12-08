@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `356d6533e3decbade4284b7477e7f8a0b4953cc6` (2026-12-08T19:52:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `982354ee8860847814c4a24bed4d48fd5390034f` (2026-12-08T20:28:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -340,8 +340,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (81)
-- docs/qa/05-PROGRESSO.md (37)
+- AGENTS.md (80)
+- docs/qa/05-PROGRESSO.md (36)
 - src/integrations/supabase/types.ts (17)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
@@ -426,6 +426,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `982354e` fix: chave primaria real das 3 tabelas na trilha do tenant zero (#985)
 - 2026-12-08 `356d653` feat(aprovacoes): função pura da alçada da solicitação de compra (DD-135) (#984)
 - 2026-12-08 `1129e4f` fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)
 - 2026-12-08 `69117a5` fix: valida FK orfa e reatribui tenant zero ao unico tenant real (#982)
@@ -440,7 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `65ee9b1` feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)
 - 2026-12-08 `4cc795f` fix(banco): fecha o meta-alerta stale_alerts quando a causa deixa de existir (#868)
 - 2026-12-07 `0d46b80` fix(fornecedores): edição traduz CNPJ ou código duplicado em vez de erro genérico (#973)
-- 2026-12-07 `ba3f4eb` chore(banco): remove 20 indices btree redundantes por prefixo (IDX-07) (#932)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

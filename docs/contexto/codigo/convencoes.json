@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: chave primaria real das 3 tabelas na trilha do tenant zero (#985)",
    "feat(aprovacoes): função pura da alçada da solicitação de compra (DD-135) (#984)",
    "fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)",
    "fix: valida FK orfa e reatribui tenant zero ao unico tenant real (#982)",
-   "fix(banco): resolved_by e' uuid em system_alerts (#981)",
-   "feat(banco): politica explicita em toda FK sem cascata cega e inventario de orfao (#980)"
+   "fix(banco): resolved_by e' uuid em system_alerts (#981)"
   ]
  },
  "pr_template": null,
