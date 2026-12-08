@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "57bf5852951a2a57e6c02df1d87a379580b5db9a",
+  "sha": "69117a5c5a0b32bd8de9061f98d873ff59a87913",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-08 21:48 UTC",
-  "files_total": 2055,
-  "code_files": 1873,
-  "code_lines": 295347,
+  "generated_at": "2026-12-08 22:28 UTC",
+  "files_total": 2057,
+  "code_files": 1875,
+  "code_lines": 295613,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "85397895affe0217",
+ "facts_hash": "2b10a2cea2529068",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "languages": {
    ".ts": 636,
    ".tsx": 588,
-   ".sql": 569,
+   ".sql": 571,
    ".mjs": 72,
    ".py": 5,
    ".js": 3
@@ -27758,6 +27758,7 @@
    "supabase/migrations/20261207370000_indices_redundantes.sql",
    "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
    "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+   "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
    "supabase/rollbacks/20261126122905_revert_handle_new_user_papel_viewer.sql",
@@ -27836,6 +27837,7 @@
    "supabase/rollbacks/20261207370000_revert_indices_redundantes.sql",
    "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql",
    "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
+   "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -33109,6 +33111,30 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "fk_tenant_zero_movidas",
+    "objkind": "table",
+    "roles": "public",
+    "src": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fk_tenant_zero_movidas",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "fk_tenant_zero_movidas",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -34068,7 +34094,8 @@
    "column:workflow_dlq.erro": "Mensagem da ultima falha, mostrada no WorkflowDLQPanel.",
    "column:workflow_dlq.status": "pendente = aguardando retry; descartada = alguem decidiu nao reprocessar (fica no historico).",
    "column:pagamentos.gatilho": "RB-008: quando a parcela pode ser paga. entrada | triagem_aprovada (saldo do fabricado, DD-48) | recebimento_conferido (liso) | coleta_liberada (gravacao externa).",
-   "column:pagamentos.idempotency_key": "RB-008: <pedido_id>:<parcela>. Preenchida = parcela ja pedida ao Finance; so o Finance (service_role) altera."
+   "column:pagamentos.idempotency_key": "RB-008: <pedido_id>:<parcela>. Preenchida = parcela ja pedida ao Finance; so o Finance (service_role) altera.",
+   "table:fk_tenant_zero_movidas": "Trilha das linhas reatribuidas do tenant zero para o unico tenant real em 20261208200000. Leitura so por service_role; existe para permitir a reversao exata."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -34301,6 +34328,10 @@
     "stmt": "execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);"
    },
    {
+    "src": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
+    "stmt": "execute format('alter table public.%I validate constraint %I', r.tabela, r.conname);"
+   },
+   {
     "src": "supabase/rollbacks/20261126164500_revert_fks_aprovador_auth_users.sql",
     "stmt": "EXECUTE format('ALTER TABLE public.%I DROP CONSTRAINT %I', r.tabela, v_nome);"
    },
@@ -34343,6 +34374,14 @@
    {
     "src": "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
     "stmt": "execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s (%s) ON DELETE %s ON UPDATE NO ACTION NOT VALID', r.tabela, c.conname, c.conname, c.filho_cols, c.pai_rel, c.pai …"
+   },
+   {
+    "src": "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
+    "stmt": "execute format('alter table public.%I drop constraint %I', r.tabela, r.conname);"
+   },
+   {
+    "src": "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
+    "stmt": "execute format('alter table public.%I add constraint %I foreign key (tenant_id) references public.tenants(id) on delete restrict on update cascade not valid', r.tabela, r.conname);"
    }
   ]
  },
@@ -39681,8 +39720,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 471,
-   "lines": 47838,
+   "files": 472,
+   "lines": 48028,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39773,8 +39812,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 78,
-   "lines": 4891,
+   "files": 79,
+   "lines": 4967,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39858,7 +39897,8 @@
     "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql",
     "supabase/rollbacks/20261207370000_revert_indices_redundantes.sql",
     "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql",
-    "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql"
+    "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
+    "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql"
    ]
   },
   {
@@ -107115,6 +107155,30 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "fk_tenant_zero_movidas",
+    "objkind": "table",
+    "roles": "public",
+    "src": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fk_tenant_zero_movidas",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "fk_tenant_zero_movidas",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -110470,6 +110534,13 @@
    },
    {
     "kind": "ddl dinâmico",
+    "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.%I validate constraint %I', r.tabela, r.conname);`",
+    "where": [
+     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
     "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `EXECUTE format('ALTER TABLE public.%I DROP CONSTRAINT %I', r.tabela, v_nome);`",
     "where": [
      "supabase/rollbacks/20261126164500_revert_fks_aprovador_auth_users.sql"
@@ -110522,6 +110593,13 @@
     "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s (%s) ON DELETE %s ON UPDATE NO ACTION NOT VALID', r.tabela, c.conname, c.conname, c.filho_cols, c.pai_rel, c.pai …`",
     "where": [
      "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
+    "msg": "2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.%I drop constraint %I', r.tabela, r.conname);` · `execute format('alter table public.%I add constraint %I foreign key (tenant_id) references public.tenants(id) on delete restrict on update cascade not valid', r.tabela, r.conname);`",
+    "where": [
+     "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql"
     ]
    },
    {
@@ -151796,6 +151874,10 @@
    "path": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
    "lines": 251
   },
+  "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql": {
+   "path": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
+   "lines": 190
+  },
   "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql": {
    "path": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "lines": 67
@@ -152208,6 +152290,10 @@
    "path": "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
    "lines": 81
   },
+  "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql": {
+   "path": "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
+   "lines": 76
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -152454,10 +152540,21 @@
   }
  },
  "git": {
-  "sha": "57bf5852951a2a57e6c02df1d87a379580b5db9a",
+  "sha": "69117a5c5a0b32bd8de9061f98d873ff59a87913",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "69117a5",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix: valida FK orfa e reatribui tenant zero ao unico tenant real (#982)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
+     "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql"
+    ]
+   },
    {
     "sha": "57bf585",
     "date": "2026-12-08",
@@ -152830,22 +152927,12 @@
      "supabase/functions/admin-usuarios/acoes_test.ts",
      "supabase/functions/admin-usuarios/index.ts"
     ]
-   },
-   {
-    "sha": "5832ec3",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(spot): codigo 22 (Invalid session) passa a reautenticar (#961)",
-    "files": [
-     "src/tests/spot/spotApi.test.ts",
-     "supabase/functions/_shared/spot_api.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    22
+    23
    ],
    [
     "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
@@ -152878,6 +152965,14 @@
    [
     "src/routes/AppRoutes.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
+    1
    ],
    [
     "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
@@ -152913,14 +153008,6 @@
    ],
    [
     ".github/workflows/provisionar-secret-spot-api-key.yml",
-    1
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    1
-   ],
-   [
-    "docs/ci/README.md",
     1
    ]
   ]
