@@ -1869,9 +1869,9 @@
   },
   {
    "modulo": "features/aprovacoes",
-   "arquivos": 5,
-   "testes": 1,
-   "linhas": 403,
+   "arquivos": 6,
+   "testes": 2,
+   "linhas": 606,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

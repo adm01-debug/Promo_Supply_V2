@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1129e4f86f03c324f486f09b2498fb7b0625eb10",
+  "sha": "356d6533e3decbade4284b7477e7f8a0b4953cc6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-08 23:10 UTC",
-  "files_total": 2057,
-  "code_files": 1875,
-  "code_lines": 295613,
+  "generated_at": "2026-12-08 23:32 UTC",
+  "files_total": 2059,
+  "code_files": 1877,
+  "code_lines": 296080,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "2b10a2cea2529068",
+ "facts_hash": "c66c39d11bfab284",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -284,7 +284,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 636,
+   ".ts": 638,
    ".tsx": 588,
    ".sql": 571,
    ".mjs": 72,
@@ -38230,14 +38230,15 @@
   },
   {
    "module": "src/features/aprovacoes",
-   "files": 6,
-   "lines": 541,
+   "files": 8,
+   "lines": 1008,
    "tables": [
     "approval_history",
     "approval_workflows",
     "solicitacoes"
    ],
    "exports": [
+    "alcadaSolicitacao.ts: PapelAprovadorCompra, ALCADA_SOLICITACAO_DD135, ItemDoPedido, EntradaAlcadaSolicitacao, MotivoDaAlcada, EscalonamentoPorPrazo",
     "decidirSolicitacao.ts: DecisaoSolicitacao, ContextoDaDecisao, ResultadoDaDecisao, decidirSolicitacao",
     "ApprovalCharts.tsx: ApprovalTrendChart, StatusDistributionChart, BottleneckAnalysis",
     "ApprovalStats.tsx: ApprovalKPIs",
@@ -38255,8 +38256,10 @@
     "src/lib"
    ],
    "file_list": [
+    "src/features/aprovacoes/alcadaSolicitacao.ts",
     "src/features/aprovacoes/decidirSolicitacao.ts",
     "src/features/aprovacoes/index.ts",
+    "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
     "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
     "src/features/aprovacoes/components/ApprovalCharts.tsx",
     "src/features/aprovacoes/components/ApprovalStats.tsx",
@@ -44414,6 +44417,16 @@
     "values": "pending | processing | approved | completed | cancelled | error | warning | info | draft | active | inactive | success | neutral"
    },
    {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "name": "PapelAprovadorCompra",
+    "values": "coordenador_compras | diretor | socio"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "name": "MotivoDaAlcada",
+    "values": "ate_limite_auto_aprovacao | evento_ate_limite | pedido_repetido_preco_estavel | faixa_coordenador | faixa_coordenador_e_diretor | acima_do_limite_do_diretor"
+   },
+   {
     "file": "src/features/aprovacoes/decidirSolicitacao.ts",
     "name": "DecisaoSolicitacao",
     "values": "aprovada | rejeitada"
@@ -48233,6 +48246,54 @@
    {
     "file": "src/components/security/secretRotation.ts",
     "text": "segredo entra sem prazo e a funcao de aviso nunca o alcanca."
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "* Funcao pura que decide QUEM aprova uma solicitacao e, quando a regra manda subir"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "* Substitui a regra provisoria de 06/12 (papel unico \"administrador\" aprova qualquer"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "acima de R$ 50.000         Coordenador + diretor, com no minimo 3 cotacoes anexadas"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "Fornecedor nao homologado: segue a regra existente (DD-43) e nao e decidido aqui."
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "Sem resposta do Coordenador neste prazo, sobe ao diretor. */"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "Sem resposta de Coordenador + diretor neste prazo, sobe ao socio. */"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "Compra de evento (limite proprio de auto-aprovacao). */"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "Fornecedor homologado? Nao homologado segue a regra DD-43 (nao decidida aqui). */"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "DD-135 nao define subida por prazo acima de R$ 50.000."
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "A regra manda subir agora? */"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "Para quem sobe (null se a decisao nao escala por prazo). */"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "text": "Instante em que a subida vence (null se nao escala por prazo). */"
    },
    {
     "file": "src/features/aprovacoes/decidirSolicitacao.ts",
@@ -65169,6 +65230,18 @@
     "body": "const { soundEnabled, hapticEnabled, volume, setSoundEnabled, setHapticEnabled, setVolume } = useFeedbackPreferences(); const feedback = useFeedback(); const testButtons = [ { label: \"Sucesso\", icon: Check, action: feedback.success, color: \"text-success\" }, { label: \"Erro\", icon: X, action: feedback.error, color: \"text-destructive\" }, { label: \"Aviso\", icon: AlertTriangle, action: feedback.warning, color: \"text-warning\" }, { label: \"Info\", icon: Info, action: feedback.info, color: \"text-info\" }, …"
    },
    {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "name": "valorValido",
+    "params": "valor: number",
+    "body": "Number.isFinite(valor) && valor > 0;"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "name": "calcularEscalonamentoAlcada",
+    "params": "decisao: DecisaoAlcadaSolicitacao, abertaEm: Date, agora: Date, jaRespondida = false,",
+    "body": "if (decisao.modo !== 'aprovacao' || !decisao.escalonamento) { return { escalar: false, paraPapel: null, venceEm: null }; } const { paraPapel, aposHoras } = decisao.escalonamento; const venceEm = new Date(abertaEm.getTime() + aposHoras * 3_600_000); return { escalar: !jaRespondida && agora.getTime() >= venceEm.getTime(), paraPapel, venceEm };"
+   },
+   {
     "file": "src/hooks/useCategorias.ts",
     "name": "invalidarListasDeCategoria",
     "params": "queryClient: ReturnType<typeof useQueryClient>",
@@ -67061,6 +67134,18 @@
    {
     "file": "src/components/onboarding/OnboardingTour.tsx",
     "line": "x: 380 + swipeState.deltaX * 0.4,"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "line": "* dependerem de ponto flutuante: exatamente 5% NAO conta."
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "line": "* menos de 5% (para cima ou para baixo). Em centavos inteiros para 4,99% e 5% nao"
+   },
+   {
+    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
+    "line": "* pedido repetido (mesmo item e mesmo fornecedor) com preco variando MENOS de 5%"
    },
    {
     "file": "src/features/layout/destinoNotificacao.ts",
@@ -71791,6 +71876,146 @@
    {
     "file": "src/components/ui/indicators/__tests__/statusConfigs.test.ts",
     "name": "all labels are unique"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "alcada da solicitacao - faixas por valor"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "R$ 2.500,00 (borda) aprova sozinha, registra e avisa o Coordenador"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "valor pequeno (R$ 0,01) tambem aprova sozinho"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "R$ 2.500,01 passa para o Coordenador de Compras, que sobe ao diretor em 4 h"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "R$ 10.000,00 (borda) ainda e so do Coordenador"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "R$ 10.000,01 exige Coordenador + diretor, que sobe ao socio em 12 h"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "R$ 50.000,00 (borda) ainda nao exige cotacoes"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "R$ 50.000,01 exige Coordenador + diretor e no minimo 3 cotacoes anexadas"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "acima de R$ 50.000 com %s cotacao(oes) anexada(s) faltam %i"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "valor %s e invalido e nao decide"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "nao erra por ponto flutuante nas bordas em centavos (0,1 + 0,2 e 2500 - 0,01 + 0,01)"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "alcada da solicitacao - compra de evento"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "evento de R$ 10.000,00 (borda) aprova sozinho, com aviso"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "evento de R$ 10.000,01 volta para a faixa por valor (Coordenador + diretor)"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "evento de R$ 2.500,01 aprova sozinho (sem evento iria ao Coordenador)"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "ate R$ 2.500 o motivo continua sendo o limite geral, mesmo sendo evento"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "alcada da solicitacao - pedido repetido"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "variacao de 4,99% sobre a ultima compra aprova sozinho, sem aviso"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "variacao de exatamente 5% NAO aprova sozinho"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "queda de 4,99% tambem conta; queda de 5% nao"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "preco igual ao da ultima compra conta como repetido"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "item ou fornecedor diferente da ultima compra nao e pedido repetido"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "sem ultima compra, sem pedido ou com preco invalido nao e repetido"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "pedido repetido de valor alto tambem aprova sozinho (DD-135 nao limita o valor)"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "alcada da solicitacao - fornecedor nao homologado (DD-43)"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "nao decide aqui: encaminha para a regra existente, mesmo em valor baixo"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "nao auto-aprova por evento nem por pedido repetido"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "valor invalido ainda e reportado como invalido antes da DD-43"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "alcada da solicitacao - para quem sobe e quando"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "faixa do Coordenador: 3 h 59 min ainda nao sobe; 4 h exatas sobe ao diretor"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "faixa Coordenador + diretor: 11 h 59 min nao sobe; 12 h exatas sobe ao socio"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "fluxo ja respondido nunca sobe, mesmo vencido o prazo"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "auto-aprovada, acima de R$ 50.000, valor invalido e DD-43 nao sobem por prazo"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "alcada da solicitacao - valores moram num lugar so"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "os parametros da DD-135 batem com a decisao do dono"
    },
    {
     "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
@@ -99260,8 +99485,11 @@
    "approver",
    "buyer",
    "c",
+   "coordenador_compras",
    "coordinator",
+   "diretor",
    "finance",
+   "socio",
    "supplier",
    "viewer"
   ],
@@ -122063,6 +122291,64 @@
     "const ProgressSkeleton"
    ]
   },
+  "src/features/aprovacoes/alcadaSolicitacao.ts": {
+   "path": "src/features/aprovacoes/alcadaSolicitacao.ts",
+   "lines": 203,
+   "exports": [
+    "type PapelAprovadorCompra",
+    "const ALCADA_SOLICITACAO_DD135",
+    "interface ItemDoPedido",
+    "interface EntradaAlcadaSolicitacao",
+    "type MotivoDaAlcada",
+    "interface EscalonamentoPorPrazo",
+    "type DecisaoAlcadaSolicitacao",
+    "function ehPedidoRepetidoComPrecoEstavel",
+    "function decidirAlcadaSolicitacao",
+    "interface ResultadoEscalonamento",
+    "function calcularEscalonamentoAlcada"
+   ],
+   "enums": [
+    {
+     "name": "PapelAprovadorCompra",
+     "values": "coordenador_compras | diretor | socio"
+    },
+    {
+     "name": "MotivoDaAlcada",
+     "values": "ate_limite_auto_aprovacao | evento_ate_limite | pedido_repetido_preco_estavel | faixa_coordenador | faixa_coordenador_e_diretor | acima_do_limite_do_diretor"
+    }
+   ],
+   "rule_comments": [
+    "* Funcao pura que decide QUEM aprova uma solicitacao e, quando a regra manda subir",
+    "* Substitui a regra provisoria de 06/12 (papel unico \"administrador\" aprova qualquer",
+    "acima de R$ 50.000         Coordenador + diretor, com no minimo 3 cotacoes anexadas",
+    "Fornecedor nao homologado: segue a regra existente (DD-43) e nao e decidido aqui.",
+    "Sem resposta do Coordenador neste prazo, sobe ao diretor. */",
+    "Sem resposta de Coordenador + diretor neste prazo, sobe ao socio. */",
+    "Compra de evento (limite proprio de auto-aprovacao). */",
+    "Fornecedor homologado? Nao homologado segue a regra DD-43 (nao decidida aqui). */",
+    "DD-135 nao define subida por prazo acima de R$ 50.000.",
+    "A regra manda subir agora? */",
+    "Para quem sobe (null se a decisao nao escala por prazo). */",
+    "Instante em que a subida vence (null se nao escala por prazo). */"
+   ],
+   "calc_fns": [
+    {
+     "name": "valorValido",
+     "params": "valor: number",
+     "body": "Number.isFinite(valor) && valor > 0;"
+    },
+    {
+     "name": "calcularEscalonamentoAlcada",
+     "params": "decisao: DecisaoAlcadaSolicitacao, abertaEm: Date, agora: Date, jaRespondida = false,",
+     "body": "if (decisao.modo !== 'aprovacao' || !decisao.escalonamento) { return { escalar: false, paraPapel: null, venceEm: null }; } const { paraPapel, aposHoras } = decisao.escalonamento; const venceEm = new Date(abertaEm.getTime() + aposHoras * 3_600_000); return { escalar: !jaRespondida && agora.getTime() >= venceEm.getTime(), paraPapel, venceEm };"
+    }
+   ],
+   "percents": [
+    "* dependerem de ponto flutuante: exatamente 5% NAO conta.",
+    "* menos de 5% (para cima ou para baixo). Em centavos inteiros para 4,99% e 5% nao",
+    "* pedido repetido (mesmo item e mesmo fornecedor) com preco variando MENOS de 5%"
+   ]
+  },
   "src/features/aprovacoes/decidirSolicitacao.ts": {
    "path": "src/features/aprovacoes/decidirSolicitacao.ts",
    "lines": 124,
@@ -122183,6 +122469,48 @@
   "src/features/aprovacoes/index.ts": {
    "path": "src/features/aprovacoes/index.ts",
    "lines": 4
+  },
+  "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts": {
+   "path": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+   "lines": 264,
+   "is_test": true,
+   "tests": [
+    "alcada da solicitacao - faixas por valor",
+    "R$ 2.500,00 (borda) aprova sozinha, registra e avisa o Coordenador",
+    "valor pequeno (R$ 0,01) tambem aprova sozinho",
+    "R$ 2.500,01 passa para o Coordenador de Compras, que sobe ao diretor em 4 h",
+    "R$ 10.000,00 (borda) ainda e so do Coordenador",
+    "R$ 10.000,01 exige Coordenador + diretor, que sobe ao socio em 12 h",
+    "R$ 50.000,00 (borda) ainda nao exige cotacoes",
+    "R$ 50.000,01 exige Coordenador + diretor e no minimo 3 cotacoes anexadas",
+    "acima de R$ 50.000 com %s cotacao(oes) anexada(s) faltam %i",
+    "valor %s e invalido e nao decide",
+    "nao erra por ponto flutuante nas bordas em centavos (0,1 + 0,2 e 2500 - 0,01 + 0,01)",
+    "alcada da solicitacao - compra de evento",
+    "evento de R$ 10.000,00 (borda) aprova sozinho, com aviso",
+    "evento de R$ 10.000,01 volta para a faixa por valor (Coordenador + diretor)",
+    "evento de R$ 2.500,01 aprova sozinho (sem evento iria ao Coordenador)",
+    "ate R$ 2.500 o motivo continua sendo o limite geral, mesmo sendo evento",
+    "alcada da solicitacao - pedido repetido",
+    "variacao de 4,99% sobre a ultima compra aprova sozinho, sem aviso",
+    "variacao de exatamente 5% NAO aprova sozinho",
+    "queda de 4,99% tambem conta; queda de 5% nao",
+    "preco igual ao da ultima compra conta como repetido",
+    "item ou fornecedor diferente da ultima compra nao e pedido repetido",
+    "sem ultima compra, sem pedido ou com preco invalido nao e repetido",
+    "pedido repetido de valor alto tambem aprova sozinho (DD-135 nao limita o valor)",
+    "alcada da solicitacao - fornecedor nao homologado (DD-43)",
+    "nao decide aqui: encaminha para a regra existente, mesmo em valor baixo",
+    "nao auto-aprova por evento nem por pedido repetido",
+    "valor invalido ainda e reportado como invalido antes da DD-43",
+    "alcada da solicitacao - para quem sobe e quando",
+    "faixa do Coordenador: 3 h 59 min ainda nao sobe; 4 h exatas sobe ao diretor",
+    "faixa Coordenador + diretor: 11 h 59 min nao sobe; 12 h exatas sobe ao socio",
+    "fluxo ja respondido nunca sobe, mesmo vencido o prazo",
+    "auto-aprovada, acima de R$ 50.000, valor invalido e DD-43 nao sobem por prazo",
+    "alcada da solicitacao - valores moram num lugar so",
+    "os parametros da DD-135 batem com a decisao do dono"
+   ]
   },
   "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts": {
    "path": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
@@ -152540,10 +152868,20 @@
   }
  },
  "git": {
-  "sha": "1129e4f86f03c324f486f09b2498fb7b0625eb10",
+  "sha": "356d6533e3decbade4284b7477e7f8a0b4953cc6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "356d653",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(aprovacoes): função pura da alçada da solicitação de compra (DD-135) (#984)",
+    "files": [
+     "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+     "src/features/aprovacoes/alcadaSolicitacao.ts"
+    ]
+   },
    {
     "sha": "1129e4f",
     "date": "2026-12-08",
@@ -152905,15 +153243,6 @@
      "supabase/migrations/20261207041000_exchange_rates_escrita_admin.sql",
      "supabase/rollbacks/20261207041000_revert_exchange_rates_escrita_admin.sql"
     ]
-   },
-   {
-    "sha": "a29a421",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -152954,6 +153283,14 @@
     2
    ],
    [
+    "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    1
+   ],
+   [
+    "src/features/aprovacoes/alcadaSolicitacao.ts",
+    1
+   ],
+   [
     "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
     1
    ],
@@ -152987,14 +153324,6 @@
    ],
    [
     ".github/workflows/provisionar-secret-spot-api-key.yml",
-    1
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    1
-   ],
-   [
-    "docs/ci/README.md",
     1
    ]
   ]

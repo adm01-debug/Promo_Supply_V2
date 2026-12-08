@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1129e4f86f` · branch `main` · 2026-12-08 23:10 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `356d6533e3` · branch `main` · 2026-12-08 23:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -201,6 +201,8 @@
 | `BucketVencimento` (TS) | vencido \| vence_1d \| vence_7d \| vence_30d \| ok \| sem_prazo |  | `src/components/security/secretRotation.ts` |
 | `CelebrationType` (TS) | success \| achievement \| milestone \| streak \| level-up \| purchase \| savings \| record \| first-time |  | `src/components/ui/celebration-particles.tsx` |
 | `StatusType` (TS) | pending \| processing \| approved \| completed \| cancelled \| error \| warning \| info \| draft \| active \| inactive \| success \| neutral |  | `src/components/ui/indicators/StatusIndicator.tsx` |
+| `PapelAprovadorCompra` (TS) | coordenador_compras \| diretor \| socio |  | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| `MotivoDaAlcada` (TS) | ate_limite_auto_aprovacao \| evento_ate_limite \| pedido_repetido_preco_estavel \| faixa_coordenador \| faixa_coordenador_e_diretor \| acima_do_limite_do_diretor |  | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | `DecisaoSolicitacao` (TS) | aprovada \| rejeitada |  | `src/features/aprovacoes/decidirSolicitacao.ts` |
 | `AppRole` (TS) | admin \| coordinator \| buyer \| finance \| viewer \| supplier |  | `src/features/auth/types/authRoles.ts` |
 | `SearchCategory` (TS) | all \| pages \| solicitacoes \| pedidos \| fornecedores \| pagamentos \| contratos |  | `src/features/layout/components/search/searchConfig.ts` |

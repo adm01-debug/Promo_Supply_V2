@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1129e4f86f` · branch `main` · 2026-12-08 23:10 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `356d6533e3` · branch `main` · 2026-12-08 23:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1308,6 +1308,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | BucketVencimento | vencido \| vence_1d \| vence_7d \| vence_30d \| ok \| sem_prazo | `src/components/security/secretRotation.ts` |
 | CelebrationType | success \| achievement \| milestone \| streak \| level-up \| purchase \| savings \| record \| first-time | `src/components/ui/celebration-particles.tsx` |
 | StatusType | pending \| processing \| approved \| completed \| cancelled \| error \| warning \| info \| draft \| active \| inactive \| success \| neutral | `src/components/ui/indicators/StatusIndicator.tsx` |
+| PapelAprovadorCompra | coordenador_compras \| diretor \| socio | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| MotivoDaAlcada | ate_limite_auto_aprovacao \| evento_ate_limite \| pedido_repetido_preco_estavel \| faixa_coordenador \| faixa_coordenador_e_diretor \| acima_do_limite_do_diretor | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | DecisaoSolicitacao | aprovada \| rejeitada | `src/features/aprovacoes/decidirSolicitacao.ts` |
 | AppRole | admin \| coordinator \| buyer \| finance \| viewer \| supplier | `src/features/auth/types/authRoles.ts` |
 | SearchCategory | all \| pages \| solicitacoes \| pedidos \| fornecedores \| pagamentos \| contratos | `src/features/layout/components/search/searchConfig.ts` |
@@ -1650,6 +1652,14 @@ _nenhum item encontrado_
 - **FeedbackSettingsPanel()** — `src/components/settings/FeedbackSettingsPanel.tsx`
   ```
   const { soundEnabled, hapticEnabled, volume, setSoundEnabled, setHapticEnabled, setVolume } = useFeedbackPreferences(); const feedback = useFeedback(); const testButtons = [ { label: "Sucesso", icon: Check, action: feedback.success, color: "text-success" }, { label: "Erro", icon: X, action: feedback.error, color: "text-destructive" }, { label: "Aviso", icon: AlertTriangle, action: feedback.warning, color: "text-warning" }, { label: "Info", icon: Info, action: feedback.info, color: "text-info" }, …
+  ```
+- **valorValido(valor: number)** — `src/features/aprovacoes/alcadaSolicitacao.ts`
+  ```
+  Number.isFinite(valor) && valor > 0;
+  ```
+- **calcularEscalonamentoAlcada(decisao: DecisaoAlcadaSolicitacao, abertaEm: Date, agora: Date, jaRespondida = false,)** — `src/features/aprovacoes/alcadaSolicitacao.ts`
+  ```
+  if (decisao.modo !== 'aprovacao' || !decisao.escalonamento) { return { escalar: false, paraPapel: null, venceEm: null }; } const { paraPapel, aposHoras } = decisao.escalonamento; const venceEm = new Date(abertaEm.getTime() + aposHoras * 3_600_000); return { escalar: !jaRespondida && agora.getTime() >= venceEm.getTime(), paraPapel, venceEm };
   ```
 - **invalidarListasDeCategoria(queryClient: ReturnType<typeof useQueryClient>)** — `src/hooks/useCategorias.ts`
   ```
@@ -2061,6 +2071,9 @@ _nenhum item encontrado_
 | `score += stockScore * 0.2;` | `src/components/compras/VisualComparadorCotacoes.tsx` |
 | `x: -380 + swipeState.deltaX * 0.4,` | `src/components/onboarding/OnboardingTour.tsx` |
 | `x: 380 + swipeState.deltaX * 0.4,` | `src/components/onboarding/OnboardingTour.tsx` |
+| `* dependerem de ponto flutuante: exatamente 5% NAO conta.` | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| `* menos de 5% (para cima ou para baixo). Em centavos inteiros para 4,99% e 5% nao` | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| `* pedido repetido (mesmo item e mesmo fornecedor) com preco variando MENOS de 5%` | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | `* seja: 100% dos links de notificação do sistema estavam mortos, sem aviso.` | `src/features/layout/destinoNotificacao.ts` |
 | `items.forEach(item => { if (!seenIds.has(item.id)) allResults.push({ ...item, score: weight * 0.3 }); });` | `src/features/layout/components/AdvancedSearch.tsx` |
 | `action_url sao relativos, ou seja 100% dos links estavam mortos.` | `src/features/layout/components/RealNotificationCenter.tsx` |
@@ -3049,7 +3062,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `coordinator` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 
-## K. Testes como especificação (5254 testes em 472 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5289 testes em 473 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3075,6 +3088,7 @@ _nenhum item encontrado_
 | `src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts` | 37 | fornecedorHelpers · adaptToLegacy · maps id correctly · uses nome_fantasia when present … |
 | `src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts` | 37 | objetoDoSnapshot · aceita objeto · recusa null, array, numero e string · acaoDaLinha … |
 | `src/components/pagamentos/__tests__/applyAdvancedFilters.test.ts` | 36 | applyAdvancedFilters — no filters · returns all items when all filters are default · returns empty array when input is empty · applyAdvancedFilters — search filter … |
+| `src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts` | 35 | alcada da solicitacao - faixas por valor · R$ 2.500,00 (borda) aprova sozinha, registra e avisa o Coordenador · valor pequeno (R$ 0,01) tambem aprova sozinho · R$ 2.500,01 passa para o Coordenador de Compras, que sobe ao diretor em 4 h … |
 | `src/pages/admin/__tests__/usuariosAdmin.test.ts` | 33 | montarUsuarios · junta perfil, papel e estado, e ordena por nome · sem resposta da edge de status, o estado e desconhecido, nunca  · papel legado duplicado mostra o de maior privilegio; papel fora do enum e ignorado … |
 | `src/pages/compliance/__tests__/complianceHelpers.test.ts` | 33 | actionTypeLabels · has entries for warning, standard_fine, double_fine, temp_block, permanent_block · each entry has label, color, and icon · warning label is  … |
 | `src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts` | 32 | SUPPLIER_COLORS · has 6 supplier entries · all values are non-empty strings · SUPPLIER_PALETTE … |
@@ -3352,8 +3366,7 @@ _nenhum item encontrado_
 | `src/features/layout/__tests__/AppSidebar.a11y.test.tsx` | 5 | AppSidebar acessibilidade (UX-04 1/4) · sidebar recolhida: os links de modulo continuam com nome acessivel · sidebar recolhida: os dois controles do rodape tem nome · sidebar expandida: o nome visivel continua sendo o nome acessivel, sem aria-label … |
 | `src/features/layout/components/__tests__/CommandPalette.atalhos.test.tsx` | 5 | CommandPalette: atalhos e badges (etapa 044) · nao anuncia nenhum atalho ausente do registry de teclado · exibe a combinacao real do registry em cada item · le os badges do hook de contagens vivas, nao de literais … |
 | `src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx` | 5 | ChatArea — menu do contato navega de verdade · ChatArea — acao de ligar usa o telefone cadastrado · sem telefone, o botao fica desabilitado · com telefone, o botao habilita e anuncia o numero … |
-| `src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx` | 5 | usePedidos - exclusao guardada por checklist de recebimento · recusa excluir pedido com checklist de recebimento · bulkDelete recusa o lote inteiro quando algum pedido tem checklist · erro na contagem de checklist cancela a exclusao … |
-| … +172 linhas — lista completa em `context.json` | | |
+| … +173 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3481,6 +3494,18 @@ _nenhum item encontrado_
 | HOC for wrapping components with permission check | `src/components/security/PermissionGate.tsx` |
 | Dias inteiros até o vencimento; negativo quando já passou. */ | `src/components/security/secretRotation.ts` |
 | segredo entra sem prazo e a funcao de aviso nunca o alcanca. | `src/components/security/secretRotation.ts` |
+| * Funcao pura que decide QUEM aprova uma solicitacao e, quando a regra manda subir | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| * Substitui a regra provisoria de 06/12 (papel unico "administrador" aprova qualquer | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| acima de R$ 50.000         Coordenador + diretor, com no minimo 3 cotacoes anexadas | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| Fornecedor nao homologado: segue a regra existente (DD-43) e nao e decidido aqui. | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| Sem resposta do Coordenador neste prazo, sobe ao diretor. */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| Sem resposta de Coordenador + diretor neste prazo, sobe ao socio. */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| Compra de evento (limite proprio de auto-aprovacao). */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| Fornecedor homologado? Nao homologado segue a regra DD-43 (nao decidida aqui). */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| DD-135 nao define subida por prazo acima de R$ 50.000. | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| A regra manda subir agora? */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| Para quem sobe (null se a decisao nao escala por prazo). */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| Instante em que a subida vence (null se nao escala por prazo). */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | solicitacoes. Corrigir uma delas deixava as outras abertas, entao a regra mora | `src/features/aprovacoes/decidirSolicitacao.ts` |
 | * Duas decisoes de negocio embutidas, as duas deliberadas: | `src/features/aprovacoes/decidirSolicitacao.ts` |
 | caso em que a alcada subiu de nivel porque o prazo estourou. | `src/features/aprovacoes/decidirSolicitacao.ts` |
@@ -3686,16 +3711,4 @@ _nenhum item encontrado_
 | % do prazo consumido entre a emissao e a previsao; 0 quando nao da para medir. */ | `src/pages/pedidos/pedidosHelpers.ts` |
 | * A regra foi escrita em `src/components/compras/ReceivingModal.tsx`, um | `src/pages/recebimento/pedidoComplementar.ts` |
 | `cancelado` e apenas um status -- a linha continua na tabela. Sem este filtro, | `src/pages/recebimento/pedidoComplementar.ts` |
-| * Motivo pelo qual esta entrada nao pode mais sincronizar sozinha: conflito com | `src/pages/recebimento/recebimentoHelpers.ts` |
-| subconjunto quando o limite e atingido. Aqui fica o historico mais | `src/pages/recompra/RecompraInteligente.tsx` |
-| Economia = valor do desconto concedido sobre o total da cotacao. `valor_total` | `src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts` |
-| e o bruto (valor_unitario * quantidade) e o desconto so e aplicado na ordem de | `src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts` |
-| para todo fornecedor com pedido. Agora usa a MESMA regra do painel de | `src/pages/relatorios/Relatorios.tsx` |
-| como medir prazo, e a celula mostra "—" em vez de um numero inventado. | `src/pages/relatorios/RelatoriosCharts.tsx` |
-| Rate Limit Tab */} | `src/pages/seguranca/Seguranca.tsx` |
-| com id, e `produto` e' o titulo. Os demais recortes (status, tipo, prazo, | `src/pages/solicitacoes/Solicitacoes.tsx` |
-| pelo valor da URL apenas repetiria a condicao sobre a mesma pagina. | `src/pages/solicitacoes/Solicitacoes.tsx` |
-| Posicao no eixo Y (urgencia pelo prazo), em %. */ | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
-| dias ou mais no rodape). Item sem prazo fica numa faixa neutra, no meio. | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
-| Aceita "1.234,56" e "1234.56"; vazio/NaN cai na validacao do hook (maior que zero). | `src/pages/sourcing/AuctionRoom.tsx` |
-| … +125 linhas — lista completa em `context.json` | |
+| … +137 linhas — lista completa em `context.json` | |

@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1129e4f86f` · branch `main` · 2026-12-08 23:10 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `356d6533e3` · branch `main` · 2026-12-08 23:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `approver`, `buyer`, `c`, `coordinator`, `finance`, `supplier`, `viewer`
+`admin`, `approver`, `buyer`, `c`, `coordenador_compras`, `coordinator`, `diretor`, `finance`, `socio`, `supplier`, `viewer`
 
 - Valores comparados em checagens de perfil/permissão no código que não constam de nenhum enum de perfil, rota ou política (podem não ser perfis — ex.: permissão do navegador, papel de mensagem de chat; veja `07` seção J): `denied`, `granted`, `user`
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`

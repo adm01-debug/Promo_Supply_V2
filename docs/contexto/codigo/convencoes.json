@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (417)",
+   "co-localizado (__tests__) (418)",
    "outro (59)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(aprovacoes): função pura da alçada da solicitação de compra (DD-135) (#984)",
    "fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)",
    "fix: valida FK orfa e reatribui tenant zero ao unico tenant real (#982)",
    "fix(banco): resolved_by e' uuid em system_alerts (#981)",
-   "feat(banco): politica explicita em toda FK sem cascata cega e inventario de orfao (#980)",
-   "fix(migration): FK de pai raiz entra como NOT VALID quando ha orfao pre-existente (#979)"
+   "feat(banco): politica explicita em toda FK sem cascata cega e inventario de orfao (#980)"
   ]
  },
  "pr_template": null,
