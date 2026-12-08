@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "341ba6bd02d491545779fcf54630539d5b10ec7b",
+  "commit": "d6b148dee3c0cdcdb415ebdb03029cd225f7b978",
   "branch": "main",
-  "data_commit": "2026-12-08T13:33:19-03:00",
+  "data_commit": "2026-12-08T14:10:40-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d6b148d",
+    "data": "2026-12-08",
+    "assunto": "chore(banco): workflow_dlq entra no repo — a tabela existe em producao sem migration (#971)"
+   },
    {
     "sha": "341ba6b",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "a29a421",
     "data": "2026-12-07",
     "assunto": "chore(types): sincroniza tipos do Supabase com o banco (workflow_dlq e RPCs novas) (#963)"
-   },
-   {
-    "sha": "c9c7d48",
-    "data": "2026-12-07",
-    "assunto": "feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil (#962)"
    }
   ],
-  "arquivos_mudados_7d": 815,
+  "arquivos_mudados_7d": 817,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "src/pages/historico",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2050,
+  "arquivos_total": 2052,
   "arquivos_codigo": 1303,
   "linhas_codigo": 240678,
   "rotas": 63,
@@ -334,7 +334,7 @@
   "hooks": 108,
   "edge_functions": 43,
   "tabelas": 153,
-  "migrations": 469,
+  "migrations": 470,
   "cron_jobs": 83,
   "testes": 539,
   "workflows": 16,

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(banco): workflow_dlq entra no repo — a tabela existe em producao sem migration (#971)",
    "fix(alertas): fecha drift do inventario SECURITY DEFINER e politica das FK de pai raiz (#978)",
    "fix(telemetry): teste 401 repete em 503/504 de cold start (#977)",
    "chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)",
-   "fix(spot): provisiona a credencial que religa a sincronizacao SPOT (#974)",
-   "feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)"
+   "fix(spot): provisiona a credencial que religa a sincronizacao SPOT (#974)"
   ]
  },
  "pr_template": null,

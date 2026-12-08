@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `341ba6bd02d491545779fcf54630539d5b10ec7b` (2026-12-08T13:33:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d6b148dee3c0cdcdb415ebdb03029cd225f7b978` (2026-12-08T14:10:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1225), SQL (565), Markdown (105), JavaScript (75), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1225), SQL (567), Markdown (105), JavaScript (75), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2050 |
+| arquivos_total | 2052 |
 | arquivos_codigo | 1303 |
 | linhas_codigo | 240678 |
 | rotas | 63 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 108 |
 | edge_functions | 43 |
 | tabelas | 153 |
-| migrations | 469 |
+| migrations | 470 |
 | cron_jobs | 83 |
 | testes | 539 |
 | workflows | 16 |
@@ -341,7 +341,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - AGENTS.md (83)
-- docs/qa/05-PROGRESSO.md (44)
+- docs/qa/05-PROGRESSO.md (43)
 - src/integrations/supabase/types.ts (17)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
@@ -426,6 +426,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `d6b148d` chore(banco): workflow_dlq entra no repo — a tabela existe em producao sem migration (#971)
 - 2026-12-08 `341ba6b` fix(alertas): fecha drift do inventario SECURITY DEFINER e politica das FK de pai raiz (#978)
 - 2026-12-08 `849dc82` fix(telemetry): teste 401 repete em 503/504 de cold start (#977)
 - 2026-12-08 `bf5a1aa` chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)
@@ -440,7 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `3585bb9` fix(compliance): FK do dossie do fornecedor deixa de ser CASCADE (#928)
 - 2026-12-07 `fd6f7f0` fix(auth): record_failed_login so aceita service_role ou o proprio e-mail (#926)
 - 2026-12-07 `2d31e28` fix(banco): KPIs de pagamentos exigem papel de leitura de pagamentos (#927)
-- 2026-12-07 `1cfe62f` fix(banco): scan_blocking_locks e scan_temp_file_usage voltam a poder gravar alerta (#917)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
