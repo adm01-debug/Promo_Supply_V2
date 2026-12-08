@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4cc795f201` · branch `main` · 2026-12-08 12:49 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `65ee9b19c6` · branch `main` · 2026-12-08 13:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -633,6 +633,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pagamentos` | `organization_id` | FK → organizations.id |
 | `pagamentos` | `cost_center_id` | FK → cost_centers.id |
 | `pagamentos` | `tenant_id` | obrigatório; FK → tenants.id |
+| `pagamentos` | `(tabela)` | constraint pagamentos_gatilho_check CHECK (gatilho IS NULL OR gatilho IN ('entrada', 'triagem_aprovada', 'recebimento_conferido', 'coleta_liberada')) |
+| `pagamentos` | `(tabela)` | constraint pagamentos_prioridade_check CHECK (prioridade IS NULL OR prioridade IN ('urgente', 'diaria')) |
+| `pagamentos` | `(tabela)` | constraint pagamentos_parcela_check CHECK (parcela IS NULL OR parcela BETWEEN 1 AND 12) |
+| `pagamentos` | `(tabela)` | constraint pagamentos_percentual_check CHECK (percentual IS NULL OR (percentual > 0 AND percentual <= 100)) |
 | `permissions` | `id` | PK; default gen_random_uuid() |
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
@@ -661,11 +665,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `blocked_ips` | `blocked_by` | FK → users.id |
 | `blocked_ips` | `blocked_at` | default now() |
 | `blocked_ips` | `permanent` | default false |
-| `blocked_ips` | `attempts_count` | default 0 |
-| `ip_whitelist` | `id` | PK; default gen_random_uuid() |
-| `ip_whitelist` | `ip_address` | obrigatório; único |
-| `ip_whitelist` | `created_by` | FK → users.id |
-| … +1079 linhas — lista completa em `context.json` | | |
+| … +1083 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -797,6 +797,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_supplier_qualification_scores_set_updated_at | BEFORE UPDATE | `supplier_qualification_scores` | `update_updated_at_column` |  |
 | trg_workflow_instances_set_updated_at | BEFORE UPDATE | `workflow_instances` | `update_updated_at_column` |  |
 | trg_workflow_templates_set_updated_at | BEFORE UPDATE | `workflow_templates` | `update_updated_at_column` |  |
+| a0_guard_pagamento_supply_so_pede | BEFORE INSERT OR UPDATE OR DELETE | `pagamentos` | `guard_pagamento_supply_so_pede` |  |
 | trg_validate_solicitacao_status | BEFORE UPDATE | `solicitacoes` | `validate_solicitacao_status_transition` |  |
 | trg_recalculate_qualification_score | AFTER INSERT OR UPDATE | `supplier_documents` | `trigger_recalculate_qualification_score` |  |
 
@@ -841,6 +842,27 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `set_savings_goal` | Meta mensal invalida | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
 | `set_savings_goal` | Limite de alerta deve ficar entre 0 e 100 | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
 | `set_savings_goal` | Empresa nao encontrada | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
+| `guard_pagamento_supply_so_pede` | Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `guard_pagamento_supply_so_pede` | % | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `guard_pagamento_supply_so_pede` | Parcela % já pedida ao Financeiro: só o Financeiro altera. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `guard_pagamento_supply_so_pede` | % | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Pedido de compra % não encontrado. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Pedido % está cancelado: não gera pedido de pagamento. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Pedido % sem valor total: não há o que pagar. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Prioridade deve ser urgente ou diaria. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Forma de pagamento inválida: %. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Informe as parcelas. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %). | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Percentual de parcela inválido: %. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Gatilho de parcela inválido: %. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | As parcelas somam % por cento; precisam somar 100 por cento. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48). | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Fornecedor do pedido % não encontrado no cadastro. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `registrar_pedido_pagamento` | Centro de custo não pertence à empresa do pedido. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `solicitar_pagamento_pedido` | Sessão obrigatória para pedir pagamento. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `solicitar_pagamento_pedido` | Pedido de compra não encontrado. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `solicitar_pagamento_pedido` | Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `validate_pagamento_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `validate_pedido_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -1075,14 +1097,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `Status` | escreve | `src/pages/pagamentos/trilhaFinanceira.ts` |
 | `status` | `aceito` | escreve | `src/pages/recompra/RecompraInteligente.tsx` |
 | `status` | `active` | compara, escreve, filtra | `src/components/compras/ContractDetailsModal.tsx`<br>`src/hooks/useExecutiveDashboardData.ts`<br>`src/pages/contratos/Contratos.tsx`<br>`src/pages/portal-fornecedor/PortalFornecedor.tsx`<br>`supabase/functions/check-expiry-alerts/contractExpiry_test.ts`<br>… +2 |
-| `status` | `agendado` | compara | `src/components/pagamentos/PagamentoMobileCard.tsx`<br>`src/pages/pagamentos/Pagamentos.tsx` |
+| `status` | `agendado` | compara | `src/components/pagamentos/PagamentoMobileCard.tsx`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/pagamentos/Pagamentos.tsx` |
 | `status` | `applied` | compara, escreve, filtra | `src/components/compras/contract/ContractPenaltiesTab.tsx`<br>`src/components/compras/contract/contractPenaltyActions.ts`<br>`supabase/functions/generate-contract-pdf/index.ts` |
 | `status` | `approved` | compara, escreve | `src/components/security/PasswordResetRequestsPanel.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/pages/aprovacoes/aprovacoesData.ts`<br>… +1 |
 | `status` | `aprovada` | compara, escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>… +7 |
-| `status` | `aprovado` | compara, escreve, filtra | `src/components/compras/OrderPreviewModal.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/usePagamentos.ts`<br>`src/pages/documentos/DocumentosFiscais.tsx`<br>… +2 |
+| `status` | `aprovado` | compara, filtra | `src/components/compras/OrderPreviewModal.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/documentos/DocumentosFiscais.tsx`<br>… +1 |
 | `status` | `atencao` | compara, escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `status` | `ativo` | compara, escreve, filtra | `src/components/compras/ContractModal.tsx`<br>`src/components/compras/DashboardInsights.tsx`<br>`src/components/compras/PriceComparator.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>… +19 |
-| `status` | `atrasado` | compara, escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts`<br>`src/pages/pedidos/pedidosHelpers.ts`<br>`supabase/functions/check-expiry-alerts/index.ts`<br>`supabase/functions/weekly-report/index.ts` |
+| `status` | `atrasado` | compara, escreve | `src/lib/pedidoPagamento.ts`<br>`src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts`<br>`src/pages/pedidos/pedidosHelpers.ts`<br>`supabase/functions/check-expiry-alerts/index.ts`<br>… +1 |
 | `status` | `attempt` | escreve | `supabase/functions/spot-api/index.ts` |
 | `status` | `atual` | compara | `src/components/compras/EnhancedPedidoTimeline.tsx`<br>`src/components/compras/PedidoTimeline.tsx` |
 | `status` | `authorized` | compara | `src/pages/admin/FiscalDashboard.tsx` |
@@ -1090,7 +1112,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `awarded` | compara, escreve | `src/hooks/useSourcingWorkflow.ts`<br>`src/pages/sourcing/RFxDetails.tsx`<br>`src/pages/sourcing/Sourcing.tsx` |
 | `status` | `backlog` | compara, escreve | `src/pages/admin/SourcingPipeline.tsx`<br>`src/pages/admin/SourcingPipelineDialogs.tsx` |
 | `status` | `cancelada` | compara, escreve | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/lib/kanbanSla.ts`<br>`src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>… +1 |
-| `status` | `cancelado` | compara, filtra | `src/components/pagamentos/PagamentoFinancialDashboard.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/pages/gerar-ordem/gerarOrdemHelpers.ts`<br>`src/pages/pagamentos/Pagamentos.tsx`<br>`src/pages/pedidos/PedidoDetailsDialog.tsx`<br>… +2 |
+| `status` | `cancelado` | compara, filtra | `src/components/pagamentos/PagamentoFinancialDashboard.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/components/pedidos/SolicitarPagamentoDialog.tsx`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/gerar-ordem/gerarOrdemHelpers.ts`<br>… +4 |
 | `status` | `cancelled` | compara, escreve | `src/components/compras/BulkPlanningConsole.tsx`<br>`src/hooks/useSourcingPipeline.ts`<br>`src/pages/admin/SourcingPipeline.tsx`<br>`src/pages/admin/WorkflowAdmin.tsx`<br>`src/pages/admin/punchoutSessions.ts`<br>… +1 |
 | `status` | `completed` | compara, escreve | `src/components/compras/BulkPlanningConsole.tsx`<br>`src/components/compras/StatusTimeline.tsx`<br>`src/components/settings/TourSettingsPanel.tsx`<br>`src/components/ui/indicators/StepAndHealth.tsx`<br>`src/hooks/usePasswordResetRequests.ts`<br>… +3 |
 | `status` | `concluida` | compara, escreve | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/components/compras/SolicitacaoCard.tsx`<br>`src/hooks/useDevolucoes.ts`<br>`src/lib/kanbanSla.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx`<br>… +1 |
@@ -1134,6 +1156,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `in_progress` | compara | `src/components/compras/ActiveSourcingWidget.tsx`<br>`src/pages/admin/DependencyHealth.tsx`<br>`src/pages/sourcing/AuctionRoom.tsx`<br>`src/pages/sourcing/RFxDetails.tsx`<br>`src/pages/sourcing/Sourcing.tsx` |
 | `status` | `in_transit` | compara | `src/components/compras/DeliveryCalendar.tsx`<br>`src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
 | `status` | `matched` | compara, escreve | `src/pages/documentos/DocumentosFiscais.tsx`<br>`src/pages/documentos/conciliacaoFiscal.ts` |
+| `status` | `morto` | compara | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `status` | `negotiation` | compara | `src/pages/admin/SourcingPipeline.tsx` |
 | `status` | `no_prazo` | compara, escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `status` | `no_subscribers` | escreve | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
@@ -1143,10 +1166,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `online` | compara, escreve | `src/components/ui/indicators/MiscIndicators.tsx` |
 | `status` | `opened` | compara, escreve, filtra | `src/pages/admin/punchoutSessions.ts`<br>`supabase/functions/punchout-receive/index.ts`<br>`supabase/functions/punchout-setup/index.ts` |
 | `status` | `overdue` | compara, escreve | `src/components/compras/PendingApprovalsList.tsx`<br>`src/components/compras/pending-approvals/pendingApprovalsData.ts` |
-| `status` | `pago` | compara | `src/components/pagamentos/PagamentoAdvancedFilters.tsx`<br>`src/components/pagamentos/PagamentoAdvancedKPIs.tsx`<br>`src/components/pagamentos/PagamentoDetailModal.tsx`<br>`src/components/pagamentos/PagamentoMobileCard.tsx`<br>`src/pages/catalogo-xbz/XbzPedidosTab.tsx`<br>… +5 |
-| `status` | `parcial` | compara | `src/pages/recebimento/RecebimentoOffline.tsx` |
+| `status` | `pago` | compara | `src/components/pagamentos/PagamentoAdvancedFilters.tsx`<br>`src/components/pagamentos/PagamentoAdvancedKPIs.tsx`<br>`src/components/pagamentos/PagamentoDetailModal.tsx`<br>`src/components/pagamentos/PagamentoMobileCard.tsx`<br>`src/lib/pedidoPagamento.ts`<br>… +6 |
+| `status` | `parcial` | compara | `src/lib/pedidoPagamento.ts`<br>`src/pages/recebimento/RecebimentoOffline.tsx` |
 | `status` | `partial` | compara | `src/pages/admin/HealthDashboard.tsx` |
-| `status` | `pendente` | compara, escreve, filtra | `src/components/compras/BulkPlanningConsole.tsx`<br>`src/components/compras/EnhancedPedidoTimeline.tsx`<br>`src/components/compras/PedidoTimeline.tsx`<br>`src/components/mobile/BottomNavigation.tsx`<br>`src/components/pagamentos/PagamentoDetailModal.tsx`<br>… +16 |
+| `status` | `pendente` | compara, escreve, filtra | `src/components/compras/BulkPlanningConsole.tsx`<br>`src/components/compras/EnhancedPedidoTimeline.tsx`<br>`src/components/compras/PedidoTimeline.tsx`<br>`src/components/mobile/BottomNavigation.tsx`<br>`src/components/pagamentos/PagamentoMobileCard.tsx`<br>… +16 |
 | `status` | `pending` | compara, escreve, filtra | `src/components/compras/CriticalAlertsBar.tsx`<br>`src/components/compras/DigitalSignature.tsx`<br>`src/components/compras/PendingApprovalsList.tsx`<br>`src/components/compras/contract/ContractPenaltiesTab.tsx`<br>`src/components/compras/contract/contractPenaltyActions.ts`<br>… +18 |
 | `status` | `planning` | compara | `src/pages/admin/SourcingPipeline.tsx` |
 | `status` | `processed` | compara, escreve, filtra | `supabase/functions/_shared/idempotency.ts`<br>`supabase/functions/receive-os-sync/index.ts` |
@@ -1214,6 +1237,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `produto` | escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/gerar-ordem/GerarOrdem.tsx` |
 | `tipo` | `saida` | compara, escreve | `src/pages/estoque/GestaoEstoque.tsx` |
 | `tipo` | `servico` | compara | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
+| `tipo` | `string` | compara | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `tipo` | `tecnica_preco` | compara | `src/pages/licitacoes/licitacaoScore.ts` |
 | `tipo` | `todos` | compara | `src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/hooks/useFornecedores.ts` |
 | `tipo` | `troca` | compara | `src/pages/devolucoes/Devolucoes.tsx`<br>`src/pages/devolucoes/DevolucoesModals.tsx` |
@@ -1251,9 +1275,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `estado` | `inativos` | compara | `src/pages/admin/usuariosAdmin.ts` |
 | `estado` | `ok` | compara, escreve | `src/pages/licitacoes/Licitacoes.tsx` |
 | `estado` | `todos` | escreve | `src/pages/admin/usuariosAdmin.ts` |
-| `last_status` | `succeeded` | compara | `src/pages/admin/dbHealthSnapshot.ts` |
-| `supplier_status` | `bloqueado` | compara | `src/pages/compliance/complianceHelpers.ts` |
-| … +7 linhas — lista completa em `context.json` | | | |
+| … +9 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1302,6 +1324,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | KraljicQuadrant | strategic \| leverage \| bottleneck \| routine | `src/lib/kraljic.ts` |
 | RiskLevel | low \| medium \| high \| critical | `src/lib/kraljic.ts` |
 | SpendImpact | low \| medium \| high | `src/lib/kraljic.ts` |
+| GatilhoParcela | entrada \| triagem_aprovada \| recebimento_conferido \| coleta_liberada | `src/lib/pedidoPagamento.ts` |
+| PrioridadePagamento | urgente \| diaria | `src/lib/pedidoPagamento.ts` |
+| TipoCompra | fabricado \| liso \| importadora \| gravacao_externa | `src/lib/pedidoPagamento.ts` |
+| STATUS_SO_DO_FINANCEIRO | 'aprovado', 'agendado', 'pago', 'parcial' | `src/lib/pedidoPagamento.ts` |
 | ProjetoStatus | backlog \| planning \| execution \| negotiation \| implementation \| completed \| cancelled | `src/lib/sourcingPipeline.ts` |
 | SavingTipo | negotiated \| avoidance \| process \| specification | `src/lib/sourcingPipeline.ts` |
 | PrivateBucket | documentos \| comprovantes | `src/lib/storageFiles.ts` |
@@ -1609,6 +1635,14 @@ _nenhum item encontrado_
   ```
   let result = pagamentos; const hoje = new Date(); if (filters.search) { const term = filters.search.toLowerCase(); result = result.filter(p => p.numero.toLowerCase().includes(term) || p.fornecedor?.razao_social?.toLowerCase().includes(term) || p.numero_nf?.toLowerCase().includes(term) ); } if (filters.status !== "todos") { result = result.filter(p => p.status === filters.status); } if (filters.formaPagamento !== "todos") { result = result.filter(p => p.forma_pagamento === filters.formaPagamento) …
   ```
+- **aplicarTipo(novo: TipoCompra)** — `src/components/pedidos/SolicitarPagamentoDialog.tsx`
+  ```
+  setTipo(novo); setParcelas(PRESETS_PARCELAS[novo].parcelas.map((p) => ({ ...p })));
+  ```
+- **alterarParcela(i: number, mudanca: Partial<ParcelaPedida>)** — `src/components/pedidos/SolicitarPagamentoDialog.tsx`
+  ```
+  
+  ```
 - **invalidar()** — `src/components/security/SecretRotationPanel.tsx`
   ```
   void queryClient.invalidateQueries({ queryKey: ['secret-rotation-schedule'] });
@@ -1700,6 +1734,14 @@ _nenhum item encontrado_
 - **generateOrderPDF(data: OrderPDFData)** — `src/lib/pdfGenerator.ts`
   ```
   const company: OrderPDFCompany = { ...DEFAULT_COMPANY, ...data.company }; const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); /* Branding Colors */ const primaryColor = [13, 148, 136]; /* Teal-600 (approx) */ const secondaryColor = [71, 85, 105]; /* Slate-600 */ /* Header Background */ doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]); doc.rect(0, 0, pageWidth, 40, 'F'); /* Title */ doc.setFontSize(24); doc.setTextColor(255, 255, 255); doc.setFont("helv …
+  ```
+- **validarParcelas(parcelas: ParcelaPedida[])** — `src/lib/pedidoPagamento.ts`
+  ```
+  if (parcelas.length < 1 || parcelas.length > 12) return 'O pedido de pagamento precisa de 1 a 12 parcelas.'; for (const p of parcelas) { if (!(p.percentual > 0) || p.percentual > 100) return 'Cada parcela precisa de um percentual entre 0 e 100.'; if (!(p.gatilho in GATILHOS)) return 'Escolha quando cada parcela pode ser paga.'; } const soma = parcelas.reduce((s, p) => s + p.percentual, 0); if (Math.abs(soma - 100) > 0.01) return `As parcelas somam ${formatarPercentual(soma)}; precisam somar 100% …
+  ```
+- **valoresDasParcelas(valorTotal: number, parcelas: ParcelaPedida[])** — `src/lib/pedidoPagamento.ts`
+  ```
+  /* Em centavos inteiros: 1000.01 * 50% vira 500.01, como o numeric do banco. */ const totalCentavos = Math.round(valorTotal * 100); let acumulado = 0; return parcelas.map((p, i) => { const centavos = i === parcelas.length - 1 ? totalCentavos - acumulado : Math.round((totalCentavos * p.percentual) / 100); acumulado += centavos; return centavos / 100; });
   ```
 - **round2(value: number)** — `src/lib/sourcingAnalytics.ts`
   ```
@@ -1929,6 +1971,10 @@ _nenhum item encontrado_
   ```
   return /^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(normalizarPlaca(valor));
   ```
+- **iguaisEmTempoConstante(a: string, b: string)** — `supabase/functions/_shared/promo-tarefas/assinatura.ts`
+  ```
+  if (a.length !== b.length) return false; let diferenca = 0; for (let i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i); return diferenca === 0;
+  ```
 - **podeDesativar(alvoEhAdmin: boolean, adminsAtivosRestantes: number)** — `supabase/functions/admin-usuarios/acoes.ts`
   ```
   return !alvoEhAdmin || adminsAtivosRestantes > 0;
@@ -2024,6 +2070,7 @@ _nenhum item encontrado_
 | `gainNode.gain.linearRampToValueAtTime(volume * 0.3, startTime + 0.01);` | `src/hooks/useFeedback.ts` |
 | `// Explicit columns: drops ~30% payload vs `*` on wide table.` | `src/hooks/useProdutos.ts` |
 | `gainNode.gain.setValueAtTime(volume * 0.3, audioContext.currentTime);` | `src/lib/feedbackToast.ts` |
+| `// Em centavos inteiros: 1000.01 * 50% vira 500.01, como o numeric do banco.` | `src/lib/pedidoPagamento.ts` |
 | `const indice = Math.max(0, Math.min(100, pontualidade * 0.45 + qualidade * 0.45 + (100 - devolucao) * 0.1));` | `src/lib/sourcingAnalytics.ts` |
 | `const indice = round1(qualidade * 0.4 + s.onTimeRate * 0.35 + preco * 0.25);` | `src/lib/sourcingAnalytics.ts` |
 | `/** Wraparound de transacao: 100% e parada total do banco para escrita. */` | `src/pages/admin/dbHealthSnapshot.ts` |
@@ -2057,6 +2104,7 @@ _nenhum item encontrado_
 | `DIAS_JANELA_PADRAO` | `90` | `src/components/compras/kpiSeries.ts` |
 | `DIAS_SERIE_PARADA` | `7` | `src/components/compras/kpiSeries.ts` |
 | `META_ECONOMIA_PCT_PADRAO` | `15` | `src/components/compras/executive/ExecutiveAIInsights.tsx` |
+| `SEM_VALOR` | `"__nenhum__"` | `src/components/pedidos/SolicitarPagamentoDialog.tsx` |
 | `POLL_MS` | `15_000` | `src/components/security/RateLimitDashboard.tsx` |
 | `DIAS_ROTACAO_PADRAO` | `90` | `src/components/security/secretRotation.ts` |
 | `SIDEBAR_COOKIE_MAX_AGE` | `60 * 60 * 24 * 7` | `src/components/ui/sidebar.tsx` |
@@ -2198,6 +2246,9 @@ _nenhum item encontrado_
 | `XBZ_BODY_CHUNK` | `262_144` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_BUSCA_MIN` | `3` | `supabase/functions/_shared/xbz_client.ts` |
 | `ENC_VERSION` | `"v1"` | `supabase/functions/_shared/xbz_crypto.ts` |
+| `JANELA_SEGUNDOS` | `300` | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
+| `CABECALHO_ASSINATURA` | `'x-webhook-signature'` | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
+| `CABECALHO_TIMESTAMP` | `'x-timestamp'` | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
 | `BAN_DURATION_DESATIVADO` | `"876000h"` | `supabase/functions/admin-usuarios/acoes.ts` |
 | `BAN_DURATION_ATIVO` | `"none"` | `supabase/functions/admin-usuarios/acoes.ts` |
 | `POR_PAGINA` | `1000` | `supabase/functions/admin-usuarios/index.ts` |
@@ -2223,6 +2274,8 @@ _nenhum item encontrado_
 | `PASTA_RAIZ` | `"uploads"` | `supabase/functions/process-invoice-idp/filePath.ts` |
 | `MAX_FILE_BYTES` | `10 * 1024 * 1024` | `supabase/functions/process-invoice-idp/index.ts` |
 | `MODEL` | `"google/gemini-2.5-flash"` | `supabase/functions/process-invoice-idp/index.ts` |
+| `ESPERA_DESTINO_MS` | `60 * 60 * 1000` | `supabase/functions/process-outbox/destino.ts` |
+| `SEGREDO` | `"segredo-de-teste"` | `supabase/functions/process-outbox/destino_test.ts` |
 | `MAX_RETRIES` | `5` | `supabase/functions/process-outbox/index.ts` |
 | `BATCH_SIZE` | `20` | `supabase/functions/process-outbox/index.ts` |
 | `ENC_LABEL` | `"enc"` | `supabase/functions/punchout-encrypt/index.ts` |
@@ -2356,6 +2409,7 @@ _nenhum item encontrado_
 | `const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `supabase/functions/check-sla-alerts/index.ts` |
 | `const twoDays = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `supabase/functions/check-sla-alerts/index.ts` |
 | `.gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),` | `supabase/functions/health-dashboard/index.ts` |
+| `export const ESPERA_DESTINO_MS = 60 * 60 * 1000;` | `supabase/functions/process-outbox/destino.ts` |
 | `exp: Math.floor(Date.now() / 1000) + 12 * 60 * 60,` | `supabase/functions/send-push-notification/webpush.ts` |
 | `const SESSION_TTL_MS = 23 * 60 * 60 * 1000; // 24h com margem` | `supabase/functions/spot-api/index.ts` |
 | `export const PORTAL_SESSION_TTL_MS = 30 * 60 * 1000;` | `supabase/functions/spot-proxy/sessions.ts` |
@@ -2553,8 +2607,7 @@ _nenhum item encontrado_
 | `DELETE FROM public.wal_rate_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `WHERE created_at < now() - interval '180 days'` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `WHERE created_at < now() - interval '90 days'` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| `AND created_at > now() - interval '15 minutes'` | `supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql` |
-| … +4 linhas — lista completa em `context.json` | |
+| … +5 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -2857,12 +2910,9 @@ _nenhum item encontrado_
 | Permissão para notificações foi negada. | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | Permita as notificações primeiro. | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | Crédito não aplicado | `src/components/pagamentos/PagamentoDetailModal.tsx` |
-| Erro no upload | `src/components/pagamentos/PagamentoDetailModal.tsx` |
-| Informe um valor entre R$ 0,01 e ${formatCurrency(saldoRestante)} | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | Nada foi gravado no crédito: registro inexistente ou sem permissão. | `src/components/pagamentos/PagamentoDetailModal.tsx` |
-| O arquivo subiu, mas o pagamento não foi atualizado: sem permissão para alterá-lo. | `src/components/pagamentos/PagamentoDetailModal.tsx` |
-| Organização não identificada | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | Selecione uma data | `src/components/pagamentos/PagamentoScheduleModal.tsx` |
+|  className= | `src/components/pedidos/SolicitarPagamentoDialog.tsx` |
 | Sem Conexão | `src/components/pwa/PWAInstallPrompt.tsx` |
 | Erro ao liberar conta:  | `src/components/security/AccountLockoutsPanel.tsx` |
 | Erro ao encerrar as outras sessões | `src/components/security/ActiveSessionsPanel.tsx` |
@@ -2962,7 +3012,10 @@ _nenhum item encontrado_
 | Erro ao criar orçamento | `src/hooks/useBudgetManagement.ts` |
 | Erro ao remover orçamento | `src/hooks/useBudgetManagement.ts` |
 | Já existe orçamento para este centro de custo/período | `src/hooks/useBudgetManagement.ts` |
-| … +469 linhas — lista completa em `context.json` | |
+| Resposta vazia do external-db-bridge | `src/hooks/useCatalogoPim.ts` |
+| Não foi possível atualizar a categoria:  | `src/hooks/useCategorias.ts` |
+| Não foi possível conferir o uso da categoria. Exclusão cancelada. | `src/hooks/useCategorias.ts` |
+| … +468 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -2971,6 +3024,7 @@ _nenhum item encontrado_
 | `coordinator` | `src/components/compras/ContractDetailsModal.tsx` |
 | `coordinator` | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | `granted` | `src/components/notifications/NotificationSettingsPanel.tsx` |
+| `coordinator` | `src/components/pedidos/SolicitarPagamentoDialog.tsx` |
 | `admin` | `src/components/security/PermissionMatrix.tsx` |
 | `admin` | `src/features/auth/hooks/useAuth.tsx` |
 | `admin` | `src/features/layout/components/CommandPalette.tsx` |
@@ -2991,8 +3045,11 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `coordinator` | `supabase/migrations/20261128150000_neg10_sod_e_policy_approval_steps.sql` |
 | `admin` | `supabase/migrations/20261128160000_lockout_servidor_guarda.sql` |
+| `admin` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `buyer` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
+| `coordinator` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 
-## K. Testes como especificação (5235 testes em 468 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5256 testes em 472 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3175,6 +3232,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePagamentos.escrita.test.tsx` | 9 | usePagamentos - escrita negada pelo RLS nao vira sucesso · updatePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso · updatePagamento com a linha gravada continua retornando true · updatePagamento recusa transicao invalida sem tocar o banco … |
 | `src/hooks/__tests__/useSourcingWorkflow.registrarProposta.test.tsx` | 9 | calcularTotalProposta · soma preco unitario x quantidade e arredonda a 2 casas · sem lotes usa o total direto; sem nada, zero · registrarProposta … |
 | `src/lib/__tests__/exportData.csv.test.ts` | 9 | exportToCSV — números sem formatter · inteiro sai sem casas decimais · inteiro grande usa separador de milhar pt-BR · decimal sai com vírgula e no máximo 2 casas (caso real 67.46268656716418) … |
+| `src/lib/__tests__/pedidoPagamento.test.ts` | 9 | RB-008 · regras do pedido de pagamento · fabricado: 50/50 com saldo so apos triagem aprovada (DD-48) · recusa soma diferente de 100% · recusa sinal acima de 50% quando ha saldo de triagem … |
 | `src/lib/__tests__/realtime.test.ts` | 9 | padrao antigo (controle) · supabase.channel com nome fixo quebra na segunda montagem · abrirCanalPostgres · nao reaproveita canal ja inscrito ao montar duas vezes … |
 | `src/pages/admin/__tests__/CambioCotacoes.test.tsx` | 9 | CambioCotacoes · estado vazio: sem moedas avisa e bloqueia o cadastro · estado vazio de cotacoes explica que nao ha conversao · lista cotacoes com data e taxa formatadas … |
 | `src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts` | 9 | valorHistoricoLabel · traduz o codigo de pagamento gravado como texto · junta as linhas do status logistico e nao inventa valor para vazio · rotulos … |
@@ -3295,8 +3353,7 @@ _nenhum item encontrado_
 | `src/features/layout/components/__tests__/CommandPalette.atalhos.test.tsx` | 5 | CommandPalette: atalhos e badges (etapa 044) · nao anuncia nenhum atalho ausente do registry de teclado · exibe a combinacao real do registry em cada item · le os badges do hook de contagens vivas, nao de literais … |
 | `src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx` | 5 | ChatArea — menu do contato navega de verdade · ChatArea — acao de ligar usa o telefone cadastrado · sem telefone, o botao fica desabilitado · com telefone, o botao habilita e anuncia o numero … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx` | 5 | usePedidos - exclusao guardada por checklist de recebimento · recusa excluir pedido com checklist de recebimento · bulkDelete recusa o lote inteiro quando algum pedido tem checklist · erro na contagem de checklist cancela a exclusao … |
-| `src/features/pedidos/hooks/__tests__/usePedidos.filtrosServidor.test.tsx` | 5 | filtros de pedidos no servidor (etapa 213) · empurra status e fornecedor para a consulta · sem filtro nao acrescenta eq de status nem de fornecedor · a tela de pedidos manda os filtros para o hook … |
-| … +168 linhas — lista completa em `context.json` | | |
+| … +172 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3409,8 +3466,10 @@ _nenhum item encontrado_
 | primeiro tick) porque e' ele que bloqueia o envio, nao apenas o texto. | `src/components/licitacoes/ReverseAuctionRoom.tsx` |
 | ele o prazo entra na validacao, senao a tela so reavaliaria em novo input. | `src/components/licitacoes/ReverseAuctionRoom.tsx` |
 | Permission Section */} | `src/components/notifications/NotificationSettingsPanel.tsx` |
+| * RB-008: somente leitura do status que o Finance devolve. Aprovar, pagar e | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | 0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara. | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | O estorno barrado pela RLS tambem devolve 0 linhas sem erro: sem esta | `src/components/pagamentos/PagamentoDetailModal.tsx` |
+| Tab Status (RB-008: somente leitura) */} | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | e interativo e nao deve entrar na ordem de tabulacao. | `src/components/pagamentos/PagamentoMobileCard.tsx` |
 | Vencimento/Pagamento e Valor */} | `src/components/pagamentos/PagamentoMobileCard.tsx` |
 | Prazo e Valor */} | `src/components/pedidos/PedidoMobileCard.tsx` |
@@ -3530,6 +3589,8 @@ _nenhum item encontrado_
 | * Teto de linhas para listagem que NÃO pode paginar. | `src/lib/paginacao.ts` |
 | é pior que uma consulta grande. Mas deixar a consulta sem limite nenhum faz a | `src/lib/paginacao.ts` |
 | * Fetch all rows from a Supabase table, bypassing the 1000-row default limit. | `src/lib/paginatedFetch.ts` |
+| Erro de validação para mostrar ao comprador, ou null se as parcelas passam. */ | `src/lib/pedidoPagamento.ts` |
+| Texto do status de uma parcela vista pelo Supply (somente leitura). */ | `src/lib/pedidoPagamento.ts` |
 | * Aqui o topico NAO pode mudar: ele e o endereco que une os participantes | `src/lib/realtime.ts` |
 | * Então: tenta com o recorte; se e somente se a resposta for esse erro de | `src/lib/rpcEmpresaFilter.ts` |
 | * Qualquer outro erro (permissão, rede, 42501) sobe sem retry: silenciar isso | `src/lib/rpcEmpresaFilter.ts` |
@@ -3608,6 +3669,7 @@ _nenhum item encontrado_
 | RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la. | `src/pages/kanban/KanbanWorkflow.tsx` |
 | Carregada so quando a aba abre: o painel fala direto com o Supabase e nao deve | `src/pages/pagamentos/Pagamentos.tsx` |
 | QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria | `src/pages/pagamentos/Pagamentos.tsx` |
+| RB-008: tela somente leitura do status vindo do Finance. Aprovar, agendar | `src/pages/pagamentos/Pagamentos.tsx` |
 | interpreta o que o banco gravou: nenhuma regra de negocio nova. | `src/pages/pagamentos/trilhaFinanceira.ts` |
 | Ruido tecnico: nao e alteracao que o negocio precise ver. | `src/pages/pagamentos/trilhaFinanceira.ts` |
 | O SLAStatus e o unico com dado real no dominio (prazo de entrega do pedido). | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
@@ -3636,9 +3698,4 @@ _nenhum item encontrado_
 | Posicao no eixo Y (urgencia pelo prazo), em %. */ | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
 | dias ou mais no rodape). Item sem prazo fica numa faixa neutra, no meio. | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
 | Aceita "1.234,56" e "1234.56"; vazio/NaN cai na validacao do hook (maior que zero). | `src/pages/sourcing/AuctionRoom.tsx` |
-| * Validacao do lancamento. Antes daqui so titulo e data eram checados, e o | `src/pages/sourcing/RFxCreate.tsx` |
-| Validate: thresholds must be positive | `src/stores/slaSettingsStore.ts` |
-| Warning must be >= critical | `src/stores/slaSettingsStore.ts` |
-| `priority`, `action_url` e `action_label` sem nenhuma validacao (index.ts | `supabase/functions/_shared/contracts.ts` |
-| Mesma regra do gate de gravacao (`_shared/actionUrl.ts`): so caminho do app. | `supabase/functions/_shared/contracts.ts` |
-| … +118 linhas — lista completa em `context.json` | |
+| … +125 linhas — lista completa em `context.json` | |

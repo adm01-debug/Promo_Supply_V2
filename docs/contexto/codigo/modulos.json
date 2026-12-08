@@ -79,6 +79,7 @@
     "useSalvarFornecedorCategorias",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
     "useSourcingEventDetails",
     "useSourcingEvents",
     "useSupplierSlaData",
@@ -181,7 +182,6 @@
     "set_savings_goal"
    ],
    "buckets": [
-    "comprovantes",
     "documentos"
    ],
    "canais_realtime": [],
@@ -192,7 +192,8 @@
    "flags": [],
    "papeis": [
     "admin",
-    "button"
+    "button",
+    "buyer"
    ],
    "diretos": {
     "edges": [],
@@ -551,6 +552,7 @@
     "useSidebarBadges",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
     "useSourcingEventDetails",
     "useSourcingEvents",
     "useSupplierScorecardData",
@@ -673,7 +675,6 @@
     "set_savings_goal"
    ],
    "buckets": [
-    "comprovantes",
     "documentos"
    ],
    "canais_realtime": [],
@@ -687,6 +688,7 @@
     "admin",
     "assistant",
     "button",
+    "buyer",
     "user"
    ],
    "diretos": {
@@ -1345,8 +1347,8 @@
   {
    "modulo": "components/pagamentos",
    "arquivos": 9,
-   "testes": 3,
-   "linhas": 1900,
+   "testes": 4,
+   "linhas": 1739,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1387,9 +1389,7 @@
     "generate_sequential_number",
     "get_pagamentos_kpis"
    ],
-   "buckets": [
-    "comprovantes"
-   ],
+   "buckets": [],
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1432,13 +1432,13 @@
   },
   {
    "modulo": "components/pedidos",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 271,
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 516,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
     "useAuth",
     "useEmpresaFilter",
@@ -1451,6 +1451,7 @@
     "usePedidosKPIs",
     "usePullToRefresh",
     "useRealtimeSubscription",
+    "useSolicitarPagamento",
     "useSwipeGesture"
    ],
    "hooks_definidos": [],
@@ -1460,6 +1461,7 @@
    "tabelas": [
     "active_sessions",
     "audit_logs",
+    "cost_centers",
     "pedido_itens",
     "pedidos",
     "profiles",
@@ -1481,11 +1483,14 @@
    ],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "buyer"
    ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "cost_centers"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -1494,10 +1499,14 @@
    "depende_de_modulos": [
     "components/mobile",
     "components/ui",
+    "features/auth",
     "features/pedidos",
+    "hooks",
+    "integrations/supabase",
     "lib"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "date-fns",
     "framer-motion",
     "lucide-react"
@@ -1968,6 +1977,7 @@
     "components/admin",
     "components/compras",
     "components/pagamentos",
+    "components/pedidos",
     "components/security",
     "features/cotacoes",
     "features/empresas",
@@ -2257,6 +2267,7 @@
     "useSidebarBadges",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
     "useSourcingEventDetails",
     "useSourcingEvents",
     "useSupplierSlaConfig",
@@ -2372,7 +2383,6 @@
     "set_savings_goal"
    ],
    "buckets": [
-    "comprovantes",
     "documentos"
    ],
    "canais_realtime": [],
@@ -2386,6 +2396,7 @@
     "admin",
     "assistant",
     "button",
+    "buyer",
     "user"
    ],
    "diretos": {
@@ -2638,9 +2649,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 77,
+   "arquivos": 78,
    "testes": 0,
-   "linhas": 14764,
+   "linhas": 14841,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2715,6 +2726,7 @@
     "useSidebarBadges",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
     "useSourcingEventDetails",
     "useSourcingEvents",
     "useSourcingProjects",
@@ -2817,6 +2829,7 @@
     "useSecurityLogs",
     "useSessionIdleTimeout",
     "useSidebarBadges",
+    "useSolicitarPagamento",
     "useAlterarStatusProjeto",
     "useExcluirSaving",
     "usePodeGerirPipeline",
@@ -3065,6 +3078,7 @@
     "components/notifications",
     "components/onboarding",
     "components/pagamentos",
+    "components/pedidos",
     "components/pwa",
     "components/security",
     "components/settings",
@@ -3127,7 +3141,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 71,
+   "testes": 72,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3287,6 +3301,7 @@
     "components/mobile",
     "components/notifications",
     "components/pagamentos",
+    "components/pedidos",
     "components/security",
     "features/aprovacoes",
     "features/auth",
@@ -3332,9 +3347,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 45,
+   "arquivos": 46,
    "testes": 0,
-   "linhas": 3878,
+   "linhas": 3987,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3405,6 +3420,7 @@
     "useSalvarFornecedorCategorias",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
     "useSourcingEventDetails",
     "useSourcingEvents",
     "useSupplierSlaData",
@@ -3516,7 +3532,6 @@
     "set_savings_goal"
    ],
    "buckets": [
-    "comprovantes",
     "documentos"
    ],
    "canais_realtime": [],
@@ -3527,7 +3542,8 @@
    "flags": [],
    "papeis": [
     "admin",
-    "button"
+    "button",
+    "buyer"
    ],
    "diretos": {
     "edges": [
@@ -3668,7 +3684,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 50,
+   "testes": 51,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -5986,7 +6002,7 @@
    "modulo": "pages/pagamentos",
    "arquivos": 3,
    "testes": 6,
-   "linhas": 819,
+   "linhas": 787,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6028,9 +6044,7 @@
     "generate_sequential_number",
     "get_pagamentos_kpis"
    ],
-   "buckets": [
-    "comprovantes"
-   ],
+   "buckets": [],
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -6075,7 +6089,7 @@
    "modulo": "pages/pedidos",
    "arquivos": 4,
    "testes": 6,
-   "linhas": 1263,
+   "linhas": 1266,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6097,6 +6111,7 @@
     "usePedidosKPIs",
     "usePullToRefresh",
     "useRealtimeSubscription",
+    "useSolicitarPagamento",
     "useSwipeGesture"
    ],
    "hooks_definidos": [],
@@ -6106,6 +6121,7 @@
    "tabelas": [
     "active_sessions",
     "audit_logs",
+    "cost_centers",
     "cotacoes",
     "creditos_fornecedor",
     "devolucao_itens",
@@ -6139,7 +6155,8 @@
    ],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "buyer"
    ],
    "diretos": {
     "edges": [],
@@ -7174,6 +7191,7 @@
     "useSidebarBadges",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
     "useSourcingEventDetails",
     "useSourcingEvents",
     "useSourcingProjects",
@@ -7393,7 +7411,6 @@
     "verificar_integridade_audit_logs"
    ],
    "buckets": [
-    "comprovantes",
     "documentos",
     "fiscal-documents"
    ],
@@ -7408,6 +7425,7 @@
     "admin",
     "assistant",
     "button",
+    "buyer",
     "sem_papel",
     "todos",
     "user"

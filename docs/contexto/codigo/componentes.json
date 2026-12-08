@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 363,
- "orfaos": 10,
+ "total": 364,
+ "orfaos": 11,
  "nomes_duplicados": {
   "AnimatedCounter": [
    "src/components/animations/MotionComponents.tsx",
@@ -2302,7 +2302,7 @@
     "PagamentoDetailModal"
    ],
    "export_default": null,
-   "linhas": 547,
+   "linhas": 386,
    "dominio": "components/pagamentos",
    "hooks_locais": [
     "useAuth"
@@ -2383,8 +2383,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/pagamentos/ThreeWayMatchPanel.tsx",
@@ -2413,6 +2413,26 @@
    "dominio": "components/pedidos",
    "hooks_locais": [],
    "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+   "exports": [
+    "PedirPagamentoBotao",
+    "SolicitarPagamentoDialog"
+   ],
+   "export_default": null,
+   "linhas": 245,
+   "dominio": "components/pedidos",
+   "hooks_locais": [
+    "useAuth",
+    "useSolicitarPagamento"
+   ],
+   "tabelas": [
+    "cost_centers"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -2885,7 +2905,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 200,
+   "usado_por": 201,
    "orfao": false
   },
   {
@@ -3037,7 +3057,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 75,
+   "usado_por": 76,
    "orfao": false
   },
   {
@@ -3452,7 +3472,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -3466,7 +3486,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -5748,7 +5768,7 @@
     "Pagamentos"
    ],
    "export_default": "Pagamentos",
-   "linhas": 361,
+   "linhas": 329,
    "dominio": "pages/pagamentos",
    "hooks_locais": [
     "useAuth",
@@ -5787,7 +5807,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 636,
+   "linhas": 639,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "usePedidos"

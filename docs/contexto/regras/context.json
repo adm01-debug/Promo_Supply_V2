@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4cc795f20121ea6bd26eb6d88e1da0d6ec180c54",
+  "sha": "65ee9b19c627f4bc182b9fb25fea947decac295a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-08 12:49 UTC",
-  "files_total": 2030,
-  "code_files": 1850,
-  "code_lines": 292914,
+  "generated_at": "2026-12-08 13:23 UTC",
+  "files_total": 2049,
+  "code_files": 1868,
+  "code_lines": 294690,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f9db8a032299904e",
+ "facts_hash": "ba6843b14e06d19e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,10 +277,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 623,
-   ".tsx": 586,
-   ".sql": 562,
-   ".mjs": 71,
+   ".ts": 636,
+   ".tsx": 589,
+   ".sql": 563,
+   ".mjs": 72,
    ".py": 5,
    ".js": 3
   },
@@ -2915,6 +2915,48 @@
       "src": "supabase/migrations/20260513165228_ce24b3df-6ba5-4047-b7c9-009bf31eaef1.sql"
      },
      {
+      "name": "parcela",
+      "type": "smallint",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+     },
+     {
+      "name": "gatilho",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+     },
+     {
+      "name": "percentual",
+      "type": "numeric(5",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+     },
+     {
+      "name": "prioridade",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+     },
+     {
+      "name": "banco_pagador",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+     },
+     {
+      "name": "idempotency_key",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+     },
+     {
       "name": "data_agendamento",
       "type": "string | null",
       "fk": "",
@@ -2922,7 +2964,12 @@
       "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint pagamentos_gatilho_check CHECK (gatilho IS NULL OR gatilho IN ('entrada', 'triagem_aprovada', 'recebimento_conferido', 'coleta_liberada'))",
+     "constraint pagamentos_prioridade_check CHECK (prioridade IS NULL OR prioridade IN ('urgente', 'diaria'))",
+     "constraint pagamentos_parcela_check CHECK (parcela IS NULL OR parcela BETWEEN 1 AND 12)",
+     "constraint pagamentos_percentual_check CHECK (percentual IS NULL OR (percentual > 0 AND percentual <= 100))"
+    ],
     "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql",
     "comment": "",
     "origin": "migration"
@@ -19409,6 +19456,15 @@
     "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
    },
    {
+    "name": "a0_guard_pagamento_supply_so_pede",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "pagamentos",
+    "function": "guard_pagamento_supply_so_pede",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -19772,12 +19828,13 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_numero TEXT; BEGIN IF NEW.status = 'entregue' AND OLD.status IS DISTINCT FROM 'entregue' AND NEW.fornecedor_id IS NOT NULL AND COALESCE(NEW.valor_total, 0) > 0 AND NOT EXISTS (SELECT 1 FROM public.pagamentos WHERE pedido_id = NEW.id) THEN v_numero := public.generate_sequential_number('PAG', 'pagamentos'); INSERT INTO public.pagamentos ( numero, pedido_id, fornecedor_id, valor, data_vencimento, status, organization_id, tenant_id ) VALUES ( v_numero, NEW.id, NEW.fornecedor_id, NEW.valor_total, (CURRENT_DATE + INTERVAL '30 days')::date, 'pendente', NEW.organization_id, NEW.tenant_id ); END IF; RETURN NEW; END;",
+    "body": "BEGIN IF NEW.status = 'entregue' AND OLD.status IS DISTINCT FROM 'entregue' AND NEW.fornecedor_id IS NOT NULL AND COALESCE(NEW.valor_total, 0) > 0 AND NOT EXISTS (SELECT 1 FROM public.pagamentos WHERE pedido_id = NEW.id) AND NOT EXISTS (SELECT 1 FROM public.integration_outbox o WHERE o.payload ->> 'idempotency_key' = 'pagamento.solicitado:' || NEW.id::text) THEN PERFORM public.registrar_pedido_pagamento( NEW.id, '[{\"percentual\": 100, \"gatilho\": \"recebimento_conferido\"}]'::jsonb, 'diaria', NULL, NULL, NULL, NULL ); END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
+     "integration_outbox",
      "pagamentos"
     ]
    },
@@ -22282,6 +22339,78 @@
      "pg_constraint",
      "pg_namespace",
      "unnest"
+    ]
+   },
+   "guard_pagamento_supply_so_pede": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_papel text := COALESCE( NULLIF(current_setting('request.jwt.claim.role', true), ''), NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '' ); c_msg constant text := 'Aprovar, agendar e pagar fornecedor é do Financeiro (Promo Finance). O Supply só pede o pagamento.'; BEGIN IF v_papel NOT IN ('authenticated', 'anon') THEN RETURN COALESCE(NEW, OLD); END IF; IF TG_OP = 'DELETE' THEN IF OLD.idempotency_key IS NOT NULL THEN RAISE EXCEPTION 'Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.', OLD.idempotency_key USING ERRCODE = '42501'; END IF; RETURN OLD; END IF; IF TG_OP = 'INSERT' THEN IF NEW.status IS DISTINCT FROM 'pendente' OR COALESCE(NEW. …",
+    "raises": [
+     "Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.",
+     "%",
+     "Parcela % já pedida ao Financeiro: só o Financeiro altera.",
+     "%"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "registrar_pedido_pagamento": {
+    "args": "p_pedido_id uuid, p_parcelas jsonb, p_prioridade text, p_cost_center_id uuid, p_banco_pagador text, p_forma_pagamento text, p_solicitante uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ped public.pedidos%ROWTYPE; v_forn record; v_emp record; v_cc jsonb; v_chave text; v_existente jsonb; v_n integer; v_item jsonb; v_pct numeric; v_soma numeric := 0; v_entrada numeric := 0; v_tem_triagem boolean := false; v_gatilho text; v_venc date; v_k integer := 0; v_valor numeric; v_acum numeric := 0; v_pag_id uuid; v_numero text; v_parcelas_evento jsonb := '[]'::jsonb; v_evento_id uuid := gen_random_uuid(); v_banco text := NULLIF(btrim(p_banco_pagador), ''); BEGIN SELECT * INTO v_ped FROM public.pedidos WHERE id = p_pedido_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Pedido de compra % não encontrado.', p_pedido_id USING ERRCODE = 'P0002'; END IF; v_chave := 'pagamento.sol …",
+    "raises": [
+     "Pedido de compra % não encontrado.",
+     "Pedido % está cancelado: não gera pedido de pagamento.",
+     "Pedido % sem valor total: não há o que pagar.",
+     "Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.",
+     "Prioridade deve ser urgente ou diaria.",
+     "Forma de pagamento inválida: %.",
+     "Informe as parcelas.",
+     "O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %).",
+     "Percentual de parcela inválido: %.",
+     "Gatilho de parcela inválido: %."
+    ],
+    "tables": [
+     "cost_centers",
+     "fornecedores",
+     "integration_outbox",
+     "jsonb_array_elements",
+     "pagamentos",
+     "pedidos",
+     "tenants",
+     "v_cc",
+     "v_emp",
+     "v_existente",
+     "v_forn",
+     "v_pag_id",
+     "v_ped"
+    ]
+   },
+   "solicitar_pagamento_pedido": {
+    "args": "p_pedido_id uuid, p_parcelas jsonb, p_prioridade text DEFAULT 'diaria', p_cost_center_id uuid DEFAULT NULL, p_banco_pagador text DEFAULT NULL, p_forma_pagamento text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_tenant uuid; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Sessão obrigatória para pedir pagamento.' USING ERRCODE = '42501'; END IF; SELECT p.tenant_id INTO v_tenant FROM public.pedidos p WHERE p.id = p_pedido_id; IF NOT FOUND OR NOT public.tenant_in_my_group(v_tenant) THEN RAISE EXCEPTION 'Pedido de compra não encontrado.' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(v_uid, 'buyer'::app_role) OR public.has_role(v_uid, 'coordinator'::app_role) OR public.has_role(v_uid, 'admin'::app_role)) THEN RAISE EXCEPTION 'Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro.' USING ERRCODE = '42501'; END IF; RETURN public.registrar_ped …",
+    "raises": [
+     "Sessão obrigatória para pedir pagamento.",
+     "Pedido de compra não encontrado.",
+     "Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro."
+    ],
+    "tables": [
+     "pedidos",
+     "v_tenant"
     ]
    },
    "execute_read_query": {
@@ -26470,6 +26599,30 @@
     "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
    },
    {
+    "name": "uq_pagamentos_pedido_parcela",
+    "table": "pagamentos",
+    "columns": "pedido_id, parcela",
+    "unique": true,
+    "where": "WHERE parcela IS NOT NULL",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "name": "uq_pagamentos_idempotency_key",
+    "table": "pagamentos",
+    "columns": "idempotency_key",
+    "unique": true,
+    "where": "WHERE idempotency_key IS NOT NULL",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "name": "uq_integration_outbox_idempotency_key",
+    "table": "integration_outbox",
+    "columns": "(payload ->> 'idempotency_key'",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
     "name": "idx_qualification_history_created_at",
     "table": "qualification_history",
     "columns": "created_at DESC",
@@ -27560,6 +27713,7 @@
    "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
    "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
    "supabase/migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql",
+   "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
    "supabase/migrations/20261207041000_exchange_rates_escrita_admin.sql",
    "supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql",
    "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql",
@@ -32621,6 +32775,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "solicitar_pagamento_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "solicitar_pagamento_pedido",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "check_login_access",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -33486,6 +33672,111 @@
     "src": "supabase/migrations/20261206020000_savings_goal_por_empresa.sql"
    },
    {
+    "function": "guard_pagamento_supply_so_pede",
+    "msg": "Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "guard_pagamento_supply_so_pede",
+    "msg": "%",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "guard_pagamento_supply_so_pede",
+    "msg": "Parcela % já pedida ao Financeiro: só o Financeiro altera.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "guard_pagamento_supply_so_pede",
+    "msg": "%",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido de compra % não encontrado.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % está cancelado: não gera pedido de pagamento.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % sem valor total: não há o que pagar.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Prioridade deve ser urgente ou diaria.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Forma de pagamento inválida: %.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Informe as parcelas.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %).",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Percentual de parcela inválido: %.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Gatilho de parcela inválido: %.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "As parcelas somam % por cento; precisam somar 100 por cento.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48).",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Fornecedor do pedido % não encontrado no cadastro.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Centro de custo não pertence à empresa do pedido.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "solicitar_pagamento_pedido",
+    "msg": "Sessão obrigatória para pedir pagamento.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "solicitar_pagamento_pedido",
+    "msg": "Pedido de compra não encontrado.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "solicitar_pagamento_pedido",
+    "msg": "Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
     "function": "validate_pagamento_status_transition",
     "msg": "Transição de status inválida: % → %",
     "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
@@ -33709,7 +34000,9 @@
    "column:tenants.xbz_last_sync_at": "Ultima execucao bem-sucedida da sync XBZ para esta empresa. Renovado pela edge xbz-sync-pedidos quando ela nao espelha pedido nenhum; xbz_sync_watchdog usa como heartbeat.",
    "column:approval_workflows.motivo_sem_alcada": "Por que a solicitacao entrou na fila de aprovacao sem regra de alcada nem gestor de centro de custo.",
    "column:approval_workflows.sem_alcada_registrado_por": "Quem estava logado quando o sistema registrou a solicitacao sem alcada.",
-   "column:notification_preferences.supplier_sla_config": "Regras de SLA por fornecedor: chave = fornecedores.id, valor = { enabled, customThreshold }"
+   "column:notification_preferences.supplier_sla_config": "Regras de SLA por fornecedor: chave = fornecedores.id, valor = { enabled, customThreshold }",
+   "column:pagamentos.gatilho": "RB-008: quando a parcela pode ser paga. entrada | triagem_aprovada (saldo do fabricado, DD-48) | recebimento_conferido (liso) | coleta_liberada (gravacao externa).",
+   "column:pagamentos.idempotency_key": "RB-008: <pedido_id>:<parcela>. Preenchida = parcela ja pedida ao Finance; so o Finance (service_role) altera."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -36379,7 +36672,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 393,
+  "components_count": 396,
   "hooks": [
    {
     "name": "useContacts",
@@ -36812,6 +37105,10 @@
    {
     "name": "useSidebarBadges",
     "file": "src/hooks/useSidebarBadges.ts"
+   },
+   {
+    "name": "useSolicitarPagamento",
+    "file": "src/hooks/useSolicitarPagamento.ts"
    },
    {
     "name": "usePodeGerirPipeline",
@@ -37325,8 +37622,8 @@
   },
   {
    "module": "scripts",
-   "files": 84,
-   "lines": 30675,
+   "files": 85,
+   "lines": 30764,
    "tables": [
     "a",
     "a_tabela",
@@ -37382,6 +37679,7 @@
    ],
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
+    "check-promo-tarefas.mjs: NOME_DO_LOCK, listarArquivos, hashDoArquivo, hashDaPasta, conferir",
     "db-explain-analyze.ts: HotQuery, HOT_QUERIES, extrairTempoMs, mediana, inteiroPositivo, Medicao",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
     "realtime-audit.ts: Orfao, somenteCodigo, contarCanais, auditarArquivo, trechoDeCleanup, efeitosSemCleanup",
@@ -37419,16 +37717,15 @@
     "generate.py: is_app_code, log, read_text, redact, rel, is_archived_sql",
     "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, main",
     "test_generate.py: CurrentSqlSourcesTests, EmbeddedDdlTests, CodeExtractionTruthTests, RenderedTruthTests, IndiceTests",
-    "snapshot.py: env_int, log, valid_previous_snapshot, prepare_output_directory, mask_dsn, record_error",
-    "test_snapshot.py: OfflineConnection, function, migration, structural_records, SnapshotFixture, SnapshotSQLRecoveryTests"
+    "snapshot.py: env_int, log, valid_previous_snapshot, prepare_output_directory, mask_dsn, record_error"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
+    "check-promo-tarefas.mjs: !/usr/bin/env node",
     "graphify-local.mjs: !/usr/bin/env node",
     "cenarios.mjs: Simulação de cenários do gerador: monta centenas de repositórios sintéticos (variantes de SQL, rotas, menus, edges, workflows, monorepo, Python, arquivos corrompidos, fuzz) e confere: não trava, erros_do_gerador vazio, saída determinística e extração esperada. Rodar: node scripts/ai-context/cenarios …",
     "gerar.mjs: !/usr/bin/env node Gera o contexto de projeto para agentes de IA (padrão: inventario/ia/*). Zero dependências. Node >= 18. Genérico: funciona em qualquer repositório. JS/TS (React, Next, Vue, Svelte, Nuxt, Remix, Astro, Express/Hono/Fastify/Nest), Python (FastAPI/Flask/Django), e qualquer outra ling …",
-    "gerar.unit.mjs: Teste do gerador de contexto (scripts/ai-context/gerar.mjs). Monta um repositório sintético em pasta temporária cobrindo os casos que o gerador precisa entender (rotas aninhadas, lazy, menu, hooks, edge functions, migrations em ordem, barrel re-export, backend HTTP, Python, nested tsconfig) e confer …",
-    "actions-kpi.mjs: !/usr/bin/env node E79: KPI de uso do GitHub Actions, para o branch-hygiene-audit semanal. Medido antes de escrever (03/10/2026): a API devolve `run_started_at` e `updated_at` por run, e o `/timing` devolve `billable: {}` em repositorio publico -- por isso a duracao sai da diferenca entre os dois ca …"
+    "gerar.unit.mjs: Teste do gerador de contexto (scripts/ai-context/gerar.mjs). Monta um repositório sintético em pasta temporária cobrindo os casos que o gerador precisa entender (rotas aninhadas, lazy, menu, hooks, edge functions, migrations em ordem, barrel re-export, backend HTTP, Python, nested tsconfig) e confer …"
    ],
    "deps": [
     "#",
@@ -37472,6 +37769,7 @@
    "file_list": [
     "scripts/automation.mjs",
     "scripts/automation.unit.mjs",
+    "scripts/check-promo-tarefas.mjs",
     "scripts/db-explain-analyze.ts",
     "scripts/graphify-local.mjs",
     "scripts/graphify-local.unit.mjs",
@@ -37548,8 +37846,7 @@
     "scripts/regras_negocio/generate.py",
     "scripts/regras_negocio/indice.py",
     "scripts/regras_negocio/test_generate.py",
-    "scripts/supabase_snapshot/snapshot.py",
-    "scripts/supabase_snapshot/test_snapshot.py"
+    "scripts/supabase_snapshot/snapshot.py"
    ]
   },
   {
@@ -37590,17 +37887,19 @@
   },
   {
    "module": "src/components",
-   "files": 354,
-   "lines": 63030,
+   "files": 357,
+   "lines": 63206,
    "tables": [
     "approval_history",
     "approval_workflows",
     "blocked_countries",
+    "comprovantes",
     "contract_documents",
     "contract_history",
     "contract_items",
     "contract_penalties",
     "contracts",
+    "cost_centers",
     "cotacoes",
     "creditos_fornecedor",
     "devolucoes",
@@ -38233,8 +38532,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 148,
-   "lines": 24457,
+   "files": 150,
+   "lines": 24615,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -38450,6 +38749,7 @@
     "src/hooks/useSecurityLogs.ts",
     "src/hooks/useSessionIdleTimeout.ts",
     "src/hooks/useSidebarBadges.ts",
+    "src/hooks/useSolicitarPagamento.ts",
     "src/hooks/useSourcingPipeline.ts",
     "src/hooks/useSourcingWorkflow.ts",
     "src/hooks/useSpotIntegration.ts",
@@ -38462,8 +38762,7 @@
     "src/hooks/useXbzAuditoria.ts",
     "src/hooks/useXbzIntegration.ts",
     "src/hooks/__tests__/approvalAprovadores.test.ts",
-    "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
-    "src/hooks/__tests__/executiveDashboardDerive.test.ts"
+    "src/hooks/__tests__/criticalAlertsSeverity.test.ts"
    ]
   },
   {
@@ -38519,8 +38818,8 @@
   },
   {
    "module": "src/lib",
-   "files": 96,
-   "lines": 9839,
+   "files": 98,
+   "lines": 10012,
    "tables": [
     "profiles"
    ],
@@ -38548,6 +38847,7 @@
     "paginacao.ts: PRIMEIRA_PAGINA, faixaDoBanco, temPaginaAnterior, temProximaPagina, totalDePaginas, mostrarPaginador",
     "paginatedFetch.ts: TETO_DE_LINHAS, fetchAllRows, resultadoFoiLimitado",
     "pdfGenerator.ts: OrderPDFCompany, OrderPDFData, generateOrderPDF",
+    "pedidoPagamento.ts: GatilhoParcela, PrioridadePagamento, ParcelaPedida, GATILHOS, TipoCompra, PRESETS_PARCELAS",
     "performance.ts: performanceMonitor",
     "qualificacaoBloqueio.ts: MOTIVO_BLOQUEIO_MIN, MOTIVO_BLOQUEIO_MAX, BloqueioQualificacao, normalizarMotivoBloqueio, estaBloqueado, montarBloqueio",
     "query-client.ts: DEFAULT_STALE_TIME, REFERENCE_STALE_TIME, STATIC_STALE_TIME, DEFAULT_GC_TIME, queryClient, persister",
@@ -38563,8 +38863,7 @@
     "statusTransitionsBanco.ts: TRANSICOES_PAGAMENTO_BANCO, TRANSICOES_PEDIDO_BANCO, transicaoPermitidaNaTela",
     "storageFiles.ts: PrivateBucket, getStorageTenantId, privateStoragePath, storagePathFromStoredValue, resolveStoredFileUrl",
     "supabaseQuery.ts: escapeIlike",
-    "supabaseRpc.ts: BudgetAvailability, KpiMetrics, ApprovalRule, EffectiveApprover, AccountLockStatus, LoginAttemptResult",
-    "supplierSlaRules.ts: SupplierSlaConfigEntry, toSupplierSlaConfig, SupplierSlaRule, SupplierSlaConfig, resolveSupplierThreshold"
+    "supabaseRpc.ts: BudgetAvailability, KpiMetrics, ApprovalRule, EffectiveApprover, AccountLockStatus, LoginAttemptResult"
    ],
    "docs": [
     "categoriasCadastro.ts: Regras puras do cadastro de categorias e do vinculo fornecedor x categoria. Ficam fora do hook para serem testadas sem banco.",
@@ -38620,6 +38919,7 @@
     "src/lib/paginacao.ts",
     "src/lib/paginatedFetch.ts",
     "src/lib/pdfGenerator.ts",
+    "src/lib/pedidoPagamento.ts",
     "src/lib/performance.ts",
     "src/lib/qualificacaoBloqueio.ts",
     "src/lib/query-client.ts",
@@ -38669,20 +38969,19 @@
     "src/lib/__tests__/paginacao.test.ts",
     "src/lib/__tests__/paginatedFetch.test.ts",
     "src/lib/__tests__/pdfGenerator.test.ts",
+    "src/lib/__tests__/pedidoPagamento.test.ts",
     "src/lib/__tests__/performance.test.ts",
     "src/lib/__tests__/pushHandler.test.ts",
     "src/lib/__tests__/qualificacaoBloqueio.test.ts",
     "src/lib/__tests__/queryClient.test.ts",
     "src/lib/__tests__/queryClientConstants.test.ts",
-    "src/lib/__tests__/realtime.test.ts",
-    "src/lib/__tests__/routePrefetch.test.ts",
-    "src/lib/__tests__/rpcEmpresaFilter.test.ts"
+    "src/lib/__tests__/realtime.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 275,
-   "lines": 55704,
+   "lines": 55648,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -39105,8 +39404,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 154,
-   "lines": 23678,
+   "files": 163,
+   "lines": 24445,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -39191,17 +39490,17 @@
     "xbz_crypto.ts: encryptSecret, decryptSecret, maskSecret",
     "xbz_pedido_map.ts: XbzPedidoRow, mapPedido, normalizePedidos",
     "xbz_portador.ts: somenteDigitos, cpfValido, normalizarPlaca, placaValida, mascararPortador, montarPortador",
+    "api.ts: criarHandlerApi",
+    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, ResultadoAssinatura",
+    "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro",
+    "bancoSupabase.ts: ClienteRpc, criarBancoSupabase",
+    "eventos.ts: Envelope, lerEnvelope, EntregaReservada, FilaDeSaida, ResumoDespacho, despacharLote",
+    "http.ts: json, UUID, lerPostAssinado",
+    "inbox.ts: criarHandlerInbox",
     "acoes.ts: BAN_DURATION_DESATIVADO, BAN_DURATION_ATIVO, Acao, estaAtivo, interpretarCorpo, PerfilGrupo",
     "dispatchStatus.ts: MAX_DELIVERY_ATTEMPTS, MAX_UNCONFIGURED_ATTEMPTS, DispatchStatus, DispatchInput, DispatchOutcome, classifyDispatch",
     "cotacaoFollowUp.ts: FOLLOW_UP_AFTER_HOURS, FOLLOW_UP_DEDUPE_HOURS, StaleCotacaoRow, cutoffIso, dedupeSinceIso, quoteMarker",
-    "contractExpiry.ts: ContractRenewalType, ContractRow, ContractAlert, DEFAULT_NOTICE_DAYS, RELEVANT_CONTRACT_STATUSES, startOfUtcDay",
-    "destinatarios.ts: PAPEIS_ALERTA, PapelRow, PerfilRow, DestinatariosPorTenant, montarDestinatarios, destinatariosDoTenant",
-    "failures.ts: FailureRow, ConsecutiveFailure, countConsecutiveFailures, detectConsecutiveFailures",
-    "followUpRules.ts: FOLLOW_UP_DEDUPE_HOURS, quoteMarker, dedupePattern, dedupeSinceIso, mensagemFollowUpManual",
-    "audit.ts: AuditAdminClient, AuditSnapshotInput, buildSnapshotAuditRow, recordSnapshotAudit",
-    "recipients.ts: AdminClient, EscalationTarget, RecipientContext, diasDeEspera, resolveRecipients, buildMensagem",
-    "contexto_fornecedores.ts: SELECT_FORNECEDORES_CONTEXTO, montarContextoFornecedores",
-    "acesso.ts: autorizarInvocacao"
+    "contractExpiry.ts: ContractRenewalType, ContractRow, ContractAlert, DEFAULT_NOTICE_DAYS, RELEVANT_CONTRACT_STATUSES, startOfUtcDay"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -39266,6 +39565,13 @@
     "supabase/functions/_shared/xbz_pedido_map.ts",
     "supabase/functions/_shared/xbz_portador.test.ts",
     "supabase/functions/_shared/xbz_portador.ts",
+    "supabase/functions/_shared/promo-tarefas/api.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "supabase/functions/_shared/promo-tarefas/http.ts",
+    "supabase/functions/_shared/promo-tarefas/inbox.ts",
     "supabase/functions/admin-usuarios/acoes.ts",
     "supabase/functions/admin-usuarios/acoes_test.ts",
     "supabase/functions/admin-usuarios/index.ts",
@@ -39288,20 +39594,13 @@
     "supabase/functions/check-expiry-alerts/index.ts",
     "supabase/functions/check-sla-alerts/failures.ts",
     "supabase/functions/check-sla-alerts/failures_test.ts",
-    "supabase/functions/check-sla-alerts/index.ts",
-    "supabase/functions/cotacao-followup-request/followUpRules.ts",
-    "supabase/functions/cotacao-followup-request/followUpRules_test.ts",
-    "supabase/functions/cotacao-followup-request/index.ts",
-    "supabase/functions/dependency-health/audit.test.ts",
-    "supabase/functions/dependency-health/audit.ts",
-    "supabase/functions/dependency-health/index.test.ts",
-    "supabase/functions/dependency-health/index.ts"
+    "supabase/functions/check-sla-alerts/index.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 467,
-   "lines": 46786,
+   "files": 468,
+   "lines": 47255,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39796,6 +40095,11 @@
      "src/hooks/useCategoryStrategies.ts"
     ]
    },
+   "comprovantes": {
+    "ref": [
+     "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts"
+    ]
+   },
    "contact_notes": {
     "select": [
      "src/hooks/useContactNotes.ts"
@@ -39890,6 +40194,7 @@
    },
    "cost_centers": {
     "select": [
+     "src/components/pedidos/SolicitarPagamentoDialog.tsx",
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/usePurchaseHistory.ts",
      "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx"
@@ -40243,6 +40548,9 @@
     ]
    },
    "integration_outbox": {
+    "ref": [
+     "supabase/functions/process-outbox/index.ts"
+    ],
     "update": [
      "supabase/functions/process-outbox/index.ts"
     ]
@@ -41799,6 +42107,7 @@
    ],
    "pagamentos": [
     "aprovador_id",
+    "banco_pagador",
     "chave_nf",
     "cost_center_id",
     "created_at",
@@ -41809,12 +42118,17 @@
     "data_vencimento",
     "forma_pagamento",
     "fornecedor_id",
+    "gatilho",
     "id",
+    "idempotency_key",
     "numero",
     "numero_nf",
     "observacoes",
     "organization_id",
+    "parcela",
     "pedido_id",
+    "percentual",
+    "prioridade",
     "status",
     "tenant_id",
     "updated_at",
@@ -42875,6 +43189,15 @@
    "demo": [
     "scripts/supabase_snapshot/test_snapshot.py"
    ],
+   "eventos_finalizar": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "eventos_receber": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "eventos_reservar_lote": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
    "find_approval_rule": [
     "src/hooks/useApprovalRules.ts",
     "src/lib/supabaseRpc.ts"
@@ -43015,6 +43338,15 @@
    ],
    "set_savings_goal": [
     "src/components/compras/SavingsGoalPanel.tsx"
+   ],
+   "tarefas_api_atualizar": [
+    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
+   ],
+   "tarefas_api_listar": [
+    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
+   ],
+   "tarefas_processar_evento": [
+    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
    ],
    "tools_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -43171,8 +43503,7 @@
    ],
    "comprovantes": [
     "scripts/ai-context/gerar.unit.mjs",
-    "scripts/regras_negocio/test_generate.py",
-    "src/components/pagamentos/PagamentoDetailModal.tsx"
+    "scripts/regras_negocio/test_generate.py"
    ],
    "docs": [
     "scripts/ci/inventario-types/rotas.unit.mjs"
@@ -43458,6 +43789,7 @@
    "bucket",
    "bucket_quebrado",
    "c",
+   "comprovantes",
    "contacts",
    "dashboard_table",
    "emails",
@@ -44037,6 +44369,26 @@
     "file": "src/lib/kraljic.ts",
     "name": "SpendImpact",
     "values": "low | medium | high"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "name": "GatilhoParcela",
+    "values": "entrada | triagem_aprovada | recebimento_conferido | coleta_liberada"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "name": "PrioridadePagamento",
+    "values": "urgente | diaria"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "name": "TipoCompra",
+    "values": "fabricado | liso | importadora | gravacao_externa"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "name": "STATUS_SO_DO_FINANCEIRO",
+    "values": "'aprovado', 'agendado', 'pago', 'parcial'"
    },
    {
     "file": "src/lib/sourcingPipeline.ts",
@@ -45037,27 +45389,15 @@
    },
    {
     "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
-    "msg": "Erro no upload"
-   },
-   {
-    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
-    "msg": "Informe um valor entre R$ 0,01 e ${formatCurrency(saldoRestante)}"
-   },
-   {
-    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
     "msg": "Nada foi gravado no crédito: registro inexistente ou sem permissão."
-   },
-   {
-    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
-    "msg": "O arquivo subiu, mas o pagamento não foi atualizado: sem permissão para alterá-lo."
-   },
-   {
-    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
-    "msg": "Organização não identificada"
    },
    {
     "file": "src/components/pagamentos/PagamentoScheduleModal.tsx",
     "msg": "Selecione uma data"
+   },
+   {
+    "file": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/pwa/PWAInstallPrompt.tsx",
@@ -45842,6 +46182,10 @@
    {
     "file": "src/hooks/useSessionIdleTimeout.ts",
     "msg": "Sessão expirada por inatividade. Faça login novamente."
+   },
+   {
+    "file": "src/hooks/useSolicitarPagamento.ts",
+    "msg": "Pagamento não pedido: "
    },
    {
     "file": "src/hooks/useSourcingWorkflow.ts",
@@ -46768,6 +47112,10 @@
     "msg": "XBZ_ENCRYPTION_KEY ausente ou muito curta (mín. 32 chars)"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/http.ts",
+    "msg": "objeto"
+   },
+   {
     "file": "supabase/functions/ai-demand-prediction/index.ts",
     "msg": "AI Gateway error: ${response.status}"
    },
@@ -47346,6 +47694,10 @@
     "value": "granted"
    },
    {
+    "file": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+    "value": "coordinator"
+   },
+   {
     "file": "src/components/security/PermissionMatrix.tsx",
     "value": "admin"
    },
@@ -47424,6 +47776,18 @@
    {
     "file": "supabase/migrations/20261128160000_lockout_servidor_guarda.sql",
     "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "value": "buyer"
+   },
+   {
+    "file": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "value": "coordinator"
    }
   ],
   "comments": [
@@ -47701,11 +48065,19 @@
    },
    {
     "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "text": "* RB-008: somente leitura do status que o Finance devolve. Aprovar, pagar e"
+   },
+   {
+    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
     "text": "0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara."
    },
    {
     "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
     "text": "O estorno barrado pela RLS tambem devolve 0 linhas sem erro: sem esta"
+   },
+   {
+    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "text": "Tab Status (RB-008: somente leitura) */}"
    },
    {
     "file": "src/components/pagamentos/PagamentoMobileCard.tsx",
@@ -48184,6 +48556,14 @@
     "text": "* Fetch all rows from a Supabase table, bypassing the 1000-row default limit."
    },
    {
+    "file": "src/lib/pedidoPagamento.ts",
+    "text": "Erro de validação para mostrar ao comprador, ou null se as parcelas passam. */"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "text": "Texto do status de uma parcela vista pelo Supply (somente leitura). */"
+   },
+   {
     "file": "src/lib/realtime.ts",
     "text": "* Aqui o topico NAO pode mudar: ele e o endereco que une os participantes"
    },
@@ -48496,6 +48876,10 @@
     "text": "QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria"
    },
    {
+    "file": "src/pages/pagamentos/Pagamentos.tsx",
+    "text": "RB-008: tela somente leitura do status vindo do Finance. Aprovar, agendar"
+   },
+   {
     "file": "src/pages/pagamentos/trilhaFinanceira.ts",
     "text": "interpreta o que o banco gravou: nenhuma regra de negocio nova."
    },
@@ -48774,6 +49158,14 @@
    {
     "file": "supabase/functions/_shared/xbz_portador.ts",
     "text": "* Validação do portador (motorista/placa) para `/api/expedicaoautorizacao/Autorizar`."
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "text": "\"patch\": { \"status\": \"doing\", \"prazo\": \"...\" } }"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/inbox.ts",
+    "text": "2. `tarefas.chave_idempotencia` única (`regra:chave_de_negocio`) → dois eventos do mesmo fato, uma tarefa;"
    },
    {
     "file": "supabase/functions/admin-usuarios/acoes.ts",
@@ -50440,6 +50832,26 @@
     "table": "pagamentos",
     "column": "tenant_id",
     "rule": "obrigatório; FK → tenants.id"
+   },
+   {
+    "table": "pagamentos",
+    "column": "(tabela)",
+    "rule": "constraint pagamentos_gatilho_check CHECK (gatilho IS NULL OR gatilho IN ('entrada', 'triagem_aprovada', 'recebimento_conferido', 'coleta_liberada'))"
+   },
+   {
+    "table": "pagamentos",
+    "column": "(tabela)",
+    "rule": "constraint pagamentos_prioridade_check CHECK (prioridade IS NULL OR prioridade IN ('urgente', 'diaria'))"
+   },
+   {
+    "table": "pagamentos",
+    "column": "(tabela)",
+    "rule": "constraint pagamentos_parcela_check CHECK (parcela IS NULL OR parcela BETWEEN 1 AND 12)"
+   },
+   {
+    "table": "pagamentos",
+    "column": "(tabela)",
+    "rule": "constraint pagamentos_percentual_check CHECK (percentual IS NULL OR (percentual > 0 AND percentual <= 100))"
    },
    {
     "table": "permissions",
@@ -56059,6 +56471,11 @@
     "value": "15"
    },
    {
+    "file": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+    "name": "SEM_VALOR",
+    "value": "\"__nenhum__\""
+   },
+   {
     "file": "src/components/security/RateLimitDashboard.tsx",
     "name": "POLL_MS",
     "value": "15_000"
@@ -56764,6 +57181,21 @@
     "value": "\"v1\""
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "name": "JANELA_SEGUNDOS",
+    "value": "300"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "name": "CABECALHO_ASSINATURA",
+    "value": "'x-webhook-signature'"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "name": "CABECALHO_TIMESTAMP",
+    "value": "'x-timestamp'"
+   },
+   {
     "file": "supabase/functions/admin-usuarios/acoes.ts",
     "name": "BAN_DURATION_DESATIVADO",
     "value": "\"876000h\""
@@ -56887,6 +57319,16 @@
     "file": "supabase/functions/process-invoice-idp/index.ts",
     "name": "MODEL",
     "value": "\"google/gemini-2.5-flash\""
+   },
+   {
+    "file": "supabase/functions/process-outbox/destino.ts",
+    "name": "ESPERA_DESTINO_MS",
+    "value": "60 * 60 * 1000"
+   },
+   {
+    "file": "supabase/functions/process-outbox/destino_test.ts",
+    "name": "SEGREDO",
+    "value": "\"segredo-de-teste\""
    },
    {
     "file": "supabase/functions/process-outbox/index.ts",
@@ -58736,18 +59178,6 @@
    {
     "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
     "field": "status",
-    "value": "pendente",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
-    "field": "status",
-    "value": "pendente",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
-    "field": "status",
     "value": "ativo",
     "kind": "filtra"
    },
@@ -58851,6 +59281,12 @@
     "file": "src/components/pedidos/PedidoMobileCard.tsx",
     "field": "status",
     "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+    "field": "status",
+    "value": "cancelado",
     "kind": "compara"
    },
    {
@@ -60296,12 +60732,6 @@
    {
     "file": "src/hooks/usePagamentos.ts",
     "field": "status",
-    "value": "aprovado",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/usePagamentos.ts",
-    "field": "status",
     "value": "todos",
     "kind": "compara"
    },
@@ -60507,6 +60937,48 @@
     "file": "src/lib/kanbanSla.ts",
     "field": "status",
     "value": "cancelada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "field": "status",
+    "value": "aprovado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "field": "status",
+    "value": "agendado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "field": "status",
+    "value": "parcial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "field": "status",
+    "value": "pago",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "field": "status",
+    "value": "atrasado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "field": "status",
+    "value": "cancelado",
     "kind": "compara"
    },
    {
@@ -62120,12 +62592,6 @@
    {
     "file": "src/pages/pagamentos/Pagamentos.tsx",
     "field": "status",
-    "value": "aprovado",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/pagamentos/Pagamentos.tsx",
-    "field": "status",
     "value": "pago",
     "kind": "compara"
    },
@@ -62902,6 +63368,18 @@
     "field": "status",
     "value": "error",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "field": "tipo",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "field": "status",
+    "value": "morto",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/admin-usuarios/index.ts",
@@ -64556,6 +65034,18 @@
     "body": "let result = pagamentos; const hoje = new Date(); if (filters.search) { const term = filters.search.toLowerCase(); result = result.filter(p => p.numero.toLowerCase().includes(term) || p.fornecedor?.razao_social?.toLowerCase().includes(term) || p.numero_nf?.toLowerCase().includes(term) ); } if (filters.status !== \"todos\") { result = result.filter(p => p.status === filters.status); } if (filters.formaPagamento !== \"todos\") { result = result.filter(p => p.forma_pagamento === filters.formaPagamento) …"
    },
    {
+    "file": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+    "name": "aplicarTipo",
+    "params": "novo: TipoCompra",
+    "body": "setTipo(novo); setParcelas(PRESETS_PARCELAS[novo].parcelas.map((p) => ({ ...p })));"
+   },
+   {
+    "file": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+    "name": "alterarParcela",
+    "params": "i: number, mudanca: Partial<ParcelaPedida>",
+    "body": ""
+   },
+   {
     "file": "src/components/security/SecretRotationPanel.tsx",
     "name": "invalidar",
     "params": "",
@@ -64692,6 +65182,18 @@
     "name": "generateOrderPDF",
     "params": "data: OrderPDFData",
     "body": "const company: OrderPDFCompany = { ...DEFAULT_COMPANY, ...data.company }; const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); /* Branding Colors */ const primaryColor = [13, 148, 136]; /* Teal-600 (approx) */ const secondaryColor = [71, 85, 105]; /* Slate-600 */ /* Header Background */ doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]); doc.rect(0, 0, pageWidth, 40, 'F'); /* Title */ doc.setFontSize(24); doc.setTextColor(255, 255, 255); doc.setFont(\"helv …"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "name": "validarParcelas",
+    "params": "parcelas: ParcelaPedida[]",
+    "body": "if (parcelas.length < 1 || parcelas.length > 12) return 'O pedido de pagamento precisa de 1 a 12 parcelas.'; for (const p of parcelas) { if (!(p.percentual > 0) || p.percentual > 100) return 'Cada parcela precisa de um percentual entre 0 e 100.'; if (!(p.gatilho in GATILHOS)) return 'Escolha quando cada parcela pode ser paga.'; } const soma = parcelas.reduce((s, p) => s + p.percentual, 0); if (Math.abs(soma - 100) > 0.01) return `As parcelas somam ${formatarPercentual(soma)}; precisam somar 100% …"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "name": "valoresDasParcelas",
+    "params": "valorTotal: number, parcelas: ParcelaPedida[]",
+    "body": "/* Em centavos inteiros: 1000.01 * 50% vira 500.01, como o numeric do banco. */ const totalCentavos = Math.round(valorTotal * 100); let acumulado = 0; return parcelas.map((p, i) => { const centavos = i === parcelas.length - 1 ? totalCentavos - acumulado : Math.round((totalCentavos * p.percentual) / 100); acumulado += centavos; return centavos / 100; });"
    },
    {
     "file": "src/lib/sourcingAnalytics.ts",
@@ -65034,6 +65536,12 @@
     "name": "placaValida",
     "params": "valor: unknown",
     "body": "return /^[A-Z]{3}\\d[A-Z0-9]\\d{2}$/.test(normalizarPlaca(valor));"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "name": "iguaisEmTempoConstante",
+    "params": "a: string, b: string",
+    "body": "if (a.length !== b.length) return false; let diferenca = 0; for (let i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i); return diferenca === 0;"
    },
    {
     "file": "supabase/functions/admin-usuarios/acoes.ts",
@@ -65528,6 +66036,10 @@
    {
     "file": "supabase/functions/health-dashboard/index.ts",
     "line": ".gte(\"created_at\", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),"
+   },
+   {
+    "file": "supabase/functions/process-outbox/destino.ts",
+    "line": "export const ESPERA_DESTINO_MS = 60 * 60 * 1000;"
    },
    {
     "file": "supabase/functions/send-push-notification/webpush.ts",
@@ -66474,6 +66986,10 @@
    {
     "file": "src/lib/feedbackToast.ts",
     "line": "gainNode.gain.setValueAtTime(volume * 0.3, audioContext.currentTime);"
+   },
+   {
+    "file": "src/lib/pedidoPagamento.ts",
+    "line": "// Em centavos inteiros: 1000.01 * 50% vira 500.01, como o numeric do banco."
    },
    {
     "file": "src/lib/sourcingAnalytics.ts",
@@ -70486,6 +71002,22 @@
     "name": "all strict filters together can return empty"
    },
    {
+    "file": "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts",
+    "name": "RB-008 — o Supply nao paga"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts",
+    "name": "o modal de pagamento nao aprova, nao confirma e nao sobe comprovante"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts",
+    "name": "a pagina de pagamentos nao chama markAsPaid, approvePagamento nem agenda"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts",
+    "name": "a migration trava sessao de usuario e emite pagamento.solicitado idempotente"
+   },
+   {
     "file": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
     "name": "PedidoMobileCard - cartao acessivel pelo teclado (etapa 235)"
    },
@@ -70508,6 +71040,22 @@
    {
     "file": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
     "name": "o clique com mouse continua funcionando"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
+    "name": "RB-008 · botao PEDIR PAGAMENTO"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
+    "name": "comprador ve o botao e o dialogo abre com o padrao fabricado 50/50"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
+    "name": "financeiro e leitor nao pedem pagamento (quem paga nao pede)"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
+    "name": "OC cancelada nao oferece o botao"
    },
    {
     "file": "src/components/security/__tests__/AccountLockoutsPanel.test.tsx",
@@ -74691,19 +75239,15 @@
    },
    {
     "file": "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx",
-    "name": "nao agenda pagamento pendente: recusa o lote e nao grava nada"
+    "name": "recusa levar o lote para %s e nao grava nada"
    },
    {
     "file": "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx",
-    "name": "agenda apenas os aprovados e reporta os bloqueados"
+    "name": "o hook nao expoe mais aprovar nem marcar pago"
    },
    {
     "file": "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx",
-    "name": "grava a data escolhida quando o agendamento tem data"
-   },
-   {
-    "file": "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx",
-    "name": "nao inventa data de agendamento quando nenhuma foi escolhida"
+    "name": "cancelar continua com o Supply e respeita a maquina de estados"
    },
    {
     "file": "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
@@ -74940,6 +75484,26 @@
    {
     "file": "src/hooks/__tests__/useSidebarBadges.erro.test.tsx",
     "name": "sem erro continua devolvendo as contagens"
+   },
+   {
+    "file": "src/hooks/__tests__/useSolicitarPagamento.test.tsx",
+    "name": "RB-008 · useSolicitarPagamento"
+   },
+   {
+    "file": "src/hooks/__tests__/useSolicitarPagamento.test.tsx",
+    "name": "pede o pagamento com todas as parcelas e gatilhos numa chamada so"
+   },
+   {
+    "file": "src/hooks/__tests__/useSolicitarPagamento.test.tsx",
+    "name": "parcelas invalidas nao chegam ao banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useSolicitarPagamento.test.tsx",
+    "name": "pedido repetido avisa que nada foi duplicado"
+   },
+   {
+    "file": "src/hooks/__tests__/useSolicitarPagamento.test.tsx",
+    "name": "erro do banco aparece e nao vira sucesso"
    },
    {
     "file": "src/hooks/__tests__/useSourcingPipeline.test.tsx",
@@ -77380,6 +77944,42 @@
    {
     "file": "src/lib/__tests__/pdfGenerator.test.ts",
     "name": "does not throw with very large values"
+   },
+   {
+    "file": "src/lib/__tests__/pedidoPagamento.test.ts",
+    "name": "RB-008 · regras do pedido de pagamento"
+   },
+   {
+    "file": "src/lib/__tests__/pedidoPagamento.test.ts",
+    "name": "fabricado: 50/50 com saldo so apos triagem aprovada (DD-48)"
+   },
+   {
+    "file": "src/lib/__tests__/pedidoPagamento.test.ts",
+    "name": "recusa soma diferente de 100%"
+   },
+   {
+    "file": "src/lib/__tests__/pedidoPagamento.test.ts",
+    "name": "recusa sinal acima de 50% quando ha saldo de triagem"
+   },
+   {
+    "file": "src/lib/__tests__/pedidoPagamento.test.ts",
+    "name": "importadora pode pagar 100% antes (condicao do fornecedor)"
+   },
+   {
+    "file": "src/lib/__tests__/pedidoPagamento.test.ts",
+    "name": "recusa nenhuma parcela, mais de 12 e percentual zerado"
+   },
+   {
+    "file": "src/lib/__tests__/pedidoPagamento.test.ts",
+    "name": "valores iguais aos do banco: arredonda e a ultima leva a sobra"
+   },
+   {
+    "file": "src/lib/__tests__/pedidoPagamento.test.ts",
+    "name": "aprovado, agendado, pago e parcial sao status do Financeiro"
+   },
+   {
+    "file": "src/lib/__tests__/pedidoPagamento.test.ts",
+    "name": "descreve o status visto pelo Supply com o gatilho da parcela"
    },
    {
     "file": "src/lib/__tests__/performance.test.ts",
@@ -83027,11 +83627,11 @@
    },
    {
     "file": "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
-    "name": "Pagamentos - agendamento grava a data escolhida (UI-12)"
+    "name": "Pagamentos - agendamento e do Financeiro (UI-12, RB-008)"
    },
    {
     "file": "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
-    "name": "a data do calendario chega ao bulkUpdateStatus junto com o status agendado"
+    "name": "o Supply nao agenda: selecionar um aprovado nao oferece AGENDAR nem grava status"
    },
    {
     "file": "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
@@ -92202,6 +92802,15 @@
     "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
    },
    {
+    "name": "a0_guard_pagamento_supply_so_pede",
+    "when": "BEFORE INSERT OR UPDATE OR DELETE",
+    "table": "pagamentos",
+    "function": "guard_pagamento_supply_so_pede",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -92565,12 +93174,13 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_numero TEXT; BEGIN IF NEW.status = 'entregue' AND OLD.status IS DISTINCT FROM 'entregue' AND NEW.fornecedor_id IS NOT NULL AND COALESCE(NEW.valor_total, 0) > 0 AND NOT EXISTS (SELECT 1 FROM public.pagamentos WHERE pedido_id = NEW.id) THEN v_numero := public.generate_sequential_number('PAG', 'pagamentos'); INSERT INTO public.pagamentos ( numero, pedido_id, fornecedor_id, valor, data_vencimento, status, organization_id, tenant_id ) VALUES ( v_numero, NEW.id, NEW.fornecedor_id, NEW.valor_total, (CURRENT_DATE + INTERVAL '30 days')::date, 'pendente', NEW.organization_id, NEW.tenant_id ); END IF; RETURN NEW; END;",
+    "body": "BEGIN IF NEW.status = 'entregue' AND OLD.status IS DISTINCT FROM 'entregue' AND NEW.fornecedor_id IS NOT NULL AND COALESCE(NEW.valor_total, 0) > 0 AND NOT EXISTS (SELECT 1 FROM public.pagamentos WHERE pedido_id = NEW.id) AND NOT EXISTS (SELECT 1 FROM public.integration_outbox o WHERE o.payload ->> 'idempotency_key' = 'pagamento.solicitado:' || NEW.id::text) THEN PERFORM public.registrar_pedido_pagamento( NEW.id, '[{\"percentual\": 100, \"gatilho\": \"recebimento_conferido\"}]'::jsonb, 'diaria', NULL, NULL, NULL, NULL ); END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
+     "integration_outbox",
      "pagamentos"
     ]
    },
@@ -95077,6 +95687,78 @@
      "unnest"
     ]
    },
+   "guard_pagamento_supply_so_pede": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_papel text := COALESCE( NULLIF(current_setting('request.jwt.claim.role', true), ''), NULLIF(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '' ); c_msg constant text := 'Aprovar, agendar e pagar fornecedor é do Financeiro (Promo Finance). O Supply só pede o pagamento.'; BEGIN IF v_papel NOT IN ('authenticated', 'anon') THEN RETURN COALESCE(NEW, OLD); END IF; IF TG_OP = 'DELETE' THEN IF OLD.idempotency_key IS NOT NULL THEN RAISE EXCEPTION 'Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.', OLD.idempotency_key USING ERRCODE = '42501'; END IF; RETURN OLD; END IF; IF TG_OP = 'INSERT' THEN IF NEW.status IS DISTINCT FROM 'pendente' OR COALESCE(NEW. …",
+    "raises": [
+     "Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.",
+     "%",
+     "Parcela % já pedida ao Financeiro: só o Financeiro altera.",
+     "%"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "registrar_pedido_pagamento": {
+    "args": "p_pedido_id uuid, p_parcelas jsonb, p_prioridade text, p_cost_center_id uuid, p_banco_pagador text, p_forma_pagamento text, p_solicitante uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ped public.pedidos%ROWTYPE; v_forn record; v_emp record; v_cc jsonb; v_chave text; v_existente jsonb; v_n integer; v_item jsonb; v_pct numeric; v_soma numeric := 0; v_entrada numeric := 0; v_tem_triagem boolean := false; v_gatilho text; v_venc date; v_k integer := 0; v_valor numeric; v_acum numeric := 0; v_pag_id uuid; v_numero text; v_parcelas_evento jsonb := '[]'::jsonb; v_evento_id uuid := gen_random_uuid(); v_banco text := NULLIF(btrim(p_banco_pagador), ''); BEGIN SELECT * INTO v_ped FROM public.pedidos WHERE id = p_pedido_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Pedido de compra % não encontrado.', p_pedido_id USING ERRCODE = 'P0002'; END IF; v_chave := 'pagamento.sol …",
+    "raises": [
+     "Pedido de compra % não encontrado.",
+     "Pedido % está cancelado: não gera pedido de pagamento.",
+     "Pedido % sem valor total: não há o que pagar.",
+     "Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.",
+     "Prioridade deve ser urgente ou diaria.",
+     "Forma de pagamento inválida: %.",
+     "Informe as parcelas.",
+     "O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %).",
+     "Percentual de parcela inválido: %.",
+     "Gatilho de parcela inválido: %."
+    ],
+    "tables": [
+     "cost_centers",
+     "fornecedores",
+     "integration_outbox",
+     "jsonb_array_elements",
+     "pagamentos",
+     "pedidos",
+     "tenants",
+     "v_cc",
+     "v_emp",
+     "v_existente",
+     "v_forn",
+     "v_pag_id",
+     "v_ped"
+    ]
+   },
+   "solicitar_pagamento_pedido": {
+    "args": "p_pedido_id uuid, p_parcelas jsonb, p_prioridade text DEFAULT 'diaria', p_cost_center_id uuid DEFAULT NULL, p_banco_pagador text DEFAULT NULL, p_forma_pagamento text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_tenant uuid; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Sessão obrigatória para pedir pagamento.' USING ERRCODE = '42501'; END IF; SELECT p.tenant_id INTO v_tenant FROM public.pedidos p WHERE p.id = p_pedido_id; IF NOT FOUND OR NOT public.tenant_in_my_group(v_tenant) THEN RAISE EXCEPTION 'Pedido de compra não encontrado.' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(v_uid, 'buyer'::app_role) OR public.has_role(v_uid, 'coordinator'::app_role) OR public.has_role(v_uid, 'admin'::app_role)) THEN RAISE EXCEPTION 'Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro.' USING ERRCODE = '42501'; END IF; RETURN public.registrar_ped …",
+    "raises": [
+     "Sessão obrigatória para pedir pagamento.",
+     "Pedido de compra não encontrado.",
+     "Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro."
+    ],
+    "tables": [
+     "pedidos",
+     "v_tenant"
+    ]
+   },
    "execute_read_query": {
     "args": "p_sql text",
     "returns": "jsonb",
@@ -95758,6 +96440,111 @@
     "function": "set_savings_goal",
     "msg": "Empresa nao encontrada",
     "src": "supabase/migrations/20261206020000_savings_goal_por_empresa.sql"
+   },
+   {
+    "function": "guard_pagamento_supply_so_pede",
+    "msg": "Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "guard_pagamento_supply_so_pede",
+    "msg": "%",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "guard_pagamento_supply_so_pede",
+    "msg": "Parcela % já pedida ao Financeiro: só o Financeiro altera.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "guard_pagamento_supply_so_pede",
+    "msg": "%",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido de compra % não encontrado.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % está cancelado: não gera pedido de pagamento.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % sem valor total: não há o que pagar.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Prioridade deve ser urgente ou diaria.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Forma de pagamento inválida: %.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Informe as parcelas.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %).",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Percentual de parcela inválido: %.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Gatilho de parcela inválido: %.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "As parcelas somam % por cento; precisam somar 100 por cento.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48).",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Fornecedor do pedido % não encontrado no cadastro.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Centro de custo não pertence à empresa do pedido.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "solicitar_pagamento_pedido",
+    "msg": "Sessão obrigatória para pedir pagamento.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "solicitar_pagamento_pedido",
+    "msg": "Pedido de compra não encontrado.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "solicitar_pagamento_pedido",
+    "msg": "Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro.",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -97348,9 +98135,9 @@
      "pendente": [
       "compara:src/components/compras/EnhancedPedidoTimeline.tsx",
       "compara:src/components/compras/PedidoTimeline.tsx",
-      "compara:src/components/pagamentos/PagamentoDetailModal.tsx",
       "compara:src/components/pagamentos/PagamentoMobileCard.tsx",
       "compara:src/components/pedidos/PedidoMobileCard.tsx",
+      "compara:src/lib/pedidoPagamento.ts",
       "compara:src/pages/catalogo-xbz/XbzPedidosTab.tsx",
       "compara:src/pages/cotacao/followUpManual.ts",
       "compara:src/pages/portal-fornecedor/PortalFornecedor.tsx",
@@ -97542,8 +98329,7 @@
       "compara:src/components/compras/OrderPreviewModal.tsx",
       "compara:src/components/pedidos/PedidoMobileCard.tsx",
       "compara:src/features/solicitacoes/fluxoAprovacao.ts",
-      "compara:src/pages/pagamentos/Pagamentos.tsx",
-      "escreve:src/hooks/usePagamentos.ts",
+      "compara:src/lib/pedidoPagamento.ts",
       "filtra:src/pages/documentos/DocumentosFiscais.tsx",
       "filtra:src/pages/recebimento/RecebimentoOffline.tsx"
      ],
@@ -97691,6 +98477,7 @@
       "compara:src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
       "compara:src/components/pagamentos/PagamentoDetailModal.tsx",
       "compara:src/components/pagamentos/PagamentoMobileCard.tsx",
+      "compara:src/lib/pedidoPagamento.ts",
       "compara:src/pages/catalogo-xbz/XbzPedidosTab.tsx",
       "compara:src/pages/pagamentos/Pagamentos.tsx",
       "compara:supabase/functions/weekly-report/index.ts",
@@ -97701,6 +98488,8 @@
      "cancelado": [
       "compara:src/components/pagamentos/PagamentoFinancialDashboard.tsx",
       "compara:src/components/pedidos/PedidoMobileCard.tsx",
+      "compara:src/components/pedidos/SolicitarPagamentoDialog.tsx",
+      "compara:src/lib/pedidoPagamento.ts",
       "compara:src/pages/gerar-ordem/gerarOrdemHelpers.ts",
       "compara:src/pages/pagamentos/Pagamentos.tsx",
       "compara:src/pages/pedidos/PedidoDetailsDialog.tsx",
@@ -97709,6 +98498,7 @@
      ],
      "agendado": [
       "compara:src/components/pagamentos/PagamentoMobileCard.tsx",
+      "compara:src/lib/pedidoPagamento.ts",
       "compara:src/pages/pagamentos/Pagamentos.tsx"
      ],
      "enviado": [
@@ -97847,7 +98637,12 @@
      "utilizado": [
       "escreve:src/lib/creditoFornecedor.ts"
      ],
+     "parcial": [
+      "compara:src/lib/pedidoPagamento.ts",
+      "compara:src/pages/recebimento/RecebimentoOffline.tsx"
+     ],
      "atrasado": [
+      "compara:src/lib/pedidoPagamento.ts",
       "compara:src/pages/acompanhamento/Acompanhamento.tsx",
       "compara:src/pages/pedidos/pedidosHelpers.ts",
       "compara:supabase/functions/weekly-report/index.ts",
@@ -97979,9 +98774,6 @@
      "Status": [
       "escreve:src/pages/pagamentos/trilhaFinanceira.ts"
      ],
-     "parcial": [
-      "compara:src/pages/recebimento/RecebimentoOffline.tsx"
-     ],
      "sugerido": [
       "escreve:src/pages/recompra/RecompraInteligente.tsx",
       "filtra:src/pages/recompra/RecompraInteligente.tsx"
@@ -98007,6 +98799,9 @@
       "compara:supabase/functions/receive-os-sync/index.ts",
       "escreve:supabase/functions/_shared/idempotency.ts",
       "filtra:supabase/functions/_shared/idempotency.ts"
+     ],
+     "morto": [
+      "compara:supabase/functions/_shared/promo-tarefas/eventos.ts"
      ],
      "no_subscribers": [
       "escreve:supabase/functions/alert-dispatcher/dispatchStatus.ts"
@@ -98130,6 +98925,9 @@
      ],
      "servico": [
       "compara:src/pages/solicitacoes/solicitacoesHelpers.ts"
+     ],
+     "string": [
+      "compara:supabase/functions/_shared/promo-tarefas/eventos.ts"
      ]
     },
     "role": {
@@ -100879,6 +101677,8 @@
    "supabase/functions/_shared/logger.fuzz.test.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/notifications.ts",
+   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.timing.test.ts",
    "supabase/functions/_shared/security.ts",
@@ -100904,6 +101704,8 @@
    "supabase/functions/maintain-partitions/index.ts",
    "supabase/functions/migrate-storage-paths/index.ts",
    "supabase/functions/process-invoice-idp/index.ts",
+   "supabase/functions/process-outbox/destino.ts",
+   "supabase/functions/process-outbox/destino_test.ts",
    "supabase/functions/process-outbox/index.ts",
    "supabase/functions/punchout-receive/index.ts",
    "supabase/functions/punchout-setup/index.ts",
@@ -101030,6 +101832,7 @@
    "recalculate_saldo_comprometido",
    "record_failed_login",
    "refresh_mv_dashboard_kpis",
+   "registrar_pedido_pagamento",
    "resolve_alert",
    "resolve_stale_system_error_alerts",
    "run_all_health_scans",
@@ -101073,6 +101876,7 @@
    "scan_xid_wraparound",
    "set_savings_goal",
    "simulate_scan_sla_loop",
+   "solicitar_pagamento_pedido",
    "sync_budget_on_payment",
    "tenant_in_my_group",
    "tenants_in_my_group",
@@ -105926,6 +106730,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "solicitar_pagamento_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "solicitar_pagamento_pedido",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "check_login_access",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -108966,6 +109802,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `morto` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/_shared/promo-tarefas/eventos.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `attempt` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/spot-api/index.ts"
@@ -109236,6 +110079,48 @@
     "msg": "RPC `check_login_access` chamada mas não definida nas migrations/types",
     "where": [
      "src/lib/supabaseRpc.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `eventos_finalizar` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/_shared/promo-tarefas/eventos.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `eventos_receber` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/_shared/promo-tarefas/eventos.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `eventos_reservar_lote` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/_shared/promo-tarefas/eventos.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `tarefas_api_atualizar` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `tarefas_api_listar` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `tarefas_processar_evento` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
     ]
    },
    {
@@ -109792,6 +110677,24 @@
     "timeout: 15000,",
     "{ timeout: 100, capture: true },"
    ]
+  },
+  "scripts/check-promo-tarefas.mjs": {
+   "path": "scripts/check-promo-tarefas.mjs",
+   "lines": 89,
+   "exports": [
+    "const NOME_DO_LOCK",
+    "function listarArquivos",
+    "function hashDoArquivo",
+    "function hashDaPasta",
+    "function conferir"
+   ],
+   "params": [
+    {
+     "name": "NOME_DO_LOCK",
+     "value": "'.promo-tarefas.lock'"
+    }
+   ],
+   "doc": "!/usr/bin/env node"
   },
   "scripts/db-explain-analyze.ts": {
    "path": "scripts/db-explain-analyze.ts",
@@ -119058,7 +119961,7 @@
   },
   "src/components/pagamentos/PagamentoDetailModal.tsx": {
    "path": "src/components/pagamentos/PagamentoDetailModal.tsx",
-   "lines": 547,
+   "lines": 386,
    "tables": [
     {
      "table": "creditos_fornecedor",
@@ -119069,14 +119972,6 @@
      "op": "select"
     },
     {
-     "table": "pagamentos",
-     "op": "select,update"
-    },
-    {
-     "table": "payment_history",
-     "op": "insert"
-    },
-    {
      "table": "creditos_fornecedor",
      "op": "select,update"
     },
@@ -119087,10 +119982,6 @@
     {
      "table": "creditos_fornecedor",
      "op": "select,update"
-    },
-    {
-     "table": "payment_history",
-     "op": "insert"
     },
     {
      "table": "payment_history",
@@ -119111,16 +120002,9 @@
      "id"
     ]
    },
-   "storage": [
-    "comprovantes"
-   ],
    "errors": [
     "Crédito não aplicado",
-    "Erro no upload",
-    "Informe um valor entre R$ 0,01 e ${formatCurrency(saldoRestante)}",
-    "Nada foi gravado no crédito: registro inexistente ou sem permissão.",
-    "O arquivo subiu, mas o pagamento não foi atualizado: sem permissão para alterá-lo.",
-    "Organização não identificada"
+    "Nada foi gravado no crédito: registro inexistente ou sem permissão."
    ],
    "status_values": [
     {
@@ -119135,23 +120019,15 @@
     },
     {
      "field": "status",
-     "value": "pendente",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
      "value": "ativo",
      "kind": "filtra"
     }
    ],
    "rule_comments": [
+    "* RB-008: somente leitura do status que o Finance devolve. Aprovar, pagar e",
     "0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara.",
-    "O estorno barrado pela RLS tambem devolve 0 linhas sem erro: sem esta"
+    "O estorno barrado pela RLS tambem devolve 0 linhas sem erro: sem esta",
+    "Tab Status (RB-008: somente leitura) */}"
    ],
    "temporal": [
     "refetchInterval: 50 * 60 * 1000,",
@@ -119362,6 +120238,23 @@
     "all strict filters together can return empty"
    ]
   },
+  "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts": {
+   "path": "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts",
+   "lines": 39,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "comprovantes",
+     "op": "ref"
+    }
+   ],
+   "tests": [
+    "RB-008 — o Supply nao paga",
+    "o modal de pagamento nao aprova, nao confirma e nao sobe comprovante",
+    "a pagina de pagamentos nao chama markAsPaid, approvePagamento nem agenda",
+    "a migration trava sessao de usuario e emite pagamento.solicitado idempotente"
+   ]
+  },
   "src/components/pedidos/PedidoMobileCard.tsx": {
    "path": "src/components/pedidos/PedidoMobileCard.tsx",
    "lines": 271,
@@ -119429,6 +120322,60 @@
     "Prazo e Valor */}"
    ]
   },
+  "src/components/pedidos/SolicitarPagamentoDialog.tsx": {
+   "path": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+   "lines": 245,
+   "exports": [
+    "function PedirPagamentoBotao",
+    "function SolicitarPagamentoDialog"
+   ],
+   "tables": [
+    {
+     "table": "cost_centers",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "cost_centers": [
+     "code",
+     "id",
+     "is_active",
+     "name",
+     "tenant_id"
+    ]
+   },
+   "errors": [
+    " className="
+   ],
+   "params": [
+    {
+     "name": "SEM_VALOR",
+     "value": "\"__nenhum__\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "coordinator"
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicarTipo",
+     "params": "novo: TipoCompra",
+     "body": "setTipo(novo); setParcelas(PRESETS_PARCELAS[novo].parcelas.map((p) => ({ ...p })));"
+    },
+    {
+     "name": "alterarParcela",
+     "params": "i: number, mudanca: Partial<ParcelaPedida>",
+     "body": ""
+    }
+   ]
+  },
   "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx": {
    "path": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
    "lines": 56,
@@ -119440,6 +120387,17 @@
     "espaco abre os detalhes",
     "teclas comuns nao abrem",
     "o clique com mouse continua funcionando"
+   ]
+  },
+  "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx": {
+   "path": "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "RB-008 · botao PEDIR PAGAMENTO",
+    "comprador ve o botao e o dialogo abre com o padrao fabricado 50/50",
+    "financeiro e leitor nao pedem pagamento (quem paga nao pede)",
+    "OC cancelada nao oferece o botao"
    ]
   },
   "src/components/pwa/PWAInstallPrompt.tsx": {
@@ -126212,7 +127170,7 @@
   },
   "src/hooks/usePagamentos.ts": {
    "path": "src/hooks/usePagamentos.ts",
-   "lines": 421,
+   "lines": 420,
    "exports": [
     "type Pagamento",
     "interface CreatePagamentoInput",
@@ -126253,6 +127211,7 @@
    "table_cols": {
     "pagamentos": [
      "aprovador_id",
+     "banco_pagador",
      "chave_nf",
      "cost_center_id",
      "created_at",
@@ -126263,12 +127222,17 @@
      "data_vencimento",
      "forma_pagamento",
      "fornecedor_id",
+     "gatilho",
      "id",
+     "idempotency_key",
      "numero",
      "numero_nf",
      "observacoes",
      "organization_id",
+     "parcela",
      "pedido_id",
+     "percentual",
+     "prioridade",
      "status",
      "tenant_id",
      "updated_at",
@@ -126303,11 +127267,6 @@
     "Você precisa estar logado"
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "aprovado",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "todos",
@@ -127122,6 +128081,21 @@
    ],
    "hooks": [
     "useSidebarBadges"
+   ]
+  },
+  "src/hooks/useSolicitarPagamento.ts": {
+   "path": "src/hooks/useSolicitarPagamento.ts",
+   "lines": 78,
+   "exports": [
+    "interface SolicitarPagamentoInput",
+    "interface RespostaSolicitacao",
+    "function useSolicitarPagamento"
+   ],
+   "errors": [
+    "Pagamento não pedido: "
+   ],
+   "hooks": [
+    "useSolicitarPagamento"
    ]
   },
   "src/hooks/useSourcingPipeline.ts": {
@@ -128606,19 +129580,18 @@
   },
   "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx": {
    "path": "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx",
-   "lines": 131,
+   "lines": 109,
    "is_test": true,
    "tests": [
     "usePagamentos · bulkUpdateStatus (UI-01)",
-    "nao agenda pagamento pendente: recusa o lote e nao grava nada",
-    "agenda apenas os aprovados e reporta os bloqueados",
-    "grava a data escolhida quando o agendamento tem data",
-    "nao inventa data de agendamento quando nenhuma foi escolhida"
+    "recusa levar o lote para %s e nao grava nada",
+    "o hook nao expoe mais aprovar nem marcar pago",
+    "cancelar continua com o Supply e respeita a maquina de estados"
    ]
   },
   "src/hooks/__tests__/usePagamentos.escrita.test.tsx": {
    "path": "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
-   "lines": 215,
+   "lines": 216,
    "is_test": true,
    "doc": "TST-06 (etapa 282): o caminho de ESCRITA de usePagamentos so tinha os testes de transicao (bulkStatus) e de exclusao guardada pelo historico. Faltava o caso-base: o RLS filtra a linha em silencio (0 linhas, sem erro) e o hook anunciava \"Pagamento atualizado!\" / \"Pagamento excluido!\" com o banco inta …",
    "tests": [
@@ -128790,6 +129763,18 @@
     "useSidebarBadges - falha de contagem (HK-09)",
     "propaga o erro em vez de anunciar zero pendencia",
     "sem erro continua devolvendo as contagens"
+   ]
+  },
+  "src/hooks/__tests__/useSolicitarPagamento.test.tsx": {
+   "path": "src/hooks/__tests__/useSolicitarPagamento.test.tsx",
+   "lines": 102,
+   "is_test": true,
+   "tests": [
+    "RB-008 · useSolicitarPagamento",
+    "pede o pagamento com todas as parcelas e gatilhos numa chamada so",
+    "parcelas invalidas nao chegam ao banco",
+    "pedido repetido avisa que nada foi duplicado",
+    "erro do banco aparece e nao vira sucesso"
    ]
   },
   "src/hooks/__tests__/useSourcingPipeline.test.tsx": {
@@ -129609,6 +130594,99 @@
      "params": "data: OrderPDFData",
      "body": "const company: OrderPDFCompany = { ...DEFAULT_COMPANY, ...data.company }; const doc = new jsPDF(); const pageWidth = doc.internal.pageSize.getWidth(); /* Branding Colors */ const primaryColor = [13, 148, 136]; /* Teal-600 (approx) */ const secondaryColor = [71, 85, 105]; /* Slate-600 */ /* Header Background */ doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]); doc.rect(0, 0, pageWidth, 40, 'F'); /* Title */ doc.setFontSize(24); doc.setTextColor(255, 255, 255); doc.setFont(\"helv …"
     }
+   ]
+  },
+  "src/lib/pedidoPagamento.ts": {
+   "path": "src/lib/pedidoPagamento.ts",
+   "lines": 109,
+   "exports": [
+    "type GatilhoParcela",
+    "type PrioridadePagamento",
+    "interface ParcelaPedida",
+    "const GATILHOS",
+    "type TipoCompra",
+    "const PRESETS_PARCELAS",
+    "const STATUS_SO_DO_FINANCEIRO",
+    "function statusSoDoFinanceiro",
+    "const MENSAGEM_SO_FINANCEIRO",
+    "function validarParcelas",
+    "function valoresDasParcelas",
+    "function descreverStatusNoFinanceiro"
+   ],
+   "enums": [
+    {
+     "name": "GatilhoParcela",
+     "values": "entrada | triagem_aprovada | recebimento_conferido | coleta_liberada"
+    },
+    {
+     "name": "PrioridadePagamento",
+     "values": "urgente | diaria"
+    },
+    {
+     "name": "TipoCompra",
+     "values": "fabricado | liso | importadora | gravacao_externa"
+    },
+    {
+     "name": "STATUS_SO_DO_FINANCEIRO",
+     "values": "'aprovado', 'agendado', 'pago', 'parcial'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "aprovado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "agendado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "parcial",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pago",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "atrasado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Erro de validação para mostrar ao comprador, ou null se as parcelas passam. */",
+    "Texto do status de uma parcela vista pelo Supply (somente leitura). */"
+   ],
+   "doc": "RB-008 — o Supply só PEDE o pagamento; quem aprova, agenda e paga é o Promo Finance (REGRAS-PAGAMENTO-FORNECEDOR A1, B1). Espelha as regras de `public.registrar_pedido_pagamento` (supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql): a tela avisa antes, o banco é a autoridade.",
+   "calc_fns": [
+    {
+     "name": "validarParcelas",
+     "params": "parcelas: ParcelaPedida[]",
+     "body": "if (parcelas.length < 1 || parcelas.length > 12) return 'O pedido de pagamento precisa de 1 a 12 parcelas.'; for (const p of parcelas) { if (!(p.percentual > 0) || p.percentual > 100) return 'Cada parcela precisa de um percentual entre 0 e 100.'; if (!(p.gatilho in GATILHOS)) return 'Escolha quando cada parcela pode ser paga.'; } const soma = parcelas.reduce((s, p) => s + p.percentual, 0); if (Math.abs(soma - 100) > 0.01) return `As parcelas somam ${formatarPercentual(soma)}; precisam somar 100% …"
+    },
+    {
+     "name": "valoresDasParcelas",
+     "params": "valorTotal: number, parcelas: ParcelaPedida[]",
+     "body": "/* Em centavos inteiros: 1000.01 * 50% vira 500.01, como o numeric do banco. */ const totalCentavos = Math.round(valorTotal * 100); let acumulado = 0; return parcelas.map((p, i) => { const centavos = i === parcelas.length - 1 ? totalCentavos - acumulado : Math.round((totalCentavos * p.percentual) / 100); acumulado += centavos; return centavos / 100; });"
+    }
+   ],
+   "percents": [
+    "// Em centavos inteiros: 1000.01 * 50% vira 500.01, como o numeric do banco."
    ]
   },
   "src/lib/performance.ts": {
@@ -130866,6 +131944,22 @@
     "does not throw with only 1 item in itens",
     "does not throw when total is 0",
     "does not throw with very large values"
+   ]
+  },
+  "src/lib/__tests__/pedidoPagamento.test.ts": {
+   "path": "src/lib/__tests__/pedidoPagamento.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "tests": [
+    "RB-008 · regras do pedido de pagamento",
+    "fabricado: 50/50 com saldo so apos triagem aprovada (DD-48)",
+    "recusa soma diferente de 100%",
+    "recusa sinal acima de 50% quando ha saldo de triagem",
+    "importadora pode pagar 100% antes (condicao do fornecedor)",
+    "recusa nenhuma parcela, mais de 12 e percentual zerado",
+    "valores iguais aos do banco: arredonda e a ultima leva a sobra",
+    "aprovado, agendado, pago e parcial sao status do Financeiro",
+    "descreve o status visto pelo Supply com o gatilho da parcela"
    ]
   },
   "src/lib/__tests__/performance.test.ts": {
@@ -138151,7 +139245,7 @@
   },
   "src/pages/pagamentos/Pagamentos.tsx": {
    "path": "src/pages/pagamentos/Pagamentos.tsx",
-   "lines": 361,
+   "lines": 329,
    "exports": [
     "default Pagamentos"
    ],
@@ -138164,11 +139258,6 @@
     {
      "field": "status",
      "value": "cancelado",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "aprovado",
      "kind": "compara"
     },
     {
@@ -138192,7 +139281,8 @@
    ],
    "rule_comments": [
     "Carregada so quando a aba abre: o painel fala direto com o Supabase e nao deve",
-    "QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria"
+    "QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria",
+    "RB-008: tela somente leitura do status vindo do Finance. Aprovar, agendar"
    ]
   },
   "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx": {
@@ -138312,14 +139402,11 @@
   },
   "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx": {
    "path": "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
-   "lines": 114,
+   "lines": 87,
    "is_test": true,
-   "rule_comments": [
-    "O modal real tem calendario; aqui interessa apenas o contrato com a pagina."
-   ],
    "tests": [
-    "Pagamentos - agendamento grava a data escolhida (UI-12)",
-    "a data do calendario chega ao bulkUpdateStatus junto com o status agendado",
+    "Pagamentos - agendamento e do Financeiro (UI-12, RB-008)",
+    "o Supply nao agenda: selecionar um aprovado nao oferece AGENDAR nem grava status",
     "a linha do pagamento agendado mostra a data gravada, nao so o rotulo"
    ]
   },
@@ -138400,7 +139487,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 636,
+   "lines": 639,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -143382,6 +144469,140 @@
     }
    ]
   },
+  "supabase/functions/_shared/promo-tarefas/api.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/api.ts",
+   "lines": 62,
+   "exports": [
+    "function criarHandlerApi"
+   ],
+   "rule_comments": [
+    "\"patch\": { \"status\": \"doing\", \"prazo\": \"...\" } }"
+   ],
+   "doc": "tarefas-api — leitura e mudança das tarefas por outro sistema (ex.: \"Minhas tarefas\" do Zapp, anexo de tarefas §2.4), sempre por POST assinado: { \"acao\": \"listar\", \"responsavel_id\": uuid, \"desde_seq\": 0 } { \"acao\": \"atualizar\", \"tarefa_id\": uuid, \"versao\": 3, \"autor_id\": uuid, \"patch\": { \"status\": \" …"
+  },
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "lines": 84,
+   "exports": [
+    "const JANELA_SEGUNDOS",
+    "const CABECALHO_ASSINATURA",
+    "const CABECALHO_TIMESTAMP",
+    "function assinar",
+    "function cabecalhosAssinados",
+    "type ResultadoAssinatura",
+    "function conferirAssinatura",
+    "function lerSegredos"
+   ],
+   "params": [
+    {
+     "name": "JANELA_SEGUNDOS",
+     "value": "300"
+    },
+    {
+     "name": "CABECALHO_ASSINATURA",
+     "value": "'x-webhook-signature'"
+    },
+    {
+     "name": "CABECALHO_TIMESTAMP",
+     "value": "'x-timestamp'"
+    }
+   ],
+   "doc": "Assinatura dos eventos da malha (RB-003/RB-004): HMAC-SHA256 em hex sobre `${x-timestamp}.${corpo cru}`, enviada em `x-webhook-signature: sha256=<hex>`. O carimbo entra na conta (não dá para reaproveitar uma assinatura antiga) e só vale dentro da janela (padrão 5 min). Vários segredos = rotação sem …",
+   "calc_fns": [
+    {
+     "name": "iguaisEmTempoConstante",
+     "params": "a: string, b: string",
+     "body": "if (a.length !== b.length) return false; let diferenca = 0; for (let i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i); return diferenca === 0;"
+    }
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/banco.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "lines": 44,
+   "exports": [
+    "interface EventoRecebido",
+    "interface ResultadoDoEvento",
+    "interface ResultadoAtualizacao",
+    "interface BancoTarefas",
+    "function travaDoErro"
+   ],
+   "doc": "A porta das edges para o banco. As regras moram nas funções SQL da migration-modelo (`tarefas_processar_evento`, `tarefas_api_listar`, `tarefas_api_atualizar`): as implementações aqui só chamam essas funções."
+  },
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+   "lines": 48,
+   "exports": [
+    "interface ClienteRpc",
+    "function criarBancoSupabase"
+   ],
+   "rpc": [
+    "tarefas_api_atualizar",
+    "tarefas_api_listar",
+    "tarefas_processar_evento"
+   ],
+   "doc": "`BancoTarefas` sobre o supabase-js do sistema (service_role, só na edge). O cliente entra por parâmetro: este arquivo não cria cliente nem lê segredo.",
+   "uses_service_role": true
+  },
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "lines": 217,
+   "exports": [
+    "interface Envelope",
+    "function lerEnvelope",
+    "interface EntregaReservada",
+    "interface FilaDeSaida",
+    "interface ResumoDespacho",
+    "function despacharLote",
+    "function criarHandlerDespachante",
+    "interface CaixaDeEntrada",
+    "function criarHandlerRecebedor",
+    "interface ClienteRpcEventos",
+    "function criarFilaSupabase",
+    "function criarCaixaSupabase"
+   ],
+   "rpc": [
+    "eventos_finalizar",
+    "eventos_receber",
+    "eventos_reservar_lote"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "string",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "morto",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Kit de eventos (RB-004): despachante assinado da outbox e recebedor genérico. Envelope único: { evento_id, tipo, versao, origem, ocorrido_em, ids, dados }. `ids` são os identificadores universais da Parte 2.5 (`champions_pedido_id`, `supply_pedido_compra_id`, ...). Toda entrega sai assinada (assinat …",
+   "uses_service_role": true
+  },
+  "supabase/functions/_shared/promo-tarefas/http.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/http.ts",
+   "lines": 44,
+   "exports": [
+    "function json",
+    "const UUID",
+    "function lerPostAssinado"
+   ],
+   "errors": [
+    "objeto"
+   ],
+   "doc": "Peças comuns das duas edges: resposta JSON e leitura do POST assinado."
+  },
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/inbox.ts",
+   "lines": 46,
+   "exports": [
+    "function criarHandlerInbox"
+   ],
+   "rule_comments": [
+    "2. `tarefas.chave_idempotencia` única (`regra:chave_de_negocio`) → dois eventos do mesmo fato, uma tarefa;"
+   ]
+  },
   "supabase/functions/admin-usuarios/acoes.ts": {
    "path": "supabase/functions/admin-usuarios/acoes.ts",
    "lines": 127,
@@ -145838,10 +147059,49 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/process-outbox/destino.ts": {
+   "path": "supabase/functions/process-outbox/destino.ts",
+   "lines": 85,
+   "exports": [
+    "type Destino",
+    "function resolverDestino",
+    "const ESPERA_DESTINO_MS",
+    "const SEGREDO_ASSINATURA_POR_TARGET",
+    "type Envio",
+    "interface LinhaOutbox",
+    "function prepararEnvio"
+   ],
+   "params": [
+    {
+     "name": "ESPERA_DESTINO_MS",
+     "value": "60 * 60 * 1000"
+    }
+   ],
+   "doc": "RB-008: destino da mensagem na `integration_outbox`. `endpoint` pode ser uma URL ou `env:NOME`, resolvido aqui a partir de um secret da edge (ex.: `env:FINANCE_INBOX_URL` do `pagamento.solicitado`). Assim o banco nunca guarda a URL de outro sistema e a mensagem nasce antes de o destino existir: sem …",
+   "temporal": [
+    "export const ESPERA_DESTINO_MS = 60 * 60 * 1000;"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/process-outbox/destino_test.ts": {
+   "path": "supabase/functions/process-outbox/destino_test.ts",
+   "lines": 120,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "\"segredo-de-teste\""
+    }
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/process-outbox/index.ts": {
    "path": "supabase/functions/process-outbox/index.ts",
-   "lines": 128,
+   "lines": 145,
    "tables": [
+    {
+     "table": "integration_outbox",
+     "op": "ref"
+    },
     {
      "table": "integration_outbox",
      "op": "update"
@@ -150309,6 +151569,15 @@
     "and s.created_at < now() - interval '24 hours'"
    ]
   },
+  "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql": {
+   "path": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+   "lines": 469,
+   "role_checks": [
+    "admin",
+    "buyer",
+    "coordinator"
+   ]
+  },
   "supabase/migrations/20261207041000_exchange_rates_escrita_admin.sql": {
    "path": "supabase/migrations/20261207041000_exchange_rates_escrita_admin.sql",
    "lines": 59
@@ -151032,10 +152301,49 @@
   }
  },
  "git": {
-  "sha": "4cc795f20121ea6bd26eb6d88e1da0d6ec180c54",
+  "sha": "65ee9b19c627f4bc182b9fb25fea947decac295a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "65ee9b1",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)",
+    "files": [
+     ".promo-tarefas.lock",
+     "AGENTS.md",
+     "scripts/automation.config.json",
+     "scripts/check-promo-tarefas.d.mts",
+     "scripts/check-promo-tarefas.mjs",
+     "src/components/pagamentos/PagamentoDetailModal.tsx",
+     "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts",
+     "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+     "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
+     "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx",
+     "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
+     "src/hooks/__tests__/useSolicitarPagamento.test.tsx",
+     "src/hooks/usePagamentos.ts",
+     "src/hooks/useSolicitarPagamento.ts",
+     "src/lib/__tests__/pedidoPagamento.test.ts",
+     "src/lib/pedidoPagamento.ts",
+     "src/pages/pagamentos/Pagamentos.tsx",
+     "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
+     "src/test/vendor/promo-tarefas-lock.test.ts",
+     "supabase/functions/_shared/promo-tarefas/api.ts",
+     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+     "supabase/functions/_shared/promo-tarefas/banco.ts",
+     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+     "supabase/functions/_shared/promo-tarefas/eventos.ts",
+     "supabase/functions/_shared/promo-tarefas/http.ts",
+     "supabase/functions/_shared/promo-tarefas/inbox.ts",
+     "supabase/functions/process-outbox/destino.ts",
+     "supabase/functions/process-outbox/destino_test.ts",
+     "supabase/functions/process-outbox/index.ts",
+     "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+    ]
+   },
    {
     "sha": "4cc795f",
     "date": "2026-12-08",
@@ -151373,22 +152681,12 @@
      "src/pages/admin/__tests__/erpSaudeConexoes.test.ts",
      "src/pages/admin/erpSaudeConexoes.ts"
     ]
-   },
-   {
-    "sha": "21d93e1",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ui): ProgressStatus parava de dividir por zero (#954)",
-    "files": [
-     "src/components/ui/indicators/ProgressAndTrend.tsx",
-     "src/components/ui/indicators/__tests__/ProgressStatus.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    17
+    18
    ],
    [
     "src/hooks/useFornecedores.ts",
@@ -151407,63 +152705,63 @@
     2
    ],
    [
-    "supabase/migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql",
+    ".promo-tarefas.lock",
     1
    ],
    [
-    "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
+    "scripts/automation.config.json",
     1
    ],
    [
-    "src/lib/__tests__/indicesRedundantesIdx07.test.ts",
+    "scripts/check-promo-tarefas.d.mts",
     1
    ],
    [
-    "supabase/migrations/20261207370000_indices_redundantes.sql",
+    "scripts/check-promo-tarefas.mjs",
     1
    ],
    [
-    "supabase/rollbacks/20261207370000_revert_indices_redundantes.sql",
+    "src/components/pagamentos/PagamentoDetailModal.tsx",
     1
    ],
    [
-    "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql",
+    "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts",
     1
    ],
    [
-    "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql",
+    "src/components/pedidos/SolicitarPagamentoDialog.tsx",
     1
    ],
    [
-    "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+    "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
     1
    ],
    [
-    "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+    "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql",
+    "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
     1
    ],
    [
-    "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql",
+    "src/hooks/__tests__/useSolicitarPagamento.test.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useFornecedores.exclusao.test.tsx",
+    "src/hooks/usePagamentos.ts",
     1
    ],
    [
-    "supabase/migrations/20261207330000_dossie_compliance_fornecedor_restrict.sql",
+    "src/hooks/useSolicitarPagamento.ts",
     1
    ],
    [
-    "supabase/rollbacks/20261207330000_revert_dossie_compliance_fornecedor_restrict.sql",
+    "src/lib/__tests__/pedidoPagamento.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261207320000_record_failed_login_so_o_proprio_email.sql",
+    "src/lib/pedidoPagamento.ts",
     1
    ]
   ]

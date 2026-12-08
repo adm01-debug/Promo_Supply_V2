@@ -8,23 +8,23 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (223)",
+   "src/components (224)",
    "src/pages (104)",
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (73)",
+   "src/hooks (74)",
    "src/features (15)",
    "src/components (11)"
   ],
   "servicos_logica": [
-   "src/lib (45)",
+   "src/lib (46)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (413)",
-   "outro (58)",
+   "co-localizado (__tests__) (417)",
+   "outro (59)",
    "co-localizado (*.test) (52)"
   ],
   "edge_functions": "supabase/functions",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (363)"
+  ".tsx (364)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)",
    "fix(banco): fecha o meta-alerta stale_alerts quando a causa deixa de existir (#868)",
    "fix(fornecedores): edição traduz CNPJ ou código duplicado em vez de erro genérico (#973)",
    "chore(banco): remove 20 indices btree redundantes por prefixo (IDX-07) (#932)",
-   "fix(qualificacao): trilha de qualificação ganha produtor, isolamento por empresa e imutabilidade (#931)",
-   "fix(banco): resolve_alert e get_effective_approver validam o tenant do chamador (#930)"
+   "fix(qualificacao): trilha de qualificação ganha produtor, isolamento por empresa e imutabilidade (#931)"
   ]
  },
  "pr_template": null,

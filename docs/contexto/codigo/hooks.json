@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 107,
+ "total": 108,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -331,7 +331,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 109,
+   "usado_por": 110,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -360,9 +360,9 @@
     "src/components/compras/scorecard/supplierScorecardData.ts",
     "src/components/compras/sla-analysis/useSupplierSlaData.ts",
     "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "src/components/pedidos/SolicitarPagamentoDialog.tsx",
     "src/components/security/ActiveSessionsPanel.tsx",
-    "src/components/security/BlockedCountriesPanel.tsx",
-    "src/components/security/GeoAccessLogsPanel.tsx"
+    "src/components/security/BlockedCountriesPanel.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -1884,7 +1884,7 @@
     "usePagamentos",
     "usePagamentosKPIs"
    ],
-   "linhas": 421,
+   "linhas": 420,
    "dominio": "hooks",
    "tabelas": [
     "pagamentos",
@@ -2364,6 +2364,28 @@
    "usado_por_arquivos": [
     "src/features/layout/components/AppSidebar.tsx",
     "src/features/layout/components/CommandPalette.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useSolicitarPagamento.ts",
+   "hooks_exportados": [
+    "useSolicitarPagamento"
+   ],
+   "linhas": 78,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useQueryClient",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/pedidos/SolicitarPagamentoDialog.tsx"
    ],
    "coberto_por_testes": 1
   },

@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 60,
+ "total": 61,
  "por_camada": {
   "integrations": 3,
-  "lib": 45,
+  "lib": 46,
   "python": 3,
   "schemas": 1,
   "services": 3,
@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 173,
+   "usado_por": 175,
    "usado_por_modulos": [
     "components/admin",
     "components/auditoria",
@@ -283,6 +283,7 @@
     "components/mobile",
     "components/notifications",
     "components/pagamentos",
+    "components/pedidos",
     "components/security",
     "features/aprovacoes",
     "features/auth",
@@ -628,7 +629,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 103,
+   "usado_por": 104,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -917,7 +918,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 73,
+   "usado_por": 74,
    "usado_por_modulos": [
     "components/compras",
     "components/feedback",
@@ -1087,6 +1088,42 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "pages/gerar-ordem"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/pedidoPagamento.ts",
+   "camada": "lib",
+   "exports": [
+    "GATILHOS",
+    "GatilhoParcela",
+    "MENSAGEM_SO_FINANCEIRO",
+    "PRESETS_PARCELAS",
+    "ParcelaPedida",
+    "PrioridadePagamento",
+    "STATUS_SO_DO_FINANCEIRO",
+    "TipoCompra",
+    "descreverStatusNoFinanceiro",
+    "statusSoDoFinanceiro",
+    "validarParcelas",
+    "valoresDasParcelas"
+   ],
+   "export_default": null,
+   "linhas": 109,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/pagamentos",
+    "components/pedidos",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1708,7 +1745,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 250,
+   "usado_por": 251,
    "usado_por_modulos": [
     "components/accessibility",
     "components/admin",

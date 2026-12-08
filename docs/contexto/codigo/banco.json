@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 467,
+ "migrations": 468,
  "seeds": [],
  "avisos": [
   "69 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -254,6 +254,7 @@
   "get_user_role",
   "grant_tenant_access_on_insert",
   "guard_licitacao_lance",
+  "guard_pagamento_supply_so_pede",
   "guard_pedido_exclusao_por_status",
   "guard_pedido_exige_solicitacao_aprovada",
   "guard_pedido_item_congelado",
@@ -290,6 +291,7 @@
   "refresh_mv_dashboard_kpis",
   "registrar_historico_documento_qualificacao",
   "registrar_historico_nota_qualificacao",
+  "registrar_pedido_pagamento",
   "resolve_alert",
   "resolve_stale_system_error_alerts",
   "run_all_health_scans",
@@ -334,6 +336,7 @@
   "simulate_scan_sla_loop",
   "sla_minutos_do_job",
   "solicitacao_retem_orcamento",
+  "solicitar_pagamento_pedido",
   "sync_budget_on_payment",
   "system_alerts_severity_canonica",
   "tenant_in_my_group",
@@ -792,6 +795,13 @@
    "evento": "update",
    "tabela": "organizations",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "a0_guard_pagamento_supply_so_pede",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "pagamentos",
+   "funcao": "guard_pagamento_supply_so_pede"
   },
   {
    "nome": "trg_update_pagamentos_updated_at",
@@ -1797,7 +1807,7 @@
   {
    "nome": "comprovantes",
    "criado_em_sql": true,
-   "usado_em": 1
+   "usado_em": 0
   },
   {
    "nome": "documentos",
@@ -5950,7 +5960,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [],
    "triggers": [
     "trg_cost_centers_set_updated_at"
@@ -10191,6 +10201,11 @@
      "nome": "idx_outbox_worker",
      "colunas": "status, next_attempt_at",
      "unico": false
+    },
+    {
+     "nome": "uq_integration_outbox_idempotency_key",
+     "colunas": "(payload ->> 'idempotency_key'",
+     "unico": true
     }
    ],
    "fks": [],
@@ -11770,6 +11785,13 @@
      "default": null,
      "ref": "auth"
     },
+    "banco_pagador": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "chave_nf": {
      "tipo": "text",
      "nn": false,
@@ -11854,11 +11876,25 @@
      "default": null,
      "ref": "fornecedores"
     },
+    "gatilho": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
      "pk": true,
      "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "idempotency_key": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "numero": {
@@ -11889,12 +11925,33 @@
      "default": null,
      "ref": "organizations"
     },
+    "parcela": {
+     "tipo": "smallint",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "pedido_id": {
      "tipo": "uuid",
      "nn": false,
      "pk": false,
      "default": null,
      "ref": "pedidos"
+    },
+    "percentual": {
+     "tipo": "numeric(5,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prioridade": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     },
     "status": {
      "tipo": "text",
@@ -11992,6 +12049,16 @@
      "nome": "idx_pagamentos_vencimento_status",
      "colunas": "data_vencimento, status",
      "unico": false
+    },
+    {
+     "nome": "uq_pagamentos_idempotency_key",
+     "colunas": "idempotency_key",
+     "unico": true
+    },
+    {
+     "nome": "uq_pagamentos_pedido_parcela",
+     "colunas": "pedido_id, parcela",
+     "unico": true
     }
    ],
    "fks": [
@@ -12030,7 +12097,14 @@
     "valor_pago": "number | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "parcela",
+     "gatilho",
+     "percentual",
+     "prioridade",
+     "banco_pagador",
+     "idempotency_key"
+    ],
     "so_no_types": [
      "tenant_id"
     ]
@@ -12042,6 +12116,7 @@
     "weekly-report"
    ],
    "triggers": [
+    "a0_guard_pagamento_supply_so_pede",
     "trg_update_pagamentos_updated_at",
     "trg_update_saldo_on_pagamento",
     "trg_validate_pagamento_status"
@@ -23334,6 +23409,21 @@
    "usada_em": 3
   },
   {
+   "nome": "eventos_finalizar",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_receber",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "eventos_reservar_lote",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "find_approval_rule",
    "definida": true,
    "usada_em": 2
@@ -23456,6 +23546,21 @@
   {
    "nome": "set_savings_goal",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_api_atualizar",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_api_listar",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefas_processar_evento",
+   "definida": false,
    "usada_em": 1
   },
   {

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4cc795f201` · branch `main` · 2026-12-08 12:49 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `65ee9b19c6` · branch `main` · 2026-12-08 13:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -82,7 +82,7 @@
 | `notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `order_contracts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `organizations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `pagamentos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
+| `pagamentos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `payment_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `pedido_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
@@ -217,6 +217,10 @@
 | `KraljicQuadrant` (TS) | strategic \| leverage \| bottleneck \| routine |  | `src/lib/kraljic.ts` |
 | `RiskLevel` (TS) | low \| medium \| high \| critical |  | `src/lib/kraljic.ts` |
 | `SpendImpact` (TS) | low \| medium \| high |  | `src/lib/kraljic.ts` |
+| `GatilhoParcela` (TS) | entrada \| triagem_aprovada \| recebimento_conferido \| coleta_liberada |  | `src/lib/pedidoPagamento.ts` |
+| `PrioridadePagamento` (TS) | urgente \| diaria |  | `src/lib/pedidoPagamento.ts` |
+| `TipoCompra` (TS) | fabricado \| liso \| importadora \| gravacao_externa |  | `src/lib/pedidoPagamento.ts` |
+| `STATUS_SO_DO_FINANCEIRO` (TS) | 'aprovado', 'agendado', 'pago', 'parcial' |  | `src/lib/pedidoPagamento.ts` |
 | `ProjetoStatus` (TS) | backlog \| planning \| execution \| negotiation \| implementation \| completed \| cancelled |  | `src/lib/sourcingPipeline.ts` |
 | `SavingTipo` (TS) | negotiated \| avoidance \| process \| specification |  | `src/lib/sourcingPipeline.ts` |
 | `PrivateBucket` (TS) | documentos \| comprovantes |  | `src/lib/storageFiles.ts` |
@@ -353,6 +357,7 @@
 | status | valor `descartado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/recompra/RecompraInteligente.tsx` |
 | status | valor `aceito` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/recompra/RecompraInteligente.tsx` |
 | status | valor `PENDENTE` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/types/legacyTypes.ts` |
+| status | valor `morto` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | status | valor `attempt` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts` |
 | status | valor `quota_blocked` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts`<br>`filtra:supabase/functions/spot-api/index.ts` |
 | status | valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts` |
@@ -391,6 +396,12 @@
 | rls | `supplier_documents`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/DashboardInsights.tsx`<br>`src/hooks/useFornecedores.ts`<br>`src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_qualification_scores`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/hooks/useSupplierQualification.ts`<br>`src/pages/portal-fornecedor/portalFornecedorData.ts` |
 | rpc | RPC `check_login_access` chamada mas não definida nas migrations/types | `src/lib/supabaseRpc.ts` |
+| rpc | RPC `eventos_finalizar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
+| rpc | RPC `eventos_receber` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
+| rpc | RPC `eventos_reservar_lote` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
+| rpc | RPC `tarefas_api_atualizar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
+| rpc | RPC `tarefas_api_listar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
+| rpc | RPC `tarefas_processar_evento` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useOfflineSync.ts` |
 | dinâmico | 7 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useWorkflowDLQ.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/check-sla-alerts/index.ts` |

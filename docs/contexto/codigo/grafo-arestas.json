@@ -1291,16 +1291,14 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
    "src/components/ui/progress.tsx",
-   "src/components/ui/separator.tsx",
    "src/components/ui/tabs.tsx",
    "src/features/auth/index.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/usePagamentos.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/creditoFornecedor.ts",
+   "src/lib/pedidoPagamento.ts",
    "src/lib/storageFiles.ts",
    "src/lib/tenant.ts",
    "src/lib/utils.ts"
@@ -1355,6 +1353,18 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/features/pedidos/index.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/pedidos/SolicitarPagamentoDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/features/auth/index.ts",
+   "src/hooks/useSolicitarPagamento.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/pedidoPagamento.ts",
    "src/lib/utils.ts"
   ],
   "src/components/pwa/PWAInstallPrompt.tsx": [
@@ -2362,6 +2372,7 @@
    "src/integrations/supabase/types.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
+   "src/lib/pedidoPagamento.ts",
    "src/lib/rpcEmpresaFilter.ts",
    "src/lib/statusTransitionsBanco.ts",
    "src/lib/supabaseQuery.ts",
@@ -2436,6 +2447,12 @@
    "src/features/auth/index.ts",
    "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useSolicitarPagamento.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/feedbackToast.ts",
+   "src/lib/logger.ts",
+   "src/lib/pedidoPagamento.ts"
   ],
   "src/hooks/useSourcingPipeline.ts": [
    "src/features/auth/index.ts",
@@ -3720,7 +3737,6 @@
    "src/components/pagamentos/PagamentoFinancialDashboard.tsx",
    "src/components/pagamentos/PagamentoMobileCard.tsx",
    "src/components/pagamentos/PagamentoNotificationsWidget.tsx",
-   "src/components/pagamentos/PagamentoScheduleModal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
@@ -3755,6 +3771,7 @@
    "src/components/compras/OrderPreviewModal.tsx",
    "src/components/compras/ProductionRoutingEngine.tsx",
    "src/components/compras/SupplierInteractionLog.tsx",
+   "src/components/pedidos/SolicitarPagamentoDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4208,6 +4225,25 @@
   "supabase/functions/_shared/notifications.ts": [
    "supabase/functions/_shared/actionUrl.ts"
   ],
+  "supabase/functions/_shared/promo-tarefas/api.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/http.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+  ],
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": [
+   "supabase/functions/_shared/promo-tarefas/banco.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
   "supabase/functions/_shared/validation.ts": [
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/security.ts"
@@ -4396,11 +4432,15 @@
    "supabase/functions/process-invoice-idp/extraction.ts",
    "supabase/functions/process-invoice-idp/filePath.ts"
   ],
+  "supabase/functions/process-outbox/destino.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+  ],
   "supabase/functions/process-outbox/index.ts": [
    "supabase/functions/_shared/cronHealth.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
-   "supabase/functions/_shared/security.ts"
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/process-outbox/destino.ts"
   ],
   "supabase/functions/process-solicitacao-neural/index.ts": [
    "supabase/functions/_shared/ai_gateway.ts",

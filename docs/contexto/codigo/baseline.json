@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4cc795f20121ea6bd26eb6d88e1da0d6ec180c54",
+  "commit": "65ee9b19c627f4bc182b9fb25fea947decac295a",
   "branch": "main",
-  "data_commit": "2026-12-08T09:28:08-03:00",
+  "data_commit": "2026-12-08T10:00:29-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "65ee9b1",
+    "data": "2026-12-08",
+    "assunto": "feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)"
+   },
    {
     "sha": "4cc795f",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "a7d76f2",
     "data": "2026-12-07",
     "assunto": "docs(pim): doc da ponte reflete o contrato real (resgate) (#958)"
-   },
-   {
-    "sha": "04f2829",
-    "data": "2026-12-07",
-    "assunto": "docs(pendencias): registra colisao de versao entre PRs abertas (bch-02) (#923)"
    }
   ],
-  "arquivos_mudados_7d": 785,
+  "arquivos_mudados_7d": 809,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 89
-   },
-   {
-    "pasta": "AGENTS.md",
-    "mudancas": 84
+    "mudancas": 92
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 80
+    "mudancas": 87
+   },
+   {
+    "pasta": "AGENTS.md",
+    "mudancas": 85
    },
    {
     "pasta": "src/features/layout",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 64
+    "mudancas": 65
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "pasta": "src/pages/historico",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -286,16 +286,16 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/routes/AppRoutes.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/_shared/xbz_client.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -322,23 +322,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2029,
-  "arquivos_codigo": 1286,
-  "linhas_codigo": 239533,
+  "arquivos_total": 2048,
+  "arquivos_codigo": 1304,
+  "linhas_codigo": 240846,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 51,
   "modulos": 91,
-  "componentes": 363,
-  "hooks": 107,
+  "componentes": 364,
+  "hooks": 108,
   "edge_functions": 43,
   "tabelas": 153,
-  "migrations": 467,
+  "migrations": 468,
   "cron_jobs": 83,
-  "testes": 534,
+  "testes": 539,
   "workflows": 15,
-  "scripts": 52,
+  "scripts": 53,
   "docs_md": 105
  },
  "por_pasta": {
@@ -369,6 +369,14 @@
   "scripts/automation.unit.mjs": {
    "arquivos": 1,
    "linhas": 689
+  },
+  "scripts/check-promo-tarefas.d.mts": {
+   "arquivos": 1,
+   "linhas": 6
+  },
+  "scripts/check-promo-tarefas.mjs": {
+   "arquivos": 1,
+   "linhas": 89
   },
   "scripts/ci": {
    "arquivos": 47,
@@ -435,16 +443,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 354,
-   "linhas": 63030
+   "arquivos": 357,
+   "linhas": 63206
   },
   "src/features": {
    "arquivos": 117,
    "linhas": 14975
   },
   "src/hooks": {
-   "arquivos": 148,
-   "linhas": 24457
+   "arquivos": 150,
+   "linhas": 24615
   },
   "src/i18n": {
    "arquivos": 3,
@@ -455,8 +463,8 @@
    "linhas": 10064
   },
   "src/lib": {
-   "arquivos": 95,
-   "linhas": 9819
+   "arquivos": 97,
+   "linhas": 9992
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -464,7 +472,7 @@
   },
   "src/pages": {
    "arquivos": 275,
-   "linhas": 55704
+   "linhas": 55648
   },
   "src/routes": {
    "arquivos": 2,
@@ -495,8 +503,8 @@
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 154,
-   "linhas": 23678
+   "arquivos": 163,
+   "linhas": 24445
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -662,12 +670,12 @@
   }
  ],
  "qualidade": {
-  "any": 216,
-  "console_log": 101,
+  "any": 220,
+  "console_log": 102,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 54
+  "arquivos_acima_500_linhas": 53
  },
  "todos": [
   {
@@ -791,12 +799,20 @@
    "supplier_bonifications",
    "tenants"
   ],
-  "rpcs_sem_definicao": [],
+  "rpcs_sem_definicao": [
+   "eventos_finalizar",
+   "eventos_receber",
+   "eventos_reservar_lote",
+   "tarefas_api_atualizar",
+   "tarefas_api_listar",
+   "tarefas_processar_evento"
+  ],
   "componentes_orfaos": [
    "src/components/animations/MotionComponents.tsx",
    "src/components/atoms/PreloadLink.tsx",
    "src/components/molecules/EliteFormField.tsx",
    "src/components/organisms/Organism.tsx",
+   "src/components/pagamentos/PagamentoScheduleModal.tsx",
    "src/components/ui/chart.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/indicators/ProgressAndTrend.tsx",
