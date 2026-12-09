@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c048d0d60d447f6c703a949444a522b36653a7ae",
+  "sha": "44525333f88560f39f6336d0b46604e95bbf9d01",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-09 14:35 UTC",
+  "generated_at": "2026-12-09 15:27 UTC",
   "files_total": 2073,
   "code_files": 1891,
-  "code_lines": 298195,
+  "code_lines": 298206,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "325127b816476ec3",
+ "facts_hash": "39f2bb64953d73fc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39683,7 +39683,7 @@
   {
    "module": "supabase/migrations",
    "files": 479,
-   "lines": 49442,
+   "lines": 49453,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -152195,7 +152195,7 @@
   },
   "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql": {
    "path": "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
-   "lines": 466,
+   "lines": 477,
    "temporal": [
     "-- dedupe com `created_at > now() - interval '1 hour'`. Enquanto o spill",
     "AND s.captured_at <= now() - interval '10 minutes'",
@@ -152900,10 +152900,19 @@
   }
  },
  "git": {
-  "sha": "c048d0d60d447f6c703a949444a522b36653a7ae",
+  "sha": "44525333f88560f39f6336d0b46604e95bbf9d01",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "4452533",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): prova da xbz herda tenant real em vez de null",
+    "files": [
+     "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql"
+    ]
+   },
    {
     "sha": "c048d0d",
     "date": "2026-12-09",
@@ -153253,23 +153262,12 @@
      "supabase/migrations/20261207310000_kpis_pagamentos_exige_papel.sql",
      "supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql"
     ]
-   },
-   {
-    "sha": "1cfe62f",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(banco): scan_blocking_locks e scan_temp_file_usage voltam a poder gravar alerta (#917)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql",
-     "supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    17
+    16
    ],
    [
     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
@@ -153278,6 +153276,10 @@
    [
     "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
     3
+   ],
+   [
+    "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
+    2
    ],
    [
     "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
@@ -153313,10 +153315,6 @@
    ],
    [
     "src/pages/admin/alertRunbooks.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
     1
    ],
    [
