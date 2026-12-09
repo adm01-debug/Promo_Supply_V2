@@ -1,6 +1,13 @@
 -- ============================================================================
 -- Remove o cron duplicado de expiracao de contrato.
 --
+-- RENUMERADA EM 09/12/2026 (integracao da PR #867): nasceu como
+-- 20261206280000, versao que a `20261206280000_dlq_de_aprovacao_no_banco.sql`
+-- ocupou na main enquanto esta PR esperava. A versao e' PK do ledger do
+-- Supabase, e `scripts/ci` barra duas migrations com a mesma versao. O arquivo
+-- e' idempotente e nao depende de ordem (so derruba um cron), entao a troca de
+-- 20261206280000 para 20261209000000 nao muda o efeito.
+--
 -- Medido em producao em 06/12/2026: dois jobs chamam a MESMA edge
 -- `check-expiry-alerts`, com tres horas de diferenca.
 --

@@ -249,11 +249,20 @@ const SUFIXO_SPEC_E2E = /\.spec\.ts$/;
 
 /**
  * Suites de RLS fora do CI de proposito. Nao e' atalho: e' a decisao registrada.
- * A suite autentica dois usuarios no projeto OFICIAL e, com RLS_ALLOW_WRITES=true,
- * escreve em producao — agendar isso no CI e' decisao do dono, nao efeito colateral
- * de um guard. Uma suite NOVA em tests-rls/ continua sendo apontada.
+ *
+ * VAZIA DESDE 09/12/2026 (integracao da PR #866). `tests-rls/rls-isolation.test.ts`
+ * estava aqui porque nenhum workflow a rodava: a suite autentica dois usuarios no
+ * projeto OFICIAL e, com RLS_ALLOW_WRITES=true, escreve em producao, entao agendar
+ * isso era decisao do dono. A #866 pos o passo "Run RLS isolation suite" no
+ * main.yml SEM RLS_ALLOW_WRITES -- so a parte de leitura, que confere que as
+ * tabelas sensiveis recusam leitura anonima -- e deixou esta entrada para tras.
+ *
+ * Com a suite no CI a entrada virou pior do que inutil: era ela que faria
+ * `suitesRlsOrfas` calar se o passo saisse do main.yml um dia. Fora da allowlist,
+ * remover o passo volta a acender este guard. Uma suite NOVA em tests-rls/
+ * continua sendo apontada, como antes.
  */
-export const ALLOWLIST_RLS = new Set(['tests-rls/rls-isolation.test.ts']);
+export const ALLOWLIST_RLS = new Set();
 export const ALLOWLIST_E2E = new Set();
 
 /** `vitest run --config ./vitest.rls.config.ts` (ou o script `test:rls`, mesmo comando). */
