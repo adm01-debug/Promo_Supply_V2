@@ -27,6 +27,17 @@ test('ignora DDL escrita dentro do corpo dollar-quoted de uma funcao', () => {
   assert.ok(!limparSql(sql).includes('tabela_fantasma'));
 });
 
+test('ignora DDL escrita dentro de string literal (COMMENT ... IS)', () => {
+  const sql = `
+    CREATE TABLE public.real (id int);
+    COMMENT ON TABLE public.real IS 'Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.';
+    COMMENT ON TABLE public.real IS 'aspa escapada don''t e hifen duplo -- aqui dentro';
+  `;
+  const e = declarar(sql);
+  assert.deepEqual([...e.tabelas], ['real']);
+  assert.ok(!limparSql(sql).includes('faltava'));
+});
+
 test('objeto criado e depois removido nao e cobrado do banco', () => {
   const e = estadoVazio();
   aplicarMigration(e, 'CREATE TABLE public.temporaria (id int); CREATE INDEX idx_tmp ON public.temporaria (id);');
