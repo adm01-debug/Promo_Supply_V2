@@ -211,10 +211,17 @@ $politica$;
 
 update public.system_alerts
    set resolved_at = now(),
+<<<<<<< HEAD
        metadata = coalesce(metadata, '{}'::jsonb) || jsonb_build_object(
          'resolved_by_migration', '20261208190000',
          'resolved_reason', 'politica explicita aplicada nas 152 FK MEDIUM/LOW; CASCADE do scanner recusado onde apagaria dado de negocio',
          'resolved_by_migration_owner', 'adm01-debug (autorizacao de 2026-12-08)',
+=======
+       resolved_by = 'owner_authorization_20261208',
+       metadata = coalesce(metadata, '{}'::jsonb) || jsonb_build_object(
+         'resolved_by_migration', '20261208190000',
+         'resolved_reason', 'politica explicita aplicada nas 152 FK MEDIUM/LOW; CASCADE do scanner recusado onde apagaria dado de negocio',
+>>>>>>> origin/claude/feat-politica-fk-medium-low-081208-1735
          'applied_constraints', coalesce(nullif(current_setting('app.fk_politica_aplicadas', true), '')::jsonb, '[]'::jsonb)
        )
  where alert_type = 'fk_missing_cascade'

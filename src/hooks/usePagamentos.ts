@@ -1,9 +1,11 @@
 import { useCallback, useMemo } from 'react';
+import { format } from 'date-fns';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/features/auth';
 import { logger } from '@/lib/logger';
 import { toast } from '@/lib/feedbackToast';
+import { auditHelpers } from '@/services/auditService';
 import { escapeIlike } from '@/lib/supabaseQuery';
 import { TRANSICOES_PAGAMENTO_BANCO, transicaoPermitidaNaTela } from '@/lib/statusTransitionsBanco';
 import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
@@ -25,6 +27,18 @@ export type Pagamento = Database['public']['Tables']['pagamentos']['Row'] & {
   pedido?: { id: string; numero: string; } | null;
   cost_center?: { id: string; name: string; code: string; } | null;
 };
+
+export interface CreatePagamentoInput {
+  pedido_id?: string;
+  fornecedor_id: string;
+  cost_center_id?: string;
+  valor: number;
+  data_vencimento: string;
+  forma_pagamento?: Pagamento['forma_pagamento'];
+  numero_nf?: string;
+  chave_nf?: string;
+  observacoes?: string;
+}
 
 export interface PagamentoFilters {
   search?: string;
@@ -135,6 +149,47 @@ export function usePagamentos(filters?: PagamentoFilters) {
   const invalidate = useCallback(() => {
     queryClient.invalidateQueries({ queryKey: ['pagamentos'] });
   }, [queryClient]);
+
+  const createPagamento = useCallback(async (input: CreatePagamentoInput) => {
+    if (!user) { toast.error('Voce precisa estar logado'); return null; }
+    try {
+      logger.info('Registrando novo pagamento', { pedidoId: input.pedido_id, fornecedorId: input.fornecedor_id, valor: input.valor });
+      const { data: numData } = await supabase.rpc('generate_sequential_number', { prefix: 'PAG', table_name: 'pagamentos' });
+      const numero = numData || `PAG-${format(new Date(), 'yyyyMMddHHmmss')}`;
+      const { data, error } = await supabase
+        .from('pagamentos')
+        .insert({
+          numero, pedido_id: input.pedido_id, fornecedor_id: input.fornecedor_id,
+          valor: input.valor, data_vencimento: input.data_vencimento,
+          cost_center_id: input.cost_center_id,
+          forma_pagamento: input.forma_pagamento, numero_nf: input.numero_nf,
+          chave_nf: input.chave_nf, observacoes: input.observacoes, created_by: user.id,
+          tenant_id: organizationId,
+          organization_id: organizationId,
+        } as never)
+        .select().single();
+      if (error) {
+        logger.error('Erro ao inserir pagamento no banco', { error, input });
+        throw error;
+      }
+
+      await auditHelpers.logCreate(
+        'pagamento',
+        data.id,
+        `Pagamento ${data.numero} registrado para fornecedor ${input.fornecedor_id}`,
+        data
+      );
+      logger.info('Pagamento registrado com sucesso', { id: data.id, numero: data.numero });
+      toast.success('Pagamento registrado com sucesso!');
+      invalidate();
+      return data;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      logger.error('Erro fatal ao registrar pagamento', { error: msg, input });
+      toast.error('Erro ao registrar pagamento: ' + msg);
+      return null;
+    }
+  }, [user, organizationId, invalidate]);
 
   const updatePagamento = useCallback(async (id: string, updates: Database['public']['Tables']['pagamentos']['Update']) => {
     if (updates.status) {

@@ -113,12 +113,19 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   SQL solto pela Management API: o apply tem de ficar auditável.
   Ordem obrigatória: arquivo → PR → merge (= apply) → **confira por query** que o objeto existe no banco.
   Como o merge aplica sozinho, migration **tem de ser idempotente** (`CREATE OR REPLACE`, `IF NOT EXISTS`,
+<<<<<<< HEAD
   `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou. Quantas migrations existem, e
   quantas ocorrências de `CREATE TABLE` sem `IF NOT EXISTS`, `DELETE FROM` e `DROP TABLE` ainda há em
   `supabase/migrations/*.sql`, sai de `npm run contagens` (`scripts/ci/contagens-repo.mjs`) — **não escreva
   o número aqui**: contagem à mão neste arquivo é o que fazia toda PR de migration colidir em `AGENTS.md`,
   e apodrecia de todo jeito. Seja o número qual for, reexecutar um arquivo antigo à mão continua sendo
   perigoso. Destrutivo, segredos e rotação: só com o dono.
+=======
+  `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou — são 471 migrations hoje, e elas
+  ainda têm 106 `CREATE TABLE` sem `IF NOT EXISTS`, 90 `DELETE FROM` e 31 `DROP TABLE` (contagem de
+  ocorrências, `grep -ohiE` sobre `supabase/migrations/*.sql`), então reexecutar um arquivo antigo à mão
+  continua sendo perigoso. Destrutivo, segredos e rotação: só com o dono.
+>>>>>>> origin/claude/feat-politica-fk-medium-low-081208-1735
 - `src/integrations/supabase/types.ts` é gerado pelo `types-sync.yml` — nunca editar à mão.## Serviços- **Deploy** — ler `docs/agentes/deploy.md` ao confirmar deploy ou mexer em env/domínio. Front na **Vercel**  (projeto `promo-supply-v2`, team `juca1`): merge em `main` = produção. **Edge: o workflow  `deploy-edge-functions.yml` publica** no push da `main` que toque `supabase/functions/**` (e no dispatch manual,
   por função, lista ou todas); o script `deploy_edge_functions_promo_supply.sh` publica à mão as **41** funções
   da lista `FUNCTIONS=(`. São **43** pastas em `supabase/functions/`, das quais 41 são função (`_shared` e
