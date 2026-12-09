@@ -1,7 +1,6 @@
 # docs:
 #   gatilho: dispatch manual, exigindo o nome exato do arquivo em supabase/migrations/, a confirmacao APLICAR e o arquivo identico ao da main
-#   prova: o arquivo versionado no git roda inteiro em UMA transacao no banco de producao; erro em qualquer ponto desfaz tudo
-#   prova: a versao aplicada entra em supabase_migrations.schema_migrations no mesmo run (on conflict do nothing); o passo final le' de volta e falha se nao estiver la'
+#   prova: o arquivo versionado roda inteiro em UMA transacao em producao (erro em qualquer ponto desfaz tudo) e a versao aplicada entra em supabase_migrations.schema_migrations no mesmo run (on conflict do nothing); o passo final le' de volta e falha se nao estiver la'
 #   falha: nada e' commitado no banco (rollback) e o job fica vermelho com a linha do erro do Postgres
 #   avisa: o resumo do run mostra o antes/depois de cron.job e a lista de jobs criados
 # nao-e-bug:
@@ -220,7 +219,7 @@ jobs:
           # versao e nome saem por construcao, sem risco de injecao no SQL.
           versao="${MIGRATION%%_*}"
           nome="$(basename "${MIGRATION}" .sql)"
-          nome="${nome#${versao}_}"
+          nome="${nome#"${versao}"_}"
           if [[ ! "${versao}" =~ ^[0-9]{14}$ ]]; then
             echo "::error::nao da para extrair a versao (14 digitos) de ${MIGRATION}; o ledger nao aceitaria esse nome."
             exit 1
