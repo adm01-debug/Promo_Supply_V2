@@ -114,6 +114,7 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   Ordem obrigatória: arquivo → PR → merge (= apply) → **confira por query** que o objeto existe no banco.
   Como o merge aplica sozinho, migration **tem de ser idempotente** (`CREATE OR REPLACE`, `IF NOT EXISTS`,
 <<<<<<< HEAD
+<<<<<<< HEAD
   `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou. Quantas migrations existem, e
   quantas ocorrências de `CREATE TABLE` sem `IF NOT EXISTS`, `DELETE FROM` e `DROP TABLE` ainda há em
   `supabase/migrations/*.sql`, sai de `npm run contagens` (`scripts/ci/contagens-repo.mjs`) — **não escreva
@@ -122,6 +123,9 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   perigoso. Destrutivo, segredos e rotação: só com o dono.
 =======
   `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou — são 471 migrations hoje, e elas
+=======
+  `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou — são 469 migrations hoje, e elas
+>>>>>>> origin/claude/fix-alertas-high-drift-fk-261208-1500
   ainda têm 106 `CREATE TABLE` sem `IF NOT EXISTS`, 90 `DELETE FROM` e 31 `DROP TABLE` (contagem de
   ocorrências, `grep -ohiE` sobre `supabase/migrations/*.sql`), então reexecutar um arquivo antigo à mão
   continua sendo perigoso. Destrutivo, segredos e rotação: só com o dono.

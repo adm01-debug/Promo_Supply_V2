@@ -71,6 +71,7 @@ begin
            from jsonb_array_elements(v_lista) as item
        )
   loop
+<<<<<<< HEAD
     begin
       execute format(
         'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s ON DELETE NO ACTION ON UPDATE NO ACTION',
@@ -86,6 +87,12 @@ begin
       );
       raise warning 'FK % revertida como NOT VALID (orfao pre-existente)', r.constraint_name;
     end;
+=======
+    execute format(
+      'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s ON DELETE NO ACTION ON UPDATE NO ACTION',
+      r.child_table, r.constraint_name, r.constraint_name, r.cols, r.confrelid::regclass
+    );
+>>>>>>> origin/claude/fix-alertas-high-drift-fk-261208-1500
     v_revertidas := v_revertidas + 1;
   end loop;
   raise notice 'FK de pai raiz revertidas para NO ACTION: %', v_revertidas;
