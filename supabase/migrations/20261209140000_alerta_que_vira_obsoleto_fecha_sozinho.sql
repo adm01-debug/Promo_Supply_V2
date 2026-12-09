@@ -358,6 +358,7 @@ declare
   v_abertos int;
   v_bytes bigint;
   v_medido text;
+  v_tenant uuid;
 begin
   -- 0) nenhuma funcao recriada pode citar a coluna inexistente "status"
   for v_def in
@@ -418,9 +419,19 @@ begin
     end if;
 
     -- ---------- C) XBZ: pedido fora da pendencia fecha, pendente fica ----------
-    insert into public.xbz_pedidos(pedido_numero, pago, id_lote_debito_status, lote_debito_status3_data)
-    values ('PROVA_DEBITADO', true, 3, now()),
-           ('PROVA_PENDENTE', true, 2, null);
+    -- xbz_pedidos.tenant_id e' NOT NULL em producao: a prova herda o tenant de
+    -- um pedido real para nao depender de um uuid fixo.
+    select tenant_id into v_tenant
+      from public.xbz_pedidos
+     where tenant_id is not null
+     limit 1;
+    if v_tenant is null then
+      raise exception 'PROVA IMPOSSIVEL | xbz_pedidos sem nenhum tenant para servir de referencia';
+    end if;
+
+    insert into public.xbz_pedidos(tenant_id, pedido_numero, pago, id_lote_debito_status, lote_debito_status3_data)
+    values (v_tenant, 'PROVA_DEBITADO', true, 3, now()),
+           (v_tenant, 'PROVA_PENDENTE', true, 2, null);
 
     insert into public.system_alerts(alert_type, severity, title, message, metadata)
     values ('xbz_pagamento_confirmado','HIGH','prova','prova', jsonb_build_object('pedido_numero','PROVA_DEBITADO')),
