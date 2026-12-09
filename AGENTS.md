@@ -113,10 +113,12 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   SQL solto pela Management API: o apply tem de ficar auditável.
   Ordem obrigatória: arquivo → PR → merge (= apply) → **confira por query** que o objeto existe no banco.
   Como o merge aplica sozinho, migration **tem de ser idempotente** (`CREATE OR REPLACE`, `IF NOT EXISTS`,
-  `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou — são 481 migrations hoje, e elas
-  ainda têm 106 `CREATE TABLE` sem `IF NOT EXISTS`, 90 `DELETE FROM` e 31 `DROP TABLE` (contagem de
-  ocorrências, `grep -ohiE` sobre `supabase/migrations/*.sql`), então reexecutar um arquivo antigo à mão
-  continua sendo perigoso. Destrutivo, segredos e rotação: só com o dono.
+  `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou. Quantas migrations existem, e
+  quantas ocorrências de `CREATE TABLE` sem `IF NOT EXISTS`, `DELETE FROM` e `DROP TABLE` ainda há em
+  `supabase/migrations/*.sql`, sai de `npm run contagens` (`scripts/ci/contagens-repo.mjs`) — **não escreva
+  o número aqui**: contagem à mão neste arquivo é o que fazia toda PR de migration colidir em `AGENTS.md`,
+  e apodrecia de todo jeito. Seja o número qual for, reexecutar um arquivo antigo à mão continua sendo
+  perigoso. Destrutivo, segredos e rotação: só com o dono.
 - `src/integrations/supabase/types.ts` é gerado pelo `types-sync.yml` — nunca editar à mão.## Serviços- **Deploy** — ler `docs/agentes/deploy.md` ao confirmar deploy ou mexer em env/domínio. Front na **Vercel**  (projeto `promo-supply-v2`, team `juca1`): merge em `main` = produção. **Edge: o workflow  `deploy-edge-functions.yml` publica** no push da `main` que toque `supabase/functions/**` (e no dispatch manual,
   por função, lista ou todas); o script `deploy_edge_functions_promo_supply.sh` publica à mão as **41** funções
   da lista `FUNCTIONS=(`. São **43** pastas em `supabase/functions/`, das quais 41 são função (`_shared` e
@@ -127,8 +129,9 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
 - **Serviços externos** — ler `docs/agentes/servicos-externos.md` ao mexer em edge que fale com fora (XBZ,
   Spot Gifts, AI Gateway da Lovable, SEFAZ, Resend/Slack, `external-db-bridge`, punchout, `erp-sync`, SCIM,
   WebAuthn). CORS/auth/tenant vêm de `supabase/functions/_shared/security.ts`.
-- **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings ou `.github/workflows/`. São **16**
-  workflows (`ls .github/workflows/*.yml`); `main.yml` ainda se chama "Freight Quest CI/CD". A lista completa e o
+- **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings ou `.github/workflows/`. Quantos
+  workflows há sai de `npm run contagens`, não de número escrito aqui (mesma razão da seção Banco);
+  `main.yml` ainda se chama "Freight Quest CI/CD". A lista completa e o
   que cada um prova é **gerada** em `docs/ci/README.md` a partir do bloco `# docs:` do YAML — não edite o README.
   As suítes de `scripts/` rodam no `guards.yml`, e `check-test-inventory.mjs` reprova suíte nova sem passo em
   workflow. O que foi portado do Zapp e o que faltou (com motivo) está no fim do `docs/agentes/github-ci.md`.
