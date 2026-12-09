@@ -54,7 +54,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| contracts_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
+| contracts_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | contracts_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | contracts_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | contracts_supplier_id_fkey | FOREIGN KEY | `FOREIGN KEY (supplier_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |

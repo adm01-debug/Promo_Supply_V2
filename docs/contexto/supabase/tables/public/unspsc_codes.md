@@ -32,7 +32,7 @@
 | unspsc_codes_level_check | CHECK | `CHECK (level >= 1 AND level <= 4)` |  |  | sim |
 | unspsc_codes_parent_code_fkey | FOREIGN KEY | `FOREIGN KEY (parent_code) REFERENCES unspsc_codes(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | unspsc_codes_pkey | PRIMARY KEY | `PRIMARY KEY (code)` |  |  | sim |
-| unspsc_codes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
+| unspsc_codes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

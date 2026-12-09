@@ -37,11 +37,11 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| repurchase_suggestions_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
+| repurchase_suggestions_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | repurchase_suggestions_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| repurchase_suggestions_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
+| repurchase_suggestions_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | repurchase_suggestions_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
-| repurchase_suggestions_ultimo_pedido_id_fkey | FOREIGN KEY | `FOREIGN KEY (ultimo_pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
+| repurchase_suggestions_ultimo_pedido_id_fkey | FOREIGN KEY | `FOREIGN KEY (ultimo_pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

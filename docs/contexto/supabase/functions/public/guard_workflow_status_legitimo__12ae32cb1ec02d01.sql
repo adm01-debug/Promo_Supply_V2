@@ -8,6 +8,7 @@ DECLARE
   v_papel TEXT;
   v_pendentes INTEGER;
   v_rejeitadas INTEGER;
+  v_aprovadas INTEGER;
 BEGIN
   -- `current_user` dentro de SECURITY DEFINER e sempre o dono da funcao, nunca
   -- quem chamou: sem ler o papel do JWT o guard nunca dispararia (foi o defeito
@@ -38,12 +39,14 @@ BEGIN
 
   SELECT
     count(*) FILTER (WHERE s.status = 'pending'),
-    count(*) FILTER (WHERE s.status = 'rejected')
-    INTO v_pendentes, v_rejeitadas
+    count(*) FILTER (WHERE s.status = 'rejected'),
+    count(*) FILTER (WHERE s.status = 'approved')
+    INTO v_pendentes, v_rejeitadas, v_aprovadas
   FROM public.approval_steps s
   WHERE s.workflow_id = NEW.id;
 
-  -- 1. Aprovar exige que nao sobre etapa pendente nem rejeitada.
+  -- 1. Aprovar exige nenhuma etapa pendente, nenhuma rejeitada e ao menos uma
+  --    aprovada (fluxo sem etapa nao aprova ninguem).
   IF NEW.status = 'approved' THEN
     IF v_pendentes > 0 THEN
       RAISE EXCEPTION 'Fluxo nao pode ser aprovado: ainda ha % etapa(s) pendente(s)', v_pendentes
@@ -51,6 +54,10 @@ BEGIN
     END IF;
     IF v_rejeitadas > 0 THEN
       RAISE EXCEPTION 'Fluxo nao pode ser aprovado: ha % etapa(s) rejeitada(s)', v_rejeitadas
+        USING ERRCODE = '42501';
+    END IF;
+    IF v_aprovadas = 0 THEN
+      RAISE EXCEPTION 'Fluxo nao pode ser aprovado: nenhuma etapa de aprovacao foi aprovada'
         USING ERRCODE = '42501';
     END IF;
   END IF;

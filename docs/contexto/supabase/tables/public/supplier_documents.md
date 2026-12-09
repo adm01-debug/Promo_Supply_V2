@@ -1,5 +1,7 @@
 # public.supplier_documents
 
+> Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

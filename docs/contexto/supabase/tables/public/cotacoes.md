@@ -55,7 +55,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | cotacoes_avaliador_id_fkey | FOREIGN KEY | `FOREIGN KEY (avaliador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
-| cotacoes_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
+| cotacoes_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | cotacoes_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | cotacoes_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | cotacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
@@ -126,6 +126,7 @@
 |---|---|---|---|---|---|
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
 | tr_log_cotacao_selection | AFTER | UPDATE | ROW | enabled | public.log_cotacao_action |
+| trg_assign_numero_sequencial | BEFORE | INSERT | ROW | enabled | public.assign_numero_sequencial |
 | trg_auto_transition_on_cotacao_approval | AFTER | UPDATE | ROW | enabled | public.auto_transition_solicitacao_on_cotacao_approval |
 | trg_calculate_cotacao_scores | BEFORE | INSERT OR UPDATE | ROW | enabled | public.calculate_cotacao_scores |
 | trg_cotacao_approved_status | AFTER | UPDATE | ROW | enabled | public.trg_cotacao_approved_transition |

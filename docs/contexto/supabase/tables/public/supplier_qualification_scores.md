@@ -1,5 +1,7 @@
 # public.supplier_qualification_scores
 
+> Nota consolidada de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

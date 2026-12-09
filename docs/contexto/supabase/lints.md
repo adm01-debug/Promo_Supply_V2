@@ -6,6 +6,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 |---|---|---|---|
 | MÉDIA | rls_no_policies | public.audit_logs_ancora | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.cron_watchdog_seen | RLS ligado sem policies: inacessível via API (só service_role). |
+| MÉDIA | rls_no_policies | public.fk_tenant_zero_movidas | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.xbz_api_cache | RLS ligado sem policies: inacessível via API (só service_role). |
 | BAIXA | extension_in_public | btree_gist | Extensão instalada no schema public (recomendado: schema extensions). |
 | BAIXA | fk_without_index | public.approval_delegations.approval_delegations_delegante_id_fkey | FK sem índice nas colunas ['delegante_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
@@ -44,7 +45,8 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | policy_auth_fn_not_wrapped | public.approval_workflows.Admins and coordinators can update workflows | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.approval_workflows.Role-restricted workflow access | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.approval_workflows.Users can view their organization workflows | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
-| BAIXA | policy_auth_fn_not_wrapped | public.approval_workflows.approval_workflows_manage_tenant | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
+| BAIXA | policy_auth_fn_not_wrapped | public.approval_workflows.approval_workflows_insert_solicitacao_propria | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
+| BAIXA | policy_auth_fn_not_wrapped | public.approval_workflows.approval_workflows_update_envolvido | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.auction_bids.auction_bids_escrita_ordem | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.audit_logs.Admins can view all audit logs | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.audit_logs.authenticated_insert_audit_logs | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |

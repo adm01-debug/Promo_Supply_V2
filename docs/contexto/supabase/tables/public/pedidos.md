@@ -52,7 +52,7 @@
 | pedidos_aprovador_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_comprador_id_fkey | FOREIGN KEY | `FOREIGN KEY (comprador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_cotacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (cotacao_id) REFERENCES cotacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
-| pedidos_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID` | RESTRICT | CASCADE | não |
+| pedidos_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
@@ -133,6 +133,7 @@
 | a1_guard_pedido_exclusao_por_status | BEFORE | DELETE | ROW | enabled | public.guard_pedido_exclusao_por_status |
 | a1_guard_pedido_exige_solicitacao_aprovada | BEFORE | INSERT | ROW | enabled | public.guard_pedido_exige_solicitacao_aprovada |
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
+| trg_assign_numero_sequencial | BEFORE | INSERT | ROW | enabled | public.assign_numero_sequencial |
 | trg_auto_create_pagamento_on_delivery | AFTER | UPDATE | ROW | enabled | public.auto_create_pagamento_on_delivery |
 | trg_auto_penalty_on_late_delivery | AFTER | UPDATE | ROW | enabled | public.auto_calculate_delivery_penalty |
 | trg_auto_update_supplier_score | AFTER | UPDATE | ROW | enabled | public.auto_update_supplier_score_on_delivery |

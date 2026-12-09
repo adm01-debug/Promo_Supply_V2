@@ -2,6 +2,26 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 06:29 UTC
+
+- **colunas** adicionado (5): `public.fk_tenant_zero_movidas.id`, `public.fk_tenant_zero_movidas.migration`, `public.fk_tenant_zero_movidas.movido_em`, `public.fk_tenant_zero_movidas.tabela`, `public.fk_tenant_zero_movidas.tenant_destino`
+- **constraints** adicionado (1): `public.fk_tenant_zero_movidas.fk_tenant_zero_movidas_pkey`
+- **constraints** alterado (13): `public.contracts.contracts_currency_fkey`, `public.cotacoes.cotacoes_currency_fkey`, `public.exchange_rates.exchange_rates_base_currency_fkey`, `public.exchange_rates.exchange_rates_quote_currency_fkey`, `public.pedidos.pedidos_currency_fkey`, `public.repurchase_suggestions.repurchase_suggestions_fornecedor_id_fkey`, `public.repurchase_suggestions.repurchase_suggestions_produto_id_fkey`, `public.repurchase_suggestions.repurchase_suggestions_ultimo_pedido_id_fkey`, `public.unspsc_codes.unspsc_codes_tenant_id_fkey`, `public.user_tenants.user_tenants_user_id_fkey`, `public.user_tour_preferences.user_tour_preferences_user_id_fkey`, `public.workflow_sod_rules.workflow_sod_rules_tenant_id_fkey`, `public.workflow_templates.workflow_templates_tenant_id_fkey`
+- **functions** adicionado (1): `public.assign_numero_sequencial()`
+- **functions** alterado (9): `public._invoke_edge_function(_name text)`, `public.assign_numero_solicitacao()`, `public.check_budget_availability(p_cost_center_id uuid, p_valor numeric, p_data date)`, `public.generate_sequential_number(prefix text, table_name text)`, `public.guard_solicitacao_exige_orcamento()`, `public.guard_workflow_status_legitimo()`, `public.has_role(_user_id uuid, _role app_role)`, `public.scan_fk_orfaos_listar()`, `public.tenant_in_my_group(_tenant_id uuid)`
+- **grants** adicionado (1): `public.fk_tenant_zero_movidas:service_role`
+- **indexes** adicionado (1): `public.fk_tenant_zero_movidas_pkey`
+- **lints** adicionado (3): `policy_auth_fn_not_wrapped:public.approval_workflows.approval_workflows_insert_solicitacao_propria`, `policy_auth_fn_not_wrapped:public.approval_workflows.approval_workflows_update_envolvido`, `rls_no_policies:public.fk_tenant_zero_movidas`
+- **lints** removido (1): `policy_auth_fn_not_wrapped:public.approval_workflows.approval_workflows_manage_tenant`
+- **migrations** adicionado (5): `20260108000000_baseline_tabelas_legadas_sem_create`, `20261207030000_approval_workflows_escrita_por_papel`, `20261207040000_trava_orcamento_no_update`, `20261207290000_numeracao_sequencial_atomica`, `20261208200000_valida_fk_e_resolve_tenant_zero`
+- **policies (RLS)** adicionado (2): `public.approval_workflows.approval_workflows_insert_solicitacao_propria`, `public.approval_workflows.approval_workflows_update_envolvido`
+- **policies (RLS)** removido (1): `public.approval_workflows.approval_workflows_manage_tenant`
+- **tabelas** adicionado (1): `public.fk_tenant_zero_movidas`
+- **tabelas** alterado (6): `public.blocked_countries`, `public.geo_access_logs`, `public.qualification_history`, `public.qualification_requirements`, `public.supplier_documents`, `public.supplier_qualification_scores`
+- **triggers** adicionado (8): `public.cotacoes.trg_assign_numero_sequencial`, `public.devolucoes.trg_assign_numero_sequencial`, `public.fornecedores.trg_assign_numero_sequencial`, `public.licitacoes.trg_assign_numero_sequencial`, `public.pagamentos.trg_assign_numero_sequencial`, `public.pedidos.trg_assign_numero_sequencial`, `public.solicitacoes.trg_assign_numero_sequencial`, `public.sourcing_events.trg_assign_numero_sequencial`
+- **triggers** removido (1): `public.solicitacoes.trg_assign_numero_solicitacao`
+- **triggers** alterado (1): `public.solicitacoes.guard_solicitacao_exige_orcamento`
+
 ## 2026-12-08 22:01 UTC
 
 - **colunas** adicionado (6): `public.pagamentos.banco_pagador`, `public.pagamentos.gatilho`, `public.pagamentos.idempotency_key`, `public.pagamentos.parcela`, `public.pagamentos.percentual`, `public.pagamentos.prioridade`

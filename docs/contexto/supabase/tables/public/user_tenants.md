@@ -29,7 +29,7 @@
 |---|---|---|---|---|---|
 | user_tenants_pkey | PRIMARY KEY | `PRIMARY KEY (user_id, tenant_id)` |  |  | sim |
 | user_tenants_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
-| user_tenants_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID` | CASCADE | CASCADE | não |
+| user_tenants_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Índices

@@ -14,11 +14,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.approval_history](tables/public/approval_history.md) | table | sim | 3 | 10 | não |  |
 | [public.approval_rules](tables/public/approval_rules.md) | table | sim | 5 | 20 | não |  |
 | [public.approval_steps](tables/public/approval_steps.md) | table | sim | 8 | 15 | sim |  |
-| [public.approval_workflows](tables/public/approval_workflows.md) | table | sim | 7 | 17 | sim |  |
+| [public.approval_workflows](tables/public/approval_workflows.md) | table | sim | 8 | 17 | sim |  |
 | [public.auction_bids](tables/public/auction_bids.md) | table | sim | 3 | 11 | sim |  |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 19 | não |  |
 | [public.audit_logs_ancora](tables/public/audit_logs_ancora.md) | table | sim | 0 | 4 | não | Ancora da cadeia de hash de audit_logs: ultimo registro apagado pela retencao legal de 5 anos. ISO 27001 A.8.15. |
-| [public.blocked_countries](tables/public/blocked_countries.md) | table | sim | 2 | 7 | não |  |
+| [public.blocked_countries](tables/public/blocked_countries.md) | table | sim | 2 | 7 | não | Paises bloqueados no acesso. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.blocked_ips](tables/public/blocked_ips.md) | table | sim | 2 | 8 | não |  |
 | [public.budget_audit_logs](tables/public/budget_audit_logs.md) | table | sim | 1 | 7 | não |  |
 | [public.budget_transactions](tables/public/budget_transactions.md) | table | sim | 2 | 10 | não |  |
@@ -55,9 +55,10 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.financial_audit_logs](tables/public/financial_audit_logs.md) | table | sim | 1 | 9 | não |  |
 | [public.fiscal_documents](tables/public/fiscal_documents.md) | table | sim | 3 | 28 | não |  |
 | [public.fiscal_events](tables/public/fiscal_events.md) | table | sim | 3 | 16 | não |  |
+| [public.fk_tenant_zero_movidas](tables/public/fk_tenant_zero_movidas.md) | table | sim | 0 | 5 | não | Trilha das linhas reatribuidas do tenant zero para o unico tenant real em 20261208200000. Leitura so por service_role; existe para permitir a reversao exata. |
 | [public.fornecedor_categorias](tables/public/fornecedor_categorias.md) | table | sim | 3 | 5 | não |  |
 | [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 28 | sim |  |
-| [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 1 | 8 | não |  |
+| [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 1 | 8 | não | Log de acesso por IP/pais para a guarda de geolocalizacao. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.geo_settings](tables/public/geo_settings.md) | table | sim | 2 | 5 | não |  |
 | [public.health_scan_runs](tables/public/health_scan_runs.md) | table | sim | 1 | 14 | não |  |
 | [public.integration_outbox](tables/public/integration_outbox.md) | table | sim | 3 | 14 | não |  |
@@ -85,8 +86,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.punchout_catalogs](tables/public/punchout_catalogs.md) | table | sim | 1 | 12 | não |  |
 | [public.punchout_sessions](tables/public/punchout_sessions.md) | table | sim | 3 | 13 | não |  |
 | [public.push_subscriptions](tables/public/push_subscriptions.md) | table | sim | 1 | 7 | não |  |
-| [public.qualification_history](tables/public/qualification_history.md) | table | sim | 3 | 8 | não |  |
-| [public.qualification_requirements](tables/public/qualification_requirements.md) | table | sim | 2 | 11 | não |  |
+| [public.qualification_history](tables/public/qualification_history.md) | table | sim | 3 | 8 | não | Trilha de mudancas de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
+| [public.qualification_requirements](tables/public/qualification_requirements.md) | table | sim | 2 | 11 | não | Catalogo de requisitos de qualificacao de fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 2 | 13 | não |  |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 1 | 10 | não |  |
 | [public.receiving_checklists](tables/public/receiving_checklists.md) | table | sim | 3 | 19 | não |  |
@@ -118,8 +119,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.spot_sessions](tables/public/spot_sessions.md) | table | sim | 1 | 6 | não |  |
 | [public.sso_configurations](tables/public/sso_configurations.md) | table | sim | 3 | 11 | não |  |
 | [public.supplier_bonifications](tables/public/supplier_bonifications.md) | table | sim | 3 | 16 | não |  |
-| [public.supplier_documents](tables/public/supplier_documents.md) | table | sim | 3 | 17 | não |  |
-| [public.supplier_qualification_scores](tables/public/supplier_qualification_scores.md) | table | sim | 3 | 19 | não |  |
+| [public.supplier_documents](tables/public/supplier_documents.md) | table | sim | 3 | 17 | não | Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
+| [public.supplier_qualification_scores](tables/public/supplier_qualification_scores.md) | table | sim | 3 | 19 | não | Nota consolidada de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.system_alerts](tables/public/system_alerts.md) | table | sim | 2 | 16 | sim |  |
 | [public.table_size_snapshots](tables/public/table_size_snapshots.md) | table | sim | 1 | 9 | não |  |
 | [public.telemetry_logs](tables/public/telemetry_logs.md) | table | sim | 3 | 11 | não |  |

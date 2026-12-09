@@ -1,5 +1,7 @@
 # public.blocked_countries
 
+> Paises bloqueados no acesso. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

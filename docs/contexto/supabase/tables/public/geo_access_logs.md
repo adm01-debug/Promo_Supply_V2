@@ -1,5 +1,7 @@
 # public.geo_access_logs
 
+> Log de acesso por IP/pais para a guarda de geolocalizacao. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

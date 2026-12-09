@@ -148,6 +148,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
+| trg_assign_numero_sequencial | BEFORE | INSERT | ROW | enabled | public.assign_numero_sequencial |
 | trg_auto_block_low_score | AFTER | UPDATE | ROW | enabled | public.auto_block_low_score_supplier |
 | trg_normalize_cnpj | BEFORE | INSERT OR UPDATE | ROW | enabled | public.normalize_cnpj_digits |
 | trg_normalize_email | BEFORE | INSERT OR UPDATE | ROW | enabled | public.normalize_email_lowercase |

@@ -21,6 +21,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20251231131344 | [91120ebc-5790-48f7-8136-586a54120751](migrations/20251231131344_91120ebc-5790-48f7-8136-586a54120751.sql) | 0 |
 | 20251231132431 | [1b93121d-151b-4729-a7b4-31449aa836e9](migrations/20251231132431_1b93121d-151b-4729-a7b4-31449aa836e9.sql) | 0 |
 | 20260107172217 | [de06dea9-cebf-4340-afb0-58240cc1305f](migrations/20260107172217_de06dea9-cebf-4340-afb0-58240cc1305f.sql) | 0 |
+| 20260108000000 | [baseline_tabelas_legadas_sem_create](migrations/20260108000000_baseline_tabelas_legadas_sem_create.sql) | 19 |
 | 20260108121914 | [c65220f2-3087-4c98-8977-516da335701e](migrations/20260108121914_c65220f2-3087-4c98-8977-516da335701e.sql) | 0 |
 | 20260108121940 | [53728049-5423-4b02-bbf0-c7933111258a](migrations/20260108121940_53728049-5423-4b02-bbf0-c7933111258a.sql) | 0 |
 | 20260108200215 | [37789714-fc43-4f82-bf80-ec23f5221216](migrations/20260108200215_37789714-fc43-4f82-bf80-ec23f5221216.sql) | 0 |
@@ -457,6 +458,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261206280000 | [dlq_de_aprovacao_no_banco](migrations/20261206280000_dlq_de_aprovacao_no_banco.sql) | 17 |
 | 20261206290000 | [stale_alerts_fecha_quando_origem_resolve](migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql) | 2 |
 | 20261207010000 | [supply_pede_pagamento_ao_finance](migrations/20261207010000_supply_pede_pagamento_ao_finance.sql) | 18 |
+| 20261207030000 | [approval_workflows_escrita_por_papel](migrations/20261207030000_approval_workflows_escrita_por_papel.sql) | 9 |
+| 20261207040000 | [trava_orcamento_no_update](migrations/20261207040000_trava_orcamento_no_update.sql) | 5 |
 | 20261207041000 | [exchange_rates_escrita_admin](migrations/20261207041000_exchange_rates_escrita_admin.sql) | 5 |
 | 20261207220000 | [alert_subscriptions_aceita_canal_webhook](migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql) | 3 |
 | 20261207230000 | [bloqueio_ip_barra_login](migrations/20261207230000_bloqueio_ip_barra_login.sql) | 4 |
@@ -465,6 +468,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207260000 | [realtime_publica_tabelas_que_o_front_assina](migrations/20261207260000_realtime_publica_tabelas_que_o_front_assina.sql) | 2 |
 | 20261207270000 | [user_tenants_escrita_so_is_default](migrations/20261207270000_user_tenants_escrita_so_is_default.sql) | 4 |
 | 20261207280000 | [assinatura_e_logs_sem_escrita_livre](migrations/20261207280000_assinatura_e_logs_sem_escrita_livre.sql) | 17 |
+| 20261207290000 | [numeracao_sequencial_atomica](migrations/20261207290000_numeracao_sequencial_atomica.sql) | 7 |
 | 20261207300000 | [scan_locks_e_temp_file_gravam_alerta](migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql) | 3 |
 | 20261207310000 | [kpis_pagamentos_exige_papel](migrations/20261207310000_kpis_pagamentos_exige_papel.sql) | 4 |
 | 20261207320000 | [record_failed_login_so_o_proprio_email](migrations/20261207320000_record_failed_login_so_o_proprio_email.sql) | 4 |
@@ -475,3 +479,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261207370000 | [indices_redundantes](migrations/20261207370000_indices_redundantes.sql) | 23 |
 | 20261208170000 | [fecha_inventario_secdef_e_fk_de_pai_raiz](migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql) | 6 |
 | 20261208190000 | [politica_explicita_em_toda_fk_sem_cascata_cego](migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql) | 6 |
+| 20261208200000 | [valida_fk_e_resolve_tenant_zero](migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql) | 10 |

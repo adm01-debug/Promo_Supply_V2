@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 7 |
+| policies | 8 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -120,15 +120,25 @@
 | USING | `(organization_id IN ( SELECT profiles.current_organization_id    FROM profiles   WHERE (profiles.user_id = auth.uid())))` |
 | WITH CHECK |  |
 
-### `approval_workflows_manage_tenant`
+### `approval_workflows_insert_solicitacao_propria`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | INSERT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(tenant_in_my_group(tenant_id) AND (organization_id IN ( SELECT p.current_organization_id    FROM profiles p   WHERE (p.user_id = auth.uid()))))` |
-| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (organization_id IN ( SELECT p.current_organization_id    FROM profiles p   WHERE (p.user_id = auth.uid()))))` |
+| USING |  |
+| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (EXISTS ( SELECT 1    FROM solicitacoes s   WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = auth.uid())))))` |
+
+### `approval_workflows_update_envolvido`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR (EXISTS ( SELECT 1    FROM approval_steps st   WHERE ((st.workflow_id = approval_workflows.id) AND ((auth.uid() = st.aprovador_id) OR (auth.uid() = st.aprovador_efetivo_id))))) OR (EXISTS ( SELECT 1    FROM solicitacoes s   WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = auth.uid()))))))` |
+| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR (EXISTS ( SELECT 1    FROM approval_steps st   WHERE ((st.workflow_id = approval_workflows.id) AND ((auth.uid() = st.aprovador_id) OR (auth.uid() = st.aprovador_efetivo_id))))) OR (EXISTS ( SELECT 1    FROM solicitacoes s   WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = auth.uid()))))))` |
 
 ### `tenant_isolation_approval_workflows`
 

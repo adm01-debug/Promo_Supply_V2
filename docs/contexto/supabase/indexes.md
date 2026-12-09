@@ -202,6 +202,7 @@ Uso e tamanho em `stats.md`.
 | public.fiscal_events | idx_fiscal_events_document | btree | document_id | não | sim |  |
 | public.fiscal_events | idx_fiscal_events_status | btree | status | não | sim |  |
 | public.fiscal_events | idx_fiscal_events_tenant | btree | tenant_id | não | sim |  |
+| public.fk_tenant_zero_movidas | fk_tenant_zero_movidas_pkey | btree | id | sim | sim |  |
 | public.fornecedor_categorias | fornecedor_categorias_fornecedor_id_categoria_id_key | btree | fornecedor_id, categoria_id | sim | sim |  |
 | public.fornecedor_categorias | fornecedor_categorias_pkey | btree | id | sim | sim |  |
 | public.fornecedor_categorias | idx_fornecedor_categorias_categoria_id | btree | categoria_id | não | sim |  |

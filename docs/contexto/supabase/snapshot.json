@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -8778,6 +8778,71 @@
         "schema": "public",
         "table": "fiscal_events",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "fk_tenant_zero_movidas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tabela",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "fk_tenant_zero_movidas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_destino",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "fk_tenant_zero_movidas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "movido_em",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "fk_tenant_zero_movidas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'20261208200000'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "migration",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "fk_tenant_zero_movidas",
+        "type": "text"
       },
       {
         "comment": null,
@@ -26150,7 +26215,7 @@
           "currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
+        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "contracts_currency_fkey",
         "on_delete": "RESTRICT",
         "on_update": "CASCADE",
@@ -26162,7 +26227,7 @@
         "schema": "public",
         "table": "contracts",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -26336,7 +26401,7 @@
           "currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
+        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "cotacoes_currency_fkey",
         "on_delete": "RESTRICT",
         "on_update": "CASCADE",
@@ -26348,7 +26413,7 @@
         "schema": "public",
         "table": "cotacoes",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -27514,7 +27579,7 @@
           "base_currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (base_currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
+        "definition": "FOREIGN KEY (base_currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "exchange_rates_base_currency_fkey",
         "on_delete": "RESTRICT",
         "on_update": "CASCADE",
@@ -27526,7 +27591,7 @@
         "schema": "public",
         "table": "exchange_rates",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -27570,7 +27635,7 @@
           "quote_currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (quote_currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
+        "definition": "FOREIGN KEY (quote_currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "exchange_rates_quote_currency_fkey",
         "on_delete": "RESTRICT",
         "on_update": "CASCADE",
@@ -27582,7 +27647,7 @@
         "schema": "public",
         "table": "exchange_rates",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -27747,6 +27812,23 @@
         "schema": "public",
         "table": "fiscal_events",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "fk_tenant_zero_movidas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fk_tenant_zero_movidas",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -29267,7 +29349,7 @@
           "currency"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
+        "definition": "FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedidos_currency_fkey",
         "on_delete": "RESTRICT",
         "on_update": "CASCADE",
@@ -29279,7 +29361,7 @@
         "schema": "public",
         "table": "pedidos",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -30248,7 +30330,7 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "repurchase_suggestions_fornecedor_id_fkey",
         "on_delete": "RESTRICT",
         "on_update": "CASCADE",
@@ -30260,7 +30342,7 @@
         "schema": "public",
         "table": "repurchase_suggestions",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -30284,7 +30366,7 @@
           "produto_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
+        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "repurchase_suggestions_produto_id_fkey",
         "on_delete": "RESTRICT",
         "on_update": "CASCADE",
@@ -30296,7 +30378,7 @@
         "schema": "public",
         "table": "repurchase_suggestions",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -30322,7 +30404,7 @@
           "ultimo_pedido_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (ultimo_pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
+        "definition": "FOREIGN KEY (ultimo_pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "repurchase_suggestions_ultimo_pedido_id_fkey",
         "on_delete": "RESTRICT",
         "on_update": "CASCADE",
@@ -30334,7 +30416,7 @@
         "schema": "public",
         "table": "repurchase_suggestions",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -33105,7 +33187,7 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "unspsc_codes_tenant_id_fkey",
         "on_delete": "RESTRICT",
         "on_update": "CASCADE",
@@ -33117,7 +33199,7 @@
         "schema": "public",
         "table": "unspsc_codes",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -33342,7 +33424,7 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "user_tenants_user_id_fkey",
         "on_delete": "CASCADE",
         "on_update": "CASCADE",
@@ -33354,7 +33436,7 @@
         "schema": "public",
         "table": "user_tenants",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -33378,7 +33460,7 @@
           "user_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID",
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "user_tour_preferences_user_id_fkey",
         "on_delete": "CASCADE",
         "on_update": "CASCADE",
@@ -33390,7 +33472,7 @@
         "schema": "public",
         "table": "user_tour_preferences",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -34157,7 +34239,7 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "workflow_sod_rules_tenant_id_fkey",
         "on_delete": "CASCADE",
         "on_update": "CASCADE",
@@ -34169,7 +34251,7 @@
         "schema": "public",
         "table": "workflow_sod_rules",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -34303,7 +34385,7 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT NOT VALID",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "workflow_templates_tenant_id_fkey",
         "on_delete": "RESTRICT",
         "on_update": "CASCADE",
@@ -34315,7 +34397,7 @@
         "schema": "public",
         "table": "workflow_templates",
         "type": "FOREIGN KEY",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -34796,9 +34878,13 @@
             {
               "file": "supabase/migrations/20261127150000_outbox_claim_atomico_e_frequencia.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209000000_remove_cron_expiracao_duplicado.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [
             "18:outbox-worker-1min",
             "113:alert-dispatcher-1min",
@@ -35464,6 +35550,50 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261207290000_numeracao_sequencial_atomica.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.cotacoes.trg_assign_numero_sequencial",
+            "public.devolucoes.trg_assign_numero_sequencial",
+            "public.fornecedores.trg_assign_numero_sequencial",
+            "public.licitacoes.trg_assign_numero_sequencial",
+            "public.pagamentos.trg_assign_numero_sequencial",
+            "public.pedidos.trg_assign_numero_sequencial",
+            "public.solicitacoes.trg_assign_numero_sequencial",
+            "public.sourcing_events.trg_assign_numero_sequencial"
+          ],
+          "views": []
+        },
+        "comment": "BEFORE INSERT: preenche numero (ou codigo, TG_ARGV[1]) com PREFIXO-NNNNNN dentro da transacao do INSERT quando vem vazio ou ja existe. O advisory lock de generate_sequential_number fica ate o COMMIT, o que elimina o 23505 por corrida entre RPC e INSERT.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "60539811e0b99eba",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "assign_numero_sequencial",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261124144000_numero_solicitacao_atomico.sql",
               "hits": 1
             }
@@ -35471,9 +35601,7 @@
           "code_total_files": 1,
           "cron": [],
           "db": [],
-          "triggers": [
-            "public.solicitacoes.trg_assign_numero_solicitacao"
-          ],
+          "triggers": [],
           "views": []
         },
         "comment": "Preenche solicitacoes.numero dentro da transacao do INSERT. O advisory xact lock de generate_sequential_number fica retido ate o COMMIT, o que elimina a corrida que gerava solicitacoes_numero_key duplicado.",
@@ -36337,9 +36465,13 @@
             {
               "file": "supabase/migrations/20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207040000_trava_orcamento_no_update.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.guard_solicitacao_exige_orcamento"
@@ -38233,11 +38365,16 @@
             {
               "file": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207290000_numeracao_sequencial_atomica.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 15,
+          "code_total_files": 16,
           "cron": [],
           "db": [
+            "public.assign_numero_sequencial",
             "public.assign_numero_solicitacao",
             "public.registrar_pedido_pagamento"
           ],
@@ -38249,7 +38386,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d82177b2256e0cc6",
+        "definition_sha": "c81facb2ccafad74",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -39526,9 +39663,13 @@
             {
               "file": "supabase/migrations/20261205120000_trava_orcamento_no_banco.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207040000_trava_orcamento_no_update.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -39536,12 +39677,12 @@
           ],
           "views": []
         },
-        "comment": "Auditoria 05/12 item #4: INSERT em solicitacoes sem saldo no centro de custo e recusado (P0001 orcamento_insuficiente). Urgente passa com WARNING; service_role/postgres passam; centro sem orcamento cadastrado passa.",
+        "comment": "Auditoria 05/12 item #4: INSERT e UPDATE em solicitacoes sem saldo no centro de custo sao recusados (P0001 orcamento_insuficiente). No UPDATE checa o DELTA, porque o valor antigo ja esta somado em valor_comprometido. Urgente passa com WARNING; service_role/postgres passam; centro sem orcamento cadastrado passa.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "672ad079a8c38010",
+        "definition_sha": "aa5af6fad5c16a10",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -39563,9 +39704,13 @@
             {
               "file": "supabase/migrations/20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207030000_approval_workflows_escrita_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -39573,12 +39718,12 @@
           ],
           "views": []
         },
-        "comment": "Etapa 093: barra transicao ilegitima de status em approval_workflows feita por usuario (authenticated/anon). Aprovar exige zero etapa pendente e zero rejeitada; rejeitar exige etapa rejeitada; valor e solicitacao_id sao imutaveis. Necessario porque a politica \"Users can manage their organization workflows\" (ALL, public, sem WITH CHECK) deixa qualquer membro da organizacao gravar na tabela.",
+        "comment": "Auditoria 05/12 #8: status approved exige zero pendentes, zero rejeitadas e ao menos uma etapa aprovada (fluxo de total_etapas=0 nao aprova mais). Mantem solicitacao_id/valor imutaveis.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4558430194d05776",
+        "definition_sha": "9bef454d33bb7cd4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -39851,7 +39996,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 100,
+          "code_total_files": 101,
           "cron": [],
           "db": [
             "public.admin_scan_runs_sla_status",
@@ -41692,9 +41837,13 @@
             {
               "file": "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -43493,7 +43642,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 36,
+          "code_total_files": 37,
           "cron": [],
           "db": [
             "public.assinar_documento",
@@ -46104,6 +46253,12 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "fiscal_events"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "fk_tenant_zero_movidas"
         },
         {
           "grantee": "authenticated",
@@ -50213,6 +50368,20 @@
         "predicate": null,
         "schema": "public",
         "table": "fiscal_events"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX fk_tenant_zero_movidas_pkey ON public.fk_tenant_zero_movidas USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "fk_tenant_zero_movidas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "fk_tenant_zero_movidas"
       },
       {
         "columns": [
@@ -55802,6 +55971,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.fk_tenant_zero_movidas",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.xbz_api_cache",
         "severity": "MÉDIA"
       },
@@ -56030,7 +56205,13 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.approval_workflows.approval_workflows_manage_tenant",
+        "object": "public.approval_workflows.approval_workflows_insert_solicitacao_propria",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.approval_workflows.approval_workflows_update_envolvido",
         "severity": "BAIXA"
       },
       {
@@ -57699,6 +57880,12 @@
         "name": "de06dea9-cebf-4340-afb0-58240cc1305f",
         "statements": null,
         "version": "20260107172217"
+      },
+      {
+        "name": "baseline_tabelas_legadas_sem_create",
+        "statements": 19,
+        "statements_sha": "253b800a5a52e56b",
+        "version": "20260108000000"
       },
       {
         "name": "c65220f2-3087-4c98-8977-516da335701e",
@@ -59984,6 +60171,18 @@
         "version": "20261207010000"
       },
       {
+        "name": "approval_workflows_escrita_por_papel",
+        "statements": 9,
+        "statements_sha": "2b20d147c5ffdadf",
+        "version": "20261207030000"
+      },
+      {
+        "name": "trava_orcamento_no_update",
+        "statements": 5,
+        "statements_sha": "5a330217584b74e0",
+        "version": "20261207040000"
+      },
+      {
         "name": "exchange_rates_escrita_admin",
         "statements": 5,
         "statements_sha": "0d985443d2968d49",
@@ -60030,6 +60229,12 @@
         "statements": 17,
         "statements_sha": "0747a328177435ab",
         "version": "20261207280000"
+      },
+      {
+        "name": "numeracao_sequencial_atomica",
+        "statements": 7,
+        "statements_sha": "44a896fac97b17b0",
+        "version": "20261207290000"
       },
       {
         "name": "scan_locks_e_temp_file_gravam_alerta",
@@ -60090,6 +60295,12 @@
         "statements": 6,
         "statements_sha": "8a7bf753d64e9d4d",
         "version": "20261208190000"
+      },
+      {
+        "name": "valida_fk_e_resolve_tenant_zero",
+        "statements": 10,
+        "statements_sha": "b91f3f7244cc318d",
+        "version": "20261208200000"
       }
     ],
     "policies": [
@@ -60622,16 +60833,28 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "approval_workflows_manage_tenant",
+        "cmd": "INSERT",
+        "name": "approval_workflows_insert_solicitacao_propria",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "approval_workflows",
-        "using": "(tenant_in_my_group(tenant_id) AND (organization_id IN ( SELECT p.current_organization_id\n   FROM profiles p\n  WHERE (p.user_id = auth.uid()))))",
-        "with_check": "(tenant_in_my_group(tenant_id) AND (organization_id IN ( SELECT p.current_organization_id\n   FROM profiles p\n  WHERE (p.user_id = auth.uid()))))"
+        "using": null,
+        "with_check": "(tenant_in_my_group(tenant_id) AND (EXISTS ( SELECT 1\n   FROM solicitacoes s\n  WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = auth.uid())))))"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "approval_workflows_update_envolvido",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "approval_workflows",
+        "using": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR (EXISTS ( SELECT 1\n   FROM approval_steps st\n  WHERE ((st.workflow_id = approval_workflows.id) AND ((auth.uid() = st.aprovador_id) OR (auth.uid() = st.aprovador_efetivo_id))))) OR (EXISTS ( SELECT 1\n   FROM solicitacoes s\n  WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = auth.uid()))))))",
+        "with_check": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR (EXISTS ( SELECT 1\n   FROM approval_steps st\n  WHERE ((st.workflow_id = approval_workflows.id) AND ((auth.uid() = st.aprovador_id) OR (auth.uid() = st.aprovador_efetivo_id))))) OR (EXISTS ( SELECT 1\n   FROM solicitacoes s\n  WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = auth.uid()))))))"
       },
       {
         "cmd": "ALL",
@@ -65613,7 +65836,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Paises bloqueados no acesso. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -66168,6 +66391,21 @@
         "schema": "public"
       },
       {
+        "comment": "Trilha das linhas reatribuidas do tenant zero para o unico tenant real em 20261208200000. Leitura so por service_role; existe para permitir a reversao exata.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "fk_tenant_zero_movidas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -66198,7 +66436,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Log de acesso por IP/pais para a guarda de geolocalizacao. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -66618,7 +66856,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Trilha de mudancas de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -66633,7 +66871,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Catalogo de requisitos de qualificacao de fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -67113,7 +67351,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -67128,7 +67366,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Nota consolidada de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -68101,6 +68339,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_assign_numero_sequencial BEFORE INSERT ON cotacoes FOR EACH ROW EXECUTE FUNCTION assign_numero_sequencial('COT', 'numero')",
+        "events": "INSERT",
+        "function": "public.assign_numero_sequencial",
+        "level": "ROW",
+        "name": "trg_assign_numero_sequencial",
+        "schema": "public",
+        "status": "enabled",
+        "table": "cotacoes",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_auto_transition_on_cotacao_approval AFTER UPDATE ON cotacoes FOR EACH ROW EXECUTE FUNCTION auto_transition_solicitacao_on_cotacao_approval()",
         "events": "UPDATE",
         "function": "public.auto_transition_solicitacao_on_cotacao_approval",
@@ -68299,6 +68548,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_assign_numero_sequencial BEFORE INSERT ON devolucoes FOR EACH ROW EXECUTE FUNCTION assign_numero_sequencial('DEV', 'numero')",
+        "events": "INSERT",
+        "function": "public.assign_numero_sequencial",
+        "level": "ROW",
+        "name": "trg_assign_numero_sequencial",
+        "schema": "public",
+        "status": "enabled",
+        "table": "devolucoes",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON erp_connections FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
         "events": "INSERT",
         "function": "public.fill_tenant_id_from_profile",
@@ -68414,6 +68674,17 @@
         "function": "public.fill_tenant_id_from_profile",
         "level": "ROW",
         "name": "a_fill_tenant_id",
+        "schema": "public",
+        "status": "enabled",
+        "table": "fornecedores",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_assign_numero_sequencial BEFORE INSERT ON fornecedores FOR EACH ROW EXECUTE FUNCTION assign_numero_sequencial('FOR', 'codigo')",
+        "events": "INSERT",
+        "function": "public.assign_numero_sequencial",
+        "level": "ROW",
+        "name": "trg_assign_numero_sequencial",
         "schema": "public",
         "status": "enabled",
         "table": "fornecedores",
@@ -68596,6 +68867,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_assign_numero_sequencial BEFORE INSERT ON licitacoes FOR EACH ROW EXECUTE FUNCTION assign_numero_sequencial('LIC', 'numero')",
+        "events": "INSERT",
+        "function": "public.assign_numero_sequencial",
+        "level": "ROW",
+        "name": "trg_assign_numero_sequencial",
+        "schema": "public",
+        "status": "enabled",
+        "table": "licitacoes",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_licitacoes_updated_at BEFORE UPDATE ON licitacoes FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -68689,6 +68971,17 @@
         "function": "public.fill_tenant_id_from_profile",
         "level": "ROW",
         "name": "a_fill_tenant_id",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pagamentos",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_assign_numero_sequencial BEFORE INSERT ON pagamentos FOR EACH ROW EXECUTE FUNCTION assign_numero_sequencial('PAG', 'numero')",
+        "events": "INSERT",
+        "function": "public.assign_numero_sequencial",
+        "level": "ROW",
+        "name": "trg_assign_numero_sequencial",
         "schema": "public",
         "status": "enabled",
         "table": "pagamentos",
@@ -68821,6 +69114,17 @@
         "function": "public.fill_tenant_id_from_profile",
         "level": "ROW",
         "name": "a_fill_tenant_id",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pedidos",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_assign_numero_sequencial BEFORE INSERT ON pedidos FOR EACH ROW EXECUTE FUNCTION assign_numero_sequencial('PED', 'numero')",
+        "events": "INSERT",
+        "function": "public.assign_numero_sequencial",
+        "level": "ROW",
+        "name": "trg_assign_numero_sequencial",
         "schema": "public",
         "status": "enabled",
         "table": "pedidos",
@@ -69267,8 +69571,8 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER guard_solicitacao_exige_orcamento BEFORE INSERT ON solicitacoes FOR EACH ROW EXECUTE FUNCTION guard_solicitacao_exige_orcamento()",
-        "events": "INSERT",
+        "definition": "CREATE TRIGGER guard_solicitacao_exige_orcamento BEFORE INSERT OR UPDATE ON solicitacoes FOR EACH ROW EXECUTE FUNCTION guard_solicitacao_exige_orcamento()",
+        "events": "INSERT OR UPDATE",
         "function": "public.guard_solicitacao_exige_orcamento",
         "level": "ROW",
         "name": "guard_solicitacao_exige_orcamento",
@@ -69278,11 +69582,11 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER trg_assign_numero_solicitacao BEFORE INSERT ON solicitacoes FOR EACH ROW EXECUTE FUNCTION assign_numero_solicitacao()",
+        "definition": "CREATE TRIGGER trg_assign_numero_sequencial BEFORE INSERT ON solicitacoes FOR EACH ROW EXECUTE FUNCTION assign_numero_sequencial('SOL', 'numero')",
         "events": "INSERT",
-        "function": "public.assign_numero_solicitacao",
+        "function": "public.assign_numero_sequencial",
         "level": "ROW",
-        "name": "trg_assign_numero_solicitacao",
+        "name": "trg_assign_numero_sequencial",
         "schema": "public",
         "status": "enabled",
         "table": "solicitacoes",
@@ -69382,6 +69686,17 @@
         "function": "public.fill_tenant_id_from_profile",
         "level": "ROW",
         "name": "a_fill_tenant_id",
+        "schema": "public",
+        "status": "enabled",
+        "table": "sourcing_events",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_assign_numero_sequencial BEFORE INSERT ON sourcing_events FOR EACH ROW EXECUTE FUNCTION assign_numero_sequencial('SRC', 'numero')",
+        "events": "INSERT",
+        "function": "public.assign_numero_sequencial",
+        "level": "ROW",
+        "name": "trg_assign_numero_sequencial",
         "schema": "public",
         "status": "enabled",
         "table": "sourcing_events",
