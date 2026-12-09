@@ -124,6 +124,26 @@ export const motivoParaNaoEnviarSolicitacao = (
   return null;
 };
 
+/**
+ * Mensagem para a falha ao gravar o valor na triagem.
+ *
+ * A trava de orcamento no UPDATE (migration 20261207040000) recusa com
+ * ERRCODE P0001 e a mensagem ja traz o saldo do centro de custo. Sem este
+ * recorte o comprador lia "tente novamente" para um estouro de teto -- e
+ * tentava de novo, com o mesmo valor, para sempre.
+ */
+export const mensagemDeFalhaAoGravarValor = (erro: unknown): string => {
+  // O `throw error` do supabase-js joga um PostgrestError, que NAO e Error:
+  // `String(obj)` daria "[object Object]" e a mensagem do banco se perderia.
+  const texto =
+    typeof erro === 'object' && erro !== null && 'message' in erro
+      ? String((erro as { message?: unknown }).message ?? '')
+      : String(erro ?? '');
+  const motivoOrcamento = /orcamento_insuficiente:\s*(.+)/i.exec(texto);
+  if (motivoOrcamento) return motivoOrcamento[1].trim();
+  return 'Nao foi possivel gravar o valor. Tente novamente.';
+};
+
 export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { onSuccess?: () => void; solicitacaoParaCorrigir?: { id: string; valorEstimado: number | null } | null }) {
   const { user, organizationId, tenantId, availableEmpresas, selectedEmpresaId } = useAuth();
   const empresas = useMemo(() => montarEmpresas(availableEmpresas), [availableEmpresas]);
@@ -509,7 +529,7 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
       onSuccess?.();
     } catch (err) {
       logger.error('NovaSolicitacaoModal: falha ao gravar valor de triagem', { erro: String(err) });
-      toast.error('Não foi possível gravar o valor. Tente novamente.');
+      toast.error(mensagemDeFalhaAoGravarValor(err));
     } finally {
       setSalvandoValor(false);
     }
