@@ -2,10 +2,10 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/routes/AppRoutes.tsx e os imports de cada pagina)",
   "resumo": {
-    "urls": 59,
-    "paginas": 55,
-    "protegidas": 52,
-    "hooks_distintos": 84,
+    "urls": 63,
+    "paginas": 59,
+    "protegidas": 56,
+    "hooks_distintos": 107,
     "problemas": 0
   },
   "urls": [
@@ -121,6 +121,35 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/admin/cambio",
+      "componente": "CambioCotacoes",
+      "arquivo": "src/pages/admin/CambioCotacoes.tsx",
+      "protegida": true,
+      "papeis": [
+        "admin"
+      ],
+      "redireciona": null,
+      "arquivos_lidos": 5,
+      "hooks": [
+        {
+          "nome": "useFeedbackPreferences",
+          "arquivo": "src/hooks/useFeedback.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "telemetry"
+      ],
+      "rpcs": [
+        "fx_convert"
+      ],
+      "tabelas": [
+        "currencies",
+        "exchange_rates"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/dependency-health",
       "componente": "DependencyHealth",
       "arquivo": "src/pages/admin/DependencyHealth.tsx",
@@ -189,7 +218,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAuth",
@@ -247,7 +276,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -256,6 +285,7 @@
       ],
       "buckets": [],
       "edges": [
+        "maintain-partitions",
         "telemetry"
       ],
       "rpcs": [
@@ -264,6 +294,7 @@
         "alerts_noisy_scanners",
         "alerts_severity_timeseries",
         "current_tenant_id",
+        "get_db_health_snapshot",
         "resolve_alert"
       ],
       "tabelas": [
@@ -306,7 +337,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -349,6 +380,39 @@
         "pedidos",
         "profiles",
         "punchout_catalogs",
+        "punchout_sessions",
+        "user_roles",
+        "user_tenants"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/admin/scim-log",
+      "componente": "ScimProvisioningLog",
+      "arquivo": "src/pages/admin/ScimProvisioningLog.tsx",
+      "protegida": true,
+      "papeis": [
+        "admin"
+      ],
+      "redireciona": null,
+      "arquivos_lidos": 13,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/features/auth/index.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "telemetry"
+      ],
+      "rpcs": [
+        "current_tenant_id"
+      ],
+      "tabelas": [
+        "active_sessions",
+        "profiles",
+        "scim_provisioning_log",
         "user_roles",
         "user_tenants"
       ],
@@ -363,14 +427,65 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 2,
-      "hooks": [],
+      "arquivos_lidos": 20,
+      "hooks": [
+        {
+          "nome": "useAlterarStatusProjeto",
+          "arquivo": "src/hooks/useSourcingPipeline.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/features/auth/index.ts"
+        },
+        {
+          "nome": "useCategoriasAtivas",
+          "arquivo": "src/hooks/useCategoryStrategies.ts"
+        },
+        {
+          "nome": "useExcluirSaving",
+          "arquivo": "src/hooks/useSourcingPipeline.ts"
+        },
+        {
+          "nome": "useFeedbackPreferences",
+          "arquivo": "src/hooks/useFeedback.ts"
+        },
+        {
+          "nome": "usePodeGerirPipeline",
+          "arquivo": "src/hooks/useSourcingPipeline.ts"
+        },
+        {
+          "nome": "useSalvarProjeto",
+          "arquivo": "src/hooks/useSourcingPipeline.ts"
+        },
+        {
+          "nome": "useSalvarSaving",
+          "arquivo": "src/hooks/useSourcingPipeline.ts"
+        },
+        {
+          "nome": "useSavingsTracker",
+          "arquivo": "src/hooks/useSourcingPipeline.ts"
+        },
+        {
+          "nome": "useSourcingProjects",
+          "arquivo": "src/hooks/useSourcingPipeline.ts"
+        }
+      ],
       "buckets": [],
-      "edges": [],
-      "rpcs": [],
+      "edges": [
+        "telemetry"
+      ],
+      "rpcs": [
+        "current_tenant_id"
+      ],
       "tabelas": [
+        "active_sessions",
+        "categorias",
+        "category_strategies",
+        "profiles",
         "savings_tracker",
-        "sourcing_projects"
+        "sourcing_projects",
+        "user_roles",
+        "user_tenants"
       ],
       "imports_quebrados": []
     },
@@ -467,6 +582,42 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/admin/usuarios",
+      "componente": "Usuarios",
+      "arquivo": "src/pages/admin/Usuarios.tsx",
+      "protegida": true,
+      "papeis": [
+        "admin"
+      ],
+      "redireciona": null,
+      "arquivos_lidos": 16,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/features/auth/index.ts"
+        },
+        {
+          "nome": "useFeedbackPreferences",
+          "arquivo": "src/hooks/useFeedback.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "admin-usuarios",
+        "telemetry"
+      ],
+      "rpcs": [
+        "current_tenant_id"
+      ],
+      "tabelas": [
+        "active_sessions",
+        "profiles",
+        "user_roles",
+        "user_tenants"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/workflows",
       "componente": "WorkflowDesigner",
       "arquivo": "src/pages/admin/WorkflowAdmin.tsx",
@@ -475,7 +626,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAuth",
@@ -499,7 +650,10 @@
         "profiles",
         "user_roles",
         "user_tenants",
+        "workflow_edges",
         "workflow_instances",
+        "workflow_logs",
+        "workflow_nodes",
         "workflow_sod_rules",
         "workflow_templates"
       ],
@@ -587,7 +741,8 @@
         "profiles",
         "solicitacoes",
         "user_roles",
-        "user_tenants"
+        "user_tenants",
+        "workflow_dlq"
       ],
       "imports_quebrados": []
     },
@@ -636,7 +791,7 @@
       "protegida": false,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAccountLockout",
@@ -666,12 +821,27 @@
         "webauthn-register"
       ],
       "rpcs": [
+        "admin_scan_runs_sla_status",
+        "check_budget_availability",
+        "check_login_access",
         "clear_login_lockout",
+        "count_legacy_storage_urls",
         "current_tenant_id",
+        "find_approval_rule",
+        "generate_sequential_number",
+        "get_compras_dashboard_metrics",
+        "get_cost_center_performance_report",
+        "get_effective_approver",
         "get_email_lockout_status",
+        "get_fornecedores_kpis",
+        "get_pagamentos_kpis",
+        "get_pedidos_kpis",
+        "get_solicitacoes_kpis",
+        "has_role",
         "is_account_locked",
         "log_login_attempt",
-        "record_failed_login"
+        "record_failed_login",
+        "resolve_alert"
       ],
       "tabelas": [
         "active_sessions",
@@ -690,7 +860,7 @@
       "protegida": false,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAccountLockout",
@@ -720,12 +890,27 @@
         "webauthn-register"
       ],
       "rpcs": [
+        "admin_scan_runs_sla_status",
+        "check_budget_availability",
+        "check_login_access",
         "clear_login_lockout",
+        "count_legacy_storage_urls",
         "current_tenant_id",
+        "find_approval_rule",
+        "generate_sequential_number",
+        "get_compras_dashboard_metrics",
+        "get_cost_center_performance_report",
+        "get_effective_approver",
         "get_email_lockout_status",
+        "get_fornecedores_kpis",
+        "get_pagamentos_kpis",
+        "get_pedidos_kpis",
+        "get_solicitacoes_kpis",
+        "has_role",
         "is_account_locked",
         "log_login_attempt",
-        "record_failed_login"
+        "record_failed_login",
+        "resolve_alert"
       ],
       "tabelas": [
         "active_sessions",
@@ -790,7 +975,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAuth",
@@ -830,7 +1015,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useDebouncedValue",
@@ -869,7 +1054,8 @@
       ],
       "rpcs": [],
       "tabelas": [
-        "spot_api_sync_log"
+        "spot_api_sync_log",
+        "spot_pedidos"
       ],
       "imports_quebrados": []
     },
@@ -880,8 +1066,12 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 37,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/features/auth/index.ts"
+        },
         {
           "nome": "useCooldown",
           "arquivo": "src/hooks/useCooldown.ts"
@@ -889,6 +1079,14 @@
         {
           "nome": "useFeedbackPreferences",
           "arquivo": "src/hooks/useFeedback.ts"
+        },
+        {
+          "nome": "useXbzCarrinhoLog",
+          "arquivo": "src/hooks/useXbzAuditoria.ts"
+        },
+        {
+          "nome": "useXbzHistoricoStatus",
+          "arquivo": "src/hooks/useXbzAuditoria.ts"
         },
         {
           "nome": "useXbzIntegration",
@@ -899,8 +1097,16 @@
       "edges": [
         "telemetry"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "current_tenant_id"
+      ],
       "tabelas": [
+        "active_sessions",
+        "profiles",
+        "user_roles",
+        "user_tenants",
+        "xbz_carrinho_log",
+        "xbz_pedido_status_history",
         "xbz_pedidos"
       ],
       "imports_quebrados": []
@@ -950,7 +1156,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 60,
+      "arquivos_lidos": 61,
       "hooks": [
         {
           "nome": "useAccountFilters",
@@ -1057,7 +1263,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useApprovalHistory",
@@ -1120,13 +1326,15 @@
         "approval_steps",
         "approval_workflows",
         "audit_logs",
+        "budget_transactions",
         "cost_centers",
         "cotacoes",
         "pedidos",
         "profiles",
         "solicitacoes",
         "user_roles",
-        "user_tenants"
+        "user_tenants",
+        "workflow_dlq"
       ],
       "imports_quebrados": []
     },
@@ -1137,7 +1345,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1187,7 +1395,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 58,
+      "arquivos_lidos": 60,
       "hooks": [
         {
           "nome": "useApprovalHistory",
@@ -1211,6 +1419,10 @@
         },
         {
           "nome": "useCotacoes",
+          "arquivo": "src/features/cotacoes/index.ts"
+        },
+        {
+          "nome": "useCotacoesComPedido",
           "arquivo": "src/features/cotacoes/index.ts"
         },
         {
@@ -1274,7 +1486,8 @@
         "profiles",
         "solicitacoes",
         "user_roles",
-        "user_tenants"
+        "user_tenants",
+        "workflow_dlq"
       ],
       "imports_quebrados": []
     },
@@ -1285,7 +1498,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 58,
+      "arquivos_lidos": 60,
       "hooks": [
         {
           "nome": "useApprovalHistory",
@@ -1309,6 +1522,10 @@
         },
         {
           "nome": "useCotacoes",
+          "arquivo": "src/features/cotacoes/index.ts"
+        },
+        {
+          "nome": "useCotacoesComPedido",
           "arquivo": "src/features/cotacoes/index.ts"
         },
         {
@@ -1372,7 +1589,8 @@
         "profiles",
         "solicitacoes",
         "user_roles",
-        "user_tenants"
+        "user_tenants",
+        "workflow_dlq"
       ],
       "imports_quebrados": []
     },
@@ -1383,7 +1601,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 68,
+      "arquivos_lidos": 71,
       "hooks": [
         {
           "nome": "useAccountFilters",
@@ -1408,6 +1626,10 @@
         {
           "nome": "useCallbackSemAlcada",
           "arquivo": "src/hooks/useAlcadaSemRegra.ts"
+        },
+        {
+          "nome": "useCategoryStrategies",
+          "arquivo": "src/hooks/useCategoryStrategies.ts"
         },
         {
           "nome": "useClearFiltersFlow",
@@ -1440,6 +1662,10 @@
         {
           "nome": "useOnboardingTour",
           "arquivo": "src/components/onboarding/OnboardingTour.tsx"
+        },
+        {
+          "nome": "usePodeEditarEstrategias",
+          "arquivo": "src/hooks/useCategoryStrategies.ts"
         },
         {
           "nome": "usePriceVariance",
@@ -1486,6 +1712,7 @@
         "approval_steps",
         "approval_workflows",
         "audit_logs",
+        "categorias",
         "category_strategies",
         "cost_centers",
         "cotacoes",
@@ -1499,7 +1726,8 @@
         "user_filter_preferences",
         "user_roles",
         "user_tenants",
-        "user_tour_preferences"
+        "user_tour_preferences",
+        "workflow_dlq"
       ],
       "imports_quebrados": []
     },
@@ -1510,7 +1738,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1623,6 +1851,10 @@
           "arquivo": "src/hooks/useFeedback.ts"
         },
         {
+          "nome": "useMovimentacoesEstoque",
+          "arquivo": "src/hooks/useEstoque.ts"
+        },
+        {
           "nome": "useProdutos",
           "arquivo": "src/hooks/useProdutos.ts"
         }
@@ -1653,11 +1885,15 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 44,
+      "arquivos_lidos": 51,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/features/auth/index.ts"
+        },
+        {
+          "nome": "useCategorias",
+          "arquivo": "src/hooks/useCategorias.ts"
         },
         {
           "nome": "useEmpresaFilter",
@@ -1666,6 +1902,10 @@
         {
           "nome": "useFeedbackPreferences",
           "arquivo": "src/hooks/useFeedback.ts"
+        },
+        {
+          "nome": "useFornecedorCategoriaIds",
+          "arquivo": "src/hooks/useFornecedorCategorias.ts"
         },
         {
           "nome": "useFornecedores",
@@ -1688,6 +1928,10 @@
           "arquivo": "src/hooks/useRealtimeSubscription.ts"
         },
         {
+          "nome": "useSalvarFornecedorCategorias",
+          "arquivo": "src/hooks/useFornecedorCategorias.ts"
+        },
+        {
           "nome": "useToast",
           "arquivo": "src/hooks/use-toast.ts"
         }
@@ -1706,8 +1950,10 @@
       "tabelas": [
         "active_sessions",
         "audit_logs",
+        "categorias",
         "cotacoes",
         "creditos_fornecedor",
+        "fornecedor_categorias",
         "fornecedores",
         "pagamentos",
         "pedidos",
@@ -1727,7 +1973,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1885,7 +2131,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1898,6 +2144,10 @@
         {
           "nome": "useFeedbackPreferences",
           "arquivo": "src/hooks/useFeedback.ts"
+        },
+        {
+          "nome": "useFlashHighlight",
+          "arquivo": "src/hooks/useFlashHighlight.ts"
         },
         {
           "nome": "useFornecedores",
@@ -1959,7 +2209,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1993,6 +2243,7 @@
         "cotacoes",
         "fornecedores",
         "negotiation_analyses",
+        "pedidos",
         "profiles",
         "solicitacoes",
         "user_roles",
@@ -2082,7 +2333,8 @@
         "profiles",
         "solicitacoes",
         "user_roles",
-        "user_tenants"
+        "user_tenants",
+        "workflow_dlq"
       ],
       "imports_quebrados": []
     },
@@ -2161,7 +2413,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 53,
+      "arquivos_lidos": 55,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2223,6 +2475,39 @@
         "profiles",
         "receiving_checklists",
         "solicitacoes",
+        "user_roles",
+        "user_tenants"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/perfil",
+      "componente": "MeuPerfil",
+      "arquivo": "src/pages/perfil/MeuPerfil.tsx",
+      "protegida": true,
+      "papeis": [],
+      "redireciona": null,
+      "arquivos_lidos": 15,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/features/auth/index.ts"
+        },
+        {
+          "nome": "useFeedbackPreferences",
+          "arquivo": "src/hooks/useFeedback.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "telemetry"
+      ],
+      "rpcs": [
+        "current_tenant_id"
+      ],
+      "tabelas": [
+        "active_sessions",
+        "profiles",
         "user_roles",
         "user_tenants"
       ],
@@ -2295,8 +2580,12 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 22,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/features/auth/index.ts"
+        },
         {
           "nome": "useFeedbackPreferences",
           "arquivo": "src/hooks/useFeedback.ts"
@@ -2314,13 +2603,19 @@
       "edges": [
         "telemetry"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "current_tenant_id"
+      ],
       "tabelas": [
+        "active_sessions",
         "fornecedores",
+        "profiles",
         "qualification_history",
         "qualification_requirements",
         "supplier_documents",
-        "supplier_qualification_scores"
+        "supplier_qualification_scores",
+        "user_roles",
+        "user_tenants"
       ],
       "imports_quebrados": []
     },
@@ -2331,7 +2626,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2355,6 +2650,7 @@
         "pedido_itens",
         "pedidos",
         "profiles",
+        "receiving_checklists",
         "user_roles",
         "user_tenants"
       ],
@@ -2407,11 +2703,23 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 42,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/features/auth/index.ts"
+        },
+        {
+          "nome": "useCategoriasAtivas",
+          "arquivo": "src/hooks/useCategoryStrategies.ts"
+        },
+        {
+          "nome": "useCategoryStrategies",
+          "arquivo": "src/hooks/useCategoryStrategies.ts"
+        },
+        {
+          "nome": "useExcluirEstrategia",
+          "arquivo": "src/hooks/useCategoryStrategies.ts"
         },
         {
           "nome": "useExecutiveDashboardData",
@@ -2424,6 +2732,14 @@
         {
           "nome": "useKPITargetsStore",
           "arquivo": "src/stores/kpiTargetsStore.ts"
+        },
+        {
+          "nome": "usePodeEditarEstrategias",
+          "arquivo": "src/hooks/useCategoryStrategies.ts"
+        },
+        {
+          "nome": "useSalvarEstrategia",
+          "arquivo": "src/hooks/useCategoryStrategies.ts"
         },
         {
           "nome": "useSupplierSlaData",
@@ -2445,6 +2761,7 @@
       ],
       "tabelas": [
         "active_sessions",
+        "categorias",
         "category_strategies",
         "fornecedores",
         "pedido_itens",
@@ -2507,8 +2824,12 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 44,
+      "arquivos_lidos": 47,
       "hooks": [
+        {
+          "nome": "useAccountLockouts",
+          "arquivo": "src/hooks/useAccountLockouts.ts"
+        },
         {
           "nome": "useAllTourPreferences",
           "arquivo": "src/hooks/useTourPreferences.ts"
@@ -2562,10 +2883,30 @@
         "webauthn-register"
       ],
       "rpcs": [
+        "admin_scan_runs_sla_status",
+        "check_budget_availability",
+        "check_login_access",
+        "clear_login_lockout",
+        "count_legacy_storage_urls",
         "current_tenant_id",
-        "get_my_permissions"
+        "find_approval_rule",
+        "generate_sequential_number",
+        "get_compras_dashboard_metrics",
+        "get_cost_center_performance_report",
+        "get_effective_approver",
+        "get_fornecedores_kpis",
+        "get_my_permissions",
+        "get_pagamentos_kpis",
+        "get_pedidos_kpis",
+        "get_solicitacoes_kpis",
+        "has_role",
+        "is_account_locked",
+        "log_login_attempt",
+        "record_failed_login",
+        "resolve_alert"
       ],
       "tabelas": [
+        "account_lockouts",
         "active_sessions",
         "allowed_countries",
         "blocked_countries",
@@ -2600,7 +2941,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 75,
+      "arquivos_lidos": 78,
       "hooks": [
         {
           "nome": "useAccountFilters",
@@ -2625,6 +2966,10 @@
         {
           "nome": "useCallbackSemAlcada",
           "arquivo": "src/hooks/useAlcadaSemRegra.ts"
+        },
+        {
+          "nome": "useCatalogoPim",
+          "arquivo": "src/hooks/useCatalogoPim.ts"
         },
         {
           "nome": "useClearFiltersFlow",
@@ -2659,6 +3004,10 @@
           "arquivo": "src/features/solicitacoes/hooks/useNomesDeGestor.ts"
         },
         {
+          "nome": "usePersonalizacoesDoProduto",
+          "arquivo": "src/hooks/usePersonalizacoesDoProduto.ts"
+        },
+        {
           "nome": "usePessoasDaEmpresa",
           "arquivo": "src/features/solicitacoes/hooks/usePessoasDaEmpresa.ts"
         },
@@ -2677,6 +3026,10 @@
         {
           "nome": "useUndoStore",
           "arquivo": "src/stores/undoStore.ts"
+        },
+        {
+          "nome": "useUnsavedChangesWarning",
+          "arquivo": "src/hooks/useUnsavedChangesWarning.ts"
         },
         {
           "nome": "useWorkflowDLQ",
@@ -2716,7 +3069,8 @@
         "sourcing_projects",
         "user_filter_preferences",
         "user_roles",
-        "user_tenants"
+        "user_tenants",
+        "workflow_dlq"
       ],
       "imports_quebrados": []
     },
@@ -2776,7 +3130,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2818,6 +3172,7 @@
         "sourcing_event_questions",
         "sourcing_events",
         "sourcing_invitations",
+        "sourcing_response_items",
         "sourcing_responses",
         "user_roles",
         "user_tenants"
@@ -2873,6 +3228,7 @@
         "sourcing_event_questions",
         "sourcing_events",
         "sourcing_invitations",
+        "sourcing_response_items",
         "sourcing_responses",
         "user_roles",
         "user_tenants"
@@ -3004,10 +3360,22 @@
         "/auth/nova-senha"
       ]
     },
+    "useAccountLockouts": {
+      "arquivo": "src/hooks/useAccountLockouts.ts",
+      "urls": [
+        "/seguranca"
+      ]
+    },
     "useAllTourPreferences": {
       "arquivo": "src/hooks/useTourPreferences.ts",
       "urls": [
         "/seguranca"
+      ]
+    },
+    "useAlterarStatusProjeto": {
+      "arquivo": "src/hooks/useSourcingPipeline.ts",
+      "urls": [
+        "/admin/sourcing-pipeline"
       ]
     },
     "useApprovalHistory": {
@@ -3066,8 +3434,11 @@
         "/admin/erp",
         "/admin/health",
         "/admin/punchout",
+        "/admin/scim-log",
+        "/admin/sourcing-pipeline",
         "/admin/sso",
         "/admin/telemetria",
+        "/admin/usuarios",
         "/admin/workflows",
         "/aprovacoes",
         "/auditoria",
@@ -3075,6 +3446,7 @@
         "/auth/nova-senha",
         "/buyer-performance",
         "/catalogo-produtos",
+        "/catalogo-xbz",
         "/compliance",
         "/compras",
         "/configuracoes-centro-custo",
@@ -3093,7 +3465,9 @@
         "/orcamentos",
         "/pagamentos",
         "/pedidos",
+        "/perfil",
         "/portal-fornecedor",
+        "/qualificacao-fornecedores",
         "/recebimento",
         "/recompra-inteligente",
         "/relatorios",
@@ -3140,7 +3514,28 @@
     "useCatalogoPim": {
       "arquivo": "src/hooks/useCatalogoPim.ts",
       "urls": [
-        "/recompra-inteligente"
+        "/recompra-inteligente",
+        "/solicitacoes"
+      ]
+    },
+    "useCategorias": {
+      "arquivo": "src/hooks/useCategorias.ts",
+      "urls": [
+        "/fornecedores"
+      ]
+    },
+    "useCategoriasAtivas": {
+      "arquivo": "src/hooks/useCategoryStrategies.ts",
+      "urls": [
+        "/admin/sourcing-pipeline",
+        "/relatorios"
+      ]
+    },
+    "useCategoryStrategies": {
+      "arquivo": "src/hooks/useCategoryStrategies.ts",
+      "urls": [
+        "/dashboard-executivo",
+        "/relatorios"
       ]
     },
     "useClearFiltersFlow": {
@@ -3165,6 +3560,13 @@
         "/cotacao/:id",
         "/gerar-ordem",
         "/negociacao-ia"
+      ]
+    },
+    "useCotacoesComPedido": {
+      "arquivo": "src/features/cotacoes/index.ts",
+      "urls": [
+        "/cotacao",
+        "/cotacao/:id"
       ]
     },
     "useCreditosFornecedor": {
@@ -3241,6 +3643,18 @@
         "/estoque"
       ]
     },
+    "useExcluirEstrategia": {
+      "arquivo": "src/hooks/useCategoryStrategies.ts",
+      "urls": [
+        "/relatorios"
+      ]
+    },
+    "useExcluirSaving": {
+      "arquivo": "src/hooks/useSourcingPipeline.ts",
+      "urls": [
+        "/admin/sourcing-pipeline"
+      ]
+    },
     "useExecutiveDashboardData": {
       "arquivo": "src/hooks/useExecutiveDashboardData.ts",
       "urls": [
@@ -3252,11 +3666,14 @@
       "arquivo": "src/hooks/useFeedback.ts",
       "urls": [
         "/acompanhamento",
+        "/admin/cambio",
         "/admin/docs",
         "/admin/erp",
         "/admin/punchout",
+        "/admin/sourcing-pipeline",
         "/admin/sso",
         "/admin/telemetria",
+        "/admin/usuarios",
         "/admin/workflows",
         "/aprovacoes",
         "/auditoria",
@@ -3284,6 +3701,7 @@
         "/orcamentos",
         "/pagamentos",
         "/pedidos",
+        "/perfil",
         "/portal-fornecedor",
         "/qualificacao-fornecedores",
         "/recebimento",
@@ -3298,10 +3716,22 @@
         "/sourcing/novo"
       ]
     },
+    "useFlashHighlight": {
+      "arquivo": "src/hooks/useFlashHighlight.ts",
+      "urls": [
+        "/licitacoes"
+      ]
+    },
     "useFluxosAprovacao": {
       "arquivo": "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
       "urls": [
         "/solicitacoes"
+      ]
+    },
+    "useFornecedorCategoriaIds": {
+      "arquivo": "src/hooks/useFornecedorCategorias.ts",
+      "urls": [
+        "/fornecedores"
       ]
     },
     "useFornecedores": {
@@ -3399,6 +3829,12 @@
         "/compras"
       ]
     },
+    "useMovimentacoesEstoque": {
+      "arquivo": "src/hooks/useEstoque.ts",
+      "urls": [
+        "/estoque"
+      ]
+    },
     "useNomesDeGestor": {
       "arquivo": "src/features/solicitacoes/hooks/useNomesDeGestor.ts",
       "urls": [
@@ -3456,10 +3892,29 @@
         "/seguranca"
       ]
     },
+    "usePersonalizacoesDoProduto": {
+      "arquivo": "src/hooks/usePersonalizacoesDoProduto.ts",
+      "urls": [
+        "/solicitacoes"
+      ]
+    },
     "usePessoasDaEmpresa": {
       "arquivo": "src/features/solicitacoes/hooks/usePessoasDaEmpresa.ts",
       "urls": [
         "/solicitacoes"
+      ]
+    },
+    "usePodeEditarEstrategias": {
+      "arquivo": "src/hooks/useCategoryStrategies.ts",
+      "urls": [
+        "/dashboard-executivo",
+        "/relatorios"
+      ]
+    },
+    "usePodeGerirPipeline": {
+      "arquivo": "src/hooks/useSourcingPipeline.ts",
+      "urls": [
+        "/admin/sourcing-pipeline"
       ]
     },
     "usePortalFornecedorData": {
@@ -3546,6 +4001,36 @@
         "/supplier-performance"
       ]
     },
+    "useSalvarEstrategia": {
+      "arquivo": "src/hooks/useCategoryStrategies.ts",
+      "urls": [
+        "/relatorios"
+      ]
+    },
+    "useSalvarFornecedorCategorias": {
+      "arquivo": "src/hooks/useFornecedorCategorias.ts",
+      "urls": [
+        "/fornecedores"
+      ]
+    },
+    "useSalvarProjeto": {
+      "arquivo": "src/hooks/useSourcingPipeline.ts",
+      "urls": [
+        "/admin/sourcing-pipeline"
+      ]
+    },
+    "useSalvarSaving": {
+      "arquivo": "src/hooks/useSourcingPipeline.ts",
+      "urls": [
+        "/admin/sourcing-pipeline"
+      ]
+    },
+    "useSavingsTracker": {
+      "arquivo": "src/hooks/useSourcingPipeline.ts",
+      "urls": [
+        "/admin/sourcing-pipeline"
+      ]
+    },
     "useSecurityLogs": {
       "arquivo": "src/hooks/useSecurityLogs.ts",
       "urls": [
@@ -3576,6 +4061,12 @@
         "/compras",
         "/sourcing",
         "/sourcing/novo"
+      ]
+    },
+    "useSourcingProjects": {
+      "arquivo": "src/hooks/useSourcingPipeline.ts",
+      "urls": [
+        "/admin/sourcing-pipeline"
       ]
     },
     "useSourcingWorkflow": {
@@ -3657,6 +4148,12 @@
         "/solicitacoes"
       ]
     },
+    "useUnsavedChangesWarning": {
+      "arquivo": "src/hooks/useUnsavedChangesWarning.ts",
+      "urls": [
+        "/solicitacoes"
+      ]
+    },
     "useUpcomingDeliveries": {
       "arquivo": "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
       "urls": [
@@ -3681,6 +4178,18 @@
         "/dashboard-executivo",
         "/orcamentos",
         "/solicitacoes"
+      ]
+    },
+    "useXbzCarrinhoLog": {
+      "arquivo": "src/hooks/useXbzAuditoria.ts",
+      "urls": [
+        "/catalogo-xbz"
+      ]
+    },
+    "useXbzHistoricoStatus": {
+      "arquivo": "src/hooks/useXbzAuditoria.ts",
+      "urls": [
+        "/catalogo-xbz"
       ]
     },
     "useXbzIntegration": {
