@@ -60,6 +60,21 @@ test('orfao novo reprova; orfao ja conhecido passa; ligado aparece como resolvid
   assert.deepEqual(comparar([], ['src/x/Velho.tsx']).resolvidos, ['src/x/Velho.tsx']);
 });
 
+test('arquivo de teste nao conta como importador', () => {
+  const raiz = fixture({
+    'src/main.tsx': "import { App } from './App';\nconsole.log(App);\n",
+    'src/App.tsx': 'export const App = () => null;\n',
+    'src/components/b/Dead.tsx': 'export function Dead() { return null; }\n',
+    'src/components/b/__tests__/Dead.test.tsx': "import { Dead } from '../Dead';\ntest('renderiza', () => Dead());\n",
+  });
+  try {
+    const { orfaos } = analisar(raiz);
+    assert.deepEqual(orfaos, ['src/components/b/Dead.tsx']);
+  } finally {
+    rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
 test('nome parecido nao conta como importador', () => {
   const raiz = fixture({
     'src/main.tsx': "import { App } from './App';\nconsole.log(App);\n",
