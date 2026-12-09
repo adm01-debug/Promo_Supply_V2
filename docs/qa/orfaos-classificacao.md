@@ -96,3 +96,31 @@ de divisão, `total = 0` produzia `NaN%` e a barra desaparecia. Corrigido
 | Prototipo / defeituoso | 4 | fica na baseline, documento explica |
 | Barrel removido | 1 | removido |
 | **Total original** | **12** | |
+## Terceira varredura ? 09/12/2026: o guard contava arquivo de teste como importador
+
+O guard marcava um componente como "ligado" quando qualquer arquivo de `src/` mencionava o nome,
+incluindo `*.test.tsx` e `__tests__/`. Teste prova que o componente compila, nao que o usuario o
+alcanca. Isso produzia dois efeitos ruins:
+
+1. O guard anunciava "ligado" para componentes que so tinham teste, como `EliteFormField` e
+   `ProgressStatus` ? o orfao real ficava mascarado como resolvido.
+2. A baseline ficava congelada em 10 sem poder encolher com honestidade: componentes ligados de verdade
+   apareciam junto com os falsos ligados, e a lista nunca refletia a tela.
+
+Corrigido em `scripts/ci/check-orfaos-componentes.mjs` (`ehTeste`): arquivo de teste nao entra na
+varredura de importadores. Baseline regravada com os 10 orfaos reais.
+
+### O que a varredura honesta revelou
+
+| Componente | Situacao | Acao |
+|---|---|---|
+| `ui/indicators/PriorityIndicator.tsx` | ligado de verdade em `compras/PendingApprovalsList.tsx` | removido da baseline |
+| `ui/indicators/StepAndHealth.tsx` (`HealthCheck`) | ligado de verdade em `pages/admin/ERPConnections.tsx` | removido da baseline |
+| `molecules/EliteFormField.tsx` | continua orfao: so teste importa | fica na baseline (defeito de `whileFocus` documentado acima) |
+| `ui/indicators/ProgressAndTrend.tsx` | continua orfao: `TrendIndicator` usado, `ProgressStatus` so em teste | fica na baseline |
+| `ui/chart.tsx` | **novo orfao**: wrapper shadcn de recharts com zero importador; as telas de compras usam `recharts` direto (10 arquivos) | fica na baseline: primitivo de biblioteca |
+| `ui/indicators/StatusIndicator.tsx` | **novo orfao**: badge de status com `statusConfigs` (13 estados) e teste proprio; so o teste importa | fica na baseline: pronto, aguarda tela com semantica de status |
+
+`StatusIndicator` nao foi ligado agora porque nenhuma tela o consome e substituir os `Badge`
+existentes exigiria inventar mapeamento de status de dominio para `StatusType` em cada uma ?
+espalharia UI sem proposito, exatamente o que a etapa 274 evita.
