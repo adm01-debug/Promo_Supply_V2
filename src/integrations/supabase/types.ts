@@ -3058,6 +3058,31 @@ export type Database = {
           },
         ]
       }
+      fk_tenant_zero_movidas: {
+        Row: {
+          id: string
+          migration: string
+          movido_em: string
+          tabela: string
+          tenant_destino: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          migration?: string
+          movido_em?: string
+          tabela: string
+          tenant_destino: string
+        }
+        Update: {
+          id?: string
+          migration?: string
+          movido_em?: string
+          tabela?: string
+          tenant_destino?: string
+        }
+        Relationships: []
+      }
       fornecedor_categorias: {
         Row: {
           categoria_id: string
@@ -9495,6 +9520,14 @@ export type Database = {
           state: string
           usename: string
           wait_event: string
+        }[]
+      }
+      scan_pagamento_xbz_pendente: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          dias_pendente: number
+          pago_em: string
+          pedido_numero: string
         }[]
       }
       scan_partition_candidates: {
