@@ -37,6 +37,15 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 
 import { type PriceQuote, type ComparisonResult, generateQuotesFromSuppliers } from './price-comparator/priceComparatorHelpers';
 import { StrategicQuoteTable } from './StrategicQuoteTable';
+import { useCatalogoPim, invokeBridgeSelect, type PimProdutoCatalogo } from '@/hooks/useCatalogoPim';
+
+const normalizarNome = (valor: string) =>
+  valor
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 
 export function PriceComparator() {
   const { toast } = useToast();
@@ -47,6 +56,7 @@ export function PriceComparator() {
   const [quantity, setQuantity] = useState('100');
   const [comparison, setComparison] = useState<ComparisonResult | null>(null);
   const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]);
+  const [pimProduto, setPimProduto] = useState<PimProdutoCatalogo | null>(null);
 
   const { data: fornecedores = [] } = useQuery({
     queryKey: ['price-comparator-fornecedores'],
@@ -61,19 +71,88 @@ export function PriceComparator() {
     staleTime: 60_000,
   });
 
-  // Fetch available products for selection
-  const { data: products = [] } = useQuery({
-    queryKey: ['price-comparator-products'],
+  // Correspondencia SKU do PIM -> produto local. `solicitacoes` e
+  // `produto_fornecedores` ainda referenciam `produtos.id`, e as cotacoes so
+  // chegam por esse caminho -- por isso a tabela continua sendo lida, mas
+  // apenas como mapa de vinculo, nao como fonte de catalogo.
+  const { data: produtosLocais = [] } = useQuery({
+    queryKey: ['price-comparator-produtos-locais'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('produtos')
-        .select('id, nome, categoria_id')
-        .limit(100);
+        .select('id, nome, codigo');
       if (error) throw error;
       return data || [];
     },
     staleTime: 60_000,
   });
+
+  const { buscarProdutos, error: erroPim } = useCatalogoPim();
+
+  // A view do PIM tem uma linha por variante e o custo pode divergir entre elas
+  // (medido no PIM: 3366 dos 7994 produtos tem mais de uma variante). Comparar
+  // preco com a variante que a API devolveu primeiro compararia o produto
+  // errado; o comparador usa a variante mais barata com custo conhecido.
+  const buscarVarianteMaisBarata = async (pimProductId: string): Promise<PimProdutoCatalogo | null> => {
+    try {
+      const linhas = await invokeBridgeSelect<PimProdutoCatalogo>('v_compras_catalogo', {
+        filters: { pim_product_id: pimProductId },
+        limit: 500,
+      });
+      if (linhas.length === 0) return null;
+      const comCusto = linhas.filter((l) => l.cost_price !== null);
+      if (comCusto.length === 0) return linhas[0];
+      return comCusto.reduce((a, b) => ((b.cost_price ?? Infinity) < (a.cost_price ?? Infinity) ? b : a));
+    } catch (err) {
+      logger.error('Erro ao carregar variantes do produto no PIM', { error: err });
+      return null;
+    }
+  };
+
+  // Catalogo canonico: PIM (Promo Gifts V4). A tabela `produtos` local tem 12
+  // linhas residuais e nao pode ser uma segunda verdade sobre o mesmo produto.
+  const { data: catalogoPim = [], isLoading: carregandoCatalogo } = useQuery({
+    queryKey: ['price-comparator-catalogo-pim'],
+    queryFn: () => buscarProdutos({ limit: 300 }),
+    staleTime: 5 * 60_000,
+  });
+
+  type OpcaoProduto = {
+    id: string;
+    nome: string;
+    codigo: string;
+    localId: string | null;
+    doPim: boolean;
+  };
+
+  const opcoes: OpcaoProduto[] = (() => {
+    if (catalogoPim.length === 0) {
+      // Ponte indisponivel: mantem a lista local para a tela nao ficar vazia,
+      // marcando que a fonte nao e o catalogo canonico.
+      return produtosLocais.map((p) => ({
+        id: p.id,
+        nome: p.nome,
+        codigo: p.codigo,
+        localId: p.id,
+        doPim: false,
+      }));
+    }
+    const vistos = new Set<string>();
+    const lista: OpcaoProduto[] = [];
+    for (const p of catalogoPim) {
+      if (vistos.has(p.pim_product_id)) continue;
+      vistos.add(p.pim_product_id);
+      const local = p.sku_promo ? produtosLocais.find((l) => l.codigo === p.sku_promo) : undefined;
+      lista.push({
+        id: p.pim_product_id,
+        nome: p.color_name ? `${p.name} - ${p.color_name}` : p.name,
+        codigo: p.sku_promo || p.sku,
+        localId: local?.id ?? null,
+        doPim: true,
+      });
+    }
+    return lista;
+  })();
 
   const handleCompare = async () => {
     if (!productName.trim() && !selectedProductId) {
@@ -93,52 +172,101 @@ export function PriceComparator() {
       let linkedData: { fornecedor_id: string; preco_custo?: number | null; lead_time_estimado?: number | null }[] = [];
       let quotedPrices: { fornecedor_id: string; valor_unitario?: number | null; prazo_entrega?: number | string | null; created_at: string }[] = [];
 
+      const opcao = opcoes.find((p) => p.id === selectedProductId) ?? null;
+      const produtoLocalId = opcao?.localId ?? null;
+      let pimSelecionado: PimProdutoCatalogo | null = null;
+      let fornecedoresEfetivos = fornecedores;
+
       if (selectedProductId) {
-        const { data, error } = await supabase
-          .from('produto_fornecedores')
-          .select('*')
-          .eq('produto_id', selectedProductId);
-
-        if (error) {
-          logger.error('Erro ao carregar precos contratados', { error });
-        } else if (data) {
-          linkedData = data;
+        if (opcao?.doPim) {
+          pimSelecionado = await buscarVarianteMaisBarata(selectedProductId);
+          setPimProduto(pimSelecionado);
+        } else {
+          setPimProduto(null);
         }
 
-        // Cotacoes ja registradas viram fonte de preco real do produto.
-        // cotacoes nao tem produto_id: o vinculo e solicitacoes.produto_id.
-        const { data: solicitacoes, error: solicitacoesError } = await supabase
-          .from('solicitacoes')
-          .select('id')
-          .eq('produto_id', selectedProductId);
+        if (produtoLocalId) {
+          const { data, error } = await supabase
+            .from('produto_fornecedores')
+            .select('*')
+            .eq('produto_id', produtoLocalId);
 
-        if (solicitacoesError) {
-          logger.error('Erro ao carregar solicitacoes do produto', { error: solicitacoesError });
+          if (error) {
+            logger.error('Erro ao carregar precos contratados', { error });
+          } else if (data) {
+            linkedData = data;
+          }
+
+          // Cotacoes ja registradas viram fonte de preco real do produto.
+          // cotacoes nao tem produto_id: o vinculo e solicitacoes.produto_id.
+          const { data: solicitacoes, error: solicitacoesError } = await supabase
+            .from('solicitacoes')
+            .select('id')
+            .eq('produto_id', produtoLocalId);
+
+          if (solicitacoesError) {
+            logger.error('Erro ao carregar solicitacoes do produto', { error: solicitacoesError });
+          }
+
+          const solicitacaoIds = (solicitacoes ?? []).map(s => s.id);
+          const { data: cotacoes, error: cotacoesError } = solicitacaoIds.length === 0
+            ? { data: [] as never[], error: null }
+            : await supabase
+                .from('cotacoes')
+                .select('fornecedor_id, valor_unitario, prazo_entrega, created_at')
+                .in('solicitacao_id', solicitacaoIds)
+                // Etapa 216: preco de dois anos atras nao e referencia de comparacao.
+                .gte('created_at', inicioDaJanelaAnalitica())
+                .not('valor_unitario', 'is', null);
+
+          if (cotacoesError) {
+            logger.error('Erro ao carregar cotacoes registradas', { error: cotacoesError });
+          } else if (cotacoes) {
+            quotedPrices = cotacoes
+              .filter(c => c.fornecedor_id !== null)
+              .map(c => ({
+                fornecedor_id: c.fornecedor_id as string,
+                valor_unitario: c.valor_unitario,
+                prazo_entrega: c.prazo_entrega,
+                created_at: c.created_at,
+              }));
+          }
         }
+      }
 
-        const solicitacaoIds = (solicitacoes ?? []).map(s => s.id);
-        const { data: cotacoes, error: cotacoesError } = solicitacaoIds.length === 0
-          ? { data: [] as never[], error: null }
-          : await supabase
-              .from('cotacoes')
-              .select('fornecedor_id, valor_unitario, prazo_entrega, created_at')
-              .in('solicitacao_id', solicitacaoIds)
-              // Etapa 216: preco de dois anos atras nao e referencia de comparacao.
-              .gte('created_at', inicioDaJanelaAnalitica())
-              .not('valor_unitario', 'is', null);
-
-        if (cotacoesError) {
-          logger.error('Erro ao carregar cotacoes registradas', { error: cotacoesError });
-        } else if (cotacoes) {
-          quotedPrices = cotacoes
-            .filter(c => c.fornecedor_id !== null)
-            .map(c => ({
-              fornecedor_id: c.fornecedor_id as string,
-              valor_unitario: c.valor_unitario,
-              prazo_entrega: c.prazo_entrega,
-              created_at: c.created_at,
-            }));
+      // Preco de custo do catalogo canonico entra como fonte do fornecedor dono
+      // do produto. Fornecedor do PIM sem cadastro local vira linha propria na
+      // comparacao, para o preco nao desaparecer por falta de cadastro.
+      if (pimSelecionado && pimSelecionado.cost_price !== null) {
+        const nomePim = pimSelecionado.supplier_name || 'Fornecedor do catalogo';
+        const chavePim = normalizarNome(nomePim);
+        const local = fornecedores.find(
+          (f) =>
+            normalizarNome(f.nome_fantasia || '') === chavePim ||
+            normalizarNome(f.razao_social) === chavePim,
+        );
+        const idFornecedor = local?.id ?? `pim:${pimSelecionado.supplier_id}`;
+        if (!local && !fornecedoresEfetivos.some((f) => f.id === idFornecedor)) {
+          fornecedoresEfetivos = [
+            ...fornecedoresEfetivos,
+            {
+              id: idFornecedor,
+              razao_social: nomePim,
+              nome_fantasia: nomePim,
+              prazo_medio_entrega: pimSelecionado.lead_time_days,
+              condicoes_pagamento: null,
+              avaliacao: null,
+            },
+          ];
         }
+        linkedData = [
+          ...linkedData,
+          {
+            fornecedor_id: idFornecedor,
+            preco_custo: pimSelecionado.cost_price,
+            lead_time_estimado: pimSelecionado.lead_time_days,
+          },
+        ];
       }
 
       const qty = parseInt(quantity, 10);
@@ -147,10 +275,10 @@ export function PriceComparator() {
         return;
       }
       const displayProductName = selectedProductId 
-        ? products.find(p => p.id === selectedProductId)?.nome || productName 
+        ? opcoes.find(p => p.id === selectedProductId)?.nome || productName 
         : productName;
 
-      const result = generateQuotesFromSuppliers(fornecedores, displayProductName, qty, linkedData, quotedPrices);
+      const result = generateQuotesFromSuppliers(fornecedoresEfetivos, displayProductName, qty, linkedData, quotedPrices);
       setComparison(result);
       toast({
         title: 'Comparação concluída',
@@ -230,19 +358,26 @@ export function PriceComparator() {
                 value={selectedProductId || ""} 
                 onValueChange={(v) => {
                   setSelectedProductId(v);
-                  const p = products.find(prod => prod.id === v);
+                  const p = opcoes.find(prod => prod.id === v);
                   if (p) setProductName(p.nome);
                 }}
               >
                 <SelectTrigger id="product" className="mt-1">
-                  <SelectValue placeholder="Selecione um produto cadastrado..." />
+                  <SelectValue placeholder={carregandoCatalogo ? "Carregando catálogo..." : "Selecione um produto do catálogo..."} />
                 </SelectTrigger>
                 <SelectContent>
-                  {products.map(p => (
-                    <SelectItem key={p.id} value={p.id}>{p.nome}</SelectItem>
+                  {opcoes.map(p => (
+                    <SelectItem key={p.id} value={p.id}>
+                      {p.codigo ? `${p.nome} (${p.codigo})` : p.nome}
+                    </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
+              {erroPim && catalogoPim.length === 0 && (
+                <p className="mt-1 text-[10px] text-amber-500">
+                  Catálogo do PIM indisponível — exibindo a lista local.
+                </p>
+              )}
             </div>
             <div className="md:col-span-3">
               <Label htmlFor="manual-product">Ou busca manual</Label>
@@ -268,7 +403,7 @@ export function PriceComparator() {
               />
             </div>
             <div className="flex items-end">
-              <Button onClick={handleCompare} disabled={loading}>
+              <Button onClick={handleCompare} disabled={loading} aria-label="Executar comparação">
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
@@ -282,6 +417,51 @@ export function PriceComparator() {
           {comparison && (
             <ScrollArea className="flex-1">
               <div className="space-y-6 pr-4">
+                {/* Catalogo canonico do produto (PIM / Promo Gifts V4) */}
+                {pimProduto && (
+                  <Card className="border-primary/25 bg-primary/[0.03]">
+                    <CardHeader className="pb-2">
+                      <CardTitle className="flex items-center gap-2 text-sm">
+                        <ListChecks className="h-4 w-4 text-primary" />
+                        Catálogo Promo Gifts V4
+                        <Badge variant="outline" className="text-[9px] font-mono">{pimProduto.sku}</Badge>
+                      </CardTitle>
+                      <CardDescription className="text-xs">
+                        {pimProduto.supplier_name}
+                        {pimProduto.price_updated_at
+                          ? ` · preço atualizado em ${new Date(pimProduto.price_updated_at).toLocaleDateString('pt-BR')}`
+                          : ''}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                      <div>
+                        <span className="text-muted-foreground">Custo unitário</span>
+                        <p className="font-semibold">
+                          {pimProduto.cost_price === null ? 'sem dado' : formatCurrency(pimProduto.cost_price)}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground">Lead time</span>
+                        <p className="font-semibold">
+                          {pimProduto.lead_time_days === null ? 'sem dado' : `${pimProduto.lead_time_days} dias`}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground">Estoque</span>
+                        <p className="font-semibold">
+                          {pimProduto.is_stockout ? 'sem estoque' : (pimProduto.stock_quantity ?? 'sem dado')}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground">Pedido mínimo</span>
+                        <p className="font-semibold">
+                          {pimProduto.min_order_quantity ?? pimProduto.min_quantity ?? 'sem dado'}
+                        </p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+
                 {/* Strategic Planning Console */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between px-1">

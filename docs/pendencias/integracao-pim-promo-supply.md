@@ -131,17 +131,23 @@ não é alcançável daqui). Postgres 17.6, 417 tabelas, 196 views.
       do PIM → 403; `limit` acima de 500 → 400. Mergeada: PR #248 (squash
       `8a61f8c7bfefec90b0a8a1ab1bae86c6f6aadf37`). Execução real de
       `deno test` não verificada nesta sessão (sem runtime Deno disponível).
-- [x] **PR 2.2 (parcial)** — `useCatalogoPim.ts` **entregue** (PR #235) e já
-      consumido por `GerarOrdem.tsx:61` e `RecompraInteligente.tsx:18`, ambos
-      degradando com fallback (`RecompraInteligente.tsx:65` cai para
-      `descricao`; `GerarOrdem.tsx:205-207` usa `pimProduto?.`).
-      **Ainda fora da ponte:** `PriceComparator.tsx:68,97` lê `produtos` e
-      `produto_fornecedores` locais. Não migrar antes do secret existir — em
-      produção o bridge responde 500 `External database not configured`
-      (`external-db-bridge/index.ts:174-179`), então a troca transformaria uma
-      fonte que funciona (12 linhas em `produtos`) em lista vazia.
-  Verificado em 22/11/2026: `EXTERNAL_DB_URL`/`EXTERNAL_DB_KEY` **ausentes** dos
-  16 secrets do projeto `lmypcdfsrgfftzhxawao` (Management API).
+- [x] **PR 2.2 (completa)** — `useCatalogoPim.ts` entregue (PR #235), consumido
+      por `GerarOrdem.tsx:61`, `RecompraInteligente.tsx:18` e, desde
+      `claude/feat-price-comparator-pim-091209-2030`, por
+      `PriceComparator.tsx` — o comparador passou a listar o catálogo canônico
+      do PIM (`v_compras_catalogo`, 20.970 itens) em vez dos 12 resíduos de
+      `produtos`. `produtos` local sobrevive **só** como mapa SKU→`produtos.id`,
+      porque `solicitacoes`, `produto_fornecedores` e `cotacoes` referenciam o
+      id local; quando não há vínculo, esses blocos são pulados.
+      O custo do PIM entra na comparação: variante de menor `cost_price` por
+      `pim_product_id` (3.366 de 7.994 produtos têm mais de uma) e fornecedor
+      do catálogo sem cadastro local vira linha própria (`pim:<supplier_id>`),
+      para o preço não desaparecer por falta de cadastro. Ponte fora do ar
+      mantém a lista local com aviso âmbar.
+      Coberto por `comparadorUsaCatalogoPim.test.tsx` (3 casos).
+      A condição que bloqueava a migração ("não migrar antes do secret
+      existir") foi satisfeita: `EXTERNAL_DB_URL`/`EXTERNAL_DB_KEY` presentes
+      desde 07/12/2026 (bridge v39 ACTIVE, `v_compras_catalogo` respondendo).
 
 ### Fase 3 — Colunas de compra no Promo Supply V2 🔒
 
