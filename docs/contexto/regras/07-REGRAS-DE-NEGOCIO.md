@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `44525333f8` · branch `main` · 2026-12-09 15:27 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `dc78f1baa3` · branch `main` · 2026-12-09 16:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2606,13 +2606,13 @@ _nenhum item encontrado_
 | `delete from public.temp_file_snapshots where captured_at >= now() - interval '3 hours';` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `values (current_database(), 1, v_bytes - 200::bigint*1024*1024, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `values (current_database(), 1, v_bytes, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
+| `and s.created_at < now() - interval '24 hours'` | `supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.geo_access_logs WHERE created_at < now() - interval '180 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.login_attempts WHERE created_at < now() - interval '180 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| `DELETE FROM public.query_telemetry WHERE created_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| … +14 linhas — lista completa em `context.json` | |
+| … +16 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

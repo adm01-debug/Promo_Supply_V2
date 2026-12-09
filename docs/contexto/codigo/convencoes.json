@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(alertas): stale_alerts mantem um alerta aberto por origem e atualiza no lugar (#992)",
    "fix(alertas): prova da xbz herda tenant real em vez de null",
    "fix(secdef): revisa as 2 funcoes novas no baseline e remove grant do scan",
    "fix(alertas): spill e pagamento XBZ passam a fechar sozinhos quando a causa passa (#988)",
-   "Resgate: integra 5 PRs travadas por conflito (#867, #872, #873, #916, #972) (#987)",
-   "ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)"
+   "Resgate: integra 5 PRs travadas por conflito (#867, #872, #873, #916, #972) (#987)"
   ]
  },
  "pr_template": null,
