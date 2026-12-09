@@ -296,7 +296,7 @@ const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
   temp_file_spill: {
     title: "Consulta derramando em disco",
     symptom:
-      "public.scan_temp_files_spill() comparou pg_stat_database com o snapshot da hora anterior em public.temp_file_snapshots e viu o banco escrevendo arquivo temporario. metadata traz delta_bytes, delta_files e o SQL de diagnostico. MEDIUM a partir de 100 MB na hora, HIGH a partir de 1 GB, CRITICAL a partir de 10 GB; um alerta por hora (dedupe_key temp_spill:<banco>).",
+      "public.scan_temp_files_spill() comparou pg_stat_database com o snapshot da hora anterior em public.temp_file_snapshots e viu o banco escrevendo arquivo temporario. metadata traz delta_bytes, delta_files e o SQL de diagnostico. MEDIUM a partir de 100 MB na hora, HIGH a partir de 1 GB, CRITICAL a partir de 10 GB; um unico alerta aberto por banco (dedupe_key temp_spill:<banco>), atualizado no lugar enquanto o spill continua e fechado sozinho na primeira rodada em que o banco nao derrama mais nada.",
     impact:
       "Sort ou hash join que nao cabe na memoria vai para o disco: a consulta que derrama fica lenta e disputa disco com todo o resto, entao a tela de quem nem usa aquela consulta tambem demora.",
     steps: [
