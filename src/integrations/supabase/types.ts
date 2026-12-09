@@ -1,11 +1,3 @@
-/**
- * Regras de SLA por fornecedor: chave = fornecedores.id (uuid), sem espacos,
- * entao os valores sao estruturalmente atribuiveis a Json.
- */
-export type SupplierSlaConfigJson = {
-  [supplierId: string]: { enabled: boolean; customThreshold?: number }
-}
-
 export type Json =
   | string
   | number
@@ -3816,7 +3808,7 @@ export type Database = {
           sla_warnings: boolean | null
           sound_enabled: boolean | null
           supplier_alerts: boolean | null
-          supplier_sla_config: SupplierSlaConfigJson
+          supplier_sla_config: NonNullable<Json>
           updated_at: string
           user_id: string
         }
@@ -3833,7 +3825,7 @@ export type Database = {
           sla_warnings?: boolean | null
           sound_enabled?: boolean | null
           supplier_alerts?: boolean | null
-          supplier_sla_config?: SupplierSlaConfigJson
+          supplier_sla_config?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -3849,7 +3841,7 @@ export type Database = {
           sla_warnings?: boolean | null
           sound_enabled?: boolean | null
           supplier_alerts?: boolean | null
-          supplier_sla_config?: SupplierSlaConfigJson
+          supplier_sla_config?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -3995,6 +3987,7 @@ export type Database = {
       pagamentos: {
         Row: {
           aprovador_id: string | null
+          banco_pagador: string | null
           chave_nf: string | null
           comprovante_url: string | null
           cost_center_id: string | null
@@ -4007,12 +4000,17 @@ export type Database = {
           data_vencimento: string
           forma_pagamento: string | null
           fornecedor_id: string
+          gatilho: string | null
           id: string
+          idempotency_key: string | null
           numero: string
           numero_nf: string | null
           observacoes: string | null
           organization_id: string | null
+          parcela: number | null
           pedido_id: string | null
+          percentual: number | null
+          prioridade: string | null
           status: string
           tenant_id: string
           updated_at: string
@@ -4022,6 +4020,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           aprovador_id?: string | null
+          banco_pagador?: string | null
           chave_nf?: string | null
           comprovante_url?: string | null
           cost_center_id?: string | null
@@ -4034,12 +4033,17 @@ export type Database = {
           data_vencimento: string
           forma_pagamento?: string | null
           fornecedor_id: string
+          gatilho?: string | null
           id?: string
+          idempotency_key?: string | null
           numero: string
           numero_nf?: string | null
           observacoes?: string | null
           organization_id?: string | null
+          parcela?: number | null
           pedido_id?: string | null
+          percentual?: number | null
+          prioridade?: string | null
           status?: string
           tenant_id: string
           updated_at?: string
@@ -4048,6 +4052,7 @@ export type Database = {
         }
         Update: {
           aprovador_id?: string | null
+          banco_pagador?: string | null
           chave_nf?: string | null
           comprovante_url?: string | null
           cost_center_id?: string | null
@@ -4060,12 +4065,17 @@ export type Database = {
           data_vencimento?: string
           forma_pagamento?: string | null
           fornecedor_id?: string
+          gatilho?: string | null
           id?: string
+          idempotency_key?: string | null
           numero?: string
           numero_nf?: string | null
           observacoes?: string | null
           organization_id?: string | null
+          parcela?: number | null
           pedido_id?: string | null
+          percentual?: number | null
+          prioridade?: string | null
           status?: string
           tenant_id?: string
           updated_at?: string
@@ -8871,7 +8881,7 @@ export type Database = {
         Args: { p_cost_center_id: string; p_data?: string; p_valor: number }
         Returns: Json
       }
-      check_escalation: { Args: Record<PropertyKey, never>; Returns: undefined }
+      check_login_access: { Args: { _country_code?: string }; Returns: Json }
       check_rate_limit: {
         Args: {
           _endpoint: string
@@ -9258,6 +9268,10 @@ export type Database = {
       }
       mask_sensitive_data: { Args: { data: Json }; Returns: Json }
       normalize_phone_br: { Args: { _raw: string }; Returns: string }
+      perfil_no_meu_grupo: {
+        Args: { _org_id: string; _tenant_id: string }
+        Returns: boolean
+      }
       pg_activity_watchdog: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -9274,6 +9288,18 @@ export type Database = {
       refresh_mv_dashboard_kpis: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      registrar_pedido_pagamento: {
+        Args: {
+          p_banco_pagador: string
+          p_cost_center_id: string
+          p_forma_pagamento: string
+          p_parcelas: Json
+          p_pedido_id: string
+          p_prioridade: string
+          p_solicitante: string
+        }
+        Returns: Json
       }
       resolve_alert: {
         Args: { _alert_id: string; _note?: string }
@@ -9393,6 +9419,17 @@ export type Database = {
       scan_duplicate_indexes: {
         Args: Record<PropertyKey, never>
         Returns: Json
+      }
+      scan_fk_orfaos_listar: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          colunas: string
+          constraint_name: string
+          orfaos: number
+          pai: string
+          tabela: string
+          validada: boolean
+        }[]
       }
       scan_fk_without_cascade: {
         Args: Record<PropertyKey, never>
@@ -9646,6 +9683,17 @@ export type Database = {
       solicitacao_retem_orcamento: {
         Args: { p_solicitacao_id: string; p_status: string }
         Returns: boolean
+      }
+      solicitar_pagamento_pedido: {
+        Args: {
+          p_banco_pagador?: string
+          p_cost_center_id?: string
+          p_forma_pagamento?: string
+          p_parcelas: Json
+          p_pedido_id: string
+          p_prioridade?: string
+        }
+        Returns: Json
       }
       tenant_in_my_group: { Args: { _tenant_id: string }; Returns: boolean }
       tenants_in_my_group: {
