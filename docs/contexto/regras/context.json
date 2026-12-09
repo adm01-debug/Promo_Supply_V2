@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "05314218921c0da47cf37e39340e86d9144a5efa",
+  "sha": "70689f7a98294bb6376fb05e55527765909ff8b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-09 20:23 UTC",
-  "files_total": 2077,
-  "code_files": 1895,
-  "code_lines": 298720,
+  "generated_at": "2026-12-09 21:30 UTC",
+  "files_total": 2079,
+  "code_files": 1897,
+  "code_lines": 299122,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "95e7b7911bf2cbc9",
+ "facts_hash": "a7790a74333ae5a0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -48,7 +48,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.83.0",
+    "version": "^1.85.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -128,6 +128,7 @@
    "contexto:banco": "python3 scripts/supabase_snapshot/snapshot.py",
    "contexto:indice": "python3 scripts/regras_negocio/indice.py --repo . --out docs/contexto/00-INDEX.md --fonte \"banco real=docs/contexto/supabase\" --fonte \"código=docs/contexto/codigo\" --fonte \"regras de negócio=docs/contexto/regras\"",
    "test:scripts": "node --test scripts/ci/*.unit.mjs scripts/lib/*.test.mjs",
+   "contagens": "node scripts/ci/contagens-repo.mjs",
    "docs:ci": "node scripts/ci/render-workflow-docs.mjs",
    "docs:matriz-edge": "node scripts/ci/gerar-matriz-edge-tabela.mjs",
    "guards": "npm run test:scripts && node scripts/ci/check-test-inventory.mjs && node scripts/ci/render-workflow-docs.mjs --check && node scripts/ci/gerar-matriz-edge-tabela.mjs --check",
@@ -287,7 +288,7 @@
    ".ts": 639,
    ".sql": 588,
    ".tsx": 588,
-   ".mjs": 72,
+   ".mjs": 74,
    ".py": 5,
    ".js": 3
   },
@@ -37761,8 +37762,8 @@
   },
   {
    "module": "scripts",
-   "files": 85,
-   "lines": 30773,
+   "files": 87,
+   "lines": 31175,
    "tables": [
     "a",
     "a_tabela",
@@ -37836,6 +37837,7 @@
     "check-orfaos-componentes.mjs: RAIZ, BASELINE, varrer, ehComponente, analisar, comparar",
     "check-test-inventory.mjs: RAIZ, ALLOWLIST_NODE, comandoExecutadoNoWorkflow, codigoExecutavelDeWorkflow, semComentarioDeShell, padroesNodeDeWorkflow",
     "commit-msg-lint.mjs: TIPOS, SUBJECT_MIN_LENGTH, cabecalhoDaMensagem, validarMensagem, main",
+    "contagens-repo.mjs: MIGRATIONS_DIR, WORKFLOWS_DIR, arquivosSql, arquivosDeWorkflow, padroesPerigosos, contagens",
     "edge-tenant-guard.unit.mjs: listarFontesEdge, chamadasGetTenantId",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, tabelasDeShared, montarMatriz, renderizar, main",
     "paridade-migrations-banco.mjs: TIPOS, limparSql, semComentarios, aplicarJobsDeclarados, truncarIdentificador, aplicarMigration",
@@ -37855,8 +37857,7 @@
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
     "generate.py: is_app_code, log, read_text, redact, rel, is_archived_sql",
     "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, main",
-    "test_generate.py: CurrentSqlSourcesTests, EmbeddedDdlTests, CodeExtractionTruthTests, RenderedTruthTests, IndiceTests",
-    "snapshot.py: env_int, log, valid_previous_snapshot, prepare_output_directory, mask_dsn, record_error"
+    "test_generate.py: CurrentSqlSourcesTests, EmbeddedDdlTests, CodeExtractionTruthTests, RenderedTruthTests, IndiceTests"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -37939,6 +37940,8 @@
     "scripts/ci/check-test-inventory.unit.mjs",
     "scripts/ci/commit-msg-lint.mjs",
     "scripts/ci/commit-msg-lint.unit.mjs",
+    "scripts/ci/contagens-repo.mjs",
+    "scripts/ci/contagens-repo.unit.mjs",
     "scripts/ci/edge-tenant-guard.unit.mjs",
     "scripts/ci/encoding-src.unit.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.mjs",
@@ -37983,9 +37986,7 @@
     "scripts/maintenance/typecheck.mjs",
     "scripts/migracao/reconcilia-produtos-pim.mjs",
     "scripts/regras_negocio/generate.py",
-    "scripts/regras_negocio/indice.py",
-    "scripts/regras_negocio/test_generate.py",
-    "scripts/supabase_snapshot/snapshot.py"
+    "scripts/regras_negocio/indice.py"
    ]
   },
   {
@@ -42797,6 +42798,9 @@
    ],
    "CODE_SCAN_DIRS": [
     "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "CONTAGENS_RAIZ": [
+    "scripts/ci/contagens-repo.mjs"
    ],
    "CRON_SECRET": [
     "supabase/functions/_shared/notifications.ts",
@@ -111988,9 +111992,10 @@
   },
   "scripts/ci/agents-docs-baseline.unit.mjs": {
    "path": "scripts/ci/agents-docs-baseline.unit.mjs",
-   "lines": 384,
+   "lines": 435,
    "rule_comments": [
-    "Baseline das instrucoes para agentes: frases que outra sessao nao pode apagar sem decidir apagar."
+    "Baseline das instrucoes para agentes: frases que outra sessao nao pode apagar sem decidir apagar.",
+    "`scripts/ci/contagens-repo.mjs` tira essa obrigacao; o que NAO pode e o guard afrouxar"
    ],
    "doc": "Baseline das instrucoes para agentes: frases que outra sessao nao pode apagar sem decidir apagar. Roda com `npm run test:scripts` (node --test scripts/ci/*.unit.mjs).",
    "percents": [
@@ -112116,7 +112121,7 @@
   },
   "scripts/ci/check-agents-md-integrity.mjs": {
    "path": "scripts/ci/check-agents-md-integrity.mjs",
-   "lines": 354,
+   "lines": 373,
    "exports": [
     "const VISIBILIDADE",
     "const ARQUIVOS_DE_VISIBILIDADE",
@@ -112131,6 +112136,8 @@
     "function workflowsNoDiretorio",
     "function workflowsAfirmados",
     "function migrationsAfirmadas",
+    "const SCRIPT_CONTAGENS",
+    "function delegaContagem",
     "function linhaQueNegaProtecao",
     "function problemasDeFatos"
    ],
@@ -112174,6 +112181,10 @@
     {
      "name": "TOOLCHAIN",
      "value": "'.github/toolchain.json'"
+    },
+    {
+     "name": "SCRIPT_CONTAGENS",
+     "value": "'scripts/ci/contagens-repo.mjs'"
     }
    ],
    "transition_maps": [
@@ -112234,7 +112245,7 @@
   },
   "scripts/ci/check-lockfiles-sync.unit.mjs": {
    "path": "scripts/ci/check-lockfiles-sync.unit.mjs",
-   "lines": 212,
+   "lines": 256,
    "exports": [
     "function partes",
     "function comparar",
@@ -112242,7 +112253,8 @@
     "function versoesNoBunLock"
    ],
    "rule_comments": [
-    "Uma forma de range nova nao pode passar batida sem ninguem notar."
+    "Uma forma de range nova nao pode passar batida sem ninguem notar.",
+    "teste nao pode se declarar OK por ter conferido zero."
    ]
   },
   "scripts/ci/check-migrations-unicas.unit.mjs": {
@@ -112251,7 +112263,7 @@
   },
   "scripts/ci/check-orfaos-componentes.mjs": {
    "path": "scripts/ci/check-orfaos-componentes.mjs",
-   "lines": 136,
+   "lines": 143,
    "exports": [
     "const RAIZ",
     "const BASELINE",
@@ -112271,7 +112283,7 @@
   },
   "scripts/ci/check-orfaos-componentes.unit.mjs": {
    "path": "scripts/ci/check-orfaos-componentes.unit.mjs",
-   "lines": 76,
+   "lines": 91,
    "rule_comments": [
     "forma que deve reprovar: componente que ninguem menciona."
    ],
@@ -112349,6 +112361,46 @@
   "scripts/ci/commit-msg-lint.unit.mjs": {
    "path": "scripts/ci/commit-msg-lint.unit.mjs",
    "lines": 207
+  },
+  "scripts/ci/contagens-repo.mjs": {
+   "path": "scripts/ci/contagens-repo.mjs",
+   "lines": 92,
+   "exports": [
+    "const MIGRATIONS_DIR",
+    "const WORKFLOWS_DIR",
+    "function arquivosSql",
+    "function arquivosDeWorkflow",
+    "function padroesPerigosos",
+    "function contagens",
+    "function formatar"
+   ],
+   "env": [
+    "CONTAGENS_RAIZ"
+   ],
+   "params": [
+    {
+     "name": "MIGRATIONS_DIR",
+     "value": "'supabase/migrations'"
+    },
+    {
+     "name": "WORKFLOWS_DIR",
+     "value": "'.github/workflows'"
+    }
+   ],
+   "rule_comments": [
+    "versionado nao colide, e nao pode ficar velho."
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/contagens-repo.unit.mjs": {
+   "path": "scripts/ci/contagens-repo.unit.mjs",
+   "lines": 157,
+   "params": [
+    {
+     "name": "SCRIPT_CONTAGENS",
+     "value": "'scripts/ci/contagens-repo.mjs'"
+    }
+   ]
   },
   "scripts/ci/edge-tenant-guard.unit.mjs": {
    "path": "scripts/ci/edge-tenant-guard.unit.mjs",
@@ -112515,7 +112567,7 @@
   },
   "scripts/ci/paridade-migrations-banco.mjs": {
    "path": "scripts/ci/paridade-migrations-banco.mjs",
-   "lines": 311,
+   "lines": 317,
    "exports": [
     "const TIPOS",
     "function limparSql",
@@ -112558,7 +112610,7 @@
   },
   "scripts/ci/paridade-migrations-banco.unit.mjs": {
    "path": "scripts/ci/paridade-migrations-banco.unit.mjs",
-   "lines": 197,
+   "lines": 208,
    "rule_comments": [
     "paridade so lista public, entao olhar apenas o nome do trigger acusava",
     "O corpo entre dollar-quotes nao pode ser apagado aqui: o padrao antigo do"
@@ -153033,10 +153085,51 @@
   }
  },
  "git": {
-  "sha": "05314218921c0da47cf37e39340e86d9144a5efa",
+  "sha": "70689f7a98294bb6376fb05e55527765909ff8b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "70689f7",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)",
+    "files": [
+     "AGENTS.md",
+     "bun.lock",
+     "package-lock.json",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/ci/README.md",
+     "scripts/ci/agents-docs-baseline.unit.mjs",
+     "scripts/ci/check-agents-md-integrity.mjs",
+     "scripts/ci/check-lockfiles-sync.unit.mjs",
+     "scripts/ci/contagens-repo.mjs",
+     "scripts/ci/contagens-repo.unit.mjs"
+    ]
+   },
+   {
+    "sha": "4bc2a60",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ci): guard de orfao deixa de contar arquivo de teste como importador (#999)",
+    "files": [
+     "docs/qa/baseline-orfaos-componentes.json",
+     "docs/qa/orfaos-classificacao.md",
+     "scripts/ci/check-orfaos-componentes.mjs",
+     "scripts/ci/check-orfaos-componentes.unit.mjs"
+    ]
+   },
+   {
+    "sha": "9ba2144",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ci): paridade ignora DDL escrita dentro de string literal (#998)",
+    "files": [
+     "scripts/ci/paridade-migrations-banco.mjs",
+     "scripts/ci/paridade-migrations-banco.unit.mjs"
+    ]
+   },
    {
     "sha": "0531421",
     "date": "2026-12-09",
@@ -153358,45 +153451,12 @@
      "supabase/migrations/20261207370000_indices_redundantes.sql",
      "supabase/rollbacks/20261207370000_revert_indices_redundantes.sql"
     ]
-   },
-   {
-    "sha": "13a14fe",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(qualificacao): trilha de qualificação ganha produtor, isolamento por empresa e imutabilidade (#931)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261207360000_qualificacao_historico_com_produtor_e_tenant.sql",
-     "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql"
-    ]
-   },
-   {
-    "sha": "b6a13a2",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(banco): resolve_alert e get_effective_approver validam o tenant do chamador (#930)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
-     "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
-    ]
-   },
-   {
-    "sha": "086ccb4",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(rls): admin de profiles e user_roles passa a valer so no proprio grupo (#929)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql",
-     "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    15
+    13
    ],
    [
     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
@@ -153405,6 +153465,10 @@
    [
     "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
     3
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -153439,39 +153503,35 @@
     2
    ],
    [
-    "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
+    "bun.lock",
     1
    ],
    [
-    "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql",
+    "package-lock.json",
     1
    ],
    [
-    "supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql",
+    "package.json",
     1
    ],
    [
-    "supabase/rollbacks/20261209160000_revert_stale_alerts_um_aberto_por_origem.sql",
+    "scripts/ci/README.md",
     1
    ],
    [
-    "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
+    "scripts/ci/agents-docs-baseline.unit.mjs",
     1
    ],
    [
-    "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql",
+    "scripts/ci/check-agents-md-integrity.mjs",
     1
    ],
    [
-    "supabase/rollbacks/20261209140000_revert_alerta_que_vira_obsoleto.sql",
+    "scripts/ci/check-lockfiles-sync.unit.mjs",
     1
    ],
    [
-    "scripts/ci/check-test-inventory.mjs",
-    1
-   ],
-   [
-    "src/components/compras/NovaSolicitacaoModal.tsx",
+    "scripts/ci/contagens-repo.mjs",
     1
    ]
   ]

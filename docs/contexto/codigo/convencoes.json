@@ -24,13 +24,13 @@
   ],
   "testes": [
    "co-localizado (__tests__) (419)",
-   "outro (59)",
+   "outro (60)",
    "co-localizado (*.test) (52)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (19)",
+   "scripts/ci (20)",
    "scripts/types-sync (7)",
    "scripts/inventario (5)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)",
+   "fix(ci): guard de orfao deixa de contar arquivo de teste como importador (#999)",
+   "fix(ci): paridade ignora DDL escrita dentro de string literal (#998)",
    "chore(db): sincronizar types.ts com o banco [auto] (#986)",
-   "fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)",
-   "fix(alertas): stale_alerts mantem um alerta aberto por origem e atualiza no lugar (#992)",
-   "fix(alertas): prova da xbz herda tenant real em vez de null",
-   "fix(secdef): revisa as 2 funcoes novas no baseline e remove grant do scan"
+   "fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)"
   ]
  },
  "pr_template": null,

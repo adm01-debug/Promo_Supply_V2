@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 541,
+ "total": 542,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 522
+  "unit": 523
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 59
+   "arquivos": 60
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -64,9 +64,9 @@
   {
    "arquivo": "scripts/ci/agents-docs-baseline.unit.mjs",
    "tipo": "unit",
-   "linhas": 384,
+   "linhas": 435,
    "testa": [],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "scripts/ci/ai-context-generator.unit.mjs",
@@ -106,9 +106,9 @@
   {
    "arquivo": "scripts/ci/check-lockfiles-sync.unit.mjs",
    "tipo": "unit",
-   "linhas": 212,
+   "linhas": 256,
    "testa": [],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "scripts/ci/check-migrations-unicas.unit.mjs",
@@ -120,11 +120,11 @@
   {
    "arquivo": "scripts/ci/check-orfaos-componentes.unit.mjs",
    "tipo": "unit",
-   "linhas": 76,
+   "linhas": 91,
    "testa": [
     "scripts/ci/check-orfaos-componentes.mjs"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "scripts/ci/check-test-inventory.unit.mjs",
@@ -143,6 +143,15 @@
     "scripts/ci/commit-msg-lint.mjs"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "scripts/ci/contagens-repo.unit.mjs",
+   "tipo": "unit",
+   "linhas": 157,
+   "testa": [
+    "scripts/ci/contagens-repo.mjs"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "scripts/ci/edge-tenant-guard.unit.mjs",
@@ -240,11 +249,11 @@
   {
    "arquivo": "scripts/ci/paridade-migrations-banco.unit.mjs",
    "tipo": "unit",
-   "linhas": 197,
+   "linhas": 208,
    "testa": [
     "scripts/ci/paridade-migrations-banco.mjs"
    ],
-   "casos": 17
+   "casos": 18
   },
   {
    "arquivo": "scripts/ci/regras-negocio.unit.mjs",
@@ -4896,6 +4905,7 @@
   "scripts/ci/check-orfaos-componentes.mjs": 1,
   "scripts/ci/check-test-inventory.mjs": 1,
   "scripts/ci/commit-msg-lint.mjs": 1,
+  "scripts/ci/contagens-repo.mjs": 1,
   "scripts/ci/gerar-matriz-edge-tabela.mjs": 1,
   "scripts/ci/inventario-types/lib.mjs": 6,
   "scripts/ci/inventario-types/pg.mjs": 2,

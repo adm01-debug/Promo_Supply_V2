@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 53,
+ "total": 54,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -131,7 +131,7 @@
   {
    "arquivo": "scripts/ci/check-agents-md-integrity.mjs",
    "descricao": "* GA02: garante que as instrucoes para agentes nao foram apagadas ou esvaziadas por outra sessao.",
-   "linhas": 354,
+   "linhas": 373,
    "env": [
     "AGENTS_MD_BASE",
     "AGENTS_MD_SKIP_FATOS"
@@ -156,7 +156,7 @@
   {
    "arquivo": "scripts/ci/check-orfaos-componentes.mjs",
    "descricao": "Etapa 274 (achado HIG-03, parte 2 de 2). Nada no CI reprovava um componente de `src/` sem importador: o Console de Sourcing nasceu orfao em duas PRs mergeadas em producao",
-   "linhas": 136,
+   "linhas": 143,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -186,6 +186,19 @@
    "workflows": [
     "guards.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/contagens-repo.mjs",
+   "descricao": "* Contagens do repositorio, medidas na hora — nunca escritas a mao num documento.",
+   "linhas": 92,
+   "env": [
+    "CONTAGENS_RAIZ"
+   ],
+   "npm_scripts": [
+    "contagens"
+   ],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -230,7 +243,7 @@
   {
    "arquivo": "scripts/ci/paridade-migrations-banco.mjs",
    "descricao": "Paridade entre o que as migrations DECLARAM e o que o banco de producao TEM. Motivo: em 17/11/2026 uma varredura manual comparando `supabase/migrations/`",
-   "linhas": 311,
+   "linhas": 317,
    "env": [],
    "npm_scripts": [],
    "workflows": [

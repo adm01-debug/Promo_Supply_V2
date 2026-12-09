@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `05314218921c0da47cf37e39340e86d9144a5efa` (2026-12-09T16:34:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `70689f7a98294bb6376fb05e55527765909ff8b4` (2026-12-09T18:06:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1228), SQL (588), Markdown (105), JavaScript (75), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1228), SQL (588), Markdown (105), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2076 |
-| arquivos_codigo | 1306 |
-| linhas_codigo | 241301 |
+| arquivos_total | 2078 |
+| arquivos_codigo | 1308 |
+| linhas_codigo | 241703 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,9 +48,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 154 |
 | migrations | 481 |
 | cron_jobs | 83 |
-| testes | 541 |
+| testes | 542 |
 | workflows | 16 |
-| scripts | 53 |
+| scripts | 54 |
 | docs_md | 105 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (223), src/pages (104), src/features (33)
 - hooks: src/hooks (74), src/features (15), src/components (11)
 - servicos_logica: src/lib (46), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (419), outro (59), co-localizado (*.test) (52)
+- testes: co-localizado (__tests__) (419), outro (60), co-localizado (*.test) (52)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
+- scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
 - nomenclatura: {"componentes":"PascalCase (86%)","hooks":"use + PascalCase","servicos":"camelCase (97%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -340,21 +340,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (75)
-- docs/qa/05-PROGRESSO.md (26)
-- src/integrations/supabase/types.ts (17)
+- AGENTS.md (74)
+- docs/qa/05-PROGRESSO.md (24)
+- src/integrations/supabase/types.ts (16)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (14)
 - src/pages/cotacao/Cotacao.tsx (11)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
+- bun.lock (9)
 - docs/pendencias/_indice.md (9)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
-- bun.lock (8)
+- docs/qa/baseline-orfaos-componentes.json (8)
+- package-lock.json (8)
+- package.json (8)
 - src/pages/historico/HistoricoProdutosTab.tsx (8)
-- src/pages/solicitacoes/Solicitacoes.tsx (8)
-- docs/qa/baseline-orfaos-componentes.json (7)
-- package-lock.json (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -399,6 +399,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `contexto:banco`: `python3 scripts/supabase_snapshot/snapshot.py`
 - `contexto:indice`: `python3 scripts/regras_negocio/indice.py --repo . --out docs/contexto/00-INDEX.md --fonte "banco real=docs/contexto/supabase" --fonte "código=docs/contexto/codigo" --fonte "regras de negócio=docs/contexto/regras"`
 - `test:scripts`: `node --test scripts/ci/*.unit.mjs scripts/lib/*.test.mjs`
+- `contagens`: `node scripts/ci/contagens-repo.mjs`
 - `docs:ci`: `node scripts/ci/render-workflow-docs.mjs`
 - `docs:matriz-edge`: `node scripts/ci/gerar-matriz-edge-tabela.mjs`
 - `guards`: `npm run test:scripts && node scripts/ci/check-test-inventory.mjs && node scripts/ci/render-workflow-docs.mjs --check && node scripts/ci/gerar-matriz-edge-tabela.mjs --check`
@@ -414,7 +415,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `automation:uninstall-hooks`: `node scripts/automation.mjs uninstall-hooks`
 
 ## Documentos (raiz e docs/)
-- `AGENTS.md` — AGENTS.md — Promo Supply V2 (184 linhas)
+- `AGENTS.md` — AGENTS.md — Promo Supply V2 (187 linhas)
 - `CLAUDE.md` (2 linhas)
 - `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Supply V2 (270 linhas)
 - `README.md` — Welcome to your Lovable project (69 linhas)
@@ -426,6 +427,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `70689f7` chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)
+- 2026-12-09 `4bc2a60` fix(ci): guard de orfao deixa de contar arquivo de teste como importador (#999)
+- 2026-12-09 `9ba2144` fix(ci): paridade ignora DDL escrita dentro de string literal (#998)
 - 2026-12-09 `0531421` chore(db): sincronizar types.ts com o banco [auto] (#986)
 - 2026-12-09 `18fa9e9` fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)
 - 2026-12-09 `dc78f1b` fix(alertas): stale_alerts mantem um alerta aberto por origem e atualiza no lugar (#992)
@@ -438,9 +442,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `00916db` chore(db): sincronizar types.ts com o banco [auto] (#964)
 - 2026-12-09 `e49ac0b` chore: inventario do estado real [auto] (#970)
 - 2026-12-08 `982354e` fix: chave primaria real das 3 tabelas na trilha do tenant zero (#985)
-- 2026-12-08 `356d653` feat(aprovacoes): função pura da alçada da solicitação de compra (DD-135) (#984)
-- 2026-12-08 `1129e4f` fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)
-- 2026-12-08 `69117a5` fix: valida FK orfa e reatribui tenant zero ao unico tenant real (#982)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05314218921c0da47cf37e39340e86d9144a5efa",
+  "commit": "70689f7a98294bb6376fb05e55527765909ff8b4",
   "branch": "main",
-  "data_commit": "2026-12-09T16:34:37-03:00",
+  "data_commit": "2026-12-09T18:06:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "70689f7",
+    "data": "2026-12-09",
+    "assunto": "chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)"
+   },
+   {
+    "sha": "4bc2a60",
+    "data": "2026-12-09",
+    "assunto": "fix(ci): guard de orfao deixa de contar arquivo de teste como importador (#999)"
+   },
+   {
+    "sha": "9ba2144",
+    "data": "2026-12-09",
+    "assunto": "fix(ci): paridade ignora DDL escrita dentro de string literal (#998)"
+   },
    {
     "sha": "0531421",
     "data": "2026-12-09",
@@ -116,24 +131,9 @@
     "sha": "bf5a1aa",
     "data": "2026-12-08",
     "assunto": "chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)"
-   },
-   {
-    "sha": "1c35308",
-    "data": "2026-12-08",
-    "assunto": "fix(spot): provisiona a credencial que religa a sincronizacao SPOT (#974)"
-   },
-   {
-    "sha": "65ee9b1",
-    "data": "2026-12-08",
-    "assunto": "feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)"
-   },
-   {
-    "sha": "4cc795f",
-    "data": "2026-12-08",
-    "assunto": "fix(banco): fecha o meta-alerta stale_alerts quando a causa deixa de existir (#868)"
    }
   ],
-  "arquivos_mudados_7d": 707,
+  "arquivos_mudados_7d": 717,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "pasta": "src/features/layout",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 26
+    "mudancas": 24
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -230,6 +230,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/pendencias/_indice.md",
     "mudancas": 9
    },
@@ -238,7 +242,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "docs/qa/baseline-orfaos-componentes.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -248,18 +260,6 @@
    {
     "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/qa/baseline-orfaos-componentes.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 7
    },
    {
     "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 309
+    "commits": 311
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 13
+    "commits": 11
    },
    {
     "autor": "Claude",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2076,
-  "arquivos_codigo": 1306,
-  "linhas_codigo": 241301,
+  "arquivos_total": 2078,
+  "arquivos_codigo": 1308,
+  "linhas_codigo": 241703,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,9 +336,9 @@
   "tabelas": 154,
   "migrations": 481,
   "cron_jobs": 83,
-  "testes": 541,
+  "testes": 542,
   "workflows": 16,
-  "scripts": 53,
+  "scripts": 54,
   "docs_md": 105
  },
  "por_pasta": {
@@ -379,8 +379,8 @@
    "linhas": 89
   },
   "scripts/ci": {
-   "arquivos": 47,
-   "linhas": 11337
+   "arquivos": 49,
+   "linhas": 11739
   },
   "scripts/db-explain-analyze.ts": {
    "arquivos": 1,
@@ -671,7 +671,7 @@
  ],
  "qualidade": {
   "any": 220,
-  "console_log": 102,
+  "console_log": 104,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,
