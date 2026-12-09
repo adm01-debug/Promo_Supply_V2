@@ -33,11 +33,8 @@ import {
   xbzCancelarPedido,
   xbzCarrinhoGet,
   xbzCarrinhoWrite,
-  xbzMxbzConsultaEstoque,
   xbzConsultaPedidos,
-  xbzCores,
   xbzDashboard,
-  xbzGetSt,
   xbzLogin,
   xbzPessoaToken,
   xbzPortadorAutorizar,
@@ -90,7 +87,6 @@ const ACTION_LIMITS: Record<string, { maxRequests: number; windowSeconds: number
   saveCredentials: { maxRequests: 5, windowSeconds: 300 },
   testConnection: { maxRequests: 10, windowSeconds: 300 },
   login: { maxRequests: 20, windowSeconds: 60 },
-  catalogo: { maxRequests: 40, windowSeconds: 60 },
 };
 const DEFAULT_LIMIT = { maxRequests: 60, windowSeconds: 60 };
 
