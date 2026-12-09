@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 477,
+ "migrations": 478,
  "seeds": [],
  "avisos": [
-  "77 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "78 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -311,6 +311,7 @@
   "scan_invalid_and_duplicate_indexes",
   "scan_lock_waits",
   "scan_long_running_queries",
+  "scan_pagamento_xbz_pendente",
   "scan_partition_candidates",
   "scan_replication_lag",
   "scan_replication_slots",
