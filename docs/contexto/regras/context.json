@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ca1bc15d270a1a67824ec2edfc76ead3579cbe26",
+  "sha": "c048d0d60d447f6c703a949444a522b36653a7ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-09 13:47 UTC",
-  "files_total": 2071,
-  "code_files": 1889,
-  "code_lines": 298027,
+  "generated_at": "2026-12-09 14:35 UTC",
+  "files_total": 2073,
+  "code_files": 1891,
+  "code_lines": 298195,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "930004a611b2d13d",
+ "facts_hash": "325127b816476ec3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "languages": {
    ".ts": 639,
    ".tsx": 588,
-   ".sql": 582,
+   ".sql": 584,
    ".mjs": 72,
    ".py": 5,
    ".js": 3
@@ -27641,6 +27641,7 @@
    "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
    "supabase/migrations/20261209000000_remove_cron_expiracao_duplicado.sql",
    "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
+   "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -27725,6 +27726,7 @@
    "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql",
    "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
    "supabase/rollbacks/20261209140000_revert_alerta_que_vira_obsoleto.sql",
+   "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -33031,6 +33033,22 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "scan_fk_orfaos_listar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_fk_orfaos_listar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -33467,6 +33485,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_fk_orfaos_listar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql"
    }
   ],
   "raises": [
@@ -39656,8 +39682,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 478,
-   "lines": 49337,
+   "files": 479,
+   "lines": 49442,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39748,8 +39774,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 84,
-   "lines": 5482,
+   "files": 85,
+   "lines": 5545,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -107314,6 +107340,22 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "scan_fk_orfaos_listar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_fk_orfaos_listar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -107750,6 +107792,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_fk_orfaos_listar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql"
    }
   ],
   "guards": [
@@ -152155,6 +152205,10 @@
     "values (current_database(), 1, v_bytes, null, now() - interval '20 minutes');"
    ]
   },
+  "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql": {
+   "path": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
+   "lines": 105
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -152596,6 +152650,10 @@
     "AND s.captured_at >= now() - interval '3 hours'"
    ]
   },
+  "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql": {
+   "path": "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql",
+   "lines": 63
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -152842,10 +152900,20 @@
   }
  },
  "git": {
-  "sha": "ca1bc15d270a1a67824ec2edfc76ead3579cbe26",
+  "sha": "c048d0d60d447f6c703a949444a522b36653a7ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "c048d0d",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(secdef): revisa as 2 funcoes novas no baseline e remove grant do scan",
+    "files": [
+     "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
+     "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql"
+    ]
+   },
    {
     "sha": "ca1bc15",
     "date": "2026-12-09",
@@ -153196,23 +153264,12 @@
      "supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql",
      "supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql"
     ]
-   },
-   {
-    "sha": "36de0a8",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(banco): fecha escrita livre em assinatura, rate_limit_logs e geo_access_logs (#915)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261207280000_assinatura_e_logs_sem_escrita_livre.sql",
-     "supabase/rollbacks/20261207280000_revert_assinatura_e_logs_sem_escrita_livre.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    18
+    17
    ],
    [
     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
@@ -153245,6 +153302,14 @@
    [
     "src/hooks/useFornecedores.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql",
+    1
    ],
    [
     "src/pages/admin/alertRunbooks.ts",
@@ -153280,14 +153345,6 @@
    ],
    [
     "supabase/migrations/20261207040000_trava_orcamento_no_update.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261207290000_numeracao_sequencial_atomica.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261209000000_remove_cron_expiracao_duplicado.sql",
     1
    ]
   ]
