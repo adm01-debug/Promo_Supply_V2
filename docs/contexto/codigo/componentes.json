@@ -1379,9 +1379,10 @@
     "PriceComparator"
    ],
    "export_default": null,
-   "linhas": 578,
+   "linhas": 758,
    "dominio": "components/compras",
    "hooks_locais": [
+    "useCatalogoPim",
     "useToast"
    ],
    "tabelas": [

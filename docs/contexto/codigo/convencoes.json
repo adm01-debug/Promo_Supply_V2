@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (419)",
+   "co-localizado (__tests__) (420)",
    "outro (60)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(compras): comparador de precos le o catalogo canonico do PIM (#1000)",
+   "docs(pendencias): prova que nenhuma branch claude/* perdeu trabalho (#1002)",
    "chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)",
    "fix(ci): guard de orfao deixa de contar arquivo de teste como importador (#999)",
-   "fix(ci): paridade ignora DDL escrita dentro de string literal (#998)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#986)",
-   "fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)"
+   "fix(ci): paridade ignora DDL escrita dentro de string literal (#998)"
   ]
  },
  "pr_template": null,

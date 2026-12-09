@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "70689f7a98294bb6376fb05e55527765909ff8b4",
+  "commit": "f061791fee21b20852fbfb80f7d29917af9b1be0",
   "branch": "main",
-  "data_commit": "2026-12-09T18:06:20-03:00",
+  "data_commit": "2026-12-09T19:50:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "f061791",
+    "data": "2026-12-09",
+    "assunto": "feat(compras): comparador de precos le o catalogo canonico do PIM (#1000)"
+   },
+   {
+    "sha": "0fdf58c",
+    "data": "2026-12-09",
+    "assunto": "docs(pendencias): prova que nenhuma branch claude/* perdeu trabalho (#1002)"
+   },
    {
     "sha": "70689f7",
     "data": "2026-12-09",
@@ -121,23 +131,13 @@
     "sha": "341ba6b",
     "data": "2026-12-08",
     "assunto": "fix(alertas): fecha drift do inventario SECURITY DEFINER e politica das FK de pai raiz (#978)"
-   },
-   {
-    "sha": "849dc82",
-    "data": "2026-12-08",
-    "assunto": "fix(telemetry): teste 401 repete em 503/504 de cold start (#977)"
-   },
-   {
-    "sha": "bf5a1aa",
-    "data": "2026-12-08",
-    "assunto": "chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)"
    }
   ],
-  "arquivos_mudados_7d": 717,
+  "arquivos_mudados_7d": 719,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 336
+    "mudancas": 338
    },
    {
     "pasta": "src/pages/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 93
+    "mudancas": 92
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 24
+    "mudancas": 22
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -222,15 +222,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
     "mudancas": 10
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 9
    },
    {
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2078,
-  "arquivos_codigo": 1308,
-  "linhas_codigo": 241703,
+  "arquivos_total": 2080,
+  "arquivos_codigo": 1309,
+  "linhas_codigo": 242053,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,10 +336,10 @@
   "tabelas": 154,
   "migrations": 481,
   "cron_jobs": 83,
-  "testes": 542,
+  "testes": 543,
   "workflows": 16,
   "scripts": 54,
-  "docs_md": 105
+  "docs_md": 106
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -443,8 +443,8 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 357,
-   "linhas": 63169
+   "arquivos": 358,
+   "linhas": 63519
   },
   "src/features": {
    "arquivos": 119,
@@ -637,6 +637,10 @@
    "linhas": 771
   },
   {
+   "arquivo": "src/components/compras/PriceComparator.tsx",
+   "linhas": 758
+  },
+  {
    "arquivo": "src/pages/cotacao/Cotacao.tsx",
    "linhas": 754
   },
@@ -663,14 +667,10 @@
   {
    "arquivo": "src/hooks/useApprovalWorkflow.ts",
    "linhas": 689
-  },
-  {
-   "arquivo": "supabase/functions/_shared/xbz_client.ts",
-   "linhas": 660
   }
  ],
  "qualidade": {
-  "any": 220,
+  "any": 228,
   "console_log": 104,
   "ts_ignore": 0,
   "eslint_disable": 1,

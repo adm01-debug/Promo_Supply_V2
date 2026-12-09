@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "70689f7a98294bb6376fb05e55527765909ff8b4",
+  "sha": "f061791fee21b20852fbfb80f7d29917af9b1be0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-09 21:30 UTC",
-  "files_total": 2079,
-  "code_files": 1897,
-  "code_lines": 299122,
+  "generated_at": "2026-12-09 23:01 UTC",
+  "files_total": 2081,
+  "code_files": 1898,
+  "code_lines": 299472,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "a7790a74333ae5a0",
+ "facts_hash": "0d7147dbedda148a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,8 +286,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 639,
+   ".tsx": 589,
    ".sql": 588,
-   ".tsx": 588,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -36812,7 +36812,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 396,
+  "components_count": 397,
   "hooks": [
    {
     "name": "useContacts",
@@ -38027,8 +38027,8 @@
   },
   {
    "module": "src/components",
-   "files": 357,
-   "lines": 63169,
+   "files": 358,
+   "lines": 63519,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -38119,7 +38119,7 @@
     "ProductSupplierManager.tsx: Fornecedores de um produto: SOMENTE LEITURA. O dialogo \"Vincular Fornecedor\" gravava `preco_custo` e `codigo_no_fornecedor` em `produto_fornecedores`, e a lixeira da linha apagava o vinculo -- as duas coisas contra `docs/agentes/catalogo-e-fornecedores.md:19` (\"compras escreve **nada** de produto\") …",
     "kpiSeries.ts: Regras puras da serie diaria de compras devolvida pela RPC get_dashboard_kpis (materialized view public.mv_dashboard_kpis, recalculada pelo cron job 19 as 04:20). numeric do Postgres chega como string no PostgREST quando passa da precisao do double, por isso todo valor passa por valorNumero antes de …",
     "supplierRiskInput.ts: Entrada da analise de risco de fornecedor (edge `ai-supplier-risk`): so dado real do pedido e do cadastro. Onde nao ha base, vai `null`/ausente, nunca um valor otimista.",
-    "dashboardInsightsCompliance.test.tsx: O card de \"Compliance de Fornecedores\" mostrava 98% fixo. Agora sai de supplier_documents: fornecedor ativo com documento pendente, rejeitado ou vencido nao conta como em dia."
+    "comparadorUsaCatalogoPim.test.tsx: PR 2.2 do plano de integracao PIM: o comparador de precos lia `produtos` e `produto_fornecedores` locais como se fossem o catalogo. O catalogo canonico e o PIM (Promo Gifts V4) e a tabela local tem 12 linhas residuais. O que este teste protege: 1. o produto escolhido vem do PIM, nao de `produtos` lo …"
    ],
    "deps": [
     "@dnd-kit/core",
@@ -48021,6 +48021,14 @@
    {
     "file": "src/components/compras/PendingApprovalsList.tsx",
     "text": "quando a solicitacao foi criada (ou a regra esta sem aprovador). Antes isso"
+   },
+   {
+    "file": "src/components/compras/PriceComparator.tsx",
+    "text": "apenas como mapa de vinculo, nao como fonte de catalogo."
+   },
+   {
+    "file": "src/components/compras/PriceComparator.tsx",
+    "text": "linhas residuais e nao pode ser uma segunda verdade sobre o mesmo produto."
    },
    {
     "file": "src/components/compras/ProductSupplierManager.tsx",
@@ -65139,7 +65147,7 @@
     "file": "src/components/compras/PriceComparator.tsx",
     "name": "PriceComparator",
     "params": "",
-    "body": "const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const { data: fornecedores = [] } = useQuery({ queryKey …"
+    "body": "const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const [pimProduto, setPimProduto] = useState<PimProduto …"
    },
    {
     "file": "src/components/compras/PriceHistoryModal.tsx",
@@ -68296,6 +68304,22 @@
    {
     "file": "src/components/compras/__tests__/comparadorEscolhaSemInventar.test.tsx",
     "name": "lista só motivos que valem para o vencedor, com os números dele"
+   },
+   {
+    "file": "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
+    "name": "PriceComparator - catalogo canonico vem do PIM"
+   },
+   {
+    "file": "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
+    "name": "lista o produto do PIM, nao o residuo de produtos local"
+   },
+   {
+    "file": "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
+    "name": "compara com o custo do catalogo e assume o fornecedor do PIM sem cadastro local"
+   },
+   {
+    "file": "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
+    "name": "com a ponte fora do ar, avisa e mantem a lista local"
    },
    {
     "file": "src/components/compras/__tests__/contractFornecedorId.test.tsx",
@@ -97095,10 +97119,6 @@
     "limit": "200"
    },
    {
-    "file": "src/components/compras/PriceComparator.tsx",
-    "limit": "100"
-   },
-   {
     "file": "src/components/compras/QualificationHistoryTimeline.tsx",
     "limit": "50"
    },
@@ -116375,7 +116395,7 @@
   },
   "src/components/compras/PriceComparator.tsx": {
    "path": "src/components/compras/PriceComparator.tsx",
-   "lines": 578,
+   "lines": 758,
    "exports": [
     "function PriceComparator"
    ],
@@ -116412,7 +116432,7 @@
      "status"
     ],
     "produtos": [
-     "categoria_id",
+     "codigo",
      "id",
      "nome"
     ],
@@ -116449,15 +116469,16 @@
      "kind": "filtra"
     }
    ],
+   "rule_comments": [
+    "apenas como mapa de vinculo, nao como fonte de catalogo.",
+    "linhas residuais e nao pode ser uma segunda verdade sobre o mesmo produto."
+   ],
    "calc_fns": [
     {
      "name": "PriceComparator",
      "params": "",
-     "body": "const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const { data: fornecedores = [] } = useQuery({ queryKey …"
+     "body": "const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const [pimProduto, setPimProduto] = useState<PimProduto …"
     }
-   ],
-   "pagination": [
-    "100"
    ]
   },
   "src/components/compras/PriceHistoryModal.tsx": {
@@ -117588,6 +117609,21 @@
     "ComparadorCotacoes - melhor pontuação",
     "mostra o card do vencedor sem ISO 9001, tempo de resposta histórico ou IA",
     "lista só motivos que valem para o vencedor, com os números dele"
+   ]
+  },
+  "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx": {
+   "path": "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
+   "lines": 170,
+   "is_test": true,
+   "rule_comments": [
+    "nao tem cadastro local (preco nao pode desaparecer por falta de cadastro);"
+   ],
+   "doc": "PR 2.2 do plano de integracao PIM: o comparador de precos lia `produtos` e `produto_fornecedores` locais como se fossem o catalogo. O catalogo canonico e o PIM (Promo Gifts V4) e a tabela local tem 12 linhas residuais. O que este teste protege: 1. o produto escolhido vem do PIM, nao de `produtos` lo …",
+   "tests": [
+    "PriceComparator - catalogo canonico vem do PIM",
+    "lista o produto do PIM, nao o residuo de produtos local",
+    "compara com o custo do catalogo e assume o fornecedor do PIM sem cadastro local",
+    "com a ponte fora do ar, avisa e mantem a lista local"
    ]
   },
   "src/components/compras/__tests__/contractFornecedorId.test.tsx": {
@@ -153085,10 +153121,30 @@
   }
  },
  "git": {
-  "sha": "70689f7a98294bb6376fb05e55527765909ff8b4",
+  "sha": "f061791fee21b20852fbfb80f7d29917af9b1be0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "f061791",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(compras): comparador de precos le o catalogo canonico do PIM (#1000)",
+    "files": [
+     "docs/pendencias/integracao-pim-promo-supply.md",
+     "src/components/compras/PriceComparator.tsx",
+     "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx"
+    ]
+   },
+   {
+    "sha": "0fdf58c",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): prova que nenhuma branch claude/* perdeu trabalho (#1002)",
+    "files": [
+     "docs/pendencias/branches-auditadas-2026-12-09.md"
+    ]
+   },
    {
     "sha": "70689f7",
     "date": "2026-12-09",
@@ -153429,34 +153485,12 @@
      "AGENTS.md",
      "supabase/migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql"
     ]
-   },
-   {
-    "sha": "0d46b80",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(fornecedores): edição traduz CNPJ ou código duplicado em vez de erro genérico (#973)",
-    "files": [
-     "src/hooks/__tests__/useFornecedores.unicidade.test.tsx",
-     "src/hooks/useFornecedores.ts"
-    ]
-   },
-   {
-    "sha": "ba3f4eb",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore(banco): remove 20 indices btree redundantes por prefixo (IDX-07) (#932)",
-    "files": [
-     "AGENTS.md",
-     "src/lib/__tests__/indicesRedundantesIdx07.test.ts",
-     "supabase/migrations/20261207370000_indices_redundantes.sql",
-     "supabase/rollbacks/20261207370000_revert_indices_redundantes.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    13
+    12
    ],
    [
     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
@@ -153503,6 +153537,22 @@
     2
    ],
    [
+    "docs/pendencias/integracao-pim-promo-supply.md",
+    1
+   ],
+   [
+    "src/components/compras/PriceComparator.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
+    1
+   ],
+   [
+    "docs/pendencias/branches-auditadas-2026-12-09.md",
+    1
+   ],
+   [
     "bun.lock",
     1
    ],
@@ -153516,22 +153566,6 @@
    ],
    [
     "scripts/ci/README.md",
-    1
-   ],
-   [
-    "scripts/ci/agents-docs-baseline.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/check-agents-md-integrity.mjs",
-    1
-   ],
-   [
-    "scripts/ci/check-lockfiles-sync.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/contagens-repo.mjs",
     1
    ]
   ]

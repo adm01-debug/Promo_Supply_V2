@@ -459,8 +459,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 114,
-   "testes": 72,
-   "linhas": 29390,
+   "testes": 73,
+   "linhas": 29570,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -5397,6 +5397,7 @@
    "componentes": 2,
    "hooks_locais": [
     "useAuth",
+    "useCatalogoPim",
     "useCategorias",
     "useEmpresaFilter",
     "useFeedback",
@@ -5419,6 +5420,7 @@
    "edges": [
     "ai-supplier-risk",
     "ai-supplier-suggestion",
+    "external-db-bridge",
     "telemetry"
    ],
    "tabelas": [

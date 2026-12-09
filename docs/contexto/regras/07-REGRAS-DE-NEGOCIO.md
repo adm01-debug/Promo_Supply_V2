@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `70689f7a98` · branch `main` · 2026-12-09 21:30 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f061791fee` · branch `main` · 2026-12-09 23:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1555,7 +1555,7 @@ _nenhum item encontrado_
   ```
 - **PriceComparator()** — `src/components/compras/PriceComparator.tsx`
   ```
-  const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const { data: fornecedores = [] } = useQuery({ queryKey …
+  const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const [pimProduto, setPimProduto] = useState<PimProduto …
   ```
 - **PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps)** — `src/components/compras/PriceHistoryModal.tsx`
   ```
@@ -2623,7 +2623,6 @@ _nenhum item encontrado_
 | 1 | `src/components/auditoria/SecurityDefinerPanel.tsx` |
 | 500 | `src/components/auditoria/SecurityDefinerPanel.tsx` |
 | 200 | `src/components/compras/DynamicApprovalMatrix.tsx` |
-| 100 | `src/components/compras/PriceComparator.tsx` |
 | 50 | `src/components/compras/QualificationHistoryTimeline.tsx` |
 | 20 | `src/components/compras/SourcingIntelligenceWidget.tsx` |
 | 100 | `src/components/compras/SupplierBonificationsPanel.tsx` |
@@ -3054,7 +3053,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `coordinator` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 
-## K. Testes como especificação (5295 testes em 474 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5299 testes em 475 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3358,7 +3357,7 @@ _nenhum item encontrado_
 | `src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx` | 5 | useAuth — so a falha do vinculo de empresa bloqueia as rotas · falha ao ler o papel degrada: papel nulo, sem bloquear todas as rotas · falha ao ler as empresas disponiveis nao bloqueia as rotas · falha ao ler o perfil bloqueia e diz que foi o perfil … |
 | `src/features/layout/__tests__/AppSidebar.a11y.test.tsx` | 5 | AppSidebar acessibilidade (UX-04 1/4) · sidebar recolhida: os links de modulo continuam com nome acessivel · sidebar recolhida: os dois controles do rodape tem nome · sidebar expandida: o nome visivel continua sendo o nome acessivel, sem aria-label … |
 | `src/features/layout/components/__tests__/CommandPalette.atalhos.test.tsx` | 5 | CommandPalette: atalhos e badges (etapa 044) · nao anuncia nenhum atalho ausente do registry de teclado · exibe a combinacao real do registry em cada item · le os badges do hook de contagens vivas, nao de literais … |
-| … +174 linhas — lista completa em `context.json` | | |
+| … +175 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3425,6 +3424,8 @@ _nenhum item encontrado_
 | Anexo que nao sobe nao pode passar em silencio: antes o erro ia so para o | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Workflows que entraram na fila sem etapa: a regra de alcada nao existia | `src/components/compras/PendingApprovalsList.tsx` |
 | quando a solicitacao foi criada (ou a regra esta sem aprovador). Antes isso | `src/components/compras/PendingApprovalsList.tsx` |
+| apenas como mapa de vinculo, nao como fonte de catalogo. | `src/components/compras/PriceComparator.tsx` |
+| linhas residuais e nao pode ser uma segunda verdade sobre o mesmo produto. | `src/components/compras/PriceComparator.tsx` |
 | * Fornecedores de um produto: SOMENTE LEITURA. | `src/components/compras/ProductSupplierManager.tsx` |
 | PRAZO (entrega <= previsao), nao "quantos ja chegaram". | `src/components/compras/PurchaseClimateWidget.tsx` |
 | O indicador "SLA" se chama "Taxa de entrega no prazo", mas o valor era | `src/components/compras/PurchaseClimateWidget.tsx` |
@@ -3701,6 +3702,4 @@ _nenhum item encontrado_
 | prazo (emissao -> previsao) ja foi consumido. Sem previsao nao ha medida - | `src/pages/pedidos/pedidosHelpers.ts` |
 | % do prazo ja consumido - 100 quando estourou, 0 quando nao da para medir. */ | `src/pages/pedidos/pedidosHelpers.ts` |
 | % do prazo consumido entre a emissao e a previsao; 0 quando nao da para medir. */ | `src/pages/pedidos/pedidosHelpers.ts` |
-| * A regra foi escrita em `src/components/compras/ReceivingModal.tsx`, um | `src/pages/recebimento/pedidoComplementar.ts` |
-| `cancelado` e apenas um status -- a linha continua na tabela. Sem este filtro, | `src/pages/recebimento/pedidoComplementar.ts` |
-| … +137 linhas — lista completa em `context.json` | |
+| … +139 linhas — lista completa em `context.json` | |

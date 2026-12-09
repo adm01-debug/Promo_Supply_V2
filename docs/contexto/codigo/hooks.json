@@ -1064,8 +1064,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
+    "src/components/compras/PriceComparator.tsx",
     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
     "src/hooks/usePersonalizacoesDoProduto.ts",
     "src/pages/catalogo-spot/useSpotCatalog.ts",

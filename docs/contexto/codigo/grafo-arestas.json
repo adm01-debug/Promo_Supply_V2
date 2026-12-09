@@ -661,6 +661,7 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/use-toast.ts",
+   "src/hooks/useCatalogoPim.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/janelaAnalitica.ts",
    "src/lib/logger.ts",
