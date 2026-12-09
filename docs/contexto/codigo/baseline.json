@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "00916dbae7cbb3a12e6adc5665489984152e73b1",
+  "commit": "6523c56ab79cbc73e8c055af87df7d3fcd8013b2",
   "branch": "main",
-  "data_commit": "2026-12-09T01:14:58Z",
+  "data_commit": "2026-12-09T01:15:17Z",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "6523c56",
+    "data": "2026-12-09",
+    "assunto": "ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)"
+   },
+   {
+    "sha": "d6537db",
+    "data": "2026-12-09",
+    "assunto": "ci: roda a suite de isolamento de RLS no pipeline, que existia e nunca executava (#866)"
+   },
    {
     "sha": "00916db",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "fd6f7f0",
     "data": "2026-12-07",
     "assunto": "fix(auth): record_failed_login so aceita service_role ou o proprio e-mail (#926)"
-   },
-   {
-    "sha": "2d31e28",
-    "data": "2026-12-07",
-    "assunto": "fix(banco): KPIs de pagamentos exigem papel de leitura de pagamentos (#927)"
-   },
-   {
-    "sha": "1cfe62f",
-    "data": "2026-12-07",
-    "assunto": "fix(banco): scan_blocking_locks e scan_temp_file_usage voltam a poder gravar alerta (#917)"
    }
   ],
-  "arquivos_mudados_7d": 753,
+  "arquivos_mudados_7d": 755,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 78
+    "mudancas": 76
    },
    {
     "pasta": "src/features/layout",
@@ -172,16 +172,16 @@
     "mudancas": 43
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 34
-   },
-   {
     "pasta": "src/pages/catalogo-xbz",
     "mudancas": 34
    },
    {
     "pasta": "src/pages/catalogo-spot",
     "mudancas": 33
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 32
    },
    {
     "pasta": "src/features/solicitacoes",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 78
+    "mudancas": 76
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 34
+    "mudancas": 32
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",

@@ -425,6 +425,7 @@
    "npm_scripts": [
     "lint",
     "test",
+    "test:rls",
     "typecheck"
    ],
    "secrets": [

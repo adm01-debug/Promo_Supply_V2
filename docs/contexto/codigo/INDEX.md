@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `00916dbae7cbb3a12e6adc5665489984152e73b1` (2026-12-09T01:14:58Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6523c56ab79cbc73e8c055af87df7d3fcd8013b2` (2026-12-09T01:15:17Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -340,8 +340,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (78)
-- docs/qa/05-PROGRESSO.md (34)
+- AGENTS.md (76)
+- docs/qa/05-PROGRESSO.md (32)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
@@ -426,6 +426,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `6523c56` ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)
+- 2026-12-09 `d6537db` ci: roda a suite de isolamento de RLS no pipeline, que existia e nunca executava (#866)
 - 2026-12-09 `00916db` chore(db): sincronizar types.ts com o banco [auto] (#964)
 - 2026-12-09 `e49ac0b` chore: inventario do estado real [auto] (#970)
 - 2026-12-08 `982354e` fix: chave primaria real das 3 tabelas na trilha do tenant zero (#985)
@@ -439,8 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `341ba6b` fix(alertas): fecha drift do inventario SECURITY DEFINER e politica das FK de pai raiz (#978)
 - 2026-12-08 `849dc82` fix(telemetry): teste 401 repete em 503/504 de cold start (#977)
 - 2026-12-08 `bf5a1aa` chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)
-- 2026-12-08 `1c35308` fix(spot): provisiona a credencial que religa a sincronizacao SPOT (#974)
-- 2026-12-08 `65ee9b1` feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "00916dbae7cbb3a12e6adc5665489984152e73b1",
+  "sha": "6523c56ab79cbc73e8c055af87df7d3fcd8013b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-09 01:37 UTC",
+  "generated_at": "2026-12-09 02:14 UTC",
   "files_total": 2059,
   "code_files": 1877,
   "code_lines": 296128,
@@ -152902,10 +152902,29 @@
   }
  },
  "git": {
-  "sha": "00916dbae7cbb3a12e6adc5665489984152e73b1",
+  "sha": "6523c56ab79cbc73e8c055af87df7d3fcd8013b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "6523c56",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)",
+    "files": [
+     ".github/workflows/deploy-edge-functions.yml"
+    ]
+   },
+   {
+    "sha": "d6537db",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "ci: roda a suite de isolamento de RLS no pipeline, que existia e nunca executava (#866)",
+    "files": [
+     ".github/workflows/main.yml",
+     "docs/pendencias/auditoria-consolidada-2026-12-05.md"
+    ]
+   },
    {
     "sha": "00916db",
     "date": "2026-12-09",
@@ -153237,38 +153256,12 @@
      "supabase/migrations/20261207260000_realtime_publica_tabelas_que_o_front_assina.sql",
      "supabase/rollbacks/20261207260000_revert_realtime_publica_tabelas_que_o_front_assina.sql"
     ]
-   },
-   {
-    "sha": "4a7effa",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore(banco): remove check_escalation orfa que trava aprovacoes (#890)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261207250000_remove_check_escalation_orfa.sql",
-     "supabase/rollbacks/20261207250000_restaura_check_escalation_orfa.sql"
-    ]
-   },
-   {
-    "sha": "383d2a3",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(saude-banco): painel de saude do banco para o admin (#886)",
-    "files": [
-     "AGENTS.md",
-     "src/pages/admin/DbHealthPanel.tsx",
-     "src/pages/admin/HealthDashboard.tsx",
-     "src/pages/admin/__tests__/dbHealthSnapshot.test.ts",
-     "src/pages/admin/dbHealthSnapshot.ts",
-     "supabase/migrations/20261207240000_saude_banco_admin_executa_snapshot.sql",
-     "supabase/rollbacks/20261207240000_revert_saude_banco_admin_executa_snapshot.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    20
+    18
    ],
    [
     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
@@ -153303,6 +153296,18 @@
     2
    ],
    [
+    ".github/workflows/deploy-edge-functions.yml",
+    1
+   ],
+   [
+    ".github/workflows/main.yml",
+    1
+   ],
+   [
+    "docs/pendencias/auditoria-consolidada-2026-12-05.md",
+    1
+   ],
+   [
     "src/integrations/supabase/types.ts",
     1
    ],
@@ -153332,18 +153337,6 @@
    ],
    [
     "supabase/migrations/20261206280000_dlq_de_aprovacao_no_banco.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261206280000_revert_dlq_no_banco.sql",
-    1
-   ],
-   [
-    "supabase/functions/telemetry/index.test.ts",
-    1
-   ],
-   [
-    "src/components/pagamentos/PagamentoScheduleModal.tsx",
     1
    ]
   ]

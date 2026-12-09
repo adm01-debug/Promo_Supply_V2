@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)",
+   "ci: roda a suite de isolamento de RLS no pipeline, que existia e nunca executava (#866)",
    "chore(db): sincronizar types.ts com o banco [auto] (#964)",
    "chore: inventario do estado real [auto] (#970)",
-   "fix: chave primaria real das 3 tabelas na trilha do tenant zero (#985)",
-   "feat(aprovacoes): função pura da alçada da solicitação de compra (DD-135) (#984)",
-   "fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)"
+   "fix: chave primaria real das 3 tabelas na trilha do tenant zero (#985)"
   ]
  },
  "pr_template": null,
