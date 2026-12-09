@@ -46,7 +46,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
-import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds } from "./solicitacoesHelpers";
+import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds, indicadoresDaLista } from "./solicitacoesHelpers";
 import { useNomesDeGestor } from "@/features/solicitacoes/hooks/useNomesDeGestor";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
@@ -228,16 +228,10 @@ const Solicitacoes = () => {
     erro: fluxosErro,
   } = useFluxosAprovacao(idsVisiveis);
 
-  const stats = useMemo(() => {
-    const pending = filteredSolicitacoes.filter(s => ['AGUARDANDO_COTACAO', 'EM_COTACAO'].includes(s.status)).length;
-    const totalValue = filteredSolicitacoes.reduce((acc, s) => acc + (s.valorTotal || 0), 0);
-
-    return {
-      total: filteredSolicitacoes.length,
-      pending: pending,
-      value: totalValue
-    };
-  }, [filteredSolicitacoes]);
+  // QA J1-24: a regra de escopo vive em `indicadoresDaLista` (solicitacoesHelpers),
+  // com teste proprio -- a tela so a consome.
+  const stats = useMemo(() => indicadoresDaLista(filteredSolicitacoes, totalCount), [filteredSolicitacoes, totalCount]);
+  const escopoDaPagina = stats.escopoDaPagina;
 
   const handleStatusChange = useCallback(async (id: string, newLegacyStatus: string) => {
     const dbStatus = mapLegacyStatusToDb(newLegacyStatus);
@@ -415,6 +409,7 @@ const Solicitacoes = () => {
               value={stats.pending}
               icon={BarChart3}
               delay={1}
+              subtitle={escopoDaPagina}
               urgent={stats.pending > 5 ? stats.pending : 0}
             />
             <ExecutiveMetricCard
@@ -423,6 +418,7 @@ const Solicitacoes = () => {
               icon={TrendingUp}
               format="currency"
               delay={2}
+              subtitle={escopoDaPagina}
             />
           </div>
 
