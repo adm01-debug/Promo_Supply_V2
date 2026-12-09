@@ -38,8 +38,14 @@ export const TIPOS = ['tabelas', 'views', 'matviews', 'funcoes', 'indices', 'tri
 // contava esses nomes como objetos declarados e gerava falso positivo.
 export function limparSql(sql) {
   let s = sql.replace(/\$([A-Za-z_][A-Za-z0-9_]*)?\$[\s\S]*?\$\1?\$/g, ' $BODY$ ');
-  s = s.replace(/\/\*[\s\S]*?\*\//g, ' ');
-  s = s.replace(/--[^\n]*/g, ' ');
+  // Comentario e string literal saem na MESMA passada, cada um no ponto em que
+  // aparece. Duas passadas separadas se estragam: o `'` de "-- nao use o don't"
+  // abriria uma string que engole o resto do arquivo, e o `--` de
+  // "COMMENT ... IS 'a -- b'" apagaria a aspa que fecha a string. MEDIDO: a
+  // baseline de tabelas legadas escreve o texto "... e o CREATE TABLE que
+  // faltava no repositorio" dentro de COMMENT ON, e o parser antigo cobrava do
+  // banco uma tabela chamada `que`.
+  s = s.replace(/'(?:[^']|'')*'|--[^\n]*|\/\*[\s\S]*?\*\//g, ' ');
   return s;
 }
 
