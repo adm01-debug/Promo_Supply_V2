@@ -124,7 +124,7 @@ const RUNBOOKS: Record<string, Runbook> = {
   stale_alerts: {
     title: "Alertas antigos sem tratamento (stale_alerts)",
     symptom:
-      "public.scan_stale_alerts() (SECURITY DEFINER) encontrou alertas abertos ha muito tempo e gravou um alerta HIGH sobre isso.",
+      "public.scan_stale_alerts() (SECURITY DEFINER) encontrou alertas abertos ha muito tempo e mantem um alerta HIGH por origem (tipo + severidade), atualizado a cada varredura desde a migration 20261209160000.",
     impact:
       "Esta familia e invisivel nas telas hoje: /admin/telemetria corta pelo .limit(50) sobre created_at desc (src/components/admin/telemetry/SystemAlertsView.tsx:30 - 73 alertas sao mais novos) e /admin/health filtra .is('resolved_at', null) (src/pages/admin/HealthDashboard.tsx:244-248). So abre por URL direta.",
     steps: [
