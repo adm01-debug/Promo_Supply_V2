@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `6523c56ab7` · branch `main` · 2026-12-09 02:14 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e02d275578` · branch `main` · 2026-12-09 02:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -113,14 +113,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `security_logs` | Only admins can insert security logs | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')` |
 | `approval_history` | Restricted approval history insert | INSERT | authenticated | permissive |  | `auth.uid() = usuario_id OR public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')` |
 | `approval_history` | Role-restricted approval history select | SELECT | authenticated | permissive | `auth.uid() = usuario_id OR public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')` |  |
-| `qualification_history` | Role-restricted qualification history insert | INSERT | authenticated | permissive |  | `(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')) AND performed_by = auth.uid()` |
 | `contract_items` | Role-restricted contract items select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')` |  |
 | `contract_penalties` | Role-restricted contract penalties select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')` |  |
 | `contract_documents` | Role-restricted contract documents select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')` |  |
 | `approval_rules` | Role-restricted approval rules select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')` |  |
-| `supplier_qualification_scores` | Role-restricted qualification scores select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'finance')` |  |
 | `receiving_checklists` | Role-restricted checklists select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'finance')` |  |
-| `qualification_history` | Role-restricted qualification history select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer')` |  |
 | `supplier_bonifications` | Role-restricted bonifications select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance') OR public.has_role(auth.uid(), 'buyer')` |  |
 | `penalty_escalation_config` | Role-restricted escalation config select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')` |  |
 | `devolucoes` | Buyers coordinators admins can manage returns | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role)` | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role)` |
@@ -194,9 +191,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `system_alerts` | Users view tenant alerts via verified mapping | SELECT | authenticated | permissive | `(tenant_id IS NOT NULL AND public.tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL AND public.has_role(auth.uid(), 'admin'::app_role))` |  |
 | `permissions` | Admins can view permissions | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
 | `role_permissions` | Admins can view role permissions | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
-| `qualification_requirements` | Procurement roles can view qualification requirements | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) OR public.has_role(auth.uid(), 'buyer'::app_role)` |  |
 | `allowed_countries` | Admins can view allowed countries | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
-| `blocked_countries` | Admins can view blocked countries | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
 | `pedido_itens` | tenant_isolation | ALL | authenticated | permissive | `tenant_id = public.current_tenant_id()` | `tenant_id = public.current_tenant_id()` |
 | `notifications` | Users can manage own notifications | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
 | `cron_heartbeats` | Service role manages cron heartbeats | ALL | service_role | permissive | `true` | `true` |
@@ -215,9 +210,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `produtos` | Admin coordinator can manage produtos | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` |
 | `produtos` | Buyers coordinators admins can manage products | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role))` |
 | `categorias` | Tenant users can view categories | SELECT | authenticated | permissive | `tenant_in_my_group(tenant_id)` |  |
-| `supplier_documents` | Admin coordinator buyer can manage supplier documents | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role))` |
-| `supplier_documents` | Role-restricted supplier document select | SELECT | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role))` |  |
-| `supplier_qualification_scores` | Admins and coordinators can manage qualification scores | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` |
 | `xbz_credentials` | xbz_credentials_admin_manage | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id) AND public.has_role(auth.uid(), 'admin'::app_role)` | `public.tenant_in_my_group(tenant_id) AND public.has_role(auth.uid(), 'admin'::app_role)` |
 | `xbz_pedidos` | xbz_pedidos_group_read | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
 | `xbz_pedido_status_history` | xbz_status_history_group_read | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
@@ -256,8 +248,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `receiving_checklists` | tenant_isolation_receiving_checklists | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `spend_forecasts` | tenant_isolation_spend_forecasts | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `supplier_bonifications` | tenant_isolation_supplier_bonifications | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
-| `supplier_documents` | tenant_isolation_supplier_documents | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
-| `supplier_qualification_scores` | tenant_isolation_supplier_qualification_scores | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `contracts` | buyer_le_contracts | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer'::app_role)` |  |
 | `contract_items` | buyer_le_contract_items | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer'::app_role)` |  |
 | `contract_documents` | buyer_le_contract_documents | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer'::app_role)` |  |
@@ -298,7 +288,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `integration_outbox` | outbox_authenticated_enqueue | INSERT | authenticated | permissive |  | `created_by = auth.uid() AND (public.tenant_in_my_group(tenant_id) OR tenant_id IS NULL)` |
 | `user_tenants` | user_tenants_sem_insert_cliente | INSERT | anon, authenticated | permissive |  | `false` |
 | `user_tenants` | user_tenants_sem_delete_cliente | DELETE | anon, authenticated | permissive | `false` |  |
-| `approval_workflows` | approval_workflows_manage_tenant | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p.user_id = auth.uid() )` | `public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p.user_id = auth.uid() )` |
 | `approval_workflows` | Admins and coordinators can delete workflows | DELETE | authenticated | permissive | `(has_role(auth.uid(), 'admin'::public.app_role) OR has_role(auth.uid(), 'coordinator'::public.app_role)) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p.user_id = auth.uid() )` |  |
 | `signature_requests` | tenant_isolation_signature_requests | ALL | public | restrictive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | `signature_records` | tenant_isolation_signature_records | ALL | public | restrictive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
@@ -351,6 +340,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `cron_heartbeats` | Authenticated users can read cron heartbeats | SELECT | authenticated | permissive | `true` |  |
 | `entity_versions` | Authenticated can view versions | SELECT | authenticated | permissive | `true` |  |
 | `entity_versions` | Authenticated can insert versions | INSERT | authenticated | permissive |  | `(changed_by IS NULL) OR (auth.uid() = changed_by)` |
+| `approval_workflows` | approval_workflows_manage_tenant | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p.user_id = auth.uid() )` | `public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p.user_id = auth.uid() )` |
 | `signature_requests` | assinatura_cria_solicitacao | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND requested_by = auth.uid()` |
 | `signature_requests` | assinatura_atualiza_solicitacao | UPDATE | public | permissive | `auth.uid() IS NOT NULL` | `auth.uid() IS NOT NULL` |
 | `signature_records` | assinatura_insere_registro | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND signed_by = auth.uid()` |
@@ -772,12 +762,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | z_audit_logs_append_only | BEFORE UPDATE OR DELETE | `audit_logs` | `audit_logs_bloquear_alteracao` |  |
 | z_audit_logs_no_truncate | BEFORE TRUNCATE | `audit_logs` | `audit_logs_bloquear_truncate` |  |
 | trg_workflow_approved_promotes_solicitacao | AFTER UPDATE OF STATUS | `approval_workflows` | `auto_transition_solicitacao_on_workflow_approved` | `NEW.status = 'approved'` |
-| trg_assign_numero_solicitacao | BEFORE INSERT | `solicitacoes` | `assign_numero_solicitacao` |  |
 | a1_guard_licitacao_lance | BEFORE INSERT OR UPDATE OR DELETE | `licitacao_lances` | `guard_licitacao_lance` |  |
 | b0_recalcular_ao_informar_valor | BEFORE UPDATE OF VALOR_ESTIMADO | `solicitacoes` | `recalcular_solicitacao_ao_informar_valor` |  |
 | trg_xbz_pedidos_sync_heartbeat | AFTER UPDATE OF LAST_SYNCED_AT | `xbz_pedidos` | `xbz_watchdog_resolve_por_tenant` |  |
 | trg_system_alerts_message | BEFORE INSERT | `system_alerts` | `tg_system_alerts_preenche_message` |  |
-| guard_solicitacao_exige_orcamento | BEFORE INSERT | `solicitacoes` | `guard_solicitacao_exige_orcamento` |  |
 | trg_tenants_xbz_last_sync | AFTER UPDATE OF XBZ_LAST_SYNC_AT | `tenants` | `xbz_watchdog_resolve_por_tenant_tenant` |  |
 | trg_signature_requests_touch | BEFORE UPDATE | `signature_requests` | `signature_requests_touch` |  |
 | trg_account_lockouts_set_updated_at | BEFORE UPDATE | `account_lockouts` | `update_updated_at_column` |  |
@@ -787,19 +775,18 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_geo_settings_set_updated_at | BEFORE UPDATE | `geo_settings` | `update_updated_at_column` |  |
 | trg_organizations_set_updated_at | BEFORE UPDATE | `organizations` | `update_updated_at_column` |  |
 | trg_penalty_escalation_config_set_updated_at | BEFORE UPDATE | `penalty_escalation_config` | `update_updated_at_column` |  |
-| trg_qualification_requirements_set_updated_at | BEFORE UPDATE | `qualification_requirements` | `update_updated_at_column` |  |
 | trg_sourcing_events_set_updated_at | BEFORE UPDATE | `sourcing_events` | `update_updated_at_column` |  |
 | trg_sourcing_pipeline_set_updated_at | BEFORE UPDATE | `sourcing_pipeline` | `update_updated_at_column` |  |
 | trg_sourcing_responses_set_updated_at | BEFORE UPDATE | `sourcing_responses` | `update_updated_at_column` |  |
 | trg_spot_pedidos_set_updated_at | BEFORE UPDATE | `spot_pedidos` | `update_updated_at_column` |  |
 | trg_supplier_bonifications_set_updated_at | BEFORE UPDATE | `supplier_bonifications` | `update_updated_at_column` |  |
-| trg_supplier_documents_set_updated_at | BEFORE UPDATE | `supplier_documents` | `update_updated_at_column` |  |
-| trg_supplier_qualification_scores_set_updated_at | BEFORE UPDATE | `supplier_qualification_scores` | `update_updated_at_column` |  |
 | trg_workflow_instances_set_updated_at | BEFORE UPDATE | `workflow_instances` | `update_updated_at_column` |  |
 | trg_workflow_templates_set_updated_at | BEFORE UPDATE | `workflow_templates` | `update_updated_at_column` |  |
 | a0_guard_pagamento_supply_so_pede | BEFORE INSERT OR UPDATE OR DELETE | `pagamentos` | `guard_pagamento_supply_so_pede` |  |
 | trg_validate_solicitacao_status | BEFORE UPDATE | `solicitacoes` | `validate_solicitacao_status_transition` |  |
 | trg_recalculate_qualification_score | AFTER INSERT OR UPDATE | `supplier_documents` | `trigger_recalculate_qualification_score` |  |
+| guard_solicitacao_exige_orcamento | BEFORE INSERT | `solicitacoes` | `guard_solicitacao_exige_orcamento` |  |
+| trg_assign_numero_solicitacao | BEFORE INSERT | `solicitacoes` | `assign_numero_solicitacao` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -807,8 +794,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 |---|---|---|
 | `validate_solicitacao_status_transition` | Transição de status inválida: % → % | `supabase/migrations/20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql` |
 | `count_legacy_storage_urls` | Forbidden: admin only | `supabase/migrations/20260619192533_d21a4e4f-4249-4d39-9182-edb3f6ed11ce.sql` |
-| `generate_sequential_number` | invalid table_name: % | `supabase/migrations/20260711192326_2436defe-a226-44fc-8966-5ba2ecdce7dc.sql` |
-| `generate_sequential_number` | invalid prefix | `supabase/migrations/20260711192326_2436defe-a226-44fc-8966-5ba2ecdce7dc.sql` |
 | `get_db_health_snapshot` | access denied: admin role required | `supabase/migrations/20260713110420_3e5900b4-7895-405f-8107-826f60c20a6a.sql` |
 | `tg_fornecedores_validate_cnpj` | new row for relation "fornecedores" violates check constraint "fornecedores_cnpj_valid" | `supabase/migrations/20261113123212_fornecedores_cnpj_valida_so_no_cadastro.sql` |
 | `guard_profile_org_change` | Usuário sem vínculo com o tenant % | `supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql` |
@@ -877,6 +862,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_pedidos_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
 | `get_solicitacoes_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
 | `get_fornecedores_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
+| `guard_workflow_status_legitimo` | A solicitacao de um fluxo de aprovacao nao pode ser trocada | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
+| `guard_workflow_status_legitimo` | O valor de um fluxo de aprovacao nao pode ser alterado (mudaria a alcada aplicada) | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
+| `guard_workflow_status_legitimo` | Fluxo nao pode ser aprovado: ainda ha % etapa(s) pendente(s) | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
+| `guard_workflow_status_legitimo` | Fluxo nao pode ser aprovado: ha % etapa(s) rejeitada(s) | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
+| `guard_workflow_status_legitimo` | Fluxo nao pode ser rejeitado: nenhuma etapa foi rejeitada | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
+| `generate_sequential_number` | invalid table_name: % | `supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql` |
+| `generate_sequential_number` | invalid prefix | `supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql` |
 | `get_pagamentos_kpis` | forbidden | `supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql` |
 | `record_failed_login` | e-mail invalido | `supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql` |
 | `resolve_alert` | auth required | `supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql` |
@@ -2881,7 +2873,6 @@ _nenhum item encontrado_
 | A interpretação do texto não retornou campos preenchíveis | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Erro ao criar solicitação:  | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Informe um valor maior que zero. | `src/components/compras/NovaSolicitacaoModal.tsx` |
-| Não foi possível gravar o valor. Tente novamente. | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Não foi possível interpretar o texto da solicitação. | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Você precisa estar logado em uma organização | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Erro ao criar regra | `src/components/compras/PenaltyEscalationConfigPanel.tsx` |
@@ -3028,7 +3019,8 @@ _nenhum item encontrado_
 | Não foi possível atualizar a categoria:  | `src/hooks/useCategorias.ts` |
 | Não foi possível conferir o uso da categoria. Exclusão cancelada. | `src/hooks/useCategorias.ts` |
 | Não foi possível criar a categoria:  | `src/hooks/useCategorias.ts` |
-| … +465 linhas — lista completa em `context.json` | |
+| Não foi possível excluir a categoria. Se ela já foi usada, arquive em vez de excluir. | `src/hooks/useCategorias.ts` |
+| … +464 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3062,7 +3054,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `coordinator` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 
-## K. Testes como especificação (5289 testes em 473 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5295 testes em 474 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3312,6 +3304,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/formulariosRotulos2.test.tsx` | 6 | Campos de formulario com nome acessivel (etapa 238) · o modal de rejeicao associa o rotulo ao motivo · o modal de detalhes associa o rotulo ao comentario · o cadastro de fornecedor nomeia os campos, inclusive os dois selects e os ramos … |
 | `src/components/compras/__tests__/fornecedorModalRamos.test.tsx` | 6 | FornecedorModal — ramos de atuacao · adiciona um ramo pelo menu e mostra a etiqueta · remover e readicionar o MESMO ramo volta a funcionar (era o defeito) · o ramo ja adicionado sai da lista de opcoes … |
 | `src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx` | 6 | KanbanBoard — entrega só pelo Recebimento · não grava nada quando o card é arrastado para a coluna de entrega · marca a coluna como somente leitura na interface · continua gravando nas outras colunas … |
+| `src/components/compras/__tests__/orcamentoTravaNoUpdate.test.ts` | 6 | mensagemDeFalhaAoGravarValor · mostra o motivo do saldo quando o gatilho recusa com P0001 · aceita o erro vindo do PostgrestError (objeto, nao Error) · cai no texto genérico para falha que nao e de orcamento … |
 | `src/components/compras/__tests__/pendingApprovalsEstados.test.tsx` | 6 | PendingApprovalsList - falha e carga nao viram  · mostra o erro da consulta em vez de  · o botao de nova tentativa refaz as duas buscas da tela · enquanto carrega, nao afirma que nao ha nada pendente … |
 | `src/components/compras/__tests__/solicitacaoCardBotoesDestino.test.tsx` | 6 | SolicitacaoCard - todo botao de acao leva a um destino · ENTREGUE: View Details e um link para /pedidos com a solicitacao · FORNECEDOR_SELECIONADO: View abre a cotacao da solicitacao · AGUARDANDO_PAGAMENTO: View abre a cotacao da solicitacao … |
 | `src/components/fornecedores/__tests__/CategoriasDialog.test.tsx` | 6 | CategoriasDialog · cria categoria pelo formulario e limpa o campo · renomeia pela linha (Enter grava) · arquivada aparece marcada e o botao oferece reativar; ativa oferece arquivar … |
@@ -3365,8 +3358,7 @@ _nenhum item encontrado_
 | `src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx` | 5 | useAuth — so a falha do vinculo de empresa bloqueia as rotas · falha ao ler o papel degrada: papel nulo, sem bloquear todas as rotas · falha ao ler as empresas disponiveis nao bloqueia as rotas · falha ao ler o perfil bloqueia e diz que foi o perfil … |
 | `src/features/layout/__tests__/AppSidebar.a11y.test.tsx` | 5 | AppSidebar acessibilidade (UX-04 1/4) · sidebar recolhida: os links de modulo continuam com nome acessivel · sidebar recolhida: os dois controles do rodape tem nome · sidebar expandida: o nome visivel continua sendo o nome acessivel, sem aria-label … |
 | `src/features/layout/components/__tests__/CommandPalette.atalhos.test.tsx` | 5 | CommandPalette: atalhos e badges (etapa 044) · nao anuncia nenhum atalho ausente do registry de teclado · exibe a combinacao real do registry em cada item · le os badges do hook de contagens vivas, nao de literais … |
-| `src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx` | 5 | ChatArea — menu do contato navega de verdade · ChatArea — acao de ligar usa o telefone cadastrado · sem telefone, o botao fica desabilitado · com telefone, o botao habilita e anuncia o numero … |
-| … +173 linhas — lista completa em `context.json` | | |
+| … +174 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

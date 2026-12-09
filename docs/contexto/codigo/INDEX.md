@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6523c56ab79cbc73e8c055af87df7d3fcd8013b2` (2026-12-09T01:15:17Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e02d2755782027db4249069719c6e0c9326acfcf` (2026-12-09T02:28:35Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1227), SQL (571), Markdown (105), JavaScript (75), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1228), SQL (580), Markdown (105), JavaScript (75), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2058 |
-| arquivos_codigo | 1305 |
-| linhas_codigo | 241193 |
+| arquivos_total | 2068 |
+| arquivos_codigo | 1306 |
+| linhas_codigo | 241268 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 108 |
 | edge_functions | 43 |
 | tabelas | 154 |
-| migrations | 472 |
+| migrations | 477 |
 | cron_jobs | 83 |
-| testes | 540 |
+| testes | 541 |
 | workflows | 16 |
 | scripts | 53 |
 | docs_md | 105 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (223), src/pages (104), src/features (33)
 - hooks: src/hooks (74), src/features (15), src/components (11)
 - servicos_logica: src/lib (46), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (418), outro (59), co-localizado (*.test) (52)
+- testes: co-localizado (__tests__) (419), outro (59), co-localizado (*.test) (52)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
@@ -341,7 +341,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - AGENTS.md (76)
-- docs/qa/05-PROGRESSO.md (32)
+- docs/qa/05-PROGRESSO.md (31)
 - src/integrations/supabase/types.ts (18)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (12)
@@ -426,6 +426,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `e02d275` Resgate: integra 5 PRs travadas por conflito (#867, #872, #873, #916, #972) (#987)
 - 2026-12-09 `6523c56` ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)
 - 2026-12-09 `d6537db` ci: roda a suite de isolamento de RLS no pipeline, que existia e nunca executava (#866)
 - 2026-12-09 `00916db` chore(db): sincronizar types.ts com o banco [auto] (#964)
@@ -440,7 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `d6b148d` chore(banco): workflow_dlq entra no repo — a tabela existe em producao sem migration (#971)
 - 2026-12-08 `341ba6b` fix(alertas): fecha drift do inventario SECURITY DEFINER e politica das FK de pai raiz (#978)
 - 2026-12-08 `849dc82` fix(telemetry): teste 401 repete em 503/504 de cold start (#977)
-- 2026-12-08 `bf5a1aa` chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

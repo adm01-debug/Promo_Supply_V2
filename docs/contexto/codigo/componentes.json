@@ -1261,7 +1261,7 @@
     "NovaSolicitacaoModal"
    ],
    "export_default": null,
-   "linhas": 727,
+   "linhas": 747,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",

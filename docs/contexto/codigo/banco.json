@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 472,
+ "migrations": 477,
  "seeds": [],
  "avisos": [
-  "73 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "77 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -174,6 +174,7 @@
   "aprovador_pode_decidir_etapa",
   "archive_audit_logs_older_than",
   "archive_telemetry_logs_older_than",
+  "assign_numero_sequencial",
   "assign_numero_solicitacao",
   "assinar_documento",
   "audit_log_conteudo_canonico",
@@ -959,6 +960,13 @@
    "funcao": "fill_tenant_id_from_profile"
   },
   {
+   "nome": "trg_assign_numero_sequencial",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "public",
+   "funcao": "assign_numero_sequencial"
+  },
+  {
    "nome": "update_punchout_catalogs_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1052,7 +1060,7 @@
   {
    "nome": "guard_solicitacao_exige_orcamento",
    "quando": "before",
-   "evento": "insert",
+   "evento": "insert or update",
    "tabela": "solicitacoes",
    "funcao": "guard_solicitacao_exige_orcamento"
   },
@@ -1062,13 +1070,6 @@
    "evento": "update",
    "tabela": "solicitacoes",
    "funcao": "update_updated_at"
-  },
-  {
-   "nome": "trg_assign_numero_solicitacao",
-   "quando": "before",
-   "evento": "insert",
-   "tabela": "solicitacoes",
-   "funcao": "assign_numero_solicitacao"
   },
   {
    "nome": "trg_auto_approve_low_value",
@@ -3498,6 +3499,18 @@
      "tipo": "permissive"
     },
     {
+     "nome": "approval_workflows_insert_solicitacao_propria",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "approval_workflows_update_envolvido",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Role-restricted workflow access",
      "comando": "select",
      "para": "authenticated",
@@ -4032,8 +4045,58 @@
    "nao_usada": true
   },
   "blocked_countries": {
-   "colunas": {},
-   "rls": false,
+   "colunas": {
+    "blocked_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "blocked_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "country_code": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "country_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
    "policies": [
     {
      "nome": "Admins can view blocked countries",
@@ -4050,7 +4113,7 @@
     }
    ],
    "fks": [],
-   "criada_em": null,
+   "criada_em": "20260108000000_baseline_tabelas_legadas_sem_create.sql",
    "colunas_types": {
     "blocked_at": "string",
     "blocked_by": "string | null",
@@ -4059,6 +4122,10 @@
     "id": "string",
     "is_active": "boolean",
     "reason": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -9798,8 +9865,65 @@
    "nao_usada": false
   },
   "geo_access_logs": {
-   "colunas": {},
-   "rls": false,
+   "colunas": {
+    "blocked": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "country_code": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "country_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "endpoint": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ip_address": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_agent": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
    "policies": [],
    "indices": [
     {
@@ -9809,7 +9933,7 @@
     }
    ],
    "fks": [],
-   "criada_em": null,
+   "criada_em": "20260108000000_baseline_tabelas_legadas_sem_create.sql",
    "colunas_types": {
     "blocked": "boolean",
     "country_code": "string | null",
@@ -9819,6 +9943,10 @@
     "id": "string",
     "ip_address": "string",
     "user_agent": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -13873,7 +14001,8 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
-    "a_fill_tenant_id"
+    "a_fill_tenant_id",
+    "trg_assign_numero_sequencial"
    ],
    "sem_rls": false,
    "nao_usada": true
@@ -14281,8 +14410,65 @@
    "nao_usada": false
   },
   "qualification_history": {
-   "colunas": {},
-   "rls": false,
+   "colunas": {
+    "action_type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "description": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fornecedor_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "fornecedores"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "new_value": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "old_value": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "performed_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
    "policies": [
     {
      "nome": "Role-restricted qualification history insert",
@@ -14315,8 +14501,10 @@
      "unico": false
     }
    ],
-   "fks": [],
-   "criada_em": null,
+   "fks": [
+    "fornecedor_id->fornecedores"
+   ],
+   "criada_em": "20260108000000_baseline_tabelas_legadas_sem_create.sql",
    "colunas_types": {
     "action_type": "string",
     "created_at": "string",
@@ -14327,6 +14515,10 @@
     "old_value": "string | null",
     "performed_by": "string | null"
    },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
@@ -14334,8 +14526,86 @@
    "nao_usada": false
   },
   "qualification_requirements": {
-   "colunas": {},
-   "rls": false,
+   "colunas": {
+    "applies_to_types": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "category": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'geral'",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "description": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "is_mandatory": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "validity_days": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "weight": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "10",
+     "ref": null
+    }
+   },
+   "rls": true,
    "policies": [
     {
      "nome": "Procurement roles can view qualification requirements",
@@ -14346,7 +14616,7 @@
    ],
    "indices": [],
    "fks": [],
-   "criada_em": null,
+   "criada_em": "20260108000000_baseline_tabelas_legadas_sem_create.sql",
    "colunas_types": {
     "applies_to_types": "string[] | null",
     "category": "string",
@@ -14359,6 +14629,10 @@
     "updated_at": "string",
     "validity_days": "number | null",
     "weight": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -16733,7 +17007,6 @@
     "b0_recalcular_ao_informar_valor",
     "guard_solicitacao_exige_orcamento",
     "solicitacoes_updated_at",
-    "trg_assign_numero_solicitacao",
     "trg_auto_approve_low_value",
     "trg_update_budget_on_solicitacao",
     "trg_update_solicitacoes_updated_at",
@@ -19361,8 +19634,128 @@
    "nao_usada": false
   },
   "supplier_documents": {
-   "colunas": {},
-   "rls": false,
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "expiry_date": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "file_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "file_size": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "file_type": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "file_url": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fornecedor_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "fornecedores"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "issue_date": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "rejection_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "requirement_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "qualification_requirements"
+    },
+    "reviewed_at": {
+     "tipo": "timestamp with time zone",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reviewed_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pending'",
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "uploaded_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
    "policies": [
     {
      "nome": "Admin coordinator buyer can manage supplier documents",
@@ -19390,8 +19783,11 @@
      "unico": false
     }
    ],
-   "fks": [],
-   "criada_em": null,
+   "fks": [
+    "fornecedor_id->fornecedores",
+    "requirement_id->qualification_requirements"
+   ],
+   "criada_em": "20260108000000_baseline_tabelas_legadas_sem_create.sql",
    "colunas_types": {
     "created_at": "string",
     "expiry_date": "string | null",
@@ -19411,6 +19807,10 @@
     "updated_at": "string",
     "uploaded_by": "string | null"
    },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
@@ -19421,8 +19821,142 @@
    "nao_usada": false
   },
   "supplier_qualification_scores": {
-   "colunas": {},
-   "rls": false,
+   "colunas": {
+    "blocked_at": {
+     "tipo": "timestamp with time zone",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "blocked_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "blocked_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "compliance_score": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "document_score": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "documents_approved": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "documents_expired": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "documents_pending": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "documents_rejected": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "expiry_score": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "fornecedor_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "fornecedores"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "last_calculated_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "next_expiry_date": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "overall_score": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "qualification_status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pending'",
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
    "policies": [
     {
      "nome": "Admins and coordinators can manage qualification scores",
@@ -19444,8 +19978,10 @@
     }
    ],
    "indices": [],
-   "fks": [],
-   "criada_em": null,
+   "fks": [
+    "fornecedor_id->fornecedores"
+   ],
+   "criada_em": "20260108000000_baseline_tabelas_legadas_sem_create.sql",
    "colunas_types": {
     "blocked_at": "string | null",
     "blocked_by": "string | null",
@@ -19466,6 +20002,10 @@
     "qualification_status": "string",
     "tenant_id": "string",
     "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
    },
    "usada_no_front": 3,
    "usada_em_edges": [],

@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (418)",
+   "co-localizado (__tests__) (419)",
    "outro (59)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Resgate: integra 5 PRs travadas por conflito (#867, #872, #873, #916, #972) (#987)",
    "ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)",
    "ci: roda a suite de isolamento de RLS no pipeline, que existia e nunca executava (#866)",
    "chore(db): sincronizar types.ts com o banco [auto] (#964)",
-   "chore: inventario do estado real [auto] (#970)",
-   "fix: chave primaria real das 3 tabelas na trilha do tenant zero (#985)"
+   "chore: inventario do estado real [auto] (#970)"
   ]
  },
  "pr_template": null,
