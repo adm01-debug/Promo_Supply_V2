@@ -486,6 +486,37 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/guards.yml, .github/workflows/main.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-9523a2beb286dd9b",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/contagens-repo.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/contagens-repo.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referencias literais: package.json:scripts (contagens), scripts/ci/check-agents-md-integrity.mjs (SCRIPT_CONTAGENS). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-ff999878fc441f7b",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/contagens-repo.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/contagens-repo.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referencias literais: .github/workflows/guards.yml (glob scripts/ci/*.unit.mjs). O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-d2b586a3b36deff3",
       "kind": "legacy",
       "files": [

@@ -125,6 +125,22 @@ export function migrationsAfirmadas(agents) {
   return m ? Number.parseInt(m[1], 10) : null;
 }
 
+// Numero de contagem escrito a mao no manual apodrece E colide. Medido em 09/12/2026: as 6
+// PRs em conflito do repositorio (#972, #916, #873, #872, #918, #867) tinham o AGENTS.md
+// como UNICO arquivo em conflito (`git merge-tree --write-tree --name-only`, 6 de 6), porque
+// este guard obrigava toda PR de migration a reescrever a MESMA linha; e, mesmo com a
+// obrigacao, duas das tres contagens de padrao perigoso ja estavam velhas (o manual dizia
+// 106 `CREATE TABLE` sem `IF NOT EXISTS`, eram 115; 90 `DELETE FROM`, eram 96).
+// Agora o manual pode DELEGAR a contagem a `scripts/ci/contagens-repo.mjs`, que mede na
+// hora: sem numero versionado nao ha colisao nem podridao. Se ainda escrever o numero, ele
+// continua sendo cobrado contra o checkout, igual a antes -- afirmacao de fato nao afrouxa.
+export const SCRIPT_CONTAGENS = 'scripts/ci/contagens-repo.mjs';
+
+/** AGENTS.md delega a contagem ao script em vez de escrever o numero a mao? */
+export function delegaContagem(agents) {
+  return agents.includes(SCRIPT_CONTAGENS);
+}
+
 /** Linha de um doc que afirma nao haver protecao em `main`, ou null. */
 export function linhaQueNegaProtecao(texto) {
   return (
@@ -137,12 +153,13 @@ export function linhaQueNegaProtecao(texto) {
 /** Problemas entre o que os docs afirmam e o que este checkout tem; vazio quando bate. */
 export function problemasDeFatos({ agents, docCi, workflows, migrations, conteudosDeWorkflow = {}, toolchain = null }) {
   const problemas = [];
+  const delega = delegaContagem(agents);
   const declarado = workflowsAfirmados(agents);
-  if (declarado === null) {
+  if (declarado === null && !delega) {
     problemas.push(
-      `${AGENTS}: nao declara o numero de workflows (esperado: "Sao **${workflows.length}** workflows").`,
+      `${AGENTS}: nao declara o numero de workflows nem delega a contagem a ${SCRIPT_CONTAGENS} (esperado: "Sao **${workflows.length}** workflows", ou citar o script).`,
     );
-  } else if (declarado !== workflows.length) {
+  } else if (declarado !== null && declarado !== workflows.length) {
     problemas.push(
       `${AGENTS}: afirma ${declarado} workflows, mas ${WORKFLOWS_DIR} tem ${workflows.length} (${workflows.join(', ')}).`,
     );
@@ -166,9 +183,11 @@ export function problemasDeFatos({ agents, docCi, workflows, migrations, conteud
     );
   }
   const migracoes = migrationsAfirmadas(agents);
-  if (migracoes === null) {
-    problemas.push(`${AGENTS}: nao declara o numero de migrations (esperado: "${migrations.length} migrations hoje").`);
-  } else if (migracoes !== migrations.length) {
+  if (migracoes === null && !delega) {
+    problemas.push(
+      `${AGENTS}: nao declara o numero de migrations nem delega a contagem a ${SCRIPT_CONTAGENS} (esperado: "${migrations.length} migrations hoje", ou citar o script).`,
+    );
+  } else if (migracoes !== null && migracoes !== migrations.length) {
     problemas.push(`${AGENTS}: afirma ${migracoes} migrations, mas ${MIGRATIONS_DIR} tem ${migrations.length} arquivos .sql.`);
   }
   // A contagem tambem aparece na prosa do doc de CI, e foi la que apodreceu por ultimo
