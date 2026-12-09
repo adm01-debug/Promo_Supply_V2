@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `18fa9e9917` · branch `main` · 2026-12-09 17:06 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0531421892` · branch `main` · 2026-12-09 20:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -64,6 +64,7 @@
 | `financial_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `fiscal_documents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `fiscal_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
+| `fk_tenant_zero_movidas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | types.ts |
 | `fornecedor_categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `geo_access_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
@@ -490,7 +491,7 @@
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 163/167 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …
+- 164/168 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …
 
 ## Regras manuais presentes
 

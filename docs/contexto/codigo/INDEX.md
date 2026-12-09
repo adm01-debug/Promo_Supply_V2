@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18fa9e9917ad2ebeee34d9c80e7b2bde166f6559` (2026-12-09T13:53:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `05314218921c0da47cf37e39340e86d9144a5efa` (2026-12-09T16:34:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2076 |
 | arquivos_codigo | 1306 |
-| linhas_codigo | 241268 |
+| linhas_codigo | 241301 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -426,6 +426,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `0531421` chore(db): sincronizar types.ts com o banco [auto] (#986)
 - 2026-12-09 `18fa9e9` fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)
 - 2026-12-09 `dc78f1b` fix(alertas): stale_alerts mantem um alerta aberto por origem e atualiza no lugar (#992)
 - 2026-12-09 `4452533` fix(alertas): prova da xbz herda tenant real em vez de null
@@ -440,7 +441,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `356d653` feat(aprovacoes): função pura da alçada da solicitação de compra (DD-135) (#984)
 - 2026-12-08 `1129e4f` fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)
 - 2026-12-08 `69117a5` fix: valida FK orfa e reatribui tenant zero ao unico tenant real (#982)
-- 2026-12-08 `57bf585` fix(banco): resolved_by e' uuid em system_alerts (#981)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

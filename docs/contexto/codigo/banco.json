@@ -9424,6 +9424,17 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261208200000_valida_fk_e_resolve_tenant_zero.sql",
+   "colunas_types": {
+    "id": "string",
+    "migration": "string",
+    "movido_em": "string",
+    "tabela": "string",
+    "tenant_destino": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],

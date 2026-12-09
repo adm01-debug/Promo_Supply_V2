@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `18fa9e9917` · branch `main` · 2026-12-09 17:06 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0531421892` · branch `main` · 2026-12-09 20:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -655,7 +655,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `blocked_ips` | `blocked_by` | FK → users.id |
 | `blocked_ips` | `blocked_at` | default now() |
 | `blocked_ips` | `permanent` | default false |
-| … +1083 linhas — lista completa em `context.json` | | |
+| … +1088 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): sincronizar types.ts com o banco [auto] (#986)",
    "fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)",
    "fix(alertas): stale_alerts mantem um alerta aberto por origem e atualiza no lugar (#992)",
    "fix(alertas): prova da xbz herda tenant real em vez de null",
-   "fix(secdef): revisa as 2 funcoes novas no baseline e remove grant do scan",
-   "fix(alertas): spill e pagamento XBZ passam a fechar sozinhos quando a causa passa (#988)"
+   "fix(secdef): revisa as 2 funcoes novas no baseline e remove grant do scan"
   ]
  },
  "pr_template": null,
