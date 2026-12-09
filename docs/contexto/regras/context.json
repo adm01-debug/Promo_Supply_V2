@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "dc78f1baa31c651ee99d8991d7173748ab185657",
+  "sha": "18fa9e9917ad2ebeee34d9c80e7b2bde166f6559",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-09 16:23 UTC",
-  "files_total": 2075,
-  "code_files": 1893,
-  "code_lines": 298557,
+  "generated_at": "2026-12-09 17:06 UTC",
+  "files_total": 2077,
+  "code_files": 1895,
+  "code_lines": 298687,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "581952d2bff1cb70",
+ "facts_hash": "ea544475b64bc857",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,8 +285,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 639,
+   ".sql": 588,
    ".tsx": 588,
-   ".sql": 586,
    ".mjs": 72,
    ".py": 5,
    ".js": 3
@@ -27643,6 +27643,7 @@
    "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
    "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
    "supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql",
+   "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -27729,6 +27730,7 @@
    "supabase/rollbacks/20261209140000_revert_alerta_que_vira_obsoleto.sql",
    "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql",
    "supabase/rollbacks/20261209160000_revert_stale_alerts_um_aberto_por_origem.sql",
+   "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -39684,8 +39686,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 480,
-   "lines": 49694,
+   "files": 481,
+   "lines": 49793,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39776,8 +39778,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 86,
-   "lines": 5655,
+   "files": 87,
+   "lines": 5686,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -152226,6 +152228,10 @@
     "and s.created_at < now() - interval '24 hours'"
    ]
   },
+  "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql": {
+   "path": "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
+   "lines": 99
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -152678,6 +152684,10 @@
     "and s.created_at < now() - interval '24 hours'"
    ]
   },
+  "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql": {
+   "path": "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql",
+   "lines": 31
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -152924,10 +152934,21 @@
   }
  },
  "git": {
-  "sha": "dc78f1baa31c651ee99d8991d7173748ab185657",
+  "sha": "18fa9e9917ad2ebeee34d9c80e7b2bde166f6559",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "18fa9e9",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)",
+    "files": [
+     "AGENTS.md",
+     "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
+     "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql"
+    ]
+   },
    {
     "sha": "dc78f1b",
     "date": "2026-12-09",
@@ -153275,17 +153296,6 @@
      "supabase/migrations/20261207330000_dossie_compliance_fornecedor_restrict.sql",
      "supabase/rollbacks/20261207330000_revert_dossie_compliance_fornecedor_restrict.sql"
     ]
-   },
-   {
-    "sha": "fd6f7f0",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(auth): record_failed_login so aceita service_role ou o proprio e-mail (#926)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261207320000_record_failed_login_so_o_proprio_email.sql",
-     "supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -153334,6 +153344,14 @@
     2
    ],
    [
+    "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql",
     1
    ],
@@ -153359,14 +153377,6 @@
    ],
    [
     "src/components/compras/NovaSolicitacaoModal.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/orcamentoTravaNoUpdate.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20260108000000_baseline_tabelas_legadas_sem_create.sql",
     1
    ]
   ]
