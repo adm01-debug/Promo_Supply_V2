@@ -4,7 +4,7 @@
 |---|---|
 | nome | dependency-health |
 | status | ACTIVE |
-| versão | 89 |
+| versão | 92 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/dependency-health/index.ts |
 | import_map |  |

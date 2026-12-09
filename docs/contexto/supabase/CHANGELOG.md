@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 22:25 UTC
+
+- **cron jobs** removido (1): `117:expiry-alerts-check`
+- **edge functions** alterado (6): `dependency-health`, `punchout-receive`, `receive-os-sync`, `scim-v2`, `spot-api`, `webauthn-authenticate`
+- **functions** adicionado (1): `public.scan_pagamento_xbz_pendente()`
+- **functions** alterado (8): `public._invoke_edge_function(_name text)`, `public.assign_numero_sequencial()`, `public.generate_sequential_number(prefix text, table_name text)`, `public.run_all_health_scans()`, `public.scan_fk_orfaos_listar()`, `public.scan_security_definer_drift()`, `public.scan_stale_alerts()`, `public.scan_temp_files_spill()`
+- **migrations** adicionado (5): `20261209000000_remove_cron_expiracao_duplicado`, `20261209140000_alerta_que_vira_obsoleto_fecha_sozinho`, `20261209150000_secdef_revisa_as_duas_funcoes_novas`, `20261209160000_stale_alerts_um_aberto_por_origem`, `20261209170000_registra_no_ledger_o_que_rodou_fora_do_push`
+
 ## 2026-12-09 06:29 UTC
 
 - **colunas** adicionado (5): `public.fk_tenant_zero_movidas.id`, `public.fk_tenant_zero_movidas.migration`, `public.fk_tenant_zero_movidas.movido_em`, `public.fk_tenant_zero_movidas.tabela`, `public.fk_tenant_zero_movidas.tenant_destino`

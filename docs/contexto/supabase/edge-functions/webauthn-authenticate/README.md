@@ -4,7 +4,7 @@
 |---|---|
 | nome | webauthn-authenticate |
 | status | ACTIVE |
-| versão | 75 |
+| versão | 78 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/webauthn-authenticate/index.ts |
 | import_map |  |

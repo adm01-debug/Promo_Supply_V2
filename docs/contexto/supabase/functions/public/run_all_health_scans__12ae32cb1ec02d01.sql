@@ -34,7 +34,8 @@ DECLARE
     'scan_connection_saturation',
     'scan_cache_hit_ratio',
     'scan_fk_without_cascade',
-    'scan_tables_without_pk'
+    'scan_tables_without_pk',
+    'scan_pagamento_xbz_pendente'
   ];
 BEGIN
   INSERT INTO public.health_scan_runs (id, started_at, total_scanners)
@@ -43,7 +44,6 @@ BEGIN
   FOREACH v_scanner IN ARRAY v_scanners LOOP
     v_scan_start := clock_timestamp();
     BEGIN
-      -- Executa; ignoramos o resultset (o efeito colateral é gravar alertas)
       EXECUTE format('SELECT count(*) FROM public.%I()', v_scanner);
       v_scan_ms := (EXTRACT(EPOCH FROM (clock_timestamp() - v_scan_start)) * 1000)::int;
       v_ok := v_ok + 1;

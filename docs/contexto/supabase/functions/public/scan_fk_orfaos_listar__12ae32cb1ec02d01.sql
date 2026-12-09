@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.scan_fk_orfaos_listar()
  RETURNS TABLE(tabela text, constraint_name text, pai text, colunas text, validada boolean, orfaos bigint)
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
- SET search_path TO 'public', 'pg_catalog'
+ SET search_path TO 'public', 'pg_catalog', 'pg_temp'
 AS $function$
 declare
   r record;

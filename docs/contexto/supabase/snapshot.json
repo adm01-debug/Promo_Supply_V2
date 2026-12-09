@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -431,9 +431,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1796736253556,
+        "updated_at": 1796850419694,
         "verify_jwt": false,
-        "version": 89
+        "version": 92
       },
       {
         "created_at": 1795210713630,
@@ -611,9 +611,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1796736253556,
+        "updated_at": 1796850419694,
         "verify_jwt": false,
-        "version": 79
+        "version": 82
       },
       {
         "created_at": 1785935848102,
@@ -635,9 +635,9 @@
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1796736253556,
+        "updated_at": 1796850419694,
         "verify_jwt": false,
-        "version": 59
+        "version": 60
       },
       {
         "created_at": 1785935914012,
@@ -659,9 +659,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1796736253556,
+        "updated_at": 1796850419694,
         "verify_jwt": false,
-        "version": 86
+        "version": 89
       },
       {
         "created_at": 1785935903898,
@@ -683,9 +683,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1796736253556,
+        "updated_at": 1796850419694,
         "verify_jwt": false,
-        "version": 79
+        "version": 82
       },
       {
         "created_at": 1785935930982,
@@ -731,9 +731,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1796736253556,
+        "updated_at": 1796850419694,
         "verify_jwt": false,
-        "version": 75
+        "version": 78
       },
       {
         "created_at": 1785935893295,
@@ -34687,15 +34687,6 @@
         },
         {
           "active": true,
-          "command": "SELECT public._invoke_edge_function('check-expiry-alerts');",
-          "database": "postgres",
-          "jobid": 117,
-          "jobname": "expiry-alerts-check",
-          "schedule": "0 10 * * *",
-          "username": "ci_snapshot"
-        },
-        {
-          "active": true,
           "command": "SELECT public._invoke_edge_function('check-sla-alerts');",
           "database": "postgres",
           "jobid": 118,
@@ -34891,7 +34882,6 @@
             "114:approval-escalation-check",
             "115:contract-expiry-check",
             "116:cotacao-followup-check",
-            "117:expiry-alerts-check",
             "118:sla-alerts-check",
             "119:weekly-procurement-report",
             "120:weekly-summary-report-job"
@@ -35552,9 +35542,13 @@
             {
               "file": "supabase/migrations/20261207290000_numeracao_sequencial_atomica.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -35571,10 +35565,10 @@
         },
         "comment": "BEFORE INSERT: preenche numero (ou codigo, TG_ARGV[1]) com PREFIXO-NNNNNN dentro da transacao do INSERT quando vem vazio ou ja existe. O advisory lock de generate_sequential_number fica ate o COMMIT, o que elimina o 23505 por corrida entre RPC e INSERT.",
         "config": [
-          "search_path=public"
+          "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "60539811e0b99eba",
+        "definition_sha": "2e78d93d800ac7f4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -38369,9 +38363,13 @@
             {
               "file": "supabase/migrations/20261207290000_numeracao_sequencial_atomica.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 17,
           "cron": [],
           "db": [
             "public.assign_numero_sequencial",
@@ -41373,7 +41371,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "585c075e8884f916",
+        "definition_sha": "386610a48ccf3a4c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41841,9 +41839,13 @@
             {
               "file": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41851,11 +41853,11 @@
         },
         "comment": null,
         "config": [
-          "search_path=public, pg_catalog"
+          "search_path=public, pg_catalog, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "6055df9bf70698f2",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "7d69329789dc1ae3",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -42179,6 +42181,41 @@
         "name": "scan_long_running_transactions",
         "owner": "postgres",
         "returns": "TABLE(pid integer, usename text, application_name text, state text, duration_seconds integer, wait_event text, query_snippet text, severity text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Fecha xbz_pagamento_confirmado quando o lote de debito efetiva (id_lote_debito_status 3) ou o pedido sai da pendencia; devolve os pendentes. Roda em run_all_health_scans.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "0b4df144e776d69d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "scan_pagamento_xbz_pendente",
+        "owner": "postgres",
+        "returns": "TABLE(pedido_numero text, pago_em timestamp with time zone, dias_pendente numeric)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -42509,9 +42546,13 @@
             {
               "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [
             "127:security-definer-drift-daily"
           ],
@@ -42648,9 +42689,17 @@
             {
               "file": "supabase/migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -42661,7 +42710,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "63b467183d82f923",
+        "definition_sha": "254ee6a637031b33",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42898,20 +42947,24 @@
             {
               "file": "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Um alerta aberto por dedupe_key; fecha sozinho quando o spill cessa. Roda em run_all_health_scans.",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "3dac7e93d966cf11",
+        "definition_sha": "b07f997a27032baa",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60301,6 +60354,33 @@
         "statements": 10,
         "statements_sha": "b91f3f7244cc318d",
         "version": "20261208200000"
+      },
+      {
+        "name": "remove_cron_expiracao_duplicado",
+        "statements": 2,
+        "statements_sha": "40acc9d2f535833e",
+        "version": "20261209000000"
+      },
+      {
+        "name": "alerta_que_vira_obsoleto_fecha_sozinho",
+        "statements": 6,
+        "statements_sha": "d877c5fc19b32ed8",
+        "version": "20261209140000"
+      },
+      {
+        "name": "secdef_revisa_as_duas_funcoes_novas",
+        "statements": null,
+        "version": "20261209150000"
+      },
+      {
+        "name": "stale_alerts_um_aberto_por_origem",
+        "statements": null,
+        "version": "20261209160000"
+      },
+      {
+        "name": "registra_no_ledger_o_que_rodou_fora_do_push",
+        "statements": null,
+        "version": "20261209170000"
       }
     ],
     "policies": [

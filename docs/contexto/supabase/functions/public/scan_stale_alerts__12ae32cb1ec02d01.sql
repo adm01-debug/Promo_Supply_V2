@@ -6,7 +6,6 @@ CREATE OR REPLACE FUNCTION public.scan_stale_alerts()
 AS $function$
 declare
   v_rec record;
-  v_dedup_hours int := 24;
 begin
   -- 1) Fecha o meta-alerta cuja origem ja nao esta mais aberta. Roda antes do
   --    loop para que um alerta resolvido agora nao gere mensagem nova.
@@ -25,7 +24,7 @@ begin
           and src.resolved_at is null
      );
 
-  -- 2) Mesmo loop de antes: reporta e cria o que continua stale.
+  -- 2) Um unico meta-alerta aberto por origem: atualiza o que existe, senao cria.
   for v_rec in
     select
       s.alert_type as a_type,
@@ -45,13 +44,30 @@ begin
     oldest_hours := v_rec.oldest_h;
     return next;
 
-    if not exists (
-      select 1 from public.system_alerts sa
-      where sa.alert_type = 'stale_alerts'
-        and (sa.metadata->>'source_alert_type') = v_rec.a_type
-        and (sa.metadata->>'source_severity')   = v_rec.a_sev
-        and sa.created_at > now() - (v_dedup_hours || ' hours')::interval
-    ) then
+    update public.system_alerts sa
+       set title = format('[HIGH] %s alerta(s) %s/%s aberto(s) ha >24h',
+                          v_rec.cnt, v_rec.a_type, v_rec.a_sev),
+           description = format('Ha %s alertas do tipo %s (%s) sem resolucao, o mais antigo com %s horas.',
+                                v_rec.cnt, v_rec.a_type, v_rec.a_sev, v_rec.oldest_h),
+           metadata = jsonb_build_object(
+                        'source_alert_type', v_rec.a_type,
+                        'source_severity',   v_rec.a_sev,
+                        'stale_count',       v_rec.cnt,
+                        'oldest_hours',      v_rec.oldest_h,
+                        'meta_updated_at',   now()
+                      )
+     where sa.id = (
+       select s2.id
+         from public.system_alerts s2
+        where s2.alert_type = 'stale_alerts'
+          and s2.resolved_at is null
+          and s2.metadata->>'source_alert_type' = v_rec.a_type
+          and s2.metadata->>'source_severity'   = v_rec.a_sev
+        order by s2.created_at desc, s2.id
+        limit 1
+     );
+
+    if not found then
       insert into public.system_alerts (alert_type, severity, title, description, metadata)
       values (
         'stale_alerts',
@@ -63,7 +79,8 @@ begin
           'source_alert_type', v_rec.a_type,
           'source_severity',   v_rec.a_sev,
           'stale_count',       v_rec.cnt,
-          'oldest_hours',      v_rec.oldest_h
+          'oldest_hours',      v_rec.oldest_h,
+          'meta_updated_at',   now()
         )
       );
     end if;

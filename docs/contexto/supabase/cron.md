@@ -22,7 +22,6 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 114 | approval-escalation-check | `*/15 * * * *` | sim | postgres | ci_snapshot | `SELECT public._invoke_edge_function('check-approval-escalations');` |
 | 115 | contract-expiry-check | `0 7 * * *` | sim | postgres | ci_snapshot | `SELECT public._invoke_edge_function('check-expiry-alerts');` |
 | 116 | cotacao-followup-check | `0 12 * * *` | sim | postgres | ci_snapshot | `SELECT public._invoke_edge_function('check-cotacao-followup');` |
-| 117 | expiry-alerts-check | `0 10 * * *` | sim | postgres | ci_snapshot | `SELECT public._invoke_edge_function('check-expiry-alerts');` |
 | 118 | sla-alerts-check | `*/30 * * * *` | sim | postgres | ci_snapshot | `SELECT public._invoke_edge_function('check-sla-alerts');` |
 | 119 | weekly-procurement-report | `0 11 * * 1` | sim | postgres | ci_snapshot | `SELECT public._invoke_edge_function('weekly-report');` |
 | 120 | weekly-summary-report-job | `0 8 * * 1` | sim | postgres | ci_snapshot | `SELECT public._invoke_edge_function('weekly-summary-report');` |

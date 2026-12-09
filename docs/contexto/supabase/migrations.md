@@ -480,3 +480,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261208170000 | [fecha_inventario_secdef_e_fk_de_pai_raiz](migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql) | 6 |
 | 20261208190000 | [politica_explicita_em_toda_fk_sem_cascata_cego](migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql) | 6 |
 | 20261208200000 | [valida_fk_e_resolve_tenant_zero](migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql) | 10 |
+| 20261209000000 | [remove_cron_expiracao_duplicado](migrations/20261209000000_remove_cron_expiracao_duplicado.sql) | 2 |
+| 20261209140000 | [alerta_que_vira_obsoleto_fecha_sozinho](migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql) | 6 |
+| 20261209150000 | [secdef_revisa_as_duas_funcoes_novas](migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql) | 0 |
+| 20261209160000 | [stale_alerts_um_aberto_por_origem](migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql) | 0 |
+| 20261209170000 | [registra_no_ledger_o_que_rodou_fora_do_push](migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql) | 0 |

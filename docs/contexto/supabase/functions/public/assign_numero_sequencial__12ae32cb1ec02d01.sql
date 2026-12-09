@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.assign_numero_sequencial()
  RETURNS trigger
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public'
+ SET search_path TO 'public', 'pg_temp'
 AS $function$
 DECLARE
   v_prefixo text := TG_ARGV[0];
