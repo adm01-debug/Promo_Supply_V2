@@ -88,6 +88,8 @@ jobs:
           ENTRADA: ${{ github.event.inputs.functions }}
           ANTES: ${{ github.event.before }}
           AGORA: ${{ github.sha }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROJECT_REF: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
         run: |
           raiz='supabase/functions'
 
@@ -154,6 +156,24 @@ jobs:
           for bn in "${BLOQUEADAS[@]}"; do
             final="$(grep -vxF "${bn}" <<< "${final}" || true)"
           done
+
+          # Functions que nao existem mais no repo mas continuam vivas no projeto.
+          # `removidas` acima so pega o que sumiu NESTE push; o que saiu do codigo
+          # antes deste passo existir (ou numa branch cujo deploy nao rodou) ficava
+          # orfao em producao. Caso real: xbz-api-fetch, proxy aberto com
+          # verify_jwt=false que respondia HTTP 200 para qualquer site do mundo
+          # ate ser apagado a mao em 2026-12-05. Bloqueadas ficam de fora.
+          if [[ -n "${SUPABASE_ACCESS_TOKEN:-}" && -n "${PROJECT_REF:-}" ]]; then
+            vivas="$(curl -sS -H "Authorization: Bearer ${SUPABASE_ACCESS_TOKEN}" \
+              "https://api.supabase.com/v1/projects/${PROJECT_REF}/functions" \
+              | grep -oE '"slug"[[:space:]]*:[[:space:]]*"[^"]+"' | sed -E 's/.*"([^"]+)"$/\1/' | sort -u || true)"
+            if [[ -n "${vivas}" ]]; then
+              for orfa in $(comm -23 <(printf '%s\n' "${vivas}") <(printf '%s\n' "${validas}") || true); do
+                case " ${BLOQUEADAS[*]} " in *" ${orfa} "*) continue ;; esac
+                removidas="$(printf '%s\n%s\n' "${removidas}" "${orfa}" | sed '/^$/d' | sort -u)"
+              done
+            fi
+          fi
 
           if [[ -z "${final// /}" && -z "${removidas// /}" ]]; then
             echo "Nada a deployar (${motivo})."
