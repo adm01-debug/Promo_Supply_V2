@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "62aff3d40fdf01fdc448bf4850ee8fdace4d0661",
+  "sha": "1a1e31107b0d65e724202c623f5033ffbf9fb6b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 10:17 UTC",
-  "files_total": 2094,
-  "code_files": 1910,
-  "code_lines": 302425,
+  "generated_at": "2026-12-10 10:52 UTC",
+  "files_total": 2096,
+  "code_files": 1912,
+  "code_lines": 302505,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "5ea9d8ec7519e30c",
+ "facts_hash": "68d69e2542498582",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 639,
-   ".sql": 600,
+   ".sql": 602,
    ".tsx": 589,
    ".mjs": 74,
    ".py": 5,
@@ -27710,6 +27710,7 @@
    "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
    "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
    "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
+   "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql",
    "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
    "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
    "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
@@ -27803,6 +27804,7 @@
    "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql",
    "supabase/rollbacks/20261209180000_revert_alerta_xbz_pago_sem_debito_por_estado.sql",
    "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
+   "supabase/rollbacks/20261209200000_revert_corrige_mojibake_sourcing_event_lots.sql",
    "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
    "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
    "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
@@ -39761,8 +39763,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 487,
-   "lines": 50861,
+   "files": 488,
+   "lines": 50917,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39853,8 +39855,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 93,
-   "lines": 7488,
+   "files": 94,
+   "lines": 7512,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -152700,6 +152702,10 @@
     "product-images"
    ]
   },
+  "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql": {
+   "path": "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql",
+   "lines": 56
+  },
   "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql": {
    "path": "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
    "lines": 144
@@ -153183,6 +153189,10 @@
    "path": "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
    "lines": 19
   },
+  "supabase/rollbacks/20261209200000_revert_corrige_mojibake_sourcing_event_lots.sql": {
+   "path": "supabase/rollbacks/20261209200000_revert_corrige_mojibake_sourcing_event_lots.sql",
+   "lines": 24
+  },
   "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql": {
    "path": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
    "lines": 199
@@ -153471,10 +153481,20 @@
   }
  },
  "git": {
-  "sha": "62aff3d40fdf01fdc448bf4850ee8fdace4d0661",
+  "sha": "1a1e31107b0d65e724202c623f5033ffbf9fb6b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1a1e311",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(sourcing): corrige mojibake em 6 nomes de sourcing_event_lots (#1007)",
+    "files": [
+     "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql",
+     "supabase/rollbacks/20261209200000_revert_corrige_mojibake_sourcing_event_lots.sql"
+    ]
+   },
    {
     "sha": "62aff3d",
     "date": "2026-12-10",
@@ -153783,16 +153803,6 @@
     "files": [
      "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql"
     ]
-   },
-   {
-    "sha": "c048d0d",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(secdef): revisa as 2 funcoes novas no baseline e remove grant do scan",
-    "files": [
-     "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
-     "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -153819,6 +153829,14 @@
    [
     "docs/agentes/deploy.md",
     2
+   ],
+   [
+    "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261209200000_revert_corrige_mojibake_sourcing_event_lots.sql",
+    1
    ],
    [
     "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
@@ -153866,14 +153884,6 @@
    ],
    [
     "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
     1
    ]
   ]
