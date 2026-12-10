@@ -17,7 +17,7 @@ Nomes de variável abaixo; **valores só em `supabase secrets` / secret do GitHu
 | **Provedor de identidade** | `scim-v2` | SCIM 2.0 | `SCIM_TEST_BASE_URL`, `SCIM_TEST_TOKEN` (só teste de conformidade) |
 | **Passkeys / WebAuthn** | `webauthn-register`, `webauthn-authenticate` | o navegador (sem terceiro) | `SUPABASE_URL`, `SUPABASE_ANON_KEY`. **`ESTADO_ATUAL.md` aponta falha crítica de bypass de autenticação aqui**, hoje não explorável porque ninguém registrou passkey — leia antes de mexer |
 | **GitHub (dispatch)** | `dependency-health`, `run-audit` | API do GitHub | `GITHUB_DISPATCH_TOKEN`, `GITHUB_REPO_RAW_BASE` |
-| **Bitrix24** | — | CRM Bitrix24 | `VITE_BITRIX_WEBHOOK_URL` em `.env.example:11` e **zero leituras no código**: integração declarada, nunca implementada. Não trate como existente |
+| **Bitrix24** | — | CRM Bitrix24 | nenhuma: `VITE_BITRIX_WEBHOOK_URL` tinha zero leituras no código e foi removida de `.env.example` em 09/12/2026 — integração nunca existiu. Não trate como existente |
 
 ## Padrões compartilhados (`supabase/functions/_shared/`)
 

@@ -58,7 +58,7 @@ Ler quando for confirmar um deploy, mexer em env var do front, domínio ou publi
   servidor e vivem nas edge functions (`supabase secrets`).
 - O front lê exatamente **duas** vars (`src/integrations/supabase/client.ts:4-5`): `VITE_SUPABASE_URL` e
   `VITE_SUPABASE_PUBLISHABLE_KEY`. `VITE_SUPABASE_PROJECT_ID` é usada pelos workflows;
-  `VITE_SUPABASE_ANON_KEY` (em `.env.example:8`) e `VITE_BITRIX_WEBHOOK_URL` **não são lidas por código
-  nenhum**.
+  `VITE_SUPABASE_ANON_KEY` (em `.env.example:8`) **não é lida por código nenhum**. `VITE_BITRIX_WEBHOOK_URL`
+  tinha o mesmo problema e foi removida de `.env.example` em 09/12/2026.
 - Não há baseline de env vars da Vercel neste repo (o Zapp tem); mudança de env var é manual no dashboard
   e não deixa rastro no Git — registre na PR o que mudou.
