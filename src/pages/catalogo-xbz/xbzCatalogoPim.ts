@@ -46,10 +46,7 @@ export interface XbzPimRow {
   xbz_stock_reliability_text?: string | null;
 }
 
-/**
- * Produto do catálogo XBZ como a tela consome. Mesmos campos de
- * `XbzProdutoView` (xbzHelpers.ts), para a aba não precisar de outro formato.
- */
+/** Produto do catálogo XBZ como a tela consome. */
 export interface XbzProdutoPim {
   /** `IdProduto` da XBZ. 0 quando o PIM não tem o id — aí não dá para comprar. */
   id: number;
