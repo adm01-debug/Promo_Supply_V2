@@ -33,8 +33,21 @@
 --      sequestrado por uma temp table do chamador).
 --   3) Registro das duas no baseline do inventario, com a justificativa da
 --      revisao -- e' o que zera o `added` do scanner.
+--   4) Remocao das linhas do baseline cuja funcao ja' nao existe como SECURITY
+--      DEFINER. O scanner conta essas linhas como `removed` e mantem o alerta
+--      aberto enquanto `added > 0 OR removed > 0` (scan_security_definer_drift),
+--      entao sem este passo o alerta NUNCA fecharia: medido em producao no run
+--      48655266080 do aplicar-migration-prod, a prova abortou com
+--      {"added": 0, "removed": 23}. As 23 sao health scanners com outra lista de
+--      parametros e funcoes que perderam SECURITY DEFINER; nenhuma delas tem
+--      homonima SECURITY DEFINER viva em producao (medido em 10/12/2026).
+--      Apagar a linha de uma funcao inexistente nao aprova nada: o baseline passa
+--      a descrever exatamente o inventario SECURITY DEFINER atual. Se sobrar
+--      alguma funcao viva fora do baseline, o `added` sobe e a prova aborta
+--      (nada e' aprovado em silencio).
 --
--- IDEMPOTENTE: REVOKE/GRANT, ALTER ... SET e INSERT ... ON CONFLICT.
+-- IDEMPOTENTE: REVOKE/GRANT, ALTER ... SET, DELETE ... WHERE NOT EXISTS e
+--   INSERT ... ON CONFLICT.
 -- PROVA: bloco DO no final (baseline com as 2, search_path com pg_temp, anon e
 --   authenticated sem EXECUTE, service_role com EXECUTE, scanner 0/0 e nenhum
 --   alerta de drift aberto).
@@ -50,6 +63,18 @@ revoke execute on function public.registrar_alerta_pagamento_xbz(uuid, text, num
 
 grant execute on function public.scan_pagamento_xbz_pendente() to service_role;
 grant execute on function public.registrar_alerta_pagamento_xbz(uuid, text, numeric, timestamptz, int, text) to service_role;
+
+-- Linhas do baseline sem funcao SECURITY DEFINER correspondente: o scanner as
+-- reporta como `removed` e, com `removed > 0`, o alerta de drift nunca fecha.
+delete from public.security_definer_baseline b
+ where not exists (
+   select 1
+     from pg_proc p
+     join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public'
+      and p.prosecdef
+      and n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' = b.function_signature
+ );
 
 insert into public.security_definer_baseline
   (schema_name, function_name, function_signature, approved_by, approved_at, justification)
