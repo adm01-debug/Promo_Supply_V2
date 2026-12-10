@@ -2247,39 +2247,6 @@
    "sem_rls": false,
    "nao_usada": false
   },
-  "aliquotas_tributarias": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "cofins": "number | null",
-    "created_at": "string",
-    "icms": "number | null",
-    "id": "string",
-    "ipi": "number | null",
-    "iss": "number | null",
-    "ncm": "string | null",
-    "observacoes": "string | null",
-    "organization_id": "string",
-    "pis": "number | null",
-    "regime": "Database[\"public\"][\"Enums\"][\"regime_tributario\"]",
-    "uf_destino": "string | null",
-    "uf_origem": "string | null",
-    "updated_at": "string",
-    "vigencia_fim": "string | null",
-    "vigencia_inicio": "string"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [
-    "trg_aliquotas_updated_at"
-   ],
-   "sem_rls": false,
-   "nao_usada": true
-  },
   "allowed_countries": {
    "colunas": {
     "added_at": {
@@ -2539,28 +2506,6 @@
    ],
    "sem_rls": false,
    "nao_usada": false
-  },
-  "approval_hierarchy": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "cost_center_id": "string | null",
-    "created_at": "string | null",
-    "id": "string",
-    "max_approval_amount": "number | null",
-    "superior_id": "string | null",
-    "tenant_id": "string",
-    "user_id": "string"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
   },
   "approval_history": {
    "colunas": {
@@ -7697,29 +7642,6 @@
    "sem_rls": false,
    "nao_usada": false
   },
-  "entity_versions": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "change_summary": "string | null",
-    "changed_at": "string",
-    "changed_by": "string | null",
-    "data": "NonNullable<Json>",
-    "entity_id": "string",
-    "entity_type": "string",
-    "id": "string",
-    "version_number": "number"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
-  },
   "erp_connections": {
    "colunas": {
     "auth_type": {
@@ -7846,28 +7768,6 @@
    ],
    "sem_rls": false,
    "nao_usada": false
-  },
-  "erp_field_mappings": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "connection_id": "string",
-    "entity": "string",
-    "id": "string",
-    "is_required": "boolean | null",
-    "source_field": "string",
-    "target_field": "string",
-    "transform_fn": "string | null"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
   },
   "erp_sync_log": {
    "colunas": {
@@ -17611,38 +17511,6 @@
    "sem_rls": false,
    "nao_usada": false
   },
-  "sourcing_pipeline": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "actual_saving_value": "number | null",
-    "baseline_value": "number | null",
-    "categoria_id": "string | null",
-    "comprador_id": "string | null",
-    "created_at": "string | null",
-    "end_date": "string | null",
-    "estimated_saving_value": "number | null",
-    "id": "string",
-    "organization_id": "string | null",
-    "start_date": "string | null",
-    "status": "string | null",
-    "target_saving_percent": "number | null",
-    "tenant_id": "string",
-    "titulo": "string",
-    "updated_at": "string | null"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [
-    "trg_sourcing_pipeline_set_updated_at"
-   ],
-   "sem_rls": false,
-   "nao_usada": true
-  },
   "sourcing_projects": {
    "colunas": {
     "category_id": {
@@ -17807,30 +17675,6 @@
    ],
    "sem_rls": false,
    "nao_usada": false
-  },
-  "sourcing_response_answers": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "id": "string",
-    "question_id": "string",
-    "response_id": "string",
-    "resposta_choice": "Json | null",
-    "resposta_file_url": "string | null",
-    "resposta_number": "number | null",
-    "resposta_text": "string | null",
-    "score_manual": "number | null",
-    "tenant_id": "string"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
   },
   "sourcing_response_items": {
    "colunas": {
@@ -18117,30 +17961,6 @@
    ],
    "sem_rls": false,
    "nao_usada": false
-  },
-  "spend_forecasts": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "categoria_id": "string | null",
-    "confidence_level": "number | null",
-    "created_at": "string | null",
-    "estimated_value": "number",
-    "forecast_date": "string",
-    "id": "string",
-    "metadata": "Json | null",
-    "organization_id": "string | null",
-    "tenant_id": "string"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
   },
   "spot_api_sync_log": {
    "colunas": {
@@ -22252,36 +22072,6 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
-  },
-  "workflow_tasks": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [],
-   "fks": [],
-   "criada_em": null,
-   "colunas_types": {
-    "assigned_to_role": "Database[\"public\"][\"Enums\"][\"app_role\"] | null",
-    "assigned_to_user": "string | null",
-    "comments": "string | null",
-    "completed_at": "string | null",
-    "completed_by": "string | null",
-    "created_at": "string",
-    "description": "string | null",
-    "due_at": "string | null",
-    "id": "string",
-    "instance_id": "string",
-    "node_id": "string",
-    "outcome": "string | null",
-    "status": "string",
-    "tenant_id": "string",
-    "title": "string"
-   },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
   },
   "workflow_templates": {
    "colunas": {

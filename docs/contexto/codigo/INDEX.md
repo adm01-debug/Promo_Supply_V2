@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a1e31107b0d65e724202c623f5033ffbf9fb6b4` (2026-12-10T07:47:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a928f30e7509f6d49b9a6afc81133cd77937edbb` (2026-12-10T18:23:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2095 |
 | arquivos_codigo | 1309 |
-| linhas_codigo | 242136 |
+| linhas_codigo | 241559 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -45,7 +45,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 363 |
 | hooks | 108 |
 | edge_functions | 43 |
-| tabelas | 154 |
+| tabelas | 146 |
 | migrations | 488 |
 | cron_jobs | 91 |
 | testes | 543 |
@@ -63,7 +63,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
-- nomenclatura: {"componentes":"PascalCase (86%)","hooks":"use + PascalCase","servicos":"camelCase (97%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
+- nomenclatura: {"componentes":"PascalCase (86%)","hooks":"use + PascalCase","servicos":"camelCase (97%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (86%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -352,8 +352,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/integrations/supabase/types.ts (14)
 - src/pages/admin/alertRunbooks.ts (14)
+- docs/pendencias/_indice.md (11)
 - src/pages/cotacao/Cotacao.tsx (11)
-- docs/pendencias/_indice.md (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - bun.lock (9)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
@@ -435,6 +435,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-10 `a928f30` chore(db): sincronizar types.ts com o banco [auto] (#1022)
+- 2026-12-10 `55588b6` docs(pendencias): registra que a alcada DD-135 e parcial por decisao, nao abandonada (#1026)
 - 2026-12-10 `1a1e311` fix(sourcing): corrige mojibake em 6 nomes de sourcing_event_lots (#1007)
 - 2026-12-10 `62aff3d` chore(db): remove has_permission(), unico helper de RBAC sem chamador (#1024)
 - 2026-12-09 `b1cb8c9` fix(db): fecha o resto do inventario de funcoes sem leitor (#1023)
@@ -448,8 +450,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `e1fbf39` docs(agentes): atualiza servicos-externos.md — erp-sync ja sincroniza de verdade (#1013)
 - 2026-12-09 `b7f2d88` security(storage): bucket de imagens de produto para de permitir listagem anonima (#1006)
 - 2026-12-09 `5cfd81b` fix(solicitacoes): indicadores e "selecionar todos" declaram o escopo da pagina (#1004)
-- 2026-12-09 `7d5ab64` fix(solicitacao): grava pim_product_id no pedido pra travar congelamento fiscal (#1010)
-- 2026-12-09 `3d032ea` chore(deploy): adiciona cotacao-followup-request ao script e atualiza deploy.md (#1014)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

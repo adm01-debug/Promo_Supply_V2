@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1a1e31107b0d65e724202c623f5033ffbf9fb6b4",
+  "sha": "a928f30e7509f6d49b9a6afc81133cd77937edbb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 10:52 UTC",
+  "generated_at": "2026-12-10 21:25 UTC",
   "files_total": 2096,
   "code_files": 1912,
-  "code_lines": 302505,
+  "code_lines": 301928,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "68d69e2542498582",
+ "facts_hash": "e84cf54b4fd82873",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22819,6 +22819,17 @@
     "raises": [],
     "tables": []
    },
+   "registrar_alerta_pagamento_xbz": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "scan_cache_hit_ratio": {
     "args": "",
     "returns": "?",
@@ -38959,7 +38970,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 10145,
+   "lines": 9568,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -96719,6 +96730,17 @@
     "raises": [],
     "tables": []
    },
+   "registrar_alerta_pagamento_xbz": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "scan_cache_hit_ratio": {
     "args": "",
     "returns": "?",
@@ -131027,7 +131049,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10086,
+   "lines": 9509,
    "exports": [
     "type Json",
     "type Database",
@@ -153481,10 +153503,28 @@
   }
  },
  "git": {
-  "sha": "1a1e31107b0d65e724202c623f5033ffbf9fb6b4",
+  "sha": "a928f30e7509f6d49b9a6afc81133cd77937edbb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "a928f30",
+    "date": "2026-12-10",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1022)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
+   {
+    "sha": "55588b6",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra que a alcada DD-135 e parcial por decisao, nao abandonada (#1026)",
+    "files": [
+     "docs/pendencias/_indice.md"
+    ]
+   },
    {
     "sha": "1a1e311",
     "date": "2026-12-10",
@@ -153782,33 +153822,16 @@
      "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
      "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql"
     ]
-   },
-   {
-    "sha": "dc78f1b",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): stale_alerts mantem um alerta aberto por origem e atualiza no lugar (#992)",
-    "files": [
-     "AGENTS.md",
-     "src/pages/admin/alertRunbooks.ts",
-     "supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql",
-     "supabase/rollbacks/20261209160000_revert_stale_alerts_um_aberto_por_origem.sql"
-    ]
-   },
-   {
-    "sha": "4452533",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): prova da xbz herda tenant real em vez de null",
-    "files": [
-     "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "AGENTS.md",
-    3
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "docs/pendencias/_indice.md",
+    2
    ],
    [
     "docs/agentes/github-ci.md",
@@ -153828,6 +153851,10 @@
    ],
    [
     "docs/agentes/deploy.md",
+    2
+   ],
+   [
+    "AGENTS.md",
     2
    ],
    [
@@ -153876,14 +153903,6 @@
    ],
    [
     "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
-    1
-   ],
-   [
-    "src/pages/catalogo-xbz/xbzHelpers.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
     1
    ]
   ]
