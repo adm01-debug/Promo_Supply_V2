@@ -27,13 +27,13 @@ Ler quando precisar saber onde fica algo antes de buscar por texto.
 | `src/locales/` · `src/i18n/` | `pt/`, `en/`, `es/` (um `translation.json` cada) + `config.ts` do i18next |
 | `supabase/functions/` | 39 entradas: edges + `_shared/` (26 arquivos: `logger.ts`, `rate_limit.ts`, `idempotency.ts`, `retry.ts`, `circuit_breaker.ts`, `validation.ts`, `security.ts`, `contracts.ts`, família `xbz_*`, `spot_api.ts`, `ai_gateway.ts`…) |
 | `supabase/migrations/` | 279 arquivos `.sql`, todos `^[0-9]{14}_`; dois estilos de sufixo (UUID do Lovable e nome descritivo). **Não há pasta de arquivo morto** nem `schema-manifest.json`/`schema-catalog.json` |
-| `scripts/` | `ai-context/`, `regras_negocio/`, `supabase_snapshot/`, `types-sync/` (com README) · `ci/` e `inventario/` (sem README) · soltos na raiz, contra a convenção: `rls-audit.ts`, `realtime-audit.ts`, `db-explain-analyze.ts`, `stress-test.ts`, `validate-bridge.ts`, `squash-migrations.sh` |
+| `scripts/` | `ai-context/`, `regras_negocio/`, `supabase_snapshot/`, `types-sync/`, `ci/`, `inventario/` (todos com README) · soltos na raiz, contra a convenção: `rls-audit.ts`, `realtime-audit.ts`, `db-explain-analyze.ts`, `stress-test.ts`, `validate-bridge.ts`, `squash-migrations.sh` |
 | `tests-e2e/` | 9 arquivos Playwright (7 `*.spec.ts` + `fixtures.ts` + `global-setup.ts`) |
 | `tests-rls/` | `rls-isolation.test.ts` — **bate no Supabase real por HTTP** (ver `docs/agentes/banco.md` antes de rodar) |
 | `src/tests/` · `src/**/__tests__/` | 101 arquivos de teste Vitest em 50 pastas `__tests__/`, mais contratos (`src/tests/contracts*.test.ts`), fuzzing, integração e carga (`src/tests/load/backend-stress.yml`, Artillery) |
 | `docs/` | `agentes/` (esta pasta), `contexto/regras/manual/` (regras humanas, **na main**), `conventions/` |
 | `DOCS/` (maiúsculo) | documentação escrita à mão: `ARCHITECTURE_GUIDE.md`, `ENGINEERING_EXCELLENCE.md`, `SECURITY.md`, `BACKUP_STRATEGY.md`, `ESTADO/` (16 arquivos), `CODEBASE_ATLAS/` (12), `ADR/` (2), `RUNBOOKS/` (1) |
-| `inventario/estado/` | `rotas.json` e `edges.json` gerados; **`banco.json` não existe ainda** (falta o secret `SUPABASE_ACCESS_TOKEN` — `inventario/README.md`) |
+| `inventario/estado/` | `rotas.json`, `edges.json` e `banco.json` gerados (o secret `SUPABASE_ACCESS_TOKEN` existe desde 17/11/2026; última rodada 09/12/2026, PR #970 — `inventario/README.md`) |
 
 `docs/conventions/pages-directory.md` e o path único de convenção de páginas (removida a duplicata em `DOCS/conventions/`);
 `docs/` (minúsculo) é a pasta de infraestrutura para agentes, `DOCS/` é a documentação humana.
@@ -47,7 +47,7 @@ Automação vive em `scripts/<nome>/`, um subdiretório por automação, cada um
 como rodar e que secrets usa. **Leia o README da automação antes de alterar.** Scripts em `scripts/`; a saída
 deles em `docs/` (ou numa branch gerada) — nunca misturar os dois. Não use `supabase/scripts` (o CLI do
 Supabase é dono de `supabase/`) nem `src/scripts` (entra no bundle). Seis scripts na raiz de `scripts/`
-e as pastas `ci/`/`inventario/` sem README são dívida conhecida, não exemplo a seguir.
+são dívida conhecida, não exemplo a seguir.
 
 ## Comandos
 
