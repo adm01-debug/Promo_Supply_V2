@@ -125,6 +125,31 @@ recebem registro quando gerada a decisao (evidencia de que ja funciona / escopo 
 | edg-07c | `maintain-partitions` nao e chamada por nenhuma das quatro vias; a manutencao de particoes hoje roda por funcao SQL | PENDENTE (ligar ou remover, so com o dono) | `supabase/functions/maintain-partitions/index.ts` |
 | edg-07d | `send-push-notification` estava completa e sem chamador: o front gravava `push_subscriptions` e nada enviava | CONCLUIDO (etapa 174: `maybeSendPush` em `_shared/notifications.ts` + canal interno autenticado por `CRON_SECRET` na edge, sem duplicar o in-app) | `supabase/functions/_shared/notifications.ts`, `supabase/functions/send-push-notification/index.ts` |
 
+## Alçada da solicitação de compra (DD-135) -- parada por decisão do dono
+
+| ID | Item | Estado | Fonte |
+|---|---|---|---|
+| alcada-135 | A função pura da alçada está pronta e testada (37 casos) mas **não é importada por nenhum caminho de produção**: o único consumidor é o próprio teste | PARCIAL POR DECISÃO -- não é trabalho abandonado; a ligação depende de decisão de negócio (quem é Coordenador/Diretor/Sócio dentro do Supply) | `src/features/aprovacoes/alcadaSolicitacao.ts` / PR #984 |
+
+O que a função já faz (`alcadaSolicitacao.ts`): faixas 2.500 / 10.000 / 50.000, evento 10.000, desconto de
+5%, subida por prazo de 4 h e 12 h, mínimo de 3 cotações, `decidirAlcadaSolicitacao`,
+`calcularEscalonamentoAlcada`, `ehPedidoRepetidoComPrecoEstavel` -- pura, sem banco.
+
+O que falta para ligar (tudo listado na seção "Fora desta PR" da #984):
+
+1. mapa papel -> usuário. Medido em produção em 10/12/2026: `user_roles` tem **7 `buyer` + 5 `admin`** e
+   **zero `coordinator`** -- Diretor e Sócio não existem como papel. Criar papel fictício seria inventar dado,
+   então a ligação para aqui até o dono dizer quem ocupa cada faixa;
+2. agendador da subida por prazo (4 h / 12 h) -- hoje nada reavalia a alçada com o tempo;
+3. campos de entrada que a função espera e hoje não são coletados: evento, fornecedor homologado,
+   última compra, número de cotações;
+4. ajuste do trigger `auto_approve_low_value_solicitacao` (`20261128200000`), que usa o menor entre
+   `approval_rules.valor_min` e `cost_centers.approval_threshold` com legado de R$ 1.000;
+5. aposentar a regra "Alcada padrao" criada pelo backfill `20261205140000` (0 -> 999999999, um único admin).
+
+Sem regressão: o fluxo de hoje (trigger + `approval_rules`) continua funcionando exatamente como antes. A DD-135
+acrescenta uma camada, não substitui nada -- e por isso pode esperar a decisão sem risco.
+
 ## Dependabot trava sozinho no CI (decisão do dono)
 
 5 PRs do Dependabot abertas em 09/12/2026 (#966, #967, #968, #969, #1001) falham sempre pelos
