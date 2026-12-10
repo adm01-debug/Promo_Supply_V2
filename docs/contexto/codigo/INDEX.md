@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7d5ab64fc9ac5e6892bfb48c9f9128581ab6f0ee` (2026-12-09T22:50:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b7f2d8852df619e19fd8515651ccdbcb6b0ee033` (2026-12-09T22:51:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1229), SQL (588), Markdown (106), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1230), SQL (590), Markdown (106), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2080 |
-| arquivos_codigo | 1309 |
-| linhas_codigo | 242134 |
+| arquivos_total | 2083 |
+| arquivos_codigo | 1310 |
+| linhas_codigo | 242244 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 108 |
 | edge_functions | 43 |
 | tabelas | 154 |
-| migrations | 481 |
+| migrations | 482 |
 | cron_jobs | 83 |
-| testes | 543 |
+| testes | 544 |
 | workflows | 16 |
 | scripts | 54 |
 | docs_md | 106 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (223), src/pages (104), src/features (33)
 - hooks: src/hooks (74), src/features (15), src/components (11)
 - servicos_logica: src/lib (46), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (420), outro (60), co-localizado (*.test) (52)
+- testes: co-localizado (__tests__) (421), outro (60), co-localizado (*.test) (52)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -343,18 +343,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - AGENTS.md (73)
 - src/integrations/supabase/types.ts (16)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
-- docs/qa/05-PROGRESSO.md (15)
 - src/pages/admin/alertRunbooks.ts (14)
+- docs/qa/05-PROGRESSO.md (13)
 - src/pages/cotacao/Cotacao.tsx (11)
 - docs/pendencias/_indice.md (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - bun.lock (9)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
+- src/pages/solicitacoes/Solicitacoes.tsx (9)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (8)
 - docs/qa/baseline-orfaos-componentes.json (8)
 - package-lock.json (8)
 - package.json (8)
-- src/components/compras/NovaSolicitacaoModal.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -427,6 +427,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `b7f2d88` security(storage): bucket de imagens de produto para de permitir listagem anonima (#1006)
+- 2026-12-09 `5cfd81b` fix(solicitacoes): indicadores e "selecionar todos" declaram o escopo da pagina (#1004)
 - 2026-12-09 `7d5ab64` fix(solicitacao): grava pim_product_id no pedido pra travar congelamento fiscal (#1010)
 - 2026-12-09 `3d032ea` chore(deploy): adiciona cotacao-followup-request ao script e atualiza deploy.md (#1014)
 - 2026-12-09 `99fa0d7` docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)
@@ -440,8 +442,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `70689f7` chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)
 - 2026-12-09 `4bc2a60` fix(ci): guard de orfao deixa de contar arquivo de teste como importador (#999)
 - 2026-12-09 `9ba2144` fix(ci): paridade ignora DDL escrita dentro de string literal (#998)
-- 2026-12-09 `0531421` chore(db): sincronizar types.ts com o banco [auto] (#986)
-- 2026-12-09 `18fa9e9` fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

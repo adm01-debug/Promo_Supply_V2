@@ -460,7 +460,7 @@
    "modulo": "components/compras",
    "arquivos": 114,
    "testes": 73,
-   "linhas": 29587,
+   "linhas": 29592,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -6810,8 +6810,8 @@
   {
    "modulo": "pages/solicitacoes",
    "arquivos": 2,
-   "testes": 2,
-   "linhas": 787,
+   "testes": 3,
+   "linhas": 815,
    "itens_menu": [
     "Solicitações"
    ],

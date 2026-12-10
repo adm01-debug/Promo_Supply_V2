@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (420)",
+   "co-localizado (__tests__) (421)",
    "outro (60)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "security(storage): bucket de imagens de produto para de permitir listagem anonima (#1006)",
+   "fix(solicitacoes): indicadores e \"selecionar todos\" declaram o escopo da pagina (#1004)",
    "fix(solicitacao): grava pim_product_id no pedido pra travar congelamento fiscal (#1010)",
    "chore(deploy): adiciona cotacao-followup-request ao script e atualiza deploy.md (#1014)",
-   "docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)",
-   "docs: marca tabelas xbz/spot de catalogo ja apagadas como obsoletas (#1012)",
-   "docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)"
+   "docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)"
   ]
  },
  "pr_template": null,

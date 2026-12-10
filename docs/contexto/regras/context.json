@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "7d5ab64fc9ac5e6892bfb48c9f9128581ab6f0ee",
+  "sha": "b7f2d8852df619e19fd8515651ccdbcb6b0ee033",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 01:52 UTC",
-  "files_total": 2081,
-  "code_files": 1898,
-  "code_lines": 299553,
+  "generated_at": "2026-12-10 01:59 UTC",
+  "files_total": 2084,
+  "code_files": 1901,
+  "code_lines": 299755,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "07c4e04c19a82dd9",
+ "facts_hash": "18264163c63e474c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 639,
+   ".ts": 640,
+   ".sql": 590,
    ".tsx": 589,
-   ".sql": 588,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -18041,16 +18041,6 @@
     "src": "supabase/rollbacks/20261128150000_revert_neg10_sod_e_policy_approval_steps.sql"
    },
    {
-    "name": "storage_produtos_leitura_publica",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'product-images'",
-    "check": "",
-    "src": "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql"
-   },
-   {
     "name": "Users can see their organizations",
     "table": "organizations",
     "cmd": "SELECT",
@@ -18269,6 +18259,16 @@
     "using": "public.has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "name": "storage_produtos_leitura_publica",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "anon, authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'product-images' and name like 'products/%'",
+    "check": "",
+    "src": "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql"
    }
   ],
   "triggers": [
@@ -27699,6 +27699,7 @@
    "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
    "supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql",
    "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
+   "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -27786,6 +27787,7 @@
    "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql",
    "supabase/rollbacks/20261209160000_revert_stale_alerts_um_aberto_por_origem.sql",
    "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql",
+   "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -38028,7 +38030,7 @@
   {
    "module": "src/components",
    "files": 358,
-   "lines": 63592,
+   "lines": 63597,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -39122,8 +39124,8 @@
   },
   {
    "module": "src/pages",
-   "files": 275,
-   "lines": 55649,
+   "files": 276,
+   "lines": 55754,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -39741,8 +39743,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 481,
-   "lines": 49793,
+   "files": 482,
+   "lines": 49866,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39833,8 +39835,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 87,
-   "lines": 5686,
+   "files": 88,
+   "lines": 5705,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43666,6 +43668,9 @@
    ],
    "pedidos": [
     "scripts/ci/inventario-types/banco.unit.mjs"
+   ],
+   "product-images": [
+    "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql"
    ],
    "storage_bucket": [
     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
@@ -49177,6 +49182,10 @@
    {
     "file": "src/pages/solicitacoes/Solicitacoes.tsx",
     "text": "pelo valor da URL apenas repetiria a condicao sobre a mesma pagina."
+   },
+   {
+    "file": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "text": "QA J1-24: a regra de escopo vive em `indicadoresDaLista` (solicitacoesHelpers),"
    },
    {
     "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
@@ -85362,6 +85371,38 @@
     "name": "lista de empresas disponiveis vazia com nome marcado devolve vazio"
    },
    {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+    "name": "indicadoresDaLista — escopo declarado (QA J1-24)"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+    "name": "total vem do servidor, nao do tamanho da pagina"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+    "name": "pagina parcial declara o escopo do que foi somado na pagina"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+    "name": "com tudo carregado nao ha escopo para declarar"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+    "name": "lista vazia nao inventa total nem escopo"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+    "name": "filtro do servidor que devolve menos de uma pagina nao declara escopo"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+    "name": "conta como pendente so AGUARDANDO_COTACAO e EM_COTACAO"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+    "name": "valor nulo nao vira NaN no volume estimado"
+   },
+   {
     "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
     "name": "AuctionRoom — lances vem de auction_bids (J11-12)"
    },
@@ -91808,16 +91849,6 @@
     "src": "supabase/rollbacks/20261128150000_revert_neg10_sod_e_policy_approval_steps.sql"
    },
    {
-    "name": "storage_produtos_leitura_publica",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "anon, authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'product-images'",
-    "check": "",
-    "src": "supabase/rollbacks/20261128170500_revert_bucket_product_images_config.sql"
-   },
-   {
     "name": "Users can see their organizations",
     "table": "organizations",
     "cmd": "SELECT",
@@ -92036,6 +92067,16 @@
     "using": "public.has_role(auth.uid(), 'admin'::app_role)",
     "check": "",
     "src": "supabase/rollbacks/20261207340000_revert_rls_admin_profiles_user_roles_escopo_tenant.sql"
+   },
+   {
+    "name": "storage_produtos_leitura_publica",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "anon, authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'product-images' and name like 'products/%'",
+    "check": "",
+    "src": "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql"
    }
   ],
   "db_triggers": [
@@ -115805,7 +115846,7 @@
   },
   "src/components/compras/EnhancedBulkActionsBar.tsx": {
    "path": "src/components/compras/EnhancedBulkActionsBar.tsx",
-   "lines": 250,
+   "lines": 255,
    "exports": [
     "const defaultBulkActions",
     "function EnhancedBulkActionsBar"
@@ -141446,7 +141487,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 599,
+   "lines": 595,
    "exports": [
     "default Solicitacoes"
    ],
@@ -141458,7 +141499,8 @@
    ],
    "rule_comments": [
     "com id, e `produto` e' o titulo. Os demais recortes (status, tipo, prazo,",
-    "pelo valor da URL apenas repetiria a condicao sobre a mesma pagina."
+    "pelo valor da URL apenas repetiria a condicao sobre a mesma pagina.",
+    "QA J1-24: a regra de escopo vive em `indicadoresDaLista` (solicitacoesHelpers),"
    ],
    "percents": [
     "// ao SQL com `gte/lte` apagaria 97% da lista."
@@ -141466,7 +141508,7 @@
   },
   "src/pages/solicitacoes/solicitacoesHelpers.ts": {
    "path": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-   "lines": 188,
+   "lines": 220,
    "exports": [
     "const mapDbStatusToLegacy",
     "const mapLegacyStatusToDb",
@@ -141477,7 +141519,8 @@
     "interface PontoMatriz",
     "const posicoesDaMatriz",
     "const statusConfig",
-    "const resolverEmpresaIds"
+    "const resolverEmpresaIds",
+    "function indicadoresDaLista"
    ],
    "params": [
     {
@@ -141600,6 +141643,26 @@
     "resolverEmpresaIds tolera filtro salvo sem o campo (QA-102)",
     "nulo/undefined no lugar da lista nao derruba e cai no recorte global",
     "lista de empresas disponiveis vazia com nome marcado devolve vazio"
+   ]
+  },
+  "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts": {
+   "path": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+   "lines": 77,
+   "is_test": true,
+   "rule_comments": [
+    "* A regra mora em `indicadoresDaLista` e a tela so a consome, entao este teste cobre",
+    "o comportamento de verdade -- nao uma copia da regra."
+   ],
+   "doc": "QA J1-24: os tres indicadores do topo de /solicitacoes somavam a PAGINA carregada (100 linhas) e eram exibidos como se fossem o total da organizacao -- com 296 solicitacoes em producao, o dono lia \"Total de Solicitacoes: 100\" e um \"Volume Estimado\" que era fracao do real. A regra mora em `indicadore …",
+   "tests": [
+    "indicadoresDaLista — escopo declarado (QA J1-24)",
+    "total vem do servidor, nao do tamanho da pagina",
+    "pagina parcial declara o escopo do que foi somado na pagina",
+    "com tudo carregado nao ha escopo para declarar",
+    "lista vazia nao inventa total nem escopo",
+    "filtro do servidor que devolve menos de uma pagina nao declara escopo",
+    "conta como pendente so AGUARDANDO_COTACAO e EM_COTACAO",
+    "valor nulo nao vira NaN no volume estimado"
    ]
   },
   "src/pages/sourcing/AuctionRoom.tsx": {
@@ -152429,6 +152492,13 @@
    "path": "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
    "lines": 99
   },
+  "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql": {
+   "path": "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
+   "lines": 73,
+   "storage": [
+    "product-images"
+   ]
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -152885,6 +152955,10 @@
    "path": "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql",
    "lines": 31
   },
+  "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql": {
+   "path": "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
+   "lines": 19
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -153131,10 +153205,32 @@
   }
  },
  "git": {
-  "sha": "7d5ab64fc9ac5e6892bfb48c9f9128581ab6f0ee",
+  "sha": "b7f2d8852df619e19fd8515651ccdbcb6b0ee033",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "b7f2d88",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "security(storage): bucket de imagens de produto para de permitir listagem anonima (#1006)",
+    "files": [
+     "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
+     "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql"
+    ]
+   },
+   {
+    "sha": "5cfd81b",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(solicitacoes): indicadores e \"selecionar todos\" declaram o escopo da pagina (#1004)",
+    "files": [
+     "src/components/compras/EnhancedBulkActionsBar.tsx",
+     "src/pages/solicitacoes/Solicitacoes.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+     "src/pages/solicitacoes/solicitacoesHelpers.ts"
+    ]
+   },
    {
     "sha": "7d5ab64",
     "date": "2026-12-09",
@@ -153440,32 +153536,12 @@
      "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
      "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql"
     ]
-   },
-   {
-    "sha": "57bf585",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(banco): resolved_by e' uuid em system_alerts (#981)",
-    "files": [
-     "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql"
-    ]
-   },
-   {
-    "sha": "7e89d7c",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(banco): politica explicita em toda FK sem cascata cega e inventario de orfao (#980)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
-     "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    7
+    6
    ],
    [
     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
@@ -153496,8 +153572,28 @@
     2
    ],
    [
-    "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
-    2
+    "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
+    1
+   ],
+   [
+    "src/components/compras/EnhancedBulkActionsBar.tsx",
+    1
+   ],
+   [
+    "src/pages/solicitacoes/Solicitacoes.tsx",
+    1
+   ],
+   [
+    "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+    1
+   ],
+   [
+    "src/pages/solicitacoes/solicitacoesHelpers.ts",
+    1
    ],
    [
     "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
@@ -153521,26 +153617,6 @@
    ],
    [
     "DOCS/ESTADO/L10_EDGE_FUNCTIONS.md",
-    1
-   ],
-   [
-    "DOCS/ESTADO/L12_BANCO_E_RUNTIME.md",
-    1
-   ],
-   [
-    "docs/agentes/estado-spot-sync.md",
-    1
-   ],
-   [
-    "docs/prod-readiness.md",
-    1
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    1
-   ],
-   [
-    ".env.example",
     1
    ]
   ]

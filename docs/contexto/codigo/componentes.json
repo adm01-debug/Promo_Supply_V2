@@ -907,7 +907,7 @@
     "EnhancedBulkActionsBar"
    ],
    "export_default": null,
-   "linhas": 250,
+   "linhas": 255,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -6039,7 +6039,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 599,
+   "linhas": 595,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",
