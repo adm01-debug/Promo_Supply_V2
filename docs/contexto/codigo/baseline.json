@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "09325460abeb268d79a3ffdf7fe43dea53518864",
+  "commit": "99fa0d7ab9c2ad500e83e7ca1c8836101ac0c1b5",
   "branch": "main",
-  "data_commit": "2026-12-09T21:12:15-03:00",
+  "data_commit": "2026-12-09T22:11:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "99fa0d7",
+    "data": "2026-12-09",
+    "assunto": "docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)"
+   },
+   {
+    "sha": "d8269d5",
+    "data": "2026-12-09",
+    "assunto": "docs: marca tabelas xbz/spot de catalogo ja apagadas como obsoletas (#1012)"
+   },
+   {
+    "sha": "75f554a",
+    "data": "2026-12-09",
+    "assunto": "docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)"
+   },
    {
     "sha": "0932546",
     "data": "2026-12-09",
@@ -116,24 +131,9 @@
     "sha": "1129e4f",
     "data": "2026-12-08",
     "assunto": "fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)"
-   },
-   {
-    "sha": "69117a5",
-    "data": "2026-12-08",
-    "assunto": "fix: valida FK orfa e reatribui tenant zero ao unico tenant real (#982)"
-   },
-   {
-    "sha": "57bf585",
-    "data": "2026-12-08",
-    "assunto": "fix(banco): resolved_by e' uuid em system_alerts (#981)"
-   },
-   {
-    "sha": "7e89d7c",
-    "data": "2026-12-08",
-    "assunto": "feat(banco): politica explicita em toda FK sem cascata cega e inventario de orfao (#980)"
    }
   ],
-  "arquivos_mudados_7d": 723,
+  "arquivos_mudados_7d": 727,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 102
+    "mudancas": 103
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "pasta": "src/features/layout",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 20
+    "mudancas": 17
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 2080,
   "arquivos_codigo": 1309,
-  "linhas_codigo": 242049,
+  "linhas_codigo": 242059,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -472,7 +472,7 @@
   },
   "src/pages": {
    "arquivos": 275,
-   "linhas": 55639
+   "linhas": 55649
   },
   "src/routes": {
    "arquivos": 2,

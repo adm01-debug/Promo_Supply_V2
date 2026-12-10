@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `09325460abeb268d79a3ffdf7fe43dea53518864` (2026-12-09T21:12:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `99fa0d7ab9c2ad500e83e7ca1c8836101ac0c1b5` (2026-12-09T22:11:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2080 |
 | arquivos_codigo | 1309 |
-| linhas_codigo | 242049 |
+| linhas_codigo | 242059 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -340,8 +340,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (74)
-- docs/qa/05-PROGRESSO.md (20)
+- AGENTS.md (73)
+- docs/qa/05-PROGRESSO.md (17)
 - src/integrations/supabase/types.ts (16)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (14)
@@ -422,11 +422,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (124 linhas)
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1079 linhas)
-- `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (546 linhas)
+- `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
 - subpastas de docs/: docs/pendencias (13), docs/agentes (11), docs/qa (8), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-09 `99fa0d7` docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)
+- 2026-12-09 `d8269d5` docs: marca tabelas xbz/spot de catalogo ja apagadas como obsoletas (#1012)
+- 2026-12-09 `75f554a` docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)
 - 2026-12-09 `0932546` chore(env): remove VITE_BITRIX_WEBHOOK_URL morta de .env.example (#1009)
 - 2026-12-09 `4cf25ee` chore(xbz-proxy): remove residuo morto da acao catalogo removida (#1008)
 - 2026-12-09 `2e64f37` docs(pendencias): dependabot trava sozinho no CI, decisao do dono (#1005)
@@ -439,9 +442,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `18fa9e9` fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)
 - 2026-12-09 `dc78f1b` fix(alertas): stale_alerts mantem um alerta aberto por origem e atualiza no lugar (#992)
 - 2026-12-09 `4452533` fix(alertas): prova da xbz herda tenant real em vez de null
-- 2026-12-09 `c048d0d` fix(secdef): revisa as 2 funcoes novas no baseline e remove grant do scan
-- 2026-12-09 `ca1bc15` fix(alertas): spill e pagamento XBZ passam a fechar sozinhos quando a causa passa (#988)
-- 2026-12-09 `e02d275` Resgate: integra 5 PRs travadas por conflito (#867, #872, #873, #916, #972) (#987)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

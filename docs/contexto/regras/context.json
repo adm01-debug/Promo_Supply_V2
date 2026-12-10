@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "09325460abeb268d79a3ffdf7fe43dea53518864",
+  "sha": "99fa0d7ab9c2ad500e83e7ca1c8836101ac0c1b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 01:28 UTC",
+  "generated_at": "2026-12-10 01:35 UTC",
   "files_total": 2081,
   "code_files": 1898,
-  "code_lines": 299468,
+  "code_lines": 299478,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7b1bb70eb144bc1d",
+ "facts_hash": "0bb362f6ca41f32d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39123,7 +39123,7 @@
   {
    "module": "src/pages",
    "files": 275,
-   "lines": 55639,
+   "lines": 55649,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -133932,7 +133932,7 @@
   },
   "src/pages/admin/DeveloperDocs.tsx": {
    "path": "src/pages/admin/DeveloperDocs.tsx",
-   "lines": 429,
+   "lines": 439,
    "exports": [
     "default DeveloperDocs"
    ],
@@ -153121,10 +153121,40 @@
   }
  },
  "git": {
-  "sha": "09325460abeb268d79a3ffdf7fe43dea53518864",
+  "sha": "99fa0d7ab9c2ad500e83e7ca1c8836101ac0c1b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "99fa0d7",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)",
+    "files": [
+     "src/pages/admin/DeveloperDocs.tsx"
+    ]
+   },
+   {
+    "sha": "d8269d5",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs: marca tabelas xbz/spot de catalogo ja apagadas como obsoletas (#1012)",
+    "files": [
+     "DOCS/ESTADO/L10_EDGE_FUNCTIONS.md",
+     "DOCS/ESTADO/L12_BANCO_E_RUNTIME.md",
+     "docs/agentes/estado-spot-sync.md",
+     "docs/prod-readiness.md"
+    ]
+   },
+   {
+    "sha": "75f554a",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)",
+    "files": [
+     "docs/agentes/github-ci.md"
+    ]
+   },
    {
     "sha": "0932546",
     "date": "2026-12-09",
@@ -153419,46 +153449,12 @@
      "supabase/migrations/20261206280000_dlq_de_aprovacao_no_banco.sql",
      "supabase/rollbacks/20261206280000_revert_dlq_no_banco.sql"
     ]
-   },
-   {
-    "sha": "341ba6b",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): fecha drift do inventario SECURITY DEFINER e politica das FK de pai raiz (#978)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
-     "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql"
-    ]
-   },
-   {
-    "sha": "849dc82",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(telemetry): teste 401 repete em 503/504 de cold start (#977)",
-    "files": [
-     "supabase/functions/telemetry/index.test.ts"
-    ]
-   },
-   {
-    "sha": "bf5a1aa",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore(pagamentos): remove o codigo morto do agendamento que passou ao Finance (RB-008) (#975)",
-    "files": [
-     "src/components/pagamentos/PagamentoScheduleModal.tsx",
-     "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
-     "src/hooks/usePagamentos.ts",
-     "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",
-     "src/pages/pagamentos/__tests__/pagamentosAbaAuditoria.test.tsx",
-     "src/pages/pagamentos/__tests__/pagamentosStatusBanco.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    9
+    8
    ],
    [
     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
@@ -153485,12 +153481,28 @@
     2
    ],
    [
-    "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
-    2
+    "src/pages/admin/DeveloperDocs.tsx",
+    1
    ],
    [
-    "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql",
-    2
+    "DOCS/ESTADO/L10_EDGE_FUNCTIONS.md",
+    1
+   ],
+   [
+    "DOCS/ESTADO/L12_BANCO_E_RUNTIME.md",
+    1
+   ],
+   [
+    "docs/agentes/estado-spot-sync.md",
+    1
+   ],
+   [
+    "docs/prod-readiness.md",
+    1
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    1
    ],
    [
     ".env.example",
@@ -153518,22 +153530,6 @@
    ],
    [
     "src/components/compras/PriceComparator.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/branches-auditadas-2026-12-09.md",
-    1
-   ],
-   [
-    "bun.lock",
-    1
-   ],
-   [
-    "package-lock.json",
     1
    ]
   ]
