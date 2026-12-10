@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a928f30e7509f6d49b9a6afc81133cd77937edbb",
+  "sha": "77afde880babb12eedc5c6bb9d19b0dda5c989b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 21:25 UTC",
+  "generated_at": "2026-12-10 22:20 UTC",
   "files_total": 2096,
   "code_files": 1912,
   "code_lines": 301928,
@@ -153503,10 +153503,20 @@
   }
  },
  "git": {
-  "sha": "a928f30e7509f6d49b9a6afc81133cd77937edbb",
+  "sha": "77afde880babb12eedc5c6bb9d19b0dda5c989b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "77afde8",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)",
+    "files": [
+     ".github/workflows/aplicar-migration-prod.yml",
+     "docs/ci/README.md"
+    ]
+   },
    {
     "sha": "a928f30",
     "date": "2026-12-10",
@@ -153811,17 +153821,6 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "18fa9e9",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
-     "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -153854,8 +153853,12 @@
     2
    ],
    [
-    "AGENTS.md",
-    2
+    ".github/workflows/aplicar-migration-prod.yml",
+    1
+   ],
+   [
+    "docs/ci/README.md",
+    1
    ],
    [
     "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql",
@@ -153899,10 +153902,6 @@
    ],
    [
     "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-    1
-   ],
-   [
-    "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
     1
    ]
   ]

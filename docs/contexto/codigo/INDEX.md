@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a928f30e7509f6d49b9a6afc81133cd77937edbb` (2026-12-10T18:23:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `77afde880babb12eedc5c6bb9d19b0dda5c989b4` (2026-12-10T18:46:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -348,7 +348,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (68)
+- AGENTS.md (67)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/integrations/supabase/types.ts (14)
 - src/pages/admin/alertRunbooks.ts (14)
@@ -435,6 +435,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-10 `77afde8` infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)
 - 2026-12-10 `a928f30` chore(db): sincronizar types.ts com o banco [auto] (#1022)
 - 2026-12-10 `55588b6` docs(pendencias): registra que a alcada DD-135 e parcial por decisao, nao abandonada (#1026)
 - 2026-12-10 `1a1e311` fix(sourcing): corrige mojibake em 6 nomes de sourcing_event_lots (#1007)
@@ -449,7 +450,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `1ff431f` docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)
 - 2026-12-09 `e1fbf39` docs(agentes): atualiza servicos-externos.md — erp-sync ja sincroniza de verdade (#1013)
 - 2026-12-09 `b7f2d88` security(storage): bucket de imagens de produto para de permitir listagem anonima (#1006)
-- 2026-12-09 `5cfd81b` fix(solicitacoes): indicadores e "selecionar todos" declaram o escopo da pagina (#1004)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

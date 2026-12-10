@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1022)",
    "docs(pendencias): registra que a alcada DD-135 e parcial por decisao, nao abandonada (#1026)",
    "fix(sourcing): corrige mojibake em 6 nomes de sourcing_event_lots (#1007)",
-   "chore(db): remove has_permission(), unico helper de RBAC sem chamador (#1024)",
-   "fix(db): fecha o resto do inventario de funcoes sem leitor (#1023)"
+   "chore(db): remove has_permission(), unico helper de RBAC sem chamador (#1024)"
   ]
  },
  "pr_template": null,

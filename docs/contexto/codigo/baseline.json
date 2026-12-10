@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a928f30e7509f6d49b9a6afc81133cd77937edbb",
+  "commit": "77afde880babb12eedc5c6bb9d19b0dda5c989b4",
   "branch": "main",
-  "data_commit": "2026-12-10T18:23:52-03:00",
+  "data_commit": "2026-12-10T18:46:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "77afde8",
+    "data": "2026-12-10",
+    "assunto": "infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)"
+   },
    {
     "sha": "a928f30",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "f061791",
     "data": "2026-12-09",
     "assunto": "feat(compras): comparador de precos le o catalogo canonico do PIM (#1000)"
-   },
-   {
-    "sha": "0fdf58c",
-    "data": "2026-12-09",
-    "assunto": "docs(pendencias): prova que nenhuma branch claude/* perdeu trabalho (#1002)"
    }
   ],
-  "arquivos_mudados_7d": 677,
+  "arquivos_mudados_7d": 678,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 68
+    "mudancas": 67
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 68
+    "mudancas": 67
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
