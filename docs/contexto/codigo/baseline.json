@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b1cb8c963a4a423af3e4bc055859eb7fa5a06fc4",
+  "commit": "62aff3d40fdf01fdc448bf4850ee8fdace4d0661",
   "branch": "main",
-  "data_commit": "2026-12-09T23:38:53-03:00",
+  "data_commit": "2026-12-10T07:17:14-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "62aff3d",
+    "data": "2026-12-10",
+    "assunto": "chore(db): remove has_permission(), unico helper de RBAC sem chamador (#1024)"
+   },
    {
     "sha": "b1cb8c9",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "9ba2144",
     "data": "2026-12-09",
     "assunto": "fix(ci): paridade ignora DDL escrita dentro de string literal (#998)"
-   },
-   {
-    "sha": "0531421",
-    "data": "2026-12-09",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#986)"
    }
   ],
-  "arquivos_mudados_7d": 745,
+  "arquivos_mudados_7d": 747,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2091,
+  "arquivos_total": 2093,
   "arquivos_codigo": 1309,
   "linhas_codigo": 242136,
   "rotas": 63,
@@ -334,7 +334,7 @@
   "hooks": 108,
   "edge_functions": 43,
   "tabelas": 154,
-  "migrations": 486,
+  "migrations": 487,
   "cron_jobs": 91,
   "testes": 543,
   "workflows": 16,

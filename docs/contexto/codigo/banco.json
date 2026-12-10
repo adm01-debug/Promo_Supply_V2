@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 486,
+ "migrations": 487,
  "seeds": [],
  "avisos": [
   "82 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -257,7 +257,6 @@
   "guard_workflow_status_legitimo",
   "handle_new_user",
   "handle_pedido_budget_realization",
-  "has_permission",
   "has_role",
   "hook_password_verification_attempt",
   "is_account_locked",

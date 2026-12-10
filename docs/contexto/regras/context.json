@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b1cb8c963a4a423af3e4bc055859eb7fa5a06fc4",
+  "sha": "62aff3d40fdf01fdc448bf4850ee8fdace4d0661",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 02:40 UTC",
-  "files_total": 2092,
-  "code_files": 1908,
-  "code_lines": 302354,
+  "generated_at": "2026-12-10 10:17 UTC",
+  "files_total": 2094,
+  "code_files": 1910,
+  "code_lines": 302425,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "8729e4ca16100c71",
+ "facts_hash": "5ea9d8ec7519e30c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 639,
-   ".sql": 598,
+   ".sql": 600,
    ".tsx": 589,
    ".mjs": 74,
    ".py": 5,
@@ -19636,21 +19636,6 @@
      "ip_whitelist"
     ]
    },
-   "has_permission": {
-    "args": "_user_id UUID, _module TEXT, _action TEXT",
-    "returns": "BOOLEAN",
-    "lang": "sql",
-    "src": "supabase/migrations/20251231120356_3ae6d121-b315-421d-a18c-f2155c8f692f.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles ur JOIN public.role_permissions rp ON ur.role = rp.role JOIN public.permissions p ON rp.permission_id = p.id WHERE ur.user_id = _user_id AND p.module = _module AND p.action = _action )",
-    "raises": [],
-    "tables": [
-     "permissions",
-     "role_permissions",
-     "user_roles"
-    ]
-   },
    "log_login_attempt": {
     "args": "_email TEXT, _ip_address TEXT, _user_agent TEXT, _success BOOLEAN, _failure_reason TEXT DEFAULT NULL",
     "returns": "UUID",
@@ -22685,6 +22670,21 @@
      "v_cur_reset",
      "v_prev",
      "wal_rate_snapshots"
+    ]
+   },
+   "has_permission": {
+    "args": "_user_id uuid, _module text, _action text",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles ur JOIN public.role_permissions rp ON ur.role = rp.role JOIN public.permissions p ON rp.permission_id = p.id WHERE ur.user_id = _user_id AND p.module = _module AND p.action = _action )",
+    "raises": [],
+    "tables": [
+     "permissions",
+     "role_permissions",
+     "user_roles"
     ]
    },
    "Returns": {
@@ -27713,6 +27713,7 @@
    "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
    "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
    "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+   "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -27805,6 +27806,7 @@
    "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
    "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
    "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+   "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -39759,8 +39761,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 486,
-   "lines": 50811,
+   "files": 487,
+   "lines": 50861,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39851,8 +39853,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 92,
-   "lines": 7467,
+   "files": 93,
+   "lines": 7488,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43430,7 +43432,8 @@
     "src/lib/supabaseRpc.ts"
    ],
    "get_my_permissions": [
-    "src/hooks/usePermissions.ts"
+    "src/hooks/usePermissions.ts",
+    "supabase/migrations/20261210140000_remove_has_permission_morta.sql"
    ],
    "get_pagamentos_kpis": [
     "src/hooks/usePagamentos.ts",
@@ -93531,21 +93534,6 @@
      "ip_whitelist"
     ]
    },
-   "has_permission": {
-    "args": "_user_id UUID, _module TEXT, _action TEXT",
-    "returns": "BOOLEAN",
-    "lang": "sql",
-    "src": "supabase/migrations/20251231120356_3ae6d121-b315-421d-a18c-f2155c8f692f.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles ur JOIN public.role_permissions rp ON ur.role = rp.role JOIN public.permissions p ON rp.permission_id = p.id WHERE ur.user_id = _user_id AND p.module = _module AND p.action = _action )",
-    "raises": [],
-    "tables": [
-     "permissions",
-     "role_permissions",
-     "user_roles"
-    ]
-   },
    "log_login_attempt": {
     "args": "_email TEXT, _ip_address TEXT, _user_agent TEXT, _success BOOLEAN, _failure_reason TEXT DEFAULT NULL",
     "returns": "UUID",
@@ -96580,6 +96568,21 @@
      "v_cur_reset",
      "v_prev",
      "wal_rate_snapshots"
+    ]
+   },
+   "has_permission": {
+    "args": "_user_id uuid, _module text, _action text",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles ur JOIN public.role_permissions rp ON ur.role = rp.role JOIN public.permissions p ON rp.permission_id = p.id WHERE ur.user_id = _user_id AND p.module = _module AND p.action = _action )",
+    "raises": [],
+    "tables": [
+     "permissions",
+     "role_permissions",
+     "user_roles"
     ]
    },
    "Returns": {
@@ -152709,6 +152712,13 @@
    "path": "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
    "lines": 236
   },
+  "supabase/migrations/20261210140000_remove_has_permission_morta.sql": {
+   "path": "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
+   "lines": 50,
+   "rpc": [
+    "get_my_permissions"
+   ]
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -153211,6 +153221,10 @@
     "v_dedupe interval := interval '24 hours';"
    ]
   },
+  "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql": {
+   "path": "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql",
+   "lines": 21
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -153457,10 +153471,20 @@
   }
  },
  "git": {
-  "sha": "b1cb8c963a4a423af3e4bc055859eb7fa5a06fc4",
+  "sha": "62aff3d40fdf01fdc448bf4850ee8fdace4d0661",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "62aff3d",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "chore(db): remove has_permission(), unico helper de RBAC sem chamador (#1024)",
+    "files": [
+     "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
+     "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql"
+    ]
+   },
    {
     "sha": "b1cb8c9",
     "date": "2026-12-09",
@@ -153769,24 +153793,12 @@
      "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
      "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql"
     ]
-   },
-   {
-    "sha": "ca1bc15",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): spill e pagamento XBZ passam a fechar sozinhos quando a causa passa (#988)",
-    "files": [
-     "AGENTS.md",
-     "src/pages/admin/alertRunbooks.ts",
-     "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
-     "supabase/rollbacks/20261209140000_revert_alerta_que_vira_obsoleto.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    4
+    3
    ],
    [
     "docs/agentes/github-ci.md",
@@ -153809,12 +153821,12 @@
     2
    ],
    [
-    "src/pages/admin/alertRunbooks.ts",
-    2
+    "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
+    1
    ],
    [
-    "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
-    2
+    "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql",
+    1
    ],
    [
     "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",

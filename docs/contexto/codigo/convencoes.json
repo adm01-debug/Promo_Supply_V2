@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): remove has_permission(), unico helper de RBAC sem chamador (#1024)",
    "fix(db): fecha o resto do inventario de funcoes sem leitor (#1023)",
    "fix: alerta de pagamento XBZ sem debito passa a nascer do estado, nao da transicao (#995)",
    "chore(catalogo-xbz): remove parseXbzNumber/produtoView mortos (#1021)",
-   "fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)",
-   "chore(db): remove 8 tabelas de scaffolding mortas, superadas por mecanismos reais (#1019)"
+   "fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)"
   ]
  },
  "pr_template": null,
