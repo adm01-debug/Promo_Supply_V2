@@ -41,7 +41,7 @@ catalogo, Fase 2 execucao vertical por item.
 |---|---|---|---|
 | edge-alert-sev | `alert-dispatcher` severidade `.in(["HIGH","CRITICAL"])` vs `critical`/`medium` + canal `webhook` fora do CHECK | CONCLUIDO (PR #189, merge 2026-11-20) | `alert-dispatcher/index.ts:247,337` |
 |  edge-sla-reve | `check-sla-alerts` regrediu - botao manual manda JWT usuario -> 401 | CONCLUIDO (PR #187, merge 2026-11-20) | `check-sla-alerts/index.ts:88` / `NotificationSettingsPanel.tsx:59` |
-| edge-xbz-cron | cron `xbz-sync-pedidos-30min` agendado e ativo em prod | CONCLUIDO (fechado em 2026-12-07) | Reaberto em 2026-11-22 com todas as tabelas em 0 linha. Medido em prod 2026-12-07: `xbz_credentials` = 1, `xbz_pedidos` = **217**, `xbz_pedido_status_history` = 4, `xbz_api_cache` = 2; `max(updated_at)` dos pedidos = **2026-12-07 05:01 UTC** (o ciclo de 30 min está escrevendo). `cron.job` com `xbz-sync-pedidos-30min` (`*/30 * * * *`) e `xbz-sync-watchdog-hourly` (`15 * * * *`) ambos `active = true`. `xbz_produtos`/`xbz_cores`/`xbz_produto_fiscal` não existem como tabela — o catálogo vive em `xbz_api_cache`. O watchdog da PR #264 continua sendo o que mede o dado, não o agendador |
+| edge-xbz-cron | cron `xbz-sync-pedidos-30min` agendado e ativo em prod | AGENDADOR OK / **DADOS VAZIOS** (reaberto 2026-11-22) | `cron.job`: ativo `*/30 * * * *`, runs `succeeded` — mas `succeeded` so prova que o SELECT de `_invoke_xbz_sync()` rodou (net.http_post fire-and-forget), não que a edge funcionou. Medido em prod 2026-11-22 11:30: `xbz_pedidos`, `xbz_produtos`, `xbz_cores`, `xbz_produto_fiscal` = **0 linhas**; `xbz_credentials` = **0 linhas** (nenhuma integração cadastrada; a UI `XbzCredenciaisDialog` existe). Watchdog reescrito na PR #264 para medir o dado e não o agendador |
 | edge-spot | `spot-api` fora do deploy script | CONCLUIDO â€” ACTIVE v14 em prod, deploy via `deploy-edge-functions.yml` (todo push em main com `supabase/functions/**`) | `spot-api/index.ts` + prod list API |
 | edge-erp | `erp-sync` stub 501 | DESCARTADO (stub honesto HIGH-C5 - intencional, grava `erp_sync_log` pending + retorna 501; nao finge sucesso) | `erp-sync/index.ts:76-111`. Ressalva medida: a tentativa e gravada como `processed` (`:106` + `_shared/idempotency.ts:74`), entao reenvio identico volta **200** com o payload `pending` (`idempotency.ts:54`) - o front passou a tratar payload sem `status` de sucesso como erro (`ERPConnections.tsx:273-281`); aviso na UI + docs alinhados (`servicos-externos.md:16`) |
 | edge-ai-risk | `ai-supplier-risk` `const logger` dentro do try -> ReferenceError no catch | CONCLUIDO (PR #190, merge 2026-11-20) | `ai-supplier-risk/index.ts:37-38,162` |
@@ -78,14 +78,11 @@ catalogo, Fase 2 execucao vertical por item.
 | hk-push | `useRealPushNotifications` VAPID placeholder | CONCLUIDO — VAPID vem do env (`VITE_VAPID_PUBLIC_KEY`); sem key não registra (evita gravar endpoints inalcançáveis); SW com handler `push` entregue (#234) | #228 + #234 / `useRealPushNotifications.ts:85-95`, `public/push-handler.js` |
 | hk-idle | `useSessionIdleTimeout` catch vazio | DESCARTADO (manter - best-effort intencional: signOut nunca lanca unhandled) | `useSessionIdleTimeout.ts:28-30` |
 
-| hk-orfaos | hooks e libs de `src/` sem importador (`useFlashHighlight`, `useUnsavedChangesWarning`, `useFormDataProtection`, `useFormDirty`, `secureStorage`) | CONCLUIDO: os dois primeiros ligados (PR #945, #946); os demais registrados como biblioteca/duplicado sem problema real a resolver | `docs/qa/orfaos-hooks-lib.md` |
-
 ## Front - componentes/telas (A6) sem acao
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
 | ui-acomp-novos | "NOVA ATUALIZACAO" onClick vazio | CONCLUIDO (PR #185, merge 2026-11-20) | `Acompanhamento.tsx:198` |
-| elt-form-focus | borda de foco animada de `EliteFormField` usa `whileFocus` num `motion.div`, que nunca recebe foco — efeito nunca dispara | CONCLUIDO (PR #956): estado `focado` alimentado por `onFocus`/`onBlur` do input real, `animate={{ width: focado ? 100% : 0 }}`. Componente segue sem consumidor — ligar nos 8 formularios e trabalho separado | `src/components/molecules/EliteFormField.tsx:58-63` |
-| ui-orfao-guard | componente de `src/` sem importador | CONCLUIDO (2026-12-07): dos 12 originais, 5 ligados em telas (HistoricoCompras, OrderPreview, PasswordStrength, EliteImage, SLAStatus); os demais classificados em `docs/qa/orfaos-classificacao.md` (biblioteca, prototipo vazio, duplicado inferior). O CI continua reprovando orfao NOVO | `scripts/ci/check-orfaos-componentes.mjs` + `docs/qa/baseline-orfaos-componentes.json` + `docs/qa/orfaos-classificacao.md` |
+| ui-orfao-guard | componente de `src/` sem importador (12 na `main`) | DECIDIDO (etapa 274, 2026-11-25): o CI passa a reprovar orfao NOVO; os 12 ja existentes ficam congelados na baseline e saem dela quando forem ligados | `scripts/ci/check-orfaos-componentes.mjs` + `docs/qa/baseline-orfaos-componentes.json` + `guards.yml` |
 | ui-acomp-filtros | "FILTROS AVANCADOS" sem acao | CONCLUIDO (PR #185, merge 2026-11-20) | `Acompanhamento.tsx:298` |
 | ui-acomp-nfe | "VISUALIZAR NF-E" sem acao | CONCLUIDO (PR #184, merge 2026-11-20) | `Acompanhamento.tsx:450` |
 | ui-acomp-logs | "HISTORICO DE LOGS" sem acao | CONCLUIDO (PR #184, merge 2026-11-20) | `Acompanhamento.tsx:451` |
@@ -115,9 +112,6 @@ impacto; detalhes completos estao em `auditoria-implementacao-261120.md` (Anexos
 recebem registro quando gerada a decisao (evidencia de que ja funciona / escopo fora).
 
 
-| bch-02 | **Colisao de versao entre PRs abertas** -- o guard `check-migrations-unicas.unit.mjs` (verde no CI, 5 testes) so compara `supabase/migrations/` da propria branch. Duas PRs abertas podem cada uma adicionar uma versao nova e unica *sozinha* e colidirao na `main`. Medido em 07/12/2026: `20261207040000` em `#891` (`exchange_rates_escrita_admin`) e `#873` (`trava_orcamento_no_update`); `20261206280000` em `#870` (`dlq_de_aprovacao_no_banco`) e `#867` (`remove_cron_expiracao_duplicado`). A `version` e PK do ledger (`schema_migrations_pkey`), entao o segundo `db push` **pula o arquivo sem erro** e a mudanca nunca chega ao banco | PENDENTE: a PR que entrar depois renomeia. Estender o guard para consultar as branches com PR aberta exige `gh api` no workflow (regra 8) | `scripts/ci/check-migrations-unicas.unit.mjs:38`, `supabase_migrations.schema_migrations` |
-
-
 ## Higiene de codigo (HIG)
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
@@ -126,8 +120,30 @@ recebem registro quando gerada a decisao (evidencia de que ja funciona / escopo 
 ## Edges orfas restantes (EDG-07) -- decisao pendente do dono
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
-| edg-07a | `workflow-engine` nao e chamada pelo front, por cron, por funcao SQL nem por outra edge. NAO foi apagada: `deploy_edge_functions_promo_supply.sh:111-118` a lista em `CRITICAL_FNS` e ha teste de fuzzing e de carga apontando para ela | DECIDIDO (04/12): manter. Medido em producao em 05/12: `approval_workflows`=0, `approval_steps`=0 e os 16 `workflow_instances` sao todos residuo de fuzzing (`entity_type` = `' OR '1'='1`, `cancelled`). Nao ha fluxo de aprovacao geral consumindo a engine, entao ligar significaria criar processo novo, nao terminar trabalho de agente. Remover agora e perda: o deploy a marca como critica e o teste de carga depende dela | `deploy_edge_functions_promo_supply.sh:111-118` |
-| edg-07b | `fiscal-orchestrator` nao e chamada por nenhuma das quatro vias de invocacao | DECIDIDO (04/12): manter. A funcao esta em `CRITICAL_FNS` do deploy (`deploy_edge_functions_promo_supply.sh:72`); o caminho fiscal ativo hoje e o painel de documentos (`fiscal_documents`, PR #727) e a orquestracao por fila dentro dele, sem chamada a esta edge | `supabase/functions/fiscal-orchestrator/index.ts` |
-| edg-07c | `maintain-partitions` nao e chamada por nenhuma das quatro vias; a manutencao de particoes hoje roda por funcao SQL | INATIVO POR DECISAO (fechado em 2026-12-07) | Nao remover e nao ligar. `supabase/migrations/20261117230000_retencao_fonte_unica.sql` marca as 5 funcoes `ensure_*_partition`/`archive_*`/`maintain_monthly_partitions` como "INATIVA POR DECISAO" e diz explicitamente: *"Marcadas para que o conjunto nao seja confundido com codigo morto e removido, nem ativado sem o gatilho"*. A edge e a camada de invocacao desse conjunto; o proprio codigo (`index.ts:43-46`) registra que `scan-particoes-semanal` e o gatilho de reavaliacao. Medido em prod 2026-12-07: 30 jobs cron ativos, `lgpd_retention_daily` rodou hoje 03:15, `scan-particoes-semanal` 06/12 04:45, `weekly-vacuum-analyze` 06/12 04:00 — todos `succeeded`. A retencao real (que e o que importa hoje) ja acontece por SQL. |
+| edg-07a | `workflow-engine` nao e chamada pelo front, por cron, por funcao SQL nem por outra edge. NAO foi apagada: `deploy_edge_functions_promo_supply.sh:111-118` a lista em `CRITICAL_FNS` e ha teste de fuzzing e de carga apontando para ela | PENDENTE (ligar ou remover, so com o dono) | `deploy_edge_functions_promo_supply.sh:111-118` |
+| edg-07b | `fiscal-orchestrator` nao e chamada por nenhuma das quatro vias de invocacao | PENDENTE (ligar ou remover, so com o dono) | `supabase/functions/fiscal-orchestrator/index.ts` |
+| edg-07c | `maintain-partitions` nao e chamada por nenhuma das quatro vias; a manutencao de particoes hoje roda por funcao SQL | PENDENTE (ligar ou remover, so com o dono) | `supabase/functions/maintain-partitions/index.ts` |
 | edg-07d | `send-push-notification` estava completa e sem chamador: o front gravava `push_subscriptions` e nada enviava | CONCLUIDO (etapa 174: `maybeSendPush` em `_shared/notifications.ts` + canal interno autenticado por `CRON_SECRET` na edge, sem duplicar o in-app) | `supabase/functions/_shared/notifications.ts`, `supabase/functions/send-push-notification/index.ts` |
-| bch-01 | Branches remotas que ficaram abertas depois de PRs mergeados | CONCLUIDO (05/12): `fix-outbox-tenant-e-views`, `fix-pagamento-confirma-escrita`, `fix-stale-alertes-message` e `fix-alertas-codeql` comparadas byte a byte com a `main` (`git diff origin/main...origin/<branch>`) antes de qualquer dele??o ? todas id?nticas; as duas de DDL confirmadas tamb?m no banco (migration `20261204190000` em `supabase_migrations` e policies `outbox_*`; migration `20261204180000` reaberta na #733) | `docs/pendencias/_indice.md` |
+
+## Dependabot trava sozinho no CI (decisão do dono)
+
+5 PRs do Dependabot abertas em 09/12/2026 (#966, #967, #968, #969, #1001) falham sempre pelos
+mesmos dois motivos, estruturais e não deste repositório de código — nenhuma delas pode ser
+corrigida só empurrando commit na branch do bot (regra 8: branch alheia é só leitura):
+
+1. **`Quality Gate` recusa com "SUPABASE_DB_URL nao esta disponivel neste run"** — o GitHub não
+   envia secrets do repositório para workflows disparados por PR do Dependabot (proteção padrão
+   contra PR malicioso lendo segredo). O guard de RLS exige o secret e, sem ele, sai 1 de
+   propósito (`scripts/rls-audit.ts:247,273`, descrito em `AGENTS.md`) — então toda PR do
+   Dependabot nasce vermelha nesse job, mesmo sem tocar em banco.
+2. **`Suites e documentacao gerada` recusa em `check-lockfiles-sync.unit.mjs`** — o Dependabot
+   atualiza só um lockfile por PR (`bun.lock` ou `package-lock.json`, nunca os dois), e o guard
+   que existe exatamente para apanhar isso (ver `AGENTS.md`, "overrides.dompurify/lodash/ws") pega
+   a divergência.
+
+**Decisão do dono**: ou (a) aprovar e mergear essas 5 PRs manualmente, rodando
+`npm install --package-lock-only` localmente antes do merge para sincronizar os dois lockfiles, e
+pulando/ignorando o job de RLS nessas PRs; ou (b) mudar o workflow para dar `permissions` /
+reenviar o secret em runs do Dependabot (risco de segurança a pesar) e/ou acrescentar um passo que
+sincronize os lockfiles automaticamente. As duas opções são mudança de CI/workflow — regra 8, não
+decido isso sozinho.
