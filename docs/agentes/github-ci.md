@@ -82,7 +82,7 @@ Consequências práticas, não opinião:
 
 ## Workflows
 
-**Quinze** arquivos em `.github/workflows/` (medido em 25/11/2026). A tabela gerada (gatilho, prova,
+**Dezesseis** arquivos em `.github/workflows/` (medido em 10/12/2026). A tabela gerada (gatilho, prova,
 falha, quem avisa, custo) fica em `docs/ci/README.md` — ela é a projeção do bloco `# docs:` do topo de
 cada YAML (todos têm o bloco), feita por
 `node scripts/ci/render-workflow-docs.mjs`; o `guards.yml` roda `--check` e reprova se divergir — e reprova
