@@ -55,7 +55,7 @@
 | `weekly-summary-report` | `cotacoes`, `pedidos`, `solicitacoes`, `user_roles` |
 | `workflow-engine` | `workflow_approvals`, `workflow_edges`, `workflow_instances`, `workflow_logs`, `workflow_nodes` |
 | `xbz-proxy` | `xbz_carrinho_log`, `xbz_credentials` |
-| `xbz-sync-pedidos` | `system_alerts`, `tenants`, `xbz_credentials`, `xbz_pedido_status_history`, `xbz_pedidos` |
+| `xbz-sync-pedidos` | `tenants`, `xbz_credentials`, `xbz_pedido_status_history`, `xbz_pedidos` |
 
 ## Por tabela
 
@@ -94,7 +94,7 @@
 | `spot_pedidos` | `spot-api`, `spot-proxy` |
 | `spot_sessions` | `spot-api`, `spot-proxy` |
 | `sso_configurations` | `scim-v2` |
-| `system_alerts` | `alert-dispatcher`, `health-dashboard`, `run-audit`, `xbz-sync-pedidos` |
+| `system_alerts` | `alert-dispatcher`, `health-dashboard`, `run-audit` |
 | `telemetry_logs` | `telemetry` |
 | `tenants` | `admin-usuarios`, `receive-os-sync`, `spot-api`, `spot-proxy`, `xbz-sync-pedidos` |
 | `user_roles` | `admin-usuarios`, `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |

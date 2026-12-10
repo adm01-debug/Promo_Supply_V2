@@ -1,11 +1,16 @@
 /**
- * xbz-sync-pedidos — sincroniza pedidos da XBZ e detecta pagamento.
+ * xbz-sync-pedidos - sincroniza pedidos da XBZ e detecta pagamento.
  *
- * Executado por pg_cron (30/30 min) e também sob demanda por admins.
- * Detecta a transição PENDENTE → PAGO (`pago` boolean, fallback
- * `idLoteDebitoStatus` 0 → 2/3), grava histórico e dispara alerta em
- * `system_alerts` com severidade `high` (o alert-dispatcher só despacha
- * HIGH/CRITICAL). Mapeamento dos 80 campos: `_shared/xbz_pedido_map.ts`.
+ * Executado por pg_cron (30/30 min) e tambem sob demanda por admins.
+ * Detecta a transicao PENDENTE -> PAGO (`pago` boolean, fallback
+ * `idLoteDebitoStatus` 0 -> 2/3) e grava historico.
+ *
+ * O alerta de "pago sem debito efetivado" NAO nasce do gate de transicao:
+ * a regra e' de estado e vive no banco (`registrar_alerta_pagamento_xbz`,
+ * exposta por `scan_pagamento_xbz_pendente`), idempotente por (tenant,
+ * pedido). Assim o pedido que entra no espelho ja' pago tambem aparece no
+ * painel (severidade `high`; o alert-dispatcher so' despacha HIGH/CRITICAL).
+ * Mapeamento dos 80 campos: `_shared/xbz_pedido_map.ts`.
  */
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
@@ -114,7 +119,6 @@ async function syncTenant(
   }
 
   const history: Array<Record<string, unknown>> = [];
-  const alerts: Array<Record<string, unknown>> = [];
 
   for (const row of rows) {
     const prev = prevMap.get(row.pedido_numero);
@@ -130,25 +134,13 @@ async function syncTenant(
       });
     }
 
-    // PENDENTE → PAGO (`pago` boolean da XBZ; fallback idLoteDebitoStatus 2/3 no mapeamento).
-    // Fica fora do bloco acima: o boolean pode mudar sem o idLoteDebitoStatus mudar.
+    // PENDENTE -> PAGO (`pago` boolean da XBZ; fallback idLoteDebitoStatus 2/3
+    // no mapeamento). So' alimenta a metrica do resumo: o ALERTA deixou de
+    // nascer daqui. A regra passou a ser de ESTADO (`pago` sem debito
+    // efetivado), no banco, porque este gate de transicao deixava invisivel o
+    // pedido que entra no espelho ja' pago.
     if (!prev.pago && row.pago) {
       summary.pagamentosDetectados.push(row.pedido_numero);
-      alerts.push({
-        tenant_id: tenantId,
-        alert_type: "xbz_pagamento_confirmado",
-        // Severidade canonica em MAIUSCULA: o despachante de alertas e o indice parcial
-    // idx_system_alerts_pending_dispatch filtram por esse conjunto (etapa 218).
-    severity: "HIGH",
-        title: `Pagamento confirmado — pedido ${row.pedido_numero}`,
-        message: row.lote_debito_status_cliente ?? "Pagamento confirmado na XBZ",
-        description: `Pedido ${row.pedido_numero} passou de PENDENTE para PAGO na XBZ.`,
-        metadata: {
-          pedido_numero: row.pedido_numero,
-          valor_total: row.valor_total,
-          data_pagamento: row.data_pagamento,
-        },
-      });
     }
 
     if (prev.status_logistico !== row.status_logistico) {
@@ -169,7 +161,11 @@ async function syncTenant(
   summary.upserted = rows.length;
 
   if (history.length > 0) await admin.from("xbz_pedido_status_history").insert(history);
-  if (alerts.length > 0) await admin.from("system_alerts").insert(alerts);
+  // Pagamento confirmado sem debito efetivado: a regra e' de estado e vive no
+  // banco (`registrar_alerta_pagamento_xbz` via scanner), idempotente por
+  // (tenant, pedido). Cobre tambem o pedido que ja' entrou pago no espelho.
+  const { error: scanError } = await admin.rpc("scan_pagamento_xbz_pendente");
+  if (scanError) logger.warn("scan_pagamento_xbz_pendente falhou", { message: scanError.message });
 
   // Heartbeat tambem no caminho com pedidos: conta que ja espelhou antes mas cuja
   // consulta agora volta cheia nao pode depender so' de `last_synced_at` gravado
