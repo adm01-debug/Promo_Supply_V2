@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `99fa0d7ab9c2ad500e83e7ca1c8836101ac0c1b5` (2026-12-09T22:11:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7d5ab64fc9ac5e6892bfb48c9f9128581ab6f0ee` (2026-12-09T22:50:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2080 |
 | arquivos_codigo | 1309 |
-| linhas_codigo | 242059 |
+| linhas_codigo | 242134 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -341,9 +341,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - AGENTS.md (73)
-- docs/qa/05-PROGRESSO.md (17)
 - src/integrations/supabase/types.ts (16)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
+- docs/qa/05-PROGRESSO.md (15)
 - src/pages/admin/alertRunbooks.ts (14)
 - src/pages/cotacao/Cotacao.tsx (11)
 - docs/pendencias/_indice.md (10)
@@ -354,7 +354,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/baseline-orfaos-componentes.json (8)
 - package-lock.json (8)
 - package.json (8)
-- src/pages/historico/HistoricoProdutosTab.tsx (8)
+- src/components/compras/NovaSolicitacaoModal.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -427,6 +427,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `7d5ab64` fix(solicitacao): grava pim_product_id no pedido pra travar congelamento fiscal (#1010)
+- 2026-12-09 `3d032ea` chore(deploy): adiciona cotacao-followup-request ao script e atualiza deploy.md (#1014)
 - 2026-12-09 `99fa0d7` docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)
 - 2026-12-09 `d8269d5` docs: marca tabelas xbz/spot de catalogo ja apagadas como obsoletas (#1012)
 - 2026-12-09 `75f554a` docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)
@@ -440,8 +442,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `9ba2144` fix(ci): paridade ignora DDL escrita dentro de string literal (#998)
 - 2026-12-09 `0531421` chore(db): sincronizar types.ts com o banco [auto] (#986)
 - 2026-12-09 `18fa9e9` fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)
-- 2026-12-09 `dc78f1b` fix(alertas): stale_alerts mantem um alerta aberto por origem e atualiza no lugar (#992)
-- 2026-12-09 `4452533` fix(alertas): prova da xbz herda tenant real em vez de null
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

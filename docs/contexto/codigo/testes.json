@@ -823,11 +823,11 @@
   {
    "arquivo": "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
    "tipo": "unit",
-   "linhas": 216,
+   "linhas": 272,
    "testa": [
     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/components/compras/__tests__/PipelineChart.test.tsx",

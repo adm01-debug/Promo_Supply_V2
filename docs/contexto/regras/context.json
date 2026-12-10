@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "99fa0d7ab9c2ad500e83e7ca1c8836101ac0c1b5",
+  "sha": "7d5ab64fc9ac5e6892bfb48c9f9128581ab6f0ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 01:35 UTC",
+  "generated_at": "2026-12-10 01:52 UTC",
   "files_total": 2081,
   "code_files": 1898,
-  "code_lines": 299478,
+  "code_lines": 299553,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "0bb362f6ca41f32d",
+ "facts_hash": "07c4e04c19a82dd9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38028,7 +38028,7 @@
   {
    "module": "src/components",
    "files": 358,
-   "lines": 63519,
+   "lines": 63592,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -39381,7 +39381,7 @@
   {
    "module": "src/schemas",
    "files": 2,
-   "lines": 185,
+   "lines": 187,
    "tables": [],
    "exports": [
     "solicitacao.schema.ts: solicitacaoSchema, SolicitacaoFormData"
@@ -69324,6 +69324,14 @@
    {
     "file": "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
     "name": "escolher o produto do PIM mostra as opcoes com preco por faixa"
+   },
+   {
+    "file": "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
+    "name": "editar o nome manualmente depois de escolher no catalogo limpa o vinculo PIM"
+   },
+   {
+    "file": "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
+    "name": "digitar texto livre sem nunca ter escolhido produto do catalogo nao limpa nada"
    },
    {
     "file": "src/components/compras/__tests__/rascunhoSolicitacao.test.ts",
@@ -116109,7 +116117,7 @@
   },
   "src/components/compras/NovaSolicitacaoModal.tsx": {
    "path": "src/components/compras/NovaSolicitacaoModal.tsx",
-   "lines": 747,
+   "lines": 751,
    "exports": [
     "interface AvisoAnexosNaoEnviados",
     "const resumoAnexosNaoEnviados",
@@ -118190,12 +118198,14 @@
   },
   "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx": {
    "path": "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
-   "lines": 216,
+   "lines": 272,
    "is_test": true,
    "tests": [
     "Step2Specifications - personalizacao vem do PIM",
     "sem produto escolhido nao lista personalizacao",
-    "escolher o produto do PIM mostra as opcoes com preco por faixa"
+    "escolher o produto do PIM mostra as opcoes com preco por faixa",
+    "editar o nome manualmente depois de escolher no catalogo limpa o vinculo PIM",
+    "digitar texto livre sem nunca ter escolhido produto do catalogo nao limpa nada"
    ]
   },
   "src/components/compras/__tests__/rascunhoSolicitacao.test.ts": {
@@ -119938,7 +119948,7 @@
   },
   "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx": {
    "path": "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-   "lines": 569,
+   "lines": 582,
    "exports": [
     "function Step1Identification",
     "function Step2Specifications",
@@ -142504,7 +142514,7 @@
   },
   "src/schemas/solicitacao.schema.ts": {
    "path": "src/schemas/solicitacao.schema.ts",
-   "lines": 26,
+   "lines": 28,
    "exports": [
     "const solicitacaoSchema",
     "type SolicitacaoFormData"
@@ -153121,10 +153131,32 @@
   }
  },
  "git": {
-  "sha": "99fa0d7ab9c2ad500e83e7ca1c8836101ac0c1b5",
+  "sha": "7d5ab64fc9ac5e6892bfb48c9f9128581ab6f0ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "7d5ab64",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(solicitacao): grava pim_product_id no pedido pra travar congelamento fiscal (#1010)",
+    "files": [
+     "src/components/compras/NovaSolicitacaoModal.tsx",
+     "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
+     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
+     "src/schemas/solicitacao.schema.ts"
+    ]
+   },
+   {
+    "sha": "3d032ea",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(deploy): adiciona cotacao-followup-request ao script e atualiza deploy.md (#1014)",
+    "files": [
+     "deploy_edge_functions_promo_supply.sh",
+     "docs/agentes/deploy.md"
+    ]
+   },
    {
     "sha": "99fa0d7",
     "date": "2026-12-09",
@@ -153428,33 +153460,12 @@
      "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
      "supabase/rollbacks/20261208190000_revert_politica_fk_medium_low.sql"
     ]
-   },
-   {
-    "sha": "910da9c",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(migration): FK de pai raiz entra como NOT VALID quando ha orfao pre-existente (#979)",
-    "files": [
-     "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
-     "supabase/rollbacks/20261208170000_revert_fecha_inventario_secdef_e_fk_pai_raiz.sql"
-    ]
-   },
-   {
-    "sha": "d6b148d",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore(banco): workflow_dlq entra no repo — a tabela existe em producao sem migration (#971)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261206280000_dlq_de_aprovacao_no_banco.sql",
-     "supabase/rollbacks/20261206280000_revert_dlq_no_banco.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    8
+    7
    ],
    [
     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
@@ -153463,6 +153474,14 @@
    [
     "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
     3
+   ],
+   [
+    "src/components/compras/NovaSolicitacaoModal.tsx",
+    2
+   ],
+   [
+    "docs/agentes/deploy.md",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -153479,6 +153498,22 @@
    [
     "supabase/migrations/20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
     2
+   ],
+   [
+    "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
+    1
+   ],
+   [
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
+    1
+   ],
+   [
+    "src/schemas/solicitacao.schema.ts",
+    1
+   ],
+   [
+    "deploy_edge_functions_promo_supply.sh",
+    1
    ],
    [
     "src/pages/admin/DeveloperDocs.tsx",
@@ -153506,30 +153541,6 @@
    ],
    [
     ".env.example",
-    1
-   ],
-   [
-    "docs/agentes/deploy.md",
-    1
-   ],
-   [
-    "docs/agentes/servicos-externos.md",
-    1
-   ],
-   [
-    "supabase/functions/xbz-proxy/index.ts",
-    1
-   ],
-   [
-    "docs/pendencias/_indice.md",
-    1
-   ],
-   [
-    "docs/pendencias/integracao-pim-promo-supply.md",
-    1
-   ],
-   [
-    "src/components/compras/PriceComparator.tsx",
     1
    ]
   ]

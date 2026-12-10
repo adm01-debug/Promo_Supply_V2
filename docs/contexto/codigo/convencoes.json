@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(solicitacao): grava pim_product_id no pedido pra travar congelamento fiscal (#1010)",
+   "chore(deploy): adiciona cotacao-followup-request ao script e atualiza deploy.md (#1014)",
    "docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)",
    "docs: marca tabelas xbz/spot de catalogo ja apagadas como obsoletas (#1012)",
-   "docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)",
-   "chore(env): remove VITE_BITRIX_WEBHOOK_URL morta de .env.example (#1009)",
-   "chore(xbz-proxy): remove residuo morto da acao catalogo removida (#1008)"
+   "docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)"
   ]
  },
  "pr_template": null,

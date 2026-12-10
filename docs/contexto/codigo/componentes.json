@@ -1261,7 +1261,7 @@
     "NovaSolicitacaoModal"
    ],
    "export_default": null,
-   "linhas": 747,
+   "linhas": 751,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -1571,7 +1571,7 @@
     "Step3Values"
    ],
    "export_default": null,
-   "linhas": 569,
+   "linhas": 582,
    "dominio": "components/compras",
    "hooks_locais": [
     "useCatalogoPim",
