@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "7cee3d91b54eb663d2f2cf2916a8f69b079bbc87",
+  "sha": "b1cb8c963a4a423af3e4bc055859eb7fa5a06fc4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 02:32 UTC",
-  "files_total": 2090,
-  "code_files": 1906,
-  "code_lines": 300953,
+  "generated_at": "2026-12-10 02:40 UTC",
+  "files_total": 2092,
+  "code_files": 1908,
+  "code_lines": 302354,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "e1c35b6d10c80242",
+ "facts_hash": "8729e4ca16100c71",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 639,
-   ".sql": 596,
+   ".sql": 598,
    ".tsx": 589,
    ".mjs": 74,
    ".py": 5,
@@ -20544,21 +20544,6 @@
      "v_deleted"
     ]
    },
-   "cleanup_old_rate_limit_logs": {
-    "args": "",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_deleted INTEGER; BEGIN WITH d AS ( DELETE FROM public.rate_limit_logs WHERE created_at < now() - INTERVAL '30 days' RETURNING 1 ) SELECT COUNT(*) INTO v_deleted FROM d; RETURN v_deleted; END;",
-    "raises": [],
-    "tables": [
-     "d",
-     "rate_limit_logs",
-     "v_deleted"
-    ]
-   },
    "cleanup_old_geo_access_logs": {
     "args": "",
     "returns": "integer",
@@ -20667,21 +20652,6 @@
      "v_tenant"
     ]
    },
-   "scan_dangerous_statements": {
-    "args": "",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712110143_e51c0b00-e688-4f8e-971f-74952f32cac7.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE r RECORD; v_hash text; v_alert_type text; v_exists boolean; v_count integer := 0; v_norm text; BEGIN FOR r IN SELECT queryid, query, calls, rows FROM extensions.pg_stat_statements WHERE calls > 0 AND ( query ~* '^\\s*update\\s+(public\\.)?[a-z_][a-z0-9_]*\\s+set\\s' OR query ~* '^\\s*delete\\s+from\\s+(public\\.)?[a-z_][a-z0-9_]*\\s*(;|returning|$)' ) LOOP v_norm := regexp_replace(lower(r.query), '\\s+', ' ', 'g'); IF v_norm ~ ' where ' THEN CONTINUE; END IF; v_hash := md5(r.query); v_alert_type := 'dangerous_sql.' || v_hash; SELECT EXISTS( SELECT 1 FROM public.system_alerts WHERE alert_type = v_alert_type AND created_at > now() - interval '24 hours' ) INTO v_exists; IF NOT v_exists THEN INSERT …",
-    "raises": [],
-    "tables": [
-     "extensions",
-     "system_alerts",
-     "v_exists"
-    ]
-   },
    "pg_activity_watchdog": {
     "args": "",
     "returns": "integer",
@@ -20694,21 +20664,6 @@
     "tables": [
      "pg_stat_activity",
      "r",
-     "system_alerts",
-     "v_exists"
-    ]
-   },
-   "scan_table_bloat": {
-    "args": "_min_dead_ratio numeric DEFAULT 0.20, _min_dead_tuples bigint DEFAULT 10000",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712113011_18d493c9-b253-4988-abcd-8884e8753460.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE r RECORD; v_alert_type text; v_exists boolean; v_count integer := 0; v_ratio numeric; v_last_vac timestamptz; BEGIN FOR r IN SELECT s.schemaname, s.relname AS tablename, s.n_live_tup, s.n_dead_tup, GREATEST(s.last_vacuum, s.last_autovacuum) AS last_vac_any, pg_size_pretty(pg_relation_size(s.relid)) AS size_pretty, pg_relation_size(s.relid) AS size_bytes FROM pg_stat_user_tables s WHERE s.schemaname = 'public' AND s.n_dead_tup >= _min_dead_tuples AND s.n_live_tup > 0 LOOP v_ratio := r.n_dead_tup::numeric / GREATEST(r.n_live_tup, 1); v_last_vac := r.last_vac_any; IF v_ratio < _min_dead_ratio THEN CONTINUE; END IF; IF v_last_vac IS NOT NULL AND v_last_vac > now() - interval '6 hours' TH …",
-    "raises": [],
-    "tables": [
-     "pg_stat_user_tables",
      "system_alerts",
      "v_exists"
     ]
@@ -20797,62 +20752,6 @@
      "v_alert_id"
     ]
    },
-   "scan_replication_lag": {
-    "args": "warn_seconds int DEFAULT 30, crit_seconds int DEFAULT 120",
-    "returns": "TABLE(\n  target text,\n  severity text,\n  lag_seconds numeric,\n  detail jsonb\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712183533_c0604f62-7e1f-4720-a626-52317c79c454.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE r record; v_sev text; v_lag_secs numeric; v_has_repl boolean; BEGIN SELECT EXISTS(SELECT 1 FROM pg_stat_replication) OR EXISTS(SELECT 1 FROM pg_replication_slots) INTO v_has_repl; IF NOT v_has_repl THEN RETURN; END IF; FOR r IN SELECT coalesce(application_name, client_addr::text, 'replica-'||pid::text) AS app, pid, client_addr, state, sync_state, EXTRACT(EPOCH FROM greatest(coalesce(write_lag,'0'::interval), coalesce(flush_lag,'0'::interval), coalesce(replay_lag,'0'::interval)))::numeric AS max_lag_secs, write_lag, flush_lag, replay_lag FROM pg_stat_replication LOOP v_lag_secs := coalesce(r.max_lag_secs, 0); v_sev := CASE WHEN v_lag_secs >= crit_seconds THEN 'CRITICAL' WHEN v_lag_sec …",
-    "raises": [],
-    "tables": [
-     "greatest",
-     "pg_replication_slots",
-     "pg_stat_replication",
-     "system_alerts",
-     "v_has_repl"
-    ]
-   },
-   "scan_wal_generation_rate": {
-    "args": "warn_mb_per_min numeric DEFAULT 50, crit_mb_per_min numeric DEFAULT 200, spike_multiplier numeric DEFAULT 3.0",
-    "returns": "TABLE(\n  severity           text,\n  mb_per_min         numeric,\n  baseline_mb_per_min numeric,\n  delta_seconds      numeric\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712184038_15ff4851-c1da-4274-bd6f-e50369c9ffe9.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_cur_bytes numeric; v_cur_records bigint; v_cur_fpi bigint; v_cur_reset timestamptz; v_prev record; v_delta_bytes numeric; v_delta_secs numeric; v_rate_mbmin numeric; v_baseline numeric; v_severity text := 'OK'; v_reason text := ''; BEGIN SELECT wal_bytes, wal_records, wal_fpi, stats_reset INTO v_cur_bytes, v_cur_records, v_cur_fpi, v_cur_reset FROM pg_stat_wal; INSERT INTO public.wal_rate_snapshots(wal_bytes, wal_records, wal_fpi, stats_reset) VALUES (v_cur_bytes, v_cur_records, v_cur_fpi, v_cur_reset); SELECT * INTO v_prev FROM public.wal_rate_snapshots WHERE captured_at < now() - interval '30 seconds' ORDER BY captured_at DESC LIMIT 1; IF v_prev IS NULL THEN RETURN QUERY SELECT ' …",
-    "raises": [],
-    "tables": [
-     "pg_stat_activity",
-     "pg_stat_wal",
-     "system_alerts",
-     "v_baseline",
-     "v_cur_bytes",
-     "v_cur_reset",
-     "v_prev",
-     "wal_rate_snapshots"
-    ]
-   },
-   "scan_checkpoint_health": {
-    "args": "warn_requested_pct numeric DEFAULT 25, crit_requested_pct numeric DEFAULT 50, warn_ckpt_per_min numeric DEFAULT 0.4, crit_ckpt_per_min numeric DEFAULT 1.0, warn_maxwritten_rate numeric DEFAULT 1.0",
-    "returns": "TABLE(\n  severity          text,\n  requested_pct     numeric,\n  ckpt_per_min      numeric,\n  maxwritten_per_min numeric,\n  avg_write_ms      numeric\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712184218_e45b548a-db1a-4050-9ba4-2dd1a490f896.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_c record; v_b record; v_prev record; v_delta_secs numeric; v_dt_timed bigint; v_dt_req bigint; v_dt_total bigint; v_req_pct numeric := 0; v_ckpt_pm numeric := 0; v_dt_mw bigint; v_mw_pm numeric := 0; v_dt_wtime double precision; v_avg_write numeric := 0; v_severity text := 'OK'; v_reasons text[] := ARRAY[]::text[]; v_suggestions text[] := ARRAY[]::text[]; BEGIN SELECT * INTO v_c FROM pg_stat_checkpointer; SELECT * INTO v_b FROM pg_stat_bgwriter; INSERT INTO public.checkpoint_snapshots( num_timed, num_requested, write_time_ms, sync_time_ms, buffers_written, bgw_buffers_clean, bgw_maxwritten, bgw_buffers_alloc, ckpt_stats_reset, bgw_stats_reset ) VALUES ( v_c.num_timed, v_c.num_reque …",
-    "raises": [],
-    "tables": [
-     "checkpoint_snapshots",
-     "pg_stat_bgwriter",
-     "pg_stat_checkpointer",
-     "system_alerts",
-     "v_b",
-     "v_c",
-     "v_prev"
-    ]
-   },
    "scan_tables_without_pk": {
     "args": "min_rows_critical bigint DEFAULT 1000000, allowlist text[] DEFAULT ARRAY['schema_migrations'::text, 'ar_internal_metadata'::text]",
     "returns": "table(\n  table_name text,\n  finding text,\n  severity text,\n  estimated_rows bigint,\n  replica_identity text,\n  in_publication boolean\n)",
@@ -20871,24 +20770,6 @@
      "pg_namespace",
      "pg_publication_tables",
      "system_alerts"
-    ]
-   },
-   "scan_temp_file_usage": {
-    "args": "warn_mb_per_min numeric DEFAULT 10, crit_mb_per_min numeric DEFAULT 100, warn_files_per_min numeric DEFAULT 5, crit_files_per_min numeric DEFAULT 30",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_now timestamptz := now(); v_datname text := current_database(); v_curr record; v_prev record; v_delta_seconds numeric; v_mb_per_min numeric; v_files_per_min numeric; v_severity text; v_dedupe interval := interval '24 hours'; BEGIN DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours'; SELECT temp_files, temp_bytes, stats_reset INTO v_curr FROM pg_stat_database WHERE datname = v_datname; IF v_curr IS NULL THEN RETURN; END IF; INSERT INTO public.temp_file_snapshots (captured_at, datname, temp_files, temp_bytes, stats_reset) VALUES (v_now, v_datname, v_curr.temp_files, v_curr.temp_bytes, v_curr.stats_reset); SELECT captured_at, temp_files, temp_bytes, …",
-    "raises": [],
-    "tables": [
-     "pg_stat_database",
-     "pg_stat_statements",
-     "system_alerts",
-     "temp_file_snapshots",
-     "v_curr",
-     "v_prev"
     ]
    },
    "cleanup_deadlock_snapshots": {
@@ -21081,7 +20962,7 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots', 'scan_connection_sat …",
@@ -21090,19 +20971,6 @@
      "health_scan_runs",
      "public",
      "system_alerts"
-    ]
-   },
-   "cleanup_health_scan_runs": {
-    "args": "",
-    "returns": "void",
-    "lang": "sql",
-    "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DELETE FROM public.health_scan_runs WHERE started_at < now() - interval '30 days';",
-    "raises": [],
-    "tables": [
-     "health_scan_runs"
     ]
    },
    "alerts_severity_timeseries": {
@@ -21274,20 +21142,6 @@
      "v_deleted"
     ]
    },
-   "get_cron_job_staleness": {
-    "args": "",
-    "returns": "TABLE(\n  jobid          bigint,\n  jobname        text,\n  schedule       text,\n  active         boolean,\n  last_run_at    timestamptz,\n  last_status    text,\n  hours_since_last_run numeric,\n  health         text\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20260712222207_ec8b6fba-2a46-417a-ad13-26580b85fcd7.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT j.jobid, j.jobname, j.schedule, j.active, latest.last_run_at, latest.status, EXTRACT(EPOCH FROM (now() - latest.last_run_at)) / 3600.0, CASE WHEN latest.last_run_at IS NULL THEN 'never_ran' WHEN now() - latest.last_run_at > interval '48 hours' THEN 'critical' WHEN now() - latest.last_run_at > interval '24 hours' THEN 'warning' ELSE 'healthy' END FROM cron.job j LEFT JOIN LATERAL ( SELECT start_time AS last_run_at, status FROM cron.job_run_details d WHERE d.jobid = j.jobid ORDER BY start_time DESC LIMIT 1 ) latest ON true WHERE public.has_role(auth.uid(), 'admin');",
-    "raises": [],
-    "tables": [
-     "LATERAL",
-     "cron"
-    ]
-   },
    "tg_secret_rotation_maintain": {
     "args": "",
     "returns": "trigger",
@@ -21402,69 +21256,6 @@
      "v_resolve_ok"
     ]
    },
-   "scan_rollback_rate": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713104844_2b93e809-e50c-42b3-8e4d-116073563946.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_commit bigint; v_rollback bigint; v_pct numeric; v_severity text; v_alert_type text := 'db_rollback_rate_high'; BEGIN SELECT xact_commit, xact_rollback INTO v_commit, v_rollback FROM pg_stat_database WHERE datname = current_database(); v_pct := ROUND(v_rollback::numeric / NULLIF(v_commit + v_rollback, 0) * 100, 3); IF v_pct IS NULL OR v_pct < 1 THEN RETURN jsonb_build_object('status','ok','rollback_pct', v_pct); ELSIF v_pct < 3 THEN v_severity := 'MEDIUM'; ELSIF v_pct < 10 THEN v_severity := 'HIGH'; ELSE v_severity := 'CRITICAL'; END IF; IF EXISTS ( SELECT 1 FROM public.system_alerts WHERE alert_type = v_alert_type AND resolved_at IS NULL AND created_at > now() - interval '1 hour' …",
-    "raises": [],
-    "tables": [
-     "pg_stat_database",
-     "system_alerts",
-     "v_commit"
-    ]
-   },
-   "scan_long_running_queries": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE r record; v_sev text; v_dur_min numeric; v_count int := 0; BEGIN FOR r IN SELECT pid, usename, state, query_start, EXTRACT(EPOCH FROM (now() - query_start))/60 AS minutes, LEFT(query, 500) AS query FROM pg_stat_activity WHERE datname = current_database() AND state = 'active' AND query_start < now() - interval '5 minutes' AND query NOT ILIKE '%autovacuum%' AND query NOT ILIKE '%scan_long_running_queries%' LOOP v_dur_min := ROUND(r.minutes::numeric, 1); v_sev := CASE WHEN v_dur_min >= 30 THEN 'CRITICAL' WHEN v_dur_min >= 15 THEN 'HIGH' ELSE 'MEDIUM' END; IF EXISTS (SELECT 1 FROM public.system_alerts WHERE alert_type = 'db_long_running_query' AND resolved_at IS NULL AND (metadata->>'pid …",
-    "raises": [],
-    "tables": [
-     "pg_stat_activity",
-     "system_alerts"
-    ]
-   },
-   "scan_unindexed_fks": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105146_e80e0d55-eec6-4fb9-a279-49501a05bb70.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE r record; v_sev text; v_size_mb numeric; v_count int := 0; v_alert_type text := 'db_unindexed_fk'; BEGIN FOR r IN SELECT c.conrelid::regclass::text AS tbl, c.conname, (SELECT string_agg(attname, ',' ORDER BY array_position(c.conkey, attnum)) FROM pg_attribute WHERE attrelid = c.conrelid AND attnum = ANY(c.conkey)) AS cols, pg_relation_size(c.conrelid) AS bytes FROM pg_constraint c JOIN pg_class t ON t.oid = c.conrelid JOIN pg_namespace n ON n.oid = t.relnamespace WHERE c.contype = 'f' AND n.nspname = 'public' AND NOT EXISTS ( SELECT 1 FROM pg_index i WHERE i.indrelid = c.conrelid AND (i.indkey::int2[])[0:array_length(c.conkey,1)-1] = c.conkey::int2[] ) LOOP v_size_mb := ROUND(r.bytes …",
-    "raises": [],
-    "tables": [
-     "e",
-     "pg_attribute",
-     "pg_class",
-     "pg_constraint",
-     "pg_index",
-     "pg_namespace",
-     "system_alerts"
-    ]
-   },
-   "scan_blocking_locks": {
-    "args": "",
-    "returns": "TABLE(blocker_pid integer, blocked_count integer, wait_seconds numeric, severity text)",
-    "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN FOR rec IN WITH blocked AS ( SELECT a.pid AS blocked_pid, unnest(pg_blocking_pids(a.pid)) AS blocker_pid, EXTRACT(EPOCH FROM (now() - a.xact_start)) AS wait_s, a.query AS blocked_query FROM pg_stat_activity a WHERE a.wait_event_type = 'Lock' AND a.pid <> pg_backend_pid() AND a.state = 'active' ) SELECT b.blocker_pid, COUNT(*)::int AS blocked_cnt, MAX(b.wait_s)::numeric AS max_wait, COALESCE(bl.query, '<idle>') AS blocker_query, COALESCE(bl.usename, 'unknown') AS blocker_user, COALESCE(bl.application_name, '') AS blocker_app, COALESCE(EXTRACT(EPOCH FROM (now() - bl.xact_start))::numeric, 0) AS blocker_xact_age FROM blocked b LEFT JOIN p …",
-    "raises": [],
-    "tables": [
-     "blocked",
-     "pg_stat_activity",
-     "system_alerts"
-    ]
-   },
    "scan_temp_files_spill": {
     "args": "",
     "returns": "table(datname text, delta_files bigint, delta_bytes bigint, severity text)",
@@ -21544,44 +21335,6 @@
      "pg_stat_database",
      "pg_stat_user_indexes",
      "system_alerts"
-    ]
-   },
-   "scan_duplicate_indexes": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713110159_94ff935c-b0ce-41ae-8d40-bda6ca91f908.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_lock_key BIGINT := hashtext('scan_duplicate_indexes')::bigint; v_rec RECORD; v_severity TEXT; v_alerts INT := 0; v_pairs INT := 0; BEGIN IF NOT pg_try_advisory_xact_lock(v_lock_key) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'already_running'); END IF; FOR v_rec IN WITH idx AS ( SELECT n.nspname AS schema_name, t.relname AS table_name, i.indexrelid, c.relname AS index_name, i.indisunique, i.indisprimary, i.indkey::text AS key_sig, COALESCE(pg_get_expr(i.indpred, i.indrelid), '') AS pred_sig, i.indclass::text AS opclass_sig, pg_relation_size(i.indexrelid) AS index_bytes, s.idx_scan FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid JOIN pg_class t ON t.oid = i.in …",
-    "raises": [],
-    "tables": [
-     "grouped",
-     "idx",
-     "pg_class",
-     "pg_index",
-     "pg_indexes",
-     "pg_namespace",
-     "pg_stat_user_indexes",
-     "system_alerts"
-    ]
-   },
-   "scan_txid_wraparound": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713110314_5a4d642f-daaa-45c3-903b-93a46d92bfa6.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_lock_key BIGINT := hashtext('scan_txid_wraparound')::bigint; v_db_age BIGINT; v_rec RECORD; v_severity TEXT; v_alerts INT := 0; v_max_age_setting BIGINT := 2000000000; BEGIN IF NOT pg_try_advisory_xact_lock(v_lock_key) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'already_running'); END IF; SELECT age(datfrozenxid) INTO v_db_age FROM pg_database WHERE datname = current_database(); IF v_db_age >= 1800000000 THEN v_severity := 'critical'; ELSIF v_db_age >= 1500000000 THEN v_severity := 'critical'; ELSIF v_db_age >= 1000000000 THEN v_severity := 'high'; ELSIF v_db_age >= 500000000 THEN v_severity := 'medium'; ELSE v_severity := NULL; END IF; IF v_severity IS NOT NULL THEN …",
-    "raises": [],
-    "tables": [
-     "pg_class",
-     "pg_database",
-     "pg_namespace",
-     "pg_stat_activity",
-     "system_alerts",
-     "v_db_age"
     ]
    },
    "get_db_health_snapshot": {
@@ -22570,6 +22323,39 @@
      "approval_workflows"
     ]
    },
+   "scan_blocking_locks": {
+    "args": "",
+    "returns": "TABLE(blocker_pid integer, blocked_count integer, wait_seconds numeric, severity text)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN FOR rec IN WITH blocked AS ( SELECT a.pid AS blocked_pid, unnest(pg_blocking_pids(a.pid)) AS blocker_pid, EXTRACT(EPOCH FROM (now() - a.xact_start)) AS wait_s, a.query AS blocked_query FROM pg_stat_activity a WHERE a.wait_event_type = 'Lock' AND a.pid <> pg_backend_pid() AND a.state = 'active' ) SELECT b.blocker_pid, COUNT(*)::int AS blocked_cnt, MAX(b.wait_s)::numeric AS max_wait, COALESCE(bl.query, '<idle>') AS blocker_query, COALESCE(bl.usename, 'unknown') AS blocker_user, COALESCE(bl.application_name, '') AS blocker_app, COALESCE(EXTRACT(EPOCH FROM (now() - bl.xact_start))::numeric, 0) AS blocker_xact_age FROM blocked b LEFT JOIN p …",
+    "raises": [],
+    "tables": [
+     "blocked",
+     "pg_stat_activity",
+     "system_alerts"
+    ]
+   },
+   "scan_temp_file_usage": {
+    "args": "warn_mb_per_min numeric DEFAULT 10, crit_mb_per_min numeric DEFAULT 100, warn_files_per_min numeric DEFAULT 5, crit_files_per_min numeric DEFAULT 30",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_now timestamptz := now(); v_datname text := current_database(); v_curr record; v_prev record; v_delta_seconds numeric; v_mb_per_min numeric; v_files_per_min numeric; v_severity text; v_dedupe interval := interval '24 hours'; BEGIN DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours'; SELECT temp_files, temp_bytes, stats_reset INTO v_curr FROM pg_stat_database WHERE datname = v_datname; IF v_curr IS NULL THEN RETURN; END IF; INSERT INTO public.temp_file_snapshots (captured_at, datname, temp_files, temp_bytes, stats_reset) VALUES (v_now, v_datname, v_curr.temp_files, v_curr.temp_bytes, v_curr.stats_reset); SELECT captured_at, temp_files, temp_bytes, …",
+    "raises": [],
+    "tables": [
+     "pg_stat_database",
+     "pg_stat_statements",
+     "system_alerts",
+     "temp_file_snapshots",
+     "v_curr",
+     "v_prev"
+    ]
+   },
    "scan_pagamento_xbz_pendente": {
     "args": "",
     "returns": "table(pedido_numero text, pago_em timestamptz, dias_pendente numeric)",
@@ -22685,6 +22471,220 @@
     "raises": [],
     "tables": [
      "tenants"
+    ]
+   },
+   "cleanup_health_scan_runs": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DELETE FROM public.health_scan_runs WHERE started_at < now() - interval '30 days';",
+    "raises": [],
+    "tables": [
+     "health_scan_runs"
+    ]
+   },
+   "cleanup_old_rate_limit_logs": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_deleted INTEGER; BEGIN WITH d AS ( DELETE FROM public.rate_limit_logs WHERE created_at < now() - INTERVAL '30 days' RETURNING 1 ) SELECT COUNT(*) INTO v_deleted FROM d; RETURN v_deleted; END;",
+    "raises": [],
+    "tables": [
+     "d",
+     "rate_limit_logs",
+     "v_deleted"
+    ]
+   },
+   "get_cron_job_staleness": {
+    "args": "",
+    "returns": "TABLE(jobid bigint, jobname text, schedule text, active boolean, last_run_at timestamp with time zone, last_status text, hours_since_last_run numeric, health text)",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT j.jobid, j.jobname, j.schedule, j.active, latest.last_run_at, latest.status, EXTRACT(EPOCH FROM (now() - latest.last_run_at)) / 3600.0, CASE WHEN latest.last_run_at IS NULL THEN 'never_ran' WHEN now() - latest.last_run_at > interval '48 hours' THEN 'critical' WHEN now() - latest.last_run_at > interval '24 hours' THEN 'warning' ELSE 'healthy' END FROM cron.job j LEFT JOIN LATERAL ( SELECT start_time AS last_run_at, status FROM cron.job_run_details d WHERE d.jobid = j.jobid ORDER BY start_time DESC LIMIT 1 ) latest ON true WHERE public.has_role(auth.uid(), 'admin');",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "cron"
+    ]
+   },
+   "scan_checkpoint_health": {
+    "args": "warn_requested_pct numeric DEFAULT 25, crit_requested_pct numeric DEFAULT 50, warn_ckpt_per_min numeric DEFAULT 0.4, crit_ckpt_per_min numeric DEFAULT 1.0, warn_maxwritten_rate numeric DEFAULT 1.0",
+    "returns": "TABLE(severity text, requested_pct numeric, ckpt_per_min numeric, maxwritten_per_min numeric, avg_write_ms numeric)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_c record; v_b record; v_prev record; v_delta_secs numeric; v_dt_timed bigint; v_dt_req bigint; v_dt_total bigint; v_req_pct numeric := 0; v_ckpt_pm numeric := 0; v_dt_mw bigint; v_mw_pm numeric := 0; v_dt_wtime double precision; v_avg_write numeric := 0; v_severity text := 'OK'; v_reasons text[] := ARRAY[]::text[]; v_suggestions text[] := ARRAY[]::text[]; BEGIN SELECT * INTO v_c FROM pg_stat_checkpointer; SELECT * INTO v_b FROM pg_stat_bgwriter; INSERT INTO public.checkpoint_snapshots( num_timed, num_requested, write_time_ms, sync_time_ms, buffers_written, bgw_buffers_clean, bgw_maxwritten, bgw_buffers_alloc, ckpt_stats_reset, bgw_stats_reset ) VALUES ( v_c.num_timed, v_c.num_reque …",
+    "raises": [],
+    "tables": [
+     "checkpoint_snapshots",
+     "pg_stat_bgwriter",
+     "pg_stat_checkpointer",
+     "system_alerts",
+     "v_b",
+     "v_c",
+     "v_prev"
+    ]
+   },
+   "scan_dangerous_statements": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r RECORD; v_hash text; v_alert_type text; v_exists boolean; v_count integer := 0; v_norm text; BEGIN FOR r IN SELECT queryid, query, calls, rows FROM extensions.pg_stat_statements WHERE calls > 0 AND ( query ~* '^\\s*update\\s+(public\\.)?[a-z_][a-z0-9_]*\\s+set\\s' OR query ~* '^\\s*delete\\s+from\\s+(public\\.)?[a-z_][a-z0-9_]*\\s*(;|returning|$)' ) LOOP v_norm := regexp_replace(lower(r.query), '\\s+', ' ', 'g'); IF v_norm ~ ' where ' THEN CONTINUE; END IF; v_hash := md5(r.query); v_alert_type := 'dangerous_sql.' || v_hash; SELECT EXISTS( SELECT 1 FROM public.system_alerts WHERE alert_type = v_alert_type AND created_at > now() - interval '24 hours' ) INTO v_exists; IF NOT v_exists THEN INSERT …",
+    "raises": [],
+    "tables": [
+     "extensions",
+     "system_alerts",
+     "v_exists"
+    ]
+   },
+   "scan_duplicate_indexes": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_lock_key BIGINT := hashtext('scan_duplicate_indexes')::bigint; v_rec RECORD; v_severity TEXT; v_alerts INT := 0; v_pairs INT := 0; BEGIN IF NOT pg_try_advisory_xact_lock(v_lock_key) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'already_running'); END IF; FOR v_rec IN WITH idx AS ( SELECT n.nspname AS schema_name, t.relname AS table_name, i.indexrelid, c.relname AS index_name, i.indisunique, i.indisprimary, i.indkey::text AS key_sig, COALESCE(pg_get_expr(i.indpred, i.indrelid), '') AS pred_sig, i.indclass::text AS opclass_sig, pg_relation_size(i.indexrelid) AS index_bytes, s.idx_scan FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid JOIN pg_class t ON t.oid = i.in …",
+    "raises": [],
+    "tables": [
+     "grouped",
+     "idx",
+     "pg_class",
+     "pg_index",
+     "pg_indexes",
+     "pg_namespace",
+     "pg_stat_user_indexes",
+     "system_alerts"
+    ]
+   },
+   "scan_long_running_queries": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r record; v_sev text; v_dur_min numeric; v_count int := 0; BEGIN FOR r IN SELECT pid, usename, state, query_start, EXTRACT(EPOCH FROM (now() - query_start))/60 AS minutes, LEFT(query, 500) AS query FROM pg_stat_activity WHERE datname = current_database() AND state = 'active' AND query_start < now() - interval '5 minutes' AND query NOT ILIKE '%autovacuum%' AND query NOT ILIKE '%scan_long_running_queries%' LOOP v_dur_min := ROUND(r.minutes::numeric, 1); v_sev := CASE WHEN v_dur_min >= 30 THEN 'CRITICAL' WHEN v_dur_min >= 15 THEN 'HIGH' ELSE 'MEDIUM' END; IF EXISTS (SELECT 1 FROM public.system_alerts WHERE alert_type = 'db_long_running_query' AND resolved_at IS NULL AND (metadata->>'pid …",
+    "raises": [],
+    "tables": [
+     "pg_stat_activity",
+     "system_alerts"
+    ]
+   },
+   "scan_replication_lag": {
+    "args": "warn_seconds integer DEFAULT 30, crit_seconds integer DEFAULT 120",
+    "returns": "TABLE(target text, severity text, lag_seconds numeric, detail jsonb)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r record; v_sev text; v_lag_secs numeric; v_has_repl boolean; BEGIN SELECT EXISTS(SELECT 1 FROM pg_stat_replication) OR EXISTS(SELECT 1 FROM pg_replication_slots) INTO v_has_repl; IF NOT v_has_repl THEN RETURN; END IF; FOR r IN SELECT coalesce(application_name, client_addr::text, 'replica-'||pid::text) AS app, pid, client_addr, state, sync_state, EXTRACT(EPOCH FROM greatest(coalesce(write_lag,'0'::interval), coalesce(flush_lag,'0'::interval), coalesce(replay_lag,'0'::interval)))::numeric AS max_lag_secs, write_lag, flush_lag, replay_lag FROM pg_stat_replication LOOP v_lag_secs := coalesce(r.max_lag_secs, 0); v_sev := CASE WHEN v_lag_secs >= crit_seconds THEN 'CRITICAL' WHEN v_lag_sec …",
+    "raises": [],
+    "tables": [
+     "greatest",
+     "pg_replication_slots",
+     "pg_stat_replication",
+     "system_alerts",
+     "v_has_repl"
+    ]
+   },
+   "scan_rollback_rate": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_commit bigint; v_rollback bigint; v_pct numeric; v_severity text; v_alert_type text := 'db_rollback_rate_high'; BEGIN SELECT xact_commit, xact_rollback INTO v_commit, v_rollback FROM pg_stat_database WHERE datname = current_database(); v_pct := ROUND(v_rollback::numeric / NULLIF(v_commit + v_rollback, 0) * 100, 3); IF v_pct IS NULL OR v_pct < 1 THEN RETURN jsonb_build_object('status','ok','rollback_pct', v_pct); ELSIF v_pct < 3 THEN v_severity := 'MEDIUM'; ELSIF v_pct < 10 THEN v_severity := 'HIGH'; ELSE v_severity := 'CRITICAL'; END IF; IF EXISTS ( SELECT 1 FROM public.system_alerts WHERE alert_type = v_alert_type AND resolved_at IS NULL AND created_at > now() - interval '1 hour' …",
+    "raises": [],
+    "tables": [
+     "pg_stat_database",
+     "system_alerts",
+     "v_commit"
+    ]
+   },
+   "scan_table_bloat": {
+    "args": "_min_dead_ratio numeric DEFAULT 0.20, _min_dead_tuples bigint DEFAULT 10000",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r RECORD; v_alert_type text; v_exists boolean; v_count integer := 0; v_ratio numeric; v_last_vac timestamptz; BEGIN FOR r IN SELECT s.schemaname, s.relname AS tablename, s.n_live_tup, s.n_dead_tup, GREATEST(s.last_vacuum, s.last_autovacuum) AS last_vac_any, pg_size_pretty(pg_relation_size(s.relid)) AS size_pretty, pg_relation_size(s.relid) AS size_bytes FROM pg_stat_user_tables s WHERE s.schemaname = 'public' AND s.n_dead_tup >= _min_dead_tuples AND s.n_live_tup > 0 LOOP v_ratio := r.n_dead_tup::numeric / GREATEST(r.n_live_tup, 1); v_last_vac := r.last_vac_any; IF v_ratio < _min_dead_ratio THEN CONTINUE; END IF; IF v_last_vac IS NOT NULL AND v_last_vac > now() - interval '6 hours' TH …",
+    "raises": [],
+    "tables": [
+     "pg_stat_user_tables",
+     "system_alerts",
+     "v_exists"
+    ]
+   },
+   "scan_txid_wraparound": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_lock_key BIGINT := hashtext('scan_txid_wraparound')::bigint; v_db_age BIGINT; v_rec RECORD; v_severity TEXT; v_alerts INT := 0; v_max_age_setting BIGINT := 2000000000; BEGIN IF NOT pg_try_advisory_xact_lock(v_lock_key) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'already_running'); END IF; SELECT age(datfrozenxid) INTO v_db_age FROM pg_database WHERE datname = current_database(); IF v_db_age >= 1800000000 THEN v_severity := 'critical'; ELSIF v_db_age >= 1500000000 THEN v_severity := 'critical'; ELSIF v_db_age >= 1000000000 THEN v_severity := 'high'; ELSIF v_db_age >= 500000000 THEN v_severity := 'medium'; ELSE v_severity := NULL; END IF; IF v_severity IS NOT NULL THEN …",
+    "raises": [],
+    "tables": [
+     "pg_class",
+     "pg_database",
+     "pg_namespace",
+     "pg_stat_activity",
+     "system_alerts",
+     "v_db_age"
+    ]
+   },
+   "scan_unindexed_fks": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r record; v_sev text; v_size_mb numeric; v_count int := 0; v_alert_type text := 'db_unindexed_fk'; BEGIN FOR r IN SELECT c.conrelid::regclass::text AS tbl, c.conname, (SELECT string_agg(attname, ',' ORDER BY array_position(c.conkey, attnum)) FROM pg_attribute WHERE attrelid = c.conrelid AND attnum = ANY(c.conkey)) AS cols, pg_relation_size(c.conrelid) AS bytes FROM pg_constraint c JOIN pg_class t ON t.oid = c.conrelid JOIN pg_namespace n ON n.oid = t.relnamespace WHERE c.contype = 'f' AND n.nspname = 'public' AND NOT EXISTS ( SELECT 1 FROM pg_index i WHERE i.indrelid = c.conrelid AND (i.indkey::int2[])[0:array_length(c.conkey,1)-1] = c.conkey::int2[] ) LOOP v_size_mb := ROUND(r.bytes …",
+    "raises": [],
+    "tables": [
+     "e",
+     "pg_attribute",
+     "pg_class",
+     "pg_constraint",
+     "pg_index",
+     "pg_namespace",
+     "system_alerts"
+    ]
+   },
+   "scan_wal_generation_rate": {
+    "args": "warn_mb_per_min numeric DEFAULT 50, crit_mb_per_min numeric DEFAULT 200, spike_multiplier numeric DEFAULT 3.0",
+    "returns": "TABLE(severity text, mb_per_min numeric, baseline_mb_per_min numeric, delta_seconds numeric)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_cur_bytes numeric; v_cur_records bigint; v_cur_fpi bigint; v_cur_reset timestamptz; v_prev record; v_delta_bytes numeric; v_delta_secs numeric; v_rate_mbmin numeric; v_baseline numeric; v_severity text := 'OK'; v_reason text := ''; BEGIN SELECT wal_bytes, wal_records, wal_fpi, stats_reset INTO v_cur_bytes, v_cur_records, v_cur_fpi, v_cur_reset FROM pg_stat_wal; INSERT INTO public.wal_rate_snapshots(wal_bytes, wal_records, wal_fpi, stats_reset) VALUES (v_cur_bytes, v_cur_records, v_cur_fpi, v_cur_reset); SELECT * INTO v_prev FROM public.wal_rate_snapshots WHERE captured_at < now() - interval '30 seconds' ORDER BY captured_at DESC LIMIT 1; IF v_prev IS NULL THEN RETURN QUERY SELECT ' …",
+    "raises": [],
+    "tables": [
+     "pg_stat_activity",
+     "pg_stat_wal",
+     "system_alerts",
+     "v_baseline",
+     "v_cur_bytes",
+     "v_cur_reset",
+     "v_prev",
+     "wal_rate_snapshots"
     ]
    },
    "Returns": {
@@ -27198,6 +27198,12 @@
     "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
    },
    {
+    "job": "expirar-solicitacoes-assinatura-daily",
+    "schedule": "38 3 * * *",
+    "body": "SELECT public.expirar_solicitacoes_assinatura();",
+    "src": "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql"
+   },
+   {
     "job": "cleanup-system-alerts",
     "schedule": "10 2 * * *",
     "body": "DELETE FROM public.system_alerts WHERE created_at < NOW() - INTERVAL '30 days'",
@@ -27706,6 +27712,7 @@
    "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
    "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
    "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+   "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -27797,6 +27804,7 @@
    "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
    "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
    "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+   "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -39751,8 +39759,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 485,
-   "lines": 50575,
+   "files": 486,
+   "lines": 50811,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39843,8 +39851,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 91,
-   "lines": 6302,
+   "files": 92,
+   "lines": 7467,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -67156,6 +67164,86 @@
     "line": "end_ts timestamptz := (date_trunc('month', _month) + interval '1 month');"
    },
    {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "AND (resolved_at IS NULL OR resolved_at > now() - interval '14 days')"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "AND (resolved_at IS NULL OR resolved_at > now() - interval '4 hours')"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "AND created_at > now() - interval '1 hour'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "AND created_at > now() - interval '14 days'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "AND created_at > now() - interval '15 minutes'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "AND created_at > now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "AND created_at > now() - interval '24 hours') THEN"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "AND created_at > now() - interval '30 minutes') THEN"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "AND created_at > now() - interval '4 hours'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "AND query_start < now() - interval '5 minutes'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "DELETE FROM public.checkpoint_snapshots WHERE captured_at < now() - interval '24 hours';"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "DELETE FROM public.health_scan_runs WHERE started_at < now() - interval '30 days';"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours';"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "DELETE FROM public.wal_rate_snapshots WHERE captured_at < now() - interval '24 hours';"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "IF v_last_vac IS NOT NULL AND v_last_vac > now() - interval '6 hours' THEN CONTINUE; END IF;"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "WHEN now() - latest.last_run_at > interval '24 hours' THEN 'warning'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "WHEN now() - latest.last_run_at > interval '48 hours' THEN 'critical'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "WHERE captured_at < now() - interval '30 seconds'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "WHERE captured_at > now() - interval '2 hours'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "line": "v_dedupe interval := interval '24 hours';"
+   },
+   {
     "file": "tests-e2e/global-setup.ts",
     "line": "await page.waitForSelector('input[type=\"email\"]', { timeout: 15_000 });"
    },
@@ -94351,21 +94439,6 @@
      "v_deleted"
     ]
    },
-   "cleanup_old_rate_limit_logs": {
-    "args": "",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_deleted INTEGER; BEGIN WITH d AS ( DELETE FROM public.rate_limit_logs WHERE created_at < now() - INTERVAL '30 days' RETURNING 1 ) SELECT COUNT(*) INTO v_deleted FROM d; RETURN v_deleted; END;",
-    "raises": [],
-    "tables": [
-     "d",
-     "rate_limit_logs",
-     "v_deleted"
-    ]
-   },
    "cleanup_old_geo_access_logs": {
     "args": "",
     "returns": "integer",
@@ -94474,21 +94547,6 @@
      "v_tenant"
     ]
    },
-   "scan_dangerous_statements": {
-    "args": "",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712110143_e51c0b00-e688-4f8e-971f-74952f32cac7.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE r RECORD; v_hash text; v_alert_type text; v_exists boolean; v_count integer := 0; v_norm text; BEGIN FOR r IN SELECT queryid, query, calls, rows FROM extensions.pg_stat_statements WHERE calls > 0 AND ( query ~* '^\\s*update\\s+(public\\.)?[a-z_][a-z0-9_]*\\s+set\\s' OR query ~* '^\\s*delete\\s+from\\s+(public\\.)?[a-z_][a-z0-9_]*\\s*(;|returning|$)' ) LOOP v_norm := regexp_replace(lower(r.query), '\\s+', ' ', 'g'); IF v_norm ~ ' where ' THEN CONTINUE; END IF; v_hash := md5(r.query); v_alert_type := 'dangerous_sql.' || v_hash; SELECT EXISTS( SELECT 1 FROM public.system_alerts WHERE alert_type = v_alert_type AND created_at > now() - interval '24 hours' ) INTO v_exists; IF NOT v_exists THEN INSERT …",
-    "raises": [],
-    "tables": [
-     "extensions",
-     "system_alerts",
-     "v_exists"
-    ]
-   },
    "pg_activity_watchdog": {
     "args": "",
     "returns": "integer",
@@ -94501,21 +94559,6 @@
     "tables": [
      "pg_stat_activity",
      "r",
-     "system_alerts",
-     "v_exists"
-    ]
-   },
-   "scan_table_bloat": {
-    "args": "_min_dead_ratio numeric DEFAULT 0.20, _min_dead_tuples bigint DEFAULT 10000",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712113011_18d493c9-b253-4988-abcd-8884e8753460.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE r RECORD; v_alert_type text; v_exists boolean; v_count integer := 0; v_ratio numeric; v_last_vac timestamptz; BEGIN FOR r IN SELECT s.schemaname, s.relname AS tablename, s.n_live_tup, s.n_dead_tup, GREATEST(s.last_vacuum, s.last_autovacuum) AS last_vac_any, pg_size_pretty(pg_relation_size(s.relid)) AS size_pretty, pg_relation_size(s.relid) AS size_bytes FROM pg_stat_user_tables s WHERE s.schemaname = 'public' AND s.n_dead_tup >= _min_dead_tuples AND s.n_live_tup > 0 LOOP v_ratio := r.n_dead_tup::numeric / GREATEST(r.n_live_tup, 1); v_last_vac := r.last_vac_any; IF v_ratio < _min_dead_ratio THEN CONTINUE; END IF; IF v_last_vac IS NOT NULL AND v_last_vac > now() - interval '6 hours' TH …",
-    "raises": [],
-    "tables": [
-     "pg_stat_user_tables",
      "system_alerts",
      "v_exists"
     ]
@@ -94604,62 +94647,6 @@
      "v_alert_id"
     ]
    },
-   "scan_replication_lag": {
-    "args": "warn_seconds int DEFAULT 30, crit_seconds int DEFAULT 120",
-    "returns": "TABLE(\n  target text,\n  severity text,\n  lag_seconds numeric,\n  detail jsonb\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712183533_c0604f62-7e1f-4720-a626-52317c79c454.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE r record; v_sev text; v_lag_secs numeric; v_has_repl boolean; BEGIN SELECT EXISTS(SELECT 1 FROM pg_stat_replication) OR EXISTS(SELECT 1 FROM pg_replication_slots) INTO v_has_repl; IF NOT v_has_repl THEN RETURN; END IF; FOR r IN SELECT coalesce(application_name, client_addr::text, 'replica-'||pid::text) AS app, pid, client_addr, state, sync_state, EXTRACT(EPOCH FROM greatest(coalesce(write_lag,'0'::interval), coalesce(flush_lag,'0'::interval), coalesce(replay_lag,'0'::interval)))::numeric AS max_lag_secs, write_lag, flush_lag, replay_lag FROM pg_stat_replication LOOP v_lag_secs := coalesce(r.max_lag_secs, 0); v_sev := CASE WHEN v_lag_secs >= crit_seconds THEN 'CRITICAL' WHEN v_lag_sec …",
-    "raises": [],
-    "tables": [
-     "greatest",
-     "pg_replication_slots",
-     "pg_stat_replication",
-     "system_alerts",
-     "v_has_repl"
-    ]
-   },
-   "scan_wal_generation_rate": {
-    "args": "warn_mb_per_min numeric DEFAULT 50, crit_mb_per_min numeric DEFAULT 200, spike_multiplier numeric DEFAULT 3.0",
-    "returns": "TABLE(\n  severity           text,\n  mb_per_min         numeric,\n  baseline_mb_per_min numeric,\n  delta_seconds      numeric\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712184038_15ff4851-c1da-4274-bd6f-e50369c9ffe9.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_cur_bytes numeric; v_cur_records bigint; v_cur_fpi bigint; v_cur_reset timestamptz; v_prev record; v_delta_bytes numeric; v_delta_secs numeric; v_rate_mbmin numeric; v_baseline numeric; v_severity text := 'OK'; v_reason text := ''; BEGIN SELECT wal_bytes, wal_records, wal_fpi, stats_reset INTO v_cur_bytes, v_cur_records, v_cur_fpi, v_cur_reset FROM pg_stat_wal; INSERT INTO public.wal_rate_snapshots(wal_bytes, wal_records, wal_fpi, stats_reset) VALUES (v_cur_bytes, v_cur_records, v_cur_fpi, v_cur_reset); SELECT * INTO v_prev FROM public.wal_rate_snapshots WHERE captured_at < now() - interval '30 seconds' ORDER BY captured_at DESC LIMIT 1; IF v_prev IS NULL THEN RETURN QUERY SELECT ' …",
-    "raises": [],
-    "tables": [
-     "pg_stat_activity",
-     "pg_stat_wal",
-     "system_alerts",
-     "v_baseline",
-     "v_cur_bytes",
-     "v_cur_reset",
-     "v_prev",
-     "wal_rate_snapshots"
-    ]
-   },
-   "scan_checkpoint_health": {
-    "args": "warn_requested_pct numeric DEFAULT 25, crit_requested_pct numeric DEFAULT 50, warn_ckpt_per_min numeric DEFAULT 0.4, crit_ckpt_per_min numeric DEFAULT 1.0, warn_maxwritten_rate numeric DEFAULT 1.0",
-    "returns": "TABLE(\n  severity          text,\n  requested_pct     numeric,\n  ckpt_per_min      numeric,\n  maxwritten_per_min numeric,\n  avg_write_ms      numeric\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712184218_e45b548a-db1a-4050-9ba4-2dd1a490f896.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_c record; v_b record; v_prev record; v_delta_secs numeric; v_dt_timed bigint; v_dt_req bigint; v_dt_total bigint; v_req_pct numeric := 0; v_ckpt_pm numeric := 0; v_dt_mw bigint; v_mw_pm numeric := 0; v_dt_wtime double precision; v_avg_write numeric := 0; v_severity text := 'OK'; v_reasons text[] := ARRAY[]::text[]; v_suggestions text[] := ARRAY[]::text[]; BEGIN SELECT * INTO v_c FROM pg_stat_checkpointer; SELECT * INTO v_b FROM pg_stat_bgwriter; INSERT INTO public.checkpoint_snapshots( num_timed, num_requested, write_time_ms, sync_time_ms, buffers_written, bgw_buffers_clean, bgw_maxwritten, bgw_buffers_alloc, ckpt_stats_reset, bgw_stats_reset ) VALUES ( v_c.num_timed, v_c.num_reque …",
-    "raises": [],
-    "tables": [
-     "checkpoint_snapshots",
-     "pg_stat_bgwriter",
-     "pg_stat_checkpointer",
-     "system_alerts",
-     "v_b",
-     "v_c",
-     "v_prev"
-    ]
-   },
    "scan_tables_without_pk": {
     "args": "min_rows_critical bigint DEFAULT 1000000, allowlist text[] DEFAULT ARRAY['schema_migrations'::text, 'ar_internal_metadata'::text]",
     "returns": "table(\n  table_name text,\n  finding text,\n  severity text,\n  estimated_rows bigint,\n  replica_identity text,\n  in_publication boolean\n)",
@@ -94678,24 +94665,6 @@
      "pg_namespace",
      "pg_publication_tables",
      "system_alerts"
-    ]
-   },
-   "scan_temp_file_usage": {
-    "args": "warn_mb_per_min numeric DEFAULT 10, crit_mb_per_min numeric DEFAULT 100, warn_files_per_min numeric DEFAULT 5, crit_files_per_min numeric DEFAULT 30",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_now timestamptz := now(); v_datname text := current_database(); v_curr record; v_prev record; v_delta_seconds numeric; v_mb_per_min numeric; v_files_per_min numeric; v_severity text; v_dedupe interval := interval '24 hours'; BEGIN DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours'; SELECT temp_files, temp_bytes, stats_reset INTO v_curr FROM pg_stat_database WHERE datname = v_datname; IF v_curr IS NULL THEN RETURN; END IF; INSERT INTO public.temp_file_snapshots (captured_at, datname, temp_files, temp_bytes, stats_reset) VALUES (v_now, v_datname, v_curr.temp_files, v_curr.temp_bytes, v_curr.stats_reset); SELECT captured_at, temp_files, temp_bytes, …",
-    "raises": [],
-    "tables": [
-     "pg_stat_database",
-     "pg_stat_statements",
-     "system_alerts",
-     "temp_file_snapshots",
-     "v_curr",
-     "v_prev"
     ]
    },
    "cleanup_deadlock_snapshots": {
@@ -94888,7 +94857,7 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots', 'scan_connection_sat …",
@@ -94897,19 +94866,6 @@
      "health_scan_runs",
      "public",
      "system_alerts"
-    ]
-   },
-   "cleanup_health_scan_runs": {
-    "args": "",
-    "returns": "void",
-    "lang": "sql",
-    "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DELETE FROM public.health_scan_runs WHERE started_at < now() - interval '30 days';",
-    "raises": [],
-    "tables": [
-     "health_scan_runs"
     ]
    },
    "alerts_severity_timeseries": {
@@ -95081,20 +95037,6 @@
      "v_deleted"
     ]
    },
-   "get_cron_job_staleness": {
-    "args": "",
-    "returns": "TABLE(\n  jobid          bigint,\n  jobname        text,\n  schedule       text,\n  active         boolean,\n  last_run_at    timestamptz,\n  last_status    text,\n  hours_since_last_run numeric,\n  health         text\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20260712222207_ec8b6fba-2a46-417a-ad13-26580b85fcd7.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT j.jobid, j.jobname, j.schedule, j.active, latest.last_run_at, latest.status, EXTRACT(EPOCH FROM (now() - latest.last_run_at)) / 3600.0, CASE WHEN latest.last_run_at IS NULL THEN 'never_ran' WHEN now() - latest.last_run_at > interval '48 hours' THEN 'critical' WHEN now() - latest.last_run_at > interval '24 hours' THEN 'warning' ELSE 'healthy' END FROM cron.job j LEFT JOIN LATERAL ( SELECT start_time AS last_run_at, status FROM cron.job_run_details d WHERE d.jobid = j.jobid ORDER BY start_time DESC LIMIT 1 ) latest ON true WHERE public.has_role(auth.uid(), 'admin');",
-    "raises": [],
-    "tables": [
-     "LATERAL",
-     "cron"
-    ]
-   },
    "tg_secret_rotation_maintain": {
     "args": "",
     "returns": "trigger",
@@ -95209,69 +95151,6 @@
      "v_resolve_ok"
     ]
    },
-   "scan_rollback_rate": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713104844_2b93e809-e50c-42b3-8e4d-116073563946.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_commit bigint; v_rollback bigint; v_pct numeric; v_severity text; v_alert_type text := 'db_rollback_rate_high'; BEGIN SELECT xact_commit, xact_rollback INTO v_commit, v_rollback FROM pg_stat_database WHERE datname = current_database(); v_pct := ROUND(v_rollback::numeric / NULLIF(v_commit + v_rollback, 0) * 100, 3); IF v_pct IS NULL OR v_pct < 1 THEN RETURN jsonb_build_object('status','ok','rollback_pct', v_pct); ELSIF v_pct < 3 THEN v_severity := 'MEDIUM'; ELSIF v_pct < 10 THEN v_severity := 'HIGH'; ELSE v_severity := 'CRITICAL'; END IF; IF EXISTS ( SELECT 1 FROM public.system_alerts WHERE alert_type = v_alert_type AND resolved_at IS NULL AND created_at > now() - interval '1 hour' …",
-    "raises": [],
-    "tables": [
-     "pg_stat_database",
-     "system_alerts",
-     "v_commit"
-    ]
-   },
-   "scan_long_running_queries": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE r record; v_sev text; v_dur_min numeric; v_count int := 0; BEGIN FOR r IN SELECT pid, usename, state, query_start, EXTRACT(EPOCH FROM (now() - query_start))/60 AS minutes, LEFT(query, 500) AS query FROM pg_stat_activity WHERE datname = current_database() AND state = 'active' AND query_start < now() - interval '5 minutes' AND query NOT ILIKE '%autovacuum%' AND query NOT ILIKE '%scan_long_running_queries%' LOOP v_dur_min := ROUND(r.minutes::numeric, 1); v_sev := CASE WHEN v_dur_min >= 30 THEN 'CRITICAL' WHEN v_dur_min >= 15 THEN 'HIGH' ELSE 'MEDIUM' END; IF EXISTS (SELECT 1 FROM public.system_alerts WHERE alert_type = 'db_long_running_query' AND resolved_at IS NULL AND (metadata->>'pid …",
-    "raises": [],
-    "tables": [
-     "pg_stat_activity",
-     "system_alerts"
-    ]
-   },
-   "scan_unindexed_fks": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713105146_e80e0d55-eec6-4fb9-a279-49501a05bb70.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE r record; v_sev text; v_size_mb numeric; v_count int := 0; v_alert_type text := 'db_unindexed_fk'; BEGIN FOR r IN SELECT c.conrelid::regclass::text AS tbl, c.conname, (SELECT string_agg(attname, ',' ORDER BY array_position(c.conkey, attnum)) FROM pg_attribute WHERE attrelid = c.conrelid AND attnum = ANY(c.conkey)) AS cols, pg_relation_size(c.conrelid) AS bytes FROM pg_constraint c JOIN pg_class t ON t.oid = c.conrelid JOIN pg_namespace n ON n.oid = t.relnamespace WHERE c.contype = 'f' AND n.nspname = 'public' AND NOT EXISTS ( SELECT 1 FROM pg_index i WHERE i.indrelid = c.conrelid AND (i.indkey::int2[])[0:array_length(c.conkey,1)-1] = c.conkey::int2[] ) LOOP v_size_mb := ROUND(r.bytes …",
-    "raises": [],
-    "tables": [
-     "e",
-     "pg_attribute",
-     "pg_class",
-     "pg_constraint",
-     "pg_index",
-     "pg_namespace",
-     "system_alerts"
-    ]
-   },
-   "scan_blocking_locks": {
-    "args": "",
-    "returns": "TABLE(blocker_pid integer, blocked_count integer, wait_seconds numeric, severity text)",
-    "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261207300000_revert_scan_locks_e_temp_file_gravam_alerta.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN FOR rec IN WITH blocked AS ( SELECT a.pid AS blocked_pid, unnest(pg_blocking_pids(a.pid)) AS blocker_pid, EXTRACT(EPOCH FROM (now() - a.xact_start)) AS wait_s, a.query AS blocked_query FROM pg_stat_activity a WHERE a.wait_event_type = 'Lock' AND a.pid <> pg_backend_pid() AND a.state = 'active' ) SELECT b.blocker_pid, COUNT(*)::int AS blocked_cnt, MAX(b.wait_s)::numeric AS max_wait, COALESCE(bl.query, '<idle>') AS blocker_query, COALESCE(bl.usename, 'unknown') AS blocker_user, COALESCE(bl.application_name, '') AS blocker_app, COALESCE(EXTRACT(EPOCH FROM (now() - bl.xact_start))::numeric, 0) AS blocker_xact_age FROM blocked b LEFT JOIN p …",
-    "raises": [],
-    "tables": [
-     "blocked",
-     "pg_stat_activity",
-     "system_alerts"
-    ]
-   },
    "scan_temp_files_spill": {
     "args": "",
     "returns": "table(datname text, delta_files bigint, delta_bytes bigint, severity text)",
@@ -95351,44 +95230,6 @@
      "pg_stat_database",
      "pg_stat_user_indexes",
      "system_alerts"
-    ]
-   },
-   "scan_duplicate_indexes": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713110159_94ff935c-b0ce-41ae-8d40-bda6ca91f908.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_lock_key BIGINT := hashtext('scan_duplicate_indexes')::bigint; v_rec RECORD; v_severity TEXT; v_alerts INT := 0; v_pairs INT := 0; BEGIN IF NOT pg_try_advisory_xact_lock(v_lock_key) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'already_running'); END IF; FOR v_rec IN WITH idx AS ( SELECT n.nspname AS schema_name, t.relname AS table_name, i.indexrelid, c.relname AS index_name, i.indisunique, i.indisprimary, i.indkey::text AS key_sig, COALESCE(pg_get_expr(i.indpred, i.indrelid), '') AS pred_sig, i.indclass::text AS opclass_sig, pg_relation_size(i.indexrelid) AS index_bytes, s.idx_scan FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid JOIN pg_class t ON t.oid = i.in …",
-    "raises": [],
-    "tables": [
-     "grouped",
-     "idx",
-     "pg_class",
-     "pg_index",
-     "pg_indexes",
-     "pg_namespace",
-     "pg_stat_user_indexes",
-     "system_alerts"
-    ]
-   },
-   "scan_txid_wraparound": {
-    "args": "",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260713110314_5a4d642f-daaa-45c3-903b-93a46d92bfa6.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_lock_key BIGINT := hashtext('scan_txid_wraparound')::bigint; v_db_age BIGINT; v_rec RECORD; v_severity TEXT; v_alerts INT := 0; v_max_age_setting BIGINT := 2000000000; BEGIN IF NOT pg_try_advisory_xact_lock(v_lock_key) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'already_running'); END IF; SELECT age(datfrozenxid) INTO v_db_age FROM pg_database WHERE datname = current_database(); IF v_db_age >= 1800000000 THEN v_severity := 'critical'; ELSIF v_db_age >= 1500000000 THEN v_severity := 'critical'; ELSIF v_db_age >= 1000000000 THEN v_severity := 'high'; ELSIF v_db_age >= 500000000 THEN v_severity := 'medium'; ELSE v_severity := NULL; END IF; IF v_severity IS NOT NULL THEN …",
-    "raises": [],
-    "tables": [
-     "pg_class",
-     "pg_database",
-     "pg_namespace",
-     "pg_stat_activity",
-     "system_alerts",
-     "v_db_age"
     ]
    },
    "get_db_health_snapshot": {
@@ -96377,6 +96218,39 @@
      "approval_workflows"
     ]
    },
+   "scan_blocking_locks": {
+    "args": "",
+    "returns": "TABLE(blocker_pid integer, blocked_count integer, wait_seconds numeric, severity text)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; BEGIN FOR rec IN WITH blocked AS ( SELECT a.pid AS blocked_pid, unnest(pg_blocking_pids(a.pid)) AS blocker_pid, EXTRACT(EPOCH FROM (now() - a.xact_start)) AS wait_s, a.query AS blocked_query FROM pg_stat_activity a WHERE a.wait_event_type = 'Lock' AND a.pid <> pg_backend_pid() AND a.state = 'active' ) SELECT b.blocker_pid, COUNT(*)::int AS blocked_cnt, MAX(b.wait_s)::numeric AS max_wait, COALESCE(bl.query, '<idle>') AS blocker_query, COALESCE(bl.usename, 'unknown') AS blocker_user, COALESCE(bl.application_name, '') AS blocker_app, COALESCE(EXTRACT(EPOCH FROM (now() - bl.xact_start))::numeric, 0) AS blocker_xact_age FROM blocked b LEFT JOIN p …",
+    "raises": [],
+    "tables": [
+     "blocked",
+     "pg_stat_activity",
+     "system_alerts"
+    ]
+   },
+   "scan_temp_file_usage": {
+    "args": "warn_mb_per_min numeric DEFAULT 10, crit_mb_per_min numeric DEFAULT 100, warn_files_per_min numeric DEFAULT 5, crit_files_per_min numeric DEFAULT 30",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_now timestamptz := now(); v_datname text := current_database(); v_curr record; v_prev record; v_delta_seconds numeric; v_mb_per_min numeric; v_files_per_min numeric; v_severity text; v_dedupe interval := interval '24 hours'; BEGIN DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours'; SELECT temp_files, temp_bytes, stats_reset INTO v_curr FROM pg_stat_database WHERE datname = v_datname; IF v_curr IS NULL THEN RETURN; END IF; INSERT INTO public.temp_file_snapshots (captured_at, datname, temp_files, temp_bytes, stats_reset) VALUES (v_now, v_datname, v_curr.temp_files, v_curr.temp_bytes, v_curr.stats_reset); SELECT captured_at, temp_files, temp_bytes, …",
+    "raises": [],
+    "tables": [
+     "pg_stat_database",
+     "pg_stat_statements",
+     "system_alerts",
+     "temp_file_snapshots",
+     "v_curr",
+     "v_prev"
+    ]
+   },
    "scan_pagamento_xbz_pendente": {
     "args": "",
     "returns": "table(pedido_numero text, pago_em timestamptz, dias_pendente numeric)",
@@ -96492,6 +96366,220 @@
     "raises": [],
     "tables": [
      "tenants"
+    ]
+   },
+   "cleanup_health_scan_runs": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DELETE FROM public.health_scan_runs WHERE started_at < now() - interval '30 days';",
+    "raises": [],
+    "tables": [
+     "health_scan_runs"
+    ]
+   },
+   "cleanup_old_rate_limit_logs": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_deleted INTEGER; BEGIN WITH d AS ( DELETE FROM public.rate_limit_logs WHERE created_at < now() - INTERVAL '30 days' RETURNING 1 ) SELECT COUNT(*) INTO v_deleted FROM d; RETURN v_deleted; END;",
+    "raises": [],
+    "tables": [
+     "d",
+     "rate_limit_logs",
+     "v_deleted"
+    ]
+   },
+   "get_cron_job_staleness": {
+    "args": "",
+    "returns": "TABLE(jobid bigint, jobname text, schedule text, active boolean, last_run_at timestamp with time zone, last_status text, hours_since_last_run numeric, health text)",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT j.jobid, j.jobname, j.schedule, j.active, latest.last_run_at, latest.status, EXTRACT(EPOCH FROM (now() - latest.last_run_at)) / 3600.0, CASE WHEN latest.last_run_at IS NULL THEN 'never_ran' WHEN now() - latest.last_run_at > interval '48 hours' THEN 'critical' WHEN now() - latest.last_run_at > interval '24 hours' THEN 'warning' ELSE 'healthy' END FROM cron.job j LEFT JOIN LATERAL ( SELECT start_time AS last_run_at, status FROM cron.job_run_details d WHERE d.jobid = j.jobid ORDER BY start_time DESC LIMIT 1 ) latest ON true WHERE public.has_role(auth.uid(), 'admin');",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "cron"
+    ]
+   },
+   "scan_checkpoint_health": {
+    "args": "warn_requested_pct numeric DEFAULT 25, crit_requested_pct numeric DEFAULT 50, warn_ckpt_per_min numeric DEFAULT 0.4, crit_ckpt_per_min numeric DEFAULT 1.0, warn_maxwritten_rate numeric DEFAULT 1.0",
+    "returns": "TABLE(severity text, requested_pct numeric, ckpt_per_min numeric, maxwritten_per_min numeric, avg_write_ms numeric)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_c record; v_b record; v_prev record; v_delta_secs numeric; v_dt_timed bigint; v_dt_req bigint; v_dt_total bigint; v_req_pct numeric := 0; v_ckpt_pm numeric := 0; v_dt_mw bigint; v_mw_pm numeric := 0; v_dt_wtime double precision; v_avg_write numeric := 0; v_severity text := 'OK'; v_reasons text[] := ARRAY[]::text[]; v_suggestions text[] := ARRAY[]::text[]; BEGIN SELECT * INTO v_c FROM pg_stat_checkpointer; SELECT * INTO v_b FROM pg_stat_bgwriter; INSERT INTO public.checkpoint_snapshots( num_timed, num_requested, write_time_ms, sync_time_ms, buffers_written, bgw_buffers_clean, bgw_maxwritten, bgw_buffers_alloc, ckpt_stats_reset, bgw_stats_reset ) VALUES ( v_c.num_timed, v_c.num_reque …",
+    "raises": [],
+    "tables": [
+     "checkpoint_snapshots",
+     "pg_stat_bgwriter",
+     "pg_stat_checkpointer",
+     "system_alerts",
+     "v_b",
+     "v_c",
+     "v_prev"
+    ]
+   },
+   "scan_dangerous_statements": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r RECORD; v_hash text; v_alert_type text; v_exists boolean; v_count integer := 0; v_norm text; BEGIN FOR r IN SELECT queryid, query, calls, rows FROM extensions.pg_stat_statements WHERE calls > 0 AND ( query ~* '^\\s*update\\s+(public\\.)?[a-z_][a-z0-9_]*\\s+set\\s' OR query ~* '^\\s*delete\\s+from\\s+(public\\.)?[a-z_][a-z0-9_]*\\s*(;|returning|$)' ) LOOP v_norm := regexp_replace(lower(r.query), '\\s+', ' ', 'g'); IF v_norm ~ ' where ' THEN CONTINUE; END IF; v_hash := md5(r.query); v_alert_type := 'dangerous_sql.' || v_hash; SELECT EXISTS( SELECT 1 FROM public.system_alerts WHERE alert_type = v_alert_type AND created_at > now() - interval '24 hours' ) INTO v_exists; IF NOT v_exists THEN INSERT …",
+    "raises": [],
+    "tables": [
+     "extensions",
+     "system_alerts",
+     "v_exists"
+    ]
+   },
+   "scan_duplicate_indexes": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_lock_key BIGINT := hashtext('scan_duplicate_indexes')::bigint; v_rec RECORD; v_severity TEXT; v_alerts INT := 0; v_pairs INT := 0; BEGIN IF NOT pg_try_advisory_xact_lock(v_lock_key) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'already_running'); END IF; FOR v_rec IN WITH idx AS ( SELECT n.nspname AS schema_name, t.relname AS table_name, i.indexrelid, c.relname AS index_name, i.indisunique, i.indisprimary, i.indkey::text AS key_sig, COALESCE(pg_get_expr(i.indpred, i.indrelid), '') AS pred_sig, i.indclass::text AS opclass_sig, pg_relation_size(i.indexrelid) AS index_bytes, s.idx_scan FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid JOIN pg_class t ON t.oid = i.in …",
+    "raises": [],
+    "tables": [
+     "grouped",
+     "idx",
+     "pg_class",
+     "pg_index",
+     "pg_indexes",
+     "pg_namespace",
+     "pg_stat_user_indexes",
+     "system_alerts"
+    ]
+   },
+   "scan_long_running_queries": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r record; v_sev text; v_dur_min numeric; v_count int := 0; BEGIN FOR r IN SELECT pid, usename, state, query_start, EXTRACT(EPOCH FROM (now() - query_start))/60 AS minutes, LEFT(query, 500) AS query FROM pg_stat_activity WHERE datname = current_database() AND state = 'active' AND query_start < now() - interval '5 minutes' AND query NOT ILIKE '%autovacuum%' AND query NOT ILIKE '%scan_long_running_queries%' LOOP v_dur_min := ROUND(r.minutes::numeric, 1); v_sev := CASE WHEN v_dur_min >= 30 THEN 'CRITICAL' WHEN v_dur_min >= 15 THEN 'HIGH' ELSE 'MEDIUM' END; IF EXISTS (SELECT 1 FROM public.system_alerts WHERE alert_type = 'db_long_running_query' AND resolved_at IS NULL AND (metadata->>'pid …",
+    "raises": [],
+    "tables": [
+     "pg_stat_activity",
+     "system_alerts"
+    ]
+   },
+   "scan_replication_lag": {
+    "args": "warn_seconds integer DEFAULT 30, crit_seconds integer DEFAULT 120",
+    "returns": "TABLE(target text, severity text, lag_seconds numeric, detail jsonb)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r record; v_sev text; v_lag_secs numeric; v_has_repl boolean; BEGIN SELECT EXISTS(SELECT 1 FROM pg_stat_replication) OR EXISTS(SELECT 1 FROM pg_replication_slots) INTO v_has_repl; IF NOT v_has_repl THEN RETURN; END IF; FOR r IN SELECT coalesce(application_name, client_addr::text, 'replica-'||pid::text) AS app, pid, client_addr, state, sync_state, EXTRACT(EPOCH FROM greatest(coalesce(write_lag,'0'::interval), coalesce(flush_lag,'0'::interval), coalesce(replay_lag,'0'::interval)))::numeric AS max_lag_secs, write_lag, flush_lag, replay_lag FROM pg_stat_replication LOOP v_lag_secs := coalesce(r.max_lag_secs, 0); v_sev := CASE WHEN v_lag_secs >= crit_seconds THEN 'CRITICAL' WHEN v_lag_sec …",
+    "raises": [],
+    "tables": [
+     "greatest",
+     "pg_replication_slots",
+     "pg_stat_replication",
+     "system_alerts",
+     "v_has_repl"
+    ]
+   },
+   "scan_rollback_rate": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_commit bigint; v_rollback bigint; v_pct numeric; v_severity text; v_alert_type text := 'db_rollback_rate_high'; BEGIN SELECT xact_commit, xact_rollback INTO v_commit, v_rollback FROM pg_stat_database WHERE datname = current_database(); v_pct := ROUND(v_rollback::numeric / NULLIF(v_commit + v_rollback, 0) * 100, 3); IF v_pct IS NULL OR v_pct < 1 THEN RETURN jsonb_build_object('status','ok','rollback_pct', v_pct); ELSIF v_pct < 3 THEN v_severity := 'MEDIUM'; ELSIF v_pct < 10 THEN v_severity := 'HIGH'; ELSE v_severity := 'CRITICAL'; END IF; IF EXISTS ( SELECT 1 FROM public.system_alerts WHERE alert_type = v_alert_type AND resolved_at IS NULL AND created_at > now() - interval '1 hour' …",
+    "raises": [],
+    "tables": [
+     "pg_stat_database",
+     "system_alerts",
+     "v_commit"
+    ]
+   },
+   "scan_table_bloat": {
+    "args": "_min_dead_ratio numeric DEFAULT 0.20, _min_dead_tuples bigint DEFAULT 10000",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r RECORD; v_alert_type text; v_exists boolean; v_count integer := 0; v_ratio numeric; v_last_vac timestamptz; BEGIN FOR r IN SELECT s.schemaname, s.relname AS tablename, s.n_live_tup, s.n_dead_tup, GREATEST(s.last_vacuum, s.last_autovacuum) AS last_vac_any, pg_size_pretty(pg_relation_size(s.relid)) AS size_pretty, pg_relation_size(s.relid) AS size_bytes FROM pg_stat_user_tables s WHERE s.schemaname = 'public' AND s.n_dead_tup >= _min_dead_tuples AND s.n_live_tup > 0 LOOP v_ratio := r.n_dead_tup::numeric / GREATEST(r.n_live_tup, 1); v_last_vac := r.last_vac_any; IF v_ratio < _min_dead_ratio THEN CONTINUE; END IF; IF v_last_vac IS NOT NULL AND v_last_vac > now() - interval '6 hours' TH …",
+    "raises": [],
+    "tables": [
+     "pg_stat_user_tables",
+     "system_alerts",
+     "v_exists"
+    ]
+   },
+   "scan_txid_wraparound": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_lock_key BIGINT := hashtext('scan_txid_wraparound')::bigint; v_db_age BIGINT; v_rec RECORD; v_severity TEXT; v_alerts INT := 0; v_max_age_setting BIGINT := 2000000000; BEGIN IF NOT pg_try_advisory_xact_lock(v_lock_key) THEN RETURN jsonb_build_object('skipped', true, 'reason', 'already_running'); END IF; SELECT age(datfrozenxid) INTO v_db_age FROM pg_database WHERE datname = current_database(); IF v_db_age >= 1800000000 THEN v_severity := 'critical'; ELSIF v_db_age >= 1500000000 THEN v_severity := 'critical'; ELSIF v_db_age >= 1000000000 THEN v_severity := 'high'; ELSIF v_db_age >= 500000000 THEN v_severity := 'medium'; ELSE v_severity := NULL; END IF; IF v_severity IS NOT NULL THEN …",
+    "raises": [],
+    "tables": [
+     "pg_class",
+     "pg_database",
+     "pg_namespace",
+     "pg_stat_activity",
+     "system_alerts",
+     "v_db_age"
+    ]
+   },
+   "scan_unindexed_fks": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE r record; v_sev text; v_size_mb numeric; v_count int := 0; v_alert_type text := 'db_unindexed_fk'; BEGIN FOR r IN SELECT c.conrelid::regclass::text AS tbl, c.conname, (SELECT string_agg(attname, ',' ORDER BY array_position(c.conkey, attnum)) FROM pg_attribute WHERE attrelid = c.conrelid AND attnum = ANY(c.conkey)) AS cols, pg_relation_size(c.conrelid) AS bytes FROM pg_constraint c JOIN pg_class t ON t.oid = c.conrelid JOIN pg_namespace n ON n.oid = t.relnamespace WHERE c.contype = 'f' AND n.nspname = 'public' AND NOT EXISTS ( SELECT 1 FROM pg_index i WHERE i.indrelid = c.conrelid AND (i.indkey::int2[])[0:array_length(c.conkey,1)-1] = c.conkey::int2[] ) LOOP v_size_mb := ROUND(r.bytes …",
+    "raises": [],
+    "tables": [
+     "e",
+     "pg_attribute",
+     "pg_class",
+     "pg_constraint",
+     "pg_index",
+     "pg_namespace",
+     "system_alerts"
+    ]
+   },
+   "scan_wal_generation_rate": {
+    "args": "warn_mb_per_min numeric DEFAULT 50, crit_mb_per_min numeric DEFAULT 200, spike_multiplier numeric DEFAULT 3.0",
+    "returns": "TABLE(severity text, mb_per_min numeric, baseline_mb_per_min numeric, delta_seconds numeric)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_cur_bytes numeric; v_cur_records bigint; v_cur_fpi bigint; v_cur_reset timestamptz; v_prev record; v_delta_bytes numeric; v_delta_secs numeric; v_rate_mbmin numeric; v_baseline numeric; v_severity text := 'OK'; v_reason text := ''; BEGIN SELECT wal_bytes, wal_records, wal_fpi, stats_reset INTO v_cur_bytes, v_cur_records, v_cur_fpi, v_cur_reset FROM pg_stat_wal; INSERT INTO public.wal_rate_snapshots(wal_bytes, wal_records, wal_fpi, stats_reset) VALUES (v_cur_bytes, v_cur_records, v_cur_fpi, v_cur_reset); SELECT * INTO v_prev FROM public.wal_rate_snapshots WHERE captured_at < now() - interval '30 seconds' ORDER BY captured_at DESC LIMIT 1; IF v_prev IS NULL THEN RETURN QUERY SELECT ' …",
+    "raises": [],
+    "tables": [
+     "pg_stat_activity",
+     "pg_stat_wal",
+     "system_alerts",
+     "v_baseline",
+     "v_cur_bytes",
+     "v_cur_reset",
+     "v_prev",
+     "wal_rate_snapshots"
     ]
    },
    "Returns": {
@@ -152617,6 +152705,10 @@
    "path": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
    "lines": 272
   },
+  "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql": {
+   "path": "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+   "lines": 236
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -153093,6 +153185,32 @@
     "end_ts timestamptz := (date_trunc('month', _month) + interval '1 month');"
    ]
   },
+  "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql": {
+   "path": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+   "lines": 1165,
+   "temporal": [
+    "AND (resolved_at IS NULL OR resolved_at > now() - interval '14 days')",
+    "AND (resolved_at IS NULL OR resolved_at > now() - interval '4 hours')",
+    "AND created_at > now() - interval '1 hour'",
+    "AND created_at > now() - interval '14 days'",
+    "AND created_at > now() - interval '15 minutes'",
+    "AND created_at > now() - interval '24 hours'",
+    "AND created_at > now() - interval '24 hours') THEN",
+    "AND created_at > now() - interval '30 minutes') THEN",
+    "AND created_at > now() - interval '4 hours'",
+    "AND query_start < now() - interval '5 minutes'",
+    "DELETE FROM public.checkpoint_snapshots WHERE captured_at < now() - interval '24 hours';",
+    "DELETE FROM public.health_scan_runs WHERE started_at < now() - interval '30 days';",
+    "DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours';",
+    "DELETE FROM public.wal_rate_snapshots WHERE captured_at < now() - interval '24 hours';",
+    "IF v_last_vac IS NOT NULL AND v_last_vac > now() - interval '6 hours' THEN CONTINUE; END IF;",
+    "WHEN now() - latest.last_run_at > interval '24 hours' THEN 'warning'",
+    "WHEN now() - latest.last_run_at > interval '48 hours' THEN 'critical'",
+    "WHERE captured_at < now() - interval '30 seconds'",
+    "WHERE captured_at > now() - interval '2 hours'",
+    "v_dedupe interval := interval '24 hours';"
+   ]
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -153339,10 +153457,20 @@
   }
  },
  "git": {
-  "sha": "7cee3d91b54eb663d2f2cf2916a8f69b079bbc87",
+  "sha": "b1cb8c963a4a423af3e4bc055859eb7fa5a06fc4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "b1cb8c9",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(db): fecha o resto do inventario de funcoes sem leitor (#1023)",
+    "files": [
+     "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+     "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql"
+    ]
+   },
    {
     "sha": "7cee3d9",
     "date": "2026-12-09",
@@ -153653,33 +153781,12 @@
      "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
      "supabase/rollbacks/20261209140000_revert_alerta_que_vira_obsoleto.sql"
     ]
-   },
-   {
-    "sha": "e02d275",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "Resgate: integra 5 PRs travadas por conflito (#867, #872, #873, #916, #972) (#987)",
-    "files": [
-     "AGENTS.md",
-     "scripts/ci/check-test-inventory.mjs",
-     "src/components/compras/NovaSolicitacaoModal.tsx",
-     "src/components/compras/__tests__/orcamentoTravaNoUpdate.test.ts",
-     "supabase/migrations/20260108000000_baseline_tabelas_legadas_sem_create.sql",
-     "supabase/migrations/20261207030000_approval_workflows_escrita_por_papel.sql",
-     "supabase/migrations/20261207040000_trava_orcamento_no_update.sql",
-     "supabase/migrations/20261207290000_numeracao_sequencial_atomica.sql",
-     "supabase/migrations/20261209000000_remove_cron_expiracao_duplicado.sql",
-     "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
-     "supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql",
-     "supabase/rollbacks/20261207040000_revert_trava_orcamento_no_update.sql",
-     "supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    5
+    4
    ],
    [
     "docs/agentes/github-ci.md",
@@ -153698,10 +153805,6 @@
     2
    ],
    [
-    "src/components/compras/NovaSolicitacaoModal.tsx",
-    2
-   ],
-   [
     "docs/agentes/deploy.md",
     2
    ],
@@ -153712,6 +153815,14 @@
    [
     "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
     2
+   ],
+   [
+    "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+    1
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -153751,10 +153862,6 @@
    ],
    [
     "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
     1
    ]
   ]

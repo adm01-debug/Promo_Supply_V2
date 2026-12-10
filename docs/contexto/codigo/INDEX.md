@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7cee3d91b54eb663d2f2cf2916a8f69b079bbc87` (2026-12-09T23:07:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b1cb8c963a4a423af3e4bc055859eb7fa5a06fc4` (2026-12-09T23:38:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1229), SQL (596), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1229), SQL (598), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2089 |
+| arquivos_total | 2091 |
 | arquivos_codigo | 1309 |
 | linhas_codigo | 242136 |
 | rotas | 63 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 108 |
 | edge_functions | 43 |
 | tabelas | 154 |
-| migrations | 485 |
-| cron_jobs | 90 |
+| migrations | 486 |
+| cron_jobs | 91 |
 | testes | 543 |
 | workflows | 16 |
 | scripts | 54 |
@@ -258,6 +258,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `cron-watchdog-15min` */15 * * * * (20261122130000_corrige_cron_watchdog_nomes_mortos.sql)
 - `ensure-audit-logs-next-partition` 0 4 25 * * (20260712223300_6f689f47-2c15-468b-b667-679e47facc11.sql)
 - `ensure-telemetry-logs-next-partition` 0 4 25 * * (20260712222930_cd4547af-7aac-44d8-8ac2-48991a40dfbf.sql)
+- `expirar-solicitacoes-assinatura-daily` 38 3 * * * (20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql)
 - `expiry-alerts-check` 0 10 * * * → edge check-expiry-alerts (20261121153000_religa_crons_negocio_vault.sql)
 - `lgpd_retention_daily` 15 3 * * * (20260712215341_6309002c-447e-4a28-8473-3fdc3c8fe92e.sql)
 - `limpa-historico-cron-semanal` 17 4 * * 0 (20261113124508_cron_limpa_historico_semanal.sql)
@@ -347,7 +348,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (69)
+- AGENTS.md (68)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/integrations/supabase/types.ts (14)
 - src/pages/admin/alertRunbooks.ts (14)
@@ -356,12 +357,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - bun.lock (9)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
-- src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
-- docs/qa/05-PROGRESSO.md (8)
 - docs/qa/baseline-orfaos-componentes.json (8)
 - package-lock.json (8)
 - package.json (8)
+- src/components/compras/NovaSolicitacaoModal.tsx (8)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -434,6 +435,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `b1cb8c9` fix(db): fecha o resto do inventario de funcoes sem leitor (#1023)
 - 2026-12-09 `7cee3d9` fix: alerta de pagamento XBZ sem debito passa a nascer do estado, nao da transicao (#995)
 - 2026-12-09 `12c8242` chore(catalogo-xbz): remove parseXbzNumber/produtoView mortos (#1021)
 - 2026-12-09 `54635b1` fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)
@@ -448,7 +450,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `3d032ea` chore(deploy): adiciona cotacao-followup-request ao script e atualiza deploy.md (#1014)
 - 2026-12-09 `99fa0d7` docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)
 - 2026-12-09 `d8269d5` docs: marca tabelas xbz/spot de catalogo ja apagadas como obsoletas (#1012)
-- 2026-12-09 `75f554a` docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

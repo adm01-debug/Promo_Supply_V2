@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7cee3d91b5` · branch `main` · 2026-12-10 02:32 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b1cb8c963a` · branch `main` · 2026-12-10 02:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2621,7 +2621,7 @@ _nenhum item encontrado_
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.geo_access_logs WHERE created_at < now() - interval '180 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.login_attempts WHERE created_at < now() - interval '180 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| … +18 linhas — lista completa em `context.json` | |
+| … +38 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
