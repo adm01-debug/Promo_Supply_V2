@@ -1,0 +1,2884 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "total": 108,
+ "hooks": [
+  {
+   "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
+   "hooks_exportados": [
+    "useAccessibility"
+   ],
+   "linhas": 338,
+   "dominio": "components/accessibility",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/App.tsx",
+    "src/features/layout/components/HeaderActions.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
+   "hooks_exportados": [
+    "useDeliveryEvents",
+    "useMonthStats",
+    "useUpcomingDeliveries"
+   ],
+   "linhas": 194,
+   "dominio": "components/compras",
+   "tabelas": [
+    "fornecedores",
+    "pedido_itens",
+    "pedidos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/compras/DeliveryCalendar.tsx",
+    "src/lib/deliveryType.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/components/compras/price-history/priceHistoryHelpers.ts",
+   "hooks_exportados": [
+    "usePriceHistoryAnalysis"
+   ],
+   "linhas": 140,
+   "dominio": "components/compras",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMemo"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/PriceHistoryModal.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/components/compras/scorecard/supplierScorecardData.ts",
+   "hooks_exportados": [
+    "useSupplierScorecardData"
+   ],
+   "linhas": 159,
+   "dominio": "components/compras",
+   "tabelas": [
+    "devolucoes",
+    "fornecedores",
+    "pedidos",
+    "supplier_qualification_scores"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/SupplierScorecard.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/components/compras/sla-analysis/useSupplierSlaData.ts",
+   "hooks_exportados": [
+    "useSupplierSlaData"
+   ],
+   "linhas": 110,
+   "dominio": "components/compras",
+   "tabelas": [
+    "fornecedores",
+    "pedidos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/SLABySupplierAnalysis.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/onboarding/OnboardingTour.tsx",
+   "hooks_exportados": [
+    "useOnboardingTour"
+   ],
+   "linhas": 478,
+   "dominio": "components/onboarding",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useHapticFeedback",
+    "useIsMobile",
+    "useState",
+    "useSwipeGesture"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/onboarding/tourStepDefinitions.ts",
+    "src/pages/dashboard/DashboardExecutivo.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/ui/celebration.tsx",
+   "hooks_exportados": [
+    "useCelebration",
+    "useTriggerCelebration"
+   ],
+   "linhas": 325,
+   "dominio": "components/ui",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useHapticFeedback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/MainLayout.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/ui/chart.tsx",
+   "hooks_exportados": [
+    "useChartTheme"
+   ],
+   "linhas": 466,
+   "dominio": "components/ui",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useChart",
+    "useContext",
+    "useEffect",
+    "useId",
+    "useMemo",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/components/ui/form.tsx",
+   "hooks_exportados": [
+    "useFormField"
+   ],
+   "linhas": 130,
+   "dominio": "components/ui",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useContext",
+    "useFormContext",
+    "useId"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/ui/sidebar.tsx",
+   "hooks_exportados": [
+    "useSidebar"
+   ],
+   "linhas": 638,
+   "dominio": "components/ui",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useIsMobile",
+    "useMemo",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/ui/undo-toast.tsx",
+   "hooks_exportados": [
+    "useUndoToast"
+   ],
+   "linhas": 335,
+   "dominio": "components/ui",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useHapticFeedback",
+    "useState",
+    "useUndoToastStore"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/MainLayout.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/features/auth/hooks/useAuth.tsx",
+   "hooks_exportados": [],
+   "linhas": 516,
+   "dominio": "features/auth",
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useMemo",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/security/ActiveSessionsPanel.tsx",
+    "src/features/auth/index.ts",
+    "src/hooks/useSecurityLogs.ts"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/features/auth/hooks/useAuthContext.ts",
+   "hooks_exportados": [
+    "useAuth"
+   ],
+   "linhas": 10,
+   "dominio": "features/auth",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useContext"
+   ],
+   "canais_realtime": [],
+   "usado_por": 7,
+   "usado_por_arquivos": [
+    "src/components/admin/telemetry/AppLogsView.tsx",
+    "src/features/auth/index.ts",
+    "src/features/empresas/components/EmpresaSelector.tsx",
+    "src/features/empresas/hooks/useEmpresaFilter.ts",
+    "src/hooks/useApprovalNotifications.ts",
+    "src/hooks/useCriticalAlertsBadge.ts",
+    "src/hooks/useRealtimeSubscription.ts"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/features/auth/index.ts",
+   "hooks_exportados": [
+    "useAuth"
+   ],
+   "linhas": 5,
+   "dominio": "features/auth",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 110,
+   "usado_por_arquivos": [
+    "src/App.tsx",
+    "src/components/admin/DependencyHealthBadge.tsx",
+    "src/components/compras/BulkPlanningConsole.tsx",
+    "src/components/compras/BuyerPerformancePanel.tsx",
+    "src/components/compras/ContractDetailsModal.tsx",
+    "src/components/compras/ContractModal.tsx",
+    "src/components/compras/CostCenterPerformanceAnalysis.tsx",
+    "src/components/compras/DashboardInsights.tsx",
+    "src/components/compras/DemandPredictionPanel.tsx",
+    "src/components/compras/DigitalSignature.tsx",
+    "src/components/compras/DynamicApprovalMatrix.tsx",
+    "src/components/compras/ExecutiveDashboard.tsx",
+    "src/components/compras/FiltrosAvancados.tsx",
+    "src/components/compras/NovaSolicitacaoModal.tsx",
+    "src/components/compras/PenaltyEscalationConfigPanel.tsx",
+    "src/components/compras/PendingApprovalsList.tsx",
+    "src/components/compras/PriceHistoryModal.tsx",
+    "src/components/compras/PurchaseClimateWidget.tsx",
+    "src/components/compras/RiskHeatMap.tsx",
+    "src/components/compras/SavingsGoalPanel.tsx",
+    "src/components/compras/SourcingIntelligenceWidget.tsx",
+    "src/components/compras/SupplierBonificationsPanel.tsx",
+    "src/components/compras/contract/ContractPenaltiesTab.tsx",
+    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+    "src/components/compras/scorecard/supplierScorecardData.ts",
+    "src/components/compras/sla-analysis/useSupplierSlaData.ts",
+    "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+    "src/components/security/ActiveSessionsPanel.tsx",
+    "src/components/security/BlockedCountriesPanel.tsx"
+   ],
+   "coberto_por_testes": 5
+  },
+  {
+   "arquivo": "src/features/cotacoes/hooks/useCotacoes.ts",
+   "hooks_exportados": [
+    "useCotacoes"
+   ],
+   "linhas": 296,
+   "dominio": "features/cotacoes",
+   "tabelas": [
+    "cotacoes",
+    "solicitacoes"
+   ],
+   "rpcs": [
+    "generate_sequential_number"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMemo",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeSubscription"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/cotacoes/index.ts"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
+   "hooks_exportados": [
+    "useCotacoesComPedido"
+   ],
+   "linhas": 42,
+   "dominio": "features/cotacoes",
+   "tabelas": [
+    "pedidos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/cotacoes/index.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/features/empresas/hooks/useEmpresaFilter.ts",
+   "hooks_exportados": [
+    "useEmpresaFilter"
+   ],
+   "linhas": 50,
+   "dominio": "features/empresas",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo"
+   ],
+   "canais_realtime": [],
+   "usado_por": 11,
+   "usado_por_arquivos": [
+    "src/components/compras/BulkPlanningConsole.tsx",
+    "src/features/empresas/index.ts",
+    "src/features/pedidos/hooks/usePedidos.ts",
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "src/hooks/useDashboardKPIs.ts",
+    "src/hooks/useFornecedores.ts",
+    "src/hooks/usePagamentos.ts",
+    "src/hooks/useSidebarBadges.ts",
+    "src/pages/pagamentos/Pagamentos.tsx",
+    "src/pages/pedidos/Pedidos.tsx",
+    "src/pages/solicitacoes/Solicitacoes.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/features/empresas/index.ts",
+   "hooks_exportados": [
+    "useEmpresaFilter"
+   ],
+   "linhas": 4,
+   "dominio": "features/empresas",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/HeaderActions.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/features/layout/components/CommandPalette.tsx",
+   "hooks_exportados": [
+    "useCommandPalette"
+   ],
+   "linhas": 393,
+   "dominio": "features/layout",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useEffect",
+    "useMemo",
+    "useNavigate",
+    "useSidebarBadges",
+    "useState",
+    "useTheme"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/MainLayout.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/features/layout/transitions/index.ts",
+   "hooks_exportados": [
+    "usePageTransition"
+   ],
+   "linhas": 5,
+   "dominio": "features/layout",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 4,
+   "usado_por_arquivos": [
+    "src/features/layout/components/MainLayout.tsx",
+    "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+    "src/pages/orcamentos/Orcamentos.tsx",
+    "src/pages/qualificacao/QualificacaoFornecedores.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/features/layout/transitions/usePageTransition.ts",
+   "hooks_exportados": [
+    "usePageTransition"
+   ],
+   "linhas": 35,
+   "dominio": "features/layout",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "usePrefersReducedMotion",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/features/layout/transitions/PageTransition.tsx",
+    "src/features/layout/transitions/index.ts"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
+   "hooks_exportados": [
+    "usePedidos",
+    "usePedidosKPIs"
+   ],
+   "linhas": 535,
+   "dominio": "features/pedidos",
+   "tabelas": [
+    "pedido_itens",
+    "pedidos",
+    "receiving_checklists",
+    "solicitacoes"
+   ],
+   "rpcs": [
+    "generate_sequential_number",
+    "get_pedidos_kpis"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEmpresaFilter",
+    "useMemo",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeSubscription"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/pedidos/index.ts"
+   ],
+   "coberto_por_testes": 8
+  },
+  {
+   "arquivo": "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
+   "hooks_exportados": [
+    "useFluxosAprovacao"
+   ],
+   "linhas": 86,
+   "dominio": "features/solicitacoes",
+   "tabelas": [
+    "approval_history",
+    "approval_steps",
+    "approval_workflows",
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/solicitacoes/Solicitacoes.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/features/solicitacoes/hooks/useNomesDeGestor.ts",
+   "hooks_exportados": [
+    "useNomesDeGestor"
+   ],
+   "linhas": 38,
+   "dominio": "features/solicitacoes",
+   "tabelas": [
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/solicitacoes/Solicitacoes.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/features/solicitacoes/hooks/usePessoasDaEmpresa.ts",
+   "hooks_exportados": [
+    "usePessoasDaEmpresa"
+   ],
+   "linhas": 38,
+   "dominio": "features/solicitacoes",
+   "tabelas": [
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/NovaSolicitacaoModal.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+   "hooks_exportados": [
+    "useSolicitacoes",
+    "useSolicitacoesKPIs"
+   ],
+   "linhas": 579,
+   "dominio": "features/solicitacoes",
+   "tabelas": [
+    "approval_history",
+    "approval_workflows",
+    "cost_centers",
+    "cotacoes",
+    "solicitacoes"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "generate_sequential_number",
+    "get_solicitacoes_kpis"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useApprovalWorkflow",
+    "useAuth",
+    "useCallback",
+    "useEmpresaFilter",
+    "useMemo",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/features/solicitacoes/index.ts",
+    "src/hooks/usePrefetch.ts"
+   ],
+   "coberto_por_testes": 10
+  },
+  {
+   "arquivo": "src/hooks/use-mobile.tsx",
+   "hooks_exportados": [
+    "useIsMobile"
+   ],
+   "linhas": 20,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 10,
+   "usado_por_arquivos": [
+    "src/components/fornecedores/FornecedorMobileCard.tsx",
+    "src/components/mobile/BottomNavigation.tsx",
+    "src/components/mobile/MobileRefreshWrapper.tsx",
+    "src/components/mobile/SwipeableListItem.tsx",
+    "src/components/onboarding/OnboardingTour.tsx",
+    "src/components/ui/sidebar.tsx",
+    "src/features/layout/components/MainLayout.tsx",
+    "src/pages/fornecedores/Fornecedores.tsx",
+    "src/pages/pagamentos/Pagamentos.tsx",
+    "src/pages/pedidos/Pedidos.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/use-toast.ts",
+   "hooks_exportados": [
+    "useToast"
+   ],
+   "linhas": 187,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 15,
+   "usado_por_arquivos": [
+    "src/components/admin/InstallReportPanel.tsx",
+    "src/components/compras/AdvancedProcurementKPIs.tsx",
+    "src/components/compras/DemandPredictionPanel.tsx",
+    "src/components/compras/DigitalSignature.tsx",
+    "src/components/compras/KPITargetsConfig.tsx",
+    "src/components/compras/PriceComparator.tsx",
+    "src/components/compras/SupplierRiskAnalysis.tsx",
+    "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "src/components/pagamentos/PagamentoExportPanel.tsx",
+    "src/components/pwa/PWAInstallPrompt.tsx",
+    "src/components/ui/toaster.tsx",
+    "src/hooks/useRealPushNotifications.ts",
+    "src/pages/admin/DependencyHealth.tsx",
+    "src/pages/admin/StorageMigration.tsx",
+    "src/pages/gerar-ordem/GerarOrdem.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useAccountFilters.ts",
+   "hooks_exportados": [
+    "useAccountFilters"
+   ],
+   "linhas": 233,
+   "dominio": "hooks",
+   "tabelas": [
+    "user_filter_preferences"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useMemo",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 5,
+   "usado_por_arquivos": [
+    "src/components/compras/ExecutiveDashboard.tsx",
+    "src/pages/acompanhamento/Acompanhamento.tsx",
+    "src/pages/dashboard/ComprasDashboard.tsx",
+    "src/pages/historico/HistoricoCompras.tsx",
+    "src/pages/solicitacoes/Solicitacoes.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useAccountLockout.ts",
+   "hooks_exportados": [
+    "useAccountLockout"
+   ],
+   "linhas": 186,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "clear_login_lockout",
+    "get_email_lockout_status",
+    "is_account_locked"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/auth/Auth.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useAccountLockouts.ts",
+   "hooks_exportados": [
+    "useAccountLockouts"
+   ],
+   "linhas": 52,
+   "dominio": "hooks",
+   "tabelas": [
+    "account_lockouts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/security/AccountLockoutsPanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useAlcadaSemRegra.ts",
+   "hooks_exportados": [
+    "useCallbackSemAlcada"
+   ],
+   "linhas": 132,
+   "dominio": "hooks",
+   "tabelas": [
+    "approval_steps",
+    "approval_workflows"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/compras/DynamicApprovalMatrix.tsx",
+    "src/components/compras/PendingApprovalsList.tsx",
+    "src/hooks/useApprovalWorkflow.ts"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useApprovalHistory.ts",
+   "hooks_exportados": [
+    "useApprovalHistory"
+   ],
+   "linhas": 40,
+   "dominio": "hooks",
+   "tabelas": [
+    "approval_history"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/hooks/useApprovalWorkflow.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useApprovalNotifications.ts",
+   "hooks_exportados": [
+    "useApprovalNotifications"
+   ],
+   "linhas": 268,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/PendingApprovalsList.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useApprovalRules.ts",
+   "hooks_exportados": [
+    "useApprovalRules"
+   ],
+   "linhas": 174,
+   "dominio": "hooks",
+   "tabelas": [
+    "approval_delegations",
+    "approval_rules"
+   ],
+   "rpcs": [
+    "find_approval_rule",
+    "get_effective_approver"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/hooks/useApprovalWorkflow.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useApprovalWorkflow.ts",
+   "hooks_exportados": [
+    "useApprovalWorkflow"
+   ],
+   "linhas": 689,
+   "dominio": "hooks",
+   "tabelas": [
+    "approval_history",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "profiles",
+    "solicitacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useAuth",
+    "useCallback",
+    "useCallbackSemAlcada",
+    "useEffect",
+    "useRef",
+    "useState",
+    "useWorkflowDLQ"
+   ],
+   "canais_realtime": [],
+   "usado_por": 8,
+   "usado_por_arquivos": [
+    "src/components/compras/DynamicApprovalMatrix.tsx",
+    "src/components/compras/PendingApprovalsList.tsx",
+    "src/components/compras/approval/ApprovalDelegationModal.tsx",
+    "src/components/compras/approval/ApprovalRuleModal.tsx",
+    "src/components/compras/approval/WorkflowDLQPanel.tsx",
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "src/pages/aprovacoes/Aprovacoes.tsx",
+    "src/pages/aprovacoes/aprovacoesData.ts"
+   ],
+   "coberto_por_testes": 6
+  },
+  {
+   "arquivo": "src/hooks/useBudgetManagement.ts",
+   "hooks_exportados": [
+    "useBudgetManagement"
+   ],
+   "linhas": 167,
+   "dominio": "hooks",
+   "tabelas": [
+    "department_budgets"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "get_cost_center_performance_report"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/orcamentos/Orcamentos.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useBulkOperations.ts",
+   "hooks_exportados": [
+    "useBulkOperations"
+   ],
+   "linhas": 98,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useBuyerPerformanceData.ts",
+   "hooks_exportados": [
+    "useBuyerPerformanceData"
+   ],
+   "linhas": 370,
+   "dominio": "hooks",
+   "tabelas": [
+    "categorias",
+    "cotacoes",
+    "fornecedores",
+    "pedidos",
+    "profiles",
+    "solicitacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 5,
+   "usado_por_arquivos": [
+    "src/components/compras/BuyerDrilldownModal.tsx",
+    "src/components/compras/BuyerPerformanceAlerts.tsx",
+    "src/pages/buyer/BuyerComparisonView.tsx",
+    "src/pages/buyer/BuyerPerformanceDashboard.tsx",
+    "src/pages/buyer/buyerDashboardHelpers.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCatalogoPim.ts",
+   "hooks_exportados": [
+    "useCatalogoPim"
+   ],
+   "linhas": 302,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "external-db-bridge"
+   ],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 6,
+   "usado_por_arquivos": [
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
+    "src/hooks/usePersonalizacoesDoProduto.ts",
+    "src/pages/catalogo-spot/useSpotCatalog.ts",
+    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+    "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "src/pages/recompra/RecompraInteligente.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useCategorias.ts",
+   "hooks_exportados": [
+    "useCategorias"
+   ],
+   "linhas": 185,
+   "dominio": "hooks",
+   "tabelas": [
+    "categorias"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMemo",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/fornecedores/CategoriasDialog.tsx",
+    "src/pages/fornecedores/Fornecedores.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useCategoryStrategies.ts",
+   "hooks_exportados": [
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useExcluirEstrategia",
+    "usePodeEditarEstrategias",
+    "useSalvarEstrategia"
+   ],
+   "linhas": 103,
+   "dominio": "hooks",
+   "tabelas": [
+    "categorias",
+    "category_strategies"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/compras/executive/CategoryStrategyDialog.tsx",
+    "src/components/compras/executive/KraljicMatrix.tsx",
+    "src/pages/admin/SourcingPipelineDialogs.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useClearFiltersFlow.tsx",
+   "hooks_exportados": [
+    "useClearFiltersFlow"
+   ],
+   "linhas": 160,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useRef",
+    "useState",
+    "useUndoStore"
+   ],
+   "canais_realtime": [],
+   "usado_por": 4,
+   "usado_por_arquivos": [
+    "src/components/compras/ExecutiveDashboard.tsx",
+    "src/pages/acompanhamento/Acompanhamento.tsx",
+    "src/pages/historico/HistoricoCompras.tsx",
+    "src/pages/solicitacoes/Solicitacoes.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useContactNotes.ts",
+   "hooks_exportados": [
+    "useContactNotes"
+   ],
+   "linhas": 167,
+   "dominio": "hooks",
+   "tabelas": [
+    "contact_notes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useRealtimeSubscription",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/SupplierChat.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCooldown.ts",
+   "hooks_exportados": [
+    "useCooldown"
+   ],
+   "linhas": 35,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useCriticalAlertsBadge.ts",
+   "hooks_exportados": [
+    "useCriticalAlertsBadge"
+   ],
+   "linhas": 104,
+   "dominio": "hooks",
+   "tabelas": [
+    "system_alerts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/AppSidebar.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useDashboardFilters.ts",
+   "hooks_exportados": [
+    "useDashboardFilters"
+   ],
+   "linhas": 149,
+   "dominio": "hooks",
+   "tabelas": [
+    "dashboard_filter_favorites"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/compras/ExecutiveDashboard.tsx",
+    "src/components/compras/FilterFavoritesManager.tsx",
+    "src/components/compras/executive/ExecutiveFiltersBar.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useDashboardKPIs.ts",
+   "hooks_exportados": [
+    "useDashboardKPIs"
+   ],
+   "linhas": 241,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "get_compras_dashboard_metrics",
+    "get_compras_sla_metrics"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useEmpresaFilter",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/compras/DashboardInsights.tsx",
+    "src/pages/dashboard/ComprasDashboard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useDebouncedValue.ts",
+   "hooks_exportados": [
+    "useDebouncedValue"
+   ],
+   "linhas": 17,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/catalogo-spot/SpotCatalogTab.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useDevolucoes.ts",
+   "hooks_exportados": [
+    "useCreditosFornecedor",
+    "useDevolucoes",
+    "useDevolucoesKPIs"
+   ],
+   "linhas": 577,
+   "dominio": "hooks",
+   "tabelas": [
+    "creditos_fornecedor",
+    "devolucao_itens",
+    "devolucoes",
+    "estoque",
+    "estoque_movimentacoes",
+    "fornecedores",
+    "pedido_itens",
+    "pedidos"
+   ],
+   "rpcs": [
+    "generate_sequential_number"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMemo",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeSubscription"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/devolucoes/Devolucoes.tsx",
+    "src/pages/devolucoes/DevolucoesModals.tsx"
+   ],
+   "coberto_por_testes": 7
+  },
+  {
+   "arquivo": "src/hooks/useEstoque.ts",
+   "hooks_exportados": [
+    "useEstoque",
+    "useMovimentacoesEstoque"
+   ],
+   "linhas": 142,
+   "dominio": "hooks",
+   "tabelas": [
+    "estoque",
+    "estoque_movimentacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/estoque/GestaoEstoque.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useExecutiveDashboardData.ts",
+   "hooks_exportados": [
+    "useExecutiveDashboardData"
+   ],
+   "linhas": 697,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 5,
+   "usado_por_arquivos": [
+    "src/components/compras/AdvancedProcurementKPIs.tsx",
+    "src/components/compras/ExecutiveDashboard.tsx",
+    "src/components/compras/executive/ExecutiveAIInsights.tsx",
+    "src/components/compras/executive/ExecutiveChartsRow.tsx",
+    "src/components/compras/executive/ExecutiveDrillDownModal.tsx"
+   ],
+   "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/useFeedback.ts",
+   "hooks_exportados": [
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "linhas": 154,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/settings/FeedbackSettingsPanel.tsx",
+    "src/lib/feedbackToast.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useFlashHighlight.ts",
+   "hooks_exportados": [
+    "useFlashHighlight"
+   ],
+   "linhas": 27,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/licitacoes/ReverseAuctionRoom.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useFormDataProtection.ts",
+   "hooks_exportados": [
+    "useFormDataProtection"
+   ],
+   "linhas": 29,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useFormContext"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useFormDirty.ts",
+   "hooks_exportados": [
+    "useFormDirty"
+   ],
+   "linhas": 41,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useFornecedorCategorias.ts",
+   "hooks_exportados": [
+    "useFornecedorCategoriaIds",
+    "useSalvarFornecedorCategorias"
+   ],
+   "linhas": 82,
+   "dominio": "hooks",
+   "tabelas": [
+    "fornecedor_categorias"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/fornecedores/Fornecedores.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useFornecedores.ts",
+   "hooks_exportados": [
+    "useFornecedores",
+    "useFornecedoresKPIs"
+   ],
+   "linhas": 383,
+   "dominio": "hooks",
+   "tabelas": [
+    "creditos_fornecedor",
+    "fornecedores",
+    "pagamentos",
+    "pedidos",
+    "qualification_history",
+    "supplier_documents"
+   ],
+   "rpcs": [
+    "generate_sequential_number",
+    "get_fornecedores_kpis"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEmpresaFilter",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeSubscription"
+   ],
+   "canais_realtime": [],
+   "usado_por": 9,
+   "usado_por_arquivos": [
+    "src/components/compras/AISupplierSuggestion.tsx",
+    "src/features/layout/components/SupplierChat.tsx",
+    "src/pages/admin/PunchOutCatalogs.tsx",
+    "src/pages/cotacao/Cotacao.tsx",
+    "src/pages/devolucoes/DevolucoesModals.tsx",
+    "src/pages/fornecedores/Fornecedores.tsx",
+    "src/pages/fornecedores/fornecedorHelpers.ts",
+    "src/pages/licitacoes/Licitacoes.tsx",
+    "src/pages/pedidos/Pedidos.tsx"
+   ],
+   "coberto_por_testes": 6
+  },
+  {
+   "arquivo": "src/hooks/useFuseSearch.ts",
+   "hooks_exportados": [
+    "useFuseSearch",
+    "useMultiCollectionSearch"
+   ],
+   "linhas": 349,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useMemo"
+   ],
+   "canais_realtime": [],
+   "usado_por": 6,
+   "usado_por_arquivos": [
+    "src/components/compras/PendingApprovalsList.tsx",
+    "src/components/ui/enhanced-search.tsx",
+    "src/features/layout/components/AdvancedSearch.tsx",
+    "src/features/layout/components/CommandPalette.tsx",
+    "src/features/layout/components/SupplierChat.tsx",
+    "src/features/layout/components/search/searchConfig.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useGeoRestriction.ts",
+   "hooks_exportados": [
+    "useGeoRestriction"
+   ],
+   "linhas": 163,
+   "dominio": "hooks",
+   "tabelas": [
+    "allowed_countries",
+    "geo_settings"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/security/BlockedCountriesPanel.tsx",
+    "src/components/security/GeoWhitelistPanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useGlobalUndo.ts",
+   "hooks_exportados": [
+    "useGlobalUndo",
+    "useUndoableAction"
+   ],
+   "linhas": 117,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useHapticFeedback",
+    "useUndoStore"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/features/layout/components/MainLayout.tsx",
+    "src/pages/historico/HistoricoCompras.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useGuidedBuying.ts",
+   "hooks_exportados": [
+    "useGuidedBuying"
+   ],
+   "linhas": 84,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "guided-buying-ai"
+   ],
+   "hooks_internos": [
+    "useCallback",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/GuidedBuyingAssistant.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useImageCompression.ts",
+   "hooks_exportados": [
+    "useAutoImageCompression",
+    "useImageCompression"
+   ],
+   "linhas": 205,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/NovaSolicitacaoModal.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useKeyboardShortcuts.ts",
+   "hooks_exportados": [
+    "useKeyboardShortcuts"
+   ],
+   "linhas": 163,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useNavigate"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/features/layout/components/CommandPalette.tsx",
+    "src/features/layout/components/KeyboardShortcutsDialog.tsx",
+    "src/features/layout/components/MainLayout.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useLicitacoes.ts",
+   "hooks_exportados": [
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useSourcingEventDetails",
+    "useSourcingEvents"
+   ],
+   "linhas": 517,
+   "dominio": "hooks",
+   "tabelas": [
+    "categorias",
+    "fornecedores",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_responses"
+   ],
+   "rpcs": [
+    "generate_sequential_number"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 8,
+   "usado_por_arquivos": [
+    "src/components/compras/ActiveSourcingWidget.tsx",
+    "src/components/licitacoes/ReverseAuctionRoom.tsx",
+    "src/pages/licitacoes/LicitacaoDetailDialog.tsx",
+    "src/pages/licitacoes/Licitacoes.tsx",
+    "src/pages/sourcing/AuctionRoom.tsx",
+    "src/pages/sourcing/RFxCreate.tsx",
+    "src/pages/sourcing/RFxDetails.tsx",
+    "src/pages/sourcing/Sourcing.tsx"
+   ],
+   "coberto_por_testes": 5
+  },
+  {
+   "arquivo": "src/hooks/useMFA.ts",
+   "hooks_exportados": [
+    "useMFA"
+   ],
+   "linhas": 260,
+   "dominio": "hooks",
+   "tabelas": [
+    "mfa_settings"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/security/MFASettings.tsx",
+    "src/pages/auth/MfaDesafio.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useMobileGestures.ts",
+   "hooks_exportados": [
+    "useHapticFeedback",
+    "useLongPress",
+    "usePullToRefresh",
+    "useSwipeGesture"
+   ],
+   "linhas": 232,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 8,
+   "usado_por_arquivos": [
+    "src/components/compras/SolicitacaoCard.tsx",
+    "src/components/mobile/MobileRefreshWrapper.tsx",
+    "src/components/mobile/SwipeableListItem.tsx",
+    "src/components/onboarding/OnboardingTour.tsx",
+    "src/components/ui/celebration.tsx",
+    "src/components/ui/undo-toast.tsx",
+    "src/features/layout/components/QuickActionsFAB.tsx",
+    "src/hooks/useGlobalUndo.ts"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useNavigation.tsx",
+   "hooks_exportados": [
+    "useNavigation"
+   ],
+   "linhas": 73,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useContext",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/App.tsx",
+    "src/components/navigation/SmartBackButton.tsx",
+    "src/features/layout/components/Breadcrumbs.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useNProgress.ts",
+   "hooks_exportados": [
+    "useNProgress"
+   ],
+   "linhas": 35,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useLocation"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/App.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useOfflineSync.ts",
+   "hooks_exportados": [
+    "useOfflineSync"
+   ],
+   "linhas": 307,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/OfflineIndicator.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePagamentos.ts",
+   "hooks_exportados": [
+    "usePagamentos",
+    "usePagamentosKPIs"
+   ],
+   "linhas": 364,
+   "dominio": "hooks",
+   "tabelas": [
+    "pagamentos",
+    "payment_history"
+   ],
+   "rpcs": [
+    "get_pagamentos_kpis"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEmpresaFilter",
+    "useMemo",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeSubscription"
+   ],
+   "canais_realtime": [],
+   "usado_por": 9,
+   "usado_por_arquivos": [
+    "src/components/pagamentos/PagamentoAdvancedFilters.tsx",
+    "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
+    "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "src/components/pagamentos/PagamentoExportPanel.tsx",
+    "src/components/pagamentos/PagamentoFinancialDashboard.tsx",
+    "src/components/pagamentos/PagamentoMobileCard.tsx",
+    "src/components/pagamentos/PagamentoNotificationsWidget.tsx",
+    "src/components/pagamentos/ThreeWayMatchPanel.tsx",
+    "src/pages/pagamentos/Pagamentos.tsx"
+   ],
+   "coberto_por_testes": 5
+  },
+  {
+   "arquivo": "src/hooks/usePasswordResetRequests.ts",
+   "hooks_exportados": [
+    "usePasswordResetRequests"
+   ],
+   "linhas": 177,
+   "dominio": "hooks",
+   "tabelas": [
+    "password_reset_requests"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/security/PasswordResetRequestsPanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/usePerformanceMonitor.ts",
+   "hooks_exportados": [
+    "usePerformanceMonitor"
+   ],
+   "linhas": 25,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/App.tsx",
+    "src/features/layout/components/MainLayout.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePermissions.ts",
+   "hooks_exportados": [
+    "usePermissions"
+   ],
+   "linhas": 170,
+   "dominio": "hooks",
+   "tabelas": [
+    "permissions",
+    "role_permissions"
+   ],
+   "rpcs": [
+    "get_my_permissions"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/security/PermissionGate.tsx",
+    "src/components/security/PermissionMatrix.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/usePersonalizacoesDoProduto.ts",
+   "hooks_exportados": [
+    "usePersonalizacoesDoProduto"
+   ],
+   "linhas": 100,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePrefetch.ts",
+   "hooks_exportados": [
+    "usePrefetch"
+   ],
+   "linhas": 203,
+   "dominio": "hooks",
+   "tabelas": [
+    "contracts",
+    "cotacoes",
+    "fornecedores",
+    "pagamentos",
+    "pedidos",
+    "solicitacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/PrefetchLink.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/usePriceVariance.ts",
+   "hooks_exportados": [
+    "usePriceVariance"
+   ],
+   "linhas": 90,
+   "dominio": "hooks",
+   "tabelas": [
+    "cotacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/executive/PriceVarianceAnalysis.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useProdutoFornecedores.ts",
+   "hooks_exportados": [
+    "useProdutoFornecedores"
+   ],
+   "linhas": 70,
+   "dominio": "hooks",
+   "tabelas": [
+    "produto_fornecedores"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/ProductSupplierManager.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useProdutos.ts",
+   "hooks_exportados": [
+    "useProdutos"
+   ],
+   "linhas": 76,
+   "dominio": "hooks",
+   "tabelas": [
+    "categorias",
+    "produtos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 5,
+   "usado_por_arquivos": [
+    "src/components/compras/DynamicApprovalMatrix.tsx",
+    "src/components/compras/approval/ApprovalRuleModal.tsx",
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
+    "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+    "src/pages/estoque/GestaoEstoque.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePurchaseHistory.ts",
+   "hooks_exportados": [
+    "usePurchaseHistory"
+   ],
+   "linhas": 425,
+   "dominio": "hooks",
+   "tabelas": [
+    "cost_centers",
+    "fornecedores",
+    "pedido_itens",
+    "pedidos",
+    "solicitacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 10,
+   "usado_por_arquivos": [
+    "src/components/compras/SourcingHistoryConsole.tsx",
+    "src/components/compras/SupplierIntelligenceConsole.tsx",
+    "src/pages/historico/HistoricoCompras.tsx",
+    "src/pages/historico/HistoricoDrilldownModal.tsx",
+    "src/pages/historico/HistoricoFornecedoresTab.tsx",
+    "src/pages/historico/HistoricoHelpers.tsx",
+    "src/pages/historico/HistoricoProdutosTab.tsx",
+    "src/pages/historico/HistoricoRegistrosTab.tsx",
+    "src/pages/historico/HistoricoSourcingTab.tsx",
+    "src/pages/historico/drilldownFilter.ts"
+   ],
+   "coberto_por_testes": 5
+  },
+  {
+   "arquivo": "src/hooks/useRealPushNotifications.ts",
+   "hooks_exportados": [
+    "useRealPushNotifications"
+   ],
+   "linhas": 507,
+   "dominio": "hooks",
+   "tabelas": [
+    "notification_preferences",
+    "notifications",
+    "push_subscriptions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useRef",
+    "useState",
+    "useToast"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/notifications/NotificationSettingsPanel.tsx",
+    "src/features/layout/components/RealNotificationCenter.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useRealtimeSubscription.ts",
+   "hooks_exportados": [
+    "useRealtimeSubscription"
+   ],
+   "linhas": 179,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useMemo",
+    "useQueryClient",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 10,
+   "usado_por_arquivos": [
+    "src/components/compras/ExecutiveDashboard.tsx",
+    "src/features/cotacoes/hooks/useCotacoes.ts",
+    "src/features/pedidos/hooks/usePedidos.ts",
+    "src/hooks/useContactNotes.ts",
+    "src/hooks/useDevolucoes.ts",
+    "src/hooks/useFornecedores.ts",
+    "src/hooks/usePagamentos.ts",
+    "src/pages/acompanhamento/Acompanhamento.tsx",
+    "src/pages/dashboard/ComprasDashboard.tsx",
+    "src/pages/solicitacoes/Solicitacoes.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useRecentlyViewed.ts",
+   "hooks_exportados": [
+    "useRecentlyViewed",
+    "useTrackPageView"
+   ],
+   "linhas": 183,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/features/layout/components/AdvancedSearch.tsx",
+    "src/features/layout/components/search/SearchEmptyState.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useRenderProfiler.ts",
+   "hooks_exportados": [
+    "useRenderProfiler"
+   ],
+   "linhas": 25,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/dashboard/DashboardExecutivo.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useScrollRestoration.ts",
+   "hooks_exportados": [
+    "useScrollRestoration"
+   ],
+   "linhas": 35,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useLocation"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/MainLayout.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useSecurityLogs.ts",
+   "hooks_exportados": [
+    "useSecurityLogs"
+   ],
+   "linhas": 321,
+   "dominio": "hooks",
+   "tabelas": [
+    "active_sessions",
+    "blocked_ips",
+    "ip_whitelist",
+    "login_attempts",
+    "rate_limit_logs",
+    "security_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 7,
+   "usado_por_arquivos": [
+    "src/components/security/ActiveSessionsPanel.tsx",
+    "src/components/security/BlockedIPsPanel.tsx",
+    "src/components/security/IPWhitelistPanel.tsx",
+    "src/components/security/LoginAttemptsPanel.tsx",
+    "src/components/security/RateLimitDashboard.tsx",
+    "src/components/security/SecurityLogsPanel.tsx",
+    "src/pages/seguranca/Seguranca.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useSessionIdleTimeout.ts",
+   "hooks_exportados": [
+    "useSessionIdleTimeout"
+   ],
+   "linhas": 57,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/MainLayout.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useSidebarBadges.ts",
+   "hooks_exportados": [
+    "useSidebarBadges"
+   ],
+   "linhas": 55,
+   "dominio": "hooks",
+   "tabelas": [
+    "approval_workflows",
+    "cotacoes",
+    "pagamentos",
+    "solicitacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useEmpresaFilter"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/features/layout/components/AppSidebar.tsx",
+    "src/features/layout/components/CommandPalette.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useSolicitarPagamento.ts",
+   "hooks_exportados": [
+    "useSolicitarPagamento"
+   ],
+   "linhas": 78,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useQueryClient",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/pedidos/SolicitarPagamentoDialog.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useSourcingPipeline.ts",
+   "hooks_exportados": [
+    "useAlterarStatusProjeto",
+    "useExcluirSaving",
+    "usePodeGerirPipeline",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSourcingProjects"
+   ],
+   "linhas": 170,
+   "dominio": "hooks",
+   "tabelas": [
+    "savings_tracker",
+    "sourcing_projects"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useInvalidarPipeline",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/admin/SourcingPipeline.tsx",
+    "src/pages/admin/SourcingPipelineDialogs.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useSourcingWorkflow.ts",
+   "hooks_exportados": [
+    "useAuctionBids",
+    "useSourcingWorkflow"
+   ],
+   "linhas": 376,
+   "dominio": "hooks",
+   "tabelas": [
+    "auction_bids",
+    "sourcing_awards",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_response_items",
+    "sourcing_responses"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/pages/sourcing/AuctionRoom.tsx",
+    "src/pages/sourcing/RFxDetails.tsx",
+    "src/pages/sourcing/RegistrarPropostaDialog.tsx"
+   ],
+   "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/useSpotIntegration.ts",
+   "hooks_exportados": [
+    "useSpotIntegration"
+   ],
+   "linhas": 161,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "spot-proxy"
+   ],
+   "hooks_internos": [
+    "useCallback",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/catalogo-spot/CatalogoSpot.tsx",
+    "src/pages/catalogo-spot/SpotFinancialTab.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useSupplierQualification.ts",
+   "hooks_exportados": [
+    "useSupplierQualification"
+   ],
+   "linhas": 147,
+   "dominio": "hooks",
+   "tabelas": [
+    "fornecedores",
+    "profiles",
+    "qualification_requirements",
+    "supplier_documents",
+    "supplier_qualification_scores"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/qualificacao/QualificacaoFornecedores.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useSupplierSlaConfig.ts",
+   "hooks_exportados": [
+    "useSupplierSlaConfig"
+   ],
+   "linhas": 67,
+   "dominio": "hooks",
+   "tabelas": [
+    "notification_preferences"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/SLASettingsPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useTourPreferences.ts",
+   "hooks_exportados": [
+    "useAllTourPreferences",
+    "useTourPreferences"
+   ],
+   "linhas": 259,
+   "dominio": "hooks",
+   "tabelas": [
+    "user_tour_preferences"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/onboarding/OnboardingTour.tsx",
+    "src/components/settings/TourSettingsPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useUnsavedChangesWarning.ts",
+   "hooks_exportados": [
+    "useUnsavedChangesWarning"
+   ],
+   "linhas": 29,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useLocation"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/NovaSolicitacaoModal.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useWebAuthn.ts",
+   "hooks_exportados": [
+    "useWebAuthn"
+   ],
+   "linhas": 321,
+   "dominio": "hooks",
+   "tabelas": [
+    "webauthn_credentials"
+   ],
+   "rpcs": [],
+   "edges": [
+    "webauthn-authenticate",
+    "webauthn-register"
+   ],
+   "hooks_internos": [
+    "useCallback",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/security/PasskeyManager.tsx",
+    "src/pages/auth/Auth.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useWorkflowDLQ.ts",
+   "hooks_exportados": [
+    "useWorkflowDLQ"
+   ],
+   "linhas": 320,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/compras/approval/WorkflowDLQPanel.tsx",
+    "src/hooks/useApprovalWorkflow.ts"
+   ],
+   "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/hooks/useXbzAuditoria.ts",
+   "hooks_exportados": [
+    "useXbzCarrinhoLog",
+    "useXbzHistoricoStatus"
+   ],
+   "linhas": 67,
+   "dominio": "hooks",
+   "tabelas": [
+    "profiles",
+    "xbz_carrinho_log",
+    "xbz_pedido_status_history"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/catalogo-xbz/XbzAuditoriaTab.tsx",
+    "src/pages/catalogo-xbz/XbzHistoricoPedidoDialog.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useXbzIntegration.ts",
+   "hooks_exportados": [
+    "useXbzIntegration"
+   ],
+   "linhas": 597,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "xbz-proxy"
+   ],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 10,
+   "usado_por_arquivos": [
+    "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+    "src/pages/catalogo-xbz/XbzCancelarPedidoDialog.tsx",
+    "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
+    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+    "src/pages/catalogo-xbz/XbzCredenciaisDialog.tsx",
+    "src/pages/catalogo-xbz/XbzNetworkPanel.tsx",
+    "src/pages/catalogo-xbz/XbzPedidosTab.tsx",
+    "src/pages/catalogo-xbz/XbzPortadorDialog.tsx",
+    "src/pages/catalogo-xbz/xbzNetworkHealth.ts",
+    "src/pages/dev/XbzNetworkPanelHarness.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/pages/catalogo-spot/useSpotCatalog.ts",
+   "hooks_exportados": [
+    "useSpotProducts",
+    "useSpotSkus",
+    "useSpotStock",
+    "useSpotSyncStatus",
+    "useTriggerSpotSync"
+   ],
+   "linhas": 347,
+   "dominio": "pages/catalogo-spot",
+   "tabelas": [
+    "spot_api_sync_log"
+   ],
+   "rpcs": [],
+   "edges": [
+    "spot-api"
+   ],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/catalogo-spot/SpotCatalogTab.tsx",
+    "src/pages/catalogo-spot/SpotSyncPanel.tsx"
+   ],
+   "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/pages/portal-fornecedor/portalFornecedorData.ts",
+   "hooks_exportados": [
+    "usePortalFornecedorData"
+   ],
+   "linhas": 126,
+   "dominio": "pages/portal-fornecedor",
+   "tabelas": [
+    "contracts",
+    "cotacoes",
+    "fornecedores",
+    "pedidos",
+    "supplier_qualification_scores"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/portal-fornecedor/PortalFornecedor.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
+   "hooks_exportados": [
+    "useRelatorioNegociacoes"
+   ],
+   "linhas": 305,
+   "dominio": "pages/relatorio-negociacoes",
+   "tabelas": [
+    "categorias",
+    "cotacoes",
+    "fornecedores",
+    "produtos",
+    "profiles",
+    "solicitacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/stores/buyerAlertsStore.ts",
+   "hooks_exportados": [
+    "useBuyerAlertsStore"
+   ],
+   "linhas": 203,
+   "dominio": "stores",
+   "tabelas": [
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/compras/BuyerPerformanceAlerts.tsx",
+    "src/pages/buyer/BuyerPerformanceDashboard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/stores/dashboardLayoutStore.ts",
+   "hooks_exportados": [
+    "useDashboardLayoutStore"
+   ],
+   "linhas": 183,
+   "dominio": "stores",
+   "tabelas": [
+    "dashboard_layouts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/compras/DraggableDashboard.tsx",
+    "src/pages/dashboard/ComprasDashboard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/stores/kpiTargetsStore.ts",
+   "hooks_exportados": [
+    "useKPITargetsStore"
+   ],
+   "linhas": 201,
+   "dominio": "stores",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/compras/AdvancedProcurementKPIs.tsx",
+    "src/components/compras/KPITargetsConfig.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/stores/slaSettingsStore.ts",
+   "hooks_exportados": [
+    "useSLASettings"
+   ],
+   "linhas": 91,
+   "dominio": "stores",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 5,
+   "usado_por_arquivos": [
+    "src/components/compras/CriticalAlertsBar.tsx",
+    "src/components/compras/SLADistributionChart.tsx",
+    "src/components/compras/SupplierAlertsPanel.tsx",
+    "src/features/layout/components/SLASettingsPanel.tsx",
+    "src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/stores/undoStore.ts",
+   "hooks_exportados": [
+    "useUndoStore"
+   ],
+   "linhas": 129,
+   "dominio": "stores",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/hooks/useClearFiltersFlow.tsx",
+    "src/hooks/useGlobalUndo.ts"
+   ],
+   "coberto_por_testes": 1
+  }
+ ]
+}

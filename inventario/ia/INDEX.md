@@ -1,0 +1,461 @@
+# Contexto do projeto para agentes de IA
+
+GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `792f56cc0f44811adedd5f7ac1e7449b01b92fbc` (2026-12-09T16:57:54-03:00).
+
+## Como usar (leia antes de planejar ou executar qualquer tarefa)
+1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
+2. **Hook/serviço/lógica** → `hooks.json`, `logica.json` (quem usa, o que toca, se tem teste).
+3. **Edge function / serverless** → `edge-functions.json` (verify_jwt, tabelas, env, quem chama, órfãs).
+4. **Banco** → `banco.json` (colunas, RLS, policies, índices, FKs, triggers, cron jobs, buckets, drift migration×types, uso no código) — visão do código; para o banco vivo use o MCP.
+5. **Antes de criar arquivo** → `convencoes.json` (onde ficam as coisas, nomenclatura, alias), `componentes.json` (nomes duplicados, órfãos), `grafo.json` (hubs, ciclos de import) e `grafo-graphify.json` (grafo por AST: comunidades, símbolos mais chamados, comunidade de cada arquivo).
+6. **CI/scripts/deploy/env/integrações/permissões/flags** → `ferramentas.json` e `scripts.json`.
+7. **Antes de abrir PR** → `testes.json` (o que tem e não tem teste, onde os testes ficam), `baseline.json` (alertas, TODOs, hotspots, últimos commits).
+Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
+
+## Stack
+- linguagens: TypeScript (1228), SQL (588), Markdown (104), JavaScript (75), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagem_principal: TypeScript
+- framework: React
+- backend_http: n/d
+- bundler: Vite
+- roteador: react-router
+- banco: Supabase
+- testes: vitest, playwright
+- ui: tailwind, radix/shadcn
+- estado: react-query, zustand
+- gerenciador_pacotes: bun
+- node: n/d
+- python: n/d
+- deploy: vercel
+- monorepo: n/d
+- pastas_fonte: src
+
+## Números
+| item | qtd |
+|---|---|
+| arquivos_total | 2074 |
+| arquivos_codigo | 1306 |
+| linhas_codigo | 241268 |
+| rotas | 63 |
+| rotas_http_backend | 0 |
+| vistas_por_id | 0 |
+| itens_menu | 51 |
+| modulos | 91 |
+| componentes | 363 |
+| hooks | 108 |
+| edge_functions | 43 |
+| tabelas | 154 |
+| migrations | 481 |
+| cron_jobs | 83 |
+| testes | 541 |
+| workflows | 16 |
+| scripts | 53 |
+| docs_md | 104 |
+
+## Onde ficam as coisas
+- telas: src/pages (28), src/components (1), src/routes (1)
+- componentes: src/components (223), src/pages (104), src/features (33)
+- hooks: src/hooks (74), src/features (15), src/components (11)
+- servicos_logica: src/lib (46), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (419), outro (59), co-localizado (*.test) (52)
+- edge_functions: supabase/functions
+- migrations: supabase/migrations
+- scripts: scripts/ci (19), scripts/types-sync (7), scripts/inventario (5)
+- docs: (raiz) (4), docs (4)
+- nomenclatura: {"componentes":"PascalCase (86%)","hooks":"use + PascalCase","servicos":"camelCase (97%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
+- instruções para agentes no repo: AGENTS.md, CLAUDE.md
+
+## Módulos (menu → domínio)
+| módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
+|---|---|---|---|---|---|---|
+| components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
+| components/admin | 0 | 0 | 8 | 4 | 1 | 6 |
+| components/compras | 0 | 1 | 114 | 100 | 10 | 65 |
+| components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
+| components/pagamentos | 0 | 0 | 8 | 13 | 1 | 9 |
+| components/security | 0 | 0 | 19 | 10 | 3 | 21 |
+| components/ui | 0 | 0 | 60 | 12 | 1 | 0 |
+| features/aprovacoes | 0 | 0 | 6 | 0 | 1 | 3 |
+| features/auth | 0 | 0 | 8 | 3 | 1 | 4 |
+| features/layout | 0 | 0 | 33 | 97 | 10 | 62 |
+| features/solicitacoes | 0 | 0 | 8 | 14 | 1 | 13 |
+| hooks | 0 | 0 | 78 | 86 | 7 | 71 |
+| lib | 0 | 0 | 46 | 76 | 9 | 58 |
+| pages | 0 | 1 | 1 | 0 | 1 | 0 |
+| pages/admin | 13 | 14 | 33 | 20 | 13 | 37 |
+| pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
+| pages/auth | 0 | 2 | 3 | 6 | 3 | 6 |
+| pages/catalogo-produtos | 1 | 1 | 1 | 3 | 1 | 7 |
+| pages/catalogo-spot | 0 | 0 | 8 | 10 | 4 | 2 |
+| pages/catalogo-xbz | 0 | 0 | 17 | 8 | 3 | 7 |
+| pages/configuracoes | 1 | 1 | 2 | 12 | 1 | 14 |
+| pages/dashboard | 2 | 1 | 2 | 42 | 3 | 35 |
+| pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
+| pages/estoque | 1 | 1 | 1 | 6 | 1 | 8 |
+| pages/historico | 0 | 0 | 8 | 13 | 1 | 10 |
+| pages/kanban | 1 | 1 | 1 | 3 | 1 | 7 |
+| pages/legal | 0 | 2 | 1 | 0 | 0 | 0 |
+| pages/perfil | 0 | 1 | 1 | 3 | 2 | 4 |
+| pages/portal-fornecedor | 1 | 1 | 2 | 4 | 1 | 9 |
+| pages/recebimento | 0 | 0 | 6 | 3 | 1 | 7 |
+| pages/seguranca | 0 | 1 | 1 | 13 | 4 | 25 |
+| pages/solicitacoes | 1 | 1 | 2 | 28 | 3 | 17 |
+| pages/sourcing | 0 | 0 | 5 | 10 | 1 | 19 |
+| routes | 27 | 31 | 2 | 134 | 30 | 119 |
+| stores | 0 | 0 | 5 | 0 | 1 | 2 |
+
+## Rotas (url → arquivo)
+- `/` [redirect] → **ARQUIVO NÃO RESOLVIDO** (protegida)
+- `/__dev/visual-comparador` [tela] → src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx
+- `/__dev/xbz-network-panel` [tela] → src/pages/dev/XbzNetworkPanelHarness.tsx
+- `/*` [tela] → src/pages/NotFound.tsx
+- `/acompanhamento` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/admin/cambio` [tela] → src/pages/admin/CambioCotacoes.tsx (protegida)
+- `/admin/dependency-health` [tela] → src/pages/admin/DependencyHealth.tsx (protegida)
+- `/admin/docs` [tela] → src/pages/admin/DeveloperDocs.tsx (protegida)
+- `/admin/erp` [tela] → src/pages/admin/ERPConnections.tsx (protegida)
+- `/admin/fiscal` [tela] → src/pages/admin/FiscalDashboard.tsx (protegida)
+- `/admin/health` [tela] → src/pages/admin/HealthDashboard.tsx (protegida)
+- `/admin/health/alerts/:id` [tela] → src/pages/admin/AlertDetail.tsx (protegida)
+- `/admin/punchout` [tela] → src/pages/admin/PunchOutCatalogs.tsx (protegida)
+- `/admin/scim-log` [tela] → src/pages/admin/ScimProvisioningLog.tsx (protegida)
+- `/admin/sourcing-pipeline` [tela] → src/pages/admin/SourcingPipeline.tsx (protegida)
+- `/admin/sso` [tela] → src/pages/admin/SSOConfig.tsx (protegida)
+- `/admin/storage-migration` [tela] → src/pages/admin/StorageMigration.tsx (protegida)
+- `/admin/telemetria` [tela] → src/pages/admin-telemetria/AdminTelemetria.tsx (protegida)
+- `/admin/usuarios` [tela] → src/pages/admin/Usuarios.tsx (protegida)
+- `/admin/workflows` [tela] → src/pages/admin/WorkflowAdmin.tsx (protegida)
+- `/aprovacoes` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/auditoria` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/auth` [tela] → src/pages/auth/Auth.tsx
+- `/auth/nova-senha` [tela] → src/pages/auth/Auth.tsx
+- `/buyer-performance` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/catalogo-produtos` [tela] → src/pages/catalogo-produtos/CatalogoProdutos.tsx (protegida)
+- `/catalogo-spot` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/catalogo-xbz` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/compliance` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/compras` [tela] → src/pages/dashboard/ComprasDashboard.tsx (protegida)
+- `/configuracoes-centro-custo` [tela] → src/pages/configuracoes/ConfiguracoesCentroCusto.tsx (protegida)
+- `/contratos` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/cotacao` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/cotacao/:id` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/dashboard-executivo` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/devolucoes` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/documentos-fiscais` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/estoque` [tela] → src/pages/estoque/GestaoEstoque.tsx (protegida)
+- `/fornecedores` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/gerar-ordem` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/historico-compras` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/kanban` [tela] → src/pages/kanban/KanbanWorkflow.tsx (protegida)
+- `/licitacoes` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/negociacao-ia` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/orcamentos` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/pagamentos` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/pedidos` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/perfil` [tela] → src/pages/perfil/MeuPerfil.tsx (protegida)
+- `/portal-fornecedor` [tela] → src/pages/portal-fornecedor/PortalFornecedor.tsx (protegida)
+- `/privacidade` [tela] → src/pages/legal/Legal.tsx
+- `/qualificacao-fornecedores` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/recebimento` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/recompra-inteligente` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/relatorios` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/relatorios/negociacoes` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/seguranca` [tela] → src/pages/seguranca/Seguranca.tsx (protegida)
+- `/solicitacoes` [tela] → src/pages/solicitacoes/Solicitacoes.tsx (protegida)
+- `/sourcing` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/sourcing/:id` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/sourcing/:id/auction` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/sourcing/novo` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/supplier-performance` [tela] → src/routes/papeisPorRota.ts (protegida)
+- `/termos` [tela] → src/pages/legal/Legal.tsx
+
+## Rotas HTTP de backend
+- (nenhum)
+
+## Vistas por id (menu/ViewRouter → arquivo)
+- (nenhum)
+
+## Edge functions
+- `admin-usuarios` — tabelas: audit_logs, profiles, security_logs, tenants, user_roles; chamada por 1 arquivo(s) do front
+- `ai-demand-prediction` — tabelas: -; chamada por 1 arquivo(s) do front
+- `ai-negotiation` — tabelas: -; chamada por 1 arquivo(s) do front
+- `ai-supplier-risk` — tabelas: -; chamada por 1 arquivo(s) do front
+- `ai-supplier-suggestion` — tabelas: -; chamada por 1 arquivo(s) do front
+- `alert-dispatcher` — tabelas: system_alerts; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `check-approval-escalations` — tabelas: approval_history, approval_steps, approval_workflows, solicitacoes; chamada por 0 arquivo(s) do front, por SQL/cron
+- `check-cotacao-followup` — tabelas: cotacoes, notifications, profiles; chamada por 0 arquivo(s) do front, por SQL/cron
+- `check-expiry-alerts` — tabelas: contracts, cotacoes, pagamentos, profiles, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
+- `check-sla-alerts` — tabelas: pagamentos, pedidos, solicitacoes, user_roles; chamada por 1 arquivo(s) do front, por SQL/cron
+- `cotacao-followup-request` — tabelas: cotacoes, notifications; chamada por 1 arquivo(s) do front
+- `dependency-health` (verify_jwt=false) — tabelas: audit_logs, dependency_health, dependency_health_history; chamada por 1 arquivo(s) do front
+- `erp-credential-encrypt` — tabelas: user_tenants; chamada por 1 arquivo(s) do front
+- `erp-sync` — tabelas: erp_connections, erp_sync_log; chamada por 1 arquivo(s) do front
+- `escalate-solicitacao` — tabelas: approval_history, pedidos, profiles, solicitacoes, user_roles; chamada por 2 arquivo(s) do front
+- `external-db-bridge` — tabelas: query_telemetry; chamada por 2 arquivo(s) do front
+- `fiscal-orchestrator` — tabelas: fiscal_events; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `generate-contract-pdf` — tabelas: contract_items, contract_penalties, contracts; chamada por 1 arquivo(s) do front
+- `guided-buying-ai` — tabelas: fornecedores, produtos; chamada por 1 arquivo(s) do front
+- `health-dashboard` — tabelas: audit_logs, health_scan_runs, system_alerts, v_system_health_overview; chamada por 1 arquivo(s) do front
+- `maintain-partitions` — tabelas: -; chamada por 1 arquivo(s) do front
+- `migrate-storage-paths` — tabelas: profiles; chamada por 1 arquivo(s) do front
+- `process-invoice-idp` — tabelas: -; chamada por 1 arquivo(s) do front
+- `process-outbox` — tabelas: integration_outbox; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `process-solicitacao-neural` — tabelas: -; chamada por 2 arquivo(s) do front
+- `punchout-encrypt` — tabelas: user_tenants; chamada por 1 arquivo(s) do front
+- `punchout-receive` (verify_jwt=false) — tabelas: profiles, punchout_catalogs, punchout_sessions, solicitacoes; chamada por 0 arquivo(s) do front
+- `punchout-setup` — tabelas: punchout_catalogs, punchout_sessions, user_tenants; chamada por 1 arquivo(s) do front
+- `receive-os-sync` (verify_jwt=false) — tabelas: profiles, solicitacoes, tenants, user_tenants; chamada por 0 arquivo(s) do front
+- `run-audit` — tabelas: security_definer_baseline, system_alerts; chamada por 1 arquivo(s) do front
+- `scim-v2` (verify_jwt=false) — tabelas: scim_provisioning_log, sso_configurations; chamada por 1 arquivo(s) do front
+- `send-push-notification` — tabelas: profiles, push_subscriptions, user_roles, user_tenants; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `spot-api` (verify_jwt=false) — tabelas: spot_api_sync_log, spot_pedidos, spot_sessions, tenants, user_roles, user_tenants; chamada por 1 arquivo(s) do front, por SQL/cron
+- `spot-proxy` — tabelas: spot_pedidos, spot_sessions, tenants, user_roles, user_tenants; chamada por 1 arquivo(s) do front
+- `system-simulation` — tabelas: -; chamada por 1 arquivo(s) do front
+- `telemetry` — tabelas: telemetry_logs; chamada por 1 arquivo(s) do front
+- `webauthn-authenticate` (verify_jwt=false) — tabelas: webauthn_challenges, webauthn_credentials; chamada por 1 arquivo(s) do front
+- `webauthn-register` — tabelas: webauthn_challenges, webauthn_credentials; chamada por 1 arquivo(s) do front
+- `weekly-report` — tabelas: cotacoes, pagamentos, pedidos, solicitacoes, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
+- `weekly-summary-report` — tabelas: cotacoes, pedidos, solicitacoes, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
+- `workflow-engine` — tabelas: workflow_approvals, workflow_edges, workflow_instances, workflow_logs, workflow_nodes; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `xbz-proxy` — tabelas: xbz_carrinho_log, xbz_credentials; chamada por 1 arquivo(s) do front
+- `xbz-sync-pedidos` — tabelas: system_alerts, tenants, xbz_credentials, xbz_pedido_status_history, xbz_pedidos; chamada por 0 arquivo(s) do front, por SQL/cron
+
+## Cron jobs (pg_cron / vercel)
+- `alert-dispatcher-1min` * * * * * (20261121153000_religa_crons_negocio_vault.sql)
+- `approval-escalation-check` */15 * * * * → edge check-approval-escalations (20261121153000_religa_crons_negocio_vault.sql)
+- `archive-audit-logs-old-partitions` 30 3 2 * * (20260712223354_e00522cc-ebe6-4957-bfef-dd6d115c4f5b.sql)
+- `archive-telemetry-logs-old-partitions` 45 3 3 * * (20260712223444_2608de7b-4f9c-4f50-a31a-d8f8834233e9.sql)
+- `check_secret_rotation_due_daily` 0 6 * * * (20260712222404_4c5c4e92-d7a7-4548-9b05-5a5607c29869.sql)
+- `cleanup_expired_password_resets_daily` 35 3 * * * (20260712222142_a253a878-d059-471c-bcd0-7a8f1ce178b9.sql)
+- `cleanup-audit-logs-daily` 15 3 * * * (20260711153258_f292f3e6-aff3-4382-9b85-99a3edd5224b.sql)
+- `cleanup-checkpoint-snapshots` 30 3 * * 0 (20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql)
+- `cleanup-deadlock-snapshots-daily` 15 4 * * * (20260712193607_e90c84a9-d4eb-42b3-8564-899bacc01fa2.sql)
+- `cleanup-geo-access-logs` 05 4 * * * (20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql)
+- `cleanup-health-scan-runs` 0 2 * * * (20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql)
+- `cleanup-health-scan-runs-daily` 5 8 * * * (20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql)
+- `cleanup-integration-outbox-daily` 30 3 * * * (20260711183148_8694a780-0861-49f9-a337-d565e5e15ef4.sql)
+- `cleanup-login-attempts` 55 3 * * * (20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql)
+- `cleanup-query-telemetry` 55 3 * * * (20260711191946_872a6814-ab1c-4596-b6d7-c3e5c8379396.sql)
+- `cleanup-rate-limit-logs` 00 4 * * * (20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql)
+- `cleanup-security-logs-daily` 0 3 * * * (20260711153258_f292f3e6-aff3-4382-9b85-99a3edd5224b.sql)
+- `cleanup-spot-api-sync-log` 40 3 * * * (20261127180000_perf05_indices_system_alerts_e_spot_sync_log.sql)
+- `cleanup-system-alerts` 45 3 * * * (20260711183647_cb1ddb07-f7db-40d3-bb0e-d42adfb914a0.sql)
+- `cleanup-telemetry-hourly` 30 * * * * (20260711153258_f292f3e6-aff3-4382-9b85-99a3edd5224b.sql)
+- `cleanup-telemetry-logs` 50 3 * * * (20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql)
+- `cleanup-temp-file-snapshots-daily` 35 3 * * * (20261206170000_revive_scan_de_spill_em_disco.sql)
+- `cleanup-wal-rate-snapshots-daily` 25 3 * * * (20260712221049_be67ff27-0f0f-4271-9017-6ebe0acafe1b.sql)
+- `cleanup-webhook-events-daily` 15 3 * * * (20260711183148_8694a780-0861-49f9-a337-d565e5e15ef4.sql)
+- `contract-expiry-check` 0 7 * * * → edge check-expiry-alerts (20261121153000_religa_crons_negocio_vault.sql)
+- `cotacao-followup-check` 0 12 * * * → edge check-cotacao-followup (20261121153000_religa_crons_negocio_vault.sql)
+- `cron-watchdog` */5 * * * * (20260711183343_43dc2b31-4f1c-4e2d-bea9-1da967fe29e5.sql)
+- `cron-watchdog-15min` */15 * * * * (20261122130000_corrige_cron_watchdog_nomes_mortos.sql)
+- `ensure-audit-logs-next-partition` 0 4 25 * * (20260712223300_6f689f47-2c15-468b-b667-679e47facc11.sql)
+- `ensure-telemetry-logs-next-partition` 0 4 25 * * (20260712222930_cd4547af-7aac-44d8-8ac2-48991a40dfbf.sql)
+- `expiry-alerts-check` 0 10 * * * → edge check-expiry-alerts (20261121153000_religa_crons_negocio_vault.sql)
+- `lgpd_retention_daily` 15 3 * * * (20260712215341_6309002c-447e-4a28-8473-3fdc3c8fe92e.sql)
+- `limpa-historico-cron-semanal` 17 4 * * 0 (20261113124508_cron_limpa_historico_semanal.sql)
+- `outbox-worker-1min` * * * * * (20261121153000_religa_crons_negocio_vault.sql)
+- `pg-activity-watchdog` */2 * * * * (20260712110815_762ad29c-b3f7-4e44-a0ec-f6b624174ca3.sql)
+- `refresh-mv-dashboard-kpis` */15 * * * * (20260712222620_110cc02b-1d32-42e6-a778-96d41f60eeb2.sql)
+- `reset-pg-stat-statements` 0 5 * * 1 (20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql)
+- `run-all-health-scans-hourly` 17 * * * * (20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql)
+- `scan_duplicate_indexes_weekly` 47 4 * * 1 (20260713110159_94ff935c-b0ce-41ae-8d40-bda6ca91f908.sql)
+- `scan_table_growth_daily` 17 3 * * * (20260713105907_4b197a0e-74a0-4812-9175-87b9ca7c56ba.sql)
+- `scan_txid_wraparound_30min` */30 * * * * (20260713110314_5a4d642f-daaa-45c3-903b-93a46d92bfa6.sql)
+- `scan_unused_indexes_weekly` 23 4 * * 1 (20260713110028_8ada5be7-193d-41f7-be83-9cd839c1ea56.sql)
+- `scan-autovacuum-starvation-daily` 45 5 * * * (20260712193915_b284d70d-8be1-40ea-bc27-9960670c2653.sql)
+- `scan-blocking-locks-1m` * * * * * (20260713105330_daf01ebf-ca7d-477b-b37a-d968d74afc67.sql)
+- `scan-cache-hit-ratio-30m` */30 * * * * (20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql)
+- `scan-connection-saturation-5m` */5 * * * * (20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql)
+- `scan-dangerous-statements` 17 * * * * (20260712110143_e51c0b00-e688-4f8e-971f-74952f32cac7.sql)
+- `scan-deadlocks-conflicts-15min` */15 * * * * (20260712193607_e90c84a9-d4eb-42b3-8564-899bacc01fa2.sql)
+- `scan-idle-in-txn-2m` */2 * * * * (20260713105624_e9839757-2d20-4362-9acb-6a4c4e20a482.sql)
+- `scan-invalid-dup-indexes-daily` 45 4 * * * (20260712194543_ce151ace-bcd7-41ef-a90a-45b137ebd495.sql)
+- `scan-lock-waits-2min` */2 * * * * (20260712195141_7ca09192-718b-4750-8fc4-0c2f7e582404.sql)
+- `scan-long-running-queries-2m` */2 * * * * (20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql)
+- `scan-long-running-transactions-10min` */10 * * * * (20260712142817_cb94f248-eabf-4053-bdd7-aa03f4bf09f1.sql)
+- `scan-long-running-txn-5min` */5 * * * * (20260712195030_ff90d369-cac2-4bc6-949e-efc30b3cb9f9.sql)
+- `scan-particoes-semanal` 45 4 * * 0 (20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql)
+- `scan-partition-candidates-weekly` 0 6 * * 3 (20260712141935_8b9bcc8b-e10f-4daf-9fff-34edf503ca62.sql)
+- `scan-replication-slots-30m` */30 * * * * (20260712194423_2774c8d2-c16b-490e-baec-5530d857a2d8.sql)
+- `scan-rollback-rate-15m` */15 * * * * (20260713104844_2b93e809-e50c-42b3-8e4d-116073563946.sql)
+- `scan-runs-sla-hourly` 47 * * * * (20261206190000_liga_vigilancias_ociosas.sql)
+- `scan-scan-runs-sla` */10 * * * * (20260712224134_ca41be74-9d7b-4676-9337-9ebbdecedab3.sql)
+- `scan-schema-hygiene-weekly` 0 7 * * 0 (20260712195253_10a16ba3-8b4a-424c-ba4b-2c3af454030a.sql)
+- `scan-sequence-exhaustion-daily` 15 6 * * * (20260712194927_357b0d5b-8b64-42dd-8df1-0dcedef79735.sql)
+- `scan-slow-query-hotspots-1h` 7 * * * * (20260713105738_d761e68c-1321-43bc-b757-9ede7dc86517.sql)
+- `scan-stale-alerts-daily` 30 7 * * * (20260712195408_36fb0763-69fd-42de-8270-201660eb8fe7.sql)
+- `scan-tables-without-pk-daily` 15 5 * * * (20260712192008_74f174de-700f-4c1e-93fe-f8cea3ca8355.sql)
+- `scan-temp-file-usage-10min` */10 * * * * (20260712192153_2a9b74d6-8ba5-4308-ba55-87b4b9396331.sql)
+- `scan-temp-spill-15m` */15 * * * * (20260713105504_34c5b9f6-89bd-47ed-956a-449faeb0d993.sql)
+- `scan-toast-bloat-weekly` 0 6 * * 0 (20260712194040_3b7d19ab-d3dd-42ee-933b-4340975fe077.sql)
+- `scan-unindexed-fks-weekly` 30 5 * * 1 (20260713105146_e80e0d55-eec6-4fb9-a279-49501a05bb70.sql)
+- `scan-unused-indexes-weekly` 15 5 * * 1 (20260712194659_702ebacc-eef1-4a7a-a2fc-2a58f8ea316e.sql)
+- `scan-xid-wraparound-daily` 30 3 * * * (20260712194304_ad9d9443-9507-4e9f-8751-193ff290401e.sql)
+- `secret-rotation-due-daily` 53 5 * * * (20261206090000_cron_vigilancia_de_seguranca.sql)
+- `security_definer_drift_quarterly` 0 4 1 1,4,7,10 * (20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql)
+- `security-definer-drift-daily` 23 5 * * * (20261206090000_cron_vigilancia_de_seguranca.sql)
+- `sla-alert-check` 0 */4 * * * → edge check-sla-alerts (20260402113249_b5e59bf9-8946-423d-8295-96738436f121.sql)
+- `sla-alerts-check` */30 * * * * → edge check-sla-alerts (20261121153000_religa_crons_negocio_vault.sql)
+- `spot-api-sync-orders-30min` */30 * * * * (20261121225000_versiona_job_spot_sync_orders_30min.sql)
+- `spot-api-sync-stock` */20 * * * * (20261121232500_corrige_quota_cron_spot_stock.sql)
+- `weekly-procurement-report` 0 11 * * 1 → edge weekly-report (20261121153000_religa_crons_negocio_vault.sql)
+- `weekly-summary-report-job` 0 8 * * 1 → edge weekly-summary-report (20261121153000_religa_crons_negocio_vault.sql)
+- `weekly-vacuum-analyze` 0 4 * * 0 (20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql)
+- `xbz-sync-pedidos-30min` */30 * * * * (20261120165300_versiona_job_xbz_sync_30min.sql)
+- `xbz-sync-watchdog-hourly` 15 * * * * (20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql)
+
+## Integrações externas
+- SDKs: Supabase, i18next, react-query, zod
+- hosts mais citados: wa.me, api.resend.com, ws.spotgifts.com.br, www.spotgifts.com.br, api.pwnedpasswords.com, app.invalid, erp.empresa.com, example.okta.com, fornecedor.com.br, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, openrouter.ai, raw.githubusercontent.com, xml.cxml.org
+- webhooks recebidos: dependency-health, punchout-receive, receive-os-sync, scim-v2, spot-api, webauthn-authenticate
+- env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, OPENROUTER_API_KEY, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL, VITE_BITRIX_WEBHOOK_URL
+
+## Permissões / papéis
+- papéis no código: admin (15), user (9), system (7), assistant (1), button (1), buyer (1), sem_papel (1), todos (1)
+- enums de papel: app_role: admin|coordinator|buyer|finance|viewer|supplier
+- guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 56 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha, /privacidade, /termos
+- feature flags: nenhuma
+
+## Alertas (baseline.json → alertas)
+- rotas_sem_arquivo: 0
+- componentes_ambiguos: 0
+- menu_sem_destino: 2 — ex.: Fechar -> close-modal, Mais -> more
+- edges_orfas: 5 — ex.: alert-dispatcher, fiscal-orchestrator, process-outbox
+- edges_chamadas_sem_pasta: 0
+- tabelas_sem_rls: 1 — ex.: zz_prova_sem_pk_20261206
+- tabelas_usadas_sem_definicao: 0
+- tabelas_com_drift_migration_vs_types: 51 — ex.: active_sessions, approval_delegations, approval_hierarchy
+- rpcs_sem_definicao: 6 — ex.: eventos_finalizar, eventos_receber, eventos_reservar_lote
+- componentes_orfaos: 10 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/PreloadLink.tsx, src/components/molecules/EliteFormField.tsx
+- componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
+- scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
+- arquivos_nao_lidos_por_tamanho: 0
+- env_usadas_nao_declaradas: 0
+- ciclos_de_import: 2
+- possiveis_segredos_no_codigo: 4 — ex.: scripts/ci/inventario-types/banco.unit.mjs:18, scripts/ci/inventario-types/banco.unit.mjs:227, scripts/ci/inventario-types/identidade.unit.mjs:285
+
+## Grafo de código (graphify)
+- não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
+
+## Hotspots (arquivos mais alterados, 90 dias)
+- docs/qa/05-PROGRESSO.md (223)
+- AGENTS.md (112)
+- docs/pendencias/_indice.md (56)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (30)
+- src/integrations/supabase/types.ts (27)
+- package.json (24)
+- bun.lock (21)
+- docs/ci/README.md (20)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (18)
+- src/pages/cotacao/Cotacao.tsx (18)
+- .github/workflows/main.yml (15)
+- docs/auditoria-revalidacao-2026-11-29.md (15)
+- src/features/pedidos/hooks/usePedidos.ts (15)
+- src/pages/solicitacoes/Solicitacoes.tsx (15)
+- src/hooks/useApprovalWorkflow.ts (14)
+
+## Workflows
+- `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
+- `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
+- `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 34 9 * * 1)
+- `contexto.yml` — Contexto para agentes de IA (1h) (push, schedule, workflow_dispatch; cron 3 * * * *)
+- `dependency-review.yml` — Dependency Review (pull_request)
+- `deploy-edge-functions.yml` — Deploy das edge functions (push, workflow_dispatch)
+- `guards.yml` — Guards offline do repositorio (pull_request, push, workflow_dispatch)
+- `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 41 10 * * 1)
+- `main.yml` — Freight Quest CI/CD (pull_request, push)
+- `notifica-falha-main.yml` — Notifica falha na main (workflow_run)
+- `paridade-banco.yml` — Paridade migrations x banco (semanal) (push, schedule, workflow_dispatch; cron 0 9 * * 1)
+- `provisionar-secret-champions-webhook.yml` — Provisionar secret do webhook Promo Champions (workflow_dispatch)
+- `provisionar-secret-design-sync.yml` — Provisionar secret do webhook Promo Design (workflow_dispatch)
+- `provisionar-secret-spot-api-key.yml` — Provisionar SPOT_API_ACCESS_KEY da edge spot-api (workflow_dispatch)
+- `provisionar-vapid.yml` — Provisionar VAPID na edge de push (workflow_dispatch)
+- `types-sync.yml` — types-sync (push, schedule, workflow_dispatch; cron 7 * * * *)
+
+## Scripts npm
+- `maintenance:doctor`: `sh scripts/maintenance/run.sh doctor --root .`
+- `maintenance:check`: `sh scripts/maintenance/run.sh check --root . --ref origin/main`
+- `maintenance:heal`: `sh scripts/maintenance/run.sh heal --root . --ref origin/main`
+- `test:maintenance`: `node --test scripts/maintenance/maintenance.unit.mjs`
+- `dev`: `vite`
+- `build`: `vite build`
+- `build:dev`: `vite build --mode development`
+- `lint`: `eslint .`
+- `preview`: `vite preview`
+- `test`: `vitest run`
+- `test:rls`: `vitest run --config ./vitest.rls.config.ts`
+- `test:bridge`: `bun run scripts/validate-bridge.ts`
+- `test:watch`: `vitest`
+- `test:e2e`: `playwright test`
+- `test:load`: `npx artillery run src/tests/load/backend-stress.yml`
+- `test:coverage`: `vitest run --coverage`
+- `test:all`: `npm run lint && npm run typecheck && npm run test && npm run test:coverage && npm run test:e2e`
+- `test:simulate`: `curl -X POST "$VITE_SUPABASE_URL/functions/v1/system-simulation" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" -H "Content-Type: application/json" -d '{"iterations": 50}'`
+- `typecheck`: `tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json`
+- `contexto:codigo`: `node scripts/ai-context/gerar.mjs --out docs/contexto/codigo`
+- `contexto:regras`: `python3 scripts/regras_negocio/generate.py --repo . --out docs/contexto/regras --profile regras --schema-snapshot docs/contexto/supabase --no-pointer`
+- `contexto:banco`: `python3 scripts/supabase_snapshot/snapshot.py`
+- `contexto:indice`: `python3 scripts/regras_negocio/indice.py --repo . --out docs/contexto/00-INDEX.md --fonte "banco real=docs/contexto/supabase" --fonte "código=docs/contexto/codigo" --fonte "regras de negócio=docs/contexto/regras"`
+- `test:scripts`: `node --test scripts/ci/*.unit.mjs scripts/lib/*.test.mjs`
+- `docs:ci`: `node scripts/ci/render-workflow-docs.mjs`
+- `docs:matriz-edge`: `node scripts/ci/gerar-matriz-edge-tabela.mjs`
+- `guards`: `npm run test:scripts && node scripts/ci/check-test-inventory.mjs && node scripts/ci/render-workflow-docs.mjs --check && node scripts/ci/gerar-matriz-edge-tabela.mjs --check`
+- `prepare`: ``
+- `automation:doctor`: `node scripts/automation.mjs doctor`
+- `automation:test`: `node scripts/automation.mjs test`
+- `automation:check`: `node scripts/automation.mjs check --ref HEAD`
+- `automation:heal`: `node scripts/automation.mjs heal --ref origin/main`
+- `automation:nightly`: `node scripts/automation.mjs nightly --ref origin/main`
+- `automation:graph`: `node scripts/automation.mjs graph`
+- `automation:status`: `node scripts/automation.mjs graph status`
+- `automation:install-hooks`: `node scripts/automation.mjs install-hooks`
+- `automation:uninstall-hooks`: `node scripts/automation.mjs uninstall-hooks`
+
+## Documentos (raiz e docs/)
+- `AGENTS.md` — AGENTS.md — Promo Supply V2 (184 linhas)
+- `CLAUDE.md` (2 linhas)
+- `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Supply V2 (270 linhas)
+- `README.md` — Welcome to your Lovable project (69 linhas)
+- `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (124 linhas)
+- `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
+- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1079 linhas)
+- `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (546 linhas)
+- subpastas de docs/: docs/pendencias (12), docs/agentes (11), docs/qa (8), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
+
+
+## Últimos commits
+- 2026-12-09 `792f56cc` ci: declara prova do ledger em uma linha e cita versao no shell
+- 2026-12-09 `53d65a62` ci: canal de apply registra a versao no ledger sozinho
+- 2026-12-09 `18fa9e99` fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)
+- 2026-12-09 `dc78f1ba` fix(alertas): stale_alerts mantem um alerta aberto por origem e atualiza no lugar (#992)
+- 2026-12-09 `44525333` fix(alertas): prova da xbz herda tenant real em vez de null
+- 2026-12-09 `c048d0d6` fix(secdef): revisa as 2 funcoes novas no baseline e remove grant do scan
+- 2026-12-09 `ca1bc15d` fix(alertas): spill e pagamento XBZ passam a fechar sozinhos quando a causa passa (#988)
+- 2026-12-09 `e02d2755` Resgate: integra 5 PRs travadas por conflito (#867, #872, #873, #916, #972) (#987)
+- 2026-12-09 `6523c56a` ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)
+- 2026-12-09 `d6537db8` ci: roda a suite de isolamento de RLS no pipeline, que existia e nunca executava (#866)
+- 2026-12-09 `00916dba` chore(db): sincronizar types.ts com o banco [auto] (#964)
+- 2026-12-09 `e49ac0bd` chore: inventario do estado real [auto] (#970)
+- 2026-12-08 `982354ee` fix: chave primaria real das 3 tabelas na trilha do tenant zero (#985)
+- 2026-12-08 `356d6533` feat(aprovacoes): função pura da alçada da solicitação de compra (DD-135) (#984)
+- 2026-12-08 `1129e4f8` fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)
+
+## Arquivos deste diretório
+- `inventario/ia/rotas.json`
+- `inventario/ia/modulos.json`
+- `inventario/ia/componentes.json`
+- `inventario/ia/hooks.json`
+- `inventario/ia/edge-functions.json`
+- `inventario/ia/banco.json`
+- `inventario/ia/ferramentas.json`
+- `inventario/ia/scripts.json`
+- `inventario/ia/testes.json`
+- `inventario/ia/logica.json`
+- `inventario/ia/grafo.json`
+- `inventario/ia/grafo-arestas.json`
+- `inventario/ia/convencoes.json`
+- `inventario/ia/grafo-graphify.json`
+- `inventario/ia/baseline.json`
+- `inventario/ia/manifest.json` (commit, data, hashes, erros — único arquivo com data/hora)

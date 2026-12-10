@@ -1,0 +1,7838 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "descricao": "menu → módulo (pasta de domínio) → telas/rotas → hooks → edge functions → tabelas → dependências entre módulos. edges/tabelas/rpcs são TRANSITIVOS (tudo que os arquivos do módulo puxam); `diretos` tem só o que está escrito nos arquivos do próprio módulo.",
+ "modulos": [
+  {
+   "modulo": "components",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 75,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAccountFilters",
+    "useApprovalHistory",
+    "useApprovalNotifications",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useAutoImageCompression",
+    "useCallbackSemAlcada",
+    "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useClearFiltersFlow",
+    "useCotacoes",
+    "useCotacoesComPedido",
+    "useCreditosFornecedor",
+    "useDashboardFilters",
+    "useDashboardKPIs",
+    "useDashboardLayoutStore",
+    "useDeliveryEvents",
+    "useDevolucoes",
+    "useDevolucoesKPIs",
+    "useEmpresaFilter",
+    "useEstoque",
+    "useExcluirEstrategia",
+    "useExecutiveDashboardData",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFluxosAprovacao",
+    "useFornecedorCategoriaIds",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useGlobalUndo",
+    "useHapticFeedback",
+    "useImageCompression",
+    "useIsMobile",
+    "useKPITargetsStore",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useLongPress",
+    "useMonthStats",
+    "useMovimentacoesEstoque",
+    "useNomesDeGestor",
+    "useOnboardingTour",
+    "usePagamentos",
+    "usePagamentosKPIs",
+    "usePedidos",
+    "usePedidosKPIs",
+    "usePersonalizacoesDoProduto",
+    "usePessoasDaEmpresa",
+    "usePodeEditarEstrategias",
+    "usePrefetch",
+    "usePriceHistoryAnalysis",
+    "usePriceVariance",
+    "useProdutoFornecedores",
+    "useProdutos",
+    "usePullToRefresh",
+    "usePurchaseHistory",
+    "useRealtimeSubscription",
+    "useRenderProfiler",
+    "useSLASettings",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useSupplierSlaData",
+    "useSwipeGesture",
+    "useToast",
+    "useUndoStore",
+    "useUndoableAction",
+    "useUnsavedChangesWarning",
+    "useUpcomingDeliveries",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "ai-demand-prediction",
+    "ai-supplier-risk",
+    "ai-supplier-suggestion",
+    "cotacao-followup-request",
+    "escalate-solicitacao",
+    "external-db-bridge",
+    "generate-contract-pdf",
+    "process-solicitacao-neural",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "categorias",
+    "category_strategies",
+    "contract_documents",
+    "contract_history",
+    "contract_items",
+    "contract_penalties",
+    "contracts",
+    "cost_centers",
+    "cotacoes",
+    "creditos_fornecedor",
+    "dashboard_filter_favorites",
+    "dashboard_layouts",
+    "devolucao_itens",
+    "devolucoes",
+    "estoque",
+    "estoque_movimentacoes",
+    "financial_audit_logs",
+    "fiscal_documents",
+    "fiscal_events",
+    "fornecedor_categorias",
+    "fornecedores",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "notifications",
+    "order_contracts",
+    "pagamentos",
+    "payment_history",
+    "pedido_itens",
+    "pedidos",
+    "produto_fornecedores",
+    "produtos",
+    "profiles",
+    "qualification_history",
+    "receiving_checklists",
+    "signature_records",
+    "signature_requests",
+    "solicitacoes",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_projects",
+    "sourcing_responses",
+    "supplier_documents",
+    "tenants",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences"
+   ],
+   "rpcs": [
+    "assinar_documento",
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_compras_sla_metrics",
+    "get_cost_center_performance_report",
+    "get_dashboard_kpis",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_compradores",
+    "get_solicitacoes_kpis",
+    "set_savings_goal"
+   ],
+   "buckets": [
+    "documentos"
+   ],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "button",
+    "buyer"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "features/layout"
+   ],
+   "depende_de_modulos": [
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/accessibility",
+   "arquivos": 5,
+   "testes": 4,
+   "linhas": 717,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 4,
+   "hooks_locais": [
+    "useAccessibility"
+   ],
+   "hooks_definidos": [
+    "useAccessibility"
+   ],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "features/layout"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/admin",
+   "arquivos": 8,
+   "testes": 1,
+   "linhas": 1391,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 8,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "system_alerts",
+    "telemetry_logs",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "resolve_alert"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "system_alerts",
+     "telemetry_logs"
+    ],
+    "rpcs": [
+     "resolve_alert"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "features/layout",
+    "pages/admin",
+    "pages/admin-telemetria"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "lucide-react",
+    "react-router-dom",
+    "recharts"
+   ]
+  },
+  {
+   "modulo": "components/animations",
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 437,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion"
+   ]
+  },
+  {
+   "modulo": "components/atoms",
+   "arquivos": 4,
+   "testes": 1,
+   "linhas": 196,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 4,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/compras",
+    "components/molecules",
+    "pages",
+    "pages/acompanhamento",
+    "pages/catalogo-produtos",
+    "pages/catalogo-spot",
+    "pages/contratos",
+    "pages/cotacao",
+    "pages/dashboard",
+    "pages/fornecedores",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/relatorios",
+    "pages/solicitacoes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/auditoria",
+   "arquivos": 4,
+   "testes": 2,
+   "linhas": 694,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "run-audit"
+   ],
+   "tabelas": [
+    "health_scan_runs",
+    "security_definer_baseline"
+   ],
+   "rpcs": [
+    "verificar_integridade_audit_logs"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "health_scan_runs",
+     "security_definer_baseline"
+    ],
+    "rpcs": [
+     "verificar_integridade_audit_logs"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "pages/auditoria"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "integrations/supabase",
+    "lib",
+    "services"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/compras",
+   "arquivos": 114,
+   "testes": 72,
+   "linhas": 29390,
+   "itens_menu": [],
+   "telas": [
+    "/__dev/visual-comparador"
+   ],
+   "rotas_http": [],
+   "componentes": 93,
+   "hooks_locais": [
+    "useAccessibility",
+    "useAccountFilters",
+    "useApprovalHistory",
+    "useApprovalNotifications",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useAutoImageCompression",
+    "useBuyerAlertsStore",
+    "useBuyerPerformanceData",
+    "useCallbackSemAlcada",
+    "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useCelebration",
+    "useClearFiltersFlow",
+    "useCommandPalette",
+    "useContactNotes",
+    "useCotacoes",
+    "useCotacoesComPedido",
+    "useCreditosFornecedor",
+    "useCriticalAlertsBadge",
+    "useDashboardFilters",
+    "useDashboardKPIs",
+    "useDashboardLayoutStore",
+    "useDeliveryEvents",
+    "useDevolucoes",
+    "useDevolucoesKPIs",
+    "useEmpresaFilter",
+    "useEstoque",
+    "useExcluirEstrategia",
+    "useExecutiveDashboardData",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFluxosAprovacao",
+    "useFornecedorCategoriaIds",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useGlobalUndo",
+    "useGuidedBuying",
+    "useHapticFeedback",
+    "useImageCompression",
+    "useIsMobile",
+    "useKPITargetsStore",
+    "useKeyboardShortcuts",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useLongPress",
+    "useMonthStats",
+    "useMovimentacoesEstoque",
+    "useNavigation",
+    "useNomesDeGestor",
+    "useOfflineSync",
+    "useOnboardingTour",
+    "usePagamentos",
+    "usePagamentosKPIs",
+    "usePageTransition",
+    "usePedidos",
+    "usePedidosKPIs",
+    "usePerformanceMonitor",
+    "usePersonalizacoesDoProduto",
+    "usePessoasDaEmpresa",
+    "usePodeEditarEstrategias",
+    "usePrefetch",
+    "usePriceHistoryAnalysis",
+    "usePriceVariance",
+    "useProdutoFornecedores",
+    "useProdutos",
+    "usePullToRefresh",
+    "usePurchaseHistory",
+    "useRealPushNotifications",
+    "useRealtimeSubscription",
+    "useRecentlyViewed",
+    "useRenderProfiler",
+    "useSLASettings",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
+    "useScrollRestoration",
+    "useSessionIdleTimeout",
+    "useSidebarBadges",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useSupplierScorecardData",
+    "useSupplierSlaConfig",
+    "useSupplierSlaData",
+    "useSwipeGesture",
+    "useToast",
+    "useTrackPageView",
+    "useTriggerCelebration",
+    "useUndoStore",
+    "useUndoToast",
+    "useUndoableAction",
+    "useUnsavedChangesWarning",
+    "useUpcomingDeliveries",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [
+    "useDeliveryEvents",
+    "useMonthStats",
+    "useUpcomingDeliveries",
+    "usePriceHistoryAnalysis",
+    "useSupplierScorecardData",
+    "useSupplierSlaData"
+   ],
+   "edges": [
+    "ai-demand-prediction",
+    "ai-supplier-risk",
+    "ai-supplier-suggestion",
+    "cotacao-followup-request",
+    "escalate-solicitacao",
+    "external-db-bridge",
+    "generate-contract-pdf",
+    "guided-buying-ai",
+    "process-solicitacao-neural",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "categorias",
+    "category_strategies",
+    "contact_notes",
+    "contract_documents",
+    "contract_history",
+    "contract_items",
+    "contract_penalties",
+    "contracts",
+    "cost_centers",
+    "cotacoes",
+    "creditos_fornecedor",
+    "dashboard_filter_favorites",
+    "dashboard_layouts",
+    "devolucao_itens",
+    "devolucoes",
+    "estoque",
+    "estoque_movimentacoes",
+    "financial_audit_logs",
+    "fiscal_documents",
+    "fiscal_events",
+    "fornecedor_categorias",
+    "fornecedores",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "notification_preferences",
+    "notifications",
+    "order_contracts",
+    "pagamentos",
+    "payment_history",
+    "pedido_itens",
+    "pedidos",
+    "penalty_escalation_config",
+    "produto_fornecedores",
+    "produtos",
+    "profiles",
+    "push_subscriptions",
+    "qualification_history",
+    "receiving_checklists",
+    "signature_records",
+    "signature_requests",
+    "solicitacoes",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_projects",
+    "sourcing_responses",
+    "supplier_bonifications",
+    "supplier_documents",
+    "supplier_qualification_scores",
+    "system_alerts",
+    "tenants",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences"
+   ],
+   "rpcs": [
+    "assinar_documento",
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_compras_sla_metrics",
+    "get_cost_center_performance_report",
+    "get_dashboard_kpis",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_compradores",
+    "get_solicitacoes_kpis",
+    "set_savings_goal"
+   ],
+   "buckets": [
+    "documentos"
+   ],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "assistant",
+    "button",
+    "buyer",
+    "user"
+   ],
+   "diretos": {
+    "edges": [
+     "ai-demand-prediction",
+     "ai-supplier-risk",
+     "ai-supplier-suggestion",
+     "escalate-solicitacao",
+     "generate-contract-pdf",
+     "process-solicitacao-neural"
+    ],
+    "tabelas": [
+     "approval_history",
+     "approval_workflows",
+     "contract_documents",
+     "contract_history",
+     "contract_items",
+     "contract_penalties",
+     "contracts",
+     "cotacoes",
+     "devolucoes",
+     "fornecedores",
+     "order_contracts",
+     "pagamentos",
+     "pedido_itens",
+     "pedidos",
+     "penalty_escalation_config",
+     "produto_fornecedores",
+     "produtos",
+     "profiles",
+     "qualification_history",
+     "signature_records",
+     "signature_requests",
+     "solicitacoes",
+     "sourcing_projects",
+     "supplier_bonifications",
+     "supplier_documents",
+     "supplier_qualification_scores",
+     "tenants"
+    ],
+    "rpcs": [
+     "assinar_documento",
+     "check_budget_availability",
+     "generate_sequential_number",
+     "get_cost_center_performance_report",
+     "get_dashboard_kpis",
+     "set_savings_goal"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "components/pagamentos",
+    "hooks",
+    "lib",
+    "pages/acompanhamento",
+    "pages/aprovacoes",
+    "pages/buyer",
+    "pages/catalogo-produtos",
+    "pages/compliance",
+    "pages/contratos",
+    "pages/cotacao",
+    "pages/dashboard",
+    "pages/devolucoes",
+    "pages/fornecedores",
+    "pages/historico",
+    "pages/negociacao-ia",
+    "pages/pedidos",
+    "pages/qualificacao",
+    "pages/relatorio-negociacoes",
+    "pages/relatorios",
+    "pages/solicitacoes",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/mobile",
+    "components/organisms",
+    "components/ui",
+    "features/auth",
+    "features/empresas",
+    "features/layout",
+    "features/pedidos",
+    "features/solicitacoes",
+    "hooks",
+    "integrations/supabase",
+    "lib",
+    "schemas",
+    "stores",
+    "types"
+   ],
+   "pacotes_externos": [
+    "@dnd-kit/core",
+    "@dnd-kit/sortable",
+    "@dnd-kit/utilities",
+    "@tanstack/react-query",
+    "date-fns",
+    "dompurify",
+    "framer-motion",
+    "fuse.js",
+    "lucide-react",
+    "react-router-dom",
+    "recharts",
+    "sonner"
+   ]
+  },
+  {
+   "modulo": "components/feedback",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 79,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [
+    "components/ui",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-error-boundary",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/filters",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 94,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "hooks"
+   ],
+   "depende_de_modulos": [
+    "components/ui"
+   ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "components/fornecedores",
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 494,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAuth",
+    "useCategorias",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useHapticFeedback",
+    "useIsMobile",
+    "useLongPress",
+    "usePullToRefresh",
+    "useSwipeGesture"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/fornecedores"
+   ],
+   "depende_de_modulos": [
+    "components/mobile",
+    "components/ui",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/layout",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 10,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "features/layout",
+    "pages/auth"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "components/licitacoes",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 432,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFlashHighlight",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useSourcingEventDetails",
+    "useSourcingEvents"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "fornecedores",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "profiles",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_responses",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/licitacoes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "date-fns",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/mobile",
+   "arquivos": 3,
+   "testes": 0,
+   "linhas": 832,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [
+    "useHapticFeedback",
+    "useIsMobile",
+    "useLongPress",
+    "usePullToRefresh",
+    "useSwipeGesture"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [
+    "pagamentos",
+    "pedidos",
+    "solicitacoes"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "pagamentos",
+     "pedidos",
+     "solicitacoes"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/compras",
+    "components/fornecedores",
+    "components/pagamentos",
+    "components/pedidos",
+    "features/layout"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "framer-motion",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/molecules",
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 112,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/organisms"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/ui",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion"
+   ]
+  },
+  {
+   "modulo": "components/navigation",
+   "arquivos": 5,
+   "testes": 0,
+   "linhas": 469,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 5,
+   "hooks_locais": [
+    "useNavigation"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "features/layout",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "components/notifications",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 297,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useRealPushNotifications",
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "check-sla-alerts",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "notification_preferences",
+    "notifications",
+    "profiles",
+    "push_subscriptions",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [
+     "check-sla-alerts"
+    ],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/seguranca"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/onboarding",
+   "arquivos": 3,
+   "testes": 1,
+   "linhas": 795,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAuth",
+    "useHapticFeedback",
+    "useIsMobile",
+    "useLongPress",
+    "usePullToRefresh",
+    "useSwipeGesture"
+   ],
+   "hooks_definidos": [
+    "useOnboardingTour"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/dashboard"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/organisms",
+   "arquivos": 3,
+   "testes": 0,
+   "linhas": 120,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/compras",
+    "pages/acompanhamento",
+    "pages/contratos",
+    "pages/cotacao",
+    "pages/fornecedores",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/relatorio-negociacoes",
+    "pages/relatorios",
+    "pages/solicitacoes"
+   ],
+   "depende_de_modulos": [
+    "components/molecules",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion"
+   ]
+  },
+  {
+   "modulo": "components/pagamentos",
+   "arquivos": 8,
+   "testes": 4,
+   "linhas": 1636,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 8,
+   "hooks_locais": [
+    "useAuth",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useHapticFeedback",
+    "useIsMobile",
+    "useLongPress",
+    "usePagamentos",
+    "usePagamentosKPIs",
+    "usePullToRefresh",
+    "useRealtimeSubscription",
+    "useSwipeGesture",
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "creditos_fornecedor",
+    "fiscal_documents",
+    "pagamentos",
+    "payment_history",
+    "pedidos",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "get_pagamentos_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "creditos_fornecedor",
+     "fiscal_documents",
+     "pagamentos",
+     "payment_history",
+     "pedidos"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/pagamentos"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/mobile",
+    "components/ui",
+    "features/auth",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "framer-motion",
+    "lucide-react",
+    "recharts"
+   ]
+  },
+  {
+   "modulo": "components/pedidos",
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 516,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAuth",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useHapticFeedback",
+    "useIsMobile",
+    "useLongPress",
+    "usePedidos",
+    "usePedidosKPIs",
+    "usePullToRefresh",
+    "useRealtimeSubscription",
+    "useSolicitarPagamento",
+    "useSwipeGesture"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "cost_centers",
+    "pedido_itens",
+    "pedidos",
+    "profiles",
+    "receiving_checklists",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number",
+    "get_pedidos_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "buyer"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "cost_centers"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/pedidos"
+   ],
+   "depende_de_modulos": [
+    "components/mobile",
+    "components/ui",
+    "features/auth",
+    "features/pedidos",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "framer-motion",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/pwa",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 161,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/security",
+   "arquivos": 19,
+   "testes": 7,
+   "linhas": 4277,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 17,
+   "hooks_locais": [
+    "useAccountLockouts",
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useGeoRestriction",
+    "useMFA",
+    "usePasswordResetRequests",
+    "usePermissions",
+    "useSecurityLogs",
+    "useWebAuthn"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry",
+    "webauthn-authenticate",
+    "webauthn-register"
+   ],
+   "tabelas": [
+    "account_lockouts",
+    "active_sessions",
+    "allowed_countries",
+    "blocked_countries",
+    "blocked_ips",
+    "geo_access_logs",
+    "geo_settings",
+    "health_scan_runs",
+    "ip_whitelist",
+    "login_attempts",
+    "mfa_settings",
+    "password_reset_requests",
+    "permissions",
+    "profiles",
+    "rate_limit_logs",
+    "role_permissions",
+    "secret_rotation_schedule",
+    "security_logs",
+    "user_roles",
+    "user_tenants",
+    "webauthn_credentials"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "check_login_access",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_my_permissions",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "blocked_countries",
+     "geo_access_logs",
+     "health_scan_runs",
+     "profiles",
+     "role_permissions",
+     "secret_rotation_schedule"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/auth",
+    "pages/seguranca"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "lucide-react",
+    "recharts"
+   ]
+  },
+  {
+   "modulo": "components/settings",
+   "arquivos": 2,
+   "testes": 0,
+   "linhas": 330,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAllTourPreferences",
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "features/layout",
+    "pages/seguranca"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/ui",
+   "arquivos": 60,
+   "testes": 6,
+   "linhas": 7491,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 57,
+   "hooks_locais": [
+    "useCelebration",
+    "useChartTheme",
+    "useFormField",
+    "useHapticFeedback",
+    "useIsMobile",
+    "useLongPress",
+    "usePullToRefresh",
+    "useSidebar",
+    "useSwipeGesture",
+    "useToast",
+    "useTriggerCelebration",
+    "useUndoToast"
+   ],
+   "hooks_definidos": [
+    "useCelebration",
+    "useTriggerCelebration",
+    "useChartTheme",
+    "useFormField",
+    "useSidebar",
+    "useUndoToast"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/accessibility",
+    "components/admin",
+    "components/atoms",
+    "components/auditoria",
+    "components/compras",
+    "components/feedback",
+    "components/filters",
+    "components/fornecedores",
+    "components/licitacoes",
+    "components/mobile",
+    "components/molecules",
+    "components/navigation",
+    "components/notifications",
+    "components/onboarding",
+    "components/pagamentos",
+    "components/pedidos",
+    "components/pwa",
+    "components/security",
+    "components/settings",
+    "features/aprovacoes",
+    "features/auth",
+    "features/empresas",
+    "features/layout",
+    "hooks",
+    "pages/acompanhamento",
+    "pages/admin",
+    "pages/admin-telemetria",
+    "pages/aprovacoes",
+    "pages/auditoria",
+    "pages/auth",
+    "pages/buyer",
+    "pages/catalogo-produtos",
+    "pages/catalogo-spot",
+    "pages/catalogo-xbz",
+    "pages/compliance",
+    "pages/configuracoes",
+    "pages/contratos",
+    "pages/cotacao",
+    "pages/dashboard",
+    "pages/devolucoes",
+    "pages/documentos",
+    "pages/estoque",
+    "pages/fornecedores",
+    "pages/gerar-ordem",
+    "pages/historico",
+    "pages/kanban",
+    "pages/licitacoes",
+    "pages/negociacao-ia",
+    "pages/orcamentos",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/perfil",
+    "pages/portal-fornecedor",
+    "pages/qualificacao",
+    "pages/recebimento",
+    "pages/recompra",
+    "pages/relatorio-negociacoes",
+    "pages/relatorios",
+    "pages/seguranca",
+    "pages/solicitacoes",
+    "pages/sourcing"
+   ],
+   "depende_de_modulos": [
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@radix-ui/react-accordion",
+    "@radix-ui/react-alert-dialog",
+    "@radix-ui/react-avatar",
+    "@radix-ui/react-checkbox",
+    "@radix-ui/react-collapsible",
+    "@radix-ui/react-dialog",
+    "@radix-ui/react-dropdown-menu",
+    "@radix-ui/react-label",
+    "@radix-ui/react-popover",
+    "@radix-ui/react-progress",
+    "@radix-ui/react-scroll-area",
+    "@radix-ui/react-select",
+    "@radix-ui/react-separator",
+    "@radix-ui/react-slider",
+    "@radix-ui/react-slot",
+    "@radix-ui/react-switch",
+    "@radix-ui/react-tabs",
+    "@radix-ui/react-toast",
+    "@radix-ui/react-tooltip",
+    "class-variance-authority",
+    "cmdk",
+    "framer-motion",
+    "fuse.js",
+    "input-otp",
+    "lucide-react",
+    "next-themes",
+    "react-day-picker",
+    "react-hook-form",
+    "react-router-dom",
+    "recharts",
+    "sonner",
+    "vaul",
+    "zustand"
+   ]
+  },
+  {
+   "modulo": "features/aprovacoes",
+   "arquivos": 6,
+   "testes": 2,
+   "linhas": 606,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "approval_history",
+    "approval_workflows",
+    "solicitacoes"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "approval_history",
+     "approval_workflows",
+     "solicitacoes"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "features/solicitacoes",
+    "pages/aprovacoes",
+    "pages/kanban"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "recharts"
+   ]
+  },
+  {
+   "modulo": "features/auth",
+   "arquivos": 8,
+   "testes": 8,
+   "linhas": 841,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [
+    "useAuth",
+    "useAuth"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "active_sessions",
+     "profiles",
+     "user_roles",
+     "user_tenants"
+    ],
+    "rpcs": [
+     "current_tenant_id"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "components/admin",
+    "components/compras",
+    "components/pagamentos",
+    "components/pedidos",
+    "components/security",
+    "features/cotacoes",
+    "features/empresas",
+    "features/layout",
+    "features/pedidos",
+    "features/solicitacoes",
+    "hooks",
+    "pages/admin",
+    "pages/auditoria",
+    "pages/auth",
+    "pages/buyer",
+    "pages/catalogo-xbz",
+    "pages/compliance",
+    "pages/configuracoes",
+    "pages/cotacao",
+    "pages/gerar-ordem",
+    "pages/kanban",
+    "pages/negociacao-ia",
+    "pages/pagamentos",
+    "pages/perfil",
+    "pages/portal-fornecedor",
+    "pages/qualificacao",
+    "pages/recebimento",
+    "pages/recompra",
+    "pages/relatorio-negociacoes",
+    "pages/seguranca",
+    "pages/solicitacoes",
+    "pages/sourcing",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@supabase/supabase-js",
+    "lucide-react",
+    "react-router-dom",
+    "sonner",
+    "zod"
+   ]
+  },
+  {
+   "modulo": "features/cotacoes",
+   "arquivos": 3,
+   "testes": 2,
+   "linhas": 341,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useAuth",
+    "useCotacoes",
+    "useCotacoesComPedido",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useRealtimeSubscription"
+   ],
+   "hooks_definidos": [
+    "useCotacoes",
+    "useCotacoesComPedido"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "cotacoes",
+    "pedidos",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "cotacoes",
+     "pedidos",
+     "solicitacoes"
+    ],
+    "rpcs": [
+     "generate_sequential_number"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "pages/cotacao",
+    "pages/gerar-ordem",
+    "pages/negociacao-ia"
+   ],
+   "depende_de_modulos": [
+    "features/auth",
+    "hooks",
+    "integrations/supabase",
+    "lib",
+    "services"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query"
+   ]
+  },
+  {
+   "modulo": "features/documentos",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 30,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/documentos"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "features/empresas",
+   "arquivos": 4,
+   "testes": 0,
+   "linhas": 269,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAuth",
+    "useEmpresaFilter"
+   ],
+   "hooks_definidos": [
+    "useEmpresaFilter",
+    "useEmpresaFilter"
+   ],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/compras",
+    "features/layout",
+    "features/pedidos",
+    "features/solicitacoes",
+    "hooks",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/solicitacoes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "features/layout",
+   "arquivos": 33,
+   "testes": 15,
+   "linhas": 5502,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 27,
+   "hooks_locais": [
+    "useAccessibility",
+    "useAccountFilters",
+    "useApprovalHistory",
+    "useApprovalNotifications",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useAutoImageCompression",
+    "useCallbackSemAlcada",
+    "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useCelebration",
+    "useClearFiltersFlow",
+    "useCommandPalette",
+    "useContactNotes",
+    "useCotacoes",
+    "useCotacoesComPedido",
+    "useCreditosFornecedor",
+    "useCriticalAlertsBadge",
+    "useDashboardFilters",
+    "useDashboardKPIs",
+    "useDashboardLayoutStore",
+    "useDeliveryEvents",
+    "useDevolucoes",
+    "useDevolucoesKPIs",
+    "useEmpresaFilter",
+    "useEstoque",
+    "useExcluirEstrategia",
+    "useExecutiveDashboardData",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFluxosAprovacao",
+    "useFornecedorCategoriaIds",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useGlobalUndo",
+    "useGuidedBuying",
+    "useHapticFeedback",
+    "useImageCompression",
+    "useIsMobile",
+    "useKPITargetsStore",
+    "useKeyboardShortcuts",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useLongPress",
+    "useMonthStats",
+    "useMovimentacoesEstoque",
+    "useNavigation",
+    "useNomesDeGestor",
+    "useOfflineSync",
+    "useOnboardingTour",
+    "usePagamentos",
+    "usePagamentosKPIs",
+    "usePageTransition",
+    "usePedidos",
+    "usePedidosKPIs",
+    "usePerformanceMonitor",
+    "usePersonalizacoesDoProduto",
+    "usePessoasDaEmpresa",
+    "usePodeEditarEstrategias",
+    "usePrefetch",
+    "usePriceHistoryAnalysis",
+    "usePriceVariance",
+    "useProdutoFornecedores",
+    "useProdutos",
+    "usePullToRefresh",
+    "usePurchaseHistory",
+    "useRealPushNotifications",
+    "useRealtimeSubscription",
+    "useRecentlyViewed",
+    "useRenderProfiler",
+    "useSLASettings",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
+    "useScrollRestoration",
+    "useSessionIdleTimeout",
+    "useSidebarBadges",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useSupplierSlaConfig",
+    "useSupplierSlaData",
+    "useSwipeGesture",
+    "useToast",
+    "useTrackPageView",
+    "useTriggerCelebration",
+    "useUndoStore",
+    "useUndoToast",
+    "useUndoableAction",
+    "useUnsavedChangesWarning",
+    "useUpcomingDeliveries",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [
+    "useCommandPalette",
+    "usePageTransition",
+    "usePageTransition"
+   ],
+   "edges": [
+    "ai-demand-prediction",
+    "ai-supplier-risk",
+    "ai-supplier-suggestion",
+    "cotacao-followup-request",
+    "escalate-solicitacao",
+    "external-db-bridge",
+    "generate-contract-pdf",
+    "guided-buying-ai",
+    "process-solicitacao-neural",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "categorias",
+    "category_strategies",
+    "contact_notes",
+    "contract_documents",
+    "contract_history",
+    "contract_items",
+    "contract_penalties",
+    "contracts",
+    "cost_centers",
+    "cotacoes",
+    "creditos_fornecedor",
+    "dashboard_filter_favorites",
+    "dashboard_layouts",
+    "devolucao_itens",
+    "devolucoes",
+    "estoque",
+    "estoque_movimentacoes",
+    "financial_audit_logs",
+    "fiscal_documents",
+    "fiscal_events",
+    "fornecedor_categorias",
+    "fornecedores",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "notification_preferences",
+    "notifications",
+    "order_contracts",
+    "pagamentos",
+    "payment_history",
+    "pedido_itens",
+    "pedidos",
+    "produto_fornecedores",
+    "produtos",
+    "profiles",
+    "push_subscriptions",
+    "qualification_history",
+    "receiving_checklists",
+    "signature_records",
+    "signature_requests",
+    "solicitacoes",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_projects",
+    "sourcing_responses",
+    "supplier_documents",
+    "system_alerts",
+    "tenants",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences"
+   ],
+   "rpcs": [
+    "assinar_documento",
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_compras_sla_metrics",
+    "get_cost_center_performance_report",
+    "get_dashboard_kpis",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_compradores",
+    "get_solicitacoes_kpis",
+    "set_savings_goal"
+   ],
+   "buckets": [
+    "documentos"
+   ],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "assistant",
+    "button",
+    "buyer",
+    "user"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "fornecedores"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/compras",
+    "pages/acompanhamento",
+    "pages/aprovacoes",
+    "pages/auth",
+    "pages/configuracoes",
+    "pages/contratos",
+    "pages/cotacao",
+    "pages/dashboard",
+    "pages/devolucoes",
+    "pages/documentos",
+    "pages/fornecedores",
+    "pages/licitacoes",
+    "pages/orcamentos",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/qualificacao",
+    "pages/relatorios",
+    "pages/solicitacoes",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components",
+    "components/accessibility",
+    "components/admin",
+    "components/layout",
+    "components/mobile",
+    "components/navigation",
+    "components/settings",
+    "components/ui",
+    "features/auth",
+    "features/empresas",
+    "hooks",
+    "integrations/supabase",
+    "lib",
+    "routes",
+    "stores"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "framer-motion",
+    "fuse.js",
+    "lucide-react",
+    "next-themes",
+    "react-i18next",
+    "react-markdown",
+    "react-router-dom",
+    "sonner"
+   ]
+  },
+  {
+   "modulo": "features/pedidos",
+   "arquivos": 4,
+   "testes": 10,
+   "linhas": 607,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useAuth",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePedidos",
+    "usePedidosKPIs",
+    "useRealtimeSubscription"
+   ],
+   "hooks_definidos": [
+    "usePedidos",
+    "usePedidosKPIs"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "pedido_itens",
+    "pedidos",
+    "profiles",
+    "receiving_checklists",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number",
+    "get_pedidos_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "pedido_itens",
+     "pedidos",
+     "receiving_checklists",
+     "solicitacoes"
+    ],
+    "rpcs": [
+     "generate_sequential_number",
+     "get_pedidos_kpis"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "components/compras",
+    "components/pedidos",
+    "pages/acompanhamento",
+    "pages/gerar-ordem",
+    "pages/pedidos"
+   ],
+   "depende_de_modulos": [
+    "features/auth",
+    "features/empresas",
+    "hooks",
+    "integrations/supabase",
+    "lib",
+    "services"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query"
+   ]
+  },
+  {
+   "modulo": "features/solicitacoes",
+   "arquivos": 8,
+   "testes": 14,
+   "linhas": 989,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useCallbackSemAlcada",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFluxosAprovacao",
+    "useNomesDeGestor",
+    "usePessoasDaEmpresa",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [
+    "useFluxosAprovacao",
+    "useNomesDeGestor",
+    "usePessoasDaEmpresa",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "cost_centers",
+    "cotacoes",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_effective_approver",
+    "get_solicitacoes_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "approval_history",
+     "approval_steps",
+     "approval_workflows",
+     "cost_centers",
+     "cotacoes",
+     "profiles",
+     "solicitacoes"
+    ],
+    "rpcs": [
+     "check_budget_availability",
+     "generate_sequential_number",
+     "get_solicitacoes_kpis"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "components/compras",
+    "hooks",
+    "pages/configuracoes",
+    "pages/cotacao",
+    "pages/orcamentos",
+    "pages/solicitacoes"
+   ],
+   "depende_de_modulos": [
+    "features/aprovacoes",
+    "features/auth",
+    "features/empresas",
+    "hooks",
+    "integrations/supabase",
+    "lib",
+    "services"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "zod"
+   ]
+  },
+  {
+   "modulo": "hooks",
+   "arquivos": 78,
+   "testes": 0,
+   "linhas": 14785,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAccountLockouts",
+    "useAlterarStatusProjeto",
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuctionBids",
+    "useAuth",
+    "useAutoImageCompression",
+    "useBulkOperations",
+    "useBuyerPerformanceData",
+    "useCallbackSemAlcada",
+    "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useContactNotes",
+    "useCooldown",
+    "useCreditosFornecedor",
+    "useCriticalAlertsBadge",
+    "useDashboardKPIs",
+    "useDevolucoes",
+    "useDevolucoesKPIs",
+    "useEmpresaFilter",
+    "useEstoque",
+    "useExcluirEstrategia",
+    "useExcluirSaving",
+    "useExecutiveDashboardData",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFornecedorCategoriaIds",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useGlobalUndo",
+    "useGuidedBuying",
+    "useHapticFeedback",
+    "useImageCompression",
+    "useIsMobile",
+    "useKeyboardShortcuts",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useLongPress",
+    "useMovimentacoesEstoque",
+    "useOfflineSync",
+    "usePagamentos",
+    "usePagamentosKPIs",
+    "usePerformanceMonitor",
+    "usePersonalizacoesDoProduto",
+    "usePodeEditarEstrategias",
+    "usePodeGerirPipeline",
+    "usePrefetch",
+    "usePriceVariance",
+    "useProdutoFornecedores",
+    "useProdutos",
+    "usePullToRefresh",
+    "usePurchaseHistory",
+    "useRealPushNotifications",
+    "useRealtimeSubscription",
+    "useRecentlyViewed",
+    "useRenderProfiler",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSessionIdleTimeout",
+    "useSidebarBadges",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useSourcingProjects",
+    "useSourcingWorkflow",
+    "useSpotIntegration",
+    "useSwipeGesture",
+    "useToast",
+    "useTrackPageView",
+    "useUndoStore",
+    "useUndoableAction",
+    "useUnsavedChangesWarning",
+    "useWebAuthn",
+    "useWorkflowDLQ",
+    "useXbzCarrinhoLog",
+    "useXbzHistoricoStatus",
+    "useXbzIntegration"
+   ],
+   "hooks_definidos": [
+    "useIsMobile",
+    "useToast",
+    "useAccountFilters",
+    "useAccountLockout",
+    "useAccountLockouts",
+    "useCallbackSemAlcada",
+    "useApprovalHistory",
+    "useApprovalNotifications",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useBudgetManagement",
+    "useBulkOperations",
+    "useBuyerPerformanceData",
+    "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useExcluirEstrategia",
+    "usePodeEditarEstrategias",
+    "useSalvarEstrategia",
+    "useClearFiltersFlow",
+    "useContactNotes",
+    "useCooldown",
+    "useCriticalAlertsBadge",
+    "useDashboardFilters",
+    "useDashboardKPIs",
+    "useDebouncedValue",
+    "useCreditosFornecedor",
+    "useDevolucoes",
+    "useDevolucoesKPIs",
+    "useEstoque",
+    "useMovimentacoesEstoque",
+    "useExecutiveDashboardData",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFlashHighlight",
+    "useFormDataProtection",
+    "useFormDirty",
+    "useFornecedorCategoriaIds",
+    "useSalvarFornecedorCategorias",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useFuseSearch",
+    "useMultiCollectionSearch",
+    "useGeoRestriction",
+    "useGlobalUndo",
+    "useUndoableAction",
+    "useGuidedBuying",
+    "useAutoImageCompression",
+    "useImageCompression",
+    "useKeyboardShortcuts",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useMFA",
+    "useHapticFeedback",
+    "useLongPress",
+    "usePullToRefresh",
+    "useSwipeGesture",
+    "useNavigation",
+    "useNProgress",
+    "useOfflineSync",
+    "usePagamentos",
+    "usePagamentosKPIs",
+    "usePasswordResetRequests",
+    "usePerformanceMonitor",
+    "usePermissions",
+    "usePersonalizacoesDoProduto",
+    "usePrefetch",
+    "usePriceVariance",
+    "useProdutoFornecedores",
+    "useProdutos",
+    "usePurchaseHistory",
+    "useRealPushNotifications",
+    "useRealtimeSubscription",
+    "useRecentlyViewed",
+    "useTrackPageView",
+    "useRenderProfiler",
+    "useScrollRestoration",
+    "useSecurityLogs",
+    "useSessionIdleTimeout",
+    "useSidebarBadges",
+    "useSolicitarPagamento",
+    "useAlterarStatusProjeto",
+    "useExcluirSaving",
+    "usePodeGerirPipeline",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSourcingProjects",
+    "useAuctionBids",
+    "useSourcingWorkflow",
+    "useSpotIntegration",
+    "useSupplierQualification",
+    "useSupplierSlaConfig",
+    "useAllTourPreferences",
+    "useTourPreferences",
+    "useUnsavedChangesWarning",
+    "useWebAuthn",
+    "useWorkflowDLQ",
+    "useXbzCarrinhoLog",
+    "useXbzHistoricoStatus",
+    "useXbzIntegration"
+   ],
+   "edges": [
+    "external-db-bridge",
+    "guided-buying-ai",
+    "spot-proxy",
+    "telemetry",
+    "webauthn-authenticate",
+    "webauthn-register",
+    "xbz-proxy"
+   ],
+   "tabelas": [
+    "account_lockouts",
+    "active_sessions",
+    "allowed_countries",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "auction_bids",
+    "audit_logs",
+    "blocked_ips",
+    "categorias",
+    "category_strategies",
+    "contact_notes",
+    "contracts",
+    "cost_centers",
+    "cotacoes",
+    "creditos_fornecedor",
+    "dashboard_filter_favorites",
+    "department_budgets",
+    "devolucao_itens",
+    "devolucoes",
+    "estoque",
+    "estoque_movimentacoes",
+    "fornecedor_categorias",
+    "fornecedores",
+    "geo_settings",
+    "ip_whitelist",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "login_attempts",
+    "mfa_settings",
+    "notification_preferences",
+    "notifications",
+    "pagamentos",
+    "password_reset_requests",
+    "payment_history",
+    "pedido_itens",
+    "pedidos",
+    "permissions",
+    "produto_fornecedores",
+    "produtos",
+    "profiles",
+    "push_subscriptions",
+    "qualification_history",
+    "qualification_requirements",
+    "rate_limit_logs",
+    "role_permissions",
+    "savings_tracker",
+    "security_logs",
+    "solicitacoes",
+    "sourcing_awards",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_projects",
+    "sourcing_response_items",
+    "sourcing_responses",
+    "supplier_documents",
+    "supplier_qualification_scores",
+    "system_alerts",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences",
+    "webauthn_credentials",
+    "xbz_carrinho_log",
+    "xbz_pedido_status_history"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "check_login_access",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_compras_sla_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_email_lockout_status",
+    "get_fornecedores_kpis",
+    "get_my_permissions",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "assistant",
+    "user"
+   ],
+   "diretos": {
+    "edges": [
+     "external-db-bridge",
+     "guided-buying-ai",
+     "spot-proxy",
+     "webauthn-authenticate",
+     "webauthn-register",
+     "xbz-proxy"
+    ],
+    "tabelas": [
+     "account_lockouts",
+     "active_sessions",
+     "allowed_countries",
+     "approval_delegations",
+     "approval_history",
+     "approval_rules",
+     "approval_steps",
+     "approval_workflows",
+     "auction_bids",
+     "audit_logs",
+     "blocked_ips",
+     "categorias",
+     "category_strategies",
+     "contact_notes",
+     "contracts",
+     "cost_centers",
+     "cotacoes",
+     "creditos_fornecedor",
+     "dashboard_filter_favorites",
+     "department_budgets",
+     "devolucao_itens",
+     "devolucoes",
+     "estoque",
+     "estoque_movimentacoes",
+     "fornecedor_categorias",
+     "fornecedores",
+     "geo_settings",
+     "ip_whitelist",
+     "licitacao_lances",
+     "licitacao_propostas",
+     "licitacoes",
+     "login_attempts",
+     "mfa_settings",
+     "notification_preferences",
+     "notifications",
+     "pagamentos",
+     "password_reset_requests",
+     "payment_history",
+     "pedido_itens",
+     "pedidos",
+     "permissions",
+     "produto_fornecedores",
+     "produtos",
+     "profiles",
+     "push_subscriptions",
+     "qualification_history",
+     "qualification_requirements",
+     "rate_limit_logs",
+     "role_permissions",
+     "savings_tracker",
+     "security_logs",
+     "solicitacoes",
+     "sourcing_awards",
+     "sourcing_event_criteria",
+     "sourcing_event_lots",
+     "sourcing_event_questions",
+     "sourcing_events",
+     "sourcing_invitations",
+     "sourcing_projects",
+     "sourcing_response_items",
+     "sourcing_responses",
+     "supplier_documents",
+     "supplier_qualification_scores",
+     "system_alerts",
+     "user_filter_preferences",
+     "user_tour_preferences",
+     "webauthn_credentials",
+     "xbz_carrinho_log",
+     "xbz_pedido_status_history"
+    ],
+    "rpcs": [
+     "check_budget_availability",
+     "clear_login_lockout",
+     "find_approval_rule",
+     "generate_sequential_number",
+     "get_compras_dashboard_metrics",
+     "get_compras_sla_metrics",
+     "get_cost_center_performance_report",
+     "get_effective_approver",
+     "get_email_lockout_status",
+     "get_fornecedores_kpis",
+     "get_my_permissions",
+     "get_pagamentos_kpis",
+     "is_account_locked"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "components",
+    "components/admin",
+    "components/compras",
+    "components/fornecedores",
+    "components/licitacoes",
+    "components/mobile",
+    "components/navigation",
+    "components/notifications",
+    "components/onboarding",
+    "components/pagamentos",
+    "components/pedidos",
+    "components/pwa",
+    "components/security",
+    "components/settings",
+    "components/ui",
+    "features/cotacoes",
+    "features/layout",
+    "features/pedidos",
+    "features/solicitacoes",
+    "lib",
+    "pages/acompanhamento",
+    "pages/admin",
+    "pages/aprovacoes",
+    "pages/auth",
+    "pages/buyer",
+    "pages/catalogo-produtos",
+    "pages/catalogo-spot",
+    "pages/catalogo-xbz",
+    "pages/cotacao",
+    "pages/dashboard",
+    "pages/dev",
+    "pages/devolucoes",
+    "pages/estoque",
+    "pages/fornecedores",
+    "pages/gerar-ordem",
+    "pages/historico",
+    "pages/licitacoes",
+    "pages/orcamentos",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/qualificacao",
+    "pages/recompra",
+    "pages/seguranca",
+    "pages/solicitacoes",
+    "pages/sourcing"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/filters",
+    "components/ui",
+    "features/auth",
+    "features/empresas",
+    "features/solicitacoes",
+    "integrations/supabase",
+    "lib",
+    "pages/catalogo-xbz",
+    "services",
+    "stores"
+   ],
+   "pacotes_externos": [
+    "@supabase/supabase-js",
+    "@tanstack/react-query",
+    "date-fns",
+    "fuse.js",
+    "nprogress",
+    "react-hook-form",
+    "react-router-dom",
+    "zustand"
+   ]
+  },
+  {
+   "modulo": "hooks/__tests__",
+   "arquivos": 0,
+   "testes": 72,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "i18n",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 55,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [
+    "locales/en",
+    "locales/es",
+    "locales/pt"
+   ],
+   "pacotes_externos": [
+    "i18next",
+    "i18next-browser-languagedetector",
+    "react-i18next"
+   ]
+  },
+  {
+   "modulo": "i18n/__tests__",
+   "arquivos": 0,
+   "testes": 2,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "integrations/lovable",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 39,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/auth"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase"
+   ],
+   "pacotes_externos": [
+    "@lovable.dev/cloud-auth-js"
+   ]
+  },
+  {
+   "modulo": "integrations/supabase",
+   "arquivos": 2,
+   "testes": 0,
+   "linhas": 10073,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/admin",
+    "components/auditoria",
+    "components/compras",
+    "components/mobile",
+    "components/notifications",
+    "components/pagamentos",
+    "components/pedidos",
+    "components/security",
+    "features/aprovacoes",
+    "features/auth",
+    "features/cotacoes",
+    "features/layout",
+    "features/pedidos",
+    "features/solicitacoes",
+    "hooks",
+    "integrations/lovable",
+    "lib",
+    "pages/acompanhamento",
+    "pages/admin",
+    "pages/admin-telemetria",
+    "pages/auth",
+    "pages/catalogo-spot",
+    "pages/catalogo-xbz",
+    "pages/compliance",
+    "pages/configuracoes",
+    "pages/contratos",
+    "pages/cotacao",
+    "pages/dashboard",
+    "pages/devolucoes",
+    "pages/documentos",
+    "pages/gerar-ordem",
+    "pages/kanban",
+    "pages/negociacao-ia",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/perfil",
+    "pages/portal-fornecedor",
+    "pages/recebimento",
+    "pages/recompra",
+    "pages/relatorio-negociacoes",
+    "pages/relatorios",
+    "pages/sourcing",
+    "services",
+    "stores"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": [
+    "@supabase/supabase-js"
+   ]
+  },
+  {
+   "modulo": "lib",
+   "arquivos": 46,
+   "testes": 0,
+   "linhas": 3987,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useAccountFilters",
+    "useApprovalHistory",
+    "useApprovalNotifications",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useAutoImageCompression",
+    "useCallbackSemAlcada",
+    "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useClearFiltersFlow",
+    "useCotacoes",
+    "useCotacoesComPedido",
+    "useCreditosFornecedor",
+    "useDashboardFilters",
+    "useDashboardKPIs",
+    "useDashboardLayoutStore",
+    "useDeliveryEvents",
+    "useDevolucoes",
+    "useDevolucoesKPIs",
+    "useEmpresaFilter",
+    "useEstoque",
+    "useExcluirEstrategia",
+    "useExecutiveDashboardData",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFluxosAprovacao",
+    "useFornecedorCategoriaIds",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useGlobalUndo",
+    "useHapticFeedback",
+    "useImageCompression",
+    "useIsMobile",
+    "useKPITargetsStore",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useLongPress",
+    "useMonthStats",
+    "useMovimentacoesEstoque",
+    "useNomesDeGestor",
+    "useOnboardingTour",
+    "usePagamentos",
+    "usePagamentosKPIs",
+    "usePedidos",
+    "usePedidosKPIs",
+    "usePersonalizacoesDoProduto",
+    "usePessoasDaEmpresa",
+    "usePodeEditarEstrategias",
+    "usePriceHistoryAnalysis",
+    "usePriceVariance",
+    "useProdutoFornecedores",
+    "useProdutos",
+    "usePullToRefresh",
+    "usePurchaseHistory",
+    "useRealtimeSubscription",
+    "useRenderProfiler",
+    "useSLASettings",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useSupplierSlaData",
+    "useSwipeGesture",
+    "useToast",
+    "useUndoStore",
+    "useUndoableAction",
+    "useUnsavedChangesWarning",
+    "useUpcomingDeliveries",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "ai-demand-prediction",
+    "ai-supplier-risk",
+    "ai-supplier-suggestion",
+    "cotacao-followup-request",
+    "escalate-solicitacao",
+    "external-db-bridge",
+    "generate-contract-pdf",
+    "process-solicitacao-neural",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "categorias",
+    "category_strategies",
+    "contract_documents",
+    "contract_history",
+    "contract_items",
+    "contract_penalties",
+    "contracts",
+    "cost_centers",
+    "cotacoes",
+    "creditos_fornecedor",
+    "dashboard_filter_favorites",
+    "dashboard_layouts",
+    "devolucao_itens",
+    "devolucoes",
+    "estoque",
+    "estoque_movimentacoes",
+    "financial_audit_logs",
+    "fiscal_documents",
+    "fiscal_events",
+    "fornecedor_categorias",
+    "fornecedores",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "notifications",
+    "order_contracts",
+    "pagamentos",
+    "payment_history",
+    "pedido_itens",
+    "pedidos",
+    "produto_fornecedores",
+    "produtos",
+    "profiles",
+    "qualification_history",
+    "receiving_checklists",
+    "signature_records",
+    "signature_requests",
+    "solicitacoes",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_projects",
+    "sourcing_responses",
+    "supplier_documents",
+    "tenants",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "assinar_documento",
+    "check_budget_availability",
+    "check_login_access",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_compras_sla_metrics",
+    "get_cost_center_performance_report",
+    "get_dashboard_kpis",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_compradores",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert",
+    "set_savings_goal"
+   ],
+   "buckets": [
+    "documentos"
+   ],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "button",
+    "buyer"
+   ],
+   "diretos": {
+    "edges": [
+     "telemetry"
+    ],
+    "tabelas": [
+     "profiles"
+    ],
+    "rpcs": [
+     "admin_scan_runs_sla_status",
+     "check_budget_availability",
+     "check_login_access",
+     "clear_login_lockout",
+     "count_legacy_storage_urls",
+     "current_tenant_id",
+     "find_approval_rule",
+     "generate_sequential_number",
+     "get_compras_dashboard_metrics",
+     "get_cost_center_performance_report",
+     "get_effective_approver",
+     "get_fornecedores_kpis",
+     "get_pagamentos_kpis",
+     "get_pedidos_kpis",
+     "get_solicitacoes_kpis",
+     "has_role",
+     "is_account_locked",
+     "log_login_attempt",
+     "record_failed_login",
+     "resolve_alert"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "components",
+    "components/accessibility",
+    "components/admin",
+    "components/animations",
+    "components/atoms",
+    "components/auditoria",
+    "components/compras",
+    "components/feedback",
+    "components/fornecedores",
+    "components/licitacoes",
+    "components/mobile",
+    "components/molecules",
+    "components/navigation",
+    "components/notifications",
+    "components/onboarding",
+    "components/organisms",
+    "components/pagamentos",
+    "components/pedidos",
+    "components/security",
+    "components/settings",
+    "components/ui",
+    "features/aprovacoes",
+    "features/auth",
+    "features/cotacoes",
+    "features/empresas",
+    "features/layout",
+    "features/pedidos",
+    "features/solicitacoes",
+    "hooks",
+    "pages",
+    "pages/acompanhamento",
+    "pages/admin",
+    "pages/admin-telemetria",
+    "pages/aprovacoes",
+    "pages/auditoria",
+    "pages/auth",
+    "pages/buyer",
+    "pages/catalogo-produtos",
+    "pages/catalogo-spot",
+    "pages/catalogo-xbz",
+    "pages/compliance",
+    "pages/configuracoes",
+    "pages/contratos",
+    "pages/cotacao",
+    "pages/dashboard",
+    "pages/devolucoes",
+    "pages/documentos",
+    "pages/estoque",
+    "pages/fornecedores",
+    "pages/gerar-ordem",
+    "pages/historico",
+    "pages/kanban",
+    "pages/licitacoes",
+    "pages/negociacao-ia",
+    "pages/orcamentos",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/perfil",
+    "pages/portal-fornecedor",
+    "pages/qualificacao",
+    "pages/recebimento",
+    "pages/recompra",
+    "pages/relatorio-negociacoes",
+    "pages/relatorios",
+    "pages/solicitacoes",
+    "pages/sourcing",
+    "schemas",
+    "services",
+    "stores"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "hooks",
+    "integrations/supabase",
+    "pages/acompanhamento",
+    "pages/aprovacoes",
+    "pages/catalogo-produtos",
+    "pages/contratos",
+    "pages/cotacao",
+    "pages/dashboard",
+    "pages/devolucoes",
+    "pages/estoque",
+    "pages/fornecedores",
+    "pages/gerar-ordem",
+    "pages/historico",
+    "pages/kanban",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/relatorios",
+    "pages/solicitacoes",
+    "types"
+   ],
+   "pacotes_externos": [
+    "@supabase/supabase-js",
+    "@tanstack/query-sync-storage-persister",
+    "@tanstack/react-query",
+    "clsx",
+    "date-fns",
+    "dompurify",
+    "jspdf",
+    "jspdf-autotable",
+    "sonner",
+    "tailwind-merge"
+   ]
+  },
+  {
+   "modulo": "lib/__tests__",
+   "arquivos": 0,
+   "testes": 51,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "pages",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 67,
+   "itens_menu": [],
+   "telas": [
+    "/*"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/acompanhamento",
+   "arquivos": 2,
+   "testes": 5,
+   "linhas": 993,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAccountFilters",
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useRealtimeSubscription",
+    "useUndoStore"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "fiscal_documents",
+    "fiscal_events",
+    "fornecedores",
+    "pedidos",
+    "solicitacoes",
+    "user_filter_preferences"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "fiscal_documents",
+     "fiscal_events",
+     "fornecedores",
+     "pedidos",
+     "solicitacoes"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "pages/pedidos",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/compras",
+    "components/organisms",
+    "components/ui",
+    "features/layout",
+    "features/pedidos",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "framer-motion",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/admin",
+   "arquivos": 33,
+   "testes": 24,
+   "linhas": 10497,
+   "itens_menu": [
+    "Câmbio",
+    "Dep. Health",
+    "Documentação",
+    "ERP Sync",
+    "Fiscal",
+    "Log SCIM",
+    "Migração Storage",
+    "PunchOut",
+    "Saúde do Sistema",
+    "Sourcing Pipeline",
+    "SSO / SCIM",
+    "Usuários e Papéis",
+    "Workflows"
+   ],
+   "telas": [
+    "/admin/cambio",
+    "/admin/dependency-health",
+    "/admin/docs",
+    "/admin/erp",
+    "/admin/fiscal",
+    "/admin/health",
+    "/admin/health/alerts/:id",
+    "/admin/punchout",
+    "/admin/scim-log",
+    "/admin/sourcing-pipeline",
+    "/admin/sso",
+    "/admin/storage-migration",
+    "/admin/usuarios",
+    "/admin/workflows"
+   ],
+   "rotas_http": [],
+   "componentes": 23,
+   "hooks_locais": [
+    "useAlterarStatusProjeto",
+    "useAuth",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useEmpresaFilter",
+    "useExcluirEstrategia",
+    "useExcluirSaving",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "usePodeEditarEstrategias",
+    "usePodeGerirPipeline",
+    "useRealtimeSubscription",
+    "useSalvarEstrategia",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSourcingProjects",
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "admin-usuarios",
+    "dependency-health",
+    "erp-credential-encrypt",
+    "erp-sync",
+    "external-db-bridge",
+    "health-dashboard",
+    "maintain-partitions",
+    "migrate-storage-paths",
+    "process-solicitacao-neural",
+    "punchout-encrypt",
+    "punchout-setup",
+    "scim-v2",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "alert_subscriptions",
+    "audit_logs",
+    "categorias",
+    "category_strategies",
+    "creditos_fornecedor",
+    "cron_heartbeats",
+    "currencies",
+    "erp_connections",
+    "erp_sync_log",
+    "exchange_rates",
+    "fiscal_events",
+    "fornecedores",
+    "health_scan_runs",
+    "pagamentos",
+    "pedidos",
+    "profiles",
+    "punchout_catalogs",
+    "punchout_sessions",
+    "qualification_history",
+    "savings_tracker",
+    "scim_provisioning_log",
+    "solicitacoes",
+    "sourcing_projects",
+    "sso_configurations",
+    "supplier_documents",
+    "system_alerts",
+    "user_roles",
+    "user_tenants",
+    "v_system_health_overview",
+    "webhook_events",
+    "workflow_edges",
+    "workflow_instances",
+    "workflow_logs",
+    "workflow_nodes",
+    "workflow_sod_rules",
+    "workflow_templates"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "alerts_mttr_by_type",
+    "alerts_noisy_scanners",
+    "alerts_severity_timeseries",
+    "count_legacy_storage_urls",
+    "current_tenant_id",
+    "fx_convert",
+    "generate_sequential_number",
+    "get_db_health_snapshot",
+    "get_fornecedores_kpis",
+    "resolve_alert"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "sem_papel",
+    "todos"
+   ],
+   "diretos": {
+    "edges": [
+     "admin-usuarios",
+     "dependency-health",
+     "erp-credential-encrypt",
+     "erp-sync",
+     "external-db-bridge",
+     "health-dashboard",
+     "maintain-partitions",
+     "migrate-storage-paths",
+     "process-solicitacao-neural",
+     "punchout-encrypt",
+     "punchout-setup",
+     "scim-v2"
+    ],
+    "tabelas": [
+     "alert_subscriptions",
+     "audit_logs",
+     "cron_heartbeats",
+     "currencies",
+     "erp_connections",
+     "erp_sync_log",
+     "exchange_rates",
+     "fiscal_events",
+     "health_scan_runs",
+     "profiles",
+     "punchout_catalogs",
+     "punchout_sessions",
+     "scim_provisioning_log",
+     "solicitacoes",
+     "sso_configurations",
+     "system_alerts",
+     "user_roles",
+     "v_system_health_overview",
+     "webhook_events",
+     "workflow_edges",
+     "workflow_instances",
+     "workflow_logs",
+     "workflow_nodes",
+     "workflow_sod_rules",
+     "workflow_templates"
+    ],
+    "rpcs": [
+     "admin_scan_runs_sla_status",
+     "alerts_mttr_by_type",
+     "alerts_noisy_scanners",
+     "alerts_severity_timeseries",
+     "count_legacy_storage_urls",
+     "fx_convert",
+     "get_db_health_snapshot",
+     "resolve_alert"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "pages/perfil",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/admin",
+    "components/ui",
+    "features/auth",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@mui/icons-material",
+    "@tanstack/react-query",
+    "date-fns",
+    "framer-motion",
+    "lodash",
+    "lucide-react",
+    "ramda",
+    "react-icons",
+    "react-markdown",
+    "react-router-dom",
+    "recharts",
+    "rxjs",
+    "sonner"
+   ]
+  },
+  {
+   "modulo": "pages/admin-telemetria",
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 472,
+   "itens_menu": [
+    "Telemetria"
+   ],
+   "telas": [
+    "/admin/telemetria"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "system-simulation",
+    "telemetry"
+   ],
+   "tabelas": [
+    "query_telemetry",
+    "system_alerts",
+    "telemetry_logs"
+   ],
+   "rpcs": [
+    "resolve_alert"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [
+     "system-simulation"
+    ],
+    "tabelas": [
+     "query_telemetry"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/admin",
+    "components/ui",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "framer-motion",
+    "jspdf",
+    "jspdf-autotable",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/aprovacoes",
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 501,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useApprovalHistory",
+    "useApprovalNotifications",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useCallbackSemAlcada",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useProdutos",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "categorias",
+    "cost_centers",
+    "cotacoes",
+    "produtos",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_effective_approver",
+    "get_solicitacoes_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/ui",
+    "features/aprovacoes",
+    "features/layout",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/auditoria",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 400,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "run-audit",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "health_scan_runs",
+    "profiles",
+    "security_definer_baseline",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "verificar_integridade_audit_logs"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/auditoria",
+    "components/ui",
+    "features/auth",
+    "lib",
+    "services"
+   ],
+   "pacotes_externos": [
+    "date-fns",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/auth",
+   "arquivos": 3,
+   "testes": 5,
+   "linhas": 872,
+   "itens_menu": [],
+   "telas": [
+    "/auth",
+    "/auth/nova-senha"
+   ],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [
+    "useAccountLockout",
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMFA",
+    "useWebAuthn"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry",
+    "webauthn-authenticate",
+    "webauthn-register"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "mfa_settings",
+    "profiles",
+    "user_roles",
+    "user_tenants",
+    "webauthn_credentials"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "check_login_access",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_email_lockout_status",
+    "get_fornecedores_kpis",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": [
+     "get_email_lockout_status",
+     "log_login_attempt",
+     "record_failed_login"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/layout",
+    "components/security",
+    "components/ui",
+    "features/auth",
+    "features/layout",
+    "hooks",
+    "integrations/lovable",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom",
+    "zod"
+   ]
+  },
+  {
+   "modulo": "pages/buyer",
+   "arquivos": 3,
+   "testes": 1,
+   "linhas": 758,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [
+    "useAuth",
+    "useBuyerAlertsStore",
+    "useBuyerPerformanceData",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "cotacoes",
+    "fornecedores",
+    "pedidos",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/ui",
+    "features/auth",
+    "hooks",
+    "lib",
+    "stores"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "recharts"
+   ]
+  },
+  {
+   "modulo": "pages/catalogo-produtos",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 334,
+   "itens_menu": [
+    "Catálogo"
+   ],
+   "telas": [
+    "/catalogo-produtos"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useProdutoFornecedores",
+    "useProdutos"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "produto_fornecedores",
+    "produtos",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/compras",
+    "components/ui",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-i18next"
+   ]
+  },
+  {
+   "modulo": "pages/catalogo-spot",
+   "arquivos": 8,
+   "testes": 10,
+   "linhas": 1627,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 5,
+   "hooks_locais": [
+    "useCatalogoPim",
+    "useDebouncedValue",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useSpotIntegration",
+    "useSpotProducts",
+    "useSpotSkus",
+    "useSpotStock",
+    "useSpotSyncStatus",
+    "useTriggerSpotSync"
+   ],
+   "hooks_definidos": [
+    "useSpotProducts",
+    "useSpotSkus",
+    "useSpotStock",
+    "useSpotSyncStatus",
+    "useTriggerSpotSync"
+   ],
+   "edges": [
+    "external-db-bridge",
+    "spot-api",
+    "spot-proxy",
+    "telemetry"
+   ],
+   "tabelas": [
+    "spot_api_sync_log",
+    "spot_pedidos"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [
+     "spot-api"
+    ],
+    "tabelas": [
+     "spot_api_sync_log",
+     "spot_pedidos"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/ui",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/catalogo-xbz",
+   "arquivos": 17,
+   "testes": 9,
+   "linhas": 2479,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 11,
+   "hooks_locais": [
+    "useAuth",
+    "useCatalogoPim",
+    "useCooldown",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useXbzCarrinhoLog",
+    "useXbzHistoricoStatus",
+    "useXbzIntegration"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "external-db-bridge",
+    "telemetry",
+    "xbz-proxy"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants",
+    "xbz_carrinho_log",
+    "xbz_pedido_status_history",
+    "xbz_pedidos"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "xbz_pedidos"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "hooks",
+    "pages/dev",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/compliance",
+   "arquivos": 4,
+   "testes": 2,
+   "linhas": 744,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "budget_audit_logs",
+    "fornecedores",
+    "penalty_escalation_config",
+    "profiles",
+    "supplier_bonifications",
+    "supplier_compliance_summary",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "budget_audit_logs",
+     "penalty_escalation_config",
+     "supplier_compliance_summary"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/ui",
+    "features/auth",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/configuracoes",
+   "arquivos": 2,
+   "testes": 3,
+   "linhas": 538,
+   "itens_menu": [
+    "Centros de Custo"
+   ],
+   "telas": [
+    "/configuracoes-centro-custo"
+   ],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useCallbackSemAlcada",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePageTransition",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "budget_transactions",
+    "cost_centers",
+    "cotacoes",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_effective_approver",
+    "get_solicitacoes_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "budget_transactions",
+     "cost_centers",
+     "profiles"
+    ],
+    "rpcs": [
+     "check_budget_availability"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "features/layout",
+    "features/solicitacoes",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/contratos",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 313,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "generate-contract-pdf",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "contract_documents",
+    "contract_history",
+    "contract_items",
+    "contract_penalties",
+    "contracts",
+    "fornecedores",
+    "order_contracts",
+    "pagamentos",
+    "profiles",
+    "signature_records",
+    "signature_requests",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "assinar_documento",
+    "current_tenant_id"
+   ],
+   "buckets": [
+    "documentos"
+   ],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "contracts"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/compras",
+    "components/organisms",
+    "components/ui",
+    "features/layout",
+    "integrations/supabase",
+    "lib",
+    "types"
+   ],
+   "pacotes_externos": [
+    "date-fns",
+    "framer-motion",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/cotacao",
+   "arquivos": 4,
+   "testes": 8,
+   "linhas": 1338,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useCallbackSemAlcada",
+    "useCotacoes",
+    "useCotacoesComPedido",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "usePriceHistoryAnalysis",
+    "useRealtimeSubscription",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "ai-supplier-suggestion",
+    "cotacao-followup-request",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "cost_centers",
+    "cotacoes",
+    "creditos_fornecedor",
+    "fornecedores",
+    "pagamentos",
+    "pedidos",
+    "profiles",
+    "qualification_history",
+    "solicitacoes",
+    "supplier_documents",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_solicitacoes_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [
+     "cotacao-followup-request"
+    ],
+    "tabelas": [
+     "cotacoes"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/compras",
+    "components/organisms",
+    "components/ui",
+    "features/auth",
+    "features/cotacoes",
+    "features/layout",
+    "features/solicitacoes",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react",
+    "react-markdown",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/dashboard",
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 454,
+   "itens_menu": [
+    "Início",
+    "Dashboard"
+   ],
+   "telas": [
+    "/compras"
+   ],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAccountFilters",
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useCallbackSemAlcada",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useClearFiltersFlow",
+    "useDashboardFilters",
+    "useDashboardKPIs",
+    "useDashboardLayoutStore",
+    "useDeliveryEvents",
+    "useEmpresaFilter",
+    "useExcluirEstrategia",
+    "useExecutiveDashboardData",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useHapticFeedback",
+    "useIsMobile",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useLongPress",
+    "useMonthStats",
+    "useOnboardingTour",
+    "usePodeEditarEstrategias",
+    "usePriceVariance",
+    "usePullToRefresh",
+    "useRealtimeSubscription",
+    "useRenderProfiler",
+    "useSLASettings",
+    "useSalvarEstrategia",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useSwipeGesture",
+    "useToast",
+    "useUndoStore",
+    "useUpcomingDeliveries",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "ai-demand-prediction",
+    "escalate-solicitacao",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "categorias",
+    "category_strategies",
+    "cost_centers",
+    "cotacoes",
+    "dashboard_filter_favorites",
+    "dashboard_layouts",
+    "fornecedores",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "pagamentos",
+    "pedido_itens",
+    "pedidos",
+    "profiles",
+    "solicitacoes",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_projects",
+    "sourcing_responses",
+    "supplier_documents",
+    "tenants",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_compras_sla_metrics",
+    "get_dashboard_kpis",
+    "get_effective_approver",
+    "get_solicitacoes_compradores",
+    "get_solicitacoes_kpis",
+    "set_savings_goal"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "button"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "categorias",
+     "fornecedores"
+    ],
+    "rpcs": [
+     "get_solicitacoes_compradores"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/compras",
+    "components/onboarding",
+    "components/ui",
+    "features/layout",
+    "hooks",
+    "integrations/supabase",
+    "lib",
+    "stores"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "framer-motion",
+    "lucide-react",
+    "react-i18next",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/dev",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 81,
+   "itens_menu": [],
+   "telas": [
+    "/__dev/xbz-network-panel"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useXbzIntegration"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry",
+    "xbz-proxy"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "hooks",
+    "pages/catalogo-xbz"
+   ],
+   "pacotes_externos": [
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/devolucoes",
+   "arquivos": 4,
+   "testes": 3,
+   "linhas": 744,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [
+    "useAuth",
+    "useCreditosFornecedor",
+    "useDevolucoes",
+    "useDevolucoesKPIs",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useRealtimeSubscription"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "creditos_fornecedor",
+    "devolucao_itens",
+    "devolucoes",
+    "estoque",
+    "estoque_movimentacoes",
+    "fornecedores",
+    "pagamentos",
+    "pedido_itens",
+    "pedidos",
+    "profiles",
+    "qualification_history",
+    "supplier_documents",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number",
+    "get_fornecedores_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "estoque",
+     "pedido_itens"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "pages/pedidos",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/ui",
+    "features/layout",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/documentos",
+   "arquivos": 4,
+   "testes": 5,
+   "linhas": 784,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "process-invoice-idp",
+    "telemetry"
+   ],
+   "tabelas": [
+    "fiscal_documents",
+    "fornecedores",
+    "pedidos"
+   ],
+   "rpcs": [],
+   "buckets": [
+    "fiscal-documents"
+   ],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [
+     "process-invoice-idp"
+    ],
+    "tabelas": [
+     "fiscal_documents",
+     "fornecedores",
+     "pedidos"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/documentos",
+    "features/layout",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/estoque",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 518,
+   "itens_menu": [
+    "Estoque"
+   ],
+   "telas": [
+    "/estoque"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useEstoque",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMovimentacoesEstoque",
+    "useProdutos"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "estoque",
+    "estoque_movimentacoes",
+    "produtos",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/fornecedores",
+   "arquivos": 3,
+   "testes": 1,
+   "linhas": 634,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAuth",
+    "useCategorias",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFornecedorCategoriaIds",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useHapticFeedback",
+    "useIsMobile",
+    "useLongPress",
+    "usePullToRefresh",
+    "useRealtimeSubscription",
+    "useSLASettings",
+    "useSalvarFornecedorCategorias",
+    "useSupplierScorecardData",
+    "useSwipeGesture",
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "ai-supplier-risk",
+    "ai-supplier-suggestion",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "categorias",
+    "cotacoes",
+    "creditos_fornecedor",
+    "devolucoes",
+    "fornecedor_categorias",
+    "fornecedores",
+    "pagamentos",
+    "pedidos",
+    "produto_fornecedores",
+    "produtos",
+    "profiles",
+    "qualification_history",
+    "solicitacoes",
+    "supplier_documents",
+    "supplier_qualification_scores",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number",
+    "get_fornecedores_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/compras",
+    "components/fornecedores",
+    "components/organisms",
+    "components/ui",
+    "features/layout",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/gerar-ordem",
+   "arquivos": 2,
+   "testes": 4,
+   "linhas": 1063,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useCatalogoPim",
+    "useCotacoes",
+    "useCotacoesComPedido",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePedidos",
+    "usePedidosKPIs",
+    "useRealtimeSubscription",
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "external-db-bridge",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "cotacoes",
+    "fornecedores",
+    "pedido_itens",
+    "pedidos",
+    "profiles",
+    "receiving_checklists",
+    "solicitacoes",
+    "tenants",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number",
+    "get_pedidos_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "fornecedores",
+     "pedidos",
+     "solicitacoes",
+     "tenants"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "features/cotacoes",
+    "features/pedidos",
+    "hooks",
+    "integrations/supabase",
+    "lib",
+    "types"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/historico",
+   "arquivos": 8,
+   "testes": 6,
+   "linhas": 1466,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 7,
+   "hooks_locais": [
+    "useAccountFilters",
+    "useAuth",
+    "useClearFiltersFlow",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useGlobalUndo",
+    "useHapticFeedback",
+    "useLongPress",
+    "usePullToRefresh",
+    "usePurchaseHistory",
+    "useSwipeGesture",
+    "useUndoStore",
+    "useUndoableAction"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "cost_centers",
+    "fornecedores",
+    "pedido_itens",
+    "pedidos",
+    "profiles",
+    "solicitacoes",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/ui",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "date-fns",
+    "lucide-react",
+    "react-day-picker",
+    "react-router-dom",
+    "recharts"
+   ]
+  },
+  {
+   "modulo": "pages/kanban",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 233,
+   "itens_menu": [
+    "Kanban"
+   ],
+   "telas": [
+    "/kanban"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_history",
+    "approval_workflows",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "solicitacoes"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/aprovacoes",
+    "features/auth",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/legal",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 134,
+   "itens_menu": [],
+   "telas": [
+    "/privacidade",
+    "/termos"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/licitacoes",
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 612,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAuth",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFlashHighlight",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useRealtimeSubscription",
+    "useSourcingEventDetails",
+    "useSourcingEvents"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "categorias",
+    "creditos_fornecedor",
+    "fornecedores",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "pagamentos",
+    "pedidos",
+    "profiles",
+    "qualification_history",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_responses",
+    "supplier_documents",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number",
+    "get_fornecedores_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/licitacoes",
+    "components/ui",
+    "features/layout",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "date-fns",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/negociacao-ia",
+   "arquivos": 1,
+   "testes": 2,
+   "linhas": 713,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useCotacoes",
+    "useCotacoesComPedido",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useRealtimeSubscription"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "ai-negotiation",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "cotacoes",
+    "fornecedores",
+    "negotiation_analyses",
+    "pedidos",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [
+     "ai-negotiation"
+    ],
+    "tabelas": [
+     "cotacoes",
+     "fornecedores",
+     "negotiation_analyses",
+     "solicitacoes"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/ui",
+    "features/auth",
+    "features/cotacoes",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "framer-motion",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/orcamentos",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 423,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useBudgetManagement",
+    "useCallbackSemAlcada",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePageTransition",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "cost_centers",
+    "cotacoes",
+    "department_budgets",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_solicitacoes_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/layout",
+    "features/solicitacoes",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react",
+    "recharts"
+   ]
+  },
+  {
+   "modulo": "pages/pagamentos",
+   "arquivos": 3,
+   "testes": 6,
+   "linhas": 787,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAuth",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useHapticFeedback",
+    "useIsMobile",
+    "useLongPress",
+    "usePagamentos",
+    "usePagamentosKPIs",
+    "usePullToRefresh",
+    "useRealtimeSubscription",
+    "useSwipeGesture",
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "creditos_fornecedor",
+    "financial_audit_logs",
+    "fiscal_documents",
+    "pagamentos",
+    "payment_history",
+    "pedidos",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "get_pagamentos_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "financial_audit_logs",
+     "profiles"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/organisms",
+    "components/pagamentos",
+    "components/ui",
+    "features/auth",
+    "features/empresas",
+    "features/layout",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "framer-motion",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/pedidos",
+   "arquivos": 4,
+   "testes": 6,
+   "linhas": 1266,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [
+    "useAuth",
+    "useCreditosFornecedor",
+    "useDevolucoes",
+    "useDevolucoesKPIs",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useHapticFeedback",
+    "useIsMobile",
+    "useLongPress",
+    "usePedidos",
+    "usePedidosKPIs",
+    "usePullToRefresh",
+    "useRealtimeSubscription",
+    "useSolicitarPagamento",
+    "useSwipeGesture"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "cost_centers",
+    "cotacoes",
+    "creditos_fornecedor",
+    "devolucao_itens",
+    "devolucoes",
+    "estoque",
+    "estoque_movimentacoes",
+    "fornecedores",
+    "notifications",
+    "pagamentos",
+    "pedido_itens",
+    "pedidos",
+    "profiles",
+    "qualification_history",
+    "receiving_checklists",
+    "solicitacoes",
+    "supplier_documents",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number",
+    "get_fornecedores_kpis",
+    "get_pedidos_kpis"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "buyer"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "cotacoes",
+     "notifications",
+     "pedido_itens"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/compras",
+    "components/organisms",
+    "components/pedidos",
+    "components/ui",
+    "features/empresas",
+    "features/layout",
+    "features/pedidos",
+    "hooks",
+    "integrations/supabase",
+    "lib",
+    "pages/acompanhamento",
+    "pages/devolucoes"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "framer-motion",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/perfil",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 116,
+   "itens_menu": [],
+   "telas": [
+    "/perfil"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "admin-usuarios",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "sem_papel",
+    "todos"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "profiles"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "integrations/supabase",
+    "lib",
+    "pages/admin"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/portal-fornecedor",
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 574,
+   "itens_menu": [
+    "Portal do Fornecedor"
+   ],
+   "telas": [
+    "/portal-fornecedor"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePortalFornecedorData"
+   ],
+   "hooks_definidos": [
+    "usePortalFornecedorData"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "contracts",
+    "cotacoes",
+    "fornecedores",
+    "pedidos",
+    "profiles",
+    "supplier_qualification_scores",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "contracts",
+     "cotacoes",
+     "fornecedores",
+     "pedidos",
+     "supplier_qualification_scores"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/qualificacao",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 377,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePageTransition",
+    "useSupplierQualification"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "fornecedores",
+    "profiles",
+    "qualification_history",
+    "qualification_requirements",
+    "supplier_documents",
+    "supplier_qualification_scores",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/ui",
+    "features/auth",
+    "features/layout",
+    "hooks",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/recebimento",
+   "arquivos": 6,
+   "testes": 5,
+   "linhas": 1662,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 3,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "pedido_itens",
+    "pedidos",
+    "profiles",
+    "receiving_checklists",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "pedido_itens",
+     "pedidos",
+     "receiving_checklists"
+    ],
+    "rpcs": [
+     "generate_sequential_number"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "date-fns",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/recompra",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 341,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useCatalogoPim",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "external-db-bridge",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "fornecedores",
+    "pedido_itens",
+    "profiles",
+    "repurchase_suggestions",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "fornecedores",
+     "pedido_itens",
+     "repurchase_suggestions"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/relatorio-negociacoes",
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 734,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useBuyerPerformanceData",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useRelatorioNegociacoes"
+   ],
+   "hooks_definidos": [
+    "useRelatorioNegociacoes"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "cotacoes",
+    "fornecedores",
+    "pedidos",
+    "produtos",
+    "profiles",
+    "solicitacoes",
+    "tenants",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "set_savings_goal"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "categorias",
+     "cotacoes",
+     "fornecedores",
+     "produtos",
+     "profiles",
+     "solicitacoes"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/organisms",
+    "components/ui",
+    "features/auth",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react",
+    "recharts"
+   ]
+  },
+  {
+   "modulo": "pages/relatorios",
+   "arquivos": 2,
+   "testes": 0,
+   "linhas": 628,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useAuth",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useExcluirEstrategia",
+    "useExecutiveDashboardData",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useKPITargetsStore",
+    "usePodeEditarEstrategias",
+    "useSalvarEstrategia",
+    "useSupplierSlaData",
+    "useToast"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "ai-demand-prediction",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "category_strategies",
+    "fornecedores",
+    "pedido_itens",
+    "pedidos",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "get_cost_center_performance_report"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "button"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "fornecedores",
+     "pedidos",
+     "solicitacoes"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/compras",
+    "components/organisms",
+    "components/ui",
+    "features/layout",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "framer-motion",
+    "lucide-react",
+    "react-router-dom",
+    "recharts"
+   ]
+  },
+  {
+   "modulo": "pages/seguranca",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 376,
+   "itens_menu": [],
+   "telas": [
+    "/seguranca"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAccountLockouts",
+    "useAllTourPreferences",
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useGeoRestriction",
+    "useMFA",
+    "usePasswordResetRequests",
+    "usePermissions",
+    "useRealPushNotifications",
+    "useSecurityLogs",
+    "useToast",
+    "useWebAuthn"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "check-sla-alerts",
+    "telemetry",
+    "webauthn-authenticate",
+    "webauthn-register"
+   ],
+   "tabelas": [
+    "account_lockouts",
+    "active_sessions",
+    "allowed_countries",
+    "blocked_countries",
+    "blocked_ips",
+    "geo_access_logs",
+    "geo_settings",
+    "health_scan_runs",
+    "ip_whitelist",
+    "login_attempts",
+    "mfa_settings",
+    "notification_preferences",
+    "notifications",
+    "password_reset_requests",
+    "permissions",
+    "profiles",
+    "push_subscriptions",
+    "rate_limit_logs",
+    "role_permissions",
+    "secret_rotation_schedule",
+    "security_logs",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences",
+    "webauthn_credentials"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "check_login_access",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_my_permissions",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/notifications",
+    "components/security",
+    "components/settings",
+    "components/ui",
+    "features/auth",
+    "hooks"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "pages/solicitacoes",
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 787,
+   "itens_menu": [
+    "Solicitações"
+   ],
+   "telas": [
+    "/solicitacoes"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAccountFilters",
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useAutoImageCompression",
+    "useCallbackSemAlcada",
+    "useCatalogoPim",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFluxosAprovacao",
+    "useHapticFeedback",
+    "useImageCompression",
+    "useIsMobile",
+    "useLongPress",
+    "useNomesDeGestor",
+    "usePersonalizacoesDoProduto",
+    "usePessoasDaEmpresa",
+    "useProdutos",
+    "usePullToRefresh",
+    "useRealtimeSubscription",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useSwipeGesture",
+    "useUndoStore",
+    "useUnsavedChangesWarning",
+    "useWorkflowDLQ"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "external-db-bridge",
+    "process-solicitacao-neural",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "categorias",
+    "cost_centers",
+    "cotacoes",
+    "produtos",
+    "profiles",
+    "solicitacoes",
+    "sourcing_projects",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_effective_approver",
+    "get_solicitacoes_kpis"
+   ],
+   "buckets": [
+    "documentos"
+   ],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "lib",
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/atoms",
+    "components/compras",
+    "components/organisms",
+    "components/ui",
+    "features/auth",
+    "features/empresas",
+    "features/layout",
+    "features/solicitacoes",
+    "hooks",
+    "lib",
+    "types"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "pages/sourcing",
+   "arquivos": 5,
+   "testes": 4,
+   "linhas": 2233,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 5,
+   "hooks_locais": [
+    "useAuctionBids",
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useSourcingWorkflow"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "auction_bids",
+    "categorias",
+    "fornecedor_categorias",
+    "fornecedores",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "profiles",
+    "sourcing_awards",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_response_items",
+    "sourcing_responses",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "categorias",
+     "fornecedor_categorias",
+     "fornecedores",
+     "sourcing_event_criteria",
+     "sourcing_event_lots",
+     "sourcing_events",
+     "sourcing_invitations"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "date-fns",
+    "lucide-react",
+    "react-router-dom",
+    "recharts"
+   ]
+  },
+  {
+   "modulo": "routes",
+   "arquivos": 2,
+   "testes": 0,
+   "linhas": 278,
+   "itens_menu": [
+    "Fornec.",
+    "Aprovações",
+    "Auditoria",
+    "Compradores",
+    "Negociações",
+    "Relatórios",
+    "Compliance",
+    "Contratos",
+    "Docs Fiscais",
+    "Licitações",
+    "Orçamentos",
+    "Pagamentos",
+    "Sourcing (RFx)",
+    "Cadastros",
+    "Histórico",
+    "Performance",
+    "Qualificação",
+    "SPOT / Stricker",
+    "XBZ Brindes",
+    "Acompanhamento",
+    "Cotações",
+    "Devoluções",
+    "Negociação IA",
+    "Pedidos",
+    "Recebimento",
+    "Recompra",
+    "Executivo"
+   ],
+   "telas": [
+    "/acompanhamento",
+    "/aprovacoes",
+    "/auditoria",
+    "/buyer-performance",
+    "/catalogo-spot",
+    "/catalogo-xbz",
+    "/compliance",
+    "/contratos",
+    "/cotacao",
+    "/cotacao/:id",
+    "/dashboard-executivo",
+    "/devolucoes",
+    "/documentos-fiscais",
+    "/fornecedores",
+    "/gerar-ordem",
+    "/historico-compras",
+    "/licitacoes",
+    "/negociacao-ia",
+    "/orcamentos",
+    "/pagamentos",
+    "/pedidos",
+    "/qualificacao-fornecedores",
+    "/recebimento",
+    "/recompra-inteligente",
+    "/relatorios",
+    "/relatorios/negociacoes",
+    "/sourcing",
+    "/sourcing/:id",
+    "/sourcing/:id/auction",
+    "/sourcing/novo",
+    "/supplier-performance"
+   ],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAccessibility",
+    "useAccountFilters",
+    "useAccountLockout",
+    "useAccountLockouts",
+    "useAllTourPreferences",
+    "useAlterarStatusProjeto",
+    "useApprovalHistory",
+    "useApprovalNotifications",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuctionBids",
+    "useAuth",
+    "useAutoImageCompression",
+    "useBudgetManagement",
+    "useBuyerAlertsStore",
+    "useBuyerPerformanceData",
+    "useCallbackSemAlcada",
+    "useCatalogoPim",
+    "useCategorias",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useCelebration",
+    "useClearFiltersFlow",
+    "useCommandPalette",
+    "useContactNotes",
+    "useCooldown",
+    "useCotacoes",
+    "useCotacoesComPedido",
+    "useCreditosFornecedor",
+    "useCriticalAlertsBadge",
+    "useDashboardFilters",
+    "useDashboardKPIs",
+    "useDashboardLayoutStore",
+    "useDebouncedValue",
+    "useDeliveryEvents",
+    "useDevolucoes",
+    "useDevolucoesKPIs",
+    "useEmpresaFilter",
+    "useEstoque",
+    "useExcluirEstrategia",
+    "useExcluirSaving",
+    "useExecutiveDashboardData",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFlashHighlight",
+    "useFluxosAprovacao",
+    "useFornecedorCategoriaIds",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useGeoRestriction",
+    "useGlobalUndo",
+    "useGuidedBuying",
+    "useHapticFeedback",
+    "useImageCompression",
+    "useIsMobile",
+    "useKPITargetsStore",
+    "useKeyboardShortcuts",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useLongPress",
+    "useMFA",
+    "useMonthStats",
+    "useMovimentacoesEstoque",
+    "useNavigation",
+    "useNomesDeGestor",
+    "useOfflineSync",
+    "useOnboardingTour",
+    "usePagamentos",
+    "usePagamentosKPIs",
+    "usePageTransition",
+    "usePasswordResetRequests",
+    "usePedidos",
+    "usePedidosKPIs",
+    "usePerformanceMonitor",
+    "usePermissions",
+    "usePersonalizacoesDoProduto",
+    "usePessoasDaEmpresa",
+    "usePodeEditarEstrategias",
+    "usePodeGerirPipeline",
+    "usePortalFornecedorData",
+    "usePrefetch",
+    "usePriceHistoryAnalysis",
+    "usePriceVariance",
+    "useProdutoFornecedores",
+    "useProdutos",
+    "usePullToRefresh",
+    "usePurchaseHistory",
+    "useRealPushNotifications",
+    "useRealtimeSubscription",
+    "useRecentlyViewed",
+    "useRelatorioNegociacoes",
+    "useRenderProfiler",
+    "useSLASettings",
+    "useSalvarEstrategia",
+    "useSalvarFornecedorCategorias",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useScrollRestoration",
+    "useSecurityLogs",
+    "useSessionIdleTimeout",
+    "useSidebarBadges",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useSolicitarPagamento",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useSourcingProjects",
+    "useSourcingWorkflow",
+    "useSpotIntegration",
+    "useSpotProducts",
+    "useSpotSkus",
+    "useSpotStock",
+    "useSpotSyncStatus",
+    "useSupplierQualification",
+    "useSupplierScorecardData",
+    "useSupplierSlaConfig",
+    "useSupplierSlaData",
+    "useSwipeGesture",
+    "useToast",
+    "useTrackPageView",
+    "useTriggerCelebration",
+    "useTriggerSpotSync",
+    "useUndoStore",
+    "useUndoToast",
+    "useUndoableAction",
+    "useUnsavedChangesWarning",
+    "useUpcomingDeliveries",
+    "useWebAuthn",
+    "useWorkflowDLQ",
+    "useXbzCarrinhoLog",
+    "useXbzHistoricoStatus",
+    "useXbzIntegration"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "admin-usuarios",
+    "ai-demand-prediction",
+    "ai-negotiation",
+    "ai-supplier-risk",
+    "ai-supplier-suggestion",
+    "check-sla-alerts",
+    "cotacao-followup-request",
+    "dependency-health",
+    "erp-credential-encrypt",
+    "erp-sync",
+    "escalate-solicitacao",
+    "external-db-bridge",
+    "generate-contract-pdf",
+    "guided-buying-ai",
+    "health-dashboard",
+    "maintain-partitions",
+    "migrate-storage-paths",
+    "process-invoice-idp",
+    "process-solicitacao-neural",
+    "punchout-encrypt",
+    "punchout-setup",
+    "run-audit",
+    "scim-v2",
+    "spot-api",
+    "spot-proxy",
+    "system-simulation",
+    "telemetry",
+    "webauthn-authenticate",
+    "webauthn-register",
+    "xbz-proxy"
+   ],
+   "tabelas": [
+    "account_lockouts",
+    "active_sessions",
+    "alert_subscriptions",
+    "allowed_countries",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "auction_bids",
+    "audit_logs",
+    "blocked_countries",
+    "blocked_ips",
+    "budget_audit_logs",
+    "budget_transactions",
+    "categorias",
+    "category_strategies",
+    "contact_notes",
+    "contract_documents",
+    "contract_history",
+    "contract_items",
+    "contract_penalties",
+    "contracts",
+    "cost_centers",
+    "cotacoes",
+    "creditos_fornecedor",
+    "cron_heartbeats",
+    "currencies",
+    "dashboard_filter_favorites",
+    "dashboard_layouts",
+    "department_budgets",
+    "devolucao_itens",
+    "devolucoes",
+    "erp_connections",
+    "erp_sync_log",
+    "estoque",
+    "estoque_movimentacoes",
+    "exchange_rates",
+    "financial_audit_logs",
+    "fiscal_documents",
+    "fiscal_events",
+    "fornecedor_categorias",
+    "fornecedores",
+    "geo_access_logs",
+    "geo_settings",
+    "health_scan_runs",
+    "ip_whitelist",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "login_attempts",
+    "mfa_settings",
+    "negotiation_analyses",
+    "notification_preferences",
+    "notifications",
+    "order_contracts",
+    "pagamentos",
+    "password_reset_requests",
+    "payment_history",
+    "pedido_itens",
+    "pedidos",
+    "penalty_escalation_config",
+    "permissions",
+    "produto_fornecedores",
+    "produtos",
+    "profiles",
+    "punchout_catalogs",
+    "punchout_sessions",
+    "push_subscriptions",
+    "qualification_history",
+    "qualification_requirements",
+    "query_telemetry",
+    "rate_limit_logs",
+    "receiving_checklists",
+    "repurchase_suggestions",
+    "role_permissions",
+    "savings_tracker",
+    "scim_provisioning_log",
+    "secret_rotation_schedule",
+    "security_definer_baseline",
+    "security_logs",
+    "signature_records",
+    "signature_requests",
+    "solicitacoes",
+    "sourcing_awards",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_projects",
+    "sourcing_response_items",
+    "sourcing_responses",
+    "spot_api_sync_log",
+    "spot_pedidos",
+    "sso_configurations",
+    "supplier_bonifications",
+    "supplier_compliance_summary",
+    "supplier_documents",
+    "supplier_qualification_scores",
+    "system_alerts",
+    "telemetry_logs",
+    "tenants",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences",
+    "v_system_health_overview",
+    "webauthn_credentials",
+    "webhook_events",
+    "workflow_edges",
+    "workflow_instances",
+    "workflow_logs",
+    "workflow_nodes",
+    "workflow_sod_rules",
+    "workflow_templates",
+    "xbz_carrinho_log",
+    "xbz_pedido_status_history",
+    "xbz_pedidos"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "alerts_mttr_by_type",
+    "alerts_noisy_scanners",
+    "alerts_severity_timeseries",
+    "assinar_documento",
+    "check_budget_availability",
+    "check_login_access",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
+    "current_tenant_id",
+    "find_approval_rule",
+    "fx_convert",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_compras_sla_metrics",
+    "get_cost_center_performance_report",
+    "get_dashboard_kpis",
+    "get_db_health_snapshot",
+    "get_effective_approver",
+    "get_email_lockout_status",
+    "get_fornecedores_kpis",
+    "get_my_permissions",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_compradores",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert",
+    "set_savings_goal",
+    "verificar_integridade_audit_logs"
+   ],
+   "buckets": [
+    "documentos",
+    "fiscal-documents"
+   ],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_VAPID_PUBLIC_KEY"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "assistant",
+    "button",
+    "buyer",
+    "sem_papel",
+    "todos",
+    "user"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "features/layout"
+   ],
+   "depende_de_modulos": [
+    "components/compras",
+    "components/navigation",
+    "features/auth",
+    "features/layout",
+    "pages",
+    "pages/acompanhamento",
+    "pages/admin",
+    "pages/admin-telemetria",
+    "pages/aprovacoes",
+    "pages/auditoria",
+    "pages/auth",
+    "pages/buyer",
+    "pages/catalogo-produtos",
+    "pages/catalogo-spot",
+    "pages/catalogo-xbz",
+    "pages/compliance",
+    "pages/configuracoes",
+    "pages/contratos",
+    "pages/cotacao",
+    "pages/dashboard",
+    "pages/dev",
+    "pages/devolucoes",
+    "pages/documentos",
+    "pages/estoque",
+    "pages/fornecedores",
+    "pages/gerar-ordem",
+    "pages/historico",
+    "pages/kanban",
+    "pages/legal",
+    "pages/licitacoes",
+    "pages/negociacao-ia",
+    "pages/orcamentos",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/perfil",
+    "pages/portal-fornecedor",
+    "pages/qualificacao",
+    "pages/recebimento",
+    "pages/recompra",
+    "pages/relatorio-negociacoes",
+    "pages/relatorios",
+    "pages/seguranca",
+    "pages/solicitacoes",
+    "pages/sourcing"
+   ],
+   "pacotes_externos": [
+    "react-router-dom"
+   ]
+  },
+  {
+   "modulo": "schemas",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 26,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/compras"
+   ],
+   "depende_de_modulos": [
+    "lib"
+   ],
+   "pacotes_externos": [
+    "zod"
+   ]
+  },
+  {
+   "modulo": "schemas/__tests__",
+   "arquivos": 0,
+   "testes": 1,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "services",
+   "arquivos": 3,
+   "testes": 0,
+   "linhas": 302,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "run-audit",
+    "telemetry"
+   ],
+   "tabelas": [
+    "audit_logs"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [
+     "run-audit"
+    ],
+    "tabelas": [
+     "audit_logs"
+    ],
+    "rpcs": [
+     "current_tenant_id"
+    ]
+   },
+   "importado_por_outros_modulos": [
+    "components/auditoria",
+    "features/cotacoes",
+    "features/pedidos",
+    "features/solicitacoes",
+    "hooks",
+    "pages/auditoria"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "sonner"
+   ]
+  },
+  {
+   "modulo": "services/__tests__",
+   "arquivos": 0,
+   "testes": 2,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "stores",
+   "arquivos": 5,
+   "testes": 0,
+   "linhas": 807,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [
+    "useBuyerAlertsStore",
+    "useDashboardLayoutStore",
+    "useKPITargetsStore",
+    "useSLASettings",
+    "useUndoStore"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "dashboard_layouts",
+    "profiles"
+   ],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "dashboard_layouts",
+     "profiles"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/compras",
+    "features/layout",
+    "hooks",
+    "pages/buyer",
+    "pages/dashboard"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "zustand"
+   ]
+  },
+  {
+   "modulo": "stores/__tests__",
+   "arquivos": 0,
+   "testes": 5,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "test",
+   "arquivos": 0,
+   "testes": 1,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "tests",
+   "arquivos": 0,
+   "testes": 12,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "types",
+   "arquivos": 2,
+   "testes": 0,
+   "linhas": 222,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/compras",
+    "lib",
+    "pages/contratos",
+    "pages/gerar-ordem",
+    "pages/solicitacoes"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
+  },
+  {
+   "modulo": "types/__tests__",
+   "arquivos": 0,
+   "testes": 1,
+   "linhas": 0,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  }
+ ]
+}

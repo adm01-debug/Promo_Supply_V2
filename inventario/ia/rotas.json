@@ -1,0 +1,3285 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "resumo": {
+  "urls": 63,
+  "rotas_http_backend": 0,
+  "vistas_por_id": 0,
+  "itens_menu": 51,
+  "lazy": 84
+ },
+ "urls": [
+  {
+   "protegida": true,
+   "wrappers": [
+    "Navigate"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "redirect",
+   "caminho": "/",
+   "componente": null,
+   "arquivo": null,
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": "/compras",
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 0
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/__dev/visual-comparador",
+   "componente": "VisualComparadorChartsHarness",
+   "arquivo": "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useMemo",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 13
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/__dev/xbz-network-panel",
+   "componente": "XbzNetworkPanelHarness",
+   "arquivo": "src/pages/dev/XbzNetworkPanelHarness.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useRef",
+    "useSearchParams",
+    "useState",
+    "useXbzIntegration"
+   ],
+   "hooks_locais": [
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useXbzIntegration"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "telemetry",
+    "xbz-proxy"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 16
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/*",
+   "componente": "NotFound",
+   "arquivo": "src/pages/NotFound.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useLocation"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 7
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Acompanhamento"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/acompanhamento",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/cambio",
+   "componente": "CambioCotacoes",
+   "arquivo": "src/pages/admin/CambioCotacoes.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useQuery",
+    "useQueryClient",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "currencies",
+    "exchange_rates"
+   ],
+   "rpcs": [
+    "fx_convert"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 15
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/dependency-health",
+   "componente": "DependencyHealth",
+   "arquivo": "src/pages/admin/DependencyHealth.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState",
+    "useToast"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useToast"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "dependency-health",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 31
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/docs",
+   "componente": "DeveloperDocs",
+   "arquivo": "src/pages/admin/DeveloperDocs.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "solicitacoes"
+   ],
+   "rpcs": [],
+   "edges": [
+    "external-db-bridge",
+    "process-solicitacao-neural",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 10
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/erp",
+   "componente": "ERPConnections",
+   "arquivo": "src/pages/admin/ERPConnections.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "erp_connections",
+    "erp_sync_log",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "erp-credential-encrypt",
+    "erp-sync",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 32
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/fiscal",
+   "componente": "FiscalDashboard",
+   "arquivo": "src/pages/admin/FiscalDashboard.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useMemo",
+    "useQuery"
+   ],
+   "hooks_locais": [],
+   "tabelas": [
+    "fiscal_events"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 6
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/health",
+   "componente": "HealthDashboard",
+   "arquivo": "src/pages/admin/HealthDashboard.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "alert_subscriptions",
+    "cron_heartbeats",
+    "health_scan_runs",
+    "profiles",
+    "system_alerts",
+    "user_roles",
+    "user_tenants",
+    "v_system_health_overview",
+    "webhook_events"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "alerts_mttr_by_type",
+    "alerts_noisy_scanners",
+    "alerts_severity_timeseries",
+    "current_tenant_id",
+    "get_db_health_snapshot",
+    "resolve_alert"
+   ],
+   "edges": [
+    "maintain-partitions",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 38
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/health/alerts/:id",
+   "componente": "AlertDetail",
+   "arquivo": "src/pages/admin/AlertDetail.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useNavigate",
+    "useQuery"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "health-dashboard"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 9
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/punchout",
+   "componente": "PunchOutCatalogs",
+   "arquivo": "src/pages/admin/PunchOutCatalogs.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useMemo",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeSubscription",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFornecedores",
+    "useFornecedoresKPIs",
+    "useRealtimeSubscription"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "creditos_fornecedor",
+    "fornecedores",
+    "pagamentos",
+    "pedidos",
+    "profiles",
+    "punchout_catalogs",
+    "punchout_sessions",
+    "qualification_history",
+    "supplier_documents",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number",
+    "get_fornecedores_kpis"
+   ],
+   "edges": [
+    "punchout-encrypt",
+    "punchout-setup",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 39
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/scim-log",
+   "componente": "ScimProvisioningLog",
+   "arquivo": "src/pages/admin/ScimProvisioningLog.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useQuery",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "scim_provisioning_log",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 24
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/sourcing-pipeline",
+   "componente": "SourcingPipeline",
+   "arquivo": "src/pages/admin/SourcingPipeline.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAlterarStatusProjeto",
+    "useAuth",
+    "useCallback",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useContext",
+    "useEffect",
+    "useExcluirEstrategia",
+    "useExcluirSaving",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useInvalidarPipeline",
+    "useMemo",
+    "useMutation",
+    "usePodeEditarEstrategias",
+    "usePodeGerirPipeline",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useSalvarEstrategia",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSourcingProjects",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAlterarStatusProjeto",
+    "useAuth",
+    "useCategoriasAtivas",
+    "useCategoryStrategies",
+    "useExcluirEstrategia",
+    "useExcluirSaving",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePodeEditarEstrategias",
+    "usePodeGerirPipeline",
+    "useSalvarEstrategia",
+    "useSalvarProjeto",
+    "useSalvarSaving",
+    "useSavingsTracker",
+    "useSourcingProjects"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "category_strategies",
+    "profiles",
+    "savings_tracker",
+    "sourcing_projects",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 32
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/sso",
+   "componente": "SSOConfig",
+   "arquivo": "src/pages/admin/SSOConfig.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "sso_configurations",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "scim-v2",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 25
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/storage-migration",
+   "componente": "StorageMigration",
+   "arquivo": "src/pages/admin/StorageMigration.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useQuery",
+    "useQueryClient",
+    "useState",
+    "useToast"
+   ],
+   "hooks_locais": [
+    "useToast"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "count_legacy_storage_urls"
+   ],
+   "edges": [
+    "migrate-storage-paths"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 10
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/telemetria",
+   "componente": "AdminTelemetria",
+   "arquivo": "src/pages/admin-telemetria/AdminTelemetria.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "query_telemetry",
+    "system_alerts",
+    "telemetry_logs"
+   ],
+   "rpcs": [
+    "resolve_alert"
+   ],
+   "edges": [
+    "system-simulation",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 22
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/usuarios",
+   "componente": "Usuarios",
+   "arquivo": "src/pages/admin/Usuarios.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "admin-usuarios",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "sem_papel",
+    "todos"
+   ],
+   "arquivos_puxados": 30
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/workflows",
+   "componente": "WorkflowDesigner",
+   "arquivo": "src/pages/admin/WorkflowAdmin.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "audit_logs",
+    "profiles",
+    "user_roles",
+    "user_tenants",
+    "workflow_edges",
+    "workflow_instances",
+    "workflow_logs",
+    "workflow_nodes",
+    "workflow_sod_rules",
+    "workflow_templates"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 31
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Aprovacoes"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/aprovacoes",
+   "componente": "ROLES_APROVACAO",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Auditoria"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/auditoria",
+   "componente": "ROLES_ADMIN",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/auth",
+   "componente": "Auth",
+   "arquivo": "src/pages/auth/Auth.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAccountLockout",
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useId",
+    "useLocation",
+    "useMFA",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState",
+    "useTheme",
+    "useWebAuthn"
+   ],
+   "hooks_locais": [
+    "useAccountLockout",
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMFA",
+    "useWebAuthn"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "mfa_settings",
+    "profiles",
+    "user_roles",
+    "user_tenants",
+    "webauthn_credentials"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "check_login_access",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_email_lockout_status",
+    "get_fornecedores_kpis",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
+   ],
+   "edges": [
+    "telemetry",
+    "webauthn-authenticate",
+    "webauthn-register"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 31
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/auth/nova-senha",
+   "componente": "NovaSenha",
+   "arquivo": "src/pages/auth/Auth.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAccountLockout",
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useId",
+    "useLocation",
+    "useMFA",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState",
+    "useTheme",
+    "useWebAuthn"
+   ],
+   "hooks_locais": [
+    "useAccountLockout",
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMFA",
+    "useWebAuthn"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "mfa_settings",
+    "profiles",
+    "user_roles",
+    "user_tenants",
+    "webauthn_credentials"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "check_login_access",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_email_lockout_status",
+    "get_fornecedores_kpis",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
+   ],
+   "edges": [
+    "telemetry",
+    "webauthn-authenticate",
+    "webauthn-register"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 31
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "BuyerPerformanceDashboard"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/buyer-performance",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/catalogo-produtos",
+   "componente": "CatalogoProdutos",
+   "arquivo": "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useMotionValue",
+    "useNavigate",
+    "useProdutoFornecedores",
+    "useProdutos",
+    "useQuery",
+    "useRef",
+    "useState",
+    "useTransform",
+    "useTranslation"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useProdutoFornecedores",
+    "useProdutos"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "produto_fornecedores",
+    "produtos",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 31
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "CatalogoSpot"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/catalogo-spot",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "CatalogoXbz"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/catalogo-xbz",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "ComplianceDashboard"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/compliance",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/compras",
+   "componente": "ComprasDashboard",
+   "arquivo": "src/pages/dashboard/ComprasDashboard.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAccountFilters",
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useDashboardKPIs",
+    "useDashboardLayoutStore",
+    "useDeliveryEvents",
+    "useDragControls",
+    "useEffect",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useMemo",
+    "useMonthStats",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeSubscription",
+    "useRef",
+    "useSLASettings",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useState",
+    "useToast",
+    "useTranslation",
+    "useUpcomingDeliveries"
+   ],
+   "hooks_locais": [
+    "useAccountFilters",
+    "useAuth",
+    "useDashboardKPIs",
+    "useDashboardLayoutStore",
+    "useDeliveryEvents",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useLicitacaoLances",
+    "useLicitacaoPropostas",
+    "useLicitacoes",
+    "useMonthStats",
+    "useRealtimeSubscription",
+    "useSLASettings",
+    "useSourcingEventDetails",
+    "useSourcingEvents",
+    "useToast",
+    "useUpcomingDeliveries"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_history",
+    "approval_workflows",
+    "categorias",
+    "cotacoes",
+    "dashboard_filter_favorites",
+    "dashboard_layouts",
+    "fornecedores",
+    "licitacao_lances",
+    "licitacao_propostas",
+    "licitacoes",
+    "pagamentos",
+    "pedido_itens",
+    "pedidos",
+    "profiles",
+    "solicitacoes",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_event_questions",
+    "sourcing_events",
+    "sourcing_invitations",
+    "sourcing_responses",
+    "supplier_documents",
+    "tenants",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_compras_sla_metrics",
+    "get_dashboard_kpis",
+    "get_solicitacoes_compradores",
+    "set_savings_goal"
+   ],
+   "edges": [
+    "ai-demand-prediction",
+    "escalate-solicitacao",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 87
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/configuracoes-centro-custo",
+   "componente": "ConfiguracoesCentroCusto",
+   "arquivo": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useCallback",
+    "useCallbackSemAlcada",
+    "useContext",
+    "useEffect",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useLocation",
+    "useMemo",
+    "usePageTransition",
+    "usePrefersReducedMotion",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useState",
+    "useWorkflowDLQ"
+   ],
+   "hooks_locais": [
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useCallbackSemAlcada",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePageTransition",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useWorkflowDLQ"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "budget_transactions",
+    "cost_centers",
+    "cotacoes",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_effective_approver",
+    "get_solicitacoes_kpis"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 48
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Contratos"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/contratos",
+   "componente": "ROLES_CONTRATO",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Cotacao"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/cotacao",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Cotacao"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/cotacao/:id",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "DashboardExecutivo"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/dashboard-executivo",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Devolucoes"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/devolucoes",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "DocumentosFiscais"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/documentos-fiscais",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/estoque",
+   "componente": "GestaoEstoque",
+   "arquivo": "src/pages/estoque/GestaoEstoque.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useEstoque",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useMotionValue",
+    "useMovimentacoesEstoque",
+    "useMutation",
+    "useNavigate",
+    "useProdutos",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState",
+    "useTransform"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useEstoque",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMovimentacoesEstoque",
+    "useProdutos"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "categorias",
+    "estoque",
+    "estoque_movimentacoes",
+    "produtos",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 31
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Fornecedores"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/fornecedores",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "GerarOrdem"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/gerar-ordem",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "HistoricoCompras"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/historico-compras",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/kanban",
+   "componente": "KanbanWorkflow",
+   "arquivo": "src/pages/kanban/KanbanWorkflow.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_history",
+    "approval_workflows",
+    "profiles",
+    "solicitacoes",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 22
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Licitacoes"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/licitacoes",
+   "componente": "ROLES_LICITACAO",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "NegociacaoIA"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/negociacao-ia",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Orcamentos"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/orcamentos",
+   "componente": "ROLES_ORCAMENTO",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Pagamentos"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/pagamentos",
+   "componente": "ROLES_FINANCEIRO",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Pedidos"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/pedidos",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/perfil",
+   "componente": "MeuPerfil",
+   "arquivo": "src/pages/perfil/MeuPerfil.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useMutation",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "admin-usuarios",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "sem_papel",
+    "todos"
+   ],
+   "arquivos_puxados": 23
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/portal-fornecedor",
+   "componente": "PortalFornecedor",
+   "arquivo": "src/pages/portal-fornecedor/PortalFornecedor.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMemo",
+    "useMotionValue",
+    "useNavigate",
+    "usePortalFornecedorData",
+    "useQuery",
+    "useRef",
+    "useState",
+    "useTransform"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePortalFornecedorData"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "contracts",
+    "cotacoes",
+    "fornecedores",
+    "pedidos",
+    "profiles",
+    "supplier_qualification_scores",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 30
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/privacidade",
+   "componente": "Legal",
+   "arquivo": "src/pages/legal/Legal.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useLocation",
+    "useNavigate"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 0
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "QualificacaoFornecedores"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/qualificacao-fornecedores",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "RecebimentoOffline"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/recebimento",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "RecompraInteligente"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/recompra-inteligente",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Relatorios"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/relatorios",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "RelatorioNegociacoes"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/relatorios/negociacoes",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/seguranca",
+   "componente": "Seguranca",
+   "arquivo": "src/pages/seguranca/Seguranca.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAccountLockouts",
+    "useAllTourPreferences",
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useGeoRestriction",
+    "useMFA",
+    "useMemo",
+    "useMutation",
+    "usePasswordResetRequests",
+    "usePermissions",
+    "useQuery",
+    "useQueryClient",
+    "useRealPushNotifications",
+    "useRef",
+    "useSecurityLogs",
+    "useState",
+    "useToast",
+    "useWebAuthn"
+   ],
+   "hooks_locais": [
+    "useAccountLockouts",
+    "useAllTourPreferences",
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useGeoRestriction",
+    "useMFA",
+    "usePasswordResetRequests",
+    "usePermissions",
+    "useRealPushNotifications",
+    "useSecurityLogs",
+    "useToast",
+    "useWebAuthn"
+   ],
+   "tabelas": [
+    "account_lockouts",
+    "active_sessions",
+    "allowed_countries",
+    "blocked_countries",
+    "blocked_ips",
+    "geo_access_logs",
+    "geo_settings",
+    "health_scan_runs",
+    "ip_whitelist",
+    "login_attempts",
+    "mfa_settings",
+    "notification_preferences",
+    "notifications",
+    "password_reset_requests",
+    "permissions",
+    "profiles",
+    "push_subscriptions",
+    "rate_limit_logs",
+    "role_permissions",
+    "secret_rotation_schedule",
+    "security_logs",
+    "user_roles",
+    "user_tenants",
+    "user_tour_preferences",
+    "webauthn_credentials"
+   ],
+   "rpcs": [
+    "admin_scan_runs_sla_status",
+    "check_budget_availability",
+    "check_login_access",
+    "clear_login_lockout",
+    "count_legacy_storage_urls",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_compras_dashboard_metrics",
+    "get_cost_center_performance_report",
+    "get_effective_approver",
+    "get_fornecedores_kpis",
+    "get_my_permissions",
+    "get_pagamentos_kpis",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis",
+    "has_role",
+    "is_account_locked",
+    "log_login_attempt",
+    "record_failed_login",
+    "resolve_alert"
+   ],
+   "edges": [
+    "check-sla-alerts",
+    "telemetry",
+    "webauthn-authenticate",
+    "webauthn-register"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 66
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ModuleErrorBoundary",
+    "RouteSkeleton"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/solicitacoes",
+   "componente": "Solicitacoes",
+   "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAccountFilters",
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useAutoImageCompression",
+    "useCallback",
+    "useCallbackSemAlcada",
+    "useCatalogoPim",
+    "useContext",
+    "useEffect",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFluxosAprovacao",
+    "useHapticFeedback",
+    "useImageCompression",
+    "useIsMobile",
+    "useLocation",
+    "useLongPress",
+    "useMemo",
+    "useMotionValue",
+    "useNavigate",
+    "useNomesDeGestor",
+    "usePersonalizacoesDoProduto",
+    "usePessoasDaEmpresa",
+    "useProdutos",
+    "usePullToRefresh",
+    "useQuery",
+    "useQueryClient",
+    "useRealtimeSubscription",
+    "useRef",
+    "useSearchParams",
+    "useSensor",
+    "useSensors",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useSortable",
+    "useState",
+    "useSwipeGesture",
+    "useTransform",
+    "useUndoStore",
+    "useUnsavedChangesWarning",
+    "useWorkflowDLQ"
+   ],
+   "hooks_locais": [
+    "useAccountFilters",
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
+    "useAuth",
+    "useAutoImageCompression",
+    "useCallbackSemAlcada",
+    "useCatalogoPim",
+    "useEmpresaFilter",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useFluxosAprovacao",
+    "useHapticFeedback",
+    "useImageCompression",
+    "useIsMobile",
+    "useLongPress",
+    "useNomesDeGestor",
+    "usePersonalizacoesDoProduto",
+    "usePessoasDaEmpresa",
+    "useProdutos",
+    "usePullToRefresh",
+    "useRealtimeSubscription",
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useSwipeGesture",
+    "useUndoStore",
+    "useUnsavedChangesWarning",
+    "useWorkflowDLQ"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
+    "audit_logs",
+    "categorias",
+    "cost_centers",
+    "cotacoes",
+    "produtos",
+    "profiles",
+    "solicitacoes",
+    "sourcing_projects",
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "check_budget_availability",
+    "current_tenant_id",
+    "find_approval_rule",
+    "generate_sequential_number",
+    "get_effective_approver",
+    "get_solicitacoes_kpis"
+   ],
+   "edges": [
+    "external-db-bridge",
+    "process-solicitacao-neural",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "arquivos_puxados": 120
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Sourcing"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/sourcing",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "RFxDetails"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/sourcing/:id",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "AuctionRoom"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/sourcing/:id/auction",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "RFxCreate"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/sourcing/novo",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "SupplierPerformance"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/supplier-performance",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/termos",
+   "componente": "Legal",
+   "arquivo": "src/pages/legal/Legal.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useLocation",
+    "useNavigate"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 0
+  }
+ ],
+ "rotas_http_backend": [],
+ "vistas": [],
+ "menu": [
+  {
+   "rotulo": "Fechar",
+   "destino": "close-modal",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/navigation/SmartBackButton.tsx",
+   "resolve_para": null
+  },
+  {
+   "rotulo": "Fornec.",
+   "destino": "/fornecedores",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/mobile/BottomNavigation.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Início",
+   "destino": "/",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/mobile/BottomNavigation.tsx",
+   "resolve_para": "src/pages/dashboard/ComprasDashboard.tsx"
+  },
+  {
+   "rotulo": "Mais",
+   "destino": "more",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/mobile/BottomNavigation.tsx",
+   "resolve_para": null
+  },
+  {
+   "rotulo": "Aprovações",
+   "destino": "/aprovacoes",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Auditoria",
+   "destino": "/auditoria",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Câmbio",
+   "destino": "/admin/cambio",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/CambioCotacoes.tsx"
+  },
+  {
+   "rotulo": "Dep. Health",
+   "destino": "/admin/dependency-health",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/DependencyHealth.tsx"
+  },
+  {
+   "rotulo": "Documentação",
+   "destino": "/admin/docs",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/DeveloperDocs.tsx"
+  },
+  {
+   "rotulo": "ERP Sync",
+   "destino": "/admin/erp",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/ERPConnections.tsx"
+  },
+  {
+   "rotulo": "Fiscal",
+   "destino": "/admin/fiscal",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/FiscalDashboard.tsx"
+  },
+  {
+   "rotulo": "Log SCIM",
+   "destino": "/admin/scim-log",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/ScimProvisioningLog.tsx"
+  },
+  {
+   "rotulo": "Migração Storage",
+   "destino": "/admin/storage-migration",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/StorageMigration.tsx"
+  },
+  {
+   "rotulo": "PunchOut",
+   "destino": "/admin/punchout",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/PunchOutCatalogs.tsx"
+  },
+  {
+   "rotulo": "Saúde do Sistema",
+   "destino": "/admin/health",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/HealthDashboard.tsx"
+  },
+  {
+   "rotulo": "Sourcing Pipeline",
+   "destino": "/admin/sourcing-pipeline",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/SourcingPipeline.tsx"
+  },
+  {
+   "rotulo": "SSO / SCIM",
+   "destino": "/admin/sso",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/SSOConfig.tsx"
+  },
+  {
+   "rotulo": "Telemetria",
+   "destino": "/admin/telemetria",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin-telemetria/AdminTelemetria.tsx"
+  },
+  {
+   "rotulo": "Usuários e Papéis",
+   "destino": "/admin/usuarios",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/Usuarios.tsx"
+  },
+  {
+   "rotulo": "Workflows",
+   "destino": "/admin/workflows",
+   "grupo": "Admin",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/admin/WorkflowAdmin.tsx"
+  },
+  {
+   "rotulo": "Compradores",
+   "destino": "/buyer-performance",
+   "grupo": "Analytics",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Negociações",
+   "destino": "/relatorios/negociacoes",
+   "grupo": "Analytics",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Relatórios",
+   "destino": "/relatorios",
+   "grupo": "Analytics",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Centros de Custo",
+   "destino": "/configuracoes-centro-custo",
+   "grupo": "Financeiro",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx"
+  },
+  {
+   "rotulo": "Compliance",
+   "destino": "/compliance",
+   "grupo": "Financeiro",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Contratos",
+   "destino": "/contratos",
+   "grupo": "Financeiro",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Docs Fiscais",
+   "destino": "/documentos-fiscais",
+   "grupo": "Financeiro",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Licitações",
+   "destino": "/licitacoes",
+   "grupo": "Financeiro",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Orçamentos",
+   "destino": "/orcamentos",
+   "grupo": "Financeiro",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Pagamentos",
+   "destino": "/pagamentos",
+   "grupo": "Financeiro",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Sourcing (RFx)",
+   "destino": "/sourcing",
+   "grupo": "Financeiro",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Cadastros",
+   "destino": "/fornecedores",
+   "grupo": "Fornecedores",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Histórico",
+   "destino": "/historico-compras",
+   "grupo": "Fornecedores",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Performance",
+   "destino": "/supplier-performance",
+   "grupo": "Fornecedores",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Portal do Fornecedor",
+   "destino": "/portal-fornecedor",
+   "grupo": "Fornecedores",
+   "papeis": [
+    "admin",
+    "supplier"
+   ],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/portal-fornecedor/PortalFornecedor.tsx"
+  },
+  {
+   "rotulo": "Qualificação",
+   "destino": "/qualificacao-fornecedores",
+   "grupo": "Fornecedores",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "SPOT / Stricker",
+   "destino": "/catalogo-spot",
+   "grupo": "Fornecedores",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "XBZ Brindes",
+   "destino": "/catalogo-xbz",
+   "grupo": "Fornecedores",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Acompanhamento",
+   "destino": "/acompanhamento",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Catálogo",
+   "destino": "/catalogo-produtos",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/catalogo-produtos/CatalogoProdutos.tsx"
+  },
+  {
+   "rotulo": "Cotações",
+   "destino": "/cotacao",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Devoluções",
+   "destino": "/devolucoes",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Estoque",
+   "destino": "/estoque",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/estoque/GestaoEstoque.tsx"
+  },
+  {
+   "rotulo": "Kanban",
+   "destino": "/kanban",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/kanban/KanbanWorkflow.tsx"
+  },
+  {
+   "rotulo": "Negociação IA",
+   "destino": "/negociacao-ia",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Pedidos",
+   "destino": "/pedidos",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Recebimento",
+   "destino": "/recebimento",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Recompra",
+   "destino": "/recompra-inteligente",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
+   "rotulo": "Solicitações",
+   "destino": "/solicitacoes",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/solicitacoes/Solicitacoes.tsx"
+  },
+  {
+   "rotulo": "Dashboard",
+   "destino": "/compras",
+   "grupo": "Visão Geral",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/pages/dashboard/ComprasDashboard.tsx"
+  },
+  {
+   "rotulo": "Executivo",
+   "destino": "/dashboard-executivo",
+   "grupo": "Visão Geral",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  }
+ ],
+ "lazy": {
+  "Acompanhamento": "src/pages/acompanhamento/Acompanhamento.tsx",
+  "ActiveSourcingWidget": "src/components/compras/ActiveSourcingWidget.tsx",
+  "AdminTelemetria": "src/pages/admin-telemetria/AdminTelemetria.tsx",
+  "AdvancedProcurementKPIs": "src/components/compras/AdvancedProcurementKPIs.tsx",
+  "AlertDetail": "src/pages/admin/AlertDetail.tsx",
+  "Aprovacoes": "src/pages/aprovacoes/Aprovacoes.tsx",
+  "AuctionRoom": "src/pages/sourcing/AuctionRoom.tsx",
+  "Auditoria": "src/pages/auditoria/Auditoria.tsx",
+  "Auth": "src/pages/auth/Auth.tsx",
+  "BuyerPerformanceDashboard": "src/pages/buyer/BuyerPerformanceDashboard.tsx",
+  "BuyerPerformancePanel": "src/components/compras/BuyerPerformancePanel.tsx",
+  "CambioCotacoes": "src/pages/admin/CambioCotacoes.tsx",
+  "CatalogoProdutos": "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+  "CatalogoSpot": "src/pages/catalogo-spot/CatalogoSpot.tsx",
+  "CatalogoXbz": "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+  "ComplianceDashboard": "src/pages/compliance/ComplianceDashboard.tsx",
+  "ComprasDashboard": "src/pages/dashboard/ComprasDashboard.tsx",
+  "ConfiguracoesCentroCusto": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+  "Contratos": "src/pages/contratos/Contratos.tsx",
+  "CostCenterPerformanceAnalysis": "src/components/compras/CostCenterPerformanceAnalysis.tsx",
+  "Cotacao": "src/pages/cotacao/Cotacao.tsx",
+  "DashboardExecutivo": "src/pages/dashboard/DashboardExecutivo.tsx",
+  "DashboardInsights": "src/components/compras/DashboardInsights.tsx",
+  "DateFnsUsagePanel": "src/components/admin/DateFnsUsagePanel.tsx",
+  "DeliveryCalendar": "src/components/compras/DeliveryCalendar.tsx",
+  "DemandPredictionPanel": "src/components/compras/DemandPredictionPanel.tsx",
+  "DependencyHealth": "src/pages/admin/DependencyHealth.tsx",
+  "DependencyHealthBadge": "src/components/admin/DependencyHealthBadge.tsx",
+  "DeveloperDocs": "src/pages/admin/DeveloperDocs.tsx",
+  "Devolucoes": "src/pages/devolucoes/Devolucoes.tsx",
+  "DocumentosFiscais": "src/pages/documentos/DocumentosFiscais.tsx",
+  "ERPConnections": "src/pages/admin/ERPConnections.tsx",
+  "FiscalDashboard": "src/pages/admin/FiscalDashboard.tsx",
+  "Fornecedores": "src/pages/fornecedores/Fornecedores.tsx",
+  "GerarOrdem": "src/pages/gerar-ordem/GerarOrdem.tsx",
+  "GestaoEstoque": "src/pages/estoque/GestaoEstoque.tsx",
+  "HealthDashboard": "src/pages/admin/HealthDashboard.tsx",
+  "HistoricoCompras": "src/pages/historico/HistoricoCompras.tsx",
+  "InstallReportHelp": "src/components/admin/InstallReportHelp.tsx",
+  "InstallReportPanel": "src/components/admin/InstallReportPanel.tsx",
+  "KanbanWorkflow": "src/pages/kanban/KanbanWorkflow.tsx",
+  "KpiSeriesPanel": "src/components/compras/KpiSeriesPanel.tsx",
+  "KraljicMatrix": "src/components/compras/executive/KraljicMatrix.tsx",
+  "Legal": "src/pages/legal/Legal.tsx",
+  "Licitacoes": "src/pages/licitacoes/Licitacoes.tsx",
+  "MeuPerfil": "src/pages/perfil/MeuPerfil.tsx",
+  "NegociacaoIA": "src/pages/negociacao-ia/NegociacaoIA.tsx",
+  "NotFound": "src/pages/NotFound.tsx",
+  "NovaSenha": "src/pages/auth/Auth.tsx",
+  "Orcamentos": "src/pages/orcamentos/Orcamentos.tsx",
+  "Pagamentos": "src/pages/pagamentos/Pagamentos.tsx",
+  "Pedidos": "src/pages/pedidos/Pedidos.tsx",
+  "PortalFornecedor": "src/pages/portal-fornecedor/PortalFornecedor.tsx",
+  "PunchOutCatalogs": "src/pages/admin/PunchOutCatalogs.tsx",
+  "QualificacaoFornecedores": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+  "RFxCreate": "src/pages/sourcing/RFxCreate.tsx",
+  "RFxDetails": "src/pages/sourcing/RFxDetails.tsx",
+  "RecebimentoOffline": "src/pages/recebimento/RecebimentoOffline.tsx",
+  "RecompraInteligente": "src/pages/recompra/RecompraInteligente.tsx",
+  "RefreshNowHelp": "src/components/admin/RefreshNowHelp.tsx",
+  "RelatorioNegociacoes": "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx",
+  "Relatorios": "src/pages/relatorios/Relatorios.tsx",
+  "RiskHeatMap": "src/components/compras/RiskHeatMap.tsx",
+  "SLABySupplierAnalysis": "src/components/compras/SLABySupplierAnalysis.tsx",
+  "SLADistributionChart": "src/components/compras/SLADistributionChart.tsx",
+  "SSOConfig": "src/pages/admin/SSOConfig.tsx",
+  "SavingsGoalPanel": "src/components/compras/SavingsGoalPanel.tsx",
+  "ScimProvisioningLog": "src/pages/admin/ScimProvisioningLog.tsx",
+  "Seguranca": "src/pages/seguranca/Seguranca.tsx",
+  "Solicitacoes": "src/pages/solicitacoes/Solicitacoes.tsx",
+  "Sourcing": "src/pages/sourcing/Sourcing.tsx",
+  "SourcingIntelligenceWidget": "src/components/compras/SourcingIntelligenceWidget.tsx",
+  "SourcingPipeline": "src/pages/admin/SourcingPipeline.tsx",
+  "SpendAnalytics": "src/components/compras/SpendAnalytics.tsx",
+  "StorageMigration": "src/pages/admin/StorageMigration.tsx",
+  "SupplierAlertsPanel": "src/components/compras/SupplierAlertsPanel.tsx",
+  "SupplierPerformance": "src/pages/fornecedores/SupplierPerformance.tsx",
+  "SupplierRankingPanel": "src/components/compras/SupplierRankingPanel.tsx",
+  "TrendAnalysisCharts": "src/components/compras/TrendAnalysisCharts.tsx",
+  "TrilhaFinanceiraPanel": "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
+  "Usuarios": "src/pages/admin/Usuarios.tsx",
+  "VisualComparadorChartsHarness": "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
+  "WorkflowDesigner": "src/pages/admin/WorkflowAdmin.tsx",
+  "XbzNetworkPanelHarness": "src/pages/dev/XbzNetworkPanelHarness.tsx"
+ }
+}

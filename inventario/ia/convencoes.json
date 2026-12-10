@@ -1,0 +1,84 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "onde_ficam": {
+  "telas": [
+   "src/pages (28)",
+   "src/components (1)",
+   "src/routes (1)"
+  ],
+  "componentes": [
+   "src/components (223)",
+   "src/pages (104)",
+   "src/features (33)"
+  ],
+  "hooks": [
+   "src/hooks (74)",
+   "src/features (15)",
+   "src/components (11)"
+  ],
+  "servicos_logica": [
+   "src/lib (46)",
+   "src/stores (5)",
+   "src/integrations (3)"
+  ],
+  "testes": [
+   "co-localizado (__tests__) (419)",
+   "outro (59)",
+   "co-localizado (*.test) (52)"
+  ],
+  "edge_functions": "supabase/functions",
+  "migrations": "supabase/migrations",
+  "scripts": [
+   "scripts/ci (19)",
+   "scripts/types-sync (7)",
+   "scripts/inventario (5)"
+  ],
+  "docs": [
+   "(raiz) (4)",
+   "docs (4)"
+  ]
+ },
+ "nomenclatura": {
+  "componentes": "PascalCase (86%)",
+  "hooks": "use + PascalCase",
+  "servicos": "camelCase (97%)",
+  "edge_functions": "kebab-case (98%)",
+  "tabelas": "snake_case (87%)"
+ },
+ "barrels_index": 4,
+ "extensao_componentes": [
+  ".tsx (363)"
+ ],
+ "alias_imports": {
+  "(raiz)": {
+   "@/": "src/"
+  }
+ },
+ "commits": {
+  "convencao": "conventional commits (observado)",
+  "exemplos": [
+   "ci: declara prova do ledger em uma linha e cita versao no shell",
+   "ci: canal de apply registra a versao no ledger sozinho",
+   "fix(ledger): registra no schema_migrations as migrations de 09/12 que rodaram fora do push (#994)",
+   "fix(alertas): stale_alerts mantem um alerta aberto por origem e atualiza no lugar (#992)",
+   "fix(alertas): prova da xbz herda tenant real em vez de null"
+  ]
+ },
+ "pr_template": null,
+ "codeowners": null,
+ "contributing": null,
+ "instrucoes_agentes": [
+  "AGENTS.md",
+  "CLAUDE.md"
+ ],
+ "typescript": {
+  "strict": true,
+  "noImplicitAny": null,
+  "tsconfigs": [
+   "tsconfig.app.json",
+   "tsconfig.json",
+   "tsconfig.node.json"
+  ]
+ }
+}
