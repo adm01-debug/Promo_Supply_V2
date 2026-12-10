@@ -306,14 +306,29 @@
 - **Esforço:** Alto · **Impacto:** Médio · **Requires triagem de negócio (dono)**
 
 ### Etapa 12 — stack-trace exposure edges
-~ **Status:** PARCIAL — PR #99 mergeada cobre 168/451; PR #102 (branch `fix-stacktrace-dephealth`) corrige 357/531/619; verificar re-scan CodeQL 72h.
+~ **Status:** PARCIAL, reverificado em 10/12/2026 — o re-scan CodeQL já roda (contrário do que
+  `scripts/ci/sla-code-scanning.mjs` supunha: o comentário do script dizia "sem code scanning
+  ligado a API responde 403 — medido em 08/11/2026"; hoje a API devolve alertas reais e o job
+  `branch-hygiene-audit.yml` de 07/12/2026 confirma: **4 alertas abertos, 0 violação de SLA**,
+  via `github_list_code_scanning_alerts`). Os de `js/stack-trace-exposure` que o PR #99/#102
+  fechavam (linhas 168/357/531/619) não são os mesmos que seguem abertos hoje — são **3 novos**,
+  em arquivos diferentes: **#28** `supabase/functions/external-db-bridge/index.ts:308`, **#29**
+  `supabase/functions/run-audit/index.ts:133`, **#30**
+  `supabase/functions/system-simulation/index.ts:119` (todos medium, criados 24/11/2026, SLA de
+  30 dias — dentro do prazo em 10/12). Há também **#34** `js/xss-through-dom`, **HIGH**,
+  `src/pages/documentos/leituraXmlFiscal.ts:66`, criado 02/12/2026 (SLA de 14 dias — 8/14 dias
+  usados em 10/12, ainda sem violação, mas mais perto do limite). O próprio arquivo já tem
+  comentário (linhas 51-57) argumentando que é falso positivo (XML parseado como `text/xml`,
+  nunca entra no DOM, só `textContent`/`getAttribute` são lidos) — mas o alerta no GitHub
+  continua `open`: comentário no código não dispensa alerta, só `dismiss` pela API/UI dispensa, e
+  isso é decisão do dono (aceitar o risco residual ou corrigir).
 - **Dimensão:** Logging
-- **Gap:** 5 alerts medium (advisory)
+- **Gap:** 3 alerts medium (stack-trace) + 1 alert high (XSS, possível falso positivo) — IDs atuais acima
 - **Tipo:** Código
-- **Arquivos:** `supabase/functions/_shared/logger.ts` + migrates
-- **Passos:** revisar e mascarar caminhos internos no log
-- **Critério:** code scanning sem o alert
-- **Esforço:** Médio · **Impacto:** Baixo
+- **Arquivos:** `supabase/functions/external-db-bridge/index.ts`, `supabase/functions/run-audit/index.ts`, `supabase/functions/system-simulation/index.ts`, `src/pages/documentos/leituraXmlFiscal.ts`
+- **Passos:** mascarar caminho/mensagem interna nas 3 edges; no #34, dono decide entre dispensar (`gh api -X PATCH .../code-scanning/alerts/34 -f state=dismissed -f dismissed_reason=false_positive`) ou pedir correção
+- **Critério:** code scanning sem o alert (ou dispensado com motivo registrado)
+- **Esforço:** Médio · **Impacto:** Baixo (stack-trace) / **Requer decisão do dono** (XSS #34)
 
 ### Etapa 13 — `banco.json` (SUPABASE_ACCESS_TOKEN)
 - **Dimensão:** Observabilidade

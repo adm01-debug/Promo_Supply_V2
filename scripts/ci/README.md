@@ -38,8 +38,12 @@ em vez de um gerador de ruído. Não edite os `.md`: mude a fonte e regere. O ú
 | `bump-toolchain.mjs` | versões novas das ferramentas de `.github/toolchain.json` (informativo, sai 0 até com o arquivo ilegível; pin parcial como `22` é faixa; chave sem mapeamento sai em "não foi possível verificar") | idem |
 | `sla-code-scanning.mjs` | SLA dos alertas de code scanning (14 d alto / 30 d baixo) | idem |
 
-`sla-code-scanning.mjs` hoje sempre avisa "não foi possível consultar": **não há code scanning ligado
-neste repositório** (a API responde 403). O passo fica no lugar para o dia em que for ligado.
+**Code scanning está ligado** (CodeQL) desde algum momento entre 08/11 e 24/11/2026 — confirmado em
+10/12/2026 via `github_list_code_scanning_alerts`: 4 alertas abertos, e a rodada real do
+`branch-hygiene-audit.yml` de 07/12/2026 já mostra `sla-code-scanning.mjs` processando esses 4 alertas
+("Alertas abertos: 4 · ✅ Nenhuma violação de SLA"), não mais o aviso de "não foi possível consultar".
+Detalhe dos 4 alertas e o que falta em cada um: `docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md`,
+Etapa 12.
 
 ## Suítes e baselines
 
