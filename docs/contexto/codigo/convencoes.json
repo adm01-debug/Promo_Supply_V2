@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(xbz-proxy): remove residuo morto da acao catalogo removida (#1008)",
+   "docs(pendencias): dependabot trava sozinho no CI, decisao do dono (#1005)",
    "feat(compras): comparador de precos le o catalogo canonico do PIM (#1000)",
    "docs(pendencias): prova que nenhuma branch claude/* perdeu trabalho (#1002)",
-   "chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)",
-   "fix(ci): guard de orfao deixa de contar arquivo de teste como importador (#999)",
-   "fix(ci): paridade ignora DDL escrita dentro de string literal (#998)"
+   "chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)"
   ]
  },
  "pr_template": null,

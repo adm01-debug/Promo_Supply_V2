@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f061791fee21b20852fbfb80f7d29917af9b1be0",
+  "sha": "4cf25eed1b42f6fdb716c2f4e00ebabfeedb682d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-09 23:01 UTC",
+  "generated_at": "2026-12-10 00:36 UTC",
   "files_total": 2081,
   "code_files": 1898,
-  "code_lines": 299472,
+  "code_lines": 299468,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "0d7147dbedda148a",
+ "facts_hash": "7b1bb70eb144bc1d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39547,7 +39547,7 @@
   {
    "module": "supabase/functions",
    "files": 163,
-   "lines": 24478,
+   "lines": 24474,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -149789,7 +149789,7 @@
   },
   "supabase/functions/xbz-proxy/index.ts": {
    "path": "supabase/functions/xbz-proxy/index.ts",
-   "lines": 458,
+   "lines": 454,
    "tables": [
     {
      "table": "xbz_credentials",
@@ -153121,10 +153121,28 @@
   }
  },
  "git": {
-  "sha": "f061791fee21b20852fbfb80f7d29917af9b1be0",
+  "sha": "4cf25eed1b42f6fdb716c2f4e00ebabfeedb682d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "4cf25ee",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(xbz-proxy): remove residuo morto da acao catalogo removida (#1008)",
+    "files": [
+     "supabase/functions/xbz-proxy/index.ts"
+    ]
+   },
+   {
+    "sha": "2e64f37",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): dependabot trava sozinho no CI, decisao do dono (#1005)",
+    "files": [
+     "docs/pendencias/_indice.md"
+    ]
+   },
    {
     "sha": "f061791",
     "date": "2026-12-09",
@@ -153436,61 +153454,12 @@
      "docs/agentes/github-ci.md",
      "docs/ci/README.md"
     ]
-   },
-   {
-    "sha": "65ee9b1",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(pagamentos): Supply pede o pagamento ao Finance e deixa de pagar (RB-008, lote Supply onda 1) (#865)",
-    "files": [
-     ".promo-tarefas.lock",
-     "AGENTS.md",
-     "scripts/automation.config.json",
-     "scripts/check-promo-tarefas.d.mts",
-     "scripts/check-promo-tarefas.mjs",
-     "src/components/pagamentos/PagamentoDetailModal.tsx",
-     "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts",
-     "src/components/pedidos/SolicitarPagamentoDialog.tsx",
-     "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
-     "src/hooks/__tests__/usePagamentos.bulkStatus.test.tsx",
-     "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
-     "src/hooks/__tests__/useSolicitarPagamento.test.tsx",
-     "src/hooks/usePagamentos.ts",
-     "src/hooks/useSolicitarPagamento.ts",
-     "src/lib/__tests__/pedidoPagamento.test.ts",
-     "src/lib/pedidoPagamento.ts",
-     "src/pages/pagamentos/Pagamentos.tsx",
-     "src/pages/pagamentos/__tests__/pagamentosAgendamentoData.test.tsx",
-     "src/pages/pedidos/PedidoDetailsDialog.tsx",
-     "src/test/vendor/promo-tarefas-lock.test.ts",
-     "supabase/functions/_shared/promo-tarefas/api.ts",
-     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-     "supabase/functions/_shared/promo-tarefas/banco.ts",
-     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-     "supabase/functions/_shared/promo-tarefas/eventos.ts",
-     "supabase/functions/_shared/promo-tarefas/http.ts",
-     "supabase/functions/_shared/promo-tarefas/inbox.ts",
-     "supabase/functions/process-outbox/destino.ts",
-     "supabase/functions/process-outbox/destino_test.ts",
-     "supabase/functions/process-outbox/index.ts",
-     "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-    ]
-   },
-   {
-    "sha": "4cc795f",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(banco): fecha o meta-alerta stale_alerts quando a causa deixa de existir (#868)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    12
+    10
    ],
    [
     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
@@ -153499,10 +153468,6 @@
    [
     "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
     3
-   ],
-   [
-    "scripts/automation.config.json",
-    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -153529,12 +153494,12 @@
     2
    ],
    [
-    "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
-    2
+    "supabase/functions/xbz-proxy/index.ts",
+    1
    ],
    [
-    "src/hooks/usePagamentos.ts",
-    2
+    "docs/pendencias/_indice.md",
+    1
    ],
    [
     "docs/pendencias/integracao-pim-promo-supply.md",
@@ -153562,6 +153527,10 @@
    ],
    [
     "package.json",
+    1
+   ],
+   [
+    "scripts/automation.config.json",
     1
    ],
    [

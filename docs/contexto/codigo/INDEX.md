@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f061791fee21b20852fbfb80f7d29917af9b1be0` (2026-12-09T19:50:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4cf25eed1b42f6fdb716c2f4e00ebabfeedb682d` (2026-12-09T21:12:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2080 |
 | arquivos_codigo | 1309 |
-| linhas_codigo | 242053 |
+| linhas_codigo | 242049 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -341,16 +341,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - AGENTS.md (74)
-- docs/qa/05-PROGRESSO.md (22)
+- docs/qa/05-PROGRESSO.md (21)
 - src/integrations/supabase/types.ts (16)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/pages/admin/alertRunbooks.ts (14)
 - src/pages/cotacao/Cotacao.tsx (11)
+- docs/pendencias/_indice.md (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - bun.lock (9)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (9)
-- docs/pendencias/_indice.md (9)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (8)
 - docs/qa/baseline-orfaos-componentes.json (8)
 - package-lock.json (8)
 - package.json (8)
@@ -427,6 +427,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `4cf25ee` chore(xbz-proxy): remove residuo morto da acao catalogo removida (#1008)
+- 2026-12-09 `2e64f37` docs(pendencias): dependabot trava sozinho no CI, decisao do dono (#1005)
 - 2026-12-09 `f061791` feat(compras): comparador de precos le o catalogo canonico do PIM (#1000)
 - 2026-12-09 `0fdf58c` docs(pendencias): prova que nenhuma branch claude/* perdeu trabalho (#1002)
 - 2026-12-09 `70689f7` chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)
@@ -440,8 +442,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `ca1bc15` fix(alertas): spill e pagamento XBZ passam a fechar sozinhos quando a causa passa (#988)
 - 2026-12-09 `e02d275` Resgate: integra 5 PRs travadas por conflito (#867, #872, #873, #916, #972) (#987)
 - 2026-12-09 `6523c56` ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)
-- 2026-12-09 `d6537db` ci: roda a suite de isolamento de RLS no pipeline, que existia e nunca executava (#866)
-- 2026-12-09 `00916db` chore(db): sincronizar types.ts com o banco [auto] (#964)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

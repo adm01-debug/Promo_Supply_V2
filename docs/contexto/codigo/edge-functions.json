@@ -1636,7 +1636,7 @@
    "nome": "xbz-proxy",
    "entrada": "supabase/functions/xbz-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 458,
+   "linhas": 454,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
