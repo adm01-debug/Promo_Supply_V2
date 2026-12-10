@@ -33,6 +33,15 @@ verify_jwt = false
 [functions.receive-os-sync]
 verify_jwt = false
 
+# Receptor dos eventos da malha vindos do Finance (RB-013: `pagamento.efetuado` com o
+# comprovante do pagamento). Quem chama e o despachante do Finance, sem JWT do Supply:
+# autentica por conta propria no kit promo-tarefas (RB-004) -- HMAC-SHA256 de
+# `<x-timestamp>.<corpo cru>` em `x-webhook-signature: sha256=<hex>`, janela de 5 min,
+# segredo PROMO_EVENTOS_SUPPLY, fail-closed (sem segredo responde 500; assinatura invalida,
+# 401) -- antes de qualquer leitura do corpo ou do banco.
+[functions.eventos-inbox]
+verify_jwt = false
+
 # Proxy do catalogo do fornecedor (Spot). Autentica por conta propria em
 # supabase/functions/spot-api/index.ts:131-160: x-cron-key (SPOT_CRON_KEY,
 # comparado em tempo constante), service_role key e JWT de usuario com role na

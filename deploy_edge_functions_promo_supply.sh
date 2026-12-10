@@ -109,6 +109,7 @@ FUNCTIONS=(
   "punchout-encrypt"
   "erp-credential-encrypt"
   "receive-os-sync"
+  "eventos-inbox"
   "escalate-solicitacao"
   "health-dashboard"
   "admin-usuarios"
@@ -124,7 +125,7 @@ BLOCKED_FUNCTIONS=("migrate-helper")
 # QA-024/025: esta lista espelha supabase/config.toml (fonte unica). So entram funcoes que
 # autenticam por conta propria. run-audit, system-simulation e telemetry validam JWT/role no
 # codigo, entao o gateway pode exigir JWT.
-NO_JWT_FUNCTIONS=("scim-v2" "punchout-receive" "webauthn-authenticate" "dependency-health" "receive-os-sync" "spot-api")
+NO_JWT_FUNCTIONS=("scim-v2" "punchout-receive" "webauthn-authenticate" "dependency-health" "receive-os-sync" "spot-api" "eventos-inbox")
 
 CRITICAL_FNS=(
   "workflow-engine"

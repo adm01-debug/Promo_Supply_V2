@@ -27,6 +27,7 @@
 | `erp-credential-encrypt` | `user_tenants` |
 | `erp-sync` | `erp_connections`, `erp_sync_log` |
 | `escalate-solicitacao` | `approval_history`, `pedidos`, `profiles`, `solicitacoes`, `user_roles` |
+| `eventos-inbox` | — |
 | `external-db-bridge` | `query_telemetry` |
 | `fiscal-orchestrator` | `fiscal_events` |
 | `generate-contract-pdf` | `contract_items`, `contract_penalties`, `contracts` |
