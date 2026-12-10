@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b7f2d8852df619e19fd8515651ccdbcb6b0ee033` (2026-12-09T22:51:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `54635b1939e7ee11b1794502bfaae8efcd953283` (2026-12-09T22:58:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1230), SQL (590), Markdown (106), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1230), SQL (594), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2083 |
+| arquivos_total | 2088 |
 | arquivos_codigo | 1310 |
 | linhas_codigo | 242244 |
 | rotas | 63 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 108 |
 | edge_functions | 43 |
 | tabelas | 154 |
-| migrations | 482 |
-| cron_jobs | 83 |
+| migrations | 484 |
+| cron_jobs | 90 |
 | testes | 544 |
 | workflows | 16 |
 | scripts | 54 |
-| docs_md | 106 |
+| docs_md | 107 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
@@ -230,22 +230,28 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `cleanup_expired_password_resets_daily` 35 3 * * * (20260712222142_a253a878-d059-471c-bcd0-7a8f1ce178b9.sql)
 - `cleanup-audit-logs-daily` 15 3 * * * (20260711153258_f292f3e6-aff3-4382-9b85-99a3edd5224b.sql)
 - `cleanup-checkpoint-snapshots` 30 3 * * 0 (20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql)
-- `cleanup-deadlock-snapshots-daily` 15 4 * * * (20260712193607_e90c84a9-d4eb-42b3-8564-899bacc01fa2.sql)
+- `cleanup-deadlock-snapshots-daily` 36 3 * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
+- `cleanup-expired-challenges-daily` 2 3 * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
+- `cleanup-expired-password-resets-daily` 42 3 * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
 - `cleanup-geo-access-logs` 05 4 * * * (20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql)
+- `cleanup-geo-access-logs-daily` 32 3 * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
 - `cleanup-health-scan-runs` 0 2 * * * (20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql)
 - `cleanup-health-scan-runs-daily` 5 8 * * * (20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql)
 - `cleanup-integration-outbox-daily` 30 3 * * * (20260711183148_8694a780-0861-49f9-a337-d565e5e15ef4.sql)
 - `cleanup-login-attempts` 55 3 * * * (20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql)
+- `cleanup-login-attempts-daily` 5 3 * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
 - `cleanup-query-telemetry` 55 3 * * * (20260711191946_872a6814-ab1c-4596-b6d7-c3e5c8379396.sql)
+- `cleanup-query-telemetry-daily` 10 3 * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
 - `cleanup-rate-limit-logs` 00 4 * * * (20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql)
-- `cleanup-security-logs-daily` 0 3 * * * (20260711153258_f292f3e6-aff3-4382-9b85-99a3edd5224b.sql)
+- `cleanup-security-logs-daily` 15 3 * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
 - `cleanup-spot-api-sync-log` 40 3 * * * (20261127180000_perf05_indices_system_alerts_e_spot_sync_log.sql)
 - `cleanup-system-alerts` 45 3 * * * (20260711183647_cb1ddb07-f7db-40d3-bb0e-d42adfb914a0.sql)
 - `cleanup-telemetry-hourly` 30 * * * * (20260711153258_f292f3e6-aff3-4382-9b85-99a3edd5224b.sql)
 - `cleanup-telemetry-logs` 50 3 * * * (20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql)
+- `cleanup-telemetry-logs-daily` 20 3 * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
 - `cleanup-temp-file-snapshots-daily` 35 3 * * * (20261206170000_revive_scan_de_spill_em_disco.sql)
-- `cleanup-wal-rate-snapshots-daily` 25 3 * * * (20260712221049_be67ff27-0f0f-4271-9017-6ebe0acafe1b.sql)
-- `cleanup-webhook-events-daily` 15 3 * * * (20260711183148_8694a780-0861-49f9-a337-d565e5e15ef4.sql)
+- `cleanup-wal-rate-snapshots-daily` 25 3 * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
+- `cleanup-webhook-events-daily` 28 3 * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
 - `contract-expiry-check` 0 7 * * * → edge check-expiry-alerts (20261121153000_religa_crons_negocio_vault.sql)
 - `cotacao-followup-check` 0 12 * * * → edge check-cotacao-followup (20261121153000_religa_crons_negocio_vault.sql)
 - `cron-watchdog` */5 * * * * (20260711183343_43dc2b31-4f1c-4e2d-bea9-1da967fe29e5.sql)
@@ -257,6 +263,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `limpa-historico-cron-semanal` 17 4 * * 0 (20261113124508_cron_limpa_historico_semanal.sql)
 - `outbox-worker-1min` * * * * * (20261121153000_religa_crons_negocio_vault.sql)
 - `pg-activity-watchdog` */2 * * * * (20260712110815_762ad29c-b3f7-4e44-a0ec-f6b624174ca3.sql)
+- `pg-activity-watchdog-10min` */10 * * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
 - `refresh-mv-dashboard-kpis` */15 * * * * (20260712222620_110cc02b-1d32-42e6-a778-96d41f60eeb2.sql)
 - `reset-pg-stat-statements` 0 5 * * 1 (20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql)
 - `run-all-health-scans-hourly` 17 * * * * (20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql)
@@ -326,7 +333,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 1 — ex.: zz_prova_sem_pk_20261206
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 51 — ex.: active_sessions, approval_delegations, approval_hierarchy
+- tabelas_com_drift_migration_vs_types: 47 — ex.: active_sessions, approval_delegations, approval_history
 - rpcs_sem_definicao: 6 — ex.: eventos_finalizar, eventos_receber, eventos_reservar_lote
 - componentes_orfaos: 10 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/PreloadLink.tsx, src/components/molecules/EliteFormField.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
@@ -340,13 +347,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (73)
-- src/integrations/supabase/types.ts (16)
+- AGENTS.md (70)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
+- src/integrations/supabase/types.ts (14)
 - src/pages/admin/alertRunbooks.ts (14)
-- docs/qa/05-PROGRESSO.md (13)
 - src/pages/cotacao/Cotacao.tsx (11)
 - docs/pendencias/_indice.md (10)
+- docs/qa/05-PROGRESSO.md (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - bun.lock (9)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
@@ -427,6 +434,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `54635b1` fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)
+- 2026-12-09 `48af2c1` chore(db): remove 8 tabelas de scaffolding mortas, superadas por mecanismos reais (#1019)
+- 2026-12-09 `a5e63b8` docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)
+- 2026-12-09 `f2a3cfd` docs(auditoria): confirma que CodeQL ja faz re-scan e atualiza Etapa 12 com os 4 alertas atuais (#1017)
+- 2026-12-09 `1ff431f` docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)
+- 2026-12-09 `e1fbf39` docs(agentes): atualiza servicos-externos.md — erp-sync ja sincroniza de verdade (#1013)
 - 2026-12-09 `b7f2d88` security(storage): bucket de imagens de produto para de permitir listagem anonima (#1006)
 - 2026-12-09 `5cfd81b` fix(solicitacoes): indicadores e "selecionar todos" declaram o escopo da pagina (#1004)
 - 2026-12-09 `7d5ab64` fix(solicitacao): grava pim_product_id no pedido pra travar congelamento fiscal (#1010)
@@ -436,12 +449,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `75f554a` docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)
 - 2026-12-09 `0932546` chore(env): remove VITE_BITRIX_WEBHOOK_URL morta de .env.example (#1009)
 - 2026-12-09 `4cf25ee` chore(xbz-proxy): remove residuo morto da acao catalogo removida (#1008)
-- 2026-12-09 `2e64f37` docs(pendencias): dependabot trava sozinho no CI, decisao do dono (#1005)
-- 2026-12-09 `f061791` feat(compras): comparador de precos le o catalogo canonico do PIM (#1000)
-- 2026-12-09 `0fdf58c` docs(pendencias): prova que nenhuma branch claude/* perdeu trabalho (#1002)
-- 2026-12-09 `70689f7` chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)
-- 2026-12-09 `4bc2a60` fix(ci): guard de orfao deixa de contar arquivo de teste como importador (#999)
-- 2026-12-09 `9ba2144` fix(ci): paridade ignora DDL escrita dentro de string literal (#998)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

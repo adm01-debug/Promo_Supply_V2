@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b7f2d8852df619e19fd8515651ccdbcb6b0ee033",
+  "commit": "54635b1939e7ee11b1794502bfaae8efcd953283",
   "branch": "main",
-  "data_commit": "2026-12-09T22:51:11-03:00",
+  "data_commit": "2026-12-09T22:58:55-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "54635b1",
+    "data": "2026-12-09",
+    "assunto": "fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)"
+   },
+   {
+    "sha": "48af2c1",
+    "data": "2026-12-09",
+    "assunto": "chore(db): remove 8 tabelas de scaffolding mortas, superadas por mecanismos reais (#1019)"
+   },
+   {
+    "sha": "a5e63b8",
+    "data": "2026-12-09",
+    "assunto": "docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)"
+   },
+   {
+    "sha": "f2a3cfd",
+    "data": "2026-12-09",
+    "assunto": "docs(auditoria): confirma que CodeQL ja faz re-scan e atualiza Etapa 12 com os 4 alertas atuais (#1017)"
+   },
+   {
+    "sha": "1ff431f",
+    "data": "2026-12-09",
+    "assunto": "docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)"
+   },
+   {
+    "sha": "e1fbf39",
+    "data": "2026-12-09",
+    "assunto": "docs(agentes): atualiza servicos-externos.md — erp-sync ja sincroniza de verdade (#1013)"
+   },
    {
     "sha": "b7f2d88",
     "data": "2026-12-09",
@@ -101,43 +131,13 @@
     "sha": "4452533",
     "data": "2026-12-09",
     "assunto": "fix(alertas): prova da xbz herda tenant real em vez de null"
-   },
-   {
-    "sha": "c048d0d",
-    "data": "2026-12-09",
-    "assunto": "fix(secdef): revisa as 2 funcoes novas no baseline e remove grant do scan"
-   },
-   {
-    "sha": "ca1bc15",
-    "data": "2026-12-09",
-    "assunto": "fix(alertas): spill e pagamento XBZ passam a fechar sozinhos quando a causa passa (#988)"
-   },
-   {
-    "sha": "e02d275",
-    "data": "2026-12-09",
-    "assunto": "Resgate: integra 5 PRs travadas por conflito (#867, #872, #873, #916, #972) (#987)"
-   },
-   {
-    "sha": "6523c56",
-    "data": "2026-12-09",
-    "assunto": "ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)"
-   },
-   {
-    "sha": "d6537db",
-    "data": "2026-12-09",
-    "assunto": "ci: roda a suite de isolamento de RLS no pipeline, que existia e nunca executava (#866)"
-   },
-   {
-    "sha": "00916db",
-    "data": "2026-12-09",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#964)"
    }
   ],
-  "arquivos_mudados_7d": 731,
+  "arquivos_mudados_7d": 739,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 342
+    "mudancas": 334
    },
    {
     "pasta": "src/pages/admin",
@@ -149,11 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 85
-   },
-   {
-    "pasta": "AGENTS.md",
-    "mudancas": 73
+    "mudancas": 83
    },
    {
     "pasta": "src/features/layout",
@@ -162,6 +158,10 @@
    {
     "pasta": "src/components/ui",
     "mudancas": 72
+   },
+   {
+    "pasta": "AGENTS.md",
+    "mudancas": 70
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,23 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 73
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 70
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/admin/alertRunbooks.ts",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 13
+    "arquivo": "src/pages/admin/alertRunbooks.ts",
+    "mudancas": 14
    },
    {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
@@ -223,6 +219,10 @@
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 10
    },
    {
@@ -266,10 +266,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useApprovalWorkflow.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/auth/Auth.tsx",
     "mudancas": 7
    },
@@ -296,16 +292,20 @@
    {
     "arquivo": "src/routes/AppRoutes.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/_shared/xbz_client.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 311
+    "commits": 312
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 11
+    "commits": 10
    },
    {
     "autor": "Claude",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2083,
+  "arquivos_total": 2088,
   "arquivos_codigo": 1310,
   "linhas_codigo": 242244,
   "rotas": 63,
@@ -334,12 +334,12 @@
   "hooks": 108,
   "edge_functions": 43,
   "tabelas": 154,
-  "migrations": 482,
-  "cron_jobs": 83,
+  "migrations": 484,
+  "cron_jobs": 90,
   "testes": 544,
   "workflows": 16,
   "scripts": 54,
-  "docs_md": 106
+  "docs_md": 107
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -749,7 +749,6 @@
   "tabelas_com_drift_migration_vs_types": [
    "active_sessions",
    "approval_delegations",
-   "approval_hierarchy",
    "approval_history",
    "approval_rules",
    "approval_steps",
@@ -791,11 +790,8 @@
    "sourcing_event_questions",
    "sourcing_events",
    "sourcing_invitations",
-   "sourcing_pipeline",
-   "sourcing_response_answers",
    "sourcing_response_items",
    "sourcing_responses",
-   "spend_forecasts",
    "supplier_bonifications",
    "tenants"
   ],

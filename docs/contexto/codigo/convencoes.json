@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "security(storage): bucket de imagens de produto para de permitir listagem anonima (#1006)",
-   "fix(solicitacoes): indicadores e \"selecionar todos\" declaram o escopo da pagina (#1004)",
-   "fix(solicitacao): grava pim_product_id no pedido pra travar congelamento fiscal (#1010)",
-   "chore(deploy): adiciona cotacao-followup-request ao script e atualiza deploy.md (#1014)",
-   "docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)"
+   "fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)",
+   "chore(db): remove 8 tabelas de scaffolding mortas, superadas por mecanismos reais (#1019)",
+   "docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)",
+   "docs(auditoria): confirma que CodeQL ja faz re-scan e atualiza Etapa 12 com os 4 alertas atuais (#1017)",
+   "docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)"
   ]
  },
  "pr_template": null,

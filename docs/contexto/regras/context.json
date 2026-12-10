@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b7f2d8852df619e19fd8515651ccdbcb6b0ee033",
+  "sha": "54635b1939e7ee11b1794502bfaae8efcd953283",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 01:59 UTC",
-  "files_total": 2084,
-  "code_files": 1901,
-  "code_lines": 299755,
+  "generated_at": "2026-12-10 02:10 UTC",
+  "files_total": 2089,
+  "code_files": 1905,
+  "code_lines": 300696,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "18264163c63e474c",
+ "facts_hash": "ed436d1c4492d78c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 640,
-   ".sql": 590,
+   ".sql": 594,
    ".tsx": 589,
    ".mjs": 74,
    ".py": 5,
@@ -373,72 +373,6 @@
     ],
     "src": "supabase/migrations/20241231000000_saved_filters.sql",
     "comment": "Filtros salvos por usuários para diferentes entidades",
-    "origin": "migration"
-   },
-   "entity_versions": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20241231000001_entity_versions.sql"
-     },
-     {
-      "name": "entity_type",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20241231000001_entity_versions.sql"
-     },
-     {
-      "name": "entity_id",
-      "type": "UUID NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20241231000001_entity_versions.sql"
-     },
-     {
-      "name": "version_number",
-      "type": "INT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20241231000001_entity_versions.sql"
-     },
-     {
-      "name": "data",
-      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20241231000001_entity_versions.sql"
-     },
-     {
-      "name": "changed_by",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20241231000001_entity_versions.sql"
-     },
-     {
-      "name": "changed_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT NOW()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20241231000001_entity_versions.sql"
-     },
-     {
-      "name": "change_summary",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20241231000001_entity_versions.sql"
-     }
-    ],
-    "constraints": [
-     "CONSTRAINT unique_entity_version UNIQUE (entity_type, entity_id, version_number)"
-    ],
-    "src": "supabase/migrations/20241231000001_entity_versions.sql",
-    "comment": "",
     "origin": "migration"
    },
    "solicitacoes": {
@@ -7130,190 +7064,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "sourcing_pipeline": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "titulo",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "categoria_id",
-      "type": "UUID REFERENCES public.categorias(id)",
-      "fk": "categorias.id",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "status",
-      "type": "TEXT DEFAULT 'identification' CHECK (status IN ('identification', 'baseline', 'strategy', 'execution', 'negotiation', 'completed', 'cancelled'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "baseline_value",
-      "type": "NUMERIC(15,2)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "target_saving_percent",
-      "type": "NUMERIC(5,2)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "estimated_saving_value",
-      "type": "NUMERIC(15,2)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "actual_saving_value",
-      "type": "NUMERIC(15,2)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "comprador_id",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "start_date",
-      "type": "DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "end_date",
-      "type": "DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "organization_id",
-      "type": "UUID REFERENCES public.organizations(id)",
-      "fk": "organizations.id",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) DEFAULT '00000000-0000-0000-0000-000000000000' not null",
-      "fk": "tenants.id",
-      "generated": "",
-      "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "spend_forecasts": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "categoria_id",
-      "type": "UUID REFERENCES public.categorias(id)",
-      "fk": "categorias.id",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "forecast_date",
-      "type": "DATE NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "estimated_value",
-      "type": "NUMERIC(15,2) NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "confidence_level",
-      "type": "NUMERIC(5,2)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "metadata",
-      "type": "JSONB DEFAULT '{}'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "organization_id",
-      "type": "UUID REFERENCES public.organizations(id)",
-      "fk": "organizations.id",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-     },
-     {
-      "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) DEFAULT '00000000-0000-0000-0000-000000000000' not null",
-      "fk": "tenants.id",
-      "generated": "",
-      "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql",
-    "comment": "",
-    "origin": "migration"
-   },
    "sourcing_events": {
     "columns": [
      {
@@ -8027,79 +7777,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "sourcing_response_answers": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507210200_2020b604-1f12-4648-a313-b5b75176bdb8.sql"
-     },
-     {
-      "name": "response_id",
-      "type": "uuid NOT NULL REFERENCES public.sourcing_responses(id) ON DELETE CASCADE",
-      "fk": "sourcing_responses.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20260507210200_2020b604-1f12-4648-a313-b5b75176bdb8.sql"
-     },
-     {
-      "name": "question_id",
-      "type": "uuid NOT NULL REFERENCES public.sourcing_event_questions(id) ON DELETE CASCADE",
-      "fk": "sourcing_event_questions.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20260507210200_2020b604-1f12-4648-a313-b5b75176bdb8.sql"
-     },
-     {
-      "name": "resposta_text",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507210200_2020b604-1f12-4648-a313-b5b75176bdb8.sql"
-     },
-     {
-      "name": "resposta_number",
-      "type": "numeric",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507210200_2020b604-1f12-4648-a313-b5b75176bdb8.sql"
-     },
-     {
-      "name": "resposta_choice",
-      "type": "jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507210200_2020b604-1f12-4648-a313-b5b75176bdb8.sql"
-     },
-     {
-      "name": "resposta_file_url",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507210200_2020b604-1f12-4648-a313-b5b75176bdb8.sql"
-     },
-     {
-      "name": "score_manual",
-      "type": "numeric(5,2)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507210200_2020b604-1f12-4648-a313-b5b75176bdb8.sql"
-     },
-     {
-      "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) DEFAULT '00000000-0000-0000-0000-000000000000' not null",
-      "fk": "tenants.id",
-      "generated": "",
-      "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
-     }
-    ],
-    "constraints": [
-     "UNIQUE (response_id, question_id)"
-    ],
-    "src": "supabase/migrations/20260507210200_2020b604-1f12-4648-a313-b5b75176bdb8.sql",
-    "comment": "",
-    "origin": "migration"
-   },
    "auction_bids": {
     "columns": [
      {
@@ -8598,65 +8275,6 @@
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "approval_hierarchy": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql"
-     },
-     {
-      "name": "user_id",
-      "type": "UUID REFERENCES auth.users(id) NOT NULL",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql"
-     },
-     {
-      "name": "superior_id",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql"
-     },
-     {
-      "name": "cost_center_id",
-      "type": "UUID REFERENCES public.cost_centers(id)",
-      "fk": "cost_centers.id",
-      "generated": "",
-      "src": "supabase/migrations/20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql"
-     },
-     {
-      "name": "max_approval_amount",
-      "type": "DECIMAL(15,2) DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql"
-     },
-     {
-      "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) DEFAULT '00000000-0000-0000-0000-000000000000' not null",
-      "fk": "tenants.id",
-      "generated": "",
-      "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
-     }
-    ],
-    "constraints": [
-     "UNIQUE(user_id, cost_center_id)"
-    ],
     "src": "supabase/migrations/20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql",
     "comment": "",
     "origin": "migration"
@@ -9403,65 +9021,6 @@
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "erp_field_mappings": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql"
-     },
-     {
-      "name": "connection_id",
-      "type": "UUID NOT NULL REFERENCES public.erp_connections(id) ON DELETE CASCADE",
-      "fk": "erp_connections.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql"
-     },
-     {
-      "name": "entity",
-      "type": "TEXT NOT NULL CHECK (entity IN ('fornecedor','pedido','pagamento','nota_fiscal','solicitacao'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql"
-     },
-     {
-      "name": "source_field",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql"
-     },
-     {
-      "name": "target_field",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql"
-     },
-     {
-      "name": "transform_fn",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql"
-     },
-     {
-      "name": "is_required",
-      "type": "BOOLEAN DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql"
-     }
-    ],
-    "constraints": [
-     "UNIQUE (connection_id, entity, source_field)"
-    ],
     "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql",
     "comment": "",
     "origin": "migration"
@@ -10496,119 +10055,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "workflow_tasks": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "tenant_id",
-      "type": "UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE",
-      "fk": "tenants.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "instance_id",
-      "type": "UUID NOT NULL REFERENCES public.workflow_instances(id) ON DELETE CASCADE",
-      "fk": "workflow_instances.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "node_id",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "assigned_to_role",
-      "type": "public.app_role",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "assigned_to_user",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "title",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "description",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "status",
-      "type": "TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'completed', 'rejected', 'cancelled'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "due_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "completed_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "completed_by",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "outcome",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "comments",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql",
-    "comment": "",
-    "origin": "migration"
-   },
    "workflow_audit_log": {
     "columns": [
      {
@@ -10675,7 +10121,9 @@
       "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint workflow_audit_log_task_id_fkey FOREIGN KEY (task_id) REFERENCES public.workflow_tasks(id) ON UPDATE CASCADE ON DELETE SET NULL"
+    ],
     "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql",
     "comment": "",
     "origin": "migration"
@@ -11115,126 +10563,6 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "aliquotas_tributarias": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "organization_id",
-      "type": "uuid NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE",
-      "fk": "organizations.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "regime",
-      "type": "public.regime_tributario NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "uf_origem",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "uf_destino",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "ncm",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "icms",
-      "type": "numeric(6,4) DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "pis",
-      "type": "numeric(6,4) DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "cofins",
-      "type": "numeric(6,4) DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "iss",
-      "type": "numeric(6,4) DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "ipi",
-      "type": "numeric(6,4) DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "vigencia_inicio",
-      "type": "date NOT NULL DEFAULT CURRENT_DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "vigencia_fim",
-      "type": "date",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "observacoes",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -14182,6 +13510,680 @@
     "comment": "",
     "origin": "migration"
    },
+   "aliquotas_tributarias": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid NOT NULL REFERENCES public.organizations(id) ON UPDATE CASCADE ON DELETE CASCADE",
+      "fk": "organizations.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "regime",
+      "type": "public.regime_tributario NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "uf_origem",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "uf_destino",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "ncm",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "icms",
+      "type": "numeric(6,4) DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "pis",
+      "type": "numeric(6,4) DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "cofins",
+      "type": "numeric(6,4) DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "iss",
+      "type": "numeric(6,4) DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "ipi",
+      "type": "numeric(6,4) DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "vigencia_inicio",
+      "type": "date NOT NULL DEFAULT CURRENT_DATE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "vigencia_fim",
+      "type": "date",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "observacoes",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "approval_hierarchy": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "superior_id",
+      "type": "uuid REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "cost_center_id",
+      "type": "uuid REFERENCES public.cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "cost_centers.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "max_approval_amount",
+      "type": "numeric(15,2) DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "uuid NOT NULL REFERENCES public.tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "tenants.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     }
+    ],
+    "constraints": [
+     "UNIQUE (user_id, cost_center_id)"
+    ],
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "entity_versions": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "entity_type",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "entity_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "version_number",
+      "type": "int NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "data",
+      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "changed_by",
+      "type": "uuid REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "changed_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "change_summary",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT unique_entity_version UNIQUE (entity_type, entity_id, version_number)"
+    ],
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "erp_field_mappings": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "connection_id",
+      "type": "uuid NOT NULL REFERENCES public.erp_connections(id) ON UPDATE CASCADE ON DELETE CASCADE",
+      "fk": "erp_connections.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "entity",
+      "type": "text NOT NULL CHECK (entity = ANY (ARRAY['fornecedor','pedido','pagamento','nota_fiscal','solicitacao']))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "source_field",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "target_field",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "transform_fn",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "is_required",
+      "type": "boolean DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     }
+    ],
+    "constraints": [
+     "UNIQUE (connection_id, entity, source_field)"
+    ],
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "sourcing_pipeline": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "titulo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "categoria_id",
+      "type": "uuid REFERENCES public.categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "categorias.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "status",
+      "type": "text DEFAULT 'identification' CHECK (status = ANY (ARRAY['identification','baseline','strategy','execution','negotiation','completed','cancelled']))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "baseline_value",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "target_saving_percent",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "estimated_saving_value",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "actual_saving_value",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "comprador_id",
+      "type": "uuid REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "start_date",
+      "type": "date",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "end_date",
+      "type": "date",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid REFERENCES public.organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "organizations.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "uuid NOT NULL REFERENCES public.tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "tenants.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "sourcing_response_answers": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "response_id",
+      "type": "uuid NOT NULL REFERENCES public.sourcing_responses(id) ON UPDATE CASCADE ON DELETE CASCADE",
+      "fk": "sourcing_responses.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "question_id",
+      "type": "uuid NOT NULL REFERENCES public.sourcing_event_questions(id) ON UPDATE CASCADE ON DELETE CASCADE",
+      "fk": "sourcing_event_questions.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "resposta_text",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "resposta_number",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "resposta_choice",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "resposta_file_url",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "score_manual",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "uuid NOT NULL REFERENCES public.tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "tenants.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     }
+    ],
+    "constraints": [
+     "UNIQUE (response_id, question_id)"
+    ],
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "spend_forecasts": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "categoria_id",
+      "type": "uuid REFERENCES public.categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "categorias.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "forecast_date",
+      "type": "date NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "estimated_value",
+      "type": "numeric NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "confidence_level",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "metadata",
+      "type": "jsonb DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid REFERENCES public.organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "organizations.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "uuid NOT NULL REFERENCES public.tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "tenants.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "workflow_tasks": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "uuid NOT NULL REFERENCES public.tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
+      "fk": "tenants.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "instance_id",
+      "type": "uuid NOT NULL REFERENCES public.workflow_instances(id) ON UPDATE CASCADE ON DELETE CASCADE",
+      "fk": "workflow_instances.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "node_id",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "assigned_to_role",
+      "type": "public.app_role",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "assigned_to_user",
+      "type": "uuid REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "title",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "description",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'pending' CHECK (status = ANY (ARRAY['pending','completed','rejected','cancelled']))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "due_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "completed_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "completed_by",
+      "type": "uuid REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "outcome",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "comments",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "audit_logs_ancora": {
     "columns": [
      {
@@ -16271,16 +16273,6 @@
     "src": "supabase/migrations/20260513175245_11ef6ac9-80dd-488f-b352-d01021edafbc.sql"
    },
    {
-    "name": "ERP field mappings are visible to tenant admins",
-    "table": "erp_field_mappings",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.erp_connections c WHERE c.id = connection_id AND c.tenant_id = public.current_tenant_id() )",
-    "check": "",
-    "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql"
-   },
-   {
     "name": "Apenas administradores podem inserir centros de custo",
     "table": "cost_centers",
     "cmd": "INSERT",
@@ -16479,26 +16471,6 @@
     "using": "tenant_id = public.current_tenant_id() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) )",
     "check": "tenant_id = public.current_tenant_id() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) )",
     "src": "supabase/migrations/20260619162046_3cbed543-933a-4566-aea6-651897e6162a.sql"
-   },
-   {
-    "name": "Grupo ve suas aliquotas",
-    "table": "aliquotas_tributarias",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "organization_id = public.get_user_grupo_id()",
-    "check": "",
-    "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-   },
-   {
-    "name": "Admin coord gerencia aliquotas",
-    "table": "aliquotas_tributarias",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid(),'coordinator'::app_role))",
-    "check": "organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid(),'coordinator'::app_role))",
-    "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
    },
    {
     "name": "Admins can view webhook events",
@@ -17231,16 +17203,6 @@
     "src": "supabase/migrations/20261112170347_rls_tenant_isolation_restrictive.sql"
    },
    {
-    "name": "tenant_isolation_spend_forecasts",
-    "table": "spend_forecasts",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "restrictive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "public.tenant_in_my_group(tenant_id)",
-    "src": "supabase/migrations/20261112170347_rls_tenant_isolation_restrictive.sql"
-   },
-   {
     "name": "tenant_isolation_supplier_bonifications",
     "table": "supplier_bonifications",
     "cmd": "ALL",
@@ -17811,28 +17773,8 @@
     "src": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql"
    },
    {
-    "name": "tenant_isolation_workflow_tasks",
-    "table": "workflow_tasks",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "public.tenant_in_my_group(tenant_id)",
-    "src": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql"
-   },
-   {
     "name": "tenant_isolation_workflow_audit_log",
     "table": "workflow_audit_log",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "public.tenant_in_my_group(tenant_id)",
-    "src": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql"
-   },
-   {
-    "name": "tenant_isolation_approval_hierarchy",
-    "table": "approval_hierarchy",
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
@@ -17961,16 +17903,6 @@
     "src": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql"
    },
    {
-    "name": "tenant_isolation_sourcing_response_answers",
-    "table": "sourcing_response_answers",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "public.tenant_in_my_group(tenant_id)",
-    "src": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql"
-   },
-   {
     "name": "tenant_isolation_sourcing_awards",
     "table": "sourcing_awards",
     "cmd": "ALL",
@@ -18047,16 +17979,6 @@
     "roles": "public",
     "mode": "permissive",
     "using": "id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/rollbacks/20261128181000_revert_rls_organizations_spend_forecasts_tenant.sql"
-   },
-   {
-    "name": "Tenant isolation for spend_forecasts",
-    "table": "spend_forecasts",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())",
     "check": "",
     "src": "supabase/rollbacks/20261128181000_revert_rls_organizations_spend_forecasts_tenant.sql"
    },
@@ -18269,6 +18191,196 @@
     "using": "bucket_id = 'product-images' and name like 'products/%'",
     "check": "",
     "src": "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql"
+   },
+   {
+    "name": "Grupo ve suas aliquotas",
+    "table": "aliquotas_tributarias",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "organization_id = get_user_grupo_id()",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "Admin coord gerencia aliquotas",
+    "table": "aliquotas_tributarias",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "check": "organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "tenant_isolation_approval_hierarchy",
+    "table": "approval_hierarchy",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "tenant_in_my_group(tenant_id)",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "approval_hierarchy_select_grupo",
+    "table": "approval_hierarchy",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "approval_hierarchy_escrita_gestao",
+    "table": "approval_hierarchy",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "check": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "Author or admin can view versions",
+    "table": "entity_versions",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "changed_by = auth.uid() OR has_role(auth.uid(),'admin'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "Author can insert own version",
+    "table": "entity_versions",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "changed_by = auth.uid()",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "ERP field mappings are visible to tenant admins",
+    "table": "erp_field_mappings",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM erp_connections c WHERE c.id = erp_field_mappings.connection_id AND c.tenant_id = current_tenant_id())",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "tenant_isolation_sourcing_pipeline",
+    "table": "sourcing_pipeline",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "tenant_in_my_group(tenant_id)",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "sourcing_pipeline_select_grupo",
+    "table": "sourcing_pipeline",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "sourcing_pipeline_escrita_gestao",
+    "table": "sourcing_pipeline",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "check": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "tenant_isolation_sourcing_response_answers",
+    "table": "sourcing_response_answers",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "tenant_in_my_group(tenant_id)",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "sourcing_response_answers_select_grupo",
+    "table": "sourcing_response_answers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "sourcing_response_answers_escrita_ordem",
+    "table": "sourcing_response_answers",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role) OR has_role(auth.uid(),'finance'::app_role))",
+    "check": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role) OR has_role(auth.uid(),'finance'::app_role))",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "Tenant isolation for spend_forecasts",
+    "table": "spend_forecasts",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "organization_id = get_user_grupo_id() OR organization_id IN (SELECT uo.organization_id FROM user_organizations uo WHERE uo.user_id = auth.uid()) OR tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "tenant_isolation_spend_forecasts",
+    "table": "spend_forecasts",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "tenant_in_my_group(tenant_id)",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "tenant_isolation_workflow_tasks",
+    "table": "workflow_tasks",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "tenant_in_my_group(tenant_id)",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "workflow_tasks_select_grupo",
+    "table": "workflow_tasks",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "workflow_tasks_escrita_gestao",
+    "table": "workflow_tasks",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "check": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
    }
   ],
   "triggers": [
@@ -18894,15 +19006,6 @@
     "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
    },
    {
-    "name": "trg_aliquotas_updated_at",
-    "when": "BEFORE UPDATE",
-    "table": "aliquotas_tributarias",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-   },
-   {
     "name": "trg_webhook_events_updated_at",
     "when": "BEFORE UPDATE",
     "table": "webhook_events",
@@ -19308,15 +19411,6 @@
     "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
    },
    {
-    "name": "trg_sourcing_pipeline_set_updated_at",
-    "when": "BEFORE UPDATE",
-    "table": "sourcing_pipeline",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
-   },
-   {
     "name": "trg_sourcing_responses_set_updated_at",
     "when": "BEFORE UPDATE",
     "table": "sourcing_responses",
@@ -19586,19 +19680,6 @@
     "tables": [
      "_id",
      "security_logs"
-    ]
-   },
-   "get_failed_login_count": {
-    "args": "_email TEXT, _minutes INTEGER DEFAULT 15",
-    "returns": "INTEGER",
-    "lang": "sql",
-    "src": "supabase/migrations/20251231120356_3ae6d121-b315-421d-a18c-f2155c8f692f.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT COUNT(*)::INTEGER FROM public.login_attempts WHERE email = _email AND success = false AND created_at > now() - (_minutes || ' minutes')::INTERVAL",
-    "raises": [],
-    "tables": [
-     "login_attempts"
     ]
    },
    "cleanup_expired_challenges": {
@@ -20305,19 +20386,6 @@
      "v_user_tenants"
     ]
    },
-   "tenants_in_my_group": {
-    "args": "",
-    "returns": "SETOF uuid",
-    "lang": "sql",
-    "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT id FROM public.tenants WHERE organization_id = public.get_user_grupo_id();",
-    "raises": [],
-    "tables": [
-     "tenants"
-    ]
-   },
    "grant_tenant_access_on_insert": {
     "args": "",
     "returns": "trigger",
@@ -20380,10 +20448,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260711183148_8694a780-0861-49f9-a337-d565e5e15ef4.sql",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE deleted integer; BEGIN DELETE FROM public.webhook_events WHERE received_at < now() - INTERVAL '90 days'; GET DIAGNOSTICS deleted = ROW_COUNT; RETURN deleted; END;",
+    "body": "DECLARE deleted integer; BEGIN DELETE FROM public.webhook_events WHERE created_at < now() - INTERVAL '90 days'; GET DIAGNOSTICS deleted = ROW_COUNT; RETURN deleted; END;",
     "raises": [],
     "tables": [
      "webhook_events"
@@ -20450,10 +20518,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_deleted INTEGER; BEGIN WITH d AS ( DELETE FROM public.telemetry_logs WHERE created_at < now() - INTERVAL '30 days' AND level <> 'ERROR' RETURNING 1 ) SELECT COUNT(*) INTO v_deleted FROM d; RETURN v_deleted; END;",
+    "body": "DECLARE v_deleted INTEGER; BEGIN WITH d AS ( DELETE FROM public.telemetry_logs WHERE created_at < now() - INTERVAL '30 days' AND level <> 'error' RETURNING 1 ) SELECT COUNT(*) INTO v_deleted FROM d; RETURN v_deleted; END;",
     "raises": [],
     "tables": [
      "d",
@@ -21013,7 +21081,7 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261209140000_revert_alerta_que_vira_obsoleto.sql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots', 'scan_connection_sat …",
@@ -21274,69 +21342,6 @@
     "raises": [],
     "tables": [
      "mv_dashboard_kpis"
-    ]
-   },
-   "ensure_telemetry_logs_partition": {
-    "args": "_month date",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712222955_b4a5410b-e095-4d45-860d-f754418c4d4f.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE start_date date := date_trunc('month', _month)::date; end_date date := (date_trunc('month', _month) + interval '1 month')::date; part_name text := format('telemetry_logs_%s', to_char(start_date, 'YYYYMM')); BEGIN EXECUTE format( 'CREATE TABLE IF NOT EXISTS public.%I PARTITION OF public.telemetry_logs FOR VALUES FROM (%L) TO (%L);', part_name, start_date, end_date ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', part_name); END;",
-    "raises": [],
-    "tables": []
-   },
-   "ensure_audit_logs_partition": {
-    "args": "_month date",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712223300_6f689f47-2c15-468b-b667-679e47facc11.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE start_ts timestamptz := date_trunc('month', _month); end_ts timestamptz := (date_trunc('month', _month) + interval '1 month'); part_name text := 'audit_logs_' || to_char(start_ts, 'YYYYMM'); BEGIN IF NOT EXISTS ( SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = part_name ) THEN EXECUTE format( 'CREATE TABLE public.%I PARTITION OF public.audit_logs FOR VALUES FROM (%L) TO (%L)', part_name, start_ts, end_ts ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', part_name); END IF; END;",
-    "raises": [],
-    "tables": [
-     "pg_class",
-     "pg_namespace"
-    ]
-   },
-   "archive_audit_logs_older_than": {
-    "args": "_months int DEFAULT 12",
-    "returns": "TABLE(archived_partition text, moved_rows bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712223354_e00522cc-ebe6-4957-bfef-dd6d115c4f5b.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE cutoff timestamptz := date_trunc('month', now()) - make_interval(months => _months); r record; part_ident text; arch_ident text; rowcount bigint; total_parts int := 0; started_at timestamptz := clock_timestamp(); BEGIN FOR r IN SELECT c.relname AS part_name, pg_get_expr(c.relpartbound, c.oid) AS bound_expr FROM pg_inherits i JOIN pg_class parent ON parent.oid = i.inhparent JOIN pg_class c ON c.oid = i.inhrelid JOIN pg_namespace n ON n.oid = parent.relnamespace WHERE n.nspname = 'public' AND parent.relname = 'audit_logs' LOOP DECLARE upper_bound_ts timestamptz; upper_txt text; BEGIN upper_txt := substring(r.bound_expr FROM 'TO \\(''([^'']+)''\\)'); IF upper_txt IS NULL THEN CONTINUE; EN …",
-    "raises": [],
-    "tables": [
-     "PUBLIC",
-     "clock_timestamp",
-     "health_scan_runs",
-     "pg_class",
-     "pg_inherits",
-     "pg_namespace",
-     "rowcount"
-    ]
-   },
-   "archive_telemetry_logs_older_than": {
-    "args": "_months int DEFAULT 3",
-    "returns": "TABLE(archived_partition text, moved_rows bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712223444_2608de7b-4f9c-4f50-a31a-d8f8834233e9.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE cutoff timestamptz := date_trunc('month', now()) - make_interval(months => _months); r record; part_ident text; arch_ident text; rowcount bigint; total_parts int := 0; started_at timestamptz := clock_timestamp(); BEGIN FOR r IN SELECT c.relname AS part_name, pg_get_expr(c.relpartbound, c.oid) AS bound_expr FROM pg_inherits i JOIN pg_class parent ON parent.oid = i.inhparent JOIN pg_class c ON c.oid = i.inhrelid JOIN pg_namespace n ON n.oid = parent.relnamespace WHERE n.nspname = 'public' AND parent.relname = 'telemetry_logs' LOOP DECLARE upper_bound_ts timestamptz; upper_txt text; BEGIN upper_txt := substring(r.bound_expr FROM 'TO \\(''([^'']+)''\\)'); IF upper_txt IS NULL THEN CONTINUE …",
-    "raises": [],
-    "tables": [
-     "PUBLIC",
-     "clock_timestamp",
-     "health_scan_runs",
-     "pg_class",
-     "pg_inherits",
-     "pg_namespace",
-     "rowcount"
     ]
    },
    "admin_scan_runs_sla_status": {
@@ -21643,20 +21648,6 @@
     "raises": [],
     "tables": [
      "user_roles"
-    ]
-   },
-   "xbz_cron_key_get": {
-    "args": "",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260726150655_1f9cbe7a-16a8-4845-905b-e2a4f3e0848e.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_key text; BEGIN SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'xbz_cron_key' LIMIT 1; RETURN v_key; END;",
-    "raises": [],
-    "tables": [
-     "v_key",
-     "vault"
     ]
    },
    "verify_xbz_cron_key": {
@@ -22579,6 +22570,109 @@
      "approval_workflows"
     ]
    },
+   "archive_audit_logs_older_than": {
+    "args": "_months integer DEFAULT 12",
+    "returns": "TABLE(archived_partition text, moved_rows bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE cutoff timestamptz := date_trunc('month', now()) - make_interval(months => _months); r record; part_ident text; arch_ident text; rowcount bigint; total_parts int := 0; started_at timestamptz := clock_timestamp(); BEGIN FOR r IN SELECT c.relname AS part_name, pg_get_expr(c.relpartbound, c.oid) AS bound_expr FROM pg_inherits i JOIN pg_class parent ON parent.oid = i.inhparent JOIN pg_class c ON c.oid = i.inhrelid JOIN pg_namespace n ON n.oid = parent.relnamespace WHERE n.nspname = 'public' AND parent.relname = 'audit_logs' LOOP DECLARE upper_bound_ts timestamptz; upper_txt text; BEGIN upper_txt := substring(r.bound_expr FROM 'TO \\(''([^'']+)''\\)'); IF upper_txt IS NULL THEN CONTINUE; EN …",
+    "raises": [],
+    "tables": [
+     "PUBLIC",
+     "clock_timestamp",
+     "health_scan_runs",
+     "pg_class",
+     "pg_inherits",
+     "pg_namespace",
+     "rowcount"
+    ]
+   },
+   "archive_telemetry_logs_older_than": {
+    "args": "_months integer DEFAULT 3",
+    "returns": "TABLE(archived_partition text, moved_rows bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE cutoff timestamptz := date_trunc('month', now()) - make_interval(months => _months); r record; part_ident text; arch_ident text; rowcount bigint; total_parts int := 0; started_at timestamptz := clock_timestamp(); BEGIN FOR r IN SELECT c.relname AS part_name, pg_get_expr(c.relpartbound, c.oid) AS bound_expr FROM pg_inherits i JOIN pg_class parent ON parent.oid = i.inhparent JOIN pg_class c ON c.oid = i.inhrelid JOIN pg_namespace n ON n.oid = parent.relnamespace WHERE n.nspname = 'public' AND parent.relname = 'telemetry_logs' LOOP DECLARE upper_bound_ts timestamptz; upper_txt text; BEGIN upper_txt := substring(r.bound_expr FROM 'TO \\(''([^'']+)''\\)'); IF upper_txt IS NULL THEN CONTINUE …",
+    "raises": [],
+    "tables": [
+     "PUBLIC",
+     "clock_timestamp",
+     "health_scan_runs",
+     "pg_class",
+     "pg_inherits",
+     "pg_namespace",
+     "rowcount"
+    ]
+   },
+   "ensure_audit_logs_partition": {
+    "args": "_month date",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE start_ts timestamptz := date_trunc('month', _month); end_ts timestamptz := (date_trunc('month', _month) + interval '1 month'); part_name text := 'audit_logs_' || to_char(start_ts, 'YYYYMM'); BEGIN IF NOT EXISTS ( SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = part_name ) THEN EXECUTE format( 'CREATE TABLE public.%I PARTITION OF public.audit_logs FOR VALUES FROM (%L) TO (%L)', part_name, start_ts, end_ts ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', part_name); END IF; END;",
+    "raises": [],
+    "tables": [
+     "pg_class",
+     "pg_namespace"
+    ]
+   },
+   "ensure_telemetry_logs_partition": {
+    "args": "_month date",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE start_date date := date_trunc('month', _month)::date; end_date date := (date_trunc('month', _month) + interval '1 month')::date; part_name text := format('telemetry_logs_%s', to_char(start_date, 'YYYYMM')); BEGIN EXECUTE format( 'CREATE TABLE IF NOT EXISTS public.%I PARTITION OF public.telemetry_logs FOR VALUES FROM (%L) TO (%L);', part_name, start_date, end_date ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', part_name); END;",
+    "raises": [],
+    "tables": []
+   },
+   "get_failed_login_count": {
+    "args": "_email text, _minutes integer DEFAULT 15",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COUNT(*)::INTEGER FROM public.login_attempts WHERE email = _email AND success = false AND created_at > now() - (_minutes || ' minutes')::INTERVAL",
+    "raises": [],
+    "tables": [
+     "login_attempts"
+    ]
+   },
+   "xbz_cron_key_get": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_key text; BEGIN SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'xbz_cron_key' LIMIT 1; RETURN v_key; END;",
+    "raises": [],
+    "tables": [
+     "v_key",
+     "vault"
+    ]
+   },
+   "tenants_in_my_group": {
+    "args": "",
+    "returns": "SETOF uuid",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT id FROM public.tenants WHERE organization_id = public.get_user_grupo_id();",
+    "raises": [],
+    "tables": [
+     "tenants"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -22937,22 +23031,6 @@
     "unique": false,
     "where": "WHERE is_default = true",
     "src": "supabase/migrations/20241231000000_saved_filters.sql"
-   },
-   {
-    "name": "idx_versions_entity",
-    "table": "entity_versions",
-    "columns": "entity_type, entity_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20241231000001_entity_versions.sql"
-   },
-   {
-    "name": "idx_versions_date",
-    "table": "entity_versions",
-    "columns": "changed_at DESC",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20241231000001_entity_versions.sql"
    },
    {
     "name": "idx_solicitacoes_status",
@@ -23387,22 +23465,6 @@
     "src": "supabase/migrations/20260507204452_130ec336-13e2-498e-8c1c-fd03ea038e07.sql"
    },
    {
-    "name": "idx_pipeline_status",
-    "table": "sourcing_pipeline",
-    "columns": "status",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-   },
-   {
-    "name": "idx_forecast_date",
-    "table": "spend_forecasts",
-    "columns": "forecast_date",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql"
-   },
-   {
     "name": "idx_solicitacoes_dashboard",
     "table": "solicitacoes",
     "columns": "status, created_at",
@@ -23707,14 +23769,6 @@
     "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
    },
    {
-    "name": "idx_sourcing_pipeline_tenant_id",
-    "table": "sourcing_pipeline",
-    "columns": "tenant_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
-   },
-   {
     "name": "idx_sourcing_awards_tenant_id",
     "table": "sourcing_awards",
     "columns": "tenant_id",
@@ -23749,14 +23803,6 @@
    {
     "name": "idx_sourcing_response_items_tenant_id",
     "table": "sourcing_response_items",
-    "columns": "tenant_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
-   },
-   {
-    "name": "idx_sourcing_response_answers_tenant_id",
-    "table": "sourcing_response_answers",
     "columns": "tenant_id",
     "unique": false,
     "where": "",
@@ -23907,24 +23953,8 @@
     "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
    },
    {
-    "name": "idx_approval_hierarchy_tenant_id",
-    "table": "approval_hierarchy",
-    "columns": "tenant_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
-   },
-   {
     "name": "idx_approval_delegations_tenant_id",
     "table": "approval_delegations",
-    "columns": "tenant_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
-   },
-   {
-    "name": "idx_spend_forecasts_tenant_id",
-    "table": "spend_forecasts",
     "columns": "tenant_id",
     "unique": false,
     "where": "",
@@ -24203,22 +24233,6 @@
     "src": "supabase/migrations/20260513191304_f777d7e2-3bc7-42c3-b3a7-69a9e25a6a61.sql"
    },
    {
-    "name": "idx_workflow_tasks_assigned_user",
-    "table": "workflow_tasks",
-    "columns": "assigned_to_user",
-    "unique": false,
-    "where": "WHERE status = 'pending'",
-    "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-   },
-   {
-    "name": "idx_workflow_tasks_instance",
-    "table": "workflow_tasks",
-    "columns": "instance_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql"
-   },
-   {
     "name": "idx_pedidos_tenant_status",
     "table": "pedidos",
     "columns": "tenant_id, status",
@@ -24366,14 +24380,6 @@
     "name": "idx_tenants_regime",
     "table": "tenants",
     "columns": "regime_tributario",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-   },
-   {
-    "name": "idx_aliquotas_lookup",
-    "table": "aliquotas_tributarias",
-    "columns": "organization_id, regime, uf_destino, ncm",
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
@@ -24598,22 +24604,6 @@
     "name": "idx_allowed_countries_added_by",
     "table": "allowed_countries",
     "columns": "added_by",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
-   },
-   {
-    "name": "idx_approval_hierarchy_cost_center_id",
-    "table": "approval_hierarchy",
-    "columns": "cost_center_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
-   },
-   {
-    "name": "idx_approval_hierarchy_superior_id",
-    "table": "approval_hierarchy",
-    "columns": "superior_id",
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
@@ -25483,30 +25473,6 @@
     "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
    },
    {
-    "name": "idx_sourcing_pipeline_categoria_id",
-    "table": "sourcing_pipeline",
-    "columns": "categoria_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
-   },
-   {
-    "name": "idx_sourcing_pipeline_comprador_id",
-    "table": "sourcing_pipeline",
-    "columns": "comprador_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
-   },
-   {
-    "name": "idx_sourcing_pipeline_organization_id",
-    "table": "sourcing_pipeline",
-    "columns": "organization_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
-   },
-   {
     "name": "idx_sourcing_projects_category_id",
     "table": "sourcing_projects",
     "columns": "category_id",
@@ -25531,14 +25497,6 @@
     "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
    },
    {
-    "name": "idx_sourcing_response_answers_question_id",
-    "table": "sourcing_response_answers",
-    "columns": "question_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
-   },
-   {
     "name": "idx_sourcing_response_items_lot_id",
     "table": "sourcing_response_items",
     "columns": "lot_id",
@@ -25558,22 +25516,6 @@
     "name": "idx_sourcing_responses_invitation_id",
     "table": "sourcing_responses",
     "columns": "invitation_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
-   },
-   {
-    "name": "idx_spend_forecasts_categoria_id",
-    "table": "spend_forecasts",
-    "columns": "categoria_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
-   },
-   {
-    "name": "idx_spend_forecasts_organization_id",
-    "table": "spend_forecasts",
-    "columns": "organization_id",
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
@@ -25805,22 +25747,6 @@
    {
     "name": "idx_workflow_sod_rules_tenant_id",
     "table": "workflow_sod_rules",
-    "columns": "tenant_id",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
-   },
-   {
-    "name": "idx_workflow_tasks_completed_by",
-    "table": "workflow_tasks",
-    "columns": "completed_by",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql"
-   },
-   {
-    "name": "idx_workflow_tasks_tenant_id",
-    "table": "workflow_tasks",
     "columns": "tenant_id",
     "unique": false,
     "where": "",
@@ -26515,14 +26441,6 @@
     "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
    },
    {
-    "name": "idx_entity_versions_changed_by",
-    "table": "entity_versions",
-    "columns": "changed_by",
-    "unique": false,
-    "where": "",
-    "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
-   },
-   {
     "name": "idx_licitacoes_responsavel_id",
     "table": "licitacoes",
     "columns": "responsavel_id",
@@ -26825,6 +26743,22 @@
     "unique": false,
     "where": "",
     "src": "supabase/rollbacks/20261207370000_revert_indices_redundantes.sql"
+   },
+   {
+    "name": "idx_versions_entity",
+    "table": "entity_versions",
+    "columns": "entity_type, entity_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "idx_versions_date",
+    "table": "entity_versions",
+    "columns": "changed_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
    }
   ],
   "cron_jobs": [
@@ -27193,6 +27127,72 @@
     "schedule": "47 * * * *",
     "body": "SELECT public.scan_scan_runs_sla()",
     "src": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql"
+   },
+   {
+    "job": "cleanup-login-attempts-daily",
+    "schedule": "5 3 * * *",
+    "body": "SELECT public.cleanup_old_login_attempts();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+   },
+   {
+    "job": "cleanup-query-telemetry-daily",
+    "schedule": "10 3 * * *",
+    "body": "SELECT public.cleanup_old_query_telemetry();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+   },
+   {
+    "job": "cleanup-security-logs-daily",
+    "schedule": "15 3 * * *",
+    "body": "SELECT public.cleanup_old_security_logs();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+   },
+   {
+    "job": "cleanup-telemetry-logs-daily",
+    "schedule": "20 3 * * *",
+    "body": "SELECT public.cleanup_old_telemetry_logs();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+   },
+   {
+    "job": "cleanup-wal-rate-snapshots-daily",
+    "schedule": "25 3 * * *",
+    "body": "SELECT public.cleanup_old_wal_rate_snapshots();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+   },
+   {
+    "job": "cleanup-webhook-events-daily",
+    "schedule": "28 3 * * *",
+    "body": "SELECT public.cleanup_old_webhook_events();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+   },
+   {
+    "job": "cleanup-geo-access-logs-daily",
+    "schedule": "32 3 * * *",
+    "body": "SELECT public.cleanup_old_geo_access_logs();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+   },
+   {
+    "job": "cleanup-deadlock-snapshots-daily",
+    "schedule": "36 3 * * *",
+    "body": "SELECT public.cleanup_deadlock_snapshots();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+   },
+   {
+    "job": "cleanup-expired-challenges-daily",
+    "schedule": "2 3 * * *",
+    "body": "SELECT public.cleanup_expired_challenges();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+   },
+   {
+    "job": "cleanup-expired-password-resets-daily",
+    "schedule": "42 3 * * *",
+    "body": "SELECT public.cleanup_expired_password_resets();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+   },
+   {
+    "job": "pg-activity-watchdog-10min",
+    "schedule": "*/10 * * * *",
+    "body": "SELECT public.pg_activity_watchdog();",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
    },
    {
     "job": "cleanup-system-alerts",
@@ -27700,6 +27700,8 @@
    "supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql",
    "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
    "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
+   "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
+   "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -27788,11 +27790,12 @@
    "supabase/rollbacks/20261209160000_revert_stale_alerts_um_aberto_por_origem.sql",
    "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql",
    "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
+   "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+   "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
    "saved_filters": "enabled",
-   "entity_versions": "enabled",
    "solicitacoes": "enabled",
    "cotacoes": "enabled",
    "fornecedores": "enabled",
@@ -27859,8 +27862,6 @@
    "user_organizations": "enabled",
    "licitacao_lances": "enabled",
    "category_strategies": "enabled",
-   "sourcing_pipeline": "enabled",
-   "spend_forecasts": "enabled",
    "sourcing_events": "enabled",
    "sourcing_event_lots": "enabled",
    "sourcing_event_questions": "enabled",
@@ -27868,14 +27869,12 @@
    "sourcing_invitations": "enabled",
    "sourcing_responses": "enabled",
    "sourcing_response_items": "enabled",
-   "sourcing_response_answers": "enabled",
    "auction_bids": "enabled",
    "sourcing_awards": "enabled",
    "cost_centers": "enabled",
    "budget_audit_logs": "enabled",
    "financial_audit_logs": "enabled",
    "budget_transactions": "enabled",
-   "approval_hierarchy": "enabled",
    "dashboard_layouts": "enabled",
    "tenants": "enabled",
    "user_tenants": "enabled",
@@ -27885,7 +27884,6 @@
    "punchout_catalogs": "enabled",
    "punchout_sessions": "enabled",
    "erp_connections": "enabled",
-   "erp_field_mappings": "enabled",
    "erp_sync_log": "enabled",
    "fiscal_events": "enabled",
    "sourcing_projects": "enabled",
@@ -27899,14 +27897,12 @@
    "currencies": "enabled",
    "exchange_rates": "enabled",
    "workflow_sod_rules": "enabled",
-   "workflow_tasks": "enabled",
    "workflow_audit_log": "enabled",
    "estoque": "enabled",
    "estoque_movimentacoes": "enabled",
    "fornecedor_categorias": "enabled",
    "produto_fornecedores": "enabled",
    "system_alerts": "enabled",
-   "aliquotas_tributarias": "enabled",
    "webhook_events": "enabled",
    "integration_outbox": "enabled",
    "wal_rate_snapshots": "enabled",
@@ -27936,7 +27932,15 @@
    "spot_estoque": "enabled",
    "xbz_produtos": "enabled",
    "xbz_produto_fiscal": "enabled",
-   "xbz_cores": "enabled"
+   "xbz_cores": "enabled",
+   "aliquotas_tributarias": "enabled",
+   "approval_hierarchy": "enabled",
+   "entity_versions": "enabled",
+   "erp_field_mappings": "enabled",
+   "sourcing_pipeline": "enabled",
+   "sourcing_response_answers": "enabled",
+   "spend_forecasts": "enabled",
+   "workflow_tasks": "enabled"
   },
   "grants": [
    {
@@ -39743,8 +39747,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 482,
-   "lines": 49866,
+   "files": 484,
+   "lines": 50282,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39835,8 +39839,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 88,
-   "lines": 5705,
+   "files": 90,
+   "lines": 6230,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43851,8 +43855,7 @@
     "licitacao_lances"
    ],
    "organizations": [
-    "user_organizations",
-    "aliquotas_tributarias"
+    "user_organizations"
    ],
    "categorias": [
     "category_strategies",
@@ -43862,7 +43865,6 @@
     "sourcing_event_lots",
     "sourcing_response_items",
     "sourcing_event_questions",
-    "sourcing_response_answers",
     "sourcing_event_criteria",
     "sourcing_invitations",
     "sourcing_responses",
@@ -43870,14 +43872,10 @@
     "sourcing_awards"
    ],
    "sourcing_responses": [
-    "sourcing_response_items",
-    "sourcing_response_answers"
+    "sourcing_response_items"
    ],
    "sourcing_event_lots": [
     "sourcing_response_items"
-   ],
-   "sourcing_event_questions": [
-    "sourcing_response_answers"
    ],
    "department_budgets": [
     "budget_audit_logs"
@@ -43892,10 +43890,8 @@
     "punchout_catalogs",
     "punchout_sessions",
     "erp_connections",
-    "erp_field_mappings",
     "erp_sync_log",
     "workflow_sod_rules",
-    "workflow_tasks",
     "workflow_audit_log",
     "signature_requests",
     "signature_records"
@@ -43904,7 +43900,6 @@
     "punchout_sessions"
    ],
    "erp_connections": [
-    "erp_field_mappings",
     "erp_sync_log"
    ],
    "sourcing_projects": [
@@ -43919,8 +43914,7 @@
    ],
    "workflow_instances": [
     "workflow_approvals",
-    "workflow_logs",
-    "workflow_tasks"
+    "workflow_logs"
    ],
    "produtos": [
     "estoque",
@@ -49747,46 +49741,6 @@
     "rule": "CONSTRAINT unique_filter_name_per_user_entity UNIQUE (user_id, entity_type, name)"
    },
    {
-    "table": "entity_versions",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "entity_versions",
-    "column": "entity_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "entity_versions",
-    "column": "entity_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "entity_versions",
-    "column": "version_number",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "entity_versions",
-    "column": "data",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "entity_versions",
-    "column": "changed_by",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "entity_versions",
-    "column": "changed_at",
-    "rule": "default NOW()"
-   },
-   {
-    "table": "entity_versions",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT unique_entity_version UNIQUE (entity_type, entity_id, version_number)"
-   },
-   {
     "table": "solicitacoes",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -53127,91 +53081,6 @@
     "rule": "default '00000000-0000-0000-0000-000000000000'; FK → tenants.id"
    },
    {
-    "table": "sourcing_pipeline",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "sourcing_pipeline",
-    "column": "titulo",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "sourcing_pipeline",
-    "column": "categoria_id",
-    "rule": "FK → categorias.id"
-   },
-   {
-    "table": "sourcing_pipeline",
-    "column": "status",
-    "rule": "default 'identification'; CHECK status IN ('identification', 'baseline', 'strategy', 'execution', 'negotiation', 'completed', 'cancelled')"
-   },
-   {
-    "table": "sourcing_pipeline",
-    "column": "comprador_id",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "sourcing_pipeline",
-    "column": "organization_id",
-    "rule": "FK → organizations.id"
-   },
-   {
-    "table": "sourcing_pipeline",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "sourcing_pipeline",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "sourcing_pipeline",
-    "column": "tenant_id",
-    "rule": "default '00000000-0000-0000-0000-000000000000'; FK → tenants.id"
-   },
-   {
-    "table": "spend_forecasts",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "spend_forecasts",
-    "column": "categoria_id",
-    "rule": "FK → categorias.id"
-   },
-   {
-    "table": "spend_forecasts",
-    "column": "forecast_date",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "spend_forecasts",
-    "column": "estimated_value",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "spend_forecasts",
-    "column": "metadata",
-    "rule": "default '{}'"
-   },
-   {
-    "table": "spend_forecasts",
-    "column": "organization_id",
-    "rule": "FK → organizations.id"
-   },
-   {
-    "table": "spend_forecasts",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "spend_forecasts",
-    "column": "tenant_id",
-    "rule": "default '00000000-0000-0000-0000-000000000000'; FK → tenants.id"
-   },
-   {
     "table": "sourcing_events",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -53617,31 +53486,6 @@
     "rule": "constraint sourcing_response_items_validade_nonneg CHECK (validade_dias IS NULL OR validade_dias >= 0) NOT VALID"
    },
    {
-    "table": "sourcing_response_answers",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "sourcing_response_answers",
-    "column": "response_id",
-    "rule": "obrigatório; FK → sourcing_responses.id ON DELETE CASCADE"
-   },
-   {
-    "table": "sourcing_response_answers",
-    "column": "question_id",
-    "rule": "obrigatório; FK → sourcing_event_questions.id ON DELETE CASCADE"
-   },
-   {
-    "table": "sourcing_response_answers",
-    "column": "tenant_id",
-    "rule": "default '00000000-0000-0000-0000-000000000000'; FK → tenants.id"
-   },
-   {
-    "table": "sourcing_response_answers",
-    "column": "(tabela)",
-    "rule": "UNIQUE (response_id, question_id)"
-   },
-   {
     "table": "auction_bids",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -53900,46 +53744,6 @@
     "table": "budget_transactions",
     "column": "tenant_id",
     "rule": "default '00000000-0000-0000-0000-000000000000'; FK → tenants.id"
-   },
-   {
-    "table": "approval_hierarchy",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "approval_hierarchy",
-    "column": "user_id",
-    "rule": "obrigatório; FK → users.id"
-   },
-   {
-    "table": "approval_hierarchy",
-    "column": "superior_id",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "approval_hierarchy",
-    "column": "cost_center_id",
-    "rule": "FK → cost_centers.id"
-   },
-   {
-    "table": "approval_hierarchy",
-    "column": "max_approval_amount",
-    "rule": "default 0"
-   },
-   {
-    "table": "approval_hierarchy",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "approval_hierarchy",
-    "column": "tenant_id",
-    "rule": "default '00000000-0000-0000-0000-000000000000'; FK → tenants.id"
-   },
-   {
-    "table": "approval_hierarchy",
-    "column": "(tabela)",
-    "rule": "UNIQUE(user_id, cost_center_id)"
    },
    {
     "table": "dashboard_layouts",
@@ -54325,41 +54129,6 @@
     "table": "erp_connections",
     "column": "updated_at",
     "rule": "default now()"
-   },
-   {
-    "table": "erp_field_mappings",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "erp_field_mappings",
-    "column": "connection_id",
-    "rule": "obrigatório; FK → erp_connections.id ON DELETE CASCADE"
-   },
-   {
-    "table": "erp_field_mappings",
-    "column": "entity",
-    "rule": "obrigatório; CHECK entity IN ('fornecedor','pedido','pagamento','nota_fiscal','solicitacao')"
-   },
-   {
-    "table": "erp_field_mappings",
-    "column": "source_field",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "erp_field_mappings",
-    "column": "target_field",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "erp_field_mappings",
-    "column": "is_required",
-    "rule": "default false"
-   },
-   {
-    "table": "erp_field_mappings",
-    "column": "(tabela)",
-    "rule": "UNIQUE (connection_id, entity, source_field)"
    },
    {
     "table": "erp_sync_log",
@@ -54872,51 +54641,6 @@
     "rule": "default now()"
    },
    {
-    "table": "workflow_tasks",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "workflow_tasks",
-    "column": "tenant_id",
-    "rule": "obrigatório; FK → tenants.id ON DELETE CASCADE"
-   },
-   {
-    "table": "workflow_tasks",
-    "column": "instance_id",
-    "rule": "obrigatório; FK → workflow_instances.id ON DELETE CASCADE"
-   },
-   {
-    "table": "workflow_tasks",
-    "column": "node_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "workflow_tasks",
-    "column": "assigned_to_user",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "workflow_tasks",
-    "column": "title",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "workflow_tasks",
-    "column": "status",
-    "rule": "default 'pending'; CHECK status IN ('pending', 'completed', 'rejected', 'cancelled')"
-   },
-   {
-    "table": "workflow_tasks",
-    "column": "completed_by",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "workflow_tasks",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
     "table": "workflow_audit_log",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -54950,6 +54674,11 @@
     "table": "workflow_audit_log",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "workflow_audit_log",
+    "column": "(tabela)",
+    "rule": "constraint workflow_audit_log_task_id_fkey FOREIGN KEY (task_id) REFERENCES public.workflow_tasks(id) ON UPDATE CASCADE ON DELETE SET NULL"
    },
    {
     "table": "estoque",
@@ -55125,61 +54854,6 @@
     "table": "system_alerts",
     "column": "metadata",
     "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "organization_id",
-    "rule": "obrigatório; FK → organizations.id ON DELETE CASCADE"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "regime",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "icms",
-    "rule": "default 0"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "pis",
-    "rule": "default 0"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "cofins",
-    "rule": "default 0"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "iss",
-    "rule": "default 0"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "ipi",
-    "rule": "default 0"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "vigencia_inicio",
-    "rule": "default CURRENT_DATE"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "aliquotas_tributarias",
-    "column": "updated_at",
-    "rule": "default now()"
    },
    {
     "table": "webhook_events",
@@ -56329,6 +56003,331 @@
    {
     "table": "xbz_cores",
     "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "organization_id",
+    "rule": "obrigatório; FK → organizations.id"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "regime",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "icms",
+    "rule": "default 0"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "pis",
+    "rule": "default 0"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "cofins",
+    "rule": "default 0"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "iss",
+    "rule": "default 0"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "ipi",
+    "rule": "default 0"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "vigencia_inicio",
+    "rule": "default CURRENT_DATE"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "aliquotas_tributarias",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "approval_hierarchy",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "approval_hierarchy",
+    "column": "user_id",
+    "rule": "obrigatório; FK → users.id"
+   },
+   {
+    "table": "approval_hierarchy",
+    "column": "superior_id",
+    "rule": "FK → users.id"
+   },
+   {
+    "table": "approval_hierarchy",
+    "column": "cost_center_id",
+    "rule": "FK → cost_centers.id"
+   },
+   {
+    "table": "approval_hierarchy",
+    "column": "max_approval_amount",
+    "rule": "default 0"
+   },
+   {
+    "table": "approval_hierarchy",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "approval_hierarchy",
+    "column": "tenant_id",
+    "rule": "obrigatório; FK → tenants.id"
+   },
+   {
+    "table": "approval_hierarchy",
+    "column": "(tabela)",
+    "rule": "UNIQUE (user_id, cost_center_id)"
+   },
+   {
+    "table": "entity_versions",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "entity_versions",
+    "column": "entity_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "entity_versions",
+    "column": "entity_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "entity_versions",
+    "column": "version_number",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "entity_versions",
+    "column": "data",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "entity_versions",
+    "column": "changed_by",
+    "rule": "FK → users.id"
+   },
+   {
+    "table": "entity_versions",
+    "column": "changed_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "entity_versions",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT unique_entity_version UNIQUE (entity_type, entity_id, version_number)"
+   },
+   {
+    "table": "erp_field_mappings",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "erp_field_mappings",
+    "column": "connection_id",
+    "rule": "obrigatório; FK → erp_connections.id"
+   },
+   {
+    "table": "erp_field_mappings",
+    "column": "entity",
+    "rule": "obrigatório; CHECK entity = ANY (ARRAY['fornecedor','pedido','pagamento','nota_fiscal','solicitacao'])"
+   },
+   {
+    "table": "erp_field_mappings",
+    "column": "source_field",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "erp_field_mappings",
+    "column": "target_field",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "erp_field_mappings",
+    "column": "is_required",
+    "rule": "default false"
+   },
+   {
+    "table": "erp_field_mappings",
+    "column": "(tabela)",
+    "rule": "UNIQUE (connection_id, entity, source_field)"
+   },
+   {
+    "table": "sourcing_pipeline",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "sourcing_pipeline",
+    "column": "titulo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sourcing_pipeline",
+    "column": "categoria_id",
+    "rule": "FK → categorias.id"
+   },
+   {
+    "table": "sourcing_pipeline",
+    "column": "status",
+    "rule": "default 'identification'; CHECK status = ANY (ARRAY['identification','baseline','strategy','execution','negotiation','completed','cancelled'])"
+   },
+   {
+    "table": "sourcing_pipeline",
+    "column": "comprador_id",
+    "rule": "FK → users.id"
+   },
+   {
+    "table": "sourcing_pipeline",
+    "column": "organization_id",
+    "rule": "FK → organizations.id"
+   },
+   {
+    "table": "sourcing_pipeline",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "sourcing_pipeline",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "sourcing_pipeline",
+    "column": "tenant_id",
+    "rule": "obrigatório; FK → tenants.id"
+   },
+   {
+    "table": "sourcing_response_answers",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "sourcing_response_answers",
+    "column": "response_id",
+    "rule": "obrigatório; FK → sourcing_responses.id"
+   },
+   {
+    "table": "sourcing_response_answers",
+    "column": "question_id",
+    "rule": "obrigatório; FK → sourcing_event_questions.id"
+   },
+   {
+    "table": "sourcing_response_answers",
+    "column": "tenant_id",
+    "rule": "obrigatório; FK → tenants.id"
+   },
+   {
+    "table": "sourcing_response_answers",
+    "column": "(tabela)",
+    "rule": "UNIQUE (response_id, question_id)"
+   },
+   {
+    "table": "spend_forecasts",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "spend_forecasts",
+    "column": "categoria_id",
+    "rule": "FK → categorias.id"
+   },
+   {
+    "table": "spend_forecasts",
+    "column": "forecast_date",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "spend_forecasts",
+    "column": "estimated_value",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "spend_forecasts",
+    "column": "metadata",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "spend_forecasts",
+    "column": "organization_id",
+    "rule": "FK → organizations.id"
+   },
+   {
+    "table": "spend_forecasts",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "spend_forecasts",
+    "column": "tenant_id",
+    "rule": "obrigatório; FK → tenants.id"
+   },
+   {
+    "table": "workflow_tasks",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "workflow_tasks",
+    "column": "tenant_id",
+    "rule": "obrigatório; FK → tenants.id"
+   },
+   {
+    "table": "workflow_tasks",
+    "column": "instance_id",
+    "rule": "obrigatório; FK → workflow_instances.id"
+   },
+   {
+    "table": "workflow_tasks",
+    "column": "node_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_tasks",
+    "column": "assigned_to_user",
+    "rule": "FK → users.id"
+   },
+   {
+    "table": "workflow_tasks",
+    "column": "title",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "workflow_tasks",
+    "column": "status",
+    "rule": "default 'pending'; CHECK status = ANY (ARRAY['pending','completed','rejected','cancelled'])"
+   },
+   {
+    "table": "workflow_tasks",
+    "column": "completed_by",
+    "rule": "FK → users.id"
+   },
+   {
+    "table": "workflow_tasks",
+    "column": "created_at",
     "rule": "default now()"
    },
    {
@@ -67129,6 +67128,14 @@
    {
     "file": "supabase/rollbacks/20261209160000_revert_stale_alerts_um_aberto_por_origem.sql",
     "line": "and s.created_at < now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "line": "end_date date := (date_trunc('month', _month) + interval '1 month')::date;"
+   },
+   {
+    "file": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "line": "end_ts timestamptz := (date_trunc('month', _month) + interval '1 month');"
    },
    {
     "file": "tests-e2e/global-setup.ts",
@@ -90079,16 +90086,6 @@
     "src": "supabase/migrations/20260513175245_11ef6ac9-80dd-488f-b352-d01021edafbc.sql"
    },
    {
-    "name": "ERP field mappings are visible to tenant admins",
-    "table": "erp_field_mappings",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.erp_connections c WHERE c.id = connection_id AND c.tenant_id = public.current_tenant_id() )",
-    "check": "",
-    "src": "supabase/migrations/20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql"
-   },
-   {
     "name": "Apenas administradores podem inserir centros de custo",
     "table": "cost_centers",
     "cmd": "INSERT",
@@ -90287,26 +90284,6 @@
     "using": "tenant_id = public.current_tenant_id() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) )",
     "check": "tenant_id = public.current_tenant_id() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) )",
     "src": "supabase/migrations/20260619162046_3cbed543-933a-4566-aea6-651897e6162a.sql"
-   },
-   {
-    "name": "Grupo ve suas aliquotas",
-    "table": "aliquotas_tributarias",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "organization_id = public.get_user_grupo_id()",
-    "check": "",
-    "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-   },
-   {
-    "name": "Admin coord gerencia aliquotas",
-    "table": "aliquotas_tributarias",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid(),'coordinator'::app_role))",
-    "check": "organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid(),'coordinator'::app_role))",
-    "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
    },
    {
     "name": "Admins can view webhook events",
@@ -91039,16 +91016,6 @@
     "src": "supabase/migrations/20261112170347_rls_tenant_isolation_restrictive.sql"
    },
    {
-    "name": "tenant_isolation_spend_forecasts",
-    "table": "spend_forecasts",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "restrictive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "public.tenant_in_my_group(tenant_id)",
-    "src": "supabase/migrations/20261112170347_rls_tenant_isolation_restrictive.sql"
-   },
-   {
     "name": "tenant_isolation_supplier_bonifications",
     "table": "supplier_bonifications",
     "cmd": "ALL",
@@ -91619,28 +91586,8 @@
     "src": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql"
    },
    {
-    "name": "tenant_isolation_workflow_tasks",
-    "table": "workflow_tasks",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "public.tenant_in_my_group(tenant_id)",
-    "src": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql"
-   },
-   {
     "name": "tenant_isolation_workflow_audit_log",
     "table": "workflow_audit_log",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "public.tenant_in_my_group(tenant_id)",
-    "src": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql"
-   },
-   {
-    "name": "tenant_isolation_approval_hierarchy",
-    "table": "approval_hierarchy",
     "cmd": "ALL",
     "roles": "authenticated",
     "mode": "permissive",
@@ -91769,16 +91716,6 @@
     "src": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql"
    },
    {
-    "name": "tenant_isolation_sourcing_response_answers",
-    "table": "sourcing_response_answers",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.tenant_in_my_group(tenant_id)",
-    "check": "public.tenant_in_my_group(tenant_id)",
-    "src": "supabase/rollbacks/20261126153000_revert_rls_fase2_30_tabelas_por_papel.sql"
-   },
-   {
     "name": "tenant_isolation_sourcing_awards",
     "table": "sourcing_awards",
     "cmd": "ALL",
@@ -91855,16 +91792,6 @@
     "roles": "public",
     "mode": "permissive",
     "using": "id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/rollbacks/20261128181000_revert_rls_organizations_spend_forecasts_tenant.sql"
-   },
-   {
-    "name": "Tenant isolation for spend_forecasts",
-    "table": "spend_forecasts",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())",
     "check": "",
     "src": "supabase/rollbacks/20261128181000_revert_rls_organizations_spend_forecasts_tenant.sql"
    },
@@ -92077,6 +92004,196 @@
     "using": "bucket_id = 'product-images' and name like 'products/%'",
     "check": "",
     "src": "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql"
+   },
+   {
+    "name": "Grupo ve suas aliquotas",
+    "table": "aliquotas_tributarias",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "organization_id = get_user_grupo_id()",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "Admin coord gerencia aliquotas",
+    "table": "aliquotas_tributarias",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "check": "organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "tenant_isolation_approval_hierarchy",
+    "table": "approval_hierarchy",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "tenant_in_my_group(tenant_id)",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "approval_hierarchy_select_grupo",
+    "table": "approval_hierarchy",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "approval_hierarchy_escrita_gestao",
+    "table": "approval_hierarchy",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "check": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "Author or admin can view versions",
+    "table": "entity_versions",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "changed_by = auth.uid() OR has_role(auth.uid(),'admin'::app_role)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "Author can insert own version",
+    "table": "entity_versions",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "changed_by = auth.uid()",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "ERP field mappings are visible to tenant admins",
+    "table": "erp_field_mappings",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS (SELECT 1 FROM erp_connections c WHERE c.id = erp_field_mappings.connection_id AND c.tenant_id = current_tenant_id())",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "tenant_isolation_sourcing_pipeline",
+    "table": "sourcing_pipeline",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "tenant_in_my_group(tenant_id)",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "sourcing_pipeline_select_grupo",
+    "table": "sourcing_pipeline",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "sourcing_pipeline_escrita_gestao",
+    "table": "sourcing_pipeline",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "check": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "tenant_isolation_sourcing_response_answers",
+    "table": "sourcing_response_answers",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "tenant_in_my_group(tenant_id)",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "sourcing_response_answers_select_grupo",
+    "table": "sourcing_response_answers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "sourcing_response_answers_escrita_ordem",
+    "table": "sourcing_response_answers",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role) OR has_role(auth.uid(),'finance'::app_role))",
+    "check": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role) OR has_role(auth.uid(),'finance'::app_role))",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "Tenant isolation for spend_forecasts",
+    "table": "spend_forecasts",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "organization_id = get_user_grupo_id() OR organization_id IN (SELECT uo.organization_id FROM user_organizations uo WHERE uo.user_id = auth.uid()) OR tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "tenant_isolation_spend_forecasts",
+    "table": "spend_forecasts",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "tenant_in_my_group(tenant_id)",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "tenant_isolation_workflow_tasks",
+    "table": "workflow_tasks",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "tenant_in_my_group(tenant_id)",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "workflow_tasks_select_grupo",
+    "table": "workflow_tasks",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "workflow_tasks_escrita_gestao",
+    "table": "workflow_tasks",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "check": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
+    "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
    }
   ],
   "db_triggers": [
@@ -92702,15 +92819,6 @@
     "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
    },
    {
-    "name": "trg_aliquotas_updated_at",
-    "when": "BEFORE UPDATE",
-    "table": "aliquotas_tributarias",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-   },
-   {
     "name": "trg_webhook_events_updated_at",
     "when": "BEFORE UPDATE",
     "table": "webhook_events",
@@ -93116,15 +93224,6 @@
     "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
    },
    {
-    "name": "trg_sourcing_pipeline_set_updated_at",
-    "when": "BEFORE UPDATE",
-    "table": "sourcing_pipeline",
-    "function": "update_updated_at_column",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
-   },
-   {
     "name": "trg_sourcing_responses_set_updated_at",
     "when": "BEFORE UPDATE",
     "table": "sourcing_responses",
@@ -93394,19 +93493,6 @@
     "tables": [
      "_id",
      "security_logs"
-    ]
-   },
-   "get_failed_login_count": {
-    "args": "_email TEXT, _minutes INTEGER DEFAULT 15",
-    "returns": "INTEGER",
-    "lang": "sql",
-    "src": "supabase/migrations/20251231120356_3ae6d121-b315-421d-a18c-f2155c8f692f.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT COUNT(*)::INTEGER FROM public.login_attempts WHERE email = _email AND success = false AND created_at > now() - (_minutes || ' minutes')::INTERVAL",
-    "raises": [],
-    "tables": [
-     "login_attempts"
     ]
    },
    "cleanup_expired_challenges": {
@@ -94113,19 +94199,6 @@
      "v_user_tenants"
     ]
    },
-   "tenants_in_my_group": {
-    "args": "",
-    "returns": "SETOF uuid",
-    "lang": "sql",
-    "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT id FROM public.tenants WHERE organization_id = public.get_user_grupo_id();",
-    "raises": [],
-    "tables": [
-     "tenants"
-    ]
-   },
    "grant_tenant_access_on_insert": {
     "args": "",
     "returns": "trigger",
@@ -94188,10 +94261,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260711183148_8694a780-0861-49f9-a337-d565e5e15ef4.sql",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE deleted integer; BEGIN DELETE FROM public.webhook_events WHERE received_at < now() - INTERVAL '90 days'; GET DIAGNOSTICS deleted = ROW_COUNT; RETURN deleted; END;",
+    "body": "DECLARE deleted integer; BEGIN DELETE FROM public.webhook_events WHERE created_at < now() - INTERVAL '90 days'; GET DIAGNOSTICS deleted = ROW_COUNT; RETURN deleted; END;",
     "raises": [],
     "tables": [
      "webhook_events"
@@ -94258,10 +94331,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql",
+    "src": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_deleted INTEGER; BEGIN WITH d AS ( DELETE FROM public.telemetry_logs WHERE created_at < now() - INTERVAL '30 days' AND level <> 'ERROR' RETURNING 1 ) SELECT COUNT(*) INTO v_deleted FROM d; RETURN v_deleted; END;",
+    "body": "DECLARE v_deleted INTEGER; BEGIN WITH d AS ( DELETE FROM public.telemetry_logs WHERE created_at < now() - INTERVAL '30 days' AND level <> 'error' RETURNING 1 ) SELECT COUNT(*) INTO v_deleted FROM d; RETURN v_deleted; END;",
     "raises": [],
     "tables": [
      "d",
@@ -94821,7 +94894,7 @@
     "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261209140000_revert_alerta_que_vira_obsoleto.sql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_run_id uuid := gen_random_uuid(); v_started timestamptz := clock_timestamp(); v_scanner text; v_scan_start timestamptz; v_scan_ms int; v_results jsonb := '[]'::jsonb; v_ok int := 0; v_failed int := 0; v_err text; v_scanners text[] := ARRAY[ 'scan_deadlocks_and_conflicts', 'scan_autovacuum_starvation', 'scan_toast_bloat', 'scan_xid_wraparound', 'scan_replication_slots', 'scan_invalid_and_duplicate_indexes', 'scan_unused_indexes', 'scan_unindexed_foreign_keys', 'scan_sequence_exhaustion', 'scan_long_running_transactions', 'scan_lock_waits', 'scan_schema_hygiene', 'scan_stale_alerts', 'scan_temp_files_spill', 'scan_idle_in_transaction', 'scan_slow_query_hotspots', 'scan_connection_sat …",
@@ -95082,69 +95155,6 @@
     "raises": [],
     "tables": [
      "mv_dashboard_kpis"
-    ]
-   },
-   "ensure_telemetry_logs_partition": {
-    "args": "_month date",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712222955_b4a5410b-e095-4d45-860d-f754418c4d4f.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE start_date date := date_trunc('month', _month)::date; end_date date := (date_trunc('month', _month) + interval '1 month')::date; part_name text := format('telemetry_logs_%s', to_char(start_date, 'YYYYMM')); BEGIN EXECUTE format( 'CREATE TABLE IF NOT EXISTS public.%I PARTITION OF public.telemetry_logs FOR VALUES FROM (%L) TO (%L);', part_name, start_date, end_date ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', part_name); END;",
-    "raises": [],
-    "tables": []
-   },
-   "ensure_audit_logs_partition": {
-    "args": "_month date",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712223300_6f689f47-2c15-468b-b667-679e47facc11.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE start_ts timestamptz := date_trunc('month', _month); end_ts timestamptz := (date_trunc('month', _month) + interval '1 month'); part_name text := 'audit_logs_' || to_char(start_ts, 'YYYYMM'); BEGIN IF NOT EXISTS ( SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = part_name ) THEN EXECUTE format( 'CREATE TABLE public.%I PARTITION OF public.audit_logs FOR VALUES FROM (%L) TO (%L)', part_name, start_ts, end_ts ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', part_name); END IF; END;",
-    "raises": [],
-    "tables": [
-     "pg_class",
-     "pg_namespace"
-    ]
-   },
-   "archive_audit_logs_older_than": {
-    "args": "_months int DEFAULT 12",
-    "returns": "TABLE(archived_partition text, moved_rows bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712223354_e00522cc-ebe6-4957-bfef-dd6d115c4f5b.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE cutoff timestamptz := date_trunc('month', now()) - make_interval(months => _months); r record; part_ident text; arch_ident text; rowcount bigint; total_parts int := 0; started_at timestamptz := clock_timestamp(); BEGIN FOR r IN SELECT c.relname AS part_name, pg_get_expr(c.relpartbound, c.oid) AS bound_expr FROM pg_inherits i JOIN pg_class parent ON parent.oid = i.inhparent JOIN pg_class c ON c.oid = i.inhrelid JOIN pg_namespace n ON n.oid = parent.relnamespace WHERE n.nspname = 'public' AND parent.relname = 'audit_logs' LOOP DECLARE upper_bound_ts timestamptz; upper_txt text; BEGIN upper_txt := substring(r.bound_expr FROM 'TO \\(''([^'']+)''\\)'); IF upper_txt IS NULL THEN CONTINUE; EN …",
-    "raises": [],
-    "tables": [
-     "PUBLIC",
-     "clock_timestamp",
-     "health_scan_runs",
-     "pg_class",
-     "pg_inherits",
-     "pg_namespace",
-     "rowcount"
-    ]
-   },
-   "archive_telemetry_logs_older_than": {
-    "args": "_months int DEFAULT 3",
-    "returns": "TABLE(archived_partition text, moved_rows bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260712223444_2608de7b-4f9c-4f50-a31a-d8f8834233e9.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE cutoff timestamptz := date_trunc('month', now()) - make_interval(months => _months); r record; part_ident text; arch_ident text; rowcount bigint; total_parts int := 0; started_at timestamptz := clock_timestamp(); BEGIN FOR r IN SELECT c.relname AS part_name, pg_get_expr(c.relpartbound, c.oid) AS bound_expr FROM pg_inherits i JOIN pg_class parent ON parent.oid = i.inhparent JOIN pg_class c ON c.oid = i.inhrelid JOIN pg_namespace n ON n.oid = parent.relnamespace WHERE n.nspname = 'public' AND parent.relname = 'telemetry_logs' LOOP DECLARE upper_bound_ts timestamptz; upper_txt text; BEGIN upper_txt := substring(r.bound_expr FROM 'TO \\(''([^'']+)''\\)'); IF upper_txt IS NULL THEN CONTINUE …",
-    "raises": [],
-    "tables": [
-     "PUBLIC",
-     "clock_timestamp",
-     "health_scan_runs",
-     "pg_class",
-     "pg_inherits",
-     "pg_namespace",
-     "rowcount"
     ]
    },
    "admin_scan_runs_sla_status": {
@@ -95451,20 +95461,6 @@
     "raises": [],
     "tables": [
      "user_roles"
-    ]
-   },
-   "xbz_cron_key_get": {
-    "args": "",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260726150655_1f9cbe7a-16a8-4845-905b-e2a4f3e0848e.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_key text; BEGIN SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'xbz_cron_key' LIMIT 1; RETURN v_key; END;",
-    "raises": [],
-    "tables": [
-     "v_key",
-     "vault"
     ]
    },
    "verify_xbz_cron_key": {
@@ -96385,6 +96381,109 @@
      "approval_rules",
      "approval_steps",
      "approval_workflows"
+    ]
+   },
+   "archive_audit_logs_older_than": {
+    "args": "_months integer DEFAULT 12",
+    "returns": "TABLE(archived_partition text, moved_rows bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE cutoff timestamptz := date_trunc('month', now()) - make_interval(months => _months); r record; part_ident text; arch_ident text; rowcount bigint; total_parts int := 0; started_at timestamptz := clock_timestamp(); BEGIN FOR r IN SELECT c.relname AS part_name, pg_get_expr(c.relpartbound, c.oid) AS bound_expr FROM pg_inherits i JOIN pg_class parent ON parent.oid = i.inhparent JOIN pg_class c ON c.oid = i.inhrelid JOIN pg_namespace n ON n.oid = parent.relnamespace WHERE n.nspname = 'public' AND parent.relname = 'audit_logs' LOOP DECLARE upper_bound_ts timestamptz; upper_txt text; BEGIN upper_txt := substring(r.bound_expr FROM 'TO \\(''([^'']+)''\\)'); IF upper_txt IS NULL THEN CONTINUE; EN …",
+    "raises": [],
+    "tables": [
+     "PUBLIC",
+     "clock_timestamp",
+     "health_scan_runs",
+     "pg_class",
+     "pg_inherits",
+     "pg_namespace",
+     "rowcount"
+    ]
+   },
+   "archive_telemetry_logs_older_than": {
+    "args": "_months integer DEFAULT 3",
+    "returns": "TABLE(archived_partition text, moved_rows bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE cutoff timestamptz := date_trunc('month', now()) - make_interval(months => _months); r record; part_ident text; arch_ident text; rowcount bigint; total_parts int := 0; started_at timestamptz := clock_timestamp(); BEGIN FOR r IN SELECT c.relname AS part_name, pg_get_expr(c.relpartbound, c.oid) AS bound_expr FROM pg_inherits i JOIN pg_class parent ON parent.oid = i.inhparent JOIN pg_class c ON c.oid = i.inhrelid JOIN pg_namespace n ON n.oid = parent.relnamespace WHERE n.nspname = 'public' AND parent.relname = 'telemetry_logs' LOOP DECLARE upper_bound_ts timestamptz; upper_txt text; BEGIN upper_txt := substring(r.bound_expr FROM 'TO \\(''([^'']+)''\\)'); IF upper_txt IS NULL THEN CONTINUE …",
+    "raises": [],
+    "tables": [
+     "PUBLIC",
+     "clock_timestamp",
+     "health_scan_runs",
+     "pg_class",
+     "pg_inherits",
+     "pg_namespace",
+     "rowcount"
+    ]
+   },
+   "ensure_audit_logs_partition": {
+    "args": "_month date",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE start_ts timestamptz := date_trunc('month', _month); end_ts timestamptz := (date_trunc('month', _month) + interval '1 month'); part_name text := 'audit_logs_' || to_char(start_ts, 'YYYYMM'); BEGIN IF NOT EXISTS ( SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'public' AND c.relname = part_name ) THEN EXECUTE format( 'CREATE TABLE public.%I PARTITION OF public.audit_logs FOR VALUES FROM (%L) TO (%L)', part_name, start_ts, end_ts ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', part_name); END IF; END;",
+    "raises": [],
+    "tables": [
+     "pg_class",
+     "pg_namespace"
+    ]
+   },
+   "ensure_telemetry_logs_partition": {
+    "args": "_month date",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE start_date date := date_trunc('month', _month)::date; end_date date := (date_trunc('month', _month) + interval '1 month')::date; part_name text := format('telemetry_logs_%s', to_char(start_date, 'YYYYMM')); BEGIN EXECUTE format( 'CREATE TABLE IF NOT EXISTS public.%I PARTITION OF public.telemetry_logs FOR VALUES FROM (%L) TO (%L);', part_name, start_date, end_date ); EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', part_name); END;",
+    "raises": [],
+    "tables": []
+   },
+   "get_failed_login_count": {
+    "args": "_email text, _minutes integer DEFAULT 15",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COUNT(*)::INTEGER FROM public.login_attempts WHERE email = _email AND success = false AND created_at > now() - (_minutes || ' minutes')::INTERVAL",
+    "raises": [],
+    "tables": [
+     "login_attempts"
+    ]
+   },
+   "xbz_cron_key_get": {
+    "args": "",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_key text; BEGIN SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'xbz_cron_key' LIMIT 1; RETURN v_key; END;",
+    "raises": [],
+    "tables": [
+     "v_key",
+     "vault"
+    ]
+   },
+   "tenants_in_my_group": {
+    "args": "",
+    "returns": "SETOF uuid",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT id FROM public.tenants WHERE organization_id = public.get_user_grupo_id();",
+    "raises": [],
+    "tables": [
+     "tenants"
     ]
    },
    "Returns": {
@@ -97785,22 +97884,6 @@
      "type": "TEXT NOT NULL DEFAULT 'submetida'"
     },
     {
-     "table": "sourcing_pipeline",
-     "column": "status",
-     "enum": "",
-     "allowed": [
-      "baseline",
-      "cancelled",
-      "completed",
-      "execution",
-      "identification",
-      "negotiation",
-      "strategy"
-     ],
-     "default": "identification",
-     "type": "TEXT DEFAULT 'identification' CHECK (status IN ('identification', 'baseline', 'strategy', 'execution', 'negotiation', 'completed', 'cancelled'))"
-    },
-    {
      "table": "sourcing_events",
      "column": "status",
      "enum": "sourcing_status",
@@ -97942,19 +98025,6 @@
      "allowed": [],
      "default": "pending",
      "type": "TEXT NOT NULL DEFAULT 'pending'"
-    },
-    {
-     "table": "workflow_tasks",
-     "column": "status",
-     "enum": "",
-     "allowed": [
-      "cancelled",
-      "completed",
-      "pending",
-      "rejected"
-     ],
-     "default": "pending",
-     "type": "TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'completed', 'rejected', 'cancelled'))"
     },
     {
      "table": "workflow_audit_log",
@@ -98109,6 +98179,35 @@
      ],
      "default": "pending",
      "type": "TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'signed', 'rejected', 'expired'))"
+    },
+    {
+     "table": "sourcing_pipeline",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "baseline",
+      "cancelled",
+      "completed",
+      "execution",
+      "identification",
+      "negotiation",
+      "strategy"
+     ],
+     "default": "identification",
+     "type": "text DEFAULT 'identification' CHECK (status = ANY (ARRAY['identification','baseline','strategy','execution','negotiation','completed','cancelled']))"
+    },
+    {
+     "table": "workflow_tasks",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "cancelled",
+      "completed",
+      "pending",
+      "rejected"
+     ],
+     "default": "pending",
+     "type": "text NOT NULL DEFAULT 'pending' CHECK (status = ANY (ARRAY['pending','completed','rejected','cancelled']))"
     },
     {
      "table": "supplier_documents",
@@ -99726,17 +99825,17 @@
    "aliquotas_tributarias": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: organization_id = public.get_user_grupo_id()",
-     "authenticated: organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid()"
+     "authenticated: organization_id = get_user_grupo_id()",
+     "authenticated: organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_r"
     ],
     "INSERT": [
-     "authenticated: organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid()"
+     "authenticated: organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_r"
     ],
     "UPDATE": [
-     "authenticated: organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid()"
+     "authenticated: organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_r"
     ],
     "DELETE": [
-     "authenticated: organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid()"
+     "authenticated: organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_r"
     ]
    },
    "allowed_countries": {
@@ -99778,16 +99877,21 @@
    "approval_hierarchy": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ],
     "INSERT": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ],
     "UPDATE": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ],
     "DELETE": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ]
    },
    "approval_history": {
@@ -100411,10 +100515,12 @@
    "entity_versions": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: true",
+     "public: changed_by = auth.uid() OR has_role(auth.uid(),'admin'::app_role)"
     ],
     "INSERT": [
-     "authenticated: (changed_by IS NULL) OR (auth.uid() = changed_by)"
+     "authenticated: (changed_by IS NULL) OR (auth.uid() = changed_by)",
+     "public: changed_by = auth.uid()"
     ],
     "UPDATE": [],
     "DELETE": []
@@ -100437,16 +100543,16 @@
    "erp_field_mappings": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.erp_connections c WHERE c.id = connection_id AND c.tenant_id = public.current_tenant_id() )"
+     "authenticated: EXISTS (SELECT 1 FROM erp_connections c WHERE c.id = erp_field_mappings.connection_id AND c.tenant_id = current_tenant_id())"
     ],
     "INSERT": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.erp_connections c WHERE c.id = connection_id AND c.tenant_id = public.current_tenant_id() )"
+     "authenticated: EXISTS (SELECT 1 FROM erp_connections c WHERE c.id = erp_field_mappings.connection_id AND c.tenant_id = current_tenant_id())"
     ],
     "UPDATE": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.erp_connections c WHERE c.id = connection_id AND c.tenant_id = public.current_tenant_id() )"
+     "authenticated: EXISTS (SELECT 1 FROM erp_connections c WHERE c.id = erp_field_mappings.connection_id AND c.tenant_id = current_tenant_id())"
     ],
     "DELETE": [
-     "authenticated: EXISTS ( SELECT 1 FROM public.erp_connections c WHERE c.id = connection_id AND c.tenant_id = public.current_tenant_id() )"
+     "authenticated: EXISTS (SELECT 1 FROM erp_connections c WHERE c.id = erp_field_mappings.connection_id AND c.tenant_id = current_tenant_id())"
     ]
    },
    "erp_sync_log": {
@@ -101389,16 +101495,25 @@
    "sourcing_pipeline": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ],
     "INSERT": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ],
     "UPDATE": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ],
     "DELETE": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ]
    },
    "sourcing_projects": {
@@ -101419,16 +101534,21 @@
    "sourcing_response_answers": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR "
     ],
     "INSERT": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR "
     ],
     "UPDATE": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR "
     ],
     "DELETE": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR "
     ]
    },
    "sourcing_response_items": {
@@ -101464,17 +101584,17 @@
    "spend_forecasts": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.tenant_in_my_group(tenant_id)",
-     "public: organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())"
+     "public: organization_id = get_user_grupo_id() OR organization_id IN (SELECT uo.organization_id FROM user_organizations uo WHERE uo.user_id =",
+     "authenticated: tenant_in_my_group(tenant_id)"
     ],
     "INSERT": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)"
     ],
     "UPDATE": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)"
     ],
     "DELETE": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)"
     ]
    },
    "spot_api_sync_log": {
@@ -101929,16 +102049,21 @@
    "workflow_tasks": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ],
     "INSERT": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ],
     "UPDATE": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ],
     "DELETE": [
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: tenant_in_my_group(tenant_id)",
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))"
     ]
    },
    "workflow_templates": {
@@ -108700,8 +108825,6 @@
    "licitacao_propostas",
    "licitacao_lances",
    "category_strategies",
-   "sourcing_pipeline",
-   "spend_forecasts",
    "sourcing_events",
    "sourcing_event_lots",
    "sourcing_event_questions",
@@ -108709,12 +108832,10 @@
    "sourcing_invitations",
    "sourcing_responses",
    "sourcing_response_items",
-   "sourcing_response_answers",
    "auction_bids",
    "sourcing_awards",
    "cost_centers",
    "budget_transactions",
-   "approval_hierarchy",
    "user_tenants",
    "unspsc_codes",
    "sso_configurations",
@@ -108733,7 +108854,6 @@
    "workflow_approvals",
    "workflow_logs",
    "workflow_sod_rules",
-   "workflow_tasks",
    "workflow_audit_log",
    "fornecedor_categorias",
    "produto_fornecedores",
@@ -108749,6 +108869,11 @@
    "signature_records",
    "xbz_produtos",
    "xbz_produto_fiscal",
+   "approval_hierarchy",
+   "sourcing_pipeline",
+   "sourcing_response_answers",
+   "spend_forecasts",
+   "workflow_tasks",
    "supplier_documents",
    "supplier_qualification_scores",
    "workflow_dlq"
@@ -108834,7 +108959,6 @@
     "created_at",
     "updated_at"
    ],
-   "entity_versions": [],
    "solicitacoes": [
     "created_at",
     "updated_at"
@@ -109076,13 +109200,6 @@
     "created_at",
     "updated_at"
    ],
-   "sourcing_pipeline": [
-    "created_at",
-    "updated_at"
-   ],
-   "spend_forecasts": [
-    "created_at"
-   ],
    "sourcing_events": [
     "created_at",
     "updated_at"
@@ -109102,7 +109219,6 @@
     "updated_at"
    ],
    "sourcing_response_items": [],
-   "sourcing_response_answers": [],
    "auction_bids": [],
    "sourcing_awards": [
     "created_at"
@@ -109120,9 +109236,6 @@
    "budget_transactions": [
     "created_at",
     "created_by"
-   ],
-   "approval_hierarchy": [
-    "created_at"
    ],
    "dashboard_layouts": [
     "created_at",
@@ -109154,7 +109267,6 @@
     "created_at",
     "updated_at"
    ],
-   "erp_field_mappings": [],
    "erp_sync_log": [
     "created_at"
    ],
@@ -109198,9 +109310,6 @@
    "workflow_sod_rules": [
     "created_at"
    ],
-   "workflow_tasks": [
-    "created_at"
-   ],
    "workflow_audit_log": [
     "created_at"
    ],
@@ -109220,10 +109329,6 @@
    ],
    "system_alerts": [
     "created_at"
-   ],
-   "aliquotas_tributarias": [
-    "created_at",
-    "updated_at"
    ],
    "webhook_events": [
     "created_at",
@@ -109329,6 +109434,26 @@
    "xbz_cores": [
     "created_at",
     "updated_at"
+   ],
+   "aliquotas_tributarias": [
+    "created_at",
+    "updated_at"
+   ],
+   "approval_hierarchy": [
+    "created_at"
+   ],
+   "entity_versions": [],
+   "erp_field_mappings": [],
+   "sourcing_pipeline": [
+    "created_at",
+    "updated_at"
+   ],
+   "sourcing_response_answers": [],
+   "spend_forecasts": [
+    "created_at"
+   ],
+   "workflow_tasks": [
+    "created_at"
    ],
    "audit_logs_ancora": [
     "atualizado_em"
@@ -111036,7 +111161,7 @@
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "164/168 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history` …"
+   "164/168 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -152499,6 +152624,14 @@
     "product-images"
    ]
   },
+  "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql": {
+   "path": "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
+   "lines": 144
+  },
+  "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql": {
+   "path": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+   "lines": 272
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -152959,6 +153092,18 @@
    "path": "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
    "lines": 19
   },
+  "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql": {
+   "path": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+   "lines": 199
+  },
+  "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql": {
+   "path": "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+   "lines": 326,
+   "temporal": [
+    "end_date date := (date_trunc('month', _month) + interval '1 month')::date;",
+    "end_ts timestamptz := (date_trunc('month', _month) + interval '1 month');"
+   ]
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -153205,10 +153350,70 @@
   }
  },
  "git": {
-  "sha": "b7f2d8852df619e19fd8515651ccdbcb6b0ee033",
+  "sha": "54635b1939e7ee11b1794502bfaae8efcd953283",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "54635b1",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)",
+    "files": [
+     "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+     "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql"
+    ]
+   },
+   {
+    "sha": "48af2c1",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(db): remove 8 tabelas de scaffolding mortas, superadas por mecanismos reais (#1019)",
+    "files": [
+     "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
+     "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+    ]
+   },
+   {
+    "sha": "a5e63b8",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)",
+    "files": [
+     "docs/pendencias/auditoria-consolidada-2026-12-05.md",
+     "docs/prod-readiness.md"
+    ]
+   },
+   {
+    "sha": "f2a3cfd",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): confirma que CodeQL ja faz re-scan e atualiza Etapa 12 com os 4 alertas atuais (#1017)",
+    "files": [
+     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
+     "scripts/ci/README.md"
+    ]
+   },
+   {
+    "sha": "1ff431f",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)",
+    "files": [
+     "docs/agentes/mapa-repo.md",
+     "inventario/README.md",
+     "scripts/inventario/README.md"
+    ]
+   },
+   {
+    "sha": "e1fbf39",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): atualiza servicos-externos.md — erp-sync ja sincroniza de verdade (#1013)",
+    "files": [
+     "docs/agentes/servicos-externos.md"
+    ]
+   },
    {
     "sha": "b7f2d88",
     "date": "2026-12-09",
@@ -153475,81 +153680,28 @@
      ".github/workflows/main.yml",
      "docs/pendencias/auditoria-consolidada-2026-12-05.md"
     ]
-   },
-   {
-    "sha": "00916db",
-    "date": "2026-12-09",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#964)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "e49ac0b",
-    "date": "2026-12-09",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#970)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/rotas.json"
-    ]
-   },
-   {
-    "sha": "982354e",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix: chave primaria real das 3 tabelas na trilha do tenant zero (#985)",
-    "files": [
-     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
-     "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql"
-    ]
-   },
-   {
-    "sha": "356d653",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(aprovacoes): função pura da alçada da solicitação de compra (DD-135) (#984)",
-    "files": [
-     "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
-     "src/features/aprovacoes/alcadaSolicitacao.ts"
-    ]
-   },
-   {
-    "sha": "1129e4f",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix: usa a chave primaria real das tabelas na trilha do tenant zero (#983)",
-    "files": [
-     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
-     "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql"
-    ]
-   },
-   {
-    "sha": "69117a5",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix: valida FK orfa e reatribui tenant zero ao unico tenant real (#982)",
-    "files": [
-     "AGENTS.md",
-     "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
-     "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "AGENTS.md",
-    6
+    5
    ],
    [
-    "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
-    3
+    "docs/pendencias/auditoria-consolidada-2026-12-05.md",
+    2
    ],
    [
-    "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
-    3
+    "docs/prod-readiness.md",
+    2
+   ],
+   [
+    "scripts/ci/README.md",
+    2
+   ],
+   [
+    "docs/agentes/servicos-externos.md",
+    2
    ],
    [
     "src/components/compras/NovaSolicitacaoModal.tsx",
@@ -153557,10 +153709,6 @@
    ],
    [
     "docs/agentes/deploy.md",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -153572,6 +153720,38 @@
     2
    ],
    [
+    "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
+    1
+   ],
+   [
+    "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
+    1
+   ],
+   [
+    "docs/agentes/mapa-repo.md",
+    1
+   ],
+   [
+    "inventario/README.md",
+    1
+   ],
+   [
+    "scripts/inventario/README.md",
+    1
+   ],
+   [
     "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
     1
    ],
@@ -153581,42 +153761,6 @@
    ],
    [
     "src/components/compras/EnhancedBulkActionsBar.tsx",
-    1
-   ],
-   [
-    "src/pages/solicitacoes/Solicitacoes.tsx",
-    1
-   ],
-   [
-    "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
-    1
-   ],
-   [
-    "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
-    1
-   ],
-   [
-    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-    1
-   ],
-   [
-    "src/schemas/solicitacao.schema.ts",
-    1
-   ],
-   [
-    "deploy_edge_functions_promo_supply.sh",
-    1
-   ],
-   [
-    "src/pages/admin/DeveloperDocs.tsx",
-    1
-   ],
-   [
-    "DOCS/ESTADO/L10_EDGE_FUNCTIONS.md",
     1
    ]
   ]

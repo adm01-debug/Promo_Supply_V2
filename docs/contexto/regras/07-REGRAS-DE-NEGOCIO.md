@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b7f2d8852d` · branch `main` · 2026-12-10 01:59 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `54635b1939` · branch `main` · 2026-12-10 02:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -150,7 +150,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `department_budgets` | Users can view their organization budgets | SELECT | public | permissive | `organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())` |  |
 | `tenants` | tenants visible to members | SELECT | authenticated | permissive | `public.user_belongs_to_tenant(auth.uid(), id)` |  |
 | `user_tenants` | user_tenants own rows | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
-| `erp_field_mappings` | ERP field mappings are visible to tenant admins | ALL | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.erp_connections c WHERE c.id = connection_id AND c.tenant_id = public.current_tenant_id() )` |  |
 | `cost_centers` | Apenas administradores podem inserir centros de custo | INSERT | authenticated | permissive |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | `fornecedor_categorias` | tenant_isolation | ALL | authenticated | permissive | `tenant_id = public.current_tenant_id()` | `tenant_id = public.current_tenant_id()` |
 | `currencies` | Authenticated can read currencies | SELECT | authenticated | permissive | `true` |  |
@@ -171,8 +170,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `repurchase_suggestions` | Buyers coordinators admins can manage repurchase suggestions within tenant | ALL | authenticated | permissive | `tenant_id = public.current_tenant_id() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) OR public.has_role(auth.uid(), 'buyer'::public.app_role) )` | `tenant_id = public.current_tenant_id() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) OR public.has_role(auth.uid(), 'buyer'::public.app_role) )` |
 | `erp_connections` | Admins and coordinators manage ERP connections within tenant | ALL | authenticated | permissive | `tenant_id = public.current_tenant_id() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) )` | `tenant_id = public.current_tenant_id() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) )` |
 | `punchout_catalogs` | Admins and coordinators manage PunchOut catalogs within tenant | ALL | authenticated | permissive | `tenant_id = public.current_tenant_id() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) )` | `tenant_id = public.current_tenant_id() AND ( public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role) )` |
-| `aliquotas_tributarias` | Grupo ve suas aliquotas | SELECT | authenticated | permissive | `organization_id = public.get_user_grupo_id()` |  |
-| `aliquotas_tributarias` | Admin coord gerencia aliquotas | ALL | authenticated | permissive | `organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid(),'coordinator'::app_role))` | `organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(),'admin'::app_role) OR public.has_role(auth.uid(),'coordinator'::app_role))` |
 | `webhook_events` | Admins can view webhook events | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `integration_outbox` | outbox_service_role_all | ALL | service_role | permissive | `true` | `true` |
 | `wal_rate_snapshots` | wal_snapshots_admin_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
@@ -246,7 +243,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pedidos` | tenant_isolation_pedidos | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `penalty_escalation_config` | tenant_isolation_penalty_escalation_config | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `receiving_checklists` | tenant_isolation_receiving_checklists | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
-| `spend_forecasts` | tenant_isolation_spend_forecasts | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `supplier_bonifications` | tenant_isolation_supplier_bonifications | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `contracts` | buyer_le_contracts | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer'::app_role)` |  |
 | `contract_items` | buyer_le_contract_items | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer'::app_role)` |  |
@@ -304,9 +300,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `workflow_instances` | Tenant isolation for workflow_instances | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `workflow_approvals` | Tenant isolation for workflow_approvals | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `workflow_logs` | Tenant isolation for workflow_logs | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
-| `workflow_tasks` | tenant_isolation_workflow_tasks | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `workflow_audit_log` | tenant_isolation_workflow_audit_log | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
-| `approval_hierarchy` | tenant_isolation_approval_hierarchy | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `erp_sync_log` | ERP sync logs are tenant-isolated | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `fornecedor_categorias` | tenant_isolation_fornecedor_categorias | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `sourcing_pipeline` | tenant isolation sourcing_pipeline | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
@@ -319,7 +313,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sourcing_invitations` | tenant_isolation_sourcing_invitations | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `sourcing_responses` | tenant_isolation_sourcing_responses | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `sourcing_response_items` | tenant_isolation_sourcing_response_items | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
-| `sourcing_response_answers` | tenant_isolation_sourcing_response_answers | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `sourcing_awards` | tenant_isolation_sourcing_awards | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `licitacao_lances` | tenant_isolation_licitacao_lances | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `auction_bids` | tenant_isolation_auction_bids | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
@@ -328,7 +321,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `estoque_movimentacoes` | Movimentações: inserir na própria organização | INSERT | authenticated | permissive |  | `organization_id = (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())` |
 | `approval_steps` | Approvers can update their steps | UPDATE | public | permissive | `auth.uid() = aprovador_id OR auth.uid() = aprovador_efetivo_id OR has_role(auth.uid(), 'admin'::app_role)` |  |
 | `organizations` | Users can see their organizations | SELECT | public | permissive | `id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())` |  |
-| `spend_forecasts` | Tenant isolation for spend_forecasts | SELECT | public | permissive | `organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())` |  |
 | `spot_produtos` | Allowed roles can view spot produtos | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
 | `spot_skus` | Allowed roles can view spot skus | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
 | `spot_customization_options` | Allowed roles can view spot customization | SELECT | authenticated | permissive | `has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role)` |  |
@@ -350,6 +342,25 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `profiles` | Users can view their own profile | SELECT | authenticated | permissive | `(auth.uid() = user_id) OR public.has_role(auth.uid(), 'admin'::app_role)` |  |
 | `user_roles` | Admins can manage all roles | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
 | `storage.objects` | storage_produtos_leitura_publica | SELECT | anon, authenticated | permissive | `bucket_id = 'product-images' and name like 'products/%'` |  |
+| `aliquotas_tributarias` | Grupo ve suas aliquotas | SELECT | authenticated | permissive | `organization_id = get_user_grupo_id()` |  |
+| `aliquotas_tributarias` | Admin coord gerencia aliquotas | ALL | authenticated | permissive | `organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` | `organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` |
+| `approval_hierarchy` | tenant_isolation_approval_hierarchy | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| `approval_hierarchy` | approval_hierarchy_select_grupo | SELECT | authenticated | permissive | `tenant_in_my_group(tenant_id)` |  |
+| `approval_hierarchy` | approval_hierarchy_escrita_gestao | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` |
+| `entity_versions` | Author or admin can view versions | SELECT | public | permissive | `changed_by = auth.uid() OR has_role(auth.uid(),'admin'::app_role)` |  |
+| `entity_versions` | Author can insert own version | INSERT | public | permissive |  | `changed_by = auth.uid()` |
+| `erp_field_mappings` | ERP field mappings are visible to tenant admins | ALL | authenticated | permissive | `EXISTS (SELECT 1 FROM erp_connections c WHERE c.id = erp_field_mappings.connection_id AND c.tenant_id = current_tenant_id())` |  |
+| `sourcing_pipeline` | tenant_isolation_sourcing_pipeline | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| `sourcing_pipeline` | sourcing_pipeline_select_grupo | SELECT | authenticated | permissive | `tenant_in_my_group(tenant_id)` |  |
+| `sourcing_pipeline` | sourcing_pipeline_escrita_gestao | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` |
+| `sourcing_response_answers` | tenant_isolation_sourcing_response_answers | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| `sourcing_response_answers` | sourcing_response_answers_select_grupo | SELECT | authenticated | permissive | `tenant_in_my_group(tenant_id)` |  |
+| `sourcing_response_answers` | sourcing_response_answers_escrita_ordem | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role) OR has_role(auth.uid(),'finance'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role) OR has_role(auth.uid(),'finance'::app_role))` |
+| `spend_forecasts` | Tenant isolation for spend_forecasts | SELECT | public | permissive | `organization_id = get_user_grupo_id() OR organization_id IN (SELECT uo.organization_id FROM user_organizations uo WHERE uo.user_id = auth.uid()) OR tenant_in_my_group(tenant_id)` |  |
+| `spend_forecasts` | tenant_isolation_spend_forecasts | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| `workflow_tasks` | tenant_isolation_workflow_tasks | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| `workflow_tasks` | workflow_tasks_select_grupo | SELECT | authenticated | permissive | `tenant_in_my_group(tenant_id)` |  |
+| `workflow_tasks` | workflow_tasks_escrita_gestao | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -364,14 +375,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `saved_filters` | `created_at` | default NOW() |
 | `saved_filters` | `updated_at` | default NOW() |
 | `saved_filters` | `(tabela)` | CONSTRAINT unique_filter_name_per_user_entity UNIQUE (user_id, entity_type, name) |
-| `entity_versions` | `id` | PK; default gen_random_uuid() |
-| `entity_versions` | `entity_type` | obrigatório |
-| `entity_versions` | `entity_id` | obrigatório |
-| `entity_versions` | `version_number` | obrigatório |
-| `entity_versions` | `data` | default '{}'::jsonb |
-| `entity_versions` | `changed_by` | FK → users.id |
-| `entity_versions` | `changed_at` | default NOW() |
-| `entity_versions` | `(tabela)` | CONSTRAINT unique_entity_version UNIQUE (entity_type, entity_id, version_number) |
 | `solicitacoes` | `id` | PK; default gen_random_uuid() |
 | `solicitacoes` | `numero` | obrigatório; único |
 | `solicitacoes` | `titulo` | obrigatório |
@@ -655,7 +658,15 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `blocked_ips` | `blocked_by` | FK → users.id |
 | `blocked_ips` | `blocked_at` | default now() |
 | `blocked_ips` | `permanent` | default false |
-| … +1088 linhas — lista completa em `context.json` | | |
+| `blocked_ips` | `attempts_count` | default 0 |
+| `ip_whitelist` | `id` | PK; default gen_random_uuid() |
+| `ip_whitelist` | `ip_address` | obrigatório; único |
+| `ip_whitelist` | `created_by` | FK → users.id |
+| `ip_whitelist` | `created_at` | default now() |
+| `rate_limit_logs` | `id` | PK; default gen_random_uuid() |
+| `rate_limit_logs` | `ip_address` | obrigatório |
+| `rate_limit_logs` | `endpoint` | obrigatório |
+| … +1089 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -730,7 +741,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trigger_set_estoque_timestamp | BEFORE UPDATE | `estoque` | `update_updated_at_column` |  |
 | update_produto_fornecedores_updated_at | BEFORE UPDATE | `produto_fornecedores` | `update_updated_at_column` |  |
 | trg_grant_tenant_access | AFTER INSERT OR UPDATE OF ORGANIZATION_ID | `tenants` | `grant_tenant_access_on_insert` |  |
-| trg_aliquotas_updated_at | BEFORE UPDATE | `aliquotas_tributarias` | `update_updated_at_column` |  |
 | trg_webhook_events_updated_at | BEFORE UPDATE | `webhook_events` | `update_updated_at_column` |  |
 | trg_outbox_updated_at | BEFORE UPDATE | `integration_outbox` | `update_updated_at_column` |  |
 | trg_alert_on_outbox_dead | AFTER UPDATE | `integration_outbox` | `alert_on_outbox_dead` |  |
@@ -776,7 +786,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_organizations_set_updated_at | BEFORE UPDATE | `organizations` | `update_updated_at_column` |  |
 | trg_penalty_escalation_config_set_updated_at | BEFORE UPDATE | `penalty_escalation_config` | `update_updated_at_column` |  |
 | trg_sourcing_events_set_updated_at | BEFORE UPDATE | `sourcing_events` | `update_updated_at_column` |  |
-| trg_sourcing_pipeline_set_updated_at | BEFORE UPDATE | `sourcing_pipeline` | `update_updated_at_column` |  |
 | trg_sourcing_responses_set_updated_at | BEFORE UPDATE | `sourcing_responses` | `update_updated_at_column` |  |
 | trg_spot_pedidos_set_updated_at | BEFORE UPDATE | `spot_pedidos` | `update_updated_at_column` |  |
 | trg_supplier_bonifications_set_updated_at | BEFORE UPDATE | `supplier_bonifications` | `update_updated_at_column` |  |
@@ -905,7 +914,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `creditos_fornecedor` | `status` | **livre (sem enum/CHECK)** | `ativo` |
 | `licitacoes` | `status` | **livre (sem enum/CHECK)** | `rascunho` |
 | `licitacao_propostas` | `status` | **livre (sem enum/CHECK)** | `submetida` |
-| `sourcing_pipeline` | `status` | `baseline`, `cancelled`, `completed`, `execution`, `identification`, `negotiation`, `strategy` | `identification` |
 | `sourcing_events` | `status` | `draft`, `published`, `in_progress`, `evaluation`, `awarded`, `cancelled` | `draft` |
 | `sourcing_invitations` | `status` | `pending`, `viewed`, `declined`, `submitted`, `expired` | `pending` |
 | `auction_bids` | `status` | `valid`, `rejected`, `withdrawn`, `winning` | `valid` |
@@ -918,7 +926,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sourcing_projects` | `status` | `backlog`, `planning`, `execution`, `negotiation`, `implementation`, `completed`, `cancelled` | `backlog` |
 | `workflow_instances` | `status` | `pending`, `running`, `completed`, `failed`, `cancelled` | `pending` |
 | `workflow_approvals` | `status` | **livre (sem enum/CHECK)** | `pending` |
-| `workflow_tasks` | `status` | `cancelled`, `completed`, `pending`, `rejected` | `pending` |
 | `workflow_audit_log` | `old_state` | **livre (sem enum/CHECK)** |  |
 | `workflow_audit_log` | `new_state` | **livre (sem enum/CHECK)** |  |
 | `system_alerts` | `dispatch_status` | **livre (sem enum/CHECK)** |  |
@@ -936,6 +943,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `spot_api_sync_log` | `status` | **livre (sem enum/CHECK)** | `success` |
 | `xbz_api_cache` | `status` | **livre (sem enum/CHECK)** |  |
 | `signature_requests` | `status` | `expired`, `pending`, `rejected`, `signed` | `pending` |
+| `sourcing_pipeline` | `status` | `baseline`, `cancelled`, `completed`, `execution`, `identification`, `negotiation`, `strategy` | `identification` |
+| `workflow_tasks` | `status` | `cancelled`, `completed`, `pending`, `rejected` | `pending` |
 | `supplier_documents` | `status` | **livre (sem enum/CHECK)** |  |
 | `supplier_qualification_scores` | `qualification_status` | **livre (sem enum/CHECK)** |  |
 | `workflow_dlq` | `status` | **livre (sem enum/CHECK)** |  |
@@ -2612,7 +2621,7 @@ _nenhum item encontrado_
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.geo_access_logs WHERE created_at < now() - interval '180 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.login_attempts WHERE created_at < now() - interval '180 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| … +16 linhas — lista completa em `context.json` | |
+| … +18 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
