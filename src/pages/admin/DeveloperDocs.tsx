@@ -118,6 +118,16 @@ catálogo: produto, custo, preço e estoque nascem no PIM.
 Sem os dois a função responde 500 \`External database not configured\`. A chave
 nunca é exposta ao navegador: o front só chama a edge.
 
+### 6. O catálogo local saiu
+
+Compras **não tem mais** catálogo próprio: produto, fornecedor, estoque e preço nascem
+no Promo Gifts V4 (PIM). As tabelas antigas (\`produtos\`, \`produto_fornecedores\`,
+\`xbz_produtos\`, \`xbz_cores\`, \`xbz_produto_fiscal\`, \`spot_produtos\` e afins) estão
+em extinção — existirem no banco não autoriza lê-las. O caminho único de leitura de
+catálogo é esta ponte, para \`v_compras_catalogo\` e \`v_compras_precos_faixa\` (seção 1).
+Compras **congela** no documento (pedido/cotação) o que foi comprado — isso não é cópia
+de catálogo, é exigência fiscal. Detalhe completo em \`docs/agentes/catalogo-e-fornecedores.md\`.
+
 ---
 
 ## 📊 Diagrama de Sequência
