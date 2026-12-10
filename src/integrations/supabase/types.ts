@@ -145,72 +145,6 @@ export type Database = {
         }
         Relationships: []
       }
-      aliquotas_tributarias: {
-        Row: {
-          cofins: number | null
-          created_at: string
-          icms: number | null
-          id: string
-          ipi: number | null
-          iss: number | null
-          ncm: string | null
-          observacoes: string | null
-          organization_id: string
-          pis: number | null
-          regime: Database["public"]["Enums"]["regime_tributario"]
-          uf_destino: string | null
-          uf_origem: string | null
-          updated_at: string
-          vigencia_fim: string | null
-          vigencia_inicio: string
-        }
-        ComputedFields: never
-        Insert: {
-          cofins?: number | null
-          created_at?: string
-          icms?: number | null
-          id?: string
-          ipi?: number | null
-          iss?: number | null
-          ncm?: string | null
-          observacoes?: string | null
-          organization_id: string
-          pis?: number | null
-          regime: Database["public"]["Enums"]["regime_tributario"]
-          uf_destino?: string | null
-          uf_origem?: string | null
-          updated_at?: string
-          vigencia_fim?: string | null
-          vigencia_inicio?: string
-        }
-        Update: {
-          cofins?: number | null
-          created_at?: string
-          icms?: number | null
-          id?: string
-          ipi?: number | null
-          iss?: number | null
-          ncm?: string | null
-          observacoes?: string | null
-          organization_id?: string
-          pis?: number | null
-          regime?: Database["public"]["Enums"]["regime_tributario"]
-          uf_destino?: string | null
-          uf_origem?: string | null
-          updated_at?: string
-          vigencia_fim?: string | null
-          vigencia_inicio?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "aliquotas_tributarias_organization_id_fkey"
-            columns: ["organization_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       allowed_countries: {
         Row: {
           added_at: string
@@ -296,52 +230,6 @@ export type Database = {
           },
           {
             foreignKeyName: "approval_delegations_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tenants"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      approval_hierarchy: {
-        Row: {
-          cost_center_id: string | null
-          created_at: string | null
-          id: string
-          max_approval_amount: number | null
-          superior_id: string | null
-          tenant_id: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          cost_center_id?: string | null
-          created_at?: string | null
-          id?: string
-          max_approval_amount?: number | null
-          superior_id?: string | null
-          tenant_id: string
-          user_id: string
-        }
-        Update: {
-          cost_center_id?: string | null
-          created_at?: string | null
-          id?: string
-          max_approval_amount?: number | null
-          superior_id?: string | null
-          tenant_id?: string
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "approval_hierarchy_cost_center_id_fkey"
-            columns: ["cost_center_id"]
-            isOneToOne: false
-            referencedRelation: "cost_centers"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "approval_hierarchy_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
@@ -2486,40 +2374,6 @@ export type Database = {
           },
         ]
       }
-      entity_versions: {
-        Row: {
-          change_summary: string | null
-          changed_at: string
-          changed_by: string | null
-          data: NonNullable<Json>
-          entity_id: string
-          entity_type: string
-          id: string
-          version_number: number
-        }
-        ComputedFields: never
-        Insert: {
-          change_summary?: string | null
-          changed_at?: string
-          changed_by?: string | null
-          data?: NonNullable<Json>
-          entity_id: string
-          entity_type: string
-          id?: string
-          version_number: number
-        }
-        Update: {
-          change_summary?: string | null
-          changed_at?: string
-          changed_by?: string | null
-          data?: NonNullable<Json>
-          entity_id?: string
-          entity_type?: string
-          id?: string
-          version_number?: number
-        }
-        Relationships: []
-      }
       erp_connections: {
         Row: {
           auth_type: string
@@ -2567,45 +2421,6 @@ export type Database = {
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      erp_field_mappings: {
-        Row: {
-          connection_id: string
-          entity: string
-          id: string
-          is_required: boolean | null
-          source_field: string
-          target_field: string
-          transform_fn: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          connection_id: string
-          entity: string
-          id?: string
-          is_required?: boolean | null
-          source_field: string
-          target_field: string
-          transform_fn?: string | null
-        }
-        Update: {
-          connection_id?: string
-          entity?: string
-          id?: string
-          is_required?: boolean | null
-          source_field?: string
-          target_field?: string
-          transform_fn?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "erp_field_mappings_connection_id_fkey"
-            columns: ["connection_id"]
-            isOneToOne: false
-            referencedRelation: "erp_connections"
             referencedColumns: ["id"]
           },
         ]
@@ -6422,83 +6237,6 @@ export type Database = {
           },
         ]
       }
-      sourcing_pipeline: {
-        Row: {
-          actual_saving_value: number | null
-          baseline_value: number | null
-          categoria_id: string | null
-          comprador_id: string | null
-          created_at: string | null
-          end_date: string | null
-          estimated_saving_value: number | null
-          id: string
-          organization_id: string | null
-          start_date: string | null
-          status: string | null
-          target_saving_percent: number | null
-          tenant_id: string
-          titulo: string
-          updated_at: string | null
-        }
-        ComputedFields: never
-        Insert: {
-          actual_saving_value?: number | null
-          baseline_value?: number | null
-          categoria_id?: string | null
-          comprador_id?: string | null
-          created_at?: string | null
-          end_date?: string | null
-          estimated_saving_value?: number | null
-          id?: string
-          organization_id?: string | null
-          start_date?: string | null
-          status?: string | null
-          target_saving_percent?: number | null
-          tenant_id: string
-          titulo: string
-          updated_at?: string | null
-        }
-        Update: {
-          actual_saving_value?: number | null
-          baseline_value?: number | null
-          categoria_id?: string | null
-          comprador_id?: string | null
-          created_at?: string | null
-          end_date?: string | null
-          estimated_saving_value?: number | null
-          id?: string
-          organization_id?: string | null
-          start_date?: string | null
-          status?: string | null
-          target_saving_percent?: number | null
-          tenant_id?: string
-          titulo?: string
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "sourcing_pipeline_categoria_id_fkey"
-            columns: ["categoria_id"]
-            isOneToOne: false
-            referencedRelation: "categorias"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "sourcing_pipeline_organization_id_fkey"
-            columns: ["organization_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "sourcing_pipeline_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tenants"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       sourcing_projects: {
         Row: {
           category_id: string | null
@@ -6556,65 +6294,6 @@ export type Database = {
           },
           {
             foreignKeyName: "sourcing_projects_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tenants"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      sourcing_response_answers: {
-        Row: {
-          id: string
-          question_id: string
-          response_id: string
-          resposta_choice: Json | null
-          resposta_file_url: string | null
-          resposta_number: number | null
-          resposta_text: string | null
-          score_manual: number | null
-          tenant_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          id?: string
-          question_id: string
-          response_id: string
-          resposta_choice?: Json | null
-          resposta_file_url?: string | null
-          resposta_number?: number | null
-          resposta_text?: string | null
-          score_manual?: number | null
-          tenant_id: string
-        }
-        Update: {
-          id?: string
-          question_id?: string
-          response_id?: string
-          resposta_choice?: Json | null
-          resposta_file_url?: string | null
-          resposta_number?: number | null
-          resposta_text?: string | null
-          score_manual?: number | null
-          tenant_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "sourcing_response_answers_question_id_fkey"
-            columns: ["question_id"]
-            isOneToOne: false
-            referencedRelation: "sourcing_event_questions"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "sourcing_response_answers_response_id_fkey"
-            columns: ["response_id"]
-            isOneToOne: false
-            referencedRelation: "sourcing_responses"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "sourcing_response_answers_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
@@ -6765,65 +6444,6 @@ export type Database = {
           },
           {
             foreignKeyName: "sourcing_responses_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tenants"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      spend_forecasts: {
-        Row: {
-          categoria_id: string | null
-          confidence_level: number | null
-          created_at: string | null
-          estimated_value: number
-          forecast_date: string
-          id: string
-          metadata: Json | null
-          organization_id: string | null
-          tenant_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          categoria_id?: string | null
-          confidence_level?: number | null
-          created_at?: string | null
-          estimated_value: number
-          forecast_date: string
-          id?: string
-          metadata?: Json | null
-          organization_id?: string | null
-          tenant_id: string
-        }
-        Update: {
-          categoria_id?: string | null
-          confidence_level?: number | null
-          created_at?: string | null
-          estimated_value?: number
-          forecast_date?: string
-          id?: string
-          metadata?: Json | null
-          organization_id?: string | null
-          tenant_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "spend_forecasts_categoria_id_fkey"
-            columns: ["categoria_id"]
-            isOneToOne: false
-            referencedRelation: "categorias"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "spend_forecasts_organization_id_fkey"
-            columns: ["organization_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "spend_forecasts_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
@@ -8001,13 +7621,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "workflow_audit_log_task_id_fkey"
-            columns: ["task_id"]
-            isOneToOne: false
-            referencedRelation: "workflow_tasks"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "workflow_audit_log_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
@@ -8333,76 +7946,6 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "workflow_sod_rules_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "tenants"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      workflow_tasks: {
-        Row: {
-          assigned_to_role: Database["public"]["Enums"]["app_role"] | null
-          assigned_to_user: string | null
-          comments: string | null
-          completed_at: string | null
-          completed_by: string | null
-          created_at: string
-          description: string | null
-          due_at: string | null
-          id: string
-          instance_id: string
-          node_id: string
-          outcome: string | null
-          status: string
-          tenant_id: string
-          title: string
-        }
-        ComputedFields: never
-        Insert: {
-          assigned_to_role?: Database["public"]["Enums"]["app_role"] | null
-          assigned_to_user?: string | null
-          comments?: string | null
-          completed_at?: string | null
-          completed_by?: string | null
-          created_at?: string
-          description?: string | null
-          due_at?: string | null
-          id?: string
-          instance_id: string
-          node_id: string
-          outcome?: string | null
-          status?: string
-          tenant_id: string
-          title: string
-        }
-        Update: {
-          assigned_to_role?: Database["public"]["Enums"]["app_role"] | null
-          assigned_to_user?: string | null
-          comments?: string | null
-          completed_at?: string | null
-          completed_by?: string | null
-          created_at?: string
-          description?: string | null
-          due_at?: string | null
-          id?: string
-          instance_id?: string
-          node_id?: string
-          outcome?: string | null
-          status?: string
-          tenant_id?: string
-          title?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "workflow_tasks_instance_id_fkey"
-            columns: ["instance_id"]
-            isOneToOne: false
-            referencedRelation: "workflow_instances"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "workflow_tasks_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
@@ -8853,20 +8396,6 @@ export type Database = {
         }
         Returns: boolean
       }
-      archive_audit_logs_older_than: {
-        Args: { _months?: number }
-        Returns: {
-          archived_partition: string
-          moved_rows: number
-        }[]
-      }
-      archive_telemetry_logs_older_than: {
-        Args: { _months?: number }
-        Returns: {
-          archived_partition: string
-          moved_rows: number
-        }[]
-      }
       assinar_documento: {
         Args: {
           p_content_sha256: string
@@ -9000,10 +8529,6 @@ export type Database = {
           deleted_count: number
         }[]
       }
-      cleanup_health_scan_runs: {
-        Args: Record<PropertyKey, never>
-        Returns: undefined
-      }
       cleanup_old_geo_access_logs: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -9017,10 +8542,6 @@ export type Database = {
         Returns: number
       }
       cleanup_old_query_telemetry: {
-        Args: Record<PropertyKey, never>
-        Returns: number
-      }
-      cleanup_old_rate_limit_logs: {
         Args: Record<PropertyKey, never>
         Returns: number
       }
@@ -9067,14 +8588,6 @@ export type Database = {
       cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
-      ensure_audit_logs_partition: {
-        Args: { _month: string }
-        Returns: undefined
-      }
-      ensure_telemetry_logs_partition: {
-        Args: { _month: string }
-        Returns: undefined
-      }
       expirar_solicitacoes_assinatura: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -9140,19 +8653,6 @@ export type Database = {
               usage_percentage: number
             }[]
           }
-      get_cron_job_staleness: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          active: boolean
-          health: string
-          hours_since_last_run: number
-          jobid: number
-          jobname: string
-          last_run_at: string
-          last_status: string
-          schedule: string
-        }[]
-      }
       get_dashboard_kpis: {
         Args: { _from?: string; _to?: string }
         Returns: {
@@ -9188,10 +8688,6 @@ export type Database = {
         }[]
       }
       get_email_lockout_status: { Args: { _email: string }; Returns: Json }
-      get_failed_login_count: {
-        Args: { _email: string; _minutes?: number }
-        Returns: number
-      }
       get_fornecedores_kpis: {
         Args: { p_empresa_ids?: string[]; p_organization_id: string }
         Returns: Json
@@ -9229,10 +8725,6 @@ export type Database = {
       get_user_role: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]
-      }
-      has_permission: {
-        Args: { _action: string; _module: string; _user_id: string }
-        Returns: boolean
       }
       has_role: {
         Args: {
@@ -9314,6 +8806,17 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      registrar_alerta_pagamento_xbz: {
+        Args: {
+          p_data_pagamento?: string
+          p_id_lote_status?: number
+          p_lote_status_cliente?: string
+          p_pedido_numero: string
+          p_tenant_id: string
+          p_valor_total?: number
+        }
+        Returns: string
+      }
       registrar_pedido_pagamento: {
         Args: {
           p_banco_pagador: string
@@ -9378,15 +8881,6 @@ export type Database = {
           tablename: string
         }[]
       }
-      scan_blocking_locks: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          blocked_count: number
-          blocker_pid: number
-          severity: string
-          wait_seconds: number
-        }[]
-      }
       scan_cache_hit_ratio: {
         Args: { min_ratio?: number; min_reads?: number }
         Returns: {
@@ -9395,22 +8889,6 @@ export type Database = {
           idx_ratio: number
           severity: string
           table_name: string
-        }[]
-      }
-      scan_checkpoint_health: {
-        Args: {
-          crit_ckpt_per_min?: number
-          crit_requested_pct?: number
-          warn_ckpt_per_min?: number
-          warn_maxwritten_rate?: number
-          warn_requested_pct?: number
-        }
-        Returns: {
-          avg_write_ms: number
-          ckpt_per_min: number
-          maxwritten_per_min: number
-          requested_pct: number
-          severity: string
         }[]
       }
       scan_connection_saturation: {
@@ -9424,10 +8902,6 @@ export type Database = {
           usage_pct: number
         }[]
       }
-      scan_dangerous_statements: {
-        Args: Record<PropertyKey, never>
-        Returns: number
-      }
       scan_deadlocks_and_conflicts: {
         Args: {
           crit_deadlocks_per_hour?: number
@@ -9440,10 +8914,6 @@ export type Database = {
           severity: string
           value: number
         }[]
-      }
-      scan_duplicate_indexes: {
-        Args: Record<PropertyKey, never>
-        Returns: Json
       }
       scan_fk_orfaos_listar: {
         Args: Record<PropertyKey, never>
@@ -9505,10 +8975,6 @@ export type Database = {
           wait_seconds: number
         }[]
       }
-      scan_long_running_queries: {
-        Args: Record<PropertyKey, never>
-        Returns: Json
-      }
       scan_long_running_transactions: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -9540,15 +9006,6 @@ export type Database = {
           time_column: string
         }[]
       }
-      scan_replication_lag: {
-        Args: { crit_seconds?: number; warn_seconds?: number }
-        Returns: {
-          detail: Json
-          lag_seconds: number
-          severity: string
-          target: string
-        }[]
-      }
       scan_replication_slots: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -9560,7 +9017,6 @@ export type Database = {
           xmin_age: number
         }[]
       }
-      scan_rollback_rate: { Args: Record<PropertyKey, never>; Returns: Json }
       scan_scan_runs_sla: { Args: Record<PropertyKey, never>; Returns: Json }
       scan_schema_hygiene: {
         Args: Record<PropertyKey, never>
@@ -9613,10 +9069,6 @@ export type Database = {
           table_name: string
         }[]
       }
-      scan_table_bloat: {
-        Args: { _min_dead_ratio?: number; _min_dead_tuples?: number }
-        Returns: number
-      }
       scan_table_growth: { Args: Record<PropertyKey, never>; Returns: Json }
       scan_tables_without_pk: {
         Args: { allowlist?: string[]; min_rows_critical?: number }
@@ -9628,15 +9080,6 @@ export type Database = {
           severity: string
           table_name: string
         }[]
-      }
-      scan_temp_file_usage: {
-        Args: {
-          crit_files_per_min?: number
-          crit_mb_per_min?: number
-          warn_files_per_min?: number
-          warn_mb_per_min?: number
-        }
-        Returns: undefined
       }
       scan_temp_files_spill: {
         Args: Record<PropertyKey, never>
@@ -9662,8 +9105,6 @@ export type Database = {
           toast_ratio: number
         }[]
       }
-      scan_txid_wraparound: { Args: Record<PropertyKey, never>; Returns: Json }
-      scan_unindexed_fks: { Args: Record<PropertyKey, never>; Returns: Json }
       scan_unindexed_foreign_keys: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -9676,19 +9117,6 @@ export type Database = {
         }[]
       }
       scan_unused_indexes: { Args: Record<PropertyKey, never>; Returns: Json }
-      scan_wal_generation_rate: {
-        Args: {
-          crit_mb_per_min?: number
-          spike_multiplier?: number
-          warn_mb_per_min?: number
-        }
-        Returns: {
-          baseline_mb_per_min: number
-          delta_seconds: number
-          mb_per_min: number
-          severity: string
-        }[]
-      }
       scan_xid_wraparound: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -9729,10 +9157,6 @@ export type Database = {
         Returns: Json
       }
       tenant_in_my_group: { Args: { _tenant_id: string }; Returns: boolean }
-      tenants_in_my_group: {
-        Args: Record<PropertyKey, never>
-        Returns: string[]
-      }
       upsert_cron_heartbeat: {
         Args: { p_error?: string; p_job_name: string; p_status: string }
         Returns: undefined
@@ -9760,7 +9184,6 @@ export type Database = {
       xbz_api_cache_put: { Args: { _req_id: number }; Returns: boolean }
       xbz_api_enqueue: { Args: { _url: string }; Returns: number }
       xbz_api_result: { Args: { _req_id: number }; Returns: Json }
-      xbz_cron_key_get: { Args: Record<PropertyKey, never>; Returns: string }
       xbz_sync_watchdog: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
