@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "77afde880babb12eedc5c6bb9d19b0dda5c989b4",
+  "sha": "44f8e5107efb24852a7c5e60a5a20aeeb1355b35",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 22:20 UTC",
-  "files_total": 2096,
-  "code_files": 1912,
-  "code_lines": 301928,
+  "generated_at": "2026-12-10 23:31 UTC",
+  "files_total": 2098,
+  "code_files": 1914,
+  "code_lines": 302121,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "e84cf54b4fd82873",
+ "facts_hash": "75a70961854c8bab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 639,
-   ".sql": 602,
+   ".sql": 604,
    ".tsx": 589,
    ".mjs": 74,
    ".py": 5,
@@ -27726,6 +27726,7 @@
    "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
    "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
    "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
+   "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -27820,6 +27821,7 @@
    "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
    "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
    "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql",
+   "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -33142,6 +33144,38 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "scan_pagamento_xbz_pendente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "registrar_alerta_pagamento_xbz",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_pagamento_xbz_pendente",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_alerta_pagamento_xbz",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -33586,6 +33620,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_pagamento_xbz_pendente",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_alerta_pagamento_xbz",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
    }
   ],
   "raises": [
@@ -39774,8 +39824,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 488,
-   "lines": 50917,
+   "files": 489,
+   "lines": 51052,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39866,8 +39916,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 94,
-   "lines": 7512,
+   "files": 95,
+   "lines": 7570,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -107777,6 +107827,38 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "scan_pagamento_xbz_pendente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "registrar_alerta_pagamento_xbz",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_pagamento_xbz_pendente",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_alerta_pagamento_xbz",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -108221,6 +108303,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_pagamento_xbz_pendente",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_alerta_pagamento_xbz",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
    }
   ],
   "guards": [
@@ -152747,6 +152845,10 @@
     "get_my_permissions"
    ]
   },
+  "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql": {
+   "path": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
+   "lines": 135
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -153257,6 +153359,10 @@
    "path": "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql",
    "lines": 21
   },
+  "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql": {
+   "path": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
+   "lines": 58
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -153503,10 +153609,20 @@
   }
  },
  "git": {
-  "sha": "77afde880babb12eedc5c6bb9d19b0dda5c989b4",
+  "sha": "44f8e5107efb24852a7c5e60a5a20aeeb1355b35",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "44f8e51",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "security(db): poe as 2 funcoes do alerta XBZ no baseline secdef e tira authenticated (#1025)",
+    "files": [
+     "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
+     "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
+    ]
+   },
    {
     "sha": "77afde8",
     "date": "2026-12-10",
@@ -153812,22 +153928,9 @@
      "scripts/ci/paridade-migrations-banco.mjs",
      "scripts/ci/paridade-migrations-banco.unit.mjs"
     ]
-   },
-   {
-    "sha": "0531421",
-    "date": "2026-12-09",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#986)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
    [
     "docs/pendencias/_indice.md",
     2
@@ -153853,11 +153956,23 @@
     2
    ],
    [
+    "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
+    1
+   ],
+   [
     ".github/workflows/aplicar-migration-prod.yml",
     1
    ],
    [
     "docs/ci/README.md",
+    1
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     1
    ],
    [
@@ -153894,14 +154009,6 @@
    ],
    [
     "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261209180000_revert_alerta_xbz_pago_sem_debito_por_estado.sql",
-    1
-   ],
-   [
-    "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `77afde880babb12eedc5c6bb9d19b0dda5c989b4` (2026-12-10T18:46:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `44f8e5107efb24852a7c5e60a5a20aeeb1355b35` (2026-12-10T18:46:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1229), SQL (602), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1229), SQL (604), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2095 |
+| arquivos_total | 2097 |
 | arquivos_codigo | 1309 |
 | linhas_codigo | 241559 |
 | rotas | 63 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 108 |
 | edge_functions | 43 |
 | tabelas | 146 |
-| migrations | 488 |
+| migrations | 489 |
 | cron_jobs | 91 |
 | testes | 543 |
 | workflows | 16 |
@@ -350,8 +350,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - AGENTS.md (67)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
-- src/integrations/supabase/types.ts (14)
 - src/pages/admin/alertRunbooks.ts (14)
+- src/integrations/supabase/types.ts (13)
 - docs/pendencias/_indice.md (11)
 - src/pages/cotacao/Cotacao.tsx (11)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
@@ -435,6 +435,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-10 `44f8e51` security(db): poe as 2 funcoes do alerta XBZ no baseline secdef e tira authenticated (#1025)
 - 2026-12-10 `77afde8` infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)
 - 2026-12-10 `a928f30` chore(db): sincronizar types.ts com o banco [auto] (#1022)
 - 2026-12-10 `55588b6` docs(pendencias): registra que a alcada DD-135 e parcial por decisao, nao abandonada (#1026)
@@ -449,7 +450,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `f2a3cfd` docs(auditoria): confirma que CodeQL ja faz re-scan e atualiza Etapa 12 com os 4 alertas atuais (#1017)
 - 2026-12-09 `1ff431f` docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)
 - 2026-12-09 `e1fbf39` docs(agentes): atualiza servicos-externos.md — erp-sync ja sincroniza de verdade (#1013)
-- 2026-12-09 `b7f2d88` security(storage): bucket de imagens de produto para de permitir listagem anonima (#1006)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

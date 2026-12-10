@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "77afde880babb12eedc5c6bb9d19b0dda5c989b4",
+  "commit": "44f8e5107efb24852a7c5e60a5a20aeeb1355b35",
   "branch": "main",
-  "data_commit": "2026-12-10T18:46:15-03:00",
+  "data_commit": "2026-12-10T18:46:49-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "44f8e51",
+    "data": "2026-12-10",
+    "assunto": "security(db): poe as 2 funcoes do alerta XBZ no baseline secdef e tira authenticated (#1025)"
+   },
    {
     "sha": "77afde8",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "2e64f37",
     "data": "2026-12-09",
     "assunto": "docs(pendencias): dependabot trava sozinho no CI, decisao do dono (#1005)"
-   },
-   {
-    "sha": "f061791",
-    "data": "2026-12-09",
-    "assunto": "feat(compras): comparador de precos le o catalogo canonico do PIM (#1000)"
    }
   ],
-  "arquivos_mudados_7d": 678,
+  "arquivos_mudados_7d": 680,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -206,12 +206,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "src/pages/admin/alertRunbooks.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/admin/alertRunbooks.ts",
-    "mudancas": 14
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 13
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2095,
+  "arquivos_total": 2097,
   "arquivos_codigo": 1309,
   "linhas_codigo": 241559,
   "rotas": 63,
@@ -334,7 +334,7 @@
   "hooks": 108,
   "edge_functions": 43,
   "tabelas": 146,
-  "migrations": 488,
+  "migrations": 489,
   "cron_jobs": 91,
   "testes": 543,
   "workflows": 16,
