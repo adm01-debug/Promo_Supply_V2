@@ -4557,8 +4557,8 @@
   {
    "modulo": "pages/catalogo-xbz",
    "arquivos": 17,
-   "testes": 9,
-   "linhas": 2479,
+   "testes": 8,
+   "linhas": 2433,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

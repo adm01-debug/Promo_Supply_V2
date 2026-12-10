@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 544,
+ "total": 543,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 525
+  "unit": 524
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 421
+   "arquivos": 420
   },
   {
    "padrao": "outro",
@@ -3463,15 +3463,6 @@
    "casos": 4
   },
   {
-   "arquivo": "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-   "tipo": "unit",
-   "linhas": 58,
-   "testa": [
-    "src/pages/catalogo-xbz/xbzHelpers.ts"
-   ],
-   "casos": 4
-  },
-  {
    "arquivo": "src/pages/compliance/__tests__/budgetAudit.test.ts",
    "tipo": "unit",
    "linhas": 115,
@@ -5190,7 +5181,7 @@
   "src/pages/catalogo-xbz/xbzAuditoria.ts": 1,
   "src/pages/catalogo-xbz/xbzCatalogoPim.ts": 1,
   "src/pages/catalogo-xbz/xbzEspelho.ts": 1,
-  "src/pages/catalogo-xbz/xbzHelpers.ts": 4,
+  "src/pages/catalogo-xbz/xbzHelpers.ts": 3,
   "src/pages/catalogo-xbz/xbzNetworkHealth.ts": 1,
   "src/pages/catalogo-xbz/xbzNetworkTrend.ts": 1,
   "src/pages/compliance/budgetAudit.ts": 1,

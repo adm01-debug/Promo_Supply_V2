@@ -1673,20 +1673,20 @@
    "nome": "xbz-sync-pedidos",
    "entrada": "supabase/functions/xbz-sync-pedidos/index.ts",
    "arquivos": 1,
-   "linhas": 258,
+   "linhas": 254,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
    "tabelas": [
-    "system_alerts",
     "tenants",
     "xbz_credentials",
     "xbz_pedido_status_history",
     "xbz_pedidos"
    ],
    "rpcs": [
+    "scan_pagamento_xbz_pendente",
     "verify_xbz_cron_key"
    ],
    "env": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `54635b1939` · branch `main` · 2026-12-10 02:10 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7cee3d91b5` · branch `main` · 2026-12-10 02:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3062,7 +3062,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `coordinator` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 
-## K. Testes como especificação (5309 testes em 476 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5303 testes em 475 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3340,7 +3340,6 @@ _nenhum item encontrado_
 | `src/pages/auth/__tests__/MfaDesafio.test.tsx` | 6 | MfaDesafio (passo do segundo fator no login) · codigo correto verifica no Supabase e conclui o login · codigo errado nao autentica: erro na tela e nenhum acesso liberado · errar 3 vezes encerra a sessao em vez de deixa-la meio-aberta … |
 | `src/pages/catalogo-xbz/__tests__/xbzNetworkHealth.test.ts` | 6 | evaluateXbzNetworkHealth · permanece neutro sem amostra suficiente · sinaliza crítico abaixo do mínimo · sinaliza atenção entre mínimo e meta … |
 | `src/pages/catalogo-xbz/__tests__/xbzPortador.test.ts` | 6 | portador — CPF · valida pelo dígito verificador e rejeita sequências repetidas · formata e extrai dígitos · portador — placa … |
-| `src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts` | 6 | produtoView · lê os campos reais da API (IdProduto, CodigoXbz, PrecoVenda, CorPredominante, ImageLink) · usa QtdDisponivelExibicao ( · item sem IdProduto vira id 0 (botão  … |
 | `src/pages/configuracoes/__tests__/centroCustoExtratoExclusao.test.tsx` | 6 | ConfiguracoesCentroCusto · extrato e exclusao · extrato sem lancamentos mostra estado vazio honesto · extrato lista os lancamentos reais do centro · extrato mostra erro quando a consulta falha … |
 | `src/pages/configuracoes/__tests__/saldoCentroCusto.test.ts` | 6 | saldoExibidoDoCentroCusto · sem resposta da RPC nao inventa saldo: cai em  · com orcamento do periodo usa o disponivel da RPC, nao o teto · numero em string (json do Postgres) e convertido … |
 | `src/pages/documentos/__tests__/persistenciaFiscal.test.ts` | 6 | persistencia de documento fiscal e idempotente (QA 130) · nota nova e inserida · XML reimportado atualiza a nota existente em vez de duplicar · PDF reimportado nao grava nada e nao rebaixa um documento ja revisado … |
@@ -3366,7 +3365,8 @@ _nenhum item encontrado_
 | `src/components/security/__tests__/RateLimitDashboard.polling.test.tsx` | 5 | RateLimitDashboard (polling, sem realtime) · pede polling ao hook e nao abre canal realtime · lista os bloqueios recentes vindos do polling · nao mostra bloqueios recentes quando nada foi bloqueado … |
 | `src/components/ui/__tests__/calendarDayPickerV10.test.tsx` | 5 | Calendar (react-day-picker v10) · aplica os classNames da API v10 nos elementos do mes · nao repassa chaves removidas na v10 (caption, table, head_row) · renderiza os chevrons de navegacao pelo componente Chevron … |
 | `src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx` | 5 | useAuth — so a falha do vinculo de empresa bloqueia as rotas · falha ao ler o papel degrada: papel nulo, sem bloquear todas as rotas · falha ao ler as empresas disponiveis nao bloqueia as rotas · falha ao ler o perfil bloqueia e diz que foi o perfil … |
-| … +176 linhas — lista completa em `context.json` | | |
+| `src/features/layout/__tests__/AppSidebar.a11y.test.tsx` | 5 | AppSidebar acessibilidade (UX-04 1/4) · sidebar recolhida: os links de modulo continuam com nome acessivel · sidebar recolhida: os dois controles do rodape tem nome · sidebar expandida: o nome visivel continua sendo o nome acessivel, sem aria-label … |
+| … +175 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3711,4 +3711,4 @@ _nenhum item encontrado_
 | prazo (emissao -> previsao) ja foi consumido. Sem previsao nao ha medida - | `src/pages/pedidos/pedidosHelpers.ts` |
 | % do prazo ja consumido - 100 quando estourou, 0 quando nao da para medir. */ | `src/pages/pedidos/pedidosHelpers.ts` |
 | % do prazo consumido entre a emissao e a previsao; 0 quando nao da para medir. */ | `src/pages/pedidos/pedidosHelpers.ts` |
-| … +140 linhas — lista completa em `context.json` | |
+| … +143 linhas — lista completa em `context.json` | |

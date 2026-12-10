@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1230)",
-   "SQL (594)",
+   "TypeScript (1229)",
+   "SQL (596)",
    "Markdown (107)",
    "JavaScript (77)",
    "JSON (26)",
@@ -996,6 +996,7 @@
    "get_my_permissions",
    "has_role",
    "is_account_locked",
+   "scan_pagamento_xbz_pendente",
    "scan_security_definer_drift"
   ],
   "guards": [

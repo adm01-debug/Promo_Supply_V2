@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `54635b1939e7ee11b1794502bfaae8efcd953283` (2026-12-09T22:58:55-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7cee3d91b54eb663d2f2cf2916a8f69b079bbc87` (2026-12-09T23:07:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1230), SQL (594), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1229), SQL (596), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2088 |
-| arquivos_codigo | 1310 |
-| linhas_codigo | 242244 |
+| arquivos_total | 2089 |
+| arquivos_codigo | 1309 |
+| linhas_codigo | 242136 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 108 |
 | edge_functions | 43 |
 | tabelas | 154 |
-| migrations | 484 |
+| migrations | 485 |
 | cron_jobs | 90 |
-| testes | 544 |
+| testes | 543 |
 | workflows | 16 |
 | scripts | 54 |
 | docs_md | 107 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (223), src/pages (104), src/features (33)
 - hooks: src/hooks (74), src/features (15), src/components (11)
 - servicos_logica: src/lib (46), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (421), outro (60), co-localizado (*.test) (52)
+- testes: co-localizado (__tests__) (420), outro (60), co-localizado (*.test) (52)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -219,7 +219,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `weekly-summary-report` — tabelas: cotacoes, pedidos, solicitacoes, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `workflow-engine` — tabelas: workflow_approvals, workflow_edges, workflow_instances, workflow_logs, workflow_nodes; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `xbz-proxy` — tabelas: xbz_carrinho_log, xbz_credentials; chamada por 1 arquivo(s) do front
-- `xbz-sync-pedidos` — tabelas: system_alerts, tenants, xbz_credentials, xbz_pedido_status_history, xbz_pedidos; chamada por 0 arquivo(s) do front, por SQL/cron
+- `xbz-sync-pedidos` — tabelas: tenants, xbz_credentials, xbz_pedido_status_history, xbz_pedidos; chamada por 0 arquivo(s) do front, por SQL/cron
 
 ## Cron jobs (pg_cron / vercel)
 - `alert-dispatcher-1min` * * * * * (20261121153000_religa_crons_negocio_vault.sql)
@@ -347,18 +347,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (70)
+- AGENTS.md (69)
 - docs/auditoria-revalidacao-2026-11-29.md (15)
 - src/integrations/supabase/types.ts (14)
 - src/pages/admin/alertRunbooks.ts (14)
 - src/pages/cotacao/Cotacao.tsx (11)
 - docs/pendencias/_indice.md (10)
-- docs/qa/05-PROGRESSO.md (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - bun.lock (9)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (8)
+- docs/qa/05-PROGRESSO.md (8)
 - docs/qa/baseline-orfaos-componentes.json (8)
 - package-lock.json (8)
 - package.json (8)
@@ -434,6 +434,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `7cee3d9` fix: alerta de pagamento XBZ sem debito passa a nascer do estado, nao da transicao (#995)
+- 2026-12-09 `12c8242` chore(catalogo-xbz): remove parseXbzNumber/produtoView mortos (#1021)
 - 2026-12-09 `54635b1` fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)
 - 2026-12-09 `48af2c1` chore(db): remove 8 tabelas de scaffolding mortas, superadas por mecanismos reais (#1019)
 - 2026-12-09 `a5e63b8` docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)
@@ -447,8 +449,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `99fa0d7` docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)
 - 2026-12-09 `d8269d5` docs: marca tabelas xbz/spot de catalogo ja apagadas como obsoletas (#1012)
 - 2026-12-09 `75f554a` docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)
-- 2026-12-09 `0932546` chore(env): remove VITE_BITRIX_WEBHOOK_URL morta de .env.example (#1009)
-- 2026-12-09 `4cf25ee` chore(xbz-proxy): remove residuo morto da acao catalogo removida (#1008)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

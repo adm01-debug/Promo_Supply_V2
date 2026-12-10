@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "54635b1939e7ee11b1794502bfaae8efcd953283",
+  "sha": "7cee3d91b54eb663d2f2cf2916a8f69b079bbc87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 02:10 UTC",
-  "files_total": 2089,
-  "code_files": 1905,
-  "code_lines": 300696,
+  "generated_at": "2026-12-10 02:32 UTC",
+  "files_total": 2090,
+  "code_files": 1906,
+  "code_lines": 300953,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ed436d1c4492d78c",
+ "facts_hash": "e1c35b6d10c80242",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,8 +285,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 640,
-   ".sql": 594,
+   ".ts": 639,
+   ".sql": 596,
    ".tsx": 589,
    ".mjs": 74,
    ".py": 5,
@@ -22570,6 +22570,20 @@
      "approval_workflows"
     ]
    },
+   "scan_pagamento_xbz_pendente": {
+    "args": "",
+    "returns": "table(pedido_numero text, pago_em timestamptz, dias_pendente numeric)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261209180000_revert_alerta_xbz_pago_sem_debito_por_estado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.system_alerts a SET resolved_at = now(), metadata = COALESCE(a.metadata, '{}'::jsonb) || jsonb_build_object( 'auto_resolved_at', now(), 'auto_resolved_reason', 'pedido ausente do espelho da XBZ') WHERE a.alert_type = 'xbz_pagamento_confirmado' AND a.resolved_at IS NULL AND (a.metadata ? 'pedido_numero') AND NOT EXISTS ( SELECT 1 FROM public.xbz_pedidos p WHERE p.pedido_numero = a.metadata->>'pedido_numero' AND (a.tenant_id IS NULL OR p.tenant_id = a.tenant_id)); UPDATE public.system_alerts a SET resolved_at = now(), metadata = COALESCE(a.metadata, '{}'::jsonb) || jsonb_build_object( 'auto_resolved_at', now(), 'auto_resolved_reason', 'pedido deixou de estar pago na XBZ') W …",
+    "raises": [],
+    "tables": [
+     "system_alerts",
+     "xbz_pedidos"
+    ]
+   },
    "archive_audit_logs_older_than": {
     "args": "_months integer DEFAULT 12",
     "returns": "TABLE(archived_partition text, moved_rows bigint)",
@@ -22817,17 +22831,6 @@
     "tables": []
    },
    "scan_connection_saturation": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "scan_pagamento_xbz_pendente": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -27699,6 +27702,7 @@
    "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
    "supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql",
    "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
+   "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
    "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
    "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
    "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
@@ -27789,6 +27793,7 @@
    "supabase/rollbacks/20261209150000_revert_secdef_revisa_as_duas_funcoes_novas.sql",
    "supabase/rollbacks/20261209160000_revert_stale_alerts_um_aberto_por_origem.sql",
    "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql",
+   "supabase/rollbacks/20261209180000_revert_alerta_xbz_pago_sem_debito_por_estado.sql",
    "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
    "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
    "supabase/rollbacks/20261210013700_revert_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
@@ -35677,7 +35682,6 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
-     "system_alerts",
      "telemetry_logs",
      "tenants",
      "user_roles",
@@ -35690,11 +35694,11 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "xbz-sync-pedidos — sincroniza pedidos da XBZ e detecta pagamento. Executado por pg_cron (30/30 min) e também sob demanda por admins. Detecta a transição PENDENTE → PAGO (`pago` boolean, fallback `idLoteDebitoStatus` 0 → 2/3), grava histórico e dispara alerta em `system_alerts` com severidade `high` …",
+    "doc": "",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    }
   ],
   "api_routes": [
@@ -39128,8 +39132,8 @@
   },
   {
    "module": "src/pages",
-   "files": 276,
-   "lines": 55754,
+   "files": 275,
+   "lines": 55650,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -39553,7 +39557,7 @@
   {
    "module": "supabase/functions",
    "files": 163,
-   "lines": 24474,
+   "lines": 24470,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -39747,8 +39751,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 484,
-   "lines": 50282,
+   "files": 485,
+   "lines": 50575,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39839,8 +39843,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 90,
-   "lines": 6230,
+   "files": 91,
+   "lines": 6302,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41510,8 +41514,7 @@
      "supabase/functions/run-audit/index.ts"
     ],
     "insert": [
-     "supabase/functions/alert-dispatcher/index.ts",
-     "supabase/functions/xbz-sync-pedidos/index.ts"
+     "supabase/functions/alert-dispatcher/index.ts"
     ],
     "update": [
      "supabase/functions/alert-dispatcher/index.ts"
@@ -43486,6 +43489,9 @@
    ],
    "runtime_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "scan_pagamento_xbz_pendente": [
+    "supabase/functions/xbz-sync-pedidos/index.ts"
    ],
    "scan_security_definer_drift": [
     "supabase/functions/run-audit/index.ts"
@@ -49680,6 +49686,18 @@
    {
     "file": "supabase/functions/xbz-proxy/index.ts",
     "text": "Rate limit por ação: escritas críticas têm janela muito mais estreita."
+   },
+   {
+    "file": "supabase/functions/xbz-sync-pedidos/index.ts",
+    "text": "a regra e' de estado e vive no banco (`registrar_alerta_pagamento_xbz`,"
+   },
+   {
+    "file": "supabase/functions/xbz-sync-pedidos/index.ts",
+    "text": "nascer daqui. A regra passou a ser de ESTADO (`pago` sem debito"
+   },
+   {
+    "file": "supabase/functions/xbz-sync-pedidos/index.ts",
+    "text": "Pagamento confirmado sem debito efetivado: a regra e' de estado e vive no"
    },
    {
     "file": "supabase/functions/xbz-sync-pedidos/index.ts",
@@ -82194,30 +82212,6 @@
     "name": "formata com hífen só no padrão antigo"
    },
    {
-    "file": "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-    "name": "produtoView"
-   },
-   {
-    "file": "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-    "name": "lê os campos reais da API (IdProduto, CodigoXbz, PrecoVenda, CorPredominante, ImageLink)"
-   },
-   {
-    "file": "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-    "name": "usa QtdDisponivelExibicao ("
-   },
-   {
-    "file": "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-    "name": "item sem IdProduto vira id 0 (botão "
-   },
-   {
-    "file": "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-    "name": "parseXbzNumber"
-   },
-   {
-    "file": "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-    "name": "converte pt-BR e números"
-   },
-   {
     "file": "src/pages/compliance/__tests__/budgetAudit.test.ts",
     "name": "numeroOuNulo"
    },
@@ -96383,6 +96377,20 @@
      "approval_workflows"
     ]
    },
+   "scan_pagamento_xbz_pendente": {
+    "args": "",
+    "returns": "table(pedido_numero text, pago_em timestamptz, dias_pendente numeric)",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261209180000_revert_alerta_xbz_pago_sem_debito_por_estado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN UPDATE public.system_alerts a SET resolved_at = now(), metadata = COALESCE(a.metadata, '{}'::jsonb) || jsonb_build_object( 'auto_resolved_at', now(), 'auto_resolved_reason', 'pedido ausente do espelho da XBZ') WHERE a.alert_type = 'xbz_pagamento_confirmado' AND a.resolved_at IS NULL AND (a.metadata ? 'pedido_numero') AND NOT EXISTS ( SELECT 1 FROM public.xbz_pedidos p WHERE p.pedido_numero = a.metadata->>'pedido_numero' AND (a.tenant_id IS NULL OR p.tenant_id = a.tenant_id)); UPDATE public.system_alerts a SET resolved_at = now(), metadata = COALESCE(a.metadata, '{}'::jsonb) || jsonb_build_object( 'auto_resolved_at', now(), 'auto_resolved_reason', 'pedido deixou de estar pago na XBZ') W …",
+    "raises": [],
+    "tables": [
+     "system_alerts",
+     "xbz_pedidos"
+    ]
+   },
    "archive_audit_logs_older_than": {
     "args": "_months integer DEFAULT 12",
     "returns": "TABLE(archived_partition text, moved_rows bigint)",
@@ -96630,17 +96638,6 @@
     "tables": []
    },
    "scan_connection_saturation": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "scan_pagamento_xbz_pendente": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -102433,6 +102430,7 @@
    "scan_lock_waits",
    "scan_long_running_queries",
    "scan_long_running_transactions",
+   "scan_pagamento_xbz_pendente",
    "scan_partition_candidates",
    "scan_replication_lag",
    "scan_replication_slots",
@@ -137167,7 +137165,7 @@
   },
   "src/pages/catalogo-xbz/xbzCatalogoPim.ts": {
    "path": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
-   "lines": 195,
+   "lines": 192,
    "exports": [
     "const XBZ_SUPPLIER_CODE",
     "const XBZ_PIM_LIMITE",
@@ -137241,7 +137239,7 @@
   },
   "src/pages/catalogo-xbz/xbzHelpers.ts": {
    "path": "src/pages/catalogo-xbz/xbzHelpers.ts",
-   "lines": 217,
+   "lines": 174,
    "exports": [
     "const XBZ_NULL_DATE_PREFIX",
     "interface XbzPermissions",
@@ -137258,9 +137256,6 @@
     "const XBZ_BUSCA_MIN",
     "function normalizeBusca",
     "function isBuscaValida",
-    "function parseXbzNumber",
-    "interface XbzProdutoView",
-    "function produtoView",
     "function somenteDigitos",
     "function cpfValido",
     "function formatarCpf",
@@ -137516,19 +137511,6 @@
     "portador — placa",
     "aceita padrão antigo e Mercosul, normalizando",
     "formata com hífen só no padrão antigo"
-   ]
-  },
-  "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts": {
-   "path": "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
-   "lines": 58,
-   "is_test": true,
-   "tests": [
-    "produtoView",
-    "lê os campos reais da API (IdProduto, CodigoXbz, PrecoVenda, CorPredominante, ImageLink)",
-    "usa QtdDisponivelExibicao (",
-    "item sem IdProduto vira id 0 (botão ",
-    "parseXbzNumber",
-    "converte pt-BR e números"
    ]
   },
   "src/pages/compliance/BudgetAuditPanel.tsx": {
@@ -150045,7 +150027,7 @@
   },
   "supabase/functions/xbz-sync-pedidos/index.ts": {
    "path": "supabase/functions/xbz-sync-pedidos/index.ts",
-   "lines": 258,
+   "lines": 254,
    "tables": [
     {
      "table": "xbz_pedidos",
@@ -150072,10 +150054,6 @@
      "op": "insert"
     },
     {
-     "table": "system_alerts",
-     "op": "insert"
-    },
-    {
      "table": "xbz_credentials",
      "op": "select"
     }
@@ -150098,12 +150076,15 @@
     ]
    },
    "rpc": [
+    "scan_pagamento_xbz_pendente",
     "verify_xbz_cron_key"
    ],
    "rule_comments": [
+    "a regra e' de estado e vive no banco (`registrar_alerta_pagamento_xbz`,",
+    "nascer daqui. A regra passou a ser de ESTADO (`pago` sem debito",
+    "Pagamento confirmado sem debito efetivado: a regra e' de estado e vive no",
     "consulta agora volta cheia nao pode depender so' de `last_synced_at` gravado"
-   ],
-   "doc": "xbz-sync-pedidos — sincroniza pedidos da XBZ e detecta pagamento. Executado por pg_cron (30/30 min) e também sob demanda por admins. Detecta a transição PENDENTE → PAGO (`pago` boolean, fallback `idLoteDebitoStatus` 0 → 2/3), grava histórico e dispara alerta em `system_alerts` com severidade `high` …"
+   ]
   },
   "supabase/migrations/20241231000000_saved_filters.sql": {
    "path": "supabase/migrations/20241231000000_saved_filters.sql",
@@ -152617,6 +152598,10 @@
    "path": "supabase/migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
    "lines": 99
   },
+  "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql": {
+   "path": "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
+   "lines": 293
+  },
   "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql": {
    "path": "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
    "lines": 73,
@@ -153088,6 +153073,10 @@
    "path": "supabase/rollbacks/20261209170000_revert_registra_no_ledger.sql",
    "lines": 31
   },
+  "supabase/rollbacks/20261209180000_revert_alerta_xbz_pago_sem_debito_por_estado.sql": {
+   "path": "supabase/rollbacks/20261209180000_revert_alerta_xbz_pago_sem_debito_por_estado.sql",
+   "lines": 72
+  },
   "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql": {
    "path": "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
    "lines": 19
@@ -153350,10 +153339,34 @@
   }
  },
  "git": {
-  "sha": "54635b1939e7ee11b1794502bfaae8efcd953283",
+  "sha": "7cee3d91b54eb663d2f2cf2916a8f69b079bbc87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "7cee3d9",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix: alerta de pagamento XBZ sem debito passa a nascer do estado, nao da transicao (#995)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "supabase/functions/xbz-sync-pedidos/index.ts",
+     "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
+     "supabase/rollbacks/20261209180000_revert_alerta_xbz_pago_sem_debito_por_estado.sql"
+    ]
+   },
+   {
+    "sha": "12c8242",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(catalogo-xbz): remove parseXbzNumber/produtoView mortos (#1021)",
+    "files": [
+     "docs/agentes/github-ci.md",
+     "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
+     "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+     "src/pages/catalogo-xbz/xbzHelpers.ts"
+    ]
+   },
    {
     "sha": "54635b1",
     "date": "2026-12-09",
@@ -153661,25 +153674,6 @@
      "supabase/rollbacks/20261207040000_revert_trava_orcamento_no_update.sql",
      "supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql"
     ]
-   },
-   {
-    "sha": "6523c56",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "ci(edge): varre functions orfas no projeto, nao so as que sumiram no push (#863)",
-    "files": [
-     ".github/workflows/deploy-edge-functions.yml"
-    ]
-   },
-   {
-    "sha": "d6537db",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "ci: roda a suite de isolamento de RLS no pipeline, que existia e nunca executava (#866)",
-    "files": [
-     ".github/workflows/main.yml",
-     "docs/pendencias/auditoria-consolidada-2026-12-05.md"
-    ]
    }
   ],
   "hot_files": [
@@ -153688,7 +153682,7 @@
     5
    ],
    [
-    "docs/pendencias/auditoria-consolidada-2026-12-05.md",
+    "docs/agentes/github-ci.md",
     2
    ],
    [
@@ -153720,6 +153714,34 @@
     2
    ],
    [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    1
+   ],
+   [
+    "supabase/functions/xbz-sync-pedidos/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261209180000_revert_alerta_xbz_pago_sem_debito_por_estado.sql",
+    1
+   ],
+   [
+    "src/pages/catalogo-xbz/__tests__/xbzProdutoView.test.ts",
+    1
+   ],
+   [
+    "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+    1
+   ],
+   [
+    "src/pages/catalogo-xbz/xbzHelpers.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
     1
    ],
@@ -153733,34 +153755,6 @@
    ],
    [
     "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql",
-    1
-   ],
-   [
-    "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
-    1
-   ],
-   [
-    "docs/agentes/mapa-repo.md",
-    1
-   ],
-   [
-    "inventario/README.md",
-    1
-   ],
-   [
-    "scripts/inventario/README.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql",
-    1
-   ],
-   [
-    "src/components/compras/EnhancedBulkActionsBar.tsx",
     1
    ]
   ]

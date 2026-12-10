@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (421)",
+   "co-localizado (__tests__) (420)",
    "outro (60)",
    "co-localizado (*.test) (52)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: alerta de pagamento XBZ sem debito passa a nascer do estado, nao da transicao (#995)",
+   "chore(catalogo-xbz): remove parseXbzNumber/produtoView mortos (#1021)",
    "fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)",
    "chore(db): remove 8 tabelas de scaffolding mortas, superadas por mecanismos reais (#1019)",
-   "docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)",
-   "docs(auditoria): confirma que CodeQL ja faz re-scan e atualiza Etapa 12 com os 4 alertas atuais (#1017)",
-   "docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)"
+   "docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)"
   ]
  },
  "pr_template": null,

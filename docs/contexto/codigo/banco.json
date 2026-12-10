@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 484,
+ "migrations": 485,
  "seeds": [],
  "avisos": [
   "81 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -285,6 +285,7 @@
   "recalculate_saldo_comprometido",
   "record_failed_login",
   "refresh_mv_dashboard_kpis",
+  "registrar_alerta_pagamento_xbz",
   "registrar_historico_documento_qualificacao",
   "registrar_historico_nota_qualificacao",
   "registrar_pedido_pagamento",
@@ -19537,8 +19538,7 @@
    "usada_em_edges": [
     "alert-dispatcher",
     "health-dashboard",
-    "run-audit",
-    "xbz-sync-pedidos"
+    "run-audit"
    ],
    "triggers": [
     "trg_system_alerts_message",
@@ -23426,6 +23426,11 @@
    "nome": "resolve_alert",
    "definida": true,
    "usada_em": 3
+  },
+  {
+   "nome": "scan_pagamento_xbz_pendente",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "scan_security_definer_drift",

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `54635b1939` · branch `main` · 2026-12-10 02:10 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7cee3d91b5` · branch `main` · 2026-12-10 02:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -397,6 +397,7 @@
 - `scan_lock_waits`
 - `scan_long_running_queries`
 - `scan_long_running_transactions`
+- `scan_pagamento_xbz_pendente`
 - `scan_partition_candidates`
 - `scan_replication_lag`
 - `scan_replication_slots`
