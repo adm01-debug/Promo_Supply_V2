@@ -1,13 +1,33 @@
 -- ============================================================================
--- Remove 9 tabelas de scaffolding nunca ligadas ao app, cada uma superada por
+-- Remove 8 tabelas de scaffolding nunca ligadas ao app, cada uma superada por
 -- um mecanismo real ja em producao, com UI/teste.
 --
--- Medido em 10/12/2026: as 9 tem 0 linhas, 0 referencia por nome em src/ ou
--- supabase/functions/ (so aparecem em inventario/docs e no types.ts gerado) e
--- 0 trigger/funcao do banco as le ou grava. Todas nasceram entre 31/12/2024 e
--- 19/06/2026, a maioria no bloco "AI generated"/"Manual Policy Edition" de
--- 07-19/05/2026 (scaffolding do Lovable) e foram substituidas por um design
--- diferente que de fato ganhou chamador:
+-- Medido em 10/12/2026: as 8 tem 0 linhas, 0 referencia por nome em src/ ou
+-- supabase/functions/ (so aparecem em inventario/docs e no types.ts gerado),
+-- 0 trigger/funcao do banco as le ou grava, e 0 policy de QUALQUER OUTRA
+-- tabela as referencia (checado via pg_policy.polqual/polwithcheck). Todas
+-- nasceram entre 31/12/2024 e 19/06/2026, a maioria no bloco "AI generated"/
+-- "Manual Policy Edition" de 07-19/05/2026 (scaffolding do Lovable) e foram
+-- substituidas por um design diferente que de fato ganhou chamador:
+--
+-- `user_organizations` (a 9a candidata) FICA DE FORA DE PROPOSITO: tem 0
+-- linhas e 0 uso em src/, mas 4 POLICIES DE OUTRAS TABELAS a referenciam no
+-- corpo (pg_policy, nao pg_proc -- por isso o primeiro grep nao achou):
+--   - "Tenant isolation for solicitacoes" (permissive, inofensiva: outras
+--     policies de solicitacoes ja garantem o acesso real hoje)
+--   - "tenant_isolation" em category_strategies -- esta e RESTRICTIVE e usa
+--     `organization_id = get_my_organization() OR EXISTS(...user_organizations...)`;
+--     como a tabela esta vazia o EXISTS nunca e verdadeiro, mas
+--     get_my_organization() SEGUE SENDO EXIGIDO (AND com a outra policy
+--     restrictive) para o Kraljic Matrix (useCategoryStrategies.ts,
+--     KraljicMatrix.tsx, ExecutiveDashboard.tsx) continuar enxergando linha.
+--   - "Tenant isolation for category_strategies" (permissive, redundante)
+--   - "Users can see their organizations" em organizations
+-- Dropar user_organizations sem reescrever essas 4 policies quebraria leitura
+-- de `solicitacoes` (tabela central do app) e de `category_strategies` (em
+-- uso real) com "relation does not exist" -- nao e scaffolding morto, e
+-- infraestrutura de RLS ainda citada. Fica para outra PR, com as policies
+-- reescritas primeiro.
 --
 --   aliquotas_tributarias     -> nunca usada para calcular imposto; o NCM/IPI
 --                                e congelado do PIM (GerarOrdem.tsx:383-384) e
@@ -42,10 +62,6 @@
 --                                feature real e sob demanda, via IA, sem
 --                                persistir nada (DemandPredictionPanel.tsx +
 --                                edge ai-demand-prediction).
---   user_organizations        -> vinculo usuario<->organizacao do design
---                                multi-org abandonado; o modelo em producao e
---                                tenants + user_tenants + current_tenant_id(),
---                                usado em useAuth.tsx.
 --   workflow_tasks            -> tarefa do motor de workflow generico
 --                                (workflow-engine), que e confirmado "sem
 --                                chamador real" (so fuzz test); a aprovacao de
@@ -69,7 +85,7 @@ BEGIN
   FOREACH v_tabela IN ARRAY ARRAY[
     'aliquotas_tributarias', 'approval_hierarchy', 'entity_versions',
     'erp_field_mappings', 'sourcing_pipeline', 'sourcing_response_answers',
-    'spend_forecasts', 'user_organizations', 'workflow_tasks'
+    'spend_forecasts', 'workflow_tasks'
   ]
   LOOP
     IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = v_tabela) THEN
@@ -89,11 +105,11 @@ DROP TABLE IF EXISTS public.erp_field_mappings CASCADE;
 DROP TABLE IF EXISTS public.sourcing_pipeline CASCADE;
 DROP TABLE IF EXISTS public.sourcing_response_answers CASCADE;
 DROP TABLE IF EXISTS public.spend_forecasts CASCADE;
-DROP TABLE IF EXISTS public.user_organizations CASCADE;
 DROP TABLE IF EXISTS public.workflow_tasks CASCADE;
 
 -- ---------------------------------------------------------------------------
--- Prova: as 9 nao existem mais; workflow_audit_log sobrevive com os dados.
+-- Prova: as 8 nao existem mais; workflow_audit_log sobrevive com os dados;
+-- user_organizations continua (nao faz parte deste DROP).
 -- ---------------------------------------------------------------------------
 DO $prova$
 DECLARE
@@ -103,7 +119,7 @@ BEGIN
   FOREACH v_tabela IN ARRAY ARRAY[
     'aliquotas_tributarias', 'approval_hierarchy', 'entity_versions',
     'erp_field_mappings', 'sourcing_pipeline', 'sourcing_response_answers',
-    'spend_forecasts', 'user_organizations', 'workflow_tasks'
+    'spend_forecasts', 'workflow_tasks'
   ]
   LOOP
     IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = v_tabela) THEN
@@ -118,6 +134,10 @@ BEGIN
   EXECUTE 'SELECT count(*) FROM public.workflow_audit_log' INTO v_audit_log_linhas;
   IF v_audit_log_linhas < 16 THEN
     RAISE EXCEPTION 'remove_tabelas_scaffolding_mortas: workflow_audit_log perdeu linhas (tinha >=16, tem %)', v_audit_log_linhas;
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'user_organizations') THEN
+    RAISE EXCEPTION 'remove_tabelas_scaffolding_mortas: user_organizations foi dropada, mas nao deveria (4 policies de outras tabelas a referenciam)';
   END IF;
 END
 $prova$;

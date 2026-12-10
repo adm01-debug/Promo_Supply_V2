@@ -1,10 +1,12 @@
 -- Rollback de 20261210000000_remove_tabelas_scaffolding_mortas.sql
 --
--- Recria as 9 tabelas exatamente como estavam em produção em 10/12/2026
+-- Recria as 8 tabelas exatamente como estavam em produção em 10/12/2026
 -- (colunas, constraints, RLS e policies), vazias -- não havia dado a
 -- restaurar (todas tinham 0 linhas antes do DROP). Só rode isto se alguma das
--- 9 ganhar um consumidor real antes do mecanismo que a substituiu evoluir
+-- 8 ganhar um consumidor real antes do mecanismo que a substituiu evoluir
 -- (ver comentário da migration de ida para qual tabela cobre o que hoje).
+-- `user_organizations` nunca foi dropada por esta migration (4 policies de
+-- outras tabelas a referenciam) -- nao ha o que desfazer para ela aqui.
 
 BEGIN;
 
@@ -137,20 +139,8 @@ CREATE POLICY "sourcing_response_answers_escrita_ordem" ON public.sourcing_respo
   USING (tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role) OR has_role(auth.uid(),'finance'::app_role)))
   WITH CHECK (tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_role) OR has_role(auth.uid(),'finance'::app_role)));
 
-CREATE TABLE IF NOT EXISTS public.user_organizations (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE CASCADE,
-  organization_id uuid REFERENCES public.organizations(id) ON UPDATE CASCADE ON DELETE CASCADE,
-  role text DEFAULT 'member',
-  is_default boolean DEFAULT false,
-  created_at timestamptz DEFAULT now(),
-  UNIQUE (user_id, organization_id)
-);
-ALTER TABLE public.user_organizations ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Users can see their own memberships" ON public.user_organizations
-  FOR SELECT USING (user_id = auth.uid());
-
--- Criada depois de user_organizations: a policy de SELECT referencia essa tabela.
+-- user_organizations nao foi dropada (nunca saiu de producao): a policy
+-- abaixo pode referencia-la sem recriar nada.
 CREATE TABLE IF NOT EXISTS public.spend_forecasts (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   categoria_id uuid REFERENCES public.categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT,
