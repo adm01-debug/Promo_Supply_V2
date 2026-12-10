@@ -52,6 +52,8 @@ const initialFormData: NovaSolicitacaoData = {
   centroCusto: '',
   costCenterId: '',
   anexos: [],
+  pimProductId: '',
+  pimVariantId: null,
 };
 
 interface BudgetCheckResult {
@@ -367,6 +369,8 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
           categoria_id: formData.categoriaId || null,
           organization_id: organizationId,
           tenant_id: organizationId,
+          pim_product_id: formData.pimProductId || null,
+          pim_variant_id: formData.pimVariantId || null,
         })
         .select('id, numero')
         .single();
