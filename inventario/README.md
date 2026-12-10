@@ -15,10 +15,12 @@ regere o arquivo (comandos abaixo) em vez de corrigir à mão. Os arquivos ficam
 
 ## Secrets que o workflow precisa
 
-- **`SUPABASE_ACCESS_TOKEN`** — ainda **não existe** neste repositório. É um token de usuário da
-  Supabase e aqui só serve para ler (`POST /database/query/read-only` e `GET /functions`). Enquanto
-  não existir, a execução agendada pula o `banco.json` com `::warning::` e continua entregando
-  rotas e edges; `workflow_dispatch` sem o secret falha de propósito.
+- **`SUPABASE_ACCESS_TOKEN`** — existe como secret do GitHub desde 17/11/2026 (confirmado por
+  `github_list_actions_secrets`); a rodada de 09/12/2026 (PR #970) já grava `banco.json` com
+  `edge_functions.publicadas` populado, não `null`. É um token de usuário da Supabase e aqui só
+  serve para ler (`POST /database/query/read-only` e `GET /functions`). Se um dia faltar de novo, a
+  execução agendada pula o `banco.json` com `::warning::` e continua entregando rotas e edges;
+  `workflow_dispatch` sem o secret falha de propósito.
 - **`VITE_SUPABASE_PROJECT_ID`** / **`VITE_SUPABASE_URL`** — já existem; é de onde sai o ref do
   projeto em runtime. Nenhum ref está escrito no código: `supabase/config.toml` diz
   `trwgmplubeqxrxpncdgf` e o `.env` aponta `lmypcdfsrgfftzhxawao`, divergência que não foi
