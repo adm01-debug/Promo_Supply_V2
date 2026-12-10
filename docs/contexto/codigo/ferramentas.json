@@ -730,7 +730,6 @@
   "declaradas_no_env_example": [
    "VITE_APP_ENV",
    "VITE_APP_NAME",
-   "VITE_BITRIX_WEBHOOK_URL",
    "VITE_ENABLE_ANALYTICS",
    "VITE_ENABLE_DEBUG",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -932,8 +931,7 @@
    "SCIM_BEARER_TOKEN",
    "SEFAZ_API_TOKEN",
    "SEFAZ_WEBHOOK_URL",
-   "SLACK_WEBHOOK_URL",
-   "VITE_BITRIX_WEBHOOK_URL"
+   "SLACK_WEBHOOK_URL"
   ],
   "webhooks_recebidos": [
    "dependency-health",
