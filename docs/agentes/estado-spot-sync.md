@@ -1,9 +1,18 @@
 # Estado da integração SPOT (sync de catálogo/estoque)
 
-> **Propósito deste documento:** registrar, com evidência de produção, que a integração SPOT
-> está **ativa e saudável** para que nenhum agente — humano ou IA — reverta/desative os crons
-> por engano. A PR #138 (pausa dos crons SPOT) está **obsoleta e fechada**: foi criada quando a
-> integração ainda falhava; hoje ela funciona, e reaplicar a pausa quebraria o catálogo.
+> **DESATUALIZADO em 2026-12-10:** as tabelas `spot_produtos`, `spot_estoque` e `spot_skus` citadas abaixo
+> não existem mais em `public`, e os crons `spot-api-sync-catalog` (jobid 31), `spot-api-sync-customization`
+> (jobid 32) e `spot-api-sync-stock` (jobid 33) não existem mais em `cron.job` — confirmado por `SELECT`
+> direto no banco de produção. O sync de **catálogo/estoque** da SPOT foi desativado de propósito: compras
+> só lê catálogo e preço do Promo Gifts V4 (PIM), ver `docs/agentes/catalogo-e-fornecedores.md`. O sync de
+> **pedidos** da SPOT (`spot_pedidos`, `spot_sessions`, cron `spot-api-sync-orders-30min`) continua ativo e
+> não é afetado por esta nota. O conteúdo original abaixo é histórico (2026-11-18) e não descreve o estado
+> atual do catálogo SPOT.
+
+> **Propósito deste documento (histórico):** registrar, com evidência de produção, que a integração SPOT
+> estava **ativa e saudável** para que nenhum agente — humano ou IA — revertesse/desativasse os crons
+> por engano. A PR #138 (pausa dos crons SPOT) estava **obsoleta e fechada**: foi criada quando a
+> integração ainda falhava; na época ela funcionava.
 > Consulta executada via Management API Supabase em 2026-11-18 (projeto `lmypcdfsrgfftzhxawao`).
 
 ## Estado dos crons em produção (2026-11-18 15:00 UTC)
