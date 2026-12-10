@@ -197,7 +197,12 @@ export function EnhancedBulkActionsBar({
                     className="text-[10px] font-black uppercase tracking-widest p-3 rounded-xl hover:bg-white/5 cursor-pointer"
                   >
                     <CheckSquare className="h-4 w-4 mr-3" />
-                    Selecionar Todos
+                    {/* QA J1-24: "Selecionar Todos" marcava os itens CARREGADOS, que em
+                        lista paginada e menos que o total do banco (296 solicitacoes em
+                        producao contra 100 por pagina) -- e a acao em massa rodava sobre
+                        esse recorte. O rotulo agora diz o numero exato que vai ser
+                        marcado, que e justamente o que `onSelectAll` faz. */}
+                    Selecionar os {totalCount} desta lista
                   </DropdownMenuItem>
                   <DropdownMenuItem 
                     onClick={() => onDeselectAll()}

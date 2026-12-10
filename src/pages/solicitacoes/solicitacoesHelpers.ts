@@ -185,3 +185,35 @@ export const resolverEmpresaIds = (
   const globais = new Set(empresaIdsGlobais);
   return idsDoFiltro.filter((id) => globais.has(id));
 };
+
+/**
+ * QA J1-24: a lista traz uma pagina de 100 e a organizacao tem mais que isso (296
+ * solicitacoes em producao). Os tres indicadores do topo somavam a PAGINA e eram
+ * exibidos como se fossem o total: o dono lia "Total de Solicitacoes: 100" com 296
+ * no banco, e um "Volume Estimado" que era fracao do real.
+ *
+ * `total` vem de `totalCount`, a contagem do SERVIDOR para os filtros ativos.
+ * "Aguardando Cotacao" e "Volume Estimado" nao sao calculaveis fora da pagina sem
+ * carregar tudo, entao continuam somando a pagina -- e `escopoDaPagina` diz isso na
+ * tela quando ha mais linhas do que as carregadas. Numero com escopo declarado e
+ * honesto; numero de pagina vendido como total nao e.
+ */
+export function indicadoresDaLista(
+  linhasCarregadas: ReadonlyArray<{ status: string; valorTotal?: number | null }>,
+  totalCount: number,
+): { total: number; pending: number; value: number; escopoDaPagina?: string } {
+  const pending = linhasCarregadas.filter((s) =>
+    ['AGUARDANDO_COTACAO', 'EM_COTACAO'].includes(s.status),
+  ).length;
+  const value = linhasCarregadas.reduce((acc, s) => acc + (s.valorTotal || 0), 0);
+  const paginaParcial = totalCount > linhasCarregadas.length;
+
+  return {
+    total: totalCount > 0 ? totalCount : linhasCarregadas.length,
+    pending,
+    value,
+    escopoDaPagina: paginaParcial
+      ? `Somente estas ${linhasCarregadas.length} desta página, de ${totalCount}`
+      : undefined,
+  };
+}
