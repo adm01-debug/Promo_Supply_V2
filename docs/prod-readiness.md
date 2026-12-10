@@ -240,6 +240,11 @@ BLOQUEADO — não existe ledger: `supabase_db_migrations` → "Tabela supabase_
 | `xbz_produto_fiscal` | 0 | 1 | OK — RLS ativo + 1 policy(s) |
 | `xbz_produtos` | 0 | 1 | OK — RLS ativo + 1 policy(s) |
 
+> **Atualização 2026-12-10:** `xbz_produtos`, `xbz_cores`, `xbz_produto_fiscal` e `spot_produtos` (linha 192) não
+> existem mais em `public` — removidas na migração para catálogo único no Promo Gifts V4 (ver
+> `docs/agentes/catalogo-e-fornecedores.md`). Confirmado por `SELECT` em `information_schema.tables`. As demais
+> linhas desta tabela continuam refletindo a auditoria de 2026-11-12.
+
 ## 4. Edge functions (38 pastas)
 Prova: `supabase_functions_ping` (MCP Promo Supply V2) em cada nome, 2026-11-12 ~13:50 UTC.
 
