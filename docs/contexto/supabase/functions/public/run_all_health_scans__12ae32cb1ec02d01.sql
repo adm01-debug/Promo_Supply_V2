@@ -35,7 +35,9 @@ DECLARE
     'scan_cache_hit_ratio',
     'scan_fk_without_cascade',
     'scan_tables_without_pk',
-    'scan_pagamento_xbz_pendente'
+    'scan_pagamento_xbz_pendente',
+    'scan_stale_statistics',
+    'scan_table_growth'
   ];
 BEGIN
   INSERT INTO public.health_scan_runs (id, started_at, total_scanners)

@@ -7,10 +7,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.account_lockouts](tables/public/account_lockouts.md) | table | sim | 2 | 8 | não |  |
 | [public.active_sessions](tables/public/active_sessions.md) | table | sim | 7 | 10 | não |  |
 | [public.alert_subscriptions](tables/public/alert_subscriptions.md) | table | sim | 1 | 13 | não |  |
-| [public.aliquotas_tributarias](tables/public/aliquotas_tributarias.md) | table | sim | 2 | 16 | não |  |
 | [public.allowed_countries](tables/public/allowed_countries.md) | table | sim | 2 | 6 | não |  |
 | [public.approval_delegations](tables/public/approval_delegations.md) | table | sim | 6 | 13 | não |  |
-| [public.approval_hierarchy](tables/public/approval_hierarchy.md) | table | sim | 3 | 7 | não |  |
 | [public.approval_history](tables/public/approval_history.md) | table | sim | 3 | 10 | não |  |
 | [public.approval_rules](tables/public/approval_rules.md) | table | sim | 5 | 20 | não |  |
 | [public.approval_steps](tables/public/approval_steps.md) | table | sim | 8 | 15 | sim |  |
@@ -45,9 +43,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dependency_health_history](tables/public/dependency_health_history.md) | table | sim | 2 | 7 | não |  |
 | [public.devolucao_itens](tables/public/devolucao_itens.md) | table | sim | 3 | 14 | não |  |
 | [public.devolucoes](tables/public/devolucoes.md) | table | sim | 3 | 24 | sim |  |
-| [public.entity_versions](tables/public/entity_versions.md) | table | sim | 2 | 8 | não |  |
 | [public.erp_connections](tables/public/erp_connections.md) | table | sim | 1 | 11 | não |  |
-| [public.erp_field_mappings](tables/public/erp_field_mappings.md) | table | sim | 1 | 7 | não |  |
 | [public.erp_sync_log](tables/public/erp_sync_log.md) | table | sim | 3 | 13 | não |  |
 | [public.estoque](tables/public/estoque.md) | table | sim | 4 | 12 | não |  |
 | [public.estoque_movimentacoes](tables/public/estoque_movimentacoes.md) | table | sim | 2 | 11 | não |  |
@@ -108,12 +104,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sourcing_event_questions](tables/public/sourcing_event_questions.md) | table | sim | 3 | 12 | não |  |
 | [public.sourcing_events](tables/public/sourcing_events.md) | table | sim | 3 | 21 | não |  |
 | [public.sourcing_invitations](tables/public/sourcing_invitations.md) | table | sim | 3 | 14 | não |  |
-| [public.sourcing_pipeline](tables/public/sourcing_pipeline.md) | table | sim | 3 | 15 | não |  |
 | [public.sourcing_projects](tables/public/sourcing_projects.md) | table | sim | 3 | 13 | não |  |
-| [public.sourcing_response_answers](tables/public/sourcing_response_answers.md) | table | sim | 3 | 9 | não |  |
 | [public.sourcing_response_items](tables/public/sourcing_response_items.md) | table | sim | 3 | 11 | não |  |
 | [public.sourcing_responses](tables/public/sourcing_responses.md) | table | sim | 3 | 13 | não |  |
-| [public.spend_forecasts](tables/public/spend_forecasts.md) | table | sim | 2 | 9 | não |  |
 | [public.spot_api_sync_log](tables/public/spot_api_sync_log.md) | table | sim | 1 | 10 | não |  |
 | [public.spot_pedidos](tables/public/spot_pedidos.md) | table | sim | 3 | 18 | não |  |
 | [public.spot_sessions](tables/public/spot_sessions.md) | table | sim | 1 | 6 | não |  |
@@ -144,7 +137,6 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.workflow_logs](tables/public/workflow_logs.md) | table | sim | 3 | 8 | não |  |
 | [public.workflow_nodes](tables/public/workflow_nodes.md) | table | sim | 3 | 9 | não |  |
 | [public.workflow_sod_rules](tables/public/workflow_sod_rules.md) | table | sim | 3 | 8 | não |  |
-| [public.workflow_tasks](tables/public/workflow_tasks.md) | table | sim | 3 | 15 | não |  |
 | [public.workflow_templates](tables/public/workflow_templates.md) | table | sim | 3 | 10 | não |  |
 | [public.xbz_api_cache](tables/public/xbz_api_cache.md) | table | sim | 0 | 5 | não |  |
 | [public.xbz_carrinho_log](tables/public/xbz_carrinho_log.md) | table | sim | 1 | 9 | não |  |

@@ -9,8 +9,9 @@ BEGIN
   WITH d AS (
     DELETE FROM public.telemetry_logs
      WHERE created_at < now() - INTERVAL '30 days'
-       AND level <> 'ERROR'
+       AND level <> 'error'
     RETURNING 1
   ) SELECT COUNT(*) INTO v_deleted FROM d;
   RETURN v_deleted;
-END; $function$
+END;
+$function$

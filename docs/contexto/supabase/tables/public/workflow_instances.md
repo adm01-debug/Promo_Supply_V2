@@ -46,7 +46,6 @@
 | public.workflow_approvals | workflow_approvals_instance_id_fkey | instance_id | CASCADE |
 | public.workflow_audit_log | workflow_audit_log_instance_id_fkey | instance_id | SET NULL |
 | public.workflow_logs | workflow_logs_instance_id_fkey | instance_id | CASCADE |
-| public.workflow_tasks | workflow_tasks_instance_id_fkey | instance_id | CASCADE |
 
 
 ## Índices

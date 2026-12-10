@@ -39,7 +39,6 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.aliquotas_tributarias | aliquotas_tributarias_organization_id_fkey | organization_id | CASCADE |
 | public.approval_delegations | approval_delegations_organization_id_fkey | organization_id | RESTRICT |
 | public.approval_rules | approval_rules_organization_id_fkey | organization_id | RESTRICT |
 | public.approval_steps | approval_steps_organization_id_fkey | organization_id | RESTRICT |
@@ -60,8 +59,6 @@
 | public.profiles | profiles_current_organization_id_fkey | current_organization_id | RESTRICT |
 | public.solicitacoes | solicitacoes_organization_id_fkey | organization_id | RESTRICT |
 | public.sourcing_events | sourcing_events_organization_id_fkey | organization_id | RESTRICT |
-| public.sourcing_pipeline | sourcing_pipeline_organization_id_fkey | organization_id | RESTRICT |
-| public.spend_forecasts | spend_forecasts_organization_id_fkey | organization_id | RESTRICT |
 | public.tenants | tenants_organization_id_fkey | organization_id | SET NULL |
 | public.user_organizations | user_organizations_organization_id_fkey | organization_id | CASCADE |
 

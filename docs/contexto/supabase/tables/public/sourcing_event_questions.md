@@ -39,13 +39,6 @@
 | sourcing_event_questions_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
-## Referenciada por (FKs de outras tabelas)
-
-| tabela | constraint | colunas | on delete |
-|---|---|---|---|
-| public.sourcing_response_answers | sourcing_response_answers_question_id_fkey | question_id | CASCADE |
-
-
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |

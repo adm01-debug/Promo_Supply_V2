@@ -33,3 +33,15 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 128 | secret-rotation-due-daily | `53 5 * * *` | sim | postgres | postgres | ` SELECT public.check_secret_rotation_due(); ` |
 | 130 | cleanup-temp-file-snapshots-daily | `35 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_temp_file_snapshots()` |
 | 131 | scan-runs-sla-hourly | `47 * * * *` | sim | postgres | postgres | `SELECT public.scan_scan_runs_sla()` |
+| 156 | cleanup-login-attempts-daily | `5 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_login_attempts();` |
+| 157 | cleanup-query-telemetry-daily | `10 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_query_telemetry();` |
+| 158 | cleanup-security-logs-daily | `15 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_security_logs();` |
+| 159 | cleanup-telemetry-logs-daily | `20 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_telemetry_logs();` |
+| 160 | cleanup-wal-rate-snapshots-daily | `25 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_wal_rate_snapshots();` |
+| 161 | cleanup-webhook-events-daily | `28 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_webhook_events();` |
+| 162 | cleanup-geo-access-logs-daily | `32 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_old_geo_access_logs();` |
+| 163 | cleanup-deadlock-snapshots-daily | `36 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_deadlock_snapshots();` |
+| 164 | cleanup-expired-challenges-daily | `2 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_expired_challenges();` |
+| 165 | cleanup-expired-password-resets-daily | `42 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_expired_password_resets();` |
+| 166 | pg-activity-watchdog-10min | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.pg_activity_watchdog();` |
+| 168 | expirar-solicitacoes-assinatura-daily | `38 3 * * *` | sim | postgres | postgres | `SELECT public.expirar_solicitacoes_assinatura();` |

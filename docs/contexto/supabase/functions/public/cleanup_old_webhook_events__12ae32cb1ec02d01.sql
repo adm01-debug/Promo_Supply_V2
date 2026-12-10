@@ -7,7 +7,7 @@ AS $function$
 DECLARE deleted integer;
 BEGIN
   DELETE FROM public.webhook_events
-   WHERE received_at < now() - INTERVAL '90 days';
+   WHERE created_at < now() - INTERVAL '90 days';
   GET DIAGNOSTICS deleted = ROW_COUNT;
   RETURN deleted;
 END;

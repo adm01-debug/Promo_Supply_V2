@@ -5,6 +5,17 @@ CREATE OR REPLACE FUNCTION public.scan_pagamento_xbz_pendente()
  SET search_path TO 'public', 'pg_catalog'
 AS $function$
 BEGIN
+  -- 0) Cobertura: pedido pago sem debito efetivado precisa de UM alerta aberto,
+  --    mesmo que tenha entrado no espelho ja' pago (o gate de transicao da edge
+  --    antiga nao pegava esse caso). Idempotente: atualiza no lugar.
+  PERFORM public.registrar_alerta_pagamento_xbz(
+            p.tenant_id, p.pedido_numero, p.valor_total, p.data_pagamento,
+            COALESCE(p.id_lote_debito_status, 0), p.lote_debito_status_cliente)
+    FROM public.xbz_pedidos p
+   WHERE p.pago IS TRUE
+     AND p.lote_debito_status3_data IS NULL
+     AND COALESCE(p.id_lote_debito_status, 0) < 3;
+
   -- 1) Saiu da pendencia, com o motivo real em metadata.auto_resolved_reason.
   --    Os tres UPDATEs sao mutuamente exclusivos pela ordem: o primeiro que
   --    casa fecha, e os seguintes so pegam o que continua aberto.

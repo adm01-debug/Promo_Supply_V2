@@ -485,3 +485,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261209150000 | [secdef_revisa_as_duas_funcoes_novas](migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql) | 0 |
 | 20261209160000 | [stale_alerts_um_aberto_por_origem](migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql) | 0 |
 | 20261209170000 | [registra_no_ledger_o_que_rodou_fora_do_push](migrations/20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql) | 0 |
+| 20261209180000 | [alerta_xbz_pago_sem_debito_por_estado](migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql) | 4 |
+| 20261209190000 | [storage_produtos_sem_listagem_anonima](migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql) | 4 |
+| 20261209200000 | [corrige_mojibake_sourcing_event_lots](migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql) | 2 |
+| 20261210000000 | [remove_tabelas_scaffolding_mortas](migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql) | 10 |
+| 20261210013700 | [agenda_cleanups_orfaos_e_remove_funcoes_mortas](migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql) | 23 |
+| 20261210020500 | [agenda_expiracao_assinatura_e_remove_scanners_duplicados](migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql) | 19 |
+| 20261210140000 | [remove_has_permission_morta](migrations/20261210140000_remove_has_permission_morta.sql) | 2 |

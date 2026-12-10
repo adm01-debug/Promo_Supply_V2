@@ -46,7 +46,6 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.approval_hierarchy | approval_hierarchy_cost_center_id_fkey | cost_center_id | RESTRICT |
 | public.approval_rules | approval_rules_cost_center_id_fkey | cost_center_id | RESTRICT |
 | public.budget_transactions | budget_transactions_cost_center_id_fkey | cost_center_id | CASCADE |
 | public.cost_centers | cost_centers_parent_id_fkey | parent_id | SET NULL |

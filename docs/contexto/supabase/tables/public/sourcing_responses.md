@@ -50,7 +50,6 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.sourcing_awards | sourcing_awards_winner_response_id_fkey | winner_response_id | RESTRICT |
-| public.sourcing_response_answers | sourcing_response_answers_response_id_fkey | response_id | CASCADE |
 | public.sourcing_response_items | sourcing_response_items_response_id_fkey | response_id | CASCADE |
 
 

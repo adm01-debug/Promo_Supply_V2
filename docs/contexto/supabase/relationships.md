@@ -6,16 +6,11 @@
 | public.active_sessions | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.active_sessions | user_id | auth.users | id | CASCADE | CASCADE |
 | public.alert_subscriptions | user_id | auth.users | id | CASCADE | CASCADE |
-| public.aliquotas_tributarias | organization_id | public.organizations | id | CASCADE | CASCADE |
 | public.allowed_countries | added_by | auth.users | id | RESTRICT | CASCADE |
 | public.approval_delegations | delegado_id | auth.users | id | RESTRICT | CASCADE |
 | public.approval_delegations | delegante_id | auth.users | id | RESTRICT | CASCADE |
 | public.approval_delegations | organization_id | public.organizations | id | RESTRICT | CASCADE |
 | public.approval_delegations | tenant_id | public.tenants | id | RESTRICT | CASCADE |
-| public.approval_hierarchy | cost_center_id | public.cost_centers | id | RESTRICT | CASCADE |
-| public.approval_hierarchy | superior_id | auth.users | id | RESTRICT | CASCADE |
-| public.approval_hierarchy | tenant_id | public.tenants | id | RESTRICT | CASCADE |
-| public.approval_hierarchy | user_id | auth.users | id | RESTRICT | CASCADE |
 | public.approval_history | solicitacao_id | public.solicitacoes | id | SET NULL | CASCADE |
 | public.approval_history | step_id | public.approval_steps | id | SET NULL | CASCADE |
 | public.approval_history | tenant_id | public.tenants | id | RESTRICT | CASCADE |
@@ -104,9 +99,7 @@
 | public.devolucoes | pedido_id | public.pedidos | id | SET NULL | CASCADE |
 | public.devolucoes | solicitante_id | auth.users | id | RESTRICT | CASCADE |
 | public.devolucoes | tenant_id | public.tenants | id | RESTRICT | CASCADE |
-| public.entity_versions | changed_by | auth.users | id | RESTRICT | CASCADE |
 | public.erp_connections | tenant_id | public.tenants | id | CASCADE | CASCADE |
-| public.erp_field_mappings | connection_id | public.erp_connections | id | CASCADE | CASCADE |
 | public.erp_sync_log | connection_id | public.erp_connections | id | CASCADE | CASCADE |
 | public.erp_sync_log | tenant_id | public.tenants | id | CASCADE | CASCADE |
 | public.estoque | produto_id | public.produtos | id | CASCADE | CASCADE |
@@ -237,16 +230,9 @@
 | public.sourcing_invitations | event_id | public.sourcing_events | id | CASCADE | CASCADE |
 | public.sourcing_invitations | fornecedor_id | public.fornecedores | id | RESTRICT | CASCADE |
 | public.sourcing_invitations | tenant_id | public.tenants | id | RESTRICT | CASCADE |
-| public.sourcing_pipeline | categoria_id | public.categorias | id | RESTRICT | CASCADE |
-| public.sourcing_pipeline | comprador_id | auth.users | id | RESTRICT | CASCADE |
-| public.sourcing_pipeline | organization_id | public.organizations | id | RESTRICT | CASCADE |
-| public.sourcing_pipeline | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.sourcing_projects | category_id | public.categorias | id | RESTRICT | CASCADE |
 | public.sourcing_projects | owner_id | auth.users | id | RESTRICT | CASCADE |
 | public.sourcing_projects | tenant_id | public.tenants | id | RESTRICT | CASCADE |
-| public.sourcing_response_answers | question_id | public.sourcing_event_questions | id | CASCADE | CASCADE |
-| public.sourcing_response_answers | response_id | public.sourcing_responses | id | CASCADE | CASCADE |
-| public.sourcing_response_answers | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.sourcing_response_items | lot_id | public.sourcing_event_lots | id | CASCADE | CASCADE |
 | public.sourcing_response_items | response_id | public.sourcing_responses | id | CASCADE | CASCADE |
 | public.sourcing_response_items | tenant_id | public.tenants | id | RESTRICT | CASCADE |
@@ -254,9 +240,6 @@
 | public.sourcing_responses | fornecedor_id | public.fornecedores | id | RESTRICT | CASCADE |
 | public.sourcing_responses | invitation_id | public.sourcing_invitations | id | RESTRICT | CASCADE |
 | public.sourcing_responses | tenant_id | public.tenants | id | RESTRICT | CASCADE |
-| public.spend_forecasts | categoria_id | public.categorias | id | RESTRICT | CASCADE |
-| public.spend_forecasts | organization_id | public.organizations | id | RESTRICT | CASCADE |
-| public.spend_forecasts | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.spot_pedidos | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.sso_configurations | tenant_id | public.tenants | id | CASCADE | CASCADE |
 | public.supplier_bonifications | contract_id | public.contracts | id | RESTRICT | CASCADE |
@@ -286,7 +269,6 @@
 | public.workflow_approvals | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.workflow_audit_log | actor_id | auth.users | id | RESTRICT | CASCADE |
 | public.workflow_audit_log | instance_id | public.workflow_instances | id | SET NULL | CASCADE |
-| public.workflow_audit_log | task_id | public.workflow_tasks | id | SET NULL | CASCADE |
 | public.workflow_audit_log | tenant_id | public.tenants | id | CASCADE | CASCADE |
 | public.workflow_edges | source_node_id | public.workflow_nodes | id | CASCADE | CASCADE |
 | public.workflow_edges | target_node_id | public.workflow_nodes | id | CASCADE | CASCADE |
@@ -301,10 +283,6 @@
 | public.workflow_nodes | template_id | public.workflow_templates | id | CASCADE | CASCADE |
 | public.workflow_nodes | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.workflow_sod_rules | tenant_id | public.tenants | id | CASCADE | CASCADE |
-| public.workflow_tasks | assigned_to_user | auth.users | id | RESTRICT | CASCADE |
-| public.workflow_tasks | completed_by | auth.users | id | RESTRICT | CASCADE |
-| public.workflow_tasks | instance_id | public.workflow_instances | id | CASCADE | CASCADE |
-| public.workflow_tasks | tenant_id | public.tenants | id | CASCADE | CASCADE |
 | public.workflow_templates | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 
 

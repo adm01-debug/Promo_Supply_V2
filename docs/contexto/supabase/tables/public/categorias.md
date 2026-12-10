@@ -49,9 +49,7 @@
 | public.produtos | produtos_categoria_id_fkey | categoria_id | RESTRICT |
 | public.solicitacoes | solicitacoes_categoria_id_fkey | categoria_id | RESTRICT |
 | public.sourcing_events | sourcing_events_category_id_fkey | category_id | RESTRICT |
-| public.sourcing_pipeline | sourcing_pipeline_categoria_id_fkey | categoria_id | RESTRICT |
 | public.sourcing_projects | sourcing_projects_category_id_fkey | category_id | RESTRICT |
-| public.spend_forecasts | spend_forecasts_categoria_id_fkey | categoria_id | RESTRICT |
 
 
 ## Índices

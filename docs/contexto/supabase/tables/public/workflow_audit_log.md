@@ -34,7 +34,6 @@
 | workflow_audit_log_actor_id_fkey | FOREIGN KEY | `FOREIGN KEY (actor_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | workflow_audit_log_instance_id_fkey | FOREIGN KEY | `FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
 | workflow_audit_log_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| workflow_audit_log_task_id_fkey | FOREIGN KEY | `FOREIGN KEY (task_id) REFERENCES workflow_tasks(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
 | workflow_audit_log_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 

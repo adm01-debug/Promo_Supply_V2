@@ -43,7 +43,6 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.erp_field_mappings | erp_field_mappings_connection_id_fkey | connection_id | CASCADE |
 | public.erp_sync_log | erp_sync_log_connection_id_fkey | connection_id | CASCADE |
 
 

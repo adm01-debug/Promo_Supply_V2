@@ -15,8 +15,6 @@ Uso e tamanho em `stats.md`.
 | public.alert_subscriptions | alert_subscriptions_pkey | btree | id | sim | sim |  |
 | public.alert_subscriptions | alert_subscriptions_user_id_alert_type_channel_key | btree | user_id, alert_type, channel | sim | sim |  |
 | public.alert_subscriptions | idx_alert_subs_type | btree | alert_type | não | sim | `(alert_type IS NOT NULL)` |
-| public.aliquotas_tributarias | aliquotas_tributarias_pkey | btree | id | sim | sim |  |
-| public.aliquotas_tributarias | idx_aliquotas_lookup | btree | organization_id, regime, uf_destino, ncm | não | sim |  |
 | public.allowed_countries | allowed_countries_country_code_key | btree | country_code | sim | sim |  |
 | public.allowed_countries | allowed_countries_pkey | btree | id | sim | sim |  |
 | public.allowed_countries | idx_allowed_countries_added_by | btree | added_by | não | sim |  |
@@ -25,11 +23,6 @@ Uso e tamanho em `stats.md`.
 | public.approval_delegations | idx_approval_delegations_delegado_id | btree | delegado_id | não | sim |  |
 | public.approval_delegations | idx_approval_delegations_org | btree | organization_id | não | sim |  |
 | public.approval_delegations | idx_approval_delegations_tenant_id | btree | tenant_id | não | sim |  |
-| public.approval_hierarchy | approval_hierarchy_pkey | btree | id | sim | sim |  |
-| public.approval_hierarchy | approval_hierarchy_user_id_cost_center_id_key | btree | user_id, cost_center_id | sim | sim |  |
-| public.approval_hierarchy | idx_approval_hierarchy_cost_center_id | btree | cost_center_id | não | sim |  |
-| public.approval_hierarchy | idx_approval_hierarchy_superior_id | btree | superior_id | não | sim |  |
-| public.approval_hierarchy | idx_approval_hierarchy_tenant_id | btree | tenant_id | não | sim |  |
 | public.approval_history | approval_history_pkey | btree | id | sim | sim |  |
 | public.approval_history | idx_approval_history_solicitacao_id | btree | solicitacao_id | não | sim |  |
 | public.approval_history | idx_approval_history_step_id | btree | step_id | não | sim |  |
@@ -167,14 +160,8 @@ Uso e tamanho em `stats.md`.
 | public.devolucoes | idx_devolucoes_solicitante_id | btree | solicitante_id | não | sim |  |
 | public.devolucoes | idx_devolucoes_status | btree | status | não | sim |  |
 | public.devolucoes | uq_devolucoes_tenant_numero | btree | tenant_id, numero | sim | sim |  |
-| public.entity_versions | entity_versions_pkey | btree | id | sim | sim |  |
-| public.entity_versions | idx_entity_versions_changed_by | btree | changed_by | não | sim |  |
-| public.entity_versions | idx_versions_date | btree | changed_at | não | sim |  |
-| public.entity_versions | unique_entity_version | btree | entity_type, entity_id, version_number | sim | sim |  |
 | public.erp_connections | erp_connections_pkey | btree | id | sim | sim |  |
 | public.erp_connections | idx_erp_connections_tenant | btree | tenant_id | não | sim |  |
-| public.erp_field_mappings | erp_field_mappings_connection_id_entity_source_field_key | btree | connection_id, entity, source_field | sim | sim |  |
-| public.erp_field_mappings | erp_field_mappings_pkey | btree | id | sim | sim |  |
 | public.erp_sync_log | erp_sync_log_pkey | btree | id | sim | sim |  |
 | public.erp_sync_log | idx_erp_sync_external_id | btree | external_id | não | sim |  |
 | public.erp_sync_log | idx_erp_sync_log_tenant_id | btree | tenant_id | não | sim |  |
@@ -447,20 +434,10 @@ Uso e tamanho em `stats.md`.
 | public.sourcing_invitations | sourcing_invitations_event_id_fornecedor_id_key | btree | event_id, fornecedor_id | sim | sim |  |
 | public.sourcing_invitations | sourcing_invitations_pkey | btree | id | sim | sim |  |
 | public.sourcing_invitations | sourcing_invitations_token_key | btree | token | sim | sim |  |
-| public.sourcing_pipeline | idx_pipeline_status | btree | status | não | sim |  |
-| public.sourcing_pipeline | idx_sourcing_pipeline_categoria_id | btree | categoria_id | não | sim |  |
-| public.sourcing_pipeline | idx_sourcing_pipeline_comprador_id | btree | comprador_id | não | sim |  |
-| public.sourcing_pipeline | idx_sourcing_pipeline_organization_id | btree | organization_id | não | sim |  |
-| public.sourcing_pipeline | idx_sourcing_pipeline_tenant_id | btree | tenant_id | não | sim |  |
-| public.sourcing_pipeline | sourcing_pipeline_pkey | btree | id | sim | sim |  |
 | public.sourcing_projects | idx_sourcing_projects_category_id | btree | category_id | não | sim |  |
 | public.sourcing_projects | idx_sourcing_projects_owner_id | btree | owner_id | não | sim |  |
 | public.sourcing_projects | idx_sourcing_projects_tenant_id | btree | tenant_id | não | sim |  |
 | public.sourcing_projects | sourcing_projects_pkey | btree | id | sim | sim |  |
-| public.sourcing_response_answers | idx_sourcing_response_answers_question_id | btree | question_id | não | sim |  |
-| public.sourcing_response_answers | idx_sourcing_response_answers_tenant_id | btree | tenant_id | não | sim |  |
-| public.sourcing_response_answers | sourcing_response_answers_pkey | btree | id | sim | sim |  |
-| public.sourcing_response_answers | sourcing_response_answers_response_id_question_id_key | btree | response_id, question_id | sim | sim |  |
 | public.sourcing_response_items | idx_sourcing_response_items_lot_id | btree | lot_id | não | sim |  |
 | public.sourcing_response_items | idx_sourcing_response_items_tenant_id | btree | tenant_id | não | sim |  |
 | public.sourcing_response_items | sourcing_response_items_pkey | btree | id | sim | sim |  |
@@ -470,11 +447,6 @@ Uso e tamanho em `stats.md`.
 | public.sourcing_responses | idx_sourcing_responses_tenant_id | btree | tenant_id | não | sim |  |
 | public.sourcing_responses | sourcing_responses_event_id_fornecedor_id_key | btree | event_id, fornecedor_id | sim | sim |  |
 | public.sourcing_responses | sourcing_responses_pkey | btree | id | sim | sim |  |
-| public.spend_forecasts | idx_forecast_date | btree | forecast_date | não | sim |  |
-| public.spend_forecasts | idx_spend_forecasts_categoria_id | btree | categoria_id | não | sim |  |
-| public.spend_forecasts | idx_spend_forecasts_organization_id | btree | organization_id | não | sim |  |
-| public.spend_forecasts | idx_spend_forecasts_tenant_id | btree | tenant_id | não | sim |  |
-| public.spend_forecasts | spend_forecasts_pkey | btree | id | sim | sim |  |
 | public.spot_api_sync_log | idx_spot_sync_log_created | btree | created_at | não | sim |  |
 | public.spot_api_sync_log | idx_spot_sync_log_endpoint_day | btree | endpoint, called_at | não | sim |  |
 | public.spot_api_sync_log | spot_api_sync_log_pkey | btree | id | sim | sim |  |
@@ -576,11 +548,6 @@ Uso e tamanho em `stats.md`.
 | public.workflow_nodes | workflow_nodes_pkey | btree | id | sim | sim |  |
 | public.workflow_sod_rules | idx_workflow_sod_rules_tenant_id | btree | tenant_id | não | sim |  |
 | public.workflow_sod_rules | workflow_sod_rules_pkey | btree | id | sim | sim |  |
-| public.workflow_tasks | idx_workflow_tasks_assigned_user | btree | assigned_to_user | não | sim | `(status = 'pending'::text)` |
-| public.workflow_tasks | idx_workflow_tasks_completed_by | btree | completed_by | não | sim |  |
-| public.workflow_tasks | idx_workflow_tasks_instance | btree | instance_id | não | sim |  |
-| public.workflow_tasks | idx_workflow_tasks_tenant_id | btree | tenant_id | não | sim |  |
-| public.workflow_tasks | workflow_tasks_pkey | btree | id | sim | sim |  |
 | public.workflow_templates | idx_workflow_templates_tenant_id | btree | tenant_id | não | sim |  |
 | public.workflow_templates | workflow_templates_pkey | btree | id | sim | sim |  |
 | public.xbz_api_cache | idx_xbz_api_cache_created | btree | created_at | não | sim |  |

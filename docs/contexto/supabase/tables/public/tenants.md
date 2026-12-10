@@ -57,7 +57,6 @@
 |---|---|---|---|
 | public.active_sessions | active_sessions_tenant_id_fkey | tenant_id | RESTRICT |
 | public.approval_delegations | approval_delegations_tenant_id_fkey | tenant_id | RESTRICT |
-| public.approval_hierarchy | approval_hierarchy_tenant_id_fkey | tenant_id | RESTRICT |
 | public.approval_history | approval_history_tenant_id_fkey | tenant_id | RESTRICT |
 | public.approval_rules | approval_rules_tenant_id_fkey | tenant_id | RESTRICT |
 | public.approval_steps | approval_steps_tenant_id_fkey | tenant_id | RESTRICT |
@@ -112,12 +111,9 @@
 | public.sourcing_event_questions | sourcing_event_questions_tenant_id_fkey | tenant_id | RESTRICT |
 | public.sourcing_events | sourcing_events_tenant_id_fkey | tenant_id | RESTRICT |
 | public.sourcing_invitations | sourcing_invitations_tenant_id_fkey | tenant_id | RESTRICT |
-| public.sourcing_pipeline | sourcing_pipeline_tenant_id_fkey | tenant_id | RESTRICT |
 | public.sourcing_projects | sourcing_projects_tenant_id_fkey | tenant_id | RESTRICT |
-| public.sourcing_response_answers | sourcing_response_answers_tenant_id_fkey | tenant_id | RESTRICT |
 | public.sourcing_response_items | sourcing_response_items_tenant_id_fkey | tenant_id | RESTRICT |
 | public.sourcing_responses | sourcing_responses_tenant_id_fkey | tenant_id | RESTRICT |
-| public.spend_forecasts | spend_forecasts_tenant_id_fkey | tenant_id | RESTRICT |
 | public.spot_pedidos | spot_pedidos_tenant_id_fkey | tenant_id | RESTRICT |
 | public.sso_configurations | sso_configurations_tenant_id_fkey | tenant_id | CASCADE |
 | public.supplier_bonifications | supplier_bonifications_tenant_id_fkey | tenant_id | RESTRICT |
@@ -132,7 +128,6 @@
 | public.workflow_logs | workflow_logs_tenant_id_fkey | tenant_id | RESTRICT |
 | public.workflow_nodes | workflow_nodes_tenant_id_fkey | tenant_id | RESTRICT |
 | public.workflow_sod_rules | workflow_sod_rules_tenant_id_fkey | tenant_id | CASCADE |
-| public.workflow_tasks | workflow_tasks_tenant_id_fkey | tenant_id | CASCADE |
 | public.workflow_templates | workflow_templates_tenant_id_fkey | tenant_id | RESTRICT |
 
 

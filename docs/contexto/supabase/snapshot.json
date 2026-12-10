@@ -791,9 +791,9 @@
         "name": "xbz-proxy",
         "slug": "xbz-proxy",
         "status": "ACTIVE",
-        "updated_at": 1796606050706,
+        "updated_at": 1796862398830,
         "verify_jwt": true,
-        "version": 49
+        "version": 50
       },
       {
         "created_at": 1794580663042,
@@ -803,9 +803,9 @@
         "name": "xbz-sync-pedidos",
         "slug": "xbz-sync-pedidos",
         "status": "ACTIVE",
-        "updated_at": 1796606053610,
+        "updated_at": 1796868692711,
         "verify_jwt": true,
-        "version": 50
+        "version": 51
       }
     ],
     "enabled": true,
@@ -1340,214 +1340,6 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "organization_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": true,
-        "name": "regime",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "regime_tributario"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "uf_origem",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "uf_destino",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "ncm",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "icms",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "numeric(6,4)"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "pis",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "numeric(6,4)"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "cofins",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "numeric(6,4)"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "iss",
-        "nullable": true,
-        "position": 10,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "numeric(6,4)"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "ipi",
-        "nullable": true,
-        "position": 11,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "numeric(6,4)"
-      },
-      {
-        "comment": null,
-        "default": "CURRENT_DATE",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "vigencia_inicio",
-        "nullable": false,
-        "position": 12,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "date"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "vigencia_fim",
-        "nullable": true,
-        "position": 13,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "date"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "observacoes",
-        "nullable": true,
-        "position": 14,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 15,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": false,
-        "position": 16,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
         "table": "allowed_countries",
         "type": "uuid"
       },
@@ -1783,97 +1575,6 @@
         "position": 13,
         "schema": "public",
         "table": "approval_delegations",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "user_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "superior_id",
-        "nullable": true,
-        "position": 3,
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "cost_center_id",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "0",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "max_approval_amount",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "numeric(15,2)"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": "rollback:default_tenant_zero:20261128195000",
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "tenant_id",
-        "nullable": false,
-        "position": 7,
-        "schema": "public",
-        "table": "approval_hierarchy",
         "type": "uuid"
       },
       {
@@ -7203,110 +6904,6 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
-        "table": "entity_versions",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "entity_type",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "entity_versions",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "entity_id",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "entity_versions",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "version_number",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "entity_versions",
-        "type": "integer"
-      },
-      {
-        "comment": null,
-        "default": "'{}'::jsonb",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "data",
-        "nullable": false,
-        "position": 5,
-        "schema": "public",
-        "table": "entity_versions",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "changed_by",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "entity_versions",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "changed_at",
-        "nullable": false,
-        "position": 7,
-        "schema": "public",
-        "table": "entity_versions",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "change_summary",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "entity_versions",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
         "table": "erp_connections",
         "type": "uuid"
       },
@@ -7439,97 +7036,6 @@
         "schema": "public",
         "table": "erp_connections",
         "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "connection_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "entity",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "source_field",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "target_field",
-        "nullable": false,
-        "position": 5,
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "transform_fn",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "false",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "is_required",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "boolean"
       },
       {
         "comment": null,
@@ -17759,201 +17265,6 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "titulo",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "categoria_id",
-        "nullable": true,
-        "position": 3,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "'identification'::text",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "status",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "baseline_value",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "numeric(15,2)"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "target_saving_percent",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "numeric(5,2)"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "estimated_saving_value",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "numeric(15,2)"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "actual_saving_value",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "numeric(15,2)"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "comprador_id",
-        "nullable": true,
-        "position": 9,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "start_date",
-        "nullable": true,
-        "position": 10,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "date"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "end_date",
-        "nullable": true,
-        "position": 11,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "date"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "organization_id",
-        "nullable": true,
-        "position": 12,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": true,
-        "position": 13,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "updated_at",
-        "nullable": true,
-        "position": 14,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": "rollback:default_tenant_zero:20261128195000",
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "tenant_id",
-        "nullable": false,
-        "position": 15,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
         "table": "sourcing_projects",
         "type": "uuid"
       },
@@ -18112,123 +17423,6 @@
         "schema": "public",
         "table": "sourcing_projects",
         "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "response_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "question_id",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "resposta_text",
-        "nullable": true,
-        "position": 4,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "resposta_number",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "numeric"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "resposta_choice",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "resposta_file_url",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "score_manual",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "numeric(5,2)"
-      },
-      {
-        "comment": "rollback:default_tenant_zero:20261128195000",
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "tenant_id",
-        "nullable": false,
-        "position": 9,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "uuid"
       },
       {
         "comment": null,
@@ -18540,123 +17734,6 @@
         "position": 13,
         "schema": "public",
         "table": "sourcing_responses",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "categoria_id",
-        "nullable": true,
-        "position": 2,
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "forecast_date",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "date"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "estimated_value",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "numeric(15,2)"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "confidence_level",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "numeric(5,2)"
-      },
-      {
-        "comment": null,
-        "default": "'{}'::jsonb",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "metadata",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "jsonb"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "organization_id",
-        "nullable": true,
-        "position": 7,
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": "rollback:default_tenant_zero:20261128195000",
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "tenant_id",
-        "nullable": false,
-        "position": 9,
-        "schema": "public",
-        "table": "spend_forecasts",
         "type": "uuid"
       },
       {
@@ -22868,201 +21945,6 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
-        "table": "workflow_tasks",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "tenant_id",
-        "nullable": false,
-        "position": 2,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "instance_id",
-        "nullable": false,
-        "position": 3,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "node_id",
-        "nullable": false,
-        "position": 4,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": true,
-        "name": "assigned_to_role",
-        "nullable": true,
-        "position": 5,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "app_role"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "assigned_to_user",
-        "nullable": true,
-        "position": 6,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "title",
-        "nullable": false,
-        "position": 7,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "description",
-        "nullable": true,
-        "position": 8,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "'pending'::text",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "status",
-        "nullable": false,
-        "position": 9,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "due_at",
-        "nullable": true,
-        "position": 10,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "completed_at",
-        "nullable": true,
-        "position": 11,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "completed_by",
-        "nullable": true,
-        "position": 12,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "uuid"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "outcome",
-        "nullable": true,
-        "position": 13,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": null,
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "comments",
-        "nullable": true,
-        "position": 14,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "text"
-      },
-      {
-        "comment": null,
-        "default": "now()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "created_at",
-        "nullable": false,
-        "position": 15,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "timestamp with time zone"
-      },
-      {
-        "comment": null,
-        "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "is_enum": false,
-        "name": "id",
-        "nullable": false,
-        "position": 1,
-        "schema": "public",
         "table": "workflow_templates",
         "type": "uuid"
       },
@@ -24344,42 +23226,6 @@
       },
       {
         "columns": [
-          "organization_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE CASCADE",
-        "name": "aliquotas_tributarias_organization_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "organizations",
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "aliquotas_tributarias_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
           "added_by"
         ],
         "deferrable": false,
@@ -24558,117 +23404,6 @@
         "schema": "public",
         "table": "approval_delegations",
         "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "cost_center_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "approval_hierarchy_cost_center_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "cost_centers",
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "approval_hierarchy_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "superior_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (superior_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "approval_hierarchy_superior_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "auth",
-        "ref_table": "users",
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "approval_hierarchy_tenant_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "tenants",
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "user_id",
-          "cost_center_id"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (user_id, cost_center_id)",
-        "name": "approval_hierarchy_user_id_cost_center_id_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "user_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "approval_hierarchy_user_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "auth",
-        "ref_table": "users",
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -27163,61 +25898,6 @@
       },
       {
         "columns": [
-          "changed_by"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (changed_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "entity_versions_changed_by_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "auth",
-        "ref_table": "users",
-        "schema": "public",
-        "table": "entity_versions",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "entity_versions_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "entity_versions",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "entity_type",
-          "entity_id",
-          "version_number"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (entity_type, entity_id, version_number)",
-        "name": "unique_entity_version",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "entity_versions",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
           "auth_type"
         ],
         "deferrable": false,
@@ -27284,78 +25964,6 @@
         "schema": "public",
         "table": "erp_connections",
         "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "connection_id",
-          "entity",
-          "source_field"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (connection_id, entity, source_field)",
-        "name": "erp_field_mappings_connection_id_entity_source_field_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "connection_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (connection_id) REFERENCES erp_connections(id) ON UPDATE CASCADE ON DELETE CASCADE",
-        "name": "erp_field_mappings_connection_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "erp_connections",
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "entity"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (entity = ANY (ARRAY['fornecedor'::text, 'pedido'::text, 'pagamento'::text, 'nota_fiscal'::text, 'solicitacao'::text]))",
-        "name": "erp_field_mappings_entity_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "erp_field_mappings_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -31905,116 +30513,6 @@
       },
       {
         "columns": [
-          "categoria_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "sourcing_pipeline_categoria_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "categorias",
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "comprador_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (comprador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "sourcing_pipeline_comprador_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "auth",
-        "ref_table": "users",
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "organization_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "sourcing_pipeline_organization_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "organizations",
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "sourcing_pipeline_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "status"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['identification'::text, 'baseline'::text, 'strategy'::text, 'execution'::text, 'negotiation'::text, 'completed'::text, 'cancelled'::text]))",
-        "name": "sourcing_pipeline_status_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "sourcing_pipeline_tenant_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "tenants",
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
           "category_id"
         ],
         "deferrable": false,
@@ -32084,98 +30582,6 @@
         "ref_table": "tenants",
         "schema": "public",
         "table": "sourcing_projects",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "sourcing_response_answers_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "question_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (question_id) REFERENCES sourcing_event_questions(id) ON UPDATE CASCADE ON DELETE CASCADE",
-        "name": "sourcing_response_answers_question_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "sourcing_event_questions",
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "response_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (response_id) REFERENCES sourcing_responses(id) ON UPDATE CASCADE ON DELETE CASCADE",
-        "name": "sourcing_response_answers_response_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "sourcing_responses",
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "response_id",
-          "question_id"
-        ],
-        "deferrable": false,
-        "definition": "UNIQUE (response_id, question_id)",
-        "name": "sourcing_response_answers_response_id_question_id_key",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "type": "UNIQUE",
-        "validated": true
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "sourcing_response_answers_tenant_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "tenants",
-        "schema": "public",
-        "table": "sourcing_response_answers",
         "type": "FOREIGN KEY",
         "validated": true
       },
@@ -32482,80 +30888,6 @@
         "schema": "public",
         "table": "sourcing_responses",
         "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "categoria_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "spend_forecasts_categoria_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "categorias",
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "organization_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "spend_forecasts_organization_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "organizations",
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "spend_forecasts_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "spend_forecasts_tenant_id_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "tenants",
-        "schema": "public",
-        "table": "spend_forecasts",
-        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -33800,25 +32132,6 @@
       },
       {
         "columns": [
-          "task_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (task_id) REFERENCES workflow_tasks(id) ON UPDATE CASCADE ON DELETE SET NULL",
-        "name": "workflow_audit_log_task_id_fkey",
-        "on_delete": "SET NULL",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "workflow_tasks",
-        "schema": "public",
-        "table": "workflow_audit_log",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
           "tenant_id"
         ],
         "deferrable": false,
@@ -34255,116 +32568,6 @@
       },
       {
         "columns": [
-          "assigned_to_user"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (assigned_to_user) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "workflow_tasks_assigned_to_user_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "auth",
-        "ref_table": "users",
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "completed_by"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (completed_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT",
-        "name": "workflow_tasks_completed_by_fkey",
-        "on_delete": "RESTRICT",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "auth",
-        "ref_table": "users",
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "instance_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (instance_id) REFERENCES workflow_instances(id) ON UPDATE CASCADE ON DELETE CASCADE",
-        "name": "workflow_tasks_instance_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "workflow_instances",
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "deferrable": false,
-        "definition": "PRIMARY KEY (id)",
-        "name": "workflow_tasks_pkey",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "PRIMARY KEY",
-        "validated": true
-      },
-      {
-        "columns": [
-          "status"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'completed'::text, 'rejected'::text, 'cancelled'::text]))",
-        "name": "workflow_tasks_status_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "CHECK",
-        "validated": true
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
-        "name": "workflow_tasks_tenant_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "CASCADE",
-        "ref_columns": [
-          "id"
-        ],
-        "ref_schema": "public",
-        "ref_table": "tenants",
-        "schema": "public",
-        "table": "workflow_tasks",
-        "type": "FOREIGN KEY",
-        "validated": true
-      },
-      {
-        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -34783,6 +32986,114 @@
           "jobname": "scan-runs-sla-hourly",
           "schedule": "47 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_old_login_attempts();",
+          "database": "postgres",
+          "jobid": 156,
+          "jobname": "cleanup-login-attempts-daily",
+          "schedule": "5 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_old_query_telemetry();",
+          "database": "postgres",
+          "jobid": 157,
+          "jobname": "cleanup-query-telemetry-daily",
+          "schedule": "10 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_old_security_logs();",
+          "database": "postgres",
+          "jobid": 158,
+          "jobname": "cleanup-security-logs-daily",
+          "schedule": "15 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_old_telemetry_logs();",
+          "database": "postgres",
+          "jobid": 159,
+          "jobname": "cleanup-telemetry-logs-daily",
+          "schedule": "20 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_old_wal_rate_snapshots();",
+          "database": "postgres",
+          "jobid": 160,
+          "jobname": "cleanup-wal-rate-snapshots-daily",
+          "schedule": "25 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_old_webhook_events();",
+          "database": "postgres",
+          "jobid": 161,
+          "jobname": "cleanup-webhook-events-daily",
+          "schedule": "28 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_old_geo_access_logs();",
+          "database": "postgres",
+          "jobid": 162,
+          "jobname": "cleanup-geo-access-logs-daily",
+          "schedule": "32 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_deadlock_snapshots();",
+          "database": "postgres",
+          "jobid": 163,
+          "jobname": "cleanup-deadlock-snapshots-daily",
+          "schedule": "36 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_expired_challenges();",
+          "database": "postgres",
+          "jobid": 164,
+          "jobname": "cleanup-expired-challenges-daily",
+          "schedule": "2 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.cleanup_expired_password_resets();",
+          "database": "postgres",
+          "jobid": 165,
+          "jobname": "cleanup-expired-password-resets-daily",
+          "schedule": "42 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.pg_activity_watchdog();",
+          "database": "postgres",
+          "jobid": 166,
+          "jobname": "pg-activity-watchdog-10min",
+          "schedule": "*/10 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.expirar_solicitacoes_assinatura();",
+          "database": "postgres",
+          "jobid": 168,
+          "jobname": "expirar-solicitacoes-assinatura-daily",
+          "schedule": "38 3 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -34978,9 +33289,13 @@
             {
               "file": "supabase/migrations/20261122090000_corrige_watchdog_xbz_cego.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "112:xbz-sync-pedidos-30min"
           ],
@@ -35452,88 +33767,6 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
-      },
-      {
-        "args": "_months integer",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260712223354_e00522cc-ebe6-4957-bfef-dd6d115c4f5b.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 3,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "INATIVA POR DECISAO. Move audit_logs antigos para tabela de arquivo; depende de particionamento, que nao esta ligado. Reavaliar junto com ensure_audit_logs_partition().",
-        "config": [
-          "search_path=public, archive, pg_temp"
-        ],
-        "definition": null,
-        "definition_sha": "4b0973462c1227e6",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "archive_audit_logs_older_than",
-        "owner": "postgres",
-        "returns": "TABLE(archived_partition text, moved_rows bigint)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "_months integer",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260712223444_2608de7b-4f9c-4f50-a31a-d8f8834233e9.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "INATIVA POR DECISAO. Move telemetry_logs antigos para tabela de arquivo; depende de particionamento, que nao esta ligado. Reavaliar junto com ensure_telemetry_logs_partition().",
-        "config": [
-          "search_path=public, archive, pg_temp"
-        ],
-        "definition": null,
-        "definition_sha": "5d41996acd71b22f",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "archive_telemetry_logs_older_than",
-        "owner": "postgres",
-        "returns": "TABLE(archived_partition text, moved_rows bigint)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
       },
       {
         "args": "",
@@ -36817,10 +35050,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "163:cleanup-deadlock-snapshots-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -36852,10 +35091,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
-          "cron": [],
+          "code_total_files": 2,
+          "cron": [
+            "164:cleanup-expired-challenges-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -36891,10 +35136,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "165:cleanup-expired-password-resets-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -36924,63 +35175,22 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261126151000_admin_scan_runs_sla_catalogo_real.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 4,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "212ffc4aa654e6b6",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "cleanup_health_scan_runs",
-        "owner": "postgres",
-        "returns": "void",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
               "file": "supabase/migrations/20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "162:cleanup-geo-access-logs-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -37061,10 +35271,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "156:cleanup-login-attempts-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -37104,10 +35320,16 @@
             {
               "file": "supabase/migrations/20261127180000_perf05_indices_system_alerts_e_spot_sync_log.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
-          "cron": [],
+          "code_total_files": 4,
+          "cron": [
+            "157:cleanup-query-telemetry-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -37137,55 +35359,22 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "NAO AGENDADA. O expurgo operacional de rate_limit_logs e o cron cleanup-rate-limit-logs (24 h, DELETE inline por window_start); o teto legal e apply_lgpd_retention() (180 dias).",
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "2254f667c2e75fcb",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "cleanup_old_rate_limit_logs",
-        "owner": "postgres",
-        "returns": "integer",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
               "file": "supabase/migrations/20260711153258_f292f3e6-aff3-4382-9b85-99a3edd5224b.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "158:cleanup-security-logs-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -37344,10 +35533,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "159:cleanup-telemetry-logs-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -37357,7 +35552,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "442c64cf5b36688f",
+        "definition_sha": "a45cd923a12a98e5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37428,10 +35623,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "160:cleanup-wal-rate-snapshots-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -37467,10 +35668,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "161:cleanup-webhook-events-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -37480,7 +35687,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "76d0963ac6eaa4ee",
+        "definition_sha": "20643572241e8b07",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37673,9 +35880,13 @@
             {
               "file": "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [
             "123:cron-watchdog-15min"
           ],
@@ -37894,49 +36105,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "_month date",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260712223300_6f689f47-2c15-468b-b667-679e47facc11.sql",
-              "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 3,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "INATIVA POR DECISAO. Particionamento de audit_logs nao esta ligado (tabela < 1 MB). Reavaliar quando scan_partition_candidates() (cron scan-particoes-semanal) apontar a tabela. Nao remover: faz parte do conjunto com maintain_monthly_partitions() e archive_audit_logs_older_than().",
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "1424060977c619ee",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "ensure_audit_logs_partition",
-        "owner": "postgres",
-        "returns": "void",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "",
         "callers": {
           "code": [
@@ -37972,54 +36140,18 @@
         "volatility": "volatile"
       },
       {
-        "args": "_month date",
+        "args": "",
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20260712222930_cd4547af-7aac-44d8-8ac2-48991a40dfbf.sql",
-              "hits": 6
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261117230000_retencao_fonte_unica.sql",
+              "file": "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 3,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": "INATIVA POR DECISAO. Particionamento de telemetry_logs nao esta ligado (tabela < 2 MB). Reavaliar via scan_partition_candidates() (cron scan-particoes-semanal).",
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "2f6ea1882bab616c",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "ensure_telemetry_logs_partition",
-        "owner": "postgres",
-        "returns": "void",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
+          "code_total_files": 1,
+          "cron": [
+            "168:expirar-solicitacoes-assinatura-daily"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -38071,7 +36203,6 @@
           "triggers": [
             "public.active_sessions.a_fill_tenant_id",
             "public.approval_delegations.a_fill_tenant_id",
-            "public.approval_hierarchy.a_fill_tenant_id",
             "public.approval_history.a_fill_tenant_id",
             "public.approval_rules.a_fill_tenant_id",
             "public.approval_steps.a_fill_tenant_id",
@@ -38126,12 +36257,9 @@
             "public.sourcing_event_questions.a_fill_tenant_id",
             "public.sourcing_events.a_fill_tenant_id",
             "public.sourcing_invitations.a_fill_tenant_id",
-            "public.sourcing_pipeline.a_fill_tenant_id",
             "public.sourcing_projects.a_fill_tenant_id",
-            "public.sourcing_response_answers.a_fill_tenant_id",
             "public.sourcing_response_items.a_fill_tenant_id",
             "public.sourcing_responses.a_fill_tenant_id",
-            "public.spend_forecasts.a_fill_tenant_id",
             "public.spot_pedidos.a_fill_tenant_id",
             "public.sso_configurations.a_fill_tenant_id",
             "public.supplier_bonifications.a_fill_tenant_id",
@@ -38148,7 +36276,6 @@
             "public.workflow_logs.a_fill_tenant_id",
             "public.workflow_nodes.a_fill_tenant_id",
             "public.workflow_sod_rules.a_fill_tenant_id",
-            "public.workflow_tasks.a_fill_tenant_id",
             "public.workflow_templates.a_fill_tenant_id",
             "public.xbz_carrinho_log.a_fill_tenant_id",
             "public.xbz_credentials.a_fill_tenant_id",
@@ -38596,41 +36723,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, cron"
-        ],
-        "definition": null,
-        "definition_sha": "647a7e5364cdfcfb",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "get_cron_job_staleness",
-        "owner": "postgres",
-        "returns": "TABLE(jobid bigint, jobname text, schedule text, active boolean, last_run_at timestamp with time zone, last_status text, hours_since_last_run numeric, health text)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "_from date, _to date",
         "callers": {
           "code": [
@@ -38825,41 +36917,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "_email text, _minutes integer",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "4d664fdf637b0254",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "get_failed_login_count",
-        "owner": "postgres",
-        "returns": "integer",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "p_organization_id uuid, p_empresa_ids uuid[]",
         "callers": {
           "code": [
@@ -38929,9 +36986,17 @@
             {
               "file": "supabase/migrations/20261205160000_revoga_execute_anon_funcoes_de_trigger.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210000000_remove_tabelas_scaffolding_mortas.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38964,9 +37029,13 @@
             {
               "file": "src/hooks/usePermissions.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39271,7 +37340,6 @@
             "public.guard_solicitacao_escrita",
             "public.perfil_no_meu_grupo",
             "public.tenant_in_my_group",
-            "public.tenants_in_my_group",
             "public.update_estoque_saldo"
           ],
           "triggers": [],
@@ -39308,9 +37376,17 @@
             {
               "file": "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.recalcular_solicitacao_ao_informar_valor"
@@ -39835,41 +37911,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "_user_id uuid, _module text, _action text",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "b89ba522b7301dce",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "has_permission",
-        "owner": "postgres",
-        "returns": "boolean",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
         "args": "_user_id uuid, _role app_role",
         "callers": {
           "code": [
@@ -40001,7 +38042,6 @@
             "public.aprovador_pode_decidir_etapa",
             "public.clear_login_lockout",
             "public.count_legacy_storage_urls",
-            "public.get_cron_job_staleness",
             "public.get_db_health_snapshot",
             "public.get_pagamentos_kpis",
             "public.guard_solicitacao_escrita",
@@ -40035,8 +38075,13 @@
       {
         "args": "event jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40252,9 +38297,13 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40724,10 +38773,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
-          "cron": [],
+          "code_total_files": 3,
+          "cron": [
+            "166:pg-activity-watchdog-10min"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -40759,9 +38814,13 @@
             {
               "file": "supabase/migrations/20261205030000_triagem_informar_valor_recalcula_alcada.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -40956,9 +39015,13 @@
             {
               "file": "supabase/migrations/20261207320000_record_failed_login_so_o_proprio_email.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41028,6 +39091,43 @@
         "name": "refresh_mv_dashboard_kpis",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tenant_id uuid, p_pedido_numero text, p_valor_total numeric, p_data_pagamento timestamp with time zone, p_id_lote_status integer, p_lote_status_cliente text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.scan_pagamento_xbz_pendente"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Cria ou atualiza no lugar o alerta xbz_pagamento_confirmado de um pedido pago sem debito efetivado. Idempotente por (tenant, pedido).",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "fc13f5f6b6f46b06",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_alerta_pagamento_xbz",
+        "owner": "postgres",
+        "returns": "uuid",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -41356,9 +39456,17 @@
             {
               "file": "supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 13,
           "cron": [
             "126:run-all-health-scans-hourly"
           ],
@@ -41371,7 +39479,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "386610a48ccf3a4c",
+        "definition_sha": "8ddecba36e864554",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41528,49 +39636,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260713105330_daf01ebf-ca7d-477b-b37a-d968d74afc67.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql",
-              "hits": 6
-            }
-          ],
-          "code_total_files": 3,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "ff5a71999f58b51e",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_blocking_locks",
-        "owner": "postgres",
-        "returns": "TABLE(blocker_pid integer, blocked_count integer, wait_seconds numeric, severity text)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "min_ratio numeric, min_reads bigint",
         "callers": {
           "code": [
@@ -41616,41 +39681,6 @@
         "name": "scan_cache_hit_ratio",
         "owner": "postgres",
         "returns": "TABLE(alert_id uuid, severity text, table_name text, heap_ratio numeric, idx_ratio numeric)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "warn_requested_pct numeric, crit_requested_pct numeric, warn_ckpt_per_min numeric, crit_ckpt_per_min numeric, warn_maxwritten_rate numeric",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "ebb4af8d3dedd79d",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_checkpoint_health",
-        "owner": "postgres",
-        "returns": "TABLE(severity text, requested_pct numeric, ckpt_per_min numeric, maxwritten_per_min numeric, avg_write_ms numeric)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -41708,45 +39738,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260712110143_e51c0b00-e688-4f8e-971f-74952f32cac7.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, extensions"
-        ],
-        "definition": null,
-        "definition_sha": "35ba4995b06a6b01",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_dangerous_statements",
-        "owner": "postgres",
-        "returns": "integer",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "warn_deadlocks_per_hour integer, crit_deadlocks_per_hour integer, warn_conflicts_per_hour integer",
         "callers": {
           "code": [
@@ -41784,45 +39775,6 @@
         "name": "scan_deadlocks_and_conflicts",
         "owner": "postgres",
         "returns": "TABLE(severity text, metric text, value numeric, details jsonb)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260713110159_94ff935c-b0ce-41ae-8d40-bda6ca91f908.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "23627a5e5c53a7bd",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_duplicate_indexes",
-        "owner": "postgres",
-        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -42109,45 +40061,6 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "97ab97644b1a0e83",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_long_running_queries",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
               "file": "supabase/migrations/20260712142817_cb94f248-eabf-4053-bdd7-aa03f4bf09f1.sql",
               "hits": 1
             },
@@ -42191,11 +40104,19 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/xbz-sync-pedidos/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -42206,7 +40127,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "0b4df144e776d69d",
+        "definition_sha": "a9e777dbf00ff4e7",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42271,41 +40192,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "warn_seconds integer, crit_seconds integer",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "8006ffdbadd2d422",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_replication_lag",
-        "owner": "postgres",
-        "returns": "TABLE(target text, severity text, lag_seconds numeric, detail jsonb)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "",
         "callers": {
           "code": [
@@ -42343,45 +40229,6 @@
         "name": "scan_replication_slots",
         "owner": "postgres",
         "returns": "TABLE(slot_name text, slot_type text, is_active boolean, wal_lag_bytes bigint, xmin_age bigint, severity text)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260713104844_2b93e809-e50c-42b3-8e4d-116073563946.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "f173693565600563",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_rollback_rate",
-        "owner": "postgres",
-        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -42732,9 +40579,13 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -42755,41 +40606,6 @@
         "name": "scan_stale_statistics",
         "owner": "postgres",
         "returns": "TABLE(alert_id uuid, severity text, table_name text, reason text)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "_min_dead_ratio numeric, _min_dead_tuples bigint",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "eea94744b7f23597",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_table_bloat",
-        "owner": "postgres",
-        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -42882,49 +40698,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "warn_mb_per_min numeric, crit_mb_per_min numeric, warn_files_per_min numeric, crit_files_per_min numeric",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260712192153_2a9b74d6-8ba5-4308-ba55-87b4b9396331.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql",
-              "hits": 6
-            }
-          ],
-          "code_total_files": 3,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "9b7ce5353341f5fa",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_temp_file_usage",
-        "owner": "postgres",
-        "returns": "void",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "",
         "callers": {
           "code": [
@@ -42951,9 +40724,13 @@
             {
               "file": "supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -43017,84 +40794,6 @@
         "name": "scan_toast_bloat",
         "owner": "postgres",
         "returns": "TABLE(tablename text, heap_mb numeric, toast_mb numeric, toast_ratio numeric, severity text)",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260713110314_5a4d642f-daaa-45c3-903b-93a46d92bfa6.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "63475c6586015068",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_txid_wraparound",
-        "owner": "postgres",
-        "returns": "jsonb",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260713105146_e80e0d55-eec6-4fb9-a279-49501a05bb70.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "650894b606477e2d",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_unindexed_fks",
-        "owner": "postgres",
-        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -43181,41 +40880,6 @@
         "name": "scan_unused_indexes",
         "owner": "postgres",
         "returns": "jsonb",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "warn_mb_per_min numeric, crit_mb_per_min numeric, spike_multiplier numeric",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, pg_catalog"
-        ],
-        "definition": null,
-        "definition_sha": "68305fcc03012b22",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "scan_wal_generation_rate",
-        "owner": "postgres",
-        "returns": "TABLE(severity text, mb_per_min numeric, baseline_mb_per_min numeric, delta_seconds numeric)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -43695,7 +41359,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 37,
+          "code_total_files": 38,
           "cron": [],
           "db": [
             "public.assinar_documento",
@@ -43727,41 +41391,6 @@
         "name": "tenant_in_my_group",
         "owner": "postgres",
         "returns": "boolean",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "stable"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public"
-        ],
-        "definition": null,
-        "definition_sha": "507ec9628385b7fe",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "sql",
-        "leakproof": false,
-        "name": "tenants_in_my_group",
-        "owner": "postgres",
-        "returns": "SETOF uuid",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -44516,7 +42145,6 @@
           "triggers": [
             "public.account_lockouts.trg_account_lockouts_set_updated_at",
             "public.alert_subscriptions.trg_alert_subs_updated",
-            "public.aliquotas_tributarias.trg_aliquotas_updated_at",
             "public.categorias.update_categorias_updated_at",
             "public.category_strategies.trg_category_strategies_set_updated_at",
             "public.contact_notes.update_contact_notes_updated_at",
@@ -44556,7 +42184,6 @@
             "public.savings_tracker.update_savings_tracker_updated_at",
             "public.solicitacoes.trg_update_solicitacoes_updated_at",
             "public.sourcing_events.trg_sourcing_events_set_updated_at",
-            "public.sourcing_pipeline.trg_sourcing_pipeline_set_updated_at",
             "public.sourcing_projects.update_sourcing_projects_updated_at",
             "public.sourcing_responses.trg_sourcing_responses_set_updated_at",
             "public.spot_pedidos.trg_spot_pedidos_set_updated_at",
@@ -45118,45 +42745,6 @@
         "name": "xbz_api_result",
         "owner": "postgres",
         "returns": "jsonb",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/migrations/20260726150655_1f9cbe7a-16a8-4845-905b-e2a4f3e0848e.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261112165500_revoga_exec_sql_e_chaves_xbz.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 2,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, extensions, vault"
-        ],
-        "definition": null,
-        "definition_sha": "64d6a62109248130",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "xbz_cron_key_get",
-        "owner": "postgres",
-        "returns": "text",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -45747,18 +43335,6 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
-          "table": "aliquotas_tributarias"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "aliquotas_tributarias"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
           "table": "allowed_countries"
         },
         {
@@ -45778,18 +43354,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "approval_delegations"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "approval_hierarchy"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "approval_hierarchy"
         },
         {
           "grantee": "authenticated",
@@ -46191,18 +43755,6 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
-          "table": "entity_versions"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "entity_versions"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
           "table": "erp_connections"
         },
         {
@@ -46210,18 +43762,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "erp_connections"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "erp_field_mappings"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "erp_field_mappings"
         },
         {
           "grantee": "authenticated",
@@ -46941,18 +44481,6 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
-          "table": "sourcing_pipeline"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "sourcing_pipeline"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
           "table": "sourcing_projects"
         },
         {
@@ -46960,18 +44488,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "sourcing_projects"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "sourcing_response_answers"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "sourcing_response_answers"
         },
         {
           "grantee": "authenticated",
@@ -46996,18 +44512,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "sourcing_responses"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spend_forecasts"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "spend_forecasts"
         },
         {
           "grantee": "authenticated",
@@ -47392,18 +44896,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "workflow_sod_rules"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "workflow_tasks"
-        },
-        {
-          "grantee": "service_role",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "workflow_tasks"
         },
         {
           "grantee": "authenticated",
@@ -47768,37 +45260,6 @@
       },
       {
         "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX aliquotas_tributarias_pkey ON public.aliquotas_tributarias USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "aliquotas_tributarias_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "aliquotas_tributarias"
-      },
-      {
-        "columns": [
-          "organization_id",
-          "regime",
-          "uf_destino",
-          "ncm"
-        ],
-        "definition": "CREATE INDEX idx_aliquotas_lookup ON public.aliquotas_tributarias USING btree (organization_id, regime, uf_destino, ncm)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_aliquotas_lookup",
-        "predicate": null,
-        "schema": "public",
-        "table": "aliquotas_tributarias"
-      },
-      {
-        "columns": [
           "country_code"
         ],
         "definition": "CREATE UNIQUE INDEX allowed_countries_country_code_key ON public.allowed_countries USING btree (country_code)",
@@ -47909,77 +45370,6 @@
         "predicate": null,
         "schema": "public",
         "table": "approval_delegations"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX approval_hierarchy_pkey ON public.approval_hierarchy USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "approval_hierarchy_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "approval_hierarchy"
-      },
-      {
-        "columns": [
-          "user_id",
-          "cost_center_id"
-        ],
-        "definition": "CREATE UNIQUE INDEX approval_hierarchy_user_id_cost_center_id_key ON public.approval_hierarchy USING btree (user_id, cost_center_id)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "approval_hierarchy_user_id_cost_center_id_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "approval_hierarchy"
-      },
-      {
-        "columns": [
-          "cost_center_id"
-        ],
-        "definition": "CREATE INDEX idx_approval_hierarchy_cost_center_id ON public.approval_hierarchy USING btree (cost_center_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_approval_hierarchy_cost_center_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "approval_hierarchy"
-      },
-      {
-        "columns": [
-          "superior_id"
-        ],
-        "definition": "CREATE INDEX idx_approval_hierarchy_superior_id ON public.approval_hierarchy USING btree (superior_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_approval_hierarchy_superior_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "approval_hierarchy"
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "definition": "CREATE INDEX idx_approval_hierarchy_tenant_id ON public.approval_hierarchy USING btree (tenant_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_approval_hierarchy_tenant_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "approval_hierarchy"
       },
       {
         "columns": [
@@ -49922,64 +47312,6 @@
         "columns": [
           "id"
         ],
-        "definition": "CREATE UNIQUE INDEX entity_versions_pkey ON public.entity_versions USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "entity_versions_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "entity_versions"
-      },
-      {
-        "columns": [
-          "changed_by"
-        ],
-        "definition": "CREATE INDEX idx_entity_versions_changed_by ON public.entity_versions USING btree (changed_by)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_entity_versions_changed_by",
-        "predicate": null,
-        "schema": "public",
-        "table": "entity_versions"
-      },
-      {
-        "columns": [
-          "changed_at"
-        ],
-        "definition": "CREATE INDEX idx_versions_date ON public.entity_versions USING btree (changed_at DESC)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_versions_date",
-        "predicate": null,
-        "schema": "public",
-        "table": "entity_versions"
-      },
-      {
-        "columns": [
-          "entity_type",
-          "entity_id",
-          "version_number"
-        ],
-        "definition": "CREATE UNIQUE INDEX unique_entity_version ON public.entity_versions USING btree (entity_type, entity_id, version_number)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "unique_entity_version",
-        "predicate": null,
-        "schema": "public",
-        "table": "entity_versions"
-      },
-      {
-        "columns": [
-          "id"
-        ],
         "definition": "CREATE UNIQUE INDEX erp_connections_pkey ON public.erp_connections USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -50003,36 +47335,6 @@
         "predicate": null,
         "schema": "public",
         "table": "erp_connections"
-      },
-      {
-        "columns": [
-          "connection_id",
-          "entity",
-          "source_field"
-        ],
-        "definition": "CREATE UNIQUE INDEX erp_field_mappings_connection_id_entity_source_field_key ON public.erp_field_mappings USING btree (connection_id, entity, source_field)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "erp_field_mappings_connection_id_entity_source_field_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "erp_field_mappings"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX erp_field_mappings_pkey ON public.erp_field_mappings USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "erp_field_mappings_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "erp_field_mappings"
       },
       {
         "columns": [
@@ -53893,90 +51195,6 @@
       },
       {
         "columns": [
-          "status"
-        ],
-        "definition": "CREATE INDEX idx_pipeline_status ON public.sourcing_pipeline USING btree (status)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_pipeline_status",
-        "predicate": null,
-        "schema": "public",
-        "table": "sourcing_pipeline"
-      },
-      {
-        "columns": [
-          "categoria_id"
-        ],
-        "definition": "CREATE INDEX idx_sourcing_pipeline_categoria_id ON public.sourcing_pipeline USING btree (categoria_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_sourcing_pipeline_categoria_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "sourcing_pipeline"
-      },
-      {
-        "columns": [
-          "comprador_id"
-        ],
-        "definition": "CREATE INDEX idx_sourcing_pipeline_comprador_id ON public.sourcing_pipeline USING btree (comprador_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_sourcing_pipeline_comprador_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "sourcing_pipeline"
-      },
-      {
-        "columns": [
-          "organization_id"
-        ],
-        "definition": "CREATE INDEX idx_sourcing_pipeline_organization_id ON public.sourcing_pipeline USING btree (organization_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_sourcing_pipeline_organization_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "sourcing_pipeline"
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "definition": "CREATE INDEX idx_sourcing_pipeline_tenant_id ON public.sourcing_pipeline USING btree (tenant_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_sourcing_pipeline_tenant_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "sourcing_pipeline"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX sourcing_pipeline_pkey ON public.sourcing_pipeline USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "sourcing_pipeline_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "sourcing_pipeline"
-      },
-      {
-        "columns": [
           "category_id"
         ],
         "definition": "CREATE INDEX idx_sourcing_projects_category_id ON public.sourcing_projects USING btree (category_id)",
@@ -54030,63 +51248,6 @@
         "predicate": null,
         "schema": "public",
         "table": "sourcing_projects"
-      },
-      {
-        "columns": [
-          "question_id"
-        ],
-        "definition": "CREATE INDEX idx_sourcing_response_answers_question_id ON public.sourcing_response_answers USING btree (question_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_sourcing_response_answers_question_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "sourcing_response_answers"
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "definition": "CREATE INDEX idx_sourcing_response_answers_tenant_id ON public.sourcing_response_answers USING btree (tenant_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_sourcing_response_answers_tenant_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "sourcing_response_answers"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX sourcing_response_answers_pkey ON public.sourcing_response_answers USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "sourcing_response_answers_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "sourcing_response_answers"
-      },
-      {
-        "columns": [
-          "response_id",
-          "question_id"
-        ],
-        "definition": "CREATE UNIQUE INDEX sourcing_response_answers_response_id_question_id_key ON public.sourcing_response_answers USING btree (response_id, question_id)",
-        "is_primary": false,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "sourcing_response_answers_response_id_question_id_key",
-        "predicate": null,
-        "schema": "public",
-        "table": "sourcing_response_answers"
       },
       {
         "columns": [
@@ -54215,76 +51376,6 @@
         "predicate": null,
         "schema": "public",
         "table": "sourcing_responses"
-      },
-      {
-        "columns": [
-          "forecast_date"
-        ],
-        "definition": "CREATE INDEX idx_forecast_date ON public.spend_forecasts USING btree (forecast_date)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_forecast_date",
-        "predicate": null,
-        "schema": "public",
-        "table": "spend_forecasts"
-      },
-      {
-        "columns": [
-          "categoria_id"
-        ],
-        "definition": "CREATE INDEX idx_spend_forecasts_categoria_id ON public.spend_forecasts USING btree (categoria_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_spend_forecasts_categoria_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "spend_forecasts"
-      },
-      {
-        "columns": [
-          "organization_id"
-        ],
-        "definition": "CREATE INDEX idx_spend_forecasts_organization_id ON public.spend_forecasts USING btree (organization_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_spend_forecasts_organization_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "spend_forecasts"
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "definition": "CREATE INDEX idx_spend_forecasts_tenant_id ON public.spend_forecasts USING btree (tenant_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_spend_forecasts_tenant_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "spend_forecasts"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX spend_forecasts_pkey ON public.spend_forecasts USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "spend_forecasts_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "spend_forecasts"
       },
       {
         "columns": [
@@ -55722,76 +52813,6 @@
       },
       {
         "columns": [
-          "assigned_to_user"
-        ],
-        "definition": "CREATE INDEX idx_workflow_tasks_assigned_user ON public.workflow_tasks USING btree (assigned_to_user) WHERE (status = 'pending'::text)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_workflow_tasks_assigned_user",
-        "predicate": "(status = 'pending'::text)",
-        "schema": "public",
-        "table": "workflow_tasks"
-      },
-      {
-        "columns": [
-          "completed_by"
-        ],
-        "definition": "CREATE INDEX idx_workflow_tasks_completed_by ON public.workflow_tasks USING btree (completed_by)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_workflow_tasks_completed_by",
-        "predicate": null,
-        "schema": "public",
-        "table": "workflow_tasks"
-      },
-      {
-        "columns": [
-          "instance_id"
-        ],
-        "definition": "CREATE INDEX idx_workflow_tasks_instance ON public.workflow_tasks USING btree (instance_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_workflow_tasks_instance",
-        "predicate": null,
-        "schema": "public",
-        "table": "workflow_tasks"
-      },
-      {
-        "columns": [
-          "tenant_id"
-        ],
-        "definition": "CREATE INDEX idx_workflow_tasks_tenant_id ON public.workflow_tasks USING btree (tenant_id)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_workflow_tasks_tenant_id",
-        "predicate": null,
-        "schema": "public",
-        "table": "workflow_tasks"
-      },
-      {
-        "columns": [
-          "id"
-        ],
-        "definition": "CREATE UNIQUE INDEX workflow_tasks_pkey ON public.workflow_tasks USING btree (id)",
-        "is_primary": true,
-        "is_unique": true,
-        "is_valid": true,
-        "method": "btree",
-        "name": "workflow_tasks_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "workflow_tasks"
-      },
-      {
-        "columns": [
           "tenant_id"
         ],
         "definition": "CREATE INDEX idx_workflow_templates_tenant_id ON public.workflow_templates USING btree (tenant_id)",
@@ -56046,12 +53067,6 @@
         "severity": "BAIXA"
       },
       {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['assigned_to_user']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.workflow_tasks.workflow_tasks_assigned_to_user_fkey",
-        "severity": "BAIXA"
-      },
-      {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.account_lockouts.Admins can manage lockouts",
@@ -56108,12 +53123,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.aliquotas_tributarias.Admin coord gerencia aliquotas",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.allowed_countries.Admins can manage allowed countries",
         "severity": "BAIXA"
       },
@@ -56151,12 +53160,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.approval_delegations.Users can view their organization delegations",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.approval_hierarchy.approval_hierarchy_escrita_gestao",
         "severity": "BAIXA"
       },
       {
@@ -56625,18 +53628,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.devolucoes.Finance can view returns",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.entity_versions.Author can insert own version",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.entity_versions.Author or admin can view versions",
         "severity": "BAIXA"
       },
       {
@@ -57296,19 +54287,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.sourcing_pipeline.sourcing_pipeline_escrita_gestao",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.sourcing_projects.sourcing_projects_escrita_gestao",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.sourcing_response_answers.sourcing_response_answers_escrita_ordem",
         "severity": "BAIXA"
       },
       {
@@ -57321,12 +54300,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.sourcing_responses.sourcing_responses_escrita_ordem",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.spend_forecasts.Tenant isolation for spend_forecasts",
         "severity": "BAIXA"
       },
       {
@@ -57615,12 +54588,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.workflow_sod_rules.workflow_sod_rules_escrita_gestao",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.workflow_tasks.workflow_tasks_escrita_gestao",
         "severity": "BAIXA"
       },
       {
@@ -60381,6 +57348,48 @@
         "name": "registra_no_ledger_o_que_rodou_fora_do_push",
         "statements": null,
         "version": "20261209170000"
+      },
+      {
+        "name": "alerta_xbz_pago_sem_debito_por_estado",
+        "statements": 4,
+        "statements_sha": "c2c51f28c7a9acc3",
+        "version": "20261209180000"
+      },
+      {
+        "name": "storage_produtos_sem_listagem_anonima",
+        "statements": 4,
+        "statements_sha": "8b442edd71661127",
+        "version": "20261209190000"
+      },
+      {
+        "name": "corrige_mojibake_sourcing_event_lots",
+        "statements": 2,
+        "statements_sha": "80918df8d0a33b3d",
+        "version": "20261209200000"
+      },
+      {
+        "name": "remove_tabelas_scaffolding_mortas",
+        "statements": 10,
+        "statements_sha": "7c62290c14a7e86d",
+        "version": "20261210000000"
+      },
+      {
+        "name": "agenda_cleanups_orfaos_e_remove_funcoes_mortas",
+        "statements": 23,
+        "statements_sha": "2d4014de2ac8664a",
+        "version": "20261210013700"
+      },
+      {
+        "name": "agenda_expiracao_assinatura_e_remove_scanners_duplicados",
+        "statements": 19,
+        "statements_sha": "745b9c08f7170528",
+        "version": "20261210020500"
+      },
+      {
+        "name": "remove_has_permission_morta",
+        "statements": 2,
+        "statements_sha": "1649d1f62e43b6ec",
+        "version": "20261210140000"
       }
     ],
     "policies": [
@@ -60506,30 +57515,6 @@
       },
       {
         "cmd": "ALL",
-        "name": "Admin coord gerencia aliquotas",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "using": "((organization_id = get_user_grupo_id()) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))",
-        "with_check": "((organization_id = get_user_grupo_id()) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Grupo ve suas aliquotas",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "aliquotas_tributarias",
-        "using": "(organization_id = get_user_grupo_id())",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
         "name": "Admins can manage allowed countries",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -60621,42 +57606,6 @@
         ],
         "schema": "public",
         "table": "approval_delegations",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": "tenant_in_my_group(tenant_id)"
-      },
-      {
-        "cmd": "ALL",
-        "name": "approval_hierarchy_escrita_gestao",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "using": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))",
-        "with_check": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "approval_hierarchy_select_grupo",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "approval_hierarchy",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
-        "name": "tenant_isolation_approval_hierarchy",
-        "permissive": "RESTRICTIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "approval_hierarchy",
         "using": "tenant_in_my_group(tenant_id)",
         "with_check": "tenant_in_my_group(tenant_id)"
       },
@@ -61933,30 +58882,6 @@
         "with_check": "tenant_in_my_group(tenant_id)"
       },
       {
-        "cmd": "INSERT",
-        "name": "Author can insert own version",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "entity_versions",
-        "using": null,
-        "with_check": "(changed_by = auth.uid())"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Author or admin can view versions",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "entity_versions",
-        "using": "((changed_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))",
-        "with_check": null
-      },
-      {
         "cmd": "ALL",
         "name": "Admins and coordinators manage ERP connections within tenant",
         "permissive": "PERMISSIVE",
@@ -61967,18 +58892,6 @@
         "table": "erp_connections",
         "using": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))",
         "with_check": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))"
-      },
-      {
-        "cmd": "ALL",
-        "name": "ERP field mappings are visible to tenant admins",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "erp_field_mappings",
-        "using": "(EXISTS ( SELECT 1\n   FROM erp_connections c\n  WHERE ((c.id = erp_field_mappings.connection_id) AND (c.tenant_id = current_tenant_id()))))",
-        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -63854,42 +60767,6 @@
       },
       {
         "cmd": "ALL",
-        "name": "sourcing_pipeline_escrita_gestao",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "using": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))",
-        "with_check": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "sourcing_pipeline_select_grupo",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
-        "name": "tenant_isolation_sourcing_pipeline",
-        "permissive": "RESTRICTIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sourcing_pipeline",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": "tenant_in_my_group(tenant_id)"
-      },
-      {
-        "cmd": "ALL",
         "name": "sourcing_projects_escrita_gestao",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -63921,42 +60798,6 @@
         ],
         "schema": "public",
         "table": "sourcing_projects",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": "tenant_in_my_group(tenant_id)"
-      },
-      {
-        "cmd": "ALL",
-        "name": "sourcing_response_answers_escrita_ordem",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "using": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'finance'::app_role)))",
-        "with_check": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'finance'::app_role)))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "sourcing_response_answers_select_grupo",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sourcing_response_answers",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
-        "name": "tenant_isolation_sourcing_response_answers",
-        "permissive": "RESTRICTIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sourcing_response_answers",
         "using": "tenant_in_my_group(tenant_id)",
         "with_check": "tenant_in_my_group(tenant_id)"
       },
@@ -64029,30 +60870,6 @@
         ],
         "schema": "public",
         "table": "sourcing_responses",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": "tenant_in_my_group(tenant_id)"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Tenant isolation for spend_forecasts",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "spend_forecasts",
-        "using": "((organization_id = get_user_grupo_id()) OR (organization_id IN ( SELECT uo.organization_id\n   FROM user_organizations uo\n  WHERE (uo.user_id = auth.uid()))) OR tenant_in_my_group(tenant_id))",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
-        "name": "tenant_isolation_spend_forecasts",
-        "permissive": "RESTRICTIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "spend_forecasts",
         "using": "tenant_in_my_group(tenant_id)",
         "with_check": "tenant_in_my_group(tenant_id)"
       },
@@ -64948,42 +61765,6 @@
       },
       {
         "cmd": "ALL",
-        "name": "tenant_isolation_workflow_tasks",
-        "permissive": "RESTRICTIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "workflow_tasks",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": "tenant_in_my_group(tenant_id)"
-      },
-      {
-        "cmd": "ALL",
-        "name": "workflow_tasks_escrita_gestao",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "workflow_tasks",
-        "using": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))",
-        "with_check": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "workflow_tasks_select_grupo",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "workflow_tasks",
-        "using": "tenant_in_my_group(tenant_id)",
-        "with_check": null
-      },
-      {
-        "cmd": "ALL",
         "name": "tenant_isolation_workflow_templates",
         "permissive": "RESTRICTIVE",
         "roles": [
@@ -65140,10 +61921,9 @@
       },
       {
         "cmd": "SELECT",
-        "name": "storage_produtos_leitura_publica",
+        "name": "storage_produtos_leitura_autenticada",
         "permissive": "PERMISSIVE",
         "roles": [
-          "anon",
           "authenticated"
         ],
         "schema": "storage",
@@ -65755,21 +62535,6 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
-        "name": "aliquotas_tributarias",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
         "name": "allowed_countries",
         "owner": "postgres",
         "parent": null,
@@ -65786,21 +62551,6 @@
         "is_partition": false,
         "kind": "table",
         "name": "approval_delegations",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "approval_hierarchy",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -66325,37 +63075,7 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
-        "name": "entity_versions",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
         "name": "erp_connections",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "erp_field_mappings",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -67270,37 +63990,7 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
-        "name": "sourcing_pipeline",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
         "name": "sourcing_projects",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "sourcing_response_answers",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -67331,21 +64021,6 @@
         "is_partition": false,
         "kind": "table",
         "name": "sourcing_responses",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
-        "name": "spend_forecasts",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -67810,21 +64485,6 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
-        "name": "workflow_tasks",
-        "owner": "postgres",
-        "parent": null,
-        "partition_bound": null,
-        "partition_key": null,
-        "replica_identity": "default",
-        "rls_enabled": true,
-        "rls_forced": false,
-        "schema": "public"
-      },
-      {
-        "comment": null,
-        "from_extension": false,
-        "is_partition": false,
-        "kind": "table",
         "name": "workflow_templates",
         "owner": "postgres",
         "parent": null,
@@ -67979,17 +64639,6 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER trg_aliquotas_updated_at BEFORE UPDATE ON aliquotas_tributarias FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "trg_aliquotas_updated_at",
-        "schema": "public",
-        "status": "enabled",
-        "table": "aliquotas_tributarias",
-        "timing": "BEFORE"
-      },
-      {
         "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON approval_delegations FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
         "events": "INSERT",
         "function": "public.fill_tenant_id_from_profile",
@@ -68009,17 +64658,6 @@
         "schema": "public",
         "status": "enabled",
         "table": "approval_delegations",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON approval_hierarchy FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
-        "events": "INSERT",
-        "function": "public.fill_tenant_id_from_profile",
-        "level": "ROW",
-        "name": "a_fill_tenant_id",
-        "schema": "public",
-        "status": "enabled",
-        "table": "approval_hierarchy",
         "timing": "BEFORE"
       },
       {
@@ -69805,28 +66443,6 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON sourcing_pipeline FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
-        "events": "INSERT",
-        "function": "public.fill_tenant_id_from_profile",
-        "level": "ROW",
-        "name": "a_fill_tenant_id",
-        "schema": "public",
-        "status": "enabled",
-        "table": "sourcing_pipeline",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER trg_sourcing_pipeline_set_updated_at BEFORE UPDATE ON sourcing_pipeline FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
-        "events": "UPDATE",
-        "function": "public.update_updated_at_column",
-        "level": "ROW",
-        "name": "trg_sourcing_pipeline_set_updated_at",
-        "schema": "public",
-        "status": "enabled",
-        "table": "sourcing_pipeline",
-        "timing": "BEFORE"
-      },
-      {
         "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON sourcing_projects FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
         "events": "INSERT",
         "function": "public.fill_tenant_id_from_profile",
@@ -69846,17 +66462,6 @@
         "schema": "public",
         "status": "enabled",
         "table": "sourcing_projects",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON sourcing_response_answers FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
-        "events": "INSERT",
-        "function": "public.fill_tenant_id_from_profile",
-        "level": "ROW",
-        "name": "a_fill_tenant_id",
-        "schema": "public",
-        "status": "enabled",
-        "table": "sourcing_response_answers",
         "timing": "BEFORE"
       },
       {
@@ -69890,17 +66495,6 @@
         "schema": "public",
         "status": "enabled",
         "table": "sourcing_responses",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON spend_forecasts FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
-        "events": "INSERT",
-        "function": "public.fill_tenant_id_from_profile",
-        "level": "ROW",
-        "name": "a_fill_tenant_id",
-        "schema": "public",
-        "status": "enabled",
-        "table": "spend_forecasts",
         "timing": "BEFORE"
       },
       {
@@ -70341,17 +66935,6 @@
         "schema": "public",
         "status": "enabled",
         "table": "workflow_sod_rules",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON workflow_tasks FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
-        "events": "INSERT",
-        "function": "public.fill_tenant_id_from_profile",
-        "level": "ROW",
-        "name": "a_fill_tenant_id",
-        "schema": "public",
-        "status": "enabled",
-        "table": "workflow_tasks",
         "timing": "BEFORE"
       },
       {
