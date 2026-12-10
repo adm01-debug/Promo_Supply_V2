@@ -75,6 +75,7 @@ FUNCTIONS=(
   "punchout-receive"
   "process-invoice-idp"
   "generate-contract-pdf"
+  "cotacao-followup-request"
   "guided-buying-ai"
 
   # Cron / Alertas (service role, sem JWT de usuário)
