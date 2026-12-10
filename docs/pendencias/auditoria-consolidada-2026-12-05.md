@@ -57,9 +57,15 @@ Categorias: **P** planejado e não iniciado · **A** iniciado e abandonado · **
 - **Passkey com cadastro ativo** — resolvido com fail-closed explícito: `src/components/security/PasskeyManager.tsx:111` avisa que a verificação de assinatura no servidor está pendente e `:119` desabilita o botão "Adicionar Passkey" com o motivo.
 - **Acessibilidade com regras em `warn`** — PR #869: as duas regras `jsx-a11y` foram para `error`, com as 29 violações em 15 arquivos corrigidas (`role="button"` + `tabIndex` + Enter/Espaço onde é controle; `role="presentation"` onde é wrapper ou zona de hover/drop). Medido: 29 → 0 violações, `eslint src` com 0 erros, 639 testes dos módulos tocados passando.
 - **CORS do `dependency-health`**: teste de integração afirmava `*` com `ALLOWED_ORIGINS` configurada e derrubava o job de Deno; agora envia `Origin` e confere o eco (está nas duas PRs para destravar a main).
+- **#9 — anônimo trava conta de qualquer e-mail (`record_failed_login`)**: fechado pela migration
+  `20261207320000` (10/12/2026), que também corrigiu a regressão que a migration anterior
+  (20261205122300) tinha aberto (qualquer `authenticated` travava colega). Verificado em produção
+  10/12/2026: `has_function_privilege('anon', 'public.record_failed_login(text)', 'execute')` =
+  `false`; guarda no corpo (`v_role = 'service_role' OR v_caller = v_email`) impede travar e-mail
+  alheio; `authenticated`/`service_role` mantêm EXECUTE (replay pós-login de `Auth.tsx` intacto).
 
 ### Segurança / acesso
-- #5, #8, #9, #10, #11 acima
+- #5, #8, #10, #11 acima (#9 fechado — ver "Fechados nesta rodada")
 - Passkey: login desligado (fail-closed) mas cadastro de passkey continua ativo (A)
 - MFA: 0 fatores verificados; admin só com senha (B)
 - 2 usuários só-Google com Google desligado (B)
