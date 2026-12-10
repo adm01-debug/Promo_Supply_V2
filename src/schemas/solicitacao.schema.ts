@@ -20,6 +20,8 @@ export const solicitacaoSchema = z.object({
   centroCusto: z.string().optional().default(""),
   costCenterId: z.string().min(1, "Selecione o centro de custo"),
   anexos: z.array(z.any()).optional().default([]),
+  pimProductId: z.string().optional().default(""),
+  pimVariantId: z.string().nullable().optional().default(null),
 });
 
 export type SolicitacaoFormData = z.infer<typeof solicitacaoSchema>;

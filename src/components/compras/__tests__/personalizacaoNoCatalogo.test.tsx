@@ -89,15 +89,23 @@ const FAIXAS = [
 vi.mock("@/hooks/useProdutos", () => ({
   useProdutos: () => ({ produtos: [], categorias: [] }),
 }));
-vi.mock("@/hooks/useCatalogoPim", () => ({
-  useCatalogoPim: () => ({
-    loading: false,
-    error: null,
-    buscarProdutos: async () => [PRODUTO_PIM],
-    buscarProdutoPorId: async () => PRODUTO_PIM,
-    buscarFaixasPreco: async () => FAIXAS,
-  }),
-}));
+vi.mock("@/hooks/useCatalogoPim", () => {
+  // Referencias estaveis entre renders, como o hook real (useCallback) faz.
+  // Sem isso o useEffect de SolicitacaoFormSteps.tsx reexecuta a cada render
+  // (dependencia muda de identidade), travando o teste num loop de microtasks.
+  const buscarProdutos = async () => [PRODUTO_PIM];
+  const buscarProdutoPorId = async () => PRODUTO_PIM;
+  const buscarFaixasPreco = async () => FAIXAS;
+  return {
+    useCatalogoPim: () => ({
+      loading: false,
+      error: null,
+      buscarProdutos,
+      buscarProdutoPorId,
+      buscarFaixasPreco,
+    }),
+  };
+});
 vi.mock("@/hooks/usePersonalizacoesDoProduto", () => ({
   rotuloPersonalizacao: (p: {
     service_code: string | null;
@@ -205,11 +213,59 @@ describe("Step2Specifications - personalizacao vem do PIM", () => {
 
     expect(updateField).toHaveBeenCalledWith("produto", "Caneca Porcelana");
     expect(updateField).toHaveBeenCalledWith("valorEstimado", 12.5);
+    expect(updateField).toHaveBeenCalledWith("pimProductId", "g-1");
+    expect(updateField).toHaveBeenCalledWith("pimVariantId", "g-1-v1");
     expect(screen.getByText(/Personalizações disponíveis/)).toBeTruthy();
     expect(screen.getByText("LASER")).toBeTruthy();
     expect(screen.getByText("UV · Tinta")).toBeTruthy();
     // faixa aberta e faixa fechada do laser
     expect(screen.getByText("50+ un.")).toBeTruthy();
     expect(screen.getByText("1–49 un.")).toBeTruthy();
+  });
+
+  it("editar o nome manualmente depois de escolher no catalogo limpa o vinculo PIM", async () => {
+    const updateField = vi.fn();
+    render(
+      <Step2Specifications
+        formData={formBase}
+        errors={{}}
+        updateField={updateField}
+      />,
+    );
+
+    fireEvent.click(document.getElementById("produto")!);
+    const item = await screen.findByText("Caneca Porcelana");
+    fireEvent.click(item);
+    updateField.mockClear();
+
+    fireEvent.change(document.getElementById("produto-manual")!, {
+      target: { value: "Caneca Porcelana (gravação especial)" },
+    });
+
+    expect(updateField).toHaveBeenCalledWith(
+      "produto",
+      "Caneca Porcelana (gravação especial)",
+    );
+    expect(updateField).toHaveBeenCalledWith("pimProductId", "");
+    expect(updateField).toHaveBeenCalledWith("pimVariantId", null);
+  });
+
+  it("digitar texto livre sem nunca ter escolhido produto do catalogo nao limpa nada", () => {
+    const updateField = vi.fn();
+    render(
+      <Step2Specifications
+        formData={formBase}
+        errors={{}}
+        updateField={updateField}
+      />,
+    );
+
+    fireEvent.change(document.getElementById("produto-manual")!, {
+      target: { value: "Brinde qualquer" },
+    });
+
+    expect(updateField).toHaveBeenCalledWith("produto", "Brinde qualquer");
+    expect(updateField).not.toHaveBeenCalledWith("pimProductId", expect.anything());
+    expect(updateField).not.toHaveBeenCalledWith("pimVariantId", expect.anything());
   });
 });

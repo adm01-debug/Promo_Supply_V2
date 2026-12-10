@@ -200,11 +200,24 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
 
   const onProductSelect = (p: PimProdutoCatalogo) => {
     updateField('produto', p.name);
+    updateField('pimProductId', p.pim_product_id);
+    updateField('pimVariantId', p.pim_variant_id ?? null);
     setProdutoSelecionado(p);
     if (p.sale_price != null) {
       updateField('valorEstimado', p.sale_price);
     }
     setOpen(false);
+  };
+
+  // Edicao manual do nome depois de escolher no catalogo quebra o vinculo: o
+  // texto livre digitado pode nao ser mais o produto do PIM que foi selecionado.
+  const onProdutoManualChange = (value: string) => {
+    updateField('produto', value);
+    if (produtoSelecionado) {
+      updateField('pimProductId', '');
+      updateField('pimVariantId', null);
+      setProdutoSelecionado(null);
+    }
   };
 
   return (
@@ -303,8 +316,8 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
           <div className="mt-2">
             <Input 
               id="produto-manual" 
-              value={formData.produto} 
-              onChange={(e) => updateField('produto', e.target.value)}
+              value={formData.produto}
+              onChange={(e) => onProdutoManualChange(e.target.value)}
               placeholder="Ou digite manualmente aqui..." 
               className={cn("text-xs h-8", errors.produto && "border-destructive")} 
             />
