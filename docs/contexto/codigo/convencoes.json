@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(devolucoes): fotos do defeito por item (coluna fotos nunca usada) (#1047)",
-   "fix(aud): fecha etapa-092 (concluida ja deixou de prender orcamento, migration anterior) (#1044)",
-   "fix(aud): fecha etapas 087/090/091 (travas de orcamento e OC ja corrigidas em migrations anteriores) (#1043)",
-   "feat(compras): Disparar RFQ cria o evento de verdade via wizard pre-preenchido (#1032)",
-   "feat(pagamentos): Supply recebe pagamento.efetuado e guarda o comprovante da OC uma vez so (RB-013) (#1028)"
+   "chore(deps): bump sonner from 1.7.4 to 2.0.8 (#968)",
+   "chore(deps): bump date-fns from 3.6.0 to 4.4.0 (#967)",
+   "chore(deps-dev): bump the desenvolvimento group with 5 updates (#966)",
+   "chore(deps): bump the producao-minor-patch group across 1 directory with 37 updates (#1045)",
+   "feat(devolucoes): fotos do defeito por item (coluna fotos nunca usada) (#1047)"
   ]
  },
  "pr_template": null,

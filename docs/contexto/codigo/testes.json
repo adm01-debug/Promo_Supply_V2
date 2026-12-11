@@ -2047,7 +2047,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
    "tipo": "unit",
-   "linhas": 137,
+   "linhas": 142,
    "testa": [
     "src/hooks/useDevolucoes.ts"
    ],
