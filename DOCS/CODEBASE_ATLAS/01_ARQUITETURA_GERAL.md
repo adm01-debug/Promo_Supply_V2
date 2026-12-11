@@ -37,8 +37,8 @@ Sistema de **procurement corporativo multi-tenant** para um grupo empresarial co
 │  └─ exportData (CSV BOM UTF-8), pdfGenerator (jsPDF)         │
 ├──────────────────────────────────────────────────────────────┤
 │  Backend (Supabase)                                          │
-│  ├─ Postgres (123 tabelas em public, RLS 100%)               │
-│  ├─ Edge Functions (32 funções Deno em supabase/functions/*) │
+│  ├─ Postgres (139 tabelas em public, RLS 100%)               │
+│  ├─ Edge Functions (43 funções Deno em supabase/functions/*) │
 │  ├─ Storage buckets (fiscal-documents, comprovantes, …)      │
 │  ├─ Auth (email/password, WebAuthn, SSO, SCIM 2.0)           │
 │  └─ pg_cron (limpeza, scanners, watchdogs)                   │

@@ -1140,3 +1140,48 @@ Continuam abertos por dependerem de decisão do dono ou de credencial externa, e
 | Banco de teste dedicado (`secao-10`) | Custo de infraestrutura. |
 | Sincronização de preços SPOT | Credencial do fornecedor inválida desde 13/11; sem ela a rotina grava zero linhas. |
 | Cota de GitHub Actions | Esgotada na conta gratuita: os jobs ficam `queued` e nenhuma PR fecha com CI verde. A validação local (ESLint, `tsc`, Vitest) está registrada em cada PR. |
+
+### H.4 — Contagens de documentação corrigidas com medição real (11/12/2026)
+
+Os itens `anexo-docs-promessas-03:04_BACKEND_MAP.md:445;01:72` e `anexo-docs-promessas-04:V2:189` apontavam
+números obsoletos no atlas do código. Foram medidos no banco de produção e no repositório:
+
+```sql
+pg_tables (public) = 139 · pg_views (public) = 2 · pg_class RLS = 139/139 · pg_policies = 371
+pg_proc prokind=f (public) = 389 · prosecdef = 171 · pg_constraint contype=f = 281
+```
+
+| Arquivo | Antes | Agora |
+|---|---|---|
+| `DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md:40` | `123 tabelas em public` | `139 tabelas em public` |
+| `DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md:41` | `32 funções Deno` | `43 funções Deno` |
+| `DOCS/CODEBASE_ATLAS/04_BACKEND_MAP.md:3` | `123 tabelas · 206 funções · 281 FKs · 90 SECURITY DEFINER` | `139 tabelas (+2 views) · 389 funções · 281 FKs · 171 SECURITY DEFINER · 371 policies · 43 edges`, com data da medição |
+
+**`src/integrations/supabase/types.ts` não está divergente.** Era outro item deste documento (`secao-11`)
+afirmar divergência em ~50 tabelas. Os tipos foram regerados pelo endpoint oficial de tipos do projeto e
+comparados linha a linha com o arquivo da `main`: **9508 linhas, zero diferenças**. A afirmação está errada e
+o item sai como dívida; regerar/atualizar fica sem efeito prático e o arquivo volta idêntico.
+
+### H.5 — Hook `reference-transaction` consertado (ambiente local)
+
+O hook derrubava **todo** `git fetch`, `git worktree` e a limpeza de branch no merge. Causa medida com
+`GIT_TRACE=1`:
+
+```
+run_command: reference-transaction preparing
+sh: /home/joaquim_ataides/projetos/Promo_Supply_V2/.tools/repo-automation/hooks/reference-transaction:
+    No such file or directory
+fatal: in 'preparing' phase, update aborted by the reference-transaction hook
+```
+
+O `core.hooksPath` estava gravado como caminho **POSIX** absoluto. Quando o git executado é o do Windows, o
+`sh` dele não resolve `/home/...`; o hook sai 127 e o git aborta a transação. Conserto aplicado:
+
+1. `core.hooksPath` passou a ser **relativo** (`.tools/repo-automation/hooks`), que resolve no git do Windows
+   e no git do WSL.
+2. Cada um dos 27 hooks ganhou uma guarda no topo que devolve 0 quando o shell é Windows (`MINGW*`, `MSYS*`,
+   `CYGWIN*`) — a automação é feita por Node sobre caminhos POSIX e não tem como operar do lado Windows.
+
+Verificado: `git fetch origin --prune` no PowerShell, **sem** `-c core.hooksPath=/dev/null`, termina com
+exit 0; no WSL o hook real continua executando (exit 0). Nenhum arquivo versionado mudou — é configuração e
+hooks locais.
