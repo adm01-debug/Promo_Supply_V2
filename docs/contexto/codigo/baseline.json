@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "71762eb70c8d9c27975a95a78c386f81f2e458af",
+  "commit": "499c406f9690ac19c9e1bd6e81f33ffce64e32c4",
   "branch": "main",
-  "data_commit": "2026-12-11T14:30:37-03:00",
+  "data_commit": "2026-12-11T18:59:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "499c406",
+    "data": "2026-12-11",
+    "assunto": "feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)"
+   },
    {
     "sha": "71762eb",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "18f52c2",
     "data": "2026-12-11",
     "assunto": "fix(layout): religa o botao Reiniciar tour do header ao sistema real de tours (#1031)"
-   },
-   {
-    "sha": "fc8d48d",
-    "data": "2026-12-10",
-    "assunto": "fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)"
    }
   ],
   "arquivos_mudados_7d": 705,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 469
+    "mudancas": 466
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -210,7 +210,15 @@
     "mudancas": 15
    },
    {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/pendencias/_indice.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
@@ -222,15 +230,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "package.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "deploy_edge_functions_promo_supply.sh",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/compras/PriceComparator.tsx",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/contratos/Contratos.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/routes/AppRoutes.tsx",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -305,7 +305,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "dependabot[bot]",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2122,
-  "arquivos_codigo": 1325,
-  "linhas_codigo": 243684,
+  "arquivos_total": 2125,
+  "arquivos_codigo": 1326,
+  "linhas_codigo": 244124,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -332,10 +332,10 @@
   "modulos": 91,
   "componentes": 364,
   "hooks": 109,
-  "edge_functions": 46,
-  "tabelas": 148,
-  "migrations": 493,
-  "cron_jobs": 92,
+  "edge_functions": 47,
+  "tabelas": 149,
+  "migrations": 495,
+  "cron_jobs": 93,
   "testes": 550,
   "workflows": 16,
   "scripts": 55,
@@ -460,7 +460,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 9595
+   "linhas": 9674
   },
   "src/lib": {
    "arquivos": 102,
@@ -503,8 +503,8 @@
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 171,
-   "linhas": 25660
+   "arquivos": 172,
+   "linhas": 26021
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -570,7 +570,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9536
+   "linhas": 9615
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -783,6 +783,7 @@
    "pedido_itens",
    "pedidos",
    "penalty_escalation_config",
+   "produto_personalizacoes",
    "produtos",
    "profiles",
    "receiving_checklists",

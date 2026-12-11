@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `71762eb70c` · branch `main` · 2026-12-11 17:45 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `499c406f96` · branch `main` · 2026-12-11 22:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -92,7 +92,8 @@
 | `penalty_escalation_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `produto_fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `produtos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
+| `produto_personalizacoes` | Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4. | 25 colunas | migration |
+| `produtos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `punchout_catalogs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `punchout_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -503,7 +504,7 @@
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 166/170 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 166/171 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

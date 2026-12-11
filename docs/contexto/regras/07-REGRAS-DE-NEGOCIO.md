@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `71762eb70c` · branch `main` · 2026-12-11 17:45 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `499c406f96` · branch `main` · 2026-12-11 22:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -289,6 +289,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `signature_records` | tenant_isolation_signature_records | ALL | public | restrictive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | `signature_requests` | assinatura_leitura_autenticada_requests | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `signature_records` | assinatura_leitura_registros | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
+| `produto_personalizacoes` | Authenticated users can view personalizacoes | SELECT | authenticated | permissive | `auth.uid() IS NOT NULL` |  |
 | `notifications` | tenant_isolation_notifications | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `category_strategies` | tenant_isolation | ALL | authenticated | permissive | `organization_id = public.get_my_organization()` |  |
 | `sso_configurations` | SSO configurations isolated by tenant | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
@@ -566,6 +567,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `produtos` | `tenant_id` | obrigatório; FK → tenants.id |
 | `produtos` | `tipo_produto` | default 'fabricado' |
 | `produtos` | `lead_time_dias` | default 0 |
+| `produtos` | `origem` | default 'manual' |
+| `produtos` | `(tabela)` | constraint produtos_origem_check CHECK (origem IN ('gifts', 'manual')) |
 | `pedidos` | `id` | PK; default gen_random_uuid() |
 | `pedidos` | `numero` | obrigatório; único |
 | `pedidos` | `fornecedor_id` | obrigatório; FK → fornecedores.id |
@@ -664,9 +667,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webauthn_challenges` | `id` | PK; default gen_random_uuid() |
 | `webauthn_challenges` | `user_id` | FK → users.id ON DELETE CASCADE |
 | `webauthn_challenges` | `challenge` | obrigatório |
-| `webauthn_challenges` | `type` | obrigatório |
-| `webauthn_challenges` | `expires_at` | obrigatório |
-| … +1061 linhas — lista completa em `context.json` | | |
+| … +1072 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -840,6 +841,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `aplicar_espelho_singu_fornecedores` | organization_id e tenant_id sao obrigatorios | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql` |
 | `aplicar_espelho_singu_fornecedores` | p_lote precisa ser um array json | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql` |
 | `fornecedores_recusa_cadastro_manual` | Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo. | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql` |
+| `aplicar_espelho_gifts_produtos` | organization_id obrigatorio | `supabase/migrations/20261206300000_produtos_espelho_gifts.sql` |
 | `guard_pagamento_supply_so_pede` | Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `guard_pagamento_supply_so_pede` | % | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `guard_pagamento_supply_so_pede` | Parcela % já pedida ao Financeiro: só o Financeiro altera. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
@@ -1551,6 +1553,7 @@ _nenhum item encontrado_
 | `v_system_health_overview` | `SELECT alert_type, severity, count(*) AS total_open, count(*) FILTER (WHERE created_at > now() - interval '24h') AS last_24h, count(*) FILTER (WHERE created_at > now() - interval '1h') AS last_1h, min(created_at) AS oldest_open, max(created_at) AS most_recent FROM public.system_alerts WHERE resolved …` |
 | `mv_dashboard_kpis` | `SELECT p.tenant_id, date_trunc('day', p.created_at)::date AS dia, COUNT(*)::bigint AS total_pedidos, COALESCE(SUM(p.valor_total), 0)::numeric AS valor_total, COALESCE(AVG(p.valor_total), 0)::numeric AS ticket_medio, COUNT(DISTINCT p.fornecedor_id)::bigint AS fornecedores_unicos, COUNT(*) FILTER (WHE …` |
 | `v_fornecedores_ativos` | `SELECT f.id, f.codigo, f.razao_social, f.nome_fantasia, f.cnpj, f.email, f.telefone, f.endereco, f.cidade, f.estado, f.cep, f.website, f.segmento, f.tipo, f.avaliacao, f.prazo_medio_entrega, f.origem, f.singu_company_id, f.singu_sincronizado_em, f.organization_id, f.tenant_id FROM public.fornecedore …` |
+| `v_produtos_ativos` | `SELECT p.id, p.organization_id, p.codigo, p.nome, p.descricao, p.unidade, p.categoria_id, c.nome AS categoria_nome, p.preco_medio, p.preco_referencia, p.ultimo_preco, p.estoque_minimo, p.codigo_unspsc, p.codigo_cnae, p.codigo_ncm, p.imagem_url, p.tags, p.fornecedor_preferencial_id, p.ativo, p.gifts_ …` |
 | `supplier_compliance_summary` | `select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesc …` |
 
 ### G.3 Funções de cálculo/decisão no código
@@ -2355,6 +2358,9 @@ _nenhum item encontrado_
 | `PAGINA_SINGU` | `500` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `LOTE_ESCRITA` | `200` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `MAX_PAGINAS` | `20` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
+| `PAGINA_GIFTS` | `500` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
+| `LOTE_ESCRITA` | `100` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
+| `MAX_PAGINAS` | `60` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
 | `LANG` | `"PT"` | `supabase/functions/spot-api/index.ts` |
 | `REQUEST_TIMEOUT_MS` | `120_000` | `supabase/functions/spot-api/index.ts` |
 | `UPSERT_BATCH` | `500` | `supabase/functions/spot-api/index.ts` |
@@ -2654,6 +2660,7 @@ _nenhum item encontrado_
 | `v_dedup_window interval := interval '24 hours';` | `supabase/migrations/20261206240000_scan_sem_pk_volta_a_poder_gravar.sql` |
 | `AND a.created_at > now() - interval '7 days'` | `supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql` |
 | `and s.created_at < now() - interval '24 hours'` | `supabase/migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql` |
+| `AND pp.sincronizado_em < now() - interval '1 minute';` | `supabase/migrations/20261206300000_produtos_espelho_gifts.sql` |
 | `VALUES ('203.0.113.8', 'Auto-blocked: Too many failed login attempts', now() + interval '1 hour', NULL)` | `supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql` |
 | `AND created_at > now() - interval '15 minutes'` | `supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql` |
 | `DELETE FROM public.temp_file_snapshots WHERE captured_at < v_now - interval '24 hours';` | `supabase/migrations/20261207300000_scan_locks_e_temp_file_gravam_alerta.sql` |
@@ -2671,8 +2678,7 @@ _nenhum item encontrado_
 | `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `DELETE FROM public.geo_access_logs WHERE created_at < now() - interval '180 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| `DELETE FROM public.login_attempts WHERE created_at < now() - interval '180 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| … +38 linhas — lista completa em `context.json` | |
+| … +39 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -3079,7 +3085,7 @@ _nenhum item encontrado_
 | Não foi possível conferir o uso da categoria. Exclusão cancelada. | `src/hooks/useCategorias.ts` |
 | Não foi possível criar a categoria:  | `src/hooks/useCategorias.ts` |
 | Não foi possível excluir a categoria. Se ela já foi usada, arquive em vez de excluir. | `src/hooks/useCategorias.ts` |
-| … +476 linhas — lista completa em `context.json` | |
+| … +478 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

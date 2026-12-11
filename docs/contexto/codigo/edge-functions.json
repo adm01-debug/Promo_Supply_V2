@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 46,
+ "total": 47,
  "verify_jwt_false": [
   "dependency-health",
   "eventos-inbox",
@@ -10,6 +10,7 @@
   "receive-os-sync",
   "scim-v2",
   "sincronizar-cadastros-singu",
+  "sincronizar-produtos-gifts",
   "spot-api",
   "webauthn-authenticate"
  ],
@@ -1381,6 +1382,44 @@
    "chama_edges": [
     "external-data"
    ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "http.ts",
+    "logger.ts",
+    "security.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "sincronizar-produtos-gifts",
+   "entrada": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+   "arquivos": 1,
+   "linhas": 361,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "audit_logs"
+   ],
+   "rpcs": [
+    "aplicar_espelho_gifts_produtos",
+    "ler_segredos_gifts"
+   ],
+   "env": [
+    "GIFTS_SERVICE_KEY",
+    "GIFTS_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "SYNC_CRON_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
     "http.ts",

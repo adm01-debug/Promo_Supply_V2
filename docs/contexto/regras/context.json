@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "71762eb70c8d9c27975a95a78c386f81f2e458af",
+  "sha": "499c406f9690ac19c9e1bd6e81f33ffce64e32c4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-11 17:45 UTC",
-  "files_total": 2123,
-  "code_files": 1937,
-  "code_lines": 305605,
+  "generated_at": "2026-12-11 22:00 UTC",
+  "files_total": 2126,
+  "code_files": 1940,
+  "code_lines": 306522,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "69b02b0227c8fe78",
+ "facts_hash": "724125d783d74b29",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,8 +285,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 653,
-   ".sql": 611,
+   ".ts": 654,
+   ".sql": 613,
    ".tsx": 591,
    ".mjs": 74,
    ".py": 5,
@@ -302,7 +302,8 @@
     "receive-os-sync",
     "eventos-inbox",
     "spot-api",
-    "sincronizar-cadastros-singu"
+    "sincronizar-cadastros-singu",
+    "sincronizar-produtos-gifts"
    ],
    "auth": {}
   },
@@ -2353,9 +2354,32 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260517123005_23dd31d1-6cda-4234-9f92-7307db517b26.sql"
+     },
+     {
+      "name": "gifts_product_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "gifts_sincronizado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text NOT NULL DEFAULT 'manual'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint produtos_origem_check CHECK (origem IN ('gifts', 'manual'))"
+    ],
     "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql",
     "comment": "",
     "origin": "migration"
@@ -12597,6 +12621,189 @@
     "comment": "",
     "origin": "migration"
    },
+   "produto_personalizacoes": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid REFERENCES public.organizations(id) ON DELETE CASCADE",
+      "fk": "organizations.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "produto_id",
+      "type": "uuid NOT NULL REFERENCES public.produtos(id) ON DELETE CASCADE",
+      "fk": "produtos.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "gifts_technique_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "tecnica_codigo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "tecnica_nome",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "preco_base",
+      "type": "numeric(12,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "preco_por_cor",
+      "type": "numeric(12,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "preco_por_posicao",
+      "type": "numeric(12,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "preco_por_unidade",
+      "type": "numeric(12,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "max_cores",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "max_area",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "posicoes_disponiveis",
+      "type": "jsonb DEFAULT '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "prazo_producao_dias",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "recomendada",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "sincronizado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+     },
+     {
+      "name": "area_gravacao_cm2",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "base_price",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "max_colors",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "price_per_color",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "price_per_position",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "price_per_unit",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "production_days",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+    "comment": "Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4.",
+    "origin": "migration"
+   },
    "telemetry_logs_202605": {
     "columns": [],
     "constraints": [
@@ -17697,6 +17904,16 @@
     "src": "supabase/migrations/20261205210000_assinatura_digital_persistida.sql"
    },
    {
+    "name": "Authenticated users can view personalizacoes",
+    "table": "produto_personalizacoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() IS NOT NULL",
+    "check": "",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
     "name": "tenant_isolation_notifications",
     "table": "notifications",
     "cmd": "ALL",
@@ -22109,6 +22326,59 @@
      "pg_constraint",
      "pg_namespace",
      "unnest"
+    ]
+   },
+   "aplicar_espelho_gifts_produtos": {
+    "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_item jsonb; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR (v_item->>'codigo') IS NULL THEN CONTINUE; END IF; v_existia := EXISTS ( SELECT 1 FROM public.produtos WHERE organization_id = p_organization_id AND gifts_product_id = (v_item->>'gifts_product_id')::uuid ); INSERT INTO public.produtos ( organization_id, codigo, nome, desc …",
+    "raises": [
+     "organization_id obrigatorio"
+    ],
+    "tables": [
+     "SET",
+     "false",
+     "jsonb_array_elements",
+     "produto_personalizacoes",
+     "produtos",
+     "v_produto_id"
+    ]
+   },
+   "ler_segredos_gifts": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_url text; v_key text; BEGIN SELECT decrypted_secret INTO v_url FROM vault.decrypted_secrets WHERE name = 'gifts_url' LIMIT 1; SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'gifts_service_key' LIMIT 1; RETURN jsonb_build_object( 'gifts_url', nullif(v_url, ''), 'gifts_service_key', nullif(v_key, '') ); END;",
+    "raises": [],
+    "tables": [
+     "v_key",
+     "v_url",
+     "vault"
+    ]
+   },
+   "_invoke_sincronizar_produtos_gifts": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_req_id bigint; v_org uuid; v_key text; v_auth text; v_headers jsonb; v_body jsonb; BEGIN SELECT organization_id INTO v_org FROM public.tenants WHERE organization_id IS NOT NULL ORDER BY created_at LIMIT 1; IF v_org IS NULL THEN RAISE WARNING 'nenhum tenant com organizacao: sincronizacao do Gifts nao disparada'; RETURN NULL; END IF; SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'sync_cron_key' LIMIT 1; SELECT decrypted_secret INTO v_auth FROM vault.decrypted_secrets WHERE name = 'edge_invoke_service_key' LIMIT 1; IF v_auth IS NULL OR v_auth = '' THEN RAISE WARNING 'edge_invoke_service_key ausente no Vault; sincronizacao do Gifts nao chamada'; RETURN NU …",
+    "raises": [],
+    "tables": [
+     "tenants",
+     "v_auth",
+     "v_key",
+     "v_org",
+     "v_req_id",
+     "vault"
     ]
    },
    "guard_pagamento_supply_so_pede": {
@@ -26665,6 +26935,30 @@
     "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
    },
    {
+    "name": "uq_produtos_organization_gifts",
+    "table": "produtos",
+    "columns": "organization_id, gifts_product_id",
+    "unique": true,
+    "where": "WHERE gifts_product_id IS NOT NULL",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "name": "uq_produto_personalizacoes_tecnica",
+    "table": "produto_personalizacoes",
+    "columns": "produto_id, gifts_technique_id",
+    "unique": true,
+    "where": "WHERE gifts_technique_id IS NOT NULL",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "name": "idx_produto_personalizacoes_produto",
+    "table": "produto_personalizacoes",
+    "columns": "produto_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
     "name": "uq_pagamentos_pedido_parcela",
     "table": "pagamentos",
     "columns": "pedido_id, parcela",
@@ -27404,6 +27698,10 @@
     "body": "SELECT f.id, f.codigo, f.razao_social, f.nome_fantasia, f.cnpj, f.email, f.telefone, f.endereco, f.cidade, f.estado, f.cep, f.website, f.segmento, f.tipo, f.avaliacao, f.prazo_medio_entrega, f.origem, f.singu_company_id, f.singu_sincronizado_em, f.organization_id, f.tenant_id FROM public.fornecedores f WHERE f.status = 'ativo'",
     "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
    },
+   "v_produtos_ativos": {
+    "body": "SELECT p.id, p.organization_id, p.codigo, p.nome, p.descricao, p.unidade, p.categoria_id, c.nome AS categoria_nome, p.preco_medio, p.preco_referencia, p.ultimo_preco, p.estoque_minimo, p.codigo_unspsc, p.codigo_cnae, p.codigo_ncm, p.imagem_url, p.tags, p.fornecedor_preferencial_id, p.ativo, p.gifts_product_id, p.origem, p.gifts_sincronizado_em, p.created_at, p.updated_at FROM public.produtos p LEFT JOIN public.categorias c ON c.id = p.categoria_id WHERE p.ativo IS DISTINCT FROM false",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
     "src": "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql"
@@ -27867,6 +28165,8 @@
    "supabase/migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
    "supabase/migrations/20261206280000_dlq_de_aprovacao_no_banco.sql",
    "supabase/migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql",
+   "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+   "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
    "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
    "supabase/migrations/20261207030000_approval_workflows_escrita_por_papel.sql",
    "supabase/migrations/20261207040000_trava_orcamento_no_update.sql",
@@ -28137,6 +28437,7 @@
    "xbz_api_cache": "enabled",
    "signature_requests": "enabled",
    "signature_records": "enabled",
+   "produto_personalizacoes": "enabled",
    "spot_produtos": "enabled",
    "spot_skus": "enabled",
    "spot_customization_options": "enabled",
@@ -33060,6 +33361,78 @@
     "src": "supabase/migrations/20261206280000_dlq_de_aprovacao_no_banco.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "produto_personalizacoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "produto_personalizacoes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "v_produtos_ativos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ler_segredos_gifts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ler_segredos_gifts",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_invoke_sincronizar_produtos_gifts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_sincronizar_produtos_gifts",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "registrar_pedido_pagamento",
@@ -34236,6 +34609,11 @@
     "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
    },
    {
+    "function": "aplicar_espelho_gifts_produtos",
+    "msg": "organization_id obrigatorio",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
     "function": "guard_pagamento_supply_so_pede",
     "msg": "Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
@@ -34611,6 +34989,9 @@
    "table:workflow_dlq": "Dead-letter queue das operacoes de aprovacao que falharam na API. Substitui o localStorage do hook useWorkflowDLQ para a pendencia sobreviver ao navegador.",
    "column:workflow_dlq.erro": "Mensagem da ultima falha, mostrada no WorkflowDLQPanel.",
    "column:workflow_dlq.status": "pendente = aguardando retry; descartada = alguem decidiu nao reprocessar (fica no historico).",
+   "column:produtos.gifts_product_id": "products.id no Promo Gifts V4. Preenchido pela rotina de espelho; NULL = produto avulso criado no Supply.",
+   "column:produtos.origem": "gifts = copia mantida pela rotina; manual = produto avulso criado no Supply.",
+   "table:produto_personalizacoes": "Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4.",
    "column:pagamentos.gatilho": "RB-008: quando a parcela pode ser paga. entrada | triagem_aprovada (saldo do fabricado, DD-48) | recebimento_conferido (liso) | coleta_liberada (gravacao externa).",
    "column:pagamentos.idempotency_key": "RB-008: <pedido_id>:<parcela>. Preenchida = parcela ja pedida ao Finance; so o Finance (service_role) altera.",
    "table:fk_tenant_zero_movidas": "Trilha das linhas reatribuidas do tenant zero para o unico tenant real em 20261208200000. Leitura so por service_role; existe para permitir a reversao exata.",
@@ -35937,6 +36318,36 @@
      "Singu external-data ${res.status}: ${detalhe.slice(0, 300)}",
      "Singu external-data: ${corpo.error}",
      "aplicar_espelho_singu_fornecedores: ${error.message}"
+    ],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "sincronizar-produtos-gifts",
+    "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "audit_logs",
+     "telemetry_logs",
+     "user_tenants"
+    ],
+    "env": [
+     "GIFTS_SERVICE_KEY",
+     "GIFTS_SUPABASE_URL",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL",
+     "SYNC_CRON_KEY"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [
+     "Gifts ${recurso} ${res.status}: ${detalhe.slice(0, 300)}",
+     "aplicar_espelho_gifts_produtos: ${error.message}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -39529,7 +39940,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 9595,
+   "lines": 9674,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -40138,8 +40549,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 171,
-   "lines": 25660,
+   "files": 172,
+   "lines": 26021,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -40333,8 +40744,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 493,
-   "lines": 51976,
+   "files": 495,
+   "lines": 52453,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40749,6 +41160,7 @@
      "supabase/functions/admin-usuarios/index.ts",
      "supabase/functions/dependency-health/audit.ts",
      "supabase/functions/sincronizar-cadastros-singu/index.ts",
+     "supabase/functions/sincronizar-produtos-gifts/index.ts",
      "tests-rls/rls-isolation.test.ts"
     ],
     "select": [
@@ -43464,6 +43876,12 @@
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/bump-toolchain.mjs"
    ],
+   "GIFTS_SERVICE_KEY": [
+    "supabase/functions/sincronizar-produtos-gifts/index.ts"
+   ],
+   "GIFTS_SUPABASE_URL": [
+    "supabase/functions/sincronizar-produtos-gifts/index.ts"
+   ],
    "GITHUB_API_URL": [
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/bump-toolchain.mjs"
@@ -43768,6 +44186,7 @@
     "supabase/functions/security-event/index.ts",
     "supabase/functions/send-push-notification/index.ts",
     "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "supabase/functions/sincronizar-produtos-gifts/index.ts",
     "supabase/functions/spot-api/index.ts",
     "supabase/functions/spot-proxy/index.ts",
     "supabase/functions/system-simulation/index.ts",
@@ -43827,6 +44246,7 @@
     "supabase/functions/security-event/index.ts",
     "supabase/functions/send-push-notification/index.ts",
     "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "supabase/functions/sincronizar-produtos-gifts/index.ts",
     "supabase/functions/spot-api/index.ts",
     "supabase/functions/spot-proxy/index.ts",
     "supabase/functions/system-simulation/index.ts",
@@ -43838,7 +44258,8 @@
     "supabase/functions/workflow-engine/index.ts"
    ],
    "SYNC_CRON_KEY": [
-    "supabase/functions/sincronizar-cadastros-singu/index.ts"
+    "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "supabase/functions/sincronizar-produtos-gifts/index.ts"
    ],
    "TYPES_SYNC_TSCONFIG": [
     "scripts/types-sync/typecheck-ratchet.mjs"
@@ -43925,6 +44346,9 @@
    ],
    "anexar_arquivo_comprovante": [
     "supabase/functions/eventos-inbox/index.ts"
+   ],
+   "aplicar_espelho_gifts_produtos": [
+    "supabase/functions/sincronizar-produtos-gifts/index.ts"
    ],
    "aplicar_espelho_singu_fornecedores": [
     "supabase/functions/sincronizar-cadastros-singu/index.ts"
@@ -44090,6 +44514,9 @@
    ],
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "ler_segredos_gifts": [
+    "supabase/functions/sincronizar-produtos-gifts/index.ts"
    ],
    "ler_segredos_singu": [
     "supabase/functions/sincronizar-cadastros-singu/index.ts"
@@ -44505,7 +44932,8 @@
     "licitacao_lances"
    ],
    "organizations": [
-    "user_organizations"
+    "user_organizations",
+    "produto_personalizacoes"
    ],
    "categorias": [
     "category_strategies",
@@ -44568,7 +44996,8 @@
    "produtos": [
     "estoque",
     "estoque_movimentacoes",
-    "produto_fornecedores"
+    "produto_fornecedores",
+    "produto_personalizacoes"
    ],
    "estoque": [
     "estoque_movimentacoes"
@@ -44648,6 +45077,7 @@
    "historico_compras",
    "objects",
    "organizations",
+   "produto_personalizacoes",
    "saved_filters",
    "sourcing_pipeline",
    "sourcing_response_answers",
@@ -48249,6 +48679,14 @@
     "msg": "aplicar_espelho_singu_fornecedores: ${error.message}"
    },
    {
+    "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "msg": "Gifts ${recurso} ${res.status}: ${detalhe.slice(0, 300)}"
+   },
+   {
+    "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "msg": "aplicar_espelho_gifts_produtos: ${error.message}"
+   },
+   {
     "file": "supabase/functions/spot-api/index.ts",
     "msg": "SPOT HTTP ${res.status}"
    },
@@ -51521,6 +51959,16 @@
     "table": "produtos",
     "column": "lead_time_dias",
     "rule": "default 0"
+   },
+   {
+    "table": "produtos",
+    "column": "origem",
+    "rule": "default 'manual'"
+   },
+   {
+    "table": "produtos",
+    "column": "(tabela)",
+    "rule": "constraint produtos_origem_check CHECK (origem IN ('gifts', 'manual'))"
    },
    {
     "table": "pedidos",
@@ -56333,6 +56781,51 @@
     "rule": "CONSTRAINT signature_records_um_por_pedido UNIQUE (request_id)"
    },
    {
+    "table": "produto_personalizacoes",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "produto_personalizacoes",
+    "column": "organization_id",
+    "rule": "FK → organizations.id ON DELETE CASCADE"
+   },
+   {
+    "table": "produto_personalizacoes",
+    "column": "produto_id",
+    "rule": "obrigatório; FK → produtos.id ON DELETE CASCADE"
+   },
+   {
+    "table": "produto_personalizacoes",
+    "column": "tecnica_nome",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "produto_personalizacoes",
+    "column": "posicoes_disponiveis",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "produto_personalizacoes",
+    "column": "recomendada",
+    "rule": "default false"
+   },
+   {
+    "table": "produto_personalizacoes",
+    "column": "sincronizado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "produto_personalizacoes",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "produto_personalizacoes",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
     "table": "telemetry_logs_202605",
     "column": "(tabela)",
     "rule": "LIKE public.telemetry_logs INCLUDING ALL"
@@ -58388,6 +58881,21 @@
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "name": "MAX_PAGINAS",
     "value": "20"
+   },
+   {
+    "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "name": "PAGINA_GIFTS",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "name": "LOTE_ESCRITA",
+    "value": "100"
+   },
+   {
+    "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "name": "MAX_PAGINAS",
+    "value": "60"
    },
    {
     "file": "supabase/functions/spot-api/index.ts",
@@ -67817,6 +68325,10 @@
    {
     "file": "supabase/migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql",
     "line": "and s.created_at < now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+    "line": "AND pp.sincronizado_em < now() - interval '1 minute';"
    },
    {
     "file": "supabase/migrations/20261207230000_bloqueio_ip_barra_login.sql",
@@ -92477,6 +92989,16 @@
     "src": "supabase/migrations/20261205210000_assinatura_digital_persistida.sql"
    },
    {
+    "name": "Authenticated users can view personalizacoes",
+    "table": "produto_personalizacoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() IS NOT NULL",
+    "check": "",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
     "name": "tenant_isolation_notifications",
     "table": "notifications",
     "cmd": "ALL",
@@ -96891,6 +97413,59 @@
      "unnest"
     ]
    },
+   "aplicar_espelho_gifts_produtos": {
+    "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_item jsonb; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR (v_item->>'codigo') IS NULL THEN CONTINUE; END IF; v_existia := EXISTS ( SELECT 1 FROM public.produtos WHERE organization_id = p_organization_id AND gifts_product_id = (v_item->>'gifts_product_id')::uuid ); INSERT INTO public.produtos ( organization_id, codigo, nome, desc …",
+    "raises": [
+     "organization_id obrigatorio"
+    ],
+    "tables": [
+     "SET",
+     "false",
+     "jsonb_array_elements",
+     "produto_personalizacoes",
+     "produtos",
+     "v_produto_id"
+    ]
+   },
+   "ler_segredos_gifts": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_url text; v_key text; BEGIN SELECT decrypted_secret INTO v_url FROM vault.decrypted_secrets WHERE name = 'gifts_url' LIMIT 1; SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'gifts_service_key' LIMIT 1; RETURN jsonb_build_object( 'gifts_url', nullif(v_url, ''), 'gifts_service_key', nullif(v_key, '') ); END;",
+    "raises": [],
+    "tables": [
+     "v_key",
+     "v_url",
+     "vault"
+    ]
+   },
+   "_invoke_sincronizar_produtos_gifts": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_req_id bigint; v_org uuid; v_key text; v_auth text; v_headers jsonb; v_body jsonb; BEGIN SELECT organization_id INTO v_org FROM public.tenants WHERE organization_id IS NOT NULL ORDER BY created_at LIMIT 1; IF v_org IS NULL THEN RAISE WARNING 'nenhum tenant com organizacao: sincronizacao do Gifts nao disparada'; RETURN NULL; END IF; SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'sync_cron_key' LIMIT 1; SELECT decrypted_secret INTO v_auth FROM vault.decrypted_secrets WHERE name = 'edge_invoke_service_key' LIMIT 1; IF v_auth IS NULL OR v_auth = '' THEN RAISE WARNING 'edge_invoke_service_key ausente no Vault; sincronizacao do Gifts nao chamada'; RETURN NU …",
+    "raises": [],
+    "tables": [
+     "tenants",
+     "v_auth",
+     "v_key",
+     "v_org",
+     "v_req_id",
+     "vault"
+    ]
+   },
    "guard_pagamento_supply_so_pede": {
     "args": "",
     "returns": "trigger",
@@ -98147,6 +98722,11 @@
     "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
    },
    {
+    "function": "aplicar_espelho_gifts_produtos",
+    "msg": "organization_id obrigatorio",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
     "function": "guard_pagamento_supply_so_pede",
     "msg": "Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
@@ -98401,6 +98981,10 @@
    "v_fornecedores_ativos": {
     "body": "SELECT f.id, f.codigo, f.razao_social, f.nome_fantasia, f.cnpj, f.email, f.telefone, f.endereco, f.cidade, f.estado, f.cep, f.website, f.segmento, f.tipo, f.avaliacao, f.prazo_medio_entrega, f.origem, f.singu_company_id, f.singu_sincronizado_em, f.organization_id, f.tenant_id FROM public.fornecedores f WHERE f.status = 'ativo'",
     "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   "v_produtos_ativos": {
+    "body": "SELECT p.id, p.organization_id, p.codigo, p.nome, p.descricao, p.unidade, p.categoria_id, c.nome AS categoria_nome, p.preco_medio, p.preco_referencia, p.ultimo_preco, p.estoque_minimo, p.codigo_unspsc, p.codigo_cnae, p.codigo_ncm, p.imagem_url, p.tags, p.fornecedor_preferencial_id, p.ativo, p.gifts_product_id, p.origem, p.gifts_sincronizado_em, p.created_at, p.updated_at FROM public.produtos p LEFT JOIN public.categorias c ON c.id = p.categoria_id WHERE p.ativo IS DISTINCT FROM false",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
    },
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
@@ -102264,6 +102848,15 @@
      "authenticated: public.tenant_in_my_group(tenant_id) AND (public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coor"
     ]
    },
+   "produto_personalizacoes": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: auth.uid() IS NOT NULL"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "produtos": {
     "rls": "enabled",
     "SELECT": [
@@ -103501,6 +104094,7 @@
    "supabase/functions/security-event/index.ts",
    "supabase/functions/send-push-notification/index.ts",
    "supabase/functions/sincronizar-cadastros-singu/index.ts",
+   "supabase/functions/sincronizar-produtos-gifts/index.ts",
    "supabase/functions/spot-api/index.ts",
    "supabase/functions/spot-proxy/index.ts",
    "supabase/functions/system-simulation/index.ts",
@@ -103513,6 +104107,7 @@
   ],
   "security_definer_fns": [
    "_invoke_edge_function",
+   "_invoke_sincronizar_produtos_gifts",
    "_invoke_sincronizar_singu",
    "_invoke_spot_sync",
    "_invoke_xbz_sync",
@@ -103522,6 +104117,7 @@
    "alerts_mttr_by_type",
    "alerts_noisy_scanners",
    "alerts_severity_timeseries",
+   "aplicar_espelho_gifts_produtos",
    "aplicar_espelho_singu_fornecedores",
    "apply_lgpd_retention",
    "archive_audit_logs_older_than",
@@ -103608,6 +104204,7 @@
    "is_ip_blocked",
    "is_ip_whitelisted",
    "is_supplier",
+   "ler_segredos_gifts",
    "ler_segredos_singu",
    "log_audit_event",
    "log_budget_changes",
@@ -103701,7 +104298,8 @@
    "receive-os-sync",
    "eventos-inbox",
    "spot-api",
-   "sincronizar-cadastros-singu"
+   "sincronizar-cadastros-singu",
+   "sincronizar-produtos-gifts"
   ],
   "auth_config": {},
   "grants": [
@@ -108610,6 +109208,78 @@
     "src": "supabase/migrations/20261206280000_dlq_de_aprovacao_no_banco.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "produto_personalizacoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "produto_personalizacoes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "v_produtos_ativos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ler_segredos_gifts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ler_segredos_gifts",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_invoke_sincronizar_produtos_gifts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_sincronizar_produtos_gifts",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "registrar_pedido_pagamento",
@@ -110879,6 +111549,10 @@
     "created_at"
    ],
    "zz_prova_sem_pk_20261206": [],
+   "produto_personalizacoes": [
+    "created_at",
+    "updated_at"
+   ],
    "telemetry_logs_202605": [],
    "telemetry_logs_202606": [],
    "telemetry_logs_202607": [],
@@ -111403,6 +112077,41 @@
     "xbz_pedido_status_history",
     "valor_novo",
     "TEXT"
+   ],
+   [
+    "produto_personalizacoes",
+    "preco_base",
+    "numeric(12,2)"
+   ],
+   [
+    "produto_personalizacoes",
+    "preco_por_cor",
+    "numeric(12,2)"
+   ],
+   [
+    "produto_personalizacoes",
+    "preco_por_posicao",
+    "numeric(12,2)"
+   ],
+   [
+    "produto_personalizacoes",
+    "preco_por_unidade",
+    "numeric(12,2)"
+   ],
+   [
+    "produto_personalizacoes",
+    "price_per_color",
+    "number"
+   ],
+   [
+    "produto_personalizacoes",
+    "price_per_position",
+    "number"
+   ],
+   [
+    "produto_personalizacoes",
+    "price_per_unit",
+    "number"
    ],
    [
     "spot_skus",
@@ -112693,7 +113402,7 @@
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "166/170 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …",
+   "166/171 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -132601,7 +133310,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9536,
+   "lines": 9615,
    "exports": [
     "type Json",
     "type Database",
@@ -151042,6 +151751,46 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/sincronizar-produtos-gifts/index.ts": {
+   "path": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+   "lines": 361,
+   "tables": [
+    {
+     "table": "audit_logs",
+     "op": "insert"
+    }
+   ],
+   "rpc": [
+    "aplicar_espelho_gifts_produtos",
+    "ler_segredos_gifts"
+   ],
+   "env": [
+    "GIFTS_SERVICE_KEY",
+    "GIFTS_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "SYNC_CRON_KEY"
+   ],
+   "errors": [
+    "Gifts ${recurso} ${res.status}: ${detalhe.slice(0, 300)}",
+    "aplicar_espelho_gifts_produtos: ${error.message}"
+   ],
+   "params": [
+    {
+     "name": "PAGINA_GIFTS",
+     "value": "500"
+    },
+    {
+     "name": "LOTE_ESCRITA",
+     "value": "100"
+    },
+    {
+     "name": "MAX_PAGINAS",
+     "value": "60"
+    }
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/spot-api/index.ts": {
    "path": "supabase/functions/spot-api/index.ts",
    "lines": 598,
@@ -154476,6 +155225,17 @@
     "and s.created_at < now() - interval '24 hours'"
    ]
   },
+  "supabase/migrations/20261206300000_produtos_espelho_gifts.sql": {
+   "path": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+   "lines": 346,
+   "temporal": [
+    "AND pp.sincronizado_em < now() - interval '1 minute';"
+   ]
+  },
+  "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql": {
+   "path": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
+   "lines": 131
+  },
   "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql": {
    "path": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
    "lines": 469,
@@ -155442,10 +156202,27 @@
   }
  },
  "git": {
-  "sha": "71762eb70c8d9c27975a95a78c386f81f2e458af",
+  "sha": "499c406f9690ac19c9e1bd6e81f33ffce64e32c4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "499c406",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)",
+    "files": [
+     "AGENTS.md",
+     "deploy_edge_functions_promo_supply.sh",
+     "docs/agentes/catalogo-e-fornecedores.md",
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "src/integrations/supabase/types.ts",
+     "supabase/config.toml",
+     "supabase/functions/sincronizar-produtos-gifts/index.ts",
+     "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+     "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
+    ]
+   },
    {
     "sha": "71762eb",
     "date": "2026-12-11",
@@ -155780,15 +156557,6 @@
      ".github/workflows/aplicar-migration-prod.yml",
      "docs/ci/README.md"
     ]
-   },
-   {
-    "sha": "a928f30",
-    "date": "2026-12-10",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1022)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -155805,23 +156573,23 @@
     5
    ],
    [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    4
+   ],
+   [
     "package-lock.json",
     4
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "deploy_edge_functions_promo_supply.sh",
     3
    ],
    [
-    "deploy_edge_functions_promo_supply.sh",
-    2
+    "supabase/config.toml",
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "supabase/config.toml",
     2
    ],
    [
@@ -155853,23 +156621,23 @@
     2
    ],
    [
-    "src/hooks/useFornecedores.ts",
+    "AGENTS.md",
     1
    ],
    [
-    "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "docs/agentes/catalogo-e-fornecedores.md",
     1
    ],
    [
-    "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+    "supabase/functions/sincronizar-produtos-gifts/index.ts",
     1
    ],
    [
-    "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql",
+    "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
     1
    ],
    [
-    "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
+    "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
     1
    ]
   ]

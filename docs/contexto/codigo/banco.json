@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 493,
+ "migrations": 495,
  "seeds": [],
  "avisos": [
   "82 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -158,10 +158,12 @@
   "mv_dashboard_kpis",
   "supplier_compliance_summary",
   "v_fornecedores_ativos",
+  "v_produtos_ativos",
   "v_system_health_overview"
  ],
  "funcoes": [
   "_invoke_edge_function",
+  "_invoke_sincronizar_produtos_gifts",
   "_invoke_sincronizar_singu",
   "_invoke_spot_sync",
   "_invoke_xbz_sync",
@@ -172,6 +174,7 @@
   "alerts_noisy_scanners",
   "alerts_severity_timeseries",
   "anexar_arquivo_comprovante",
+  "aplicar_espelho_gifts_produtos",
   "aplicar_espelho_singu_fornecedores",
   "apply_lgpd_retention",
   "apply_penalty_escalation",
@@ -269,6 +272,7 @@
   "is_ip_blocked",
   "is_ip_whitelisted",
   "is_valid_cnpj",
+  "ler_segredos_gifts",
   "ler_segredos_singu",
   "log_audit_event",
   "log_budget_changes",
@@ -1803,6 +1807,11 @@
    "nome": "sincronizar-fornecedores-singu",
    "agenda": "10 5 * * *",
    "migration": "20261206181000_fornecedores_sync_singu_cron.sql"
+  },
+  {
+   "nome": "sincronizar-produtos-gifts",
+   "agenda": "0 6 * * *",
+   "migration": "20261206310000_produtos_sync_gifts_cron.sql"
   },
   {
    "nome": "sla-alert-check",
@@ -3754,7 +3763,8 @@
     "admin-usuarios",
     "dependency-health",
     "health-dashboard",
-    "sincronizar-cadastros-singu"
+    "sincronizar-cadastros-singu",
+    "sincronizar-produtos-gifts"
    ],
    "triggers": [
     "tr_enforce_audit_integrity",
@@ -13481,6 +13491,207 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "produto_personalizacoes": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "gifts_technique_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "max_area": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "max_cores": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "posicoes_disponiveis": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "prazo_producao_dias": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "preco_base": {
+     "tipo": "numeric(12,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "preco_por_cor": {
+     "tipo": "numeric(12,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "preco_por_posicao": {
+     "tipo": "numeric(12,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "preco_por_unidade": {
+     "tipo": "numeric(12,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "produto_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "produtos"
+    },
+    "recomendada": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "sincronizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tecnica_codigo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tecnica_nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Authenticated users can view personalizacoes",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_produto_personalizacoes_produto",
+     "colunas": "produto_id",
+     "unico": false
+    },
+    {
+     "nome": "uq_produto_personalizacoes_tecnica",
+     "colunas": "produto_id, gifts_technique_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "organization_id->organizations",
+    "produto_id->produtos"
+   ],
+   "criada_em": "20261206300000_produtos_espelho_gifts.sql",
+   "colunas_types": {
+    "area_gravacao_cm2": "number | null",
+    "base_price": "number | null",
+    "created_at": "string",
+    "gifts_technique_id": "string | null",
+    "id": "string",
+    "max_colors": "number | null",
+    "organization_id": "string | null",
+    "posicoes_disponiveis": "string[] | null",
+    "price_per_color": "number | null",
+    "price_per_position": "number | null",
+    "price_per_unit": "number | null",
+    "production_days": "number | null",
+    "produto_id": "string",
+    "tecnica_codigo": "string | null",
+    "tecnica_nome": "string | null",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [
+     "preco_base",
+     "preco_por_cor",
+     "preco_por_posicao",
+     "preco_por_unidade",
+     "max_cores",
+     "max_area",
+     "prazo_producao_dias",
+     "recomendada",
+     "sincronizado_em"
+    ],
+    "so_no_types": [
+     "area_gravacao_cm2",
+     "base_price",
+     "max_colors",
+     "price_per_color",
+     "price_per_position",
+     "price_per_unit",
+     "production_days"
+    ]
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "produtos": {
    "colunas": {
     "ativo": {
@@ -13560,6 +13771,20 @@
      "default": null,
      "ref": "fornecedores"
     },
+    "gifts_product_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gifts_sincronizado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
@@ -13601,6 +13826,13 @@
      "pk": false,
      "default": null,
      "ref": "organizations"
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'manual'",
+     "ref": null
     },
     "preco_medio": {
      "tipo": "numeric(12,2)",
@@ -13698,6 +13930,11 @@
      "nome": "idx_produtos_unspsc",
      "colunas": "codigo_unspsc",
      "unico": false
+    },
+    {
+     "nome": "uq_produtos_organization_gifts",
+     "colunas": "organization_id, gifts_product_id",
+     "unico": true
     }
    ],
    "fks": [
@@ -13734,7 +13971,11 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "gifts_product_id",
+     "gifts_sincronizado_em",
+     "origem"
+    ],
     "so_no_types": [
      "tenant_id"
     ]
@@ -23440,6 +23681,11 @@
    "usada_em": 1
   },
   {
+   "nome": "aplicar_espelho_gifts_produtos",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "aplicar_espelho_singu_fornecedores",
    "definida": true,
    "usada_em": 1
@@ -23603,6 +23849,11 @@
    "nome": "is_account_locked",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "ler_segredos_gifts",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "ler_segredos_singu",

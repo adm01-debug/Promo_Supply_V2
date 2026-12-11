@@ -4552,6 +4552,11 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/security.ts"
   ],
+  "supabase/functions/sincronizar-produtos-gifts/index.ts": [
+   "supabase/functions/_shared/http.ts",
+   "supabase/functions/_shared/logger.ts",
+   "supabase/functions/_shared/security.ts"
+  ],
   "supabase/functions/spot-api/index.ts": [
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",

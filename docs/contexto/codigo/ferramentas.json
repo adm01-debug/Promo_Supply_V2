@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1245)",
-   "SQL (611)",
+   "TypeScript (1246)",
+   "SQL (613)",
    "Markdown (107)",
    "JavaScript (77)",
    "JSON (26)",
@@ -649,7 +649,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Promo Supply V2",
-   "linhas": 187
+   "linhas": 185
   },
   {
    "arquivo": "CLAUDE.md",
@@ -749,6 +749,8 @@
    "EXTERNAL_DB_KEY",
    "EXTERNAL_DB_URL",
    "FUZZ_SEED",
+   "GIFTS_SERVICE_KEY",
+   "GIFTS_SUPABASE_URL",
    "GITHUB_DISPATCH_TOKEN",
    "GITHUB_REPO_RAW_BASE",
    "OPENROUTER_API_KEY",
@@ -944,6 +946,7 @@
    "receive-os-sync",
    "scim-v2",
    "sincronizar-cadastros-singu",
+   "sincronizar-produtos-gifts",
    "spot-api",
    "webauthn-authenticate"
   ],

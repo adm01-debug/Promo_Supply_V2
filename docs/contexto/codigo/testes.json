@@ -5414,6 +5414,7 @@
    "process-solicitacao-neural",
    "punchout-encrypt",
    "sincronizar-cadastros-singu",
+   "sincronizar-produtos-gifts",
    "spot-api",
    "system-simulation",
    "webauthn-authenticate",
