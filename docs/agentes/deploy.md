@@ -37,12 +37,12 @@ Ler quando for confirmar um deploy, mexer em env var do front, domínio ou publi
   `supabase/functions/migrate-helper/` não existe em `HEAD` e `supabase_functions_ping` devolve **404** em
   produção (medido em 10/12/2026). `BLOCKED_FUNCTIONS=("migrate-helper")` continua no script de propósito,
   como guarda contra a função voltar por um visual edit e ser publicada sem ninguém notar.
-- **Há 45 pastas em `supabase/functions/` (43 com `index.ts`, `_shared/` e `tests/` sem) e 43 na lista do
-  script** — paridade total, medida em 10/12/2026 (`cotacao-followup-request` foi a última a entrar).
+- **Há 46 pastas em `supabase/functions/` (44 com `index.ts`, `_shared/` e `tests/` sem) e 44 na lista do
+  script** — paridade total, medida em 10/12/2026 (`eventos-inbox`, receptor de `pagamento.efetuado` do Finance, RB-013, foi a última a entrar).
   Rodar o script **não** publica tudo por si só se você passar `--only`; publique a função que você mexeu
   (ou deixe o workflow publicar no push) e diga na PR qual foi.
 - **`--no-verify-jwt` tem fonte única: `supabase/config.toml`.** Ele declara `verify_jwt = false` para `scim-v2`,
-  `punchout-receive`, `webauthn-authenticate`, `dependency-health` e `receive-os-sync` (etapas 024/025), e o
+  `punchout-receive`, `webauthn-authenticate`, `dependency-health`, `receive-os-sync` (etapas 024/025) e `eventos-inbox` (RB-013: autentica por HMAC do kit promo-tarefas), e o
   script espelha a mesma lista em `NO_JWT_FUNCTIONS` (`deploy_edge_functions_promo_supply.sh:112`): quem não
   está lá sobe com JWT. Guarda de CI: `scripts/ci/scripts-operacionais.unit.mjs` fixa o conjunto exato de
   `--no-verify-jwt`. Mexeu em verificação de JWT: mude `config.toml` e o script no mesmo PR.
