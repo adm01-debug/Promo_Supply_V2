@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "6985c29af1374f2b4db618c86e47df68b4d73be9",
+  "sha": "163545fc03ffc3c92e05230e0764410408c46195",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-11 14:01 UTC",
+  "generated_at": "2026-12-11 14:56 UTC",
   "files_total": 2119,
   "code_files": 1933,
-  "code_lines": 304822,
+  "code_lines": 304834,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "91d6ad8245f01ba2",
+ "facts_hash": "883459b862520d9d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38033,7 +38033,7 @@
   {
    "module": "(raiz)",
    "files": 7,
-   "lines": 898,
+   "lines": 910,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -38050,7 +38050,7 @@
     "@playwright/test",
     "@tailwindcss/typography",
     "@vitejs/plugin-react-swc",
-    "eslint-plugin-jsx-a11y",
+    "eslint-plugin-jsx-a11y-x",
     "eslint-plugin-react-hooks",
     "eslint-plugin-react-refresh",
     "globals",
@@ -48445,6 +48445,10 @@
    }
   ],
   "comments": [
+   {
+    "file": "eslint.config.js",
+    "text": "no-unused-vars abaixo: nao pode travar o Quality Gate numa PR de dependencia."
+   },
    {
     "file": "eslint.config.js",
     "text": "Quality Gate nao pode ficar vermelho em toda PR. `^_` marca descarte intencional."
@@ -112229,11 +112233,12 @@
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 60,
+   "lines": 72,
    "exports": [
     "default tseslint"
    ],
    "rule_comments": [
+    "no-unused-vars abaixo: nao pode travar o Quality Gate numa PR de dependencia.",
     "Quality Gate nao pode ficar vermelho em toda PR. `^_` marca descarte intencional."
    ]
   },
@@ -154903,10 +154908,22 @@
   }
  },
  "git": {
-  "sha": "6985c29af1374f2b4db618c86e47df68b4d73be9",
+  "sha": "163545fc03ffc3c92e05230e0764410408c46195",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "163545f",
+    "date": "2026-12-11",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump eslint from 9.39.5 to 10.16.0 (#969)",
+    "files": [
+     "bun.lock",
+     "eslint.config.js",
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "6985c29",
     "date": "2026-12-11",
@@ -155228,43 +155245,27 @@
      "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
      "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql"
     ]
-   },
-   {
-    "sha": "7cee3d9",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix: alerta de pagamento XBZ sem debito passa a nascer do estado, nao da transicao (#995)",
-    "files": [
-     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-     "supabase/functions/xbz-sync-pedidos/index.ts",
-     "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
-     "supabase/rollbacks/20261209180000_revert_alerta_xbz_pago_sem_debito_por_estado.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "bun.lock",
+    5
+   ],
+   [
+    "package.json",
+    5
+   ],
    [
     "docs/auditoria-revalidacao-2026-11-29.md",
     5
    ],
    [
-    "bun.lock",
-    4
-   ],
-   [
-    "package.json",
-    4
-   ],
-   [
     "package-lock.json",
-    3
+    4
    ],
    [
     "src/hooks/useDevolucoes.ts",
-    2
-   ],
-   [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
     2
    ],
    [
@@ -155286,6 +155287,10 @@
    [
     "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
     2
+   ],
+   [
+    "eslint.config.js",
+    1
    ],
    [
     "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",

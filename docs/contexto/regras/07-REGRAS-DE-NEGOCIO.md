@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `6985c29af1` · branch `main` · 2026-12-11 14:01 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `163545fc03` · branch `main` · 2026-12-11 14:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3459,6 +3459,7 @@ _nenhum item encontrado_
 
 | Comentário | Arquivo |
 |---|---|
+| no-unused-vars abaixo: nao pode travar o Quality Gate numa PR de dependencia. | `eslint.config.js` |
 | Quality Gate nao pode ficar vermelho em toda PR. `^_` marca descarte intencional. | `eslint.config.js` |
 | __vitePreload e as libs de compressao. Sem regra propria esses modulos caem | `vite.config.ts` |
 | Forms & validation | `vite.config.ts` |
@@ -3758,5 +3759,4 @@ _nenhum item encontrado_
 | hoje. Pedido sem previsao nao tem prazo a exibir. | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | pagina ja' baixada, entao escolher "Entregue" com 3 paginas mostrava apenas | `src/pages/pedidos/Pedidos.tsx` |
 | O pedido aberto por notificação não pode desaparecer por causa de um filtro | `src/pages/pedidos/Pedidos.tsx` |
-| * Saude do prazo de um pedido para a coluna da lista (QA 103, UI-06). | `src/pages/pedidos/pedidosHelpers.ts` |
-| … +152 linhas — lista completa em `context.json` | |
+| … +153 linhas — lista completa em `context.json` | |
