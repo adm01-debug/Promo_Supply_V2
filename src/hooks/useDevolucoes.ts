@@ -102,7 +102,7 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
       let query = supabase
         .from('devolucoes')
         .select('*', paginar ? { count: 'exact' } : {})
-        .eq('tenant_id', tenantId || organizationId || '00000000-0000-0000-0000-000000000000')
+        .eq('tenant_id', resolverTenantId(tenantId, organizationId))
         .order('created_at', { ascending: false });
 
       if (filters?.status && filters.status !== 'todos') query = query.eq('status', filters.status);
@@ -473,7 +473,7 @@ export function useCreditosFornecedor(fornecedorId?: string) {
         .select('*')
         .order('created_at', { ascending: false });
       if (fornecedorId) query = query.eq('fornecedor_id', fornecedorId);
-      query = query.eq('tenant_id', tenantId || organizationId || '00000000-0000-0000-0000-000000000000');
+      query = query.eq('tenant_id', resolverTenantId(tenantId, organizationId));
       const { data: credRows, error } = await query;
       if (error) throw error;
       const rows = (credRows || []) as unknown as Database['public']['Tables']['creditos_fornecedor']['Row'][];
@@ -554,7 +554,7 @@ export function useDevolucoesKPIs() {
     // um namespace irmão (`devolucoes-kpis`) ficaria fora do alcance dos cartões.
     queryKey: ['devolucoes', 'kpis', user?.id, tenantId ?? organizationId],
     queryFn: async () => {
-      const { data, error } = await supabase.from('devolucoes').select('status, valor_total').eq('tenant_id', tenantId || organizationId || '00000000-0000-0000-0000-000000000000');
+      const { data, error } = await supabase.from('devolucoes').select('status, valor_total').eq('tenant_id', resolverTenantId(tenantId, organizationId));
       if (error) throw error;
       const all = data || [];
       const abertas = all.filter(d => ['rascunho', 'solicitada', 'aprovada'].includes(d.status)).length;
