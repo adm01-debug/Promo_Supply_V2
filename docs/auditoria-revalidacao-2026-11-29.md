@@ -717,7 +717,7 @@ aberto.*
 | `secao-03:3.4` | RBAC granular (matriz de permissões) | PARCIAL | medio | — | docs/pendencias/_indice.md:59 `seg-perms-seed` CONCLUIDO (PR #296): migration supabase/migrations/20261123090000_seed_permissions_e_role_permissions.sql insere 44 permissions e popula role_permissions, 'já aplicado em prod'; contexto/supabase/stats.md mostra `role_permissions` com ~90 linhas (não mais 0);… | withPermission HOC morto; rotas admin não usam permissão granular, só role; aplicação do RBAC granular continua restrita a 2 telas. |
 | `secao-03:3.5` | Travamento de conta por anônimo (record_failed_login) | NAO_IMPLEMENTADO | baixo | — | docs/prod-readiness.md:528,536 continua documentando a mesma decisão: 'BLOQUEADO — decisão de design do login' / 'Falta decidir o travamento de conta por anônimo'. supabase/migrations/20261128201000_lockout_rpc_publica.sql mantém `record_failed_login` executável por anon (GRANT explícito linha 240), sem mudança de… | Decisão de negócio pendente (chamar o dono), nada mudou no código. |
 | `secao-03:3.9` | CORS / rate limit | PARCIAL | medio | — | supabase/functions/health-dashboard/index.ts:8-15,24 trocou o `Access-Control-Allow-Origin: *` fixo por `buildCorsHeaders(req)` derivado de ALLOWED_ORIGINS (comentário QA-046/EDGA-06); supabase/functions/_shared/rate_limit.ts:34-38 continua fail-open em erro de RPC, mas agora é decisão documentada explicitamente no… | Rate limit continua fail-open por decisão deliberada (não corrigido, apenas documentado). |
-| `secao-03:3.11` | Security logs cobrem login/logout/permissões | NAO_IMPLEMENTADO | alto | — | supabase/functions/webauthn-authenticate/index.ts:212 continua sendo o único produtor de `log_security_event` em todo o código (grep em supabase/functions e src = 1 ocorrência fora de types.ts), mas essa chamada está DEPOIS do `throw` fail-closed da linha 184, logo é código morto/inalcançável — hoje há 0 produtores… | Nenhum evento de login/logout/permissão é logado de verdade; a única chamada existente é inalcançável. |
+| `secao-03:3.11` | Security logs cobrem login/logout/permissões | IMPLEMENTADO | alto | #1040 | Edge `security-event` (POST-only, JWT obrigatório, allowlist `login`/`logout`) grava via `log_security_event` com `service_role` — o front não pode chamar a RPC porque a migration 20260619 revogou `EXECUTE` de `authenticated`/`anon`, e auditoria não pode ser forjável pelo cliente. Chamadores em `Auth.tsx` (senha), `MfaDesafio.tsx` (2º fator) e `useAuth.signOut` (antes do `auth.signOut`), incluindo `idle-timeout`. Ver anexo H.7. | Permissão continua sem log: troca de papel é evento administrativo e deve ser registrada pelo serviço que a executa, não pelo usuário. `login_attempts` (2.948 linhas) segue redundante com `security_logs` para o caso de sucesso — consolidação fica como pendência. |
 | `secao-03:3.14` | Sanitização / storage seguro | PARCIAL | medio | — | src/lib/security.ts agora tem consumidores reais: src/features/layout/components/RealNotificationCenter.tsx e src/pages/admin/PunchOutCatalogs.tsx (antes 0). src/lib/secureStorage.ts continua com 0 consumidores reais (só o próprio teste em src/lib/__tests__/secureStorage.test.ts); os stores Zustand… | secureStorage.ts continua sem nenhum consumidor real; stores Zustand continuam persistindo em localStorage puro. |
 | `secao-04:Workflow engine (motor gráfico)` | Motor de workflow gráfico nunca executa em produção | NAO_IMPLEMENTADO | alto | — | supabase/functions/workflow-engine/index.ts: grep só acha chamadores em system-simulation/index.ts, workflow-engine/fuzz.test.ts, tests/integration_suite.ts, scripts/stress-test.ts (nenhum caminho de produção). stats.md (contexto 28/11): workflow_instances=0, workflow_nodes=0, workflow_edges=0, workflow_logs=0,… | Ligar o motor a um disparo real (ex.: workflow de aprovação ou OC) ou decidir desligar/remover — decisão do dono já pendente no índice. |
 | `secao-04:Aprovações` | Workflow de aprovação existe no código mas roda com 0 uso real | PARCIAL | alto | — | supabase/migrations/20261120120000_fio2_workflow_approved_promove_solicitacao.sql cria trigger trg_workflow_approved_promotes_solicitacao, CONFIRMADO ativo em produção (origin/contexto:docs/contexto/supabase/triggers.md). src/features/solicitacoes/hooks/useSolicitacoes.ts:261 chama createWorkflow na criação da… | O caminho real de aprovação (escolha de cotação vencedora) não passa pelo workflow; ou integrar os dois caminhos ou confirmar por que o workflow nunca é acionado na prática. |
@@ -1223,3 +1223,43 @@ arquivo com `pg_restore --list`, exige tamanho mínimo, aplica retenção local 
 **O que ainda falta** (não e dívida de código, e autorização): o script e manual. O agendamento diario
 exige um workflow com `schedule`, que e regra 8 (CI) — vai em PR própria para o dono liberar. O secret
 `SUPABASE_DB_URL` ja existe no repositório, entao o workflow não precisa de credencial nova.
+### H.7 — `secao-03:3.11`: `security_logs` sem produtor (FECHADO, PR #1040)
+
+**Estado medido (11/12/2026)**: `public.security_logs` com **0 linhas**; `public.login_attempts` com
+**2.948 tentativas / 2.936 sucessos** desde 08/11. Ou seja: a autenticação funcionava e deixava zero rastro
+auditável. O único produtor de `log_security_event` em toda a `main` era
+`supabase/functions/webauthn-authenticate/index.ts:212`, depois do `throw` que desabilita passkey —
+código inalcançável.
+
+**Por que o front não podia chamar a RPC**: a migration `20260619160553_4cd7818e` fez
+`REVOKE EXECUTE ON log_security_event FROM authenticated, anon` de propósito. Medido agora:
+`has_function_privilege('authenticated', ...) = false`, `('service_role', ...) = true`. Escrita de
+auditoria pelo cliente seria forjável — qualquer usuário gravaria evento em nome de outro.
+
+**O que foi entregue** (PR #1040, merge `0b7d76c4d`, deploy da edge feito no merge):
+- `supabase/functions/security-event/` — edge POST-only (405), 401 sem JWT, 400 para `event_type`/`origem`
+  fora da allowlist fechada, 201 ao gravar. `user_id`, IP e user-agent vêm do JWT e do request; o texto
+  gravado (`DESCRICAO`) é fixo no servidor. Escopo mínimo deliberado: só `login` e `logout`, eventos que o
+  usuário gera sobre si; evento administrativo é responsabilidade do serviço que o executa.
+- `src/lib/eventosSeguranca.ts` — helper fail-safe (nunca lança, nunca bloqueia login/logout).
+- Chamadores: `Auth.tsx` (login por senha), `MfaDesafio.tsx` (login após 2º fator), `useAuth.signOut`
+  (antes do `auth.signOut`, porque depois não há JWT), `idle-timeout` e botão Sair.
+
+**Provado contra produção**, não em teoria:
+
+| Prova | Resultado |
+|---|---|
+| `deno test supabase/functions/security-event` | 5 passed / 0 failed |
+| `deno check` da edge (com `index.ts`) | sem erro |
+| `npx eslint` nos 6 arquivos | 0 erros |
+| `npx tsc --noEmit -p tsconfig.app.json` | limpo |
+| deploy | `security-event` ACTIVE, `verify_jwt: true`, versão 1 |
+| HTTP sem JWT | `401 UNAUTHORIZED_NO_AUTH_HEADER` |
+| RPC com `service_role` via REST (caminho exato da edge) | HTTP 200, devolveu uuid |
+| linha gravada | `user_id`, `event_type`, `ip_address`, `user_agent`, `metadata.origem`, `severity` — todos os 7 parâmetros |
+| linha de prova apagada depois | `security_logs` volta a 0 linhas |
+
+**Não verificado**: o salto final com JWT de usuário real (201 na edge) — exige credencial de usuário em
+produção, que não existe no ambiente. Os três componentes do caminho (gateway 401, `service_role` → RPC 200,
+gravação dos 7 campos) foram provados isoladamente; o primeiro login real depois do deploy gera o primeiro
+registro.
