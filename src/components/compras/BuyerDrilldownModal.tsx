@@ -44,27 +44,27 @@ function legacyToBuyer(c: LegacyComprador): BuyerData {
   };
 }
 
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
+        <p className="font-medium text-foreground">{label}</p>
+        {payload.map((entry, index: number) => (
+          <p key={index} className="text-sm" style={{ color: entry.color }}>
+            {entry.name}: {entry.dataKey === 'economia' 
+              ? formatCurrency(Number(entry.value)) 
+              : entry.value}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
 export const BuyerDrilldownModal = ({ open, onOpenChange, buyer: buyerProp, comprador }: BuyerDrilldownModalProps) => {
   const buyer = buyerProp || (comprador ? legacyToBuyer(comprador) : null);
   if (!buyer) return null;
-
-  const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
-          <p className="font-medium text-foreground">{label}</p>
-          {payload.map((entry, index: number) => (
-            <p key={index} className="text-sm" style={{ color: entry.color }}>
-              {entry.name}: {entry.dataKey === 'economia' 
-                ? formatCurrency(Number(entry.value)) 
-                : entry.value}
-            </p>
-          ))}
-        </div>
-      );
-    }
-    return null;
-  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

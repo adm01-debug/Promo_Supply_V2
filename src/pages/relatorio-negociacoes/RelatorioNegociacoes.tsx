@@ -58,6 +58,31 @@ const COLORS = [
   "hsl(50, 95%, 50%)",
 ];
 
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
+        <p className="font-medium text-foreground">{label}</p>
+        {payload.map((entry, index: number) => (
+          <p
+            key={`${entry.dataKey ?? entry.name ?? index}`}
+            className="text-sm"
+            style={{ color: entry.color }}
+          >
+            {entry.name}:{" "}
+            {String(entry.name ?? "").includes("R$") || entry.dataKey === "economia"
+              ? formatCurrency(Number(entry.value))
+              : entry.dataKey === "percentual"
+                ? `${entry.value}%`
+                : entry.value}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
 const RelatorioNegociacoes = () => {
   const [periodo, setPeriodo] = useState("6m");
   const [selectedBuyer, setSelectedBuyer] = useState<Comprador | null>(null);
@@ -80,31 +105,6 @@ const RelatorioNegociacoes = () => {
   const handleBuyerClick = (comprador: Comprador) => {
     setSelectedBuyer(comprador);
     setDrilldownOpen(true);
-  };
-
-  const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
-          <p className="font-medium text-foreground">{label}</p>
-          {payload.map((entry, index: number) => (
-            <p
-              key={`${entry.dataKey ?? entry.name ?? index}`}
-              className="text-sm"
-              style={{ color: entry.color }}
-            >
-              {entry.name}:{" "}
-              {String(entry.name ?? "").includes("R$") || entry.dataKey === "economia"
-                ? formatCurrency(Number(entry.value))
-                : entry.dataKey === "percentual"
-                  ? `${entry.value}%`
-                  : entry.value}
-            </p>
-          ))}
-        </div>
-      );
-    }
-    return null;
   };
 
   return (
