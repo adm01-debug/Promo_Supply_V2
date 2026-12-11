@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.scan_pagamento_xbz_pendente()
  RETURNS TABLE(pedido_numero text, pago_em timestamp with time zone, dias_pendente numeric)
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public', 'pg_catalog'
+ SET search_path TO 'public', 'pg_catalog', 'pg_temp'
 AS $function$
 BEGIN
   -- 0) Cobertura: pedido pago sem debito efetivado precisa de UM alerta aberto,

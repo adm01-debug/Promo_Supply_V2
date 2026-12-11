@@ -492,3 +492,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261210013700 | [agenda_cleanups_orfaos_e_remove_funcoes_mortas](migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql) | 23 |
 | 20261210020500 | [agenda_expiracao_assinatura_e_remove_scanners_duplicados](migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql) | 19 |
 | 20261210140000 | [remove_has_permission_morta](migrations/20261210140000_remove_has_permission_morta.sql) | 2 |
+| 20261210150000 | [secdef_revisa_funcoes_alerta_xbz](migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql) | 10 |

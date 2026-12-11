@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): fecha 5 itens altos revalidados em producao (lote 2) (#1041)",
+   "docs(auditoria): registra revalidacao em lote e fecha os itens ja implementados na main (#1039)",
    "feat(auth): registra login e logout em security_logs via edge security-event (#1040)",
    "fix(layout): religa o botao Reiniciar tour do header ao sistema real de tours (#1031)",
-   "fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)",
-   "fix(docs): aud 29/11 marca etapa-032/033 como implementadas (#1029)",
-   "fix(security): limpa do baseline secdef as 23 assinaturas orfas e refaz a prova (#1027)"
+   "fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)"
   ]
  },
  "pr_template": null,

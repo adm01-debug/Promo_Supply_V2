@@ -20,7 +20,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | erp-sync | erp-sync | ACTIVE | 49 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-sync/index.ts |
 | escalate-solicitacao | escalate-solicitacao | ACTIVE | 22 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/escalate-solicitacao/index.ts |
 | external-db-bridge | external-db-bridge | ACTIVE | 40 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/external-db-bridge/index.ts |
-| fiscal-orchestrator | fiscal-orchestrator | ACTIVE | 50 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/fiscal-orchestrator/index.ts |
+| fiscal-orchestrator | fiscal-orchestrator | ACTIVE | 51 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/fiscal-orchestrator/index.ts |
 | generate-contract-pdf | generate-contract-pdf | ACTIVE | 38 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/generate-contract-pdf/index.ts |
 | guided-buying-ai | guided-buying-ai | ACTIVE | 53 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/guided-buying-ai/index.ts |
 | health-dashboard | health-dashboard | ACTIVE | 28 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/health-dashboard/index.ts |
@@ -35,6 +35,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | receive-os-sync | receive-os-sync | ACTIVE | 60 | não | file:///app/supabase/functions/receive-os-sync/index.ts |
 | run-audit | run-audit | ACTIVE | 39 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts |
 | scim-v2 | scim-v2 | ACTIVE | 89 | não | file:///app/supabase/functions/scim-v2/index.ts |
+| security-event | security-event | ACTIVE | 2 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/security-event/index.ts |
 | send-push-notification | send-push-notification | ACTIVE | 50 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/send-push-notification/index.ts |
 | spot-api | spot-api | ACTIVE | 82 | não | file:///app/supabase/functions/spot-api/index.ts |
 | spot-proxy | spot-proxy | ACTIVE | 40 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-proxy/index.ts |

@@ -9,7 +9,7 @@
    "JavaScript (77)",
    "JSON (26)",
    "YAML (18)",
-   "Shell (7)",
+   "Shell (8)",
    "CSS (6)"
   ],
   "linguagem_principal": "TypeScript",
@@ -679,7 +679,7 @@
   {
    "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
    "titulo": "Revalidação da auditoria \"planejado × implementado\" — 2026-11-29",
-   "linhas": 1079
+   "linhas": 1302
   },
   {
    "arquivo": "docs/prod-readiness.md",

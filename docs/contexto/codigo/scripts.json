@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 54,
+ "total": 55,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -61,6 +61,15 @@
    "workflows": [
     "automation-local.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/backup/backup-db.sh",
+   "descricao": "backup-db.sh - dump offline do banco (pg_dump formato custom) com verificacao e retencao. POR QUE EXISTE: DOCS/BACKUP_STRATEGY.md:143 listava \"No automated off-site backup",
+   "linhas": 110,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {

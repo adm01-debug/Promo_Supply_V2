@@ -491,9 +491,9 @@
         "name": "fiscal-orchestrator",
         "slug": "fiscal-orchestrator",
         "status": "ACTIVE",
-        "updated_at": 1796735097222,
+        "updated_at": 1796957663341,
         "verify_jwt": true,
-        "version": 50
+        "version": 51
       },
       {
         "created_at": 1785935858385,
@@ -662,6 +662,18 @@
         "updated_at": 1796850419694,
         "verify_jwt": false,
         "version": 89
+      },
+      {
+        "created_at": 1796961668003,
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/security-event/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "security-event",
+        "slug": "security-event",
+        "status": "ACTIVE",
+        "updated_at": 1796961930025,
+        "verify_jwt": true,
+        "version": 2
       },
       {
         "created_at": 1785935903898,
@@ -38478,6 +38490,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/security-event/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/webauthn-authenticate/index.ts",
               "hits": 1
             },
@@ -38494,7 +38510,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.resolve_alert"
@@ -39103,9 +39119,13 @@
             {
               "file": "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.scan_pagamento_xbz_pendente"
@@ -39115,11 +39135,11 @@
         },
         "comment": "Cria ou atualiza no lugar o alerta xbz_pagamento_confirmado de um pedido pago sem debito efetivado. Idempotente por (tenant, pedido).",
         "config": [
-          "search_path=public, pg_catalog"
+          "search_path=public, pg_catalog, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "fc13f5f6b6f46b06",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "24002da150996c07",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -40114,9 +40134,13 @@
             {
               "file": "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40124,11 +40148,11 @@
         },
         "comment": "Fecha xbz_pagamento_confirmado quando o lote de debito efetiva (id_lote_debito_status 3) ou o pedido sai da pendencia; devolve os pendentes. Roda em run_all_health_scans.",
         "config": [
-          "search_path=public, pg_catalog"
+          "search_path=public, pg_catalog, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "a9e777dbf00ff4e7",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "39345523276e609c",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -40397,9 +40421,13 @@
             {
               "file": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [
             "127:security-definer-drift-daily"
           ],
@@ -57390,6 +57418,12 @@
         "statements": 2,
         "statements_sha": "1649d1f62e43b6ec",
         "version": "20261210140000"
+      },
+      {
+        "name": "secdef_revisa_funcoes_alerta_xbz",
+        "statements": 10,
+        "statements_sha": "95845f121145fda7",
+        "version": "20261210150000"
       }
     ],
     "policies": [

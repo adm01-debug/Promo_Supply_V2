@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 05:20 UTC
+
+- **edge functions** adicionado (1): `security-event`
+- **edge functions** alterado (1): `fiscal-orchestrator`
+- **functions** alterado (4): `public.log_security_event(_user_id uuid, _event_type text, _event_description text, _ip_address text, _user_agent text, _metadata jsonb, _severity text)`, `public.registrar_alerta_pagamento_xbz(p_tenant_id uuid, p_pedido_numero text, p_valor_total numeric, p_data_pagamento timestamp with time zone, p_id_lote_status integer, p_lote_status_cliente text)`, `public.scan_pagamento_xbz_pendente()`, `public.scan_security_definer_drift()`
+- **migrations** adicionado (1): `20261210150000_secdef_revisa_funcoes_alerta_xbz`
+
 ## 2026-12-10 11:05 UTC
 
 - **colunas** removido (86): `public.aliquotas_tributarias.cofins`, `public.aliquotas_tributarias.created_at`, `public.aliquotas_tributarias.icms`, `public.aliquotas_tributarias.id`, `public.aliquotas_tributarias.ipi`, `public.aliquotas_tributarias.iss`, `public.aliquotas_tributarias.ncm`, `public.aliquotas_tributarias.observacoes`, `public.aliquotas_tributarias.organization_id`, `public.aliquotas_tributarias.pis`, `public.aliquotas_tributarias.regime`, `public.aliquotas_tributarias.uf_destino`, `public.aliquotas_tributarias.uf_origem`, `public.aliquotas_tributarias.updated_at`, `public.aliquotas_tributarias.vigencia_fim`, `public.aliquotas_tributarias.vigencia_inicio`, `public.approval_hierarchy.cost_center_id`, `public.approval_hierarchy.created_at`, `public.approval_hierarchy.id`, `public.approval_hierarchy.max_approval_amount`, `public.approval_hierarchy.superior_id`, `public.approval_hierarchy.tenant_id`, `public.approval_hierarchy.user_id`, `public.entity_versions.change_summary`, `public.entity_versions.changed_at`, `public.entity_versions.changed_by`, `public.entity_versions.data`, `public.entity_versions.entity_id`, `public.entity_versions.entity_type`, `public.entity_versions.id`, `public.entity_versions.version_number`, `public.erp_field_mappings.connection_id`, `public.erp_field_mappings.entity`, `public.erp_field_mappings.id`, `public.erp_field_mappings.is_required`, `public.erp_field_mappings.source_field`, `public.erp_field_mappings.target_field`, `public.erp_field_mappings.transform_fn`, `public.sourcing_pipeline.actual_saving_value`, `public.sourcing_pipeline.baseline_value` … (+46)

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0b7d76c4d87cd2f7468ad6b1e9f5cc761ce74e08",
+  "commit": "400a0741197a86bfcfb7118d76b388f5251b66ab",
   "branch": "main",
-  "data_commit": "2026-12-11T01:00:08-03:00",
+  "data_commit": "2026-12-11T01:11:38-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "400a074",
+    "data": "2026-12-11",
+    "assunto": "docs(auditoria): fecha 5 itens altos revalidados em producao (lote 2) (#1041)"
+   },
+   {
+    "sha": "15a4b3e",
+    "data": "2026-12-11",
+    "assunto": "docs(auditoria): registra revalidacao em lote e fecha os itens ja implementados na main (#1039)"
+   },
    {
     "sha": "0b7d76c",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "7d5ab64",
     "data": "2026-12-09",
     "assunto": "fix(solicitacao): grava pim_product_id no pedido pra travar congelamento fiscal (#1010)"
-   },
-   {
-    "sha": "3d032ea",
-    "data": "2026-12-09",
-    "assunto": "chore(deploy): adiciona cotacao-followup-request ao script e atualiza deploy.md (#1014)"
-   },
-   {
-    "sha": "99fa0d7",
-    "data": "2026-12-09",
-    "assunto": "docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)"
    }
   ],
-  "arquivos_mudados_7d": 689,
+  "arquivos_mudados_7d": 693,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -148,11 +148,11 @@
     "mudancas": 92
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 83
+    "pasta": "src/features/layout",
+    "mudancas": 75
    },
    {
-    "pasta": "src/features/layout",
+    "pasta": "supabase/functions/_shared",
     "mudancas": 75
    },
    {
@@ -176,10 +176,6 @@
     "mudancas": 37
    },
    {
-    "pasta": "src/pages/catalogo-spot",
-    "mudancas": 33
-   },
-   {
     "pasta": "src/pages/cotacao",
     "mudancas": 32
    },
@@ -194,6 +190,10 @@
    {
     "pasta": "src/features/auth",
     "mudancas": 29
+   },
+   {
+    "pasta": "src/pages/catalogo-spot",
+    "mudancas": 27
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
-    "mudancas": 16
+    "mudancas": 18
    },
    {
     "arquivo": "src/pages/admin/alertRunbooks.ts",
@@ -226,12 +226,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 9
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 8
    },
    {
     "arquivo": "package-lock.json",
@@ -318,7 +318,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2102,
+  "arquivos_total": 2103,
   "arquivos_codigo": 1314,
   "linhas_codigo": 241889,
   "rotas": 63,
@@ -334,7 +334,7 @@
   "cron_jobs": 91,
   "testes": 545,
   "workflows": 16,
-  "scripts": 54,
+  "scripts": 55,
   "docs_md": 107
  },
  "por_pasta": {

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b7d76c4d87cd2f7468ad6b1e9f5cc761ce74e08` (2026-12-11T01:00:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `400a0741197a86bfcfb7118d76b388f5251b66ab` (2026-12-11T01:11:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1234), SQL (604), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1234), SQL (604), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (8), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2102 |
+| arquivos_total | 2103 |
 | arquivos_codigo | 1314 |
 | linhas_codigo | 241889 |
 | rotas | 63 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 91 |
 | testes | 545 |
 | workflows | 16 |
-| scripts | 54 |
+| scripts | 55 |
 | docs_md | 107 |
 
 ## Onde ficam as coisas
@@ -350,14 +350,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - AGENTS.md (67)
-- docs/auditoria-revalidacao-2026-11-29.md (16)
+- docs/auditoria-revalidacao-2026-11-29.md (18)
 - src/pages/admin/alertRunbooks.ts (14)
 - src/integrations/supabase/types.ts (13)
 - docs/pendencias/_indice.md (11)
 - src/pages/cotacao/Cotacao.tsx (11)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (8)
 - package-lock.json (8)
 - src/components/compras/NovaSolicitacaoModal.tsx (8)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (8)
@@ -430,12 +430,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `README.md` — Welcome to your Lovable project (69 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (124 linhas)
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
-- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1079 linhas)
+- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1302 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
 - subpastas de docs/: docs/pendencias (13), docs/agentes (11), docs/qa (8), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-11 `400a074` docs(auditoria): fecha 5 itens altos revalidados em producao (lote 2) (#1041)
+- 2026-12-11 `15a4b3e` docs(auditoria): registra revalidacao em lote e fecha os itens ja implementados na main (#1039)
 - 2026-12-11 `0b7d76c` feat(auth): registra login e logout em security_logs via edge security-event (#1040)
 - 2026-12-11 `18f52c2` fix(layout): religa o botao Reiniciar tour do header ao sistema real de tours (#1031)
 - 2026-12-10 `fc8d48d` fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)
@@ -449,8 +451,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `62aff3d` chore(db): remove has_permission(), unico helper de RBAC sem chamador (#1024)
 - 2026-12-09 `b1cb8c9` fix(db): fecha o resto do inventario de funcoes sem leitor (#1023)
 - 2026-12-09 `7cee3d9` fix: alerta de pagamento XBZ sem debito passa a nascer do estado, nao da transicao (#995)
-- 2026-12-09 `12c8242` chore(catalogo-xbz): remove parseXbzNumber/produtoView mortos (#1021)
-- 2026-12-09 `54635b1` fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

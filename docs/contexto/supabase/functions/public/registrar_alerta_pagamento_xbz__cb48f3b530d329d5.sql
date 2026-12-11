@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.registrar_alerta_pagamento_xbz(p_tenant_id uui
  RETURNS uuid
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public', 'pg_catalog'
+ SET search_path TO 'public', 'pg_catalog', 'pg_temp'
 AS $function$
 declare
   v_dedupe text;
