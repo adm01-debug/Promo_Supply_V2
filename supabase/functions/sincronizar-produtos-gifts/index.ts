@@ -444,7 +444,9 @@ Deno.serve(async (req) => {
       const idsPedaco = new Set(pedaco.map((p) => p.gifts_product_id));
       const tecnicasPedaco = tecnicas.filter((t) => idsPedaco.has(t.gifts_product_id));
       // so o ultimo lote pede a inativacao: assim um erro no meio do caminho nao
-      // inativa produto que so ainda nao foi processado.
+      // inativa produto que so ainda nao foi processado. O ultimo lote manda o
+      // catalogo inteiro da rodada: inativar pelo lote derrubava tudo o que foi
+      // gravado nos lotes anteriores.
       const ultimo = i + LOTE_ESCRITA >= lote.length;
 
       const { data, error } = await supabase.rpc("aplicar_espelho_gifts_produtos", {
@@ -452,6 +454,7 @@ Deno.serve(async (req) => {
         p_lote: pedaco,
         p_tecnicas: tecnicasPedaco,
         p_inativar_ausentes: ultimo,
+        ...(ultimo ? { p_ids_catalogo: lote.map((p) => p.gifts_product_id) } : {}),
       });
 
       if (error) {
@@ -475,12 +478,19 @@ Deno.serve(async (req) => {
     const duracaoMs = Math.round(performance.now() - inicio);
     log.info("sincronizacao concluida", { ...acumulado, duracao_ms: duracaoMs });
 
-    await supabase.from("audit_logs").insert({
-      action: "sync",
-      entity_type: "produto",
-      entity_id: null,
-      description: `Espelho de catalogo do Gifts: ${acumulado.inseridos} novos, ${acumulado.atualizados} atualizados, ${acumulado.inativados} inativados, ${acumulado.tecnicas} tecnicas`,
-      metadata: { ...acumulado, lidas: lote.length, total_gifts: totalGifts, duracao_ms: duracaoMs },
+    // audit_logs nao tem as colunas action/description: o registro sempre falhava
+    // com PGRST204. log_audit_event mapeia para os enums reais e resolve o tenant.
+    await supabase.rpc("log_audit_event", {
+      p_module: "configuracao",
+      p_action: "update",
+      p_entity_description: `Espelho de catalogo do Gifts: ${acumulado.inseridos} novos, ${acumulado.atualizados} atualizados, ${acumulado.inativados} inativados, ${acumulado.tecnicas} tecnicas`,
+      p_metadata: {
+        ...acumulado,
+        lidas: lote.length,
+        total_gifts: totalGifts,
+        duracao_ms: duracaoMs,
+        organization_id: organizationId,
+      },
     }).then(({ error }) => {
       if (error) log.warn("nao foi possivel gravar audit_logs", { error: error.message });
     });
