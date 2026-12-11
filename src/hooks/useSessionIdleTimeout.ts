@@ -1,6 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { useAuth } from '@/features/auth';
 import { toast } from '@/lib/feedbackToast';
+import { logger } from '@/lib/logger';
 
 const IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
 const ACTIVITY_EVENTS = ['mousedown', 'keydown', 'touchstart', 'scroll', 'mousemove'];
@@ -26,7 +27,9 @@ export function useSessionIdleTimeout(timeoutMs = IDLE_TIMEOUT_MS) {
     try {
       await signOut();
     } catch (error: unknown) {
-      // Best-effort: ignore so the timer never throws unhandled
+      // Best-effort: nunca relanca (o timer derrubaria a pagina), mas tambem nao
+      // engole o erro sem rastro — sem log, sessao que nao encerra fica invisivel.
+      logger.error('Falha ao encerrar sessao por inatividade', { error });
     }
   }, [signOut]);
 
