@@ -650,6 +650,13 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "auction_bids_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "auction_bids_invitation_id_fkey"
             columns: ["invitation_id"]
             isOneToOne: false
@@ -1112,6 +1119,125 @@ export type Database = {
         }
         Relationships: []
       }
+      comprovantes_fornecedor: {
+        Row: {
+          arquivo_baixado_em: string | null
+          arquivo_bucket: string
+          arquivo_bytes: number | null
+          arquivo_caminho: string | null
+          arquivo_erro: string | null
+          arquivo_mime: string | null
+          arquivo_sha256: string | null
+          chave_idempotencia: string
+          created_at: string
+          data_pagamento: string
+          enviado_em: string | null
+          enviado_por: string | null
+          envio_canal: string | null
+          envio_status: string
+          evento_id: string
+          finance_conta_pagar_id: string
+          finance_transferencia_id: string
+          fornecedor_id: string
+          id: string
+          meio: string
+          pagamento_id: string | null
+          pago_em: string
+          parcela: number
+          pedido_id: string
+          tenant_id: string
+          total_parcelas: number
+          updated_at: string
+          valor: number
+          valor_solicitado: number
+        }
+        ComputedFields: never
+        Insert: {
+          arquivo_baixado_em?: string | null
+          arquivo_bucket?: string
+          arquivo_bytes?: number | null
+          arquivo_caminho?: string | null
+          arquivo_erro?: string | null
+          arquivo_mime?: string | null
+          arquivo_sha256?: string | null
+          chave_idempotencia: string
+          created_at?: string
+          data_pagamento: string
+          enviado_em?: string | null
+          enviado_por?: string | null
+          envio_canal?: string | null
+          envio_status?: string
+          evento_id: string
+          finance_conta_pagar_id: string
+          finance_transferencia_id: string
+          fornecedor_id: string
+          id?: string
+          meio: string
+          pagamento_id?: string | null
+          pago_em: string
+          parcela: number
+          pedido_id: string
+          tenant_id: string
+          total_parcelas: number
+          updated_at?: string
+          valor: number
+          valor_solicitado: number
+        }
+        Update: {
+          arquivo_baixado_em?: string | null
+          arquivo_bucket?: string
+          arquivo_bytes?: number | null
+          arquivo_caminho?: string | null
+          arquivo_erro?: string | null
+          arquivo_mime?: string | null
+          arquivo_sha256?: string | null
+          chave_idempotencia?: string
+          created_at?: string
+          data_pagamento?: string
+          enviado_em?: string | null
+          enviado_por?: string | null
+          envio_canal?: string | null
+          envio_status?: string
+          evento_id?: string
+          finance_conta_pagar_id?: string
+          finance_transferencia_id?: string
+          fornecedor_id?: string
+          id?: string
+          meio?: string
+          pagamento_id?: string | null
+          pago_em?: string
+          parcela?: number
+          pedido_id?: string
+          tenant_id?: string
+          total_parcelas?: number
+          updated_at?: string
+          valor?: number
+          valor_solicitado?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comprovantes_fornecedor_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: true
+            referencedRelation: "evento_inbox"
+            referencedColumns: ["evento_id"]
+          },
+          {
+            foreignKeyName: "comprovantes_fornecedor_pagamento_id_fkey"
+            columns: ["pagamento_id"]
+            isOneToOne: false
+            referencedRelation: "pagamentos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comprovantes_fornecedor_pedido_id_fkey"
+            columns: ["pedido_id"]
+            isOneToOne: false
+            referencedRelation: "pedidos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_notes: {
         Row: {
           author_id: string | null
@@ -1158,6 +1284,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "contact_notes_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "contact_notes_tenant_id_fkey"
@@ -1539,6 +1672,13 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "contracts_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "contracts_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
@@ -1748,6 +1888,13 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "cotacoes_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "cotacoes_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
@@ -1847,6 +1994,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "creditos_fornecedor_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "creditos_fornecedor_tenant_id_fkey"
@@ -2255,6 +2409,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "devolucao_itens_produto_id_fkey"
+            columns: ["produto_id"]
+            isOneToOne: false
+            referencedRelation: "v_produtos_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "devolucao_itens_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
@@ -2357,6 +2518,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "devolucoes_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "devolucoes_pedido_id_fkey"
@@ -2541,6 +2709,13 @@ export type Database = {
             referencedRelation: "produtos"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "estoque_produto_id_fkey"
+            columns: ["produto_id"]
+            isOneToOne: false
+            referencedRelation: "v_produtos_ativos"
+            referencedColumns: ["id"]
+          },
         ]
       }
       estoque_movimentacoes: {
@@ -2593,6 +2768,105 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      evento_destinos: {
+        Row: {
+          ativo: boolean
+          criado_em: string
+          max_tentativas: number
+          nome: string
+          nome_chave: string
+          segredo_env: string
+          tipos: string[]
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          criado_em?: string
+          max_tentativas?: number
+          nome: string
+          nome_chave?: string
+          segredo_env: string
+          tipos?: string[]
+          url: string
+        }
+        Update: {
+          ativo?: boolean
+          criado_em?: string
+          max_tentativas?: number
+          nome?: string
+          nome_chave?: string
+          segredo_env?: string
+          tipos?: string[]
+          url?: string
+        }
+        Relationships: []
+      }
+      evento_inbox: {
+        Row: {
+          dados: NonNullable<Json>
+          evento_id: string
+          ids: NonNullable<Json>
+          ocorrido_em: string | null
+          origem: string | null
+          processado_em: string | null
+          recebido_em: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          dados?: NonNullable<Json>
+          evento_id: string
+          ids?: NonNullable<Json>
+          ocorrido_em?: string | null
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          tipo: string
+        }
+        Update: {
+          dados?: NonNullable<Json>
+          evento_id?: string
+          ids?: NonNullable<Json>
+          ocorrido_em?: string | null
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
+      evento_publicacao_falha: {
+        Row: {
+          chave_negocio: string | null
+          criado_em: string
+          evento_id: string | null
+          id: number
+          motivo: string
+          origem: string | null
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          chave_negocio?: string | null
+          criado_em?: string
+          evento_id?: string | null
+          id?: number
+          motivo: string
+          origem?: string | null
+          tipo: string
+        }
+        Update: {
+          chave_negocio?: string | null
+          criado_em?: string
+          evento_id?: string | null
+          id?: number
+          motivo?: string
+          origem?: string | null
+          tipo?: string
+        }
+        Relationships: []
       }
       exchange_rates: {
         Row: {
@@ -2785,6 +3059,13 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "fiscal_documents_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "fiscal_documents_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
@@ -2943,6 +3224,13 @@ export type Database = {
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
           },
+          {
+            foreignKeyName: "fornecedor_categorias_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
         ]
       }
       fornecedores: {
@@ -2965,10 +3253,13 @@ export type Database = {
           nome_fantasia: string | null
           observacoes: string | null
           organization_id: string | null
+          origem: string
           prazo_medio_entrega: number | null
           razao_social: string
           saldo_comprometido: number | null
           segmento: string | null
+          singu_company_id: string | null
+          singu_sincronizado_em: string | null
           status: string
           telefone: string | null
           tenant_id: string
@@ -2996,10 +3287,13 @@ export type Database = {
           nome_fantasia?: string | null
           observacoes?: string | null
           organization_id?: string | null
+          origem?: string
           prazo_medio_entrega?: number | null
           razao_social: string
           saldo_comprometido?: number | null
           segmento?: string | null
+          singu_company_id?: string | null
+          singu_sincronizado_em?: string | null
           status?: string
           telefone?: string | null
           tenant_id: string
@@ -3026,10 +3320,13 @@ export type Database = {
           nome_fantasia?: string | null
           observacoes?: string | null
           organization_id?: string | null
+          origem?: string
           prazo_medio_entrega?: number | null
           razao_social?: string
           saldo_comprometido?: number | null
           segmento?: string | null
+          singu_company_id?: string | null
+          singu_sincronizado_em?: string | null
           status?: string
           telefone?: string | null
           tenant_id?: string
@@ -3284,6 +3581,13 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "licitacao_lances_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "licitacao_lances_licitacao_id_fkey"
             columns: ["licitacao_id"]
             isOneToOne: false
@@ -3378,6 +3682,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "licitacao_propostas_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "licitacao_propostas_licitacao_id_fkey"
@@ -3498,6 +3809,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "licitacoes_fornecedor_vencedor_id_fkey"
+            columns: ["fornecedor_vencedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "licitacoes_organization_id_fkey"
@@ -3824,6 +4142,96 @@ export type Database = {
         }
         Relationships: []
       }
+      outbox: {
+        Row: {
+          chave_unica: string
+          dados: NonNullable<Json>
+          evento_id: string
+          ids: NonNullable<Json>
+          ocorrido_em: string
+          origem: string
+          tipo: string
+          versao: number
+        }
+        ComputedFields: never
+        Insert: {
+          chave_unica: string
+          dados?: NonNullable<Json>
+          evento_id?: string
+          ids?: NonNullable<Json>
+          ocorrido_em?: string
+          origem: string
+          tipo: string
+          versao?: number
+        }
+        Update: {
+          chave_unica?: string
+          dados?: NonNullable<Json>
+          evento_id?: string
+          ids?: NonNullable<Json>
+          ocorrido_em?: string
+          origem?: string
+          tipo?: string
+          versao?: number
+        }
+        Relationships: []
+      }
+      outbox_entregas: {
+        Row: {
+          destino: string
+          entregue_em: string | null
+          evento_id: string
+          proxima_tentativa_em: string
+          reservado_em: string | null
+          status: string
+          tentativas: number
+          ultimo_erro: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          destino: string
+          entregue_em?: string | null
+          evento_id: string
+          proxima_tentativa_em?: string
+          reservado_em?: string | null
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Update: {
+          destino?: string
+          entregue_em?: string | null
+          evento_id?: string
+          proxima_tentativa_em?: string
+          reservado_em?: string | null
+          status?: string
+          tentativas?: number
+          ultimo_erro?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "outbox_entregas_destino_fkey"
+            columns: ["destino"]
+            isOneToOne: false
+            referencedRelation: "evento_destinos"
+            referencedColumns: ["nome"]
+          },
+          {
+            foreignKeyName: "outbox_entregas_destino_fkey"
+            columns: ["destino"]
+            isOneToOne: false
+            referencedRelation: "evento_fila_saude"
+            referencedColumns: ["destino"]
+          },
+          {
+            foreignKeyName: "outbox_entregas_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: false
+            referencedRelation: "outbox"
+            referencedColumns: ["evento_id"]
+          },
+        ]
+      }
       pagamentos: {
         Row: {
           aprovador_id: string | null
@@ -3943,6 +4351,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "pagamentos_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "pagamentos_organization_id_fkey"
@@ -4158,6 +4573,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "pedido_itens_produto_id_fkey"
+            columns: ["produto_id"]
+            isOneToOne: false
+            referencedRelation: "v_produtos_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "pedido_itens_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
@@ -4193,6 +4615,8 @@ export type Database = {
           numero: string
           observacoes: string | null
           organization_id: string | null
+          producao_inicio_em: string | null
+          producao_inicio_origem: string | null
           solicitacao_id: string | null
           status: string
           taxa_conversao: number | null
@@ -4222,6 +4646,8 @@ export type Database = {
           numero: string
           observacoes?: string | null
           organization_id?: string | null
+          producao_inicio_em?: string | null
+          producao_inicio_origem?: string | null
           solicitacao_id?: string | null
           status?: string
           taxa_conversao?: number | null
@@ -4250,6 +4676,8 @@ export type Database = {
           numero?: string
           observacoes?: string | null
           organization_id?: string | null
+          producao_inicio_em?: string | null
+          producao_inicio_origem?: string | null
           solicitacao_id?: string | null
           status?: string
           taxa_conversao?: number | null
@@ -4287,6 +4715,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "pedidos_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "pedidos_organization_id_fkey"
@@ -4463,75 +4898,110 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "produto_fornecedores_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "produto_fornecedores_produto_id_fkey"
             columns: ["produto_id"]
             isOneToOne: false
             referencedRelation: "produtos"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "produto_fornecedores_produto_id_fkey"
+            columns: ["produto_id"]
+            isOneToOne: false
+            referencedRelation: "v_produtos_ativos"
+            referencedColumns: ["id"]
+          },
         ]
       }
       produto_personalizacoes: {
         Row: {
-          area_gravacao_cm2: number | null
-          base_price: number | null
           created_at: string
           gifts_technique_id: string | null
           id: string
-          max_colors: number | null
+          max_area: Json | null
+          max_cores: number | null
           organization_id: string | null
-          posicoes_disponiveis: string[] | null
-          price_per_color: number | null
-          price_per_position: number | null
-          price_per_unit: number | null
-          production_days: number | null
+          posicoes_disponiveis: Json | null
+          prazo_producao_dias: number | null
+          preco_base: number | null
+          preco_por_cor: number | null
+          preco_por_posicao: number | null
+          preco_por_unidade: number | null
           produto_id: string
+          recomendada: boolean
+          sincronizado_em: string
           tecnica_codigo: string | null
-          tecnica_nome: string | null
+          tecnica_nome: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          area_gravacao_cm2?: number | null
-          base_price?: number | null
           created_at?: string
           gifts_technique_id?: string | null
           id?: string
-          max_colors?: number | null
+          max_area?: Json | null
+          max_cores?: number | null
           organization_id?: string | null
-          posicoes_disponiveis?: string[] | null
-          price_per_color?: number | null
-          price_per_position?: number | null
-          price_per_unit?: number | null
-          production_days?: number | null
+          posicoes_disponiveis?: Json | null
+          prazo_producao_dias?: number | null
+          preco_base?: number | null
+          preco_por_cor?: number | null
+          preco_por_posicao?: number | null
+          preco_por_unidade?: number | null
           produto_id: string
+          recomendada?: boolean
+          sincronizado_em?: string
           tecnica_codigo?: string | null
-          tecnica_nome?: string | null
+          tecnica_nome: string
           updated_at?: string
         }
         Update: {
-          area_gravacao_cm2?: number | null
-          base_price?: number | null
           created_at?: string
           gifts_technique_id?: string | null
           id?: string
-          max_colors?: number | null
+          max_area?: Json | null
+          max_cores?: number | null
           organization_id?: string | null
-          posicoes_disponiveis?: string[] | null
-          price_per_color?: number | null
-          price_per_position?: number | null
-          price_per_unit?: number | null
-          production_days?: number | null
+          posicoes_disponiveis?: Json | null
+          prazo_producao_dias?: number | null
+          preco_base?: number | null
+          preco_por_cor?: number | null
+          preco_por_posicao?: number | null
+          preco_por_unidade?: number | null
           produto_id?: string
+          recomendada?: boolean
+          sincronizado_em?: string
           tecnica_codigo?: string | null
-          tecnica_nome?: string | null
+          tecnica_nome?: string
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "produto_personalizacoes_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "produto_personalizacoes_produto_id_fkey"
             columns: ["produto_id"]
             isOneToOne: false
             referencedRelation: "produtos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "produto_personalizacoes_produto_id_fkey"
+            columns: ["produto_id"]
+            isOneToOne: false
+            referencedRelation: "v_produtos_ativos"
             referencedColumns: ["id"]
           },
         ]
@@ -4549,12 +5019,15 @@ export type Database = {
           descricao: string | null
           estoque_minimo: number | null
           fornecedor_preferencial_id: string | null
+          gifts_product_id: string | null
+          gifts_sincronizado_em: string | null
           id: string
           imagem_url: string | null
           lead_time_dias: number | null
           localizacao_coleta: string | null
           nome: string
           organization_id: string | null
+          origem: string
           preco_medio: number | null
           preco_referencia: number | null
           tags: string[] | null
@@ -4577,12 +5050,15 @@ export type Database = {
           descricao?: string | null
           estoque_minimo?: number | null
           fornecedor_preferencial_id?: string | null
+          gifts_product_id?: string | null
+          gifts_sincronizado_em?: string | null
           id?: string
           imagem_url?: string | null
           lead_time_dias?: number | null
           localizacao_coleta?: string | null
           nome: string
           organization_id?: string | null
+          origem?: string
           preco_medio?: number | null
           preco_referencia?: number | null
           tags?: string[] | null
@@ -4604,12 +5080,15 @@ export type Database = {
           descricao?: string | null
           estoque_minimo?: number | null
           fornecedor_preferencial_id?: string | null
+          gifts_product_id?: string | null
+          gifts_sincronizado_em?: string | null
           id?: string
           imagem_url?: string | null
           lead_time_dias?: number | null
           localizacao_coleta?: string | null
           nome?: string
           organization_id?: string | null
+          origem?: string
           preco_medio?: number | null
           preco_referencia?: number | null
           tags?: string[] | null
@@ -4640,6 +5119,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "produtos_fornecedor_preferencial_id_fkey"
+            columns: ["fornecedor_preferencial_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "produtos_organization_id_fkey"
@@ -4789,6 +5275,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "punchout_catalogs_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "punchout_catalogs_tenant_id_fkey"
@@ -4947,6 +5440,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "qualification_history_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -5170,6 +5670,13 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "receiving_checklists_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "receiving_checklists_pedido_id_fkey"
             columns: ["pedido_id"]
             isOneToOne: false
@@ -5254,10 +5761,24 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "repurchase_suggestions_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "repurchase_suggestions_produto_id_fkey"
             columns: ["produto_id"]
             isOneToOne: false
             referencedRelation: "produtos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "repurchase_suggestions_produto_id_fkey"
+            columns: ["produto_id"]
+            isOneToOne: false
+            referencedRelation: "v_produtos_ativos"
             referencedColumns: ["id"]
           },
           {
@@ -5834,6 +6355,13 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "solicitacoes_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "solicitacoes_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
@@ -5845,6 +6373,13 @@ export type Database = {
             columns: ["produto_id"]
             isOneToOne: false
             referencedRelation: "produtos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "solicitacoes_produto_id_fkey"
+            columns: ["produto_id"]
+            isOneToOne: false
+            referencedRelation: "v_produtos_ativos"
             referencedColumns: ["id"]
           },
           {
@@ -5924,6 +6459,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "sourcing_awards_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "sourcing_awards_lot_id_fkey"
@@ -6294,6 +6836,13 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "sourcing_invitations_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "sourcing_invitations_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
@@ -6499,6 +7048,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "sourcing_responses_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "sourcing_responses_invitation_id_fkey"
@@ -6786,6 +7342,13 @@ export type Database = {
             referencedColumns: ["fornecedor_id"]
           },
           {
+            foreignKeyName: "supplier_bonifications_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "supplier_bonifications_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
@@ -6867,6 +7430,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "supplier_documents_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "supplier_documents_requirement_id_fkey"
@@ -6963,6 +7533,13 @@ export type Database = {
             isOneToOne: true
             referencedRelation: "supplier_compliance_summary"
             referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "supplier_qualification_scores_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: true
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "supplier_qualification_scores_tenant_id_fkey"
@@ -8340,6 +8917,19 @@ export type Database = {
       }
     }
     Views: {
+      evento_fila_saude: {
+        Row: {
+          ativo: boolean | null
+          com_erro: number | null
+          destino: string | null
+          idade_minutos: number | null
+          mortos: number | null
+          pendentes: number | null
+          sem_destino: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       mv_dashboard_kpis: {
         Row: {
           dia: string | null
@@ -8383,40 +8973,153 @@ export type Database = {
           cep: string | null
           cidade: string | null
           cnpj: string | null
-          codigo: string
+          codigo: string | null
           email: string | null
           endereco: string | null
           estado: string | null
-          id: string
+          id: string | null
           nome_fantasia: string | null
           organization_id: string | null
-          origem: string
+          origem: string | null
           prazo_medio_entrega: number | null
-          razao_social: string
+          razao_social: string | null
           segmento: string | null
           singu_company_id: string | null
           singu_sincronizado_em: string | null
-          status: string
           telefone: string | null
-          tenant_id: string
-          tipo: string
+          tenant_id: string | null
+          tipo: string | null
           website: string | null
         }
-        Relationships: []
+        ComputedFields: never
+        Insert: {
+          avaliacao?: number | null
+          cep?: string | null
+          cidade?: string | null
+          cnpj?: string | null
+          codigo?: string | null
+          email?: string | null
+          endereco?: string | null
+          estado?: string | null
+          id?: string | null
+          nome_fantasia?: string | null
+          organization_id?: string | null
+          origem?: string | null
+          prazo_medio_entrega?: number | null
+          razao_social?: string | null
+          segmento?: string | null
+          singu_company_id?: string | null
+          singu_sincronizado_em?: string | null
+          telefone?: string | null
+          tenant_id?: string | null
+          tipo?: string | null
+          website?: string | null
+        }
+        Update: {
+          avaliacao?: number | null
+          cep?: string | null
+          cidade?: string | null
+          cnpj?: string | null
+          codigo?: string | null
+          email?: string | null
+          endereco?: string | null
+          estado?: string | null
+          id?: string | null
+          nome_fantasia?: string | null
+          organization_id?: string | null
+          origem?: string | null
+          prazo_medio_entrega?: number | null
+          razao_social?: string | null
+          segmento?: string | null
+          singu_company_id?: string | null
+          singu_sincronizado_em?: string | null
+          telefone?: string | null
+          tenant_id?: string | null
+          tipo?: string | null
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedores_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedores_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       v_produtos_ativos: {
         Row: {
+          ativo: boolean | null
+          categoria_id: string | null
+          categoria_nome: string | null
+          codigo: string | null
+          codigo_cnae: string | null
+          codigo_ncm: string | null
+          codigo_unspsc: string | null
+          created_at: string | null
+          descricao: string | null
+          estoque_minimo: number | null
+          fornecedor_preferencial_id: string | null
           gifts_product_id: string | null
           gifts_sincronizado_em: string | null
-          id: string
+          id: string | null
+          imagem_url: string | null
           nome: string | null
           organization_id: string | null
           origem: string | null
-          preco_custo: number | null
-          sku: string | null
+          preco_medio: number | null
+          preco_referencia: number | null
+          tags: string[] | null
+          ultimo_preco: number | null
           unidade: string | null
+          updated_at: string | null
         }
-        Relationships: []
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "produtos_categoria_id_fkey"
+            columns: ["categoria_id"]
+            isOneToOne: false
+            referencedRelation: "categorias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "produtos_fornecedor_preferencial_id_fkey"
+            columns: ["fornecedor_preferencial_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "produtos_fornecedor_preferencial_id_fkey"
+            columns: ["fornecedor_preferencial_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_compliance_summary"
+            referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "produtos_fornecedor_preferencial_id_fkey"
+            columns: ["fornecedor_preferencial_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "produtos_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       v_system_health_overview: {
         Row: {
@@ -8434,6 +9137,14 @@ export type Database = {
     }
     Functions: {
       _invoke_edge_function: { Args: { _name: string }; Returns: number }
+      _invoke_sincronizar_produtos_gifts: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      _invoke_sincronizar_singu: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       _invoke_spot_sync: { Args: { _action: string }; Returns: number }
       _invoke_xbz_sync: { Args: Record<PropertyKey, never>; Returns: number }
       admin_scan_runs_sla_status: {
@@ -8489,6 +9200,34 @@ export type Database = {
           day: string
           severity: string
         }[]
+      }
+      anexar_arquivo_comprovante: {
+        Args: {
+          p_bytes: number
+          p_caminho: string
+          p_comprovante_id: string
+          p_mime: string
+          p_sha256: string
+        }
+        Returns: Json
+      }
+      aplicar_espelho_gifts_produtos: {
+        Args: {
+          p_inativar_ausentes?: boolean
+          p_lote: Json
+          p_organization_id: string
+          p_tecnicas?: Json
+        }
+        Returns: Json
+      }
+      aplicar_espelho_singu_fornecedores: {
+        Args: {
+          p_inativar_ausentes?: boolean
+          p_lote: Json
+          p_organization_id: string
+          p_tenant_id: string
+        }
+        Returns: Json
       }
       apply_lgpd_retention: { Args: Record<PropertyKey, never>; Returns: Json }
       aprovador_pode_decidir_etapa: {
@@ -8694,6 +9433,49 @@ export type Database = {
       cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
+      eventos_finalizar: {
+        Args: {
+          p_destino: string
+          p_erro?: string
+          p_evento_id: string
+          p_ok: boolean
+        }
+        Returns: string
+      }
+      eventos_publicar: {
+        Args: {
+          p_chave_unica?: string
+          p_dados?: Json
+          p_ids?: Json
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: string
+      }
+      eventos_receber: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: boolean
+      }
+      eventos_reenfileirar: {
+        Args: { p_destino?: string; p_evento_id: string }
+        Returns: number
+      }
+      eventos_reenviar_janela: {
+        Args: { p_ate: string; p_de: string; p_destino: string }
+        Returns: number
+      }
+      eventos_reprocessar_entrada: {
+        Args: { p_evento_id: string }
+        Returns: boolean
+      }
+      eventos_reservar_lote: { Args: { p_limite?: number }; Returns: Json }
       expirar_solicitacoes_assinatura: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -8847,6 +9629,8 @@ export type Database = {
       is_ip_blocked: { Args: { _ip_address: string }; Returns: boolean }
       is_ip_whitelisted: { Args: { _ip_address: string }; Returns: boolean }
       is_valid_cnpj: { Args: { _cnpj: string }; Returns: boolean }
+      ler_segredos_gifts: { Args: Record<PropertyKey, never>; Returns: Json }
+      ler_segredos_singu: { Args: Record<PropertyKey, never>; Returns: Json }
       log_audit_event: {
         Args: {
           p_action: string
@@ -8889,6 +9673,10 @@ export type Database = {
         }
         Returns: Json
       }
+      marcar_comprovante_enviado: {
+        Args: { p_comprovante_id: string }
+        Returns: Json
+      }
       mask_sensitive_data: { Args: { data: Json }; Returns: Json }
       normalize_phone_br: { Args: { _raw: string }; Returns: string }
       perfil_no_meu_grupo: {
@@ -8922,6 +9710,20 @@ export type Database = {
           p_valor_total?: number
         }
         Returns: string
+      }
+      registrar_falha_arquivo_comprovante: {
+        Args: { p_comprovante_id: string; p_erro: string }
+        Returns: undefined
+      }
+      registrar_pagamento_efetuado: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+        }
+        Returns: Json
       }
       registrar_pedido_pagamento: {
         Args: {
@@ -9262,6 +10064,7 @@ export type Database = {
         }
         Returns: Json
       }
+      somente_digitos: { Args: { p_valor: string }; Returns: string }
       tenant_in_my_group: { Args: { _tenant_id: string }; Returns: boolean }
       upsert_cron_heartbeat: {
         Args: { p_error?: string; p_job_name: string; p_status: string }
