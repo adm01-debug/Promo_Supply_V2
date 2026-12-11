@@ -87,6 +87,7 @@ FUNCTIONS=(
   "process-outbox"
   "weekly-report"
   "weekly-summary-report"
+  "sincronizar-cadastros-singu"
 
   # Segurança / Infra
   "webauthn-register"

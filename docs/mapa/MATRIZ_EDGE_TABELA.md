@@ -66,7 +66,9 @@
 | `approval_history` | `check-approval-escalations`, `escalate-solicitacao` |
 | `approval_steps` | `check-approval-escalations` |
 | `approval_workflows` | `check-approval-escalations` |
-| `audit_logs` | `admin-usuarios`, `dependency-health`, `health-dashboard` |
+| `sincronizar-cadastros-singu` | `audit_logs`, `fornecedores` |
+| `sincronizar-produtos-gifts` | `audit_logs`, `produto_personalizacoes`, `produtos` |
+| `audit_logs` | `admin-usuarios`, `dependency-health`, `health-dashboard`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts` |
 | `contract_items` | `generate-contract-pdf` |
 | `contract_penalties` | `generate-contract-pdf` |
 | `contracts` | `check-expiry-alerts`, `generate-contract-pdf` |
