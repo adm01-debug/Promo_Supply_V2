@@ -470,6 +470,7 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccountFilters",
+    "useAllTourPreferences",
     "useApprovalHistory",
     "useApprovalNotifications",
     "useApprovalRules",
@@ -2177,7 +2178,7 @@
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 15,
-   "linhas": 5502,
+   "linhas": 5512,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2185,6 +2186,7 @@
    "hooks_locais": [
     "useAccessibility",
     "useAccountFilters",
+    "useAllTourPreferences",
     "useApprovalHistory",
     "useApprovalNotifications",
     "useApprovalRules",

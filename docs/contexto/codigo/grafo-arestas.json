@@ -1955,6 +1955,7 @@
    "src/hooks/usePerformanceMonitor.ts",
    "src/hooks/useScrollRestoration.ts",
    "src/hooks/useSessionIdleTimeout.ts",
+   "src/hooks/useTourPreferences.ts",
    "src/lib/utils.ts"
   ],
   "src/features/layout/components/ModuleErrorBoundary.tsx": [

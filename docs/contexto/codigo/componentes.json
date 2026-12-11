@@ -4070,9 +4070,10 @@
     "MainLayout"
    ],
    "export_default": null,
-   "linhas": 208,
+   "linhas": 218,
    "dominio": "features/layout",
    "hooks_locais": [
+    "useAllTourPreferences",
     "useCommandPalette",
     "useGlobalUndo",
     "useIsMobile",

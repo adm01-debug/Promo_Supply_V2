@@ -2553,10 +2553,11 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/onboarding/OnboardingTour.tsx",
-    "src/components/settings/TourSettingsPanel.tsx"
+    "src/components/settings/TourSettingsPanel.tsx",
+    "src/features/layout/components/MainLayout.tsx"
    ],
    "coberto_por_testes": 0
   },

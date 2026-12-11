@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc8d48ddfa8b73588843486aa91def90ae06ee96` (2026-12-10T23:37:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18f52c230ef6232e8004525b24cfbde780e6f7ef` (2026-12-11T00:05:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2098 |
 | arquivos_codigo | 1310 |
-| linhas_codigo | 241611 |
+| linhas_codigo | 241621 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -71,14 +71,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 1 | 6 |
-| components/compras | 0 | 1 | 114 | 100 | 10 | 65 |
+| components/compras | 0 | 1 | 114 | 101 | 10 | 65 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 8 | 13 | 1 | 9 |
 | components/security | 0 | 0 | 19 | 10 | 3 | 21 |
 | components/ui | 0 | 0 | 60 | 12 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 6 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 1 | 4 |
-| features/layout | 0 | 0 | 33 | 97 | 10 | 62 |
+| features/layout | 0 | 0 | 33 | 98 | 10 | 62 |
 | features/solicitacoes | 0 | 0 | 8 | 14 | 1 | 13 |
 | hooks | 0 | 0 | 78 | 86 | 7 | 71 |
 | lib | 0 | 0 | 46 | 76 | 9 | 58 |
@@ -357,11 +357,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
-- bun.lock (8)
 - package-lock.json (8)
 - src/components/compras/NovaSolicitacaoModal.tsx (8)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (8)
 - src/pages/historico/HistoricoProdutosTab.tsx (8)
+- bun.lock (7)
 - docs/qa/baseline-orfaos-componentes.json (7)
 
 ## Workflows
@@ -435,6 +435,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `18f52c2` fix(layout): religa o botao Reiniciar tour do header ao sistema real de tours (#1031)
 - 2026-12-10 `fc8d48d` fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)
 - 2026-12-10 `eda4623` fix(docs): aud 29/11 marca etapa-032/033 como implementadas (#1029)
 - 2026-12-10 `d0e20d0` fix(security): limpa do baseline secdef as 23 assinaturas orfas e refaz a prova (#1027)
@@ -449,7 +450,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `12c8242` chore(catalogo-xbz): remove parseXbzNumber/produtoView mortos (#1021)
 - 2026-12-09 `54635b1` fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)
 - 2026-12-09 `48af2c1` chore(db): remove 8 tabelas de scaffolding mortas, superadas por mecanismos reais (#1019)
-- 2026-12-09 `a5e63b8` docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

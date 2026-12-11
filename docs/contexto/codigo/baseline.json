@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fc8d48ddfa8b73588843486aa91def90ae06ee96",
+  "commit": "18f52c230ef6232e8004525b24cfbde780e6f7ef",
   "branch": "main",
-  "data_commit": "2026-12-10T23:37:14-03:00",
+  "data_commit": "2026-12-11T00:05:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "18f52c2",
+    "data": "2026-12-11",
+    "assunto": "fix(layout): religa o botao Reiniciar tour do header ao sistema real de tours (#1031)"
+   },
    {
     "sha": "fc8d48d",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "d8269d5",
     "data": "2026-12-09",
     "assunto": "docs: marca tabelas xbz/spot de catalogo ja apagadas como obsoletas (#1012)"
-   },
-   {
-    "sha": "75f554a",
-    "data": "2026-12-09",
-    "assunto": "docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)"
    }
   ],
-  "arquivos_mudados_7d": 681,
+  "arquivos_mudados_7d": 682,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 72
+    "mudancas": 71
    },
    {
     "pasta": "AGENTS.md",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/pages/historico",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -234,10 +234,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 8
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 8
    },
@@ -254,11 +250,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/qa/baseline-orfaos-componentes.json",
+    "arquivo": "bun.lock",
     "mudancas": 7
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "docs/qa/baseline-orfaos-componentes.json",
     "mudancas": 7
    },
    {
@@ -267,10 +263,6 @@
    },
    {
     "arquivo": "src/pages/contratos/Contratos.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/historico/HistoricoCompras.tsx",
     "mudancas": 7
    },
    {
@@ -294,14 +286,22 @@
     "mudancas": 7
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/compras/SolicitacaoCard.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/features/layout/components/AppSidebar.tsx",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 313
+    "commits": 314
    },
    {
     "autor": "github-actions[bot]",
@@ -317,14 +317,14 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 2
+    "commits": 1
    }
   ]
  },
  "contagens": {
   "arquivos_total": 2098,
   "arquivos_codigo": 1310,
-  "linhas_codigo": 241611,
+  "linhas_codigo": 241621,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -448,7 +448,7 @@
   },
   "src/features": {
    "arquivos": 119,
-   "linhas": 15442
+   "linhas": 15452
   },
   "src/hooks": {
    "arquivos": 150,
