@@ -74,18 +74,14 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
                 transition={{ delay: index * 0.1 }}
                 className={cn(
                   "flex items-center gap-4 p-4 rounded-2xl border transition-all duration-500 backdrop-blur-xl",
-                  index < 2 
-                    ? "border-emerald-500/20 bg-emerald-500/5 shadow-lg shadow-emerald-500/5" 
-                    : "border-white/5 bg-white/[0.02]"
+                  "border-white/5 bg-white/[0.02]"
                 )}
               >
                 <div className={cn(
                   "w-10 h-10 rounded-xl flex items-center justify-center shadow-inner",
-                  index < 2 ? "bg-emerald-500/10 text-emerald-400" : "bg-white/5 text-zinc-600"
+                  "bg-white/5 text-zinc-600"
                 )}>
-                  {index < 2 ? (
-                    <Check className="w-5 h-5" />
-                  ) : index === 2 ? (
+                  {index === 0 ? (
                     <Loader2 className="w-5 h-5 animate-spin text-violet-400" />
                   ) : (
                     <div className="w-2 h-2 rounded-full bg-zinc-800" />
@@ -94,7 +90,7 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-black text-white uppercase tracking-tight truncate">{f.nome}</p>
                   <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mt-0.5">
-                    {index < 2 ? 'Produto encontrado no catálogo' : index === 2 ? 'Consultando catálogo...' : 'Aguardando consulta'}
+                    Consultando catalogo...
                   </p>
                 </div>
               </motion.div>
