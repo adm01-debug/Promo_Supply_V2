@@ -24,6 +24,7 @@ import { cn, formatCurrency } from "@/lib/utils";
 import { emitHubEvent } from "@/lib/hubEvents";
 import { ProductionRoutingEngine, SourcingIntelligenceBanner } from "@/components/compras/ProductionRoutingEngine";
 import { SupplierInteractionLog, type InteracaoFornecedor } from "@/components/compras/SupplierInteractionLog";
+import { EnhancedPedidoTimeline, type TimelineStep } from "@/components/compras/EnhancedPedidoTimeline";
 import { OrderPreviewModal } from "@/components/compras/OrderPreviewModal";
 import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
 import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDialog";
@@ -130,6 +131,27 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
   const queryClient = useQueryClient();
   const [showRedespachoModal, setShowRedespachoModal] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  // Etapas da timeline do pedido (unifica os statusSteps locais com a linha do
+  // tempo EnhancedPedidoTimeline, orfa desde a etapa 274).
+  const etapasPedido = useMemo<TimelineStep[]>(() => {
+    if (!pedido) return [];
+    const idxAtual = statusSteps.findIndex((s) => s.id === pedido.status);
+    const cancelado = pedido.status === "cancelado";
+    return statusSteps.map((step, index) => {
+      const concluido = !cancelado && idxAtual >= 0 && index < idxAtual;
+      const atual = !cancelado && index === idxAtual;
+      let data: string | undefined;
+      if (step.id === "pendente" && pedido.data_emissao) data = pedido.data_emissao;
+      if (step.id === "entregue" && pedido.data_entrega) data = pedido.data_entrega;
+      return {
+        id: step.id,
+        nome: step.label,
+        status: cancelado ? "erro" : atual ? "atual" : concluido ? "concluido" : "pendente",
+        data,
+        descricao: atual ? "Vigilancia ativa" : concluido ? "Ciclo verificado" : "Vetor pendente",
+      } as TimelineStep;
+    });
+  }, [pedido]);
 
   const handleOpenEmail = () => {
     if (!pedido?.fornecedor?.email) {
@@ -458,6 +480,20 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
 
                   </div>
 
+                  <Card className="p-6 bg-white/[0.02] border-white/5 rounded-3xl backdrop-blur-2xl">
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 mb-6 flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-violet-400" />
+                      Timeline detalhada
+                    </h3>
+                    <EnhancedPedidoTimeline
+                      etapas={etapasPedido}
+                      pedidoNumero={pedido.numero ?? undefined}
+                      fornecedor={pedido.fornecedor?.nome_fantasia || pedido.fornecedor?.razao_social}
+                      valorTotal={pedido.valor_total ?? undefined}
+                      prazoFinal={(pedido.data_entrega || (pedido as { data_previsao?: string | null }).data_previsao) ?? undefined}
+                      orientacao="vertical"
+                    />
+                  </Card>
                   {pedido.observacoes && (
                     <Card className="p-6 bg-white/[0.02] border-white/5 rounded-3xl backdrop-blur-2xl">
                       <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 mb-3 flex items-center gap-2">
