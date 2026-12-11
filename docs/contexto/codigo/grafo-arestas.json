@@ -1795,6 +1795,7 @@
    "src/features/auth/schemas/auth.schemas.ts",
    "src/features/auth/types/authRoles.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/eventosSeguranca.ts",
    "src/lib/logger.ts",
    "src/lib/mfaSessao.ts",
    "src/lib/query-client.ts",
@@ -2520,6 +2521,10 @@
   "src/lib/deliveryType.ts": [
    "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts"
   ],
+  "src/lib/eventosSeguranca.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/lib/exportData.ts": [
    "src/lib/dateUtils.ts",
    "src/lib/utils.ts"
@@ -2983,6 +2988,7 @@
    "src/hooks/useWebAuthn.ts",
    "src/integrations/lovable/index.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/eventosSeguranca.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
    "src/lib/supabaseRpc.ts",
@@ -2998,6 +3004,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/input-otp.tsx",
    "src/hooks/useMFA.ts",
+   "src/lib/eventosSeguranca.ts",
    "src/lib/feedbackToast.ts"
   ],
   "src/pages/buyer/BuyerComparisonView.tsx": [
@@ -4488,6 +4495,12 @@
   ],
   "supabase/functions/scim-v2/log.ts": [
    "supabase/functions/_shared/security.ts"
+  ],
+  "supabase/functions/security-event/index.ts": [
+   "supabase/functions/_shared/http.ts",
+   "supabase/functions/_shared/logger.ts",
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/security-event/eventos.ts"
   ],
   "supabase/functions/send-push-notification/index.ts": [
    "supabase/functions/_shared/contracts.ts",

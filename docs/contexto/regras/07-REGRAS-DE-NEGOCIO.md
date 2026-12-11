@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `18f52c230e` · branch `main` · 2026-12-11 03:41 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0b7d76c4d8` · branch `main` · 2026-12-11 04:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1323,6 +1323,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SOURCING_PROJECTS_KEY | 'sourcing-projects' | `src/hooks/useSourcingPipeline.ts` |
 | SAVINGS_TRACKER_KEY | 'savings-tracker' | `src/hooks/useSourcingPipeline.ts` |
 | WorkflowDLQOperationType | create_workflow \| approve_step \| reject_step \| escalate | `src/hooks/useWorkflowDLQ.ts` |
+| EventoSeguranca | login \| logout | `src/lib/eventosSeguranca.ts` |
 | KanbanSlaStatus | ok \| warning \| critical | `src/lib/kanbanSla.ts` |
 | KraljicQuadrant | strategic \| leverage \| bottleneck \| routine | `src/lib/kraljic.ts` |
 | RiskLevel | low \| medium \| high \| critical | `src/lib/kraljic.ts` |
@@ -1374,6 +1375,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EscalationTarget | gerencia \| comprador | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | ACOES_APROVACAO_VALIDAS | "created", "approved", "rejected", "escalated", "delegated", "reminder_sent", "cancelled", | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | ScimOperacao | create \| update \| deactivate \| activate \| delete | `supabase/functions/scim-v2/log.ts` |
+| EVENTOS_PERMITIDOS | "login", "logout" | `supabase/functions/security-event/eventos.ts` |
 
 ## F. Validações de entrada
 
@@ -2021,6 +2023,10 @@ _nenhum item encontrado_
 - **validateOsPayload(payload: OsPayload)** — `supabase/functions/receive-os-sync/mapping.ts`
   ```
   osId: string; quantidade: number
+  ```
+- **validarEvento(body: unknown)** — `supabase/functions/security-event/eventos.ts`
+  ```
+  if (typeof body !== "object" || body === null || Array.isArray(body)) { return { error: "corpo deve ser um objeto JSON" }; } const { event_type, origem } = body as { event_type?: unknown; origem?: unknown }; if (typeof event_type !== "string" || event_type.length === 0) { return { error: "event_type obrigatório" }; } if (!(EVENTOS_PERMITIDOS as readonly string[]).includes(event_type)) { return { error: `event_type fora da lista permitida (${EVENTOS_PERMITIDOS.join(", ")})` }; } if (origem === un …
   ```
 - **computeIkm(authSecret: Bytes, ecdhSecret: Bytes, receiverPub: Bytes, senderPub: Bytes,)** — `supabase/functions/send-push-notification/webpush.ts`
   ```
@@ -3062,7 +3068,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `coordinator` | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 
-## K. Testes como especificação (5306 testes em 476 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5311 testes em 477 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3366,7 +3372,7 @@ _nenhum item encontrado_
 | `src/components/ui/__tests__/calendarDayPickerV10.test.tsx` | 5 | Calendar (react-day-picker v10) · aplica os classNames da API v10 nos elementos do mes · nao repassa chaves removidas na v10 (caption, table, head_row) · renderiza os chevrons de navegacao pelo componente Chevron … |
 | `src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx` | 5 | useAuth — so a falha do vinculo de empresa bloqueia as rotas · falha ao ler o papel degrada: papel nulo, sem bloquear todas as rotas · falha ao ler as empresas disponiveis nao bloqueia as rotas · falha ao ler o perfil bloqueia e diz que foi o perfil … |
 | `src/features/layout/__tests__/AppSidebar.a11y.test.tsx` | 5 | AppSidebar acessibilidade (UX-04 1/4) · sidebar recolhida: os links de modulo continuam com nome acessivel · sidebar recolhida: os dois controles do rodape tem nome · sidebar expandida: o nome visivel continua sendo o nome acessivel, sem aria-label … |
-| … +176 linhas — lista completa em `context.json` | | |
+| … +177 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3388,6 +3394,7 @@ _nenhum item encontrado_
 | `sendNotification` | `src/hooks/useApprovalNotifications.ts` |
 | `invoke(` | `src/hooks/useSpotIntegration.ts` |
 | `invoke(` | `src/hooks/useWebAuthn.ts` |
+| `invoke(` | `src/lib/eventosSeguranca.ts` |
 | `invoke(` | `src/lib/logger.ts` |
 | `slack.com` | `src/pages/admin/AlertSubscriptionsPanel.tsx` |
 | `invoke(` | `src/pages/admin/DependencyHealth.tsx` |
@@ -3604,6 +3611,7 @@ _nenhum item encontrado_
 | caso em que o abatimento deve ser abortado ANTES de debitar o credito. | `src/lib/creditoFornecedor.ts` |
 | Somente transicoes diretas: quitar um pagamento `pendente` passa pela | `src/lib/creditoFornecedor.ts` |
 | aprovacao, que e uma decisao de alcada e nao pode ser pulada aqui. | `src/lib/creditoFornecedor.ts` |
+| * Nunca lanca: auditoria nao pode derrubar login ou logout do usuario. | `src/lib/eventosSeguranca.ts` |
 | * Mesma regra da tela: delega ao formatador canonico (`lib/utils.ts`) para | `src/lib/exportData.ts` |
 | "Edge Function returned a non-2xx status code". A frase de negócio que a | `src/lib/invokeEdge.ts` |
 | 2. Pior, e é correção de negócio: risco de fornecedor e histórico de preço | `src/lib/janelaAnalitica.ts` |
@@ -3710,5 +3718,4 @@ _nenhum item encontrado_
 | olhar prazo, status ou data. Aqui o estado vem do dado: a mesma `calcularSLA` | `src/pages/pedidos/pedidosHelpers.ts` |
 | prazo (emissao -> previsao) ja foi consumido. Sem previsao nao ha medida - | `src/pages/pedidos/pedidosHelpers.ts` |
 | % do prazo ja consumido - 100 quando estourou, 0 quando nao da para medir. */ | `src/pages/pedidos/pedidosHelpers.ts` |
-| % do prazo consumido entre a emissao e a previsao; 0 quando nao da para medir. */ | `src/pages/pedidos/pedidosHelpers.ts` |
-| … +143 linhas — lista completa em `context.json` | |
+| … +147 linhas — lista completa em `context.json` | |

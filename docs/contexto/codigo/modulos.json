@@ -101,6 +101,7 @@
     "external-db-bridge",
     "generate-contract-pdf",
     "process-solicitacao-neural",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -268,6 +269,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -588,6 +590,7 @@
     "generate-contract-pdf",
     "guided-buying-ai",
     "process-solicitacao-neural",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -888,6 +891,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -982,6 +986,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -1195,6 +1200,7 @@
    "hooks_definidos": [],
    "edges": [
     "check-sla-alerts",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -1261,6 +1267,7 @@
     "useOnboardingTour"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -1371,6 +1378,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -1455,6 +1463,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -1569,6 +1578,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry",
     "webauthn-authenticate",
     "webauthn-register"
@@ -1676,6 +1686,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -1924,7 +1935,7 @@
    "modulo": "features/auth",
    "arquivos": 8,
    "testes": 8,
-   "linhas": 841,
+   "linhas": 846,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1939,6 +1950,7 @@
     "useAuth"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -2042,6 +2054,7 @@
     "useCotacoesComPedido"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -2298,6 +2311,7 @@
     "generate-contract-pdf",
     "guided-buying-ai",
     "process-solicitacao-neural",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -2480,6 +2494,7 @@
     "usePedidosKPIs"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -2573,6 +2588,7 @@
     "useSolicitacoesKPIs"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -2854,6 +2870,7 @@
    "edges": [
     "external-db-bridge",
     "guided-buying-ai",
+    "security-event",
     "spot-proxy",
     "telemetry",
     "webauthn-authenticate",
@@ -3347,9 +3364,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 46,
+   "arquivos": 47,
    "testes": 0,
-   "linhas": 3987,
+   "linhas": 4027,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3442,6 +3459,7 @@
     "external-db-bridge",
     "generate-contract-pdf",
     "process-solicitacao-neural",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -3547,6 +3565,7 @@
    ],
    "diretos": {
     "edges": [
+     "security-event",
      "telemetry"
     ],
     "tabelas": [
@@ -3899,6 +3918,7 @@
     "punchout-encrypt",
     "punchout-setup",
     "scim-v2",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -4138,6 +4158,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -4213,6 +4234,7 @@
    "hooks_definidos": [],
    "edges": [
     "run-audit",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -4262,7 +4284,7 @@
    "modulo": "pages/auth",
    "arquivos": 3,
    "testes": 5,
-   "linhas": 872,
+   "linhas": 881,
    "itens_menu": [],
    "telas": [
     "/auth",
@@ -4280,6 +4302,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry",
     "webauthn-authenticate",
     "webauthn-register"
@@ -4372,6 +4395,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -4439,6 +4463,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -4578,6 +4603,7 @@
    "hooks_definidos": [],
    "edges": [
     "external-db-bridge",
+    "security-event",
     "telemetry",
     "xbz-proxy"
    ],
@@ -4643,6 +4669,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -4722,6 +4749,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -4803,6 +4831,7 @@
    "hooks_definidos": [],
    "edges": [
     "generate-contract-pdf",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -4897,6 +4926,7 @@
    "edges": [
     "ai-supplier-suggestion",
     "cotacao-followup-request",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -5034,6 +5064,7 @@
    "edges": [
     "ai-demand-prediction",
     "escalate-solicitacao",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -5200,6 +5231,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -5345,6 +5377,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -5423,6 +5456,7 @@
     "ai-supplier-risk",
     "ai-supplier-suggestion",
     "external-db-bridge",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -5511,6 +5545,7 @@
    "hooks_definidos": [],
    "edges": [
     "external-db-bridge",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -5598,6 +5633,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -5668,6 +5704,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -5778,6 +5815,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -5858,6 +5896,7 @@
    "hooks_definidos": [],
    "edges": [
     "ai-negotiation",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -5942,6 +5981,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6026,6 +6066,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6116,6 +6157,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6213,6 +6255,7 @@
    "hooks_definidos": [],
    "edges": [
     "admin-usuarios",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6282,6 +6325,7 @@
     "usePortalFornecedorData"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6352,6 +6396,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6415,6 +6460,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6483,6 +6529,7 @@
    "hooks_definidos": [],
    "edges": [
     "external-db-bridge",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6551,6 +6598,7 @@
     "useRelatorioNegociacoes"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6635,6 +6683,7 @@
    "hooks_definidos": [],
    "edges": [
     "ai-demand-prediction",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6724,6 +6773,7 @@
    "hooks_definidos": [],
    "edges": [
     "check-sla-alerts",
+    "security-event",
     "telemetry",
     "webauthn-authenticate",
     "webauthn-register"
@@ -6856,6 +6906,7 @@
    "edges": [
     "external-db-bridge",
     "process-solicitacao-neural",
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -6948,6 +6999,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
@@ -7246,6 +7298,7 @@
     "punchout-setup",
     "run-audit",
     "scim-v2",
+    "security-event",
     "spot-api",
     "spot-proxy",
     "system-simulation",

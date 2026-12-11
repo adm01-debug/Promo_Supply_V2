@@ -246,6 +246,7 @@
    ],
    "edges": [
     "dependency-health",
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -253,7 +254,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -345,6 +346,7 @@
    "edges": [
     "erp-credential-encrypt",
     "erp-sync",
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -352,7 +354,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -439,6 +441,7 @@
    ],
    "edges": [
     "maintain-partitions",
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -446,7 +449,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -544,6 +547,7 @@
    "edges": [
     "punchout-encrypt",
     "punchout-setup",
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -551,7 +555,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -593,6 +597,7 @@
     "current_tenant_id"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -600,7 +605,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,
@@ -676,6 +681,7 @@
     "current_tenant_id"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -683,7 +689,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -732,6 +738,7 @@
    ],
    "edges": [
     "scim-v2",
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -739,7 +746,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -873,6 +880,7 @@
    ],
    "edges": [
     "admin-usuarios",
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -882,7 +890,7 @@
     "sem_papel",
     "todos"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -936,6 +944,7 @@
     "current_tenant_id"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -943,7 +952,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -1074,6 +1083,7 @@
     "resolve_alert"
    ],
    "edges": [
+    "security-event",
     "telemetry",
     "webauthn-authenticate",
     "webauthn-register"
@@ -1083,7 +1093,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": false,
@@ -1160,6 +1170,7 @@
     "resolve_alert"
    ],
    "edges": [
+    "security-event",
     "telemetry",
     "webauthn-authenticate",
     "webauthn-register"
@@ -1169,7 +1180,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -1247,6 +1258,7 @@
     "current_tenant_id"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -1254,7 +1266,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -1445,6 +1457,7 @@
    "edges": [
     "ai-demand-prediction",
     "escalate-solicitacao",
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -1452,7 +1465,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -1532,6 +1545,7 @@
     "get_solicitacoes_kpis"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -1539,7 +1553,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 49
   },
   {
    "protegida": true,
@@ -1760,6 +1774,7 @@
     "current_tenant_id"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -1767,7 +1782,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -1898,6 +1913,7 @@
     "current_tenant_id"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -1905,7 +1921,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -2085,6 +2101,7 @@
    ],
    "edges": [
     "admin-usuarios",
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -2094,7 +2111,7 @@
     "sem_papel",
     "todos"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -2149,6 +2166,7 @@
     "current_tenant_id"
    ],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -2156,7 +2174,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -2426,6 +2444,7 @@
    ],
    "edges": [
     "check-sla-alerts",
+    "security-event",
     "telemetry",
     "webauthn-authenticate",
     "webauthn-register"
@@ -2435,7 +2454,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 66
+   "arquivos_puxados": 67
   },
   {
    "protegida": true,
@@ -2558,6 +2577,7 @@
    "edges": [
     "external-db-bridge",
     "process-solicitacao-neural",
+    "security-event",
     "telemetry"
    ],
    "canais_realtime": [],
@@ -2565,7 +2585,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": true,

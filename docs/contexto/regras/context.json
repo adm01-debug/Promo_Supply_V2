@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "18f52c230ef6232e8004525b24cfbde780e6f7ef",
+  "sha": "0b7d76c4d87cd2f7468ad6b1e9f5cc761ce74e08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-11 03:41 UTC",
-  "files_total": 2099,
-  "code_files": 1915,
-  "code_lines": 302225,
+  "generated_at": "2026-12-11 04:11 UTC",
+  "files_total": 2103,
+  "code_files": 1919,
+  "code_lines": 302493,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "dc9c573c930e6a54",
+ "facts_hash": "f06c93f784c2b763",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,7 +285,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 640,
+   ".ts": 644,
    ".sql": 604,
    ".tsx": 589,
    ".mjs": 74,
@@ -35406,6 +35406,29 @@
     "idempotency": false
    },
    {
+    "name": "security-event",
+    "file": "supabase/functions/security-event/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "telemetry_logs",
+     "user_tenants"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "send-push-notification",
     "file": "supabase/functions/send-push-notification/index.ts",
     "methods": [
@@ -38371,7 +38394,7 @@
   {
    "module": "src/features/auth",
    "files": 16,
-   "lines": 2056,
+   "lines": 2061,
    "tables": [
     "active_sessions",
     "profiles",
@@ -39043,8 +39066,8 @@
   },
   {
    "module": "src/lib",
-   "files": 98,
-   "lines": 10012,
+   "files": 99,
+   "lines": 10052,
    "tables": [
     "profiles"
    ],
@@ -39056,6 +39079,7 @@
     "dbMapping.ts: nullToUndefined, undefinedToNull, nullishOr, nullishStr, nullishNum, nullishBool",
     "deliveryType.ts: resolveDeliveryType",
     "devolucaoRastreio.ts: RastreioDevolucaoInput, RastreioDevolucaoGravavel, RastreioDevolucaoErros, STATUS_EDITAVEIS_RASTREIO, devolucaoAceitaRastreio, validarRastreioDevolucao",
+    "eventosSeguranca.ts: EventoSeguranca, registrarEventoSeguranca",
     "exportData.ts: exportToCSV, pedidoColumns, solicitacaoColumns, fornecedorColumns, cotacaoColumns, pagamentoColumns",
     "feedbackToast.ts: toast",
     "filterClearReporter.ts: FilterFieldDescriptor, ClearReport, buildClearReport, formatClearReportDescription",
@@ -39087,16 +39111,15 @@
     "sourcingPipeline.ts: ProjetoStatus, SavingTipo, PROJETO_STATUS, SAVING_TIPOS, PROJETO_STATUS_LABEL, SAVING_TIPO_LABEL",
     "statusTransitionsBanco.ts: TRANSICOES_PAGAMENTO_BANCO, TRANSICOES_PEDIDO_BANCO, transicaoPermitidaNaTela",
     "storageFiles.ts: PrivateBucket, getStorageTenantId, privateStoragePath, storagePathFromStoredValue, resolveStoredFileUrl",
-    "supabaseQuery.ts: escapeIlike",
-    "supabaseRpc.ts: BudgetAvailability, KpiMetrics, ApprovalRule, EffectiveApprover, AccountLockStatus, LoginAttemptResult"
+    "supabaseQuery.ts: escapeIlike"
    ],
    "docs": [
     "categoriasCadastro.ts: Regras puras do cadastro de categorias e do vinculo fornecedor x categoria. Ficam fora do hook para serem testadas sem banco.",
     "clearFiltersShortcut.ts: User-configurable keyboard shortcut for \"Clear filters\". Persisted in localStorage (per browser, per request from the user). Other shortcuts in the app are fixed; this one can be overridden.",
     "creditoFornecedor.ts: Regra unica de abatimento de credito de devolucao em pagamento. Antes existia em duas versoes divergentes: PagamentoDetailModal substituia `valor_utilizado` (perdendo o acumulado) e useDevolucoes acumulava. Alem disso o status gravado no pagamento nao era conferido contra a maquina de estados do ban …",
     "devolucaoRastreio.ts: Dados de envio da devolucao ao fornecedor: NF de devolucao, transportadora e codigo de rastreio. Colunas `devolucoes.nf_devolucao|transportadora|codigo_rastreamento` (todas `text` nullable). Os tres sao opcionais; vazio vira `null` para limpar o campo.",
-    "exportData.ts: Utilitário de exportação de dados para CSV e Excel (XLSX via CSV com BOM). Suporta formatação BRL, datas pt-BR e nomes de colunas traduzidos.",
-    "filterClearReporter.ts: Formats a snapshot of cleared filters into a human-readable description for toast notifications. Lists what was cleared (filters) and what was removed from local storage."
+    "eventosSeguranca.ts: Registro de eventos de segurança (login/logout) em `public.security_logs`. Por que existe (secao-03:3.11): ate 11/12/2026 a tabela `security_logs` tinha 0 linhas e nenhum ponto do app registrava login ou logout. A RPC `log_security_event` e SECURITY DEFINER e a migration 20260619 revogou EXECUTE de …",
+    "exportData.ts: Utilitário de exportação de dados para CSV e Excel (XLSX via CSV com BOM). Suporta formatação BRL, datas pt-BR e nomes de colunas traduzidos."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -39128,6 +39151,7 @@
     "src/lib/dbMapping.ts",
     "src/lib/deliveryType.ts",
     "src/lib/devolucaoRastreio.ts",
+    "src/lib/eventosSeguranca.ts",
     "src/lib/exportData.ts",
     "src/lib/feedbackToast.ts",
     "src/lib/filterClearReporter.ts",
@@ -39199,14 +39223,13 @@
     "src/lib/__tests__/pushHandler.test.ts",
     "src/lib/__tests__/qualificacaoBloqueio.test.ts",
     "src/lib/__tests__/queryClient.test.ts",
-    "src/lib/__tests__/queryClientConstants.test.ts",
-    "src/lib/__tests__/realtime.test.ts"
+    "src/lib/__tests__/queryClientConstants.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 275,
-   "lines": 55650,
+   "lines": 55659,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -39629,8 +39652,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 164,
-   "lines": 24522,
+   "files": 167,
+   "lines": 24736,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -43221,6 +43244,7 @@
     "supabase/functions/run-audit/index.ts",
     "supabase/functions/run-audit/rls_test.ts",
     "supabase/functions/scim-v2/index.ts",
+    "supabase/functions/security-event/index.ts",
     "supabase/functions/send-push-notification/index.ts",
     "supabase/functions/spot-api/index.ts",
     "supabase/functions/spot-proxy/index.ts",
@@ -43277,6 +43301,7 @@
     "supabase/functions/run-audit/index.ts",
     "supabase/functions/run-audit/rls_test.ts",
     "supabase/functions/scim-v2/index.ts",
+    "supabase/functions/security-event/index.ts",
     "supabase/functions/send-push-notification/index.ts",
     "supabase/functions/spot-api/index.ts",
     "supabase/functions/spot-proxy/index.ts",
@@ -43538,6 +43563,7 @@
     "src/pages/auth/Auth.tsx"
    ],
    "log_security_event": [
+    "supabase/functions/security-event/index.ts",
     "supabase/functions/webauthn-authenticate/index.ts"
    ],
    "maintain_monthly_partitions": [
@@ -43695,6 +43721,9 @@
    ],
    "runtime-missing": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "security-event": [
+    "src/lib/eventosSeguranca.ts"
    ],
    "send-email": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -44589,6 +44618,11 @@
     "values": "create_workflow | approve_step | reject_step | escalate"
    },
    {
+    "file": "src/lib/eventosSeguranca.ts",
+    "name": "EventoSeguranca",
+    "values": "login | logout"
+   },
+   {
     "file": "src/lib/kanbanSla.ts",
     "name": "KanbanSlaStatus",
     "values": "ok | warning | critical"
@@ -44842,6 +44876,11 @@
     "file": "supabase/functions/scim-v2/log.ts",
     "name": "ScimOperacao",
     "values": "create | update | deactivate | activate | delete"
+   },
+   {
+    "file": "supabase/functions/security-event/eventos.ts",
+    "name": "EVENTOS_PERMITIDOS",
+    "values": "\"login\", \"logout\""
    }
   ],
   "error_messages": [
@@ -48786,6 +48825,10 @@
     "text": "aprovacao, que e uma decisao de alcada e nao pode ser pulada aqui."
    },
    {
+    "file": "src/lib/eventosSeguranca.ts",
+    "text": "* Nunca lanca: auditoria nao pode derrubar login ou logout do usuario."
+   },
+   {
     "file": "src/lib/exportData.ts",
     "text": "* Mesma regra da tela: delega ao formatador canonico (`lib/utils.ts`) para"
    },
@@ -49688,6 +49731,18 @@
    {
     "file": "supabase/functions/scim-v2/index.ts",
     "text": "RFC 7644 §3.12: all errors must use the SCIM Error schema"
+   },
+   {
+    "file": "supabase/functions/security-event/index.ts",
+    "text": "logout ou troca de permissão era auditado."
+   },
+   {
+    "file": "supabase/functions/security-event/index.ts",
+    "text": "A tabela de auditoria não pode ser gravável pelo próprio cliente: qualquer um"
+   },
+   {
+    "file": "supabase/functions/security-event/index.ts",
+    "text": "* Escopo deliberadamente mínimo: só eventos que o usuário pode gerar sobre si"
    },
    {
     "file": "supabase/functions/send-push-notification/index.ts",
@@ -65932,6 +65987,12 @@
     "name": "validateOsPayload",
     "params": "payload: OsPayload",
     "body": "osId: string; quantidade: number"
+   },
+   {
+    "file": "supabase/functions/security-event/eventos.ts",
+    "name": "validarEvento",
+    "params": "body: unknown",
+    "body": "if (typeof body !== \"object\" || body === null || Array.isArray(body)) { return { error: \"corpo deve ser um objeto JSON\" }; } const { event_type, origem } = body as { event_type?: unknown; origem?: unknown }; if (typeof event_type !== \"string\" || event_type.length === 0) { return { error: \"event_type obrigatório\" }; } if (!(EVENTOS_PERMITIDOS as readonly string[]).includes(event_type)) { return { error: `event_type fora da lista permitida (${EVENTOS_PERMITIDOS.join(\", \")})` }; } if (origem === un …"
    },
    {
     "file": "supabase/functions/send-push-notification/webpush.ts",
@@ -88510,6 +88571,26 @@
     "name": "SCIM unsupported method — returns 405"
    },
    {
+    "file": "supabase/functions/security-event/index.test.ts",
+    "name": "aceita os tipos da lista, com e sem origem"
+   },
+   {
+    "file": "supabase/functions/security-event/index.test.ts",
+    "name": "recusa tipo fora da lista — nao deixa o cliente escolher o que auditar"
+   },
+   {
+    "file": "supabase/functions/security-event/index.test.ts",
+    "name": "recusa corpo que nao e objeto ou nao traz event_type"
+   },
+   {
+    "file": "supabase/functions/security-event/index.test.ts",
+    "name": "recusa origem fora do formato fechado"
+   },
+   {
+    "file": "supabase/functions/security-event/index.test.ts",
+    "name": "ipDoHeader usa o primeiro IP da cadeia e corta o resto"
+   },
+   {
     "file": "supabase/functions/send-push-notification/contrato.test.ts",
     "name": "021: payload real do chamador interno passa"
    },
@@ -88799,6 +88880,10 @@
    },
    {
     "file": "src/hooks/useWebAuthn.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/lib/eventosSeguranca.ts",
     "call": "invoke("
    },
    {
@@ -102468,6 +102553,7 @@
    "supabase/functions/run-audit/rls_test.ts",
    "supabase/functions/run-audit/securityDefinerDrift.ts",
    "supabase/functions/scim-v2/index.ts",
+   "supabase/functions/security-event/index.ts",
    "supabase/functions/send-push-notification/index.ts",
    "supabase/functions/spot-api/index.ts",
    "supabase/functions/spot-proxy/index.ts",
@@ -123312,7 +123398,7 @@
   },
   "src/features/auth/hooks/AuthContext.ts": {
    "path": "src/features/auth/hooks/AuthContext.ts",
-   "lines": 55,
+   "lines": 56,
    "exports": [
     "interface AuthContextType",
     "const AuthContext"
@@ -123323,7 +123409,7 @@
   },
   "src/features/auth/hooks/useAuth.tsx": {
    "path": "src/features/auth/hooks/useAuth.tsx",
-   "lines": 516,
+   "lines": 520,
    "exports": [
     "const ACTIVE_SESSION_STORAGE_KEY",
     "function registerActiveSession",
@@ -131315,6 +131401,30 @@
     }
    ]
   },
+  "src/lib/eventosSeguranca.ts": {
+   "path": "src/lib/eventosSeguranca.ts",
+   "lines": 40,
+   "exports": [
+    "type EventoSeguranca",
+    "function registrarEventoSeguranca"
+   ],
+   "invokes": [
+    "security-event"
+   ],
+   "enums": [
+    {
+     "name": "EventoSeguranca",
+     "values": "login | logout"
+    }
+   ],
+   "rule_comments": [
+    "* Nunca lanca: auditoria nao pode derrubar login ou logout do usuario."
+   ],
+   "doc": "Registro de eventos de segurança (login/logout) em `public.security_logs`. Por que existe (secao-03:3.11): ate 11/12/2026 a tabela `security_logs` tinha 0 linhas e nenhum ponto do app registrava login ou logout. A RPC `log_security_event` e SECURITY DEFINER e a migration 20260619 revogou EXECUTE de …",
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/lib/exportData.ts": {
    "path": "src/lib/exportData.ts",
    "lines": 152,
@@ -136443,7 +136553,7 @@
   },
   "src/pages/auth/Auth.tsx": {
    "path": "src/pages/auth/Auth.tsx",
-   "lines": 646,
+   "lines": 651,
    "exports": [
     "const NovaSenhaPage",
     "default Auth"
@@ -136505,7 +136615,7 @@
   },
   "src/pages/auth/MfaDesafio.tsx": {
    "path": "src/pages/auth/MfaDesafio.tsx",
-   "lines": 165,
+   "lines": 169,
    "exports": [
     "const MfaDesafio"
    ],
@@ -149114,6 +149224,63 @@
     }
    ]
   },
+  "supabase/functions/security-event/eventos.ts": {
+   "path": "supabase/functions/security-event/eventos.ts",
+   "lines": 64,
+   "exports": [
+    "const EVENTOS_PERMITIDOS",
+    "type EventoPermitido",
+    "const DESCRICAO",
+    "interface EventoValido",
+    "interface EventoInvalido",
+    "function validarEvento",
+    "function ipDoHeader"
+   ],
+   "enums": [
+    {
+     "name": "EVENTOS_PERMITIDOS",
+     "values": "\"login\", \"logout\""
+    }
+   ],
+   "doc": "Regras puras do registro de eventos de segurança. Separado de `index.ts` para poder ser testado sem subir servidor: importar o módulo que chama `Deno.serve` mantém o listener aberto e o `deno test` nunca termina.",
+   "calc_fns": [
+    {
+     "name": "validarEvento",
+     "params": "body: unknown",
+     "body": "if (typeof body !== \"object\" || body === null || Array.isArray(body)) { return { error: \"corpo deve ser um objeto JSON\" }; } const { event_type, origem } = body as { event_type?: unknown; origem?: unknown }; if (typeof event_type !== \"string\" || event_type.length === 0) { return { error: \"event_type obrigatório\" }; } if (!(EVENTOS_PERMITIDOS as readonly string[]).includes(event_type)) { return { error: `event_type fora da lista permitida (${EVENTOS_PERMITIDOS.join(\", \")})` }; } if (origem === un …"
+    }
+   ]
+  },
+  "supabase/functions/security-event/index.test.ts": {
+   "path": "supabase/functions/security-event/index.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "doc": "Testes das regras puras de security-event. Sem rede e sem servidor: importa `eventos.ts`, nunca `index.ts` (que chama Deno.serve e deixaria o listener aberto, fazendo o `deno test` nunca terminar). Run with: deno test supabase/functions/security-event",
+   "tests": [
+    "aceita os tipos da lista, com e sem origem",
+    "recusa tipo fora da lista — nao deixa o cliente escolher o que auditar",
+    "recusa corpo que nao e objeto ou nao traz event_type",
+    "recusa origem fora do formato fechado",
+    "ipDoHeader usa o primeiro IP da cadeia e corta o resto"
+   ]
+  },
+  "supabase/functions/security-event/index.ts": {
+   "path": "supabase/functions/security-event/index.ts",
+   "lines": 106,
+   "rpc": [
+    "log_security_event"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "logout ou troca de permissão era auditado.",
+    "A tabela de auditoria não pode ser gravável pelo próprio cliente: qualquer um",
+    "* Escopo deliberadamente mínimo: só eventos que o usuário pode gerar sobre si"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/send-push-notification/contrato.test.ts": {
    "path": "supabase/functions/send-push-notification/contrato.test.ts",
    "lines": 107,
@@ -153635,10 +153802,28 @@
   }
  },
  "git": {
-  "sha": "18f52c230ef6232e8004525b24cfbde780e6f7ef",
+  "sha": "0b7d76c4d87cd2f7468ad6b1e9f5cc761ce74e08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0b7d76c",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(auth): registra login e logout em security_logs via edge security-event (#1040)",
+    "files": [
+     "src/features/auth/hooks/AuthContext.ts",
+     "src/features/auth/hooks/useAuth.tsx",
+     "src/features/layout/components/UserMenu.tsx",
+     "src/hooks/useSessionIdleTimeout.ts",
+     "src/lib/eventosSeguranca.ts",
+     "src/pages/auth/Auth.tsx",
+     "src/pages/auth/MfaDesafio.tsx",
+     "supabase/functions/security-event/eventos.ts",
+     "supabase/functions/security-event/index.test.ts",
+     "supabase/functions/security-event/index.ts"
+    ]
+   },
    {
     "sha": "18f52c2",
     "date": "2026-12-11",
@@ -153931,17 +154116,6 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "f061791",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(compras): comparador de precos le o catalogo canonico do PIM (#1000)",
-    "files": [
-     "docs/pendencias/integracao-pim-promo-supply.md",
-     "src/components/compras/PriceComparator.tsx",
-     "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -153974,6 +154148,46 @@
     2
    ],
    [
+    "src/features/auth/hooks/AuthContext.ts",
+    1
+   ],
+   [
+    "src/features/auth/hooks/useAuth.tsx",
+    1
+   ],
+   [
+    "src/features/layout/components/UserMenu.tsx",
+    1
+   ],
+   [
+    "src/hooks/useSessionIdleTimeout.ts",
+    1
+   ],
+   [
+    "src/lib/eventosSeguranca.ts",
+    1
+   ],
+   [
+    "src/pages/auth/Auth.tsx",
+    1
+   ],
+   [
+    "src/pages/auth/MfaDesafio.tsx",
+    1
+   ],
+   [
+    "supabase/functions/security-event/eventos.ts",
+    1
+   ],
+   [
+    "supabase/functions/security-event/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/security-event/index.ts",
+    1
+   ],
+   [
     "src/features/layout/components/MainLayout.tsx",
     1
    ],
@@ -153983,46 +154197,6 @@
    ],
    [
     "supabase/functions/fiscal-orchestrator/index.ts",
-    1
-   ],
-   [
-    "docs/auditoria-revalidacao-2026-11-29.md",
-    1
-   ],
-   [
-    ".github/workflows/aplicar-migration-prod.yml",
-    1
-   ],
-   [
-    "docs/ci/README.md",
-    1
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261209200000_revert_corrige_mojibake_sourcing_event_lots.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
     1
    ]
   ]

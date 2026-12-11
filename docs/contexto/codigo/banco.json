@@ -23189,7 +23189,7 @@
   {
    "nome": "log_security_event",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "maintain_monthly_partitions",

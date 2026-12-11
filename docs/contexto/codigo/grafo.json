@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 766,
- "arestas": 3435,
+ "nos": 769,
+ "arestas": 3444,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 182
+   "importado_por": 183
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 79
+   "importado_por": 80
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/security.ts",
-   "importado_por": 51
+   "importado_por": 52
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
@@ -74,6 +74,10 @@
   },
   {
    "arquivo": "supabase/functions/_shared/http.ts",
+   "importado_por": 34
+  },
+  {
+   "arquivo": "supabase/functions/_shared/logger.ts",
    "importado_por": 33
   },
   {
@@ -82,10 +86,6 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 32
-  },
-  {
-   "arquivo": "supabase/functions/_shared/logger.ts",
    "importado_por": 32
   },
   {

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `18f52c230e` · branch `main` · 2026-12-11 03:41 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0b7d76c4d8` · branch `main` · 2026-12-11 04:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -216,6 +216,7 @@
 | `SOURCING_PROJECTS_KEY` (TS) | 'sourcing-projects' |  | `src/hooks/useSourcingPipeline.ts` |
 | `SAVINGS_TRACKER_KEY` (TS) | 'savings-tracker' |  | `src/hooks/useSourcingPipeline.ts` |
 | `WorkflowDLQOperationType` (TS) | create_workflow \| approve_step \| reject_step \| escalate |  | `src/hooks/useWorkflowDLQ.ts` |
+| `EventoSeguranca` (TS) | login \| logout |  | `src/lib/eventosSeguranca.ts` |
 | `KanbanSlaStatus` (TS) | ok \| warning \| critical |  | `src/lib/kanbanSla.ts` |
 | `KraljicQuadrant` (TS) | strategic \| leverage \| bottleneck \| routine |  | `src/lib/kraljic.ts` |
 | `RiskLevel` (TS) | low \| medium \| high \| critical |  | `src/lib/kraljic.ts` |
@@ -267,6 +268,7 @@
 | `EscalationTarget` (TS) | gerencia \| comprador |  | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | `ACOES_APROVACAO_VALIDAS` (TS) | "created", "approved", "rejected", "escalated", "delegated", "reminder_sent", "cancelled", |  | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | `ScimOperacao` (TS) | create \| update \| deactivate \| activate \| delete |  | `supabase/functions/scim-v2/log.ts` |
+| `EVENTOS_PERMITIDOS` (TS) | "login", "logout" |  | `supabase/functions/security-event/eventos.ts` |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

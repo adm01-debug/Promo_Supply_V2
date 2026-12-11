@@ -265,7 +265,7 @@
   {
    "arquivo": "src/features/auth/hooks/useAuth.tsx",
    "hooks_exportados": [],
-   "linhas": 516,
+   "linhas": 520,
    "dominio": "features/auth",
    "tabelas": [
     "active_sessions",
