@@ -4471,70 +4471,7 @@ export type Database = {
           },
         ]
       }
-      produto_personalizacoes: {
-        Row: {
-          created_at: string
-          gifts_technique_id: string | null
-          id: string
-          max_area: Json | null
-          max_cores: number | null
-          organization_id: string | null
-          posicoes_disponiveis: Json | null
-          prazo_producao_dias: number | null
-          preco_base: number | null
-          preco_por_cor: number | null
-          preco_por_posicao: number | null
-          preco_por_unidade: number | null
-          produto_id: string
-          recomendada: boolean
-          sincronizado_em: string
-          tecnica_codigo: string | null
-          tecnica_nome: string
-          updated_at: string
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          gifts_technique_id?: string | null
-          id?: string
-          max_area?: Json | null
-          max_cores?: number | null
-          organization_id?: string | null
-          posicoes_disponiveis?: Json | null
-          prazo_producao_dias?: number | null
-          preco_base?: number | null
-          preco_por_cor?: number | null
-          preco_por_posicao?: number | null
-          preco_por_unidade?: number | null
-          produto_id: string
-          recomendada?: boolean
-          sincronizado_em?: string
-          tecnica_codigo?: string | null
-          tecnica_nome: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          gifts_technique_id?: string | null
-          id?: string
-          max_area?: Json | null
-          max_cores?: number | null
-          organization_id?: string | null
-          posicoes_disponiveis?: Json | null
-          prazo_producao_dias?: number | null
-          preco_base?: number | null
-          preco_por_cor?: number | null
-          preco_por_unidade?: number | null
-          produto_id?: string
-          recomendada?: boolean
-          sincronizado_em?: string
-          tecnica_codigo?: string | null
-          tecnica_nome?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-            produtos: {
+      produtos: {
         Row: {
           ativo: boolean | null
           categoria_id: string | null
@@ -8400,68 +8337,9 @@ export type Database = {
           tipo: string
           website: string | null
         }
-        ComputedFields: never
         Relationships: []
       }
-      v_produtos_ativos: {
-        Row: {
-          ativo: boolean | null
-          categoria_id: string | null
-          categoria_nome: string | null
-          codigo: string
-          codigo_cnae: string | null
-          codigo_ncm: string | null
-          codigo_unspsc: string | null
-          created_at: string | null
-          descricao: string | null
-          estoque_minimo: number | null
-          fornecedor_preferencial_id: string | null
-          gifts_product_id: string | null
-          gifts_sincronizado_em: string | null
-          id: string | null
-          imagem_url: string | null
-          nome: string | null
-          organization_id: string | null
-          origem: string | null
-          preco_medio: number | null
-          preco_referencia: number | null
-          tags: string[] | null
-          ultimo_preco: number | null
-          unidade: string | null
-          updated_at: string | null
-        }
-        ComputedFields: never
-        Relationships: []
-      }
-            v_fornecedores_ativos: {
-        Row: {
-          avaliacao: number | null
-          cep: string | null
-          cidade: string | null
-          cnpj: string | null
-          codigo: string
-          email: string | null
-          endereco: string | null
-          estado: string | null
-          id: string
-          nome_fantasia: string | null
-          organization_id: string | null
-          origem: string
-          prazo_medio_entrega: number | null
-          razao_social: string
-          segmento: string | null
-          singu_company_id: string | null
-          singu_sincronizado_em: string | null
-          status: string
-          telefone: string | null
-          tenant_id: string
-          tipo: string
-          website: string | null
-        }
-        ComputedFields: never
-        Relationships: []
-      }
-            v_system_health_overview: {
+      v_system_health_overview: {
         Row: {
           alert_type: string | null
           last_1h: number | null
