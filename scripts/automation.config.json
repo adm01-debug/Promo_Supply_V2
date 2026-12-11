@@ -1374,6 +1374,21 @@
         "manual"
       ],
       "reason": "Legado sem chamador literal no inventário; script manual de reconciliação read-only exigindo secrets de dois projetos Supabase (Promo Supply V2 e PIM). O dispatcher não executa esta operação. Execução manual controlada após revisar ambiente."
+    },
+    {
+      "id": "backup-db",
+      "kind": "legacy",
+      "files": [
+        "scripts/backup/backup-db.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/backup/backup-db.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Dump offline do banco (pg_dump formato custom) com verificação e retenção. Sem workflow agendado ainda — depende de autorização do dono para rodar em cron (regra 8). Execução manual controlada, credenciais via env."
     }
   ],
   "ci": [

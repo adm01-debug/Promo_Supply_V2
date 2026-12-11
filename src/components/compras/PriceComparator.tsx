@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { logger } from '@/lib/logger';
 import { Scale, Search, TrendingDown, ArrowRight, Star, Clock, Truck, CheckCircle2, Loader2, Send, ListChecks, Brain } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -48,6 +49,7 @@ const normalizarNome = (valor: string) =>
     .trim();
 
 export function PriceComparator() {
+  const navigate = useNavigate();
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -623,10 +625,19 @@ export function PriceComparator() {
                           variant="secondary" 
                           className="h-8 rounded-lg bg-violet-600 text-white hover:bg-violet-500 font-bold text-[10px] uppercase tracking-widest gap-2"
                           onClick={() => {
-                            toast({
-                              title: "RFQs Iniciadas",
-                              description: `Disparando cotações automáticas para ${selectedQuotes.length} fornecedores.`,
+                            // AUD-07: aqui só saía um toast dizendo que as cotações tinham
+                            // sido disparadas — nenhuma linha era gravada. Agora leva o RFx
+                            // para o wizard com produto, quantidade e fornecedores
+                            // selecionados pré-preenchidos.
+                            const nomeProduto = selectedProductId
+                              ? opcoes.find(p => p.id === selectedProductId)?.nome || productName
+                              : productName;
+                            const params = new URLSearchParams({
+                              fornecedores: selectedQuotes.join(','),
+                              produto: nomeProduto,
+                              quantidade: String(parseInt(quantity, 10) || ''),
                             });
+                            navigate(`/sourcing/novo?${params.toString()}`);
                           }}
                         >
                           <Send className="h-3.5 w-3.5" />
