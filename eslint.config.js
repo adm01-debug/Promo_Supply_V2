@@ -1,7 +1,7 @@
 import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
-import jsxA11y from "eslint-plugin-jsx-a11y";
+import jsxA11y from "eslint-plugin-jsx-a11y-x";
 import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
@@ -39,6 +39,18 @@ export default tseslint.config(
               },
             ],
       "react-refresh/only-export-components": "off",
+      // "warn": regras novas do eslint-plugin-react-hooks@7 (React Compiler) e do
+      // @eslint/js@10 -- apareceram so com o bump de eslint 9->10 (#969) e cobrem
+      // ~136 pontos herdados ainda nao triados. Mesmo criterio do @typescript-eslint/
+      // no-unused-vars abaixo: nao pode travar o Quality Gate numa PR de dependencia.
+      "react-hooks/purity": "warn",
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/static-components": "warn",
+      "react-hooks/immutability": "warn",
+      "react-hooks/preserve-manual-memoization": "warn",
+      "react-hooks/use-memo": "warn",
+      "react-hooks/refs": "warn",
+      "no-useless-assignment": "warn",
       // "warn" e nao "error": ha ~450 declaracoes herdadas nao usadas (HIG-05) e o
       // Quality Gate nao pode ficar vermelho em toda PR. `^_` marca descarte intencional.
       "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
