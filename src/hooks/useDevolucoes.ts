@@ -9,6 +9,9 @@ import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
 import { escapeIlike } from '@/lib/supabaseQuery';
 import { calcularAbatimentoCredito } from '@/lib/creditoFornecedor';
 import { validarRastreioDevolucao, type RastreioDevolucaoInput } from '@/lib/devolucaoRastreio';
+import { getStorageTenantId, privateStoragePath } from '@/lib/storageFiles';
+import { validarArquivoFoto, mesclarFotos, removerFoto, MAX_FOTOS_POR_ITEM } from '@/lib/devolucaoFotos';
+import { logger } from '@/lib/logger';
 import type { Database } from '@/integrations/supabase/types';
 
 export type Devolucao = Database['public']['Tables']['devolucoes']['Row'] & {
@@ -46,6 +49,8 @@ export interface CreateDevolucaoInput {
     quantidade: number;
     valor_unitario: number;
     motivo?: string;
+    /** Fotos do defeito (triagem) — sobem depois do item existir e viram `devolucao_itens.fotos`. */
+    fotos?: File[];
   }[];
 }
 
@@ -211,9 +216,11 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
         // do fim e deixava o cabecalho orfao. Agora qualquer falha daqui para baixo
         // cai no mesmo desfazer.
         let itensError: { message: string } | null = null;
+        let itensGravados: { id: string }[] = [];
         try {
-          const { error } = await supabase.from('devolucao_itens').insert(itens);
+          const { data: inseridos, error } = await supabase.from('devolucao_itens').insert(itens).select('id');
           itensError = error ?? null;
+          itensGravados = inseridos ?? [];
         } catch (err: unknown) {
           itensError = { message: err instanceof Error ? err.message : 'Erro desconhecido ao gravar os itens' };
         }
@@ -227,6 +234,51 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
             throw new Error(`Os itens da devolucao ${numero} nao foram gravados (${itensError.message}) e o cabecalho NAO foi removido: ${desfazerError.message}`);
           }
           throw new Error(`Os itens da devolucao ${numero} nao foram gravados (${itensError.message}) e a devolucao foi desfeita.`);
+        }
+
+        // Fotos do defeito (triagem): sobem depois que o item existe (precisa do id para o
+        // caminho do storage). Falha aqui nao desfaz a devolucao nem o item — a mercadoria e
+        // o registro ja existem, so a evidencia fotografica que fica faltando; o operador e
+        // avisado por item para poder subir de novo depois.
+        const falhasDeFoto: string[] = [];
+        const storageTenantId = input.itens.some(i => i.fotos?.length)
+          ? (await getStorageTenantId(user.id, tenantId).catch(() => null))
+          : null;
+        for (let idx = 0; idx < input.itens.length; idx++) {
+          const fotos = input.itens[idx].fotos;
+          const itemId = itensGravados[idx]?.id;
+          if (!fotos || fotos.length === 0 || !itemId) continue;
+          if (!storageTenantId) { falhasDeFoto.push(...fotos.map(f => f.name)); continue; }
+          const caminhosSalvos: string[] = [];
+          for (const file of fotos) {
+            const erroValidacao = validarArquivoFoto(file);
+            if (erroValidacao) { falhasDeFoto.push(erroValidacao); continue; }
+            const filePath = privateStoragePath(storageTenantId, user.id, 'devolucoes', data.id, itemId, `${Date.now()}-${file.name}`);
+            const { error: uploadError } = await supabase.storage.from('documentos').upload(filePath, file);
+            if (uploadError) {
+              logger.error('Erro ao subir foto de devolucao', { error: uploadError });
+              falhasDeFoto.push(file.name);
+            } else {
+              caminhosSalvos.push(filePath);
+            }
+          }
+          if (caminhosSalvos.length > 0) {
+            const { fotos: fotosFinal } = mesclarFotos(null, caminhosSalvos);
+            const { error: updateFotosError } = await supabase
+              .from('devolucao_itens')
+              .update({ fotos: fotosFinal } as never)
+              .eq('id', itemId);
+            if (updateFotosError) {
+              logger.error('Erro ao gravar fotos do item de devolucao', { error: updateFotosError });
+              falhasDeFoto.push(...caminhosSalvos);
+            }
+          }
+        }
+        if (falhasDeFoto.length > 0) {
+          toast.warning(`${falhasDeFoto.length} foto(s) não foram salvas`, {
+            description: 'A devolução foi criada normalmente; suba essas fotos de novo pelo detalhe da devolução.',
+            duration: 12000,
+          });
         }
       }
 
@@ -452,13 +504,94 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
     }
   }, [devolucoes, queryClient]);
 
+  /**
+   * Fotos do defeito adicionadas depois da criacao (triagem acontece ao receber/conferir o
+   * item, nem sempre no ato do pedido de devolucao). Mesmo bucket/caminho do upload na
+   * criacao; mescla com `mesclarFotos` para nao estourar o limite por item.
+   */
+  const uploadFotosItem = useCallback(async (itemId: string, devolucaoId: string, files: File[]) => {
+    if (!user) { toast.error('Você precisa estar logado'); return false; }
+    if (files.length === 0) return true;
+
+    const storageTenantId = await getStorageTenantId(user.id, tenantId).catch(() => null);
+    if (!storageTenantId) {
+      toast.error('Sua sessão não está vinculada a nenhuma empresa — não dá para subir fotos.');
+      return false;
+    }
+
+    const { data: itemAtual, error: erroItem } = await supabase
+      .from('devolucao_itens')
+      .select('fotos')
+      .eq('id', itemId)
+      .maybeSingle();
+    if (erroItem || !itemAtual) {
+      toast.error('Item da devolução não encontrado.');
+      return false;
+    }
+
+    const falhas: string[] = [];
+    const caminhosSalvos: string[] = [];
+    for (const file of files) {
+      const erroValidacao = validarArquivoFoto(file);
+      if (erroValidacao) { falhas.push(erroValidacao); continue; }
+      const filePath = privateStoragePath(storageTenantId, user.id, 'devolucoes', devolucaoId, itemId, `${Date.now()}-${file.name}`);
+      const { error: uploadError } = await supabase.storage.from('documentos').upload(filePath, file);
+      if (uploadError) {
+        logger.error('Erro ao subir foto de devolucao', { error: uploadError });
+        falhas.push(file.name);
+      } else {
+        caminhosSalvos.push(filePath);
+      }
+    }
+
+    if (caminhosSalvos.length > 0) {
+      const { fotos: fotosFinal, descartadas } = mesclarFotos(itemAtual.fotos, caminhosSalvos);
+      const { error: updateError } = await supabase.from('devolucao_itens').update({ fotos: fotosFinal } as never).eq('id', itemId);
+      if (updateError) {
+        toast.error('Erro ao salvar as fotos: ' + updateError.message);
+        return false;
+      }
+      if (descartadas > 0) {
+        toast.warning(`Limite de ${MAX_FOTOS_POR_ITEM} fotos por item: ${descartadas} não foram salvas.`);
+      }
+      queryClient.invalidateQueries({ queryKey: ['devolucao-itens', devolucaoId] });
+    }
+
+    if (falhas.length > 0) {
+      toast.warning(`${falhas.length} foto(s) não foram enviadas`, { description: falhas.join(', '), duration: 10000 });
+    }
+    return caminhosSalvos.length > 0;
+  }, [user, tenantId, queryClient]);
+
+  const removerFotoItem = useCallback(async (itemId: string, devolucaoId: string, caminho: string) => {
+    const { data: itemAtual, error: erroItem } = await supabase
+      .from('devolucao_itens')
+      .select('fotos')
+      .eq('id', itemId)
+      .maybeSingle();
+    if (erroItem || !itemAtual) {
+      toast.error('Item da devolução não encontrado.');
+      return false;
+    }
+    const fotosRestantes = removerFoto(itemAtual.fotos, caminho);
+    const { error: updateError } = await supabase.from('devolucao_itens').update({ fotos: fotosRestantes } as never).eq('id', itemId);
+    if (updateError) {
+      toast.error('Erro ao remover a foto: ' + updateError.message);
+      return false;
+    }
+    // Best-effort: o registro já saiu do array mesmo se o arquivo não puder ser apagado do bucket.
+    await supabase.storage.from('documentos').remove([caminho]).catch((err) => logger.error('Erro ao apagar foto do storage', { err }));
+    queryClient.invalidateQueries({ queryKey: ['devolucao-itens', devolucaoId] });
+    return true;
+  }, [queryClient]);
+
   useRealtimeSubscription({
     tables: ['devolucoes'],
     queryKeysToInvalidate: [['devolucoes']],
     enabled: !!user,
   });
 
-  return { devolucoes, totalCount, loading: isLoading, error: error?.message || null, refetch, createDevolucao, updateStatus, atualizarRastreio, deleteDevolucao };
+  return { devolucoes, totalCount, loading: isLoading, error: error?.message || null, refetch, createDevolucao, updateStatus, atualizarRastreio, deleteDevolucao, uploadFotosItem, removerFotoItem };
 }
 
 export function useCreditosFornecedor(fornecedorId?: string) {
@@ -544,6 +677,26 @@ export function useCreditosFornecedor(fornecedorId?: string) {
   });
 
   return { creditos, saldoTotal, loading: isLoading, utilizarCredito };
+}
+
+/**
+ * Itens da devolução com as fotos de defeito (`devolucao_itens.fotos`). Consulta própria
+ * para não carregar a lista inteira de `useDevolucoes` com as fotos de toda devolução.
+ */
+export function useDevolucaoItens(devolucaoId: string | undefined) {
+  const { data: itens = [], isLoading, refetch } = useQuery({
+    queryKey: ['devolucao-itens', devolucaoId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('devolucao_itens')
+        .select('id, descricao, quantidade, motivo, fotos')
+        .eq('devolucao_id', devolucaoId as string);
+      if (error) throw error;
+      return data ?? [];
+    },
+    enabled: !!devolucaoId,
+  });
+  return { itens, loading: isLoading, refetch };
 }
 
 export function useDevolucoesKPIs() {
