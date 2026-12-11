@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "499c406f9690ac19c9e1bd6e81f33ffce64e32c4",
+  "sha": "168d9675749611be5d50dba632f640f4202983ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-11 22:00 UTC",
-  "files_total": 2126,
-  "code_files": 1940,
-  "code_lines": 306522,
+  "generated_at": "2026-12-11 22:24 UTC",
+  "files_total": 2127,
+  "code_files": 1941,
+  "code_lines": 307009,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "724125d783d74b29",
+ "facts_hash": "a27ae989ec01e1b8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 654,
-   ".sql": 613,
+   ".sql": 614,
    ".tsx": 591,
    ".mjs": 74,
    ".py": 5,
@@ -12804,6 +12804,258 @@
     "comment": "Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4.",
     "origin": "migration"
    },
+   "evento_destinos": {
+    "columns": [
+     {
+      "name": "nome",
+      "type": "text primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "url",
+      "type": "text not null check (url ~ '^https?://')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "tipos",
+      "type": "text[] not null default '{}'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "segredo_env",
+      "type": "text not null check (segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "nome_chave",
+      "type": "text not null default 'ativa' check (nome_chave ~ '^[a-z][a-z0-9_]*$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean not null default true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "max_tentativas",
+      "type": "int not null check (max_tentativas between 1 and 20) set default 7",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "outbox": {
+    "columns": [
+     {
+      "name": "evento_id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "tipo",
+      "type": "text not null check (tipo ~ '^[a-z0-9_]+(\\.[a-z0-9_]+)+$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "versao",
+      "type": "int not null default 1",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "ocorrido_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "ids",
+      "type": "jsonb not null default '{}'::jsonb check (jsonb_typeof(ids) = 'object')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "dados",
+      "type": "jsonb not null default '{}'::jsonb check (jsonb_typeof(dados) = 'object')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "chave_unica",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "outbox_entregas": {
+    "columns": [
+     {
+      "name": "evento_id",
+      "type": "uuid not null references public.outbox(evento_id)",
+      "fk": "outbox.evento_id",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "destino",
+      "type": "text not null references public.evento_destinos(nome)",
+      "fk": "evento_destinos.nome",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "status",
+      "type": "text not null default 'pendente' check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "tentativas",
+      "type": "int not null default 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "proxima_tentativa_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "reservado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "ultimo_erro",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "entregue_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     }
+    ],
+    "constraints": [
+     "primary key (evento_id, destino)",
+     "constraint outbox_entregas_status_check check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))"
+    ],
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "evento_publicacao_falha": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigserial primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "evento_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "tipo",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "chave_negocio",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "telemetry_logs_202605": {
     "columns": [],
     "constraints": [
@@ -22471,6 +22723,113 @@
      "v_orfaos"
     ]
    },
+   "eventos_publicar": {
+    "args": "p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb, p_chave_unica text default null",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid; v_chave text := nullif(btrim(coalesce(p_chave_unica, '')), ''); begin if v_chave is null then raise exception 'chave_negocio_obrigatoria: %', p_tipo using errcode = '22023'; end if; if not exists ( select 1 from public.evento_destinos d where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos)) ) then insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo) values (p_tipo, v_chave, p_origem, 'sem_destino'); raise warning 'sem_destino_ativo: %', p_tipo; return null; end if; insert into public.outbox (tipo, origem, dados, ids, chave_unica) values (p_tipo, p_origem, coalesce(p_dados, '{}'::jsonb), coalesce(p_ids, '{}'::jsonb), v_chave) on confli …",
+    "raises": [
+     "chave_negocio_obrigatoria: %"
+    ],
+    "tables": [
+     "evento_destinos",
+     "evento_publicacao_falha",
+     "outbox",
+     "outbox_entregas",
+     "v_id"
+    ]
+   },
+   "eventos_reservar_lote": {
+    "args": "p_limite int default 25",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v jsonb; begin with vez as ( select e.evento_id, e.destino from public.outbox_entregas e join public.evento_destinos d on d.nome = e.destino and d.ativo where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now()) or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes') order by e.proxima_tentativa_em limit greatest(coalesce(p_limite, 25), 1) for update of e skip locked ), reservadas as ( update public.outbox_entregas e set status = 'enviando', tentativas = e.tentativas + 1, reservado_em = now() from vez where e.evento_id = vez.evento_id and e.destino = vez.destino returning e.evento_id, e.destino, e.tentativas ) select coalesce(jsonb_agg(jsonb_bui …",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "of",
+     "outbox",
+     "outbox_entregas",
+     "reservadas",
+     "v",
+     "vez"
+    ]
+   },
+   "eventos_finalizar": {
+    "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text default null",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_status text; begin update public.outbox_entregas e set status = case when p_ok then 'entregue' when e.tentativas >= d.max_tentativas then 'morto' else 'erro' end, entregue_em = case when p_ok then now() else e.entregue_em end, ultimo_erro = case when p_ok then null else left(coalesce(p_erro, 'desconhecido'), 1000) end, proxima_tentativa_em = case when p_ok or e.tentativas >= d.max_tentativas then e.proxima_tentativa_em else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end, reservado_em = null from public.evento_destinos d where d.nome = e.destino and e.evento_id = p_evento_id and e.destino = p_destino and e.status = 'enviando' returning e.st …",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "outbox_entregas",
+     "v_status"
+    ]
+   },
+   "eventos_receber": {
+    "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)) on conflict (evento_id) do nothing; return found; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
+    ]
+   },
+   "eventos_reenfileirar": {
+    "args": "p_evento_id uuid, p_destino text default null",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [],
+    "tables": [
+     "outbox_entregas"
+    ]
+   },
+   "eventos_reprocessar_entrada": {
+    "args": "p_evento_id uuid",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id and i.processado_em is not null; return found; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
+    ]
+   },
+   "eventos_reenviar_janela": {
+    "args": "p_destino text, p_de timestamptz, p_ate timestamptz",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin if p_destino is null or p_de is null or p_ate is null or p_de > p_ate then raise exception 'janela_invalida' using errcode = '22023'; end if; update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null, entregue_em = null, ultimo_erro = 'reenvio_janela' where e.destino = p_destino and e.status = 'entregue' and e.entregue_em >= p_de and e.entregue_em <= p_ate; get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [
+     "janela_invalida"
+    ],
+    "tables": [
+     "outbox_entregas"
+    ]
+   },
    "execute_read_query": {
     "args": "p_sql text",
     "returns": "jsonb",
@@ -26983,6 +27342,38 @@
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
    },
    {
+    "name": "outbox_tipo_idx",
+    "table": "outbox",
+    "columns": "tipo, ocorrido_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "name": "outbox_tipo_chave_idx",
+    "table": "outbox",
+    "columns": "tipo, chave_unica",
+    "unique": true,
+    "where": "where chave_unica is not null",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "name": "outbox_entregas_vez_idx",
+    "table": "outbox_entregas",
+    "columns": "proxima_tentativa_em",
+    "unique": false,
+    "where": "where status in ('pendente', 'enviando', 'erro')",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "name": "evento_publicacao_falha_vez_idx",
+    "table": "evento_publicacao_falha",
+    "columns": "criado_em desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
     "name": "idx_spot_produtos_type_legacy",
     "table": "spot_produtos",
     "columns": "type_code_legacy",
@@ -27702,6 +28093,10 @@
     "body": "SELECT p.id, p.organization_id, p.codigo, p.nome, p.descricao, p.unidade, p.categoria_id, c.nome AS categoria_nome, p.preco_medio, p.preco_referencia, p.ultimo_preco, p.estoque_minimo, p.codigo_unspsc, p.codigo_cnae, p.codigo_ncm, p.imagem_url, p.tags, p.fornecedor_preferencial_id, p.ativo, p.gifts_product_id, p.origem, p.gifts_sincronizado_em, p.created_at, p.updated_at FROM public.produtos p LEFT JOIN public.categorias c ON c.id = p.categoria_id WHERE p.ativo IS DISTINCT FROM false",
     "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
    },
+   "evento_fila_saude": {
+    "body": "select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falha f where f.motivo = 'sem_destino') as sem_destino, coalesce(round(extract(epoch from (now() - min(o.ocorrido_em) filter (where e.status in ('pendente', 'erro', 'enviando')))) / 60.0, 2), 0) as idade_minutos from public.evento_destinos d left join public.outbox_entregas e on e.destino = d.nome left …",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
     "src": "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql"
@@ -28204,6 +28599,7 @@
    "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
    "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
    "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+   "supabase/migrations/20261211160000_promo_eventos.sql",
    "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
@@ -28438,6 +28834,10 @@
    "signature_requests": "enabled",
    "signature_records": "enabled",
    "produto_personalizacoes": "enabled",
+   "evento_destinos": "enabled",
+   "outbox": "enabled",
+   "outbox_entregas": "enabled",
+   "evento_publicacao_falha": "enabled",
    "spot_produtos": "enabled",
    "spot_skus": "enabled",
    "spot_customization_options": "enabled",
@@ -33914,6 +34314,150 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -34717,6 +35261,16 @@
     "function": "solicitar_pagamento_pedido",
     "msg": "Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro.",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "function": "eventos_publicar",
+    "msg": "chave_negocio_obrigatoria: %",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "function": "eventos_reenviar_janela",
+    "msg": "janela_invalida",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -40744,8 +41298,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 495,
-   "lines": 52453,
+   "files": 496,
+   "lines": 52940,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -45073,10 +45627,14 @@
    "deadlock_snapshots",
    "entity_versions",
    "erp_field_mappings",
+   "evento_destinos",
+   "evento_publicacao_falha",
    "fk_tenant_zero_movidas",
    "historico_compras",
    "objects",
    "organizations",
+   "outbox",
+   "outbox_entregas",
    "produto_personalizacoes",
    "saved_filters",
    "sourcing_pipeline",
@@ -56826,6 +57384,141 @@
     "rule": "default now()"
    },
    {
+    "table": "evento_destinos",
+    "column": "nome",
+    "rule": "PK"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "url",
+    "rule": "obrigatório; CHECK url ~ '^https?://'"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "tipos",
+    "rule": "default '{}'"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "segredo_env",
+    "rule": "obrigatório; CHECK segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$'"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "nome_chave",
+    "rule": "default 'ativa'; CHECK nome_chave ~ '^[a-z][a-z0-9_]*$'"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "max_tentativas",
+    "rule": "default 7; CHECK max_tentativas between 1 and 20"
+   },
+   {
+    "table": "evento_destinos",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "outbox",
+    "column": "evento_id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "outbox",
+    "column": "tipo",
+    "rule": "obrigatório; CHECK tipo ~ '^[a-z0-9_]+(\\.[a-z0-9_]+)+$'"
+   },
+   {
+    "table": "outbox",
+    "column": "versao",
+    "rule": "default 1"
+   },
+   {
+    "table": "outbox",
+    "column": "origem",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "outbox",
+    "column": "ocorrido_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "outbox",
+    "column": "ids",
+    "rule": "default '{}'::jsonb; CHECK jsonb_typeof(ids) = 'object'"
+   },
+   {
+    "table": "outbox",
+    "column": "dados",
+    "rule": "default '{}'::jsonb; CHECK jsonb_typeof(dados) = 'object'"
+   },
+   {
+    "table": "outbox",
+    "column": "chave_unica",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "evento_id",
+    "rule": "obrigatório; FK → outbox.evento_id"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "destino",
+    "rule": "obrigatório; FK → evento_destinos.nome"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "status",
+    "rule": "default 'pendente'; CHECK status in ('pendente', 'enviando', 'erro', 'entregue', 'morto')"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "tentativas",
+    "rule": "default 0"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "proxima_tentativa_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "(tabela)",
+    "rule": "primary key (evento_id, destino)"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "(tabela)",
+    "rule": "constraint outbox_entregas_status_check check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))"
+   },
+   {
+    "table": "evento_publicacao_falha",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "evento_publicacao_falha",
+    "column": "tipo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_publicacao_falha",
+    "column": "motivo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_publicacao_falha",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
     "table": "telemetry_logs_202605",
     "column": "(tabela)",
     "rule": "LIKE public.telemetry_logs INCLUDING ALL"
@@ -68381,6 +69074,14 @@
    {
     "file": "supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql",
     "line": "and s.created_at < now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
+   },
+   {
+    "file": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
    },
    {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
@@ -97556,6 +98257,113 @@
      "v_orfaos"
     ]
    },
+   "eventos_publicar": {
+    "args": "p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb, p_chave_unica text default null",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_id uuid; v_chave text := nullif(btrim(coalesce(p_chave_unica, '')), ''); begin if v_chave is null then raise exception 'chave_negocio_obrigatoria: %', p_tipo using errcode = '22023'; end if; if not exists ( select 1 from public.evento_destinos d where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos)) ) then insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo) values (p_tipo, v_chave, p_origem, 'sem_destino'); raise warning 'sem_destino_ativo: %', p_tipo; return null; end if; insert into public.outbox (tipo, origem, dados, ids, chave_unica) values (p_tipo, p_origem, coalesce(p_dados, '{}'::jsonb), coalesce(p_ids, '{}'::jsonb), v_chave) on confli …",
+    "raises": [
+     "chave_negocio_obrigatoria: %"
+    ],
+    "tables": [
+     "evento_destinos",
+     "evento_publicacao_falha",
+     "outbox",
+     "outbox_entregas",
+     "v_id"
+    ]
+   },
+   "eventos_reservar_lote": {
+    "args": "p_limite int default 25",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v jsonb; begin with vez as ( select e.evento_id, e.destino from public.outbox_entregas e join public.evento_destinos d on d.nome = e.destino and d.ativo where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now()) or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes') order by e.proxima_tentativa_em limit greatest(coalesce(p_limite, 25), 1) for update of e skip locked ), reservadas as ( update public.outbox_entregas e set status = 'enviando', tentativas = e.tentativas + 1, reservado_em = now() from vez where e.evento_id = vez.evento_id and e.destino = vez.destino returning e.evento_id, e.destino, e.tentativas ) select coalesce(jsonb_agg(jsonb_bui …",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "of",
+     "outbox",
+     "outbox_entregas",
+     "reservadas",
+     "v",
+     "vez"
+    ]
+   },
+   "eventos_finalizar": {
+    "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text default null",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_status text; begin update public.outbox_entregas e set status = case when p_ok then 'entregue' when e.tentativas >= d.max_tentativas then 'morto' else 'erro' end, entregue_em = case when p_ok then now() else e.entregue_em end, ultimo_erro = case when p_ok then null else left(coalesce(p_erro, 'desconhecido'), 1000) end, proxima_tentativa_em = case when p_ok or e.tentativas >= d.max_tentativas then e.proxima_tentativa_em else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end, reservado_em = null from public.evento_destinos d where d.nome = e.destino and e.evento_id = p_evento_id and e.destino = p_destino and e.status = 'enviando' returning e.st …",
+    "raises": [],
+    "tables": [
+     "evento_destinos",
+     "outbox_entregas",
+     "v_status"
+    ]
+   },
+   "eventos_receber": {
+    "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)) on conflict (evento_id) do nothing; return found; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
+    ]
+   },
+   "eventos_reenfileirar": {
+    "args": "p_evento_id uuid, p_destino text default null",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [],
+    "tables": [
+     "outbox_entregas"
+    ]
+   },
+   "eventos_reprocessar_entrada": {
+    "args": "p_evento_id uuid",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id and i.processado_em is not null; return found; end;",
+    "raises": [],
+    "tables": [
+     "evento_inbox"
+    ]
+   },
+   "eventos_reenviar_janela": {
+    "args": "p_destino text, p_de timestamptz, p_ate timestamptz",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin if p_destino is null or p_de is null or p_ate is null or p_de > p_ate then raise exception 'janela_invalida' using errcode = '22023'; end if; update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null, entregue_em = null, ultimo_erro = 'reenvio_janela' where e.destino = p_destino and e.status = 'entregue' and e.entregue_em >= p_de and e.entregue_em <= p_ate; get diagnostics v_n = row_count; return v_n; end;",
+    "raises": [
+     "janela_invalida"
+    ],
+    "tables": [
+     "outbox_entregas"
+    ]
+   },
    "execute_read_query": {
     "args": "p_sql text",
     "returns": "jsonb",
@@ -98832,6 +99640,16 @@
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
    },
    {
+    "function": "eventos_publicar",
+    "msg": "chave_negocio_obrigatoria: %",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "function": "eventos_reenviar_janela",
+    "msg": "janela_invalida",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
     "function": "validate_pagamento_status_transition",
     "msg": "Transição de status inválida: % → %",
     "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
@@ -98985,6 +99803,10 @@
    "v_produtos_ativos": {
     "body": "SELECT p.id, p.organization_id, p.codigo, p.nome, p.descricao, p.unidade, p.categoria_id, c.nome AS categoria_nome, p.preco_medio, p.preco_referencia, p.ultimo_preco, p.estoque_minimo, p.codigo_unspsc, p.codigo_cnae, p.codigo_ncm, p.imagem_url, p.tags, p.fornecedor_preferencial_id, p.ativo, p.gifts_product_id, p.origem, p.gifts_sincronizado_em, p.created_at, p.updated_at FROM public.produtos p LEFT JOIN public.categorias c ON c.id = p.categoria_id WHERE p.ativo IS DISTINCT FROM false",
     "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
+   },
+   "evento_fila_saude": {
+    "body": "select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falha f where f.motivo = 'sem_destino') as sem_destino, coalesce(round(extract(epoch from (now() - min(o.ocorrido_em) filter (where e.status in ('pendente', 'erro', 'enviando')))) / 60.0, 2), 0) as idade_minutos from public.evento_destinos d left join public.outbox_entregas e on e.destino = d.nome left …",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
    },
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
@@ -99920,6 +100742,20 @@
      ],
      "default": "pending",
      "type": "TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'signed', 'rejected', 'expired'))"
+    },
+    {
+     "table": "outbox_entregas",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "entregue",
+      "enviando",
+      "erro",
+      "morto",
+      "pendente"
+     ],
+     "default": "pendente",
+     "type": "text not null default 'pendente' check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))"
     },
     {
      "table": "sourcing_pipeline",
@@ -102361,6 +103197,20 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "evento_destinos": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "evento_publicacao_falha": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "exchange_rates": {
     "rls": "enabled",
     "SELECT": [
@@ -102693,6 +103543,20 @@
     "SELECT": [
      "public: id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())"
     ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "outbox": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "outbox_entregas": {
+    "rls": "enabled",
+    "SELECT": [],
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
@@ -104165,6 +105029,13 @@
    "enforce_audit_integrity",
    "ensure_audit_logs_partition",
    "ensure_telemetry_logs_partition",
+   "eventos_finalizar",
+   "eventos_publicar",
+   "eventos_receber",
+   "eventos_reenfileirar",
+   "eventos_reenviar_janela",
+   "eventos_reprocessar_entrada",
+   "eventos_reservar_lote",
    "exec_sql",
    "execute_read_query",
    "expirar_solicitacoes_assinatura",
@@ -109761,6 +110632,150 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -111033,7 +112048,7 @@
    "workflow_dlq"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.53,
+  "tenant_cov": 0.51,
   "soft_delete": [
    [
     "categorias",
@@ -111098,6 +112113,10 @@
    [
     "xbz_credentials",
     "deleted_at"
+   ],
+   [
+    "evento_destinos",
+    "ativo"
    ],
    [
     "blocked_countries",
@@ -111552,6 +112571,14 @@
    "produto_personalizacoes": [
     "created_at",
     "updated_at"
+   ],
+   "evento_destinos": [
+    "criado_em"
+   ],
+   "outbox": [],
+   "outbox_entregas": [],
+   "evento_publicacao_falha": [
+    "criado_em"
    ],
    "telemetry_logs_202605": [],
    "telemetry_logs_202606": [],
@@ -112678,13 +113705,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `morto` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/_shared/promo-tarefas/eventos.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `attempt` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/spot-api/index.ts"
@@ -112969,27 +113989,6 @@
     "msg": "RPC `anexar_arquivo_comprovante` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/eventos-inbox/index.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `eventos_finalizar` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/_shared/promo-tarefas/eventos.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `eventos_receber` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/_shared/promo-tarefas/eventos.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `eventos_reservar_lote` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/_shared/promo-tarefas/eventos.ts"
     ]
    },
    {
@@ -113402,7 +114401,7 @@
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "166/171 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …",
+   "170/175 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -155424,6 +156423,14 @@
     "coordinator"
    ]
   },
+  "supabase/migrations/20261211160000_promo_eventos.sql": {
+   "path": "supabase/migrations/20261211160000_promo_eventos.sql",
+   "lines": 487,
+   "temporal": [
+    "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,",
+    "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   ]
+  },
   "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql": {
    "path": "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
    "lines": 45
@@ -156202,10 +157209,19 @@
   }
  },
  "git": {
-  "sha": "499c406f9690ac19c9e1bd6e81f33ffce64e32c4",
+  "sha": "168d9675749611be5d50dba632f640f4202983ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "168d967",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)",
+    "files": [
+     "supabase/migrations/20261211160000_promo_eventos.sql"
+    ]
+   },
    {
     "sha": "499c406",
     "date": "2026-12-11",
@@ -156547,16 +157563,6 @@
      "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
      "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
     ]
-   },
-   {
-    "sha": "77afde8",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)",
-    "files": [
-     ".github/workflows/aplicar-migration-prod.yml",
-     "docs/ci/README.md"
-    ]
    }
   ],
   "hot_files": [
@@ -156621,6 +157627,10 @@
     2
    ],
    [
+    "supabase/migrations/20261211160000_promo_eventos.sql",
+    1
+   ],
+   [
     "AGENTS.md",
     1
    ],
@@ -156634,10 +157644,6 @@
    ],
    [
     "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
     1
    ]
   ]

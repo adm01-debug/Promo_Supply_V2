@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `499c406f9690ac19c9e1bd6e81f33ffce64e32c4` (2026-12-11T18:59:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `168d9675749611be5d50dba632f640f4202983ee` (2026-12-11T19:21:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1246), SQL (613), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1246), SQL (614), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2125 |
+| arquivos_total | 2126 |
 | arquivos_codigo | 1326 |
 | linhas_codigo | 244124 |
 | rotas | 63 |
@@ -45,8 +45,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 364 |
 | hooks | 109 |
 | edge_functions | 47 |
-| tabelas | 149 |
-| migrations | 495 |
+| tabelas | 153 |
+| migrations | 496 |
 | cron_jobs | 93 |
 | testes | 550 |
 | workflows | 16 |
@@ -63,7 +63,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
-- nomenclatura: {"componentes":"PascalCase (86%)","hooks":"use + PascalCase","servicos":"camelCase (97%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
+- nomenclatura: {"componentes":"PascalCase (86%)","hooks":"use + PascalCase","servicos":"camelCase (97%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (86%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -341,7 +341,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_sem_rls: 1 — ex.: zz_prova_sem_pk_20261206
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 49 — ex.: active_sessions, approval_delegations, approval_history
-- rpcs_sem_definicao: 6 — ex.: eventos_finalizar, eventos_receber, eventos_reservar_lote
+- rpcs_sem_definicao: 3 — ex.: tarefas_api_atualizar, tarefas_api_listar, tarefas_processar_evento
 - componentes_orfaos: 10 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/PreloadLink.tsx, src/components/molecules/EliteFormField.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
@@ -354,18 +354,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (60)
+- AGENTS.md (59)
 - docs/auditoria-revalidacao-2026-11-29.md (19)
 - src/pages/admin/alertRunbooks.ts (15)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/pendencias/_indice.md (12)
 - src/integrations/supabase/types.ts (12)
 - src/pages/cotacao/Cotacao.tsx (12)
-- bun.lock (11)
-- package.json (11)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (11)
-- package-lock.json (10)
+- bun.lock (10)
+- package.json (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
+- package-lock.json (9)
 - src/pages/auth/Auth.tsx (9)
 - src/pages/historico/HistoricoProdutosTab.tsx (9)
 - docs/qa/baseline-orfaos-componentes.json (8)
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `168d967` infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)
 - 2026-12-11 `499c406` feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)
 - 2026-12-11 `71762eb` feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)
 - 2026-12-11 `4813eb0` chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `886c35b` fix(aud): fecha etapa-092 (concluida ja deixou de prender orcamento, migration anterior) (#1044)
 - 2026-12-11 `9dcb281` fix(aud): fecha etapas 087/090/091 (travas de orcamento e OC ja corrigidas em migrations anteriores) (#1043)
 - 2026-12-11 `5d7cf2a` feat(compras): Disparar RFQ cria o evento de verdade via wizard pre-preenchido (#1032)
-- 2026-12-11 `27e462a` feat(pagamentos): Supply recebe pagamento.efetuado e guarda o comprovante da OC uma vez so (RB-013) (#1028)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

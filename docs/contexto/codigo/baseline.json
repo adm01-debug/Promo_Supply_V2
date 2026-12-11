@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "499c406f9690ac19c9e1bd6e81f33ffce64e32c4",
+  "commit": "168d9675749611be5d50dba632f640f4202983ee",
   "branch": "main",
-  "data_commit": "2026-12-11T18:59:36-03:00",
+  "data_commit": "2026-12-11T19:21:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "168d967",
+    "data": "2026-12-11",
+    "assunto": "infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)"
+   },
    {
     "sha": "499c406",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "0b7d76c",
     "data": "2026-12-11",
     "assunto": "feat(auth): registra login e logout em security_logs via edge security-event (#1040)"
-   },
-   {
-    "sha": "18f52c2",
-    "data": "2026-12-11",
-    "assunto": "fix(layout): religa o botao Reiniciar tour do header ao sistema real de tours (#1031)"
    }
   ],
-  "arquivos_mudados_7d": 705,
+  "arquivos_mudados_7d": 704,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -226,24 +226,24 @@
     "mudancas": 12
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "bun.lock",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
     "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/auth/Auth.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 306
+    "commits": 305
    },
    {
     "autor": "github-actions[bot]",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2125,
+  "arquivos_total": 2126,
   "arquivos_codigo": 1326,
   "linhas_codigo": 244124,
   "rotas": 63,
@@ -333,8 +333,8 @@
   "componentes": 364,
   "hooks": 109,
   "edge_functions": 47,
-  "tabelas": 149,
-  "migrations": 495,
+  "tabelas": 153,
+  "migrations": 496,
   "cron_jobs": 93,
   "testes": 550,
   "workflows": 16,
@@ -800,9 +800,6 @@
    "tenants"
   ],
   "rpcs_sem_definicao": [
-   "eventos_finalizar",
-   "eventos_receber",
-   "eventos_reservar_lote",
    "tarefas_api_atualizar",
    "tarefas_api_listar",
    "tarefas_processar_evento"

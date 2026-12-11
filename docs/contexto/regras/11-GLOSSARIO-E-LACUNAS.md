@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `499c406f96` · branch `main` · 2026-12-11 22:00 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `168d967574` · branch `main` · 2026-12-11 22:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -61,6 +61,8 @@
 | `erp_sync_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `estoque` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `estoque_movimentacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `exchange_rates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `financial_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `fiscal_documents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
@@ -84,6 +86,8 @@
 | `notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `order_contracts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `organizations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `pagamentos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `payment_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -367,7 +371,6 @@
 | status | valor `descartado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/recompra/RecompraInteligente.tsx` |
 | status | valor `aceito` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/recompra/RecompraInteligente.tsx` |
 | status | valor `PENDENTE` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/types/legacyTypes.ts` |
-| status | valor `morto` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | status | valor `attempt` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts` |
 | status | valor `quota_blocked` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts`<br>`filtra:supabase/functions/spot-api/index.ts` |
 | status | valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts` |
@@ -408,9 +411,6 @@
 | rls | `supplier_documents`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/DashboardInsights.tsx`<br>`src/hooks/useFornecedores.ts`<br>`src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_qualification_scores`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/hooks/useSupplierQualification.ts`<br>`src/pages/portal-fornecedor/portalFornecedorData.ts` |
 | rpc | RPC `anexar_arquivo_comprovante` chamada mas não definida nas migrations/types | `supabase/functions/eventos-inbox/index.ts` |
-| rpc | RPC `eventos_finalizar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
-| rpc | RPC `eventos_receber` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
-| rpc | RPC `eventos_reservar_lote` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | rpc | RPC `registrar_falha_arquivo_comprovante` chamada mas não definida nas migrations/types | `supabase/functions/eventos-inbox/index.ts` |
 | rpc | RPC `registrar_pagamento_efetuado` chamada mas não definida nas migrations/types | `supabase/functions/eventos-inbox/index.ts` |
 | rpc | RPC `tarefas_api_atualizar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
@@ -504,7 +504,7 @@
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 166/171 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 170/175 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

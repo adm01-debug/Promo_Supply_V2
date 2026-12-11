@@ -44,7 +44,7 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (97%)",
   "edge_functions": "kebab-case (98%)",
-  "tabelas": "snake_case (87%)"
+  "tabelas": "snake_case (86%)"
  },
  "barrels_index": 4,
  "extensao_componentes": [
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)",
    "feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)",
    "feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)",
    "chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)",
-   "chore(docs): regenera matriz edge-tabela com security-event (#1051)",
-   "fix(lint): corrige 11 avisos reais do React Compiler (#1050)"
+   "chore(docs): regenera matriz edge-tabela com security-event (#1051)"
   ]
  },
  "pr_template": null,
