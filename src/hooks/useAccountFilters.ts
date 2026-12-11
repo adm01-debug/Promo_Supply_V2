@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { Database, Json } from '@/integrations/supabase/types';
+import { logger } from '@/lib/logger';
 
 type FiltersRecord = Record<string, unknown>;
 
@@ -87,9 +88,12 @@ export function useAccountFilters<T extends FiltersRecord>(
             const merged = { ...defaults, ...legacy } as T;
             setFiltersState(merged);
             // Upsert into DB and remove legacy key
-            await supabase
+            // O upsert falhava em silencio quando a RLS barrava: o filtro so vivia
+            // em memoria e sumia no proximo login.
+            const { error: erroMigracao } = await supabase
               .from('user_filter_preferences')
               .upsert([{ user_id: uid, scope, filters: merged as unknown as NonNullable<Json> } satisfies FilterPrefsInsert], { onConflict: 'user_id,scope' });
+            if (erroMigracao) logger.warn('Filtros legados nao migraram para o banco', { scope, error: erroMigracao });
             try {
               localStorage.removeItem(legacyStorageKey);
             } catch {
@@ -219,9 +223,10 @@ async function persist<T extends FiltersRecord>(
   legacyKey: string,
 ): Promise<void> {
   if (userId) {
-    await supabase
+    const { error: erroPersistencia } = await supabase
       .from('user_filter_preferences')
       .upsert([{ user_id: userId, scope, filters: filters as unknown as NonNullable<Json> } satisfies FilterPrefsInsert], { onConflict: 'user_id,scope' });
+    if (erroPersistencia) logger.warn('Filtros nao foram salvos no banco', { scope, error: erroPersistencia });
   } else {
     try {
       localStorage.setItem(legacyKey, JSON.stringify(filters));
