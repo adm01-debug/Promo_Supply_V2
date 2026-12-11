@@ -159,8 +159,12 @@ serve(async (req) => {
 
         return {
           data: {
-            success: true,
-            message: `${type} ${action} ${dispatched ? "enviado" : "agendado para reprocessamento"}`,
+            // EDG-07: a resposta era `success: true` fixo mesmo com a SEFAZ fora do
+            // ar, e nada no repo reprocessa `fiscal_events.status = 'failed'`:
+            // nenhum chamador le `failed`, nenhum cron/edge reenvia o evento. Quem
+            // chama so pode confiar em `success` quando o despacho aconteceu.
+            success: dispatched,
+            message: `${type} ${action} ${dispatched ? "enviado" : "nao despachado: evento gravado como failed e sem reprocessador automatico"}`,
             event_id: event.id,
             protocol: protocol ?? null,
             sefaz_status: sefaz_status ?? null,
