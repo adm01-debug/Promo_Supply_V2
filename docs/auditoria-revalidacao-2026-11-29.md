@@ -1185,3 +1185,41 @@ O `core.hooksPath` estava gravado como caminho **POSIX** absoluto. Quando o git 
 Verificado: `git fetch origin --prune` no PowerShell, **sem** `-c core.hooksPath=/dev/null`, termina com
 exit 0; no WSL o hook real continua executando (exit 0). Nenhum arquivo versionado mudou — é configuração e
 hooks locais.
+
+### H.6 Backup do banco: `scripts/backup/backup-db.sh` (gap HIGH do `BACKUP_STRATEGY.md`)
+
+**Estado medido antes do trabalho** (11/12/2026, projeto `lmypcdfsrgfftzhxawao`):
+
+- `GET /v1/projects/<ref>/database/backups` → `walg_enabled: true`, `pitr_enabled: false`, `backups: []`.
+  Lista **vazia**: não existe ponto de restauração registrado hoje.
+- `DOCS/BACKUP_STRATEGY.md:41` apontava `scripts/backup-db.sh` como "to be created"; `:143` listava
+  "No automated off-site backup script" como gap **HIGH**.
+- `:69-70` citava os buckets `nf-e`, `contratos`, `receipts`. Medido em `storage.buckets`: os buckets reais
+  são `comprovantes`, `documentos`, `fiscal-documents`, `product-images` — os três nomes do doc nunca existiram.
+
+**O que foi criado**: `scripts/backup/backup-db.sh` (POSIX sh, `set -eu`, sem credencial no argv). Faz
+`pg_dump --format=custom --compress=9 --no-owner --no-privileges` (restaurável em outro projeto), valida o
+arquivo com `pg_restore --list`, exige tamanho mínimo, aplica retenção local por dias e copia para fora com
+`rclone` quando `BACKUP_RCLONE_REMOTE` está definido. Saída final em JSON com `status`, `arquivo`, `bytes`.
+
+**Provado contra produção**, não em teoria:
+
+| Execução | Resultado |
+|---|---|
+| dump completo | 7.359.715 bytes, `pg_restore --list` OK |
+| TOC do dump | **139 `TABLE DATA public`** — igual as 139 tabelas medidas no catálogo; 201 funções, 373 índices, 2750 entradas |
+| retenção | arquivo com mtime de 10 dias foi removido (`retenção: 1 arquivo(s)`); os de hoje ficaram |
+| sem `SUPABASE_DB_URL` | exit 1 com mensagem clara, sem tocar em arquivo |
+
+**Duas condições de ambiente que o script documenta** (ambas descobertas na execução real):
+
+1. A conexão direta `db.<ref>.supabase.co:5432` resolve **só em IPv6** e falha com "Network is
+   unreachable" em host sem rota IPv6. O pooler session-mode
+   `aws-1-us-west-2.pooler.supabase.com:5432` (usuário `postgres.<ref>`) funciona; `aws-0` responde
+   "tenant/user not found". Porta 6543 (transaction mode) não serve para `pg_dump`.
+2. `pg_dump` local precisa ser **>= major do servidor** (servidor hoje 17.6). Cliente 16 aborta com
+   "server version mismatch" — o cliente 17 foi instalado no ambiente de trabalho.
+
+**O que ainda falta** (não e dívida de código, e autorização): o script e manual. O agendamento diario
+exige um workflow com `schedule`, que e regra 8 (CI) — vai em PR própria para o dono liberar. O secret
+`SUPABASE_DB_URL` ja existe no repositório, entao o workflow não precisa de credencial nova.
