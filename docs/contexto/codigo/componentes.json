@@ -5425,17 +5425,17 @@
   {
    "arquivo": "src/pages/devolucoes/DevolucoesModals.tsx",
    "exports": [
-    "DevolucaoDetailModal",
     "MOTIVO_LABELS",
     "NovaDevolucaoModal",
     "RESOLUCAO_LABELS"
    ],
    "export_default": null,
-   "linhas": 377,
+   "linhas": 504,
    "dominio": "pages/devolucoes",
    "hooks_locais": [
     "useDevolucoes",
-    "useFornecedores"
+    "useFornecedores",
+    "useImageCompression"
    ],
    "tabelas": [
     "estoque",

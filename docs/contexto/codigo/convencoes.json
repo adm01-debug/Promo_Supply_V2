@@ -18,12 +18,12 @@
    "src/components (11)"
   ],
   "servicos_logica": [
-   "src/lib (49)",
+   "src/lib (50)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (421)",
+   "co-localizado (__tests__) (422)",
    "outro (61)",
    "co-localizado (*.test) (54)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(devolucoes): fotos do defeito por item (coluna fotos nunca usada) (#1047)",
+   "fix(aud): fecha etapa-092 (concluida ja deixou de prender orcamento, migration anterior) (#1044)",
+   "fix(aud): fecha etapas 087/090/091 (travas de orcamento e OC ja corrigidas em migrations anteriores) (#1043)",
    "feat(compras): Disparar RFQ cria o evento de verdade via wizard pre-preenchido (#1032)",
-   "feat(pagamentos): Supply recebe pagamento.efetuado e guarda o comprovante da OC uma vez so (RB-013) (#1028)",
-   "fix(devolucoes): leitura sem empresa vinculada falha em vez de consultar tenant zero (#1038)",
-   "fix(kpis): tail spend passa a medir cauda longa e limiar de melhor preco deixa de ser numero solto (#1037)",
-   "fix(compras): busca automatica para de marcar fornecedores como encontrados antes da resposta (#1036)"
+   "feat(pagamentos): Supply recebe pagamento.efetuado e guarda o comprovante da OC uma vez so (RB-013) (#1028)"
   ]
  },
  "pr_template": null,

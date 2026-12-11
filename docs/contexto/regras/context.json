@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "5d7cf2a6c9b929d30bf9932e44d75b0228f230da",
+  "sha": "574f161f1d5a42f39261c3ad863edbbbe60c8f5e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-11 11:48 UTC",
-  "files_total": 2117,
-  "code_files": 1931,
-  "code_lines": 304411,
+  "generated_at": "2026-12-11 12:50 UTC",
+  "files_total": 2119,
+  "code_files": 1933,
+  "code_lines": 304817,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "25f8f421db6a2cba",
+ "facts_hash": "b4b0b7aadce5564f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,7 +285,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 650,
+   ".ts": 652,
    ".sql": 608,
    ".tsx": 591,
    ".mjs": 74,
@@ -37393,6 +37393,10 @@
     "file": "src/hooks/useDevolucoes.ts"
    },
    {
+    "name": "useDevolucaoItens",
+    "file": "src/hooks/useDevolucoes.ts"
+   },
+   {
     "name": "useDevolucoesKPIs",
     "file": "src/hooks/useDevolucoes.ts"
    },
@@ -39042,7 +39046,7 @@
   {
    "module": "src/hooks",
    "files": 151,
-   "lines": 24652,
+   "lines": 24805,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -39327,8 +39331,8 @@
   },
   {
    "module": "src/lib",
-   "files": 101,
-   "lines": 10077,
+   "files": 103,
+   "lines": 10203,
    "tables": [
     "profiles"
    ],
@@ -39340,6 +39344,7 @@
     "dateUtils.ts: parseLocalDate, formatDateBR",
     "dbMapping.ts: nullToUndefined, undefinedToNull, nullishOr, nullishStr, nullishNum, nullishBool",
     "deliveryType.ts: resolveDeliveryType",
+    "devolucaoFotos.ts: MAX_FOTOS_POR_ITEM, TAMANHO_MAXIMO_FOTO_BYTES, validarArquivoFoto, fotosParaArray, mesclarFotos, removerFoto",
     "devolucaoRastreio.ts: RastreioDevolucaoInput, RastreioDevolucaoGravavel, RastreioDevolucaoErros, STATUS_EDITAVEIS_RASTREIO, devolucaoAceitaRastreio, validarRastreioDevolucao",
     "eventosSeguranca.ts: EventoSeguranca, registrarEventoSeguranca",
     "exportData.ts: exportToCSV, pedidoColumns, solicitacaoColumns, fornecedorColumns, cotacaoColumns, pagamentoColumns",
@@ -39371,16 +39376,15 @@
     "secureStorage.ts: secureStorage",
     "security.ts: security, openExternalUrl",
     "sourcingAnalytics.ts: SourcingRecordLike, SupplierLike, RepurchasePrediction, CategoryBenchmark, TrendPoint, productKeyOf",
-    "sourcingPipeline.ts: ProjetoStatus, SavingTipo, PROJETO_STATUS, SAVING_TIPOS, PROJETO_STATUS_LABEL, SAVING_TIPO_LABEL",
-    "statusTransitionsBanco.ts: TRANSICOES_PAGAMENTO_BANCO, TRANSICOES_PEDIDO_BANCO, transicaoPermitidaNaTela"
+    "sourcingPipeline.ts: ProjetoStatus, SavingTipo, PROJETO_STATUS, SAVING_TIPOS, PROJETO_STATUS_LABEL, SAVING_TIPO_LABEL"
    ],
    "docs": [
     "categoriasCadastro.ts: Regras puras do cadastro de categorias e do vinculo fornecedor x categoria. Ficam fora do hook para serem testadas sem banco.",
     "clearFiltersShortcut.ts: User-configurable keyboard shortcut for \"Clear filters\". Persisted in localStorage (per browser, per request from the user). Other shortcuts in the app are fixed; this one can be overridden.",
     "comprasKpis.ts: Limiar do score de preco (escala 0-100) a partir do qual uma cotacao conta como \"melhor preco\" no KPI de taxa de melhor preco do comprador. Unico ponto de verdade: era 80 solto no hook e no painel.",
     "creditoFornecedor.ts: Regra unica de abatimento de credito de devolucao em pagamento. Antes existia em duas versoes divergentes: PagamentoDetailModal substituia `valor_utilizado` (perdendo o acumulado) e useDevolucoes acumulava. Alem disso o status gravado no pagamento nao era conferido contra a maquina de estados do ban …",
-    "devolucaoRastreio.ts: Dados de envio da devolucao ao fornecedor: NF de devolucao, transportadora e codigo de rastreio. Colunas `devolucoes.nf_devolucao|transportadora|codigo_rastreamento` (todas `text` nullable). Os tres sao opcionais; vazio vira `null` para limpar o campo.",
-    "eventosSeguranca.ts: Registro de eventos de segurança (login/logout) em `public.security_logs`. Por que existe (secao-03:3.11): ate 11/12/2026 a tabela `security_logs` tinha 0 linhas e nenhum ponto do app registrava login ou logout. A RPC `log_security_event` e SECURITY DEFINER e a migration 20260619 revogou EXECUTE de …"
+    "devolucaoFotos.ts: Fotos de itens de devolucao (`devolucao_itens.fotos`, jsonb) — documentam o defeito do produto para a triagem e para justificar a devolucao ao fornecedor. A coluna existe desde a migration `20260321004207` mas nunca foi usada em codigo (JSONB default '[]' intocado). Reusa o bucket privado `documento …",
+    "devolucaoRastreio.ts: Dados de envio da devolucao ao fornecedor: NF de devolucao, transportadora e codigo de rastreio. Colunas `devolucoes.nf_devolucao|transportadora|codigo_rastreamento` (todas `text` nullable). Os tres sao opcionais; vazio vira `null` para limpar o campo."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -39412,6 +39416,7 @@
     "src/lib/dateUtils.ts",
     "src/lib/dbMapping.ts",
     "src/lib/deliveryType.ts",
+    "src/lib/devolucaoFotos.ts",
     "src/lib/devolucaoRastreio.ts",
     "src/lib/eventosSeguranca.ts",
     "src/lib/exportData.ts",
@@ -39459,6 +39464,7 @@
     "src/lib/__tests__/creditoFornecedor.test.ts",
     "src/lib/__tests__/dbMapping.test.ts",
     "src/lib/__tests__/deliveryType.test.ts",
+    "src/lib/__tests__/devolucaoFotos.test.ts",
     "src/lib/__tests__/devolucaoRastreio.test.ts",
     "src/lib/__tests__/exportData.csv.test.ts",
     "src/lib/__tests__/exportData.test.ts",
@@ -39482,15 +39488,13 @@
     "src/lib/__tests__/paginatedFetch.test.ts",
     "src/lib/__tests__/pdfGenerator.test.ts",
     "src/lib/__tests__/pedidoPagamento.test.ts",
-    "src/lib/__tests__/performance.test.ts",
-    "src/lib/__tests__/pushHandler.test.ts",
-    "src/lib/__tests__/qualificacaoBloqueio.test.ts"
+    "src/lib/__tests__/performance.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 275,
-   "lines": 55711,
+   "lines": 55838,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -40872,6 +40876,9 @@
      "src/hooks/useDevolucoes.ts"
     ],
     "select": [
+     "src/hooks/useDevolucoes.ts"
+    ],
+    "update": [
      "src/hooks/useDevolucoes.ts"
     ]
    },
@@ -42465,7 +42472,9 @@
    "devolucao_itens": [
     "descricao",
     "devolucao_id",
+    "fotos",
     "id",
+    "motivo",
     "pedido_item_id",
     "quantidade"
    ],
@@ -44067,7 +44076,8 @@
    ],
    "documentos": [
     "src/components/compras/ContractDetailsModal.tsx",
-    "src/components/compras/NovaSolicitacaoModal.tsx"
+    "src/components/compras/NovaSolicitacaoModal.tsx",
+    "src/hooks/useDevolucoes.ts"
    ],
    "fiscal-documents": [
     "src/pages/documentos/DocumentosFiscais.tsx",
@@ -46481,6 +46491,14 @@
    },
    {
     "file": "src/hooks/useDevolucoes.ts",
+    "msg": "${falhas.length} foto(s) não foram enviadas"
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "msg": "${falhasDeFoto.length} foto(s) não foram salvas"
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
     "msg": "Devolucao com credito gerado nao pode ser excluida: o credito do fornecedor ficaria sem origem."
    },
    {
@@ -46497,11 +46515,27 @@
    },
    {
     "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Erro ao remover a foto: "
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Erro ao salvar as fotos: "
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
     "msg": "Erro ao salvar dados de envio: "
    },
    {
     "file": "src/hooks/useDevolucoes.ts",
     "msg": "Erro: "
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Item da devolução não encontrado."
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Limite de ${MAX_FOTOS_POR_ITEM} fotos por item: ${descartadas} não foram salvas."
    },
    {
     "file": "src/hooks/useDevolucoes.ts",
@@ -46554,6 +46588,10 @@
    {
     "file": "src/hooks/useDevolucoes.ts",
     "msg": "Status gravado, mas a entrada no estoque falhou: ${movErro.message}"
+   },
+   {
+    "file": "src/hooks/useDevolucoes.ts",
+    "msg": "Sua sessão não está vinculada a nenhuma empresa — não dá para subir fotos."
    },
    {
     "file": "src/hooks/useDevolucoes.ts",
@@ -49020,6 +49058,10 @@
     "text": "Devolucao que ja gerou credito nao pode ser apagada: a FK de"
    },
    {
+    "file": "src/hooks/useDevolucoes.ts",
+    "text": "criacao; mescla com `mesclarFotos` para nao estourar o limite por item."
+   },
+   {
     "file": "src/hooks/useExecutiveDashboardData.ts",
     "text": "% de entregas no prazo (data_entrega <= data_previsao); null sem entrega medida. */"
    },
@@ -49182,6 +49224,10 @@
    {
     "file": "src/lib/creditoFornecedor.ts",
     "text": "aprovacao, que e uma decisao de alcada e nao pode ser pulada aqui."
+   },
+   {
+    "file": "src/lib/devolucaoFotos.ts",
+    "text": "* Soma fotos novas às já salvas no item, limitando ao máximo por item (a triagem documenta o"
    },
    {
     "file": "src/lib/eventosSeguranca.ts",
@@ -57265,6 +57311,16 @@
     "file": "src/lib/comprasKpis.ts",
     "name": "LIMIAR_MELHOR_PRECO",
     "value": "80"
+   },
+   {
+    "file": "src/lib/devolucaoFotos.ts",
+    "name": "MAX_FOTOS_POR_ITEM",
+    "value": "6"
+   },
+   {
+    "file": "src/lib/devolucaoFotos.ts",
+    "name": "TAMANHO_MAXIMO_FOTO_BYTES",
+    "value": "8 * 1024 * 1024"
    },
    {
     "file": "src/lib/exportData.ts",
@@ -65851,6 +65907,12 @@
     "name": "calcularAbatimentoCredito",
     "params": "credito: CreditoAtual, valorAplicado: number,",
     "body": "const valorUtilizadoAtual = Number(credito.valor_utilizado) || 0; const saldo = (Number(credito.saldo) || 0) - valorAplicado; return { valor_utilizado: valorUtilizadoAtual + valorAplicado, saldo: saldo < 0 ? 0 : saldo, status: saldo <= 0 ? 'utilizado' : 'ativo', };"
+   },
+   {
+    "file": "src/lib/devolucaoFotos.ts",
+    "name": "validarArquivoFoto",
+    "params": "file: File",
+    "body": "if (!file.type.startsWith('image/')) return `${file.name}: só fotos (imagem) são aceitas aqui`; if (file.size > TAMANHO_MAXIMO_FOTO_BYTES) return `${file.name}: maior que 8MB`; return null;"
    },
    {
     "file": "src/lib/devolucaoRastreio.ts",
@@ -77723,6 +77785,66 @@
    {
     "file": "src/lib/__tests__/deliveryType.test.ts",
     "name": "independe da posicao do pedido na lista"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "validarArquivoFoto"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "aceita imagem dentro do limite"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "rejeita arquivo que não é imagem"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "rejeita imagem maior que o limite"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "fotosParaArray"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "retorna [] para null/undefined (coluna nunca usada)"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "mantém array de strings e descarta entradas inválidas"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "aceita string avulsa como formato legado"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "mesclarFotos"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "soma fotos novas às existentes"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "limita ao máximo por item e reporta descartadas"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "não aceita novas fotos quando já está no limite"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "removerFoto"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "remove pelo caminho exato"
+   },
+   {
+    "file": "src/lib/__tests__/devolucaoFotos.test.ts",
+    "name": "não altera quando o caminho não existe"
    },
    {
     "file": "src/lib/__tests__/devolucaoRastreio.test.ts",
@@ -127858,7 +127980,7 @@
   },
   "src/hooks/useDevolucoes.ts": {
    "path": "src/hooks/useDevolucoes.ts",
-   "lines": 577,
+   "lines": 730,
    "exports": [
     "type Devolucao",
     "type DevolucaoItem",
@@ -127867,6 +127989,7 @@
     "interface DevolucaoFilters",
     "function useDevolucoes",
     "function useCreditosFornecedor",
+    "function useDevolucaoItens",
     "function useDevolucoesKPIs"
    ],
    "tables": [
@@ -127888,11 +128011,15 @@
     },
     {
      "table": "devolucao_itens",
-     "op": "insert"
+     "op": "insert,select"
     },
     {
      "table": "devolucoes",
      "op": "delete"
+    },
+    {
+     "table": "devolucao_itens",
+     "op": "update"
     },
     {
      "table": "devolucoes",
@@ -127935,6 +128062,22 @@
      "op": "delete,select"
     },
     {
+     "table": "devolucao_itens",
+     "op": "select"
+    },
+    {
+     "table": "devolucao_itens",
+     "op": "update"
+    },
+    {
+     "table": "devolucao_itens",
+     "op": "select"
+    },
+    {
+     "table": "devolucao_itens",
+     "op": "update"
+    },
+    {
      "table": "creditos_fornecedor",
      "op": "select"
     },
@@ -127949,6 +128092,10 @@
     {
      "table": "creditos_fornecedor",
      "op": "select,update"
+    },
+    {
+     "table": "devolucao_itens",
+     "op": "select"
     },
     {
      "table": "devolucoes",
@@ -127975,7 +128122,9 @@
     "devolucao_itens": [
      "descricao",
      "devolucao_id",
+     "fotos",
      "id",
+     "motivo",
      "pedido_item_id",
      "quantidade"
     ],
@@ -127996,13 +128145,22 @@
    "rpc": [
     "generate_sequential_number"
    ],
+   "storage": [
+    "documentos"
+   ],
    "errors": [
+    "${falhas.length} foto(s) não foram enviadas",
+    "${falhasDeFoto.length} foto(s) não foram salvas",
     "Devolucao com credito gerado nao pode ser excluida: o credito do fornecedor ficaria sem origem.",
     "Devolucao recebida, mas sem entrada no estoque: informe a localizacao de estorno e vincule os itens ao pedido para o estoque ser reposto.",
     "Devolução não encontrada",
     "Erro ao criar devolução: ",
+    "Erro ao remover a foto: ",
+    "Erro ao salvar as fotos: ",
     "Erro ao salvar dados de envio: ",
     "Erro: ",
+    "Item da devolução não encontrado.",
+    "Limite de ${MAX_FOTOS_POR_ITEM} fotos por item: ${descartadas} não foram salvas.",
     "Nada foi excluido: devolucao inexistente ou sem permissao para excluir.",
     "Nada foi gravado: credito inexistente ou sem permissao para utiliza-lo.",
     "Nada foi gravado: devolucao inexistente ou sem permissao para editar o envio.",
@@ -128016,6 +128174,7 @@
     "Os itens da devolucao ${numero} nao foram gravados (${itensError.message}) e o cabecalho NAO foi removido: ${desfazerError.message}",
     "Saldo insuficiente",
     "Status gravado, mas a entrada no estoque falhou: ${movErro.message}",
+    "Sua sessão não está vinculada a nenhuma empresa — não dá para subir fotos.",
     "Transição inválida: ${dev.status} → ${newStatus}",
     "Você precisa estar logado"
    ],
@@ -128070,11 +128229,13 @@
    "rule_comments": [
     "ciclo. `reposicao` (fornecedor manda peca nova) e `reembolso`/`desconto_futuro` (o item",
     "reposicao/reembolso/desconto: nada volta ao estoque da empresa.",
-    "Devolucao que ja gerou credito nao pode ser apagada: a FK de"
+    "Devolucao que ja gerou credito nao pode ser apagada: a FK de",
+    "criacao; mescla com `mesclarFotos` para nao estourar o limite por item."
    ],
    "hooks": [
     "useDevolucoes",
     "useCreditosFornecedor",
+    "useDevolucaoItens",
     "useDevolucoesKPIs"
    ]
   },
@@ -132115,6 +132276,39 @@
     "function resolveDeliveryType"
    ]
   },
+  "src/lib/devolucaoFotos.ts": {
+   "path": "src/lib/devolucaoFotos.ts",
+   "lines": 50,
+   "exports": [
+    "const MAX_FOTOS_POR_ITEM",
+    "const TAMANHO_MAXIMO_FOTO_BYTES",
+    "function validarArquivoFoto",
+    "function fotosParaArray",
+    "function mesclarFotos",
+    "function removerFoto"
+   ],
+   "params": [
+    {
+     "name": "MAX_FOTOS_POR_ITEM",
+     "value": "6"
+    },
+    {
+     "name": "TAMANHO_MAXIMO_FOTO_BYTES",
+     "value": "8 * 1024 * 1024"
+    }
+   ],
+   "rule_comments": [
+    "* Soma fotos novas às já salvas no item, limitando ao máximo por item (a triagem documenta o"
+   ],
+   "doc": "Fotos de itens de devolucao (`devolucao_itens.fotos`, jsonb) — documentam o defeito do produto para a triagem e para justificar a devolucao ao fornecedor. A coluna existe desde a migration `20260321004207` mas nunca foi usada em codigo (JSONB default '[]' intocado). Reusa o bucket privado `documento …",
+   "calc_fns": [
+    {
+     "name": "validarArquivoFoto",
+     "params": "file: File",
+     "body": "if (!file.type.startsWith('image/')) return `${file.name}: só fotos (imagem) são aceitas aqui`; if (file.size > TAMANHO_MAXIMO_FOTO_BYTES) return `${file.name}: maior que 8MB`; return null;"
+    }
+   ]
+  },
   "src/lib/devolucaoRastreio.ts": {
    "path": "src/lib/devolucaoRastreio.ts",
    "lines": 60,
@@ -133335,6 +133529,28 @@
     "com transportadora e um item e entrega",
     "pedido com varios itens em envio unico e parcial",
     "independe da posicao do pedido na lista"
+   ]
+  },
+  "src/lib/__tests__/devolucaoFotos.test.ts": {
+   "path": "src/lib/__tests__/devolucaoFotos.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "validarArquivoFoto",
+    "aceita imagem dentro do limite",
+    "rejeita arquivo que não é imagem",
+    "rejeita imagem maior que o limite",
+    "fotosParaArray",
+    "retorna [] para null/undefined (coluna nunca usada)",
+    "mantém array de strings e descarta entradas inválidas",
+    "aceita string avulsa como formato legado",
+    "mesclarFotos",
+    "soma fotos novas às existentes",
+    "limita ao máximo por item e reporta descartadas",
+    "não aceita novas fotos quando já está no limite",
+    "removerFoto",
+    "remove pelo caminho exato",
+    "não altera quando o caminho não existe"
    ]
   },
   "src/lib/__tests__/devolucaoRastreio.test.ts": {
@@ -139414,7 +139630,7 @@
   },
   "src/pages/devolucoes/DevolucoesModals.tsx": {
    "path": "src/pages/devolucoes/DevolucoesModals.tsx",
-   "lines": 377,
+   "lines": 504,
    "exports": [
     "const MOTIVO_LABELS",
     "const RESOLUCAO_LABELS",
@@ -154687,10 +154903,40 @@
   }
  },
  "git": {
-  "sha": "5d7cf2a6c9b929d30bf9932e44d75b0228f230da",
+  "sha": "574f161f1d5a42f39261c3ad863edbbbe60c8f5e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "574f161",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(devolucoes): fotos do defeito por item (coluna fotos nunca usada) (#1047)",
+    "files": [
+     "src/hooks/useDevolucoes.ts",
+     "src/lib/__tests__/devolucaoFotos.test.ts",
+     "src/lib/devolucaoFotos.ts",
+     "src/pages/devolucoes/DevolucoesModals.tsx"
+    ]
+   },
+   {
+    "sha": "886c35b",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(aud): fecha etapa-092 (concluida ja deixou de prender orcamento, migration anterior) (#1044)",
+    "files": [
+     "docs/auditoria-revalidacao-2026-11-29.md"
+    ]
+   },
+   {
+    "sha": "9dcb281",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(aud): fecha etapas 087/090/091 (travas de orcamento e OC ja corrigidas em migrations anteriores) (#1043)",
+    "files": [
+     "docs/auditoria-revalidacao-2026-11-29.md"
+    ]
+   },
    {
     "sha": "5d7cf2a",
     "date": "2026-12-11",
@@ -154992,42 +155238,16 @@
      "docs/pendencias/auditoria-consolidada-2026-12-05.md",
      "docs/prod-readiness.md"
     ]
-   },
-   {
-    "sha": "f2a3cfd",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): confirma que CodeQL ja faz re-scan e atualiza Etapa 12 com os 4 alertas atuais (#1017)",
-    "files": [
-     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
-     "scripts/ci/README.md"
-    ]
-   },
-   {
-    "sha": "1ff431f",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)",
-    "files": [
-     "docs/agentes/mapa-repo.md",
-     "inventario/README.md",
-     "scripts/inventario/README.md"
-    ]
-   },
-   {
-    "sha": "e1fbf39",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): atualiza servicos-externos.md — erp-sync ja sincroniza de verdade (#1013)",
-    "files": [
-     "docs/agentes/servicos-externos.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-revalidacao-2026-11-29.md",
-    3
+    5
+   ],
+   [
+    "src/hooks/useDevolucoes.ts",
+    2
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -155052,6 +155272,18 @@
    [
     "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
     2
+   ],
+   [
+    "src/lib/__tests__/devolucaoFotos.test.ts",
+    1
+   ],
+   [
+    "src/lib/devolucaoFotos.ts",
+    1
+   ],
+   [
+    "src/pages/devolucoes/DevolucoesModals.tsx",
+    1
    ],
    [
     "scripts/automation.config.json",
@@ -155087,22 +155319,6 @@
    ],
    [
     "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useComprovantesFornecedor.ts",
-    1
-   ],
-   [
-    "supabase/config.toml",
-    1
-   ],
-   [
-    "supabase/functions/eventos-inbox/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
     1
    ]
   ]

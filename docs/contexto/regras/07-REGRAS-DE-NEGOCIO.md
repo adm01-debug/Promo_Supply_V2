@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `5d7cf2a6c9` · branch `main` · 2026-12-11 11:48 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `574f161f1d` · branch `main` · 2026-12-11 12:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1746,6 +1746,10 @@ _nenhum item encontrado_
   ```
   const valorUtilizadoAtual = Number(credito.valor_utilizado) || 0; const saldo = (Number(credito.saldo) || 0) - valorAplicado; return { valor_utilizado: valorUtilizadoAtual + valorAplicado, saldo: saldo < 0 ? 0 : saldo, status: saldo <= 0 ? 'utilizado' : 'ativo', };
   ```
+- **validarArquivoFoto(file: File)** — `src/lib/devolucaoFotos.ts`
+  ```
+  if (!file.type.startsWith('image/')) return `${file.name}: só fotos (imagem) são aceitas aqui`; if (file.size > TAMANHO_MAXIMO_FOTO_BYTES) return `${file.name}: maior que 8MB`; return null;
+  ```
 - **validarRastreioDevolucao(input: RastreioDevolucaoInput)** — `src/lib/devolucaoRastreio.ts`
   ```
   valores: RastreioDevolucaoGravavel; erros: RastreioDevolucaoErros;
@@ -2184,6 +2188,8 @@ _nenhum item encontrado_
 | `XBZ_VERY_SLOW_MS` | `8_000` | `src/hooks/useXbzIntegration.ts` |
 | `CHANGE_EVENT` | `'clear-filters-shortcut-changed'` | `src/lib/clearFiltersShortcut.ts` |
 | `LIMIAR_MELHOR_PRECO` | `80` | `src/lib/comprasKpis.ts` |
+| `MAX_FOTOS_POR_ITEM` | `6` | `src/lib/devolucaoFotos.ts` |
+| `TAMANHO_MAXIMO_FOTO_BYTES` | `8 * 1024 * 1024` | `src/lib/devolucaoFotos.ts` |
 | `BOM` | `'\uFEFF'` | `src/lib/exportData.ts` |
 | `MENSAGEM_EDGE_PADRAO` | `'Não foi possível concluir a operação.'` | `src/lib/invokeEdge.ts` |
 | `JANELA_ANALITICA_MESES` | `12` | `src/lib/janelaAnalitica.ts` |
@@ -3065,7 +3071,7 @@ _nenhum item encontrado_
 | Não foi possível conferir o uso da categoria. Exclusão cancelada. | `src/hooks/useCategorias.ts` |
 | Não foi possível criar a categoria:  | `src/hooks/useCategorias.ts` |
 | Não foi possível excluir a categoria. Se ela já foi usada, arquive em vez de excluir. | `src/hooks/useCategorias.ts` |
-| … +465 linhas — lista completa em `context.json` | |
+| … +472 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3103,7 +3109,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 
-## K. Testes como especificação (5319 testes em 478 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5334 testes em 479 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3217,6 +3223,7 @@ _nenhum item encontrado_
 | `src/features/auth/__tests__/ProtectedRoute.test.tsx` | 15 | ProtectedRoute · falha de leitura dos dados da conta nao e  · com erro de leitura, nao diz que a conta esta sem empresa vinculada · oferece tentar de novo em vez de so Sair … |
 | `src/hooks/__tests__/useFuseSearch.test.ts` | 15 | normalizeText · lowercases and removes accents · strips special characters · collapses whitespace … |
 | `src/lib/__tests__/creditoFornecedor.test.ts` | 15 | calcularAbatimentoCredito · acumula o valor utilizado em vez de substituir · marca o credito como utilizado quando o saldo zera · nunca deixa o saldo negativo … |
+| `src/lib/__tests__/devolucaoFotos.test.ts` | 15 | validarArquivoFoto · aceita imagem dentro do limite · rejeita arquivo que não é imagem · rejeita imagem maior que o limite … |
 | `src/lib/__tests__/paginacao.test.ts` | 15 | paginacao — contrato 1-indexado dos hooks de listagem · a primeira pagina e 1, e e ela que pede a faixa 0..pageSize-1 · REGRESSAO: paginas consecutivas nunca pedem a MESMA faixa · REGRESSAO: com 296 linhas e pagina de 100, TODAS as linhas sao alcancaveis … |
 | `src/pages/admin/__tests__/AlertDetail.test.tsx` | 15 | AlertDetail · mostra o runbook proprio do alerta de FK sem cascata, nao o generico · mostra o runbook proprio do alerta de tabela sem chave primaria · lista os passos sugeridos do runbook … |
 | `src/pages/admin/__tests__/scimProvisioningLog.test.ts` | 15 | rotulos · traduz as operacoes que a edge grava e mostra o resto cru · traduz status e nao chama desconhecido de sucesso · operacaoDestrutiva … |
@@ -3406,8 +3413,7 @@ _nenhum item encontrado_
 | `src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx` | 5 | RB-013 · comprovantes de pagamento na OC · sem pagamento confirmado mostra o estado vazio · comprador ve o comprovante, o aviso de enviar e marca como enviado uma vez · enviado nao oferece o botao; aguardando arquivo mostra o motivo e nao oferece envio … |
 | `src/components/security/__tests__/RateLimitDashboard.polling.test.tsx` | 5 | RateLimitDashboard (polling, sem realtime) · pede polling ao hook e nao abre canal realtime · lista os bloqueios recentes vindos do polling · nao mostra bloqueios recentes quando nada foi bloqueado … |
 | `src/components/ui/__tests__/calendarDayPickerV10.test.tsx` | 5 | Calendar (react-day-picker v10) · aplica os classNames da API v10 nos elementos do mes · nao repassa chaves removidas na v10 (caption, table, head_row) · renderiza os chevrons de navegacao pelo componente Chevron … |
-| `src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx` | 5 | useAuth — so a falha do vinculo de empresa bloqueia as rotas · falha ao ler o papel degrada: papel nulo, sem bloquear todas as rotas · falha ao ler as empresas disponiveis nao bloqueia as rotas · falha ao ler o perfil bloqueia e diz que foi o perfil … |
-| … +178 linhas — lista completa em `context.json` | | |
+| … +179 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3606,6 +3612,7 @@ _nenhum item encontrado_
 | ciclo. `reposicao` (fornecedor manda peca nova) e `reembolso`/`desconto_futuro` (o item | `src/hooks/useDevolucoes.ts` |
 | reposicao/reembolso/desconto: nada volta ao estoque da empresa. | `src/hooks/useDevolucoes.ts` |
 | Devolucao que ja gerou credito nao pode ser apagada: a FK de | `src/hooks/useDevolucoes.ts` |
+| criacao; mescla com `mesclarFotos` para nao estourar o limite por item. | `src/hooks/useDevolucoes.ts` |
 | % de entregas no prazo (data_entrega <= data_previsao); null sem entrega medida. */ | `src/hooks/useExecutiveDashboardData.ts` |
 | % de entregas no prazo (data_entrega <= data_previsao); null sem entrega medida. */ | `src/hooks/useExecutiveDashboardData.ts` |
 | CNPJ validation helper | `src/hooks/useFornecedores.ts` |
@@ -3647,6 +3654,7 @@ _nenhum item encontrado_
 | caso em que o abatimento deve ser abortado ANTES de debitar o credito. | `src/lib/creditoFornecedor.ts` |
 | Somente transicoes diretas: quitar um pagamento `pendente` passa pela | `src/lib/creditoFornecedor.ts` |
 | aprovacao, que e uma decisao de alcada e nao pode ser pulada aqui. | `src/lib/creditoFornecedor.ts` |
+| * Soma fotos novas às já salvas no item, limitando ao máximo por item (a triagem documenta o | `src/lib/devolucaoFotos.ts` |
 | * Nunca lanca: auditoria nao pode derrubar login ou logout do usuario. | `src/lib/eventosSeguranca.ts` |
 | * Mesma regra da tela: delega ao formatador canonico (`lib/utils.ts`) para | `src/lib/exportData.ts` |
 | "Edge Function returned a non-2xx status code". A frase de negócio que a | `src/lib/invokeEdge.ts` |
@@ -3751,6 +3759,4 @@ _nenhum item encontrado_
 | pagina ja' baixada, entao escolher "Entregue" com 3 paginas mostrava apenas | `src/pages/pedidos/Pedidos.tsx` |
 | O pedido aberto por notificação não pode desaparecer por causa de um filtro | `src/pages/pedidos/Pedidos.tsx` |
 | * Saude do prazo de um pedido para a coluna da lista (QA 103, UI-06). | `src/pages/pedidos/pedidosHelpers.ts` |
-| olhar prazo, status ou data. Aqui o estado vem do dado: a mesma `calcularSLA` | `src/pages/pedidos/pedidosHelpers.ts` |
-| prazo (emissao -> previsao) ja foi consumido. Sem previsao nao ha medida - | `src/pages/pedidos/pedidosHelpers.ts` |
-| … +150 linhas — lista completa em `context.json` | |
+| … +152 linhas — lista completa em `context.json` | |

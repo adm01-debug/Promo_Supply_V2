@@ -2294,8 +2294,11 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/creditoFornecedor.ts",
+   "src/lib/devolucaoFotos.ts",
    "src/lib/devolucaoRastreio.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/logger.ts",
+   "src/lib/storageFiles.ts",
    "src/lib/supabaseQuery.ts",
    "src/lib/tenant.ts"
   ],
@@ -3473,8 +3476,10 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useDevolucoes.ts",
    "src/hooks/useFornecedores.ts",
+   "src/hooks/useImageCompression.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
+   "src/lib/storageFiles.ts",
    "src/lib/utils.ts",
    "src/pages/devolucoes/DevolucaoRastreioSection.tsx"
   ],

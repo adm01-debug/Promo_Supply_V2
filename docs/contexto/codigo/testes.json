@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 549,
+ "total": 550,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 528
+  "unit": 529
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 421
+   "arquivos": 422
   },
   {
    "padrao": "outro",
@@ -2547,6 +2547,15 @@
     "src/lib/deliveryType.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/lib/__tests__/devolucaoFotos.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/lib/devolucaoFotos.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "src/lib/__tests__/devolucaoRastreio.test.ts",
@@ -5141,6 +5150,7 @@
   "src/lib/creditoFornecedor.ts": 2,
   "src/lib/dbMapping.ts": 1,
   "src/lib/deliveryType.ts": 1,
+  "src/lib/devolucaoFotos.ts": 1,
   "src/lib/devolucaoRastreio.ts": 1,
   "src/lib/exportData.ts": 3,
   "src/lib/feedbackToast.ts": 13,

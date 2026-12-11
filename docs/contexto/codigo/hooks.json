@@ -1337,10 +1337,11 @@
    "arquivo": "src/hooks/useDevolucoes.ts",
    "hooks_exportados": [
     "useCreditosFornecedor",
+    "useDevolucaoItens",
     "useDevolucoes",
     "useDevolucoesKPIs"
    ],
-   "linhas": 577,
+   "linhas": 730,
    "dominio": "hooks",
    "tabelas": [
     "creditos_fornecedor",
@@ -1696,9 +1697,10 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/compras/NovaSolicitacaoModal.tsx"
+    "src/components/compras/NovaSolicitacaoModal.tsx",
+    "src/pages/devolucoes/DevolucoesModals.tsx"
    ],
    "coberto_por_testes": 1
   },

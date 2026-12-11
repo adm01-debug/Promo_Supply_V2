@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 64,
+ "total": 65,
  "por_camada": {
   "integrations": 3,
-  "lib": 49,
+  "lib": 50,
   "python": 3,
   "schemas": 1,
   "services": 3,
@@ -570,6 +570,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/devolucaoFotos.ts",
+   "camada": "lib",
+   "exports": [
+    "MAX_FOTOS_POR_ITEM",
+    "TAMANHO_MAXIMO_FOTO_BYTES",
+    "fotosParaArray",
+    "mesclarFotos",
+    "removerFoto",
+    "validarArquivoFoto"
+   ],
+   "export_default": null,
+   "linhas": 50,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/devolucaoRastreio.ts",
    "camada": "lib",
    "exports": [
@@ -994,7 +1022,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 78,
+   "usado_por": 79,
    "usado_por_modulos": [
     "components/compras",
     "components/feedback",
@@ -1593,12 +1621,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/compras",
     "components/pagamentos",
     "components/pedidos",
-    "features/auth"
+    "features/auth",
+    "hooks",
+    "pages/devolucoes"
    ],
    "coberto_por_testes": 1,
    "orfao": false

@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5d7cf2a6c9b929d30bf9932e44d75b0228f230da",
+  "commit": "574f161f1d5a42f39261c3ad863edbbbe60c8f5e",
   "branch": "main",
-  "data_commit": "2026-12-11T07:50:14-03:00",
+  "data_commit": "2026-12-11T08:36:29-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "574f161",
+    "data": "2026-12-11",
+    "assunto": "feat(devolucoes): fotos do defeito por item (coluna fotos nunca usada) (#1047)"
+   },
+   {
+    "sha": "886c35b",
+    "data": "2026-12-11",
+    "assunto": "fix(aud): fecha etapa-092 (concluida ja deixou de prender orcamento, migration anterior) (#1044)"
+   },
+   {
+    "sha": "9dcb281",
+    "data": "2026-12-11",
+    "assunto": "fix(aud): fecha etapas 087/090/091 (travas de orcamento e OC ja corrigidas em migrations anteriores) (#1043)"
+   },
    {
     "sha": "5d7cf2a",
     "data": "2026-12-11",
@@ -116,28 +131,13 @@
     "sha": "b1cb8c9",
     "data": "2026-12-09",
     "assunto": "fix(db): fecha o resto do inventario de funcoes sem leitor (#1023)"
-   },
-   {
-    "sha": "7cee3d9",
-    "data": "2026-12-09",
-    "assunto": "fix: alerta de pagamento XBZ sem debito passa a nascer do estado, nao da transicao (#995)"
-   },
-   {
-    "sha": "12c8242",
-    "data": "2026-12-09",
-    "assunto": "chore(catalogo-xbz): remove parseXbzNumber/produtoView mortos (#1021)"
-   },
-   {
-    "sha": "54635b1",
-    "data": "2026-12-09",
-    "assunto": "fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)"
    }
   ],
-  "arquivos_mudados_7d": 710,
+  "arquivos_mudados_7d": 700,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 338
+    "mudancas": 331
    },
    {
     "pasta": "src/pages/admin",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 93
+    "mudancas": 90
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 78
+    "mudancas": 74
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -160,16 +160,16 @@
     "mudancas": 71
    },
    {
-    "pasta": "AGENTS.md",
-    "mudancas": 64
-   },
-   {
     "pasta": "src/lib/__tests__",
     "mudancas": 64
    },
    {
+    "pasta": "AGENTS.md",
+    "mudancas": 63
+   },
+   {
     "pasta": "src/pages/historico",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -180,15 +180,15 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/features/solicitacoes",
-    "mudancas": 31
-   },
-   {
     "pasta": "src/components/security",
     "mudancas": 29
    },
    {
     "pasta": "src/features/auth",
+    "mudancas": 29
+   },
+   {
+    "pasta": "src/features/solicitacoes",
     "mudancas": 29
    },
    {
@@ -199,22 +199,22 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
-    "mudancas": 18
+    "mudancas": 20
    },
    {
     "arquivo": "src/pages/admin/alertRunbooks.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "arquivo": "docs/pendencias/_indice.md",
+    "mudancas": 11
    },
    {
-    "arquivo": "docs/pendencias/_indice.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
@@ -234,15 +234,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "mudancas": 8
    },
    {
@@ -254,19 +246,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/qa/baseline-orfaos-componentes.json",
     "mudancas": 7
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/features/layout/components/AppSidebar.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/contratos/Contratos.tsx",
+    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "mudancas": 7
    },
    {
@@ -278,34 +266,46 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/routes/AppRoutes.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/_shared/xbz_client.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "src/components/compras/PriceComparator.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "src/features/auth/hooks/useAuth.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "src/features/layout/components/AppSidebar.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/contratos/Contratos.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/routes/AppRoutes.tsx",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 315
+    "commits": 316
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 9
+    "commits": 8
    },
    {
     "autor": "Claude",
@@ -318,9 +318,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2116,
-  "arquivos_codigo": 1322,
-  "linhas_codigo": 242925,
+  "arquivos_total": 2118,
+  "arquivos_codigo": 1324,
+  "linhas_codigo": 243331,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
   "tabelas": 148,
   "migrations": 490,
   "cron_jobs": 91,
-  "testes": 549,
+  "testes": 550,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 107
@@ -448,7 +448,7 @@
   },
   "src/hooks": {
    "arquivos": 151,
-   "linhas": 24652
+   "linhas": 24805
   },
   "src/i18n": {
    "arquivos": 3,
@@ -459,8 +459,8 @@
    "linhas": 9568
   },
   "src/lib": {
-   "arquivos": 100,
-   "linhas": 10057
+   "arquivos": 102,
+   "linhas": 10183
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -468,7 +468,7 @@
   },
   "src/pages": {
    "arquivos": 275,
-   "linhas": 55711
+   "linhas": 55838
   },
   "src/routes": {
    "arquivos": 2,
@@ -653,16 +653,16 @@
    "linhas": 731
   },
   {
+   "arquivo": "src/hooks/useDevolucoes.ts",
+   "linhas": 730
+  },
+  {
    "arquivo": "src/pages/negociacao-ia/NegociacaoIA.tsx",
    "linhas": 713
   },
   {
    "arquivo": "src/hooks/useExecutiveDashboardData.ts",
    "linhas": 701
-  },
-  {
-   "arquivo": "src/hooks/useApprovalWorkflow.ts",
-   "linhas": 689
   }
  ],
  "qualidade": {
@@ -671,7 +671,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 53
+  "arquivos_acima_500_linhas": 54
  },
  "todos": [
   {

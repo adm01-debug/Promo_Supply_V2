@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5d7cf2a6c9b929d30bf9932e44d75b0228f230da` (2026-12-11T07:50:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `574f161f1d5a42f39261c3ad863edbbbe60c8f5e` (2026-12-11T08:36:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1242), SQL (608), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1244), SQL (608), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2116 |
-| arquivos_codigo | 1322 |
-| linhas_codigo | 242925 |
+| arquivos_total | 2118 |
+| arquivos_codigo | 1324 |
+| linhas_codigo | 243331 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 148 |
 | migrations | 490 |
 | cron_jobs | 91 |
-| testes | 549 |
+| testes | 550 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 107 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (224), src/pages (104), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
-- servicos_logica: src/lib (49), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (421), outro (61), co-localizado (*.test) (54)
+- servicos_logica: src/lib (50), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (422), outro (61), co-localizado (*.test) (54)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -71,17 +71,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 2 | 6 |
-| components/compras | 0 | 1 | 114 | 102 | 11 | 66 |
+| components/compras | 0 | 1 | 114 | 103 | 11 | 66 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 8 | 13 | 2 | 9 |
 | components/security | 0 | 0 | 19 | 10 | 4 | 21 |
 | components/ui | 0 | 0 | 60 | 12 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 6 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 2 | 4 |
-| features/layout | 0 | 0 | 33 | 99 | 11 | 63 |
+| features/layout | 0 | 0 | 33 | 100 | 11 | 63 |
 | features/solicitacoes | 0 | 0 | 8 | 14 | 2 | 13 |
-| hooks | 0 | 0 | 79 | 87 | 8 | 72 |
-| lib | 0 | 0 | 49 | 77 | 10 | 59 |
+| hooks | 0 | 0 | 79 | 88 | 8 | 72 |
+| lib | 0 | 0 | 50 | 78 | 10 | 59 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 13 | 14 | 33 | 20 | 14 | 37 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
@@ -102,7 +102,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/seguranca | 0 | 1 | 1 | 13 | 5 | 25 |
 | pages/solicitacoes | 1 | 1 | 2 | 28 | 4 | 17 |
 | pages/sourcing | 0 | 0 | 5 | 10 | 2 | 19 |
-| routes | 27 | 31 | 2 | 135 | 31 | 120 |
+| routes | 27 | 31 | 2 | 136 | 31 | 120 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
 
 ## Rotas (url → arquivo)
@@ -350,21 +350,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (64)
-- docs/auditoria-revalidacao-2026-11-29.md (18)
+- AGENTS.md (63)
+- docs/auditoria-revalidacao-2026-11-29.md (20)
 - src/pages/admin/alertRunbooks.ts (14)
-- src/integrations/supabase/types.ts (12)
 - docs/pendencias/_indice.md (11)
+- src/integrations/supabase/types.ts (11)
 - src/pages/cotacao/Cotacao.tsx (11)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (9)
-- src/pages/solicitacoes/Solicitacoes.tsx (9)
 - src/components/compras/NovaSolicitacaoModal.tsx (8)
-- src/features/solicitacoes/hooks/useSolicitacoes.ts (8)
 - src/pages/auth/Auth.tsx (8)
 - src/pages/historico/HistoricoProdutosTab.tsx (8)
+- src/pages/solicitacoes/Solicitacoes.tsx (8)
 - docs/qa/baseline-orfaos-componentes.json (7)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -431,12 +431,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `README.md` — Welcome to your Lovable project (69 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (124 linhas)
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
-- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1302 linhas)
+- `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
 - subpastas de docs/: docs/pendencias (13), docs/agentes (11), docs/qa (8), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-11 `574f161` feat(devolucoes): fotos do defeito por item (coluna fotos nunca usada) (#1047)
+- 2026-12-11 `886c35b` fix(aud): fecha etapa-092 (concluida ja deixou de prender orcamento, migration anterior) (#1044)
+- 2026-12-11 `9dcb281` fix(aud): fecha etapas 087/090/091 (travas de orcamento e OC ja corrigidas em migrations anteriores) (#1043)
 - 2026-12-11 `5d7cf2a` feat(compras): Disparar RFQ cria o evento de verdade via wizard pre-preenchido (#1032)
 - 2026-12-11 `27e462a` feat(pagamentos): Supply recebe pagamento.efetuado e guarda o comprovante da OC uma vez so (RB-013) (#1028)
 - 2026-12-11 `74a7fd8` fix(devolucoes): leitura sem empresa vinculada falha em vez de consultar tenant zero (#1038)
@@ -449,9 +452,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `15a4b3e` docs(auditoria): registra revalidacao em lote e fecha os itens ja implementados na main (#1039)
 - 2026-12-11 `0b7d76c` feat(auth): registra login e logout em security_logs via edge security-event (#1040)
 - 2026-12-11 `18f52c2` fix(layout): religa o botao Reiniciar tour do header ao sistema real de tours (#1031)
-- 2026-12-10 `fc8d48d` fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)
-- 2026-12-10 `eda4623` fix(docs): aud 29/11 marca etapa-032/033 como implementadas (#1029)
-- 2026-12-10 `d0e20d0` fix(security): limpa do baseline secdef as 23 assinaturas orfas e refaz a prova (#1027)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

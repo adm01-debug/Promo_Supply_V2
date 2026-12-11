@@ -34,6 +34,7 @@
     "useDashboardKPIs",
     "useDashboardLayoutStore",
     "useDeliveryEvents",
+    "useDevolucaoItens",
     "useDevolucoes",
     "useDevolucoesKPIs",
     "useEmpresaFilter",
@@ -507,6 +508,7 @@
     "useDashboardKPIs",
     "useDashboardLayoutStore",
     "useDeliveryEvents",
+    "useDevolucaoItens",
     "useDevolucoes",
     "useDevolucoesKPIs",
     "useEmpresaFilter",
@@ -2281,6 +2283,7 @@
     "useDashboardKPIs",
     "useDashboardLayoutStore",
     "useDeliveryEvents",
+    "useDevolucaoItens",
     "useDevolucoes",
     "useDevolucoesKPIs",
     "useEmpresaFilter",
@@ -2735,7 +2738,7 @@
    "modulo": "hooks",
    "arquivos": 79,
    "testes": 0,
-   "linhas": 14895,
+   "linhas": 15048,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2762,6 +2765,7 @@
     "useCreditosFornecedor",
     "useCriticalAlertsBadge",
     "useDashboardKPIs",
+    "useDevolucaoItens",
     "useDevolucoes",
     "useDevolucoesKPIs",
     "useEmpresaFilter",
@@ -2859,6 +2863,7 @@
     "useDashboardKPIs",
     "useDebouncedValue",
     "useCreditosFornecedor",
+    "useDevolucaoItens",
     "useDevolucoes",
     "useDevolucoesKPIs",
     "useEstoque",
@@ -3046,7 +3051,9 @@
     "record_failed_login",
     "resolve_alert"
    ],
-   "buckets": [],
+   "buckets": [
+    "documentos"
+   ],
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -3439,9 +3446,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 49,
+   "arquivos": 50,
    "testes": 0,
-   "linhas": 4052,
+   "linhas": 4102,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3468,6 +3475,7 @@
     "useDashboardKPIs",
     "useDashboardLayoutStore",
     "useDeliveryEvents",
+    "useDevolucaoItens",
     "useDevolucoes",
     "useDevolucoesKPIs",
     "useEmpresaFilter",
@@ -3783,7 +3791,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 51,
+   "testes": 52,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -5343,14 +5351,16 @@
    "modulo": "pages/devolucoes",
    "arquivos": 4,
    "testes": 3,
-   "linhas": 744,
+   "linhas": 871,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 3,
    "hooks_locais": [
     "useAuth",
+    "useAutoImageCompression",
     "useCreditosFornecedor",
+    "useDevolucaoItens",
     "useDevolucoes",
     "useDevolucoesKPIs",
     "useEmpresaFilter",
@@ -5358,6 +5368,7 @@
     "useFeedbackPreferences",
     "useFornecedores",
     "useFornecedoresKPIs",
+    "useImageCompression",
     "useRealtimeSubscription"
    ],
    "hooks_definidos": [],
@@ -5388,7 +5399,9 @@
     "generate_sequential_number",
     "get_fornecedores_kpis"
    ],
-   "buckets": [],
+   "buckets": [
+    "documentos"
+   ],
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -6301,8 +6314,10 @@
    "componentes": 3,
    "hooks_locais": [
     "useAuth",
+    "useAutoImageCompression",
     "useComprovantesFornecedor",
     "useCreditosFornecedor",
+    "useDevolucaoItens",
     "useDevolucoes",
     "useDevolucoesKPIs",
     "useEmpresaFilter",
@@ -6311,6 +6326,7 @@
     "useFornecedores",
     "useFornecedoresKPIs",
     "useHapticFeedback",
+    "useImageCompression",
     "useIsMobile",
     "useLongPress",
     "usePedidos",
@@ -6355,7 +6371,9 @@
     "get_fornecedores_kpis",
     "get_pedidos_kpis"
    ],
-   "buckets": [],
+   "buckets": [
+    "documentos"
+   ],
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -7373,6 +7391,7 @@
     "useDashboardLayoutStore",
     "useDebouncedValue",
     "useDeliveryEvents",
+    "useDevolucaoItens",
     "useDevolucoes",
     "useDevolucoesKPIs",
     "useEmpresaFilter",
