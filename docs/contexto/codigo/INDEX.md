@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `400a0741197a86bfcfb7118d76b388f5251b66ab` (2026-12-11T01:11:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df51cd61e39ec7e51c0f4f36f247e7436ea533c6` (2026-12-11T07:41:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2103 |
 | arquivos_codigo | 1314 |
-| linhas_codigo | 241889 |
+| linhas_codigo | 241899 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -436,6 +436,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `df51cd6` fix(aud): quatro furos de baixo risco da auditoria de 29/11 (#1033)
 - 2026-12-11 `400a074` docs(auditoria): fecha 5 itens altos revalidados em producao (lote 2) (#1041)
 - 2026-12-11 `15a4b3e` docs(auditoria): registra revalidacao em lote e fecha os itens ja implementados na main (#1039)
 - 2026-12-11 `0b7d76c` feat(auth): registra login e logout em security_logs via edge security-event (#1040)
@@ -450,7 +451,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `1a1e311` fix(sourcing): corrige mojibake em 6 nomes de sourcing_event_lots (#1007)
 - 2026-12-10 `62aff3d` chore(db): remove has_permission(), unico helper de RBAC sem chamador (#1024)
 - 2026-12-09 `b1cb8c9` fix(db): fecha o resto do inventario de funcoes sem leitor (#1023)
-- 2026-12-09 `7cee3d9` fix: alerta de pagamento XBZ sem debito passa a nascer do estado, nao da transicao (#995)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

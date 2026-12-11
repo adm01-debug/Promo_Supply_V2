@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 769,
- "arestas": 3444,
+ "arestas": 3446,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 80
+   "importado_por": 82
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",

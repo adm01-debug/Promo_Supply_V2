@@ -751,7 +751,7 @@
    "hooks_exportados": [
     "useAccountFilters"
    ],
-   "linhas": 233,
+   "linhas": 238,
    "dominio": "hooks",
    "tabelas": [
     "user_filter_preferences"
@@ -2321,7 +2321,7 @@
    "hooks_exportados": [
     "useSessionIdleTimeout"
    ],
-   "linhas": 57,
+   "linhas": 60,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

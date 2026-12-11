@@ -4138,7 +4138,7 @@
     "QuickActionsFAB"
    ],
    "export_default": null,
-   "linhas": 233,
+   "linhas": 235,
    "dominio": "features/layout",
    "hooks_locais": [
     "useHapticFeedback"

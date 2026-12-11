@@ -2154,7 +2154,8 @@
   ],
   "src/hooks/useAccountFilters.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useAccountLockout.ts": [
    "src/integrations/supabase/client.ts",
@@ -2433,7 +2434,8 @@
   ],
   "src/hooks/useSessionIdleTimeout.ts": [
    "src/features/auth/index.ts",
-   "src/lib/feedbackToast.ts"
+   "src/lib/feedbackToast.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useSidebarBadges.ts": [
    "src/features/auth/index.ts",
