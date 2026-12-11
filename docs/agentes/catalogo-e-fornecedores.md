@@ -5,11 +5,33 @@ fornecedor neste repositório. Resumo no `AGENTS.md`; aqui está o detalhe e os 
 
 ## A regra em uma frase
 
-**Promo Supply V2 é o sistema de compras. Produto, estoque e preço aparecem aqui, mas nascem no
-Promo Gifts V4 (PIM).** Compras consome essa informação por contrato de leitura; nunca cadastra,
-nunca sincroniza, nunca espelha.
+**Promo Supply V2 é o sistema de compras. Produto e técnicas de gravação nascem no Promo Gifts V4
+(PIM).** O Supply guarda uma cópia local mantida por rotina (`sincronizar-produtos-gifts`) porque
+não existe FK entre projetos Supabase e a compra precisa de join local com pedido, cotação e
+fornecedor. O Supply **nunca cadastra produto na mão** e **nunca chama API de catálogo de
+fornecedor diretamente** (XBZ, SPOT, Asia, Só Marcas).
 
 Isso **não** é específico da XBZ: vale para **todos** os fornecedores, atuais e futuros.
+
+## Espelho autorizado: Promo Gifts V4 → Supply (decisão do dono, 06/12/2026)
+
+A tabela `produtos` e a tabela `produto_personalizacoes` do Supply são uma cópia de leitura
+mantida por cron diário (`sincronizar-produtos-gifts`, 05:00). O que entra no espelho:
+identificação do produto (`gifts_product_id`, SKU, nome, NCM), unidade, custo de compra,
+fornecedor dono no Gifts, variações (cor/SKU) e as técnicas disponíveis com preço de gravação
+(que entram no custo da compra). **Não entram**: preço de venda, mockup, área de impressão
+gráfica, simulação — esses ficam no Gifts e no Design.
+
+Fonte viva para o usuário final continua sendo o `external-db-bridge` → views
+`v_compras_catalogo` / `v_compras_precos_faixa`. O espelho serve para joins internos
+(solicitar → pedido → item congelado → produto → técnica) sem cross-Supabase em tempo real.
+
+| Coluna | Tabela | Significado |
+|---|---|---|
+| `gifts_product_id` | `produtos` | `products.id` no Gifts V4 (NULL = produto avulso criado no Supply) |
+| `gifts_sincronizado_em` | `produtos` | última atualização pela rotina |
+| `origem` | `produtos` | `gifts` = cópia mantida / `manual` = avulso |
+| `gifts_technique_id` | `produto_personalizacoes` | `personalization_techniques.id` no Gifts |
 
 ## Quem é dono de quê
 
@@ -73,9 +95,11 @@ Regras do caminho:
 ## Pare se você estiver a ponto de fazer isto
 
 1. criar/alterar tabela de produto, estoque, preço, SKU, cor ou ficha fiscal neste banco
-   (`produtos`, `produto_fornecedores`, `xbz_produtos`, `xbz_cores`, `xbz_produto_fiscal`,
-   `spot_produtos`, `spot_estoque`, `spot_skus`, `spot_customization_options` — todas em extinção);
-2. criar cron, edge function ou script de **sync de catálogo** neste repositório;
+   além do espelho autorizado acima (`produto_fornecedores`, `xbz_produtos`, `xbz_cores`,
+   `xbz_produto_fiscal`, `spot_produtos`, `spot_estoque`, `spot_skus`,
+   `spot_customization_options` — todas em extinção);
+2. criar cron, edge function ou script de **sync de catálogo de fornecedor** neste repositório
+   (o único sync autorizado é o `sincronizar-produtos-gifts` ↔ Gifts V4);
 3. chamar endpoint de **catálogo** do fornecedor daqui — XBZ `consultaEstoque`/`mxbzConsultaEstoque`/
    `getSt`/`produtosCores`/`GetListaDeProdutos`, SPOT `ws_products`/`ws_stocks`/`ws_colors`, APIs de
    Asia ou Só Marcas;

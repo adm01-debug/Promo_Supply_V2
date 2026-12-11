@@ -88,6 +88,7 @@ FUNCTIONS=(
   "weekly-report"
   "weekly-summary-report"
   "sincronizar-cadastros-singu"
+  "sincronizar-produtos-gifts"
 
   # Segurança / Infra
   "webauthn-register"
