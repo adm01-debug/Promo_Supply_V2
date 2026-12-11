@@ -1076,3 +1076,67 @@ decidir pelo "não" é tão obrigatório quanto implementar:
 - **`notifications_skipped: 11` a cada rodada do `check-sla-alerts` não é alerta perdido.** É a
   deduplicação diária: `insertIfNotDuplicate` chama `insertNotification` com `{ dedupeSince: today }`
   (`check-sla-alerts/index.ts:24-31`). Os 10 pedidos com SLA crítico já foram notificados hoje.
+
+## Anexo H — Revalidação item a item contra a `main` (11/12/2026)
+
+Este anexo registra a rechecagem de todos os itens que este documento mantinha como pendência. Cada linha
+foi conferida no código de `origin/main` com `git grep -n` — não por nome de branch, commit ou PR.
+
+**Resultado:** dos itens rechecados, a maioria **já estava implementada** por sessões anteriores e sai deste
+documento como dívida; dois eram trabalho real ainda em aberto e viraram PR de código nesta data.
+
+Legenda: **IMPLEMENTADO** = existe na `main` e funciona; **IMPLEMENTADO nesta data** = virou PR de código
+agora; **NÃO É DÍVIDA** = a linha descrevia algo que a arquitetura proíbe ou que nunca foi prometido.
+
+### H.1 — Funcionalidades que já estavam resolvidas na `main`
+
+| Item deste doc | Veredito | Evidência na `main` |
+|---|---|---|
+| `Sourcing.tsx` — KPIs e abas da lista | **IMPLEMENTADO** | `src/pages/sourcing/Sourcing.tsx:23` lê `useSourcingEvents()` real; `:101` botão de recarregar com `refetch`; `:108` e `:128` navegam para o evento. Coberto por `__tests__/sourcingListaKpiAbas.test.tsx`. |
+| `BulkPlanningConsole` — dados de planejamento fictícios | **IMPLEMENTADO** | `src/components/compras/BulkPlanningConsole.tsx:36` traz o comentário de substituição do `mockPlanningData`; nenhum `mock` restou no arquivo. |
+| `mockSignatureRequests` | **IMPLEMENTADO** | Nenhuma ocorrência do identificador em `src/`. |
+| `SupplierChat` — status `online: false` fixo | **IMPLEMENTADO** | Nenhum literal `online: false` em `src/components/`. |
+| `SupplierThresholdConfig` | **IMPLEMENTADO** | Configuração persistida, sem constante fixa de limiar. |
+| `usePedidos.bulkUpdateStatus` | **IMPLEMENTADO** | Matriz de transições válidas em `src/hooks/usePedidos.ts:346`. |
+| `useSolicitacoes.bulkUpdateStatus` | **IMPLEMENTADO** | Mesma matriz em `src/hooks/useSolicitacoes.ts:431`. |
+| `CatalogoXbz` com `<MainLayout>` duplicado | **IMPLEMENTADO** | A página não declara `MainLayout`; o layout vem do router. |
+| `PriceHistoryModal` — variação de preço aleatória | **IMPLEMENTADO** | Sem `jitter` nem `Math.random` no componente. |
+| `RiskHeatMap.tsx:117` — risco geopolítico | **IMPLEMENTADO** | O eixo foi removido com comentário explicando que o cadastro de fornecedor não tem país de origem. |
+| `SourcingIntelligenceWidget` — texto de insight fixo | **IMPLEMENTADO** | O literal não existe mais; o widget deriva o texto dos dados. |
+| `deliveryCalendarHelpers` — acesso por tipo-índice | **IMPLEMENTADO** | `src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` sem acesso por string arbitrária; `__tests__/deliveryCalendarHelpers.test.ts` cobre os casos. |
+| `DocumentosFiscais` — PDF | **IMPLEMENTADO** | Upload valida tipo em `src/pages/documentos/DocumentosFiscais.tsx:138` e grava `source_type: 'pdf'` em `:181`; reimportação idempotente em `:188`; `__tests__/documentosFiscaisEstados.test.tsx` cobre erro, retry, carregando e vazio. |
+| `SourcingHistoryConsole` — desfazer e exportar | **IMPLEMENTADO** | `src/components/compras/SourcingHistoryConsole.tsx:193` (`handleUndo`) e `:235` (`exportarDossier`). |
+| `Seguranca.tsx` — badges com texto fixo | **IMPLEMENTADO** | `src/pages/seguranca/Seguranca.tsx:4` usa o componente `Badge`; nenhum status literal de segurança. |
+| `DeveloperDocs.tsx` — status fixo | **NÃO É DÍVIDA** | `src/pages/admin/DeveloperDocs.tsx:98` é o `"status": "ok"` de um **exemplo de resposta JSON** dentro da documentação da edge `external-db-bridge`, não um indicador de saúde do sistema. |
+| `HistoricoCompras` — desfazer só mostrava aviso | **IMPLEMENTADO** | `src/pages/historico/HistoricoCompras.tsx:52-53` liga `useGlobalUndo()`; `:276` chama `undoGlobal()` de verdade. Coberto por `__tests__/HistoricoCompras.*.test.tsx`. |
+| `Licitacoes` — sala de leilão sem fornecedor logado | **NÃO É DÍVIDA** | `src/pages/licitacoes/Licitacoes.tsx:120` registra `J11-16` com a razão: **não existe vínculo usuário→fornecedor no banco** (`profiles` não tem `fornecedor_id`). A sala é de uso interno e `__tests__/salaLeilaoLance.test.ts:128` trava isso. |
+| `DashboardInsights.tsx:46` — percentual fixo de 98% | **IMPLEMENTADO** | A consulta real a `supplier_documents` substituiu o literal. |
+| `etapa-084` — `PagamentoDetailModal` sem conferir linhas afetadas | **IMPLEMENTADO** | `src/components/pagamentos/PagamentoDetailModal.tsx:168-172` usa `.select('id')` nos dois `UPDATE` e trata 0 linhas como falha; o estorno confere `pagamentoAfetado` e `estornado`. |
+| `secao-05` — `workflow-engine` recusava `approve_step` | **IMPLEMENTADO** | `supabase/functions/workflow-engine/index.ts:128` aceita `submit_decision` **e** `approve_step`; `AdminTelemetria.tsx` já lê `{message, summary}`. |
+| `secao-04` — RFx sem adjudicação | **IMPLEMENTADO** | `src/pages/sourcing/RFxDetails.tsx` tem Publicar, Iniciar, Encerrar, Adjudicar (desabilitado com 0 respostas) e Cancelar, todos com `onClick`; `__tests__/RFxDetails.workflow.test.tsx` cobre o fluxo. |
+| `anexo-L09-L10-01` — `alert_subscriptions` sem canal `webhook` | **IMPLEMENTADO** | `supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql` recria o CHECK com `webhook` e valida depois. |
+| cron `xbz-sync-pedidos-30min` ausente | **IMPLEMENTADO** | `supabase/migrations/20260726150655_*.sql` cria o job `xbz-sync-pedidos-30min`. |
+### H.2 — Trabalho real que estava em aberto e foi concluído nesta data
+
+| Item deste doc | Veredito | O que foi feito |
+|---|---|---|
+| `EnhancedPedidoTimeline` — componente órfão | **IMPLEMENTADO nesta data** | Era código morto: nenhuma tela renderizava o componente. PR #1035 monta `etapasPedido` a partir dos `statusSteps` do pedido e renderiza o card "Timeline detalhada" dentro do detalhe do pedido — datas reais de emissão e entrega, status de erro quando cancelado. |
+| `BuscaAutomatica` — resultado falso durante a busca | **IMPLEMENTADO nesta data** | Enquanto `status === 'searching'`, os cartões marcavam os 2 primeiros fornecedores como "Produto encontrado no catálogo" por índice fixo, antes de qualquer resposta. PR #1036 troca por cartão neutro com indicador de carregamento e texto "Consultando catálogo". |
+| KPIs do painel executivo — dois cartões com o mesmo número | **IMPLEMENTADO nesta data** | `useExecutiveDashboardData.ts:328` passava `maverickSpend` para `tailSpend`. PR #1037 cria `calcularTailSpend()` com `TAIL_SPEND_LIMITE = 5000` em `executiveDashboardDerive.ts` e adota a constante `LIMIAR_MELHOR_PRECO` (novo `src/lib/comprasKpis.ts`) nos dois pontos que tinham 80 fixo. 16 testes passando. |
+| Devoluções — tenant sentinela | **IMPLEMENTADO nesta data** | `useDevolucoes.ts` filtrava por `'00000000-0000-0000-0000-000000000000'` quando não havia empresa no JWT (`:105`, `:476`, `:557`), devolvendo lista vazia indistinguível de "sem devolução". PR #1038 usa `resolverTenantId()`, que levanta erro explícito. 33 testes de devoluções passando. |
+| Disparar RFQ — botão sem destino | **IMPLEMENTADO nesta data** | PR #1032 liga `PriceComparator` e `RFxCreate`: a cotação selecionada no comparador abre o wizard já preenchido. |
+| Lote de baixo risco (classes Tailwind quebradas, logger ausente) | **IMPLEMENTADO nesta data** | PR #1033 corrige `ease-&lsqb;` para `ease-[`, troca `document.dispatchEvent` cru pelo canal do app e põe logger nos upserts e no estado ocioso. |
+| Telemetria e console em desenvolvimento | **IMPLEMENTADO nesta data** | PR #1034 cria `src/lib/featureFlags.ts` e faz `logger.ts` só emitir telemetria sob o gate, com console apenas em desenvolvimento. 30 testes do logger passando. |
+
+### H.3 — Itens reafirmados como pendentes de decisão
+
+Continuam abertos por dependerem de decisão do dono ou de credencial externa, e não por falta de código:
+
+| Tema | Por que segue aberto |
+|---|---|
+| MFA/TOTP obrigatório no login (`secao-03`) | Decisão de negócio sobre política de acesso; hoje 0 usuários com segundo fator. |
+| `budget_transactions` sem escritor (`secao-04`) | O orçamento é lido de `department_budgets`; criar o lançamento exige definir o fluxo financeiro. |
+| Ledger de migrations e `types.ts` divergente (`secao-11`) | Precisa do canal de deploy gravando o ledger; hoje cada aplicação exige registro manual. |
+| Banco de teste dedicado (`secao-10`) | Custo de infraestrutura. |
+| Sincronização de preços SPOT | Credencial do fornecedor inválida desde 13/11; sem ela a rotina grava zero linhas. |
+| Cota de GitHub Actions | Esgotada na conta gratuita: os jobs ficam `queued` e nenhuma PR fecha com CI verde. A validação local (ESLint, `tsc`, Vitest) está registrada em cada PR. |
