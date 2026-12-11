@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 545,
+ "total": 549,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 526
+  "unit": 528
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 420
+   "arquivos": 421
   },
   {
    "padrao": "outro",
-   "arquivos": 60
+   "arquivos": 61
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -499,7 +499,7 @@
   {
    "arquivo": "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
    "tipo": "unit",
-   "linhas": 170,
+   "linhas": 175,
    "testa": [
     "src/components/compras/PriceComparator.tsx"
    ],
@@ -1207,6 +1207,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/components/pedidos/ComprovantesPagamentoPedido.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
    "tipo": "unit",
    "linhas": 56,
@@ -1838,11 +1847,11 @@
   {
    "arquivo": "src/hooks/__tests__/executiveDashboardDerive.test.ts",
    "tipo": "unit",
-   "linhas": 190,
+   "linhas": 206,
    "testa": [
     "src/hooks/executiveDashboardDerive.ts"
    ],
-   "casos": 14
+   "casos": 16
   },
   {
    "arquivo": "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
@@ -4601,6 +4610,16 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
+   "tipo": "unit",
+   "linhas": 315,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/eventos-inbox/pagamentoEfetuado.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/fiscal-orchestrator/index.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -4919,7 +4938,10 @@
    "casos": 10
   }
  ],
- "sql": [],
+ "sql": [
+  "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+  "supabase/tests/sql/comprovante_fornecedor.test.sql"
+ ],
  "cobertura_por_arquivo": {
   "scripts/automation.mjs": 1,
   "scripts/ci/actions-kpi.mjs": 1,
@@ -5018,6 +5040,7 @@
   "src/components/onboarding/tourStepDefinitions.ts": 1,
   "src/components/pagamentos/PagamentoAdvancedFilters.tsx": 1,
   "src/components/pagamentos/PagamentoMobileCard.tsx": 1,
+  "src/components/pedidos/ComprovantesPagamentoPedido.tsx": 1,
   "src/components/pedidos/PedidoMobileCard.tsx": 1,
   "src/components/pedidos/SolicitarPagamentoDialog.tsx": 1,
   "src/components/security/AccountLockoutsPanel.tsx": 1,
@@ -5271,7 +5294,7 @@
   "supabase/functions/_shared/logLevel.ts": 1,
   "supabase/functions/_shared/logger.ts": 1,
   "supabase/functions/_shared/notifications.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 2,
   "supabase/functions/_shared/promo-tarefas/eventos.ts": 1,
   "supabase/functions/_shared/punchout_crypto.ts": 1,
   "supabase/functions/_shared/security.ts": 2,
@@ -5289,6 +5312,7 @@
   "supabase/functions/cotacao-followup-request/followUpRules.ts": 1,
   "supabase/functions/dependency-health/audit.ts": 1,
   "supabase/functions/escalate-solicitacao/recipients.ts": 1,
+  "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": 1,
   "supabase/functions/guided-buying-ai/contexto_fornecedores.ts": 1,
   "supabase/functions/maintain-partitions/acesso.ts": 1,
   "supabase/functions/process-invoice-idp/extraction.ts": 1,
@@ -5342,6 +5366,7 @@
    "src/hooks/useBudgetManagement.ts",
    "src/hooks/useBuyerPerformanceData.ts",
    "src/hooks/useClearFiltersFlow.tsx",
+   "src/hooks/useComprovantesFornecedor.ts",
    "src/hooks/useContactNotes.ts",
    "src/hooks/useCooldown.ts",
    "src/hooks/useDashboardFilters.ts",

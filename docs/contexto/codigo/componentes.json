@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 363,
+ "total": 364,
  "orfaos": 10,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -519,7 +519,7 @@
     "BuscaAutomatica"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 145,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -564,7 +564,7 @@
     "BuyerPerformancePanel"
    ],
    "export_default": null,
-   "linhas": 178,
+   "linhas": 179,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -941,7 +941,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1379,7 +1379,7 @@
     "PriceComparator"
    ],
    "export_default": null,
-   "linhas": 758,
+   "linhas": 769,
    "dominio": "components/compras",
    "hooks_locais": [
     "useCatalogoPim",
@@ -2391,6 +2391,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
+   "exports": [
+    "ComprovantesPagamentoPedido"
+   ],
+   "export_default": null,
+   "linhas": 91,
+   "dominio": "components/pedidos",
+   "hooks_locais": [
+    "useAuth",
+    "useComprovantesFornecedor"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/pedidos/PedidoMobileCard.tsx",
    "exports": [
     "PedidoMobileCard"
@@ -2857,7 +2874,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 197,
+   "usado_por": 198,
    "orfao": false
   },
   {
@@ -2892,7 +2909,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 200,
+   "usado_por": 201,
    "orfao": false
   },
   {
@@ -2926,7 +2943,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 185,
+   "usado_por": 186,
    "orfao": false
   },
   {
@@ -5795,7 +5812,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 639,
+   "linhas": 677,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "usePedidos"
@@ -6096,7 +6113,7 @@
     "ResultadoCriacaoRFx"
    ],
    "export_default": "RFxCreate",
-   "linhas": 776,
+   "linhas": 790,
    "dominio": "pages/sourcing",
    "hooks_locais": [
     "useAuth",

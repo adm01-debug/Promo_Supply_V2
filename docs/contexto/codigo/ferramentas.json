@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1234)",
-   "SQL (604)",
+   "TypeScript (1242)",
+   "SQL (608)",
    "Markdown (107)",
    "JavaScript (77)",
    "JSON (26)",
    "YAML (18)",
-   "Shell (8)",
+   "Shell (9)",
    "CSS (6)"
   ],
   "linguagem_principal": "TypeScript",
@@ -754,6 +754,7 @@
    "OPENROUTER_API_KEY",
    "PROMO_CHAMPIONS_WEBHOOK_SECRET",
    "PROMO_DESIGN_WEBHOOK_SECRET",
+   "PROMO_EVENTOS_SUPPLY",
    "PSV2_ENCRYPTION_KEY",
    "PUNCHOUT_SESSION_TTL_MINUTES",
    "RESEND_API_KEY",
@@ -935,6 +936,7 @@
   ],
   "webhooks_recebidos": [
    "dependency-health",
+   "eventos-inbox",
    "punchout-receive",
    "receive-os-sync",
    "scim-v2",
@@ -958,15 +960,15 @@
     "ocorrencias": 7
    },
    {
+    "papel": "buyer",
+    "ocorrencias": 2
+   },
+   {
     "papel": "assistant",
     "ocorrencias": 1
    },
    {
     "papel": "button",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "buyer",
     "ocorrencias": 1
    },
    {
@@ -1026,8 +1028,17 @@
   ]
  },
  "feature_flags": {
-  "total": 0,
-  "flags": [],
+  "total": 2,
+  "flags": [
+   {
+    "flag": "ENABLE_ANALYTICS",
+    "arquivos": 1
+   },
+   {
+    "flag": "ENABLE_DEBUG",
+    "arquivos": 1
+   }
+  ],
   "tabelas_de_flag": [
    "geo_settings",
    "mfa_settings"

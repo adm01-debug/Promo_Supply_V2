@@ -26,6 +26,7 @@
     "useCategoriasAtivas",
     "useCategoryStrategies",
     "useClearFiltersFlow",
+    "useComprovantesFornecedor",
     "useCotacoes",
     "useCotacoesComPedido",
     "useCreditosFornecedor",
@@ -114,6 +115,7 @@
     "audit_logs",
     "categorias",
     "category_strategies",
+    "comprovantes_fornecedor",
     "contract_documents",
     "contract_history",
     "contract_items",
@@ -190,7 +192,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "button",
@@ -290,7 +295,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -462,7 +470,7 @@
    "modulo": "components/compras",
    "arquivos": 114,
    "testes": 73,
-   "linhas": 29592,
+   "linhas": 29600,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -489,6 +497,7 @@
     "useCelebration",
     "useClearFiltersFlow",
     "useCommandPalette",
+    "useComprovantesFornecedor",
     "useContactNotes",
     "useCotacoes",
     "useCotacoesComPedido",
@@ -603,6 +612,7 @@
     "audit_logs",
     "categorias",
     "category_strategies",
+    "comprovantes_fornecedor",
     "contact_notes",
     "contract_documents",
     "contract_history",
@@ -687,7 +697,10 @@
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "assistant",
@@ -819,7 +832,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [],
@@ -910,7 +926,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -1016,7 +1035,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -1159,7 +1181,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [],
@@ -1222,7 +1247,10 @@
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -1286,7 +1314,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -1402,7 +1433,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -1439,15 +1473,16 @@
   },
   {
    "modulo": "components/pedidos",
-   "arquivos": 2,
-   "testes": 2,
-   "linhas": 516,
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 607,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useAuth",
+    "useComprovantesFornecedor",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -1469,6 +1504,7 @@
    "tabelas": [
     "active_sessions",
     "audit_logs",
+    "comprovantes_fornecedor",
     "cost_centers",
     "pedido_itens",
     "pedidos",
@@ -1489,7 +1525,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "buyer"
@@ -1635,7 +1674,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -1705,7 +1747,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -1769,7 +1814,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [],
@@ -1905,7 +1953,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [],
@@ -1968,7 +2019,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -2077,7 +2131,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -2214,6 +2271,7 @@
     "useCelebration",
     "useClearFiltersFlow",
     "useCommandPalette",
+    "useComprovantesFornecedor",
     "useContactNotes",
     "useCotacoes",
     "useCotacoesComPedido",
@@ -2324,6 +2382,7 @@
     "audit_logs",
     "categorias",
     "category_strategies",
+    "comprovantes_fornecedor",
     "contact_notes",
     "contract_documents",
     "contract_history",
@@ -2405,7 +2464,10 @@
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "assistant",
@@ -2519,7 +2581,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -2620,7 +2685,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -2665,9 +2733,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 78,
+   "arquivos": 79,
    "testes": 0,
-   "linhas": 14793,
+   "linhas": 14895,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2688,6 +2756,7 @@
     "useCategorias",
     "useCategoriasAtivas",
     "useCategoryStrategies",
+    "useComprovantesFornecedor",
     "useContactNotes",
     "useCooldown",
     "useCreditosFornecedor",
@@ -2782,6 +2851,7 @@
     "usePodeEditarEstrategias",
     "useSalvarEstrategia",
     "useClearFiltersFlow",
+    "useComprovantesFornecedor",
     "useContactNotes",
     "useCooldown",
     "useCriticalAlertsBadge",
@@ -2891,6 +2961,7 @@
     "blocked_ips",
     "categorias",
     "category_strategies",
+    "comprovantes_fornecedor",
     "contact_notes",
     "contracts",
     "cost_centers",
@@ -2982,7 +3053,10 @@
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "assistant",
@@ -3011,6 +3085,7 @@
      "blocked_ips",
      "categorias",
      "category_strategies",
+     "comprovantes_fornecedor",
      "contact_notes",
      "contracts",
      "cost_centers",
@@ -3364,9 +3439,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 47,
+   "arquivos": 49,
    "testes": 0,
-   "linhas": 4027,
+   "linhas": 4052,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3385,6 +3460,7 @@
     "useCategoriasAtivas",
     "useCategoryStrategies",
     "useClearFiltersFlow",
+    "useComprovantesFornecedor",
     "useCotacoes",
     "useCotacoesComPedido",
     "useCreditosFornecedor",
@@ -3472,6 +3548,7 @@
     "audit_logs",
     "categorias",
     "category_strategies",
+    "comprovantes_fornecedor",
     "contract_documents",
     "contract_history",
     "contract_items",
@@ -3557,7 +3634,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "button",
@@ -3752,7 +3832,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [],
@@ -3808,7 +3891,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [],
@@ -3979,7 +4065,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "sem_papel",
@@ -4103,7 +4192,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [
@@ -4192,7 +4284,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -4256,7 +4351,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -4344,7 +4442,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -4418,7 +4519,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -4484,7 +4588,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -4554,7 +4661,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [
@@ -4625,7 +4735,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -4692,7 +4805,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -4782,7 +4898,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -4862,7 +4981,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -4965,7 +5087,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -5123,7 +5248,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "button"
@@ -5190,7 +5318,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [],
@@ -5263,7 +5394,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -5326,7 +5460,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [
@@ -5399,7 +5536,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -5491,7 +5631,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -5573,7 +5716,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -5657,7 +5803,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -5725,7 +5874,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -5852,7 +6004,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -5921,7 +6076,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -6015,7 +6173,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -6091,7 +6252,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -6130,13 +6294,14 @@
    "modulo": "pages/pedidos",
    "arquivos": 4,
    "testes": 6,
-   "linhas": 1266,
+   "linhas": 1304,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 3,
    "hooks_locais": [
     "useAuth",
+    "useComprovantesFornecedor",
     "useCreditosFornecedor",
     "useDevolucoes",
     "useDevolucoesKPIs",
@@ -6163,6 +6328,7 @@
    "tabelas": [
     "active_sessions",
     "audit_logs",
+    "comprovantes_fornecedor",
     "cost_centers",
     "cotacoes",
     "creditos_fornecedor",
@@ -6195,7 +6361,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "buyer"
@@ -6273,7 +6442,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "sem_papel",
@@ -6348,7 +6520,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -6419,7 +6594,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -6482,7 +6660,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -6550,7 +6731,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -6624,7 +6808,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -6708,7 +6895,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "button"
@@ -6835,7 +7025,10 @@
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -6944,7 +7137,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -6980,7 +7176,7 @@
    "modulo": "pages/sourcing",
    "arquivos": 5,
    "testes": 4,
-   "linhas": 2233,
+   "linhas": 2247,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7033,7 +7229,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
@@ -7162,6 +7361,7 @@
     "useCelebration",
     "useClearFiltersFlow",
     "useCommandPalette",
+    "useComprovantesFornecedor",
     "useContactNotes",
     "useCooldown",
     "useCotacoes",
@@ -7325,6 +7525,7 @@
     "budget_transactions",
     "categorias",
     "category_strategies",
+    "comprovantes_fornecedor",
     "contact_notes",
     "contract_documents",
     "contract_history",
@@ -7473,7 +7674,10 @@
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "assistant",
@@ -7630,7 +7834,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [
@@ -7718,7 +7925,10 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
    "diretos": {
     "edges": [],

@@ -2,9 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 44,
+ "total": 45,
  "verify_jwt_false": [
   "dependency-health",
+  "eventos-inbox",
   "punchout-receive",
   "receive-os-sync",
   "scim-v2",
@@ -634,6 +635,38 @@
     "src/components/compras/UrgentItemsList.tsx",
     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx"
    ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "eventos-inbox",
+   "entrada": "supabase/functions/eventos-inbox/index.ts",
+   "arquivos": 2,
+   "linhas": 324,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [
+    "anexar_arquivo_comprovante",
+    "registrar_falha_arquivo_comprovante",
+    "registrar_pagamento_efetuado"
+   ],
+   "env": [
+    "PROMO_EVENTOS_SUPPLY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "assinatura.ts",
+    "eventos.ts",
+    "http.ts"
+   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

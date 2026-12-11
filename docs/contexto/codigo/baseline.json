@@ -2,11 +2,46 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df51cd61e39ec7e51c0f4f36f247e7436ea533c6",
+  "commit": "5d7cf2a6c9b929d30bf9932e44d75b0228f230da",
   "branch": "main",
-  "data_commit": "2026-12-11T07:41:04-03:00",
+  "data_commit": "2026-12-11T07:50:14-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "5d7cf2a",
+    "data": "2026-12-11",
+    "assunto": "feat(compras): Disparar RFQ cria o evento de verdade via wizard pre-preenchido (#1032)"
+   },
+   {
+    "sha": "27e462a",
+    "data": "2026-12-11",
+    "assunto": "feat(pagamentos): Supply recebe pagamento.efetuado e guarda o comprovante da OC uma vez so (RB-013) (#1028)"
+   },
+   {
+    "sha": "74a7fd8",
+    "data": "2026-12-11",
+    "assunto": "fix(devolucoes): leitura sem empresa vinculada falha em vez de consultar tenant zero (#1038)"
+   },
+   {
+    "sha": "efd9dcd",
+    "data": "2026-12-11",
+    "assunto": "fix(kpis): tail spend passa a medir cauda longa e limiar de melhor preco deixa de ser numero solto (#1037)"
+   },
+   {
+    "sha": "4b99a70",
+    "data": "2026-12-11",
+    "assunto": "fix(compras): busca automatica para de marcar fornecedores como encontrados antes da resposta (#1036)"
+   },
+   {
+    "sha": "98ae152",
+    "data": "2026-12-11",
+    "assunto": "feat(pedidos): renderiza EnhancedPedidoTimeline no detalhe do pedido (#1035)"
+   },
+   {
+    "sha": "0e7c203",
+    "data": "2026-12-11",
+    "assunto": "feat(lib): feature flags do .env passam a ser lidas e o logger volta a imprimir em DEV (#1034)"
+   },
    {
     "sha": "df51cd6",
     "data": "2026-12-11",
@@ -96,48 +131,13 @@
     "sha": "54635b1",
     "data": "2026-12-09",
     "assunto": "fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)"
-   },
-   {
-    "sha": "48af2c1",
-    "data": "2026-12-09",
-    "assunto": "chore(db): remove 8 tabelas de scaffolding mortas, superadas por mecanismos reais (#1019)"
-   },
-   {
-    "sha": "a5e63b8",
-    "data": "2026-12-09",
-    "assunto": "docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)"
-   },
-   {
-    "sha": "f2a3cfd",
-    "data": "2026-12-09",
-    "assunto": "docs(auditoria): confirma que CodeQL ja faz re-scan e atualiza Etapa 12 com os 4 alertas atuais (#1017)"
-   },
-   {
-    "sha": "1ff431f",
-    "data": "2026-12-09",
-    "assunto": "docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)"
-   },
-   {
-    "sha": "e1fbf39",
-    "data": "2026-12-09",
-    "assunto": "docs(agentes): atualiza servicos-externos.md — erp-sync ja sincroniza de verdade (#1013)"
-   },
-   {
-    "sha": "b7f2d88",
-    "data": "2026-12-09",
-    "assunto": "security(storage): bucket de imagens de produto para de permitir listagem anonima (#1006)"
-   },
-   {
-    "sha": "5cfd81b",
-    "data": "2026-12-09",
-    "assunto": "fix(solicitacoes): indicadores e \"selecionar todos\" declaram o escopo da pagina (#1004)"
    }
   ],
-  "arquivos_mudados_7d": 696,
+  "arquivos_mudados_7d": 710,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 334
+    "mudancas": 338
    },
    {
     "pasta": "src/pages/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 92
+    "mudancas": 93
    },
    {
     "pasta": "src/features/layout",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 67
+    "mudancas": 64
    },
    {
     "pasta": "src/lib/__tests__",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/pages/catalogo-spot",
-    "mudancas": 26
+    "mudancas": 24
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 67
+    "mudancas": 64
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
@@ -226,16 +226,16 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 8
+    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "mudancas": 9
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 8
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
@@ -254,11 +254,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": "docs/qa/baseline-orfaos-componentes.json",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/qa/baseline-orfaos-componentes.json",
+    "arquivo": "package-lock.json",
     "mudancas": 7
    },
    {
@@ -278,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/routes/AppRoutes.tsx",
     "mudancas": 7
    },
@@ -290,11 +286,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 6
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/compras/SolicitacaoCard.tsx",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    }
   ],
@@ -318,21 +318,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2103,
-  "arquivos_codigo": 1314,
-  "linhas_codigo": 241899,
+  "arquivos_total": 2116,
+  "arquivos_codigo": 1322,
+  "linhas_codigo": 242925,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 51,
   "modulos": 91,
-  "componentes": 363,
-  "hooks": 108,
-  "edge_functions": 44,
-  "tabelas": 146,
-  "migrations": 489,
+  "componentes": 364,
+  "hooks": 109,
+  "edge_functions": 45,
+  "tabelas": 148,
+  "migrations": 490,
   "cron_jobs": 91,
-  "testes": 545,
+  "testes": 549,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 107
@@ -439,16 +439,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 358,
-   "linhas": 63597
+   "arquivos": 360,
+   "linhas": 63789
   },
   "src/features": {
    "arquivos": 119,
    "linhas": 15459
   },
   "src/hooks": {
-   "arquivos": 150,
-   "linhas": 24534
+   "arquivos": 151,
+   "linhas": 24652
   },
   "src/i18n": {
    "arquivos": 3,
@@ -459,8 +459,8 @@
    "linhas": 9568
   },
   "src/lib": {
-   "arquivos": 98,
-   "linhas": 10032
+   "arquivos": 100,
+   "linhas": 10057
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -468,7 +468,7 @@
   },
   "src/pages": {
    "arquivos": 275,
-   "linhas": 55659
+   "linhas": 55711
   },
   "src/routes": {
    "arquivos": 2,
@@ -499,8 +499,8 @@
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 167,
-   "linhas": 24736
+   "arquivos": 170,
+   "linhas": 25375
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -622,7 +622,7 @@
   },
   {
    "arquivo": "src/pages/sourcing/RFxCreate.tsx",
-   "linhas": 776
+   "linhas": 790
   },
   {
    "arquivo": "src/components/compras/DigitalSignature.tsx",
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "src/components/compras/PriceComparator.tsx",
-   "linhas": 758
+   "linhas": 769
   },
   {
    "arquivo": "src/pages/cotacao/Cotacao.tsx",
@@ -658,7 +658,7 @@
   },
   {
    "arquivo": "src/hooks/useExecutiveDashboardData.ts",
-   "linhas": 697
+   "linhas": 701
   },
   {
    "arquivo": "src/hooks/useApprovalWorkflow.ts",
@@ -775,6 +775,7 @@
    "pagamentos",
    "payment_history",
    "pedido_itens",
+   "pedidos",
    "penalty_escalation_config",
    "produtos",
    "profiles",

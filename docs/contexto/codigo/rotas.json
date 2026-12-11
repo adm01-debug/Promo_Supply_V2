@@ -98,9 +98,12 @@
     "xbz-proxy"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,
@@ -127,9 +130,12 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
-   "arquivos_puxados": 7
+   "arquivos_puxados": 8
   },
   {
    "protegida": true,
@@ -198,9 +204,12 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -250,11 +259,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -293,9 +305,12 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
-   "arquivos_puxados": 10
+   "arquivos_puxados": 11
   },
   {
    "protegida": true,
@@ -350,11 +365,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -445,11 +463,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -551,11 +572,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -601,11 +625,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -685,11 +712,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -742,11 +772,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,
@@ -830,9 +863,12 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -884,13 +920,16 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "sem_papel",
     "todos"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -948,11 +987,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -1089,11 +1131,14 @@
     "webauthn-register"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -1176,11 +1221,14 @@
     "webauthn-register"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -1262,11 +1310,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -1461,11 +1512,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -1549,11 +1603,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -1778,11 +1835,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -1917,11 +1977,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -2105,13 +2168,16 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin",
     "sem_papel",
     "todos"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,
@@ -2170,11 +2236,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": false,
@@ -2450,11 +2519,14 @@
     "webauthn-register"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 68
   },
   {
    "protegida": true,
@@ -2581,11 +2653,14 @@
     "telemetry"
    ],
    "canais_realtime": [],
-   "flags": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,

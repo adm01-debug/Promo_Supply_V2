@@ -256,6 +256,7 @@
    "src/components/ui/skeleton.tsx",
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/comprasKpis.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/ComparadorCotacoes.tsx": [
@@ -1338,6 +1339,15 @@
    "src/lib/logger.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/pedidos/ComprovantesPagamentoPedido.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/features/auth/index.ts",
+   "src/hooks/useComprovantesFornecedor.ts",
+   "src/lib/storageFiles.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/pedidos/PedidoMobileCard.tsx": [
    "src/components/mobile/SwipeableListItem.tsx",
    "src/components/ui/badge.tsx",
@@ -2217,7 +2227,8 @@
   ],
   "src/hooks/useBuyerPerformanceData.ts": [
    "src/features/auth/index.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/comprasKpis.ts"
   ],
   "src/hooks/useCatalogoPim.ts": [
    "src/integrations/supabase/client.ts",
@@ -2244,6 +2255,11 @@
    "src/lib/feedbackToast.ts",
    "src/lib/filterClearReporter.ts",
    "src/stores/undoStore.ts"
+  ],
+  "src/hooks/useComprovantesFornecedor.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/feedbackToast.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useContactNotes.ts": [
    "src/features/auth/index.ts",
@@ -2535,7 +2551,8 @@
    "src/hooks/useFeedback.ts"
   ],
   "src/lib/logger.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/featureFlags.ts"
   ],
   "src/lib/mfaSessao.ts": [
    "src/integrations/supabase/client.ts",
@@ -3768,9 +3785,11 @@
    "src/pages/pagamentos/trilhaFinanceira.ts"
   ],
   "src/pages/pedidos/PedidoDetailsDialog.tsx": [
+   "src/components/compras/EnhancedPedidoTimeline.tsx",
    "src/components/compras/OrderPreviewModal.tsx",
    "src/components/compras/ProductionRoutingEngine.tsx",
    "src/components/compras/SupplierInteractionLog.tsx",
+   "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
    "src/components/pedidos/SolicitarPagamentoDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4375,6 +4394,14 @@
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/escalate-solicitacao/recipients.ts"
+  ],
+  "supabase/functions/eventos-inbox/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts"
+  ],
+  "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": [
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts"
   ],
   "supabase/functions/external-db-bridge/index.ts": [
    "supabase/functions/_shared/external-bridge-allowlist.ts",

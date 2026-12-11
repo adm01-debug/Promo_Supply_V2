@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 62,
+ "total": 64,
  "por_camada": {
   "integrations": 3,
-  "lib": 47,
+  "lib": 49,
   "python": 3,
   "schemas": 1,
   "services": 3,
@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 176,
+   "usado_por": 177,
    "usado_por_modulos": [
     "components/admin",
     "components/auditoria",
@@ -428,6 +428,30 @@
     "hooks"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/comprasKpis.ts",
+   "camada": "lib",
+   "exports": [
+    "LIMIAR_MELHOR_PRECO"
+   ],
+   "export_default": null,
+   "linhas": 6,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/compras",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -638,6 +662,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/featureFlags.ts",
+   "camada": "lib",
+   "exports": [
+    "featureFlags"
+   ],
+   "export_default": null,
+   "linhas": 15,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/feedbackToast.ts",
    "camada": "lib",
    "exports": [
@@ -655,7 +705,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -933,7 +983,7 @@
     "sanitizeContextDeep"
    ],
    "export_default": null,
-   "linhas": 213,
+   "linhas": 217,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -944,7 +994,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 77,
+   "usado_por": 78,
    "usado_por_modulos": [
     "components/compras",
     "components/feedback",
@@ -1543,10 +1593,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/compras",
     "components/pagamentos",
+    "components/pedidos",
     "features/auth"
    ],
    "coberto_por_testes": 1,
@@ -1771,7 +1822,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 250,
+   "usado_por": 251,
    "usado_por_modulos": [
     "components/accessibility",
     "components/admin",

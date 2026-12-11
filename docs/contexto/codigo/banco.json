@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 489,
+ "migrations": 490,
  "seeds": [],
  "avisos": [
   "82 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -169,6 +169,7 @@
   "alerts_mttr_by_type",
   "alerts_noisy_scanners",
   "alerts_severity_timeseries",
+  "anexar_arquivo_comprovante",
   "apply_lgpd_retention",
   "apply_penalty_escalation",
   "aprovador_pode_decidir_etapa",
@@ -246,6 +247,7 @@
   "get_user_grupo_id",
   "get_user_role",
   "grant_tenant_access_on_insert",
+  "guard_comprovante_fornecedor_envio",
   "guard_licitacao_lance",
   "guard_pagamento_supply_so_pede",
   "guard_pedido_exclusao_por_status",
@@ -269,6 +271,7 @@
   "log_login_attempt",
   "log_security_event",
   "maintain_monthly_partitions",
+  "marcar_comprovante_enviado",
   "mask_sensitive_data",
   "normalize_cnpj_digits",
   "normalize_email_lowercase",
@@ -282,8 +285,10 @@
   "record_failed_login",
   "refresh_mv_dashboard_kpis",
   "registrar_alerta_pagamento_xbz",
+  "registrar_falha_arquivo_comprovante",
   "registrar_historico_documento_qualificacao",
   "registrar_historico_nota_qualificacao",
+  "registrar_pagamento_efetuado",
   "registrar_pedido_pagamento",
   "resolve_alert",
   "resolve_stale_system_error_alerts",
@@ -496,6 +501,13 @@
    "evento": "update",
    "tabela": "category_strategies",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "a0_guard_comprovante_fornecedor_envio",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "comprovantes_fornecedor",
+   "funcao": "guard_comprovante_fornecedor_envio"
   },
   {
    "nome": "update_contact_notes_updated_at",
@@ -4625,6 +4637,259 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "comprovantes_fornecedor": {
+   "colunas": {
+    "arquivo_baixado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivo_bucket": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'comprovantes'",
+     "ref": null
+    },
+    "arquivo_bytes": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivo_caminho": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivo_erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivo_mime": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivo_sha256": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "chave_idempotencia": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "data_pagamento": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "enviado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "enviado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "envio_canal": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "envio_status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'aguardando_arquivo'",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "evento_inbox"
+    },
+    "finance_conta_pagar_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "finance_transferencia_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fornecedor_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "meio": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pagamento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "pagamentos"
+    },
+    "pago_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "parcela": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedido_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "pedidos"
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "total_parcelas": {
+     "tipo": "smallint",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "valor": {
+     "tipo": "numeric(14,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_solicitado": {
+     "tipo": "numeric(14,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "comprovantes_fornecedor_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "comprovantes_fornecedor_marcar_enviado",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tenant_isolation_comprovantes_fornecedor",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "comprovantes_fornecedor_pedido_idx",
+     "colunas": "pedido_id",
+     "unico": false
+    },
+    {
+     "nome": "comprovantes_fornecedor_pendentes_idx",
+     "colunas": "tenant_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "evento_id->evento_inbox",
+    "pagamento_id->pagamentos",
+    "pedido_id->pedidos"
+   ],
+   "criada_em": "20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "a0_guard_comprovante_fornecedor_envio"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "contact_notes": {
    "colunas": {
     "author_id": {
@@ -8225,6 +8490,82 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "evento_inbox": {
+   "colunas": {
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "processado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recebido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "evento_inbox_tipo_idx",
+     "colunas": "tipo, recebido_em",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "exchange_rates": {
    "colunas": {
@@ -12503,6 +12844,20 @@
      "default": null,
      "ref": "organizations"
     },
+    "producao_inicio_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "producao_inicio_origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "solicitacao_id": {
      "tipo": "uuid",
      "nn": false,
@@ -12673,7 +13028,10 @@
     "valor_total": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "producao_inicio_em",
+     "producao_inicio_origem"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 26,
@@ -18505,6 +18863,12 @@
    "rls": false,
    "policies": [
     {
+     "nome": "storage_comprovante_fornecedor_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "storage_fiscal_dono_delete",
      "comando": "delete",
      "para": "authenticated",
@@ -23022,6 +23386,11 @@
    "usada_em": 2
   },
   {
+   "nome": "anexar_arquivo_comprovante",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "assinar_documento",
    "definida": true,
    "usada_em": 1
@@ -23200,6 +23569,16 @@
    "nome": "record_failed_login",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "registrar_falha_arquivo_comprovante",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_pagamento_efetuado",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "resolve_alert",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "df51cd61e39ec7e51c0f4f36f247e7436ea533c6",
+  "sha": "5d7cf2a6c9b929d30bf9932e44d75b0228f230da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-11 10:46 UTC",
-  "files_total": 2104,
-  "code_files": 1919,
-  "code_lines": 302503,
+  "generated_at": "2026-12-11 11:48 UTC",
+  "files_total": 2117,
+  "code_files": 1931,
+  "code_lines": 304411,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "80771ecd4151c0a1",
+ "facts_hash": "25f8f421db6a2cba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 644,
-   ".sql": 604,
-   ".tsx": 589,
+   ".ts": 650,
+   ".sql": 608,
+   ".tsx": 591,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -300,6 +300,7 @@
     "webauthn-authenticate",
     "dependency-health",
     "receive-os-sync",
+    "eventos-inbox",
     "spot-api"
    ],
    "auth": {}
@@ -857,205 +858,203 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "codigo",
-      "type": "TEXT NOT NULL UNIQUE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "razao_social",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "nome_fantasia",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "cnpj",
-      "type": "TEXT UNIQUE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "email",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "telefone",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "endereco",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "cidade",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "estado",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "cep",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "website",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "tipo",
-      "type": "TEXT NOT NULL DEFAULT 'nacional' CHECK (tipo IN ('nacional', 'internacional', 'local'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "segmento",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "avaliacao",
-      "type": "NUMERIC(3,2) DEFAULT 0 CHECK (avaliacao >= 0 AND avaliacao <= 5)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "prazo_medio_entrega",
-      "type": "INTEGER DEFAULT 7",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "condicoes_pagamento",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "integrado_api",
-      "type": "BOOLEAN DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "api_endpoint",
-      "type": "TEXT",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "status",
-      "type": "TEXT NOT NULL DEFAULT 'ativo' CHECK (status IN ('ativo', 'inativo', 'bloqueado', 'pendente'))",
+      "name": "avaliacao",
+      "type": "number | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "observacoes",
-      "type": "TEXT",
+      "name": "cep",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "created_by",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
+      "name": "cidade",
+      "type": "string | null",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "cnpj",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "codigo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "condicoes_pagamento",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
+      "type": "string not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
+      "name": "created_by",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "email",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "endereco",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "estado",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "integrado_api",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "limite_credito",
-      "type": "numeric DEFAULT NULL",
+      "type": "number | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260315151013_dfff8719-f695-4626-98f6-1380350d5d9a.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "saldo_comprometido",
-      "type": "numeric DEFAULT 0",
+      "name": "nome_fantasia",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260315151013_dfff8719-f695-4626-98f6-1380350d5d9a.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "observacoes",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "organization_id",
-      "type": "UUID REFERENCES public.organizations(id)",
-      "fk": "organizations.id",
+      "type": "string | null",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260507204629_613f960b-b35e-4038-be10-871affc0a828.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "prazo_medio_entrega",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "razao_social",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "saldo_comprometido",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "segmento",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "status",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "telefone",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) not null",
-      "fk": "tenants.id",
+      "type": "string not null",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tipo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "website",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [
-     "constraint fornecedores_telefone_e164_chk CHECK (telefone IS NULL OR telefone ~ '^\\+[1-9]\\d{9,14}$') NOT VALID"
-    ],
-    "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql",
+    "constraints": [],
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -1112,38 +1111,36 @@
    "user_roles": {
     "columns": [
      {
-      "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "name": "user_id",
+      "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251216162747_c7d5b816-cc67-4a20-8eac-aeda17c1db98.sql"
-     },
-     {
-      "name": "user_id",
-      "type": "UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL",
-      "fk": "users.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20251216162747_c7d5b816-cc67-4a20-8eac-aeda17c1db98.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "role",
-      "type": "app_role NOT NULL",
+      "type": "public.app_role NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251216162747_c7d5b816-cc67-4a20-8eac-aeda17c1db98.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
+      "type": "string not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251216162747_c7d5b816-cc67-4a20-8eac-aeda17c1db98.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [
-     "UNIQUE (user_id, role)"
-    ],
-    "src": "supabase/migrations/20251216162747_c7d5b816-cc67-4a20-8eac-aeda17c1db98.sql",
+    "constraints": [],
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -1999,105 +1996,105 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "user_id",
-      "type": "UUID NOT NULL",
+      "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "type",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "title",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "message",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "priority",
-      "type": "TEXT NOT NULL DEFAULT 'medium'",
+      "type": "text NOT NULL DEFAULT 'medium'",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "data",
-      "type": "JSONB DEFAULT '{}'",
+      "type": "jsonb DEFAULT '{}'",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "action_url",
-      "type": "TEXT",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "action_label",
-      "type": "TEXT",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "read",
-      "type": "BOOLEAN DEFAULT false",
+      "type": "boolean DEFAULT false",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
-     },
-     {
-      "name": "sent_push",
-      "type": "BOOLEAN DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
-     },
-     {
-      "name": "sent_email",
-      "type": "BOOLEAN DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) not null",
-      "fk": "tenants.id",
+      "type": "uuid NOT NULL",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260513175349_55a359a1-5530-4b7e-871c-5c853f1e29a2.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+     },
+     {
+      "name": "sent_email",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sent_push",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -2366,189 +2363,189 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "numero",
-      "type": "TEXT NOT NULL UNIQUE",
+      "type": "text NOT NULL UNIQUE",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "solicitacao_id",
-      "type": "UUID REFERENCES public.solicitacoes(id)",
-      "fk": "solicitacoes.id",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "cotacao_id",
-      "type": "UUID REFERENCES public.cotacoes(id)",
-      "fk": "cotacoes.id",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "fornecedor_id",
-      "type": "UUID REFERENCES public.fornecedores(id) NOT NULL",
+      "type": "uuid NOT NULL REFERENCES public.fornecedores(id)",
       "fk": "fornecedores.id",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "valor_total",
-      "type": "NUMERIC(12,2) NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "valor_frete",
-      "type": "NUMERIC(12,2) DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "desconto",
-      "type": "NUMERIC(12,2) DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "status",
-      "type": "TEXT NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial', 'cancelado'))",
+      "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial', 'cancelado'))",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "data_emissao",
-      "type": "DATE NOT NULL DEFAULT CURRENT_DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "data_previsao",
-      "type": "DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "data_entrega",
-      "type": "DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "codigo_rastreamento",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "transportadora",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "endereco_entrega",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "condicao_pagamento",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "observacoes",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "comprador_id",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "aprovador_id",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "moeda",
-      "type": "TEXT DEFAULT 'BRL'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507204452_130ec336-13e2-498e-8c1c-fd03ea038e07.sql"
-     },
-     {
-      "name": "taxa_conversao",
-      "type": "NUMERIC DEFAULT 1.0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260507204452_130ec336-13e2-498e-8c1c-fd03ea038e07.sql"
-     },
-     {
-      "name": "organization_id",
-      "type": "UUID REFERENCES public.organizations(id)",
-      "fk": "organizations.id",
-      "generated": "",
-      "src": "supabase/migrations/20260507204629_613f960b-b35e-4038-be10-871affc0a828.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) not null",
-      "fk": "tenants.id",
+      "type": "uuid NOT NULL",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+     },
+     {
+      "name": "valor_total",
+      "type": "numeric(12,2) NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+     },
+     {
+      "name": "aprovador_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "codigo_rastreamento",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "condicao_pagamento",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "cotacao_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "currency",
-      "type": "CHAR(3) NOT NULL REFERENCES public.currencies(code) SET DEFAULT 'BRL'",
-      "fk": "currencies.code",
+      "type": "string not null",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260513191304_f777d7e2-3bc7-42c3-b3a7-69a9e25a6a61.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "data_emissao",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "data_entrega",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "data_previsao",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "desconto",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "endereco_entrega",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "moeda",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "observacoes",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "organization_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "solicitacao_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "taxa_conversao",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "transportadora",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "valor_frete",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -2697,222 +2694,217 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "numero",
-      "type": "TEXT NOT NULL UNIQUE",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "pedido_id",
-      "type": "UUID REFERENCES public.pedidos(id)",
+      "type": "uuid REFERENCES public.pedidos(id)",
       "fk": "pedidos.id",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "fornecedor_id",
-      "type": "UUID REFERENCES public.fornecedores(id) NOT NULL",
+      "type": "uuid NOT NULL REFERENCES public.fornecedores(id)",
       "fk": "fornecedores.id",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "valor",
-      "type": "NUMERIC(12,2) NOT NULL",
+      "type": "numeric(12,2) NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "valor_pago",
-      "type": "NUMERIC(12,2) DEFAULT 0",
+      "type": "numeric(12,2) DEFAULT 0",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "status",
-      "type": "TEXT NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovado', 'agendado', 'pago', 'parcial', 'cancelado', 'atrasado'))",
+      "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovado', 'agendado', 'pago', 'parcial', 'cancelado', 'atrasado'))",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "data_vencimento",
-      "type": "DATE NOT NULL",
+      "type": "date NOT NULL DEFAULT CURRENT_DATE",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "data_pagamento",
-      "type": "DATE",
+      "type": "date",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
-      "name": "forma_pagamento",
-      "type": "TEXT CHECK (forma_pagamento IN ('boleto', 'pix', 'transferencia', 'cartao', 'cheque'))",
+      "name": "data_agendamento",
+      "type": "date",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "dados_bancarios",
-      "type": "JSONB",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "numero_nf",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "chave_nf",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "aprovador_id",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "data_aprovacao",
-      "type": "TIMESTAMP WITH TIME ZONE",
+      "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
-      "name": "observacoes",
-      "type": "TEXT",
+      "name": "aprovador_id",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "comprovante_url",
-      "type": "TEXT",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "created_by",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "organization_id",
-      "type": "UUID REFERENCES public.organizations(id)",
-      "fk": "organizations.id",
-      "generated": "",
-      "src": "supabase/migrations/20260507205950_2c5935a1-33c9-4058-a56f-1c2fad76969f.sql"
-     },
-     {
-      "name": "cost_center_id",
-      "type": "UUID REFERENCES public.cost_centers(id)",
-      "fk": "cost_centers.id",
-      "generated": "",
-      "src": "supabase/migrations/20260512143218_6a3c9f90-f3f0-47c5-acb6-3aa5ab4de6cd.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) not null",
-      "fk": "tenants.id",
+      "type": "uuid NOT NULL",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260513165228_ce24b3df-6ba5-4047-b7c9-009bf31eaef1.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "parcela",
       "type": "smallint",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "gatilho",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "percentual",
-      "type": "numeric(5",
+      "type": "numeric(5,2)",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "prioridade",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "banco_pagador",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "idempotency_key",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
-      "name": "data_agendamento",
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+     },
+     {
+      "name": "chave_nf",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "cost_center_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_by",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "dados_bancarios",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "forma_pagamento",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "numero_nf",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "observacoes",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "organization_id",
       "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [
-     "constraint pagamentos_gatilho_check CHECK (gatilho IS NULL OR gatilho IN ('entrada', 'triagem_aprovada', 'recebimento_conferido', 'coleta_liberada'))",
-     "constraint pagamentos_prioridade_check CHECK (prioridade IS NULL OR prioridade IN ('urgente', 'diaria'))",
-     "constraint pagamentos_parcela_check CHECK (parcela IS NULL OR parcela BETWEEN 1 AND 12)",
-     "constraint pagamentos_percentual_check CHECK (percentual IS NULL OR (percentual > 0 AND percentual <= 100))"
-    ],
-    "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql",
+    "constraints": [],
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -8499,45 +8491,42 @@
     "columns": [
      {
       "name": "user_id",
-      "type": "UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
-      "fk": "users.id ON DELETE CASCADE",
+      "type": "uuid NOT NULL",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "tenant_id",
-      "type": "UUID NOT NULL REFERENCES public.tenants(id) ON DELETE CASCADE",
-      "fk": "tenants.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
-     },
-     {
-      "name": "role",
-      "type": "public.app_role NOT NULL DEFAULT 'viewer'",
+      "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
       "name": "is_default",
-      "type": "BOOLEAN NOT NULL DEFAULT false",
+      "type": "boolean not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "joined_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "type": "string not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "role",
+      "type": "Database[\"public\"][\"Enums\"][\"app_role\"] not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [
-     "PRIMARY KEY (user_id, tenant_id)",
-     "constraint user_tenants_tenant_id_fkey FOREIGN KEY (tenant_id) REFERENCES public.tenants(id) ON DELETE CASCADE"
-    ],
-    "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql",
+    "constraints": [],
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -14184,6 +14173,50 @@
     "comment": "",
     "origin": "migration"
    },
+   "storage.objects": {
+    "columns": [
+     {
+      "name": "bucket_id",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+     },
+     {
+      "name": "name",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "_fx": {
+    "columns": [
+     {
+      "name": "k",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+     },
+     {
+      "name": "v",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "audit_logs_ancora": {
     "columns": [
      {
@@ -19538,16 +19571,15 @@
     "tables": []
    },
    "has_role": {
-    "args": "_user_id uuid, _role app_role",
+    "args": "_user_id uuid, _role public.app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT CASE WHEN _user_id IS DISTINCT FROM auth.uid() AND COALESCE(NULLIF(current_setting('role', true), ''), 'none') NOT IN ('none', 'postgres', 'service_role', 'supabase_admin') THEN false ELSE EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role ) END",
+    "body": "SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role)",
     "raises": [],
     "tables": [
-     "auth",
      "user_roles"
     ]
    },
@@ -20360,15 +20392,14 @@
    "tenant_in_my_group": {
     "args": "_tenant_id uuid",
     "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260805160000_fix_frontend_comms.sql",
+    "lang": "sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_current uuid; v_user_tenants uuid[]; BEGIN IF _tenant_id IS NULL THEN RETURN false; END IF; BEGIN v_current := public.current_tenant_id(); EXCEPTION WHEN OTHERS THEN v_current := NULL; END; IF v_current IS NOT NULL AND _tenant_id = v_current THEN RETURN true; END IF; BEGIN SELECT array_agg(tenant_id) INTO v_user_tenants FROM public.user_tenants WHERE user_id = auth.uid(); EXCEPTION WHEN OTHERS THEN v_user_tenants := NULL; END; IF v_user_tenants IS NOT NULL AND _tenant_id = ANY(v_user_tenants) THEN RETURN true; END IF; RETURN false; END;",
+    "body": "SELECT EXISTS (SELECT 1 FROM public.user_tenants WHERE user_id = auth.uid() AND tenant_id = _tenant_id)",
     "raises": [],
     "tables": [
-     "user_tenants",
-     "v_user_tenants"
+     "user_tenants"
     ]
    },
    "grant_tenant_access_on_insert": {
@@ -22687,6 +22718,52 @@
      "user_roles"
     ]
    },
+   "uid": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
+    "raises": [],
+    "tables": []
+   },
+   "u": {
+    "args": "p text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT v FROM _fx WHERE k = p",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "dados": {
+    "args": "p_oc text, p_parcela int, p_total int, p_valor numeric DEFAULT 987.65",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT jsonb_build_object( 'idempotency_key', 'pagamento.efetuado:' || pg_temp.u(p_oc) || ':' || p_parcela, 'parcela', p_parcela, 'total_parcelas', p_total, 'valor', p_valor, 'valor_solicitado', 1000, 'moeda', 'BRL', 'data_pagamento', '2031-01-09', 'meio', 'pix')",
+    "raises": [],
+    "tables": []
+   },
+   "ids": {
+    "args": "p_oc text, p_pag text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT jsonb_strip_nulls(jsonb_build_object( 'supply_pedido_compra_id', pg_temp.u(p_oc), 'supply_pagamento_id', pg_temp.u(p_pag), 'finance_conta_pagar_id', pg_temp.u('fin_cp'), 'finance_transferencia_id', pg_temp.u('fin_tr')))",
+    "raises": [],
+    "tables": []
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -22904,8 +22981,7 @@
     "coordinator",
     "buyer",
     "finance",
-    "viewer",
-    "supplier"
+    "viewer"
    ],
    "sourcing_type": [
     "rfi",
@@ -27727,6 +27803,7 @@
    "supabase/migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
    "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
    "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
+   "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -27822,6 +27899,9 @@
    "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
    "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql",
    "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
+   "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
+   "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+   "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -27970,7 +28050,8 @@
    "sourcing_pipeline": "enabled",
    "sourcing_response_answers": "enabled",
    "spend_forecasts": "enabled",
-   "workflow_tasks": "enabled"
+   "workflow_tasks": "enabled",
+   "storage.objects": "enabled"
   },
   "grants": [
    {
@@ -33175,6 +33256,118 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "evento_inbox",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comprovantes_fornecedor",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "comprovantes_fornecedor",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "comprovantes_fornecedor",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_pagamento_efetuado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "anexar_arquivo_comprovante",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_falha_arquivo_comprovante",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_pagamento_efetuado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "anexar_arquivo_comprovante",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_falha_arquivo_comprovante",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "marcar_comprovante_enviado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "marcar_comprovante_enviado",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_comprovante_fornecedor_envio",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -33636,6 +33829,46 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "auth.uid",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "storage.objects",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_temp",
+    "objkind": "functions",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
    }
   ],
   "raises": [
@@ -34190,7 +34423,9 @@
    "column:workflow_dlq.status": "pendente = aguardando retry; descartada = alguem decidiu nao reprocessar (fica no historico).",
    "column:pagamentos.gatilho": "RB-008: quando a parcela pode ser paga. entrada | triagem_aprovada (saldo do fabricado, DD-48) | recebimento_conferido (liso) | coleta_liberada (gravacao externa).",
    "column:pagamentos.idempotency_key": "RB-008: <pedido_id>:<parcela>. Preenchida = parcela ja pedida ao Finance; so o Finance (service_role) altera.",
-   "table:fk_tenant_zero_movidas": "Trilha das linhas reatribuidas do tenant zero para o unico tenant real em 20261208200000. Leitura so por service_role; existe para permitir a reversao exata."
+   "table:fk_tenant_zero_movidas": "Trilha das linhas reatribuidas do tenant zero para o unico tenant real em 20261208200000. Leitura so por service_role; existe para permitir a reversao exata.",
+   "column:pedidos.producao_inicio_em": "RB-013/B5: de quando conta o prazo de producao. Aceite do fornecedor; se a OC foi paga antes (entrada confirmada pelo Finance), a confirmacao do pagamento. O primeiro marco vale: quem grava use COALESCE.",
+   "column:pedidos.producao_inicio_origem": "RB-013/B5: aceite_fornecedor | pagamento_confirmado."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -34499,7 +34734,7 @@
      "telemetry"
     ],
     "rpc_transitive": [],
-    "deps_count": 5
+    "deps_count": 6
    }
   ],
   "edge_functions": [
@@ -34953,6 +35188,27 @@
     "errors": [
      ",\n        title: titulo,\n        message: mensagem,\n        priority: target === "
     ],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "eventos-inbox",
+    "file": "supabase/functions/eventos-inbox/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [],
+    "env": [
+     "PROMO_EVENTOS_SUPPLY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC. Deploy com verify_jwt = false (supabase/config.toml): quem chama é o despachante do Finance, sem JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas (`x-webhook-signature` + …",
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -36918,7 +37174,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 397,
+  "components_count": 399,
   "hooks": [
    {
     "name": "useContacts",
@@ -37099,6 +37355,10 @@
    {
     "name": "useClearFiltersFlow",
     "file": "src/hooks/useClearFiltersFlow.tsx"
+   },
+   {
+    "name": "useComprovantesFornecedor",
+    "file": "src/hooks/useComprovantesFornecedor.ts"
    },
    {
     "name": "useContactNotes",
@@ -38133,8 +38393,8 @@
   },
   {
    "module": "src/components",
-   "files": 358,
-   "lines": 63597,
+   "files": 360,
+   "lines": 63789,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -38781,8 +39041,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 150,
-   "lines": 24534,
+   "files": 151,
+   "lines": 24652,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -38797,6 +39057,7 @@
     "blocked_ips",
     "categorias",
     "category_strategies",
+    "comprovantes_fornecedor",
     "contact_notes",
     "contracts",
     "cost_centers",
@@ -38876,6 +39137,7 @@
     "useCategorias.ts: Categoria, useCategorias",
     "useCategoryStrategies.ts: KRALJIC_QUERY_KEY, CATEGORIAS_ATIVAS_QUERY_KEY, CategoryStrategyRow, usePodeEditarEstrategias, useCategoryStrategies, useCategoriasAtivas",
     "useClearFiltersFlow.tsx: useClearFiltersFlow",
+    "useComprovantesFornecedor.ts: EnvioComprovante, ComprovanteFornecedor, useComprovantesFornecedor",
     "useContactNotes.ts: ContactNote, CreateContactNoteInput, useContactNotes",
     "useCooldown.ts: useCooldown",
     "useCriticalAlertsBadge.ts: useCriticalAlertsBadge",
@@ -38893,8 +39155,7 @@
     "useFornecedores.ts: Fornecedor, CreateFornecedorInput, FornecedorFilters, useFornecedores, useFornecedoresKPIs",
     "useFuseSearch.ts: FuseSearchItem, FuseSearchResult, normalizeText, useFuseSearch, useMultiCollectionSearch, createSearchIndex",
     "useGeoRestriction.ts: AllowedCountry, GeoSettings, COMMON_COUNTRIES, useGeoRestriction",
-    "useGlobalUndo.ts: useGlobalUndo, useUndoableAction",
-    "useGuidedBuying.ts: Message, GuidedBuyingResponse, GuidedBuyingAction, useGuidedBuying"
+    "useGlobalUndo.ts: useGlobalUndo, useUndoableAction"
    ],
    "docs": [
     "criticalAlertsSeverity.ts: Severidade de public.system_alerts: o CHECK do banco (system_alerts_severity_canonica_check) so exige MAIUSCULA, e a escada usada pelo painel de saude e EMERGENCY > CRITICAL > HIGH > MEDIUM > LOW > INFO (src/pages/admin/HealthDashboard.tsx:309). Daquela escada, estes tres sao os que pedem acao de al …",
@@ -38953,6 +39214,7 @@
     "src/hooks/useCategorias.ts",
     "src/hooks/useCategoryStrategies.ts",
     "src/hooks/useClearFiltersFlow.tsx",
+    "src/hooks/useComprovantesFornecedor.ts",
     "src/hooks/useContactNotes.ts",
     "src/hooks/useCooldown.ts",
     "src/hooks/useCriticalAlertsBadge.ts",
@@ -39010,8 +39272,7 @@
     "src/hooks/useWorkflowDLQ.ts",
     "src/hooks/useXbzAuditoria.ts",
     "src/hooks/useXbzIntegration.ts",
-    "src/hooks/__tests__/approvalAprovadores.test.ts",
-    "src/hooks/__tests__/criticalAlertsSeverity.test.ts"
+    "src/hooks/__tests__/approvalAprovadores.test.ts"
    ]
   },
   {
@@ -39066,14 +39327,15 @@
   },
   {
    "module": "src/lib",
-   "files": 99,
-   "lines": 10052,
+   "files": 101,
+   "lines": 10077,
    "tables": [
     "profiles"
    ],
    "exports": [
     "categoriasCadastro.ts: DiffVinculos, diffVinculos, normalizarNomeCategoria, validarNomeCategoria, TABELAS_COM_CATEGORIA, mensagemExclusaoBloqueada",
     "clearFiltersShortcut.ts: ShortcutCombo, DEFAULT_CLEAR_FILTERS_SHORTCUT, RESERVED_SHORTCUTS, isSameCombo, findReservedConflict, isInvalidCombo",
+    "comprasKpis.ts: LIMIAR_MELHOR_PRECO",
     "creditoFornecedor.ts: CreditoAtual, CreditoAbatido, calcularAbatimentoCredito, statusAlvoAbatimento, statusAbatimentoAlcancavel, mensagemAbatimentoBloqueado",
     "dateUtils.ts: parseLocalDate, formatDateBR",
     "dbMapping.ts: nullToUndefined, undefinedToNull, nullishOr, nullishStr, nullishNum, nullishBool",
@@ -39081,6 +39343,7 @@
     "devolucaoRastreio.ts: RastreioDevolucaoInput, RastreioDevolucaoGravavel, RastreioDevolucaoErros, STATUS_EDITAVEIS_RASTREIO, devolucaoAceitaRastreio, validarRastreioDevolucao",
     "eventosSeguranca.ts: EventoSeguranca, registrarEventoSeguranca",
     "exportData.ts: exportToCSV, pedidoColumns, solicitacaoColumns, fornecedorColumns, cotacaoColumns, pagamentoColumns",
+    "featureFlags.ts: featureFlags",
     "feedbackToast.ts: toast",
     "filterClearReporter.ts: FilterFieldDescriptor, ClearReport, buildClearReport, formatClearReportDescription",
     "haptics.ts: haptics",
@@ -39109,17 +39372,15 @@
     "security.ts: security, openExternalUrl",
     "sourcingAnalytics.ts: SourcingRecordLike, SupplierLike, RepurchasePrediction, CategoryBenchmark, TrendPoint, productKeyOf",
     "sourcingPipeline.ts: ProjetoStatus, SavingTipo, PROJETO_STATUS, SAVING_TIPOS, PROJETO_STATUS_LABEL, SAVING_TIPO_LABEL",
-    "statusTransitionsBanco.ts: TRANSICOES_PAGAMENTO_BANCO, TRANSICOES_PEDIDO_BANCO, transicaoPermitidaNaTela",
-    "storageFiles.ts: PrivateBucket, getStorageTenantId, privateStoragePath, storagePathFromStoredValue, resolveStoredFileUrl",
-    "supabaseQuery.ts: escapeIlike"
+    "statusTransitionsBanco.ts: TRANSICOES_PAGAMENTO_BANCO, TRANSICOES_PEDIDO_BANCO, transicaoPermitidaNaTela"
    ],
    "docs": [
     "categoriasCadastro.ts: Regras puras do cadastro de categorias e do vinculo fornecedor x categoria. Ficam fora do hook para serem testadas sem banco.",
     "clearFiltersShortcut.ts: User-configurable keyboard shortcut for \"Clear filters\". Persisted in localStorage (per browser, per request from the user). Other shortcuts in the app are fixed; this one can be overridden.",
+    "comprasKpis.ts: Limiar do score de preco (escala 0-100) a partir do qual uma cotacao conta como \"melhor preco\" no KPI de taxa de melhor preco do comprador. Unico ponto de verdade: era 80 solto no hook e no painel.",
     "creditoFornecedor.ts: Regra unica de abatimento de credito de devolucao em pagamento. Antes existia em duas versoes divergentes: PagamentoDetailModal substituia `valor_utilizado` (perdendo o acumulado) e useDevolucoes acumulava. Alem disso o status gravado no pagamento nao era conferido contra a maquina de estados do ban …",
     "devolucaoRastreio.ts: Dados de envio da devolucao ao fornecedor: NF de devolucao, transportadora e codigo de rastreio. Colunas `devolucoes.nf_devolucao|transportadora|codigo_rastreamento` (todas `text` nullable). Os tres sao opcionais; vazio vira `null` para limpar o campo.",
-    "eventosSeguranca.ts: Registro de eventos de segurança (login/logout) em `public.security_logs`. Por que existe (secao-03:3.11): ate 11/12/2026 a tabela `security_logs` tinha 0 linhas e nenhum ponto do app registrava login ou logout. A RPC `log_security_event` e SECURITY DEFINER e a migration 20260619 revogou EXECUTE de …",
-    "exportData.ts: Utilitário de exportação de dados para CSV e Excel (XLSX via CSV com BOM). Suporta formatação BRL, datas pt-BR e nomes de colunas traduzidos."
+    "eventosSeguranca.ts: Registro de eventos de segurança (login/logout) em `public.security_logs`. Por que existe (secao-03:3.11): ate 11/12/2026 a tabela `security_logs` tinha 0 linhas e nenhum ponto do app registrava login ou logout. A RPC `log_security_event` e SECURITY DEFINER e a migration 20260619 revogou EXECUTE de …"
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -39146,6 +39407,7 @@
    "file_list": [
     "src/lib/categoriasCadastro.ts",
     "src/lib/clearFiltersShortcut.ts",
+    "src/lib/comprasKpis.ts",
     "src/lib/creditoFornecedor.ts",
     "src/lib/dateUtils.ts",
     "src/lib/dbMapping.ts",
@@ -39153,6 +39415,7 @@
     "src/lib/devolucaoRastreio.ts",
     "src/lib/eventosSeguranca.ts",
     "src/lib/exportData.ts",
+    "src/lib/featureFlags.ts",
     "src/lib/feedbackToast.ts",
     "src/lib/filterClearReporter.ts",
     "src/lib/haptics.ts",
@@ -39221,15 +39484,13 @@
     "src/lib/__tests__/pedidoPagamento.test.ts",
     "src/lib/__tests__/performance.test.ts",
     "src/lib/__tests__/pushHandler.test.ts",
-    "src/lib/__tests__/qualificacaoBloqueio.test.ts",
-    "src/lib/__tests__/queryClient.test.ts",
-    "src/lib/__tests__/queryClientConstants.test.ts"
+    "src/lib/__tests__/qualificacaoBloqueio.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 275,
-   "lines": 55659,
+   "lines": 55711,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -39652,8 +39913,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 167,
-   "lines": 24736,
+   "files": 170,
+   "lines": 25375,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -39847,8 +40108,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 489,
-   "lines": 51077,
+   "files": 490,
+   "lines": 51541,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39939,8 +40200,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 95,
-   "lines": 7587,
+   "files": 96,
+   "lines": 7610,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40027,6 +40288,20 @@
     "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
     "supabase/rollbacks/20261207360000_revert_qualificacao_historico_com_produtor_e_tenant.sql",
     "supabase/rollbacks/20261207370000_revert_indices_redundantes.sql"
+   ]
+  },
+  {
+   "module": "supabase/tests",
+   "files": 2,
+   "lines": 395,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+    "supabase/tests/sql/comprovante_fornecedor.test.sql"
    ]
   },
   {
@@ -40351,6 +40626,11 @@
    "comprovantes": {
     "ref": [
      "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts"
+    ]
+   },
+   "comprovantes_fornecedor": {
+    "ref": [
+     "src/hooks/useComprovantesFornecedor.ts"
     ]
    },
    "contact_notes": {
@@ -43047,6 +43327,9 @@
    "PROMO_DESIGN_WEBHOOK_SECRET": [
     "supabase/functions/receive-os-sync/index.ts"
    ],
+   "PROMO_EVENTOS_SUPPLY": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
    "PSV2_ENCRYPTION_KEY": [
     "supabase/functions/_shared/erp_connector.ts",
     "supabase/functions/_shared/punchout_crypto.ts",
@@ -43229,6 +43512,7 @@
     "supabase/functions/dependency-health/index.ts",
     "supabase/functions/erp-sync/index.ts",
     "supabase/functions/escalate-solicitacao/index.ts",
+    "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/fiscal-orchestrator/index.ts",
     "supabase/functions/generate-contract-pdf/index.ts",
@@ -43284,6 +43568,7 @@
     "supabase/functions/erp-credential-encrypt/index.ts",
     "supabase/functions/erp-sync/index.ts",
     "supabase/functions/escalate-solicitacao/index.ts",
+    "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/fiscal-orchestrator/index.ts",
     "supabase/functions/generate-contract-pdf/index.ts",
@@ -43395,6 +43680,9 @@
    "alerts_severity_timeseries": [
     "src/pages/admin/HealthDashboard.tsx",
     "supabase/functions/health-dashboard/index.ts"
+   ],
+   "anexar_arquivo_comprovante": [
+    "supabase/functions/eventos-inbox/index.ts"
    ],
    "assinar_documento": [
     "src/components/compras/DigitalSignature.tsx"
@@ -43578,6 +43866,12 @@
    "record_failed_login": [
     "src/lib/supabaseRpc.ts",
     "src/pages/auth/Auth.tsx"
+   ],
+   "registrar_falha_arquivo_comprovante": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
+   "registrar_pagamento_efetuado": [
+    "supabase/functions/eventos-inbox/index.ts"
    ],
    "resolve_alert": [
     "src/components/admin/telemetry/SystemAlertsView.tsx",
@@ -43906,7 +44200,6 @@
   "cascade_chains": {
    "users": [
     "saved_filters",
-    "user_roles",
     "profiles",
     "mfa_settings",
     "active_sessions",
@@ -43917,7 +44210,6 @@
     "user_filter_preferences",
     "user_organizations",
     "dashboard_layouts",
-    "user_tenants",
     "punchout_sessions",
     "alert_subscriptions"
    ],
@@ -43993,7 +44285,6 @@
     "budget_transactions"
    ],
    "tenants": [
-    "user_tenants",
     "sso_configurations",
     "scim_provisioning_log",
     "punchout_catalogs",
@@ -44046,6 +44337,7 @@
    "bucket_quebrado",
    "c",
    "comprovantes",
+   "comprovantes_fornecedor",
    "contacts",
    "dashboard_table",
    "emails",
@@ -44088,6 +44380,7 @@
    "z_tabela"
   ],
   "tables_only_in_schema": [
+   "_fx",
    "aliquotas_tributarias",
    "approval_hierarchy",
    "audit_logs_202605",
@@ -44104,6 +44397,7 @@
    "erp_field_mappings",
    "fk_tenant_zero_movidas",
    "historico_compras",
+   "objects",
    "organizations",
    "saved_filters",
    "sourcing_pipeline",
@@ -44304,6 +44598,42 @@
     "refines": [
      "action_url deve ser caminho do app comecando com / (sem //, % ou host externo)"
     ],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "name": "uuid",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "name": "instante",
+    "kind": "string",
+    "body": "",
+    "refines": [
+     "instante invalido"
+    ],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "name": "IdsSchema",
+    "kind": "object",
+    "body": "{ supply_pedido_compra_id: uuid, supply_pagamento_id: uuid.optional(), finance_conta_pagar_id: uuid, finance_transferencia_id: uuid, }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "name": "DadosSchema",
+    "kind": "object",
+    "body": "{ idempotency_key: z.string().regex(/^pagamento\\.efetuado:.+/), parcela: z.number().int().min(1).max(12), total_parcelas: z.number().int().min(1).max(12), valor: z.number().positive(), valor_solicitado: z.number().positive(), data_pagamento: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), meio: z.string().min(1), comprovante: z.object({ bucket: z.string().min(1), mime_type: z.enum(['application/pdf', 'image/png', 'image/jpeg']), tamanho_bytes: z.number().int().positive().max(LIMITE_BYTES), sha256: z.string().regex(/^[0-9a-f]{64}$/), url_assinada: z.string().url(), url_expira_em: instante, }).passthrough(), }",
+    "refines": [],
     "chain": []
    },
    {
@@ -44596,6 +44926,11 @@
     "file": "src/hooks/useCategoryStrategies.ts",
     "name": "CATEGORIAS_ATIVAS_QUERY_KEY",
     "values": "'categorias-ativas'"
+   },
+   {
+    "file": "src/hooks/useComprovantesFornecedor.ts",
+    "name": "EnvioComprovante",
+    "values": "aguardando_arquivo | pendente_envio | enviado"
    },
    {
     "file": "src/hooks/useFeedback.ts",
@@ -46107,6 +46442,10 @@
    {
     "file": "src/hooks/useCategoryStrategies.ts",
     "msg": "Sua sessão não está vinculada a nenhuma empresa"
+   },
+   {
+    "file": "src/hooks/useComprovantesFornecedor.ts",
+    "msg": "Não foi possível marcar como enviado: "
    },
    {
     "file": "src/hooks/useContactNotes.ts",
@@ -47955,6 +48294,10 @@
     "value": "granted"
    },
    {
+    "file": "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
+    "value": "coordinator"
+   },
+   {
     "file": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
     "value": "coordinator"
    },
@@ -48048,6 +48391,18 @@
    },
    {
     "file": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "value": "coordinator"
+   },
+   {
+    "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+    "value": "buyer"
+   },
+   {
+    "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
     "value": "coordinator"
    }
   ],
@@ -48555,6 +48910,10 @@
    {
     "file": "src/hooks/executiveDashboardDerive.ts",
     "text": "O \"atual\" e o \"anterior\" saem da mesma tabela, com a mesma regra; sem pedido na"
+   },
+   {
+    "file": "src/hooks/executiveDashboardDerive.ts",
+    "text": "* Limite (R$) por pedido abaixo do qual a compra conta como cauda longa."
    },
    {
     "file": "src/hooks/useAccountLockout.ts",
@@ -49601,6 +49960,14 @@
     "text": "M-05: rate-limit 30 req/min por usuário (sync é operação pesada)."
    },
    {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "text": "único por parcela, prazo de produção (B5). Evento repetido não cria nada;"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "text": "O banco recusou por regra de negócio (OC/parcela que não existem): 422, sem reenvio útil. */"
+   },
+   {
     "file": "supabase/functions/external-db-bridge/index.ts",
     "text": "Clamp de limit para evitar dump silencioso do DB externo."
    },
@@ -50115,7 +50482,12 @@
    {
     "table": "fornecedores",
     "column": "codigo",
-    "rule": "obrigatório; único"
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedores",
+    "column": "created_at",
+    "rule": "obrigatório"
    },
    {
     "table": "fornecedores",
@@ -50124,73 +50496,23 @@
    },
    {
     "table": "fornecedores",
-    "column": "cnpj",
-    "rule": "único"
-   },
-   {
-    "table": "fornecedores",
-    "column": "tipo",
-    "rule": "default 'nacional'; CHECK tipo IN ('nacional', 'internacional', 'local')"
-   },
-   {
-    "table": "fornecedores",
-    "column": "avaliacao",
-    "rule": "default 0; CHECK avaliacao >= 0 AND avaliacao <= 5"
-   },
-   {
-    "table": "fornecedores",
-    "column": "prazo_medio_entrega",
-    "rule": "default 7"
-   },
-   {
-    "table": "fornecedores",
-    "column": "integrado_api",
-    "rule": "default false"
-   },
-   {
-    "table": "fornecedores",
     "column": "status",
-    "rule": "default 'ativo'; CHECK status IN ('ativo', 'inativo', 'bloqueado', 'pendente')"
-   },
-   {
-    "table": "fornecedores",
-    "column": "created_by",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "fornecedores",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "fornecedores",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "fornecedores",
-    "column": "limite_credito",
-    "rule": "default NULL"
-   },
-   {
-    "table": "fornecedores",
-    "column": "saldo_comprometido",
-    "rule": "default 0"
-   },
-   {
-    "table": "fornecedores",
-    "column": "organization_id",
-    "rule": "FK → organizations.id"
+    "rule": "obrigatório"
    },
    {
     "table": "fornecedores",
     "column": "tenant_id",
-    "rule": "obrigatório; FK → tenants.id"
+    "rule": "obrigatório"
    },
    {
     "table": "fornecedores",
-    "column": "(tabela)",
-    "rule": "constraint fornecedores_telefone_e164_chk CHECK (telefone IS NULL OR telefone ~ '^\\+[1-9]\\d{9,14}$') NOT VALID"
+    "column": "tipo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedores",
+    "column": "updated_at",
+    "rule": "obrigatório"
    },
    {
     "table": "historico_compras",
@@ -50214,13 +50536,8 @@
    },
    {
     "table": "user_roles",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "user_roles",
     "column": "user_id",
-    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
+    "rule": "obrigatório"
    },
    {
     "table": "user_roles",
@@ -50230,12 +50547,12 @@
    {
     "table": "user_roles",
     "column": "created_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
    },
    {
     "table": "user_roles",
-    "column": "(tabela)",
-    "rule": "UNIQUE (user_id, role)"
+    "column": "id",
+    "rule": "obrigatório"
    },
    {
     "table": "profiles",
@@ -50749,23 +51066,13 @@
    },
    {
     "table": "notifications",
-    "column": "sent_push",
-    "rule": "default false"
-   },
-   {
-    "table": "notifications",
-    "column": "sent_email",
-    "rule": "default false"
+    "column": "tenant_id",
+    "rule": "obrigatório"
    },
    {
     "table": "notifications",
     "column": "created_at",
     "rule": "default now()"
-   },
-   {
-    "table": "notifications",
-    "column": "tenant_id",
-    "rule": "obrigatório; FK → tenants.id"
    },
    {
     "table": "categorias",
@@ -50914,33 +51221,8 @@
    },
    {
     "table": "pedidos",
-    "column": "solicitacao_id",
-    "rule": "FK → solicitacoes.id"
-   },
-   {
-    "table": "pedidos",
-    "column": "cotacao_id",
-    "rule": "FK → cotacoes.id"
-   },
-   {
-    "table": "pedidos",
     "column": "fornecedor_id",
     "rule": "obrigatório; FK → fornecedores.id"
-   },
-   {
-    "table": "pedidos",
-    "column": "valor_total",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "pedidos",
-    "column": "valor_frete",
-    "rule": "default 0"
-   },
-   {
-    "table": "pedidos",
-    "column": "desconto",
-    "rule": "default 0"
    },
    {
     "table": "pedidos",
@@ -50949,53 +51231,33 @@
    },
    {
     "table": "pedidos",
-    "column": "data_emissao",
-    "rule": "default CURRENT_DATE"
+    "column": "tenant_id",
+    "rule": "obrigatório"
    },
    {
     "table": "pedidos",
-    "column": "comprador_id",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "pedidos",
-    "column": "aprovador_id",
-    "rule": "FK → users.id"
+    "column": "valor_total",
+    "rule": "obrigatório"
    },
    {
     "table": "pedidos",
     "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "pedidos",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "pedidos",
-    "column": "moeda",
-    "rule": "default 'BRL'"
-   },
-   {
-    "table": "pedidos",
-    "column": "taxa_conversao",
-    "rule": "default 1.0"
-   },
-   {
-    "table": "pedidos",
-    "column": "organization_id",
-    "rule": "FK → organizations.id"
-   },
-   {
-    "table": "pedidos",
-    "column": "tenant_id",
-    "rule": "obrigatório; FK → tenants.id"
+    "rule": "obrigatório"
    },
    {
     "table": "pedidos",
     "column": "currency",
-    "rule": "default 'BRL'; FK → currencies.code"
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pedidos",
+    "column": "data_emissao",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pedidos",
+    "column": "updated_at",
+    "rule": "obrigatório"
    },
    {
     "table": "pedido_itens",
@@ -51070,7 +51332,7 @@
    {
     "table": "pagamentos",
     "column": "numero",
-    "rule": "obrigatório; único"
+    "rule": "obrigatório"
    },
    {
     "table": "pagamentos",
@@ -51100,27 +51362,12 @@
    {
     "table": "pagamentos",
     "column": "data_vencimento",
+    "rule": "default CURRENT_DATE"
+   },
+   {
+    "table": "pagamentos",
+    "column": "tenant_id",
     "rule": "obrigatório"
-   },
-   {
-    "table": "pagamentos",
-    "column": "forma_pagamento",
-    "rule": "CHECK forma_pagamento IN ('boleto', 'pix', 'transferencia', 'cartao', 'cheque')"
-   },
-   {
-    "table": "pagamentos",
-    "column": "aprovador_id",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "pagamentos",
-    "column": "created_by",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "pagamentos",
-    "column": "created_at",
-    "rule": "default now()"
    },
    {
     "table": "pagamentos",
@@ -51129,38 +51376,8 @@
    },
    {
     "table": "pagamentos",
-    "column": "organization_id",
-    "rule": "FK → organizations.id"
-   },
-   {
-    "table": "pagamentos",
-    "column": "cost_center_id",
-    "rule": "FK → cost_centers.id"
-   },
-   {
-    "table": "pagamentos",
-    "column": "tenant_id",
-    "rule": "obrigatório; FK → tenants.id"
-   },
-   {
-    "table": "pagamentos",
-    "column": "(tabela)",
-    "rule": "constraint pagamentos_gatilho_check CHECK (gatilho IS NULL OR gatilho IN ('entrada', 'triagem_aprovada', 'recebimento_conferido', 'coleta_liberada'))"
-   },
-   {
-    "table": "pagamentos",
-    "column": "(tabela)",
-    "rule": "constraint pagamentos_prioridade_check CHECK (prioridade IS NULL OR prioridade IN ('urgente', 'diaria'))"
-   },
-   {
-    "table": "pagamentos",
-    "column": "(tabela)",
-    "rule": "constraint pagamentos_parcela_check CHECK (parcela IS NULL OR parcela BETWEEN 1 AND 12)"
-   },
-   {
-    "table": "pagamentos",
-    "column": "(tabela)",
-    "rule": "constraint pagamentos_percentual_check CHECK (percentual IS NULL OR (percentual > 0 AND percentual <= 100))"
+    "column": "created_at",
+    "rule": "obrigatório"
    },
    {
     "table": "permissions",
@@ -54000,37 +54217,27 @@
    {
     "table": "user_tenants",
     "column": "user_id",
-    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
+    "rule": "obrigatório"
    },
    {
     "table": "user_tenants",
     "column": "tenant_id",
-    "rule": "obrigatório; FK → tenants.id ON DELETE CASCADE"
-   },
-   {
-    "table": "user_tenants",
-    "column": "role",
-    "rule": "default 'viewer'"
+    "rule": "obrigatório"
    },
    {
     "table": "user_tenants",
     "column": "is_default",
-    "rule": "default false"
+    "rule": "obrigatório"
    },
    {
     "table": "user_tenants",
     "column": "joined_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
    },
    {
     "table": "user_tenants",
-    "column": "(tabela)",
-    "rule": "PRIMARY KEY (user_id, tenant_id)"
-   },
-   {
-    "table": "user_tenants",
-    "column": "(tabela)",
-    "rule": "constraint user_tenants_tenant_id_fkey FOREIGN KEY (tenant_id) REFERENCES public.tenants(id) ON DELETE CASCADE"
+    "column": "role",
+    "rule": "obrigatório"
    },
    {
     "table": "unspsc_codes",
@@ -56478,6 +56685,26 @@
     "rule": "default now()"
    },
    {
+    "table": "storage.objects",
+    "column": "bucket_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "storage.objects",
+    "column": "name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "_fx",
+    "column": "k",
+    "rule": "PK"
+   },
+   {
+    "table": "_fx",
+    "column": "v",
+    "rule": "obrigatório"
+   },
+   {
     "table": "audit_logs_ancora",
     "column": "atualizado_em",
     "rule": "obrigatório"
@@ -56915,6 +57142,11 @@
     "value": "6"
    },
    {
+    "file": "src/hooks/executiveDashboardDerive.ts",
+    "name": "TAIL_SPEND_LIMITE",
+    "value": "5000"
+   },
+   {
     "file": "src/hooks/use-mobile.tsx",
     "name": "MOBILE_BREAKPOINT",
     "value": "768"
@@ -57028,6 +57260,11 @@
     "file": "src/lib/clearFiltersShortcut.ts",
     "name": "CHANGE_EVENT",
     "value": "'clear-filters-shortcut-changed'"
+   },
+   {
+    "file": "src/lib/comprasKpis.ts",
+    "name": "LIMIAR_MELHOR_PRECO",
+    "value": "80"
    },
    {
     "file": "src/lib/exportData.ts",
@@ -57673,6 +57910,41 @@
     "file": "supabase/functions/erp-credential-encrypt/index.ts",
     "name": "KDF_ALGO",
     "value": "\"aesgcm\""
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "name": "TIPO_EVENTO",
+    "value": "'pagamento.efetuado'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "name": "BUCKET_COMPROVANTES",
+    "value": "'comprovantes'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "name": "LIMITE_BYTES",
+    "value": "10 * 1024 * 1024"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "name": "TIMEOUT_DOWNLOAD_MS",
+    "value": "20_000"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-de-teste'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
+    "name": "EVENTO",
+    "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
+    "name": "TENANT",
+    "value": "'11111111-2222-4333-8444-555555555555'"
    },
    {
     "file": "supabase/functions/fiscal-orchestrator/index.ts",
@@ -59594,6 +59866,30 @@
     "file": "src/components/pagamentos/PagamentoMobileCard.tsx",
     "field": "status",
     "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
+    "field": "envio_status",
+    "value": "enviado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
+    "field": "envio_status",
+    "value": "aguardando_arquivo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
+    "field": "envio_status",
+    "value": "pendente_envio",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
+    "field": "envio_status",
+    "value": "pendente_envio",
     "kind": "compara"
    },
    {
@@ -63000,6 +63296,12 @@
    },
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "field": "status",
+    "value": "cancelado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "field": "type",
     "value": "cotacao_followup",
     "kind": "filtra"
@@ -64481,6 +64783,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
+    "field": "envio_status",
+    "value": "aguardando_arquivo",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/external-db-bridge/index.ts",
     "field": "status",
     "value": "ok",
@@ -65302,7 +65610,7 @@
     "file": "src/components/compras/PriceComparator.tsx",
     "name": "PriceComparator",
     "params": "",
-    "body": "const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const [pimProduto, setPimProduto] = useState<PimProduto …"
+    "body": "const navigate = useNavigate(); const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const [pimProduto, setP …"
    },
    {
     "file": "src/components/compras/PriceHistoryModal.tsx",
@@ -65447,6 +65755,12 @@
     "name": "calcularEscalonamentoAlcada",
     "params": "decisao: DecisaoAlcadaSolicitacao, abertaEm: Date, agora: Date, jaRespondida = false,",
     "body": "if (decisao.modo !== 'aprovacao' || !decisao.escalonamento) { return { escalar: false, paraPapel: null, venceEm: null }; } const { paraPapel, aposHoras } = decisao.escalonamento; const venceEm = new Date(abertaEm.getTime() + aposHoras * 3_600_000); return { escalar: !jaRespondida && agora.getTime() >= venceEm.getTime(), paraPapel, venceEm };"
+   },
+   {
+    "file": "src/hooks/executiveDashboardDerive.ts",
+    "name": "calcularTailSpend",
+    "params": "pedidos: PedidoRow[]",
+    "body": "valor: number; percentual: number"
    },
    {
     "file": "src/hooks/useCategorias.ts",
@@ -71607,6 +71921,26 @@
     "name": "a migration trava sessao de usuario e emite pagamento.solicitado idempotente"
    },
    {
+    "file": "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
+    "name": "RB-013 · comprovantes de pagamento na OC"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
+    "name": "sem pagamento confirmado mostra o estado vazio"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
+    "name": "comprador ve o comprovante, o aviso de enviar e marca como enviado uma vez"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
+    "name": "enviado nao oferece o botao; aguardando arquivo mostra o motivo e nao oferece envio"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
+    "name": "financeiro e leitor veem o comprovante mas nao marcam envio (quem envia e o Compras)"
+   },
+   {
     "file": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
     "name": "PedidoMobileCard - cartao acessivel pelo teclado (etapa 235)"
    },
@@ -74505,6 +74839,18 @@
    {
     "file": "src/hooks/__tests__/executiveDashboardDerive.test.ts",
     "name": "conta ate o mesmo dia do mes; null se o mes anterior nao tem nenhum pedido"
+   },
+   {
+    "file": "src/hooks/__tests__/executiveDashboardDerive.test.ts",
+    "name": "executiveDashboardDerive - tail spend"
+   },
+   {
+    "file": "src/hooks/__tests__/executiveDashboardDerive.test.ts",
+    "name": "soma so pedidos abaixo do limite e descarta valor zero"
+   },
+   {
+    "file": "src/hooks/__tests__/executiveDashboardDerive.test.ts",
+    "name": "sem pedidos devolve zero em vez de dividir por zero"
    },
    {
     "file": "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts",
@@ -93596,16 +93942,15 @@
     "tables": []
    },
    "has_role": {
-    "args": "_user_id uuid, _role app_role",
+    "args": "_user_id uuid, _role public.app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT CASE WHEN _user_id IS DISTINCT FROM auth.uid() AND COALESCE(NULLIF(current_setting('role', true), ''), 'none') NOT IN ('none', 'postgres', 'service_role', 'supabase_admin') THEN false ELSE EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role ) END",
+    "body": "SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role)",
     "raises": [],
     "tables": [
-     "auth",
      "user_roles"
     ]
    },
@@ -94418,15 +94763,14 @@
    "tenant_in_my_group": {
     "args": "_tenant_id uuid",
     "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260805160000_fix_frontend_comms.sql",
+    "lang": "sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_current uuid; v_user_tenants uuid[]; BEGIN IF _tenant_id IS NULL THEN RETURN false; END IF; BEGIN v_current := public.current_tenant_id(); EXCEPTION WHEN OTHERS THEN v_current := NULL; END; IF v_current IS NOT NULL AND _tenant_id = v_current THEN RETURN true; END IF; BEGIN SELECT array_agg(tenant_id) INTO v_user_tenants FROM public.user_tenants WHERE user_id = auth.uid(); EXCEPTION WHEN OTHERS THEN v_user_tenants := NULL; END; IF v_user_tenants IS NOT NULL AND _tenant_id = ANY(v_user_tenants) THEN RETURN true; END IF; RETURN false; END;",
+    "body": "SELECT EXISTS (SELECT 1 FROM public.user_tenants WHERE user_id = auth.uid() AND tenant_id = _tenant_id)",
     "raises": [],
     "tables": [
-     "user_tenants",
-     "v_user_tenants"
+     "user_tenants"
     ]
    },
    "grant_tenant_access_on_insert": {
@@ -96745,6 +97089,52 @@
      "user_roles"
     ]
    },
+   "uid": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
+    "raises": [],
+    "tables": []
+   },
+   "u": {
+    "args": "p text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT v FROM _fx WHERE k = p",
+    "raises": [],
+    "tables": [
+     "_fx"
+    ]
+   },
+   "dados": {
+    "args": "p_oc text, p_parcela int, p_total int, p_valor numeric DEFAULT 987.65",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT jsonb_build_object( 'idempotency_key', 'pagamento.efetuado:' || pg_temp.u(p_oc) || ':' || p_parcela, 'parcela', p_parcela, 'total_parcelas', p_total, 'valor', p_valor, 'valor_solicitado', 1000, 'moeda', 'BRL', 'data_pagamento', '2031-01-09', 'meio', 'pix')",
+    "raises": [],
+    "tables": []
+   },
+   "ids": {
+    "args": "p_oc text, p_pag text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT jsonb_strip_nulls(jsonb_build_object( 'supply_pedido_compra_id', pg_temp.u(p_oc), 'supply_pagamento_id', pg_temp.u(p_pag), 'finance_conta_pagar_id', pg_temp.u('fin_cp'), 'finance_transferencia_id', pg_temp.u('fin_tr')))",
+    "raises": [],
+    "tables": []
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -96962,8 +97352,7 @@
     "coordinator",
     "buyer",
     "finance",
-    "viewer",
-    "supplier"
+    "viewer"
    ],
    "sourcing_type": [
     "rfi",
@@ -97934,14 +98323,9 @@
      "table": "fornecedores",
      "column": "status",
      "enum": "",
-     "allowed": [
-      "ativo",
-      "bloqueado",
-      "inativo",
-      "pendente"
-     ],
-     "default": "ativo",
-     "type": "TEXT NOT NULL DEFAULT 'ativo' CHECK (status IN ('ativo', 'inativo', 'bloqueado', 'pendente'))"
+     "allowed": [],
+     "default": "",
+     "type": "string not null"
     },
     {
      "table": "contracts",
@@ -97965,7 +98349,7 @@
       "pendente"
      ],
      "default": "pendente",
-     "type": "TEXT NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial', 'cancelado'))"
+     "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial', 'cancelado'))"
     },
     {
      "table": "pedido_itens",
@@ -97995,7 +98379,7 @@
       "pendente"
      ],
      "default": "pendente",
-     "type": "TEXT NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovado', 'agendado', 'pago', 'parcial', 'cancelado', 'atrasado'))"
+     "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovado', 'agendado', 'pago', 'parcial', 'cancelado', 'atrasado'))"
     },
     {
      "table": "password_reset_requests",
@@ -99835,6 +100219,18 @@
       "compara:src/pages/qualificacao/QualificacaoFornecedores.tsx"
      ]
     },
+    "envio_status": {
+     "enviado": [
+      "compara:src/components/pedidos/ComprovantesPagamentoPedido.tsx"
+     ],
+     "aguardando_arquivo": [
+      "compara:src/components/pedidos/ComprovantesPagamentoPedido.tsx",
+      "escreve:supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts"
+     ],
+     "pendente_envio": [
+      "compara:src/components/pedidos/ComprovantesPagamentoPedido.tsx"
+     ]
+    },
     "step": {
      "enroll": [
       "compara:src/components/security/MFASettings.tsx"
@@ -99998,7 +100394,7 @@
    [
     "user_roles",
     "role",
-    "app_role NOT NULL"
+    "public.app_role NOT NULL"
    ],
    [
     "role_permissions",
@@ -100013,7 +100409,7 @@
    [
     "user_tenants",
     "role",
-    "public.app_role NOT NULL DEFAULT 'viewer'"
+    "Database[\"public\"][\"Enums\"][\"app_role\"] not null"
    ]
   ],
   "jwt_claims": [
@@ -100026,9 +100422,17 @@
    "has_role",
    "is_supplier",
    "tenant_in_my_group",
+   "uid",
    "user_belongs_to_tenant"
   ],
   "matrix": {
+   "_fx": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "account_lockouts": {
     "rls": "enabled",
     "SELECT": [
@@ -101947,6 +102351,28 @@
      "authenticated: public.tenant_in_my_group(tenant_id)"
     ]
    },
+   "storage.objects": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.fol",
+     "authenticated: ( (bucket_id = 'documentos' AND (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordi",
+     "authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (storage.foldername(name))[2] = (auth.uid())",
+     "authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (public.has_role(auth.uid(), 'admin'::public",
+     "anon, authenticated: bucket_id = 'product-images' and name like 'products/%'"
+    ],
+    "INSERT": [
+     "authenticated: bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.fol",
+     "authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (storage.foldername(name))[2] = (auth.uid())",
+     "authenticated: bucket_id = 'product-images' AND (storage.foldername(name))[1] = 'products' AND (public.has_role(auth.uid(), 'admin'::public."
+    ],
+    "UPDATE": [],
+    "DELETE": [
+     "authenticated: bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.fol",
+     "authenticated: bucket_id IN ('documentos', 'comprovantes') AND public.has_role(auth.uid(), 'admin'::public.app_role) AND CASE WHEN (storage.",
+     "authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (storage.foldername(name))[2] = (auth.uid())",
+     "authenticated: bucket_id = 'product-images' AND (owner = auth.uid() OR owner_id = (auth.uid())::text)"
+    ]
+   },
    "supplier_bonifications": {
     "rls": "enabled",
     "SELECT": [
@@ -102535,6 +102961,7 @@
    "supabase/functions/dependency-health/index.ts",
    "supabase/functions/erp-sync/index.ts",
    "supabase/functions/escalate-solicitacao/index.ts",
+   "supabase/functions/eventos-inbox/index.ts",
    "supabase/functions/external-db-bridge/index.ts",
    "supabase/functions/fiscal-orchestrator/index.ts",
    "supabase/functions/generate-contract-pdf/index.ts",
@@ -102750,6 +103177,7 @@
    "webauthn-authenticate",
    "dependency-health",
    "receive-os-sync",
+   "eventos-inbox",
    "spot-api"
   ],
   "auth_config": {},
@@ -107956,6 +108384,118 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "evento_inbox",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "comprovantes_fornecedor",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "comprovantes_fornecedor",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "comprovantes_fornecedor",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_pagamento_efetuado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "anexar_arquivo_comprovante",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_falha_arquivo_comprovante",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_pagamento_efetuado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "anexar_arquivo_comprovante",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_falha_arquivo_comprovante",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "marcar_comprovante_enviado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "marcar_comprovante_enviado",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_comprovante_fornecedor_envio",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -108417,6 +108957,46 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "auth.uid",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "storage.objects",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_temp",
+    "objkind": "functions",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
    }
   ],
   "guards": [
@@ -109188,7 +109768,7 @@
    "workflow_dlq"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.54,
+  "tenant_cov": 0.53,
   "soft_delete": [
    [
     "categorias",
@@ -109764,6 +110344,8 @@
    "workflow_tasks": [
     "created_at"
    ],
+   "storage.objects": [],
+   "_fx": [],
    "audit_logs_ancora": [
     "atualizado_em"
    ],
@@ -109796,6 +110378,10 @@
   "pii": [
    [
     "fornecedores",
+    "cep"
+   ],
+   [
+    "fornecedores",
     "cnpj"
    ],
    [
@@ -109804,15 +110390,11 @@
    ],
    [
     "fornecedores",
-    "telefone"
-   ],
-   [
-    "fornecedores",
     "endereco"
    ],
    [
     "fornecedores",
-    "cep"
+    "telefone"
    ],
    [
     "profiles",
@@ -109935,7 +110517,7 @@
    [
     "fornecedores",
     "saldo_comprometido",
-    "numeric"
+    "number"
    ],
    [
     "contracts",
@@ -109965,22 +110547,22 @@
    [
     "pedidos",
     "valor_total",
-    "NUMERIC(12,2)"
-   ],
-   [
-    "pedidos",
-    "valor_frete",
-    "NUMERIC(12,2)"
+    "numeric(12,2)"
    ],
    [
     "pedidos",
     "desconto",
-    "NUMERIC(12,2)"
+    "number"
    ],
    [
     "pedidos",
     "taxa_conversao",
-    "NUMERIC"
+    "number"
+   ],
+   [
+    "pedidos",
+    "valor_frete",
+    "number"
    ],
    [
     "pedido_itens",
@@ -109995,12 +110577,12 @@
    [
     "pagamentos",
     "valor",
-    "NUMERIC(12,2)"
+    "numeric(12,2)"
    ],
    [
     "pagamentos",
     "valor_pago",
-    "NUMERIC(12,2)"
+    "numeric(12,2)"
    ],
    [
     "approval_rules",
@@ -110368,6 +110950,16 @@
     "msg": "valor `waived` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/compras/ContractDetailsModal.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/compras/RiskHeatMap.tsx",
+     "compara:src/components/compras/scorecard/supplierScorecardData.ts",
+     "compara:src/hooks/useDevolucoes.ts",
+     "compara:src/hooks/useExecutiveDashboardData.ts"
     ]
    },
    {
@@ -110934,6 +111526,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `bloqueado` para `supplier_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/compliance/complianceHelpers.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `suppressed_dedup` para `dispatch_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/alert-dispatcher/index.ts"
@@ -110992,6 +111591,13 @@
     "kind": "coluna",
     "msg": "coluna `resource_type` usada no código não existe no schema de `audit_logs`",
     "where": []
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `comprovantes_fornecedor` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "src/hooks/useComprovantesFornecedor.ts"
+    ]
    },
    {
     "kind": "rls",
@@ -111056,6 +111662,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `anexar_arquivo_comprovante` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/eventos-inbox/index.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `eventos_finalizar` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/_shared/promo-tarefas/eventos.ts"
@@ -111073,6 +111686,20 @@
     "msg": "RPC `eventos_reservar_lote` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/_shared/promo-tarefas/eventos.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `registrar_falha_arquivo_comprovante` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/eventos-inbox/index.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `registrar_pagamento_efetuado` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/eventos-inbox/index.ts"
     ]
    },
    {
@@ -111436,6 +112063,7 @@
   "gaps": [
    "Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.",
    "`cotacoes.follow_up_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`fornecedores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`contracts.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`approval_steps.etapa` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`spot_pedidos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -111470,7 +112098,8 @@
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "164/168 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "166/170 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …",
+   "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
  "manual": [],
@@ -115440,7 +116069,7 @@
   },
   "src/components/compras/BuscaAutomatica.tsx": {
    "path": "src/components/compras/BuscaAutomatica.tsx",
-   "lines": 149,
+   "lines": 145,
    "exports": [
     "const BuscaAutomatica"
    ],
@@ -115555,7 +116184,7 @@
   },
   "src/components/compras/BuyerPerformancePanel.tsx": {
    "path": "src/components/compras/BuyerPerformancePanel.tsx",
-   "lines": 178,
+   "lines": 179,
    "exports": [
     "const BuyerPerformancePanel"
    ],
@@ -116878,7 +117507,7 @@
   },
   "src/components/compras/PriceComparator.tsx": {
    "path": "src/components/compras/PriceComparator.tsx",
-   "lines": 758,
+   "lines": 769,
    "exports": [
     "function PriceComparator"
    ],
@@ -116934,6 +117563,9 @@
      "valor_unitario"
     ]
    },
+   "navigates": [
+    "/sourcing/novo?"
+   ],
    "errors": [
     "Erro na comparação",
     "Produto necessário",
@@ -116960,7 +117592,7 @@
     {
      "name": "PriceComparator",
      "params": "",
-     "body": "const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const [pimProduto, setPimProduto] = useState<PimProduto …"
+     "body": "const navigate = useNavigate(); const { toast } = useToast(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [productName, setProductName] = useState(''); const [selectedProductId, setSelectedProductId] = useState<string | null>(null); const [quantity, setQuantity] = useState('100'); const [comparison, setComparison] = useState<ComparisonResult | null>(null); const [selectedQuotes, setSelectedQuotes] = useState<string[]>([]); const [pimProduto, setP …"
     }
    ]
   },
@@ -118096,7 +118728,7 @@
   },
   "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx": {
    "path": "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
-   "lines": 170,
+   "lines": 175,
    "is_test": true,
    "rule_comments": [
     "nao tem cadastro local (preco nao pode desaparecer por falta de cadastro);"
@@ -121339,6 +121971,38 @@
     "a migration trava sessao de usuario e emite pagamento.solicitado idempotente"
    ]
   },
+  "src/components/pedidos/ComprovantesPagamentoPedido.tsx": {
+   "path": "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
+   "lines": 91,
+   "exports": [
+    "function ComprovantesPagamentoPedido"
+   ],
+   "status_values": [
+    {
+     "field": "envio_status",
+     "value": "enviado",
+     "kind": "compara"
+    },
+    {
+     "field": "envio_status",
+     "value": "aguardando_arquivo",
+     "kind": "compara"
+    },
+    {
+     "field": "envio_status",
+     "value": "pendente_envio",
+     "kind": "compara"
+    },
+    {
+     "field": "envio_status",
+     "value": "pendente_envio",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "coordinator"
+   ]
+  },
   "src/components/pedidos/PedidoMobileCard.tsx": {
    "path": "src/components/pedidos/PedidoMobileCard.tsx",
    "lines": 271,
@@ -121458,6 +122122,18 @@
      "params": "i: number, mudanca: Partial<ParcelaPedida>",
      "body": ""
     }
+   ]
+  },
+  "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx": {
+   "path": "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "RB-013 · comprovantes de pagamento na OC",
+    "sem pagamento confirmado mostra o estado vazio",
+    "comprador ve o comprovante, o aviso de enviar e marca como enviado uma vez",
+    "enviado nao oferece o botao; aguardando arquivo mostra o motivo e nao oferece envio",
+    "financeiro e leitor veem o comprovante mas nao marcam envio (quem envia e o Compras)"
    ]
   },
   "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx": {
@@ -125906,7 +126582,7 @@
   },
   "src/hooks/executiveDashboardDerive.ts": {
    "path": "src/hooks/executiveDashboardDerive.ts",
-   "lines": 285,
+   "lines": 305,
    "exports": [
     "const MONTH_LABELS",
     "const WINDOW_MONTHS",
@@ -125927,20 +126603,34 @@
     "function buildMonthlyTrend",
     "function buildComparisonTrend",
     "function buildCycleTrend",
-    "function ordersPreviousMonthToDate"
+    "function ordersPreviousMonthToDate",
+    "const TAIL_SPEND_LIMITE",
+    "function calcularTailSpend"
    ],
    "params": [
     {
      "name": "WINDOW_MONTHS",
      "value": "6"
+    },
+    {
+     "name": "TAIL_SPEND_LIMITE",
+     "value": "5000"
     }
    ],
    "rule_comments": [
     "Economia da solicitação: estimado - aprovado, nunca negativa (mesma regra de metrics.savings). */",
     "true = entregue no prazo; null = sem previsão ou sem entrega (não entra na conta). */",
-    "O \"atual\" e o \"anterior\" saem da mesma tabela, com a mesma regra; sem pedido na"
+    "O \"atual\" e o \"anterior\" saem da mesma tabela, com a mesma regra; sem pedido na",
+    "* Limite (R$) por pedido abaixo do qual a compra conta como cauda longa."
    ],
-   "doc": "Cálculos puros do painel executivo, todos a partir de pedidos/solicitações reais. Sem multiplicador, sem baseline inventado: quando não há base, o resultado é null e a tela mostra traço em vez de um número."
+   "doc": "Cálculos puros do painel executivo, todos a partir de pedidos/solicitações reais. Sem multiplicador, sem baseline inventado: quando não há base, o resultado é null e a tela mostra traço em vez de um número.",
+   "calc_fns": [
+    {
+     "name": "calcularTailSpend",
+     "params": "pedidos: PedidoRow[]",
+     "body": "valor: number; percentual: number"
+    }
+   ]
   },
   "src/hooks/use-mobile.tsx": {
    "path": "src/hooks/use-mobile.tsx",
@@ -126686,7 +127376,7 @@
   },
   "src/hooks/useBuyerPerformanceData.ts": {
    "path": "src/hooks/useBuyerPerformanceData.ts",
-   "lines": 370,
+   "lines": 371,
    "exports": [
     "interface BuyerData",
     "function useBuyerPerformanceData"
@@ -126971,6 +127661,33 @@
    ],
    "hooks": [
     "useClearFiltersFlow"
+   ]
+  },
+  "src/hooks/useComprovantesFornecedor.ts": {
+   "path": "src/hooks/useComprovantesFornecedor.ts",
+   "lines": 77,
+   "exports": [
+    "type EnvioComprovante",
+    "interface ComprovanteFornecedor",
+    "function useComprovantesFornecedor"
+   ],
+   "tables": [
+    {
+     "table": "comprovantes_fornecedor",
+     "op": "ref"
+    }
+   ],
+   "errors": [
+    "Não foi possível marcar como enviado: "
+   ],
+   "enums": [
+    {
+     "name": "EnvioComprovante",
+     "values": "aguardando_arquivo | pendente_envio | enviado"
+    }
+   ],
+   "hooks": [
+    "useComprovantesFornecedor"
    ]
   },
   "src/hooks/useContactNotes.ts": {
@@ -127437,7 +128154,7 @@
   },
   "src/hooks/useExecutiveDashboardData.ts": {
    "path": "src/hooks/useExecutiveDashboardData.ts",
-   "lines": 697,
+   "lines": 701,
    "exports": [
     "interface ExecutiveMetrics",
     "interface CategorySpendItem",
@@ -130005,7 +130722,7 @@
   },
   "src/hooks/__tests__/executiveDashboardDerive.test.ts": {
    "path": "src/hooks/__tests__/executiveDashboardDerive.test.ts",
-   "lines": 190,
+   "lines": 206,
    "is_test": true,
    "rule_comments": [
     "1 no prazo de 2 entregas medidas"
@@ -130029,7 +130746,10 @@
     "comparacao poe a janela anterior (jan..jun) alinhada mes a mes com a atual (jul..dez)",
     "savingOfSolicitacao nunca e negativa e usa estimado quando nao ha aprovado",
     "executiveDashboardDerive - pedidos do mes anterior",
-    "conta ate o mesmo dia do mes; null se o mes anterior nao tem nenhum pedido"
+    "conta ate o mesmo dia do mes; null se o mes anterior nao tem nenhum pedido",
+    "executiveDashboardDerive - tail spend",
+    "soma so pedidos abaixo do limite e descarta valor zero",
+    "sem pedidos devolve zero em vez de dividir por zero"
    ]
   },
   "src/hooks/__tests__/fornecedorCnpjPorEmpresa.test.ts": {
@@ -131317,6 +132037,20 @@
    ],
    "doc": "User-configurable keyboard shortcut for \"Clear filters\". Persisted in localStorage (per browser, per request from the user). Other shortcuts in the app are fixed; this one can be overridden."
   },
+  "src/lib/comprasKpis.ts": {
+   "path": "src/lib/comprasKpis.ts",
+   "lines": 6,
+   "exports": [
+    "const LIMIAR_MELHOR_PRECO"
+   ],
+   "params": [
+    {
+     "name": "LIMIAR_MELHOR_PRECO",
+     "value": "80"
+    }
+   ],
+   "doc": "Limiar do score de preco (escala 0-100) a partir do qual uma cotacao conta como \"melhor preco\" no KPI de taxa de melhor preco do comprador. Unico ponto de verdade: era 80 solto no hook e no painel."
+  },
   "src/lib/creditoFornecedor.ts": {
    "path": "src/lib/creditoFornecedor.ts",
    "lines": 71,
@@ -131453,6 +132187,14 @@
      "body": "if (value === null || value === undefined) return formatCurrencyCanonico(0); const num = Number(value); if (isNaN(num)) return ''; return formatCurrencyCanonico(num);"
     }
    ]
+  },
+  "src/lib/featureFlags.ts": {
+   "path": "src/lib/featureFlags.ts",
+   "lines": 15,
+   "exports": [
+    "const featureFlags"
+   ],
+   "doc": "Flags declared in `.env.example`. Until now none of them was read: the file promised debug and analytics control that did not exist in the code. - `VITE_ENABLE_DEBUG`: turns on `logger` console output (dev only; in prod the log goes to telemetry). - `VITE_ENABLE_ANALYTICS`: defaults to `true`; only …"
   },
   "src/lib/feedbackToast.ts": {
    "path": "src/lib/feedbackToast.ts",
@@ -131657,7 +132399,7 @@
   },
   "src/lib/logger.ts": {
    "path": "src/lib/logger.ts",
-   "lines": 213,
+   "lines": 217,
    "exports": [
     "const hashIdentifier",
     "const sanitizeContextDeep",
@@ -140667,7 +141409,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 639,
+   "lines": 677,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -140723,6 +141465,11 @@
     "Fornecedor sem e-mail cadastrado no cadastro."
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "cancelado",
@@ -142152,7 +142899,7 @@
   },
   "src/pages/sourcing/RFxCreate.tsx": {
    "path": "src/pages/sourcing/RFxCreate.tsx",
-   "lines": 776,
+   "lines": 790,
    "exports": [
     "interface FornecedorConvidavel",
     "const somaPesos",
@@ -147707,6 +148454,121 @@
     "1"
    ]
   },
+  "supabase/functions/eventos-inbox/index.ts": {
+   "path": "supabase/functions/eventos-inbox/index.ts",
+   "lines": 71,
+   "rpc": [
+    "anexar_arquivo_comprovante",
+    "registrar_falha_arquivo_comprovante",
+    "registrar_pagamento_efetuado"
+   ],
+   "env": [
+    "PROMO_EVENTOS_SUPPLY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC. Deploy com verify_jwt = false (supabase/config.toml): quem chama é o despachante do Finance, sem JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas (`x-webhook-signature` + …",
+   "uses_service_role": true
+  },
+  "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": {
+   "path": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+   "lines": 253,
+   "exports": [
+    "const TIPO_EVENTO",
+    "const BUCKET_COMPROVANTES",
+    "const IdsSchema",
+    "const DadosSchema",
+    "type DadosPagamentoEfetuado",
+    "class RecusaDeNegocio",
+    "interface ResultadoRegistro",
+    "interface BancoComprovantes",
+    "interface Armazem",
+    "function urlDeDownloadValida",
+    "function baixarComprovante",
+    "function criarHandlerPagamentoEfetuado"
+   ],
+   "zod": [
+    {
+     "name": "uuid",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "instante",
+     "kind": "string",
+     "body": "",
+     "refines": [
+      "instante invalido"
+     ],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "IdsSchema",
+     "kind": "object",
+     "body": "{ supply_pedido_compra_id: uuid, supply_pagamento_id: uuid.optional(), finance_conta_pagar_id: uuid, finance_transferencia_id: uuid, }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "DadosSchema",
+     "kind": "object",
+     "body": "{ idempotency_key: z.string().regex(/^pagamento\\.efetuado:.+/), parcela: z.number().int().min(1).max(12), total_parcelas: z.number().int().min(1).max(12), valor: z.number().positive(), valor_solicitado: z.number().positive(), data_pagamento: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), meio: z.string().min(1), comprovante: z.object({ bucket: z.string().min(1), mime_type: z.enum(['application/pdf', 'image/png', 'image/jpeg']), tamanho_bytes: z.number().int().positive().max(LIMITE_BYTES), sha256: z.string().regex(/^[0-9a-f]{64}$/), url_assinada: z.string().url(), url_expira_em: instante, }).passthrough(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "TIPO_EVENTO",
+     "value": "'pagamento.efetuado'"
+    },
+    {
+     "name": "BUCKET_COMPROVANTES",
+     "value": "'comprovantes'"
+    },
+    {
+     "name": "LIMITE_BYTES",
+     "value": "10 * 1024 * 1024"
+    },
+    {
+     "name": "TIMEOUT_DOWNLOAD_MS",
+     "value": "20_000"
+    }
+   ],
+   "rule_comments": [
+    "único por parcela, prazo de produção (B5). Evento repetido não cria nada;",
+    "O banco recusou por regra de negócio (OC/parcela que não existem): 422, sem reenvio útil. */"
+   ]
+  },
+  "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts": {
+   "path": "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
+   "lines": 315,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste'"
+    },
+    {
+     "name": "EVENTO",
+     "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
+    },
+    {
+     "name": "TENANT",
+     "value": "'11111111-2222-4333-8444-555555555555'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "envio_status",
+     "value": "aguardando_arquivo",
+     "kind": "escreve"
+    }
+   ]
+  },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
    "lines": 313,
@@ -153042,6 +153904,15 @@
    "path": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
    "lines": 160
   },
+  "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql": {
+   "path": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+   "lines": 464,
+   "role_checks": [
+    "admin",
+    "buyer",
+    "coordinator"
+   ]
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -153556,6 +154427,20 @@
    "path": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
    "lines": 75
   },
+  "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql": {
+   "path": "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
+   "lines": 23
+  },
+  "supabase/tests/sql/comprovante_fornecedor.stub.sql": {
+   "path": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+   "lines": 77,
+   "is_test": true
+  },
+  "supabase/tests/sql/comprovante_fornecedor.test.sql": {
+   "path": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+   "lines": 318,
+   "is_test": true
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -153802,10 +154687,98 @@
   }
  },
  "git": {
-  "sha": "df51cd61e39ec7e51c0f4f36f247e7436ea533c6",
+  "sha": "5d7cf2a6c9b929d30bf9932e44d75b0228f230da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "5d7cf2a",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(compras): Disparar RFQ cria o evento de verdade via wizard pre-preenchido (#1032)",
+    "files": [
+     "scripts/automation.config.json",
+     "src/components/compras/PriceComparator.tsx",
+     "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
+     "src/pages/sourcing/RFxCreate.tsx"
+    ]
+   },
+   {
+    "sha": "27e462a",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(pagamentos): Supply recebe pagamento.efetuado e guarda o comprovante da OC uma vez so (RB-013) (#1028)",
+    "files": [
+     "deploy_edge_functions_promo_supply.sh",
+     "docs/agentes/deploy.md",
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "scripts/ci/scripts-operacionais.unit.mjs",
+     "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
+     "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
+     "src/hooks/useComprovantesFornecedor.ts",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
+     "supabase/config.toml",
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+     "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
+     "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+     "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
+     "supabase/tests/sql/comprovante_fornecedor.sh",
+     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+     "supabase/tests/sql/comprovante_fornecedor.test.sql"
+    ]
+   },
+   {
+    "sha": "74a7fd8",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(devolucoes): leitura sem empresa vinculada falha em vez de consultar tenant zero (#1038)",
+    "files": [
+     "src/hooks/useDevolucoes.ts"
+    ]
+   },
+   {
+    "sha": "efd9dcd",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(kpis): tail spend passa a medir cauda longa e limiar de melhor preco deixa de ser numero solto (#1037)",
+    "files": [
+     "src/components/compras/BuyerPerformancePanel.tsx",
+     "src/hooks/__tests__/executiveDashboardDerive.test.ts",
+     "src/hooks/executiveDashboardDerive.ts",
+     "src/hooks/useBuyerPerformanceData.ts",
+     "src/hooks/useExecutiveDashboardData.ts",
+     "src/lib/comprasKpis.ts"
+    ]
+   },
+   {
+    "sha": "4b99a70",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(compras): busca automatica para de marcar fornecedores como encontrados antes da resposta (#1036)",
+    "files": [
+     "src/components/compras/BuscaAutomatica.tsx"
+    ]
+   },
+   {
+    "sha": "98ae152",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(pedidos): renderiza EnhancedPedidoTimeline no detalhe do pedido (#1035)",
+    "files": [
+     "src/pages/pedidos/PedidoDetailsDialog.tsx"
+    ]
+   },
+   {
+    "sha": "0e7c203",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(lib): feature flags do .env passam a ser lidas e o logger volta a imprimir em DEV (#1034)",
+    "files": [
+     "src/lib/featureFlags.ts",
+     "src/lib/logger.ts"
+    ]
+   },
    {
     "sha": "df51cd6",
     "date": "2026-12-11",
@@ -154049,86 +155022,20 @@
     "files": [
      "docs/agentes/servicos-externos.md"
     ]
-   },
-   {
-    "sha": "b7f2d88",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "security(storage): bucket de imagens de produto para de permitir listagem anonima (#1006)",
-    "files": [
-     "supabase/migrations/20261209190000_storage_produtos_sem_listagem_anonima.sql",
-     "supabase/rollbacks/20261209190000_revert_storage_produtos_sem_listagem_anonima.sql"
-    ]
-   },
-   {
-    "sha": "5cfd81b",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(solicitacoes): indicadores e \"selecionar todos\" declaram o escopo da pagina (#1004)",
-    "files": [
-     "src/components/compras/EnhancedBulkActionsBar.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx",
-     "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
-     "src/pages/solicitacoes/solicitacoesHelpers.ts"
-    ]
-   },
-   {
-    "sha": "7d5ab64",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(solicitacao): grava pim_product_id no pedido pra travar congelamento fiscal (#1010)",
-    "files": [
-     "src/components/compras/NovaSolicitacaoModal.tsx",
-     "src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx",
-     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-     "src/schemas/solicitacao.schema.ts"
-    ]
-   },
-   {
-    "sha": "3d032ea",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(deploy): adiciona cotacao-followup-request ao script e atualiza deploy.md (#1014)",
-    "files": [
-     "deploy_edge_functions_promo_supply.sh",
-     "docs/agentes/deploy.md"
-    ]
-   },
-   {
-    "sha": "99fa0d7",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(admin): DeveloperDocs explica que o catalogo local saiu (#1016)",
-    "files": [
-     "src/pages/admin/DeveloperDocs.tsx"
-    ]
-   },
-   {
-    "sha": "d8269d5",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs: marca tabelas xbz/spot de catalogo ja apagadas como obsoletas (#1012)",
-    "files": [
-     "DOCS/ESTADO/L10_EDGE_FUNCTIONS.md",
-     "DOCS/ESTADO/L12_BANCO_E_RUNTIME.md",
-     "docs/agentes/estado-spot-sync.md",
-     "docs/prod-readiness.md"
-    ]
-   },
-   {
-    "sha": "75f554a",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): atualiza contagem de workflows de Quinze para 16 (#1011)",
-    "files": [
-     "docs/agentes/github-ci.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-revalidacao-2026-11-29.md",
     3
+   ],
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    2
+   ],
+   [
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    2
    ],
    [
     "src/features/layout/components/MainLayout.tsx",
@@ -154147,63 +155054,55 @@
     2
    ],
    [
-    "docs/agentes/github-ci.md",
-    2
-   ],
-   [
-    "docs/prod-readiness.md",
-    2
-   ],
-   [
-    "src/components/pwa/PWAInstallPrompt.tsx",
+    "scripts/automation.config.json",
     1
    ],
    [
-    "src/features/layout/components/AppSidebar.tsx",
+    "src/components/compras/PriceComparator.tsx",
     1
    ],
    [
-    "src/features/layout/components/QuickActionsFAB.tsx",
+    "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
     1
    ],
    [
-    "src/hooks/useAccountFilters.ts",
+    "src/pages/sourcing/RFxCreate.tsx",
     1
    ],
    [
-    "DOCS/BACKUP_STRATEGY.md",
+    "deploy_edge_functions_promo_supply.sh",
     1
    ],
    [
-    "DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md",
+    "docs/agentes/deploy.md",
     1
    ],
    [
-    "DOCS/CODEBASE_ATLAS/04_BACKEND_MAP.md",
+    "scripts/ci/scripts-operacionais.unit.mjs",
     1
    ],
    [
-    "scripts/backup/backup-db.sh",
+    "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
     1
    ],
    [
-    "src/features/auth/hooks/AuthContext.ts",
+    "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
     1
    ],
    [
-    "src/features/auth/hooks/useAuth.tsx",
+    "src/hooks/useComprovantesFornecedor.ts",
     1
    ],
    [
-    "src/features/layout/components/UserMenu.tsx",
+    "supabase/config.toml",
     1
    ],
    [
-    "src/lib/eventosSeguranca.ts",
+    "supabase/functions/eventos-inbox/index.ts",
     1
    ],
    [
-    "src/pages/auth/Auth.tsx",
+    "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
     1
    ]
   ]
