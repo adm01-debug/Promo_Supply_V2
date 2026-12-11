@@ -8312,6 +8312,33 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      v_fornecedores_ativos: {
+        Row: {
+          avaliacao: number | null
+          cep: string | null
+          cidade: string | null
+          cnpj: string | null
+          codigo: string
+          email: string | null
+          endereco: string | null
+          estado: string | null
+          id: string
+          nome_fantasia: string | null
+          organization_id: string | null
+          origem: string
+          prazo_medio_entrega: number | null
+          razao_social: string
+          segmento: string | null
+          singu_company_id: string | null
+          singu_sincronizado_em: string | null
+          status: string
+          telefone: string | null
+          tenant_id: string
+          tipo: string
+          website: string | null
+        }
+        Relationships: []
+      }
       v_system_health_overview: {
         Row: {
           alert_type: string | null
