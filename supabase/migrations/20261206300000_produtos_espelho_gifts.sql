@@ -11,11 +11,13 @@
 -- dono no Gifts, variacoes (cor/SKU) e as tecnicas disponiveis com preco de
 -- personalizacao (que e o que entra no custo da compra).
 --
--- Medido no repo do Gifts (06/12/2026): `products` (sku, name, price, colors,
--- materials, supplier_id, stock, is_kit, images, active), `variants`,
--- `personalization_techniques` e `product_personalization_options`
--- (base_price, price_per_color, price_per_position, price_per_unit, max_colors,
--- production_days). A view `v_products_with_techniques` ja faz esse join la.
+-- Medido no repo do Gifts (11/12/2026): o catalogo vive em `products` (sku, name,
+-- ncm_code, images, primary_image_url, tags, is_active); a personalizacao e
+-- modelada por area de impressao: `print_area_techniques` liga produto -> local +
+-- `tabela_preco_gravacao_oficial` (codigo, nome, grupo_tecnica, max_cores,
+-- preco_minimo_unitario), com `production_days` e `unit_cost` por area. As antigas
+-- `variants`, `product_personalization_options` e a view `v_products_with_techniques`
+-- foram arquivadas no Gifts e nao existem mais no schema exposto.
 
 -- ------------------------- 1. Coluna de origem -------------------------
 
@@ -64,7 +66,7 @@ CREATE TABLE IF NOT EXISTS public.produto_personalizacoes (
 );
 
 COMMENT ON TABLE public.produto_personalizacoes IS
-  'Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4.';
+  'Copia das tecnicas de personalizacao disponiveis por produto. Fonte: print_area_techniques + tabela_preco_gravacao_oficial do Promo Gifts V4.';
 
 CREATE UNIQUE INDEX IF NOT EXISTS uq_produto_personalizacoes_tecnica
   ON public.produto_personalizacoes (produto_id, gifts_technique_id)

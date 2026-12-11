@@ -9,8 +9,9 @@
  * Escopo: o que a COMPRA consome. Preco de venda, mockup, area grafica e
  * simulacao ficam no Gifts/Design e nao entram aqui.
  *
- * Fluxo: le `products`, `variants` e `v_products_with_techniques` no Gifts por
- * REST -> monta o lote -> chama `aplicar_espelho_gifts_produtos` aqui. A funcao
+ * Fluxo: le `products`, `print_area_techniques`, `tabela_preco_gravacao_oficial`
+ * e `tabela_preco_gravacao_oficial_faixa` no Gifts por REST -> monta o lote ->
+ * chama `aplicar_espelho_gifts_produtos` aqui. A funcao
  * do banco sobrescreve campo de cadastro e preserva campo de operacao, entao a
  * rotina nao apaga preco de referencia nem fornecedor preferencial da compra.
  *
@@ -28,8 +29,8 @@ const SELF_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const PAGINA_GIFTS = 500;
 /** Tamanho do lote entregue a funcao do banco (uma transacao por lote). */
 const LOTE_ESCRITA = 100;
-/** Teto de seguranca: o catalogo tem milhares de linhas; 60 paginas x 500 = 30k. */
-const MAX_PAGINAS = 60;
+/** Teto de seguranca: o catalogo tem milhares de linhas; 80 paginas x 500 = 40k. */
+const MAX_PAGINAS = 80;
 
 interface ChamadaGifts {
   url: string;
@@ -62,6 +63,12 @@ interface TecnicaLote {
   posicoes_disponiveis: unknown;
   prazo_producao_dias: number | null;
   recomendada: boolean;
+}
+
+/** Faixa de quantidade da tabela oficial: define preco unitario e prazo. */
+interface FaixaTecnica {
+  precoUnitario: number | null;
+  prazoDias: number | null;
 }
 
 function json(body: unknown, status: number, cors: Record<string, string>): Response {
@@ -133,46 +140,154 @@ function paraProduto(bruto: Record<string, unknown>): ProdutoLote | null {
     nome,
     descricao: typeof bruto.description === "string" ? bruto.description : null,
     unidade: "un",
-    codigo_ncm: primeiro(bruto.ncm_code) ?? primeiro(bruto.ncm),
+    codigo_ncm: primeiro(bruto.ncm_code),
     imagem_url: primeiro(bruto.images) ?? primeiro(bruto.primary_image_url),
     tags: Array.isArray(bruto.tags) && bruto.tags.every((t) => typeof t === "string")
       ? bruto.tags as string[]
       : null,
-    ativo: bruto.active === false ? false : true,
+    ativo: bruto.is_active === false ? false : true,
   };
 }
 
-function paraTecnica(bruto: Record<string, unknown>): TecnicaLote[] {
-  const productId = typeof bruto.product_id === "string" ? bruto.product_id : null;
-  if (!productId) return [];
+/**
+ * No Gifts a personalizacao e modelada por area de impressao: cada linha de
+ * `print_area_techniques` aponta produto -> local + tabela de preco oficial.
+ * Agrega uma linha por (produto, tabela) porque e a tabela que define a tecnica
+ * e o preco; as areas viram as posicoes disponiveis.
+ */
+function paraTecnica(
+  areas: Record<string, unknown>[],
+  tabelas: Map<string, Record<string, unknown>>,
+  faixas: Map<string, FaixaTecnica>,
+): TecnicaLote | null {
+  const referencia = areas[0];
+  const productId = typeof referencia?.product_id === "string" ? referencia.product_id : null;
+  const tabelaId = typeof referencia?.tabela_preco_id === "string" ? referencia.tabela_preco_id : null;
+  if (!productId || !tabelaId) return null;
 
-  const tecnicas = Array.isArray(bruto.techniques) ? bruto.techniques : [];
-  const saida: TecnicaLote[] = [];
+  const tabela = tabelas.get(tabelaId) ?? {};
+  const codigo = primeiro(tabela.codigo) ?? primeiro(tabela.grupo_tecnica);
+  const nome = primeiro(tabela.nome) ?? primeiro(tabela.grupo_tecnica) ?? codigo;
 
-  for (const item of tecnicas) {
-    if (!item || typeof item !== "object") continue;
-    const t = item as Record<string, unknown>;
-    const tecnicaId = typeof t.technique_id === "string" ? t.technique_id : null;
-    if (!tecnicaId) continue;
+  const posicoes: Array<{
+    codigo: string | null;
+    nome: string | null;
+    largura_cm: number | null;
+    altura_cm: number | null;
+  }> = [];
+  let maxLargura: number | null = null;
+  let maxAltura: number | null = null;
+  let custoMinimo: number | null = null;
+  let prazoMaximo: number | null = null;
 
-    saida.push({
-      gifts_product_id: productId,
-      gifts_technique_id: tecnicaId,
-      tecnica_codigo: typeof t.technique_code === "string" ? t.technique_code : null,
-      tecnica_nome: typeof t.technique_name === "string" ? t.technique_name : null,
-      preco_base: numero(t.base_price),
-      preco_por_cor: numero(t.price_per_color),
-      preco_por_posicao: numero(t.price_per_position),
-      preco_por_unidade: numero(t.price_per_unit),
-      max_cores: numero(t.max_colors),
-      max_area: t.max_print_area ?? null,
-      posicoes_disponiveis: t.available_positions ?? [],
-      prazo_producao_dias: numero(t.production_days),
-      recomendada: t.is_recommended === true,
+  for (const area of areas) {
+    const largura = numero(area.max_width);
+    const altura = numero(area.max_height);
+    const custo = numero(area.unit_cost);
+    const prazo = numero(area.production_days);
+
+    if (largura !== null) maxLargura = maxLargura === null ? largura : Math.max(maxLargura, largura);
+    if (altura !== null) maxAltura = maxAltura === null ? altura : Math.max(maxAltura, altura);
+    if (custo !== null) custoMinimo = custoMinimo === null ? custo : Math.min(custoMinimo, custo);
+    if (prazo !== null) prazoMaximo = prazoMaximo === null ? prazo : Math.max(prazoMaximo, prazo);
+
+    posicoes.push({
+      codigo: primeiro(area.location_code),
+      nome: primeiro(area.location_name),
+      largura_cm: largura,
+      altura_cm: altura,
     });
   }
 
-  return saida;
+  const faixa = faixas.get(tabelaId);
+
+  return {
+    gifts_product_id: productId,
+    gifts_technique_id: tabelaId,
+    tecnica_codigo: codigo,
+    tecnica_nome: nome,
+    preco_base: numero(tabela.preco_minimo_unitario),
+    // `cobra_por_cor` e booleano no Gifts; nao existe preco por cor solto.
+    preco_por_cor: null,
+    preco_por_posicao: custoMinimo,
+    // Preco de referencia da tecnica: primeira faixa de quantidade do Gifts
+    // (`unit_cost` da area nunca e preenchido la).
+    preco_por_unidade: faixa?.precoUnitario ?? custoMinimo,
+    max_cores: numero(tabela.max_cores),
+    max_area: maxLargura !== null || maxAltura !== null
+      ? { largura_cm: maxLargura, altura_cm: maxAltura }
+      : null,
+    posicoes_disponiveis: posicoes,
+    prazo_producao_dias: faixa?.prazoDias ?? prazoMaximo,
+    recomendada: false,
+  };
+}
+
+/** Tabelas oficiais de preco de gravacao (99 linhas), indexadas por id. */
+async function carregarTabelasPreco(
+  gifts: ChamadaGifts,
+): Promise<Map<string, Record<string, unknown>>> {
+  const mapa = new Map<string, Record<string, unknown>>();
+  const { data } = await lerGifts<Record<string, unknown>>(
+    gifts,
+    "tabela_preco_gravacao_oficial",
+    "select=id,codigo,nome,grupo_tecnica,max_cores,cobra_por_cor,preco_minimo_unitario,ativo&order=codigo.asc",
+    0,
+  );
+  for (const linha of data) {
+    if (typeof linha.id === "string") mapa.set(linha.id, linha);
+  }
+  return mapa;
+}
+
+/** Faixas de quantidade (952 linhas): preco/prazo de referencia por tabela. */
+async function carregarFaixasPreco(gifts: ChamadaGifts): Promise<Map<string, FaixaTecnica>> {
+  const mapa = new Map<string, FaixaTecnica>();
+  const porTabela = new Map<string, Record<string, unknown>[]>();
+
+  for (let pagina = 0; pagina < 20; pagina++) {
+    const { data } = await lerGifts<Record<string, unknown>>(
+      gifts,
+      "tabela_preco_gravacao_oficial_faixa",
+      "select=tabela_preco_gravacao_id,quantidade_minima,preco_unitario,prazo_dias&order=quantidade_minima.asc",
+      pagina * PAGINA_GIFTS,
+    );
+    if (data.length === 0) break;
+
+    for (const linha of data) {
+      const id = typeof linha.tabela_preco_gravacao_id === "string"
+        ? linha.tabela_preco_gravacao_id
+        : null;
+      if (!id) continue;
+      const lista = porTabela.get(id) ?? [];
+      lista.push(linha);
+      porTabela.set(id, lista);
+    }
+
+    if (data.length < PAGINA_GIFTS) break;
+  }
+
+  for (const [id, lista] of porTabela) {
+    // Faixa de menor quantidade = preco de referencia da tecnica.
+    const menor = lista.reduce<Record<string, unknown> | null>((melhor, linha) => {
+      const q = numero(linha.quantidade_minima) ?? Number.POSITIVE_INFINITY;
+      const atual = melhor ? numero(melhor.quantidade_minima) ?? Number.POSITIVE_INFINITY : Number.POSITIVE_INFINITY;
+      return q < atual ? linha : melhor;
+    }, null);
+
+    let prazoDias: number | null = null;
+    for (const linha of lista) {
+      const prazo = numero(linha.prazo_dias);
+      if (prazo !== null) prazoDias = prazoDias === null ? prazo : Math.max(prazoDias, prazo);
+    }
+
+    mapa.set(id, {
+      precoUnitario: numero(menor?.preco_unitario),
+      prazoDias,
+    });
+  }
+
+  return mapa;
 }
 
 Deno.serve(async (req) => {
@@ -247,7 +362,7 @@ Deno.serve(async (req) => {
       const { data, total } = await lerGifts<Record<string, unknown>>(
         gifts,
         "products",
-        "select=id,sku,name,description,ncm_code,ncm,images,primary_image_url,tags,active&active=eq.true&order=sku.asc",
+        "select=id,sku,name,description,ncm_code,images,primary_image_url,tags,is_active&is_active=eq.true&order=sku.asc",
         pagina * PAGINA_GIFTS,
       );
       if (total !== null) totalGifts = total;
@@ -268,25 +383,43 @@ Deno.serve(async (req) => {
       descartados,
     });
 
-    // ── Tecnicas de personalizacao ──
-    const tecnicas: TecnicaLote[] = [];
+    // ── Tecnicas: cada area de impressao aponta produto -> tabela oficial ──
+    const tabelas = await carregarTabelasPreco(gifts);
+    const faixasPorTabela = await carregarFaixasPreco(gifts);
+    const areasPorProduto = new Map<string, Map<string, Record<string, unknown>[]>>();
     for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
       const { data } = await lerGifts<Record<string, unknown>>(
         gifts,
-        "v_products_with_techniques",
-        "select=product_id,techniques&order=product_id.asc",
+        "print_area_techniques",
+        "select=product_id,tabela_preco_id,location_code,location_name,max_width,max_height,production_days,unit_cost&is_active=eq.true&order=product_id.asc",
         pagina * PAGINA_GIFTS,
       );
       if (data.length === 0) break;
 
-      for (const bruto of data) {
-        const id = typeof bruto.product_id === "string" ? bruto.product_id : null;
+      for (const area of data) {
+        const id = typeof area.product_id === "string" ? area.product_id : null;
+        const tabelaId = typeof area.tabela_preco_id === "string" ? area.tabela_preco_id : null;
         // so tecnica de produto que entrou no lote: evita gravar orfao.
-        if (!id || !produtos.has(id)) continue;
-        tecnicas.push(...paraTecnica(bruto));
+        if (!id || !tabelaId || !produtos.has(id)) continue;
+        let doProduto = areasPorProduto.get(id);
+        if (!doProduto) {
+          doProduto = new Map();
+          areasPorProduto.set(id, doProduto);
+        }
+        const areas = doProduto.get(tabelaId) ?? [];
+        areas.push(area);
+        doProduto.set(tabelaId, areas);
       }
 
       if (data.length < PAGINA_GIFTS) break;
+    }
+
+    const tecnicas: TecnicaLote[] = [];
+    for (const porTabela of areasPorProduto.values()) {
+      for (const areas of porTabela.values()) {
+        const tecnica = paraTecnica(areas, tabelas, faixasPorTabela);
+        if (tecnica) tecnicas.push(tecnica);
+      }
     }
 
     const lote = [...produtos.values()];

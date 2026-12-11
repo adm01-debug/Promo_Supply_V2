@@ -2,7 +2,7 @@
 --
 -- O dono do catalogo e o Gifts (decisao de 06/12/2026). Esta migration liga a
 -- chamada periodica para `sincronizar-produtos-gifts`, que le `products`,
--- `variants` e `v_products_with_techniques` no Gifts e aplica via
+-- `print_area_techniques` e `tabela_preco_gravacao_oficial` no Gifts e aplica via
 -- `aplicar_espelho_gifts_produtos`.
 --
 -- Segredo: a URL e a chave do Gifts ficam no Vault (`gifts_url`,

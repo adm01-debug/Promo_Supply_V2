@@ -31,7 +31,7 @@ Fonte viva para o usuário final continua sendo o `external-db-bridge` → views
 | `gifts_product_id` | `produtos` | `products.id` no Gifts V4 (NULL = produto avulso criado no Supply) |
 | `gifts_sincronizado_em` | `produtos` | última atualização pela rotina |
 | `origem` | `produtos` | `gifts` = cópia mantida / `manual` = avulso |
-| `gifts_technique_id` | `produto_personalizacoes` | `personalization_techniques.id` no Gifts |
+| `gifts_technique_id` | `produto_personalizacoes` | `tabela_preco_gravacao_oficial.id` no Gifts (a tabela oficial de preco da tecnica) |
 
 ## Quem é dono de quê
 
