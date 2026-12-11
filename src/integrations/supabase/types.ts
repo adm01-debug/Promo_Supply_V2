@@ -4471,6 +4471,71 @@ export type Database = {
           },
         ]
       }
+      produto_personalizacoes: {
+        Row: {
+          area_gravacao_cm2: number | null
+          base_price: number | null
+          created_at: string
+          gifts_technique_id: string | null
+          id: string
+          max_colors: number | null
+          organization_id: string | null
+          posicoes_disponiveis: string[] | null
+          price_per_color: number | null
+          price_per_position: number | null
+          price_per_unit: number | null
+          production_days: number | null
+          produto_id: string
+          tecnica_codigo: string | null
+          tecnica_nome: string | null
+          updated_at: string
+        }
+        Insert: {
+          area_gravacao_cm2?: number | null
+          base_price?: number | null
+          created_at?: string
+          gifts_technique_id?: string | null
+          id?: string
+          max_colors?: number | null
+          organization_id?: string | null
+          posicoes_disponiveis?: string[] | null
+          price_per_color?: number | null
+          price_per_position?: number | null
+          price_per_unit?: number | null
+          production_days?: number | null
+          produto_id: string
+          tecnica_codigo?: string | null
+          tecnica_nome?: string | null
+          updated_at?: string
+        }
+        Update: {
+          area_gravacao_cm2?: number | null
+          base_price?: number | null
+          created_at?: string
+          gifts_technique_id?: string | null
+          id?: string
+          max_colors?: number | null
+          organization_id?: string | null
+          posicoes_disponiveis?: string[] | null
+          price_per_color?: number | null
+          price_per_position?: number | null
+          price_per_unit?: number | null
+          production_days?: number | null
+          produto_id?: string
+          tecnica_codigo?: string | null
+          tecnica_nome?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "produto_personalizacoes_produto_id_fkey"
+            columns: ["produto_id"]
+            isOneToOne: false
+            referencedRelation: "produtos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       produtos: {
         Row: {
           ativo: boolean | null
@@ -8336,6 +8401,20 @@ export type Database = {
           tenant_id: string
           tipo: string
           website: string | null
+        }
+        Relationships: []
+      }
+      v_produtos_ativos: {
+        Row: {
+          gifts_product_id: string | null
+          gifts_sincronizado_em: string | null
+          id: string
+          nome: string | null
+          organization_id: string | null
+          origem: string | null
+          preco_custo: number | null
+          sku: string | null
+          unidade: string | null
         }
         Relationships: []
       }
