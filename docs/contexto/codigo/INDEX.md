@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `44f8e5107efb24852a7c5e60a5a20aeeb1355b35` (2026-12-10T18:46:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0e20d0100d7e9f676ff82a8afb6536702864420` (2026-12-10T20:36:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -435,6 +435,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-10 `d0e20d0` fix(security): limpa do baseline secdef as 23 assinaturas orfas e refaz a prova (#1027)
 - 2026-12-10 `44f8e51` security(db): poe as 2 funcoes do alerta XBZ no baseline secdef e tira authenticated (#1025)
 - 2026-12-10 `77afde8` infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)
 - 2026-12-10 `a928f30` chore(db): sincronizar types.ts com o banco [auto] (#1022)
@@ -449,7 +450,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `a5e63b8` docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)
 - 2026-12-09 `f2a3cfd` docs(auditoria): confirma que CodeQL ja faz re-scan e atualiza Etapa 12 com os 4 alertas atuais (#1017)
 - 2026-12-09 `1ff431f` docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)
-- 2026-12-09 `e1fbf39` docs(agentes): atualiza servicos-externos.md — erp-sync ja sincroniza de verdade (#1013)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

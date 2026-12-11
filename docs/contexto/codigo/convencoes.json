@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(security): limpa do baseline secdef as 23 assinaturas orfas e refaz a prova (#1027)",
    "security(db): poe as 2 funcoes do alerta XBZ no baseline secdef e tira authenticated (#1025)",
    "infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1022)",
-   "docs(pendencias): registra que a alcada DD-135 e parcial por decisao, nao abandonada (#1026)",
-   "fix(sourcing): corrige mojibake em 6 nomes de sourcing_event_lots (#1007)"
+   "docs(pendencias): registra que a alcada DD-135 e parcial por decisao, nao abandonada (#1026)"
   ]
  },
  "pr_template": null,

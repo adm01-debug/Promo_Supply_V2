@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "44f8e5107efb24852a7c5e60a5a20aeeb1355b35",
+  "sha": "d0e20d0100d7e9f676ff82a8afb6536702864420",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 23:31 UTC",
+  "generated_at": "2026-12-10 23:55 UTC",
   "files_total": 2098,
   "code_files": 1914,
-  "code_lines": 302121,
+  "code_lines": 302163,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "75a70961854c8bab",
+ "facts_hash": "b7abc221fa9910f5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39825,7 +39825,7 @@
   {
    "module": "supabase/migrations",
    "files": 489,
-   "lines": 51052,
+   "lines": 51077,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -39917,7 +39917,7 @@
   {
    "module": "supabase/rollbacks",
    "files": 95,
-   "lines": 7570,
+   "lines": 7587,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -152847,7 +152847,7 @@
   },
   "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql": {
    "path": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
-   "lines": 135
+   "lines": 160
   },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
@@ -153361,7 +153361,7 @@
   },
   "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql": {
    "path": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
-   "lines": 58
+   "lines": 75
   },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
@@ -153609,10 +153609,20 @@
   }
  },
  "git": {
-  "sha": "44f8e5107efb24852a7c5e60a5a20aeeb1355b35",
+  "sha": "d0e20d0100d7e9f676ff82a8afb6536702864420",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "d0e20d0",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(security): limpa do baseline secdef as 23 assinaturas orfas e refaz a prova (#1027)",
+    "files": [
+     "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
+     "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
+    ]
+   },
    {
     "sha": "44f8e51",
     "date": "2026-12-10",
@@ -153918,19 +153928,17 @@
      "scripts/ci/check-orfaos-componentes.mjs",
      "scripts/ci/check-orfaos-componentes.unit.mjs"
     ]
-   },
-   {
-    "sha": "9ba2144",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ci): paridade ignora DDL escrita dentro de string literal (#998)",
-    "files": [
-     "scripts/ci/paridade-migrations-banco.mjs",
-     "scripts/ci/paridade-migrations-banco.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
+    2
+   ],
+   [
+    "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
+    2
+   ],
    [
     "docs/pendencias/_indice.md",
     2
@@ -153954,14 +153962,6 @@
    [
     "docs/agentes/deploy.md",
     2
-   ],
-   [
-    "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
-    1
    ],
    [
     ".github/workflows/aplicar-migration-prod.yml",
