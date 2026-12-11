@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 543,
+ "total": 544,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 524
+  "unit": 525
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 52
+   "arquivos": 53
   },
   {
    "padrao": "tests-e2e/",
@@ -4601,6 +4601,13 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/fiscal-orchestrator/index.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/guided-buying-ai/contexto_fornecedores_test.ts",
    "tipo": "unit",
    "linhas": 33,
@@ -5356,7 +5363,6 @@
    "ai-supplier-suggestion",
    "erp-credential-encrypt",
    "external-db-bridge",
-   "fiscal-orchestrator",
    "generate-contract-pdf",
    "health-dashboard",
    "migrate-storage-paths",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0e20d0100d7e9f676ff82a8afb6536702864420` (2026-12-10T20:36:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fc8d48ddfa8b73588843486aa91def90ae06ee96` (2026-12-10T23:37:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1229), SQL (604), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
+- linguagens: TypeScript (1230), SQL (604), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (7), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2097 |
-| arquivos_codigo | 1309 |
-| linhas_codigo | 241559 |
+| arquivos_total | 2098 |
+| arquivos_codigo | 1310 |
+| linhas_codigo | 241611 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 146 |
 | migrations | 489 |
 | cron_jobs | 91 |
-| testes | 543 |
+| testes | 544 |
 | workflows | 16 |
 | scripts | 54 |
 | docs_md | 107 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (223), src/pages (104), src/features (33)
 - hooks: src/hooks (74), src/features (15), src/components (11)
 - servicos_logica: src/lib (46), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (420), outro (60), co-localizado (*.test) (52)
+- testes: co-localizado (__tests__) (420), outro (60), co-localizado (*.test) (53)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -349,20 +349,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - AGENTS.md (67)
-- docs/auditoria-revalidacao-2026-11-29.md (15)
+- docs/auditoria-revalidacao-2026-11-29.md (16)
 - src/pages/admin/alertRunbooks.ts (14)
 - src/integrations/supabase/types.ts (13)
 - docs/pendencias/_indice.md (11)
 - src/pages/cotacao/Cotacao.tsx (11)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
-- bun.lock (9)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
-- docs/qa/baseline-orfaos-componentes.json (8)
+- bun.lock (8)
 - package-lock.json (8)
-- package.json (8)
 - src/components/compras/NovaSolicitacaoModal.tsx (8)
 - src/features/solicitacoes/hooks/useSolicitacoes.ts (8)
+- src/pages/historico/HistoricoProdutosTab.tsx (8)
+- docs/qa/baseline-orfaos-componentes.json (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -435,6 +435,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-10 `fc8d48d` fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)
+- 2026-12-10 `eda4623` fix(docs): aud 29/11 marca etapa-032/033 como implementadas (#1029)
 - 2026-12-10 `d0e20d0` fix(security): limpa do baseline secdef as 23 assinaturas orfas e refaz a prova (#1027)
 - 2026-12-10 `44f8e51` security(db): poe as 2 funcoes do alerta XBZ no baseline secdef e tira authenticated (#1025)
 - 2026-12-10 `77afde8` infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)
@@ -448,8 +450,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `54635b1` fix(db): corrige 2 bugs e agenda 11 cleanups/watchdog nunca ligados (#1020)
 - 2026-12-09 `48af2c1` chore(db): remove 8 tabelas de scaffolding mortas, superadas por mecanismos reais (#1019)
 - 2026-12-09 `a5e63b8` docs: registra que o travamento de conta por anonimo ja foi corrigido (#1018)
-- 2026-12-09 `f2a3cfd` docs(auditoria): confirma que CodeQL ja faz re-scan e atualiza Etapa 12 com os 4 alertas atuais (#1017)
-- 2026-12-09 `1ff431f` docs: cria scripts/inventario/README.md e corrige SUPABASE_ACCESS_TOKEN/banco.json desatualizados (#1015)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

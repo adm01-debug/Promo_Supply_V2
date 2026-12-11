@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d0e20d0100d7e9f676ff82a8afb6536702864420",
+  "sha": "fc8d48ddfa8b73588843486aa91def90ae06ee96",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-10 23:55 UTC",
-  "files_total": 2098,
-  "code_files": 1914,
-  "code_lines": 302163,
+  "generated_at": "2026-12-11 03:18 UTC",
+  "files_total": 2099,
+  "code_files": 1915,
+  "code_lines": 302215,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "b7abc221fa9910f5",
+ "facts_hash": "a2643e7e7ff324d4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,7 +285,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 639,
+   ".ts": 640,
    ".sql": 604,
    ".tsx": 589,
    ".mjs": 74,
@@ -39629,8 +39629,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 163,
-   "lines": 24470,
+   "files": 164,
+   "lines": 24522,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -88144,6 +88144,18 @@
    {
     "file": "supabase/functions/escalate-solicitacao/recipients.test.ts",
     "name": "acao em approval_history respeita o CHECK do banco"
+   },
+   {
+    "file": "supabase/functions/fiscal-orchestrator/index.test.ts",
+    "name": "success da resposta acompanha o despacho, nao e literal true"
+   },
+   {
+    "file": "supabase/functions/fiscal-orchestrator/index.test.ts",
+    "name": "mensagem de falha nao promete reprocessamento automatico"
+   },
+   {
+    "file": "supabase/functions/fiscal-orchestrator/index.test.ts",
+    "name": "o status gravado do evento continua sent/failed"
    },
    {
     "file": "supabase/functions/process-invoice-idp/extraction.test.ts",
@@ -147650,9 +147662,23 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/fiscal-orchestrator/index.test.ts": {
+   "path": "supabase/functions/fiscal-orchestrator/index.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "rule_comments": [
+    "mensagem de falha nao pode prometer reprocessamento automatico."
+   ],
+   "doc": "EDG-07 (parte 2): a resposta do fiscal-orchestrator dizia `success: true` e `\"agendado para reprocessamento\"` mesmo quando o despacho a SEFAZ falhava (`dispatched === false`, evento gravado como `failed`). Nada no repositorio reprocessa `fiscal_events.status = 'failed'`: nao existe cron, edge nem ch …",
+   "tests": [
+    "success da resposta acompanha o despacho, nao e literal true",
+    "mensagem de falha nao promete reprocessamento automatico",
+    "o status gravado do evento continua sent/failed"
+   ]
+  },
   "supabase/functions/fiscal-orchestrator/index.ts": {
    "path": "supabase/functions/fiscal-orchestrator/index.ts",
-   "lines": 177,
+   "lines": 181,
    "tables": [
     {
      "table": "fiscal_events",
@@ -153609,10 +153635,29 @@
   }
  },
  "git": {
-  "sha": "d0e20d0100d7e9f676ff82a8afb6536702864420",
+  "sha": "fc8d48ddfa8b73588843486aa91def90ae06ee96",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "fc8d48d",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)",
+    "files": [
+     "supabase/functions/fiscal-orchestrator/index.test.ts",
+     "supabase/functions/fiscal-orchestrator/index.ts"
+    ]
+   },
+   {
+    "sha": "eda4623",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(docs): aud 29/11 marca etapa-032/033 como implementadas (#1029)",
+    "files": [
+     "docs/auditoria-revalidacao-2026-11-29.md"
+    ]
+   },
    {
     "sha": "d0e20d0",
     "date": "2026-12-10",
@@ -153897,37 +153942,6 @@
     "files": [
      "docs/pendencias/branches-auditadas-2026-12-09.md"
     ]
-   },
-   {
-    "sha": "70689f7",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore: resgata trabalho parcial de ~12 branches (contagem de migrations, guardas de CI e lockfiles) (#997)",
-    "files": [
-     "AGENTS.md",
-     "bun.lock",
-     "package-lock.json",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/ci/README.md",
-     "scripts/ci/agents-docs-baseline.unit.mjs",
-     "scripts/ci/check-agents-md-integrity.mjs",
-     "scripts/ci/check-lockfiles-sync.unit.mjs",
-     "scripts/ci/contagens-repo.mjs",
-     "scripts/ci/contagens-repo.unit.mjs"
-    ]
-   },
-   {
-    "sha": "4bc2a60",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guard de orfao deixa de contar arquivo de teste como importador (#999)",
-    "files": [
-     "docs/qa/baseline-orfaos-componentes.json",
-     "docs/qa/orfaos-classificacao.md",
-     "scripts/ci/check-orfaos-componentes.mjs",
-     "scripts/ci/check-orfaos-componentes.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -153952,16 +153966,24 @@
     2
    ],
    [
-    "scripts/ci/README.md",
-    2
-   ],
-   [
     "docs/agentes/servicos-externos.md",
     2
    ],
    [
     "docs/agentes/deploy.md",
     2
+   ],
+   [
+    "supabase/functions/fiscal-orchestrator/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/fiscal-orchestrator/index.ts",
+    1
+   ],
+   [
+    "docs/auditoria-revalidacao-2026-11-29.md",
+    1
    ],
    [
     ".github/workflows/aplicar-migration-prod.yml",
@@ -154001,14 +154023,6 @@
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    1
-   ],
-   [
-    "supabase/functions/xbz-sync-pedidos/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
     1
    ]
   ]

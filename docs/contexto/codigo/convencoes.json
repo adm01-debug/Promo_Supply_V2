@@ -25,7 +25,7 @@
   "testes": [
    "co-localizado (__tests__) (420)",
    "outro (60)",
-   "co-localizado (*.test) (52)"
+   "co-localizado (*.test) (53)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)",
+   "fix(docs): aud 29/11 marca etapa-032/033 como implementadas (#1029)",
    "fix(security): limpa do baseline secdef as 23 assinaturas orfas e refaz a prova (#1027)",
    "security(db): poe as 2 funcoes do alerta XBZ no baseline secdef e tira authenticated (#1025)",
-   "infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#1022)",
-   "docs(pendencias): registra que a alcada DD-135 e parcial por decisao, nao abandonada (#1026)"
+   "infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)"
   ]
  },
  "pr_template": null,

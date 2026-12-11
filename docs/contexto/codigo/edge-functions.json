@@ -683,7 +683,7 @@
    "nome": "fiscal-orchestrator",
    "entrada": "supabase/functions/fiscal-orchestrator/index.ts",
    "arquivos": 1,
-   "linhas": 177,
+   "linhas": 181,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -716,7 +716,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "generate-contract-pdf",
