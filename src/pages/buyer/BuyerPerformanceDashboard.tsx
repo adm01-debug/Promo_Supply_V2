@@ -44,6 +44,26 @@ import {
 } from "./buyerDashboardHelpers";
 import { formatCurrency, formatCurrencyCompact } from "@/lib/utils";
 
+const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ color?: string; name?: string; value?: number }>; label?: string }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
+        <p className="font-medium text-foreground">{label}</p>
+        {payload.map((entry, index) => (
+          <p key={`${entry.name ?? 'series'}-${index}`} className="text-sm" style={{ color: entry.color }}>
+            {entry.name}: {entry.name?.includes('Economia')
+              ? formatCurrency(entry.value || 0)
+              : entry.name?.includes('Desconto')
+                ? `${entry.value}%`
+                : entry.value}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
 const BuyerPerformanceDashboard = () => {
   const [periodo, setPeriodo] = useState("6m");
   const [compareMode, setCompareMode] = useState(false);
@@ -134,26 +154,6 @@ const BuyerPerformanceDashboard = () => {
     [`${buyer.nome} Economia`]: item.economia,
     [`${compareBuyer.nome} Economia`]: compareBuyer.historico[index]?.economia || 0,
   })) : [];
-
-  const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ color?: string; name?: string; value?: number }>; label?: string }) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
-          <p className="font-medium text-foreground">{label}</p>
-          {payload.map((entry, index) => (
-            <p key={`${entry.name ?? 'series'}-${index}`} className="text-sm" style={{ color: entry.color }}>
-              {entry.name}: {entry.name?.includes('Economia')
-                ? formatCurrency(entry.value || 0)
-                : entry.name?.includes('Desconto')
-                  ? `${entry.value}%`
-                  : entry.value}
-            </p>
-          ))}
-        </div>
-      );
-    }
-    return null;
-  };
 
   return (
     

@@ -38,10 +38,6 @@ export default function ComplianceDashboard() {
   const [loading, setLoading] = useState(true);
   const [sortBy, setSortBy] = useState<string>("penalties");
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
   const fetchData = async () => {
     try {
       const [compRes, rulesRes] = await Promise.all([
@@ -57,6 +53,10 @@ export default function ComplianceDashboard() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   const sortedData = sortComplianceData(data, sortBy);
   const { infractors, compliant, totalPenaltyValue, avgOnTimeRate } = computeComplianceKPIs(data);

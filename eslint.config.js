@@ -67,5 +67,19 @@ export default tseslint.config(
       "@typescript-eslint/no-require-imports": "off",
       "no-case-declarations": "off"
     },
+  },
+  {
+    // Regras do React Compiler (purity/immutability/etc.) analisam semantica de
+    // render de componente; nao se aplicam a mocks/fixtures mutados em testes.
+    files: ["**/__tests__/**", "**/*.test.{ts,tsx}"],
+    rules: {
+      "react-hooks/purity": "off",
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/static-components": "off",
+      "react-hooks/immutability": "off",
+      "react-hooks/preserve-manual-memoization": "off",
+      "react-hooks/use-memo": "off",
+      "react-hooks/refs": "off",
+    },
   }
 );

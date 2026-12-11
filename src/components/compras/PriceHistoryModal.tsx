@@ -32,6 +32,20 @@ interface PriceHistoryModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
+const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ name: string; value: number; color: string }>; label?: string }) => {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="bg-popover border border-border rounded-lg p-3 shadow-lg text-sm">
+      <p className="font-medium text-foreground mb-1">{label}</p>
+      {payload.map((entry, i) => (
+        <p key={i} style={{ color: entry.color }} className="text-xs">
+          {entry.name}: {formatBRL(entry.value)}
+        </p>
+      ))}
+    </div>
+  );
+};
+
 export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps) {
   const { organizationId } = useAuth();
   const [selectedFornecedor, setSelectedFornecedor] = useState<string>("all");
@@ -90,20 +104,6 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
 
   const { trend, monthlyEvolution, supplierComparison, supplierMonthlyLines, supplierNames, solicitacoesWithCotacoes } =
     usePriceHistoryAnalysis(cotacoes, filtered, fornecedorMap, solicitacaoMap, selectedSolicitacao);
-
-  const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ name: string; value: number; color: string }>; label?: string }) => {
-    if (!active || !payload?.length) return null;
-    return (
-      <div className="bg-popover border border-border rounded-lg p-3 shadow-lg text-sm">
-        <p className="font-medium text-foreground mb-1">{label}</p>
-        {payload.map((entry, i) => (
-          <p key={i} style={{ color: entry.color }} className="text-xs">
-            {entry.name}: {formatBRL(entry.value)}
-          </p>
-        ))}
-      </div>
-    );
-  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
