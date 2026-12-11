@@ -42,7 +42,8 @@ export interface AuthContextType {
   ) => Promise<{ error: Error | null; mfaPendente: boolean }>;
   /** @deprecated Autocadastro desabilitado — contas são criadas pelo administrador. */
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: Error | null }>;
-  signOut: () => Promise<void>;
+  /** origem vira metadata do evento de segurança (ui, idle-timeout, ...). */
+  signOut: (origem?: string) => Promise<void>;
   /** Rele o AAL da sessao atual (usado apos verificar o codigo do segundo fator). */
   revalidarMfa: () => Promise<void>;
   /** Troca a empresa em foco (null = visão consolidada de todas). */

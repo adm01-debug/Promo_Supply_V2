@@ -5,6 +5,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 import { useMFA } from '@/hooks/useMFA';
 import { toast } from '@/lib/feedbackToast';
+import { registrarEventoSeguranca } from '@/lib/eventosSeguranca';
 
 /** Tentativas antes de derrubar a sessao aal1 e voltar para email/senha. */
 const MAX_TENTATIVAS = 3;
@@ -49,6 +50,9 @@ export const MfaDesafio = ({ onVerificado, onCancelar }: MfaDesafioProps) => {
 
     try {
       await verifyMFA.mutateAsync(codigo);
+      // secao-03:3.11: o login so termina aqui para quem tem TOTP; origem
+      // distingue o segundo fator do login direto por senha.
+      void registrarEventoSeguranca('login', 'mfa');
       await onVerificado();
     } catch (erroVerificacao) {
       // Fix MFA: o portao liga com QUALQUER fator verificado no AAL, mas esta

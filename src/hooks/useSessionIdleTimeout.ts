@@ -24,7 +24,7 @@ export function useSessionIdleTimeout(timeoutMs = IDLE_TIMEOUT_MS) {
       duration: 5000,
     });
     try {
-      await signOut();
+      await signOut('idle-timeout');
     } catch (error: unknown) {
       // Best-effort: ignore so the timer never throws unhandled
     }

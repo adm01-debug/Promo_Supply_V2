@@ -9,6 +9,7 @@ import { UserProfileSchema, type UserProfile, type Tenant } from '../schemas/aut
 import { AuthContext } from './AuthContext';
 import { getStorageTenantId } from '@/lib/storageFiles';
 import { sessaoExigeSegundoFator } from '@/lib/mfaSessao';
+import { registrarEventoSeguranca } from '@/lib/eventosSeguranca';
 import { limparCachesPrivados } from '../limparCachesPrivados';
 
 /** Id da linha em `active_sessions` que representa este navegador (lido pelo painel de Seguranca). */
@@ -407,10 +408,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   // Implementacao em ../limparCachesPrivados (modulo proprio: o mesmo codigo e
   // usado pelas saidas involuntarias, dentro do useEffect acima).
   const clearSwCaches = useCallback(() => limparCachesPrivados().then(() => undefined), []);
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(async (origem = 'ui') => {
     logoutVoluntarioRef.current = true;
     const userId = user?.id;
     logger.info('Signing out', { userId });
+    // secao-03:3.11: precisa ser ANTES do auth.signOut() — depois dele nao ha JWT
+    // e a edge responderia 401. Mesma razao de unregisterActiveSession abaixo.
+    await registrarEventoSeguranca('logout', origem);
     // CRIT-C1/C8: invalidate any in-flight fetchUserData BEFORE clearing state
     // so a late-arriving Promise cannot restore the outgoing user's profile/role.
     fetchGenerationRef.current += 1;

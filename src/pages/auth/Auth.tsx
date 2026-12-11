@@ -34,6 +34,7 @@ const novaSenhaSchema = z.object({
 
 import { AuthBackground, AuthBrandingPanel } from './AuthBranding';
 import { MfaDesafio } from './MfaDesafio';
+import { registrarEventoSeguranca } from '@/lib/eventosSeguranca';
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -223,6 +224,10 @@ const Auth = () => {
         toast.info('Confirme o código do seu app autenticador para concluir o acesso.');
         return;
       }
+      // secao-03:3.11: este e o unico ponto de login bem-sucedido do app (quem tem
+      // MFA registra no MfaDesafio ao concluir o codigo). `void`: auditoria nunca
+      // atrasa a navegacao do usuario.
+      void registrarEventoSeguranca('login', 'auth');
       toast.success('Login realizado com sucesso!');
       navigate(destinoPosLogin, { replace: true });
     }
