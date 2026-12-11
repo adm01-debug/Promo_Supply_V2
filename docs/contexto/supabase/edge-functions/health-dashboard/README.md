@@ -4,7 +4,7 @@
 |---|---|
 | nome | health-dashboard |
 | status | ACTIVE |
-| versão | 28 |
+| versão | 29 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/health-dashboard/index.ts |
 | import_map |  |

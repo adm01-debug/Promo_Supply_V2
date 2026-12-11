@@ -4,7 +4,7 @@
 |---|---|
 | nome | check-expiry-alerts |
 | status | ACTIVE |
-| versão | 42 |
+| versão | 43 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-expiry-alerts/index.ts |
 | import_map |  |

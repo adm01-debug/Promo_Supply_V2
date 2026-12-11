@@ -55,6 +55,7 @@
 | public.licitacoes | licitacoes_organization_id_fkey | organization_id | RESTRICT |
 | public.pagamentos | pagamentos_organization_id_fkey | organization_id | RESTRICT |
 | public.pedidos | pedidos_organization_id_fkey | organization_id | RESTRICT |
+| public.produto_personalizacoes | produto_personalizacoes_organization_id_fkey | organization_id | CASCADE |
 | public.produtos | produtos_organization_id_fkey | organization_id | RESTRICT |
 | public.profiles | profiles_current_organization_id_fkey | current_organization_id | RESTRICT |
 | public.solicitacoes | solicitacoes_organization_id_fkey | organization_id | RESTRICT |

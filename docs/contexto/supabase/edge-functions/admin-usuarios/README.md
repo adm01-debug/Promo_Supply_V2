@@ -4,7 +4,7 @@
 |---|---|
 | nome | admin-usuarios |
 | status | ACTIVE |
-| versão | 2 |
+| versão | 3 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/admin-usuarios/index.ts |
 | import_map |  |

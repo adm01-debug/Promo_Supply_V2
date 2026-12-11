@@ -10,6 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.v_produtos_ativos |
 
 
 ## Colunas
@@ -41,6 +42,9 @@
 | 23 | `tipo_produto` | `tipo_produto_enum` | sim | `'fabricado'::tipo_produto_enum` |  |  |
 | 24 | `lead_time_dias` | `integer` | sim | `0` |  |  |
 | 25 | `localizacao_coleta` | `text` | sim |  |  |  |
+| 26 | `gifts_product_id` | `uuid` | sim |  |  | products.id no Promo Gifts V4. Preenchido pela rotina de espelho; NULL = produto avulso criado no Supply. |
+| 27 | `gifts_sincronizado_em` | `timestamp with time zone` | sim |  |  |  |
+| 28 | `origem` | `text` | não | `'manual'::text` |  | gifts = copia mantida pela rotina; manual = produto avulso criado no Supply. |
 
 
 ## Constraints
@@ -50,6 +54,7 @@
 | produtos_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | produtos_fornecedor_preferencial_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_preferencial_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | produtos_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| produtos_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['gifts'::text, 'manual'::text]))` |  |  | sim |
 | produtos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | produtos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
@@ -62,6 +67,7 @@
 | public.estoque | estoque_produto_id_fkey | produto_id | CASCADE |
 | public.pedido_itens | pedido_itens_produto_id_fkey | produto_id | RESTRICT |
 | public.produto_fornecedores | produto_fornecedores_produto_id_fkey | produto_id | CASCADE |
+| public.produto_personalizacoes | produto_personalizacoes_produto_id_fkey | produto_id | CASCADE |
 | public.repurchase_suggestions | repurchase_suggestions_produto_id_fkey | produto_id | RESTRICT |
 | public.solicitacoes | solicitacoes_produto_id_fkey | produto_id | SET NULL |
 
@@ -76,6 +82,7 @@
 | idx_produtos_org_ativo_nome | btree | organization_id, ativo, nome | não | sim |  | `CREATE INDEX idx_produtos_org_ativo_nome ON public.produtos USING btree (organization_id, ativo, nome)` |
 | idx_produtos_unspsc | btree | codigo_unspsc | não | sim |  | `CREATE INDEX idx_produtos_unspsc ON public.produtos USING btree (codigo_unspsc)` |
 | produtos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX produtos_pkey ON public.produtos USING btree (id)` |
+| uq_produtos_organization_gifts | btree | organization_id, gifts_product_id | sim | sim | `(gifts_product_id IS NOT NULL)` | `CREATE UNIQUE INDEX uq_produtos_organization_gifts ON public.produtos USING btree (organization_id, gifts_product_id) WHERE (gifts_product_id IS NOT NULL)` |
 | uq_produtos_tenant_codigo | btree | tenant_id, codigo | sim | sim |  | `CREATE UNIQUE INDEX uq_produtos_tenant_codigo ON public.produtos USING btree (tenant_id, codigo)` |
 
 

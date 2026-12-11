@@ -72,6 +72,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.comprovantes_fornecedor | comprovantes_fornecedor_pagamento_id_fkey | pagamento_id | NO ACTION |
 | public.contract_penalties | contract_penalties_pagamento_id_fkey | pagamento_id | RESTRICT |
 | public.creditos_fornecedor | creditos_fornecedor_utilizado_em_pagamento_id_fkey | utilizado_em_pagamento_id | SET NULL |
 | public.payment_history | payment_history_pagamento_id_fkey | pagamento_id | RESTRICT |

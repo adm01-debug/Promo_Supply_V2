@@ -1,6 +1,34 @@
 # Views
 
 
+## public.evento_fila_saude (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.evento_destinos, public.evento_publicacao_falha, public.outbox, public.outbox_entregas |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT d.nome AS destino,
+    d.ativo,
+    count(*) FILTER (WHERE e.status = 'pendente'::text) AS pendentes,
+    count(*) FILTER (WHERE (e.status = ANY (ARRAY['erro'::text, 'enviando'::text])) AND e.ultimo_erro IS NOT NULL) AS com_erro,
+    count(*) FILTER (WHERE e.status = 'morto'::text) AS mortos,
+    ( SELECT count(*) AS count
+           FROM evento_publicacao_falha f
+          WHERE f.motivo = 'sem_destino'::text) AS sem_destino,
+    COALESCE(round(EXTRACT(epoch FROM now() - min(o.ocorrido_em) FILTER (WHERE e.status = ANY (ARRAY['pendente'::text, 'erro'::text, 'enviando'::text]))) / 60.0, 2), 0::numeric) AS idade_minutos
+   FROM evento_destinos d
+     LEFT JOIN outbox_entregas e ON e.destino = d.nome
+     LEFT JOIN outbox o ON o.evento_id = e.evento_id
+  GROUP BY d.nome, d.ativo;
+```
+
 ## public.mv_dashboard_kpis (materialized)
 
 | campo | valor |
@@ -62,6 +90,86 @@ SELECT f.id AS fornecedor_id,
             COALESCE(sum(sb.value_percent), 0::numeric) AS total_bonus_value
            FROM supplier_bonifications sb
           WHERE sb.fornecedor_id = f.id) sb_agg ON true;
+```
+
+## public.v_fornecedores_ativos (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.fornecedores |
+| populada | n/a |
+| comentário | Fornecedores ativos para seletores: espelhados do Singu + avulsos sem CNPJ. |
+
+
+```sql
+SELECT id,
+    codigo,
+    razao_social,
+    nome_fantasia,
+    cnpj,
+    email,
+    telefone,
+    endereco,
+    cidade,
+    estado,
+    cep,
+    website,
+    segmento,
+    tipo,
+    avaliacao,
+    prazo_medio_entrega,
+    origem,
+    singu_company_id,
+    singu_sincronizado_em,
+    organization_id,
+    tenant_id
+   FROM fornecedores f
+  WHERE status = 'ativo'::text;
+```
+
+## public.v_produtos_ativos (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.categorias, public.produtos |
+| populada | n/a |
+| comentário | Produtos ativos com nome da categoria. Base dos seletores de compra. |
+
+
+```sql
+SELECT p.id,
+    p.organization_id,
+    p.codigo,
+    p.nome,
+    p.descricao,
+    p.unidade,
+    p.categoria_id,
+    c.nome AS categoria_nome,
+    p.preco_medio,
+    p.preco_referencia,
+    p.ultimo_preco,
+    p.estoque_minimo,
+    p.codigo_unspsc,
+    p.codigo_cnae,
+    p.codigo_ncm,
+    p.imagem_url,
+    p.tags,
+    p.fornecedor_preferencial_id,
+    p.ativo,
+    p.gifts_product_id,
+    p.origem,
+    p.gifts_sincronizado_em,
+    p.created_at,
+    p.updated_at
+   FROM produtos p
+     LEFT JOIN categorias c ON c.id = p.categoria_id
+  WHERE p.ativo IS DISTINCT FROM false;
 ```
 
 ## public.v_system_health_overview (view)

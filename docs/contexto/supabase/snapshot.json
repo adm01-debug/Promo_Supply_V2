@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -301,7 +301,7 @@
         "status": "ACTIVE",
         "updated_at": 1796633451695,
         "verify_jwt": true,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1785935820451,
@@ -313,7 +313,7 @@
         "status": "ACTIVE",
         "updated_at": 1796735065893,
         "verify_jwt": true,
-        "version": 51
+        "version": 52
       },
       {
         "created_at": 1785935824160,
@@ -325,7 +325,7 @@
         "status": "ACTIVE",
         "updated_at": 1796735068744,
         "verify_jwt": true,
-        "version": 51
+        "version": 52
       },
       {
         "created_at": 1785935827299,
@@ -337,7 +337,7 @@
         "status": "ACTIVE",
         "updated_at": 1796633140860,
         "verify_jwt": true,
-        "version": 41
+        "version": 42
       },
       {
         "created_at": 1785935830982,
@@ -349,7 +349,7 @@
         "status": "ACTIVE",
         "updated_at": 1796735073106,
         "verify_jwt": true,
-        "version": 52
+        "version": 53
       },
       {
         "created_at": 1785935866015,
@@ -361,7 +361,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636279459,
         "verify_jwt": true,
-        "version": 40
+        "version": 41
       },
       {
         "created_at": 1785935869432,
@@ -373,7 +373,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636281762,
         "verify_jwt": true,
-        "version": 44
+        "version": 45
       },
       {
         "created_at": 1785935872814,
@@ -385,7 +385,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636284130,
         "verify_jwt": true,
-        "version": 44
+        "version": 45
       },
       {
         "created_at": 1785935876556,
@@ -397,7 +397,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636286635,
         "verify_jwt": true,
-        "version": 42
+        "version": 43
       },
       {
         "created_at": 1785935879464,
@@ -409,7 +409,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636289046,
         "verify_jwt": true,
-        "version": 44
+        "version": 45
       },
       {
         "created_at": 1796537212513,
@@ -421,7 +421,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636291331,
         "verify_jwt": true,
-        "version": 5
+        "version": 6
       },
       {
         "created_at": 1785935910356,
@@ -431,9 +431,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1796850419694,
+        "updated_at": 1797001485097,
         "verify_jwt": false,
-        "version": 92
+        "version": 94
       },
       {
         "created_at": 1795210713630,
@@ -445,7 +445,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605969385,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785935841869,
@@ -457,7 +457,7 @@
         "status": "ACTIVE",
         "updated_at": 1796735090940,
         "verify_jwt": true,
-        "version": 49
+        "version": 50
       },
       {
         "created_at": 1795374141517,
@@ -469,7 +469,19 @@
         "status": "ACTIVE",
         "updated_at": 1796636300141,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
+      },
+      {
+        "created_at": 1796985734540,
+        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "eventos-inbox",
+        "slug": "eventos-inbox",
+        "status": "ACTIVE",
+        "updated_at": 1796986251940,
+        "verify_jwt": false,
+        "version": 4
       },
       {
         "created_at": 1785935927495,
@@ -481,7 +493,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605977620,
         "verify_jwt": true,
-        "version": 40
+        "version": 41
       },
       {
         "created_at": 1785935838150,
@@ -493,7 +505,7 @@
         "status": "ACTIVE",
         "updated_at": 1796957663341,
         "verify_jwt": true,
-        "version": 51
+        "version": 52
       },
       {
         "created_at": 1785935858385,
@@ -505,7 +517,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605984332,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1785935862710,
@@ -517,7 +529,7 @@
         "status": "ACTIVE",
         "updated_at": 1796735101841,
         "verify_jwt": true,
-        "version": 53
+        "version": 54
       },
       {
         "created_at": 1794580652434,
@@ -529,7 +541,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605990803,
         "verify_jwt": true,
-        "version": 28
+        "version": 29
       },
       {
         "created_at": 1794580655103,
@@ -541,7 +553,7 @@
         "status": "ACTIVE",
         "updated_at": 1796633171701,
         "verify_jwt": true,
-        "version": 40
+        "version": 41
       },
       {
         "created_at": 1785935923731,
@@ -553,7 +565,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605996091,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1785935855305,
@@ -565,7 +577,7 @@
         "status": "ACTIVE",
         "updated_at": 1796605998829,
         "verify_jwt": true,
-        "version": 41
+        "version": 42
       },
       {
         "created_at": 1785935883056,
@@ -577,7 +589,7 @@
         "status": "ACTIVE",
         "updated_at": 1796735111782,
         "verify_jwt": false,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1795183975258,
@@ -589,7 +601,7 @@
         "status": "ACTIVE",
         "updated_at": 1796735114402,
         "verify_jwt": true,
-        "version": 40
+        "version": 41
       },
       {
         "created_at": 1795005314879,
@@ -601,7 +613,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606007111,
         "verify_jwt": true,
-        "version": 31
+        "version": 32
       },
       {
         "created_at": 1785935851193,
@@ -611,9 +623,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1796850419694,
+        "updated_at": 1797001485097,
         "verify_jwt": false,
-        "version": 82
+        "version": 84
       },
       {
         "created_at": 1785935848102,
@@ -625,7 +637,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606012457,
         "verify_jwt": true,
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1795462093958,
@@ -637,7 +649,7 @@
         "status": "ACTIVE",
         "updated_at": 1796850419694,
         "verify_jwt": false,
-        "version": 60
+        "version": 61
       },
       {
         "created_at": 1785935914012,
@@ -649,7 +661,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606018086,
         "verify_jwt": false,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935900512,
@@ -661,7 +673,7 @@
         "status": "ACTIVE",
         "updated_at": 1796850419694,
         "verify_jwt": false,
-        "version": 89
+        "version": 90
       },
       {
         "created_at": 1796961668003,
@@ -673,7 +685,7 @@
         "status": "ACTIVE",
         "updated_at": 1796961930025,
         "verify_jwt": true,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1785935903898,
@@ -685,7 +697,31 @@
         "status": "ACTIVE",
         "updated_at": 1796735131292,
         "verify_jwt": true,
-        "version": 50
+        "version": 51
+      },
+      {
+        "created_at": 1797010584152,
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "sincronizar-cadastros-singu",
+        "slug": "sincronizar-cadastros-singu",
+        "status": "ACTIVE",
+        "updated_at": 1797010584152,
+        "verify_jwt": false,
+        "version": 2
+      },
+      {
+        "created_at": 1797026436469,
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "sincronizar-produtos-gifts",
+        "slug": "sincronizar-produtos-gifts",
+        "status": "ACTIVE",
+        "updated_at": 1797029785786,
+        "verify_jwt": false,
+        "version": 3
       },
       {
         "created_at": 1794580657952,
@@ -695,9 +731,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1796850419694,
+        "updated_at": 1797001485097,
         "verify_jwt": false,
-        "version": 82
+        "version": 84
       },
       {
         "created_at": 1785935930982,
@@ -709,7 +745,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606029150,
         "verify_jwt": true,
-        "version": 40
+        "version": 41
       },
       {
         "created_at": 1785935919139,
@@ -721,7 +757,7 @@
         "status": "ACTIVE",
         "updated_at": 1796735138743,
         "verify_jwt": false,
-        "version": 48
+        "version": 49
       },
       {
         "created_at": 1785935906684,
@@ -733,7 +769,7 @@
         "status": "ACTIVE",
         "updated_at": 1796743798091,
         "verify_jwt": false,
-        "version": 50
+        "version": 51
       },
       {
         "created_at": 1785935896372,
@@ -743,9 +779,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1796850419694,
+        "updated_at": 1797001485097,
         "verify_jwt": false,
-        "version": 78
+        "version": 80
       },
       {
         "created_at": 1785935893295,
@@ -757,7 +793,7 @@
         "status": "ACTIVE",
         "updated_at": 1796606040183,
         "verify_jwt": true,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1785935886703,
@@ -769,7 +805,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636350665,
         "verify_jwt": true,
-        "version": 40
+        "version": 41
       },
       {
         "created_at": 1785935890032,
@@ -781,7 +817,7 @@
         "status": "ACTIVE",
         "updated_at": 1796636353016,
         "verify_jwt": true,
-        "version": 40
+        "version": 41
       },
       {
         "created_at": 1785935834498,
@@ -793,7 +829,7 @@
         "status": "ACTIVE",
         "updated_at": 1796735152215,
         "verify_jwt": true,
-        "version": 52
+        "version": 53
       },
       {
         "created_at": 1794580660511,
@@ -805,7 +841,7 @@
         "status": "ACTIVE",
         "updated_at": 1796862398830,
         "verify_jwt": true,
-        "version": 50
+        "version": 51
       },
       {
         "created_at": 1794580663042,
@@ -817,7 +853,7 @@
         "status": "ACTIVE",
         "updated_at": 1796868692711,
         "verify_jwt": true,
-        "version": 51
+        "version": 52
       }
     ],
     "enabled": true,
@@ -874,11 +910,15 @@
       "CRON_SECRET",
       "EXTERNAL_DB_KEY",
       "EXTERNAL_DB_URL",
+      "GIFTS_SERVICE_KEY",
+      "GIFTS_SUPABASE_URL",
       "OPENROUTER_API_KEY",
       "PROMO_CHAMPIONS_WEBHOOK_SECRET",
       "PROMO_DESIGN_WEBHOOK_SECRET",
       "PSV2_ENCRYPTION_KEY",
       "SCIM_BEARER_TOKEN",
+      "SINGU_SERVICE_KEY",
+      "SINGU_SUPABASE_URL",
       "SPOT_API_ACCESS_KEY",
       "SPOT_CRON_KEY",
       "SPOT_PASSWORD",
@@ -890,6 +930,7 @@
       "SUPABASE_SECRET_KEYS",
       "SUPABASE_SERVICE_ROLE_KEY",
       "SUPABASE_URL",
+      "SYNC_CRON_KEY",
       "VAPID_PRIVATE_KEY",
       "VAPID_PUBLIC_KEY",
       "XBZ_ENCRYPTION_KEY"
@@ -3693,6 +3734,383 @@
         "position": 12,
         "schema": "public",
         "table": "checkpoint_snapshots",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedido_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pagamento_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fornecedor_id",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_idempotencia",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "parcela",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "smallint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "total_parcelas",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "smallint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "numeric(14,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_solicitado",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "numeric(14,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_pagamento",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "meio",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pago_em",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "finance_conta_pagar_id",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "finance_transferencia_id",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "'comprovantes'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_bucket",
+        "nullable": false,
+        "position": 17,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_caminho",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_mime",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_bytes",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_sha256",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_baixado_em",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_erro",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'aguardando_arquivo'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "envio_status",
+        "nullable": false,
+        "position": 24,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "enviado_em",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "enviado_por",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "envio_canal",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 28,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 29,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
         "type": "timestamp with time zone"
       },
       {
@@ -7519,6 +7937,396 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "url",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipos",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "segredo_env",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'ativa'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_chave",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "7",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "max_tentativas",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "destino",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pendentes",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "com_erro",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mortos",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sem_destino",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "idade_minutos",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "evento_fila_saude",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ocorrido_em",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ids",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recebido_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "processado_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "nextval('evento_publicacao_falha_id_seq'::regclass)",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_negocio",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -8790,6 +9598,45 @@
         "schema": "public",
         "table": "fornecedores",
         "type": "uuid"
+      },
+      {
+        "comment": "companies.id no Singu V2. Preenchido pela rotina de espelho; NULL = fornecedor avulso, sem cadastro no Singu.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_company_id",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_sincronizado_em",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "singu = copia mantida pela rotina; manual = fornecedor avulso criado no Supply.",
+        "default": "'manual'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 31,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "text"
       },
       {
         "comment": null,
@@ -11046,6 +11893,214 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "evento_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "outbox",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "outbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "versao",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "outbox",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "outbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ocorrido_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "outbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ids",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "outbox",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "outbox",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_unica",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "outbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "destino",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'pendente'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tentativas",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "proxima_tentativa_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reservado_em",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_erro",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "entregue_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "id",
         "nullable": false,
         "position": 1,
@@ -12315,6 +13370,32 @@
         "type": "character(3)"
       },
       {
+        "comment": "RB-013/B5: de quando conta o prazo de producao. Aceite do fornecedor; se a OC foi paga antes (entrada confirmada pelo Finance), a confirmacao do pagamento. O primeiro marco vale: quem grava use COALESCE.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "producao_inicio_em",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "RB-013/B5: aceite_fornecedor | pagamento_confirmado.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "producao_inicio_origem",
+        "nullable": true,
+        "position": 28,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -12727,6 +13808,240 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "produto_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gifts_technique_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tecnica_codigo",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tecnica_nome",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "preco_base",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "preco_por_cor",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "preco_por_posicao",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "preco_por_unidade",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "max_cores",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "max_area",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "posicoes_disponiveis",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_producao_dias",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recomendada",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sincronizado_em",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 17,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 18,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "produtos",
         "type": "uuid"
       },
@@ -13038,6 +14353,45 @@
         "name": "localizacao_coleta",
         "nullable": true,
         "position": 25,
+        "schema": "public",
+        "table": "produtos",
+        "type": "text"
+      },
+      {
+        "comment": "products.id no Promo Gifts V4. Preenchido pela rotina de espelho; NULL = produto avulso criado no Supply.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gifts_product_id",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "produtos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gifts_sincronizado_em",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "produtos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "gifts = copia mantida pela rotina; manual = produto avulso criado no Supply.",
+        "default": "'manual'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 28,
         "schema": "public",
         "table": "produtos",
         "type": "text"
@@ -20445,6 +21799,591 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "razao_social",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_fantasia",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cnpj",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "telefone",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "endereco",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cidade",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "estado",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cep",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "website",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "segmento",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "avaliacao",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "numeric(3,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_medio_entrega",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_company_id",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_sincronizado_em",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "v_fornecedores_ativos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "descricao",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "unidade",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "categoria_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "categoria_nome",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "preco_medio",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "preco_referencia",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_preco",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "estoque_minimo",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo_unspsc",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo_cnae",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo_ncm",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "imagem_url",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tags",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fornecedor_preferencial_id",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gifts_product_id",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gifts_sincronizado_em",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "v_produtos_ativos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "alert_type",
         "nullable": true,
         "position": 1,
@@ -24627,6 +26566,254 @@
       },
       {
         "columns": [
+          "chave_idempotencia"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (chave_idempotencia)",
+        "name": "comprovantes_fornecedor_chave_idempotencia_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "envio_status",
+          "arquivo_caminho",
+          "enviado_em",
+          "envio_canal"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (envio_status <> 'enviado'::text OR arquivo_caminho IS NOT NULL AND enviado_em IS NOT NULL AND envio_canal IS NOT NULL)",
+        "name": "comprovantes_fornecedor_enviado_completo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "envio_canal"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (envio_canal IS NULL OR (envio_canal = ANY (ARRAY['zapp_manual'::text, 'zapp_gateway'::text])))",
+        "name": "comprovantes_fornecedor_envio_canal_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "envio_status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (envio_status = ANY (ARRAY['aguardando_arquivo'::text, 'pendente_envio'::text, 'enviado'::text]))",
+        "name": "comprovantes_fornecedor_envio_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (evento_id) REFERENCES evento_inbox(evento_id)",
+        "name": "comprovantes_fornecedor_evento_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "evento_id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "evento_inbox",
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (evento_id)",
+        "name": "comprovantes_fornecedor_evento_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "pagamento_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (pagamento_id) REFERENCES pagamentos(id)",
+        "name": "comprovantes_fornecedor_pagamento_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "pagamentos",
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "parcela"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (parcela >= 1 AND parcela <= 12)",
+        "name": "comprovantes_fornecedor_parcela_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "pedido_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id)",
+        "name": "comprovantes_fornecedor_pedido_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "pedidos",
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "envio_status",
+          "arquivo_caminho"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (envio_status = 'aguardando_arquivo'::text OR arquivo_caminho IS NOT NULL)",
+        "name": "comprovantes_fornecedor_pendente_tem_arquivo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "comprovantes_fornecedor_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "total_parcelas"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (total_parcelas >= 1 AND total_parcelas <= 12)",
+        "name": "comprovantes_fornecedor_total_parcelas_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valor"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valor > 0::numeric)",
+        "name": "comprovantes_fornecedor_valor_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valor_solicitado"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valor_solicitado > 0::numeric)",
+        "name": "comprovantes_fornecedor_valor_solicitado_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "author_id"
         ],
         "deferrable": false,
@@ -26196,6 +28383,125 @@
       },
       {
         "columns": [
+          "max_tentativas"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (max_tentativas >= 1 AND max_tentativas <= 20)",
+        "name": "evento_destinos_max_tentativas_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nome_chave"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (nome_chave ~ '^[a-z][a-z0-9_]*$'::text)",
+        "name": "evento_destinos_nome_chave_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nome"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (nome)",
+        "name": "evento_destinos_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "segredo_env"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$'::text)",
+        "name": "evento_destinos_segredo_env_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "url"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (url ~ '^https?://'::text)",
+        "name": "evento_destinos_url_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "evento_destinos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (evento_id)",
+        "name": "evento_inbox_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "evento_publicacao_falha_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "base_currency"
         ],
         "deferrable": false,
@@ -26577,6 +28883,23 @@
         "schema": "public",
         "table": "fornecedores",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (origem = ANY (ARRAY['singu'::text, 'manual'::text]))",
+        "name": "fornecedores_origem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -27420,6 +29743,147 @@
       },
       {
         "columns": [
+          "dados"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(dados) = 'object'::text)",
+        "name": "outbox_dados_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "outbox",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "ids"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jsonb_typeof(ids) = 'object'::text)",
+        "name": "outbox_ids_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "outbox",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (evento_id)",
+        "name": "outbox_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "outbox",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo ~ '^[a-z0-9_]+(\\.[a-z0-9_]+)+$'::text)",
+        "name": "outbox_tipo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "outbox",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "destino"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (destino) REFERENCES evento_destinos(nome)",
+        "name": "outbox_entregas_destino_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "nome"
+        ],
+        "ref_schema": "public",
+        "ref_table": "evento_destinos",
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (evento_id) REFERENCES outbox(evento_id)",
+        "name": "outbox_entregas_evento_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "evento_id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "outbox",
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "evento_id",
+          "destino"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (evento_id, destino)",
+        "name": "outbox_entregas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text, 'entregue'::text, 'morto'::text]))",
+        "name": "outbox_entregas_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "outbox_entregas",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "aprovador_id"
         ],
         "deferrable": false,
@@ -28040,6 +30504,23 @@
       },
       {
         "columns": [
+          "producao_inicio_origem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (producao_inicio_origem IS NULL OR (producao_inicio_origem = ANY (ARRAY['aceite_fornecedor'::text, 'pagamento_confirmado'::text])))",
+        "name": "pedidos_producao_inicio_origem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "solicitacao_id"
         ],
         "deferrable": false,
@@ -28275,6 +30756,61 @@
       },
       {
         "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
+        "name": "produto_personalizacoes_organization_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "organizations",
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "produto_personalizacoes_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "produto_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (produto_id) REFERENCES produtos(id) ON DELETE CASCADE",
+        "name": "produto_personalizacoes_produto_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "produtos",
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "categoria_id"
         ],
         "deferrable": false,
@@ -28328,6 +30864,23 @@
         "schema": "public",
         "table": "produtos",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "origem"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (origem = ANY (ARRAY['gifts'::text, 'manual'::text]))",
+        "name": "produtos_origem_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "produtos",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -33106,6 +35659,24 @@
           "jobname": "expirar-solicitacoes-assinatura-daily",
           "schedule": "38 3 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public._invoke_sincronizar_singu();",
+          "database": "postgres",
+          "jobid": 169,
+          "jobname": "sincronizar-fornecedores-singu",
+          "schedule": "10 5 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public._invoke_sincronizar_produtos_gifts();",
+          "database": "postgres",
+          "jobid": 170,
+          "jobname": "sincronizar-produtos-gifts",
+          "schedule": "0 6 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -33226,6 +35797,80 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "_invoke_edge_function",
+        "owner": "postgres",
+        "returns": "bigint",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "170:sincronizar-produtos-gifts"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Dispara sincronizar-produtos-gifts (espelho de catalogo do Promo Gifts V4).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4bae4f3ec8bd939a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_invoke_sincronizar_produtos_gifts",
+        "owner": "postgres",
+        "returns": "bigint",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "169:sincronizar-fornecedores-singu"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Dispara sincronizar-cadastros-singu (espelho de fornecedores do Singu V2).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2f370928f636c82a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_invoke_sincronizar_singu",
         "owner": "postgres",
         "returns": "bigint",
         "schema": "public",
@@ -33624,6 +36269,115 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_comprovante_id uuid, p_caminho text, p_mime text, p_bytes bigint, p_sha256 text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/eventos-inbox/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e7aa0af8ccd4eee2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "anexar_arquivo_comprovante",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb, p_inativar_ausentes boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Aplica o lote do catalogo do Promo Gifts V4 em produtos + produto_personalizacoes.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "a07c76167785ec52",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "aplicar_espelho_gifts_produtos",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_organization_id uuid, p_tenant_id uuid, p_lote jsonb, p_inativar_ausentes boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Upsert do lote de fornecedores do Singu V2. Nao toca em campo de operacao (status, avaliacao, prazo).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "947d590c0f3633dc",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "aplicar_espelho_singu_fornecedores",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -36152,6 +38906,235 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "9248b90860591342",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_finalizar",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7a9338bb5fd2428b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_publicar",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261211160000_promo_eventos.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "67ef5dd318d96e70",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_receber",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid, p_destino text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "576bb2b0acb80304",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reenfileirar",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_destino text, p_de timestamp with time zone, p_ate timestamp with time zone",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "029ac3a6afae3092",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reenviar_janela",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "f7f7d854277e4e5e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reprocessar_entrada",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "19a685f6f3628d99",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reservar_lote",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -36393,6 +39376,43 @@
         "returns": "uuid",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.fornecedores.trg_fornecedores_recusa_cadastro_manual"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "40454cb576280865",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fornecedores_recusa_cadastro_manual",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -37480,6 +40500,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.comprovantes_fornecedor.a0_guard_comprovante_fornecedor_envio"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "0809eb0e0a821b97",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_comprovante_fornecedor_envio",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261204013000_regras_leilao_reverso_no_banco.sql",
               "hits": 1
             }
@@ -38047,7 +41104,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 101,
+          "code_total_files": 102,
           "cron": [],
           "db": [
             "public.admin_scan_runs_sla_status",
@@ -38057,6 +41114,7 @@
             "public.get_db_health_snapshot",
             "public.get_pagamentos_kpis",
             "public.guard_solicitacao_escrita",
+            "public.marcar_comprovante_enviado",
             "public.resolve_alert",
             "public.solicitar_pagamento_pedido",
             "public.verificar_integridade_audit_logs"
@@ -38272,11 +41330,16 @@
             {
               "file": "supabase/migrations/20261113123212_fornecedores_cnpj_valida_so_no_cadastro.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
+            "public.aplicar_espelho_singu_fornecedores",
             "public.tg_fornecedores_validate_cnpj"
           ],
           "triggers": [],
@@ -38301,6 +41364,80 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Devolve gifts_url e gifts_service_key do Vault para a rotina de espelho.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e661e7e1de3207e0",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ler_segredos_gifts",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Devolve singu_url e singu_service_key do Vault para a rotina de espelho.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d431c6181e00a919",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ler_segredos_singu",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_module text, p_action text, p_entity_id text, p_entity_description text, p_old_data jsonb, p_new_data jsonb, p_metadata jsonb",
@@ -38582,6 +41719,41 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_comprovante_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "545f4bed112244b2",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "marcar_comprovante_enviado",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -39154,6 +42326,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_comprovante_id uuid, p_erro text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/eventos-inbox/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "96ea0e9226a692c2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "registrar_falha_arquivo_comprovante",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -39233,6 +42444,45 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/eventos-inbox/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "65d8bd9415cf4546",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_pagamento_efetuado",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -41185,6 +44435,44 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_valor text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.aplicar_espelho_singu_fornecedores",
+            "public.fornecedores_recusa_cadastro_manual"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "209d76c7ce51094c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "somente_digitos",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -41387,7 +44675,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 38,
+          "code_total_files": 39,
           "cron": [],
           "db": [
             "public.assinar_documento",
@@ -42920,6 +46208,34 @@
     "grants": {
       "columns": [
         {
+          "column": "enviado_em",
+          "grantee": "authenticated",
+          "privileges": "UPDATE",
+          "schema": "public",
+          "table": "comprovantes_fornecedor"
+        },
+        {
+          "column": "enviado_por",
+          "grantee": "authenticated",
+          "privileges": "UPDATE",
+          "schema": "public",
+          "table": "comprovantes_fornecedor"
+        },
+        {
+          "column": "envio_canal",
+          "grantee": "authenticated",
+          "privileges": "UPDATE",
+          "schema": "public",
+          "table": "comprovantes_fornecedor"
+        },
+        {
+          "column": "envio_status",
+          "grantee": "authenticated",
+          "privileges": "UPDATE",
+          "schema": "public",
+          "table": "comprovantes_fornecedor"
+        },
+        {
           "column": "contract_id",
           "grantee": "authenticated",
           "privileges": "UPDATE",
@@ -43286,6 +46602,12 @@
           "sequence": "deadlock_snapshots_id_seq"
         },
         {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "evento_publicacao_falha_id_seq"
+        },
+        {
           "grantee": "anon",
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
@@ -43544,6 +46866,18 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "checkpoint_snapshots"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "comprovantes_fornecedor"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "comprovantes_fornecedor"
         },
         {
           "grantee": "authenticated",
@@ -43828,6 +47162,30 @@
           "table": "estoque_movimentacoes"
         },
         {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_destinos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_fila_saude"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_inbox"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_publicacao_falha"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -44086,6 +47444,18 @@
           "table": "organizations"
         },
         {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "outbox"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "outbox_entregas"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -44180,6 +47550,18 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "produto_fornecedores"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "produto_personalizacoes"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "produto_personalizacoes"
         },
         {
           "grantee": "authenticated",
@@ -44768,6 +48150,30 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "user_tour_preferences"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "v_fornecedores_ativos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "v_fornecedores_ativos"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "v_produtos_ativos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "v_produtos_ativos"
         },
         {
           "grantee": "authenticated",
@@ -46305,6 +49711,76 @@
       },
       {
         "columns": [
+          "chave_idempotencia"
+        ],
+        "definition": "CREATE UNIQUE INDEX comprovantes_fornecedor_chave_idempotencia_key ON public.comprovantes_fornecedor USING btree (chave_idempotencia)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "comprovantes_fornecedor_chave_idempotencia_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor"
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX comprovantes_fornecedor_evento_id_key ON public.comprovantes_fornecedor USING btree (evento_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "comprovantes_fornecedor_evento_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor"
+      },
+      {
+        "columns": [
+          "pedido_id"
+        ],
+        "definition": "CREATE INDEX comprovantes_fornecedor_pedido_idx ON public.comprovantes_fornecedor USING btree (pedido_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "comprovantes_fornecedor_pedido_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor"
+      },
+      {
+        "columns": [
+          "tenant_id"
+        ],
+        "definition": "CREATE INDEX comprovantes_fornecedor_pendentes_idx ON public.comprovantes_fornecedor USING btree (tenant_id) WHERE (envio_status = 'pendente_envio'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "comprovantes_fornecedor_pendentes_idx",
+        "predicate": "(envio_status = 'pendente_envio'::text)",
+        "schema": "public",
+        "table": "comprovantes_fornecedor"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX comprovantes_fornecedor_pkey ON public.comprovantes_fornecedor USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "comprovantes_fornecedor_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "comprovantes_fornecedor"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX contact_notes_pkey ON public.contact_notes USING btree (id)",
@@ -47524,6 +51000,77 @@
       },
       {
         "columns": [
+          "nome"
+        ],
+        "definition": "CREATE UNIQUE INDEX evento_destinos_pkey ON public.evento_destinos USING btree (nome)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_destinos_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "evento_destinos"
+      },
+      {
+        "columns": [
+          "evento_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX evento_inbox_pkey ON public.evento_inbox USING btree (evento_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_inbox_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "evento_inbox"
+      },
+      {
+        "columns": [
+          "tipo",
+          "recebido_em"
+        ],
+        "definition": "CREATE INDEX evento_inbox_tipo_idx ON public.evento_inbox USING btree (tipo, recebido_em)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_inbox_tipo_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "evento_inbox"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX evento_publicacao_falha_pkey ON public.evento_publicacao_falha USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_publicacao_falha_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "evento_publicacao_falha"
+      },
+      {
+        "columns": [
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX evento_publicacao_falha_vez_idx ON public.evento_publicacao_falha USING btree (criado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_publicacao_falha_vez_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "evento_publicacao_falha"
+      },
+      {
+        "columns": [
           "base_currency",
           "quote_currency",
           "rate_date",
@@ -47960,6 +51507,21 @@
         "method": "btree",
         "name": "uq_fornecedores_tenant_codigo",
         "predicate": null,
+        "schema": "public",
+        "table": "fornecedores"
+      },
+      {
+        "columns": [
+          "tenant_id",
+          "singu_company_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_fornecedores_tenant_singu ON public.fornecedores USING btree (tenant_id, singu_company_id) WHERE (singu_company_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_fornecedores_tenant_singu",
+        "predicate": "(singu_company_id IS NOT NULL)",
         "schema": "public",
         "table": "fornecedores"
       },
@@ -48769,6 +52331,79 @@
       },
       {
         "columns": [
+          "evento_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX outbox_pkey ON public.outbox USING btree (evento_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "outbox_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "outbox"
+      },
+      {
+        "columns": [
+          "tipo",
+          "chave_unica"
+        ],
+        "definition": "CREATE UNIQUE INDEX outbox_tipo_chave_idx ON public.outbox USING btree (tipo, chave_unica) WHERE (chave_unica IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "outbox_tipo_chave_idx",
+        "predicate": "(chave_unica IS NOT NULL)",
+        "schema": "public",
+        "table": "outbox"
+      },
+      {
+        "columns": [
+          "tipo",
+          "ocorrido_em"
+        ],
+        "definition": "CREATE INDEX outbox_tipo_idx ON public.outbox USING btree (tipo, ocorrido_em)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "outbox_tipo_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "outbox"
+      },
+      {
+        "columns": [
+          "evento_id",
+          "destino"
+        ],
+        "definition": "CREATE UNIQUE INDEX outbox_entregas_pkey ON public.outbox_entregas USING btree (evento_id, destino)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "outbox_entregas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "outbox_entregas"
+      },
+      {
+        "columns": [
+          "proxima_tentativa_em"
+        ],
+        "definition": "CREATE INDEX outbox_entregas_vez_idx ON public.outbox_entregas USING btree (proxima_tentativa_em) WHERE (status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "outbox_entregas_vez_idx",
+        "predicate": "(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))",
+        "schema": "public",
+        "table": "outbox_entregas"
+      },
+      {
+        "columns": [
           "aprovador_id"
         ],
         "definition": "CREATE INDEX idx_pagamentos_aprovador_id ON public.pagamentos USING btree (aprovador_id)",
@@ -49481,6 +53116,49 @@
       },
       {
         "columns": [
+          "produto_id"
+        ],
+        "definition": "CREATE INDEX idx_produto_personalizacoes_produto ON public.produto_personalizacoes USING btree (produto_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_produto_personalizacoes_produto",
+        "predicate": null,
+        "schema": "public",
+        "table": "produto_personalizacoes"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX produto_personalizacoes_pkey ON public.produto_personalizacoes USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "produto_personalizacoes_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "produto_personalizacoes"
+      },
+      {
+        "columns": [
+          "produto_id",
+          "gifts_technique_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_produto_personalizacoes_tecnica ON public.produto_personalizacoes USING btree (produto_id, gifts_technique_id) WHERE (gifts_technique_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_produto_personalizacoes_tecnica",
+        "predicate": "(gifts_technique_id IS NOT NULL)",
+        "schema": "public",
+        "table": "produto_personalizacoes"
+      },
+      {
+        "columns": [
           "categoria_id"
         ],
         "definition": "CREATE INDEX idx_produtos_categoria ON public.produtos USING btree (categoria_id)",
@@ -49562,6 +53240,21 @@
         "method": "btree",
         "name": "produtos_pkey",
         "predicate": null,
+        "schema": "public",
+        "table": "produtos"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "gifts_product_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_produtos_organization_gifts ON public.produtos USING btree (organization_id, gifts_product_id) WHERE (gifts_product_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_produtos_organization_gifts",
+        "predicate": "(gifts_product_id IS NOT NULL)",
         "schema": "public",
         "table": "produtos"
       },
@@ -53059,6 +56752,12 @@
     ],
     "lints": [
       {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.evento_fila_saude",
+        "severity": "ALTA"
+      },
+      {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.audit_logs_ancora",
@@ -53073,7 +56772,37 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.evento_destinos",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.evento_inbox",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.evento_publicacao_falha",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.fk_tenant_zero_movidas",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.outbox",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.outbox_entregas",
         "severity": "MÉDIA"
       },
       {
@@ -53092,6 +56821,24 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['delegante_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.approval_delegations.approval_delegations_delegante_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['pagamento_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.comprovantes_fornecedor.comprovantes_fornecedor_pagamento_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['destino']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.outbox_entregas.outbox_entregas_destino_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['organization_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.produto_personalizacoes.produto_personalizacoes_organization_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -53392,6 +57139,18 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.checkpoint_snapshots.ckpt_snapshots_admin_read",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.comprovantes_fornecedor.comprovantes_fornecedor_leitura",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.comprovantes_fornecedor.comprovantes_fornecedor_marcar_enviado",
         "severity": "BAIXA"
       },
       {
@@ -54016,6 +57775,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.produto_fornecedores.produto_fornecedores_escrita_papeis",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.produto_personalizacoes.Authenticated users can view personalizacoes",
         "severity": "BAIXA"
       },
       {
@@ -57159,6 +60924,18 @@
         "version": "20261206170000"
       },
       {
+        "name": "fornecedores_espelho_singu",
+        "statements": 21,
+        "statements_sha": "290b4d167ced2587",
+        "version": "20261206180000"
+      },
+      {
+        "name": "fornecedores_sync_singu_cron",
+        "statements": 10,
+        "statements_sha": "0a8dc2e722bcaa4d",
+        "version": "20261206181000"
+      },
+      {
         "name": "liga_vigilancias_ociosas",
         "statements": 4,
         "statements_sha": "757e8f9710cba3ba",
@@ -57211,6 +60988,18 @@
         "statements": 2,
         "statements_sha": "c2884b6ddb632ab1",
         "version": "20261206290000"
+      },
+      {
+        "name": "produtos_espelho_gifts",
+        "statements": 24,
+        "statements_sha": "383e32350fed0ea0",
+        "version": "20261206300000"
+      },
+      {
+        "name": "produtos_sync_gifts_cron",
+        "statements": 11,
+        "statements_sha": "c63df696f1cd8032",
+        "version": "20261206310000"
       },
       {
         "name": "supply_pede_pagamento_ao_finance",
@@ -57424,6 +61213,18 @@
         "statements": 10,
         "statements_sha": "95845f121145fda7",
         "version": "20261210150000"
+      },
+      {
+        "name": "pagamento_efetuado_comprovante_fornecedor",
+        "statements": 42,
+        "statements_sha": "0955111fedf671e2",
+        "version": "20261210200000"
+      },
+      {
+        "name": "promo_eventos",
+        "statements": 50,
+        "statements_sha": "a14db3fcbc0a9983",
+        "version": "20261211160000"
       }
     ],
     "policies": [
@@ -58206,6 +62007,42 @@
         "table": "checkpoint_snapshots",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "comprovantes_fornecedor_leitura",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "using": "(has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'finance'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "comprovantes_fornecedor_marcar_enviado",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "using": "(has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": "(has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'admin'::app_role))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "tenant_isolation_comprovantes_fornecedor",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "comprovantes_fornecedor",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": "tenant_in_my_group(tenant_id)"
       },
       {
         "cmd": "INSERT",
@@ -59886,6 +63723,18 @@
         "table": "produto_fornecedores",
         "using": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role)))",
         "with_check": "(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Authenticated users can view personalizacoes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "produto_personalizacoes",
+        "using": "(auth.uid() IS NOT NULL)",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -61882,6 +65731,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "storage_comprovante_fornecedor_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'comprovantes'::text) AND (EXISTS ( SELECT 1\n   FROM comprovantes_fornecedor c\n  WHERE (c.arquivo_caminho = objects.name))))",
+        "with_check": null
+      },
+      {
         "cmd": "DELETE",
         "name": "storage_fiscal_dono_delete",
         "permissive": "PERMISSIVE",
@@ -62447,6 +66308,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "evento_publicacao_falha_id_seq",
+        "owned_by": "public.evento_publicacao_falha.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "temp_file_snapshots_id_seq",
         "owned_by": null,
         "schema": "public",
@@ -62795,6 +66665,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "checkpoint_snapshots",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "comprovantes_fornecedor",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -63169,6 +67054,51 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "evento_destinos",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "evento_inbox",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "evento_publicacao_falha",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "exchange_rates",
         "owner": "postgres",
         "parent": null,
@@ -63499,6 +67429,36 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "outbox",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "outbox_entregas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "pagamentos",
         "owner": "postgres",
         "parent": null,
@@ -63605,6 +67565,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "produto_fornecedores",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "produto_personalizacoes",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -64937,6 +68912,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER a0_guard_comprovante_fornecedor_envio BEFORE UPDATE ON comprovantes_fornecedor FOR EACH ROW EXECUTE FUNCTION guard_comprovante_fornecedor_envio()",
+        "events": "UPDATE",
+        "function": "public.guard_comprovante_fornecedor_envio",
+        "level": "ROW",
+        "name": "a0_guard_comprovante_fornecedor_envio",
+        "schema": "public",
+        "status": "enabled",
+        "table": "comprovantes_fornecedor",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON contact_notes FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
         "events": "INSERT",
         "function": "public.fill_tenant_id_from_profile",
@@ -65452,6 +69438,17 @@
         "status": "enabled",
         "table": "fornecedores",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_fornecedores_recusa_cadastro_manual BEFORE INSERT ON fornecedores FOR EACH ROW EXECUTE FUNCTION fornecedores_recusa_cadastro_manual()",
+        "events": "INSERT",
+        "function": "public.fornecedores_recusa_cadastro_manual",
+        "level": "ROW",
+        "name": "trg_fornecedores_recusa_cadastro_manual",
+        "schema": "public",
+        "status": "enabled",
+        "table": "fornecedores",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER trg_normalize_cnpj BEFORE INSERT OR UPDATE OF cnpj ON fornecedores FOR EACH ROW EXECUTE FUNCTION normalize_cnpj_digits()",
@@ -67444,9 +71441,34 @@
         "name": "edge_invoke_service_key"
       },
       {
+        "created_at": "2026-12-11T22:48:42.957618+00:00",
+        "description": "Service key do Promo Gifts V4",
+        "name": "gifts_service_key"
+      },
+      {
+        "created_at": "2026-12-11T22:48:42.957618+00:00",
+        "description": "URL do Promo Gifts V4",
+        "name": "gifts_url"
+      },
+      {
+        "created_at": "2026-12-11T22:48:42.957618+00:00",
+        "description": "Service key do Singu V2",
+        "name": "singu_service_key"
+      },
+      {
+        "created_at": "2026-12-11T22:48:42.957618+00:00",
+        "description": "URL do Singu V2",
+        "name": "singu_url"
+      },
+      {
         "created_at": "2026-11-12T19:11:30.940380+00:00",
         "description": "Chave do cron Spot (gerada 2026-11-12; igualar ao secret SPOT_CRON_KEY da edge spot-api)",
         "name": "spot_cron_key"
+      },
+      {
+        "created_at": "2026-12-11T22:48:42.957618+00:00",
+        "description": "Chave enviada no header x-sync-cron-key",
+        "name": "sync_cron_key"
       },
       {
         "created_at": "2026-11-12T19:11:30.940380+00:00",
@@ -67455,6 +71477,23 @@
       }
     ],
     "views": [
+      {
+        "comment": null,
+        "definition": " SELECT d.nome AS destino,\n    d.ativo,\n    count(*) FILTER (WHERE e.status = 'pendente'::text) AS pendentes,\n    count(*) FILTER (WHERE (e.status = ANY (ARRAY['erro'::text, 'enviando'::text])) AND e.ultimo_erro IS NOT NULL) AS com_erro,\n    count(*) FILTER (WHERE e.status = 'morto'::text) AS mortos,\n    ( SELECT count(*) AS count\n           FROM evento_publicacao_falha f\n          WHERE f.motivo = 'sem_destino'::text) AS sem_destino,\n    COALESCE(round(EXTRACT(epoch FROM now() - min(o.ocorrido_em) FILTER (WHERE e.status = ANY (ARRAY['pendente'::text, 'erro'::text, 'enviando'::text]))) / 60.0, 2), 0::numeric) AS idade_minutos\n   FROM evento_destinos d\n     LEFT JOIN outbox_entregas e ON e.destino = d.nome\n     LEFT JOIN outbox o ON o.evento_id = e.evento_id\n  GROUP BY d.nome, d.ativo;",
+        "depends_on": [
+          "public.evento_destinos",
+          "public.evento_publicacao_falha",
+          "public.outbox",
+          "public.outbox_entregas"
+        ],
+        "kind": "view",
+        "name": "evento_fila_saude",
+        "options": null,
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
       {
         "comment": null,
         "definition": " SELECT tenant_id,\n    date_trunc('day'::text, created_at)::date AS dia,\n    count(*) AS total_pedidos,\n    COALESCE(sum(valor_total), 0::numeric) AS valor_total,\n    COALESCE(avg(valor_total), 0::numeric) AS ticket_medio,\n    count(DISTINCT fornecedor_id) AS fornecedores_unicos,\n    count(*) FILTER (WHERE status = 'entregue'::text) AS pedidos_entregues,\n    count(*) FILTER (WHERE status = 'cancelado'::text) AS pedidos_cancelados\n   FROM pedidos p\n  WHERE created_at >= (now() - '2 years'::interval)\n  GROUP BY tenant_id, (date_trunc('day'::text, created_at)::date);",
@@ -67481,6 +71520,39 @@
         ],
         "kind": "view",
         "name": "supplier_compliance_summary",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": "Fornecedores ativos para seletores: espelhados do Singu + avulsos sem CNPJ.",
+        "definition": " SELECT id,\n    codigo,\n    razao_social,\n    nome_fantasia,\n    cnpj,\n    email,\n    telefone,\n    endereco,\n    cidade,\n    estado,\n    cep,\n    website,\n    segmento,\n    tipo,\n    avaliacao,\n    prazo_medio_entrega,\n    origem,\n    singu_company_id,\n    singu_sincronizado_em,\n    organization_id,\n    tenant_id\n   FROM fornecedores f\n  WHERE status = 'ativo'::text;",
+        "depends_on": [
+          "public.fornecedores"
+        ],
+        "kind": "view",
+        "name": "v_fornecedores_ativos",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": "Produtos ativos com nome da categoria. Base dos seletores de compra.",
+        "definition": " SELECT p.id,\n    p.organization_id,\n    p.codigo,\n    p.nome,\n    p.descricao,\n    p.unidade,\n    p.categoria_id,\n    c.nome AS categoria_nome,\n    p.preco_medio,\n    p.preco_referencia,\n    p.ultimo_preco,\n    p.estoque_minimo,\n    p.codigo_unspsc,\n    p.codigo_cnae,\n    p.codigo_ncm,\n    p.imagem_url,\n    p.tags,\n    p.fornecedor_preferencial_id,\n    p.ativo,\n    p.gifts_product_id,\n    p.origem,\n    p.gifts_sincronizado_em,\n    p.created_at,\n    p.updated_at\n   FROM produtos p\n     LEFT JOIN categorias c ON c.id = p.categoria_id\n  WHERE p.ativo IS DISTINCT FROM false;",
+        "depends_on": [
+          "public.categorias",
+          "public.produtos"
+        ],
+        "kind": "view",
+        "name": "v_produtos_ativos",
         "options": [
           "security_invoker=true"
         ],

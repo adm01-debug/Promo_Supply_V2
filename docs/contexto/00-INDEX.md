@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-11 22:24 UTC · HEAD `168d967574` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-11 23:16 UTC · HEAD `168d967574` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -8,9 +8,9 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
-| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 0 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | parcial · 17h atrás · ⚠️ 1 erro(s) de coleta no manifest (erros); 1 seção(ões) com erro em errors.md; desatualizado há 17h04 |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 1 min atrás |
+| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 52 min atrás |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | parcial · 16 min atrás · ⚠️ 1 erro(s) de coleta no manifest (erros); 1 seção(ões) com erro em errors.md |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 53 min atrás |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -49,6 +49,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/edge-functions/erp-credential-encrypt/README.md`
 - `docs/contexto/supabase/edge-functions/erp-sync/README.md`
 - `docs/contexto/supabase/edge-functions/escalate-solicitacao/README.md`
+- `docs/contexto/supabase/edge-functions/eventos-inbox/README.md`
 - `docs/contexto/supabase/edge-functions/external-db-bridge/README.md`
 - `docs/contexto/supabase/edge-functions/fiscal-orchestrator/README.md`
 - `docs/contexto/supabase/edge-functions/generate-contract-pdf/README.md`
@@ -67,6 +68,8 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/edge-functions/scim-v2/README.md`
 - `docs/contexto/supabase/edge-functions/security-event/README.md`
 - `docs/contexto/supabase/edge-functions/send-push-notification/README.md`
+- `docs/contexto/supabase/edge-functions/sincronizar-cadastros-singu/README.md`
+- `docs/contexto/supabase/edge-functions/sincronizar-produtos-gifts/README.md`
 - `docs/contexto/supabase/edge-functions/spot-api/README.md`
 - `docs/contexto/supabase/edge-functions/spot-proxy/README.md`
 - `docs/contexto/supabase/edge-functions/system-simulation/README.md`
@@ -105,10 +108,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/active_sessions.md`
 - `docs/contexto/supabase/tables/public/alert_subscriptions.md`
 - `docs/contexto/supabase/tables/public/allowed_countries.md`
-- `docs/contexto/supabase/tables/public/approval_delegations.md`
-- `docs/contexto/supabase/tables/public/approval_history.md`
-- `docs/contexto/supabase/tables/public/approval_rules.md`
-- … +137
+- … +147
 
 </details>
 

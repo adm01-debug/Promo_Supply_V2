@@ -53,6 +53,9 @@
 | public.category_strategies | categoria_id | public.categorias | id | CASCADE | CASCADE |
 | public.category_strategies | organization_id | public.organizations | id | RESTRICT | CASCADE |
 | public.category_strategies | tenant_id | public.tenants | id | RESTRICT | CASCADE |
+| public.comprovantes_fornecedor | evento_id | public.evento_inbox | evento_id | NO ACTION | NO ACTION |
+| public.comprovantes_fornecedor | pagamento_id | public.pagamentos | id | NO ACTION | NO ACTION |
+| public.comprovantes_fornecedor | pedido_id | public.pedidos | id | NO ACTION | NO ACTION |
 | public.contact_notes | author_id | auth.users | id | RESTRICT | CASCADE |
 | public.contact_notes | fornecedor_id | public.fornecedores | id | CASCADE | CASCADE |
 | public.contact_notes | tenant_id | public.tenants | id | RESTRICT | CASCADE |
@@ -136,6 +139,8 @@
 | public.notifications | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.order_contracts | contract_id | public.contracts | id | CASCADE | CASCADE |
 | public.order_contracts | tenant_id | public.tenants | id | RESTRICT | CASCADE |
+| public.outbox_entregas | destino | public.evento_destinos | nome | NO ACTION | NO ACTION |
+| public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
 | public.pagamentos | aprovador_id | auth.users | id | RESTRICT | CASCADE |
 | public.pagamentos | cost_center_id | public.cost_centers | id | RESTRICT | CASCADE |
 | public.pagamentos | created_by | auth.users | id | RESTRICT | CASCADE |
@@ -163,6 +168,8 @@
 | public.penalty_escalation_config | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.produto_fornecedores | fornecedor_id | public.fornecedores | id | CASCADE | CASCADE |
 | public.produto_fornecedores | produto_id | public.produtos | id | CASCADE | CASCADE |
+| public.produto_personalizacoes | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.produto_personalizacoes | produto_id | public.produtos | id | CASCADE | NO ACTION |
 | public.produtos | categoria_id | public.categorias | id | RESTRICT | CASCADE |
 | public.produtos | fornecedor_preferencial_id | public.fornecedores | id | RESTRICT | CASCADE |
 | public.produtos | organization_id | public.organizations | id | RESTRICT | CASCADE |

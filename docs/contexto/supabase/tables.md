@@ -23,6 +23,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.categorias](tables/public/categorias.md) | table | sim | 5 | 10 | não |  |
 | [public.category_strategies](tables/public/category_strategies.md) | table | sim | 4 | 12 | não |  |
 | [public.checkpoint_snapshots](tables/public/checkpoint_snapshots.md) | table | sim | 1 | 12 | não |  |
+| [public.comprovantes_fornecedor](tables/public/comprovantes_fornecedor.md) | table | sim | 3 | 29 | não |  |
 | [public.contact_notes](tables/public/contact_notes.md) | table | sim | 5 | 8 | sim |  |
 | [public.contract_documents](tables/public/contract_documents.md) | table | sim | 4 | 9 | não |  |
 | [public.contract_history](tables/public/contract_history.md) | table | sim | 3 | 9 | não |  |
@@ -47,13 +48,16 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.erp_sync_log](tables/public/erp_sync_log.md) | table | sim | 3 | 13 | não |  |
 | [public.estoque](tables/public/estoque.md) | table | sim | 4 | 12 | não |  |
 | [public.estoque_movimentacoes](tables/public/estoque_movimentacoes.md) | table | sim | 2 | 11 | não |  |
+| [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não |  |
+| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
+| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 7 | não |  |
 | [public.exchange_rates](tables/public/exchange_rates.md) | table | sim | 3 | 7 | não |  |
 | [public.financial_audit_logs](tables/public/financial_audit_logs.md) | table | sim | 1 | 9 | não |  |
 | [public.fiscal_documents](tables/public/fiscal_documents.md) | table | sim | 3 | 28 | não |  |
 | [public.fiscal_events](tables/public/fiscal_events.md) | table | sim | 3 | 16 | não |  |
 | [public.fk_tenant_zero_movidas](tables/public/fk_tenant_zero_movidas.md) | table | sim | 0 | 5 | não | Trilha das linhas reatribuidas do tenant zero para o unico tenant real em 20261208200000. Leitura so por service_role; existe para permitir a reversao exata. |
 | [public.fornecedor_categorias](tables/public/fornecedor_categorias.md) | table | sim | 3 | 5 | não |  |
-| [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 28 | sim |  |
+| [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 31 | sim |  |
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 1 | 8 | não | Log de acesso por IP/pais para a guarda de geolocalizacao. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.geo_settings](tables/public/geo_settings.md) | table | sim | 2 | 5 | não |  |
 | [public.health_scan_runs](tables/public/health_scan_runs.md) | table | sim | 1 | 14 | não |  |
@@ -69,15 +73,18 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.notifications](tables/public/notifications.md) | table | sim | 6 | 14 | sim |  |
 | [public.order_contracts](tables/public/order_contracts.md) | table | sim | 2 | 5 | não |  |
 | [public.organizations](tables/public/organizations.md) | table | sim | 1 | 9 | não |  |
+| [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não |  |
+| [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não |  |
 | [public.pagamentos](tables/public/pagamentos.md) | table | sim | 4 | 30 | sim |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 4 | 14 | não |  |
 | [public.payment_history](tables/public/payment_history.md) | table | sim | 2 | 9 | não |  |
 | [public.pedido_itens](tables/public/pedido_itens.md) | table | sim | 3 | 19 | não |  |
-| [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 26 | sim |  |
+| [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 28 | sim |  |
 | [public.penalty_escalation_config](tables/public/penalty_escalation_config.md) | table | sim | 3 | 13 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
 | [public.produto_fornecedores](tables/public/produto_fornecedores.md) | table | sim | 2 | 12 | não |  |
-| [public.produtos](tables/public/produtos.md) | table | sim | 3 | 25 | não |  |
+| [public.produto_personalizacoes](tables/public/produto_personalizacoes.md) | table | sim | 1 | 18 | não | Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4. |
+| [public.produtos](tables/public/produtos.md) | table | sim | 3 | 28 | não |  |
 | [public.profiles](tables/public/profiles.md) | table | sim | 6 | 14 | não |  |
 | [public.punchout_catalogs](tables/public/punchout_catalogs.md) | table | sim | 1 | 12 | não |  |
 | [public.punchout_sessions](tables/public/punchout_sessions.md) | table | sim | 3 | 13 | não |  |

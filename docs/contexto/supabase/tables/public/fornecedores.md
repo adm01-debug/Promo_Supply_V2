@@ -10,7 +10,7 @@
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.supplier_compliance_summary |
+| usada por views | public.supplier_compliance_summary, public.v_fornecedores_ativos |
 
 
 ## Colunas
@@ -45,6 +45,9 @@
 | 26 | `saldo_comprometido` | `numeric` | sim | `0` |  |  |
 | 27 | `organization_id` | `uuid` | sim |  |  |  |
 | 28 | `tenant_id` | `uuid` | não |  |  |  |
+| 29 | `singu_company_id` | `uuid` | sim |  |  | companies.id no Singu V2. Preenchido pela rotina de espelho; NULL = fornecedor avulso, sem cadastro no Singu. |
+| 30 | `singu_sincronizado_em` | `timestamp with time zone` | sim |  |  |  |
+| 31 | `origem` | `text` | não | `'manual'::text` |  | singu = copia mantida pela rotina; manual = fornecedor avulso criado no Supply. |
 
 
 ## Constraints
@@ -54,6 +57,7 @@
 | fornecedores_avaliacao_check | CHECK | `CHECK (avaliacao >= 0::numeric AND avaliacao <= 5::numeric)` |  |  | sim |
 | fornecedores_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | fornecedores_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| fornecedores_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['singu'::text, 'manual'::text]))` |  |  | sim |
 | fornecedores_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | fornecedores_status_check | CHECK | `CHECK (status = ANY (ARRAY['ativo'::text, 'inativo'::text, 'bloqueado'::text, 'pendente'::text]))` |  |  | sim |
 | fornecedores_telefone_e164_chk | CHECK | `CHECK (telefone IS NULL OR telefone ~ '^\+[1-9]\d{9,14}$'::text) NOT VALID` |  |  | não |
@@ -108,6 +112,7 @@
 | idx_fornecedores_tipo | btree | tipo | não | sim |  | `CREATE INDEX idx_fornecedores_tipo ON public.fornecedores USING btree (tipo)` |
 | uq_fornecedores_tenant_cnpj | btree | tenant_id, cnpj | sim | sim | `(cnpj IS NOT NULL)` | `CREATE UNIQUE INDEX uq_fornecedores_tenant_cnpj ON public.fornecedores USING btree (tenant_id, cnpj) WHERE (cnpj IS NOT NULL)` |
 | uq_fornecedores_tenant_codigo | btree | tenant_id, codigo | sim | sim |  | `CREATE UNIQUE INDEX uq_fornecedores_tenant_codigo ON public.fornecedores USING btree (tenant_id, codigo)` |
+| uq_fornecedores_tenant_singu | btree | tenant_id, singu_company_id | sim | sim | `(singu_company_id IS NOT NULL)` | `CREATE UNIQUE INDEX uq_fornecedores_tenant_singu ON public.fornecedores USING btree (tenant_id, singu_company_id) WHERE (singu_company_id IS NOT NULL)` |
 
 
 ## Policies (RLS)
@@ -150,6 +155,7 @@
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
 | trg_assign_numero_sequencial | BEFORE | INSERT | ROW | enabled | public.assign_numero_sequencial |
 | trg_auto_block_low_score | AFTER | UPDATE | ROW | enabled | public.auto_block_low_score_supplier |
+| trg_fornecedores_recusa_cadastro_manual | BEFORE | INSERT | ROW | enabled | public.fornecedores_recusa_cadastro_manual |
 | trg_normalize_cnpj | BEFORE | INSERT OR UPDATE | ROW | enabled | public.normalize_cnpj_digits |
 | trg_normalize_email | BEFORE | INSERT OR UPDATE | ROW | enabled | public.normalize_email_lowercase |
 | trg_normalize_phone_fornecedores | BEFORE | INSERT OR UPDATE | ROW | enabled | public.tg_normalize_phone |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | generate-contract-pdf |
 | status | ACTIVE |
-| versão | 38 |
+| versão | 39 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/generate-contract-pdf/index.ts |
 | import_map |  |

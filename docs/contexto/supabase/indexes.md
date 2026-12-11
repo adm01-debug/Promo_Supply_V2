@@ -87,6 +87,11 @@ Uso e tamanho em `stats.md`.
 | public.category_strategies | idx_category_strategies_tenant_id | btree | tenant_id | não | sim |  |
 | public.checkpoint_snapshots | checkpoint_snapshots_pkey | btree | id | sim | sim |  |
 | public.checkpoint_snapshots | idx_checkpoint_snapshots_captured_at | btree | captured_at | não | sim |  |
+| public.comprovantes_fornecedor | comprovantes_fornecedor_chave_idempotencia_key | btree | chave_idempotencia | sim | sim |  |
+| public.comprovantes_fornecedor | comprovantes_fornecedor_evento_id_key | btree | evento_id | sim | sim |  |
+| public.comprovantes_fornecedor | comprovantes_fornecedor_pedido_idx | btree | pedido_id | não | sim |  |
+| public.comprovantes_fornecedor | comprovantes_fornecedor_pendentes_idx | btree | tenant_id | não | sim | `(envio_status = 'pendente_envio'::text)` |
+| public.comprovantes_fornecedor | comprovantes_fornecedor_pkey | btree | id | sim | sim |  |
 | public.contact_notes | contact_notes_pkey | btree | id | sim | sim |  |
 | public.contact_notes | idx_contact_notes_author_id | btree | author_id | não | sim |  |
 | public.contact_notes | idx_contact_notes_contact_id | btree | contact_id | não | sim |  |
@@ -173,6 +178,11 @@ Uso e tamanho em `stats.md`.
 | public.estoque_movimentacoes | idx_estoque_movimentacoes_usuario_id | btree | usuario_id | não | sim |  |
 | public.estoque_movimentacoes | idx_movimentacoes_estoque | btree | estoque_id | não | sim |  |
 | public.estoque_movimentacoes | idx_movimentacoes_org | btree | organization_id | não | sim |  |
+| public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
+| public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
+| public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |
 | public.exchange_rates | exchange_rates_base_currency_quote_currency_rate_date_sourc_key | btree | base_currency, quote_currency, rate_date, source | sim | sim |  |
 | public.exchange_rates | exchange_rates_pkey | btree | id | sim | sim |  |
 | public.exchange_rates | idx_exchange_rates_quote_currency | btree | quote_currency | não | sim |  |
@@ -204,6 +214,7 @@ Uso e tamanho em `stats.md`.
 | public.fornecedores | idx_fornecedores_tipo | btree | tipo | não | sim |  |
 | public.fornecedores | uq_fornecedores_tenant_cnpj | btree | tenant_id, cnpj | sim | sim | `(cnpj IS NOT NULL)` |
 | public.fornecedores | uq_fornecedores_tenant_codigo | btree | tenant_id, codigo | sim | sim |  |
+| public.fornecedores | uq_fornecedores_tenant_singu | btree | tenant_id, singu_company_id | sim | sim | `(singu_company_id IS NOT NULL)` |
 | public.geo_access_logs | brin_geo_access_logs_created | brin | created_at | não | sim |  |
 | public.geo_access_logs | geo_access_logs_pkey | btree | id | sim | sim |  |
 | public.geo_access_logs | idx_geo_logs_country | btree | country_code | não | sim |  |
@@ -261,6 +272,11 @@ Uso e tamanho em `stats.md`.
 | public.order_contracts | order_contracts_pkey | btree | id | sim | sim |  |
 | public.organizations | organizations_pkey | btree | id | sim | sim |  |
 | public.organizations | organizations_slug_key | btree | slug | sim | sim |  |
+| public.outbox | outbox_pkey | btree | evento_id | sim | sim |  |
+| public.outbox | outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` |
+| public.outbox | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  |
+| public.outbox_entregas | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  |
+| public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.pagamentos | idx_pagamentos_aprovador_id | btree | aprovador_id | não | sim |  |
 | public.pagamentos | idx_pagamentos_cost_center_id | btree | cost_center_id | não | sim |  |
 | public.pagamentos | idx_pagamentos_created_by | btree | created_by | não | sim |  |
@@ -311,12 +327,16 @@ Uso e tamanho em `stats.md`.
 | public.produto_fornecedores | idx_produto_fornecedores_fornecedor_id | btree | fornecedor_id | não | sim |  |
 | public.produto_fornecedores | produto_fornecedores_pkey | btree | id | sim | sim |  |
 | public.produto_fornecedores | produto_fornecedores_produto_id_fornecedor_id_key | btree | produto_id, fornecedor_id | sim | sim |  |
+| public.produto_personalizacoes | idx_produto_personalizacoes_produto | btree | produto_id | não | sim |  |
+| public.produto_personalizacoes | produto_personalizacoes_pkey | btree | id | sim | sim |  |
+| public.produto_personalizacoes | uq_produto_personalizacoes_tecnica | btree | produto_id, gifts_technique_id | sim | sim | `(gifts_technique_id IS NOT NULL)` |
 | public.produtos | idx_produtos_categoria | btree | categoria_id | não | sim |  |
 | public.produtos | idx_produtos_cnae | btree | codigo_cnae | não | sim |  |
 | public.produtos | idx_produtos_fornecedor_preferencial_id | btree | fornecedor_preferencial_id | não | sim |  |
 | public.produtos | idx_produtos_org_ativo_nome | btree | organization_id, ativo, nome | não | sim |  |
 | public.produtos | idx_produtos_unspsc | btree | codigo_unspsc | não | sim |  |
 | public.produtos | produtos_pkey | btree | id | sim | sim |  |
+| public.produtos | uq_produtos_organization_gifts | btree | organization_id, gifts_product_id | sim | sim | `(gifts_product_id IS NOT NULL)` |
 | public.produtos | uq_produtos_tenant_codigo | btree | tenant_id, codigo | sim | sim |  |
 | public.profiles | idx_profiles_current_organization_id | btree | current_organization_id | não | sim |  |
 | public.profiles | idx_profiles_email_lower | btree |  | não | sim |  |

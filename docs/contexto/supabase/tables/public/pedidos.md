@@ -43,6 +43,8 @@
 | 24 | `organization_id` | `uuid` | sim |  |  |  |
 | 25 | `tenant_id` | `uuid` | não |  |  |  |
 | 26 | `currency` | `character(3)` | não | `'BRL'::bpchar` |  |  |
+| 27 | `producao_inicio_em` | `timestamp with time zone` | sim |  |  | RB-013/B5: de quando conta o prazo de producao. Aceite do fornecedor; se a OC foi paga antes (entrada confirmada pelo Finance), a confirmacao do pagamento. O primeiro marco vale: quem grava use COALESCE. |
+| 28 | `producao_inicio_origem` | `text` | sim |  |  | RB-013/B5: aceite_fornecedor \| pagamento_confirmado. |
 
 
 ## Constraints
@@ -56,6 +58,7 @@
 | pedidos_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| pedidos_producao_inicio_origem_check | CHECK | `CHECK (producao_inicio_origem IS NULL OR (producao_inicio_origem = ANY (ARRAY['aceite_fornecedor'::text, 'pagamento_confirmado'::text])))` |  |  | sim |
 | pedidos_solicitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'enviado'::text, 'em_transito'::text, 'entregue'::text, 'parcial'::text, 'cancelado'::text]))` |  |  | sim |
 | pedidos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
@@ -65,6 +68,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.comprovantes_fornecedor | comprovantes_fornecedor_pedido_id_fkey | pedido_id | NO ACTION |
 | public.contract_penalties | contract_penalties_pedido_id_fkey | pedido_id | RESTRICT |
 | public.devolucoes | devolucoes_pedido_id_fkey | pedido_id | SET NULL |
 | public.fiscal_documents | fiscal_documents_pedido_id_fkey | pedido_id | RESTRICT |

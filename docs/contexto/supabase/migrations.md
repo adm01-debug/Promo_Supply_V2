@@ -448,6 +448,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261206140000 | [remove_funcao_unspsc_hardcoded](migrations/20261206140000_remove_funcao_unspsc_hardcoded.sql) | 2 |
 | 20261206150000 | [tentativas_restantes_contam_falhas_reais](migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql) | 2 |
 | 20261206170000 | [revive_scan_de_spill_em_disco](migrations/20261206170000_revive_scan_de_spill_em_disco.sql) | 6 |
+| 20261206180000 | [fornecedores_espelho_singu](migrations/20261206180000_fornecedores_espelho_singu.sql) | 21 |
+| 20261206181000 | [fornecedores_sync_singu_cron](migrations/20261206181000_fornecedores_sync_singu_cron.sql) | 10 |
 | 20261206190000 | [liga_vigilancias_ociosas](migrations/20261206190000_liga_vigilancias_ociosas.sql) | 4 |
 | 20261206200000 | [alerta_sem_coluna_status](migrations/20261206200000_alerta_sem_coluna_status.sql) | 3 |
 | 20261206210000 | [scan_query_lenta_volta_a_rodar](migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql) | 3 |
@@ -457,6 +459,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261206260000 | [sugestao_de_fk_deixa_de_ser_cascade_cego](migrations/20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql) | 7 |
 | 20261206280000 | [dlq_de_aprovacao_no_banco](migrations/20261206280000_dlq_de_aprovacao_no_banco.sql) | 17 |
 | 20261206290000 | [stale_alerts_fecha_quando_origem_resolve](migrations/20261206290000_stale_alerts_fecha_quando_origem_resolve.sql) | 2 |
+| 20261206300000 | [produtos_espelho_gifts](migrations/20261206300000_produtos_espelho_gifts.sql) | 24 |
+| 20261206310000 | [produtos_sync_gifts_cron](migrations/20261206310000_produtos_sync_gifts_cron.sql) | 11 |
 | 20261207010000 | [supply_pede_pagamento_ao_finance](migrations/20261207010000_supply_pede_pagamento_ao_finance.sql) | 18 |
 | 20261207030000 | [approval_workflows_escrita_por_papel](migrations/20261207030000_approval_workflows_escrita_por_papel.sql) | 9 |
 | 20261207040000 | [trava_orcamento_no_update](migrations/20261207040000_trava_orcamento_no_update.sql) | 5 |
@@ -493,3 +497,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261210020500 | [agenda_expiracao_assinatura_e_remove_scanners_duplicados](migrations/20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql) | 19 |
 | 20261210140000 | [remove_has_permission_morta](migrations/20261210140000_remove_has_permission_morta.sql) | 2 |
 | 20261210150000 | [secdef_revisa_funcoes_alerta_xbz](migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql) | 10 |
+| 20261210200000 | [pagamento_efetuado_comprovante_fornecedor](migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql) | 42 |
+| 20261211160000 | [promo_eventos](migrations/20261211160000_promo_eventos.sql) | 50 |

@@ -45,3 +45,5 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 165 | cleanup-expired-password-resets-daily | `42 3 * * *` | sim | postgres | postgres | `SELECT public.cleanup_expired_password_resets();` |
 | 166 | pg-activity-watchdog-10min | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.pg_activity_watchdog();` |
 | 168 | expirar-solicitacoes-assinatura-daily | `38 3 * * *` | sim | postgres | postgres | `SELECT public.expirar_solicitacoes_assinatura();` |
+| 169 | sincronizar-fornecedores-singu | `10 5 * * *` | sim | postgres | postgres | `SELECT public._invoke_sincronizar_singu();` |
+| 170 | sincronizar-produtos-gifts | `0 6 * * *` | sim | postgres | postgres | `SELECT public._invoke_sincronizar_produtos_gifts();` |
