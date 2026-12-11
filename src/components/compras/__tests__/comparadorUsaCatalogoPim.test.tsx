@@ -12,6 +12,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, waitFor, fireEvent, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
 import React from 'react';
 
 const PRODUTO_PIM = {
@@ -115,10 +116,14 @@ import { PriceComparator } from '../PriceComparator';
 
 function renderizar() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  // O comparador navega para o wizard de RFx ao disparar cotacoes; sem router
+  // o `useNavigate` lanca e o componente nao renderiza.
   return render(
-    <QueryClientProvider client={client}>
-      <PriceComparator />
-    </QueryClientProvider>,
+    <MemoryRouter>
+      <QueryClientProvider client={client}>
+        <PriceComparator />
+      </QueryClientProvider>
+    </MemoryRouter>,
   );
 }
 
