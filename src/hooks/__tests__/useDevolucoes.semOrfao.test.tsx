@@ -68,7 +68,12 @@ vi.mock('@/integrations/supabase/client', () => {
           };
         }
         if (Array.isArray(payload)) h.inseridosEmItens.push(...payload);
-        return Promise.resolve({ data: null, error: h.erroNosItens });
+        return {
+          select: () => Promise.resolve({
+            data: h.erroNosItens ? null : (payload as Array<Record<string, unknown>>).map((_, idx) => ({ id: `item-${idx}` })),
+            error: h.erroNosItens,
+          }),
+        };
       },
       then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: [], error: null, count: 0 }).then(ok),
     });
