@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/features/auth';
+import { LIMIAR_MELHOR_PRECO } from '@/lib/comprasKpis';
 
 export interface BuyerData {
   id: string;
@@ -208,7 +209,7 @@ export function useBuyerPerformanceData(periodMonths: number = 6) {
 
       // Best price rate
       const selecionadas = buyerCots.filter(c => c.selecionada);
-      const comMelhorPreco = selecionadas.filter(c => (c.score_preco || 0) >= 80).length;
+      const comMelhorPreco = selecionadas.filter(c => (c.score_preco || 0) >= LIMIAR_MELHOR_PRECO).length;
       const melhorPrecoRate = selecionadas.length > 0 ? Math.round((comMelhorPreco / selecionadas.length) * 100) : 0;
 
       // Unique fornecedores

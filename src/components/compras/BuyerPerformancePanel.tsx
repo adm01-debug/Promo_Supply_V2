@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/features/auth";
+import { LIMIAR_MELHOR_PRECO } from "@/lib/comprasKpis";
 
 export const BuyerPerformancePanel = () => {
   const { organizationId } = useAuth();
@@ -54,7 +55,7 @@ export const BuyerPerformancePanel = () => {
       : 0;
 
     const selecionadas = cots.filter(c => c.selecionada);
-    const comMelhorPreco = selecionadas.filter(c => (c.score_preco || 0) >= 80).length;
+    const comMelhorPreco = selecionadas.filter(c => (c.score_preco || 0) >= LIMIAR_MELHOR_PRECO).length;
     const melhorPrecoRate = selecionadas.length > 0 
       ? Math.round((comMelhorPreco / selecionadas.length) * 100) 
       : 0;

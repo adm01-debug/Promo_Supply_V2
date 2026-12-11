@@ -12,6 +12,7 @@ import {
   buildComparisonTrend,
   buildCycleTrend,
   buildMonthlyTrend,
+  calcularTailSpend,
   monthIndex,
   ordersPreviousMonthToDate,
   windowBases,
@@ -308,6 +309,7 @@ export function useExecutiveDashboardData(options?: ExecutiveDashboardOptions) {
     );
     const maverickSpend = offContractOrders.reduce((sum, p) => sum + (Number(p.valor_total) || 0), 0);
     const maverickPercentage = totalSpend > 0 ? (maverickSpend / totalSpend) * 100 : 0;
+    const tailSpendCalculado = calcularTailSpend(ped as PedidoRow[]);
 
     return {
       totalSpend: { value: totalSpend, target: totalSpend * 1.02 },
@@ -325,7 +327,9 @@ export function useExecutiveDashboardData(options?: ExecutiveDashboardOptions) {
         total: totalOrdersForCompliance,
       },
       maverickSpend: { value: Math.round(maverickSpend), percentage: Math.round(maverickPercentage * 10) / 10 },
-      tailSpend: { value: Math.round(maverickSpend), percentage: Math.round(maverickPercentage * 10) / 10 },
+      // Tail spend e a cauda longa (pedidos pequenos avulsos), nao o valor fora
+      // de contrato - que ja e maverickSpend. Antes eram o mesmo numero.
+      tailSpend: { value: tailSpendCalculado.valor, percentage: tailSpendCalculado.percentual },
     };
   }, [pedidos, solicitacoes, fornecedores, contracts, workflows]);
 

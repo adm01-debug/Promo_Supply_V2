@@ -4,6 +4,7 @@ import {
   buildComparisonTrend,
   buildCycleTrend,
   buildMonthlyTrend,
+  calcularTailSpend,
   cycleDays,
   entregueNoPrazo,
   monthIndex,
@@ -185,5 +186,21 @@ describe('executiveDashboardDerive - pedidos do mes anterior', () => {
     ];
     expect(ordersPreviousMonthToDate(pedidos, NOW)).toBe(2);
     expect(ordersPreviousMonthToDate([pedido({ data_emissao: '2026-12-01' })], NOW)).toBeNull();
+  });
+});
+
+describe('executiveDashboardDerive - tail spend', () => {
+  it('soma so pedidos abaixo do limite e descarta valor zero', () => {
+    const pedidos = [
+      pedido({ valor_total: 3000 }),
+      pedido({ valor_total: 7000 }),
+      pedido({ valor_total: 0 }),
+      pedido({ valor_total: 4999.99 }),
+    ];
+    expect(calcularTailSpend(pedidos)).toEqual({ valor: 8000, percentual: 53.3 });
+  });
+
+  it('sem pedidos devolve zero em vez de dividir por zero', () => {
+    expect(calcularTailSpend([])).toEqual({ valor: 0, percentual: 0 });
   });
 });
