@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "163545fc03ffc3c92e05230e0764410408c46195",
+  "commit": "32fcc902836618aa64c5dc63145c8fe4158ba91e",
   "branch": "main",
-  "data_commit": "2026-12-11T11:07:43-03:00",
+  "data_commit": "2026-12-11T11:17:56-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "32fcc90",
+    "data": "2026-12-11",
+    "assunto": "fix(lint): corrige 11 avisos reais do React Compiler (#1050)"
+   },
    {
     "sha": "163545f",
     "data": "2026-12-11",
@@ -126,18 +131,13 @@
     "sha": "44f8e51",
     "data": "2026-12-10",
     "assunto": "security(db): poe as 2 funcoes do alerta XBZ no baseline secdef e tira authenticated (#1025)"
-   },
-   {
-    "sha": "77afde8",
-    "data": "2026-12-10",
-    "assunto": "infra: canal de apply registra a versao no ledger sozinho (raiz do ledger pendente) (#996)"
    }
   ],
-  "arquivos_mudados_7d": 700,
+  "arquivos_mudados_7d": 703,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 473
+    "mudancas": 472
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 114
+    "mudancas": 112
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/pages/admin/alertRunbooks.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 310
+    "commits": 309
    },
    {
     "autor": "github-actions[bot]",
@@ -324,7 +324,7 @@
  "contagens": {
   "arquivos_total": 2118,
   "arquivos_codigo": 1324,
-  "linhas_codigo": 243348,
+  "linhas_codigo": 243362,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -344,7 +344,7 @@
  "por_pasta": {
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 72
+   "linhas": 86
   },
   "playwright.config.ts": {
    "arquivos": 1,

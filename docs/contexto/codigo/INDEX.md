@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `163545fc03ffc3c92e05230e0764410408c46195` (2026-12-11T11:07:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `32fcc902836618aa64c5dc63145c8fe4158ba91e` (2026-12-11T11:17:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2118 |
 | arquivos_codigo | 1324 |
-| linhas_codigo | 243348 |
+| linhas_codigo | 243362 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -350,8 +350,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (60)
-- docs/auditoria-revalidacao-2026-11-29.md (20)
+- AGENTS.md (59)
+- docs/auditoria-revalidacao-2026-11-29.md (19)
 - src/pages/admin/alertRunbooks.ts (15)
 - docs/pendencias/_indice.md (12)
 - src/pages/cotacao/Cotacao.tsx (12)
@@ -437,6 +437,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `32fcc90` fix(lint): corrige 11 avisos reais do React Compiler (#1050)
 - 2026-12-11 `163545f` chore(deps-dev): bump eslint from 9.39.5 to 10.16.0 (#969)
 - 2026-12-11 `6985c29` chore(deps): bump sonner from 1.7.4 to 2.0.8 (#968)
 - 2026-12-11 `a576bc2` chore(deps): bump date-fns from 3.6.0 to 4.4.0 (#967)
@@ -451,7 +452,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `efd9dcd` fix(kpis): tail spend passa a medir cauda longa e limiar de melhor preco deixa de ser numero solto (#1037)
 - 2026-12-11 `4b99a70` fix(compras): busca automatica para de marcar fornecedores como encontrados antes da resposta (#1036)
 - 2026-12-11 `98ae152` feat(pedidos): renderiza EnhancedPedidoTimeline no detalhe do pedido (#1035)
-- 2026-12-11 `0e7c203` feat(lib): feature flags do .env passam a ser lidas e o logger volta a imprimir em DEV (#1034)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(lint): corrige 11 avisos reais do React Compiler (#1050)",
    "chore(deps-dev): bump eslint from 9.39.5 to 10.16.0 (#969)",
    "chore(deps): bump sonner from 1.7.4 to 2.0.8 (#968)",
    "chore(deps): bump date-fns from 3.6.0 to 4.4.0 (#967)",
-   "chore(deps-dev): bump the desenvolvimento group with 5 updates (#966)",
-   "chore(deps): bump the producao-minor-patch group across 1 directory with 37 updates (#1045)"
+   "chore(deps-dev): bump the desenvolvimento group with 5 updates (#966)"
   ]
  },
  "pr_template": null,
