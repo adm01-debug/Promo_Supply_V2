@@ -1,4 +1,4 @@
-﻿import { useState, useCallback, memo, useRef, useEffect } from "react";
+import { useState, useCallback, memo, useRef, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AppSidebar } from "./AppSidebar";
 import { AdvancedSearch } from "./AdvancedSearch";
@@ -32,6 +32,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { EliteBackground } from "@/components/layout/EliteBackground";
 import { PageTransition } from "@/features/layout/transitions";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useAllTourPreferences } from "@/hooks/useTourPreferences";
+import { toast } from "sonner";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -52,6 +54,14 @@ export const MainLayout = memo(({ children }: MainLayoutProps) => {
   usePerformanceMonitor();
 
   const { open: commandPaletteOpen, setOpen: setCommandPaletteOpen } = useCommandPalette();
+  const { resetAllTours } = useAllTourPreferences();
+
+  // AUD-07: o botão "Reiniciar tour" do header estava mudo (`() => {}`) desde que o
+  // OnboardingTour nasceu; agora limpa as preferências reais do usuário.
+  const handleRestartTour = useCallback(async () => {
+    await resetAllTours();
+    toast.success("Tour reiniciado — será exibido novamente na próxima visita.");
+  }, [resetAllTours]);
   const isHome = location.pathname === '/' || location.pathname === '/compras';
 
   const handleRefresh = useCallback(async () => {
@@ -164,7 +174,7 @@ export const MainLayout = memo(({ children }: MainLayoutProps) => {
 
             <HeaderActions
               onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-              onRestartTour={() => {}}
+              onRestartTour={handleRestartTour}
             />
           </div>
         </header>
