@@ -282,3 +282,24 @@ export function ordersPreviousMonthToDate(pedidos: PedidoRow[], now: Date): numb
   });
   return inMonth > 0 ? upToDay : null;
 }
+
+/**
+ * Limite (R$) por pedido abaixo do qual a compra conta como cauda longa.
+ * Tail spend e compra pequena e avulsa: nao passa por contrato nem por cotacao
+ * relevante, entao custa caro em processo proporcionalmente ao valor.
+ * Nao confundir com maverick spend (valor fora de contrato, de qualquer tamanho).
+ */
+export const TAIL_SPEND_LIMITE = 5000;
+
+/** Valor e participacao das compras pequenas avulsas (pedidos abaixo de TAIL_SPEND_LIMITE). */
+export function calcularTailSpend(pedidos: PedidoRow[]): { valor: number; percentual: number } {
+  const total = pedidos.reduce((s, p) => s + (Number(p.valor_total) || 0), 0);
+  const valor = pedidos.reduce((s, p) => {
+    const v = Number(p.valor_total) || 0;
+    return v > 0 && v < TAIL_SPEND_LIMITE ? s + v : s;
+  }, 0);
+  return {
+    valor: Math.round(valor),
+    percentual: total > 0 ? Math.round((valor / total) * 1000) / 10 : 0,
+  };
+}
