@@ -2,6 +2,7 @@ import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { verifyAssertion } from "../_shared/webauthn_verify.ts";
 
 function clientIp(req: Request): string {
   const fwd = req.headers.get("x-forwarded-for") || "";
@@ -175,14 +176,42 @@ Deno.serve(async (req) => {
         throw new Error('Invalid credential type');
       }
 
-      // SECURITY: fail-closed. A autenticação por passkey não pode ser
-      // concluída enquanto a assinatura COSE (authResponse.signature) não for
-      // verificada contra a chave pública registrada. Sem essa verificação,
-      // qualquer um que possua o credential_id poderia autenticar sem provar
-      // posse da chave privada. Reativar apenas quando a verificação de
-      // assinatura estiver implementada e testada.
-      throw new Error('Login por passkey desabilitado: verificação de assinatura pendente. Use e-mail/senha.');
+      // SECURITY: a credencial precisa pertencer ao mesmo usuário que pediu o
+      // challenge (evita usar o credential_id de outra conta).
+      if (challengeData.user_id !== storedCred.user_id) {
+        throw new Error('Credencial não pertence ao usuário do challenge');
+      }
 
+      if (typeof authResponse?.authenticatorData !== 'string' || typeof authResponse?.signature !== 'string') {
+        throw new Error('Payload de passkey inválido');
+      }
+
+      // Verificação criptográfica da assinatura contra a chave pública registrada.
+      const verification = await verifyAssertion({
+        attestationObject: base64UrlDecode(storedCred.public_key),
+        clientDataJSON,
+        authenticatorData: base64UrlDecode(authResponse.authenticatorData),
+        signature: base64UrlDecode(authResponse.signature),
+        expectedChallenge: challengeData.challenge,
+        expectedRpId: rpId,
+        expectedOrigin: req.headers.get('origin'),
+        storedCounter: storedCred.counter ?? 0,
+      });
+
+      const { error: counterError } = await supabase
+        .from('webauthn_credentials')
+        .update({
+          counter: verification.signCount,
+          last_used_at: new Date().toISOString(),
+        })
+        .eq('id', storedCred.id);
+      if (counterError) {
+        console.error('Error updating credential counter:', counterError);
+        throw new Error('Falha ao atualizar credencial');
+      }
+
+      // Challenge é de uso único.
+      await supabase.from('webauthn_challenges').delete().eq('id', challengeData.id);
       // Generate a custom access token for the user
       // Using magic link as a workaround since we've verified the user via passkey
       const { data: signInData, error: signInError } = await supabase.auth.admin.generateLink({
