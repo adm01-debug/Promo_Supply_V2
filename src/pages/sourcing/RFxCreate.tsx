@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";;
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -185,6 +185,11 @@ export async function criarRFxComCompensacao(
 
 const RFxCreate = () => {
   const navigate = useNavigate();
+  // O comparador de precos dispara o RFQ por query string (`/sourcing/novo?...`),
+  // para o wizard abrir com produto e fornecedores ja escolhidos em vez de vazio.
+  const [parametros] = useSearchParams();
+  const fornecedoresDaUrl = (parametros.get('fornecedores') ?? '').split(',').filter(Boolean);
+  const produtoDaUrl = parametros.get('produto') ?? '';
   const { createEvent } = useSourcingEvents();
   const { tenantId, organizationId } = useAuth();
   const [step, setStep] = useState(1);
@@ -206,7 +211,7 @@ const RFxCreate = () => {
     criteria: RFxCriterionDraft[];
     invitations: string[];
   }>({
-    title: "",
+    title: produtoDaUrl ? `Cotação — ${produtoDaUrl}` : "",
     description: "",
     type: "RFQ",
     category_id: "",
@@ -214,13 +219,22 @@ const RFxCreate = () => {
     currency: "BRL",
     closes_at: "",
     sealed_bid: false,
-    lots: [],
+    lots: (() => {
+      const quantidade = Number(parametros.get('quantidade') ?? '');
+      if (!Number.isFinite(quantidade) || quantidade <= 0) return [];
+      return [{
+        id: newId(),
+        title: produtoDaUrl || 'Item cotado',
+        description: `Quantidade solicitada: ${quantidade}`,
+        target_price: '',
+      }];
+    })(),
     criteria: [
       { id: newId(), label: "Preço Comercial", weight: 60, type: "numeric" },
       { id: newId(), label: "Prazo de Entrega", weight: 20, type: "numeric" },
       { id: newId(), label: "Qualidade Técnica", weight: 20, type: "scale_1_5" }
     ],
-    invitations: [] as string[]
+    invitations: fornecedoresDaUrl,
   });
 
   const { data: categories = [] } = useQuery({
