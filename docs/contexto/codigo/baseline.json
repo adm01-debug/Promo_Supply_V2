@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "32fcc902836618aa64c5dc63145c8fe4158ba91e",
+  "commit": "4813eb06f3cc6e6f5385e8b8d7c078ed17364235",
   "branch": "main",
-  "data_commit": "2026-12-11T11:17:56-03:00",
+  "data_commit": "2026-12-11T13:36:46-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "4813eb0",
+    "data": "2026-12-11",
+    "assunto": "chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)"
+   },
+   {
+    "sha": "3ec6c44",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): regenera matriz edge-tabela com security-event (#1051)"
+   },
    {
     "sha": "32fcc90",
     "data": "2026-12-11",
@@ -121,23 +131,13 @@
     "sha": "eda4623",
     "data": "2026-12-10",
     "assunto": "fix(docs): aud 29/11 marca etapa-032/033 como implementadas (#1029)"
-   },
-   {
-    "sha": "d0e20d0",
-    "data": "2026-12-10",
-    "assunto": "fix(security): limpa do baseline secdef as 23 assinaturas orfas e refaz a prova (#1027)"
-   },
-   {
-    "sha": "44f8e51",
-    "data": "2026-12-10",
-    "assunto": "security(db): poe as 2 funcoes do alerta XBZ no baseline secdef e tira authenticated (#1025)"
    }
   ],
-  "arquivos_mudados_7d": 703,
+  "arquivos_mudados_7d": 702,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 472
+    "mudancas": 469
    },
    {
     "pasta": "src/components/ui",
@@ -234,20 +234,16 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
     "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "mudancas": 10
-   },
-   {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
-    "mudancas": 9
    },
    {
     "arquivo": "src/pages/auth/Auth.tsx",
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "docs/qa/baseline-orfaos-componentes.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
     "mudancas": 8
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 309
+    "commits": 307
    },
    {
     "autor": "github-actions[bot]",
@@ -322,7 +322,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2118,
+  "arquivos_total": 2119,
   "arquivos_codigo": 1324,
   "linhas_codigo": 243362,
   "rotas": 63,
@@ -334,7 +334,7 @@
   "hooks": 109,
   "edge_functions": 45,
   "tabelas": 148,
-  "migrations": 490,
+  "migrations": 491,
   "cron_jobs": 91,
   "testes": 550,
   "workflows": 16,

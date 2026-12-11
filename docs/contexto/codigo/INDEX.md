@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `32fcc902836618aa64c5dc63145c8fe4158ba91e` (2026-12-11T11:17:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4813eb06f3cc6e6f5385e8b8d7c078ed17364235` (2026-12-11T13:36:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1244), SQL (608), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1244), SQL (609), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2118 |
+| arquivos_total | 2119 |
 | arquivos_codigo | 1324 |
 | linhas_codigo | 243362 |
 | rotas | 63 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 109 |
 | edge_functions | 45 |
 | tabelas | 148 |
-| migrations | 490 |
+| migrations | 491 |
 | cron_jobs | 91 |
 | testes | 550 |
 | workflows | 16 |
@@ -359,12 +359,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (11)
 - src/integrations/supabase/types.ts (11)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (11)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - package-lock.json (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (9)
-- src/components/compras/NovaSolicitacaoModal.tsx (9)
 - src/pages/auth/Auth.tsx (9)
 - src/pages/historico/HistoricoProdutosTab.tsx (9)
+- docs/qa/baseline-orfaos-componentes.json (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -437,6 +437,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `4813eb0` chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)
+- 2026-12-11 `3ec6c44` chore(docs): regenera matriz edge-tabela com security-event (#1051)
 - 2026-12-11 `32fcc90` fix(lint): corrige 11 avisos reais do React Compiler (#1050)
 - 2026-12-11 `163545f` chore(deps-dev): bump eslint from 9.39.5 to 10.16.0 (#969)
 - 2026-12-11 `6985c29` chore(deps): bump sonner from 1.7.4 to 2.0.8 (#968)
@@ -450,8 +452,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `27e462a` feat(pagamentos): Supply recebe pagamento.efetuado e guarda o comprovante da OC uma vez so (RB-013) (#1028)
 - 2026-12-11 `74a7fd8` fix(devolucoes): leitura sem empresa vinculada falha em vez de consultar tenant zero (#1038)
 - 2026-12-11 `efd9dcd` fix(kpis): tail spend passa a medir cauda longa e limiar de melhor preco deixa de ser numero solto (#1037)
-- 2026-12-11 `4b99a70` fix(compras): busca automatica para de marcar fornecedores como encontrados antes da resposta (#1036)
-- 2026-12-11 `98ae152` feat(pedidos): renderiza EnhancedPedidoTimeline no detalhe do pedido (#1035)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

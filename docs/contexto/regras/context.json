@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "32fcc902836618aa64c5dc63145c8fe4158ba91e",
+  "sha": "4813eb06f3cc6e6f5385e8b8d7c078ed17364235",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-11 15:24 UTC",
-  "files_total": 2119,
-  "code_files": 1933,
-  "code_lines": 304848,
+  "generated_at": "2026-12-11 16:49 UTC",
+  "files_total": 2120,
+  "code_files": 1934,
+  "code_lines": 304893,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "bd4246a27fa8b94b",
+ "facts_hash": "4c6ecafc353ab410",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 652,
-   ".sql": 608,
+   ".sql": 609,
    ".tsx": 591,
    ".mjs": 74,
    ".py": 5,
@@ -27804,6 +27804,7 @@
    "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
    "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
    "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+   "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -40112,8 +40113,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 490,
-   "lines": 51541,
+   "files": 491,
+   "lines": 51586,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -154134,6 +154135,10 @@
     "coordinator"
    ]
   },
+  "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql": {
+   "path": "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
+   "lines": 45
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -154908,10 +154913,28 @@
   }
  },
  "git": {
-  "sha": "32fcc902836618aa64c5dc63145c8fe4158ba91e",
+  "sha": "4813eb06f3cc6e6f5385e8b8d7c078ed17364235",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "4813eb0",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)",
+    "files": [
+     "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql"
+    ]
+   },
+   {
+    "sha": "3ec6c44",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(docs): regenera matriz edge-tabela com security-event (#1051)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md"
+    ]
+   },
    {
     "sha": "32fcc90",
     "date": "2026-12-11",
@@ -155230,26 +155253,6 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "1a1e311",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(sourcing): corrige mojibake em 6 nomes de sourcing_event_lots (#1007)",
-    "files": [
-     "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql",
-     "supabase/rollbacks/20261209200000_revert_corrige_mojibake_sourcing_event_lots.sql"
-    ]
-   },
-   {
-    "sha": "62aff3d",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "chore(db): remove has_permission(), unico helper de RBAC sem chamador (#1024)",
-    "files": [
-     "supabase/migrations/20261210140000_remove_has_permission_morta.sql",
-     "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -155268,6 +155271,10 @@
    [
     "package-lock.json",
     4
+   ],
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    2
    ],
    [
     "eslint.config.js",
@@ -155298,6 +155305,10 @@
     2
    ],
    [
+    "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
+    1
+   ],
+   [
     "src/components/compras/BuyerDrilldownModal.tsx",
     1
    ],
@@ -155323,14 +155334,6 @@
    ],
    [
     "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/devolucaoFotos.test.ts",
-    1
-   ],
-   [
-    "src/lib/devolucaoFotos.ts",
     1
    ]
   ]
