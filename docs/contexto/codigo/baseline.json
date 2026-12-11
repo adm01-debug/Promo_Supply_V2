@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4813eb06f3cc6e6f5385e8b8d7c078ed17364235",
+  "commit": "71762eb70c8d9c27975a95a78c386f81f2e458af",
   "branch": "main",
-  "data_commit": "2026-12-11T13:36:46-03:00",
+  "data_commit": "2026-12-11T14:30:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "71762eb",
+    "data": "2026-12-11",
+    "assunto": "feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)"
+   },
    {
     "sha": "4813eb0",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "fc8d48d",
     "data": "2026-12-10",
     "assunto": "fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)"
-   },
-   {
-    "sha": "eda4623",
-    "data": "2026-12-10",
-    "assunto": "fix(docs): aud 29/11 marca etapa-032/033 como implementadas (#1029)"
    }
   ],
-  "arquivos_mudados_7d": 702,
+  "arquivos_mudados_7d": 705,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -222,6 +222,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 11
    },
@@ -232,10 +236,6 @@
    {
     "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 10
    },
    {
     "arquivo": "package-lock.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 307
+    "commits": 306
    },
    {
     "autor": "github-actions[bot]",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2119,
-  "arquivos_codigo": 1324,
-  "linhas_codigo": 243362,
+  "arquivos_total": 2122,
+  "arquivos_codigo": 1325,
+  "linhas_codigo": 243684,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -332,10 +332,10 @@
   "modulos": 91,
   "componentes": 364,
   "hooks": 109,
-  "edge_functions": 45,
+  "edge_functions": 46,
   "tabelas": 148,
-  "migrations": 491,
-  "cron_jobs": 91,
+  "migrations": 493,
+  "cron_jobs": 92,
   "testes": 550,
   "workflows": 16,
   "scripts": 55,
@@ -452,7 +452,7 @@
   },
   "src/hooks": {
    "arquivos": 151,
-   "linhas": 24810
+   "linhas": 24820
   },
   "src/i18n": {
    "arquivos": 3,
@@ -460,7 +460,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 9568
+   "linhas": 9595
   },
   "src/lib": {
    "arquivos": 102,
@@ -503,8 +503,8 @@
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 170,
-   "linhas": 25375
+   "arquivos": 171,
+   "linhas": 25660
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -570,7 +570,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9509
+   "linhas": 9536
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -741,7 +741,9 @@
    "send-push-notification",
    "workflow-engine"
   ],
-  "edges_chamadas_sem_pasta": [],
+  "edges_chamadas_sem_pasta": [
+   "external-data"
+  ],
   "tabelas_sem_rls": [
    "zz_prova_sem_pk_20261206"
   ],

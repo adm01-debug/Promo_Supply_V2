@@ -1542,7 +1542,7 @@
     "useFornecedores",
     "useFornecedoresKPIs"
    ],
-   "linhas": 383,
+   "linhas": 393,
    "dominio": "hooks",
    "tabelas": [
     "creditos_fornecedor",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 776,
- "arestas": 3470,
+ "nos": 777,
+ "arestas": 3473,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/security.ts",
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
@@ -74,11 +74,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/http.ts",
-   "importado_por": 34
+   "importado_por": 35
   },
   {
    "arquivo": "supabase/functions/_shared/logger.ts",
-   "importado_por": 33
+   "importado_por": 34
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",

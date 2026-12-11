@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 491,
+ "migrations": 493,
  "seeds": [],
  "avisos": [
   "82 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -157,10 +157,12 @@
  "views": [
   "mv_dashboard_kpis",
   "supplier_compliance_summary",
+  "v_fornecedores_ativos",
   "v_system_health_overview"
  ],
  "funcoes": [
   "_invoke_edge_function",
+  "_invoke_sincronizar_singu",
   "_invoke_spot_sync",
   "_invoke_xbz_sync",
   "admin_scan_runs_sla_status",
@@ -170,6 +172,7 @@
   "alerts_noisy_scanners",
   "alerts_severity_timeseries",
   "anexar_arquivo_comprovante",
+  "aplicar_espelho_singu_fornecedores",
   "apply_lgpd_retention",
   "apply_penalty_escalation",
   "aprovador_pode_decidir_etapa",
@@ -228,6 +231,7 @@
   "fill_tenant_id_from_profile",
   "fill_tenant_id_from_supplier",
   "find_approval_rule",
+  "fornecedores_recusa_cadastro_manual",
   "fx_convert",
   "generate_sequential_number",
   "get_compras_dashboard_metrics",
@@ -265,6 +269,7 @@
   "is_ip_blocked",
   "is_ip_whitelisted",
   "is_valid_cnpj",
+  "ler_segredos_singu",
   "log_audit_event",
   "log_budget_changes",
   "log_cotacao_action",
@@ -325,6 +330,7 @@
   "sla_minutos_do_job",
   "solicitacao_retem_orcamento",
   "solicitar_pagamento_pedido",
+  "somente_digitos",
   "sync_budget_on_payment",
   "system_alerts_severity_canonica",
   "tenant_in_my_group",
@@ -676,6 +682,13 @@
    "evento": "update",
    "tabela": "fornecedores",
    "funcao": "auto_block_low_score_supplier"
+  },
+  {
+   "nome": "trg_fornecedores_recusa_cadastro_manual",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "fornecedores",
+   "funcao": "fornecedores_recusa_cadastro_manual"
   },
   {
    "nome": "trg_normalize_cnpj",
@@ -1785,6 +1798,11 @@
    "nome": "security-definer-drift-daily",
    "agenda": "23 5 * * *",
    "migration": "20261206090000_cron_vigilancia_de_seguranca.sql"
+  },
+  {
+   "nome": "sincronizar-fornecedores-singu",
+   "agenda": "10 5 * * *",
+   "migration": "20261206181000_fornecedores_sync_singu_cron.sql"
   },
   {
    "nome": "sla-alert-check",
@@ -3735,7 +3753,8 @@
    "usada_em_edges": [
     "admin-usuarios",
     "dependency-health",
-    "health-dashboard"
+    "health-dashboard",
+    "sincronizar-cadastros-singu"
    ],
    "triggers": [
     "tr_enforce_audit_integrity",
@@ -9566,6 +9585,13 @@
      "default": null,
      "ref": "organizations"
     },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'manual'",
+     "ref": null
+    },
     "prazo_medio_entrega": {
      "tipo": "integer",
      "nn": false,
@@ -9589,6 +9615,20 @@
     },
     "segmento": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "singu_company_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "singu_sincronizado_em": {
+     "tipo": "timestamptz",
      "nn": false,
      "pk": false,
      "default": null,
@@ -9703,6 +9743,11 @@
      "nome": "uq_fornecedores_tenant_cnpj",
      "colunas": "tenant_id, cnpj",
      "unico": true
+    },
+    {
+     "nome": "uq_fornecedores_tenant_singu",
+     "colunas": "tenant_id, singu_company_id",
+     "unico": true
     }
    ],
    "fks": [
@@ -9745,7 +9790,10 @@
     "so_na_migration": [
      "nome",
      "categoria",
-     "ativo"
+     "ativo",
+     "singu_company_id",
+     "singu_sincronizado_em",
+     "origem"
     ],
     "so_no_types": []
    },
@@ -9755,6 +9803,7 @@
    ],
    "triggers": [
     "trg_auto_block_low_score",
+    "trg_fornecedores_recusa_cadastro_manual",
     "trg_normalize_cnpj",
     "trg_normalize_email",
     "trg_normalize_phone_fornecedores",
@@ -23391,6 +23440,11 @@
    "usada_em": 1
   },
   {
+   "nome": "aplicar_espelho_singu_fornecedores",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "assinar_documento",
    "definida": true,
    "usada_em": 1
@@ -23549,6 +23603,11 @@
    "nome": "is_account_locked",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "ler_segredos_singu",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "log_login_attempt",

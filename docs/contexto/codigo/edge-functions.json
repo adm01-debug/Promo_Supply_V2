@@ -2,13 +2,14 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 45,
+ "total": 46,
  "verify_jwt_false": [
   "dependency-health",
   "eventos-inbox",
   "punchout-receive",
   "receive-os-sync",
   "scim-v2",
+  "sincronizar-cadastros-singu",
   "spot-api",
   "webauthn-authenticate"
  ],
@@ -1353,6 +1354,46 @@
    "testes": 2
   },
   {
+   "nome": "sincronizar-cadastros-singu",
+   "entrada": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+   "arquivos": 1,
+   "linhas": 285,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "audit_logs"
+   ],
+   "rpcs": [
+    "aplicar_espelho_singu_fornecedores",
+    "ler_segredos_singu"
+   ],
+   "env": [
+    "SINGU_SERVICE_KEY",
+    "SINGU_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "SYNC_CRON_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "external-data"
+   ],
+   "hosts_externos": [],
+   "usa_shared": [
+    "http.ts",
+    "logger.ts",
+    "security.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
+  },
+  {
    "nome": "spot-api",
    "entrada": "supabase/functions/spot-api/index.ts",
    "arquivos": 1,
@@ -1775,5 +1816,7 @@
    "testes": 0
   }
  ],
- "chamadas_sem_pasta": []
+ "chamadas_sem_pasta": [
+  "external-data"
+ ]
 }

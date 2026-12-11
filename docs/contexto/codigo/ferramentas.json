@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1244)",
-   "SQL (609)",
+   "TypeScript (1245)",
+   "SQL (611)",
    "Markdown (107)",
    "JavaScript (77)",
    "JSON (26)",
@@ -761,6 +761,8 @@
    "SCIM_BEARER_TOKEN",
    "SEFAZ_API_TOKEN",
    "SEFAZ_WEBHOOK_URL",
+   "SINGU_SERVICE_KEY",
+   "SINGU_SUPABASE_URL",
    "SLACK_WEBHOOK_URL",
    "SPOT_API_ACCESS_KEY",
    "SPOT_API_BASE_URL",
@@ -770,6 +772,7 @@
    "SUPABASE_ANON_KEY",
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
+   "SYNC_CRON_KEY",
    "VAPID_PRIVATE_KEY",
    "VAPID_PUBLIC_KEY",
    "XBZ_ENCRYPTION_KEY"
@@ -940,6 +943,7 @@
    "punchout-receive",
    "receive-os-sync",
    "scim-v2",
+   "sincronizar-cadastros-singu",
    "spot-api",
    "webauthn-authenticate"
   ],

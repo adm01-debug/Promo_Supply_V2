@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4813eb06f3cc6e6f5385e8b8d7c078ed17364235",
+  "sha": "71762eb70c8d9c27975a95a78c386f81f2e458af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-11 16:49 UTC",
-  "files_total": 2120,
-  "code_files": 1934,
-  "code_lines": 304893,
+  "generated_at": "2026-12-11 17:45 UTC",
+  "files_total": 2123,
+  "code_files": 1937,
+  "code_lines": 305605,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "4c6ecafc353ab410",
+ "facts_hash": "69b02b0227c8fe78",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,8 +285,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 652,
-   ".sql": 609,
+   ".ts": 653,
+   ".sql": 611,
    ".tsx": 591,
    ".mjs": 74,
    ".py": 5,
@@ -301,7 +301,8 @@
     "dependency-health",
     "receive-os-sync",
     "eventos-inbox",
-    "spot-api"
+    "spot-api",
+    "sincronizar-cadastros-singu"
    ],
    "auth": {}
   },
@@ -19489,6 +19490,15 @@
     "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
    },
    {
+    "name": "trg_fornecedores_recusa_cadastro_manual",
+    "when": "BEFORE INSERT",
+    "table": "fornecedores",
+    "function": "fornecedores_recusa_cadastro_manual",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
     "name": "a0_guard_pagamento_supply_so_pede",
     "when": "BEFORE INSERT OR UPDATE OR DELETE",
     "table": "pagamentos",
@@ -22005,6 +22015,82 @@
     "tables": [
      "tenants",
      "v_settings"
+    ]
+   },
+   "somente_digitos": {
+    "args": "p_valor text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT nullif(regexp_replace(coalesce(p_valor, ''), '[^0-9]', '', 'g'), '')",
+    "raises": [],
+    "tables": []
+   },
+   "aplicar_espelho_singu_fornecedores": {
+    "args": "p_organization_id uuid, p_tenant_id uuid, p_lote jsonb, p_inativar_ausentes boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_inseridos integer := 0; v_atualizados integer := 0; v_inativados integer := 0; v_ids uuid[] := '{}'; r record; BEGIN IF p_organization_id IS NULL OR p_tenant_id IS NULL THEN RAISE EXCEPTION 'organization_id e tenant_id sao obrigatorios' USING ERRCODE = '22004'; END IF; IF jsonb_typeof(p_lote) <> 'array' THEN RAISE EXCEPTION 'p_lote precisa ser um array json' USING ERRCODE = '22023'; END IF; FOR r IN SELECT (item->>'singu_company_id')::uuid AS singu_company_id, nullif(btrim(item->>'razao_social'), '') AS razao_social, nullif(btrim(item->>'nome_fantasia'), '') AS nome_fantasia, public.somente_digitos(item->>'cnpj') AS cnpj, nullif(btrim(item->>'email'), '') AS email, nullif(btrim(ite …",
+    "raises": [
+     "organization_id e tenant_id sao obrigatorios",
+     "p_lote precisa ser um array json"
+    ],
+    "tables": [
+     "SET",
+     "fornecedores",
+     "jsonb_array_elements",
+     "r"
+    ]
+   },
+   "fornecedores_recusa_cadastro_manual": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF NEW.singu_company_id IS NULL AND coalesce(NEW.origem, 'manual') = 'manual' AND public.somente_digitos(NEW.cnpj) IS NOT NULL AND coalesce(auth.jwt() ->> 'role', '') <> 'service_role' THEN RAISE EXCEPTION 'Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo.' USING ERRCODE = '23514', HINT = 'Fornecedor eventual, sem CNPJ, continua podendo ser criado aqui.'; END IF; RETURN NEW; END;",
+    "raises": [
+     "Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo."
+    ],
+    "tables": []
+   },
+   "ler_segredos_singu": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_url text; v_key text; BEGIN SELECT decrypted_secret INTO v_url FROM vault.decrypted_secrets WHERE name = 'singu_url' LIMIT 1; SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'singu_service_key' LIMIT 1; RETURN jsonb_build_object( 'singu_url', nullif(v_url, ''), 'singu_service_key', nullif(v_key, '') ); END;",
+    "raises": [],
+    "tables": [
+     "v_key",
+     "v_url",
+     "vault"
+    ]
+   },
+   "_invoke_sincronizar_singu": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_req_id bigint; v_org uuid; v_tenant uuid; v_key text; v_auth text; v_headers jsonb; v_body jsonb; BEGIN SELECT organization_id, id INTO v_org, v_tenant FROM public.tenants WHERE organization_id IS NOT NULL ORDER BY created_at LIMIT 1; IF v_org IS NULL OR v_tenant IS NULL THEN RAISE WARNING 'nenhum tenant com organizacao: sincronizacao do Singu nao disparada'; RETURN NULL; END IF; SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'sync_cron_key' LIMIT 1; SELECT decrypted_secret INTO v_auth FROM vault.decrypted_secrets WHERE name = 'edge_invoke_service_key' LIMIT 1; v_headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-request-id', gen_ran …",
+    "raises": [],
+    "tables": [
+     "tenants",
+     "v_auth",
+     "v_key",
+     "v_org",
+     "v_req_id",
+     "vault"
     ]
    },
    "scan_fk_without_cascade_listar": {
@@ -26571,6 +26657,14 @@
     "src": "supabase/migrations/20261206040000_indices_fks_sem_indice.sql"
    },
    {
+    "name": "uq_fornecedores_tenant_singu",
+    "table": "fornecedores",
+    "columns": "tenant_id, singu_company_id",
+    "unique": true,
+    "where": "WHERE singu_company_id IS NOT NULL",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
     "name": "uq_pagamentos_pedido_parcela",
     "table": "pagamentos",
     "columns": "pedido_id, parcela",
@@ -27306,6 +27400,10 @@
     "body": "SELECT p.tenant_id, date_trunc('day', p.created_at)::date AS dia, COUNT(*)::bigint AS total_pedidos, COALESCE(SUM(p.valor_total), 0)::numeric AS valor_total, COALESCE(AVG(p.valor_total), 0)::numeric AS ticket_medio, COUNT(DISTINCT p.fornecedor_id)::bigint AS fornecedores_unicos, COUNT(*) FILTER (WHERE p.status = 'entregue')::bigint AS pedidos_entregues, COUNT(*) FILTER (WHERE p.status = 'cancelado')::bigint AS pedidos_cancelados FROM public.pedidos p WHERE p.created_at >= (now() - interval '2 years') GROUP BY p.tenant_id, date_trunc('day', p.created_at)::date",
     "src": "supabase/migrations/20260712222620_110cc02b-1d32-42e6-a778-96d41f60eeb2.sql"
    },
+   "v_fornecedores_ativos": {
+    "body": "SELECT f.id, f.codigo, f.razao_social, f.nome_fantasia, f.cnpj, f.email, f.telefone, f.endereco, f.cidade, f.estado, f.cep, f.website, f.segmento, f.tipo, f.avaliacao, f.prazo_medio_entrega, f.origem, f.singu_company_id, f.singu_sincronizado_em, f.organization_id, f.tenant_id FROM public.fornecedores f WHERE f.status = 'ativo'",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
     "src": "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql"
@@ -27758,6 +27856,8 @@
    "supabase/migrations/20261206140000_remove_funcao_unspsc_hardcoded.sql",
    "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
    "supabase/migrations/20261206170000_revive_scan_de_spill_em_disco.sql",
+   "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+   "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql",
    "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
    "supabase/migrations/20261206200000_alerta_sem_coluna_status.sql",
    "supabase/migrations/20261206210000_scan_query_lenta_volta_a_rodar.sql",
@@ -32842,6 +32942,78 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "somente_digitos",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "somente_digitos",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_espelho_singu_fornecedores",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_espelho_singu_fornecedores",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "v_fornecedores_ativos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ler_segredos_singu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ler_segredos_singu",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_invoke_sincronizar_singu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_sincronizar_singu",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "scan_fk_without_cascade_listar",
     "objkind": "function",
     "roles": "public",
@@ -34049,6 +34221,21 @@
     "src": "supabase/migrations/20261206020000_savings_goal_por_empresa.sql"
    },
    {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "organization_id e tenant_id sao obrigatorios",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "p_lote precisa ser um array json",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "function": "fornecedores_recusa_cadastro_manual",
+    "msg": "Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo.",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
     "function": "guard_pagamento_supply_so_pede",
     "msg": "Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
@@ -34419,6 +34606,8 @@
    "column:approval_workflows.motivo_sem_alcada": "Por que a solicitacao entrou na fila de aprovacao sem regra de alcada nem gestor de centro de custo.",
    "column:approval_workflows.sem_alcada_registrado_por": "Quem estava logado quando o sistema registrou a solicitacao sem alcada.",
    "column:notification_preferences.supplier_sla_config": "Regras de SLA por fornecedor: chave = fornecedores.id, valor = { enabled, customThreshold }",
+   "column:fornecedores.singu_company_id": "companies.id no Singu V2. Preenchido pela rotina de espelho; NULL = fornecedor avulso, sem cadastro no Singu.",
+   "column:fornecedores.origem": "singu = copia mantida pela rotina; manual = fornecedor avulso criado no Supply.",
    "table:workflow_dlq": "Dead-letter queue das operacoes de aprovacao que falharam na API. Substitui o localStorage do hook useWorkflowDLQ para a pendencia sobreviver ao navegador.",
    "column:workflow_dlq.erro": "Mensagem da ultima falha, mostrada no WorkflowDLQPanel.",
    "column:workflow_dlq.status": "pendente = aguardando retry; descartada = alguem decidiu nao reprocessar (fica no historico).",
@@ -35719,6 +35908,37 @@
      "notify",
      "sendPush"
     ],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "sincronizar-cadastros-singu",
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "audit_logs",
+     "telemetry_logs",
+     "user_tenants"
+    ],
+    "env": [
+     "SINGU_SERVICE_KEY",
+     "SINGU_SUPABASE_URL",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL",
+     "SYNC_CRON_KEY"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [
+     "Singu external-data ${res.status}: ${detalhe.slice(0, 300)}",
+     "Singu external-data: ${corpo.error}",
+     "aplicar_espelho_singu_fornecedores: ${error.message}"
+    ],
+    "side_effects": [],
     "webhook_events": [],
     "idempotency": false
    },
@@ -39047,7 +39267,7 @@
   {
    "module": "src/hooks",
    "files": 151,
-   "lines": 24810,
+   "lines": 24820,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -39309,7 +39529,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 9568,
+   "lines": 9595,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -39918,8 +40138,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 170,
-   "lines": 25375,
+   "files": 171,
+   "lines": 25660,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -40113,8 +40333,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 491,
-   "lines": 51586,
+   "files": 493,
+   "lines": 51976,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -40528,6 +40748,7 @@
      "src/services/auditService.ts",
      "supabase/functions/admin-usuarios/index.ts",
      "supabase/functions/dependency-health/audit.ts",
+     "supabase/functions/sincronizar-cadastros-singu/index.ts",
      "tests-rls/rls-isolation.test.ts"
     ],
     "select": [
@@ -43419,6 +43640,12 @@
    "SEGREDO_SHARED": [
     "scripts/ci/inventario-types/repo.unit.mjs"
    ],
+   "SINGU_SERVICE_KEY": [
+    "supabase/functions/sincronizar-cadastros-singu/index.ts"
+   ],
+   "SINGU_SUPABASE_URL": [
+    "supabase/functions/sincronizar-cadastros-singu/index.ts"
+   ],
    "SLACK_WEBHOOK_URL": [
     "supabase/functions/alert-dispatcher/index.ts"
    ],
@@ -43540,6 +43767,7 @@
     "supabase/functions/scim-v2/index.ts",
     "supabase/functions/security-event/index.ts",
     "supabase/functions/send-push-notification/index.ts",
+    "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "supabase/functions/spot-api/index.ts",
     "supabase/functions/spot-proxy/index.ts",
     "supabase/functions/system-simulation/index.ts",
@@ -43598,6 +43826,7 @@
     "supabase/functions/scim-v2/index.ts",
     "supabase/functions/security-event/index.ts",
     "supabase/functions/send-push-notification/index.ts",
+    "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "supabase/functions/spot-api/index.ts",
     "supabase/functions/spot-proxy/index.ts",
     "supabase/functions/system-simulation/index.ts",
@@ -43607,6 +43836,9 @@
     "supabase/functions/weekly-report/index.ts",
     "supabase/functions/weekly-summary-report/index.ts",
     "supabase/functions/workflow-engine/index.ts"
+   ],
+   "SYNC_CRON_KEY": [
+    "supabase/functions/sincronizar-cadastros-singu/index.ts"
    ],
    "TYPES_SYNC_TSCONFIG": [
     "scripts/types-sync/typecheck-ratchet.mjs"
@@ -43693,6 +43925,9 @@
    ],
    "anexar_arquivo_comprovante": [
     "supabase/functions/eventos-inbox/index.ts"
+   ],
+   "aplicar_espelho_singu_fornecedores": [
+    "supabase/functions/sincronizar-cadastros-singu/index.ts"
    ],
    "assinar_documento": [
     "src/components/compras/DigitalSignature.tsx"
@@ -43855,6 +44090,9 @@
    ],
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "ler_segredos_singu": [
+    "supabase/functions/sincronizar-cadastros-singu/index.ts"
    ],
    "log_login_attempt": [
     "src/lib/supabaseRpc.ts",
@@ -46644,6 +46882,10 @@
    },
    {
     "file": "src/hooks/useFornecedores.ts",
+    "msg": "Fornecedor e cadastrado no Singu V2 e sincronizado automaticamente. Selecione o fornecedor existente ou cadastre-o no Singu."
+   },
+   {
+    "file": "src/hooks/useFornecedores.ts",
     "msg": "Nao foi possivel conferir o historico do fornecedor. Exclusao cancelada."
    },
    {
@@ -47993,6 +48235,18 @@
    {
     "file": "supabase/functions/send-push-notification/index.ts",
     "msg": "Não autorizado: token inválido"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "msg": "Singu external-data ${res.status}: ${detalhe.slice(0, 300)}"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "msg": "Singu external-data: ${corpo.error}"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "msg": "aplicar_espelho_singu_fornecedores: ${error.message}"
    },
    {
     "file": "supabase/functions/spot-api/index.ts",
@@ -50169,6 +50423,14 @@
    {
     "file": "supabase/functions/send-push-notification/index.ts",
     "text": "caso esta em `user_tenants` (mesma regra do helper getTenantId)."
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "text": "a rotina nao apaga status/avaliacao/prazo configurados na compra."
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "text": "fornecedor sem razao social cai para o nome fantasia: o seletor nao pode"
    },
    {
     "file": "supabase/functions/spot-proxy/index.ts",
@@ -58113,6 +58375,21 @@
     "value": "\"876000h\""
    },
    {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "name": "PAGINA_SINGU",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "name": "LOTE_ESCRITA",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "name": "MAX_PAGINAS",
+    "value": "20"
+   },
+   {
     "file": "supabase/functions/spot-api/index.ts",
     "name": "LANG",
     "value": "\"PT\""
@@ -65100,6 +65377,12 @@
     "field": "role",
     "value": "admin",
     "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "field": "type",
+    "value": "eq",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/spot-api/index.ts",
@@ -93987,6 +94270,15 @@
     "src": "supabase/migrations/20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql"
    },
    {
+    "name": "trg_fornecedores_recusa_cadastro_manual",
+    "when": "BEFORE INSERT",
+    "table": "fornecedores",
+    "function": "fornecedores_recusa_cadastro_manual",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
     "name": "a0_guard_pagamento_supply_so_pede",
     "when": "BEFORE INSERT OR UPDATE OR DELETE",
     "table": "pagamentos",
@@ -96505,6 +96797,82 @@
      "v_settings"
     ]
    },
+   "somente_digitos": {
+    "args": "p_valor text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT nullif(regexp_replace(coalesce(p_valor, ''), '[^0-9]', '', 'g'), '')",
+    "raises": [],
+    "tables": []
+   },
+   "aplicar_espelho_singu_fornecedores": {
+    "args": "p_organization_id uuid, p_tenant_id uuid, p_lote jsonb, p_inativar_ausentes boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_inseridos integer := 0; v_atualizados integer := 0; v_inativados integer := 0; v_ids uuid[] := '{}'; r record; BEGIN IF p_organization_id IS NULL OR p_tenant_id IS NULL THEN RAISE EXCEPTION 'organization_id e tenant_id sao obrigatorios' USING ERRCODE = '22004'; END IF; IF jsonb_typeof(p_lote) <> 'array' THEN RAISE EXCEPTION 'p_lote precisa ser um array json' USING ERRCODE = '22023'; END IF; FOR r IN SELECT (item->>'singu_company_id')::uuid AS singu_company_id, nullif(btrim(item->>'razao_social'), '') AS razao_social, nullif(btrim(item->>'nome_fantasia'), '') AS nome_fantasia, public.somente_digitos(item->>'cnpj') AS cnpj, nullif(btrim(item->>'email'), '') AS email, nullif(btrim(ite …",
+    "raises": [
+     "organization_id e tenant_id sao obrigatorios",
+     "p_lote precisa ser um array json"
+    ],
+    "tables": [
+     "SET",
+     "fornecedores",
+     "jsonb_array_elements",
+     "r"
+    ]
+   },
+   "fornecedores_recusa_cadastro_manual": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF NEW.singu_company_id IS NULL AND coalesce(NEW.origem, 'manual') = 'manual' AND public.somente_digitos(NEW.cnpj) IS NOT NULL AND coalesce(auth.jwt() ->> 'role', '') <> 'service_role' THEN RAISE EXCEPTION 'Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo.' USING ERRCODE = '23514', HINT = 'Fornecedor eventual, sem CNPJ, continua podendo ser criado aqui.'; END IF; RETURN NEW; END;",
+    "raises": [
+     "Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo."
+    ],
+    "tables": []
+   },
+   "ler_segredos_singu": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_url text; v_key text; BEGIN SELECT decrypted_secret INTO v_url FROM vault.decrypted_secrets WHERE name = 'singu_url' LIMIT 1; SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'singu_service_key' LIMIT 1; RETURN jsonb_build_object( 'singu_url', nullif(v_url, ''), 'singu_service_key', nullif(v_key, '') ); END;",
+    "raises": [],
+    "tables": [
+     "v_key",
+     "v_url",
+     "vault"
+    ]
+   },
+   "_invoke_sincronizar_singu": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_req_id bigint; v_org uuid; v_tenant uuid; v_key text; v_auth text; v_headers jsonb; v_body jsonb; BEGIN SELECT organization_id, id INTO v_org, v_tenant FROM public.tenants WHERE organization_id IS NOT NULL ORDER BY created_at LIMIT 1; IF v_org IS NULL OR v_tenant IS NULL THEN RAISE WARNING 'nenhum tenant com organizacao: sincronizacao do Singu nao disparada'; RETURN NULL; END IF; SELECT decrypted_secret INTO v_key FROM vault.decrypted_secrets WHERE name = 'sync_cron_key' LIMIT 1; SELECT decrypted_secret INTO v_auth FROM vault.decrypted_secrets WHERE name = 'edge_invoke_service_key' LIMIT 1; v_headers := jsonb_build_object( 'Content-Type', 'application/json', 'x-request-id', gen_ran …",
+    "raises": [],
+    "tables": [
+     "tenants",
+     "v_auth",
+     "v_key",
+     "v_org",
+     "v_req_id",
+     "vault"
+    ]
+   },
    "scan_fk_without_cascade_listar": {
     "args": "",
     "returns": "table(\n  severity text,\n  child_table text,\n  constraint_name text,\n  parent text,\n  coluna text,\n  coluna_obrigatoria boolean,\n  delete_action text,\n  update_action text,\n  suggested_sql text\n)",
@@ -97764,6 +98132,21 @@
     "src": "supabase/migrations/20261206020000_savings_goal_por_empresa.sql"
    },
    {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "organization_id e tenant_id sao obrigatorios",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "p_lote precisa ser um array json",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "function": "fornecedores_recusa_cadastro_manual",
+    "msg": "Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo.",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
     "function": "guard_pagamento_supply_so_pede",
     "msg": "Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
@@ -98014,6 +98397,10 @@
    "mv_dashboard_kpis": {
     "body": "SELECT p.tenant_id, date_trunc('day', p.created_at)::date AS dia, COUNT(*)::bigint AS total_pedidos, COALESCE(SUM(p.valor_total), 0)::numeric AS valor_total, COALESCE(AVG(p.valor_total), 0)::numeric AS ticket_medio, COUNT(DISTINCT p.fornecedor_id)::bigint AS fornecedores_unicos, COUNT(*) FILTER (WHERE p.status = 'entregue')::bigint AS pedidos_entregues, COUNT(*) FILTER (WHERE p.status = 'cancelado')::bigint AS pedidos_cancelados FROM public.pedidos p WHERE p.created_at >= (now() - interval '2 years') GROUP BY p.tenant_id, date_trunc('day', p.created_at)::date",
     "src": "supabase/migrations/20260712222620_110cc02b-1d32-42e6-a778-96d41f60eeb2.sql"
+   },
+   "v_fornecedores_ativos": {
+    "body": "SELECT f.id, f.codigo, f.razao_social, f.nome_fantasia, f.cnpj, f.email, f.telefone, f.endereco, f.cidade, f.estado, f.cep, f.website, f.segmento, f.tipo, f.avaliacao, f.prazo_medio_entrega, f.origem, f.singu_company_id, f.singu_sincronizado_em, f.organization_id, f.tenant_id FROM public.fornecedores f WHERE f.status = 'ativo'",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
    },
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
@@ -99351,6 +99738,9 @@
      "image_url": [
       "escreve:supabase/functions/process-invoice-idp/index.ts"
      ],
+     "eq": [
+      "escreve:supabase/functions/sincronizar-cadastros-singu/index.ts"
+     ],
      "normal": [
       "escreve:supabase/functions/system-simulation/index.ts"
      ],
@@ -100540,6 +100930,7 @@
    ]
   ],
   "jwt_claims": [
+   "role",
    "tenant_id"
   ],
   "policy_fns": [
@@ -103109,6 +103500,7 @@
    "supabase/functions/scim-v2/index.ts",
    "supabase/functions/security-event/index.ts",
    "supabase/functions/send-push-notification/index.ts",
+   "supabase/functions/sincronizar-cadastros-singu/index.ts",
    "supabase/functions/spot-api/index.ts",
    "supabase/functions/spot-proxy/index.ts",
    "supabase/functions/system-simulation/index.ts",
@@ -103121,6 +103513,7 @@
   ],
   "security_definer_fns": [
    "_invoke_edge_function",
+   "_invoke_sincronizar_singu",
    "_invoke_spot_sync",
    "_invoke_xbz_sync",
    "admin_scan_runs_sla_status",
@@ -103129,6 +103522,7 @@
    "alerts_mttr_by_type",
    "alerts_noisy_scanners",
    "alerts_severity_timeseries",
+   "aplicar_espelho_singu_fornecedores",
    "apply_lgpd_retention",
    "archive_audit_logs_older_than",
    "archive_telemetry_logs_older_than",
@@ -103214,6 +103608,7 @@
    "is_ip_blocked",
    "is_ip_whitelisted",
    "is_supplier",
+   "ler_segredos_singu",
    "log_audit_event",
    "log_budget_changes",
    "log_cotacao_action",
@@ -103305,7 +103700,8 @@
    "dependency-health",
    "receive-os-sync",
    "eventos-inbox",
-   "spot-api"
+   "spot-api",
+   "sincronizar-cadastros-singu"
   ],
   "auth_config": {},
   "grants": [
@@ -108092,6 +108488,78 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261206130000_fecha_inventario_security_definer.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "somente_digitos",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "somente_digitos",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_espelho_singu_fornecedores",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_espelho_singu_fornecedores",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "v_fornecedores_ativos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ler_segredos_singu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ler_segredos_singu",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_invoke_sincronizar_singu",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_sincronizar_singu",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
    },
    {
     "kind": "revoke",
@@ -128564,7 +129032,7 @@
   },
   "src/hooks/useFornecedores.ts": {
    "path": "src/hooks/useFornecedores.ts",
-   "lines": 383,
+   "lines": 393,
    "exports": [
     "type Fornecedor",
     "interface CreateFornecedorInput",
@@ -128675,6 +129143,7 @@
     "Email inválido.",
     "Erro ao excluir: ",
     "Fornecedor com historico nao pode ser excluido: ${dependentes\n            .map((item) => ",
+    "Fornecedor e cadastrado no Singu V2 e sincronizado automaticamente. Selecione o fornecedor existente ou cadastre-o no Singu.",
     "Nao foi possivel conferir o historico do fornecedor. Exclusao cancelada.",
     "Você precisa estar logado em uma organização"
    ],
@@ -132132,7 +132601,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9509,
+   "lines": 9536,
    "exports": [
     "type Json",
     "type Database",
@@ -150521,6 +150990,58 @@
     "sendPush"
    ]
   },
+  "supabase/functions/sincronizar-cadastros-singu/index.ts": {
+   "path": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+   "lines": 285,
+   "tables": [
+    {
+     "table": "audit_logs",
+     "op": "insert"
+    }
+   ],
+   "rpc": [
+    "aplicar_espelho_singu_fornecedores",
+    "ler_segredos_singu"
+   ],
+   "env": [
+    "SINGU_SERVICE_KEY",
+    "SINGU_SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "SYNC_CRON_KEY"
+   ],
+   "errors": [
+    "Singu external-data ${res.status}: ${detalhe.slice(0, 300)}",
+    "Singu external-data: ${corpo.error}",
+    "aplicar_espelho_singu_fornecedores: ${error.message}"
+   ],
+   "params": [
+    {
+     "name": "PAGINA_SINGU",
+     "value": "500"
+    },
+    {
+     "name": "LOTE_ESCRITA",
+     "value": "200"
+    },
+    {
+     "name": "MAX_PAGINAS",
+     "value": "20"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "eq",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "a rotina nao apaga status/avaliacao/prazo configurados na compra.",
+    "fornecedor sem razao social cai para o nome fantasia: o seletor nao pode"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/spot-api/index.ts": {
    "path": "supabase/functions/spot-api/index.ts",
    "lines": 598,
@@ -153888,6 +154409,14 @@
     "where captured_at < now() - interval '30 days';"
    ]
   },
+  "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql": {
+   "path": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+   "lines": 263
+  },
+  "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql": {
+   "path": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql",
+   "lines": 127
+  },
   "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql": {
    "path": "supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql",
    "lines": 163
@@ -154913,10 +155442,26 @@
   }
  },
  "git": {
-  "sha": "4813eb06f3cc6e6f5385e8b8d7c078ed17364235",
+  "sha": "71762eb70c8d9c27975a95a78c386f81f2e458af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "71762eb",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)",
+    "files": [
+     "deploy_edge_functions_promo_supply.sh",
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "src/hooks/useFornecedores.ts",
+     "src/integrations/supabase/types.ts",
+     "supabase/config.toml",
+     "supabase/functions/sincronizar-cadastros-singu/index.ts",
+     "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+     "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
+    ]
+   },
    {
     "sha": "4813eb0",
     "date": "2026-12-11",
@@ -155244,15 +155789,6 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "55588b6",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra que a alcada DD-135 e parcial por decisao, nao abandonada (#1026)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
@@ -155274,6 +155810,18 @@
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    3
+   ],
+   [
+    "deploy_edge_functions_promo_supply.sh",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "supabase/config.toml",
     2
    ],
    [
@@ -155305,35 +155853,23 @@
     2
    ],
    [
+    "src/hooks/useFornecedores.ts",
+    1
+   ],
+   [
+    "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
-    1
-   ],
-   [
-    "src/components/compras/BuyerDrilldownModal.tsx",
-    1
-   ],
-   [
-    "src/components/compras/ContractModal.tsx",
-    1
-   ],
-   [
-    "src/components/compras/PriceHistoryModal.tsx",
-    1
-   ],
-   [
-    "src/pages/buyer/BuyerPerformanceDashboard.tsx",
-    1
-   ],
-   [
-    "src/pages/compliance/ComplianceDashboard.tsx",
-    1
-   ],
-   [
-    "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx",
     1
    ]
   ]
