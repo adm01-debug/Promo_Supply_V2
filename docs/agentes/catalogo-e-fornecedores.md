@@ -16,11 +16,13 @@ Isso **não** é específico da XBZ: vale para **todos** os fornecedores, atuais
 ## Espelho autorizado: Promo Gifts V4 → Supply (decisão do dono, 06/12/2026)
 
 A tabela `produtos` e a tabela `produto_personalizacoes` do Supply são uma cópia de leitura
-mantida por cron diário (`sincronizar-produtos-gifts`, 05:00). O que entra no espelho:
+mantida por cron diário (`sincronizar-produtos-gifts`, 06:00). O que entra no espelho:
 identificação do produto (`gifts_product_id`, SKU, nome, NCM), unidade, custo de compra,
 fornecedor dono no Gifts, variações (cor/SKU) e as técnicas disponíveis com preço de gravação
 (que entram no custo da compra). **Não entram**: preço de venda, mockup, área de impressão
 gráfica, simulação — esses ficam no Gifts e no Design.
+
+A rotina inativa produto que saiu do catálogo comparando com o **catálogo inteiro da rodada**, não com o lote de escrita: comparar com o lote derrubava tudo o que foi gravado nos lotes anteriores (8094 produtos → 8000 inativos em 11/12/2026).
 
 Fonte viva para o usuário final continua sendo o `external-db-bridge` → views
 `v_compras_catalogo` / `v_compras_precos_faixa`. O espelho serve para joins internos
