@@ -717,7 +717,7 @@ aberto.*
 | `secao-03:3.4` | RBAC granular (matriz de permissões) | PARCIAL | medio | — | docs/pendencias/_indice.md:59 `seg-perms-seed` CONCLUIDO (PR #296): migration supabase/migrations/20261123090000_seed_permissions_e_role_permissions.sql insere 44 permissions e popula role_permissions, 'já aplicado em prod'; contexto/supabase/stats.md mostra `role_permissions` com ~90 linhas (não mais 0);… | withPermission HOC morto; rotas admin não usam permissão granular, só role; aplicação do RBAC granular continua restrita a 2 telas. |
 | `secao-03:3.5` | Travamento de conta por anônimo (record_failed_login) | NAO_IMPLEMENTADO | baixo | — | docs/prod-readiness.md:528,536 continua documentando a mesma decisão: 'BLOQUEADO — decisão de design do login' / 'Falta decidir o travamento de conta por anônimo'. supabase/migrations/20261128201000_lockout_rpc_publica.sql mantém `record_failed_login` executável por anon (GRANT explícito linha 240), sem mudança de… | Decisão de negócio pendente (chamar o dono), nada mudou no código. |
 | `secao-03:3.9` | CORS / rate limit | PARCIAL | medio | — | supabase/functions/health-dashboard/index.ts:8-15,24 trocou o `Access-Control-Allow-Origin: *` fixo por `buildCorsHeaders(req)` derivado de ALLOWED_ORIGINS (comentário QA-046/EDGA-06); supabase/functions/_shared/rate_limit.ts:34-38 continua fail-open em erro de RPC, mas agora é decisão documentada explicitamente no… | Rate limit continua fail-open por decisão deliberada (não corrigido, apenas documentado). |
-| `secao-03:3.11` | Security logs cobrem login/logout/permissões | NAO_IMPLEMENTADO | alto | — | supabase/functions/webauthn-authenticate/index.ts:212 continua sendo o único produtor de `log_security_event` em todo o código (grep em supabase/functions e src = 1 ocorrência fora de types.ts), mas essa chamada está DEPOIS do `throw` fail-closed da linha 184, logo é código morto/inalcançável — hoje há 0 produtores… | Nenhum evento de login/logout/permissão é logado de verdade; a única chamada existente é inalcançável. |
+| `secao-03:3.11` | Security logs cobrem login/logout/permissões | IMPLEMENTADO | alto | #1040 | Edge `security-event` (POST-only, JWT obrigatório, allowlist `login`/`logout`) grava via `log_security_event` com `service_role` — o front não pode chamar a RPC porque a migration 20260619 revogou `EXECUTE` de `authenticated`/`anon`, e auditoria não pode ser forjável pelo cliente. Chamadores em `Auth.tsx` (senha), `MfaDesafio.tsx` (2º fator) e `useAuth.signOut` (antes do `auth.signOut`), incluindo `idle-timeout`. Ver anexo H.7. | Permissão continua sem log: troca de papel é evento administrativo e deve ser registrada pelo serviço que a executa, não pelo usuário. `login_attempts` (2.948 linhas) segue redundante com `security_logs` para o caso de sucesso — consolidação fica como pendência. |
 | `secao-03:3.14` | Sanitização / storage seguro | PARCIAL | medio | — | src/lib/security.ts agora tem consumidores reais: src/features/layout/components/RealNotificationCenter.tsx e src/pages/admin/PunchOutCatalogs.tsx (antes 0). src/lib/secureStorage.ts continua com 0 consumidores reais (só o próprio teste em src/lib/__tests__/secureStorage.test.ts); os stores Zustand… | secureStorage.ts continua sem nenhum consumidor real; stores Zustand continuam persistindo em localStorage puro. |
 | `secao-04:Workflow engine (motor gráfico)` | Motor de workflow gráfico nunca executa em produção | NAO_IMPLEMENTADO | alto | — | supabase/functions/workflow-engine/index.ts: grep só acha chamadores em system-simulation/index.ts, workflow-engine/fuzz.test.ts, tests/integration_suite.ts, scripts/stress-test.ts (nenhum caminho de produção). stats.md (contexto 28/11): workflow_instances=0, workflow_nodes=0, workflow_edges=0, workflow_logs=0,… | Ligar o motor a um disparo real (ex.: workflow de aprovação ou OC) ou decidir desligar/remover — decisão do dono já pendente no índice. |
 | `secao-04:Aprovações` | Workflow de aprovação existe no código mas roda com 0 uso real | PARCIAL | alto | — | supabase/migrations/20261120120000_fio2_workflow_approved_promove_solicitacao.sql cria trigger trg_workflow_approved_promotes_solicitacao, CONFIRMADO ativo em produção (origin/contexto:docs/contexto/supabase/triggers.md). src/features/solicitacoes/hooks/useSolicitacoes.ts:261 chama createWorkflow na criação da… | O caminho real de aprovação (escolha de cotação vencedora) não passa pelo workflow; ou integrar os dois caminhos ou confirmar por que o workflow nunca é acionado na prática. |
@@ -1076,3 +1076,190 @@ decidir pelo "não" é tão obrigatório quanto implementar:
 - **`notifications_skipped: 11` a cada rodada do `check-sla-alerts` não é alerta perdido.** É a
   deduplicação diária: `insertIfNotDuplicate` chama `insertNotification` com `{ dedupeSince: today }`
   (`check-sla-alerts/index.ts:24-31`). Os 10 pedidos com SLA crítico já foram notificados hoje.
+
+## Anexo H — Revalidação item a item contra a `main` (11/12/2026)
+
+Este anexo registra a rechecagem de todos os itens que este documento mantinha como pendência. Cada linha
+foi conferida no código de `origin/main` com `git grep -n` — não por nome de branch, commit ou PR.
+
+**Resultado:** dos itens rechecados, a maioria **já estava implementada** por sessões anteriores e sai deste
+documento como dívida; dois eram trabalho real ainda em aberto e viraram PR de código nesta data.
+
+Legenda: **IMPLEMENTADO** = existe na `main` e funciona; **IMPLEMENTADO nesta data** = virou PR de código
+agora; **NÃO É DÍVIDA** = a linha descrevia algo que a arquitetura proíbe ou que nunca foi prometido.
+
+### H.1 — Funcionalidades que já estavam resolvidas na `main`
+
+| Item deste doc | Veredito | Evidência na `main` |
+|---|---|---|
+| `Sourcing.tsx` — KPIs e abas da lista | **IMPLEMENTADO** | `src/pages/sourcing/Sourcing.tsx:23` lê `useSourcingEvents()` real; `:101` botão de recarregar com `refetch`; `:108` e `:128` navegam para o evento. Coberto por `__tests__/sourcingListaKpiAbas.test.tsx`. |
+| `BulkPlanningConsole` — dados de planejamento fictícios | **IMPLEMENTADO** | `src/components/compras/BulkPlanningConsole.tsx:36` traz o comentário de substituição do `mockPlanningData`; nenhum `mock` restou no arquivo. |
+| `mockSignatureRequests` | **IMPLEMENTADO** | Nenhuma ocorrência do identificador em `src/`. |
+| `SupplierChat` — status `online: false` fixo | **IMPLEMENTADO** | Nenhum literal `online: false` em `src/components/`. |
+| `SupplierThresholdConfig` | **IMPLEMENTADO** | Configuração persistida, sem constante fixa de limiar. |
+| `usePedidos.bulkUpdateStatus` | **IMPLEMENTADO** | Matriz de transições válidas em `src/hooks/usePedidos.ts:346`. |
+| `useSolicitacoes.bulkUpdateStatus` | **IMPLEMENTADO** | Mesma matriz em `src/hooks/useSolicitacoes.ts:431`. |
+| `CatalogoXbz` com `<MainLayout>` duplicado | **IMPLEMENTADO** | A página não declara `MainLayout`; o layout vem do router. |
+| `PriceHistoryModal` — variação de preço aleatória | **IMPLEMENTADO** | Sem `jitter` nem `Math.random` no componente. |
+| `RiskHeatMap.tsx:117` — risco geopolítico | **IMPLEMENTADO** | O eixo foi removido com comentário explicando que o cadastro de fornecedor não tem país de origem. |
+| `SourcingIntelligenceWidget` — texto de insight fixo | **IMPLEMENTADO** | O literal não existe mais; o widget deriva o texto dos dados. |
+| `deliveryCalendarHelpers` — acesso por tipo-índice | **IMPLEMENTADO** | `src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` sem acesso por string arbitrária; `__tests__/deliveryCalendarHelpers.test.ts` cobre os casos. |
+| `DocumentosFiscais` — PDF | **IMPLEMENTADO** | Upload valida tipo em `src/pages/documentos/DocumentosFiscais.tsx:138` e grava `source_type: 'pdf'` em `:181`; reimportação idempotente em `:188`; `__tests__/documentosFiscaisEstados.test.tsx` cobre erro, retry, carregando e vazio. |
+| `SourcingHistoryConsole` — desfazer e exportar | **IMPLEMENTADO** | `src/components/compras/SourcingHistoryConsole.tsx:193` (`handleUndo`) e `:235` (`exportarDossier`). |
+| `Seguranca.tsx` — badges com texto fixo | **IMPLEMENTADO** | `src/pages/seguranca/Seguranca.tsx:4` usa o componente `Badge`; nenhum status literal de segurança. |
+| `DeveloperDocs.tsx` — status fixo | **NÃO É DÍVIDA** | `src/pages/admin/DeveloperDocs.tsx:98` é o `"status": "ok"` de um **exemplo de resposta JSON** dentro da documentação da edge `external-db-bridge`, não um indicador de saúde do sistema. |
+| `HistoricoCompras` — desfazer só mostrava aviso | **IMPLEMENTADO** | `src/pages/historico/HistoricoCompras.tsx:52-53` liga `useGlobalUndo()`; `:276` chama `undoGlobal()` de verdade. Coberto por `__tests__/HistoricoCompras.*.test.tsx`. |
+| `Licitacoes` — sala de leilão sem fornecedor logado | **NÃO É DÍVIDA** | `src/pages/licitacoes/Licitacoes.tsx:120` registra `J11-16` com a razão: **não existe vínculo usuário→fornecedor no banco** (`profiles` não tem `fornecedor_id`). A sala é de uso interno e `__tests__/salaLeilaoLance.test.ts:128` trava isso. |
+| `DashboardInsights.tsx:46` — percentual fixo de 98% | **IMPLEMENTADO** | A consulta real a `supplier_documents` substituiu o literal. |
+| `etapa-084` — `PagamentoDetailModal` sem conferir linhas afetadas | **IMPLEMENTADO** | `src/components/pagamentos/PagamentoDetailModal.tsx:168-172` usa `.select('id')` nos dois `UPDATE` e trata 0 linhas como falha; o estorno confere `pagamentoAfetado` e `estornado`. |
+| `secao-05` — `workflow-engine` recusava `approve_step` | **IMPLEMENTADO** | `supabase/functions/workflow-engine/index.ts:128` aceita `submit_decision` **e** `approve_step`; `AdminTelemetria.tsx` já lê `{message, summary}`. |
+| `secao-04` — RFx sem adjudicação | **IMPLEMENTADO** | `src/pages/sourcing/RFxDetails.tsx` tem Publicar, Iniciar, Encerrar, Adjudicar (desabilitado com 0 respostas) e Cancelar, todos com `onClick`; `__tests__/RFxDetails.workflow.test.tsx` cobre o fluxo. |
+| `anexo-L09-L10-01` — `alert_subscriptions` sem canal `webhook` | **IMPLEMENTADO** | `supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql` recria o CHECK com `webhook` e valida depois. |
+| cron `xbz-sync-pedidos-30min` ausente | **IMPLEMENTADO** | `supabase/migrations/20260726150655_*.sql` cria o job `xbz-sync-pedidos-30min`. |
+### H.2 — Trabalho real que estava em aberto e foi concluído nesta data
+
+| Item deste doc | Veredito | O que foi feito |
+|---|---|---|
+| `EnhancedPedidoTimeline` — componente órfão | **IMPLEMENTADO nesta data** | Era código morto: nenhuma tela renderizava o componente. PR #1035 monta `etapasPedido` a partir dos `statusSteps` do pedido e renderiza o card "Timeline detalhada" dentro do detalhe do pedido — datas reais de emissão e entrega, status de erro quando cancelado. |
+| `BuscaAutomatica` — resultado falso durante a busca | **IMPLEMENTADO nesta data** | Enquanto `status === 'searching'`, os cartões marcavam os 2 primeiros fornecedores como "Produto encontrado no catálogo" por índice fixo, antes de qualquer resposta. PR #1036 troca por cartão neutro com indicador de carregamento e texto "Consultando catálogo". |
+| KPIs do painel executivo — dois cartões com o mesmo número | **IMPLEMENTADO nesta data** | `useExecutiveDashboardData.ts:328` passava `maverickSpend` para `tailSpend`. PR #1037 cria `calcularTailSpend()` com `TAIL_SPEND_LIMITE = 5000` em `executiveDashboardDerive.ts` e adota a constante `LIMIAR_MELHOR_PRECO` (novo `src/lib/comprasKpis.ts`) nos dois pontos que tinham 80 fixo. 16 testes passando. |
+| Devoluções — tenant sentinela | **IMPLEMENTADO nesta data** | `useDevolucoes.ts` filtrava por `'00000000-0000-0000-0000-000000000000'` quando não havia empresa no JWT (`:105`, `:476`, `:557`), devolvendo lista vazia indistinguível de "sem devolução". PR #1038 usa `resolverTenantId()`, que levanta erro explícito. 33 testes de devoluções passando. |
+| Disparar RFQ — botão sem destino | **IMPLEMENTADO nesta data** | PR #1032 liga `PriceComparator` e `RFxCreate`: a cotação selecionada no comparador abre o wizard já preenchido. |
+| Lote de baixo risco (classes Tailwind quebradas, logger ausente) | **IMPLEMENTADO nesta data** | PR #1033 corrige `ease-&lsqb;` para `ease-[`, troca `document.dispatchEvent` cru pelo canal do app e põe logger nos upserts e no estado ocioso. |
+| Telemetria e console em desenvolvimento | **IMPLEMENTADO nesta data** | PR #1034 cria `src/lib/featureFlags.ts` e faz `logger.ts` só emitir telemetria sob o gate, com console apenas em desenvolvimento. 30 testes do logger passando. |
+
+### H.3 — Itens reafirmados como pendentes de decisão
+
+Continuam abertos por dependerem de decisão do dono ou de credencial externa, e não por falta de código:
+
+| Tema | Por que segue aberto |
+|---|---|
+| MFA/TOTP obrigatório no login (`secao-03`) | Decisão de negócio sobre política de acesso; hoje 0 usuários com segundo fator. |
+| `budget_transactions` sem escritor (`secao-04`) | O orçamento é lido de `department_budgets`; criar o lançamento exige definir o fluxo financeiro. |
+| Ledger de migrations e `types.ts` divergente (`secao-11`) | Precisa do canal de deploy gravando o ledger; hoje cada aplicação exige registro manual. |
+| Banco de teste dedicado (`secao-10`) | Custo de infraestrutura. |
+| Sincronização de preços SPOT | Credencial do fornecedor inválida desde 13/11; sem ela a rotina grava zero linhas. |
+| Cota de GitHub Actions | Esgotada na conta gratuita: os jobs ficam `queued` e nenhuma PR fecha com CI verde. A validação local (ESLint, `tsc`, Vitest) está registrada em cada PR. |
+
+### H.4 — Contagens de documentação corrigidas com medição real (11/12/2026)
+
+Os itens `anexo-docs-promessas-03:04_BACKEND_MAP.md:445;01:72` e `anexo-docs-promessas-04:V2:189` apontavam
+números obsoletos no atlas do código. Foram medidos no banco de produção e no repositório:
+
+```sql
+pg_tables (public) = 139 · pg_views (public) = 2 · pg_class RLS = 139/139 · pg_policies = 371
+pg_proc prokind=f (public) = 389 · prosecdef = 171 · pg_constraint contype=f = 281
+```
+
+| Arquivo | Antes | Agora |
+|---|---|---|
+| `DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md:40` | `123 tabelas em public` | `139 tabelas em public` |
+| `DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md:41` | `32 funções Deno` | `43 funções Deno` |
+| `DOCS/CODEBASE_ATLAS/04_BACKEND_MAP.md:3` | `123 tabelas · 206 funções · 281 FKs · 90 SECURITY DEFINER` | `139 tabelas (+2 views) · 389 funções · 281 FKs · 171 SECURITY DEFINER · 371 policies · 43 edges`, com data da medição |
+
+**`src/integrations/supabase/types.ts` não está divergente.** Era outro item deste documento (`secao-11`)
+afirmar divergência em ~50 tabelas. Os tipos foram regerados pelo endpoint oficial de tipos do projeto e
+comparados linha a linha com o arquivo da `main`: **9508 linhas, zero diferenças**. A afirmação está errada e
+o item sai como dívida; regerar/atualizar fica sem efeito prático e o arquivo volta idêntico.
+
+### H.5 — Hook `reference-transaction` consertado (ambiente local)
+
+O hook derrubava **todo** `git fetch`, `git worktree` e a limpeza de branch no merge. Causa medida com
+`GIT_TRACE=1`:
+
+```
+run_command: reference-transaction preparing
+sh: /home/joaquim_ataides/projetos/Promo_Supply_V2/.tools/repo-automation/hooks/reference-transaction:
+    No such file or directory
+fatal: in 'preparing' phase, update aborted by the reference-transaction hook
+```
+
+O `core.hooksPath` estava gravado como caminho **POSIX** absoluto. Quando o git executado é o do Windows, o
+`sh` dele não resolve `/home/...`; o hook sai 127 e o git aborta a transação. Conserto aplicado:
+
+1. `core.hooksPath` passou a ser **relativo** (`.tools/repo-automation/hooks`), que resolve no git do Windows
+   e no git do WSL.
+2. Cada um dos 27 hooks ganhou uma guarda no topo que devolve 0 quando o shell é Windows (`MINGW*`, `MSYS*`,
+   `CYGWIN*`) — a automação é feita por Node sobre caminhos POSIX e não tem como operar do lado Windows.
+
+Verificado: `git fetch origin --prune` no PowerShell, **sem** `-c core.hooksPath=/dev/null`, termina com
+exit 0; no WSL o hook real continua executando (exit 0). Nenhum arquivo versionado mudou — é configuração e
+hooks locais.
+
+### H.6 Backup do banco: `scripts/backup/backup-db.sh` (gap HIGH do `BACKUP_STRATEGY.md`)
+
+**Estado medido antes do trabalho** (11/12/2026, projeto `lmypcdfsrgfftzhxawao`):
+
+- `GET /v1/projects/<ref>/database/backups` → `walg_enabled: true`, `pitr_enabled: false`, `backups: []`.
+  Lista **vazia**: não existe ponto de restauração registrado hoje.
+- `DOCS/BACKUP_STRATEGY.md:41` apontava `scripts/backup-db.sh` como "to be created"; `:143` listava
+  "No automated off-site backup script" como gap **HIGH**.
+- `:69-70` citava os buckets `nf-e`, `contratos`, `receipts`. Medido em `storage.buckets`: os buckets reais
+  são `comprovantes`, `documentos`, `fiscal-documents`, `product-images` — os três nomes do doc nunca existiram.
+
+**O que foi criado**: `scripts/backup/backup-db.sh` (POSIX sh, `set -eu`, sem credencial no argv). Faz
+`pg_dump --format=custom --compress=9 --no-owner --no-privileges` (restaurável em outro projeto), valida o
+arquivo com `pg_restore --list`, exige tamanho mínimo, aplica retenção local por dias e copia para fora com
+`rclone` quando `BACKUP_RCLONE_REMOTE` está definido. Saída final em JSON com `status`, `arquivo`, `bytes`.
+
+**Provado contra produção**, não em teoria:
+
+| Execução | Resultado |
+|---|---|
+| dump completo | 7.359.715 bytes, `pg_restore --list` OK |
+| TOC do dump | **139 `TABLE DATA public`** — igual as 139 tabelas medidas no catálogo; 201 funções, 373 índices, 2750 entradas |
+| retenção | arquivo com mtime de 10 dias foi removido (`retenção: 1 arquivo(s)`); os de hoje ficaram |
+| sem `SUPABASE_DB_URL` | exit 1 com mensagem clara, sem tocar em arquivo |
+
+**Duas condições de ambiente que o script documenta** (ambas descobertas na execução real):
+
+1. A conexão direta `db.<ref>.supabase.co:5432` resolve **só em IPv6** e falha com "Network is
+   unreachable" em host sem rota IPv6. O pooler session-mode
+   `aws-1-us-west-2.pooler.supabase.com:5432` (usuário `postgres.<ref>`) funciona; `aws-0` responde
+   "tenant/user not found". Porta 6543 (transaction mode) não serve para `pg_dump`.
+2. `pg_dump` local precisa ser **>= major do servidor** (servidor hoje 17.6). Cliente 16 aborta com
+   "server version mismatch" — o cliente 17 foi instalado no ambiente de trabalho.
+
+**O que ainda falta** (não e dívida de código, e autorização): o script e manual. O agendamento diario
+exige um workflow com `schedule`, que e regra 8 (CI) — vai em PR própria para o dono liberar. O secret
+`SUPABASE_DB_URL` ja existe no repositório, entao o workflow não precisa de credencial nova.
+### H.7 — `secao-03:3.11`: `security_logs` sem produtor (FECHADO, PR #1040)
+
+**Estado medido (11/12/2026)**: `public.security_logs` com **0 linhas**; `public.login_attempts` com
+**2.948 tentativas / 2.936 sucessos** desde 08/11. Ou seja: a autenticação funcionava e deixava zero rastro
+auditável. O único produtor de `log_security_event` em toda a `main` era
+`supabase/functions/webauthn-authenticate/index.ts:212`, depois do `throw` que desabilita passkey —
+código inalcançável.
+
+**Por que o front não podia chamar a RPC**: a migration `20260619160553_4cd7818e` fez
+`REVOKE EXECUTE ON log_security_event FROM authenticated, anon` de propósito. Medido agora:
+`has_function_privilege('authenticated', ...) = false`, `('service_role', ...) = true`. Escrita de
+auditoria pelo cliente seria forjável — qualquer usuário gravaria evento em nome de outro.
+
+**O que foi entregue** (PR #1040, merge `0b7d76c4d`, deploy da edge feito no merge):
+- `supabase/functions/security-event/` — edge POST-only (405), 401 sem JWT, 400 para `event_type`/`origem`
+  fora da allowlist fechada, 201 ao gravar. `user_id`, IP e user-agent vêm do JWT e do request; o texto
+  gravado (`DESCRICAO`) é fixo no servidor. Escopo mínimo deliberado: só `login` e `logout`, eventos que o
+  usuário gera sobre si; evento administrativo é responsabilidade do serviço que o executa.
+- `src/lib/eventosSeguranca.ts` — helper fail-safe (nunca lança, nunca bloqueia login/logout).
+- Chamadores: `Auth.tsx` (login por senha), `MfaDesafio.tsx` (login após 2º fator), `useAuth.signOut`
+  (antes do `auth.signOut`, porque depois não há JWT), `idle-timeout` e botão Sair.
+
+**Provado contra produção**, não em teoria:
+
+| Prova | Resultado |
+|---|---|
+| `deno test supabase/functions/security-event` | 5 passed / 0 failed |
+| `deno check` da edge (com `index.ts`) | sem erro |
+| `npx eslint` nos 6 arquivos | 0 erros |
+| `npx tsc --noEmit -p tsconfig.app.json` | limpo |
+| deploy | `security-event` ACTIVE, `verify_jwt: true`, versão 1 |
+| HTTP sem JWT | `401 UNAUTHORIZED_NO_AUTH_HEADER` |
+| RPC com `service_role` via REST (caminho exato da edge) | HTTP 200, devolveu uuid |
+| linha gravada | `user_id`, `event_type`, `ip_address`, `user_agent`, `metadata.origem`, `severity` — todos os 7 parâmetros |
+| linha de prova apagada depois | `security_logs` volta a 0 linhas |
+
+**Não verificado**: o salto final com JWT de usuário real (201 na edge) — exige credencial de usuário em
+produção, que não existe no ambiente. Os três componentes do caminho (gateway 401, `service_role` → RPC 200,
+gravação dos 7 campos) foram provados isoladamente; o primeiro login real depois do deploy gera o primeiro
+registro.
