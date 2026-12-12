@@ -19,6 +19,11 @@ Medido em 2026-12-12.
 
 ## O que isso significa
 
+**Correcao (mesmo dia):** nao era "passar em silencio". `system_alerts` tem dois alertas HIGH exatamente as
+**05:10** de 12/12 - `sincronizacao falhou` e `falha ao aplicar lote` - e o cron 169 dispara as 05:10. A causa
+raiz (`vw_companies_completo`/`company_addresses` em 500 por `statement_timeout`) e as correcoes estao em
+`edge-singu-cron-causa-raiz.md`.
+
 O disparo do agendador **funciona** (job 169 executa) e a funcao invocada esta **correta**
 (`_invoke_sincronizar_singu` faz `net.http_post` para a edge com `x-sync-cron-key` +
 `Authorization: Bearer` do Vault e `timeout_milliseconds := 120000`). O que nao esta provado e que a
@@ -27,7 +32,6 @@ resposta HTTP da rodada das 05:10 diga `sucesso:true` - antes da #1102 a edge na
 
 Conclusao honesta: **a prova da rodada automatica tem que ser feita na rodada seguinte** (13/12,
 05:10 UTC / 02:10 BRT), lendo a linha de `audit_logs`.
-
 ## Criterio de validacao (o que fazer de manha)
 
 Duas consultas; a segunda e a que decide.
