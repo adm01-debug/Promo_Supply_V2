@@ -64,6 +64,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - `supabase/functions/erp-sync/index.ts:44-51` — o `source` da sincronizacao e fixo, nao vem do pedido.
 
+  RESOLVIDO antes desta branch: `idempotencySource` e' `erp-sync:${user.id}` (`supabase/functions/erp-sync/index.ts:49`), usado tanto na leitura do cache (`:50`) quanto no registro (`:138`) - o `source` fixo nao existe mais.
+
 - `deno check` na linha de base: o plano registra 19 falhas, e em `origin/main` (fb36e101) medi 13 — as 6 restantes ja tinham sido corrigidas por PRs anteriores; zerado na etapa 069.
 
 - `redirect_to` do GoTrue: `POST /auth/v1/recover?redirect_to=https://evil.example.com/x` respondeu HTTP 200 `{}`, igual ao dominio do app - se a allowlist de Redirect URLs do projeto estivesse restritiva, o esperado era recusa. Suspeita de allowlist permissiva (configuracao do projeto, Authentication > URL Configuration, nao do repo).
@@ -76,9 +78,13 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - `src/components/compras/SolicitacaoCard.tsx:339-362` - quando `actions.primary` nao tem `href`, o `<Button asChild={false}>` renderiza um `<button>` (linha 355) dentro do proprio `<button>`: HTML invalido (button dentro de button) e o interno tambem nao tem handler.
 
+  RESOLVIDO antes desta branch: o botao primario ja usa `asChild` (`src/components/compras/SolicitacaoCard.tsx:399` e `:410`), sem `<button>` dentro de `<button>`.
+
 
 
 - `src/components/compras/EnhancedBulkActionsBar.tsx:156` - o botao so-icone que alterna a previa da selecao (`ChevronUp`/`ChevronDown`) nao aparecia na lista de alvos do plano; so foi encontrado pela varredura de nome acessivel. Recebeu nome dinamico na etapa 231.
+
+  RESOLVIDO antes desta branch: o gatilho so-icone tem `aria-label` dinamico (`Expandir`/`Recolher previa da selecao`), coberto por `enhancedBulkActionsA11y.test.tsx`.
 
 
 
@@ -232,6 +238,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - `SupplierChat.tsx:70` fabrica presenca de fornecedor com `online: index % 3 === 0` - mesmo padrao que a etapa 245 acabou
 
+  RESOLVIDO antes desta branch: `online: false` fixo, com comentario explicando que nao existe dado de fornecedor online (`src/features/layout/components/SupplierChat.tsx:74`).
+
   de erradicar em /pedidos: a cada terceiro contato da lista o fornecedor aparece online sem nenhum dado de presenca. Fora
 
   do escopo desta rodada; corrigir exige decidir de onde vem o status (ultimo acesso, websocket ou o proprio chat) e nao ha
@@ -239,6 +247,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
   fonte pronta no cliente.
 
 - `AcompanhamentoHelpers.ts:199-221` (`gerarEtapasEnhanced`) e codigo morto que FABRICA datas: cada etapa recebe
+
+  Decisao registrada (regra do dono: nao apagar trabalho de outro agente): a funcao continua no arquivo, sem consumidores, e fica marcada como candidata a virar fonte unica de marcos quando a tela tiver datas reais. Nao foi removida nem ligada nesta rodada.
 
   `createdAt` do pedido mais 1 a 5 dias fixos (`dataBase.getTime() + 86400000` ...) e a etapa `entregue` usa
 
@@ -261,6 +271,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 
 - `scripts/ci/paridade-migrations-banco.mjs` (`aplicarMigration`, linhas 72-131 antes do fix) - a fila aplicava todos os
+
+  RESOLVIDO antes desta branch: as operacoes agora sao coletadas com a posicao no arquivo e ordenadas (`ops.sort((a, b) => a.pos - b.pos || a.seq - b.seq)`, `scripts/ci/paridade-migrations-banco.mjs:207`) antes de aplicar, entao o `DROP ... IF EXISTS` que antecede o `CREATE` do mesmo padrao idempotente roda na ordem do SQL.
 
   `CREATE` antes de todos os `DROP` do mesmo arquivo, e o padrao idempotente do repo e' `DROP ... IF EXISTS x; CREATE ... x`:
 
