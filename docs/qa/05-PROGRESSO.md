@@ -1680,3 +1680,9 @@ Verificacao: `npx tsc --noEmit -p tsconfig.app.json` exit 0; `npx eslint` no arq
 novos; `npx vitest run src/pages/historico` -> 7 arquivos / 26 testes passed, incluindo
 `HistoricoCompras.comparacao.test.tsx` (3 casos: sem comparacao nao mostra variacao, comparacao sem periodo
 nao tem janela, periodo de 30d + periodo anterior mostra `0.0% vs comparacao` e `200.0% vs` no investido).
+
+### Cartao de pagamento no celular nunca aparecia (12/12/2026)
+
+`src/pages/pagamentos/Pagamentos.tsx` importava `PagamentoMobileCard`, criava `isMobile` com `useIsMobile()` na linha 64 e **nao usava nenhum dos dois**: a aba de pagamentos renderizava a `Table` de 6 colunas em qualquer largura de tela. O componente irmao (`PedidoMobileCard` em `Pedidos.tsx:348`, `FornecedorMobileCard` em `Fornecedores.tsx:288`) ja estava no padrao `isMobile ? cartoes : tabela`; so pagamentos ficou para tras, deixando o cartao com swipe morto.
+
+Correcao: `isMobile` agora escolhe entre a lista de `PagamentoMobileCard` (com o mesmo `handlePagar` da linha da tabela) e a tabela; o estado vazio do celular usa o `IllustratedEmptyState type="payments"` da tabela. Verificado com `npm run typecheck` (exit 0), 88 testes de pagamentos e `eslint` sem erro novo.
