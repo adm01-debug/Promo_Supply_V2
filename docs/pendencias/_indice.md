@@ -259,3 +259,35 @@ cadastrar as 4 faixas em Aprovações → Regras e, se o papel for usado em `apr
 `src/hooks/approvalAprovadores.ts` a resolver `papel` → usuários da empresa. Enquanto o papel não existir,
 substituir a regra catch-all por faixas **sem aprovador** trava toda compra — por isso a #984 ficou só com a
 função pura.
+
+## PRs antigas fechadas com prova byte a byte (12/12/2026)
+
+As seis PRs de 07-08/12 que apareciam `UNKNOWN`/em conflito foram revalidadas por **sha de blob git**
+(o mesmo objeto, não "parece igual"). Todas já estavam na `main`; o único resto de diff era o contador de
+migrations do `AGENTS.md`, que é dinâmico.
+
+| PR | Migration/arquivo | Prova |
+|---|---|---|
+| #972 | `20260108000000_baseline_tabelas_legadas_sem_create.sql` | blob idêntico ao da `main` |
+| #916 | `20261207290000_numeracao_sequencial_atomica.sql` | blob idêntico; `assign_numero_sequencial` + `trg_assign_numero_sequencial` existem em `cotacoes` e `pedidos` |
+| #873 | `20261207040000_trava_orcamento_no_update.sql` + `orcamentoTravaNoUpdate.test.ts` | blobs idênticos; as 20 linhas de `NovaSolicitacaoModal.tsx` estão todas na `main` (0 faltando) |
+| #872 | `20261207030000_approval_workflows_escrita_por_papel.sql` | blob idêntico; `approval_workflows_manage_tenant` não existe mais em `pg_policies` |
+| #867 | `20261206280000_remove_cron_expiracao_duplicado.sql` | renumerada na integração para `20261209000000_…` (mesmo SQL, cabeçalho diz que veio da #867) + `20261213000000_ledger_…`; em produção 4 crons casam "expir" e nenhum par chama a mesma edge |
+| #918 | `20261207123000_rls_approval_workflows_exige_papel.sql` | **superada** pela #872, mais completa: esta fazia `ALTER POLICY … WITH CHECK`, mas a policy que ela altera foi **dropada** — hoje falharia com `policy does not exist`. A intenção (escrita só por admin/coordenador) está em produção |
+
+## Branches sem PR: nenhuma perdeu trabalho (12/12/2026)
+
+Conferido por blob sha (`git rev-parse <branch>:<arquivo>` × `origin/main:<arquivo>`), não por título:
+
+| Branch | Situação |
+|---|---|
+| `claude/fix-react-compiler-warnings-261211-1109` | **incorporada** — os 7 arquivos (inclusive `eslint.config.js`) têm blob idêntico ao da `main` |
+| `copilot/fix-fill-tenant-sem-org-1212` | **incorporada** — `20261213002000_fill_tenant_sem_coluna_organization_id.sql` com sha256 idêntico ao da `main` |
+| `copilot/chore-triagem-set-state-effects-1212` | **incorporada e defasada** — a triagem das 110 linhas está na `main`; a branch é que não tem a anotação "**Corrigido**" que a `main` já recebeu |
+| `copilot/fix-dashboard-compradores-dep-1213` | **incorporada** — `ComprasDashboard.tsx` com blob idêntico; a anotação de triagem também já está na `main` |
+| `automation/types-sync` | **órfã resgatada** — a linha `p_ids_catalogo?: Json` não estava na `main`; adotada na **#1077** |
+| `automation/inventario-estado` | gerada pelo bot de inventário; conteúdo regerado a cada rodada, nada a resgatar |
+| `contexto` | 859 commits automáticos `chore(contexto) … [skip ci]` do bot; nada a resgatar |
+
+Nenhuma branch de outro agente foi apagada: a regra do dono é preservação, e o valor de auditoria de cada
+uma é maior do que o custo de mantê-la.
