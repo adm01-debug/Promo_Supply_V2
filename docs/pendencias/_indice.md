@@ -172,3 +172,23 @@ pulando/ignorando o job de RLS nessas PRs; ou (b) mudar o workflow para dar `per
 reenviar o secret em runs do Dependabot (risco de segurança a pesar) e/ou acrescentar um passo que
 sincronize os lockfiles automaticamente. As duas opções são mudança de CI/workflow — regra 8, não
 decido isso sozinho.
+
+## Kit `promo-tarefas`: eventos adotados, tarefas não (registro, não é pendência)
+
+`supabase/functions/_shared/promo-tarefas/` é cópia vendorizada do kit `adm01-debug/promo-tarefas`
+(sincronizada para 0.14.0 pela #1069). O kit tem duas metades e só uma foi adotada:
+
+- **Eventos — adotado e aplicado.** A migration `20261211160000_promo_eventos.sql` criou
+  `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha` e as
+  seis funções `eventos_*`. Verificado no banco de produção em 12/12/2026: as cinco tabelas existem
+  com exatamente as colunas do modelo (inclusive `outbox.chave_unica`) e `eventos_receber()` existe —
+  é a função que a edge publicada `eventos-inbox` chama.
+- **Tarefas — não adotado.** `_shared/promo-tarefas/bancoSupabase.ts:15,25,33` chama
+  `public.tarefas_processar_evento`, `public.tarefas_api_listar` e `public.tarefas_api_atualizar`,
+  e **nenhuma migration deste repositório cria essas três funções** (verificado em produção:
+  `pg_proc` tem 0 delas). `criarBancoSupabase()` não tem chamador em nenhuma edge.
+
+Impacto hoje: nenhum — o módulo de tarefas é biblioteca latente. A partir do momento em que uma edge
+passar a usar `criarBancoSupabase()`, ela falha em runtime com `function ... does not exist`. Adotar
+de verdade exige copiar `sql/promo_tarefas_modelo.sql` (migration do kit) do kit numa migration própria (DDL, regra 8),
+não consertar `bancoSupabase.ts`.
