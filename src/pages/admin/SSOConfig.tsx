@@ -178,7 +178,7 @@ export default function SSOConfig() {
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <Label>Domínios Autorizados</Label>
+                    <span>Domínios Autorizados</span>
                     <Button variant="ghost" size="sm" onClick={() => setIsAddingDomain(true)} className="h-8 text-xs">
                       <Plus className="h-3 w-3 mr-1" /> Adicionar
                     </Button>
@@ -240,7 +240,7 @@ export default function SSOConfig() {
                     </Button>
                     {newScimToken && (
                       <div className="space-y-1">
-                        <Label className="text-xs text-muted-foreground">Token (visivel apenas agora)</Label>
+                        <span className="text-xs text-muted-foreground">Token (visivel apenas agora)</span>
                         <code className="text-xs break-all block p-2 bg-background rounded border">{newScimToken}</code>
                         <Button
                           variant="ghost"

@@ -143,7 +143,7 @@ const Orcamentos = () => {
               <div className="grid gap-4 py-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Centro de Custo</Label>
+                    <Label htmlFor="campo-orcamentos-centro-de-custo">Centro de Custo</Label>
                     <Select 
                       value={form.cost_center_id} 
                       onValueChange={v => {
@@ -151,7 +151,7 @@ const Orcamentos = () => {
                         setForm(p => ({ ...p, cost_center_id: v, centro_custo: cc?.name || '' }));
                       }}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id="campo-orcamentos-centro-de-custo">
                         <SelectValue placeholder={loadingCostCenters ? "Carregando..." : "Selecione"} />
                       </SelectTrigger>
                       <SelectContent>
@@ -162,27 +162,27 @@ const Orcamentos = () => {
                     </Select>
                   </div>
                   <div>
-                    <Label>Departamento</Label>
-                    <Input value={form.departamento} onChange={e => setForm(p => ({ ...p, departamento: e.target.value }))} placeholder="Marketing" />
+                    <Label htmlFor="campo-orcamentos-departamento-2">Departamento</Label>
+                    <Input id="campo-orcamentos-departamento-2" value={form.departamento} onChange={e => setForm(p => ({ ...p, departamento: e.target.value }))} placeholder="Marketing" />
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-4">
                   <div>
-                    <Label>Ano</Label>
-                    <Input type="number" value={form.ano} onChange={e => setForm(p => ({ ...p, ano: e.target.value }))} />
+                    <Label htmlFor="campo-orcamentos-ano-2">Ano</Label>
+                    <Input id="campo-orcamentos-ano-2" type="number" value={form.ano} onChange={e => setForm(p => ({ ...p, ano: e.target.value }))} />
                   </div>
                   <div>
-                    <Label>Período</Label>
+                    <Label htmlFor="campo-orcamentos-periodo-2">Período</Label>
                     <Select value={form.mes} onValueChange={v => setForm(p => ({ ...p, mes: v === 'anual' ? '' : v }))}>
-                      <SelectTrigger><SelectValue placeholder="Anual" /></SelectTrigger>
+                      <SelectTrigger id="campo-orcamentos-periodo-2"><SelectValue placeholder="Anual" /></SelectTrigger>
                       <SelectContent>
                         {meses.map(m => <SelectItem key={m.value || 'anual'} value={m.value || 'anual'}>{m.label}</SelectItem>)}
                       </SelectContent>
                     </Select>
                   </div>
                   <div>
-                    <Label>Valor Total (R$)</Label>
-                    <Input value={form.valor_total} onChange={e => setForm(p => ({ ...p, valor_total: e.target.value }))} placeholder="100.000,00" />
+                    <Label htmlFor="campo-orcamentos-valor-total-r-2">Valor Total (R$)</Label>
+                    <Input id="campo-orcamentos-valor-total-r-2" value={form.valor_total} onChange={e => setForm(p => ({ ...p, valor_total: e.target.value }))} placeholder="100.000,00" />
                   </div>
                 </div>
                 <Button onClick={handleCreate} disabled={createBudget.isPending}>
@@ -358,26 +358,26 @@ const Orcamentos = () => {
           </DialogHeader>
           <div className="space-y-4">
             <div>
-              <Label>Departamento</Label>
-              <Input value={emEdicao?.departamento || ''} onChange={e => setEmEdicao(p => p && { ...p, departamento: e.target.value })} />
+              <Label htmlFor="campo-orcamentos-departamento">Departamento</Label>
+              <Input id="campo-orcamentos-departamento" value={emEdicao?.departamento || ''} onChange={e => setEmEdicao(p => p && { ...p, departamento: e.target.value })} />
             </div>
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <Label>Ano</Label>
-                <Input type="number" value={emEdicao?.ano || ''} onChange={e => setEmEdicao(p => p && { ...p, ano: e.target.value })} />
+                <Label htmlFor="campo-orcamentos-ano">Ano</Label>
+                <Input id="campo-orcamentos-ano" type="number" value={emEdicao?.ano || ''} onChange={e => setEmEdicao(p => p && { ...p, ano: e.target.value })} />
               </div>
               <div>
-                <Label>Período</Label>
+                <Label htmlFor="campo-orcamentos-periodo">Período</Label>
                 <Select value={emEdicao?.mes || 'anual'} onValueChange={v => setEmEdicao(p => p && { ...p, mes: v === 'anual' ? '' : v })}>
-                  <SelectTrigger><SelectValue placeholder="Anual" /></SelectTrigger>
+                  <SelectTrigger id="campo-orcamentos-periodo"><SelectValue placeholder="Anual" /></SelectTrigger>
                   <SelectContent>
                     {meses.map(m => <SelectItem key={m.value || 'anual'} value={m.value || 'anual'}>{m.label}</SelectItem>)}
                   </SelectContent>
                 </Select>
               </div>
               <div>
-                <Label>Valor Total (R$)</Label>
-                <Input value={emEdicao?.valor_total || ''} onChange={e => setEmEdicao(p => p && { ...p, valor_total: e.target.value })} />
+                <Label htmlFor="campo-orcamentos-valor-total-r">Valor Total (R$)</Label>
+                <Input id="campo-orcamentos-valor-total-r" value={emEdicao?.valor_total || ''} onChange={e => setEmEdicao(p => p && { ...p, valor_total: e.target.value })} />
               </div>
             </div>
             <div className="flex justify-end gap-2">

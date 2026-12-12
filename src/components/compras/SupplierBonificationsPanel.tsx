@@ -270,9 +270,9 @@ export const SupplierBonificationsPanel = () => {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label>Fornecedor</Label>
+              <Label htmlFor="campo-supplierbonificationspanel-fornecedor">Fornecedor</Label>
               <Select value={form.fornecedor_id} onValueChange={v => setForm(f => ({ ...f, fornecedor_id: v }))}>
-                <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+                <SelectTrigger id="campo-supplierbonificationspanel-fornecedor"><SelectValue placeholder="Selecione" /></SelectTrigger>
                 <SelectContent>
                   {fornecedores.map(f => (
                     <SelectItem key={f.id} value={f.id}>{f.nome_fantasia || f.razao_social}</SelectItem>
@@ -282,9 +282,9 @@ export const SupplierBonificationsPanel = () => {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label>Tipo</Label>
+                <Label htmlFor="campo-supplierbonificationspanel-tipo">Tipo</Label>
                 <Select value={form.bonification_type} onValueChange={v => setForm(f => ({ ...f, bonification_type: v }))}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger id="campo-supplierbonificationspanel-tipo"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     {Object.entries(TYPE_LABELS).map(([k, v]) => (
                       <SelectItem key={k} value={k}>{v}</SelectItem>
@@ -293,23 +293,23 @@ export const SupplierBonificationsPanel = () => {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label>Valor (%)</Label>
-                <Input type="number" step="0.1" value={form.value_percent} onChange={e => setForm(f => ({ ...f, value_percent: e.target.value }))} placeholder="Ex: 5.0" />
+                <Label htmlFor="campo-supplierbonificationspanel-valor">Valor (%)</Label>
+                <Input id="campo-supplierbonificationspanel-valor" type="number" step="0.1" value={form.value_percent} onChange={e => setForm(f => ({ ...f, value_percent: e.target.value }))} placeholder="Ex: 5.0" />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label>Início</Label>
-                <Input type="date" value={form.period_start} onChange={e => setForm(f => ({ ...f, period_start: e.target.value }))} />
+                <Label htmlFor="campo-supplierbonificationspanel-inicio">Início</Label>
+                <Input id="campo-supplierbonificationspanel-inicio" type="date" value={form.period_start} onChange={e => setForm(f => ({ ...f, period_start: e.target.value }))} />
               </div>
               <div className="space-y-1.5">
-                <Label>Fim (opcional)</Label>
-                <Input type="date" value={form.period_end} onChange={e => setForm(f => ({ ...f, period_end: e.target.value }))} />
+                <Label htmlFor="campo-supplierbonificationspanel-fim-opcional">Fim (opcional)</Label>
+                <Input id="campo-supplierbonificationspanel-fim-opcional" type="date" value={form.period_end} onChange={e => setForm(f => ({ ...f, period_end: e.target.value }))} />
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label>Motivo</Label>
-              <Textarea value={form.reason} onChange={e => setForm(f => ({ ...f, reason: e.target.value }))} rows={2} placeholder="Ex: Atingiu meta de 95% de pontualidade" />
+              <Label htmlFor="campo-supplierbonificationspanel-motivo">Motivo</Label>
+              <Textarea id="campo-supplierbonificationspanel-motivo" value={form.reason} onChange={e => setForm(f => ({ ...f, reason: e.target.value }))} rows={2} placeholder="Ex: Atingiu meta de 95% de pontualidade" />
             </div>
           </div>
           <DialogFooter>

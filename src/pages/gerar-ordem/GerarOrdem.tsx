@@ -622,8 +622,8 @@ const GerarOrdem = () => {
                     </Button>
                   </div>
                   <div>
-                    <Label className="text-xs text-muted-foreground">Assunto</Label>
-                    <Input
+                    <Label htmlFor="campo-gerarordem-assunto" className="text-xs text-muted-foreground">Assunto</Label>
+                    <Input id="campo-gerarordem-assunto"
                       value={assuntoEmail}
                       onChange={(e) => setAssuntoEmail(e.target.value)}
                       placeholder="Assunto do e-mail..."
@@ -673,13 +673,13 @@ const GerarOrdem = () => {
                 
                 {/* Frete Editável */}
                 <div className="space-y-1">
-                  <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                  <Label htmlFor="campo-gerarordem-item" className="text-xs text-muted-foreground flex items-center gap-1">
                     <Truck className="w-3 h-3" />
                     Frete
                   </Label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">R$</span>
-                    <Input
+                    <Input id="campo-gerarordem-item"
                       type="number"
                       value={frete}
                       onChange={(e) => setFrete(Number(e.target.value) || 0)}
@@ -692,13 +692,13 @@ const GerarOrdem = () => {
 
                 {/* Desconto Editável */}
                 <div className="space-y-1">
-                  <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                  <Label htmlFor="campo-gerarordem-item" className="text-xs text-muted-foreground flex items-center gap-1">
                     <Percent className="w-3 h-3" />
                     Desconto
                   </Label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">R$</span>
-                    <Input
+                    <Input id="campo-gerarordem-item"
                       type="number"
                       value={desconto}
                       onChange={(e) => setDesconto(Number(e.target.value) || 0)}

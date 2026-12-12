@@ -467,7 +467,7 @@ export function PriceComparator() {
                 {/* Strategic Planning Console */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between px-1">
-                    <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em]">Análise Estratégica de Aquisição</Label>
+                    <span className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em]">Análise Estratégica de Aquisição</span>
                     <Badge variant="outline" className="text-[8px] font-black uppercase border-violet-500/30 text-violet-400 gap-1.5 px-3 py-1 bg-violet-500/5">
                       <Brain className="w-3 h-3" /> IA Advisor Ativo
                     </Badge>

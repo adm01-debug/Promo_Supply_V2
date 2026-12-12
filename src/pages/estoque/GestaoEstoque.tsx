@@ -315,8 +315,8 @@ const GestaoEstoque = () => {
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="space-y-2">
-              <Label>Produto</Label>
-              <select 
+              <Label htmlFor="campo-gestaoestoque-produto">Produto</Label>
+              <select id="campo-gestaoestoque-produto" 
                 className="w-full h-10 px-3 py-2 bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50"
                 value={formData.produto_id}
                 onChange={(e) => setFormData(prev => ({ ...prev, produto_id: e.target.value }))}
@@ -328,15 +328,15 @@ const GestaoEstoque = () => {
               </select>
             </div>
             <div className="space-y-2">
-              <Label>Localização</Label>
-              <Input 
+              <Label htmlFor="campo-gestaoestoque-localizacao">Localização</Label>
+              <Input id="campo-gestaoestoque-localizacao" 
                 value={formData.localizacao}
                 onChange={(e) => setFormData(prev => ({ ...prev, localizacao: e.target.value }))}
               />
             </div>
             <div className="space-y-2">
-              <Label>Estoque Mínimo</Label>
-              <Input 
+              <Label htmlFor="campo-gestaoestoque-estoque-minimo">Estoque Mínimo</Label>
+              <Input id="campo-gestaoestoque-estoque-minimo" 
                 type="number"
                 value={formData.estoque_minimo}
                 onChange={(e) => setFormData(prev => ({ ...prev, estoque_minimo: Number(e.target.value) }))}
@@ -437,16 +437,16 @@ const GestaoEstoque = () => {
               </Button>
             </div>
             <div className="space-y-2">
-              <Label>Quantidade</Label>
-              <Input 
+              <Label htmlFor="campo-gestaoestoque-quantidade">Quantidade</Label>
+              <Input id="campo-gestaoestoque-quantidade" 
                 type="number"
                 value={movData.quantidade}
                 onChange={(e) => setMovData(prev => ({ ...prev, quantidade: Number(e.target.value) }))}
               />
             </div>
             <div className="space-y-2">
-              <Label>Motivo / Observação</Label>
-              <Input 
+              <Label htmlFor="campo-gestaoestoque-motivo-observacao">Motivo / Observação</Label>
+              <Input id="campo-gestaoestoque-motivo-observacao" 
                 value={movData.motivo}
                 onChange={(e) => setMovData(prev => ({ ...prev, motivo: e.target.value }))}
               />

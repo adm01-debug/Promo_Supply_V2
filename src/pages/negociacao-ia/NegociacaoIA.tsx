@@ -274,11 +274,11 @@ const NegociacaoIA = () => {
               <CardContent className="space-y-6">
                 <div className="grid gap-4">
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground ml-1">
+                    <label htmlFor="campo-negociacaoia-item" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground ml-1">
                       Solicitação de Compra
                     </label>
                     <Select value={selectedSolicitacao} onValueChange={setSelectedSolicitacao}>
-                      <SelectTrigger className="h-12 bg-background/50 border-border/50">
+                      <SelectTrigger id="campo-negociacaoia-item" className="h-12 bg-background/50 border-border/50">
                         <SelectValue placeholder="Selecione uma solicitação..." />
                       </SelectTrigger>
                       <SelectContent>

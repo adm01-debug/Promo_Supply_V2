@@ -550,10 +550,10 @@ export function DigitalSignature({ contratos = [] }: { contratos?: ContratoParaA
               {requests.filter(r => r.status === 'pending').length > 0 ? (
                 <>
                   <div>
-                    <Label>Documento a Assinar</Label>
+                    <Label htmlFor="campo-digitalsignature-documento-a-assinar">Documento a Assinar</Label>
                     <Select value={selectedRequestId}
                     onValueChange={setSelectedRequestId}>
-                      <SelectTrigger className="mt-1">
+                      <SelectTrigger id="campo-digitalsignature-documento-a-assinar" className="mt-1">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -582,7 +582,7 @@ export function DigitalSignature({ contratos = [] }: { contratos?: ContratoParaA
                   {/* Signature Canvas */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <Label>Desenhe sua Assinatura</Label>
+                      <span>Desenhe sua Assinatura</span>
                       <Button variant="ghost" size="sm" onClick={clearSignature}>
                         <RefreshCw className="h-4 w-4 mr-1" />
                         Limpar
@@ -665,12 +665,12 @@ export function DigitalSignature({ contratos = [] }: { contratos?: ContratoParaA
                 </div>
 
                 <div>
-                  <Label>Tipo de Documento</Label>
+                  <Label htmlFor="campo-digitalsignature-tipo-de-documento">Tipo de Documento</Label>
                   <Select 
                     value={newRequest.documentType} 
                     onValueChange={(v) => setNewRequest({ ...newRequest, documentType: v as SignatureRequest['documentType'], contractId: v === 'contract' ? newRequest.contractId : '' })}
                   >
-                    <SelectTrigger className="mt-1">
+                    <SelectTrigger id="campo-digitalsignature-tipo-de-documento" className="mt-1">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -684,7 +684,7 @@ export function DigitalSignature({ contratos = [] }: { contratos?: ContratoParaA
 
                 {newRequest.documentType === 'contract' && contratos.length > 0 && (
                   <div>
-                    <Label>Contrato vinculado (opcional)</Label>
+                    <Label htmlFor="campo-digitalsignature-contrato-vinculado-opcional">Contrato vinculado (opcional)</Label>
                     <Select
                       value={newRequest.contractId || SEM_CONTRATO}
                       onValueChange={(v) => {
@@ -697,7 +697,7 @@ export function DigitalSignature({ contratos = [] }: { contratos?: ContratoParaA
                         });
                       }}
                     >
-                      <SelectTrigger className="mt-1" aria-label="Contrato vinculado">
+                      <SelectTrigger id="campo-digitalsignature-contrato-vinculado-opcional" className="mt-1" aria-label="Contrato vinculado">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>

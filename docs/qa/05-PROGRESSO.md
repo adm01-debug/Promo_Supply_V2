@@ -1606,3 +1606,38 @@ so deve ser mexido quando o arquivo for tocado por outro motivo. Os 24 `react-ho
 indicam bug: `Math.random` aparece em constantes de modulo (`celebration-particles`, `TourVisualComponents`,
 avaliadas uma vez no import) e os `Date.now()` ficam em handlers (`DigitalSignature:314`) ou em leitura de
 tela que precisa mudar com o tempo (`AccountLockoutsPanel:43`, `TelemetryCharts:37`).
+
+## Rotulos de formulario sem controle associado (12/12/2026)
+
+Fechamento do gate `jsx-a11y/label-has-associated-control` citado na linha 49. Baseline medido no `main`
+(`861aa96c7`) com `npx eslint src --format json`: **168 avisos em 40 arquivos**, todos `<Label>` irmao do
+campo (nunca ancestral), sem `htmlFor` e sem `id` no controle. Tres padroes distintos, cada um com correcao
+propria:
+
+1. **Rotulo de campo de verdade** (~126 pontos): `<Label htmlFor="campo-<arquivo>-<rotulo>">` mais `id` no
+   `Input`/`Textarea`/`SelectTrigger`/`Switch`/`select` nativo. Os ids usam o slug do arquivo como prefixo
+   (`campo-rfxcreate-categoria`, `campo-solicitacoes-filtro-de-status`) para nao colidir com ids de outras
+   telas abertas no mesmo DOM. Dentro de `.map()` o id e por linha, em template literal com o indice que o
+   proprio map ja declarava (`campo-rfxcreate-peso-${i}`, `campo-kpitargets-meta-${target.id}`) - id fixo
+   ali produziria id duplicado quando a lista tem 2+ itens.
+2. **Rotulo usado como titulo de secao** (~30 pontos): `<Label>` virou `<span>` com o mesmo `className`
+   (`Busca Inteligente Global`, `Itens do Contrato`, `Lotes / Itens da Cotacao`, colunas `Descricao`/`Qtd`/
+   `Valor Unit.` da devolucao, titulos de `Slider` em `AdvancedAccessibility`/`FeedbackSettingsPanel`/
+   `SLASettingsPanel`). `<label>` sem controle e exatamente o que a regra acusa, e esses textos nao
+   nomeiam nenhum campo - o titulo de secao nao deve ser `<label>`.
+3. **Toggle de configuracao** (14 pontos): `<Label htmlFor>` + `id` no `Switch` correspondente, em
+   `NotificationSettingsPanel` (9), `ApprovalRuleModal` (3), `ApprovalDelegationModal` e `BlockedIPsPanel`.
+
+Verificacao: `npx eslint src` -> **0 avisos da regra** e 0 erros; `npm run typecheck` (`tsc -p
+tsconfig.app.json` + `tsconfig.node.json`) exit 0; `npx vitest run` -> 438 arquivos, 4336 passed, 6 skipped.
+Dois scripts gerados na sessao erraram na primeira passada e foram pegos pelo typecheck real
+(`tsc --noEmit -p tsconfig.app.json`, nao o `tsc --noEmit` da raiz, que nao inclui `src`): 16 erros
+`TS2304: Cannot find name 'i'` em 5 arquivos, porque o id em template literal usava o indice de um `.map()`
+que terminava antes do rotulo. Corrigido trocando esses 5 arquivos para id fixo (todos sao formulario
+unico, nao lista) e revertendo os parametros de indice que tinham sido acrescentados a maps alheios
+(`requests.map((request)`, `ocsExistentes.map((p)`, `fornecedores...map((f)`, `Array.from(...).map((b)`).
+
+Gate promovido: `jsx-a11y/label-has-associated-control` passa de `warn` para **`error`** em
+`eslint.config.js` (linha 32). Com a regra zerada, qualquer rotulo novo sem associacao reprova o Quality
+Gate em vez de virar aviso silencioso. NAO VERIFICADO: leitor de tela real (NVDA/VoiceOver); a prova e a
+associacao `label[for]` -> `id` na arvore de acessibilidade do jsdom.

@@ -253,9 +253,9 @@ const PunchOutCatalogs = () => {
 
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label>Fornecedor *</Label>
+              <Label htmlFor="campo-punchoutcatalogs-fornecedor">Fornecedor *</Label>
               <Select value={form.fornecedor_id} onValueChange={(v) => setForm({ ...form, fornecedor_id: v })}>
-                <SelectTrigger><SelectValue placeholder="Selecione o fornecedor" /></SelectTrigger>
+                <SelectTrigger id="campo-punchoutcatalogs-fornecedor"><SelectValue placeholder="Selecione o fornecedor" /></SelectTrigger>
                 <SelectContent>
                   {fornecedores.map(f => <SelectItem key={f.id} value={f.id}>{f.razao_social}</SelectItem>)}
                 </SelectContent>
@@ -264,9 +264,9 @@ const PunchOutCatalogs = () => {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Protocolo *</Label>
+                <Label htmlFor="campo-punchoutcatalogs-protocolo">Protocolo *</Label>
                 <Select value={form.protocol} onValueChange={(v) => setForm({ ...form, protocol: v as 'cxml' | 'oci' })}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger id="campo-punchoutcatalogs-protocolo"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="cxml">cXML</SelectItem>
                     <SelectItem value="oci">OCI</SelectItem>
@@ -274,14 +274,14 @@ const PunchOutCatalogs = () => {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Identidade *</Label>
-                <Input value={form.identity} onChange={(e) => setForm({ ...form, identity: e.target.value })} placeholder="Ex: STRICKER_DUNS_900123456" />
+                <Label htmlFor="campo-punchoutcatalogs-identidade">Identidade *</Label>
+                <Input id="campo-punchoutcatalogs-identidade" value={form.identity} onChange={(e) => setForm({ ...form, identity: e.target.value })} placeholder="Ex: STRICKER_DUNS_900123456" />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label>Setup URL *</Label>
-              <Input value={form.setup_url} onChange={(e) => setForm({ ...form, setup_url: e.target.value })} placeholder="https://fornecedor.com.br/punchout/setup" />
+              <Label htmlFor="campo-punchoutcatalogs-setup-url">Setup URL *</Label>
+              <Input id="campo-punchoutcatalogs-setup-url" value={form.setup_url} onChange={(e) => setForm({ ...form, setup_url: e.target.value })} placeholder="https://fornecedor.com.br/punchout/setup" />
             </div>
 
             <div className="space-y-2">

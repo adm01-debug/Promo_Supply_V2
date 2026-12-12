@@ -532,9 +532,9 @@ const ERPConnections = () => {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>ERP / Sistema</Label>
+              <Label htmlFor="campo-erpconnections-erp-sistema">ERP / Sistema</Label>
               <Select value={form.erp_type} onValueChange={(v) => setForm({ ...form, erp_type: v })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="campo-erpconnections-erp-sistema"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {ERP_TYPES.map((t) => (
                     <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>
@@ -543,17 +543,17 @@ const ERPConnections = () => {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>URL Base</Label>
-              <Input
+              <Label htmlFor="campo-erpconnections-url-base">URL Base</Label>
+              <Input id="campo-erpconnections-url-base"
                 placeholder="https://erp.empresa.com/api"
                 value={form.base_url}
                 onChange={(e) => setForm({ ...form, base_url: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label>Protocolo de Autenticação</Label>
+              <Label htmlFor="campo-erpconnections-protocolo-de-autenticacao">Protocolo de Autenticação</Label>
               <Select value={form.auth_type} onValueChange={(v) => setForm({ ...form, auth_type: v })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="campo-erpconnections-protocolo-de-autenticacao"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {AUTH_TYPES.map((t) => (
                     <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>

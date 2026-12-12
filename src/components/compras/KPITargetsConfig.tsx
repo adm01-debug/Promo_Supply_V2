@@ -117,12 +117,13 @@ export const KPITargetsConfig = () => {
                     {/* Target Value */}
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                        <Label htmlFor={`campo-kpitargets-meta-${target.id}`} className="text-xs text-muted-foreground flex items-center gap-1">
                           <Target className="w-3 h-3" />
                           Meta
                         </Label>
                         <div className="flex items-center gap-2">
                           <Input
+                            id={`campo-kpitargets-meta-${target.id}`}
                             type="number"
                             value={target.target}
                             onChange={(e) => updateLocalTarget(target.id, { 
@@ -140,10 +141,10 @@ export const KPITargetsConfig = () => {
                       <div className="space-y-2">
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Label className="text-xs text-warning flex items-center gap-1 cursor-help">
+                            <span className="text-xs text-warning flex items-center gap-1 cursor-help">
                               <AlertTriangle className="w-3 h-3" />
                               Limite Warning (%)
-                            </Label>
+                            </span>
                           </TooltipTrigger>
                           <TooltipContent>
                             <p>Alerta de atenção quando KPI estiver este % abaixo da meta</p>
@@ -168,10 +169,10 @@ export const KPITargetsConfig = () => {
                       <div className="space-y-2">
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Label className="text-xs text-destructive flex items-center gap-1 cursor-help">
+                            <span className="text-xs text-destructive flex items-center gap-1 cursor-help">
                               <AlertTriangle className="w-3 h-3" />
                               Limite Critical (%)
-                            </Label>
+                            </span>
                           </TooltipTrigger>
                           <TooltipContent>
                             <p>Alerta crítico quando KPI estiver este % abaixo da meta</p>

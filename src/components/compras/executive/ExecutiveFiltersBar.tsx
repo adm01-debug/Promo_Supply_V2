@@ -50,9 +50,9 @@ export const ExecutiveFiltersBar = ({
 
             <div className="flex items-center gap-4">
               <div className="flex flex-col gap-1.5">
-                <Label className="text-[9px] font-black uppercase text-zinc-500 tracking-widest ml-1">Purchasing Category</Label>
+                <Label htmlFor="campo-executivefiltersbar-purchasing-category" className="text-[9px] font-black uppercase text-zinc-500 tracking-widest ml-1">Purchasing Category</Label>
                 <Select value={selectedCategory} onValueChange={onCategoryChange}>
-                  <SelectTrigger className="w-[190px] h-11 bg-white/[0.03] border-white/10 hover:border-violet-500/40 transition-all rounded-xl focus:ring-violet-500/20 text-xs font-bold text-zinc-200">
+                  <SelectTrigger id="campo-executivefiltersbar-purchasing-category" className="w-[190px] h-11 bg-white/[0.03] border-white/10 hover:border-violet-500/40 transition-all rounded-xl focus:ring-violet-500/20 text-xs font-bold text-zinc-200">
                     <SelectValue placeholder="Todas" />
                   </SelectTrigger>
                   <SelectContent className="bg-[#0a0a0f] border-white/10 backdrop-blur-3xl z-50 rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.5)]">
@@ -65,9 +65,9 @@ export const ExecutiveFiltersBar = ({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <Label className="text-[9px] font-black uppercase text-zinc-500 tracking-widest ml-1">Strategic Supplier</Label>
+                <Label htmlFor="campo-executivefiltersbar-strategic-supplier" className="text-[9px] font-black uppercase text-zinc-500 tracking-widest ml-1">Strategic Supplier</Label>
                 <Select value={selectedSupplier} onValueChange={onSupplierChange}>
-                  <SelectTrigger className="w-[190px] h-11 bg-white/[0.03] border-white/10 hover:border-violet-500/40 transition-all rounded-xl focus:ring-violet-500/20 text-xs font-bold text-zinc-200">
+                  <SelectTrigger id="campo-executivefiltersbar-strategic-supplier" className="w-[190px] h-11 bg-white/[0.03] border-white/10 hover:border-violet-500/40 transition-all rounded-xl focus:ring-violet-500/20 text-xs font-bold text-zinc-200">
                     <SelectValue placeholder="Todos" />
                   </SelectTrigger>
                   <SelectContent className="bg-[#0a0a0f] border-white/10 backdrop-blur-3xl z-50 rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.5)]">

@@ -215,31 +215,31 @@ export default function Licitacoes() {
           <p id="dialog-desc" className="sr-only">Formulário de criação de uma nova licitação.</p>
           <DialogHeader><DialogTitle className="flex items-center gap-2"><Gavel className="w-5 h-5 text-primary" /> Nova Licitação</DialogTitle></DialogHeader>
           <div className="space-y-4">
-            <div className="space-y-2"><Label>Título *</Label><Input value={newForm.titulo} onChange={e => setNewForm(f => ({ ...f, titulo: e.target.value }))} placeholder="Título da licitação" /></div>
+            <div className="space-y-2"><Label htmlFor="campo-licitacoes-titulo">Título *</Label><Input id="campo-licitacoes-titulo" value={newForm.titulo} onChange={e => setNewForm(f => ({ ...f, titulo: e.target.value }))} placeholder="Título da licitação" /></div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-2"><Label>Modalidade</Label>
-                <Select value={newForm.modalidade} onValueChange={v => setNewForm(f => ({ ...f, modalidade: v }))}><SelectTrigger><SelectValue /></SelectTrigger>
+              <div className="space-y-2"><Label htmlFor="campo-licitacoes-modalidade">Modalidade</Label>
+                <Select value={newForm.modalidade} onValueChange={v => setNewForm(f => ({ ...f, modalidade: v }))}><SelectTrigger id="campo-licitacoes-modalidade"><SelectValue /></SelectTrigger>
                   <SelectContent>{Object.entries(modalidadeLabels).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}</SelectContent>
                 </Select></div>
-              <div className="space-y-2"><Label>Tipo</Label>
-                <Select value={newForm.tipo} onValueChange={v => setNewForm(f => ({ ...f, tipo: v }))}><SelectTrigger><SelectValue /></SelectTrigger>
+              <div className="space-y-2"><Label htmlFor="campo-licitacoes-tipo">Tipo</Label>
+                <Select value={newForm.tipo} onValueChange={v => setNewForm(f => ({ ...f, tipo: v }))}><SelectTrigger id="campo-licitacoes-tipo"><SelectValue /></SelectTrigger>
                   <SelectContent><SelectItem value="menor_preco">Menor Preço</SelectItem><SelectItem value="tecnica_preco">Técnica e Preço</SelectItem><SelectItem value="melhor_tecnica">Melhor Técnica</SelectItem></SelectContent>
                 </Select></div>
             </div>
-            <div className="space-y-2"><Label>Valor Estimado (R$)</Label><Input type="number" value={newForm.valor_estimado} onChange={e => setNewForm(f => ({ ...f, valor_estimado: e.target.value }))} placeholder="0,00" /></div>
+            <div className="space-y-2"><span>Valor Estimado (R$)</span><Input type="number" value={newForm.valor_estimado} onChange={e => setNewForm(f => ({ ...f, valor_estimado: e.target.value }))} placeholder="0,00" /></div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-2"><Label>Data Abertura</Label><Input type="datetime-local" value={newForm.data_abertura} onChange={e => setNewForm(f => ({ ...f, data_abertura: e.target.value }))} /></div>
-              <div className="space-y-2"><Label>Data Encerramento</Label><Input type="datetime-local" value={newForm.data_encerramento} onChange={e => setNewForm(f => ({ ...f, data_encerramento: e.target.value }))} /></div>
+              <div className="space-y-2"><span>Data Abertura</span><Input type="datetime-local" value={newForm.data_abertura} onChange={e => setNewForm(f => ({ ...f, data_abertura: e.target.value }))} /></div>
+              <div className="space-y-2"><span>Data Encerramento</span><Input type="datetime-local" value={newForm.data_encerramento} onChange={e => setNewForm(f => ({ ...f, data_encerramento: e.target.value }))} /></div>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-2"><Label>Decremento Mínimo (R$)</Label><Input type="number" value={newForm.lance_minimo_decremento} onChange={e => setNewForm(f => ({ ...f, lance_minimo_decremento: e.target.value }))} step="0.01" /></div>
+              <div className="space-y-2"><span>Decremento Mínimo (R$)</span><Input type="number" value={newForm.lance_minimo_decremento} onChange={e => setNewForm(f => ({ ...f, lance_minimo_decremento: e.target.value }))} step="0.01" /></div>
               <div className="flex items-center gap-2 pt-8">
                 <input type="checkbox" checked={newForm.is_live} onChange={e => setNewForm(f => ({ ...f, is_live: e.target.checked }))} id="is_live" className="w-4 h-4" />
                 <Label htmlFor="is_live">Leilão ao Vivo</Label>
               </div>
             </div>
-            <div className="space-y-2"><Label>Objeto</Label><Textarea value={newForm.objeto} onChange={e => setNewForm(f => ({ ...f, objeto: e.target.value }))} placeholder="Descrição do objeto da licitação" rows={3} /></div>
-            <div className="space-y-2"><Label>Descrição</Label><Textarea value={newForm.descricao} onChange={e => setNewForm(f => ({ ...f, descricao: e.target.value }))} placeholder="Informações adicionais" rows={2} /></div>
+            <div className="space-y-2"><span>Objeto</span><Textarea value={newForm.objeto} onChange={e => setNewForm(f => ({ ...f, objeto: e.target.value }))} placeholder="Descrição do objeto da licitação" rows={3} /></div>
+            <div className="space-y-2"><span>Descrição</span><Textarea value={newForm.descricao} onChange={e => setNewForm(f => ({ ...f, descricao: e.target.value }))} placeholder="Informações adicionais" rows={2} /></div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setCreateOpen(false)}>Cancelar</Button>

@@ -345,9 +345,9 @@ const ComprasDashboard = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 pt-2">
             <div className="flex flex-col gap-2">
-              <Label className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Período</Label>
+              <Label htmlFor="campo-comprasdashboard-periodo" className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Período</Label>
               <Select value={currentFilters.period} onValueChange={(v) => patchFilters({ period: v })}>
-                <SelectTrigger className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
+                <SelectTrigger id="campo-comprasdashboard-periodo" className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
                   <Calendar className="w-4 h-4 mr-2 text-primary" />
                   <SelectValue placeholder="Período" />
                 </SelectTrigger>
@@ -361,9 +361,9 @@ const ComprasDashboard = () => {
             </div>
 
             <div className="flex flex-col gap-2">
-              <Label className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Categoria</Label>
+              <Label htmlFor="campo-comprasdashboard-categoria" className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Categoria</Label>
               <Select value={currentFilters.category} onValueChange={(v) => patchFilters({ category: v })}>
-                <SelectTrigger className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
+                <SelectTrigger id="campo-comprasdashboard-categoria" className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
                   <Filter className="w-4 h-4 mr-2 text-primary" />
                   <SelectValue placeholder="Todas" />
                 </SelectTrigger>
@@ -377,9 +377,9 @@ const ComprasDashboard = () => {
             </div>
 
             <div className="flex flex-col gap-2">
-              <Label className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Fornecedor</Label>
+              <Label htmlFor="campo-comprasdashboard-fornecedor" className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Fornecedor</Label>
               <Select value={currentFilters.supplier} onValueChange={(v) => patchFilters({ supplier: v })}>
-                <SelectTrigger className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
+                <SelectTrigger id="campo-comprasdashboard-fornecedor" className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
                   <Filter className="w-4 h-4 mr-2 text-primary" />
                   <SelectValue placeholder="Todos" />
                 </SelectTrigger>

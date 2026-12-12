@@ -17,7 +17,7 @@ export function ContractItemsEditor({ items, totalValue, onAddItem, onUpdateItem
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <Label className="text-base font-semibold">Itens do Contrato</Label>
+        <span className="text-base font-semibold">Itens do Contrato</span>
         <Button type="button" variant="outline" size="sm" onClick={onAddItem}>
           <Plus className="w-4 h-4 mr-1" />
           Adicionar Item
