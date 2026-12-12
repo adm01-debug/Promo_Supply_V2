@@ -332,4 +332,4 @@ BEGIN
     'tecnicas', v_tecnicas_gravadas
   );
 END;
-$function$
+$function$;
