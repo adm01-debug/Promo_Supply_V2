@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `072c11fd7357cf9d1c81360e5d30c14c50328637` (2026-12-12T08:02:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a0e65af8fcb721936c53ae9278a344371bf44cfd` (2026-12-12T08:14:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2155 |
 | arquivos_codigo | 1348 |
-| linhas_codigo | 249405 |
+| linhas_codigo | 249437 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -322,7 +322,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, i18next, react-query, zod
-- hosts mais citados: api.resend.com, wa.me, ws.spotgifts.com.br, www.spotgifts.com.br, api.pwnedpasswords.com, app.invalid, erp.empresa.com, example.okta.com, fornecedor.com.br, hello-v3.vercel.app, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, openrouter.ai, raw.githubusercontent.com
+- hosts mais citados: api.resend.com, ws.spotgifts.com.br, www.spotgifts.com.br, api.pwnedpasswords.com, app.invalid, erp.empresa.com, example.okta.com, fornecedor.com.br, hello-v3.vercel.app, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, openrouter.ai, raw.githubusercontent.com, xml.cxml.org
 - webhooks recebidos: dependency-health, eventos-inbox, punchout-receive, receive-os-sync, scim-v2, sincronizar-cadastros-singu, sincronizar-produtos-gifts, spot-api, webauthn-authenticate
 - env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, OPENROUTER_API_KEY, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL
 
@@ -354,7 +354,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (50)
+- AGENTS.md (48)
 - docs/auditoria-revalidacao-2026-11-29.md (18)
 - src/pages/admin/alertRunbooks.ts (14)
 - docs/pendencias/_indice.md (12)
@@ -362,10 +362,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
+- docs/qa/05-PROGRESSO.md (9)
 - src/pages/auth/Auth.tsx (9)
 - src/pages/cotacao/Cotacao.tsx (9)
 - bun.lock (8)
-- docs/qa/05-PROGRESSO.md (8)
 - package-lock.json (8)
 - package.json (8)
 - src/pages/historico/HistoricoProdutosTab.tsx (8)
@@ -441,6 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `a0e65af` feat(compras): WhatsApp da negociacao e da ordem abre no Zapp, no fornecedor certo (#1092)
+- 2026-12-12 `f2b7fca` docs(qa): registra aplicacao das migrations de DDL em producao e a varredura das branches orfas (#1091)
 - 2026-12-12 `072c11f` chore(db): higiene de chaves estrangeiras e updated_at de produto_personalizacoes (#1064)
 - 2026-12-12 `8a0d62c` fix(database): espelhos do Singu e do Gifts voltam a aplicar lote (#1075)
 - 2026-12-12 `d650fa8` chore: liga observadores de vitals, estado vazio de contratos e remove residuo de refatoracoes (#1090)
@@ -454,8 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `d18658a` feat(fornecedores): ligar pelo telefone abre a central (Hello V3), nao o discador do celular (#1080)
 - 2026-12-12 `03d65d8` chore(kit): sincroniza promo-tarefas 0.3.1 -> 0.14.0 no barramento de eventos (#1078)
 - 2026-12-12 `9442dcb` docs(pendencias): diagnostica os espelhos Singu/Gifts, as PRs presas no guard e a alcada DD-135 (#1076)
-- 2026-12-12 `c8a574d` chore(db): sincronizar types.ts com o banco [auto] (#1077)
-- 2026-12-12 `9f51354` docs(pendencias): registra adoção do kit promo-tarefas e reconcilia o plano de catálogo (#1072)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1137,11 +1137,10 @@
     "buildEmailCorpo",
     "buildMailtoUrl",
     "buildWhatsAppText",
-    "buildWhatsAppUrl",
     "normalizarTelefone"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 94,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2025,7 +2024,7 @@
     "zappBaseUrl"
    ],
    "export_default": null,
-   "linhas": 46,
+   "linhas": 58,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2034,9 +2033,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_modulos": [
-    "components/fornecedores"
+    "components/fornecedores",
+    "pages/gerar-ordem",
+    "pages/negociacao-ia"
    ],
    "coberto_por_testes": 1,
    "orfao": false

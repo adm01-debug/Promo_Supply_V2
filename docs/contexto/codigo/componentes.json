@@ -5527,7 +5527,7 @@
     "GerarOrdem"
    ],
    "export_default": "GerarOrdem",
-   "linhas": 813,
+   "linhas": 826,
    "dominio": "pages/gerar-ordem",
    "hooks_locais": [
     "useAuth",
@@ -5721,7 +5721,7 @@
     "NegociacaoIA"
    ],
    "export_default": "NegociacaoIA",
-   "linhas": 713,
+   "linhas": 716,
    "dominio": "pages/negociacao-ia",
    "hooks_locais": [
     "useAuth",

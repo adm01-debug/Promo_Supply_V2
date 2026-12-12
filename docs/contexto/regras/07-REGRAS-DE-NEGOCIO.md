@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `072c11fd73` · branch `main` · 2026-12-12 11:04 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `a0e65af8fc` · branch `main` · 2026-12-12 11:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2285,6 +2285,7 @@ _nenhum item encontrado_
 | `ERRO_ASSINATURA_RPC` | `"PGRST202"` | `src/lib/rpcEmpresaFilter.ts` |
 | `DAY_MS` | `86_400_000` | `src/lib/sourcingAnalytics.ts` |
 | `HORAS_POR_DIA` | `24` | `src/lib/workflowSla.ts` |
+| `TEXTO_MAX` | `2000` | `src/lib/zappWeb.ts` |
 | `LIMITE_LISTA` | `200` | `src/pages/admin/CambioCotacoes.tsx` |
 | `TODOS` | `"todos"` | `src/pages/admin/CambioCotacoes.tsx` |
 | `CI_COOLDOWN_MS` | `30_000` | `src/pages/admin/DependencyHealth.tsx` |
@@ -3153,7 +3154,7 @@ _nenhum item encontrado_
 | Não foi possível conferir o uso da categoria. Exclusão cancelada. | `src/hooks/useCategorias.ts` |
 | Não foi possível criar a categoria:  | `src/hooks/useCategorias.ts` |
 | Não foi possível excluir a categoria. Se ela já foi usada, arquive em vez de excluir. | `src/hooks/useCategorias.ts` |
-| … +518 linhas — lista completa em `context.json` | |
+| … +519 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3191,7 +3192,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 
-## K. Testes como especificação (5496 testes em 492 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5498 testes em 492 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3316,13 +3317,13 @@ _nenhum item encontrado_
 | `src/features/solicitacoes/__tests__/pessoasDaEmpresa.test.ts` | 14 | montarPessoas · usa o user_id como id, que e o valor de aprovador_id · cai para display_name e depois e-mail quando nao ha nome completo · descarta linha sem user_id: sem id nao ha o que gravar … |
 | `src/lib/__tests__/categoriasCadastro.test.ts` | 14 | diffVinculos · separa o que entra e o que sai · nao mexe em nada quando o conjunto e o mesmo (mesmo em outra ordem) · desmarcar tudo remove tudo; marcar em fornecedor sem vinculo so adiciona … |
 | `src/lib/__tests__/haptics.test.ts` | 14 | haptics · light() calls navigator.vibrate(10) · medium() calls navigator.vibrate(25) · success() calls navigator.vibrate([10, 50, 10]) … |
+| `src/lib/__tests__/zappWeb.test.ts` | 14 | zappBaseUrl · usa o endereco de producao quando VITE_ZAPP_URL nao esta definida · buildZappConversaUrl · monta a rota da inbox com o telefone normalizado … |
 | `src/components/compras/__tests__/dadosReaisScorecardPrevisaoRisco.test.tsx` | 13 | scorecard de fornecedores: sem nota inventada · fornecedor sem entrega, sem avaliacao e sem qualificacao fica  · nao existem mais metricas comunicacao/flexibilidade/preco nem tendencia · usa a avaliacao real do cadastro quando e o unico dado, e ordena sem-avaliacao por ultimo … |
 | `src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx` | 13 | SupplierIntelligenceConsole — nenhuma métrica inventada · não renderiza eixo de  · declara no subtítulo a conta que o código executa e diz que previsão de preço não existe · não promete mais do que garante: sem  … |
 | `src/features/layout/__tests__/destinoNotificacao.test.ts` | 13 | resolverDestinoNotificacao (QA-032/033) · caminho relativo vira navegacao interna (era 100% dos links em producao) · vazio, nulo e espaco em branco nao viram destino nenhum · URL absoluta do proprio host navega por dentro, sem abrir aba … |
 | `src/hooks/__tests__/useCatalogoPim.congelamento.test.ts` | 13 | buscarProdutoPorIdEstrito — codigo no fornecedor e por variante · filtra tambem por pim_variant_id quando a solicitacao tem variante · sem variante na solicitacao, nao inventa filtro de variante · variante vazia/nula nao entra como filtro … |
 | `src/i18n/__tests__/locales.test.ts` | 13 | chaves que a tela do catalogo usa existem de verdade · pt, en e es trazem catalog.title, catalog.subtitle e common.new com texto real · CatalogoProdutos.tsx chama exatamente essas chaves (senao elas ficam mortas) · pt, en e es cobrem as mesmas chaves … |
 | `src/lib/__tests__/logger.fuzz.test.ts` | 13 | logger (frontend) — fuzz & property · não lança para mensagens exóticas em nenhum nível válido · não lança quando o nível é chamado com API válida mas contexto exótico · níveis inválidos não quebram — chamador não deve conseguir invocar … |
-| `src/lib/__tests__/negotiationOutreach.test.ts` | 13 | normalizarTelefone · prefixa 55 em celular de 11 digitos · nao duplica o 55 quando ja veio com pais · rejeita telefone curto demais … |
 | `src/lib/__tests__/rpcEmpresaFilter.test.ts` | 13 | normalizarEmpresaIds · lista vazia e nulo viram undefined (ANY( · copia a lista quando ha recorte · eErroDeAssinatura … |
 | `src/lib/__tests__/statusTransitionsBanco.test.ts` | 13 | matriz de pagamentos (src/lib/statusTransitionsBanco.ts) · bate com a ultima migration que define o trigger · cobre os caminhos de pagamento parcial que o banco passou a aceitar · matriz de pedidos (src/lib/statusTransitionsBanco.ts) … |
 | `src/pages/admin/__tests__/webhookEvents.test.ts` | 13 | fonteBase · corta o identificador que a fiscal embute no source · mantem o source simples e nomeia o ausente · severidadeEvento … |
@@ -3330,6 +3331,7 @@ _nenhum item encontrado_
 | `src/pages/recebimento/__tests__/pedidoComplementar.test.ts` | 13 | buildPendingLines · gera uma linha por item com saldo, com a quantidade restante · ignora itens totalmente recebidos · ignora item recebido acima do pedido, sem gerar saldo negativo … |
 | `src/hooks/__tests__/useLicitacoes.exclusao.test.tsx` | 12 | contarDependentesLicitacao · conta propostas e lances e le status/vencedor · falha fechado quando uma contagem devolve erro · falha fechado quando a contagem vem nula sem erro … |
 | `src/lib/__tests__/helloWeb.test.ts` | 12 | helloBaseUrl · usa o endereco de producao quando VITE_HELLO_URL nao esta definida · buildHelloChamadaUrl · monta a rota da central com o telefone normalizado … |
+| `src/lib/__tests__/negotiationOutreach.test.ts` | 12 | normalizarTelefone · prefixa 55 em celular de 11 digitos · nao duplica o 55 quando ja veio com pais · rejeita telefone curto demais … |
 | `src/lib/__tests__/sourcingAnalytics.test.ts` | 12 | sourcingAnalytics · calcula intervalo médio e próxima compra a partir das datas reais · não inventa previsão quando o item tem apenas uma compra · detecta tendência de preço unitário … |
 | `src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx` | 12 | J11-02: KPIs do Strategic Sourcing saem dos eventos reais · conta ativos, aguardando avaliacao e adjudicados do mes a partir da lista · nao exibe mais os numeros cravados 12 / 4 / 28 / R$ 142k · zera os KPIs quando nao ha evento, em vez de mostrar 12 … |
 | `src/tests/contracts-elite.test.ts` | 12 | NegotiationContract: deve validar payloads reais · NegotiationContract: deve rejeitar cotacoes vazia · WorkflowContract: deve validar ação start_workflow · WorkflowContract: deve exigir entity_type em start_workflow … |
@@ -3342,7 +3344,6 @@ _nenhum item encontrado_
 | `src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts` | 11 | QA-016/017 — menu e rota exigem o mesmo papel · AppRoutes.tsx usa as constantes do modulo compartilhado, nao copias locais · o menu consome PAPEIS_POR_HREF no filtro de visibilidade · toda rota guardada que o menu oferece tem os mesmos papeis no mapa … |
 | `src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx` | 11 | useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso · approveStep com 0 linhas afetadas retorna false e nao comemora · approveStep com linha afetada registra a aprovacao · aprovar etapa fora de ordem e recusado e nao fecha o workflow … |
 | `src/lib/__tests__/sourcingPipeline.test.ts` | 11 | lerNumero · aceita ponto decimal e formato pt-BR · vazio vira null e lixo vira NaN · montarProjeto … |
-| `src/lib/__tests__/zappWeb.test.ts` | 11 | zappBaseUrl · usa o endereco de producao quando VITE_ZAPP_URL nao esta definida · buildZappConversaUrl · monta a rota da inbox com o telefone normalizado … |
 | `src/pages/admin/__tests__/punchoutSessions.test.ts` | 11 | rotuloSessao / severidadeSessao · rotula os 4 status do CHECK da tabela · status desconhecido aparece como veio e nunca vira sucesso · classifica severidade … |
 | `src/pages/cotacao/__tests__/cotacaoExpirada.test.tsx` | 11 | cotacoes expiradas - dados · adaptCotacoesFromDB marca como expirada so a cotacao com status expirada · separarCotacoesExpiradas tira a expirada das ativas, mantendo a ordem · rotuloExpiracao formata dd/mm da validade e cai em  … |
 | `src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx` | 11 | Cotacao - abre a solicitacao do link (QA J2-18/J2-19) · pede a solicitacao do link ao servidor, mesmo fora da primeira pagina · respeita o :id da rota /cotacao/:id · sem id nenhum pede para escolher, em vez de cotar a mais recente … |
@@ -3769,6 +3770,7 @@ _nenhum item encontrado_
 | exibia 14/06 para "2024-06-15" e recusava "hoje" no prazo de entrega. | `src/lib/utils.ts` |
 | Validacao pura do grafo de etapas de um template de workflow (sem Supabase, testavel). | `src/lib/workflowEtapas.ts` |
 | Regra vem do motor: supabase/functions/workflow-engine/index.ts busca o no 'start' com | `src/lib/workflowEtapas.ts` |
+| * Limite do rascunho aceito pelo Zapp na rota de entrada | `src/lib/zappWeb.ts` |
 | Guardas de lista: o painel vive dentro do HealthDashboard e nao pode | `src/pages/admin/CronHeartbeatsPanel.tsx` |
 | Operações Suportadas:** apenas \`select\`. \`insert\`, \`update\`, \`delete\` e | `src/pages/admin/DeveloperDocs.tsx` |
 | **Validação Rigorosa:** Shared utilities para validação de esquemas \`zod\` em Edge Functions e chamadas RPC. | `src/pages/admin/DeveloperDocs.tsx` |
@@ -3840,5 +3842,4 @@ _nenhum item encontrado_
 | O SLAStatus e o unico com dado real no dominio (prazo de entrega do pedido). | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | * Monta o historico apenas com o que esta gravado: o follow-up do agendador na | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | Prazo de entrega: data_entrega so e preenchida quando o pedido chega (ver | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
-| usePedidos.updateStatus). Ate la, o prazo util e data_previsao comparada com | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
-| … +166 linhas — lista completa em `context.json` | |
+| … +167 linhas — lista completa em `context.json` | |

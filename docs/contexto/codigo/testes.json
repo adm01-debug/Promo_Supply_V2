@@ -2732,11 +2732,11 @@
   {
    "arquivo": "src/lib/__tests__/negotiationOutreach.test.ts",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 73,
    "testa": [
     "src/lib/negotiationOutreach.ts"
    ],
-   "casos": 9
+   "casos": 8
   },
   {
    "arquivo": "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
@@ -2989,11 +2989,11 @@
   {
    "arquivo": "src/lib/__tests__/zappWeb.test.ts",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 63,
    "testa": [
     "src/lib/zappWeb.ts"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "src/pages/acompanhamento/__tests__/acompanhamentoA11y.test.tsx",

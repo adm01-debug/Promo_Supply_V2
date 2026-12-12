@@ -3590,6 +3590,7 @@
    "src/lib/logger.ts",
    "src/lib/pdfGenerator.ts",
    "src/lib/utils.ts",
+   "src/lib/zappWeb.ts",
    "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
    "src/types/legacyTypes.ts"
   ],
@@ -3736,7 +3737,8 @@
    "src/lib/feedbackToast.ts",
    "src/lib/negotiationOutreach.ts",
    "src/lib/supabaseQuery.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/lib/zappWeb.ts"
   ],
   "src/pages/orcamentos/Orcamentos.tsx": [
    "src/components/ui/alert-dialog.tsx",
