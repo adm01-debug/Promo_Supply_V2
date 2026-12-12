@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3b3cb1696e273aad795727d2f0a5e3a0e893847f` (2026-12-12T10:33:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `040b28f654d218cc956d3a536b0e8f5265ac385c` (2026-12-12T12:07:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2157 |
 | arquivos_codigo | 1348 |
-| linhas_codigo | 249554 |
+| linhas_codigo | 249557 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `040b28f` fix(singu): leitura para de usar vw_companies_completo (#1101)
 - 2026-12-12 `3b3cb16` ci(prova-sql): executa a prova SQL do comprovante do fornecedor (RB-013) (#1061)
 - 2026-12-12 `5890861` feat(singu): fornecedor que volta para a origem volta a ficar ativo (#1097)
 - 2026-12-12 `0539414` chore(qa): triagem dos 66 avisos set-state-in-effect (#1099)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `8a0d62c` fix(database): espelhos do Singu e do Gifts voltam a aplicar lote (#1075)
 - 2026-12-12 `d650fa8` chore: liga observadores de vitals, estado vazio de contratos e remove residuo de refatoracoes (#1090)
 - 2026-12-12 `1d1e38f` fix(pagamentos): exibe o cartao mobile no celular em vez da tabela de 6 colunas (#1089)
-- 2026-12-12 `7f97597` feat(historico): liga filtros de status/periodo e comparacao de periodo (#1088)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
