@@ -202,6 +202,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - O cadastro de fornecedor nao tem estado de erro: `handleSubmit` depende do `required` do HTML e falha por
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: o modal ganhou `aria-invalid` + `onInvalid`/`onInput` nos 5 campos obrigatorios (marca o culpado e limpa ao corrigir), `role="alert"` com a mensagem quando o salvamento falha e foco automatico no campo marcado; o `<form>` virou `formRef` para achar o campo pelo `aria-invalid`. O `aria-describedby="dialog-desc"` do `DialogContent` era referencia orfa e agora tem `DialogDescription id="dialog-desc"`. Prova por mutacao em `fornecedorModalCategorias.test.tsx`: 2 testes novos falham com o componente antigo (mensagem viva e `aria-invalid` no campo obrigatorio) e passam com a correcao.
+
   `toast.error("Nao foi possivel salvar o fornecedor...")` (`src/components/compras/FornecedorModal.tsx:92`), sem
 
   `aria-invalid` em nenhum campo e sem mensagem por campo - quem usa leitor de tela sabe que falhou, mas nao qual campo
@@ -211,6 +213,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
   (`SolicitacaoFormSteps.tsx`), entao e replicavel.
 
 - `FornecedorModal.tsx:184` usa um `<Select>` como ACAO, nao como escolha: `onValueChange={handleAddRamo}` sem `value`,
+
+  RESOLVIDO em etapa posterior do proprio plano: o controle agora e `DropdownMenu` de comando (`FornecedorModal.tsx:207-234`, com comentario explicando os dois defeitos), nao mais `<Select>` sem `value`.
 
   o control chega ao leitor de tela como "combobox" que nunca guarda selecao (o placeholder volta sempre). Semantica
 
@@ -241,6 +245,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
   quando o pedido tiver marcos reais por etapa.
 
 - Vocabulario da saude do prazo diverge entre desktop e celular sobre a mesma base de dado: `/pedidos` desktop usa
+
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: o `PedidoMobileCard` passou a derivar o rotulo de `saudeDoPrazo` (`src/pages/pedidos/pedidosHelpers.ts`), a mesma funcao da coluna do desktop, em vez do `differenceInDays` proprio. Prova em `pedidoMobileCardA11y.test.tsx`: prazo vencido le `ATRASADO` (antes `Atrasado`), prazo de hoje le `CRITICO`.
 
   `ENTREGUE`/`ATRASADO`/`CRITICO`/`ATENCAO`/`NO PRAZO` (`pedidosHelpers.ts:26-33`) e o card do celular usa
 

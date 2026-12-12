@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useState, useEffect, useRef } from "react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,6 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { ChevronDown, X } from "lucide-react";
 import { toast } from "sonner";
 import { Fornecedor } from "@/types/legacyTypes";
+
+const MSG_ERRO_SALVAR = "Não foi possível salvar o fornecedor. Verifique os campos destacados e tente novamente.";
 
 interface FornecedorModalProps {
   open: boolean;
@@ -87,6 +89,19 @@ export const FornecedorModal = ({
   const alternarCategoria = (id: string) =>
     setCategoriaIds((atuais) => (atuais.includes(id) ? atuais.filter((c) => c !== id) : [...atuais, id]));
 
+  const [erroSalvar, setErroSalvar] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // O `required` do HTML bloqueia o submit antes do estado; aqui ele marca o
+  // campo culpado para o leitor de tela e para o foco.
+  const aoInvalidar = (e: React.FormEvent<HTMLInputElement>) => {
+    e.currentTarget.setAttribute("aria-invalid", "true");
+  };
+  const aoCorrigir = (e: React.FormEvent<HTMLInputElement>) => {
+    e.currentTarget.removeAttribute("aria-invalid");
+    if (erroSalvar) setErroSalvar(null);
+  };
+
   const handleAddRamo = (ramo: string) => {
     if (!formData.ramos.includes(ramo)) {
       setFormData({ ...formData, ramos: [...formData.ramos, ramo] });
@@ -114,7 +129,9 @@ export const FornecedorModal = ({
     } catch {
       // Surface a fallback toast in case onSave doesn't show one.
       // Modal stays open so the user can correct and retry.
-      toast.error("Não foi possível salvar o fornecedor. Tente novamente.");
+      toast.error(MSG_ERRO_SALVAR);
+      setErroSalvar(MSG_ERRO_SALVAR);
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
     } finally {
       setIsSaving(false);
     }
@@ -148,13 +165,25 @@ export const FornecedorModal = ({
           <DialogTitle>
             {fornecedor ? "Editar Fornecedor" : "Novo Fornecedor"}
           </DialogTitle>
+          <DialogDescription id="dialog-desc" className="sr-only">
+            {fornecedor
+              ? "Ajuste os dados do fornecedor e salve para aplicar as alterações."
+              : "Preencha os dados do fornecedor e salve para cadastrá-lo."}
+          </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+          {erroSalvar && (
+            <p id="fornecedor-erro-salvar" role="alert" className="text-sm font-medium text-destructive">
+              {erroSalvar}
+            </p>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="razao_social">Razão Social *</Label>
               <Input
+                onInvalid={aoInvalidar}
+                onInput={aoCorrigir}
                 id="razao_social"
                 value={formData.razao_social}
                 onChange={(e) => setFormData({ ...formData, razao_social: e.target.value })}
@@ -165,6 +194,8 @@ export const FornecedorModal = ({
             <div className="space-y-2">
               <Label htmlFor="nome_fantasia">Nome Fantasia *</Label>
               <Input
+                onInvalid={aoInvalidar}
+                onInput={aoCorrigir}
                 id="nome_fantasia"
                 value={formData.nome_fantasia}
                 onChange={(e) => setFormData({ ...formData, nome_fantasia: e.target.value })}
@@ -177,6 +208,8 @@ export const FornecedorModal = ({
             <div className="space-y-2">
               <Label htmlFor="cnpj">CNPJ *</Label>
               <Input
+                onInvalid={aoInvalidar}
+                onInput={aoCorrigir}
                 id="cnpj"
                 value={formData.cnpj}
                 onChange={(e) => setFormData({ ...formData, cnpj: formatCNPJ(e.target.value) })}
@@ -303,6 +336,8 @@ export const FornecedorModal = ({
             <div className="space-y-2">
               <Label htmlFor="email">E-mail *</Label>
               <Input
+                onInvalid={aoInvalidar}
+                onInput={aoCorrigir}
                 id="email"
                 type="email"
                 value={formData.email}
@@ -324,6 +359,8 @@ export const FornecedorModal = ({
             <div className="space-y-2">
               <Label htmlFor="whatsapp">WhatsApp *</Label>
               <Input
+                onInvalid={aoInvalidar}
+                onInput={aoCorrigir}
                 id="whatsapp"
                 value={formData.whatsapp}
                 onChange={(e) => setFormData({ ...formData, whatsapp: formatPhone(e.target.value) })}

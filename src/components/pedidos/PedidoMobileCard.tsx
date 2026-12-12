@@ -1,5 +1,4 @@
 import { format } from "date-fns/format";
-import { differenceInDays } from "date-fns/differenceInDays";
 import { motion } from "framer-motion";
 import { 
   FileText, 
@@ -22,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SwipeableListItem } from "@/components/mobile/SwipeableListItem";
 import { cn, formatCurrency } from "@/lib/utils";
+import { saudeDoPrazo, type SaudeDoPrazoStatus } from "@/pages/pedidos/pedidosHelpers";
 import type { Pedido } from "@/features/pedidos";
 
 type PedidoStatus = Pedido['status'];
@@ -91,18 +91,25 @@ const statusConfig: Record<PedidoStatus, StatusConfigEntry> = {
   },
 };
 
-const getPrazoStatus = (prazo: string | null, status: PedidoStatus) => {
-  if (!prazo) return { label: 'Sem prazo', color: 'text-muted-foreground', urgent: false, icon: Calendar };
-  if (status === 'entregue' || status === 'cancelado') return { label: '', color: '', urgent: false, icon: Calendar };
+// Mesmo vocabulario e mesmo limiar da coluna "Saude do SLA" do desktop
+// (`pedidosHelpers.ts`), para a mesma base de dado nao ler diferente no celular.
+const PRAZO_POR_SAUDE: Record<SaudeDoPrazoStatus, { color: string; urgent: boolean; icon: typeof Calendar }> = {
+  entregue: { color: 'text-emerald-400', urgent: false, icon: Calendar },
+  no_prazo: { color: 'text-emerald-400', urgent: false, icon: Calendar },
+  atencao: { color: 'text-amber-400', urgent: true, icon: Clock },
+  critico: { color: 'text-red-400', urgent: true, icon: AlertCircle },
+  atrasado: { color: 'text-red-400', urgent: true, icon: AlertCircle },
+  sem_prazo: { color: 'text-muted-foreground', urgent: false, icon: Calendar },
+};
 
-  const parsed = new Date(prazo);
+const getPrazoStatus = (pedido: Pedido, status: PedidoStatus) => {
+  if (!pedido.data_previsao) return { label: 'Sem prazo', color: 'text-muted-foreground', urgent: false, icon: Calendar };
+  const parsed = new Date(pedido.data_previsao);
   if (Number.isNaN(parsed.getTime())) return { label: 'Prazo inválido', color: 'text-muted-foreground', urgent: false, icon: Calendar };
 
-  const dias = differenceInDays(parsed, new Date());
-  if (dias < 0) return { label: 'Atrasado', color: 'text-destructive', urgent: true, icon: AlertCircle };
-  if (dias === 0) return { label: 'Vence hoje', color: 'text-destructive', urgent: true, icon: AlertCircle };
-  if (dias <= 2) return { label: `${dias}d restante${dias > 1 ? 's' : ''}`, color: 'text-warning', urgent: true, icon: Clock };
-  return { label: `${dias}d restantes`, color: 'text-muted-foreground', urgent: false, icon: Calendar };
+  const saude = saudeDoPrazo(pedido);
+  const apresentacao = PRAZO_POR_SAUDE[saude.status];
+  return { label: saude.rotulo, color: apresentacao.color, urgent: apresentacao.urgent, icon: apresentacao.icon };
 };
 
 export const PedidoMobileCard = ({
@@ -114,7 +121,7 @@ export const PedidoMobileCard = ({
   const status: PedidoStatus = isPedidoStatus(pedido.status) ? pedido.status : 'pendente';
   const config = statusConfig[status];
   const StatusIcon = config.icon;
-  const prazoStatus = getPrazoStatus(pedido.data_previsao, status);
+  const prazoStatus = getPrazoStatus(pedido, status);
   const PrazoIcon = prazoStatus.icon;
 
   const emissaoDate = pedido.data_emissao ? new Date(pedido.data_emissao) : null;
