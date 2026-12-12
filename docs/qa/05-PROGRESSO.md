@@ -1606,3 +1606,9 @@ so deve ser mexido quando o arquivo for tocado por outro motivo. Os 24 `react-ho
 indicam bug: `Math.random` aparece em constantes de modulo (`celebration-particles`, `TourVisualComponents`,
 avaliadas uma vez no import) e os `Date.now()` ficam em handlers (`DigitalSignature:314`) ou em leitura de
 tela que precisa mudar com o tempo (`AccountLockoutsPanel:43`, `TelemetryCharts:37`).
+
+### Cartao de pagamento no celular nunca aparecia (12/12/2026)
+
+`src/pages/pagamentos/Pagamentos.tsx` importava `PagamentoMobileCard`, criava `isMobile` com `useIsMobile()` na linha 64 e **nao usava nenhum dos dois**: a aba de pagamentos renderizava a `Table` de 6 colunas em qualquer largura de tela. O componente irmao (`PedidoMobileCard` em `Pedidos.tsx:348`, `FornecedorMobileCard` em `Fornecedores.tsx:288`) ja estava no padrao `isMobile ? cartoes : tabela`; so pagamentos ficou para tras, deixando o cartao com swipe morto.
+
+Correcao: `isMobile` agora escolhe entre a lista de `PagamentoMobileCard` (com o mesmo `handlePagar` da linha da tabela) e a tabela; o estado vazio do celular usa o `IllustratedEmptyState type="payments"` da tabela. Verificado com `npm run typecheck` (exit 0), 88 testes de pagamentos e `eslint` sem erro novo.
