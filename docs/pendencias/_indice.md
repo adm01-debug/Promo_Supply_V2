@@ -192,3 +192,18 @@ Impacto hoje: nenhum — o módulo de tarefas é biblioteca latente. A partir do
 passar a usar `criarBancoSupabase()`, ela falha em runtime com `function ... does not exist`. Adotar
 de verdade exige copiar `sql/promo_tarefas_modelo.sql` (migration do kit) do kit numa migration própria (DDL, regra 8),
 não consertar `bancoSupabase.ts`.
+## Plano "Supply = só compras, catálogo no PIM": o que já não vale (reconciliação, 12/12/2026)
+
+`docs/planos/PLANO_PROMO_SUPPLY_SO_COMPRAS_CATALOGO_NO_PROMO_GIFTS.md` (21/11/2026) tem 12 PRs e 6
+decisões. Uma parte foi executada; outra foi **superada** por decisões posteriores, e executá-la
+hoje seria regressão. Registro para nenhum agente repetir a leitura de 21/11 ao pé da letra:
+
+| Parte do plano | Estado em 12/12/2026 | Evidência |
+| --- | --- | --- |
+| **D-1** "`produtos` morre" / **5.1a** "remove camada de catálogo do front" / **5.2** "drop das tabelas de catálogo" | **Superado.** A decisão do dono de 06/12 manteve `produtos` como **espelho de leitura** do PIM (cron diário, `origem='gifts'`), e é isso que o front lê. | `docs/agentes/catalogo-e-fornecedores.md:16-29`; produção em 12/12: 8094 produtos `origem=gifts`, 12 `manual`, 0 inativos. Remover a tabela apaga o único catálogo que a compra enxerga hoje. |
+| **5.1b** "`xbz-proxy` sem catálogo, cores e ficha fiscal" e **5.4** "desliga duplicação SPOT" | **Pendente, mas por decisão de negócio (D-3 = "segunda rodada").** Ainda há código lendo `xbz_produtos`/`spot_produtos`. | `supabase/functions/spot-api/index.ts`, `src/pages/catalogo-spot/useSpotCatalog.ts`, `src/pages/admin/DeveloperDocs.tsx`. |
+| **9.2** "arquivos que mudam de fonte, não morrem" | **Já é a realidade** — o front lê o espelho, não chama o PIM em tempo real. | `src/hooks/useProdutos.ts:42`, `src/components/compras/PriceComparator.tsx`, `src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts`. |
+
+Antes de retomar 5.1b/5.4: elas exigem remover tabela e edge em produção (DDL, regra 8) e só fazem
+sentido depois de o PIM cobrir SPOT no fluxo de compra — hoje o `spot-api` ainda é a fonte de
+`spot_produtos`. Não é trabalho de "limpeza": é mudança de arquitetura.
