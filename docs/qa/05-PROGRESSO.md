@@ -1753,3 +1753,29 @@ autoria. Antes de qualquer decisao, cada head foi arquivado em tag remota
 
 As branches foram mantidas no remoto (custo zero) -- a tag `arquivo/...` e a rede de seguranca caso outro
 agente precise do estado exato.
+## Residuo de refatoracoes: observadores de vitals, estado vazio de contratos e imports mortos (12/12/2026)
+
+- **`performanceMonitor.initAll` nunca era chamado.** Os quatro observadores de Core Web Vitals (LCP, CLS,
+  FID, FCP) existiam em `src/lib/performance.ts`, mas nenhum ponto do app os ligava -- as metricas nunca
+  eram coletadas e `ComprasDashboard.tsx:42` importava `performanceMonitor` sem usar. Agora `src/main.tsx`
+  chama `performanceMonitor.initAll()` apenas em producao (`import.meta.env.PROD`).
+- **`Contratos` sem estado vazio.** A tabela renderizava so o cabecalho quando a busca ou os filtros de
+  status/tipo nao traziam resultado, e o componente ja importava `IllustratedEmptyState` sem usar. Agora
+  mostra "Nenhum contrato encontrado" com orientacao para ajustar busca e filtros.
+- **Imports e estado mortos removidos:** `ComprasDashboard` (`useState`, `Link`, `Badge`,
+  `FilterFavoritesManager`, `performanceMonitor`, `saveToDb` sem leitor -- a gravacao do layout acontece em
+  `DraggableDashboard`), `Contratos` (`CardContent`, `Tabs`, `Eye`, `Edit`, `Trash2`, `toast`),
+  `HistoricoRegistrosTab` (`FileText`), `HistoricoSourcingTab` (`Package`).
+- **`HistoricoProdutosTab`**: o item da lista e `role="button"` com `tabIndex=0` e nao tinha nome acessivel
+  (`jsx-a11y/control-has-associated-label`); ganhou `aria-label` com o nome do produto.
+
+Verificacao: `npx tsc --noEmit -p tsconfig.app.json` exit 0; `npx eslint` nos 6 arquivos -> 0 erros e
+`jsx-a11y` limpo; `npx vitest run src/pages/contratos src/pages/dashboard src/pages/historico
+src/lib/__tests__/performance.test.ts` -> 9 arquivos / 50 testes + `Contratos.vazio.test.tsx` (2 casos:
+lista normal sem vazio, busca sem resultado exibindo o estado vazio).
+
+Nota de recuperacao (12/12/2026): este registro ficou apenas na branch
+`copilot/chore-residuo-refatoracoes-261212-0800`, enquanto o codigo correspondente ja estava na `main`
+(`src/main.tsx:41`, `Contratos.tsx:233-235`, `HistoricoProdutosTab.tsx:56`, `Contratos.vazio.test.tsx`).
+Recuperado aqui para nao perder o historico; o diff de codigo da branch nao tinha nada que a `main` ja nao
+tivesse.

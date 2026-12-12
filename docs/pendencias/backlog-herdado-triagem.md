@@ -1,4 +1,4 @@
-﻿# Triagem do backlog herdado dos chats (`_docs/passagem/Promo_Supply_V2-BACKLOG-HERDADO.md`)
+# Triagem do backlog herdado dos chats (`_docs/passagem/Promo_Supply_V2-BACKLOG-HERDADO.md`)
 
 Verificado item a item no codigo da `main` em 2026-12-12. O documento de origem (02/12) nasceu
 **nao verificado**; este resultado fecha a duvida: dos 42 itens, **34 estao entregues**, **4 sao decisao
@@ -105,3 +105,60 @@ litros`) foram atualizados no PIM em **12/12 08:06**, depois da rodada das 06:00
 
 Conclusao: nenhuma mudanca de codigo resolve; o caminho e o PIM ingerir a midia desses SKUs. Criterio de
 validacao da proxima rodada: `produtos` sem `imagem_url` deve cair de 141 para **139**.
+## Branches: nenhuma perdeu trabalho (auditoria byte a byte, 12/12/2026)
+
+Pergunta do dono: nenhum trabalho de outro agente em nenhuma branch pode ser perdido. Auditadas as **28
+branches remotas** (todas as `origin/*` menos `main` e `contexto`, que nao tem base comum por ser o espelho
+de outro repo).
+
+Metodo: para cada branch, o patch da propria branch (`merge-base..branch`, portanto so o que ela mudou, sem
+contar o que a `main` andou depois) foi aplicado **ao contrario** sobre a `main` atual. Se a reversao aplica
+limpa, o conteudo ja esta la. Onde a reversao falha por drift, cada ponto foi conferido no arquivo da `main`
+(arquivo:linha abaixo). Nenhuma branch foi apagada - este registro existe para que ninguem apague sem prova.
+
+### Incorporadas (reversao do patch aplica limpa na `main`)
+
+| Branch | Entregue como |
+|---|---|
+| `automation/inventario-estado` | inventario de rotas/edges (`inventario/estado/`) |
+| `claude/chore-sync-kit-eventos-261212-0054` | kit `promo-tarefas` + testes de dialeto (#1069) |
+| `claude/chore-triagem-set-state-effect-261212-1300` | `docs/qa/triagem-set-state-in-effect.md` (#1099) |
+| `claude/docs-orfao-elite-corrigido-261212-1140` | `docs/qa/orfaos-classificacao.md` |
+| `claude/fix-paridade-dependents-261212-1130` | paridade de migrations no CI (#1093) |
+| `claude/fix-rotulos-acessiveis-261212-1235` | rotulos ligados ao campo (#1098) |
+| `claude/fix-sync-singu-campos-261212-1145` | `companies` com 5 colunas, `countMethod: none` (#1095) |
+| `claude/infra-prova-sql-ci-261211-2340` | prova SQL RB-013 no CI (#1061) |
+| `copilot/chore-higiene-fk-updated-at-1212-nova` | migration de FK/`updated_at` (#1064) |
+| `copilot/chore-kit-eventos-adocao-261212-0322` | mesmo kit da #1069 |
+| `copilot/chore-ledger-aplicacao-ddl-261212-1145` | `docs/qa/05-PROGRESSO.md` (ledger de DDL) |
+| `copilot/chore-types-sync-ids-catalogo-261212-0312` | `types.ts` derivado do banco (#1062) |
+| `copilot/feat-whatsapp-zapp-261212-1155` | `GerarOrdem`/`NegociacaoIA` (janela Zapp) |
+| `copilot/fix-dashboard-compradores-dep-1213` | `ComprasDashboard` comprador do card de urgencias (#1068) |
+| `copilot/fix-espelhos-lote-261212-0225` | migration dos espelhos (#1075) |
+| `copilot/fix-fill-tenant-sem-org-1212` | `fill_tenant_id_from_profile` sem `organization_id` (#1065) |
+| `copilot/fix-matriz-edge-tabela-261212-0155` | `docs/mapa/MATRIZ_EDGE_TABELA.md` (#1073) |
+
+### Incorporadas com drift (reversao falha, conteudo provado na `main` ponto a ponto)
+
+| Branch | Prova na `main` |
+|---|---|
+| `claude/fix-react-compiler-warnings-261211-1109` | `eslint.config.js:74-87` (regras do compiler desligadas em teste), `BuyerDrilldownModal.tsx:47`, `PriceHistoryModal.tsx:35` e `BuyerPerformanceDashboard.tsx:47` com `CustomTooltip` no modulo (fora do corpo do componente), `ContractModal.tsx:158` com o `useEffect` depois de `fetchContractItems` |
+| `claude/fix-singu-vw-261212-1430` | `sincronizar-cadastros-singu/index.ts:218,221,254` le `companies`, nao `vw_companies_completo` |
+| `claude/fix-singu-inativacao-261212-1205` | `index.ts:297` (`p_inativar_ausentes: false` no lote) e `:313,321` (passada final que so inativa, sem repetir o upsert - #1100 melhorou o desenho da branch) |
+| `claude/fix-singu-auditoria-261212-1420` | trilha em `audit_logs` com `action_type`/`entity_id='espelho_singu'`/`metadata.sucesso` (#1102) |
+| `copilot/chore-triagem-set-state-effects-1212` | `DOCS/TRIAGEM_LINT_HOOKS_2026Q4.md` presente na `main` (commit `9a21908f9`, PR #1067) |
+| `copilot/docs-espelhos-alcada-261212-0255` | `docs/pendencias/_indice.md:178,226,244,265,280` (kit, PRs presas, DD-135, PRs fechadas, branches) |
+| `copilot/chore-ledger-kit-promo-tarefas-261212-0126` | `_indice.md:178` (kit `promo-tarefas`) e `docs/agentes/catalogo-e-fornecedores.md:175` (plano em `docs/planos/`) |
+
+### Fora da `main` ate este PR
+
+| Branch | Situacao |
+|---|---|
+| `copilot/chore-residuo-refatoracoes-261212-0800` | o **codigo todo** esta na `main` (`src/main.tsx:41` chama `performanceMonitor.initAll()`, `Contratos.tsx:233-235` tem o estado vazio, `HistoricoProdutosTab.tsx:56` tem `aria-label`, `Contratos.vazio.test.tsx` existe, `ComprasDashboard` sem os imports mortos). Faltava so o registro de QA em `docs/qa/05-PROGRESSO.md` - recuperado neste PR |
+| `claude/chore-cron-causa-raiz-261212-1745` | PR #1106 (aberta) |
+| `claude/feat-squash-backup-dir-261212-1815` | PR #1108 (aberta) |
+| esta branch | PR #1107 (aberta) |
+
+Conclusao: das 28 branches, **25 ja estavam incorporadas** a `main` (17 por reversao limpa, 8 com drift
+provado por arquivo:linha), **1** tinha apenas o registro de QA faltando e **3** sao trabalho desta sessao,
+ainda em PR aberta. Nenhuma perdeu codigo.
