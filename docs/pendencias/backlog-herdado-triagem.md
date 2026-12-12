@@ -162,3 +162,22 @@ limpa, o conteudo ja esta la. Onde a reversao falha por drift, cada ponto foi co
 Conclusao: das 28 branches, **25 ja estavam incorporadas** a `main` (17 por reversao limpa, 8 com drift
 provado por arquivo:linha), **1** tinha apenas o registro de QA faltando e **3** sao trabalho desta sessao,
 ainda em PR aberta. Nenhuma perdeu codigo.
+## Botoes sem acao: medido, nao ha botao morto (12/12/2026)
+
+O backlog herdado pedia "ligar 62 botoes sem acao" sem lista nominal. Em vez de aceitar o numero, medi:
+script em `src/**/*.tsx` (exclui `node_modules` e `__tests__`) procurando `<Button>` sem `onClick`,
+`asChild`, `disabled`, `type="submit"`, `formAction` ou handler de controle.
+
+- **52 candidatos** no primeiro corte. Conferindo o que envolve cada um: 47 estao dentro de
+  `<SheetTrigger asChild>` / `<DialogTrigger asChild>` / `<PopoverTrigger asChild>` /
+  `<DropdownMenuTrigger asChild>` / `<Link>` / `<AlertDialogTrigger>` - o comportamento vem do wrapper,
+  nao do botao; 4 estao dentro de um container com `onClick`/`role="button"` (o clique sobe por bubbling e
+  funciona); 1 e o esqueleto de carregamento do `ThemeToggle` (`!mounted`).
+- **Restam 0 botoes mortos** por esse criterio. Os dois "Documentos" de
+  `EnhancedPedidoTimeline.tsx:294,510` tem `documentos[].url` e nunca abrem nada - mas a origem e o dado, nao
+  o botao: `AcompanhamentoHelpers.ts:237-238` preenche `url: '#'` (placeholder). Abrir o URL seria abrir
+  `#`; o conserto real exige o anexo de verdade (OC/NF do Bling) e por isso fica registrado, nao
+  implementado.
+
+Ponto cego declarado: o script olha o JSX de `<Button>`, nao componentes proprios que embrulham botao nem
+`onClick` passado por `{...props}`. O que ele cobre - que e o universo do item do backlog - deu zero.
