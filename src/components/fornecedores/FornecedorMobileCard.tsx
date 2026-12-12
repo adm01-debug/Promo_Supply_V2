@@ -19,6 +19,7 @@ import { SwipeableListItem, type SwipeAction } from '@/components/mobile/Swipeab
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
 import { buildZappConversaUrl } from '@/lib/zappWeb';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 
 interface FornecedorCardData {
   id: string;
@@ -86,6 +87,17 @@ export function FornecedorMobileCard({
   const zappUrl = buildZappConversaUrl(fornecedor.whatsapp, { ref: fornecedor.id });
   const abrirConversaNoZapp = () => {
     if (zappUrl) window.open(zappUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  // A ligacao sai pela central (Hello V3), nao pelo discador do aparelho: `null`
+  // quando o telefone cadastrado nao e um telefone brasileiro completo, e ai o
+  // botao nem aparece.
+  const helloUrl = buildHelloChamadaUrl(fornecedor.telefone, {
+    ref: fornecedor.id,
+    nome: fornecedor.nomeFantasia,
+  });
+  const abrirLigacaoNoHello = () => {
+    if (helloUrl) window.open(helloUrl, '_blank', 'noopener,noreferrer');
   };
 
   const leftActions: SwipeAction[] = [];
@@ -211,12 +223,12 @@ export function FornecedorMobileCard({
                     <Mail className="w-4 h-4 text-muted-foreground" />
                   </Button>
                 )}
-                {fornecedor.telefone && (
+                {helloUrl && (
                   <Button 
                     variant="ghost" 
                     size="icon" 
                     className="h-9 w-9 rounded-lg hover:bg-primary/10"
-                    onClick={() => window.open(`tel:${fornecedor.telefone}`)}
+                    onClick={abrirLigacaoNoHello}
                   >
                     <Phone className="w-4 h-4 text-muted-foreground" />
                   </Button>
