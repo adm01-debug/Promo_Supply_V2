@@ -108,6 +108,7 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-5xl max-h-[90vh] overflow-y-auto bg-background/95 backdrop-blur-md border-border/40 shadow-2xl">
+          <p id="dialog-desc" className="sr-only">Histórico de preços do item selecionado.</p>
         <DialogHeader className="mb-4">
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-3 text-2xl font-bold tracking-tight">

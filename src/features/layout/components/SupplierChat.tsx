@@ -269,6 +269,7 @@ export function SupplierChat() {
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent aria-describedby="dialog-desc" className="max-w-4xl h-[min(600px,85vh)] p-0 gap-0">
+          <p id="dialog-desc" className="sr-only">Conversa com os fornecedores do pedido.</p>
           <div className="flex h-full">
             {/* Contacts Sidebar */}
             <div className="w-80 border-r flex flex-col">

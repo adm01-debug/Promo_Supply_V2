@@ -252,7 +252,7 @@ export const DynamicApprovalMatrix = () => {
 
       {/* Delete Confirmation */}
       <Dialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
-        <DialogContent aria-describedby="dialog-desc"><DialogHeader><DialogTitle>Confirmar Exclusão</DialogTitle><DialogDescription>Esta ação não pode ser desfeita. Deseja realmente excluir?</DialogDescription></DialogHeader>
+        <DialogContent aria-describedby="dialog-desc"><DialogHeader><DialogTitle>Confirmar Exclusão</DialogTitle><DialogDescription id="dialog-desc">Esta ação não pode ser desfeita. Deseja realmente excluir?</DialogDescription></DialogHeader>
           <DialogFooter><Button variant="outline" onClick={() => setDeleteConfirmOpen(false)}>Cancelar</Button><Button variant="destructive" onClick={confirmDelete}>Excluir</Button></DialogFooter>
         </DialogContent>
       </Dialog>

@@ -74,6 +74,7 @@ export const KPITargetsConfig = () => {
         </Button>
       </DialogTrigger>
       <DialogContent aria-describedby="dialog-desc" className="max-w-2xl max-h-[80vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Metas dos indicadores de compras.</p>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Target className="w-5 h-5 text-primary" />

@@ -53,7 +53,7 @@ export const ApprovalDelegationModal = ({ open, onOpenChange, editingDelegation,
           <Users className="w-5 h-5 text-primary" />
           {editingDelegation?.id ? "Editar Delegação" : "Nova Delegação"}
         </DialogTitle>
-        <DialogDescription>Configure uma delegação temporária de aprovação</DialogDescription>
+        <DialogDescription id="dialog-desc">Configure uma delegação temporária de aprovação</DialogDescription>
       </DialogHeader>
 
       {editingDelegation && (

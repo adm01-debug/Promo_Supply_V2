@@ -386,7 +386,7 @@ export function DigitalSignature({ contratos = [] }: { contratos?: ContratoParaA
             <FileSignature className="h-5 w-5 text-primary" />
             Assinatura Digital de Documentos
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription id="dialog-desc">
             Solicite e gerencie assinaturas digitais de contratos e documentos
           </DialogDescription>
         </DialogHeader>

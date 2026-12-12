@@ -58,6 +58,7 @@ export const HistoricoComprasModal = ({ open, onOpenChange, fornecedor }: Histor
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Histórico de compras do período.</p>
         <DialogHeader>
           <DialogTitle>Histórico de Compras - {fornecedorName}</DialogTitle>
         </DialogHeader>

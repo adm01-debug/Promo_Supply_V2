@@ -199,7 +199,7 @@ interface Props {
             <CreditCard className="h-5 w-5 text-primary" />
             {pagamento.numero}
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription id="dialog-desc">
             {isPago ? "Detalhes do pagamento confirmado" : "Status do pagamento no Financeiro"}
           </DialogDescription>
         </DialogHeader>

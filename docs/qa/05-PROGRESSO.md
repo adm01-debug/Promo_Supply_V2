@@ -196,6 +196,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - Achado novo, de escopo proprio (nao pertence a nenhuma etapa do plano): `aria-describedby="dialog-desc"` aparece
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: 20 dialogs referenciavam `dialog-desc` sem um elemento com esse id. Os que nao tinham descricao receberam um `<p id="dialog-desc" className="sr-only">` com o texto do que o dialogo faz (18 arquivos, de `CotacaoManualModal` a `SupplierChat`); os que ja tinham `DialogDescription` (11 arquivos) receberam `id="dialog-desc"` no proprio elemento, senao o atributo manual do `DialogContent` sobrepunha o id que o Radix gera. Guarda nova em `src/components/compras/__tests__/dialogDescricaoOrfa.test.ts`: varre `src/**/*.tsx` e falha se algum arquivo citar o id sem declara-lo.
+
   em 39 pontos do `src`, mas o `id="dialog-desc"` existe em UM unico arquivo (`src/pages/admin/PunchOutCatalogs.tsx:229`).
 
   Nos outros 38 o `aria-describedby` aponta para um id inexistente - e um contorno para silenciar o aviso do Radix

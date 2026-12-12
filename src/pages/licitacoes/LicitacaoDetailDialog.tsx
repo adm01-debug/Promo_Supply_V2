@@ -80,6 +80,7 @@ export function LicitacaoDetailDialog({
   return (
     <Dialog open={open} onOpenChange={() => onClose()}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-3xl max-h-[90vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Detalhes da licitação selecionada.</p>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Gavel className="w-5 h-5 text-primary" />
