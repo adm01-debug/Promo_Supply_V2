@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f55a41b9c3e9e19b50dad2c8d0c04eb8ee63920b",
+  "commit": "950fd220d4bfeac1aed801991f0131637bf85bb6",
   "branch": "main",
-  "data_commit": "2026-12-12T05:38:29-03:00",
+  "data_commit": "2026-12-12T06:33:50-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "950fd22",
+    "data": "2026-12-12",
+    "assunto": "fix(a11y): associa os 168 rotulos de formulario ao seu controle (#1084)"
+   },
+   {
+    "sha": "861aa96",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): triagem dos 66 avisos set-state-in-effect e decisao de nao reescrever em massa (#1083)"
+   },
    {
     "sha": "f55a41b",
     "data": "2026-12-12",
@@ -121,27 +131,17 @@
     "sha": "4813eb0",
     "data": "2026-12-11",
     "assunto": "chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)"
-   },
-   {
-    "sha": "3ec6c44",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): regenera matriz edge-tabela com security-event (#1051)"
-   },
-   {
-    "sha": "32fcc90",
-    "data": "2026-12-11",
-    "assunto": "fix(lint): corrige 11 avisos reais do React Compiler (#1050)"
    }
   ],
-  "arquivos_mudados_7d": 733,
+  "arquivos_mudados_7d": 746,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 334
+    "mudancas": 347
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 101
+    "mudancas": 104
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 82
+    "mudancas": 83
    },
    {
     "pasta": "src/components/ui",
@@ -176,12 +176,12 @@
     "mudancas": 35
    },
    {
-    "pasta": "src/pages/cotacao",
-    "mudancas": 30
+    "pasta": "src/components/security",
+    "mudancas": 31
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 27
+    "pasta": "src/pages/cotacao",
+    "mudancas": 30
    },
    {
     "pasta": "src/features/solicitacoes",
@@ -192,7 +192,7 @@
     "mudancas": 25
    },
    {
-    "pasta": "src/pages/catalogo-spot",
+    "pasta": "src/components/pagamentos",
     "mudancas": 21
    }
   ],
@@ -246,6 +246,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/compras/PriceComparator.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/auth/Auth.tsx",
     "mudancas": 8
    },
@@ -254,19 +258,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/orcamentos/Orcamentos.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/qa/baseline-orfaos-componentes.json",
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/compras/PriceComparator.tsx",
+    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/historico/HistoricoFornecedoresTab.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/orcamentos/Orcamentos.tsx",
     "mudancas": 7
    },
    {
@@ -278,7 +282,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "arquivo": "src/components/compras/DigitalSignature.tsx",
     "mudancas": 6
    },
    {
@@ -286,16 +290,12 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/contratos/Contratos.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/routes/AppRoutes.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2150,
   "arquivos_codigo": 1345,
-  "linhas_codigo": 249027,
+  "linhas_codigo": 249028,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -436,7 +436,7 @@
   },
   "src/components": {
    "arquivos": 361,
-   "linhas": 64011
+   "linhas": 64012
   },
   "src/features": {
    "arquivos": 120,

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f55a41b9c3e9e19b50dad2c8d0c04eb8ee63920b",
+  "sha": "950fd220d4bfeac1aed801991f0131637bf85bb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 09:19 UTC",
+  "generated_at": "2026-12-12 09:59 UTC",
   "files_total": 2151,
   "code_files": 1964,
-  "code_lines": 312720,
+  "code_lines": 312721,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "71abcda79c032b6f",
+ "facts_hash": "67bf435fac6ea2a2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -39954,7 +39954,7 @@
   {
    "module": "src/components",
    "files": 361,
-   "lines": 64011,
+   "lines": 64012,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -46335,9 +46335,44 @@
     "rules": "type=email"
    },
    {
+    "file": "src/components/compras/FiltrosAvancados.tsx",
+    "field": "campo-filtrosavancados-start-date",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/compras/FiltrosAvancados.tsx",
+    "field": "campo-filtrosavancados-end-date",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/compras/FornecedorModal.tsx",
     "field": "email",
     "rules": "type=email"
+   },
+   {
+    "file": "src/components/compras/PenaltyEscalationConfigPanel.tsx",
+    "field": "campo-penaltyescalationconfigpanel-nivel",
+    "rules": "type=number, min=1"
+   },
+   {
+    "file": "src/components/compras/PenaltyEscalationConfigPanel.tsx",
+    "field": "campo-penaltyescalationconfigpanel-min-infracoes",
+    "rules": "min, type=number, min=1, min"
+   },
+   {
+    "file": "src/components/compras/PenaltyEscalationConfigPanel.tsx",
+    "field": "campo-penaltyescalationconfigpanel-max-infracoes-vazio-ilimitado",
+    "rules": "max, type=number, max"
+   },
+   {
+    "file": "src/components/compras/PenaltyEscalationConfigPanel.tsx",
+    "field": "campo-penaltyescalationconfigpanel-multiplicador-de-multa",
+    "rules": "type=number, step=0.1, min=1"
+   },
+   {
+    "file": "src/components/compras/PenaltyEscalationConfigPanel.tsx",
+    "field": "campo-penaltyescalationconfigpanel-dias-de-bloqueio",
+    "rules": "type=number"
    },
    {
     "file": "src/components/compras/PriceComparator.tsx",
@@ -46353,6 +46388,81 @@
     "file": "src/components/compras/SavingsGoalPanel.tsx",
     "field": "alerta",
     "rules": "type=number, min=0, max=100"
+   },
+   {
+    "file": "src/components/compras/SupplierBonificationsPanel.tsx",
+    "field": "campo-supplierbonificationspanel-valor",
+    "rules": "type=number, step=0.1"
+   },
+   {
+    "file": "src/components/compras/SupplierBonificationsPanel.tsx",
+    "field": "campo-supplierbonificationspanel-inicio",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/compras/SupplierBonificationsPanel.tsx",
+    "field": "campo-supplierbonificationspanel-fim-opcional",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/compras/approval/ApprovalDelegationModal.tsx",
+    "field": "campo-approvaldelegationmodal-data-inicio",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/compras/approval/ApprovalDelegationModal.tsx",
+    "field": "campo-approvaldelegationmodal-data-fim",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/compras/approval/ApprovalDelegationModal.tsx",
+    "field": "campo-approvaldelegationmodal-valor-maximo-opcional",
+    "rules": "max, type=number"
+   },
+   {
+    "file": "src/components/compras/approval/ApprovalRuleModal.tsx",
+    "field": "campo-approvalrulemodal-valor-minimo-r",
+    "rules": "min, type=number"
+   },
+   {
+    "file": "src/components/compras/approval/ApprovalRuleModal.tsx",
+    "field": "campo-approvalrulemodal-valor-maximo-r",
+    "rules": "max, type=number"
+   },
+   {
+    "file": "src/components/compras/approval/ApprovalRuleModal.tsx",
+    "field": "campo-approvalrulemodal-tempo-limite-horas",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/compras/contract/ContractSLASection.tsx",
+    "field": "campo-contractslasection-prazo-entrega-maximo-dias",
+    "rules": "max, type=number"
+   },
+   {
+    "file": "src/components/compras/contract/ContractSLASection.tsx",
+    "field": "campo-contractslasection-multa-por-atraso-dia",
+    "rules": "type=number, step=0.1"
+   },
+   {
+    "file": "src/components/compras/contract/ContractSLASection.tsx",
+    "field": "campo-contractslasection-teto-da-multa",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/compras/contract/ContractSLASection.tsx",
+    "field": "campo-contractslasection-nota-minima-de-qualidade",
+    "rules": "min, type=number, step=0.5, min=0, max=5, min"
+   },
+   {
+    "file": "src/components/compras/contract/ContractSLASection.tsx",
+    "field": "campo-contractslasection-penalidade-qualidade",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/compras/contract/ContractSLASection.tsx",
+    "field": "campo-contractslasection-nota-minima-do-fornecedor",
+    "rules": "min, type=number, step=0.5, min=0, max=5, min"
    },
    {
     "file": "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
@@ -46445,13 +46555,83 @@
     "rules": "type=password"
    },
    {
+    "file": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+    "field": "campo-configuracoescentrocusto-orcamento-total-r",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+    "field": "campo-configuracoescentrocusto-alcada-de-aprovacao-r",
+    "rules": "type=number"
+   },
+   {
     "file": "src/pages/cotacao/CotacoesExpiradasPanel.tsx",
     "field": "validade-renovacao",
     "rules": "type=date, min=validadeSugeridaRenovacao(new Date(), 0)"
    },
    {
+    "file": "src/pages/estoque/GestaoEstoque.tsx",
+    "field": "campo-gestaoestoque-estoque-minimo",
+    "rules": "min, type=number"
+   },
+   {
+    "file": "src/pages/estoque/GestaoEstoque.tsx",
+    "field": "campo-gestaoestoque-quantidade",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "field": "campo-gerarordem-item",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "field": "campo-gerarordem-item",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/licitacoes/LicitacaoDetailDialog.tsx",
+    "field": "campo-licitacaodetaildialog-valor-r",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/licitacoes/LicitacaoDetailDialog.tsx",
+    "field": "campo-licitacaodetaildialog-prazo-entrega-dias",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/licitacoes/LicitacaoDetailDialog.tsx",
+    "field": "campo-licitacaodetaildialog-nota-tecnica-0-100",
+    "rules": "type=number, min=0, max=100"
+   },
+   {
+    "file": "src/pages/orcamentos/Orcamentos.tsx",
+    "field": "campo-orcamentos-ano-2",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/orcamentos/Orcamentos.tsx",
+    "field": "campo-orcamentos-ano",
+    "rules": "type=number"
+   },
+   {
     "file": "src/pages/sourcing/AuctionRoom.tsx",
     "field": "lance-valor",
+    "rules": "min"
+   },
+   {
+    "file": "src/pages/sourcing/RFxCreate.tsx",
+    "field": "campo-rfxcreate-estimativa-de-budget",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/sourcing/RFxCreate.tsx",
+    "field": "campo-rfxcreate-data-de-fechamento",
+    "rules": "type=datetime-local"
+   },
+   {
+    "file": "src/pages/sourcing/RFxCreate.tsx",
+    "field": "campo-rfxcreate-descricao-instrucoes",
     "rules": "min"
    }
   ],
@@ -120916,6 +121096,16 @@
    "exports": [
     "interface AdvancedFilters",
     "function FiltrosAvancados"
+   ],
+   "html_constraints": [
+    {
+     "field": "campo-filtrosavancados-start-date",
+     "rules": "type=date"
+    },
+    {
+     "field": "campo-filtrosavancados-end-date",
+     "rules": "type=date"
+    }
    ]
   },
   "src/components/compras/FornecedorModal.tsx": {
@@ -120971,7 +121161,7 @@
   },
   "src/components/compras/KPITargetsConfig.tsx": {
    "path": "src/components/compras/KPITargetsConfig.tsx",
-   "lines": 224,
+   "lines": 225,
    "exports": [
     "const KPITargetsConfig"
    ]
@@ -121259,6 +121449,28 @@
    },
    "errors": [
     "Erro ao criar regra"
+   ],
+   "html_constraints": [
+    {
+     "field": "campo-penaltyescalationconfigpanel-nivel",
+     "rules": "type=number, min=1"
+    },
+    {
+     "field": "campo-penaltyescalationconfigpanel-min-infracoes",
+     "rules": "min, type=number, min=1, min"
+    },
+    {
+     "field": "campo-penaltyescalationconfigpanel-max-infracoes-vazio-ilimitado",
+     "rules": "max, type=number, max"
+    },
+    {
+     "field": "campo-penaltyescalationconfigpanel-multiplicador-de-multa",
+     "rules": "type=number, step=0.1, min=1"
+    },
+    {
+     "field": "campo-penaltyescalationconfigpanel-dias-de-bloqueio",
+     "rules": "type=number"
+    }
    ]
   },
   "src/components/compras/PendingApprovalsList.tsx": {
@@ -122086,6 +122298,20 @@
     "Erro ao alterar a bonificação",
     "Erro ao registrar bonificação",
     "Usuário não autenticado"
+   ],
+   "html_constraints": [
+    {
+     "field": "campo-supplierbonificationspanel-valor",
+     "rules": "type=number, step=0.1"
+    },
+    {
+     "field": "campo-supplierbonificationspanel-inicio",
+     "rules": "type=date"
+    },
+    {
+     "field": "campo-supplierbonificationspanel-fim-opcional",
+     "rules": "type=date"
+    }
    ],
    "status_values": [
     {
@@ -123315,6 +123541,20 @@
      "user_id"
     ]
    },
+   "html_constraints": [
+    {
+     "field": "campo-approvaldelegationmodal-data-inicio",
+     "rules": "type=date"
+    },
+    {
+     "field": "campo-approvaldelegationmodal-data-fim",
+     "rules": "type=date"
+    },
+    {
+     "field": "campo-approvaldelegationmodal-valor-maximo-opcional",
+     "rules": "max, type=number"
+    }
+   ],
    "temporal": [
     "staleTime: 5 * 60 * 1000,"
    ],
@@ -123342,6 +123582,20 @@
      "user_id"
     ]
    },
+   "html_constraints": [
+    {
+     "field": "campo-approvalrulemodal-valor-minimo-r",
+     "rules": "min, type=number"
+    },
+    {
+     "field": "campo-approvalrulemodal-valor-maximo-r",
+     "rules": "max, type=number"
+    },
+    {
+     "field": "campo-approvalrulemodal-tempo-limite-horas",
+     "rules": "type=number"
+    }
+   ],
    "temporal": [
     "staleTime: 5 * 60 * 1000,"
    ],
@@ -123503,6 +123757,32 @@
    "lines": 118,
    "exports": [
     "const ContractSLASection"
+   ],
+   "html_constraints": [
+    {
+     "field": "campo-contractslasection-prazo-entrega-maximo-dias",
+     "rules": "max, type=number"
+    },
+    {
+     "field": "campo-contractslasection-multa-por-atraso-dia",
+     "rules": "type=number, step=0.1"
+    },
+    {
+     "field": "campo-contractslasection-teto-da-multa",
+     "rules": "type=number"
+    },
+    {
+     "field": "campo-contractslasection-nota-minima-de-qualidade",
+     "rules": "min, type=number, step=0.5, min=0, max=5, min"
+    },
+    {
+     "field": "campo-contractslasection-penalidade-qualidade",
+     "rules": "type=number"
+    },
+    {
+     "field": "campo-contractslasection-nota-minima-do-fornecedor",
+     "rules": "min, type=number, step=0.5, min=0, max=5, min"
+    }
    ]
   },
   "src/components/compras/contract/contractPenaltyActions.ts": {
@@ -142824,6 +143104,16 @@
    "errors": [
     "Preencha nome e código"
    ],
+   "html_constraints": [
+    {
+     "field": "campo-configuracoescentrocusto-orcamento-total-r",
+     "rules": "type=number"
+    },
+    {
+     "field": "campo-configuracoescentrocusto-alcada-de-aprovacao-r",
+     "rules": "type=number"
+    }
+   ],
    "params": [
     {
      "name": "NON_PARENT",
@@ -144029,6 +144319,16 @@
     "Quantidade deve ser maior que zero",
     "Selecione um produto"
    ],
+   "html_constraints": [
+    {
+     "field": "campo-gestaoestoque-estoque-minimo",
+     "rules": "min, type=number"
+    },
+    {
+     "field": "campo-gestaoestoque-quantidade",
+     "rules": "type=number"
+    }
+   ],
    "status_values": [
     {
      "field": "tipo",
@@ -144262,6 +144562,16 @@
     "O desconto (${formatCurrency(desconto)}) nao pode superar o subtotal (${formatCurrency(subtotal)}). Corrija o valor antes de emitir a ordem.",
     "Ordem salva, mas a solicitação não foi atualizada",
     "Selecione a cotação vencedora: a ordem de compra é emitida com o preço dela."
+   ],
+   "html_constraints": [
+    {
+     "field": "campo-gerarordem-item",
+     "rules": "type=number"
+    },
+    {
+     "field": "campo-gerarordem-item",
+     "rules": "type=number"
+    }
    ],
    "status_values": [
     {
@@ -144823,6 +145133,20 @@
    "exports": [
     "function LicitacaoDetailDialog"
    ],
+   "html_constraints": [
+    {
+     "field": "campo-licitacaodetaildialog-valor-r",
+     "rules": "type=number"
+    },
+    {
+     "field": "campo-licitacaodetaildialog-prazo-entrega-dias",
+     "rules": "type=number"
+    },
+    {
+     "field": "campo-licitacaodetaildialog-nota-tecnica-0-100",
+     "rules": "type=number, min=0, max=100"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -145158,6 +145482,16 @@
    ],
    "errors": [
     "Preencha departamento, ano e valor total."
+   ],
+   "html_constraints": [
+    {
+     "field": "campo-orcamentos-ano-2",
+     "rules": "type=number"
+    },
+    {
+     "field": "campo-orcamentos-ano",
+     "rules": "type=number"
+    }
    ]
   },
   "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx": {
@@ -146974,6 +147308,20 @@
     "${fornecedor.razao_social || fornecedor.nome_fantasia || ",
     "Não foi possível criar o evento. Nada foi gravado. Tente novamente.",
     "O evento ${orfao.numero} ficou lançado pela metade e não foi removido. Abra e cancele esse evento antes de lançar outro, senão fica duplicado."
+   ],
+   "html_constraints": [
+    {
+     "field": "campo-rfxcreate-estimativa-de-budget",
+     "rules": "type=number"
+    },
+    {
+     "field": "campo-rfxcreate-data-de-fechamento",
+     "rules": "type=datetime-local"
+    },
+    {
+     "field": "campo-rfxcreate-descricao-instrucoes",
+     "rules": "min"
+    }
    ],
    "status_values": [
     {
@@ -159333,10 +159681,69 @@
   }
  },
  "git": {
-  "sha": "f55a41b9c3e9e19b50dad2c8d0c04eb8ee63920b",
+  "sha": "950fd220d4bfeac1aed801991f0131637bf85bb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "950fd22",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): associa os 168 rotulos de formulario ao seu controle (#1084)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "eslint.config.js",
+     "src/components/accessibility/AdvancedAccessibility.tsx",
+     "src/components/compras/DigitalSignature.tsx",
+     "src/components/compras/FiltrosAvancados.tsx",
+     "src/components/compras/KPITargetsConfig.tsx",
+     "src/components/compras/NovaSolicitacaoModal.tsx",
+     "src/components/compras/PenaltyEscalationConfigPanel.tsx",
+     "src/components/compras/PriceComparator.tsx",
+     "src/components/compras/PriceHistoryModal.tsx",
+     "src/components/compras/SupplierBonificationsPanel.tsx",
+     "src/components/compras/SupplierRiskAnalysis.tsx",
+     "src/components/compras/approval/ApprovalDelegationModal.tsx",
+     "src/components/compras/approval/ApprovalRuleModal.tsx",
+     "src/components/compras/contract/ContractItemsEditor.tsx",
+     "src/components/compras/contract/ContractSLASection.tsx",
+     "src/components/compras/executive/ExecutiveFiltersBar.tsx",
+     "src/components/notifications/NotificationSettingsPanel.tsx",
+     "src/components/pagamentos/PagamentoAdvancedFilters.tsx",
+     "src/components/security/BlockedCountriesPanel.tsx",
+     "src/components/security/BlockedIPsPanel.tsx",
+     "src/components/security/GeoWhitelistPanel.tsx",
+     "src/components/security/MFASettings.tsx",
+     "src/components/settings/FeedbackSettingsPanel.tsx",
+     "src/features/layout/components/SLASettingsPanel.tsx",
+     "src/pages/admin/ERPConnections.tsx",
+     "src/pages/admin/PunchOutCatalogs.tsx",
+     "src/pages/admin/SSOConfig.tsx",
+     "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+     "src/pages/cotacao/Cotacao.tsx",
+     "src/pages/dashboard/ComprasDashboard.tsx",
+     "src/pages/devolucoes/DevolucoesModals.tsx",
+     "src/pages/estoque/GestaoEstoque.tsx",
+     "src/pages/fornecedores/Fornecedores.tsx",
+     "src/pages/gerar-ordem/GerarOrdem.tsx",
+     "src/pages/licitacoes/LicitacaoDetailDialog.tsx",
+     "src/pages/licitacoes/Licitacoes.tsx",
+     "src/pages/negociacao-ia/NegociacaoIA.tsx",
+     "src/pages/orcamentos/Orcamentos.tsx",
+     "src/pages/recebimento/ReceivingFormView.tsx",
+     "src/pages/solicitacoes/Solicitacoes.tsx",
+     "src/pages/sourcing/RFxCreate.tsx"
+    ]
+   },
+   {
+    "sha": "861aa96",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(qa): triagem dos 66 avisos set-state-in-effect e decisao de nao reescrever em massa (#1083)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "f55a41b",
     "date": "2026-12-12",
@@ -159699,43 +160106,9 @@
      "package.json",
      "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx"
     ]
-   },
-   {
-    "sha": "002d1e9",
-    "date": "2026-12-11",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump the desenvolvimento group with 5 updates (#966)",
-    "files": [
-     "bun.lock",
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "8f4bb6e",
-    "date": "2026-12-11",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the producao-minor-patch group across 1 directory with 37 updates (#1045)",
-    "files": [
-     "bun.lock",
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "package-lock.json",
-    5
-   ],
-   [
-    "bun.lock",
-    5
-   ],
-   [
-    "package.json",
-    5
-   ],
    [
     "src/integrations/supabase/types.ts",
     4
@@ -159749,60 +160122,72 @@
     4
    ],
    [
+    "docs/qa/05-PROGRESSO.md",
+    3
+   ],
+   [
+    "eslint.config.js",
+    3
+   ],
+   [
+    "src/components/compras/PriceHistoryModal.tsx",
+    3
+   ],
+   [
+    "package-lock.json",
+    3
+   ],
+   [
     "supabase/functions/sincronizar-produtos-gifts/index.ts",
     3
    ],
    [
-    "src/components/compras/BuyerDrilldownModal.tsx",
+    "bun.lock",
+    3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
+    "src/components/compras/DigitalSignature.tsx",
     2
    ],
    [
-    "src/components/compras/ContractModal.tsx",
+    "src/components/compras/KPITargetsConfig.tsx",
     2
    ],
    [
-    "src/components/compras/PriceHistoryModal.tsx",
+    "src/components/compras/PriceComparator.tsx",
     2
    ],
    [
-    "src/components/fornecedores/FornecedorMobileCard.tsx",
+    "src/components/compras/SupplierRiskAnalysis.tsx",
     2
    ],
    [
-    "docs/pendencias/_indice.md",
+    "src/components/compras/approval/ApprovalDelegationModal.tsx",
     2
    ],
    [
-    "DOCS/TRIAGEM_LINT_HOOKS_2026Q4.md",
+    "src/components/compras/approval/ApprovalRuleModal.tsx",
     2
    ],
    [
-    "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+    "src/features/layout/components/SLASettingsPanel.tsx",
     2
    ],
    [
-    "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
+    "src/pages/dashboard/ComprasDashboard.tsx",
     2
    ],
    [
-    "deploy_edge_functions_promo_supply.sh",
+    "src/pages/devolucoes/DevolucoesModals.tsx",
     2
    ],
    [
-    "supabase/config.toml",
+    "src/pages/licitacoes/LicitacaoDetailDialog.tsx",
     2
-   ],
-   [
-    "eslint.config.js",
-    2
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
-    1
-   ],
-   [
-    "src/components/compras/BulkOperationsPreview.tsx",
-    1
    ]
   ]
  }

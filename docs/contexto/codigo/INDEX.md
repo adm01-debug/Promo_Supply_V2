@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f55a41b9c3e9e19b50dad2c8d0c04eb8ee63920b` (2026-12-12T05:38:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `950fd220d4bfeac1aed801991f0131637bf85bb6` (2026-12-12T06:33:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2150 |
 | arquivos_codigo | 1345 |
-| linhas_codigo | 249027 |
+| linhas_codigo | 249028 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -366,9 +366,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (9)
 - package.json (9)
 - src/pages/cotacao/Cotacao.tsx (9)
+- src/components/compras/PriceComparator.tsx (8)
 - src/pages/auth/Auth.tsx (8)
 - src/pages/historico/HistoricoProdutosTab.tsx (8)
-- docs/qa/baseline-orfaos-componentes.json (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -441,6 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `950fd22` fix(a11y): associa os 168 rotulos de formulario ao seu controle (#1084)
+- 2026-12-12 `861aa96` docs(qa): triagem dos 66 avisos set-state-in-effect e decisao de nao reescrever em massa (#1083)
 - 2026-12-12 `f55a41b` fix(compras): rate limit 429 no ai-negotiation e rótulos pt-BR no ContractModal (#1081)
 - 2026-12-12 `d18658a` feat(fornecedores): ligar pelo telefone abre a central (Hello V3), nao o discador do celular (#1080)
 - 2026-12-12 `03d65d8` chore(kit): sincroniza promo-tarefas 0.3.1 -> 0.14.0 no barramento de eventos (#1078)
@@ -454,8 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `e3f8dea` fix(tenant): trigger de tenant funciona em tabela sem organization_id (#1065)
 - 2026-12-11 `b4f0694` feat(auth): verifica assinatura da passkey e reativa o login (#1063)
 - 2026-12-11 `5d77073` chore(deps-dev): bump minimatch from 11.0.9 to 11.0.12 (#1049)
-- 2026-12-11 `10f4956` chore(db): sincronizar types.ts com o banco [auto] (#1046)
-- 2026-12-11 `b186131` docs(catalogo): espelho Gifts roda 06:00 e inativa pelo catalogo inteiro (#1060)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

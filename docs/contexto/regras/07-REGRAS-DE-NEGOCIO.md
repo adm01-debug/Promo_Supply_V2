@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f55a41b9c3` · branch `main` · 2026-12-12 09:19 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `950fd220d4` · branch `main` · 2026-12-12 09:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1530,10 +1530,32 @@ _nenhum item encontrado_
 | `cotacao-frete` | type=number, step=0.01, min=0 | `src/components/compras/CotacaoManualModal.tsx` |
 | `cotacao-validade` | type=date | `src/components/compras/CotacaoManualModal.tsx` |
 | `signerEmail` | type=email | `src/components/compras/DigitalSignature.tsx` |
+| `campo-filtrosavancados-start-date` | type=date | `src/components/compras/FiltrosAvancados.tsx` |
+| `campo-filtrosavancados-end-date` | type=date | `src/components/compras/FiltrosAvancados.tsx` |
 | `email` | type=email | `src/components/compras/FornecedorModal.tsx` |
+| `campo-penaltyescalationconfigpanel-nivel` | type=number, min=1 | `src/components/compras/PenaltyEscalationConfigPanel.tsx` |
+| `campo-penaltyescalationconfigpanel-min-infracoes` | min, type=number, min=1, min | `src/components/compras/PenaltyEscalationConfigPanel.tsx` |
+| `campo-penaltyescalationconfigpanel-max-infracoes-vazio-ilimitado` | max, type=number, max | `src/components/compras/PenaltyEscalationConfigPanel.tsx` |
+| `campo-penaltyescalationconfigpanel-multiplicador-de-multa` | type=number, step=0.1, min=1 | `src/components/compras/PenaltyEscalationConfigPanel.tsx` |
+| `campo-penaltyescalationconfigpanel-dias-de-bloqueio` | type=number | `src/components/compras/PenaltyEscalationConfigPanel.tsx` |
 | `qty` | type=number | `src/components/compras/PriceComparator.tsx` |
 | `meta` | type=number | `src/components/compras/SavingsGoalPanel.tsx` |
 | `alerta` | type=number, min=0, max=100 | `src/components/compras/SavingsGoalPanel.tsx` |
+| `campo-supplierbonificationspanel-valor` | type=number, step=0.1 | `src/components/compras/SupplierBonificationsPanel.tsx` |
+| `campo-supplierbonificationspanel-inicio` | type=date | `src/components/compras/SupplierBonificationsPanel.tsx` |
+| `campo-supplierbonificationspanel-fim-opcional` | type=date | `src/components/compras/SupplierBonificationsPanel.tsx` |
+| `campo-approvaldelegationmodal-data-inicio` | type=date | `src/components/compras/approval/ApprovalDelegationModal.tsx` |
+| `campo-approvaldelegationmodal-data-fim` | type=date | `src/components/compras/approval/ApprovalDelegationModal.tsx` |
+| `campo-approvaldelegationmodal-valor-maximo-opcional` | max, type=number | `src/components/compras/approval/ApprovalDelegationModal.tsx` |
+| `campo-approvalrulemodal-valor-minimo-r` | min, type=number | `src/components/compras/approval/ApprovalRuleModal.tsx` |
+| `campo-approvalrulemodal-valor-maximo-r` | max, type=number | `src/components/compras/approval/ApprovalRuleModal.tsx` |
+| `campo-approvalrulemodal-tempo-limite-horas` | type=number | `src/components/compras/approval/ApprovalRuleModal.tsx` |
+| `campo-contractslasection-prazo-entrega-maximo-dias` | max, type=number | `src/components/compras/contract/ContractSLASection.tsx` |
+| `campo-contractslasection-multa-por-atraso-dia` | type=number, step=0.1 | `src/components/compras/contract/ContractSLASection.tsx` |
+| `campo-contractslasection-teto-da-multa` | type=number | `src/components/compras/contract/ContractSLASection.tsx` |
+| `campo-contractslasection-nota-minima-de-qualidade` | min, type=number, step=0.5, min=0, max=5, min | `src/components/compras/contract/ContractSLASection.tsx` |
+| `campo-contractslasection-penalidade-qualidade` | type=number | `src/components/compras/contract/ContractSLASection.tsx` |
+| `campo-contractslasection-nota-minima-do-fornecedor` | min, type=number, step=0.5, min=0, max=5, min | `src/components/compras/contract/ContractSLASection.tsx` |
 | `quantidade` | type=number, min=1 | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
 | `prazoEntrega` | type=date | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
 | `valorEstimado` | type=number, min=0, step=0.01 | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
@@ -1552,8 +1574,22 @@ _nenhum item encontrado_
 | `scim-ate` | type=date, min=filtros.de \|\| undefined | `src/pages/admin/ScimProvisioningLog.tsx` |
 | `sv-data` | type=date | `src/pages/admin/SourcingPipelineDialogs.tsx` |
 | `xbz-pass` | type=password | `src/pages/catalogo-xbz/XbzCredenciaisDialog.tsx` |
+| `campo-configuracoescentrocusto-orcamento-total-r` | type=number | `src/pages/configuracoes/ConfiguracoesCentroCusto.tsx` |
+| `campo-configuracoescentrocusto-alcada-de-aprovacao-r` | type=number | `src/pages/configuracoes/ConfiguracoesCentroCusto.tsx` |
 | `validade-renovacao` | type=date, min=validadeSugeridaRenovacao(new Date(), 0) | `src/pages/cotacao/CotacoesExpiradasPanel.tsx` |
+| `campo-gestaoestoque-estoque-minimo` | min, type=number | `src/pages/estoque/GestaoEstoque.tsx` |
+| `campo-gestaoestoque-quantidade` | type=number | `src/pages/estoque/GestaoEstoque.tsx` |
+| `campo-gerarordem-item` | type=number | `src/pages/gerar-ordem/GerarOrdem.tsx` |
+| `campo-gerarordem-item` | type=number | `src/pages/gerar-ordem/GerarOrdem.tsx` |
+| `campo-licitacaodetaildialog-valor-r` | type=number | `src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
+| `campo-licitacaodetaildialog-prazo-entrega-dias` | type=number | `src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
+| `campo-licitacaodetaildialog-nota-tecnica-0-100` | type=number, min=0, max=100 | `src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
+| `campo-orcamentos-ano-2` | type=number | `src/pages/orcamentos/Orcamentos.tsx` |
+| `campo-orcamentos-ano` | type=number | `src/pages/orcamentos/Orcamentos.tsx` |
 | `lance-valor` | min | `src/pages/sourcing/AuctionRoom.tsx` |
+| `campo-rfxcreate-estimativa-de-budget` | type=number | `src/pages/sourcing/RFxCreate.tsx` |
+| `campo-rfxcreate-data-de-fechamento` | type=datetime-local | `src/pages/sourcing/RFxCreate.tsx` |
+| `campo-rfxcreate-descricao-instrucoes` | min | `src/pages/sourcing/RFxCreate.tsx` |
 
 ## G. Fórmulas e derivações (como valores são calculados)
 
