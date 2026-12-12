@@ -202,7 +202,10 @@ Deno.serve(async (req) => {
     let descartados = 0;
 
     for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
-      const { data, count } = await consultarSingu(singu, "vw_companies_completo", pagina * PAGINA_SINGU);
+      // `companies` e nao `vw_companies_completo`: a view junta contatos/enderecos
+      // e estoura o statement_timeout do Singu (~53s medidos em 12/12), o que
+      // derrubava a rodada inteira com 500 antes de qualquer escrita.
+      const { data, count } = await consultarSingu(singu, "companies", pagina * PAGINA_SINGU);
       if (count !== null) totalSingu = count;
       if (data.length === 0) break;
 
