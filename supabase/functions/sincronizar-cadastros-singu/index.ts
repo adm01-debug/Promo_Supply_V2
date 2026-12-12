@@ -309,9 +309,10 @@ Deno.serve(async (req) => {
       acumulado.total += r.total;
     }
 
-    // Passada final com o lote inteiro so para a inativacao. Repetir o upsert
-    // custa pouco (o RPC e idempotente) e garante que a comparacao de ausentes
-    // seja feita contra todos os ids que vieram do Singu nesta rodada.
+    // Passada final com o lote inteiro so para a inativacao. Desde 12/12 a funcao
+    // pula o upsert quando `p_inativar_ausentes` e true (migration
+    // 20261212140000), entao esta chamada so resolve os ids e roda o UPDATE:
+    // refazer o upsert dos 1944 custava ~6,5 s e estourava o statement_timeout.
     if (lote.length > 0) {
       const { data, error } = await supabase.rpc("aplicar_espelho_singu_fornecedores", {
         p_organization_id: organizationId,
