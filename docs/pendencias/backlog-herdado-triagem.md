@@ -137,6 +137,13 @@ ids (`pedido_itens`, `produto_fornecedores`, `repurchase_suggestions` = 0). Desa
 historico dessas 8 solicitacoes. Ficam como estao: `origem='manual'` ja os mantem fora do espelho, e as telas
 de catalogo/compras leem a view do PIM (`v_compras_catalogo`), nao a tabela `produtos`.
 
+### O catalogo que a tela mostra nao passa por `produtos` (medido no PIM, 12/12 20:40)
+
+`v_compras_catalogo` no Gifts: **21187** linhas (SKU x cor), **346** sem `image_url`, das quais **0** sao do
+fornecedor SPOT/Stricker (3663 linhas, todas com imagem). O numero que aparece na tela de compras e o da view,
+nao os 141 da tabela `produtos` do Supply. Ou seja: "produto sem foto" na tela hoje so acontece para linha do
+PIM sem `image_url`, e o espelho local nao e a fonte dessa tela.
+
 ## Branches: nenhuma perdeu trabalho (auditoria byte a byte, 12/12/2026)
 
 Pergunta do dono: nenhum trabalho de outro agente em nenhuma branch pode ser perdido. Auditadas as **28
