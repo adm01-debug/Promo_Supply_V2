@@ -170,6 +170,20 @@ const Pedidos = () => {
     setSelectedIds(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
   }, []);
 
+  // Clicar no campo que ja ordena inverte a direcao; em outro campo, comeca decrescente.
+  const alternarOrdenacao = useCallback((campo: 'data_emissao' | 'valor_total') => {
+    if (campo === sortField) {
+      setSortDirection(direcao => (direcao === 'asc' ? 'desc' : 'asc'));
+      return;
+    }
+    setSortField(campo);
+    setSortDirection('desc');
+  }, [sortField]);
+
+  const indicadorOrdenacao = (campo: 'data_emissao' | 'valor_total') => (
+    <ChevronDown className={cn('w-3 h-3 transition-transform', sortField === campo ? 'opacity-100' : 'opacity-30', sortField === campo && sortDirection === 'asc' && 'rotate-180')} />
+  );
+
   const handleViewDetails = (pedido: Pedido) => { setSelectedPedido(pedido); setDetailsOpen(true); };
 
   // Abre o detalhe do pedido do deep link assim que ele chega, e limpa o `id` da
@@ -355,11 +369,19 @@ const Pedidos = () => {
                   <TableHeader className="bg-white/[0.02]">
                     <TableRow className="hover:bg-transparent border-white/5">
                       <TableHead className="w-14 pl-6"><Checkbox checked={selectedIds.length === filteredPedidos.length} onCheckedChange={handleSelectAll} className="border-white/20" /></TableHead>
-                      <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 py-6">Referência</TableHead>
+                      <TableHead aria-sort={sortField === 'data_emissao' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'} className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 py-6">
+                        <button type="button" onClick={() => alternarOrdenacao('data_emissao')} className="inline-flex items-center gap-2 uppercase tracking-[0.2em] font-black hover:text-zinc-200 transition-colors">
+                          Referência {indicadorOrdenacao('data_emissao')}
+                        </button>
+                      </TableHead>
                       <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">Fornecedor</TableHead>
                       <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">Estado Logístico</TableHead>
                       <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">Saúde do SLA</TableHead>
-                      <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 text-right pr-10">Volume Total</TableHead>
+                      <TableHead aria-sort={sortField === 'valor_total' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'} className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 text-right pr-10">
+                        <button type="button" onClick={() => alternarOrdenacao('valor_total')} className="inline-flex items-center gap-2 uppercase tracking-[0.2em] font-black hover:text-zinc-200 transition-colors">
+                          Volume Total {indicadorOrdenacao('valor_total')}
+                        </button>
+                      </TableHead>
                       <TableHead className="w-20 pr-6"></TableHead>
                     </TableRow>
                   </TableHeader>
