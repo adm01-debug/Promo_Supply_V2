@@ -1473,7 +1473,6 @@
     "approval_workflows",
     "categorias",
     "cotacoes",
-    "dashboard_filter_favorites",
     "dashboard_layouts",
     "fornecedores",
     "licitacao_lances",
@@ -1519,7 +1518,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 87
   },
   {
    "protegida": true,

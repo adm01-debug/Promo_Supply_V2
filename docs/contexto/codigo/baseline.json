@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1d1e38f2bae86e4ab3e2418a880315bef9815f96",
+  "commit": "d650fa89279eceb42b3f7d4bab70c0ee6ff1811d",
   "branch": "main",
-  "data_commit": "2026-12-12T07:46:55-03:00",
+  "data_commit": "2026-12-12T07:52:53-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d650fa8",
+    "data": "2026-12-12",
+    "assunto": "chore: liga observadores de vitals, estado vazio de contratos e remove residuo de refatoracoes (#1090)"
+   },
    {
     "sha": "1d1e38f",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "2688746",
     "data": "2026-12-11",
     "assunto": "fix(espelho-gifts): grava tenant_id na aplicacao do espelho (#1057)"
-   },
-   {
-    "sha": "776f781",
-    "data": "2026-12-11",
-    "assunto": "fix(gifts): sincroniza com as tabelas reais do PIM (#1056)"
    }
   ],
-  "arquivos_mudados_7d": 747,
+  "arquivos_mudados_7d": 750,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "pasta": "src/pages/historico",
-    "mudancas": 43
+    "mudancas": 46
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -250,11 +250,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/compras/PriceComparator.tsx",
+    "arquivo": "src/pages/historico/HistoricoProdutosTab.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/historico/HistoricoProdutosTab.tsx",
+    "arquivo": "src/components/compras/PriceComparator.tsx",
     "mudancas": 8
    },
    {
@@ -262,15 +266,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/qa/baseline-orfaos-componentes.json",
     "mudancas": 7
    },
    {
     "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/contratos/Contratos.tsx",
     "mudancas": 7
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/features/layout/components/AppSidebar.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2152,
-  "arquivos_codigo": 1347,
-  "linhas_codigo": 249338,
+  "arquivos_total": 2153,
+  "arquivos_codigo": 1348,
+  "linhas_codigo": 249405,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 500,
   "cron_jobs": 93,
-  "testes": 563,
+  "testes": 564,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 108
@@ -460,11 +460,11 @@
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 55
+   "linhas": 62
   },
   "src/pages": {
-   "arquivos": 277,
-   "linhas": 56172
+   "arquivos": 278,
+   "linhas": 56232
   },
   "src/routes": {
    "arquivos": 2,

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 786,
- "arestas": 3487,
+ "arestas": 3483,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 198
+   "importado_por": 197
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
-   "importado_por": 118
+   "importado_por": 117
   },
   {
    "arquivo": "src/features/auth/index.ts",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 32
+   "importado_por": 31
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",

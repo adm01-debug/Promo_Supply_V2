@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 563,
+ "total": 564,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 542
+  "unit": 543
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 428
+   "arquivos": 429
   },
   {
    "padrao": "outro",
@@ -3562,6 +3562,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/pages/contratos/__tests__/Contratos.vazio.test.tsx",
+   "tipo": "unit",
+   "linhas": 57,
+   "testa": [
+    "src/pages/contratos/Contratos.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
    "tipo": "unit",
    "linhas": 47,
@@ -5359,6 +5368,7 @@
   "src/pages/compliance/budgetAudit.ts": 1,
   "src/pages/compliance/complianceHelpers.ts": 1,
   "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx": 3,
+  "src/pages/contratos/Contratos.tsx": 1,
   "src/pages/cotacao/Cotacao.tsx": 3,
   "src/pages/cotacao/CotacoesExpiradasPanel.tsx": 1,
   "src/pages/cotacao/cotacaoHelpers.ts": 4,

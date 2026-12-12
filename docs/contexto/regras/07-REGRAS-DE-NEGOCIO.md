@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1d1e38f2ba` · branch `main` · 2026-12-12 10:50 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d650fa8927` · branch `main` · 2026-12-12 10:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3190,7 +3190,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 
-## K. Testes como especificação (5493 testes em 491 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5496 testes em 492 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3494,7 +3494,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/contratoAbasItensDocs.test.tsx` | 5 | ContractDetailsModal - abas Itens e Docs (etapa 292) · todo gatilho de aba tem um conteudo correspondente · lista os itens do contrato e as ordens de compra vinculadas · lista os documentos e expoe o input de anexo … |
 | `src/components/compras/__tests__/contratoCamposRotulos.test.tsx` | 5 | ContractModal - nome acessivel dos campos (etapa 239) · associa os 3 rotulos de select ao gatilho certo · associa as duas janelas de data ao botao que as abre · todo label[for] do modal aponta para um elemento existente … |
 | `src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx` | 5 | Step2Specifications - personalizacao vem do PIM · sem produto escolhido nao lista personalizacao · escolher o produto do PIM mostra as opcoes com preco por faixa · editar o nome manualmente depois de escolher no catalogo limpa o vinculo PIM … |
-| … +191 linhas — lista completa em `context.json` | | |
+| … +192 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

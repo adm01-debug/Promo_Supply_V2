@@ -4950,8 +4950,8 @@
   {
    "modulo": "pages/contratos",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 313,
+   "testes": 1,
+   "linhas": 319,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5146,7 +5146,7 @@
    "modulo": "pages/dashboard",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 454,
+   "linhas": 451,
    "itens_menu": [
     "Início",
     "Dashboard"

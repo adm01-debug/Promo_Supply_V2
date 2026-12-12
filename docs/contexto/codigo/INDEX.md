@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d1e38f2bae86e4ab3e2418a880315bef9815f96` (2026-12-12T07:46:55-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d650fa89279eceb42b3f7d4bab70c0ee6ff1811d` (2026-12-12T07:52:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1267), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1268), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2152 |
-| arquivos_codigo | 1347 |
-| linhas_codigo | 249338 |
+| arquivos_total | 2153 |
+| arquivos_codigo | 1348 |
+| linhas_codigo | 249405 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 153 |
 | migrations | 500 |
 | cron_jobs | 93 |
-| testes | 563 |
+| testes | 564 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 108 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (224), src/pages (104), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
 - servicos_logica: src/lib (53), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (428), outro (62), co-localizado (*.test) (60)
+- testes: co-localizado (__tests__) (429), outro (62), co-localizado (*.test) (60)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -354,7 +354,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (52)
+- AGENTS.md (51)
 - docs/auditoria-revalidacao-2026-11-29.md (18)
 - src/pages/admin/alertRunbooks.ts (14)
 - docs/pendencias/_indice.md (12)
@@ -367,8 +367,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (9)
 - src/pages/auth/Auth.tsx (9)
 - src/pages/cotacao/Cotacao.tsx (9)
-- src/components/compras/PriceComparator.tsx (8)
-- src/pages/historico/HistoricoProdutosTab.tsx (8)
+- src/pages/historico/HistoricoProdutosTab.tsx (9)
+- docs/qa/05-PROGRESSO.md (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `d650fa8` chore: liga observadores de vitals, estado vazio de contratos e remove residuo de refatoracoes (#1090)
 - 2026-12-12 `1d1e38f` fix(pagamentos): exibe o cartao mobile no celular em vez da tabela de 6 colunas (#1089)
 - 2026-12-12 `7f97597` feat(historico): liga filtros de status/periodo e comparacao de periodo (#1088)
 - 2026-12-12 `259bdb8` fix(pedidos): cabecalho ordenavel liga o sortField que ja existia (#1086)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `9f51354` docs(pendencias): registra adoção do kit promo-tarefas e reconcilia o plano de catálogo (#1072)
 - 2026-12-12 `c70e04f` docs(mapa): regenera a matriz edge x tabela (#1073)
 - 2026-12-12 `46c62e4` feat(fornecedores): WhatsApp do fornecedor abre no Zapp, nao no celular pessoal (#1071)
-- 2026-12-11 `fa69512` fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

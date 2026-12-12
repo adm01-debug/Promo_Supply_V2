@@ -733,7 +733,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 105,
+   "usado_por": 104,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -755,7 +755,6 @@
     "pages/catalogo-spot",
     "pages/compliance",
     "pages/configuracoes",
-    "pages/contratos",
     "pages/cotacao",
     "pages/devolucoes",
     "pages/documentos",
@@ -1302,8 +1301,7 @@
    "papeis": [],
    "usado_por": 2,
    "usado_por_modulos": [
-    "hooks",
-    "pages/dashboard"
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false

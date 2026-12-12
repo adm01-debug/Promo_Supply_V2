@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1d1e38f2bae86e4ab3e2418a880315bef9815f96",
+  "sha": "d650fa89279eceb42b3f7d4bab70c0ee6ff1811d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 10:50 UTC",
-  "files_total": 2153,
-  "code_files": 1966,
-  "code_lines": 313031,
+  "generated_at": "2026-12-12 10:54 UTC",
+  "files_total": 2154,
+  "code_files": 1967,
+  "code_lines": 313098,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "61078c8f9b04dff4",
+ "facts_hash": "57add5d3ef50b707",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -287,7 +287,7 @@
   "languages": {
    ".ts": 672,
    ".sql": 618,
-   ".tsx": 594,
+   ".tsx": 595,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -39918,7 +39918,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 176,
+   "lines": 183,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -41051,8 +41051,8 @@
   },
   {
    "module": "src/pages",
-   "files": 277,
-   "lines": 56172,
+   "files": 278,
+   "lines": 56232,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -44898,7 +44898,8 @@
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "PROD": [
-    "src/lib/logger.ts"
+    "src/lib/logger.ts",
+    "src/main.tsx"
    ],
    "PROMO_CHAMPIONS_WEBHOOK_SECRET": [
     "supabase/functions/receive-os-sync/index.ts"
@@ -85805,6 +85806,18 @@
     "name": "teto zerado na RPC conta como sem orcamento, mesmo com has_budget true"
    },
    {
+    "file": "src/pages/contratos/__tests__/Contratos.vazio.test.tsx",
+    "name": "Contratos - estado vazio"
+   },
+   {
+    "file": "src/pages/contratos/__tests__/Contratos.vazio.test.tsx",
+    "name": "mostra o contrato da lista quando nao ha filtro"
+   },
+   {
+    "file": "src/pages/contratos/__tests__/Contratos.vazio.test.tsx",
+    "name": "mostra o estado vazio quando a busca nao encontra nada"
+   },
+   {
     "file": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
     "name": "motivoBloqueioCotacao"
    },
@@ -119321,7 +119334,10 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 55
+   "lines": 62,
+   "env": [
+    "PROD"
+   ]
   },
   "src/vite-env.d.ts": {
    "path": "src/vite-env.d.ts",
@@ -143257,7 +143273,7 @@
   },
   "src/pages/contratos/Contratos.tsx": {
    "path": "src/pages/contratos/Contratos.tsx",
-   "lines": 313,
+   "lines": 319,
    "exports": [
     "function Contratos"
    ],
@@ -143283,6 +143299,16 @@
      "value": "active",
      "kind": "compara"
     }
+   ]
+  },
+  "src/pages/contratos/__tests__/Contratos.vazio.test.tsx": {
+   "path": "src/pages/contratos/__tests__/Contratos.vazio.test.tsx",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "Contratos - estado vazio",
+    "mostra o contrato da lista quando nao ha filtro",
+    "mostra o estado vazio quando a busca nao encontra nada"
    ]
   },
   "src/pages/cotacao/Cotacao.tsx": {
@@ -143646,7 +143672,7 @@
   },
   "src/pages/dashboard/ComprasDashboard.tsx": {
    "path": "src/pages/dashboard/ComprasDashboard.tsx",
-   "lines": 430,
+   "lines": 427,
    "exports": [
     "default memo"
    ],
@@ -144919,7 +144945,7 @@
   },
   "src/pages/historico/HistoricoProdutosTab.tsx": {
    "path": "src/pages/historico/HistoricoProdutosTab.tsx",
-   "lines": 161,
+   "lines": 162,
    "exports": [
     "const HistoricoProdutosTab"
    ],
@@ -144933,7 +144959,7 @@
   },
   "src/pages/historico/HistoricoRegistrosTab.tsx": {
    "path": "src/pages/historico/HistoricoRegistrosTab.tsx",
-   "lines": 67,
+   "lines": 66,
    "exports": [
     "const HistoricoRegistrosTab"
    ],
@@ -159757,10 +159783,26 @@
   }
  },
  "git": {
-  "sha": "1d1e38f2bae86e4ab3e2418a880315bef9815f96",
+  "sha": "d650fa89279eceb42b3f7d4bab70c0ee6ff1811d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "d650fa8",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore: liga observadores de vitals, estado vazio de contratos e remove residuo de refatoracoes (#1090)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/main.tsx",
+     "src/pages/contratos/Contratos.tsx",
+     "src/pages/contratos/__tests__/Contratos.vazio.test.tsx",
+     "src/pages/dashboard/ComprasDashboard.tsx",
+     "src/pages/historico/HistoricoProdutosTab.tsx",
+     "src/pages/historico/HistoricoRegistrosTab.tsx",
+     "src/pages/historico/HistoricoSourcingTab.tsx"
+    ]
+   },
    {
     "sha": "1d1e38f",
     "date": "2026-12-12",
@@ -160168,21 +160210,12 @@
     "files": [
      "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql"
     ]
-   },
-   {
-    "sha": "3ec6c44",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): regenera matriz edge-tabela com security-event (#1051)",
-    "files": [
-     "docs/mapa/MATRIZ_EDGE_TABELA.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    6
+    7
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -160193,8 +160226,12 @@
     4
    ],
    [
+    "src/pages/dashboard/ComprasDashboard.tsx",
+    3
+   ],
+   [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    4
+    3
    ],
    [
     "supabase/functions/sincronizar-produtos-gifts/index.ts",
@@ -160238,10 +160275,6 @@
    ],
    [
     "src/features/layout/components/SLASettingsPanel.tsx",
-    2
-   ],
-   [
-    "src/pages/dashboard/ComprasDashboard.tsx",
     2
    ],
    [

@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (428)",
+   "co-localizado (__tests__) (429)",
    "outro (62)",
    "co-localizado (*.test) (60)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: liga observadores de vitals, estado vazio de contratos e remove residuo de refatoracoes (#1090)",
    "fix(pagamentos): exibe o cartao mobile no celular em vez da tabela de 6 colunas (#1089)",
    "feat(historico): liga filtros de status/periodo e comparacao de periodo (#1088)",
    "fix(pedidos): cabecalho ordenavel liga o sortField que ja existia (#1086)",
-   "chore: remove estado e imports que sobraram de refatoracoes (#1087)",
-   "fix(a11y): associa os 168 rotulos de formulario ao seu controle (#1084)"
+   "chore: remove estado e imports que sobraram de refatoracoes (#1087)"
   ]
  },
  "pr_template": null,

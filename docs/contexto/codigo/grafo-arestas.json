@@ -2621,7 +2621,8 @@
   "src/main.tsx": [
    "src/App.tsx",
    "src/i18n/config.ts",
-   "src/index.css"
+   "src/index.css",
+   "src/lib/performance.ts"
   ],
   "src/pages/NotFound.tsx": [
    "src/components/atoms/EliteButton.tsx",
@@ -3354,10 +3355,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
-   "src/components/ui/tabs.tsx",
    "src/features/layout/components/ModuleErrorBoundary.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
    "src/lib/utils.ts",
    "src/types/contract.ts"
@@ -3416,7 +3415,6 @@
    "src/components/compras/DemandPredictionPanel.tsx",
    "src/components/compras/DraggableDashboard.tsx",
    "src/components/compras/EnhancedKpiCard.tsx",
-   "src/components/compras/FilterFavoritesManager.tsx",
    "src/components/compras/KpiSeriesPanel.tsx",
    "src/components/compras/PipelineChart.tsx",
    "src/components/compras/PurchaseClimateWidget.tsx",
@@ -3428,7 +3426,6 @@
    "src/components/compras/SupplierRankingPanel.tsx",
    "src/components/compras/TrendAnalysisCharts.tsx",
    "src/components/compras/UrgentItemsList.tsx",
-   "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/interactive-card.tsx",
    "src/components/ui/label.tsx",
@@ -3440,7 +3437,6 @@
    "src/hooks/useRealtimeSubscription.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/dateUtils.ts",
-   "src/lib/performance.ts",
    "src/lib/utils.ts",
    "src/stores/dashboardLayoutStore.ts"
   ],

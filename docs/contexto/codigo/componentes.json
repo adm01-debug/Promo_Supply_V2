@@ -1129,7 +1129,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -2876,7 +2876,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 198,
+   "usado_por": 197,
    "orfao": false
   },
   {
@@ -3729,7 +3729,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 32,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -5293,7 +5293,7 @@
     "Contratos"
    ],
    "export_default": "Contratos",
-   "linhas": 313,
+   "linhas": 319,
    "dominio": "pages/contratos",
    "hooks_locais": [],
    "tabelas": [
@@ -5346,7 +5346,7 @@
     "ComprasDashboard"
    ],
    "export_default": "ComprasDashboard",
-   "linhas": 430,
+   "linhas": 427,
    "dominio": "pages/dashboard",
    "hooks_locais": [
     "useAccountFilters",
@@ -5614,7 +5614,7 @@
     "HistoricoProdutosTab"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 162,
    "dominio": "pages/historico",
    "hooks_locais": [],
    "tabelas": [],
@@ -5628,7 +5628,7 @@
     "HistoricoRegistrosTab"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 66,
    "dominio": "pages/historico",
    "hooks_locais": [],
    "tabelas": [],
