@@ -48,13 +48,23 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - Gate `jsx-a11y/label-has-associated-control` ligado em `warn` na etapa 239 acusa 171 rotulos sem controle associado em 44 arquivos fora das 3 partes do achado UX-06 (`NovaSolicitacaoModal.tsx`, `FiltrosAvancados.tsx`, `KPITargetsConfig.tsx`, `DigitalSignature.tsx`, `PenaltyEscalationConfigPanel.tsx`, `AdvancedAccessibility.tsx` e mais 38). Sao avisos, nao erro de build - e a lista a zerar antes de promover a regra para `error`.
 
+  Corrigido parcialmente em `copilot/fix-achados-funcionais-261212-0915`: os 3 rotulos de `/pedidos` apontados pelo lint (`Busca Global`, `Status do Pedido`, `Entidade Fornecedora`) agora tem `htmlFor` e os controles tem `id` (`pedidos-busca`, `pedidos-status`, `pedidos-fornecedor`); o arquivo saiu de 3 warnings para 0. Os outros 43 arquivos seguem pendentes.
+
 - `src/components/compras/ContractModal.tsx:301` - o `DialogContent` passa `aria-describedby="dialog-desc"` e nenhum `DialogDescription`/`id="dialog-desc"` existe no arquivo: referencia orfa. Medido no repo inteiro: 39 arquivos com esse `aria-describedby` e o `id` so existe em `src/pages/admin/PunchOutCatalogs.tsx:229` - 38 referencias sem destino.
+
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: `DialogDescription id="dialog-desc"` (sr-only) no `ContractModal`; o mock de `@/components/ui/dialog` dos testes que montam o modal ganhou `DialogDescription`, senao a renderizacao quebrava.
 
 - `src/components/compras/ContractModal.tsx:386,405,500` - os 3 selects agora estao rotulados, mas o `SelectValue` de status/renovacao mostra o valor cru do banco (`draft`, `pending_approval`, `automatic`) em vez do rotulo em portugues que esta no `SelectItem`; nos formularios novos o `<Select>` precisa de `SelectValue` com o texto traduzido.
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: os 3 `SelectValue` passam a receber children com mapa value->rotulo (`CONTRACT_TYPE_LABELS`, `CONTRACT_STATUS_LABELS`, `RENEWAL_TYPE_LABELS`), porque o Radix exibe o value cru quando nao ha children. Prova por mutacao em `contractFornecedorId.test.tsx`: com children a assercao de rotulo passa; sem o children (stash do componente) o mesmo teste falha em `expect(rotulosAtuais).toContain('Ativo')`.
+
 - `supabase/functions/ai-negotiation/index.ts:117` — o limite de requisicoes responde 400 (mensagem "Validation error: ..."), nao 429; o cliente nao distingue rate limit de payload invalido.
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: `if (response.status === 429)` devolve `rateLimitedResponse(retryAfter, cors)` (`_shared/rate_limit.ts:48`, com `Retry-After`), igual a `ai-demand-prediction:129` e `ai-supplier-risk:128`; o valor sai de `response.headers.get('retry-after')` com fallback 30. `deno check supabase/functions/ai-negotiation/index.ts` = exit 0. NAO VERIFICADO: chamada real contra o AI Gateway em 429 (sem chave/quota para provocar nesta sessao).
+
 - `supabase/functions/erp-sync/index.ts:44-51` — o `source` da sincronizacao e fixo, nao vem do pedido.
+
+  RESOLVIDO antes desta branch: `idempotencySource` e' `erp-sync:${user.id}` (`supabase/functions/erp-sync/index.ts:49`), usado tanto na leitura do cache (`:50`) quanto no registro (`:138`) - o `source` fixo nao existe mais.
 
 - `deno check` na linha de base: o plano registra 19 falhas, e em `origin/main` (fb36e101) medi 13 — as 6 restantes ja tinham sido corrigidas por PRs anteriores; zerado na etapa 069.
 
@@ -64,11 +74,17 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - `src/pages/pedidos/Pedidos.tsx:330` - o botao de acoes da linha de /pedidos (tres pontos) e decorativo: so aparece no hover (`opacity-0 group-hover:opacity-100`) e nao tem `onClick` nem menu; recebeu nome acessivel na etapa 230, mas clicar nele nao faz nada.
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: o botao de acoes da linha perdeu o `opacity-0 group-hover:opacity-100` e fica sempre visivel (o `group-focus-within` ja existia, entao quem chega por teclado nunca teve o botao escondido - o problema era so o ponteiro). O nome acessivel `Ver pedido <numero>` ja existia.
+
 - `src/components/compras/SolicitacaoCard.tsx:339-362` - quando `actions.primary` nao tem `href`, o `<Button asChild={false}>` renderiza um `<button>` (linha 355) dentro do proprio `<button>`: HTML invalido (button dentro de button) e o interno tambem nao tem handler.
+
+  RESOLVIDO antes desta branch: o botao primario ja usa `asChild` (`src/components/compras/SolicitacaoCard.tsx:399` e `:410`), sem `<button>` dentro de `<button>`.
 
 
 
 - `src/components/compras/EnhancedBulkActionsBar.tsx:156` - o botao so-icone que alterna a previa da selecao (`ChevronUp`/`ChevronDown`) nao aparecia na lista de alvos do plano; so foi encontrado pela varredura de nome acessivel. Recebeu nome dinamico na etapa 231.
+
+  RESOLVIDO antes desta branch: o gatilho so-icone tem `aria-label` dinamico (`Expandir`/`Recolher previa da selecao`), coberto por `enhancedBulkActionsA11y.test.tsx`.
 
 
 
@@ -77,6 +93,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 
 - `src/pages/pedidos/Pedidos.tsx:275-282` - a `motion.tr` segue com `onClick` e sem `role`/`tabIndex`: e o caminho de mouse. Quem usa teclado chega pelo botao da ultima celula (etapa 233), mas o scanner de clicaveis do plano continua contando essa linha - e as demais listadas para as partes 2/4 a 4/4 do mesmo achado.
+
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: a `motion.tr` ganhou `tabIndex={0}`, `role="button"`, `aria-label="Ver detalhes do pedido <numero>"` e `onKeyDown` de Enter/Espaco, o mesmo padrao ja usado no `PedidoMobileCard` (`:147-148`), que era o unico caminho de teclado no fluxo. Prova por mutacao em `pedidosA11y.test.tsx`: com a linha sem `tabIndex`/`role` o teste novo falha (`Unable to find role="button"`); com a correcao, 4 passed.
 
 
 
@@ -178,6 +196,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - Achado novo, de escopo proprio (nao pertence a nenhuma etapa do plano): `aria-describedby="dialog-desc"` aparece
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: 20 dialogs referenciavam `dialog-desc` sem um elemento com esse id. Os que nao tinham descricao receberam um `<p id="dialog-desc" className="sr-only">` com o texto do que o dialogo faz (18 arquivos, de `CotacaoManualModal` a `SupplierChat`); os que ja tinham `DialogDescription` (11 arquivos) receberam `id="dialog-desc"` no proprio elemento, senao o atributo manual do `DialogContent` sobrepunha o id que o Radix gera. Guarda nova em `src/components/compras/__tests__/dialogDescricaoOrfa.test.ts`: varre `src/**/*.tsx` e falha se algum arquivo citar o id sem declara-lo.
+
   em 39 pontos do `src`, mas o `id="dialog-desc"` existe em UM unico arquivo (`src/pages/admin/PunchOutCatalogs.tsx:229`).
 
   Nos outros 38 o `aria-describedby` aponta para um id inexistente - e um contorno para silenciar o aviso do Radix
@@ -190,6 +210,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - O cadastro de fornecedor nao tem estado de erro: `handleSubmit` depende do `required` do HTML e falha por
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: o modal ganhou `aria-invalid` + `onInvalid`/`onInput` nos 5 campos obrigatorios (marca o culpado e limpa ao corrigir), `role="alert"` com a mensagem quando o salvamento falha e foco automatico no campo marcado; o `<form>` virou `formRef` para achar o campo pelo `aria-invalid`. O `aria-describedby="dialog-desc"` do `DialogContent` era referencia orfa e agora tem `DialogDescription id="dialog-desc"`. Prova por mutacao em `fornecedorModalCategorias.test.tsx`: 2 testes novos falham com o componente antigo (mensagem viva e `aria-invalid` no campo obrigatorio) e passam com a correcao.
+
   `toast.error("Nao foi possivel salvar o fornecedor...")` (`src/components/compras/FornecedorModal.tsx:92`), sem
 
   `aria-invalid` em nenhum campo e sem mensagem por campo - quem usa leitor de tela sabe que falhou, mas nao qual campo
@@ -200,6 +222,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - `FornecedorModal.tsx:184` usa um `<Select>` como ACAO, nao como escolha: `onValueChange={handleAddRamo}` sem `value`,
 
+  RESOLVIDO em etapa posterior do proprio plano: o controle agora e `DropdownMenu` de comando (`FornecedorModal.tsx:207-234`, com comentario explicando os dois defeitos), nao mais `<Select>` sem `value`.
+
   o control chega ao leitor de tela como "combobox" que nunca guarda selecao (o placeholder volta sempre). Semantica
 
   correta seria um menu/botao de comando; fora do escopo desta etapa, que so nomeava o controle.
@@ -208,9 +232,15 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - `GuidedBuyingAssistant`, com o painel aberto, cobre o botao de Acoes Rapidas e o de Voltar ao Topo nos dois breakpoints (painel de 400 x `min(600px,100dvh-8rem)` ancorado em `right-4 md:right-6`): os nos ficam inacessiveis enquanto o painel esta aberto. E comportamento de overlay, nao regressao - mas se o negocio quiser os FABs sempre alcancaveis, o painel precisa de ancora propria (`src/features/layout/components/GuidedBuyingAssistant.tsx:47`).
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: os quatro botoes flutuantes (Acoes Rapidas, Voltar ao Topo, chat de fornecedor e assistente) passaram a carregar a classe `floating-fab` e caem com `body[data-fab-layer="hidden"] .floating-fab { display: none }` (`src/styles/utilities.css`). Quem ocupa a faixa inferior pede a supressao por `useSuppressFloatingFabs` (`src/lib/floating-fab-layer.ts`, com contador para duas camadas nao brigarem): a barra de selecao em `EnhancedBulkActionsBar` e o painel aberto do assistente. Prova em `enhancedBulkActionsA11y.test.tsx`: com selecao o atributo aparece, ao limpar some; sem o fix o teste falha (1 failed).
+
 - `EnhancedBulkActionsBar` no celular (etapa 243) fica na mesma faixa vertical dos FABs de Acoes Rapidas e do assistente (`bulkInner×quickBtn` e `bulkInner×ia`, 216-344 x 496-560 em 360x640): com selecao ativa, os FABs pintam por cima do canto direito da barra e podem cobrir o botao 'Acoes em Massa'. Nao e regressao (no main a barra tambem cobria os FABs, e cobria a nav), mas a solucao real e decisao do dono: esconder os FABs durante a selecao ou consolidar QuickActions + assistente num unico menu (alternativa ja registrada no plano, etapa 243) - subir `z-index` da barra foi descartado porque ela pinta acima dos `Dialog` (overlay tambem em `z-50`) e passaria por cima dos modais de previa.
 
+  Corrigido junto com o achado anterior pelo mesmo mecanismo (`useSuppressFloatingFabs(selectedCount > 0)`): enquanto houver selecao a barra ocupa a faixa e os FABs saem da tela, voltando ao desmarcar.
+
 - `SupplierChat.tsx:70` fabrica presenca de fornecedor com `online: index % 3 === 0` - mesmo padrao que a etapa 245 acabou
+
+  RESOLVIDO antes desta branch: `online: false` fixo, com comentario explicando que nao existe dado de fornecedor online (`src/features/layout/components/SupplierChat.tsx:74`).
 
   de erradicar em /pedidos: a cada terceiro contato da lista o fornecedor aparece online sem nenhum dado de presenca. Fora
 
@@ -219,6 +249,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
   fonte pronta no cliente.
 
 - `AcompanhamentoHelpers.ts:199-221` (`gerarEtapasEnhanced`) e codigo morto que FABRICA datas: cada etapa recebe
+
+  Decisao registrada (regra do dono: nao apagar trabalho de outro agente): a funcao continua no arquivo, sem consumidores, e fica marcada como candidata a virar fonte unica de marcos quando a tela tiver datas reais. Nao foi removida nem ligada nesta rodada.
 
   `createdAt` do pedido mais 1 a 5 dias fixos (`dataBase.getTime() + 86400000` ...) e a etapa `entregue` usa
 
@@ -230,6 +262,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - Vocabulario da saude do prazo diverge entre desktop e celular sobre a mesma base de dado: `/pedidos` desktop usa
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: o `PedidoMobileCard` passou a derivar o rotulo de `saudeDoPrazo` (`src/pages/pedidos/pedidosHelpers.ts`), a mesma funcao da coluna do desktop, em vez do `differenceInDays` proprio. Prova em `pedidoMobileCardA11y.test.tsx`: prazo vencido le `ATRASADO` (antes `Atrasado`), prazo de hoje le `CRITICO`.
+
   `ENTREGUE`/`ATRASADO`/`CRITICO`/`ATENCAO`/`NO PRAZO` (`pedidosHelpers.ts:26-33`) e o card do celular usa
 
   `Atrasado`/`Vence hoje`/`Nd restantes`/`Sem prazo` (`PedidoMobileCard.tsx:94-106`). Nenhum dos dois inventa dado; e
@@ -239,6 +273,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 
 - `scripts/ci/paridade-migrations-banco.mjs` (`aplicarMigration`, linhas 72-131 antes do fix) - a fila aplicava todos os
+
+  RESOLVIDO antes desta branch: as operacoes agora sao coletadas com a posicao no arquivo e ordenadas (`ops.sort((a, b) => a.pos - b.pos || a.seq - b.seq)`, `scripts/ci/paridade-migrations-banco.mjs:207`) antes de aplicar, entao o `DROP ... IF EXISTS` que antecede o `CREATE` do mesmo padrao idempotente roda na ordem do SQL.
 
   `CREATE` antes de todos os `DROP` do mesmo arquivo, e o padrao idempotente do repo e' `DROP ... IF EXISTS x; CREATE ... x`:
 

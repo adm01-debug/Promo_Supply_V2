@@ -178,7 +178,7 @@ export function SupplierRiskAnalysis() {
             <Shield className="h-5 w-5 text-primary" />
             Análise de Risco de Fornecedor
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription id="dialog-desc">
             Avaliação completa baseada em IA dos riscos associados ao fornecedor
           </DialogDescription>
         </DialogHeader>

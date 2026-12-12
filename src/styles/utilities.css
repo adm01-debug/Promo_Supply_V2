@@ -160,6 +160,14 @@
     }
   }
 
+  /* ===== CAMADA DE BOTOES FLUTUANTES ===== */
+  /* Achado UX-05: os FABs (Acoes Rapidas, Voltar ao Topo, chat, assistente) dividem
+     a faixa inferior com a barra de selecao e com o painel do assistente. Quem ocupa
+     a faixa pede a supressao via useSuppressFloatingFabs. */
+  body[data-fab-layer="hidden"] .floating-fab {
+    display: none;
+  }
+
   /* ===== PRINT ===== */
   @media print {
     .no-print { display: none !important; }

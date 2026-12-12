@@ -256,7 +256,7 @@ export function SupplierChat() {
   return (
     <>
       <Button 
-        className="fixed bottom-36 md:bottom-6 right-24 h-14 w-14 rounded-full shadow-lg z-50 gradient-primary shadow-glow-primary border-none" 
+        className="floating-fab fixed bottom-36 md:bottom-6 right-24 h-14 w-14 rounded-full shadow-lg z-50 gradient-primary shadow-glow-primary border-none" 
         onClick={() => setIsOpen(true)}
       >
         <MessageCircle className="h-6 w-6" />
@@ -269,6 +269,7 @@ export function SupplierChat() {
 
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent aria-describedby="dialog-desc" className="max-w-4xl h-[min(600px,85vh)] p-0 gap-0">
+          <p id="dialog-desc" className="sr-only">Conversa com os fornecedores do pedido.</p>
           <div className="flex h-full">
             {/* Contacts Sidebar */}
             <div className="w-80 border-r flex flex-col">

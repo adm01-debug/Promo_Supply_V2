@@ -252,6 +252,7 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Detalhes do contrato e suas cláusulas.</p>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <FileText className="w-5 h-5" />

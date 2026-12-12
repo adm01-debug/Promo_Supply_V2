@@ -29,6 +29,7 @@ export const ExecutiveDrillDownModal = ({ drillDown, onClose, pendingItems = [] 
   return (
     <Dialog open={!!drillDown} onOpenChange={() => onClose()}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-2xl bg-background/95 backdrop-blur-xl border-primary/10 shadow-2xl rounded-3xl overflow-hidden p-0">
+          <p id="dialog-desc" className="sr-only">Detalhamento executivo do indicador selecionado.</p>
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-chart-2 to-chart-3" />
         
         <div className="p-8">

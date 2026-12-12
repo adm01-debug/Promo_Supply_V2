@@ -212,6 +212,7 @@ export default function Licitacoes() {
 
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent aria-describedby="dialog-desc" className="max-w-lg max-h-[85vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Formulário de criação de uma nova licitação.</p>
           <DialogHeader><DialogTitle className="flex items-center gap-2"><Gavel className="w-5 h-5 text-primary" /> Nova Licitação</DialogTitle></DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2"><Label>Título *</Label><Input value={newForm.titulo} onChange={e => setNewForm(f => ({ ...f, titulo: e.target.value }))} placeholder="Título da licitação" /></div>

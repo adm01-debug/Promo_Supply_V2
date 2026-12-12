@@ -29,6 +29,32 @@ const fornecedor = {
 } as unknown as Fornecedor;
 
 describe("FornecedorModal — categorias atendidas", () => {
+  it("falha ao salvar expõe mensagem viva e mantém o modal aberto", async () => {
+    const onSave = vi.fn().mockRejectedValue(new Error("fk violation"));
+    render(<FornecedorModal open onOpenChange={vi.fn()} fornecedor={fornecedor} onSave={onSave} />);
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Salvar Alterações" }));
+
+    await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
+    expect(screen.getByRole("alert")).toHaveTextContent(/Não foi possível salvar o fornecedor/);
+    // O modal continua aberto para corrigir e tentar de novo.
+    expect(screen.getByRole("button", { name: "Salvar Alterações" })).toBeInTheDocument();
+  });
+
+  it("o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar", () => {
+    render(<FornecedorModal open onOpenChange={vi.fn()} fornecedor={fornecedor} onSave={vi.fn()} />);
+
+    const razao = screen.getByLabelText("Razão Social *");
+    expect(razao).toBeRequired();
+
+    fireEvent.invalid(razao);
+    expect(razao).toHaveAttribute("aria-invalid", "true");
+
+    fireEvent.input(razao, { target: { value: "ACME Ltda" } });
+    expect(razao).not.toHaveAttribute("aria-invalid");
+  });
+
   it("sem a prop `categorias` o bloco nao aparece e onSave nao recebe selecao", async () => {
     const onSave = vi.fn();
     render(<FornecedorModal open onOpenChange={vi.fn()} fornecedor={fornecedor} onSave={onSave} />);

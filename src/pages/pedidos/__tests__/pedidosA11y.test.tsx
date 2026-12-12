@@ -78,4 +78,14 @@ describe("Pedidos - a\u00e7\u00e3o de linha acess\u00edvel por teclado", () => {
 
     expect(screen.getByTestId("detalhes")).toHaveTextContent("PO-0001");
   });
+
+  it("abre o detalhe pela linha com Enter ou Espa\u00e7o, sem depender do bot\u00e3o s\u00f3-\u00edcone", () => {
+    renderPedidos();
+
+    const linha = screen.getByRole("button", { name: "Ver detalhes do pedido PO-0001" });
+    expect(linha).toHaveAttribute("tabindex", "0");
+
+    fireEvent.keyDown(linha, { key: "Enter" });
+    expect(screen.getByTestId("detalhes")).toHaveTextContent("PO-0001");
+  });
 });

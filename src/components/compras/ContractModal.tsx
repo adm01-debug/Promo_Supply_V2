@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -36,6 +37,27 @@ import { toast } from "@/lib/feedbackToast";
 import type { Contract, ContractItem } from "@/types/contract";
 import { useAuth } from "@/features/auth";
 import { resolverTenantId } from "@/lib/tenant";
+
+// Rótulos pt-BR: o Radix exibe o value cru quando o SelectValue não recebe children.
+const CONTRACT_TYPE_LABELS: Record<string, string> = {
+  service: "Serviço",
+  supply: "Fornecimento",
+  framework: "Acordo-Quadro",
+};
+
+const CONTRACT_STATUS_LABELS: Record<string, string> = {
+  draft: "Rascunho",
+  pending_approval: "Aguard. Aprovação",
+  active: "Ativo",
+  expired: "Expirado",
+  cancelled: "Cancelado",
+  renewed: "Renovado",
+};
+
+const RENEWAL_TYPE_LABELS: Record<string, string> = {
+  manual: "Manual",
+  automatic: "Automática",
+};
 
 interface ContractModalProps {
   open: boolean;
@@ -311,6 +333,11 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
           <DialogTitle>
             {isEditing ? "Editar Contrato" : "Novo Contrato"}
           </DialogTitle>
+          <DialogDescription id="dialog-desc" className="sr-only">
+            {isEditing
+              ? "Ajuste os dados do contrato e salve para aplicar as alterações."
+              : "Preencha os dados do contrato e salve para cadastrá-lo."}
+          </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-6">
@@ -392,7 +419,7 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
                 onValueChange={(value) => setFormData(prev => ({ ...prev, contract_type: value }))}
               >
                 <SelectTrigger id="contract_type">
-                  <SelectValue />
+                  <SelectValue>{CONTRACT_TYPE_LABELS[formData.contract_type] ?? formData.contract_type}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="service">Serviço</SelectItem>
@@ -411,7 +438,7 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
                 onValueChange={(value) => setFormData(prev => ({ ...prev, status: value }))}
               >
                 <SelectTrigger id="status">
-                  <SelectValue />
+                  <SelectValue>{CONTRACT_STATUS_LABELS[formData.status] ?? formData.status}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="draft">Rascunho</SelectItem>
@@ -506,7 +533,7 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
                 onValueChange={(value) => setFormData(prev => ({ ...prev, renewal_type: value }))}
               >
                 <SelectTrigger id="renewal_type">
-                  <SelectValue />
+                  <SelectValue>{RENEWAL_TYPE_LABELS[formData.renewal_type] ?? formData.renewal_type}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="manual">Manual</SelectItem>

@@ -346,7 +346,7 @@ export function PriceComparator() {
             <Scale className="h-5 w-5 text-primary" />
             Comparador de Preços
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription id="dialog-desc">
             Compare preços e condições de múltiplos fornecedores
           </DialogDescription>
         </DialogHeader>

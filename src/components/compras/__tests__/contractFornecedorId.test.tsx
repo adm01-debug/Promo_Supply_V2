@@ -69,6 +69,7 @@ vi.mock('@/components/ui/dialog', () => ({
   DialogContent: ({ children }: any) => <div>{children}</div>,
   DialogHeader: ({ children }: any) => <div>{children}</div>,
   DialogTitle: ({ children }: any) => <div>{children}</div>,
+  DialogDescription: ({ children }: any) => <div>{children}</div>,
 }));
 
 vi.mock('@/components/ui/popover', () => ({
@@ -96,10 +97,11 @@ vi.mock('@/components/ui/select', () => {
   const Select = ({ value, onValueChange, children }: any) => (
     <Ctx.Provider value={{ valor: value ?? '', aoTrocar: onValueChange }}>{children}</Ctx.Provider>
   );
-  const SelectTrigger = () => null;
-  const SelectValue = ({ placeholder }: any) => {
+  const SelectTrigger = ({ children }: any) => <div>{children}</div>;
+  const SelectValue = ({ placeholder, children }: any) => {
     const { valor } = React.useContext(Ctx);
-    return <span data-testid="valor-atual">{valor || placeholder}</span>;
+    // Igual ao Radix: children tem prioridade sobre o value cru.
+    return <span data-testid="valor-atual">{children ?? (valor || placeholder)}</span>;
   };
   const SelectContent = ({ children }: any) => {
     const { valor, aoTrocar } = React.useContext(Ctx);
@@ -202,6 +204,14 @@ describe('ContractModal grava o fornecedor do cadastro', () => {
     await waitFor(() => expect(indiceDoSelectCom('Papelaria Central Ltda')).toBeGreaterThanOrEqual(0));
     const idx = indiceDoSelectCom('Papelaria Central Ltda');
     expect(valoresDe(idx)).toContain('papelaria-central');
+    // Os SelectValue levam children: o gatilho mostra o rotulo pt-BR, nao o value do banco.
+    const rotulosAtuais = screen.getAllByTestId('valor-atual').map((el) => el.textContent);
+    expect(rotulosAtuais).toContain('Ativo');
+    expect(rotulosAtuais).toContain('Serviço');
+    expect(rotulosAtuais).toContain('Manual');
+    expect(rotulosAtuais).not.toContain('active');
+    expect(rotulosAtuais).not.toContain('service');
+    expect(rotulosAtuais).not.toContain('manual');
     fireEvent.click(screen.getByRole('button', { name: 'Atualizar' }));
     await waitFor(() => expect(updates.filter((u) => u.table === 'contracts').length).toBe(1));
     expect(updates.filter((u) => u.table === 'contracts')[0].payload.supplier_id).toBe('papelaria-central');

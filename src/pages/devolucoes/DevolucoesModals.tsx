@@ -129,6 +129,7 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Registro e detalhes de devolução.</p>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <RotateCcw className="w-5 h-5 text-primary" />

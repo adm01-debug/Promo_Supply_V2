@@ -370,6 +370,7 @@ export function ComparadorCotacoes({ cotacoes, quantidade, onSelecionar }: Compa
       </DialogTrigger>
 
       <DialogContent aria-describedby="dialog-desc" className="max-w-6xl max-h-[90vh] overflow-y-auto p-0">
+          <p id="dialog-desc" className="sr-only">Comparação entre as cotações recebidas.</p>
         <DialogHeader className="p-6 pb-4 border-b">
           <DialogTitle className="flex items-center gap-2">
             <Scale className="w-5 h-5 text-primary" />

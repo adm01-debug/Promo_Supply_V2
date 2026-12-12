@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useSuppressFloatingFabs } from '@/lib/floating-fab-layer';
 import {
   X,
   Trash2,
@@ -82,6 +83,9 @@ export function EnhancedBulkActionsBar({
 
   const actions = availableActions || defaultBulkActions[entityType] || [];
   const selectedCount = selectedItems.length;
+
+  // A barra ocupa a mesma faixa dos FABs: enquanto houver selecao ela fica no lugar deles.
+  useSuppressFloatingFabs(selectedCount > 0);
   const totalValue = selectedItems.reduce((acc, item) => acc + (item.value || 0), 0);
 
   const handleExecute = async (action: BulkAction, itemIds: string[], options?: Record<string, unknown>) => {

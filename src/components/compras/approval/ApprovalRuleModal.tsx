@@ -72,7 +72,7 @@ export const ApprovalRuleModal = ({ open, onOpenChange, editingRule, setEditingR
             <Shield className="w-5 h-5 text-primary" />
             {editingRule?.id ? "Editar Regra" : "Nova Regra de Aprovação"}
           </DialogTitle>
-          <DialogDescription>Configure os critérios de aprovação por valor e categoria</DialogDescription>
+          <DialogDescription id="dialog-desc">Configure os critérios de aprovação por valor e categoria</DialogDescription>
         </DialogHeader>
 
         {editingRule && (

@@ -189,6 +189,7 @@ export const CotacaoManualModal = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent aria-describedby="dialog-desc" className="w-[95vw] max-w-lg max-h-[85vh] overflow-y-auto p-4 sm:p-6">
+          <p id="dialog-desc" className="sr-only">Solicitação de cotação manual a um fornecedor fora do catálogo.</p>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Save className="w-5 h-5 text-primary" />

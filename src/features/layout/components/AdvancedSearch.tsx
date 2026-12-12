@@ -221,7 +221,7 @@ export function AdvancedSearch() {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent aria-describedby="dialog-desc" className="max-w-2xl p-0 gap-0 overflow-hidden">
-          <VisuallyHidden><DialogTitle>Busca Avançada</DialogTitle><DialogDescription>Pesquise em toda a aplicação</DialogDescription></VisuallyHidden>
+          <VisuallyHidden><DialogTitle>Busca Avançada</DialogTitle><DialogDescription id="dialog-desc">Pesquise em toda a aplicação</DialogDescription></VisuallyHidden>
 
           <div className="p-4 border-b border-border">
             <div className="relative">

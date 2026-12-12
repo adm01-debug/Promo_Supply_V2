@@ -124,7 +124,7 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
             <Clock className="h-5 w-5 text-primary" />
             Configurações de SLA
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription id="dialog-desc">
             Configure os limites de alerta e canais de notificação para monitoramento de SLA.
           </DialogDescription>
         </DialogHeader>

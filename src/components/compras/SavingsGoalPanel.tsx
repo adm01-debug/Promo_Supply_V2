@@ -272,6 +272,7 @@ export const SavingsGoalPanel = () => {
 
       <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
         <DialogContent aria-describedby="dialog-desc" className="sm:max-w-md">
+          <p id="dialog-desc" className="sr-only">Metas de economia e o progresso atual.</p>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Settings className="w-5 h-5" />
