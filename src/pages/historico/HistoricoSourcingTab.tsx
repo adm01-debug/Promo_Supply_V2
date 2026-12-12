@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Button } from "@/components/ui/button";
 import { 
   Target, Users, Building, Link2, Search, MapPin, 
-  Package, Truck, CheckCircle, Info, AlertCircle, 
+  Truck, CheckCircle, Info, AlertCircle, 
   TrendingDown, DollarSign, Sparkles, TrendingUp, BarChart, ArrowRight, Undo2, Download
 } from "lucide-react";
 import { type PurchaseRecord } from "@/hooks/usePurchaseHistory";

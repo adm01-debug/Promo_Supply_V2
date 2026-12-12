@@ -4,6 +4,7 @@ import App from "./App.tsx";
 import "./index.css";
 import "./i18n/config";
 import { registerSW } from 'virtual:pwa-register';
+import { performanceMonitor } from './lib/performance';
 
 const ACCESSIBILITY_STORAGE_KEY = 'accessibility-settings';
 
@@ -33,6 +34,12 @@ const recoverAccessibilityVisualState = () => {
 };
 
 recoverAccessibilityVisualState();
+
+// Os observadores de Core Web Vitals ja existiam em lib/performance.ts, mas
+// nenhum ponto do app chamava initAll -- as metricas nunca eram coletadas.
+if (import.meta.env.PROD) {
+  performanceMonitor.initAll();
+}
 
 // Register service worker for PWA
 registerSW({

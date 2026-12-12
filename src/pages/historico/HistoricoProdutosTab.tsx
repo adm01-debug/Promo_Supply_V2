@@ -53,6 +53,7 @@ export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSe
               key={product.id}
               role="button"
               tabIndex={0}
+              aria-label={`Selecionar produto ${product.name}`}
               className={`p-4 cursor-pointer transition-colors hover:bg-accent/50 ${selectedProductId === product.id ? "bg-accent" : ""}`}
               onClick={() => onSelectProduct(product.id)}
               onKeyDown={(e) => {
