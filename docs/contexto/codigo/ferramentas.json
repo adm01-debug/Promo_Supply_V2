@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1260)",
+   "TypeScript (1263)",
    "SQL (618)",
    "Markdown (108)",
    "JavaScript (77)",
@@ -732,9 +732,11 @@
    "VITE_APP_NAME",
    "VITE_ENABLE_ANALYTICS",
    "VITE_ENABLE_DEBUG",
+   "VITE_HELLO_URL",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
-   "VITE_VAPID_PUBLIC_KEY"
+   "VITE_VAPID_PUBLIC_KEY",
+   "VITE_ZAPP_URL"
   ],
   "usadas_no_front": [
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -900,6 +902,10 @@
    },
    {
     "host": "fornecedor.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "hello-v3.vercel.app",
     "arquivos": 1
    },
    {

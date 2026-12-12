@@ -1174,6 +1174,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/use-mobile.tsx",
+   "src/lib/helloWeb.ts",
    "src/lib/utils.ts",
    "src/lib/zappWeb.ts"
   ],
@@ -2061,6 +2062,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/textarea.tsx",
    "src/features/layout/components/chat/MessageBubble.tsx",
+   "src/lib/helloWeb.ts",
    "src/lib/utils.ts"
   ],
   "src/features/layout/components/chat/MessageBubble.tsx": [
@@ -2553,6 +2555,9 @@
   ],
   "src/lib/feedbackToast.ts": [
    "src/hooks/useFeedback.ts"
+  ],
+  "src/lib/helloWeb.ts": [
+   "src/lib/negotiationOutreach.ts"
   ],
   "src/lib/logger.ts": [
    "src/integrations/supabase/client.ts",

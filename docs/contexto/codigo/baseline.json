@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "03d65d8db3039ad5f9d6cb105d7302a0baebc98e",
+  "commit": "d18658a7fa4522bfdba2dab28b8c1fe4b1bb1e1e",
   "branch": "main",
-  "data_commit": "2026-12-12T03:59:33-03:00",
+  "data_commit": "2026-12-12T04:47:46-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d18658a",
+    "data": "2026-12-12",
+    "assunto": "feat(fornecedores): ligar pelo telefone abre a central (Hello V3), nao o discador do celular (#1080)"
+   },
    {
     "sha": "03d65d8",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "163545f",
     "data": "2026-12-11",
     "assunto": "chore(deps-dev): bump eslint from 9.39.5 to 10.16.0 (#969)"
-   },
-   {
-    "sha": "6985c29",
-    "data": "2026-12-11",
-    "assunto": "chore(deps): bump sonner from 1.7.4 to 2.0.8 (#968)"
    }
   ],
-  "arquivos_mudados_7d": 713,
+  "arquivos_mudados_7d": 716,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 308
+    "mudancas": 306
    },
    {
     "pasta": "src/pages/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 89
+    "mudancas": 88
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 73
+    "mudancas": 75
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "AGENTS.md",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/cotacao",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "pasta": "src/components/security",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/features/solicitacoes",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "pasta": "src/pages/pedidos",
@@ -226,10 +226,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/cotacao/Cotacao.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "bun.lock",
     "mudancas": 9
    },
@@ -239,6 +235,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 9
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2145,
-  "arquivos_codigo": 1340,
-  "linhas_codigo": 248549,
+  "arquivos_total": 2148,
+  "arquivos_codigo": 1343,
+  "linhas_codigo": 248764,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 500,
   "cron_jobs": 93,
-  "testes": 558,
+  "testes": 560,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 108
@@ -436,11 +436,11 @@
   },
   "src/components": {
    "arquivos": 360,
-   "linhas": 63798
+   "linhas": 63810
   },
   "src/features": {
-   "arquivos": 119,
-   "linhas": 15459
+   "arquivos": 120,
+   "linhas": 15559
   },
   "src/hooks": {
    "arquivos": 151,
@@ -455,8 +455,8 @@
    "linhas": 10478
   },
   "src/lib": {
-   "arquivos": 104,
-   "linhas": 10276
+   "arquivos": 106,
+   "linhas": 10379
   },
   "src/main.tsx": {
    "arquivos": 1,

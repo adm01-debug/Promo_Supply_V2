@@ -1971,7 +1971,7 @@
     "FornecedorMobileCard"
    ],
    "export_default": null,
-   "linhas": 299,
+   "linhas": 311,
    "dominio": "components/fornecedores",
    "hooks_locais": [
     "useIsMobile"
@@ -3969,7 +3969,7 @@
     "ChatArea"
    ],
    "export_default": null,
-   "linhas": 350,
+   "linhas": 364,
    "dominio": "features/layout",
    "hooks_locais": [],
    "tabelas": [],

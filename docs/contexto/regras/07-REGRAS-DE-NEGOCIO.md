@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `03d65d8db3` · branch `main` · 2026-12-12 08:18 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d18658a7fa` · branch `main` · 2026-12-12 08:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3149,7 +3149,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 
-## K. Testes como especificação (5458 testes em 486 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5474 testes em 488 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3287,6 +3287,7 @@ _nenhum item encontrado_
 | `src/pages/pedidos/__tests__/pedidosHelpers.test.ts` | 13 | prazoConsumido · mede o quanto da janela emissao -> previsao ja passou · devolve o piso de 5% quando o prazo acabou de comecar · nao mede nada sem as duas datas ou com janela invalida … |
 | `src/pages/recebimento/__tests__/pedidoComplementar.test.ts` | 13 | buildPendingLines · gera uma linha por item com saldo, com a quantidade restante · ignora itens totalmente recebidos · ignora item recebido acima do pedido, sem gerar saldo negativo … |
 | `src/hooks/__tests__/useLicitacoes.exclusao.test.tsx` | 12 | contarDependentesLicitacao · conta propostas e lances e le status/vencedor · falha fechado quando uma contagem devolve erro · falha fechado quando a contagem vem nula sem erro … |
+| `src/lib/__tests__/helloWeb.test.ts` | 12 | helloBaseUrl · usa o endereco de producao quando VITE_HELLO_URL nao esta definida · buildHelloChamadaUrl · monta a rota da central com o telefone normalizado … |
 | `src/lib/__tests__/sourcingAnalytics.test.ts` | 12 | sourcingAnalytics · calcula intervalo médio e próxima compra a partir das datas reais · não inventa previsão quando o item tem apenas uma compra · detecta tendência de preço unitário … |
 | `src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx` | 12 | J11-02: KPIs do Strategic Sourcing saem dos eventos reais · conta ativos, aguardando avaliacao e adjudicados do mes a partir da lista · nao exibe mais os numeros cravados 12 / 4 / 28 / R$ 142k · zera os KPIs quando nao ha evento, em vez de mostrar 12 … |
 | `src/tests/contracts-elite.test.ts` | 12 | NegotiationContract: deve validar payloads reais · NegotiationContract: deve rejeitar cotacoes vazia · WorkflowContract: deve validar ação start_workflow · WorkflowContract: deve exigir entity_type em start_workflow … |
@@ -3452,8 +3453,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 5 | FornecedorModal — categorias atendidas · sem a prop  · mostra as categorias ja vinculadas marcadas e entrega a selecao editada ao salvar · enquanto os vinculos carregam, as categorias ficam desabilitadas … |
 | `src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx` | 5 | Step2Specifications - personalizacao vem do PIM · sem produto escolhido nao lista personalizacao · escolher o produto do PIM mostra as opcoes com preco por faixa · editar o nome manualmente depois de escolher no catalogo limpa o vinculo PIM … |
 | `src/components/compras/__tests__/rascunhoSolicitacao.test.ts` | 5 | NovaSolicitacaoModal - rascunho protegido · pede confirmacao antes de fechar com rascunho preenchido · avisa o navegador na navegacao fora com rascunho · oferece descartar o rascunho explicitamente … |
-| `src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx` | 5 | SourcingIntelligenceBanner - LISTAR/CONECTAR deixa de ser botao morto (QA 253) · o CONECTAR leva o comprador a tela de catalogo de produtos · o LISTAR tambem navega quando o produto ja tem parceiros · sem produto vinculado, o bloco explica o vazio em vez de so mostrar o cabecalho … |
-| … +186 linhas — lista completa em `context.json` | | |
+| … +188 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

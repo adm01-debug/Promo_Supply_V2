@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "03d65d8db3039ad5f9d6cb105d7302a0baebc98e",
+  "sha": "d18658a7fa4522bfdba2dab28b8c1fe4b1bb1e1e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 08:18 UTC",
-  "files_total": 2146,
-  "code_files": 1959,
-  "code_lines": 312240,
+  "generated_at": "2026-12-12 08:43 UTC",
+  "files_total": 2149,
+  "code_files": 1962,
+  "code_lines": 312457,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ab133b2c25e90223",
+ "facts_hash": "d61c8f00f8d44a27",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 668,
+   ".ts": 670,
    ".sql": 618,
-   ".tsx": 591,
+   ".tsx": 592,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -38726,7 +38726,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 399,
+  "components_count": 400,
   "hooks": [
    {
     "name": "useContacts",
@@ -39914,7 +39914,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 174,
+   "lines": 176,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -39950,7 +39950,7 @@
   {
    "module": "src/components",
    "files": 360,
-   "lines": 63798,
+   "lines": 63810,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -40351,8 +40351,8 @@
   },
   {
    "module": "src/features/layout",
-   "files": 48,
-   "lines": 7171,
+   "files": 49,
+   "lines": 7271,
    "tables": [
     "fornecedores"
    ],
@@ -40454,6 +40454,7 @@
     "src/features/layout/components/chat/MessageBubble.tsx",
     "src/features/layout/components/chat/__tests__/chatAreaA11y.test.tsx",
     "src/features/layout/components/chat/__tests__/chatAreaEmoji.test.tsx",
+    "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx",
     "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
     "src/features/layout/components/search/HighlightedText.tsx",
     "src/features/layout/components/search/SearchEmptyState.tsx",
@@ -40883,8 +40884,8 @@
   },
   {
    "module": "src/lib",
-   "files": 105,
-   "lines": 10296,
+   "files": 107,
+   "lines": 10399,
    "tables": [
     "profiles"
    ],
@@ -40904,6 +40905,7 @@
     "feedbackToast.ts: toast",
     "filterClearReporter.ts: FilterFieldDescriptor, ClearReport, buildClearReport, formatClearReportDescription",
     "haptics.ts: haptics",
+    "helloWeb.ts: helloBaseUrl, buildHelloChamadaUrl",
     "hubEvents.ts: HubEvent, emitHubEvent, onHubEvent",
     "imageCompression.ts: CompressionOptions, CompressedImage, supportsWebP, compressImage, compressImages, getCompressedPreviewUrl",
     "invokeEdge.ts: MENSAGEM_EDGE_PADRAO, mensagemDeErroDaEdge",
@@ -40927,8 +40929,7 @@
     "safeTruncate.ts: safeTruncate",
     "secureStorage.ts: secureStorage",
     "security.ts: security, openExternalUrl",
-    "sourcingAnalytics.ts: SourcingRecordLike, SupplierLike, RepurchasePrediction, CategoryBenchmark, TrendPoint, productKeyOf",
-    "sourcingPipeline.ts: ProjetoStatus, SavingTipo, PROJETO_STATUS, SAVING_TIPOS, PROJETO_STATUS_LABEL, SAVING_TIPO_LABEL"
+    "sourcingAnalytics.ts: SourcingRecordLike, SupplierLike, RepurchasePrediction, CategoryBenchmark, TrendPoint, productKeyOf"
    ],
    "docs": [
     "categoriasCadastro.ts: Regras puras do cadastro de categorias e do vinculo fornecedor x categoria. Ficam fora do hook para serem testadas sem banco.",
@@ -40976,6 +40977,7 @@
     "src/lib/feedbackToast.ts",
     "src/lib/filterClearReporter.ts",
     "src/lib/haptics.ts",
+    "src/lib/helloWeb.ts",
     "src/lib/hubEvents.ts",
     "src/lib/imageCompression.ts",
     "src/lib/invokeEdge.ts",
@@ -41025,6 +41027,7 @@
     "src/lib/__tests__/filterClearReporter.test.ts",
     "src/lib/__tests__/fuzzSeed.ts",
     "src/lib/__tests__/haptics.test.ts",
+    "src/lib/__tests__/helloWeb.test.ts",
     "src/lib/__tests__/imageCompression.test.ts",
     "src/lib/__tests__/indicesRedundantesIdx07.test.ts",
     "src/lib/__tests__/invokeEdge.test.ts",
@@ -41038,9 +41041,7 @@
     "src/lib/__tests__/negotiationOutreach.test.ts",
     "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
     "src/lib/__tests__/paginacao.test.ts",
-    "src/lib/__tests__/paginatedFetch.test.ts",
-    "src/lib/__tests__/pdfGenerator.test.ts",
-    "src/lib/__tests__/pedidoPagamento.test.ts"
+    "src/lib/__tests__/paginatedFetch.test.ts"
    ]
   },
   {
@@ -75908,6 +75909,22 @@
     "name": "nao oferece anexo: o chat grava so texto em contact_notes"
    },
    {
+    "file": "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx",
+    "name": "ChatArea — ligar abre a central de chamadas"
+   },
+   {
+    "file": "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx",
+    "name": "abre o Hello com telefone normalizado, origem, ref do fornecedor e nome"
+   },
+   {
+    "file": "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx",
+    "name": "telefone incompleto desabilita o botao e nao abre nada"
+   },
+   {
+    "file": "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx",
+    "name": "sem telefone cadastrado o botao segue desabilitado"
+   },
+   {
     "file": "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
     "name": "ChatArea — menu do contato navega de verdade"
    },
@@ -80666,6 +80683,54 @@
    {
     "file": "src/lib/__tests__/haptics.test.ts",
     "name": "all haptics methods are functions"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "helloBaseUrl"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "usa o endereco de producao quando VITE_HELLO_URL nao esta definida"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "buildHelloChamadaUrl"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "monta a rota da central com o telefone normalizado"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "nao duplica o 55 de um numero que ja vem com o pais"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "aceita telefone fixo de 10 digitos"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "inclui a referencia da origem no Supply quando informada"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "inclui o nome do contato com encode"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "omite ref e nome quando nao informados"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "devolve null para numero incompleto"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "devolve null para vazio, null e undefined"
+   },
+   {
+    "file": "src/lib/__tests__/helloWeb.test.ts",
+    "name": "devolve null para numero com digitos demais"
    },
    {
     "file": "src/lib/__tests__/imageCompression.test.ts",
@@ -118980,7 +119045,7 @@
   },
   "src/vite-env.d.ts": {
    "path": "src/vite-env.d.ts",
-   "lines": 29,
+   "lines": 31,
    "env": [
     "VITE_SUPABASE_URL"
    ],
@@ -124897,7 +124962,7 @@
   },
   "src/components/fornecedores/FornecedorMobileCard.tsx": {
    "path": "src/components/fornecedores/FornecedorMobileCard.tsx",
-   "lines": 299,
+   "lines": 311,
    "exports": [
     "function FornecedorMobileCard"
    ],
@@ -128759,7 +128824,7 @@
   },
   "src/features/layout/components/chat/ChatArea.tsx": {
    "path": "src/features/layout/components/chat/ChatArea.tsx",
-   "lines": 350,
+   "lines": 364,
    "exports": [
     "function ChatArea"
    ],
@@ -128842,6 +128907,17 @@
     "ChatArea - seletor de emoji",
     "abre a lista ao clicar em ",
     "nao oferece anexo: o chat grava so texto em contact_notes"
+   ]
+  },
+  "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx": {
+   "path": "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx",
+   "lines": 86,
+   "is_test": true,
+   "tests": [
+    "ChatArea — ligar abre a central de chamadas",
+    "abre o Hello com telefone normalizado, origem, ref do fornecedor e nome",
+    "telefone incompleto desabilita o botao e nao abre nada",
+    "sem telefone cadastrado o botao segue desabilitado"
    ]
   },
   "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx": {
@@ -136004,6 +136080,14 @@
    ],
    "doc": "Utility for elite haptic feedback. Uses the vibration API with patterns optimized for UX."
   },
+  "src/lib/helloWeb.ts": {
+   "path": "src/lib/helloWeb.ts",
+   "lines": 50,
+   "exports": [
+    "const helloBaseUrl",
+    "const buildHelloChamadaUrl"
+   ]
+  },
   "src/lib/hubEvents.ts": {
    "path": "src/lib/hubEvents.ts",
    "lines": 22,
@@ -137339,6 +137423,25 @@
     "warning() uses an odd-length pattern (vibrate-pause-vibrate)",
     "haptics object has exactly 5 methods",
     "all haptics methods are functions"
+   ]
+  },
+  "src/lib/__tests__/helloWeb.test.ts": {
+   "path": "src/lib/__tests__/helloWeb.test.ts",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "helloBaseUrl",
+    "usa o endereco de producao quando VITE_HELLO_URL nao esta definida",
+    "buildHelloChamadaUrl",
+    "monta a rota da central com o telefone normalizado",
+    "nao duplica o 55 de um numero que ja vem com o pais",
+    "aceita telefone fixo de 10 digitos",
+    "inclui a referencia da origem no Supply quando informada",
+    "inclui o nome do contato com encode",
+    "omite ref e nome quando nao informados",
+    "devolve null para numero incompleto",
+    "devolve null para vazio, null e undefined",
+    "devolve null para numero com digitos demais"
    ]
   },
   "src/lib/__tests__/imageCompression.test.ts": {
@@ -159139,10 +159242,25 @@
   }
  },
  "git": {
-  "sha": "03d65d8db3039ad5f9d6cb105d7302a0baebc98e",
+  "sha": "d18658a7fa4522bfdba2dab28b8c1fe4b1bb1e1e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "d18658a",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(fornecedores): ligar pelo telefone abre a central (Hello V3), nao o discador do celular (#1080)",
+    "files": [
+     ".env.example",
+     "src/components/fornecedores/FornecedorMobileCard.tsx",
+     "src/features/layout/components/chat/ChatArea.tsx",
+     "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx",
+     "src/lib/__tests__/helloWeb.test.ts",
+     "src/lib/helloWeb.ts",
+     "src/vite-env.d.ts"
+    ]
+   },
    {
     "sha": "03d65d8",
     "date": "2026-12-12",
@@ -159465,15 +159583,6 @@
      "src/lib/devolucaoFotos.ts",
      "src/pages/devolucoes/DevolucoesModals.tsx"
     ]
-   },
-   {
-    "sha": "886c35b",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(aud): fecha etapa-092 (concluida ja deixou de prender orcamento, migration anterior) (#1044)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md"
-    ]
    }
   ],
   "hot_files": [
@@ -159506,6 +159615,10 @@
     3
    ],
    [
+    "src/components/fornecedores/FornecedorMobileCard.tsx",
+    2
+   ],
+   [
     "docs/pendencias/_indice.md",
     2
    ],
@@ -159534,27 +159647,23 @@
     2
    ],
    [
-    ".promo-tarefas.lock",
+    ".env.example",
     1
    ],
    [
-    "scripts/check-promo-tarefas.mjs",
+    "src/features/layout/components/chat/ChatArea.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "src/lib/__tests__/helloWeb.test.ts",
     1
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "src/lib/helloWeb.ts",
     1
    ]
   ]

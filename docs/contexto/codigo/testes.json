@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 558,
+ "total": 560,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 537
+  "unit": 539
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 423
+   "arquivos": 425
   },
   {
    "padrao": "outro",
@@ -1565,6 +1565,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/features/layout/components/chat/ChatArea.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/features/layout/components/chat/__tests__/chatAreaMenuNavega.test.tsx",
    "tipo": "unit",
    "linhas": 143,
@@ -2617,6 +2626,15 @@
     "src/lib/haptics.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/lib/__tests__/helloWeb.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/lib/helloWeb.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/lib/__tests__/imageCompression.test.ts",
@@ -5157,7 +5175,7 @@
   "src/features/layout/components/AdvancedSearch.tsx": 1,
   "src/features/layout/components/AppSidebar.tsx": 3,
   "src/features/layout/components/CommandPalette.tsx": 1,
-  "src/features/layout/components/chat/ChatArea.tsx": 3,
+  "src/features/layout/components/chat/ChatArea.tsx": 4,
   "src/features/layout/components/search/searchConfig.ts": 1,
   "src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx": 1,
   "src/features/layout/destinoNotificacao.ts": 1,
@@ -5233,6 +5251,7 @@
   "src/lib/feedbackToast.ts": 13,
   "src/lib/filterClearReporter.ts": 1,
   "src/lib/haptics.ts": 1,
+  "src/lib/helloWeb.ts": 1,
   "src/lib/imageCompression.ts": 1,
   "src/lib/invokeEdge.ts": 1,
   "src/lib/janelaAnalitica.ts": 1,
