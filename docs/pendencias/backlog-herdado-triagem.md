@@ -65,3 +65,43 @@ codigo · **PARCIAL** = parte entregue, parte ainda falta · **N/A** = passo de 
 2. **`squash-migrations.sh --backup-dir`** - unica melhoria de script ainda nao aplicada.
 3. **Auditoria nominal dos "62 botoes sem acao"** - o backlog nao lista os arquivos, entao o item continua sem prova;
    as telas citadas nominalmente ja foram conferidas uma a uma.
+
+## Medicoes de 12/12/2026 que fecharam itens antigos
+
+### Integracoes de fornecedor estao vivas (o `_indice.md` dizia o contrario)
+
+| tabela | medido | leitura |
+| --- | --- | --- |
+| `xbz_credentials` | 1 linha, `is_active=true`, `last_login_ok=true` (login 04/12) | credencial cadastrada e valida |
+| `xbz_pedidos` | 232 linhas, ultima 11/12 15:31 | sync de pedidos XBZ grava |
+| `xbz_pedido_status_history` | 92 linhas | historico de status sendo alimentado |
+| `spot_api_sync_log` | 1830 linhas; 144 `success` contra 2 `error` em `OrdersV1` nos ultimos 3 dias; ultimo 12/12 20:00 | `spot-api` conversa com o portal |
+| `spot_sessions` | 545 linhas, `last_used_at` 12/12 19:30 | sessao renovada |
+| `spot_pedidos` | 0 linhas | o portal SPOT devolve os pedidos na hora da consulta; nada a gravar |
+
+As tabelas de catalogo da XBZ (`xbz_produtos`, `xbz_cores`, `xbz_produto_fiscal`) **nao existem mais** -
+catalogo vive no PIM desde a decisao de 06/12. A linha `edge-xbz-cron` do `_indice.md` ("DADOS VAZIOS",
+medicao de 22/11) foi reescrita com esta medicao.
+
+### Edges orfas EDG-07 (`workflow-engine`, `fiscal-orchestrator`)
+
+Decisao: **manter as duas, documentadas**. Ligar `workflow-engine` exigiria desenhar um motor de workflow
+concorrente ao das aprovacoes; ligar `fiscal-orchestrator` criaria um emissor fiscal concorrente ao Bling ERP
+(a emissao real da Promo). Remover apagaria trabalho de outro agente sem prova de obsolescencia. Ficam em
+`CRITICAL_FNS` e continuam cobertas por teste de fuzzing/carga.
+
+## Midia do catalogo: 141 produtos sem imagem - o vazio vem do PIM
+
+Pergunta do dono: preencher imagem/descricao dos produtos sem midia puxando do Promo Gifts V4. Medido em
+12/12/2026:
+
+- `produtos` ativos `origem='gifts'`: **8094**; sem `imagem_url`: **141**; sem imagem e sem descricao: **121**;
+  nenhum dos 141 esta sem `gifts_product_id` (o vinculo com o PIM existe em todos).
+- Consultados os 141 ids no PIM (`doufsxqlfjyuvxuezpln`, tabela `products`): **139 tambem nao tem imagem la** e
+  **119 nao tem imagem nem descricao la**. Ou seja, o espelho esta fiel; a falta e **upstream**.
+
+Os 2 casos em que o PIM ja tem imagem e o Supply nao (`Mochila poliester 24L` e `Bolsa termica poliester 31
+litros`) foram atualizados no PIM em **12/12 08:06**, depois da rodada das 06:00 - a proxima rodada preenche.
+
+Conclusao: nenhuma mudanca de codigo resolve; o caminho e o PIM ingerir a midia desses SKUs. Criterio de
+validacao da proxima rodada: `produtos` sem `imagem_url` deve cair de 141 para **139**.
