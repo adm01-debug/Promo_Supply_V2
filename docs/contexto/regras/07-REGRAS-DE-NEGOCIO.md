@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d650fa8927` · branch `main` · 2026-12-12 10:54 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8a0d62c659` · branch `main` · 2026-12-12 11:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -838,8 +838,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `set_savings_goal` | Meta mensal invalida | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
 | `set_savings_goal` | Limite de alerta deve ficar entre 0 e 100 | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
 | `set_savings_goal` | Empresa nao encontrada | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
-| `aplicar_espelho_singu_fornecedores` | organization_id e tenant_id sao obrigatorios | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql` |
-| `aplicar_espelho_singu_fornecedores` | p_lote precisa ser um array json | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql` |
 | `fornecedores_recusa_cadastro_manual` | Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo. | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql` |
 | `guard_pagamento_supply_so_pede` | Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `guard_pagamento_supply_so_pede` | % | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
@@ -864,8 +862,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `solicitar_pagamento_pedido` | Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `eventos_publicar` | chave_negocio_obrigatoria: % | `supabase/migrations/20261211160000_promo_eventos.sql` |
 | `eventos_reenviar_janela` | janela_invalida | `supabase/migrations/20261211160000_promo_eventos.sql` |
-| `aplicar_espelho_gifts_produtos` | organization_id obrigatorio | `supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql` |
-| `aplicar_espelho_gifts_produtos` | empresa % nao tem tenant vinculado | `supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql` |
+| `aplicar_espelho_singu_fornecedores` | organization_id e tenant_id sao obrigatorios | `supabase/migrations/20261212210000_fix_espelhos_lote.sql` |
+| `aplicar_espelho_singu_fornecedores` | p_lote precisa ser um array json | `supabase/migrations/20261212210000_fix_espelhos_lote.sql` |
+| `aplicar_espelho_gifts_produtos` | organization_id obrigatorio | `supabase/migrations/20261212210000_fix_espelhos_lote.sql` |
+| `aplicar_espelho_gifts_produtos` | empresa % nao tem tenant vinculado | `supabase/migrations/20261212210000_fix_espelhos_lote.sql` |
 | `validate_pagamento_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `validate_pedido_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -2745,7 +2745,7 @@ _nenhum item encontrado_
 | `and s.created_at < now() - interval '24 hours'` | `supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261211160000_promo_eventos.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261211160000_promo_eventos.sql` |
-| … +45 linhas — lista completa em `context.json` | |
+| … +46 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

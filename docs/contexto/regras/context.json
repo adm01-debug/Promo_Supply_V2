@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d650fa89279eceb42b3f7d4bab70c0ee6ff1811d",
+  "sha": "8a0d62c659c1694f868cb535b551b58a88627974",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 10:54 UTC",
-  "files_total": 2154,
-  "code_files": 1967,
-  "code_lines": 313098,
+  "generated_at": "2026-12-12 11:03 UTC",
+  "files_total": 2155,
+  "code_files": 1968,
+  "code_lines": 313434,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "57add5d3ef50b707",
+ "facts_hash": "007a662031977d39",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 672,
-   ".sql": 618,
+   ".sql": 619,
    ".tsx": 595,
    ".mjs": 74,
    ".py": 5,
@@ -22762,7 +22762,7 @@
     "args": "p_organization_id uuid, p_tenant_id uuid, p_lote jsonb, p_inativar_ausentes boolean DEFAULT false",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_inseridos integer := 0; v_atualizados integer := 0; v_inativados integer := 0; v_ids uuid[] := '{}'; r record; BEGIN IF p_organization_id IS NULL OR p_tenant_id IS NULL THEN RAISE EXCEPTION 'organization_id e tenant_id sao obrigatorios' USING ERRCODE = '22004'; END IF; IF jsonb_typeof(p_lote) <> 'array' THEN RAISE EXCEPTION 'p_lote precisa ser um array json' USING ERRCODE = '22023'; END IF; FOR r IN SELECT (item->>'singu_company_id')::uuid AS singu_company_id, nullif(btrim(item->>'razao_social'), '') AS razao_social, nullif(btrim(item->>'nome_fantasia'), '') AS nome_fantasia, public.somente_digitos(item->>'cnpj') AS cnpj, nullif(btrim(item->>'email'), '') AS email, nullif(btrim(ite …",
@@ -22842,13 +22842,13 @@
     ]
    },
    "aplicar_espelho_gifts_produtos": {
-    "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false, p_ids_catalogo jsonb DEFAULT NULL",
+    "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false, p_ids_catalogo jsonb DEFAULT NULL::jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_item jsonb; v_tenant_id uuid; v_gifts_ref uuid[]; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; SELECT t.id INTO v_tenant_id FROM public.tenants t WHERE t.organization_id = p_organization_id ORDER BY t.created_at LIMIT 1; IF v_tenant_id IS NULL THEN RAISE EXCEPTION 'empresa % nao tem tenant vinculado', p_organization_id; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR …",
+    "body": "DECLARE v_item jsonb; v_tenant_id uuid; v_org_id uuid; v_gifts_ref uuid[]; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; SELECT t.id, t.organization_id INTO v_tenant_id, v_org_id FROM public.tenants t WHERE t.organization_id = p_organization_id OR t.id = p_organization_id ORDER BY (t.organization_id = p_organization_id) DESC, t.created_at LIMIT 1; IF v_tenant_id IS NOT NULL AND v_org_id IS DISTINCT FROM p_organization_id THEN p_organization_id := v_org_id; END IF; …",
     "raises": [
      "organization_id obrigatorio",
      "empresa % nao tem tenant vinculado"
@@ -22858,6 +22858,7 @@
      "false",
      "jsonb_array_elements",
      "jsonb_array_elements_text",
+     "p_organization_id",
      "produto_personalizacoes",
      "produtos",
      "tenants",
@@ -28913,6 +28914,7 @@
    "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
    "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql",
    "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
+   "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
    "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
    "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
@@ -35500,16 +35502,6 @@
     "src": "supabase/migrations/20261206020000_savings_goal_por_empresa.sql"
    },
    {
-    "function": "aplicar_espelho_singu_fornecedores",
-    "msg": "organization_id e tenant_id sao obrigatorios",
-    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
-   },
-   {
-    "function": "aplicar_espelho_singu_fornecedores",
-    "msg": "p_lote precisa ser um array json",
-    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
-   },
-   {
     "function": "fornecedores_recusa_cadastro_manual",
     "msg": "Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo.",
     "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
@@ -35630,14 +35622,24 @@
     "src": "supabase/migrations/20261211160000_promo_eventos.sql"
    },
    {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "organization_id e tenant_id sao obrigatorios",
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
+   },
+   {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "p_lote precisa ser um array json",
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
+   },
+   {
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "organization_id obrigatorio",
-    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
    },
    {
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "empresa % nao tem tenant vinculado",
-    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -41671,8 +41673,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 500,
-   "lines": 53746,
+   "files": 501,
+   "lines": 54082,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -70059,6 +70061,10 @@
    },
    {
     "file": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
+    "line": "AND pp.sincronizado_em < now() - interval '1 minute';"
+   },
+   {
+    "file": "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
     "line": "AND pp.sincronizado_em < now() - interval '1 minute';"
    },
    {
@@ -99661,7 +99667,7 @@
     "args": "p_organization_id uuid, p_tenant_id uuid, p_lote jsonb, p_inativar_ausentes boolean DEFAULT false",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_inseridos integer := 0; v_atualizados integer := 0; v_inativados integer := 0; v_ids uuid[] := '{}'; r record; BEGIN IF p_organization_id IS NULL OR p_tenant_id IS NULL THEN RAISE EXCEPTION 'organization_id e tenant_id sao obrigatorios' USING ERRCODE = '22004'; END IF; IF jsonb_typeof(p_lote) <> 'array' THEN RAISE EXCEPTION 'p_lote precisa ser um array json' USING ERRCODE = '22023'; END IF; FOR r IN SELECT (item->>'singu_company_id')::uuid AS singu_company_id, nullif(btrim(item->>'razao_social'), '') AS razao_social, nullif(btrim(item->>'nome_fantasia'), '') AS nome_fantasia, public.somente_digitos(item->>'cnpj') AS cnpj, nullif(btrim(item->>'email'), '') AS email, nullif(btrim(ite …",
@@ -99741,13 +99747,13 @@
     ]
    },
    "aplicar_espelho_gifts_produtos": {
-    "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false, p_ids_catalogo jsonb DEFAULT NULL",
+    "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false, p_ids_catalogo jsonb DEFAULT NULL::jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_item jsonb; v_tenant_id uuid; v_gifts_ref uuid[]; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; SELECT t.id INTO v_tenant_id FROM public.tenants t WHERE t.organization_id = p_organization_id ORDER BY t.created_at LIMIT 1; IF v_tenant_id IS NULL THEN RAISE EXCEPTION 'empresa % nao tem tenant vinculado', p_organization_id; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR …",
+    "body": "DECLARE v_item jsonb; v_tenant_id uuid; v_org_id uuid; v_gifts_ref uuid[]; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; SELECT t.id, t.organization_id INTO v_tenant_id, v_org_id FROM public.tenants t WHERE t.organization_id = p_organization_id OR t.id = p_organization_id ORDER BY (t.organization_id = p_organization_id) DESC, t.created_at LIMIT 1; IF v_tenant_id IS NOT NULL AND v_org_id IS DISTINCT FROM p_organization_id THEN p_organization_id := v_org_id; END IF; …",
     "raises": [
      "organization_id obrigatorio",
      "empresa % nao tem tenant vinculado"
@@ -99757,6 +99763,7 @@
      "false",
      "jsonb_array_elements",
      "jsonb_array_elements_text",
+     "p_organization_id",
      "produto_personalizacoes",
      "produtos",
      "tenants",
@@ -101190,16 +101197,6 @@
     "src": "supabase/migrations/20261206020000_savings_goal_por_empresa.sql"
    },
    {
-    "function": "aplicar_espelho_singu_fornecedores",
-    "msg": "organization_id e tenant_id sao obrigatorios",
-    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
-   },
-   {
-    "function": "aplicar_espelho_singu_fornecedores",
-    "msg": "p_lote precisa ser um array json",
-    "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
-   },
-   {
     "function": "fornecedores_recusa_cadastro_manual",
     "msg": "Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo.",
     "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
@@ -101320,14 +101317,24 @@
     "src": "supabase/migrations/20261211160000_promo_eventos.sql"
    },
    {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "organization_id e tenant_id sao obrigatorios",
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
+   },
+   {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "p_lote precisa ser um array json",
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
+   },
+   {
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "organization_id obrigatorio",
-    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
    },
    {
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "empresa % nao tem tenant vinculado",
-    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
+    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -159001,6 +159008,13 @@
     "AND pp.sincronizado_em < now() - interval '1 minute';"
    ]
   },
+  "supabase/migrations/20261212210000_fix_espelhos_lote.sql": {
+   "path": "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
+   "lines": 336,
+   "temporal": [
+    "AND pp.sincronizado_em < now() - interval '1 minute';"
+   ]
+  },
   "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql": {
    "path": "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
    "lines": 45
@@ -159783,10 +159797,19 @@
   }
  },
  "git": {
-  "sha": "d650fa89279eceb42b3f7d4bab70c0ee6ff1811d",
+  "sha": "8a0d62c659c1694f868cb535b551b58a88627974",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "8a0d62c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(database): espelhos do Singu e do Gifts voltam a aplicar lote (#1075)",
+    "files": [
+     "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
+    ]
+   },
    {
     "sha": "d650fa8",
     "date": "2026-12-12",
@@ -160200,15 +160223,6 @@
      "supabase/functions/sincronizar-cadastros-singu/index.ts",
      "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
      "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
-    ]
-   },
-   {
-    "sha": "4813eb0",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)",
-    "files": [
-     "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql"
     ]
    }
   ],

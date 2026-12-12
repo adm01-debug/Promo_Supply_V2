@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 500,
+ "migrations": 501,
  "seeds": [],
  "avisos": [
   "82 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -175,6 +175,7 @@
   "alerts_noisy_scanners",
   "alerts_severity_timeseries",
   "anexar_arquivo_comprovante",
+  "aplicar_espelho_gifts_produtos",
   "aplicar_espelho_singu_fornecedores",
   "apply_lgpd_retention",
   "apply_penalty_escalation",
@@ -24073,7 +24074,7 @@
   },
   {
    "nome": "aplicar_espelho_gifts_produtos",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d650fa89279eceb42b3f7d4bab70c0ee6ff1811d",
+  "commit": "8a0d62c659c1694f868cb535b551b58a88627974",
   "branch": "main",
-  "data_commit": "2026-12-12T07:52:53-03:00",
+  "data_commit": "2026-12-12T08:01:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a0d62c",
+    "data": "2026-12-12",
+    "assunto": "fix(database): espelhos do Singu e do Gifts voltam a aplicar lote (#1075)"
+   },
    {
     "sha": "d650fa8",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "bef081d",
     "data": "2026-12-11",
     "assunto": "fix(db): escrita sem sessao resolve tenant e auditoria volta a gravar (#1058)"
-   },
-   {
-    "sha": "2688746",
-    "data": "2026-12-11",
-    "assunto": "fix(espelho-gifts): grava tenant_id na aplicacao do espelho (#1057)"
    }
   ],
-  "arquivos_mudados_7d": 750,
+  "arquivos_mudados_7d": 751,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "src/pages/historico",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2153,
+  "arquivos_total": 2154,
   "arquivos_codigo": 1348,
   "linhas_codigo": 249405,
   "rotas": 63,
@@ -326,7 +326,7 @@
   "hooks": 110,
   "edge_functions": 47,
   "tabelas": 153,
-  "migrations": 500,
+  "migrations": 501,
   "cron_jobs": 93,
   "testes": 564,
   "workflows": 16,
@@ -790,7 +790,6 @@
    "tenants"
   ],
   "rpcs_sem_definicao": [
-   "aplicar_espelho_gifts_produtos",
    "tarefas_api_atualizar",
    "tarefas_api_listar",
    "tarefas_processar_evento"
