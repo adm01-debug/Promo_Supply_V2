@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (426)",
+   "co-localizado (__tests__) (427)",
    "outro (62)",
    "co-localizado (*.test) (60)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(pedidos): cabecalho ordenavel liga o sortField que ja existia (#1086)",
+   "chore: remove estado e imports que sobraram de refatoracoes (#1087)",
    "fix(a11y): associa os 168 rotulos de formulario ao seu controle (#1084)",
    "docs(qa): triagem dos 66 avisos set-state-in-effect e decisao de nao reescrever em massa (#1083)",
-   "fix(compras): rate limit 429 no ai-negotiation e rótulos pt-BR no ContractModal (#1081)",
-   "feat(fornecedores): ligar pelo telefone abre a central (Hello V3), nao o discador do celular (#1080)",
-   "chore(kit): sincroniza promo-tarefas 0.3.1 -> 0.14.0 no barramento de eventos (#1078)"
+   "fix(compras): rate limit 429 no ai-negotiation e rótulos pt-BR no ContractModal (#1081)"
   ]
  },
  "pr_template": null,

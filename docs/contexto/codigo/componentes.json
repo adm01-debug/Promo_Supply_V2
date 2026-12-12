@@ -3377,7 +3377,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 71,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -3478,7 +3478,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 69,
+   "usado_por": 68,
    "orfao": false
   },
   {
@@ -3492,7 +3492,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -3744,7 +3744,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 32,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -4847,7 +4847,7 @@
     "NovaSenhaPage"
    ],
    "export_default": "Auth",
-   "linhas": 650,
+   "linhas": 649,
    "dominio": "pages/auth",
    "hooks_locais": [
     "useAccountLockout",
@@ -4928,7 +4928,7 @@
     "BuyerPerformanceDashboard"
    ],
    "export_default": "BuyerPerformanceDashboard",
-   "linhas": 522,
+   "linhas": 507,
    "dominio": "pages/buyer",
    "hooks_locais": [
     "useAuth",
@@ -5835,7 +5835,7 @@
     "Pedidos"
    ],
    "export_default": "Pedidos",
-   "linhas": 506,
+   "linhas": 528,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useEmpresaFilter",
@@ -5887,7 +5887,7 @@
     "PortalFornecedor"
    ],
    "export_default": "PortalFornecedor",
-   "linhas": 448,
+   "linhas": 447,
    "dominio": "pages/portal-fornecedor",
    "hooks_locais": [
     "useAuth",
@@ -5923,7 +5923,7 @@
     "RecebimentoOffline"
    ],
    "export_default": "RecebimentoOffline",
-   "linhas": 658,
+   "linhas": 654,
    "dominio": "pages/recebimento",
    "hooks_locais": [
     "useAuth"

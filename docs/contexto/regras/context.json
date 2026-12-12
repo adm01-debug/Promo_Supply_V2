@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "950fd220d4bfeac1aed801991f0131637bf85bb6",
+  "sha": "259bdb867efda5f0623115e615c3577de3c4cb94",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 09:59 UTC",
-  "files_total": 2151,
-  "code_files": 1964,
-  "code_lines": 312721,
+  "generated_at": "2026-12-12 10:43 UTC",
+  "files_total": 2152,
+  "code_files": 1965,
+  "code_lines": 312818,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "67bf435fac6ea2a2",
+ "facts_hash": "5d0072d30ca5e82e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -287,7 +287,7 @@
   "languages": {
    ".ts": 672,
    ".sql": 618,
-   ".tsx": 592,
+   ".tsx": 593,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -41051,8 +41051,8 @@
   },
   {
    "module": "src/pages",
-   "files": 275,
-   "lines": 55862,
+   "files": 276,
+   "lines": 55959,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -87799,6 +87799,22 @@
    {
     "file": "src/pages/pedidos/__tests__/pedidosHelpers.test.ts",
     "name": "usa saudeDoPrazo e nao a posicao na lista"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx",
+    "name": "Pedidos - cabecalho ordenavel"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx",
+    "name": "comeca pela data de emissao decrescente"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx",
+    "name": "ordena por volume total ao clicar no cabecalho e inverte no segundo clique"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx",
+    "name": "anuncia a direcao da ordenacao no cabecalho da coluna"
    },
    {
     "file": "src/pages/perfil/__tests__/MeuPerfil.test.tsx",
@@ -141582,7 +141598,7 @@
   },
   "src/pages/auth/Auth.tsx": {
    "path": "src/pages/auth/Auth.tsx",
-   "lines": 650,
+   "lines": 649,
    "exports": [
     "const NovaSenhaPage",
     "default Auth"
@@ -141813,7 +141829,7 @@
   },
   "src/pages/buyer/BuyerPerformanceDashboard.tsx": {
    "path": "src/pages/buyer/BuyerPerformanceDashboard.tsx",
-   "lines": 522,
+   "lines": 507,
    "exports": [
     "default BuyerPerformanceDashboard"
    ],
@@ -145842,7 +145858,7 @@
   },
   "src/pages/pedidos/Pedidos.tsx": {
    "path": "src/pages/pedidos/Pedidos.tsx",
-   "lines": 506,
+   "lines": 528,
    "exports": [
     "default Pedidos"
    ],
@@ -145999,6 +146015,17 @@
     "usa saudeDoPrazo e nao a posicao na lista"
    ]
   },
+  "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx": {
+   "path": "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "Pedidos - cabecalho ordenavel",
+    "comeca pela data de emissao decrescente",
+    "ordena por volume total ao clicar no cabecalho e inverte no segundo clique",
+    "anuncia a direcao da ordenacao no cabecalho da coluna"
+   ]
+  },
   "src/pages/perfil/MeuPerfil.tsx": {
    "path": "src/pages/perfil/MeuPerfil.tsx",
    "lines": 116,
@@ -146031,7 +146058,7 @@
   },
   "src/pages/portal-fornecedor/PortalFornecedor.tsx": {
    "path": "src/pages/portal-fornecedor/PortalFornecedor.tsx",
-   "lines": 448,
+   "lines": 447,
    "exports": [
     "function PortalFornecedor"
    ],
@@ -146275,7 +146302,7 @@
   },
   "src/pages/recebimento/RecebimentoOffline.tsx": {
    "path": "src/pages/recebimento/RecebimentoOffline.tsx",
-   "lines": 658,
+   "lines": 654,
    "exports": [
     "function RecebimentoOffline"
    ],
@@ -159681,10 +159708,33 @@
   }
  },
  "git": {
-  "sha": "950fd220d4bfeac1aed801991f0131637bf85bb6",
+  "sha": "259bdb867efda5f0623115e615c3577de3c4cb94",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "259bdb8",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(pedidos): cabecalho ordenavel liga o sortField que ja existia (#1086)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/pages/pedidos/Pedidos.tsx",
+     "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx"
+    ]
+   },
+   {
+    "sha": "33382da",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore: remove estado e imports que sobraram de refatoracoes (#1087)",
+    "files": [
+     "src/pages/auth/Auth.tsx",
+     "src/pages/buyer/BuyerPerformanceDashboard.tsx",
+     "src/pages/portal-fornecedor/PortalFornecedor.tsx",
+     "src/pages/recebimento/RecebimentoOffline.tsx"
+    ]
+   },
    {
     "sha": "950fd22",
     "date": "2026-12-12",
@@ -160084,31 +160134,13 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "6985c29",
-    "date": "2026-12-11",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump sonner from 1.7.4 to 2.0.8 (#968)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "a576bc2",
-    "date": "2026-12-11",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump date-fns from 3.6.0 to 4.4.0 (#967)",
-    "files": [
-     "bun.lock",
-     "package-lock.json",
-     "package.json",
-     "src/hooks/__tests__/useDevolucoes.semOrfao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/qa/05-PROGRESSO.md",
+    4
+   ],
    [
     "src/integrations/supabase/types.ts",
     4
@@ -160122,10 +160154,6 @@
     4
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    3
-   ],
-   [
     "eslint.config.js",
     3
    ],
@@ -160134,20 +160162,20 @@
     3
    ],
    [
-    "package-lock.json",
-    3
-   ],
-   [
     "supabase/functions/sincronizar-produtos-gifts/index.ts",
     3
    ],
    [
-    "bun.lock",
-    3
+    "src/pages/pedidos/Pedidos.tsx",
+    2
    ],
    [
-    "package.json",
-    3
+    "src/pages/auth/Auth.tsx",
+    2
+   ],
+   [
+    "src/pages/buyer/BuyerPerformanceDashboard.tsx",
+    2
    ],
    [
     "src/components/compras/DigitalSignature.tsx",

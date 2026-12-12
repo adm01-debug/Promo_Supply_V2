@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "950fd220d4bfeac1aed801991f0131637bf85bb6",
+  "commit": "259bdb867efda5f0623115e615c3577de3c4cb94",
   "branch": "main",
-  "data_commit": "2026-12-12T06:33:50-03:00",
+  "data_commit": "2026-12-12T07:01:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "259bdb8",
+    "data": "2026-12-12",
+    "assunto": "fix(pedidos): cabecalho ordenavel liga o sortField que ja existia (#1086)"
+   },
+   {
+    "sha": "33382da",
+    "data": "2026-12-12",
+    "assunto": "chore: remove estado e imports que sobraram de refatoracoes (#1087)"
+   },
    {
     "sha": "950fd22",
     "data": "2026-12-12",
@@ -121,16 +131,6 @@
     "sha": "499c406",
     "data": "2026-12-11",
     "assunto": "feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)"
-   },
-   {
-    "sha": "71762eb",
-    "data": "2026-12-11",
-    "assunto": "feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)"
-   },
-   {
-    "sha": "4813eb0",
-    "data": "2026-12-11",
-    "assunto": "chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)"
    }
   ],
   "arquivos_mudados_7d": 746,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 88
+    "mudancas": 87
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -181,14 +181,14 @@
    },
    {
     "pasta": "src/pages/cotacao",
-    "mudancas": 30
-   },
-   {
-    "pasta": "src/features/solicitacoes",
-    "mudancas": 25
+    "mudancas": 29
    },
    {
     "pasta": "src/pages/pedidos",
+    "mudancas": 27
+   },
+   {
+    "pasta": "src/features/solicitacoes",
     "mudancas": 25
    },
    {
@@ -210,16 +210,16 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "docs/pendencias/_indice.md",
     "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
+   },
+   {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
@@ -242,15 +242,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/auth/Auth.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/compras/PriceComparator.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/auth/Auth.tsx",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2150,
-  "arquivos_codigo": 1345,
-  "linhas_codigo": 249028,
+  "arquivos_total": 2151,
+  "arquivos_codigo": 1346,
+  "linhas_codigo": 249125,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 500,
   "cron_jobs": 93,
-  "testes": 561,
+  "testes": 562,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 108
@@ -463,8 +463,8 @@
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 275,
-   "linhas": 55862
+   "arquivos": 276,
+   "linhas": 55959
   },
   "src/routes": {
    "arquivos": 2,

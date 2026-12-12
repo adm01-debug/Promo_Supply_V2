@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `950fd220d4bfeac1aed801991f0131637bf85bb6` (2026-12-12T06:33:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `259bdb867efda5f0623115e615c3577de3c4cb94` (2026-12-12T07:01:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1265), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1266), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2150 |
-| arquivos_codigo | 1345 |
-| linhas_codigo | 249028 |
+| arquivos_total | 2151 |
+| arquivos_codigo | 1346 |
+| linhas_codigo | 249125 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 153 |
 | migrations | 500 |
 | cron_jobs | 93 |
-| testes | 561 |
+| testes | 562 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 108 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (224), src/pages (104), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
 - servicos_logica: src/lib (53), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (426), outro (62), co-localizado (*.test) (60)
+- testes: co-localizado (__tests__) (427), outro (62), co-localizado (*.test) (60)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -357,17 +357,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - AGENTS.md (52)
 - docs/auditoria-revalidacao-2026-11-29.md (18)
 - src/pages/admin/alertRunbooks.ts (14)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/pendencias/_indice.md (12)
 - src/integrations/supabase/types.ts (12)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - bun.lock (9)
 - package-lock.json (9)
 - package.json (9)
+- src/pages/auth/Auth.tsx (9)
 - src/pages/cotacao/Cotacao.tsx (9)
 - src/components/compras/PriceComparator.tsx (8)
-- src/pages/auth/Auth.tsx (8)
 - src/pages/historico/HistoricoProdutosTab.tsx (8)
 
 ## Workflows
@@ -441,6 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `259bdb8` fix(pedidos): cabecalho ordenavel liga o sortField que ja existia (#1086)
+- 2026-12-12 `33382da` chore: remove estado e imports que sobraram de refatoracoes (#1087)
 - 2026-12-12 `950fd22` fix(a11y): associa os 168 rotulos de formulario ao seu controle (#1084)
 - 2026-12-12 `861aa96` docs(qa): triagem dos 66 avisos set-state-in-effect e decisao de nao reescrever em massa (#1083)
 - 2026-12-12 `f55a41b` fix(compras): rate limit 429 no ai-negotiation e rótulos pt-BR no ContractModal (#1081)
@@ -454,8 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `fa69512` fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)
 - 2026-12-11 `9a21908` docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)
 - 2026-12-11 `e3f8dea` fix(tenant): trigger de tenant funciona em tabela sem organization_id (#1065)
-- 2026-12-11 `b4f0694` feat(auth): verifica assinatura da passkey e reativa o login (#1063)
-- 2026-12-11 `5d77073` chore(deps-dev): bump minimatch from 11.0.9 to 11.0.12 (#1049)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
