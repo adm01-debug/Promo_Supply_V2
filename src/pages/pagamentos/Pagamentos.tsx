@@ -236,6 +236,20 @@ const Pagamentos = () => {
               </Suspense>
             ) : (
             <Card className="rounded-[2rem] border-border/40 bg-card/30 backdrop-blur-sm overflow-hidden shadow-2xl">
+              {isMobile ? (
+                <div className="p-4 space-y-4">
+                  {filteredPagamentos.map((p) => (
+                    <PagamentoMobileCard
+                      key={p.id}
+                      pagamento={p}
+                      onPagar={handlePagar}
+                    />
+                  ))}
+                  {filteredPagamentos.length === 0 && (
+                    <IllustratedEmptyState type="payments" title="Sem transações" description="Ajuste os filtros para encontrar o que procura." />
+                  )}
+                </div>
+              ) : (
               <TooltipProvider>
                 <Table>
                   <TableHeader className="bg-muted/30">
@@ -310,6 +324,7 @@ const Pagamentos = () => {
                   </TableBody>
                 </Table>
               </TooltipProvider>
+              )}
             </Card>
             )}
           </Tabs>
