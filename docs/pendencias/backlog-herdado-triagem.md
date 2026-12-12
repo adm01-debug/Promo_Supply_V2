@@ -48,7 +48,7 @@ codigo · **PARCIAL** = parte entregue, parte ainda falta · **N/A** = passo de 
 | Eliminar `kpiMockData` do relatorio | FEITO | busca por `kpiMockData` em `src/` = 0 arquivos |
 | Eliminar SLA fake com `Math.random` | FEITO | `src/components/compras/sla-analysis/slaAnalysisData.ts:4` documenta a troca por pedidos reais; `Math.random` = 0 no arquivo |
 | Eliminar `simulateAPISearch` na cotacao | FEITO | busca por `simulateAPISearch` em `src/` = 0 arquivos |
-| Ligar "62 botoes sem acao" | **NAO VERIFICADO** | item agregado (`§7 A6`), sem lista nominal no backlog; exige auditoria tela a tela. As telas citadas nominalmente (PunchOut, CommandPalette, tour, SPOT) estao ligadas |
+| Ligar "62 botoes sem acao" | FEITO | varredura de `src/**/*.tsx` (12/12/2026): 52 `<Button>` sem `onClick`/`asChild`/`onSubmit` -> 47 dentro de `*Trigger asChild` ou `Link`, 4 em container com `onClick`/`role="button"`, 1 esqueleto de loading do `ThemeToggle`; **0 botoes mortos**. Ver secao "Botoes sem acao: medido" |
 | Honestizar botoes so-toast (CatalogoSpot, UrgencyDetails, Reporting RFQ) | FEITO | `CatalogoSpot.tsx:419` abre `Dialog` "Finalizar pedido SPOT" com handoff real; `UrgencyDetailsSheet.tsx:300/347/357/375` chamam `notificar.mutate`, `navigate(/cotacao)` e `handleUpdateStatus`; `Relatorios.tsx:99` exporta de verdade (so avisa quando o periodo esta vazio) |
 | Implementar checkout SPOT | FEITO | `src/pages/catalogo-spot/CatalogoSpot.tsx:285` + `:419-421` dialog de fechamento com montagem do carrinho no portal SPOT |
 | Agendar crons de negocio (52) | DECISAO | producao em 12/12: **43 crons ativos**; os que ficaram desligados tem decisao registrada (`_indice.md` `edge-maintain`, `job-outbox-worker` = INATIVO POR DECISAO) |
@@ -62,9 +62,7 @@ codigo · **PARCIAL** = parte entregue, parte ainda falta · **N/A** = passo de 
 ## O que sobra de verdade
 
 1. **Secrets VAPID** (`hk-push`) - so falta provisionar o par de chaves; codigo e service worker prontos. Regra 8.
-2. **`squash-migrations.sh --backup-dir`** - unica melhoria de script ainda nao aplicada.
-3. **Auditoria nominal dos "62 botoes sem acao"** - o backlog nao lista os arquivos, entao o item continua sem prova;
-   as telas citadas nominalmente ja foram conferidas uma a uma.
+2. **`squash-migrations.sh --backup-dir`** - implementado na PR #1108; vira "resolvido" quando ela mergear.
 
 ## Medicoes de 12/12/2026 que fecharam itens antigos
 
