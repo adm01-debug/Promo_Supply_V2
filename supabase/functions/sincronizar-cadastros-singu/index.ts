@@ -74,14 +74,18 @@ async function consultarSingu(
     body: JSON.stringify({
       action: "select",
       table,
-      select: [
-        "id", "razao_social", "nome_fantasia", "cnpj", "email_principal",
-        "telefone_principal", "cidade", "estado", "cep", "is_supplier",
-        "is_carrier", "is_customer",
-      ].join(","),
+      // So colunas que existem em `companies`. `vw_companies_completo` (e
+      // `company_addresses`) estouram o statement_timeout de ~19s do Singu: qualquer
+      // select nelas volta 500 e derrubava a sincronizacao inteira todo dia as 05:10.
+      // Email/telefone/cidade/estado/cep vem de company_emails/company_phones/
+      // company_addresses, que so respondem com filtro por empresa; ficam nulos aqui
+      // ate existir caminho rapido no Singu.
+      select: ["id", "razao_social", "nome_fantasia", "cnpj", "is_supplier"].join(","),
       filters: [{ column: "is_supplier", type: "eq", value: true }],
       range: { from, to: from + PAGINA_SINGU - 1 },
-      countMethod: "exact",
+      // `exact` conta a tabela inteira antes de paginar e estoura o mesmo timeout;
+      // o handler devolve `count` mesmo assim, entao a informacao nao se perde.
+      countMethod: "none",
     }),
   });
 
