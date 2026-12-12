@@ -1174,7 +1174,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/use-mobile.tsx",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/lib/zappWeb.ts"
   ],
   "src/components/licitacoes/ReverseAuctionRoom.tsx": [
    "src/components/ui/badge.tsx",
@@ -2605,6 +2606,9 @@
   ],
   "src/lib/storageFiles.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/lib/zappWeb.ts": [
+   "src/lib/negotiationOutreach.ts"
   ],
   "src/main.tsx": [
    "src/App.tsx",

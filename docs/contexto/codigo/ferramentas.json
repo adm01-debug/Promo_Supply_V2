@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1248)",
+   "TypeScript (1250)",
    "SQL (618)",
    "Markdown (108)",
    "JavaScript (77)",
@@ -867,11 +867,11 @@
   ],
   "hosts_externos": [
    {
-    "host": "wa.me",
-    "arquivos": 3
+    "host": "api.resend.com",
+    "arquivos": 2
    },
    {
-    "host": "api.resend.com",
+    "host": "wa.me",
     "arquivos": 2
    },
    {
@@ -924,6 +924,10 @@
    },
    {
     "host": "xml.cxml.org",
+    "arquivos": 1
+   },
+   {
+    "host": "zapp-web-v2.vercel.app",
     "arquivos": 1
    }
   ],

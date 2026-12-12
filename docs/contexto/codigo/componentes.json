@@ -1971,7 +1971,7 @@
     "FornecedorMobileCard"
    ],
    "export_default": null,
-   "linhas": 290,
+   "linhas": 299,
    "dominio": "components/fornecedores",
    "hooks_locais": [
     "useIsMobile"

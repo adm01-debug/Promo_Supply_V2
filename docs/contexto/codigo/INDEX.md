@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fa69512c9257003704c27d6c5ed92a8dad80c266` (2026-12-11T21:41:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46c62e4eadf85aa89b1107c0b1971c16ee885a50` (2026-12-12T01:27:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1248), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1250), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2133 |
-| arquivos_codigo | 1328 |
-| linhas_codigo | 245781 |
+| arquivos_total | 2135 |
+| arquivos_codigo | 1330 |
+| linhas_codigo | 245883 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 153 |
 | migrations | 500 |
 | cron_jobs | 93 |
-| testes | 551 |
+| testes | 552 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 108 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (224), src/pages (104), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
-- servicos_logica: src/lib (50), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (422), outro (62), co-localizado (*.test) (54)
+- servicos_logica: src/lib (51), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (423), outro (62), co-localizado (*.test) (54)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -81,7 +81,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | features/layout | 0 | 0 | 33 | 100 | 11 | 63 |
 | features/solicitacoes | 0 | 0 | 8 | 14 | 2 | 13 |
 | hooks | 0 | 0 | 79 | 88 | 8 | 72 |
-| lib | 0 | 0 | 50 | 78 | 10 | 59 |
+| lib | 0 | 0 | 51 | 78 | 10 | 59 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 13 | 14 | 33 | 20 | 14 | 37 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
@@ -322,7 +322,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, i18next, react-query, zod
-- hosts mais citados: wa.me, api.resend.com, ws.spotgifts.com.br, www.spotgifts.com.br, api.pwnedpasswords.com, app.invalid, erp.empresa.com, example.okta.com, fornecedor.com.br, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, openrouter.ai, raw.githubusercontent.com, xml.cxml.org
+- hosts mais citados: api.resend.com, wa.me, ws.spotgifts.com.br, www.spotgifts.com.br, api.pwnedpasswords.com, app.invalid, erp.empresa.com, example.okta.com, fornecedor.com.br, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, openrouter.ai, raw.githubusercontent.com, xml.cxml.org
 - webhooks recebidos: dependency-health, eventos-inbox, punchout-receive, receive-os-sync, scim-v2, sincronizar-cadastros-singu, sincronizar-produtos-gifts, spot-api, webauthn-authenticate
 - env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, OPENROUTER_API_KEY, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL
 
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `46c62e4` feat(fornecedores): WhatsApp do fornecedor abre no Zapp, nao no celular pessoal (#1071)
 - 2026-12-11 `fa69512` fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)
 - 2026-12-11 `9a21908` docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)
 - 2026-12-11 `e3f8dea` fix(tenant): trigger de tenant funciona em tabela sem organization_id (#1065)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `168d967` infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)
 - 2026-12-11 `499c406` feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)
 - 2026-12-11 `71762eb` feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)
-- 2026-12-11 `4813eb0` chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
