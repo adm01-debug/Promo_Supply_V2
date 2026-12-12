@@ -51,7 +51,6 @@ const Auth = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [passkeyEmail, setPasskeyEmail] = useState('');
-  const [isPasswordLeaked, setIsPasswordLeaked] = useState(false);
   const [remainingAttempts, setRemainingAttempts] = useState<number | null>(null);
   // Login form state
   const [loginEmail, setLoginEmail] = useState('');
