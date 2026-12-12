@@ -205,3 +205,43 @@ test('compararJobs acusa job ativo sem declaracao e respeita a allowlist', () =>
   assert.deepEqual(compararJobs(declarado, undefined), []);
   assert.deepEqual(compararJobs(declarado, ['versionado']), []);
 });
+
+// Origem: 20261210000000_remove_tabelas_scaffolding_mortas.sql removeu 9 tabelas
+// mortas, mas o parser continuava cobrando do banco 17 indices, 2 triggers e 19
+// policies que so existiam nelas - 38 divergencias falsas no inventario real de
+// 12/12/2026 (job `paridade-banco` vermelho).
+test('DROP TABLE leva junto indice, trigger e policy declarados na tabela', () => {
+  const e = estadoVazio();
+  aplicarMigration(e, `
+    CREATE TABLE public.morta (id int);
+    CREATE INDEX idx_morta_id ON public.morta (id);
+    CREATE TRIGGER trg_morta BEFORE UPDATE ON public.morta FOR EACH ROW EXECUTE FUNCTION public.toca();
+    CREATE POLICY "morta leitura" ON public.morta FOR SELECT USING (true);
+    CREATE POLICY "viva leitura" ON public.viva FOR SELECT USING (true);
+  `);
+  aplicarMigration(e, 'DROP TABLE IF EXISTS public.morta CASCADE;');
+  assert.equal(e.indices.has('idx_morta_id'), false);
+  assert.equal(e.triggers.has('trg_morta'), false);
+  assert.equal(e.politicas.has('morta leitura'), false);
+  // policy de outra tabela continua cobrada
+  assert.equal(e.politicas.has('viva leitura'), true);
+});
+
+test('RENAME mantem os dependentes na tabela renomeada', () => {
+  const e = estadoVazio();
+  aplicarMigration(e, `
+    CREATE TABLE public.antiga (id int);
+    CREATE INDEX idx_antiga_id ON public.antiga (id);
+    CREATE POLICY "antiga leitura" ON public.antiga FOR SELECT USING (true);
+  `);
+  aplicarMigration(e, 'ALTER TABLE public.antiga RENAME TO nova; DROP TABLE IF EXISTS public.nova;');
+  assert.equal(e.indices.has('idx_antiga_id'), false);
+  assert.equal(e.politicas.has('antiga leitura'), false);
+});
+
+test('indice removido por DROP INDEX continua cobrado fora dele', () => {
+  const e = estadoVazio();
+  aplicarMigration(e, 'CREATE TABLE public.viva (id int); CREATE INDEX idx_viva_a ON public.viva (a); CREATE INDEX idx_viva_b ON public.viva (b);');
+  aplicarMigration(e, 'DROP INDEX IF EXISTS public.idx_viva_a;');
+  assert.deepEqual([...e.indices], ['idx_viva_b']);
+});
