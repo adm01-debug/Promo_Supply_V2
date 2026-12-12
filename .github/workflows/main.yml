@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: push em main/develop e pull_request para main
-#   prova: lint, typecheck, guard de integridade e de fatos do AGENTS.md (PR e push), Vitest do front, testes Deno das edges e E2E Playwright
+#   prova: lint, typecheck, guard de integridade e de fatos do AGENTS.md (PR e push), Vitest do front, testes Deno das edges, prova SQL do comprovante do fornecedor (RB-013) e E2E Playwright
 #   falha: o check fica vermelho. A `main` TEM branch protection: o check obrigatorio e "Contratos da automacao local"; os demais o mergeador le no PR
 #   avisa: ninguem no PR; falha na main abre issue pelo notifica-falha-main.yml
 # nao-e-bug:
@@ -207,6 +207,27 @@ jobs:
             echo "::error::$pulados teste(s) de edge pulados com QA_TESTS_STRICT=true"
             exit 1
           fi
+
+      # Prova de banco do RB-013: o `pagamento.efetuado` que chega do Finance virando
+      # comprovante do fornecedor na OC, parcela paga e prazo de producao aberto. O roteiro
+      # (supabase/tests/sql/comprovante_fornecedor.{sh,stub.sql,test.sql}) sobe um cluster
+      # Postgres DESCARTAVEL proprio, aplica a migration 2x, roda 9 blocos de assercao e
+      # confere o rollback — sem rede, sem secret e sem falar com o Supabase.
+      # Por que o passo existe: o roteiro estava no disco desde 10/12/2026 e NENHUM workflow o
+      # executava (`git grep tests/sql .github/workflows` nao achava nada), entao uma regressao
+      # na chegada do dinheiro no Compras entrava na main sem ninguem ver. Mesmo caso da suite
+      # de RLS acima. O check-test-inventory.mjs nao pega isso: ele varre .test.ts e as suites
+      # Node de scripts/, e a varredura de shell saiu quando scripts/db-audit/ deixou de existir.
+      # Imagem sem os binarios do Postgres avisa e nao reprova: a prova nao e opcional, mas
+      # derrubar todo PR do repo por mudanca de imagem de runner seria pior.
+      - name: Prova SQL do comprovante do fornecedor (RB-013)
+        run: |
+          if [ -z "$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null)" ]; then
+            echo "::warning::Prova SQL do RB-013 nao executada: a imagem do runner nao tem os binarios do Postgres (initdb)"
+            echo "- RB-013 SQL: nao executado (sem initdb na imagem do runner)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          bash supabase/tests/sql/comprovante_fornecedor.sh
 
   e2e-tests:
     name: End-to-End Tests (Playwright)
