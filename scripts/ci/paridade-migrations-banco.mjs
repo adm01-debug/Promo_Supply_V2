@@ -141,23 +141,57 @@ export function aplicarMigration(estado, sqlBruto) {
   const sql = limparSql(sqlBruto);
 
   const ops = [];
-  const add = (pos, tipo, nome) => {
-    if (nome) ops.push({ pos, seq: ops.length, aplica: () => estado[tipo].add(nome) });
+  const chave = (tipo, nome) => `${tipo}:${nome}`;
+  const add = (pos, tipo, nome, dono) => {
+    if (!nome) return;
+    ops.push({ pos, seq: ops.length, aplica: () => {
+      estado[tipo].add(nome);
+      if (dono) estado.dono[chave(tipo, nome)] = String(dono).toLowerCase();
+    }});
   };
   const del = (pos, tipo, nome) => {
-    if (nome) ops.push({ pos, seq: ops.length, aplica: () => estado[tipo].delete(nome) });
+    if (!nome) return;
+    ops.push({ pos, seq: ops.length, aplica: () => {
+      estado[tipo].delete(nome);
+      delete estado.dono[chave(tipo, nome)];
+    }});
+  };
+  // DROP TABLE leva junto indice, trigger e policy da tabela - com CASCADE e sem:
+  // o Postgres sempre remove os objetos que dependem dela.
+  const delTabela = (pos, nome) => {
+    if (!nome) return;
+    ops.push({ pos, seq: ops.length, aplica: () => {
+      estado.tabelas.delete(nome);
+      for (const tipo of ['indices', 'triggers', 'politicas']) {
+        for (const obj of [...estado[tipo]]) {
+          if (estado.dono[chave(tipo, obj)] !== nome) continue;
+          estado[tipo].delete(obj);
+          delete estado.dono[chave(tipo, obj)];
+        }
+      }
+    }});
   };
 
   for (const m of casar(sql, `create\\s+table\\s+(?:if\\s+not\\s+exists\\s+)?${PREFIXO}${NOME}`)) {
     if (ehPublic(m[1])) add(m.index, 'tabelas', nomeDe(m, 2));
   }
   for (const m of casar(sql, `drop\\s+table\\s+(?:if\\s+exists\\s+)?${PREFIXO}${NOME}`)) {
-    if (ehPublic(m[1])) del(m.index, 'tabelas', nomeDe(m, 2));
+    if (ehPublic(m[1])) delTabela(m.index, nomeDe(m, 2));
   }
   for (const m of casar(sql, `alter\\s+table\\s+(?:if\\s+exists\\s+)?${PREFIXO}${NOME}\\s+rename\\s+to\\s+${NOME}`)) {
     if (!ehPublic(m[1])) continue;
-    del(m.index, 'tabelas', nomeDe(m, 2));
-    add(m.index, 'tabelas', nomeDe(m, 4));
+    // RENAME move a tabela e mantem os dependentes nela: purgar aqui seria errado.
+    ops.push({ pos: m.index, seq: ops.length, aplica: () => {
+      const de = nomeDe(m, 2);
+      const para = nomeDe(m, 4);
+      estado.tabelas.delete(de);
+      estado.tabelas.add(para);
+      for (const tipo of ['indices', 'triggers', 'politicas']) {
+        for (const [k, dono] of Object.entries(estado.dono)) {
+          if (dono === de) estado.dono[k] = para;
+        }
+      }
+    }});
   }
 
   for (const m of casar(sql, `create\\s+(?:or\\s+replace\\s+)?(?:materialized\\s+)?view\\s+(?:if\\s+not\\s+exists\\s+)?${PREFIXO}${NOME}`)) {
@@ -179,8 +213,8 @@ export function aplicarMigration(estado, sqlBruto) {
   }
 
   // O nome do indice nao carrega schema: quem decide o schema e' a tabela do ON.
-  for (const m of casar(sql, `create\\s+(?:unique\\s+)?index\\s+(?:concurrently\\s+)?(?:if\\s+not\\s+exists\\s+)?${NOME}\\s+on\\s+(?:only\\s+)?${PREFIXO}`)) {
-    if (ehPublic(m[3])) add(m.index, 'indices', nomeDe(m, 1));
+  for (const m of casar(sql, `create\\s+(?:unique\\s+)?index\\s+(?:concurrently\\s+)?(?:if\\s+not\\s+exists\\s+)?${NOME}\\s+on\\s+(?:only\\s+)?${PREFIXO}([a-z0-9_]+)`)) {
+    if (ehPublic(m[3])) add(m.index, 'indices', nomeDe(m, 1), m[4]);
   }
   for (const m of casar(sql, `drop\\s+index\\s+(?:concurrently\\s+)?(?:if\\s+exists\\s+)?${PREFIXO}${NOME}`)) {
     if (ehPublic(m[1])) del(m.index, 'indices', nomeDe(m, 2));
@@ -190,15 +224,15 @@ export function aplicarMigration(estado, sqlBruto) {
   // criado em auth.users (`on_auth_user_created`) existe no banco, mas o
   // inventario de paridade so lista o schema public - olhando so o nome ele
   // aparecia como ausente.
-  for (const m of casar(sql, `create\\s+(?:or\\s+replace\\s+)?(?:constraint\\s+)?trigger\\s+${NOME}[^;]*?\\bon\\s+(?:only\\s+)?${PREFIXO}`)) {
-    if (ehPublic(m[3])) add(m.index, 'triggers', nomeDe(m, 1));
+  for (const m of casar(sql, `create\\s+(?:or\\s+replace\\s+)?(?:constraint\\s+)?trigger\\s+${NOME}[^;]*?\\bon\\s+(?:only\\s+)?${PREFIXO}([a-z0-9_]+)`)) {
+    if (ehPublic(m[3])) add(m.index, 'triggers', nomeDe(m, 1), m[4]);
   }
   for (const m of casar(sql, `drop\\s+trigger\\s+(?:if\\s+exists\\s+)?${NOME}\\s+on\\s+(?:only\\s+)?${PREFIXO}`)) {
     if (ehPublic(m[3])) del(m.index, 'triggers', nomeDe(m, 1));
   }
 
-  for (const m of casar(sql, `create\\s+policy\\s+${NOME}\\s+on\\s+${PREFIXO}`)) {
-    if (ehPublic(m[3])) add(m.index, 'politicas', nomeDe(m, 1));
+  for (const m of casar(sql, `create\\s+policy\\s+${NOME}\\s+on\\s+${PREFIXO}([a-z0-9_]+)`)) {
+    if (ehPublic(m[3])) add(m.index, 'politicas', nomeDe(m, 1), m[4]);
   }
   for (const m of casar(sql, `drop\\s+policy\\s+(?:if\\s+exists\\s+)?${NOME}\\s+on\\s+${PREFIXO}`)) {
     if (ehPublic(m[3])) del(m.index, 'politicas', nomeDe(m, 1));
@@ -214,6 +248,13 @@ export function aplicarMigration(estado, sqlBruto) {
 export function estadoVazio() {
   const e = {};
   for (const t of TIPOS) e[t] = new Set();
+  // Indice, trigger e policy morrem junto com a tabela quando um
+  // `DROP TABLE ... CASCADE` posterior a cria. Sem a tabela dona, o parser
+  // continuava cobrando do banco 38 objetos de `workflow_tasks`,
+  // `spend_forecasts` e cia., removidos de proposito em
+  // 20261210000000_remove_tabelas_scaffolding_mortas.sql (MEDIDO em
+  // 12/12/2026 no inventario real: 17 indices, 2 triggers, 19 policies).
+  e.dono = {};
   // `jobs` fica FORA de TIPOS de proposito: a comparacao direta (declarado mas
   // ausente no banco) nao vale para cron.job - ver `compararJobs`.
   e.jobs = new Set();
