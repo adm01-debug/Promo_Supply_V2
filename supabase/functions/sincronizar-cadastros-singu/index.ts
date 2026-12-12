@@ -236,15 +236,19 @@ Deno.serve(async (req) => {
     const acumulado = { inseridos: 0, atualizados: 0, inativados: 0, total: 0 };
     for (let i = 0; i < lote.length; i += LOTE_ESCRITA) {
       const pedaco = lote.slice(i, i + LOTE_ESCRITA);
-      // so o ultimo lote pede a inativacao: assim um erro no meio do caminho nao
-      // inativa fornecedor que so ainda nao foi processado.
+
+      // A inativacao so pode rodar quando TODO o Singu ja esta gravado: se rodar
+      // num lote intermediario, os fornecedores que ainda nao foram processados
+      // entram na lista de ausentes e sao inativados em massa. Medido em
+      // 2026-12-12: com `ultimo` como gatilho, 1800 dos 1944 fornecedores ficaram
+      // inativos e o catalogo da tela de compras caiu para 144.
       const ultimo = i + LOTE_ESCRITA >= lote.length;
 
       const { data, error } = await supabase.rpc("aplicar_espelho_singu_fornecedores", {
         p_organization_id: organizationId,
         p_tenant_id: tenantId,
         p_lote: pedaco,
-        p_inativar_ausentes: ultimo,
+        p_inativar_ausentes: false,
       });
 
       if (error) {
@@ -257,6 +261,27 @@ Deno.serve(async (req) => {
       acumulado.atualizados += r.atualizados;
       acumulado.inativados += r.inativados;
       acumulado.total += r.total;
+    }
+
+    // Passada final com o lote inteiro so para a inativacao. Repetir o upsert
+    // custa pouco (o RPC e idempotente) e garante que a comparacao de ausentes
+    // seja feita contra todos os ids que vieram do Singu nesta rodada.
+    if (lote.length > 0) {
+      const { data, error } = await supabase.rpc("aplicar_espelho_singu_fornecedores", {
+        p_organization_id: organizationId,
+        p_tenant_id: tenantId,
+        p_lote: lote,
+        p_inativar_ausentes: true,
+      });
+
+      if (error) {
+        log.error("falha na passada de inativacao", { error: error.message });
+        throw new Error(`aplicar_espelho_singu_fornecedores (inativacao): ${error.message}`);
+      }
+
+      const r = data as typeof acumulado;
+      acumulado.inativados = r.inativados;
+      acumulado.total = r.total;
     }
 
     // Nenhum fornecedor lido: nao mexe no espelho, senao a inativacao em massa
