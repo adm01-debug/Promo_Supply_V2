@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a0e65af8fcb721936c53ae9278a344371bf44cfd` (2026-12-12T08:14:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8371acde1445b01899cf70e5e157a285fcdbcdc9` (2026-12-12T08:55:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2155 |
 | arquivos_codigo | 1348 |
-| linhas_codigo | 249437 |
+| linhas_codigo | 249441 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -354,7 +354,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (48)
+- AGENTS.md (47)
 - docs/auditoria-revalidacao-2026-11-29.md (18)
 - src/pages/admin/alertRunbooks.ts (14)
 - docs/pendencias/_indice.md (12)
@@ -441,6 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `8371acd` fix(singu): sincronizacao para de pedir colunas que nao existem em companies (#1095)
+- 2026-12-12 `5f7b352` docs(qa): corrige a classificacao do EliteFormField, cujo defeito ja foi corrigido (#1094)
 - 2026-12-12 `a0e65af` feat(compras): WhatsApp da negociacao e da ordem abre no Zapp, no fornecedor certo (#1092)
 - 2026-12-12 `f2b7fca` docs(qa): registra aplicacao das migrations de DDL em producao e a varredura das branches orfas (#1091)
 - 2026-12-12 `072c11f` chore(db): higiene de chaves estrangeiras e updated_at de produto_personalizacoes (#1064)
@@ -454,8 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `861aa96` docs(qa): triagem dos 66 avisos set-state-in-effect e decisao de nao reescrever em massa (#1083)
 - 2026-12-12 `f55a41b` fix(compras): rate limit 429 no ai-negotiation e rótulos pt-BR no ContractModal (#1081)
 - 2026-12-12 `d18658a` feat(fornecedores): ligar pelo telefone abre a central (Hello V3), nao o discador do celular (#1080)
-- 2026-12-12 `03d65d8` chore(kit): sincroniza promo-tarefas 0.3.1 -> 0.14.0 no barramento de eventos (#1078)
-- 2026-12-12 `9442dcb` docs(pendencias): diagnostica os espelhos Singu/Gifts, as PRs presas no guard e a alcada DD-135 (#1076)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

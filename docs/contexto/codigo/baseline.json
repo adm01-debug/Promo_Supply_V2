@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a0e65af8fcb721936c53ae9278a344371bf44cfd",
+  "commit": "8371acde1445b01899cf70e5e157a285fcdbcdc9",
   "branch": "main",
-  "data_commit": "2026-12-12T08:14:02-03:00",
+  "data_commit": "2026-12-12T08:55:03-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "8371acd",
+    "data": "2026-12-12",
+    "assunto": "fix(singu): sincronizacao para de pedir colunas que nao existem em companies (#1095)"
+   },
+   {
+    "sha": "5f7b352",
+    "data": "2026-12-12",
+    "assunto": "docs(qa): corrige a classificacao do EliteFormField, cujo defeito ja foi corrigido (#1094)"
+   },
    {
     "sha": "a0e65af",
     "data": "2026-12-12",
@@ -121,16 +131,6 @@
     "sha": "b4f0694",
     "data": "2026-12-11",
     "assunto": "feat(auth): verifica assinatura da passkey e reativa o login (#1063)"
-   },
-   {
-    "sha": "5d77073",
-    "data": "2026-12-11",
-    "assunto": "chore(deps-dev): bump minimatch from 11.0.9 to 11.0.12 (#1049)"
-   },
-   {
-    "sha": "10f4956",
-    "data": "2026-12-11",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1046)"
    }
   ],
   "arquivos_mudados_7d": 754,
@@ -148,12 +148,12 @@
     "mudancas": 87
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 84
-   },
-   {
     "pasta": "src/features/layout",
     "mudancas": 83
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 82
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "src/pages/historico",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2155,
   "arquivos_codigo": 1348,
-  "linhas_codigo": 249437,
+  "linhas_codigo": 249441,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -496,7 +496,7 @@
   },
   "supabase/functions": {
    "arquivos": 184,
-   "linhas": 29482
+   "linhas": 29486
   },
   "tailwind.config.ts": {
    "arquivos": 1,

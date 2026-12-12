@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(singu): sincronizacao para de pedir colunas que nao existem em companies (#1095)",
+   "docs(qa): corrige a classificacao do EliteFormField, cujo defeito ja foi corrigido (#1094)",
    "feat(compras): WhatsApp da negociacao e da ordem abre no Zapp, no fornecedor certo (#1092)",
    "docs(qa): registra aplicacao das migrations de DDL em producao e a varredura das branches orfas (#1091)",
-   "chore(db): higiene de chaves estrangeiras e updated_at de produto_personalizacoes (#1064)",
-   "fix(database): espelhos do Singu e do Gifts voltam a aplicar lote (#1075)",
-   "chore: liga observadores de vitals, estado vazio de contratos e remove residuo de refatoracoes (#1090)"
+   "chore(db): higiene de chaves estrangeiras e updated_at de produto_personalizacoes (#1064)"
   ]
  },
  "pr_template": null,
