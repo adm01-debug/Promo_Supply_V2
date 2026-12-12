@@ -9213,6 +9213,7 @@ export type Database = {
       }
       aplicar_espelho_gifts_produtos: {
         Args: {
+          p_ids_catalogo?: Json
           p_inativar_ausentes?: boolean
           p_lote: Json
           p_organization_id: string
