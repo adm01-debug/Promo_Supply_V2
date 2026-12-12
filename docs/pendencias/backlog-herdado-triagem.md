@@ -103,6 +103,28 @@ litros`) foram atualizados no PIM em **12/12 08:06**, depois da rodada das 06:00
 
 Conclusao: nenhuma mudanca de codigo resolve; o caminho e o PIM ingerir a midia desses SKUs. Criterio de
 validacao da proxima rodada: `produtos` sem `imagem_url` deve cair de 141 para **139**.
+
+### Por que os numeros mudam de uma medicao para outra (12/12 20:28)
+
+Duas medidas do mesmo dia dão total diferente porque a rodada do Gifts (`sincronizar-produtos-gifts`, cron
+`170`, `0 6 * * *`) roda **depois** da do Singu:
+
+| medida | ativos `gifts` | sem imagem | sem imagem e descricao |
+|---|---|---|---|
+| apos a rodada das 06:00 | 8094 | 141 | 121 |
+| 12/12 20:28 (banco real) | 8094 | 141 | 121 |
+| `where ativo` sem filtro de origem (20:28) | 8106 | **153** | 121 |
+
+Os **12 produtos a mais** sao `origem='manual'` (12 linhas, `gifts_sincronizado_em` nulo): nao passam pelo
+espelho, logo nunca recebem midia do PIM. Os 141 sem imagem **nao sao "de ontem"** - todos tem
+`gifts_sincronizado_em`, sao itens antigos do catalogo, nao produtos que chegaram na ultima rodada (o campo
+`created_at` de alguns e recente porque o cadastro foi refeito, mas o sync e de 12/12 06:01 para os 8094).
+
+Os 2 casos "PIM ja tem imagem" da medicao anterior **saem do criterio**: consulta direta ao PIM em 12/12 20:28
+(`/rest/v1/products`, ids `68638eb2`, `1b09e770`, `5bfe3e8e`, `9dcef9de`, `f0ed92eb`, `80be7789`) devolve
+`images` vazio e `primary_image_url` nulo em todos e `description` vazia em 5 de 6; conferindo os mesmos 6 no
+Supply, o padrao e **identico** (`P@12214` tem descricao nos dois, os outros 5 nao tem nos dois). O espelho
+esta fiel tambem na descricao: o vazio e do PIM, nao do mapa de campos.
 ## Branches: nenhuma perdeu trabalho (auditoria byte a byte, 12/12/2026)
 
 Pergunta do dono: nenhum trabalho de outro agente em nenhuma branch pode ser perdido. Auditadas as **28
