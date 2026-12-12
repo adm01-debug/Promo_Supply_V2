@@ -1707,3 +1707,49 @@ Verificacao: `npx tsc --noEmit -p tsconfig.app.json` exit 0; `npx eslint` nos 6 
 `jsx-a11y` limpo; `npx vitest run src/pages/contratos src/pages/dashboard src/pages/historico
 src/lib/__tests__/performance.test.ts` -> 9 arquivos / 50 testes + `Contratos.vazio.test.tsx` (2 casos:
 lista normal sem vazio, busca sem resultado exibindo o estado vazio).
+
+## Aplicacao em producao das duas migrations de DDL (#1075 e #1064) -- 12/12/2026
+
+Autorizadas pelo dono, mergeadas e aplicadas no projeto `lmypcdfsrgfftzhxawao` numa unica transacao
+(`BEGIN` + as duas migrations + registro em `supabase_migrations.schema_migrations` + `COMMIT`), porque a
+cota de Actions estava esgotada e o canal `aplicar-migration-prod.yml` nao podia rodar. Os bytes aplicados
+sao exatamente os da `main` (`git show origin/main:<arquivo>`).
+
+| Item | Antes | Depois (query de verificacao) |
+| --- | --- | --- |
+| `aplicar_espelho_singu_fornecedores` | corpo sem `NULL::uuid AS id` -- todo lote morria com `record "r" has no field "id"` | corpo com `NULL::uuid AS id` (posicao 1685 no `pg_get_functiondef`) |
+| `aplicar_espelho_gifts_produtos` | sem `v_org_id` -- chamador com `tenant_id` recebia "empresa ... nao tem tenant vinculado" | corpo com `v_org_id` (posicao 367) |
+| 5 FKs de `outbox_entregas`/`comprovantes_fornecedor` | `confdeltype='a'` (NO ACTION) | `outbox_entregas`: `c` (CASCADE); `comprovantes_fornecedor`: `r` (RESTRICT) |
+| trigger de `produto_personalizacoes` | `pg_trigger` sem `trg_update_produto_personalizacoes_updated_at` | 1 trigger |
+| ledger de migrations | `20261212210000` e `20261213001000` ausentes | 2 linhas |
+
+Prova de comportamento, nao so de DDL: cada rotina foi chamada de verdade dentro de
+`BEGIN ... ROLLBACK` -- `aplicar_espelho_singu_fornecedores` com 1 fornecedor de teste (o ponto onde o
+defeito estourava) e `aplicar_espelho_gifts_produtos` com `tenant_id` da empresa
+`39838251-a1d7-4437-b47a-7329efe8f68f` (caminho de normalizacao `tenant_id` -> `organization_id`). Nenhuma
+das duas levantou erro; o rollback deixou `fornecedores` com as 10 linhas originais e 0 linhas de teste.
+
+## Varredura das 15 branches orfas (12/12/2026) -- nenhum trabalho de agente perdido
+
+Todas as branches remotas sem PR foram comparadas com a `main` por **conteudo de arquivo** (`git rev-parse
+origin/main:<arquivo>` x `git rev-parse origin/<branch>:<arquivo>`), nao por historico -- squash esconde
+autoria. Antes de qualquer decisao, cada head foi arquivado em tag remota
+`arquivo/2026-12-12/<branch com / trocado por _>`.
+
+| Branch | Veredito | Prova |
+| --- | --- | --- |
+| `claude/fix-react-compiler-warnings-261211-1109` | INCORPORADA | `eslint.config.js` da `main` ja tem o bloco de testes (linhas 74-82); os 6 componentes nao tem mais `static-components`/`immutability`; o arquivo que conflitava (`BuyerPerformanceDashboard`) foi refatorado na `main` (`BuyerComparisonView` com `CustomTooltip` no escopo de modulo), cherry-pick do commit saiu vazio |
+| `claude/chore-sync-kit-eventos-261212-0054` e `copilot/chore-kit-eventos-adocao-261212-0322` | INCORPORADAS | `.promo-tarefas.lock` e os 16 arquivos do kit identicos na `main` (versao 0.14.0, commit 293a5b88) |
+| `automation/types-sync` e `copilot/chore-types-sync-ids-catalogo-261212-0312` | INCORPORADAS | `src/integrations/supabase/types.ts` com o mesmo blob hash da `main` |
+| `copilot/fix-fill-tenant-sem-org-1212` | INCORPORADA | migration `20261213002000_fill_tenant_sem_coluna_organization_id.sql` esta na `main` e no ledger do banco |
+| `copilot/chore-higiene-fk-updated-at-1212` | INCORPORADA | duplicata exata da `-nova`, aplicada por #1064 |
+| `copilot/docs-espelhos-alcada-261212-0255` | INCORPORADA | `docs/pendencias/_indice.md` identico ao da `main` |
+| `copilot/fix-matriz-edge-tabela-261212-0155` | INCORPORADA | `docs/mapa/MATRIZ_EDGE_TABELA.md` sem diferenca |
+| `copilot/fix-dashboard-compradores-dep-1213` | INCORPORADA | `ComprasDashboard.tsx:312` da `main` ja tem `compradores` nas deps do `useMemo` |
+| `automation/inventario-estado` | BOT, regenerado | `inventario/estado/banco.json` igual ao da `main` |
+| `copilot/chore-triagem-set-state-effects-1212` | SUPERADA | `DOCS/TRIAGEM_LINT_HOOKS_2026Q4.md` na `main` e mais novo: registra o que ja foi corrigido |
+| `copilot/chore-ledger-kit-promo-tarefas-261212-0126` | SUPERADA | `_indice.md` da `main` tem o diagnostico completo dos espelhos (12/12) que a branch nao tinha |
+| `contexto` | BOT | branch do workflow `contexto.yml`, 867 commits de automacao |
+
+As branches foram mantidas no remoto (custo zero) -- a tag `arquivo/...` e a rede de seguranca caso outro
+agente precise do estado exato.
