@@ -135,7 +135,7 @@ Em todos os cinco: **pare**, leia este documento e o plano no Projeto
 
 A separação está em execução por fases; o plano com as 12 PRs, as 6 decisões abertas, a migração de
 dados e o inventário completo do código a remover está no Projeto do Claude
-(`claude/PLANO_PROMO_SUPPLY_SO_COMPRAS_CATALOGO_NO_PROMO_GIFTS.md`). Enquanto a transição não
+(`docs/planos/PLANO_PROMO_SUPPLY_SO_COMPRAS_CATALOGO_NO_PROMO_GIFTS.md`). Enquanto a transição não
 terminar, as tabelas acima ainda existem — existir não é autorização para usar: código novo lê do
 PIM.
 
