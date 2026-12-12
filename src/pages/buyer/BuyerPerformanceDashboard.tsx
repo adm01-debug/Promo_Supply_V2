@@ -140,21 +140,6 @@ const BuyerPerformanceDashboard = () => {
   const cotacoesStatus = getMetricStatus(cotacoesVsMeta);
 
   const currentBuyerAlerts = [economiaStatus, descontoStatus, cotacoesStatus].filter(s => s.status !== 'success').length;
-
-  // Merge radar data for comparison
-  const comparisonRadarData = compareBuyer ? buyer.radar.map((item, index) => ({
-    subject: item.subject,
-    [buyer.nome]: item.value,
-    [compareBuyer.nome]: compareBuyer.radar[index]?.value || 0,
-    fullMark: 100
-  })) : [];
-
-  const comparisonHistorico = compareBuyer ? buyer.historico.map((item, index) => ({
-    mes: item.mes,
-    [`${buyer.nome} Economia`]: item.economia,
-    [`${compareBuyer.nome} Economia`]: compareBuyer.historico[index]?.economia || 0,
-  })) : [];
-
   return (
     
       <div className="space-y-4">

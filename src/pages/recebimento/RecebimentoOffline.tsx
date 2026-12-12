@@ -7,11 +7,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "@/lib/feedbackToast";
@@ -20,7 +17,6 @@ import { useAuth } from "@/features/auth";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns/format";
 import { parseISO } from "date-fns/parseISO";
-import { ptBR } from "date-fns/locale/pt-BR";
 import { ReceivingFormView } from "./ReceivingFormView";
 
 import {
