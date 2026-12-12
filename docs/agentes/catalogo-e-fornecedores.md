@@ -44,6 +44,31 @@ Fonte viva para o usuário final continua sendo o `external-db-bridge` → views
 | Lê do outro | nada | produto/estoque/preço, somente leitura |
 | Fala com a API do fornecedor para | catálogo, preço, estoque, imagem, ficha fiscal | **transação**: login, carrinho, gerar/cancelar pedido, portador/retirada, status do pedido |
 
+## Sincronização com o Singu (cadastro de fornecedores)
+
+O Singu é a origem do **cadastro de fornecedor**. O Supply só espelha, e é o Singu que manda em
+`status`: quem sumiu da origem vira `inativo`; quem volta para a origem volta a `ativo` (o
+`DO UPDATE` de `aplicar_espelho_singu_fornecedores` passou a escrever `status = 'ativo'`, senão o
+caminho de volta ficava fechado para sempre).
+
+Limites da API `external-data` do Singu, medidos em 12/12/2026 (não são suposição):
+
+| Ponto | Medido |
+|---|---|
+| Tabelas permitidas | `companies`, `company_emails`, `company_phones`, `company_addresses` |
+| Tabelas que estouram `statement_timeout` (~19 s) em qualquer select | `vw_companies_completo`, `company_addresses` |
+| `countMethod` | `exact`/`planned` estouram timeout; use `none` — o handler devolve `count` mesmo assim |
+| Volume | 1944 fornecedores com `is_supplier = true`; 500 linhas ≈ 86 KB |
+| Campos em `companies` | só `id, razao_social, nome_fantasia, cnpj, is_supplier` (não existe `email_principal`, `cidade`, `estado`, `cep`) |
+
+Consequências para quem mexer em `supabase/functions/sincronizar-cadastros-singu`:
+
+- **nunca** peça coluna que não existe em `companies` — a API devolve 500 "column does not exist";
+- inativação de ausentes só pode receber **o lote inteiro**, numa passada final: o RPC compara a lista
+  recebida com todo o espelho, portanto um lote parcial marcaria como ausente tudo que ficou para trás
+  (foi o que derrubou 1800 fornecedores numa rodada);
+- cron diário `sincronizar-fornecedores-singu` roda às 05:10 e apenas dispara o `net.http_post`.
+
 ## Vale para todos os fornecedores
 
 O PIM já ingere os cinco fornecedores em pipeline próprio (bronze → silver → gold). Evidência no
