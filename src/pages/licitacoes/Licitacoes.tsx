@@ -226,20 +226,20 @@ export default function Licitacoes() {
                   <SelectContent><SelectItem value="menor_preco">Menor Preço</SelectItem><SelectItem value="tecnica_preco">Técnica e Preço</SelectItem><SelectItem value="melhor_tecnica">Melhor Técnica</SelectItem></SelectContent>
                 </Select></div>
             </div>
-            <div className="space-y-2"><span>Valor Estimado (R$)</span><Input type="number" value={newForm.valor_estimado} onChange={e => setNewForm(f => ({ ...f, valor_estimado: e.target.value }))} placeholder="0,00" /></div>
+            <div className="space-y-2"><Label htmlFor="campo-licitacoes-valor">Valor Estimado (R$)</Label><Input id="campo-licitacoes-valor" type="number" value={newForm.valor_estimado} onChange={e => setNewForm(f => ({ ...f, valor_estimado: e.target.value }))} placeholder="0,00" /></div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-2"><span>Data Abertura</span><Input type="datetime-local" value={newForm.data_abertura} onChange={e => setNewForm(f => ({ ...f, data_abertura: e.target.value }))} /></div>
-              <div className="space-y-2"><span>Data Encerramento</span><Input type="datetime-local" value={newForm.data_encerramento} onChange={e => setNewForm(f => ({ ...f, data_encerramento: e.target.value }))} /></div>
+              <div className="space-y-2"><Label htmlFor="campo-licitacoes-abertura">Data Abertura</Label><Input id="campo-licitacoes-abertura" type="datetime-local" value={newForm.data_abertura} onChange={e => setNewForm(f => ({ ...f, data_abertura: e.target.value }))} /></div>
+              <div className="space-y-2"><Label htmlFor="campo-licitacoes-encerramento">Data Encerramento</Label><Input id="campo-licitacoes-encerramento" type="datetime-local" value={newForm.data_encerramento} onChange={e => setNewForm(f => ({ ...f, data_encerramento: e.target.value }))} /></div>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-2"><span>Decremento Mínimo (R$)</span><Input type="number" value={newForm.lance_minimo_decremento} onChange={e => setNewForm(f => ({ ...f, lance_minimo_decremento: e.target.value }))} step="0.01" /></div>
+              <div className="space-y-2"><Label htmlFor="campo-licitacoes-decremento">Decremento Mínimo (R$)</Label><Input id="campo-licitacoes-decremento" type="number" value={newForm.lance_minimo_decremento} onChange={e => setNewForm(f => ({ ...f, lance_minimo_decremento: e.target.value }))} step="0.01" /></div>
               <div className="flex items-center gap-2 pt-8">
-                <input type="checkbox" checked={newForm.is_live} onChange={e => setNewForm(f => ({ ...f, is_live: e.target.checked }))} id="is_live" className="w-4 h-4" />
+                <input type="checkbox" checked={newForm.is_live} onChange={e => setNewForm(f => ({ ...f, is_live: e.target.checked }))} id="is_live" aria-label="Leilão ao Vivo" className="w-4 h-4" />
                 <Label htmlFor="is_live">Leilão ao Vivo</Label>
               </div>
             </div>
-            <div className="space-y-2"><span>Objeto</span><Textarea value={newForm.objeto} onChange={e => setNewForm(f => ({ ...f, objeto: e.target.value }))} placeholder="Descrição do objeto da licitação" rows={3} /></div>
-            <div className="space-y-2"><span>Descrição</span><Textarea value={newForm.descricao} onChange={e => setNewForm(f => ({ ...f, descricao: e.target.value }))} placeholder="Informações adicionais" rows={2} /></div>
+            <div className="space-y-2"><Label htmlFor="campo-licitacoes-objeto">Objeto</Label><Textarea id="campo-licitacoes-objeto" value={newForm.objeto} onChange={e => setNewForm(f => ({ ...f, objeto: e.target.value }))} placeholder="Descrição do objeto da licitação" rows={3} /></div>
+            <div className="space-y-2"><Label htmlFor="campo-licitacoes-descricao">Descrição</Label><Textarea id="campo-licitacoes-descricao" value={newForm.descricao} onChange={e => setNewForm(f => ({ ...f, descricao: e.target.value }))} placeholder="Informações adicionais" rows={2} /></div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setCreateOpen(false)}>Cancelar</Button>

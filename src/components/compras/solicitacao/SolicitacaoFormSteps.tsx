@@ -556,7 +556,7 @@ export function Step3Values({ formData, errors, updateField, budgetCheck, isChec
           {isCompressing && <span className="text-xs text-muted-foreground flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" />Comprimindo...</span>}
         </Label>
         <div className={cn("border-2 border-dashed rounded-lg p-4 transition-colors", isCompressing ? "border-primary bg-primary/5" : "border-muted hover:border-primary/50")}>
-          <input type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" onChange={handleFileUpload} className="hidden" id="file-upload" disabled={isCompressing} />
+          <input type="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" onChange={handleFileUpload} className="sr-only" id="file-upload" aria-label="Anexar arquivos" disabled={isCompressing} />
           <label htmlFor="file-upload" className={cn("flex flex-col items-center justify-center cursor-pointer", isCompressing && "pointer-events-none opacity-50")}>
             {isCompressing ? <Loader2 className="w-8 h-8 text-primary mb-2 animate-spin" /> : <Upload className="w-8 h-8 text-muted-foreground mb-2" />}
             <span className="text-sm text-muted-foreground">{isCompressing ? "Comprimindo imagens..." : "Clique para anexar arquivos"}</span>

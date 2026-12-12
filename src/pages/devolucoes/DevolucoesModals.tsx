@@ -265,7 +265,8 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
                         type="file"
                         accept="image/*"
                         multiple
-                        className="hidden"
+                        className="sr-only"
+                        aria-label="Fotos do defeito"
                         disabled={comprimindoFoto}
                         onChange={(e) => { adicionarFotosItem(item._uid, e.target.files); e.target.value = ''; }}
                       />
@@ -396,7 +397,8 @@ export function DevolucaoDetailModal({ devolucao: devolucaoSelecionada, open, on
                         type="file"
                         accept="image/*"
                         multiple
-                        className="hidden"
+                        className="sr-only"
+                        aria-label="Adicionar fotos"
                         onChange={async (e) => {
                           const files = Array.from(e.target.files || []);
                           e.target.value = '';

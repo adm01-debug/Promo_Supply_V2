@@ -27,7 +27,10 @@ export default tseslint.config(
       "jsx-a11y/anchor-has-content": "error",
       "jsx-a11y/control-has-associated-label": [
         "warn",
-        { controlComponents: ["Button"] },
+        // depth 5: o texto de um <Button asChild><Link><span>…</span></Link></Button>
+        // mora 3-4 níveis abaixo do componente; com o default 2 a regra acusava
+        // 18 falsos positivos de botão sem rótulo.
+        { controlComponents: ["Button"], depth: 5 },
       ],
             "jsx-a11y/label-has-associated-control": [
               "error",

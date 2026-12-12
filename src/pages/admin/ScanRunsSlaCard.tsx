@@ -229,7 +229,7 @@ export default function ScanRunsSlaCard() {
             <table className="w-full text-sm">
               <thead className="text-left text-muted-foreground border-b">
                 <tr>
-                  <th className="py-2 pr-3 w-8"></th>
+                  <th className="py-2 pr-3 w-8"><span className="sr-only">Histórico</span></th>
                   <th className="py-2 pr-3">Scanner</th>
                   <th className="py-2 pr-3">Status</th>
                   <th className="py-2 pr-3">Última exec.</th>

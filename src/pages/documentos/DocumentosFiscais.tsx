@@ -309,13 +309,13 @@ const DocumentosFiscais = () => {
               </div>
               <div className="flex gap-2">
                 <label>
-                  <input type="file" accept=".xml" className="hidden" onChange={handleXmlUpload} />
+                  <input type="file" accept=".xml" className="sr-only" aria-label="Importar XML" onChange={handleXmlUpload} />
                   <Button variant="outline" asChild>
                     <span className="inline-flex items-center gap-2"><Upload className="h-4 w-4" /> Importar XML</span>
                   </Button>
                 </label>
                 <label>
-                  <input type="file" accept=".pdf,image/*" className="hidden" onChange={handlePdfUpload} disabled={isProcessingPdf} />
+                  <input type="file" accept=".pdf,image/*" className="sr-only" aria-label="Importar PDF (IA)" onChange={handlePdfUpload} disabled={isProcessingPdf} />
                   <Button asChild className={`bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700${isProcessingPdf ? " pointer-events-none opacity-50" : ""}`}>
                     <span className="inline-flex items-center gap-2">
                       {isProcessingPdf ? (
