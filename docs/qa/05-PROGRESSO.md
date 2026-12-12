@@ -1641,3 +1641,9 @@ Gate promovido: `jsx-a11y/label-has-associated-control` passa de `warn` para **`
 `eslint.config.js` (linha 32). Com a regra zerada, qualquer rotulo novo sem associacao reprova o Quality
 Gate em vez de virar aviso silencioso. NAO VERIFICADO: leitor de tela real (NVDA/VoiceOver); a prova e a
 associacao `label[for]` -> `id` na arvore de acessibilidade do jsdom.
+
+### Ordenacao dos pedidos era decidida mas nao podia ser mudada (12/12/2026)
+
+`src/pages/pedidos/Pedidos.tsx` ja tinha `sortField` e `sortDirection` (linhas 59-60), o `useMemo` que ordena os dois campos (`data_emissao` e `valor_total`) e o icone `ArrowUpDown` importado — mas **nada na tela chamava `setSortField`/`setSortDirection`**: as colunas eram texto fixo e o usuario so via a ordem padrao (data de emissao decrescente). O codigo de ordenacao estava pronto e sem entrada.
+
+Correcao: os cabecalhos "Referencia" e "Volume Total" viraram botao que alterna a direcao (segundo clique inverte) e mostra o `ChevronDown` girado quando ascendente; a coluna ativa recebe `aria-sort` (`ascending`/`descending`, `none` nas outras) para leitor de tela. Teste novo em `src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx` cobre a ordem inicial, a troca de coluna, a inversao e o `aria-sort`. Verificado com `npm run typecheck` (exit 0), 56 testes de pedidos e `eslint` sem erro novo.
