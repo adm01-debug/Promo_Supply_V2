@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf(singu): leitura das paginas do Singu em paralelo (#1103)",
    "fix(singu): sincronizacao grava trilha no contrato atual de audit_logs (#1102)",
    "fix(singu): leitura para de usar vw_companies_completo (#1101)",
    "ci(prova-sql): executa a prova SQL do comprovante do fornecedor (RB-013) (#1061)",
-   "feat(singu): fornecedor que volta para a origem volta a ficar ativo (#1097)",
-   "chore(qa): triagem dos 66 avisos set-state-in-effect (#1099)"
+   "feat(singu): fornecedor que volta para a origem volta a ficar ativo (#1097)"
   ]
  },
  "pr_template": null,

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "7cda5276359c878cace6f28cb19fd9495eb289f0",
+  "sha": "ade173b4dc85ebb2b9866f9cf4bd7320756e47a0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 16:06 UTC",
+  "generated_at": "2026-12-12 18:00 UTC",
   "files_total": 2158,
   "code_files": 1970,
-  "code_lines": 313833,
+  "code_lines": 313871,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f2cd6f37b8f1f7b4",
+ "facts_hash": "762b979fc50f5795",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41492,7 +41492,7 @@
   {
    "module": "supabase/functions",
    "files": 184,
-   "lines": 29551,
+   "lines": 29589,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -52293,6 +52293,10 @@
     "text": "fornecedor sem razao social cai para o nome fantasia: o seletor nao pode"
    },
    {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "text": "vao em paralelo, no maximo CONCORRENCIA_SINGU por vez para nao pressionar um"
+   },
+   {
     "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
     "text": "Faixa de quantidade da tabela oficial: define preco unitario e prazo. */"
    },
@@ -60593,6 +60597,11 @@
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "name": "PAGINA_SINGU",
     "value": "500"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "name": "CONCORRENCIA_SINGU",
+    "value": "2"
    },
    {
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
@@ -155359,7 +155368,7 @@
   },
   "supabase/functions/sincronizar-cadastros-singu/index.ts": {
    "path": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-   "lines": 354,
+   "lines": 392,
    "tables": [
     {
      "table": "audit_logs",
@@ -155393,6 +155402,10 @@
      "value": "500"
     },
     {
+     "name": "CONCORRENCIA_SINGU",
+     "value": "2"
+    },
+    {
      "name": "LOTE_ESCRITA",
      "value": "200"
     },
@@ -155410,7 +155423,8 @@
    ],
    "rule_comments": [
     "a rotina nao apaga status/avaliacao/prazo configurados na compra.",
-    "fornecedor sem razao social cai para o nome fantasia: o seletor nao pode"
+    "fornecedor sem razao social cai para o nome fantasia: o seletor nao pode",
+    "vao em paralelo, no maximo CONCORRENCIA_SINGU por vez para nao pressionar um"
    ],
    "uses_service_role": true
   },
@@ -159922,10 +159936,20 @@
   }
  },
  "git": {
-  "sha": "7cda5276359c878cace6f28cb19fd9495eb289f0",
+  "sha": "ade173b4dc85ebb2b9866f9cf4bd7320756e47a0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "ade173b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "perf(singu): leitura das paginas do Singu em paralelo (#1103)",
+    "files": [
+     "docs/agentes/catalogo-e-fornecedores.md",
+     "supabase/functions/sincronizar-cadastros-singu/index.ts"
+    ]
+   },
    {
     "sha": "7cda527",
     "date": "2026-12-12",
@@ -160333,16 +160357,6 @@
      "src/lib/__tests__/zappWeb.test.ts",
      "src/lib/zappWeb.ts"
     ]
-   },
-   {
-    "sha": "fa69512",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)",
-    "files": [
-     "DOCS/TRIAGEM_LINT_HOOKS_2026Q4.md",
-     "src/pages/dashboard/ComprasDashboard.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -160352,11 +160366,11 @@
    ],
    [
     "supabase/functions/sincronizar-cadastros-singu/index.ts",
-    4
+    5
    ],
    [
     "docs/agentes/catalogo-e-fornecedores.md",
-    3
+    4
    ],
    [
     "src/pages/devolucoes/DevolucoesModals.tsx",
@@ -160364,10 +160378,6 @@
    ],
    [
     "src/pages/licitacoes/Licitacoes.tsx",
-    3
-   ],
-   [
-    "src/pages/dashboard/ComprasDashboard.tsx",
     3
    ],
    [
@@ -160392,6 +160402,10 @@
    ],
    [
     "src/pages/negociacao-ia/NegociacaoIA.tsx",
+    2
+   ],
+   [
+    "src/pages/dashboard/ComprasDashboard.tsx",
     2
    ],
    [

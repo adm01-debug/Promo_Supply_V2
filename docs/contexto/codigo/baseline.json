@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7cda5276359c878cace6f28cb19fd9495eb289f0",
+  "commit": "ade173b4dc85ebb2b9866f9cf4bd7320756e47a0",
   "branch": "main",
-  "data_commit": "2026-12-12T12:08:44-03:00",
+  "data_commit": "2026-12-12T14:36:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "ade173b",
+    "data": "2026-12-12",
+    "assunto": "perf(singu): leitura das paginas do Singu em paralelo (#1103)"
+   },
    {
     "sha": "7cda527",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "03d65d8",
     "data": "2026-12-12",
     "assunto": "chore(kit): sincroniza promo-tarefas 0.3.1 -> 0.14.0 no barramento de eventos (#1078)"
-   },
-   {
-    "sha": "9442dcb",
-    "data": "2026-12-12",
-    "assunto": "docs(pendencias): diagnostica os espelhos Singu/Gifts, as PRs presas no guard e a alcada DD-135 (#1076)"
    }
   ],
-  "arquivos_mudados_7d": 752,
+  "arquivos_mudados_7d": 750,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "pasta": "src/pages/historico",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -242,6 +242,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
     "mudancas": 8
    },
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2157,
   "arquivos_codigo": 1348,
-  "linhas_codigo": 249594,
+  "linhas_codigo": 249632,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -496,7 +496,7 @@
   },
   "supabase/functions": {
    "arquivos": 184,
-   "linhas": 29551
+   "linhas": 29589
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -714,7 +714,7 @@
   },
   {
    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-   "linha": 248,
+   "linha": 286,
    "tipo": "TODO",
    "texto": "o Singu ja esta gravado: se rodar"
   },

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7cda5276359c878cace6f28cb19fd9495eb289f0` (2026-12-12T12:08:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ade173b4dc85ebb2b9866f9cf4bd7320756e47a0` (2026-12-12T14:36:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2157 |
 | arquivos_codigo | 1348 |
-| linhas_codigo | 249594 |
+| linhas_codigo | 249632 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -354,7 +354,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (45)
+- AGENTS.md (44)
 - docs/auditoria-revalidacao-2026-11-29.md (17)
 - src/pages/admin/alertRunbooks.ts (14)
 - docs/pendencias/_indice.md (11)
@@ -365,10 +365,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/qa/05-PROGRESSO.md (9)
 - src/pages/auth/Auth.tsx (9)
 - src/pages/cotacao/Cotacao.tsx (9)
+- docs/agentes/catalogo-e-fornecedores.md (8)
 - src/components/compras/NovaSolicitacaoModal.tsx (8)
 - src/pages/historico/HistoricoProdutosTab.tsx (8)
 - bun.lock (7)
-- docs/agentes/catalogo-e-fornecedores.md (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `ade173b` perf(singu): leitura das paginas do Singu em paralelo (#1103)
 - 2026-12-12 `7cda527` fix(singu): sincronizacao grava trilha no contrato atual de audit_logs (#1102)
 - 2026-12-12 `040b28f` fix(singu): leitura para de usar vw_companies_completo (#1101)
 - 2026-12-12 `3b3cb16` ci(prova-sql): executa a prova SQL do comprovante do fornecedor (RB-013) (#1061)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `f2b7fca` docs(qa): registra aplicacao das migrations de DDL em producao e a varredura das branches orfas (#1091)
 - 2026-12-12 `072c11f` chore(db): higiene de chaves estrangeiras e updated_at de produto_personalizacoes (#1064)
 - 2026-12-12 `8a0d62c` fix(database): espelhos do Singu e do Gifts voltam a aplicar lote (#1075)
-- 2026-12-12 `d650fa8` chore: liga observadores de vitals, estado vazio de contratos e remove residuo de refatoracoes (#1090)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

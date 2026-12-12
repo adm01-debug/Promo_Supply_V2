@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7cda527635` · branch `main` · 2026-12-12 16:06 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ade173b4dc` · branch `main` · 2026-12-12 18:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2429,6 +2429,7 @@ _nenhum item encontrado_
 | `AGORA` | `"2026-12-06T04:00:01.000Z"` | `supabase/functions/run-audit/securityDefinerDrift_test.ts` |
 | `BAN_DURATION_DESATIVADO` | `"876000h"` | `supabase/functions/scim-v2/active.ts` |
 | `PAGINA_SINGU` | `500` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
+| `CONCORRENCIA_SINGU` | `2` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `LOTE_ESCRITA` | `200` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `MAX_PAGINAS` | `20` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `PAGINA_GIFTS` | `500` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
@@ -3846,4 +3847,4 @@ _nenhum item encontrado_
 | Ruido tecnico: nao e alteracao que o negocio precise ver. | `src/pages/pagamentos/trilhaFinanceira.ts` |
 | O SLAStatus e o unico com dado real no dominio (prazo de entrega do pedido). | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | * Monta o historico apenas com o que esta gravado: o follow-up do agendador na | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
-| … +168 linhas — lista completa em `context.json` | |
+| … +169 linhas — lista completa em `context.json` | |
