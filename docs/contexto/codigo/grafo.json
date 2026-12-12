@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 786,
- "arestas": 3488,
+ "arestas": 3487,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -137,11 +137,11 @@
    "importado_por": 16
   },
   {
-   "arquivo": "src/hooks/useFornecedores.ts",
-   "importado_por": 15
+   "arquivo": "src/hooks/usePurchaseHistory.ts",
+   "importado_por": 16
   },
   {
-   "arquivo": "src/hooks/usePurchaseHistory.ts",
+   "arquivo": "src/hooks/useFornecedores.ts",
    "importado_por": 15
   },
   {

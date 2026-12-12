@@ -2175,7 +2175,7 @@
     "src/pages/historico/HistoricoSourcingTab.tsx",
     "src/pages/historico/drilldownFilter.ts"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/hooks/useRealPushNotifications.ts",

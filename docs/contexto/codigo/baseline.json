@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "259bdb867efda5f0623115e615c3577de3c4cb94",
+  "commit": "1d1e38f2bae86e4ab3e2418a880315bef9815f96",
   "branch": "main",
-  "data_commit": "2026-12-12T07:01:13-03:00",
+  "data_commit": "2026-12-12T07:46:55-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1d1e38f",
+    "data": "2026-12-12",
+    "assunto": "fix(pagamentos): exibe o cartao mobile no celular em vez da tabela de 6 colunas (#1089)"
+   },
+   {
+    "sha": "7f97597",
+    "data": "2026-12-12",
+    "assunto": "feat(historico): liga filtros de status/periodo e comparacao de periodo (#1088)"
+   },
    {
     "sha": "259bdb8",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "776f781",
     "data": "2026-12-11",
     "assunto": "fix(gifts): sincroniza com as tabelas reais do PIM (#1056)"
-   },
-   {
-    "sha": "168d967",
-    "data": "2026-12-11",
-    "assunto": "infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)"
-   },
-   {
-    "sha": "499c406",
-    "data": "2026-12-11",
-    "assunto": "feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)"
    }
   ],
-  "arquivos_mudados_7d": 746,
+  "arquivos_mudados_7d": 747,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/pages/historico",
-    "mudancas": 41
+    "mudancas": 43
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
@@ -262,6 +262,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/qa/baseline-orfaos-componentes.json",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/contratos/Contratos.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2151,
-  "arquivos_codigo": 1346,
-  "linhas_codigo": 249125,
+  "arquivos_total": 2152,
+  "arquivos_codigo": 1347,
+  "linhas_codigo": 249338,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 500,
   "cron_jobs": 93,
-  "testes": 562,
+  "testes": 563,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 108
@@ -463,8 +463,8 @@
    "linhas": 55
   },
   "src/pages": {
-   "arquivos": 276,
-   "linhas": 55959
+   "arquivos": 277,
+   "linhas": 56172
   },
   "src/routes": {
    "arquivos": 2,
@@ -667,7 +667,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 56
+  "arquivos_acima_500_linhas": 57
  },
  "todos": [
   {

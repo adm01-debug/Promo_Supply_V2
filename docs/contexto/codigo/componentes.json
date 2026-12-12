@@ -5550,7 +5550,7 @@
     "HistoricoCompras"
    ],
    "export_default": "HistoricoCompras",
-   "linhas": 452,
+   "linhas": 550,
    "dominio": "pages/historico",
    "hooks_locais": [
     "useAccountFilters",
@@ -5605,7 +5605,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -5776,7 +5776,7 @@
     "Pagamentos"
    ],
    "export_default": "Pagamentos",
-   "linhas": 329,
+   "linhas": 344,
    "dominio": "pages/pagamentos",
    "hooks_locais": [
     "useAuth",

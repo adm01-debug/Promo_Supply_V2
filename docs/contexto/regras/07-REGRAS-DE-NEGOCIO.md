@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `259bdb867e` · branch `main` · 2026-12-12 10:43 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1d1e38f2ba` · branch `main` · 2026-12-12 10:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2525,6 +2525,8 @@ _nenhum item encontrado_
 | `case "7d": setDateRange({ from: subDays(today, 7), to: today }); break;` | `src/pages/historico/HistoricoCompras.tsx` |
 | `case "90d": setDateRange({ from: subDays(today, 90), to: today }); break;` | `src/pages/historico/HistoricoCompras.tsx` |
 | `case "lastMonth": { const lm = subMonths(today, 1); setDateRange({ from: startOfMonth(lm), to: endOfMonth(lm) }); break; }` | `src/pages/historico/HistoricoCompras.tsx` |
+| `if (comparisonPeriod === "lastYear") return { from: subYears(from, 1), to: subYears(to, 1) };` | `src/pages/historico/HistoricoCompras.tsx` |
+| `return { from: subDays(from, dias), to: subDays(from, 1) };` | `src/pages/historico/HistoricoCompras.tsx` |
 | `return new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];` | `src/pages/recebimento/recebimentoHelpers.ts` |
 | `const diff = (new Date(emissao(sorted[i])!).getTime() - new Date(emissao(sorted[i - 1])!).getTime()) / (1000 * 60 * 60 * 24);` | `src/pages/recompra/RecompraInteligente.tsx` |
 | `const nextDate = new Date(lastDate.getTime() + avgInterval * 24 * 60 * 60 * 1000);` | `src/pages/recompra/RecompraInteligente.tsx` |
@@ -2743,9 +2745,7 @@ _nenhum item encontrado_
 | `and s.created_at < now() - interval '24 hours'` | `supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261211160000_promo_eventos.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261211160000_promo_eventos.sql` |
-| `AND pp.sincronizado_em < now() - interval '1 minute';` | `supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql` |
-| `AND pp.sincronizado_em < now() - interval '1 minute';` | `supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql` |
-| … +43 linhas — lista completa em `context.json` | |
+| … +45 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -3190,7 +3190,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 
-## K. Testes como especificação (5489 testes em 490 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5493 testes em 491 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3494,7 +3494,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/contratoAbasItensDocs.test.tsx` | 5 | ContractDetailsModal - abas Itens e Docs (etapa 292) · todo gatilho de aba tem um conteudo correspondente · lista os itens do contrato e as ordens de compra vinculadas · lista os documentos e expoe o input de anexo … |
 | `src/components/compras/__tests__/contratoCamposRotulos.test.tsx` | 5 | ContractModal - nome acessivel dos campos (etapa 239) · associa os 3 rotulos de select ao gatilho certo · associa as duas janelas de data ao botao que as abre · todo label[for] do modal aponta para um elemento existente … |
 | `src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx` | 5 | Step2Specifications - personalizacao vem do PIM · sem produto escolhido nao lista personalizacao · escolher o produto do PIM mostra as opcoes com preco por faixa · editar o nome manualmente depois de escolher no catalogo limpa o vinculo PIM … |
-| … +190 linhas — lista completa em `context.json` | | |
+| … +191 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3827,6 +3827,8 @@ _nenhum item encontrado_
 | acima do subtotal fazia `total = subtotal + frete - desconto` ficar NEGATIVO, | `src/pages/gerar-ordem/gerarOrdemHelpers.ts` |
 | * O teto e o subtotal, nao `subtotal + frete`: desconto e abatimento do que foi | `src/pages/gerar-ordem/gerarOrdemHelpers.ts` |
 | comprado, e o frete nao e mercadoria. Desconto IGUAL ao subtotal e valido | `src/pages/gerar-ordem/gerarOrdemHelpers.ts` |
+| Predicado unico: a lista filtrada e a janela de comparacao usam a mesma regra e | `src/pages/historico/HistoricoCompras.tsx` |
+| so trocam o intervalo de datas. Duplicar a regra fazia a comparacao divergir da tela. | `src/pages/historico/HistoricoCompras.tsx` |
 | Aprovar e rejeitar passam pela regra unica de `decidirSolicitacao`, que manda | `src/pages/kanban/KanbanWorkflow.tsx` |
 | RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la. | `src/pages/kanban/KanbanWorkflow.tsx` |
 | Carregada so quando a aba abre: o painel fala direto com o Supabase e nao deve | `src/pages/pagamentos/Pagamentos.tsx` |
@@ -3838,6 +3840,4 @@ _nenhum item encontrado_
 | * Monta o historico apenas com o que esta gravado: o follow-up do agendador na | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | Prazo de entrega: data_entrega so e preenchida quando o pedido chega (ver | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | usePedidos.updateStatus). Ate la, o prazo util e data_previsao comparada com | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
-| hoje. Pedido sem previsao nao tem prazo a exibir. | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
-| pagina ja' baixada, entao escolher "Entregue" com 3 paginas mostrava apenas | `src/pages/pedidos/Pedidos.tsx` |
-| … +164 linhas — lista completa em `context.json` | |
+| … +166 linhas — lista completa em `context.json` | |

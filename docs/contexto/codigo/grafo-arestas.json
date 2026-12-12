@@ -3621,7 +3621,6 @@
    "src/lib/utils.ts",
    "src/pages/historico/HistoricoDrilldownModal.tsx",
    "src/pages/historico/HistoricoFornecedoresTab.tsx",
-   "src/pages/historico/HistoricoHelpers.tsx",
    "src/pages/historico/HistoricoProdutosTab.tsx",
    "src/pages/historico/HistoricoRegistrosTab.tsx",
    "src/pages/historico/HistoricoSourcingTab.tsx",

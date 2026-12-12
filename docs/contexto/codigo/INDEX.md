@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `259bdb867efda5f0623115e615c3577de3c4cb94` (2026-12-12T07:01:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d1e38f2bae86e4ab3e2418a880315bef9815f96` (2026-12-12T07:46:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1266), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1267), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2151 |
-| arquivos_codigo | 1346 |
-| linhas_codigo | 249125 |
+| arquivos_total | 2152 |
+| arquivos_codigo | 1347 |
+| linhas_codigo | 249338 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 153 |
 | migrations | 500 |
 | cron_jobs | 93 |
-| testes | 562 |
+| testes | 563 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 108 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (224), src/pages (104), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
 - servicos_logica: src/lib (53), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (427), outro (62), co-localizado (*.test) (60)
+- testes: co-localizado (__tests__) (428), outro (62), co-localizado (*.test) (60)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -359,7 +359,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/admin/alertRunbooks.ts (14)
 - docs/pendencias/_indice.md (12)
 - src/integrations/supabase/types.ts (12)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (11)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - bun.lock (9)
@@ -441,6 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `1d1e38f` fix(pagamentos): exibe o cartao mobile no celular em vez da tabela de 6 colunas (#1089)
+- 2026-12-12 `7f97597` feat(historico): liga filtros de status/periodo e comparacao de periodo (#1088)
 - 2026-12-12 `259bdb8` fix(pedidos): cabecalho ordenavel liga o sortField que ja existia (#1086)
 - 2026-12-12 `33382da` chore: remove estado e imports que sobraram de refatoracoes (#1087)
 - 2026-12-12 `950fd22` fix(a11y): associa os 168 rotulos de formulario ao seu controle (#1084)
@@ -454,8 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `c70e04f` docs(mapa): regenera a matriz edge x tabela (#1073)
 - 2026-12-12 `46c62e4` feat(fornecedores): WhatsApp do fornecedor abre no Zapp, nao no celular pessoal (#1071)
 - 2026-12-11 `fa69512` fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)
-- 2026-12-11 `9a21908` docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)
-- 2026-12-11 `e3f8dea` fix(tenant): trigger de tenant funciona em tabela sem organization_id (#1065)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
