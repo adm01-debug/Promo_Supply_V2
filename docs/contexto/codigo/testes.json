@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 552,
+ "total": 558,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 531
+  "unit": 537
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 54
+   "arquivos": 60
   },
   {
    "padrao": "tests-e2e/",
@@ -4441,6 +4441,65 @@
    "casos": 17
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+   "tipo": "unit",
+   "linhas": 233,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+   "tipo": "unit",
+   "linhas": 129,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+   ],
+   "casos": 19
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+   "tipo": "unit",
+   "linhas": 118,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 615,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/contrato.ts"
+   ],
+   "casos": 47
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+   "tipo": "unit",
+   "linhas": 368,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 25
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/punchout_crypto.test.ts",
    "tipo": "unit",
    "linhas": 57,
@@ -5323,8 +5382,12 @@
   "supabase/functions/_shared/logLevel.ts": 1,
   "supabase/functions/_shared/logger.ts": 1,
   "supabase/functions/_shared/notifications.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 2,
-  "supabase/functions/_shared/promo-tarefas/eventos.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 6,
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 4,
   "supabase/functions/_shared/punchout_crypto.ts": 1,
   "supabase/functions/_shared/security.ts": 2,
   "supabase/functions/_shared/spot_api.ts": 1,

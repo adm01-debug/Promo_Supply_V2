@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c8a574de7e5caebf0c477845e0908210f456cabc",
+  "sha": "03d65d8db3039ad5f9d6cb105d7302a0baebc98e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 07:31 UTC",
-  "files_total": 2136,
-  "code_files": 1949,
-  "code_lines": 309575,
+  "generated_at": "2026-12-12 08:18 UTC",
+  "files_total": 2146,
+  "code_files": 1959,
+  "code_lines": 312240,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "5ef8127e23d85842",
+ "facts_hash": "ab133b2c25e90223",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,7 +285,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 658,
+   ".ts": 668,
    ".sql": 618,
    ".tsx": 591,
    ".mjs": 74,
@@ -39685,7 +39685,7 @@
   {
    "module": "scripts",
    "files": 87,
-   "lines": 31175,
+   "lines": 31235,
    "tables": [
     "a",
     "a_tabela",
@@ -39741,7 +39741,7 @@
    ],
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
-    "check-promo-tarefas.mjs: NOME_DO_LOCK, listarArquivos, hashDoArquivo, hashDaPasta, conferir",
+    "check-promo-tarefas.mjs: NOME_DO_LOCK, listarArquivos, hashDoArquivo, hashDaPasta, conferir, conferirContraManifesto",
     "db-explain-analyze.ts: HotQuery, HOT_QUERIES, extrairTempoMs, mediana, inteiroPositivo, Medicao",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
     "realtime-audit.ts: Orfao, somenteCodigo, contarCanais, auditarArquivo, trechoDeCleanup, efeitosSemCleanup",
@@ -41469,8 +41469,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 174,
-   "lines": 26876,
+   "files": 184,
+   "lines": 29481,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -41557,15 +41557,15 @@
     "xbz_pedido_map.ts: XbzPedidoRow, mapPedido, normalizePedidos",
     "xbz_portador.ts: somenteDigitos, cpfValido, normalizarPlaca, placaValida, mascararPortador, montarPortador",
     "api.ts: criarHandlerApi",
-    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, ResultadoAssinatura",
+    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura",
     "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro",
     "bancoSupabase.ts: ClienteRpc, criarBancoSupabase",
-    "eventos.ts: Envelope, lerEnvelope, EntregaReservada, FilaDeSaida, ResumoDespacho, despacharLote",
-    "http.ts: json, UUID, lerPostAssinado",
-    "inbox.ts: criarHandlerInbox",
-    "acoes.ts: BAN_DURATION_DESATIVADO, BAN_DURATION_ATIVO, Acao, estaAtivo, interpretarCorpo, PerfilGrupo",
-    "dispatchStatus.ts: MAX_DELIVERY_ATTEMPTS, MAX_UNCONFIGURED_ATTEMPTS, DispatchStatus, DispatchInput, DispatchOutcome, classifyDispatch",
-    "cotacaoFollowUp.ts: FOLLOW_UP_AFTER_HOURS, FOLLOW_UP_DEDUPE_HOURS, StaleCotacaoRow, cutoffIso, dedupeSinceIso, quoteMarker"
+    "chaveNegocio.ts: TIPOS_COM_CICLO, conferirFormatoDeclarado, padraoDaChave, formatoDaChave, conferirChaveNegocio, chaveVenda",
+    "contrato.ts: KEYWORDS_SUPORTADAS, FORMATOS_SUPORTADOS, ResultadoContrato, chaveDoContrato, registroDo, tiposRegistrados",
+    "contratos.gerado.ts: EventoRegistrado, Registro, REGISTRO, ESQUEMAS",
+    "envelope.ts: CABECALHO_CONTRATO, CHAVE_PADRAO, MapaDeChaves, lerChaves, todasAsChaves, chaveNomeada",
+    "eventos.ts: Envelope, EnvelopeSchema, lerEnvelope, EntregaReservada, FilaDeSaida, ResumoDespacho",
+    "http.ts: json, UUID, lerPostAssinado"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -41576,7 +41576,8 @@
     "cronHealth.ts: F-052: Cron heartbeat utility. Call `recordCronHeartbeat` at the end of every cron edge function to register last-run state. Uses `upsert_cron_heartbeat` RPC (SECURITY DEFINER) so the service-role client can write without bypassing RLS explicitly. Usage: import { recordCronHeartbeat } from \"../_shar …"
    ],
    "deps": [
-    "https:"
+    "https:",
+    "jsr:@std"
    ],
    "imports_modules": [],
    "file_list": [
@@ -41633,12 +41634,22 @@
     "supabase/functions/_shared/xbz_portador.test.ts",
     "supabase/functions/_shared/xbz_portador.ts",
     "supabase/functions/_shared/promo-tarefas/api.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "supabase/functions/_shared/promo-tarefas/banco.ts",
     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+    "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "supabase/functions/_shared/promo-tarefas/envelope.ts",
     "supabase/functions/_shared/promo-tarefas/eventos.ts",
     "supabase/functions/_shared/promo-tarefas/http.ts",
     "supabase/functions/_shared/promo-tarefas/inbox.ts",
+    "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
     "supabase/functions/admin-usuarios/acoes.ts",
     "supabase/functions/admin-usuarios/acoes_test.ts",
     "supabase/functions/admin-usuarios/index.ts",
@@ -41649,17 +41660,7 @@
     "supabase/functions/alert-dispatcher/dispatchStatus.test.ts",
     "supabase/functions/alert-dispatcher/dispatchStatus.ts",
     "supabase/functions/alert-dispatcher/index.ts",
-    "supabase/functions/check-approval-escalations/index.test.ts",
-    "supabase/functions/check-approval-escalations/index.ts",
-    "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
-    "supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts",
-    "supabase/functions/check-cotacao-followup/index.ts",
-    "supabase/functions/check-expiry-alerts/contractExpiry.ts",
-    "supabase/functions/check-expiry-alerts/contractExpiry_test.ts",
-    "supabase/functions/check-expiry-alerts/destinatarios.ts",
-    "supabase/functions/check-expiry-alerts/destinatarios_test.ts",
-    "supabase/functions/check-expiry-alerts/index.ts",
-    "supabase/functions/check-sla-alerts/failures.ts"
+    "supabase/functions/check-approval-escalations/index.test.ts"
    ]
   },
   {
@@ -46210,6 +46211,14 @@
     "chain": []
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "name": "EnvelopeSchema",
+    "kind": "object",
+    "body": "{ evento_id: z.string().regex(UUID), tipo: z.string().regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.union([z.null(), z.string().refine((s) => !Number.isNaN(Date.parse(s)))])), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)), }",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
     "name": "uuid",
     "kind": "string",
@@ -46795,6 +46804,46 @@
     "file": "supabase/functions/_shared/xbz_client.ts",
     "name": "XBZ_PERMISSION_FLAGS",
     "values": "\"WebHabilitarAcessoPortal\", \"WebExibePreco\", \"WebExibeQuantidade\", \"WebIgnoraRestricoes\", \"WebConsultaProdutos\", \"WebConsultaPedidos\", \"WebExibePrecosPedidos\", \"WebCarrinhoInserir\", \"WebCarrinhoVisualizar\", \"WebPedidoEnviar\","
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "name": "MotivoAssinatura",
+    "values": "sem_segredo | sem_assinatura | carimbo_invalido | fora_da_janela | assinatura_invalida"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "name": "Dialeto",
+    "values": "kit | corpo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "name": "ModoAssinatura",
+    "values": "estrito | transicao"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "name": "TIPOS_COM_CICLO",
+    "values": "'os.fechada', 'triagem.ok', 'gravacao.concluida'"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "name": "KEYWORDS_SUPORTADAS",
+    "values": "'$schema', '$id', 'title', 'description', 'type', 'required', 'properties', 'additionalProperties', 'items', 'minItems', 'enum', 'minLength', 'minimum', 'format',"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "name": "FORMATOS_SUPORTADOS",
+    "values": "'uuid', 'date-time'"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "name": "ModoEnvelope",
+    "values": "v1 | v2"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "name": "ModoContrato",
+    "values": "off | avisar | exigir"
    },
    {
     "file": "supabase/functions/alert-dispatcher/dispatchStatus.ts",
@@ -49485,6 +49534,14 @@
     "msg": "XBZ_ENCRYPTION_KEY ausente ou muito curta (mín. 32 chars)"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "msg": "formato_de_chave_invalido: ${formato} (${motivo})"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "msg": "contrato_nao_registrado: ${tipo} v${versao}"
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/http.ts",
     "msg": "objeto"
    },
@@ -51679,6 +51736,30 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/api.ts",
     "text": "\"patch\": { \"status\": \"doing\", \"prazo\": \"...\" } }"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "text": "* Chave de negócio do evento (E015): o que decide se dois publishes são o MESMO"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "text": "* Limite: o banco cobra chave NÃO VAZIA e unicidade por tipo; o formato por tipo é"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "text": "repagamento depois de um estorno publica evento NOVO em vez de ser engolido."
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+    "text": "Formato da chave de negocio do publish (E015). Ver chaveNegocio.ts. */"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "text": "`ids` sem a correlação: é o que o contrato do tipo descreve (só ids de negócio). */"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "text": "A correlação é metadado do envelope, não id de negócio: fica fora da"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/inbox.ts",
@@ -59983,6 +60064,21 @@
     "value": "'x-timestamp'"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+    "name": "VALOR",
+    "value": "'[A-Za-z0-9_.-]+'"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "name": "CABECALHO_CONTRATO",
+    "value": "'x-evento-contrato'"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.ts",
+    "name": "CHAVE_PADRAO",
+    "value": "'ativa'"
+   },
+   {
     "file": "supabase/functions/admin-usuarios/acoes.ts",
     "name": "BAN_DURATION_DESATIVADO",
     "value": "\"876000h\""
@@ -66254,8 +66350,8 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
     "field": "tipo",
-    "value": "string",
-    "kind": "compara"
+    "value": "tipo_invalido",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
@@ -68460,6 +68556,12 @@
     "name": "iguaisEmTempoConstante",
     "params": "a: string, b: string",
     "body": "if (a.length !== b.length) return false; let diferenca = 0; for (let i = 0; i < a.length; i++) diferenca |= a.charCodeAt(i) ^ b.charCodeAt(i); return diferenca === 0;"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+    "name": "validarContrato",
+    "params": "tipo: string, versao: number, payload: unknown",
+    "body": "const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined; if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`); const erros: string[] = []; conferir(esquema, payload, 'payload', erros); return { ok: erros.length === 0, erros };"
    },
    {
     "file": "supabase/functions/admin-usuarios/acoes.ts",
@@ -90762,6 +90864,458 @@
     "name": "mascararPortador: oculta CPF/RG para a auditoria"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "dialeto do kit: carimbo + corpo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "dialeto do corpo só passa no modo transicao"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "aceita hex cru, sem o prefixo sha256="
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "recusa corpo alterado nos dois dialetos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "carimbo fora da janela e carimbo malformado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "falha fechada: sem segredo e sem assinatura"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "rotação: o segredo anterior ainda vale nos dois dialetos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "não rebaixa: assinatura do kit sem o carimbo é recusada"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "segredo errado é recusado nos dois dialetos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "lerModoAssinatura: padrão estrito"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+    "name": "o contrato de hoje não mudou: conferirAssinatura segue igual"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "todo formato declarado no registro é legível por este módulo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "os 4 formatos do plano estão declarados nos tipos certos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "formato mal escrito é recusado, não compilado em silêncio"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "{ciclo} e {k} só aceitam número; {id} aceita uuid e código"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "os:4471:v1"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "os:${PEDIDO}:v12"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "os:4471:vum"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "os:4471"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "os:4471:v1:extra"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "compra:4471:parcela:1:pagamento:p1"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "compra:4471:parcela:primeira:pagamento:p1"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "reciclo da O.S.: v1 e v2 são chaves diferentes"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "entrega parcial: uma chave por remessa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "repagamento depois de estorno: pagamento_id novo é evento novo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "venda: reenvio do mesmo gatilho repete a chave"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "chave ausente ou vazia é recusada"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "chave com espaço, longa demais ou sem campo é recusada"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "triagem.ok e gravacao.concluida exigem o ciclo do lote retriado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "tipo com formato declarado é conferido pelo formato, não pela regra solta"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "name": "lerModoContrato: so aceita avisar e exigir; qualquer outra coisa e off"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "name": "off: nada muda — corpo fora do contrato ainda entra (como antes da etapa)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "name": "avisar: entra, mas o defeito fica no log em vez de sumir"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "name": "exigir: 422 com o motivo, e a caixa de entrada nao e tocada"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "name": "exigir: envelope certo passa e e gravado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "name": "exigir: tipo sem contrato registrado toma 422 (nao entra calado)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "name": "avisar: tipo sem contrato entra, com aviso (nenhum produtor fica de fora)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "name": "assinatura invalida continua sendo barrada antes do contrato"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "o registro tem os 35 contratos da espinha e dos acrescimos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "cada contrato diz quem e o dono e para quem vai"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "tipo ou versao sem contrato registrado levanta erro (nunca passa calado)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.criado com todos os ids e aprovado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.criado sem champions_pedido_id e reprovado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.criado sem valor nem prazo e reprovado (foi o que travou 284 itens na triagem)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "romaneio.pronto sem peso_kg no item e reprovado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "coleta.realizada tambem exige peso_kg por item"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.entregue com remessa_id e entrega_total e aprovado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.entregue sem remessa_id e reprovado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.entregue sem entrega_total e reprovado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.despachado exige as mesmas tres coisas"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.cancelado sem custo_incorrido e reprovado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.cancelado com custo zero e aprovado (0 vale; ausente e nulo nao)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.cancelado com destino do sinal fora da lista e reprovado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pagamento.efetuado sem pagamento_id e reprovado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "ocorrencia.aberta exige a quantidade divergente e o motivo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "acesso.revogar sem dp_colaborador_id e reprovado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "acesso.provisionar exige o perfil; acesso.revogar nao"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "data/hora invalida e numero no lugar de texto sao reprovados"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "id fora do contrato em ids e reprovado (ids e lista fechada)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "tarefa.criada exige sistema_dono e versao_dono (DD-88)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pagamento.solicitado: o envelope do produtor do Supply passa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pagamento.solicitado: sem banco, centro de custo e forma de pagamento tambem passa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pagamento.solicitado: parcela sem gatilho, gatilho invalido e lista vazia reprovam"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pagamento.solicitado: prioridade fora de urgente/diaria reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pagamento.solicitado: sem supply_pedido_compra_id reprova (o id universal e obrigatorio)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "conta_pagar.criada: o envelope do produtor do Finance passa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "conta_pagar.criada: sem prioridade, sem solicitante e sem pendencia tambem passa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "conta_pagar.criada: parcela quitada pelo credito (valor 0) passa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "conta_pagar.criada: sem conta_pagar_id reprova (sem ele a tarefa nao tem o que abrir)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "conta_pagar.criada: gatilho fora do CHECK da coluna reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "conta_pagar.criada: liberada como texto reprova (quem le decide pagar por esse campo)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "conta_pagar.liberada: o envelope do produtor do Finance passa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "conta_pagar.liberada: sem gatilho reprova (e ele que diz o que destravou)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "conta_pagar.liberada: id fora do contrato em ids reprova (lista fechada)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "colaborador.criado: o recorte do DP passa mesmo com os campos que o DDL deixa nulos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "colaborador.criado: sem o id do colaborador reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "colaborador.criado: status fora do CHECK da coluna reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "colaborador.atualizado: passa com campos_alterados e reprova sem ele"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "colaborador.desligado: passa nos dois caminhos do produtor (status e DELETE)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "colaborador.desligado: motivo fora do enum reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "fornecedor.chave_pix.validada: o payload do Singu passa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "fornecedor.chave_pix.validada: sem quem validou reprova (quem cadastra nao valida)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "fornecedor.chave_pix.validada: tipo de chave fora do vocabulario do banco reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "fornecedor.chave_pix.bloqueada: bloqueio de chave que nunca foi validada passa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "fornecedor.chave_pix.bloqueada: bloqueio sem motivo reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "lerChaves: vazio nao devolve chave nenhuma (fail-closed)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "lerChaves: formato v1 (texto e virgula) continua valendo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "lerChaves: JSON com nomes"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "lerChaves: JSON por sistema vira sistema.nome"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "lerChaves: JSON quebrado ou lista nao devolve chave (fail-closed)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "todasAsChaves: sem repetir"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "chaveNomeada: nome, padrao e ausente"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "lerModoEnvelope: so v2 liga; qualquer outra coisa e v1"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "normalizarIds: nome curto vira universal"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "normalizarIds: universal que ja veio manda, e o resto fica intacto"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "idsSemCorrelacao / correlacaoDe"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "conferirEnvelopeV2: cada falta tem seu codigo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "(a) sem x-timestamp: 401"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "(b) assinatura so do corpo (formato DP): 401"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "(c) carimbo de 6 minutos atras: 401"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "(d) v2 sem correlacao_id: 422 correlacao_ausente"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "(d2) v1 sem correlacao_id continua passando (nada quebra hoje)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "(e) corpo com pedido_id grava champions_pedido_id"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "(e2) correlacao dentro de ids chega igual"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "(f)(g)(h) mapa por sistema: ativa e proxima passam, chave de fora nao"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "sem chave nenhuma no destino: 500 sem_segredo (nao aceita sem conferir)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "(i) rotacao no meio do lote: 20 entregas, 0 erro"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "despachante: nome_chave ausente usa a ativa (destino antigo nao quebra)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "despachante: nome que o segredo nao tem para a fila com sem_chave"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+    "name": "despachante: segredo ausente continua dando sem_segredo (texto de hoje)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+    "name": "hoje o emissor de produção é recusado (padrão estrito)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+    "name": "com PROMO_EVENTOS_ASSINATURA=transicao o evento atravessa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+    "name": "o dialeto do kit continua passando nos dois modos"
+   },
+   {
     "file": "supabase/functions/alert-dispatcher/dispatchStatus.test.ts",
     "name": "188: nenhum assinante e nenhum webhook global nao pode ser "
    },
@@ -102860,8 +103414,8 @@
      "servico": [
       "compara:src/pages/solicitacoes/solicitacoesHelpers.ts"
      ],
-     "string": [
-      "compara:supabase/functions/_shared/promo-tarefas/eventos.ts"
+     "tipo_invalido": [
+      "escreve:supabase/functions/_shared/promo-tarefas/eventos.ts"
      ]
     },
     "role": {
@@ -115458,19 +116012,23 @@
   },
   "scripts/check-promo-tarefas.mjs": {
    "path": "scripts/check-promo-tarefas.mjs",
-   "lines": 89,
+   "lines": 149,
    "exports": [
     "const NOME_DO_LOCK",
     "function listarArquivos",
     "function hashDoArquivo",
     "function hashDaPasta",
-    "function conferir"
+    "function conferir",
+    "function conferirContraManifesto"
    ],
    "params": [
     {
      "name": "NOME_DO_LOCK",
      "value": "'.promo-tarefas.lock'"
     }
+   ],
+   "rule_comments": [
+    "E o kit não pode ter andado sem a cópia."
    ],
    "doc": "!/usr/bin/env node"
   },
@@ -149759,18 +150317,68 @@
    ],
    "doc": "tarefas-api — leitura e mudança das tarefas por outro sistema (ex.: \"Minhas tarefas\" do Zapp, anexo de tarefas §2.4), sempre por POST assinado: { \"acao\": \"listar\", \"responsavel_id\": uuid, \"desde_seq\": 0 } { \"acao\": \"atualizar\", \"tarefa_id\": uuid, \"versao\": 3, \"autor_id\": uuid, \"patch\": { \"status\": \" …"
   },
+  "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+   "lines": 233,
+   "is_test": true,
+   "params": [
+    {
+     "name": "AGORA_MS",
+     "value": "1_765_000_000_000"
+    },
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-atual'"
+    }
+   ],
+   "doc": "Os dois dialetos de assinatura da malha (RB-004 e o de produção), sem banco: deno test --node-modules-dir=none edge/_shared/promo-tarefas/assinatura.compativel.test.ts",
+   "tests": [
+    "dialeto do kit: carimbo + corpo",
+    "dialeto do corpo só passa no modo transicao",
+    "aceita hex cru, sem o prefixo sha256=",
+    "recusa corpo alterado nos dois dialetos",
+    "carimbo fora da janela e carimbo malformado",
+    "falha fechada: sem segredo e sem assinatura",
+    "rotação: o segredo anterior ainda vale nos dois dialetos",
+    "não rebaixa: assinatura do kit sem o carimbo é recusada",
+    "segredo errado é recusado nos dois dialetos",
+    "lerModoAssinatura: padrão estrito",
+    "o contrato de hoje não mudou: conferirAssinatura segue igual"
+   ]
+  },
   "supabase/functions/_shared/promo-tarefas/assinatura.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-   "lines": 84,
+   "lines": 168,
    "exports": [
     "const JANELA_SEGUNDOS",
     "const CABECALHO_ASSINATURA",
     "const CABECALHO_TIMESTAMP",
     "function assinar",
     "function cabecalhosAssinados",
+    "type MotivoAssinatura",
     "type ResultadoAssinatura",
     "function conferirAssinatura",
+    "type Dialeto",
+    "type ModoAssinatura",
+    "type ResultadoAssinaturaCompativel",
+    "function lerModoAssinatura",
+    "function assinarCorpo",
+    "function conferirAssinaturaCompativel",
     "function lerSegredos"
+   ],
+   "enums": [
+    {
+     "name": "MotivoAssinatura",
+     "values": "sem_segredo | sem_assinatura | carimbo_invalido | fora_da_janela | assinatura_invalida"
+    },
+    {
+     "name": "Dialeto",
+     "values": "kit | corpo"
+    },
+    {
+     "name": "ModoAssinatura",
+     "values": "estrito | transicao"
+    }
    ],
    "params": [
     {
@@ -149822,11 +150430,327 @@
    "doc": "`BancoTarefas` sobre o supabase-js do sistema (service_role, só na edge). O cliente entra por parâmetro: este arquivo não cria cliente nem lê segredo.",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+   "lines": 129,
+   "is_test": true,
+   "params": [
+    {
+     "name": "PEDIDO",
+     "value": "'0f1a2b3c-4d5e-4f60-8a9b-0c1d2e3f4a5b'"
+    }
+   ],
+   "rule_comments": [
+    "* Chave de negócio (E015): só o reenvio IDÊNTICO do mesmo fato repete a chave."
+   ],
+   "doc": "Chave de negócio (E015): só o reenvio IDÊNTICO do mesmo fato repete a chave. Ciclo, remessa e tentativa de pagamento sempre geram chave nova. deno test --node-modules-dir=none edge/_shared/promo-tarefas/chaveNegocio.test.ts",
+   "tests": [
+    "todo formato declarado no registro é legível por este módulo",
+    "os 4 formatos do plano estão declarados nos tipos certos",
+    "formato mal escrito é recusado, não compilado em silêncio",
+    "{ciclo} e {k} só aceitam número; {id} aceita uuid e código",
+    "os:4471:v1",
+    "os:${PEDIDO}:v12",
+    "os:4471:vum",
+    "os:4471",
+    "os:4471:v1:extra",
+    "compra:4471:parcela:1:pagamento:p1",
+    "compra:4471:parcela:primeira:pagamento:p1",
+    "reciclo da O.S.: v1 e v2 são chaves diferentes",
+    "entrega parcial: uma chave por remessa",
+    "repagamento depois de estorno: pagamento_id novo é evento novo",
+    "venda: reenvio do mesmo gatilho repete a chave",
+    "chave ausente ou vazia é recusada",
+    "chave com espaço, longa demais ou sem campo é recusada",
+    "triagem.ok e gravacao.concluida exigem o ciclo do lote retriado",
+    "tipo com formato declarado é conferido pelo formato, não pela regra solta"
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+   "lines": 125,
+   "exports": [
+    "const TIPOS_COM_CICLO",
+    "function conferirFormatoDeclarado",
+    "function padraoDaChave",
+    "function formatoDaChave",
+    "function conferirChaveNegocio",
+    "function chaveVenda",
+    "function chaveOs",
+    "function chavePedidoRemessa",
+    "function chavePagamento"
+   ],
+   "errors": [
+    "formato_de_chave_invalido: ${formato} (${motivo})"
+   ],
+   "enums": [
+    {
+     "name": "TIPOS_COM_CICLO",
+     "values": "'os.fechada', 'triagem.ok', 'gravacao.concluida'"
+    }
+   ],
+   "params": [
+    {
+     "name": "VALOR",
+     "value": "'[A-Za-z0-9_.-]+'"
+    }
+   ],
+   "rule_comments": [
+    "* Chave de negócio do evento (E015): o que decide se dois publishes são o MESMO",
+    "* Limite: o banco cobra chave NÃO VAZIA e unicidade por tipo; o formato por tipo é",
+    "repagamento depois de um estorno publica evento NOVO em vez de ser engolido."
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+   "lines": 118,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste-sem-valor-em-producao'"
+    },
+    {
+     "name": "UUID_A",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    },
+    {
+     "name": "UUID_B",
+     "value": "'22222222-2222-4222-8222-222222222222'"
+    }
+   ],
+   "rule_comments": [
+    "O mesmo defeito real: o Champions manda o item sem valor nem prazo."
+   ],
+   "doc": "O portao de contrato dentro do recebedor do kit (E013), com requisicao assinada de verdade e caixa de entrada de mentira — sem banco e sem docker: deno test --node-modules-dir=none edge/_shared/promo-tarefas/contrato.receptor.test.ts",
+   "tests": [
+    "lerModoContrato: so aceita avisar e exigir; qualquer outra coisa e off",
+    "off: nada muda — corpo fora do contrato ainda entra (como antes da etapa)",
+    "avisar: entra, mas o defeito fica no log em vez de sumir",
+    "exigir: 422 com o motivo, e a caixa de entrada nao e tocada",
+    "exigir: envelope certo passa e e gravado",
+    "exigir: tipo sem contrato registrado toma 422 (nao entra calado)",
+    "avisar: tipo sem contrato entra, com aviso (nenhum produtor fica de fora)",
+    "assinatura invalida continua sendo barrada antes do contrato"
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/contrato.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+   "lines": 615,
+   "is_test": true,
+   "params": [
+    {
+     "name": "UUID_A",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    },
+    {
+     "name": "UUID_B",
+     "value": "'22222222-2222-4222-8222-222222222222'"
+    },
+    {
+     "name": "AGORA",
+     "value": "'2026-12-11T12:00:00Z'"
+    }
+   ],
+   "rule_comments": [
+    "--- pedido.criado: o evento 9, que hoje chega ao Supply sem valor nem prazo ---",
+    "--- entrega em remessas: RN-10 (vencimento conta da entrega completa) ---",
+    "Entram aqui porque `required` neste kit significa NAO-NULO (contrato.ts:82-85):",
+    "sem este teste, um campo que o DDL permite nulo entra em `required` sem que"
+   ],
+   "doc": "Contrato de evento (E013): o registro central reprova o que hoje chega errado. Teste puro — sem banco, sem rede: deno test --node-modules-dir=none edge/_shared/promo-tarefas/contrato.test.ts",
+   "tests": [
+    "o registro tem os 35 contratos da espinha e dos acrescimos",
+    "cada contrato diz quem e o dono e para quem vai",
+    "tipo ou versao sem contrato registrado levanta erro (nunca passa calado)",
+    "pedido.criado com todos os ids e aprovado",
+    "pedido.criado sem champions_pedido_id e reprovado",
+    "pedido.criado sem valor nem prazo e reprovado (foi o que travou 284 itens na triagem)",
+    "romaneio.pronto sem peso_kg no item e reprovado",
+    "coleta.realizada tambem exige peso_kg por item",
+    "pedido.entregue com remessa_id e entrega_total e aprovado",
+    "pedido.entregue sem remessa_id e reprovado",
+    "pedido.entregue sem entrega_total e reprovado",
+    "pedido.despachado exige as mesmas tres coisas",
+    "pedido.cancelado sem custo_incorrido e reprovado",
+    "pedido.cancelado com custo zero e aprovado (0 vale; ausente e nulo nao)",
+    "pedido.cancelado com destino do sinal fora da lista e reprovado",
+    "pagamento.efetuado sem pagamento_id e reprovado",
+    "ocorrencia.aberta exige a quantidade divergente e o motivo",
+    "acesso.revogar sem dp_colaborador_id e reprovado",
+    "acesso.provisionar exige o perfil; acesso.revogar nao",
+    "data/hora invalida e numero no lugar de texto sao reprovados",
+    "id fora do contrato em ids e reprovado (ids e lista fechada)",
+    "tarefa.criada exige sistema_dono e versao_dono (DD-88)",
+    "pagamento.solicitado: o envelope do produtor do Supply passa",
+    "pagamento.solicitado: sem banco, centro de custo e forma de pagamento tambem passa",
+    "pagamento.solicitado: parcela sem gatilho, gatilho invalido e lista vazia reprovam",
+    "pagamento.solicitado: prioridade fora de urgente/diaria reprova",
+    "pagamento.solicitado: sem supply_pedido_compra_id reprova (o id universal e obrigatorio)",
+    "conta_pagar.criada: o envelope do produtor do Finance passa",
+    "conta_pagar.criada: sem prioridade, sem solicitante e sem pendencia tambem passa",
+    "conta_pagar.criada: parcela quitada pelo credito (valor 0) passa",
+    "conta_pagar.criada: sem conta_pagar_id reprova (sem ele a tarefa nao tem o que abrir)",
+    "conta_pagar.criada: gatilho fora do CHECK da coluna reprova",
+    "conta_pagar.criada: liberada como texto reprova (quem le decide pagar por esse campo)",
+    "conta_pagar.liberada: o envelope do produtor do Finance passa",
+    "conta_pagar.liberada: sem gatilho reprova (e ele que diz o que destravou)",
+    "conta_pagar.liberada: id fora do contrato em ids reprova (lista fechada)",
+    "colaborador.criado: o recorte do DP passa mesmo com os campos que o DDL deixa nulos",
+    "colaborador.criado: sem o id do colaborador reprova",
+    "colaborador.criado: status fora do CHECK da coluna reprova",
+    "colaborador.atualizado: passa com campos_alterados e reprova sem ele",
+    "colaborador.desligado: passa nos dois caminhos do produtor (status e DELETE)",
+    "colaborador.desligado: motivo fora do enum reprova",
+    "fornecedor.chave_pix.validada: o payload do Singu passa",
+    "fornecedor.chave_pix.validada: sem quem validou reprova (quem cadastra nao valida)",
+    "fornecedor.chave_pix.validada: tipo de chave fora do vocabulario do banco reprova",
+    "fornecedor.chave_pix.bloqueada: bloqueio de chave que nunca foi validada passa",
+    "fornecedor.chave_pix.bloqueada: bloqueio sem motivo reprova"
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/contrato.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/contrato.ts",
+   "lines": 137,
+   "exports": [
+    "const KEYWORDS_SUPORTADAS",
+    "const FORMATOS_SUPORTADOS",
+    "interface ResultadoContrato",
+    "function chaveDoContrato",
+    "function registroDo",
+    "function tiposRegistrados",
+    "function validarContrato"
+   ],
+   "errors": [
+    "contrato_nao_registrado: ${tipo} v${versao}"
+   ],
+   "enums": [
+    {
+     "name": "KEYWORDS_SUPORTADAS",
+     "values": "'$schema', '$id', 'title', 'description', 'type', 'required', 'properties', 'additionalProperties', 'items', 'minItems', 'enum', 'minLength', 'minimum', 'format',"
+    },
+    {
+     "name": "FORMATOS_SUPORTADOS",
+     "values": "'uuid', 'date-time'"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "validarContrato",
+     "params": "tipo: string, versao: number, payload: unknown",
+     "body": "const esquema = ESQUEMAS[chaveDoContrato(tipo, versao)] as Esquema | undefined; if (!esquema) throw new Error(`contrato_nao_registrado: ${tipo} v${versao}`); const erros: string[] = []; conferir(esquema, payload, 'payload', erros); return { ok: erros.length === 0, erros };"
+    }
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "lines": 454,
+   "exports": [
+    "interface EventoRegistrado",
+    "interface Registro",
+    "const REGISTRO",
+    "const ESQUEMAS"
+   ],
+   "rule_comments": [
+    "Formato da chave de negocio do publish (E015). Ver chaveNegocio.ts. */"
+   ],
+   "doc": "GERADO por scripts/check-contratos.mjs. Nao edite a mao: `node scripts/check-contratos.mjs` reprova a PR se este arquivo estiver velho. Fonte: contratos/registro.json + contratos/eventos/<tipo>/v<n>.json"
+  },
+  "supabase/functions/_shared/promo-tarefas/envelope.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+   "lines": 368,
+   "is_test": true,
+   "params": [
+    {
+     "name": "K_FORA",
+     "value": "'chave-que-ninguem-cadastrou'"
+    },
+    {
+     "name": "UUID_A",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    },
+    {
+     "name": "UUID_B",
+     "value": "'22222222-2222-4222-8222-222222222222'"
+    },
+    {
+     "name": "COR",
+     "value": "'44444444-4444-4444-8444-444444444444'"
+    }
+   ],
+   "doc": "Envelope v2 (E014): correlacao obrigatoria, apelidos de id e chaves com nome — com requisicao assinada de verdade, sem banco e sem docker: deno test --node-modules-dir=none edge/_shared/promo-tarefas/envelope.test.ts",
+   "tests": [
+    "lerChaves: vazio nao devolve chave nenhuma (fail-closed)",
+    "lerChaves: formato v1 (texto e virgula) continua valendo",
+    "lerChaves: JSON com nomes",
+    "lerChaves: JSON por sistema vira sistema.nome",
+    "lerChaves: JSON quebrado ou lista nao devolve chave (fail-closed)",
+    "todasAsChaves: sem repetir",
+    "chaveNomeada: nome, padrao e ausente",
+    "lerModoEnvelope: so v2 liga; qualquer outra coisa e v1",
+    "normalizarIds: nome curto vira universal",
+    "normalizarIds: universal que ja veio manda, e o resto fica intacto",
+    "idsSemCorrelacao / correlacaoDe",
+    "conferirEnvelopeV2: cada falta tem seu codigo",
+    "(a) sem x-timestamp: 401",
+    "(b) assinatura so do corpo (formato DP): 401",
+    "(c) carimbo de 6 minutos atras: 401",
+    "(d) v2 sem correlacao_id: 422 correlacao_ausente",
+    "(d2) v1 sem correlacao_id continua passando (nada quebra hoje)",
+    "(e) corpo com pedido_id grava champions_pedido_id",
+    "(e2) correlacao dentro de ids chega igual",
+    "(f)(g)(h) mapa por sistema: ativa e proxima passam, chave de fora nao",
+    "sem chave nenhuma no destino: 500 sem_segredo (nao aceita sem conferir)",
+    "(i) rotacao no meio do lote: 20 entregas, 0 erro",
+    "despachante: nome_chave ausente usa a ativa (destino antigo nao quebra)",
+    "despachante: nome que o segredo nao tem para a fila com sem_chave",
+    "despachante: segredo ausente continua dando sem_segredo (texto de hoje)"
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/envelope.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "lines": 152,
+   "exports": [
+    "const CABECALHO_CONTRATO",
+    "const CHAVE_PADRAO",
+    "type MapaDeChaves",
+    "function lerChaves",
+    "function todasAsChaves",
+    "function chaveNomeada",
+    "const APELIDOS_DE_ID",
+    "function normalizarIds",
+    "function idsSemCorrelacao",
+    "type ModoEnvelope",
+    "function lerModoEnvelope",
+    "function correlacaoDe",
+    "function conferirEnvelopeV2"
+   ],
+   "enums": [
+    {
+     "name": "ModoEnvelope",
+     "values": "v1 | v2"
+    }
+   ],
+   "params": [
+    {
+     "name": "CABECALHO_CONTRATO",
+     "value": "'x-evento-contrato'"
+    },
+    {
+     "name": "CHAVE_PADRAO",
+     "value": "'ativa'"
+    }
+   ],
+   "rule_comments": [
+    "`ids` sem a correlação: é o que o contrato do tipo descreve (só ids de negócio). */"
+   ]
+  },
   "supabase/functions/_shared/promo-tarefas/eventos.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-   "lines": 217,
+   "lines": 316,
    "exports": [
     "interface Envelope",
+    "const EnvelopeSchema",
     "function lerEnvelope",
     "interface EntregaReservada",
     "interface FilaDeSaida",
@@ -149834,6 +150758,8 @@
     "function despacharLote",
     "function criarHandlerDespachante",
     "interface CaixaDeEntrada",
+    "type ModoContrato",
+    "function lerModoContrato",
     "function criarHandlerRecebedor",
     "interface ClienteRpcEventos",
     "function criarFilaSupabase",
@@ -149844,11 +150770,26 @@
     "eventos_receber",
     "eventos_reservar_lote"
    ],
+   "zod": [
+    {
+     "name": "EnvelopeSchema",
+     "kind": "object",
+     "body": "{ evento_id: z.string().regex(UUID), tipo: z.string().regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.union([z.null(), z.string().refine((s) => !Number.isNaN(Date.parse(s)))])), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "enums": [
+    {
+     "name": "ModoContrato",
+     "values": "off | avisar | exigir"
+    }
+   ],
    "status_values": [
     {
      "field": "tipo",
-     "value": "string",
-     "kind": "compara"
+     "value": "tipo_invalido",
+     "kind": "escreve"
     },
     {
      "field": "status",
@@ -149856,12 +150797,15 @@
      "kind": "compara"
     }
    ],
+   "rule_comments": [
+    "A correlação é metadado do envelope, não id de negócio: fica fora da"
+   ],
    "doc": "Kit de eventos (RB-004): despachante assinado da outbox e recebedor genérico. Envelope único: { evento_id, tipo, versao, origem, ocorrido_em, ids, dados }. `ids` são os identificadores universais da Parte 2.5 (`champions_pedido_id`, `supply_pedido_compra_id`, ...). Toda entrega sai assinada (assinat …",
    "uses_service_role": true
   },
   "supabase/functions/_shared/promo-tarefas/http.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/http.ts",
-   "lines": 44,
+   "lines": 51,
    "exports": [
     "function json",
     "const UUID",
@@ -149874,12 +150818,33 @@
   },
   "supabase/functions/_shared/promo-tarefas/inbox.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/inbox.ts",
-   "lines": 46,
+   "lines": 49,
    "exports": [
     "function criarHandlerInbox"
    ],
    "rule_comments": [
     "2. `tarefas.chave_idempotencia` única (`regra:chave_de_negocio`) → dois eventos do mesmo fato, uma tarefa;"
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+   "lines": 81,
+   "is_test": true,
+   "params": [
+    {
+     "name": "AGORA_MS",
+     "value": "1_765_000_000_000"
+    },
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-da-malha'"
+    }
+   ],
+   "doc": "O recebedor genérico da malha com o dialeto de produção (corpo cru, sem carimbo), passando pelo handler de verdade — sem banco: deno test --node-modules-dir=none edge/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+   "tests": [
+    "hoje o emissor de produção é recusado (padrão estrito)",
+    "com PROMO_EVENTOS_ASSINATURA=transicao o evento atravessa",
+    "o dialeto do kit continua passando nos dois modos"
    ]
   },
   "supabase/functions/admin-usuarios/acoes.ts": {
@@ -158174,10 +159139,43 @@
   }
  },
  "git": {
-  "sha": "c8a574de7e5caebf0c477845e0908210f456cabc",
+  "sha": "03d65d8db3039ad5f9d6cb105d7302a0baebc98e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "03d65d8",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(kit): sincroniza promo-tarefas 0.3.1 -> 0.14.0 no barramento de eventos (#1078)",
+    "files": [
+     ".promo-tarefas.lock",
+     "scripts/check-promo-tarefas.mjs",
+     "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
+     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+     "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+     "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+     "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+     "supabase/functions/_shared/promo-tarefas/contrato.ts",
+     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+     "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
+     "supabase/functions/_shared/promo-tarefas/envelope.ts",
+     "supabase/functions/_shared/promo-tarefas/eventos.ts",
+     "supabase/functions/_shared/promo-tarefas/http.ts",
+     "supabase/functions/_shared/promo-tarefas/inbox.ts",
+     "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts"
+    ]
+   },
+   {
+    "sha": "9442dcb",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): diagnostica os espelhos Singu/Gifts, as PRs presas no guard e a alcada DD-135 (#1076)",
+    "files": [
+     "docs/pendencias/_indice.md"
+    ]
+   },
    {
     "sha": "c8a574d",
     "date": "2026-12-12",
@@ -158476,27 +159474,6 @@
     "files": [
      "docs/auditoria-revalidacao-2026-11-29.md"
     ]
-   },
-   {
-    "sha": "9dcb281",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(aud): fecha etapas 087/090/091 (travas de orcamento e OC ja corrigidas em migrations anteriores) (#1043)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md"
-    ]
-   },
-   {
-    "sha": "5d7cf2a",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(compras): Disparar RFQ cria o evento de verdade via wizard pre-preenchido (#1032)",
-    "files": [
-     "scripts/automation.config.json",
-     "src/components/compras/PriceComparator.tsx",
-     "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
-     "src/pages/sourcing/RFxCreate.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -158529,6 +159506,10 @@
     3
    ],
    [
+    "docs/pendencias/_indice.md",
+    2
+   ],
+   [
     "DOCS/TRIAGEM_LINT_HOOKS_2026Q4.md",
     2
    ],
@@ -158553,31 +159534,27 @@
     2
    ],
    [
-    "docs/auditoria-revalidacao-2026-11-29.md",
-    2
-   ],
-   [
-    "docs/pendencias/_indice.md",
+    ".promo-tarefas.lock",
     1
    ],
    [
-    "src/components/fornecedores/FornecedorMobileCard.tsx",
+    "scripts/check-promo-tarefas.mjs",
     1
    ],
    [
-    "src/lib/__tests__/zappWeb.test.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
     1
    ],
    [
-    "src/lib/zappWeb.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     1
    ],
    [
-    "src/pages/dashboard/ComprasDashboard.tsx",
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
     1
    ]
   ]

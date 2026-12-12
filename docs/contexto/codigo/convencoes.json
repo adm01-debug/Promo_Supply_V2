@@ -25,7 +25,7 @@
   "testes": [
    "co-localizado (__tests__) (423)",
    "outro (62)",
-   "co-localizado (*.test) (54)"
+   "co-localizado (*.test) (60)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(kit): sincroniza promo-tarefas 0.3.1 -> 0.14.0 no barramento de eventos (#1078)",
+   "docs(pendencias): diagnostica os espelhos Singu/Gifts, as PRs presas no guard e a alcada DD-135 (#1076)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1077)",
    "docs(pendencias): registra adoção do kit promo-tarefas e reconcilia o plano de catálogo (#1072)",
-   "docs(mapa): regenera a matriz edge x tabela (#1073)",
-   "feat(fornecedores): WhatsApp do fornecedor abre no Zapp, nao no celular pessoal (#1071)",
-   "fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)"
+   "docs(mapa): regenera a matriz edge x tabela (#1073)"
   ]
  },
  "pr_template": null,
