@@ -1686,3 +1686,24 @@ nao tem janela, periodo de 30d + periodo anterior mostra `0.0% vs comparacao` e 
 `src/pages/pagamentos/Pagamentos.tsx` importava `PagamentoMobileCard`, criava `isMobile` com `useIsMobile()` na linha 64 e **nao usava nenhum dos dois**: a aba de pagamentos renderizava a `Table` de 6 colunas em qualquer largura de tela. O componente irmao (`PedidoMobileCard` em `Pedidos.tsx:348`, `FornecedorMobileCard` em `Fornecedores.tsx:288`) ja estava no padrao `isMobile ? cartoes : tabela`; so pagamentos ficou para tras, deixando o cartao com swipe morto.
 
 Correcao: `isMobile` agora escolhe entre a lista de `PagamentoMobileCard` (com o mesmo `handlePagar` da linha da tabela) e a tabela; o estado vazio do celular usa o `IllustratedEmptyState type="payments"` da tabela. Verificado com `npm run typecheck` (exit 0), 88 testes de pagamentos e `eslint` sem erro novo.
+
+## Residuo de refatoracoes: observadores de vitals, estado vazio de contratos e imports mortos (12/12/2026)
+
+- **`performanceMonitor.initAll` nunca era chamado.** Os quatro observadores de Core Web Vitals (LCP, CLS,
+  FID, FCP) existiam em `src/lib/performance.ts`, mas nenhum ponto do app os ligava -- as metricas nunca
+  eram coletadas e `ComprasDashboard.tsx:42` importava `performanceMonitor` sem usar. Agora `src/main.tsx`
+  chama `performanceMonitor.initAll()` apenas em producao (`import.meta.env.PROD`).
+- **`Contratos` sem estado vazio.** A tabela renderizava so o cabecalho quando a busca ou os filtros de
+  status/tipo nao traziam resultado, e o componente ja importava `IllustratedEmptyState` sem usar. Agora
+  mostra "Nenhum contrato encontrado" com orientacao para ajustar busca e filtros.
+- **Imports e estado mortos removidos:** `ComprasDashboard` (`useState`, `Link`, `Badge`,
+  `FilterFavoritesManager`, `performanceMonitor`, `saveToDb` sem leitor -- a gravacao do layout acontece em
+  `DraggableDashboard`), `Contratos` (`CardContent`, `Tabs`, `Eye`, `Edit`, `Trash2`, `toast`),
+  `HistoricoRegistrosTab` (`FileText`), `HistoricoSourcingTab` (`Package`).
+- **`HistoricoProdutosTab`**: o item da lista e `role="button"` com `tabIndex=0` e nao tinha nome acessivel
+  (`jsx-a11y/control-has-associated-label`); ganhou `aria-label` com o nome do produto.
+
+Verificacao: `npx tsc --noEmit -p tsconfig.app.json` exit 0; `npx eslint` nos 6 arquivos -> 0 erros e
+`jsx-a11y` limpo; `npx vitest run src/pages/contratos src/pages/dashboard src/pages/historico
+src/lib/__tests__/performance.test.ts` -> 9 arquivos / 50 testes + `Contratos.vazio.test.tsx` (2 casos:
+lista normal sem vazio, busca sem resultado exibindo o estado vazio).

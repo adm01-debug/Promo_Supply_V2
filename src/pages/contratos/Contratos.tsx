@@ -4,11 +4,10 @@ import type { LucideIcon } from "lucide-react";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { TableSkeleton, KPICardSkeleton } from "@/components/ui/contextual-skeletons";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { DigitalSignature } from "@/components/compras/DigitalSignature";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Tabs } from "@/components/ui/tabs";
 import {
   Table,
   TableBody,
@@ -29,10 +28,7 @@ import {
   Plus,
   Search,
   CheckCircle2,
-  Eye,
-  Edit,
   Pencil,
-  Trash2,
   FileSignature,
   Building2,
   DollarSign,
@@ -46,7 +42,6 @@ import { differenceInDays } from "date-fns/differenceInDays";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { toast } from "@/lib/feedbackToast";
 import { ContractModal } from "@/components/compras/ContractModal";
 import { ContractDetailsModal } from "@/components/compras/ContractDetailsModal";
 import type { Contract } from "@/types/contract";
@@ -232,6 +227,17 @@ export default function Contratos() {
                 </TableRow>
               </TableHeader>
               <TableBody>
+                {filteredContracts.length === 0 && (
+                  <TableRow className="hover:bg-transparent">
+                    <TableCell colSpan={5} className="p-0">
+                      <IllustratedEmptyState
+                        type="documents"
+                        title="Nenhum contrato encontrado"
+                        description="Ajuste a busca ou os filtros de status e tipo para ver outros contratos."
+                      />
+                    </TableCell>
+                  </TableRow>
+                )}
                 {filteredContracts.map((contract) => {
                   const status = statusConfig[contract.status] || statusConfig["draft"];
                   return (

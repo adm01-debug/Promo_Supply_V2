@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense, useCallback, memo, useEffect, useMemo } from "react";
+import { lazy, Suspense, useCallback, memo, useEffect, useMemo } from "react";
 import { 
   ClipboardList, 
   Clock, 
@@ -10,11 +10,10 @@ import {
   X,
   Calendar
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Card } from "@/components/ui/card";
 import { InteractiveCard } from "@/components/ui/interactive-card";
-import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -31,7 +30,6 @@ import { PurchaseClimateWidget } from "@/components/compras/PurchaseClimateWidge
 import { DraggableDashboard } from "@/components/compras/DraggableDashboard";
 import { useDashboardKPIs, type DashboardKPIsExtended, type PipelineData } from "@/hooks/useDashboardKPIs";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
-import { FilterFavoritesManager } from "@/components/compras/FilterFavoritesManager";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
 import { useDashboardLayoutStore } from "@/stores/dashboardLayoutStore";
@@ -39,7 +37,6 @@ import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
-import { performanceMonitor } from "@/lib/performance";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { formatCurrency } from "@/lib/utils";
 import { formatDateBR } from "@/lib/dateUtils";
@@ -97,7 +94,7 @@ const gridClassesFor = (size: string) => GRID_CLASSES[size] ?? 'col-span-1';
 
 const ComprasDashboard = () => {
   const { t } = useTranslation();
-  const { loadFromDb, saveToDb } = useDashboardLayoutStore();
+  const { loadFromDb } = useDashboardLayoutStore();
   const filterDefaults = useMemo(() => ({
     category: 'all',
     supplier: 'all',
