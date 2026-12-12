@@ -135,7 +135,7 @@ esta fiel tambem na descricao: o vazio e do PIM, nao do mapa de campos.
 Nao sao descartaveis: **8 `solicitacoes`** apontam para eles, e ha 24 linhas de `estoque` presas aos mesmos
 ids (`pedido_itens`, `produto_fornecedores`, `repurchase_suggestions` = 0). Desativar ou apagar quebra o
 historico dessas 8 solicitacoes. Ficam como estao: `origem='manual'` ja os mantem fora do espelho, e as telas
-de catalogo/compras leem a view do PIM (`v_compras_catalogo`), nao `produtos`.
+de catalogo/compras leem a view do PIM (`v_compras_catalogo`), nao a tabela `produtos`.
 
 ## Branches: nenhuma perdeu trabalho (auditoria byte a byte, 12/12/2026)
 
