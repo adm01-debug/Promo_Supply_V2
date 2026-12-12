@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8371acde1445b01899cf70e5e157a285fcdbcdc9",
+  "sha": "58908619ea2232cbe8a8f31554a3d00ad777428a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 12:44 UTC",
-  "files_total": 2156,
-  "code_files": 1969,
-  "code_lines": 313556,
+  "generated_at": "2026-12-12 14:14 UTC",
+  "files_total": 2158,
+  "code_files": 1970,
+  "code_lines": 313793,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "702829b64f961d96",
+ "facts_hash": "0c192673c7673da3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 672,
-   ".sql": 620,
+   ".sql": 621,
    ".tsx": 595,
    ".mjs": 74,
    ".py": 5,
@@ -22773,7 +22773,7 @@
     "args": "p_organization_id uuid, p_tenant_id uuid, p_lote jsonb, p_inativar_ausentes boolean DEFAULT false",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
+    "src": "supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_inseridos integer := 0; v_atualizados integer := 0; v_inativados integer := 0; v_ids uuid[] := '{}'; r record; BEGIN IF p_organization_id IS NULL OR p_tenant_id IS NULL THEN RAISE EXCEPTION 'organization_id e tenant_id sao obrigatorios' USING ERRCODE = '22004'; END IF; IF jsonb_typeof(p_lote) <> 'array' THEN RAISE EXCEPTION 'p_lote precisa ser um array json' USING ERRCODE = '22023'; END IF; FOR r IN SELECT (item->>'singu_company_id')::uuid AS singu_company_id, nullif(btrim(item->>'razao_social'), '') AS razao_social, nullif(btrim(item->>'nome_fantasia'), '') AS nome_fantasia, public.somente_digitos(item->>'cnpj') AS cnpj, nullif(btrim(item->>'email'), '') AS email, nullif(btrim(ite …",
@@ -28926,6 +28926,7 @@
    "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql",
    "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
    "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
+   "supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql",
    "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
    "supabase/migrations/20261213001000_higiene_fk_e_updated_at.sql",
    "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
@@ -35634,16 +35635,6 @@
     "src": "supabase/migrations/20261211160000_promo_eventos.sql"
    },
    {
-    "function": "aplicar_espelho_singu_fornecedores",
-    "msg": "organization_id e tenant_id sao obrigatorios",
-    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
-   },
-   {
-    "function": "aplicar_espelho_singu_fornecedores",
-    "msg": "p_lote precisa ser um array json",
-    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
-   },
-   {
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "organization_id obrigatorio",
     "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
@@ -35652,6 +35643,16 @@
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "empresa % nao tem tenant vinculado",
     "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
+   },
+   {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "organization_id e tenant_id sao obrigatorios",
+    "src": "supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql"
+   },
+   {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "p_lote precisa ser um array json",
+    "src": "supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -37252,11 +37253,12 @@
     "errors": [
      "Singu external-data ${res.status}: ${detalhe.slice(0, 300)}",
      "Singu external-data: ${corpo.error}",
+     "aplicar_espelho_singu_fornecedores (inativacao): ${error.message}",
      "aplicar_espelho_singu_fornecedores: ${error.message}"
     ],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    },
    {
     "name": "sincronizar-produtos-gifts",
@@ -39603,7 +39605,7 @@
   {
    "module": "(raiz)",
    "files": 7,
-   "lines": 924,
+   "lines": 927,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -39703,7 +39705,7 @@
   {
    "module": "scripts",
    "files": 87,
-   "lines": 31235,
+   "lines": 31316,
    "tables": [
     "a",
     "a_tabela",
@@ -39968,7 +39970,7 @@
   {
    "module": "src/components",
    "files": 361,
-   "lines": 64012,
+   "lines": 64013,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -40370,7 +40372,7 @@
   {
    "module": "src/features/layout",
    "files": 49,
-   "lines": 7278,
+   "lines": 7279,
    "tables": [
     "fornecedores"
    ],
@@ -41066,7 +41068,7 @@
   {
    "module": "src/pages",
    "files": 278,
-   "lines": 56248,
+   "lines": 56250,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -41490,7 +41492,7 @@
   {
    "module": "supabase/functions",
    "files": 184,
-   "lines": 29486,
+   "lines": 29511,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -41685,8 +41687,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 502,
-   "lines": 54168,
+   "files": 503,
+   "lines": 54292,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -46620,6 +46622,26 @@
     "rules": "type=number, min=0, max=100"
    },
    {
+    "file": "src/pages/licitacoes/Licitacoes.tsx",
+    "field": "campo-licitacoes-valor",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/licitacoes/Licitacoes.tsx",
+    "field": "campo-licitacoes-abertura",
+    "rules": "type=datetime-local"
+   },
+   {
+    "file": "src/pages/licitacoes/Licitacoes.tsx",
+    "field": "campo-licitacoes-encerramento",
+    "rules": "type=datetime-local"
+   },
+   {
+    "file": "src/pages/licitacoes/Licitacoes.tsx",
+    "field": "campo-licitacoes-decremento",
+    "rules": "type=number"
+   },
+   {
     "file": "src/pages/orcamentos/Orcamentos.tsx",
     "field": "campo-orcamentos-ano-2",
     "rules": "type=number"
@@ -50000,6 +50022,10 @@
    },
    {
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "msg": "aplicar_espelho_singu_fornecedores (inativacao): ${error.message}"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "msg": "aplicar_espelho_singu_fornecedores: ${error.message}"
    },
    {
@@ -50482,6 +50508,10 @@
    }
   ],
   "comments": [
+   {
+    "file": "eslint.config.js",
+    "text": "mora 3-4 níveis abaixo do componente; com o default 2 a regra acusava"
+   },
    {
     "file": "eslint.config.js",
     "text": "no-unused-vars abaixo: nao pode travar o Quality Gate numa PR de dependencia."
@@ -99719,7 +99749,7 @@
     "args": "p_organization_id uuid, p_tenant_id uuid, p_lote jsonb, p_inativar_ausentes boolean DEFAULT false",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
+    "src": "supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_inseridos integer := 0; v_atualizados integer := 0; v_inativados integer := 0; v_ids uuid[] := '{}'; r record; BEGIN IF p_organization_id IS NULL OR p_tenant_id IS NULL THEN RAISE EXCEPTION 'organization_id e tenant_id sao obrigatorios' USING ERRCODE = '22004'; END IF; IF jsonb_typeof(p_lote) <> 'array' THEN RAISE EXCEPTION 'p_lote precisa ser um array json' USING ERRCODE = '22023'; END IF; FOR r IN SELECT (item->>'singu_company_id')::uuid AS singu_company_id, nullif(btrim(item->>'razao_social'), '') AS razao_social, nullif(btrim(item->>'nome_fantasia'), '') AS nome_fantasia, public.somente_digitos(item->>'cnpj') AS cnpj, nullif(btrim(item->>'email'), '') AS email, nullif(btrim(ite …",
@@ -101369,16 +101399,6 @@
     "src": "supabase/migrations/20261211160000_promo_eventos.sql"
    },
    {
-    "function": "aplicar_espelho_singu_fornecedores",
-    "msg": "organization_id e tenant_id sao obrigatorios",
-    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
-   },
-   {
-    "function": "aplicar_espelho_singu_fornecedores",
-    "msg": "p_lote precisa ser um array json",
-    "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
-   },
-   {
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "organization_id obrigatorio",
     "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
@@ -101387,6 +101407,16 @@
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "empresa % nao tem tenant vinculado",
     "src": "supabase/migrations/20261212210000_fix_espelhos_lote.sql"
+   },
+   {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "organization_id e tenant_id sao obrigatorios",
+    "src": "supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql"
+   },
+   {
+    "function": "aplicar_espelho_singu_fornecedores",
+    "msg": "p_lote precisa ser um array json",
+    "src": "supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -116211,11 +116241,12 @@
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 86,
+   "lines": 89,
    "exports": [
     "default tseslint"
    ],
    "rule_comments": [
+    "mora 3-4 níveis abaixo do componente; com o default 2 a regra acusava",
     "no-unused-vars abaixo: nao pode travar o Quality Gate numa PR de dependencia.",
     "Quality Gate nao pode ficar vermelho em toda PR. `^_` marca descarte intencional."
    ]
@@ -117808,7 +117839,7 @@
   },
   "scripts/ci/paridade-migrations-banco.mjs": {
    "path": "scripts/ci/paridade-migrations-banco.mjs",
-   "lines": 317,
+   "lines": 358,
    "exports": [
     "const TIPOS",
     "function limparSql",
@@ -117841,7 +117872,7 @@
     {
      "name": "aplicarMigration",
      "params": "estado, sqlBruto",
-     "body": "const sql = limparSql(sqlBruto); const ops = []; const add = (pos, tipo, nome) => { if (nome) ops.push({ pos, seq: ops.length, aplica: () => estado[tipo].add(nome) }); }; const del = (pos, tipo, nome) => { if (nome) ops.push({ pos, seq: ops.length, aplica: () => estado[tipo].delete(nome) }); }; for (const m of casar(sql, `create\\\\s+table\\\\s+(?:if\\\\s+not\\\\s+exists\\\\s+)?${PREFIXO}${NOME}`)) { if (ehPublic(m[1])) add(m.index, 'tabelas', nomeDe(m, 2)); } for (const m of casar(sql, `drop\\\\s+table\\\\s+ …"
+     "body": "const sql = limparSql(sqlBruto); const ops = []; const chave = (tipo, nome) => `${tipo}:${nome}`; const add = (pos, tipo, nome, dono) => { if (!nome) return; ops.push({ pos, seq: ops.length, aplica: () => { estado[tipo].add(nome); if (dono) estado.dono[chave(tipo, nome)] = String(dono).toLowerCase(); }}); }; const del = (pos, tipo, nome) => { if (!nome) return; ops.push({ pos, seq: ops.length, aplica: () => { estado[tipo].delete(nome); delete estado.dono[chave(tipo, nome)]; }}); }; /* DROP TABLE …"
     }
    ]
   },
@@ -117851,7 +117882,7 @@
   },
   "scripts/ci/paridade-migrations-banco.unit.mjs": {
    "path": "scripts/ci/paridade-migrations-banco.unit.mjs",
-   "lines": 208,
+   "lines": 248,
    "rule_comments": [
     "paridade so lista public, entao olhar apenas o nome do trigger acusava",
     "O corpo entre dollar-quotes nao pode ser apagado aqui: o padrao antigo do"
@@ -121346,7 +121377,7 @@
   },
   "src/components/compras/NovaSolicitacaoModal.tsx": {
    "path": "src/components/compras/NovaSolicitacaoModal.tsx",
-   "lines": 751,
+   "lines": 752,
    "exports": [
     "interface AvisoAnexosNaoEnviados",
     "const resumoAnexosNaoEnviados",
@@ -129613,7 +129644,7 @@
   },
   "src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx": {
    "path": "src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx",
-   "lines": 209,
+   "lines": 210,
    "exports": [
     "const KNOWN_SUPPLIERS",
     "const SupplierThresholdConfig"
@@ -143854,7 +143885,7 @@
   },
   "src/pages/devolucoes/DevolucoesModals.tsx": {
    "path": "src/pages/devolucoes/DevolucoesModals.tsx",
-   "lines": 505,
+   "lines": 507,
    "exports": [
     "const MOTIVO_LABELS",
     "const RESOLUCAO_LABELS",
@@ -145371,6 +145402,24 @@
    "lines": 291,
    "exports": [
     "function Licitacoes"
+   ],
+   "html_constraints": [
+    {
+     "field": "campo-licitacoes-valor",
+     "rules": "type=number"
+    },
+    {
+     "field": "campo-licitacoes-abertura",
+     "rules": "type=datetime-local"
+    },
+    {
+     "field": "campo-licitacoes-encerramento",
+     "rules": "type=datetime-local"
+    },
+    {
+     "field": "campo-licitacoes-decremento",
+     "rules": "type=number"
+    }
    ],
    "status_values": [
     {
@@ -155310,7 +155359,7 @@
   },
   "supabase/functions/sincronizar-cadastros-singu/index.ts": {
    "path": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-   "lines": 289,
+   "lines": 314,
    "tables": [
     {
      "table": "audit_logs",
@@ -155331,6 +155380,7 @@
    "errors": [
     "Singu external-data ${res.status}: ${detalhe.slice(0, 300)}",
     "Singu external-data: ${corpo.error}",
+    "aplicar_espelho_singu_fornecedores (inativacao): ${error.message}",
     "aplicar_espelho_singu_fornecedores: ${error.message}"
    ],
    "params": [
@@ -159078,6 +159128,10 @@
     "AND pp.sincronizado_em < now() - interval '1 minute';"
    ]
   },
+  "supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql": {
+   "path": "supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql",
+   "lines": 124
+  },
   "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql": {
    "path": "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
    "lines": 45
@@ -159864,10 +159918,65 @@
   }
  },
  "git": {
-  "sha": "8371acde1445b01899cf70e5e157a285fcdbcdc9",
+  "sha": "58908619ea2232cbe8a8f31554a3d00ad777428a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "5890861",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(singu): fornecedor que volta para a origem volta a ficar ativo (#1097)",
+    "files": [
+     "docs/agentes/catalogo-e-fornecedores.md",
+     "supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql"
+    ]
+   },
+   {
+    "sha": "0539414",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(qa): triagem dos 66 avisos set-state-in-effect (#1099)",
+    "files": [
+     "docs/qa/triagem-set-state-in-effect.md"
+    ]
+   },
+   {
+    "sha": "44df711",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): fecha os rotulos sem vinculo com o campo e a regra deixa de acusar falso positivo (#1098)",
+    "files": [
+     "eslint.config.js",
+     "src/components/compras/NovaSolicitacaoModal.tsx",
+     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
+     "src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx",
+     "src/pages/admin/ScanRunsSlaCard.tsx",
+     "src/pages/devolucoes/DevolucoesModals.tsx",
+     "src/pages/documentos/DocumentosFiscais.tsx",
+     "src/pages/licitacoes/Licitacoes.tsx",
+     "src/pages/relatorios/RelatoriosCharts.tsx"
+    ]
+   },
+   {
+    "sha": "5279801",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ci): paridade nao cobra mais objetos de tabela que uma migration removeu (#1093)",
+    "files": [
+     "scripts/ci/paridade-migrations-banco.mjs",
+     "scripts/ci/paridade-migrations-banco.unit.mjs"
+    ]
+   },
+   {
+    "sha": "de40036",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(singu): inativacao em massa de fornecedores parava o lote no meio (#1096)",
+    "files": [
+     "supabase/functions/sincronizar-cadastros-singu/index.ts"
+    ]
+   },
    {
     "sha": "8371acd",
     "date": "2026-12-12",
@@ -160232,52 +160341,6 @@
      "supabase/functions/webauthn-authenticate/index.ts",
      "supabase/functions/webauthn-register/index.ts"
     ]
-   },
-   {
-    "sha": "5d77073",
-    "date": "2026-12-11",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump minimatch from 11.0.9 to 11.0.12 (#1049)",
-    "files": [
-     "package-lock.json"
-    ]
-   },
-   {
-    "sha": "10f4956",
-    "date": "2026-12-11",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1046)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "b186131",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(catalogo): espelho Gifts roda 06:00 e inativa pelo catalogo inteiro (#1060)",
-    "files": [
-     "docs/agentes/catalogo-e-fornecedores.md"
-    ]
-   },
-   {
-    "sha": "16c0143",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(espelho-gifts): inativar pelo catalogo inteiro e gravar auditoria de verdade (#1059)",
-    "files": [
-     "supabase/functions/sincronizar-produtos-gifts/index.ts",
-     "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
-    ]
-   },
-   {
-    "sha": "bef081d",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(db): escrita sem sessao resolve tenant e auditoria volta a gravar (#1058)",
-    "files": [
-     "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -160286,8 +160349,32 @@
     8
    ],
    [
+    "src/pages/devolucoes/DevolucoesModals.tsx",
+    3
+   ],
+   [
+    "src/pages/licitacoes/Licitacoes.tsx",
+    3
+   ],
+   [
     "src/pages/dashboard/ComprasDashboard.tsx",
     3
+   ],
+   [
+    "docs/agentes/catalogo-e-fornecedores.md",
+    2
+   ],
+   [
+    "eslint.config.js",
+    2
+   ],
+   [
+    "src/components/compras/NovaSolicitacaoModal.tsx",
+    2
+   ],
+   [
+    "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    2
    ],
    [
     "src/lib/__tests__/zappWeb.test.ts",
@@ -160335,30 +160422,6 @@
    ],
    [
     "src/components/compras/approval/ApprovalDelegationModal.tsx",
-    2
-   ],
-   [
-    "src/components/compras/approval/ApprovalRuleModal.tsx",
-    2
-   ],
-   [
-    "src/features/layout/components/SLASettingsPanel.tsx",
-    2
-   ],
-   [
-    "src/pages/devolucoes/DevolucoesModals.tsx",
-    2
-   ],
-   [
-    "src/pages/licitacoes/LicitacaoDetailDialog.tsx",
-    2
-   ],
-   [
-    "src/pages/licitacoes/Licitacoes.tsx",
-    2
-   ],
-   [
-    "src/components/fornecedores/FornecedorMobileCard.tsx",
     2
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8371acde1445b01899cf70e5e157a285fcdbcdc9` (2026-12-12T08:55:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `58908619ea2232cbe8a8f31554a3d00ad777428a` (2026-12-12T10:28:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1268), SQL (620), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1268), SQL (621), Markdown (109), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2155 |
+| arquivos_total | 2157 |
 | arquivos_codigo | 1348 |
-| linhas_codigo | 249441 |
+| linhas_codigo | 249554 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 110 |
 | edge_functions | 47 |
 | tabelas | 153 |
-| migrations | 502 |
+| migrations | 503 |
 | cron_jobs | 93 |
 | testes | 564 |
 | workflows | 16 |
 | scripts | 55 |
-| docs_md | 108 |
+| docs_md | 109 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
@@ -354,21 +354,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (47)
+- AGENTS.md (46)
 - docs/auditoria-revalidacao-2026-11-29.md (18)
 - src/pages/admin/alertRunbooks.ts (14)
 - docs/pendencias/_indice.md (12)
-- src/integrations/supabase/types.ts (12)
+- src/integrations/supabase/types.ts (11)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - docs/qa/05-PROGRESSO.md (9)
 - src/pages/auth/Auth.tsx (9)
 - src/pages/cotacao/Cotacao.tsx (9)
-- bun.lock (8)
-- package-lock.json (8)
-- package.json (8)
+- src/components/compras/NovaSolicitacaoModal.tsx (8)
 - src/pages/historico/HistoricoProdutosTab.tsx (8)
+- bun.lock (7)
+- docs/qa/baseline-orfaos-componentes.json (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -437,10 +437,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/pendencias (13), docs/agentes (11), docs/qa (8), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
+- subpastas de docs/: docs/pendencias (13), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-12 `5890861` feat(singu): fornecedor que volta para a origem volta a ficar ativo (#1097)
+- 2026-12-12 `0539414` chore(qa): triagem dos 66 avisos set-state-in-effect (#1099)
+- 2026-12-12 `44df711` fix(a11y): fecha os rotulos sem vinculo com o campo e a regra deixa de acusar falso positivo (#1098)
+- 2026-12-12 `5279801` fix(ci): paridade nao cobra mais objetos de tabela que uma migration removeu (#1093)
+- 2026-12-12 `de40036` fix(singu): inativacao em massa de fornecedores parava o lote no meio (#1096)
 - 2026-12-12 `8371acd` fix(singu): sincronizacao para de pedir colunas que nao existem em companies (#1095)
 - 2026-12-12 `5f7b352` docs(qa): corrige a classificacao do EliteFormField, cujo defeito ja foi corrigido (#1094)
 - 2026-12-12 `a0e65af` feat(compras): WhatsApp da negociacao e da ordem abre no Zapp, no fornecedor certo (#1092)
@@ -451,11 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `1d1e38f` fix(pagamentos): exibe o cartao mobile no celular em vez da tabela de 6 colunas (#1089)
 - 2026-12-12 `7f97597` feat(historico): liga filtros de status/periodo e comparacao de periodo (#1088)
 - 2026-12-12 `259bdb8` fix(pedidos): cabecalho ordenavel liga o sortField que ja existia (#1086)
-- 2026-12-12 `33382da` chore: remove estado e imports que sobraram de refatoracoes (#1087)
-- 2026-12-12 `950fd22` fix(a11y): associa os 168 rotulos de formulario ao seu controle (#1084)
-- 2026-12-12 `861aa96` docs(qa): triagem dos 66 avisos set-state-in-effect e decisao de nao reescrever em massa (#1083)
-- 2026-12-12 `f55a41b` fix(compras): rate limit 429 no ai-negotiation e rótulos pt-BR no ContractModal (#1081)
-- 2026-12-12 `d18658a` feat(fornecedores): ligar pelo telefone abre a central (Hello V3), nao o discador do celular (#1080)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

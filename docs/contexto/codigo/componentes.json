@@ -1263,7 +1263,7 @@
     "NovaSolicitacaoModal"
    ],
    "export_default": null,
-   "linhas": 751,
+   "linhas": 752,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -4247,7 +4247,7 @@
     "SupplierThresholdConfig"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 210,
    "dominio": "features/layout",
    "hooks_locais": [],
    "tabelas": [
@@ -5433,7 +5433,7 @@
     "RESOLUCAO_LABELS"
    ],
    "export_default": null,
-   "linhas": 505,
+   "linhas": 507,
    "dominio": "pages/devolucoes",
    "hooks_locais": [
     "useDevolucoes",

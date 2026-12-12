@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8371acde1445b01899cf70e5e157a285fcdbcdc9",
+  "commit": "58908619ea2232cbe8a8f31554a3d00ad777428a",
   "branch": "main",
-  "data_commit": "2026-12-12T08:55:03-03:00",
+  "data_commit": "2026-12-12T10:28:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "5890861",
+    "data": "2026-12-12",
+    "assunto": "feat(singu): fornecedor que volta para a origem volta a ficar ativo (#1097)"
+   },
+   {
+    "sha": "0539414",
+    "data": "2026-12-12",
+    "assunto": "chore(qa): triagem dos 66 avisos set-state-in-effect (#1099)"
+   },
+   {
+    "sha": "44df711",
+    "data": "2026-12-12",
+    "assunto": "fix(a11y): fecha os rotulos sem vinculo com o campo e a regra deixa de acusar falso positivo (#1098)"
+   },
+   {
+    "sha": "5279801",
+    "data": "2026-12-12",
+    "assunto": "fix(ci): paridade nao cobra mais objetos de tabela que uma migration removeu (#1093)"
+   },
+   {
+    "sha": "de40036",
+    "data": "2026-12-12",
+    "assunto": "fix(singu): inativacao em massa de fornecedores parava o lote no meio (#1096)"
+   },
    {
     "sha": "8371acd",
     "data": "2026-12-12",
@@ -106,42 +131,17 @@
     "sha": "c70e04f",
     "data": "2026-12-12",
     "assunto": "docs(mapa): regenera a matriz edge x tabela (#1073)"
-   },
-   {
-    "sha": "46c62e4",
-    "data": "2026-12-12",
-    "assunto": "feat(fornecedores): WhatsApp do fornecedor abre no Zapp, nao no celular pessoal (#1071)"
-   },
-   {
-    "sha": "fa69512",
-    "data": "2026-12-11",
-    "assunto": "fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)"
-   },
-   {
-    "sha": "9a21908",
-    "data": "2026-12-11",
-    "assunto": "docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)"
-   },
-   {
-    "sha": "e3f8dea",
-    "data": "2026-12-11",
-    "assunto": "fix(tenant): trigger de tenant funciona em tabela sem organization_id (#1065)"
-   },
-   {
-    "sha": "b4f0694",
-    "data": "2026-12-11",
-    "assunto": "feat(auth): verifica assinatura da passkey e reativa o login (#1063)"
    }
   ],
-  "arquivos_mudados_7d": 754,
+  "arquivos_mudados_7d": 757,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 335
+    "mudancas": 337
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 103
+    "mudancas": 104
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 83
+    "mudancas": 82
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 82
+    "mudancas": 81
    },
    {
     "pasta": "src/components/ui",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "pasta": "src/pages/historico",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -242,15 +242,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "package.json",
+    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
     "mudancas": 8
    },
    {
@@ -258,11 +250,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/qa/baseline-orfaos-componentes.json",
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "arquivo": "package-lock.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 7
    },
    {
@@ -271,6 +271,10 @@
    },
    {
     "arquivo": "src/pages/contratos/Contratos.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/licitacoes/Licitacoes.tsx",
     "mudancas": 7
    },
    {
@@ -286,37 +290,33 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/compras/DigitalSignature.tsx",
+    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
     "mudancas": 6
    },
    {
-    "arquivo": "src/features/layout/components/AppSidebar.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
+    "arquivo": "eslint.config.js",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
-   },
-   {
-    "autor": "github-actions[bot]",
-    "commits": 7
+    "commits": 288
    },
    {
     "autor": "dependabot[bot]",
+    "commits": 6
+   },
+   {
+    "autor": "github-actions[bot]",
     "commits": 6
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2155,
+  "arquivos_total": 2157,
   "arquivos_codigo": 1348,
-  "linhas_codigo": 249441,
+  "linhas_codigo": 249554,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,17 +326,17 @@
   "hooks": 110,
   "edge_functions": 47,
   "tabelas": 153,
-  "migrations": 502,
+  "migrations": 503,
   "cron_jobs": 93,
   "testes": 564,
   "workflows": 16,
   "scripts": 55,
-  "docs_md": 108
+  "docs_md": 109
  },
  "por_pasta": {
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 86
+   "linhas": 89
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -372,7 +372,7 @@
   },
   "scripts/ci": {
    "arquivos": 49,
-   "linhas": 11739
+   "linhas": 11820
   },
   "scripts/db-explain-analyze.ts": {
    "arquivos": 1,
@@ -436,11 +436,11 @@
   },
   "src/components": {
    "arquivos": 361,
-   "linhas": 64012
+   "linhas": 64013
   },
   "src/features": {
    "arquivos": 120,
-   "linhas": 15566
+   "linhas": 15567
   },
   "src/hooks": {
    "arquivos": 151,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 278,
-   "linhas": 56248
+   "linhas": 56250
   },
   "src/routes": {
    "arquivos": 2,
@@ -496,7 +496,7 @@
   },
   "supabase/functions": {
    "arquivos": 184,
-   "linhas": 29486
+   "linhas": 29511
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -638,7 +638,7 @@
   },
   {
    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
-   "linhas": 751
+   "linhas": 752
   },
   {
    "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
@@ -666,7 +666,7 @@
   "console_log": 104,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 8,
+  "todos": 9,
   "arquivos_acima_500_linhas": 57
  },
  "todos": [
@@ -711,6 +711,12 @@
    "linha": 84,
    "tipo": "TODO",
    "texto": "o passado"
+  },
+  {
+   "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+   "linha": 240,
+   "tipo": "TODO",
+   "texto": "o Singu ja esta gravado: se rodar"
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

@@ -249,11 +249,11 @@
   {
    "arquivo": "scripts/ci/paridade-migrations-banco.unit.mjs",
    "tipo": "unit",
-   "linhas": 208,
+   "linhas": 248,
    "testa": [
     "scripts/ci/paridade-migrations-banco.mjs"
    ],
-   "casos": 18
+   "casos": 21
   },
   {
    "arquivo": "scripts/ci/regras-negocio.unit.mjs",

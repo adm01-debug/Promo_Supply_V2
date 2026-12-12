@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (1268)",
-   "SQL (620)",
-   "Markdown (108)",
+   "SQL (621)",
+   "Markdown (109)",
    "JavaScript (77)",
    "JSON (26)",
    "YAML (18)",
@@ -698,7 +698,7 @@
   },
   {
    "pasta": "docs/qa",
-   "arquivos_md": 8
+   "arquivos_md": 9
   },
   {
    "pasta": "docs/arsenal-auditoria",

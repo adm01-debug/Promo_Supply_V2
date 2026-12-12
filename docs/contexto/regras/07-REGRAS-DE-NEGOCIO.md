@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8371acde14` · branch `main` · 2026-12-12 12:44 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `58908619ea` · branch `main` · 2026-12-12 14:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -863,10 +863,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `solicitar_pagamento_pedido` | Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `eventos_publicar` | chave_negocio_obrigatoria: % | `supabase/migrations/20261211160000_promo_eventos.sql` |
 | `eventos_reenviar_janela` | janela_invalida | `supabase/migrations/20261211160000_promo_eventos.sql` |
-| `aplicar_espelho_singu_fornecedores` | organization_id e tenant_id sao obrigatorios | `supabase/migrations/20261212210000_fix_espelhos_lote.sql` |
-| `aplicar_espelho_singu_fornecedores` | p_lote precisa ser um array json | `supabase/migrations/20261212210000_fix_espelhos_lote.sql` |
 | `aplicar_espelho_gifts_produtos` | organization_id obrigatorio | `supabase/migrations/20261212210000_fix_espelhos_lote.sql` |
 | `aplicar_espelho_gifts_produtos` | empresa % nao tem tenant vinculado | `supabase/migrations/20261212210000_fix_espelhos_lote.sql` |
+| `aplicar_espelho_singu_fornecedores` | organization_id e tenant_id sao obrigatorios | `supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql` |
+| `aplicar_espelho_singu_fornecedores` | p_lote precisa ser um array json | `supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql` |
 | `validate_pagamento_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `validate_pedido_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -1585,6 +1585,10 @@ _nenhum item encontrado_
 | `campo-licitacaodetaildialog-valor-r` | type=number | `src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
 | `campo-licitacaodetaildialog-prazo-entrega-dias` | type=number | `src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
 | `campo-licitacaodetaildialog-nota-tecnica-0-100` | type=number, min=0, max=100 | `src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
+| `campo-licitacoes-valor` | type=number | `src/pages/licitacoes/Licitacoes.tsx` |
+| `campo-licitacoes-abertura` | type=datetime-local | `src/pages/licitacoes/Licitacoes.tsx` |
+| `campo-licitacoes-encerramento` | type=datetime-local | `src/pages/licitacoes/Licitacoes.tsx` |
+| `campo-licitacoes-decremento` | type=number | `src/pages/licitacoes/Licitacoes.tsx` |
 | `campo-orcamentos-ano-2` | type=number | `src/pages/orcamentos/Orcamentos.tsx` |
 | `campo-orcamentos-ano` | type=number | `src/pages/orcamentos/Orcamentos.tsx` |
 | `lance-valor` | min | `src/pages/sourcing/AuctionRoom.tsx` |
@@ -3154,7 +3158,7 @@ _nenhum item encontrado_
 | Não foi possível conferir o uso da categoria. Exclusão cancelada. | `src/hooks/useCategorias.ts` |
 | Não foi possível criar a categoria:  | `src/hooks/useCategorias.ts` |
 | Não foi possível excluir a categoria. Se ela já foi usada, arquive em vez de excluir. | `src/hooks/useCategorias.ts` |
-| … +519 linhas — lista completa em `context.json` | |
+| … +520 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3542,6 +3546,7 @@ _nenhum item encontrado_
 
 | Comentário | Arquivo |
 |---|---|
+| mora 3-4 níveis abaixo do componente; com o default 2 a regra acusava | `eslint.config.js` |
 | no-unused-vars abaixo: nao pode travar o Quality Gate numa PR de dependencia. | `eslint.config.js` |
 | Quality Gate nao pode ficar vermelho em toda PR. `^_` marca descarte intencional. | `eslint.config.js` |
 | __vitePreload e as libs de compressao. Sem regra propria esses modulos caem | `vite.config.ts` |
@@ -3841,5 +3846,4 @@ _nenhum item encontrado_
 | Ruido tecnico: nao e alteracao que o negocio precise ver. | `src/pages/pagamentos/trilhaFinanceira.ts` |
 | O SLAStatus e o unico com dado real no dominio (prazo de entrega do pedido). | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | * Monta o historico apenas com o que esta gravado: o follow-up do agendador na | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
-| Prazo de entrega: data_entrega so e preenchida quando o pedido chega (ver | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
-| … +167 linhas — lista completa em `context.json` | |
+| … +168 linhas — lista completa em `context.json` | |
