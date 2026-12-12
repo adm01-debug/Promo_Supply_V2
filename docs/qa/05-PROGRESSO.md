@@ -224,7 +224,11 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - `GuidedBuyingAssistant`, com o painel aberto, cobre o botao de Acoes Rapidas e o de Voltar ao Topo nos dois breakpoints (painel de 400 x `min(600px,100dvh-8rem)` ancorado em `right-4 md:right-6`): os nos ficam inacessiveis enquanto o painel esta aberto. E comportamento de overlay, nao regressao - mas se o negocio quiser os FABs sempre alcancaveis, o painel precisa de ancora propria (`src/features/layout/components/GuidedBuyingAssistant.tsx:47`).
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: os quatro botoes flutuantes (Acoes Rapidas, Voltar ao Topo, chat de fornecedor e assistente) passaram a carregar a classe `floating-fab` e caem com `body[data-fab-layer="hidden"] .floating-fab { display: none }` (`src/styles/utilities.css`). Quem ocupa a faixa inferior pede a supressao por `useSuppressFloatingFabs` (`src/lib/floating-fab-layer.ts`, com contador para duas camadas nao brigarem): a barra de selecao em `EnhancedBulkActionsBar` e o painel aberto do assistente. Prova em `enhancedBulkActionsA11y.test.tsx`: com selecao o atributo aparece, ao limpar some; sem o fix o teste falha (1 failed).
+
 - `EnhancedBulkActionsBar` no celular (etapa 243) fica na mesma faixa vertical dos FABs de Acoes Rapidas e do assistente (`bulkInner×quickBtn` e `bulkInner×ia`, 216-344 x 496-560 em 360x640): com selecao ativa, os FABs pintam por cima do canto direito da barra e podem cobrir o botao 'Acoes em Massa'. Nao e regressao (no main a barra tambem cobria os FABs, e cobria a nav), mas a solucao real e decisao do dono: esconder os FABs durante a selecao ou consolidar QuickActions + assistente num unico menu (alternativa ja registrada no plano, etapa 243) - subir `z-index` da barra foi descartado porque ela pinta acima dos `Dialog` (overlay tambem em `z-50`) e passaria por cima dos modais de previa.
+
+  Corrigido junto com o achado anterior pelo mesmo mecanismo (`useSuppressFloatingFabs(selectedCount > 0)`): enquanto houver selecao a barra ocupa a faixa e os FABs saem da tela, voltando ao desmarcar.
 
 - `SupplierChat.tsx:70` fabrica presenca de fornecedor com `online: index % 3 === 0` - mesmo padrao que a etapa 245 acabou
 

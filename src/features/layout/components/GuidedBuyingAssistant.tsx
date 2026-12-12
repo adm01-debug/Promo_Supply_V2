@@ -15,6 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useGuidedBuying } from '@/hooks/useGuidedBuying';
 import { cn } from '@/lib/utils';
+import { useSuppressFloatingFabs } from '@/lib/floating-fab-layer';
 import ReactMarkdown from 'react-markdown';
 
 export function GuidedBuyingAssistant() {
@@ -30,11 +31,14 @@ export function GuidedBuyingAssistant() {
     await sendMessage(text);
   };
 
+  // Painel aberto tambem cobre os outros FABs (QuickActions, BackToTop, SupplierChat).
+  useSuppressFloatingFabs(isOpen && !isMinimized);
+
   if (!isOpen) {
     return (
       <Button 
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-20 md:bottom-28 right-36 md:right-6 h-14 w-14 rounded-full shadow-2xl bg-gradient-to-br from-primary to-indigo-600 hover:scale-110 transition-all z-50 group"
+        className="floating-fab fixed bottom-20 md:bottom-28 right-36 md:right-6 h-14 w-14 rounded-full shadow-2xl bg-gradient-to-br from-primary to-indigo-600 hover:scale-110 transition-all z-50 group"
       >
         <Bot className="h-6 w-6 text-white group-hover:animate-bounce" />
         <span className="absolute -top-2 -right-2 bg-destructive text-white text-[10px] px-1.5 py-0.5 rounded-full border-2 border-white font-bold">IA</span>

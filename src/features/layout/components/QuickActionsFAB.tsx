@@ -115,7 +115,7 @@ export function QuickActionsFAB() {
   };
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-20 md:right-6 z-50">
+    <div className="floating-fab fixed bottom-20 md:bottom-6 right-20 md:right-6 z-50">
       <AnimatePresence>
         {isOpen && (
           <>

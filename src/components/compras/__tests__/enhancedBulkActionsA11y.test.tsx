@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { EnhancedBulkActionsBar } from "@/components/compras/EnhancedBulkActionsBar";
 import type { BulkItem } from "@/components/compras/BulkOperationsPreview";
@@ -52,5 +52,36 @@ describe("EnhancedBulkActionsBar - nome acess\u00edvel das a\u00e7\u00f5es", () 
     for (const botao of botoes) {
       expect(botao).toHaveAccessibleName();
     }
+  });
+});
+
+describe("EnhancedBulkActionsBar - cede a faixa inferior aos FABs", () => {
+  const props = {
+    entityType: "pedidos" as const,
+    totalCount: 1,
+    onSelectAll: vi.fn(),
+    onDeselectAll: vi.fn(),
+    onExecute: vi.fn(async () => true),
+    isAllSelected: false,
+    statusOptions: [],
+  };
+
+  afterEach(() => {
+    document.body.removeAttribute("data-fab-layer");
+  });
+
+  it("suprime os FABs enquanto ha selecao e devolve ao limpar", () => {
+    const { rerender } = render(
+      <EnhancedBulkActionsBar {...props} selectedItems={selectedItems} />,
+    );
+    expect(document.body.getAttribute("data-fab-layer")).toBe("hidden");
+
+    rerender(<EnhancedBulkActionsBar {...props} selectedItems={[]} />);
+    expect(document.body.hasAttribute("data-fab-layer")).toBe(false);
+  });
+
+  it("sem selecao nao toca na camada dos FABs", () => {
+    render(<EnhancedBulkActionsBar {...props} selectedItems={[]} />);
+    expect(document.body.hasAttribute("data-fab-layer")).toBe(false);
   });
 });
