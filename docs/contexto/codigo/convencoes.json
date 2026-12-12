@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(espelho-gifts): grava tenant_id na aplicacao do espelho (#1057)",
+   "fix(gifts): sincroniza com as tabelas reais do PIM (#1056)",
    "infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)",
    "feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)",
-   "feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)",
-   "chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)",
-   "chore(docs): regenera matriz edge-tabela com security-event (#1051)"
+   "feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)"
   ]
  },
  "pr_template": null,

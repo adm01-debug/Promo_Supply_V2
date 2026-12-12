@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `168d967574` · branch `main` · 2026-12-11 22:24 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2688746cd9` · branch `main` · 2026-12-12 00:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -841,7 +841,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `aplicar_espelho_singu_fornecedores` | organization_id e tenant_id sao obrigatorios | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql` |
 | `aplicar_espelho_singu_fornecedores` | p_lote precisa ser um array json | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql` |
 | `fornecedores_recusa_cadastro_manual` | Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo. | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql` |
-| `aplicar_espelho_gifts_produtos` | organization_id obrigatorio | `supabase/migrations/20261206300000_produtos_espelho_gifts.sql` |
 | `guard_pagamento_supply_so_pede` | Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `guard_pagamento_supply_so_pede` | % | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `guard_pagamento_supply_so_pede` | Parcela % já pedida ao Financeiro: só o Financeiro altera. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
@@ -865,6 +864,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `solicitar_pagamento_pedido` | Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `eventos_publicar` | chave_negocio_obrigatoria: % | `supabase/migrations/20261211160000_promo_eventos.sql` |
 | `eventos_reenviar_janela` | janela_invalida | `supabase/migrations/20261211160000_promo_eventos.sql` |
+| `aplicar_espelho_gifts_produtos` | organization_id obrigatorio | `supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql` |
+| `aplicar_espelho_gifts_produtos` | empresa % nao tem tenant vinculado | `supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql` |
 | `validate_pagamento_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `validate_pedido_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -2364,7 +2365,7 @@ _nenhum item encontrado_
 | `MAX_PAGINAS` | `20` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `PAGINA_GIFTS` | `500` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
 | `LOTE_ESCRITA` | `100` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
-| `MAX_PAGINAS` | `60` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
+| `MAX_PAGINAS` | `80` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
 | `LANG` | `"PT"` | `supabase/functions/spot-api/index.ts` |
 | `REQUEST_TIMEOUT_MS` | `120_000` | `supabase/functions/spot-api/index.ts` |
 | `UPSERT_BATCH` | `500` | `supabase/functions/spot-api/index.ts` |
@@ -2680,9 +2681,9 @@ _nenhum item encontrado_
 | `and s.created_at < now() - interval '24 hours'` | `supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261211160000_promo_eventos.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261211160000_promo_eventos.sql` |
+| `AND pp.sincronizado_em < now() - interval '1 minute';` | `supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql` |
 | `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| `DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| … +41 linhas — lista completa em `context.json` | |
+| … +42 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -3777,4 +3778,4 @@ _nenhum item encontrado_
 | hoje. Pedido sem previsao nao tem prazo a exibir. | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | pagina ja' baixada, entao escolher "Entregue" com 3 paginas mostrava apenas | `src/pages/pedidos/Pedidos.tsx` |
 | O pedido aberto por notificação não pode desaparecer por causa de um filtro | `src/pages/pedidos/Pedidos.tsx` |
-| … +155 linhas — lista completa em `context.json` | |
+| … +157 linhas — lista completa em `context.json` | |

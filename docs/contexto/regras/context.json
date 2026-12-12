@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "168d9675749611be5d50dba632f640f4202983ee",
+  "sha": "2688746cd95980ca42e654410bcbdf16c12c84e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-11 22:24 UTC",
-  "files_total": 2127,
-  "code_files": 1941,
-  "code_lines": 307009,
+  "generated_at": "2026-12-12 00:27 UTC",
+  "files_total": 2128,
+  "code_files": 1942,
+  "code_lines": 307358,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "a27ae989ec01e1b8",
+ "facts_hash": "29e0c1b0a97f10cf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 654,
-   ".sql": 614,
+   ".sql": 615,
    ".tsx": 591,
    ".mjs": 74,
    ".py": 5,
@@ -12801,7 +12801,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
-    "comment": "Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4.",
+    "comment": "Copia das tecnicas de personalizacao disponiveis por produto. Fonte: print_area_techniques + tabela_preco_gravacao_oficial do Promo Gifts V4.",
     "origin": "migration"
    },
    "evento_destinos": {
@@ -22584,12 +22584,13 @@
     "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_item jsonb; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR (v_item->>'codigo') IS NULL THEN CONTINUE; END IF; v_existia := EXISTS ( SELECT 1 FROM public.produtos WHERE organization_id = p_organization_id AND gifts_product_id = (v_item->>'gifts_product_id')::uuid ); INSERT INTO public.produtos ( organization_id, codigo, nome, desc …",
+    "body": "DECLARE v_item jsonb; v_tenant_id uuid; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; SELECT t.id INTO v_tenant_id FROM public.tenants t WHERE t.organization_id = p_organization_id ORDER BY t.created_at LIMIT 1; IF v_tenant_id IS NULL THEN RAISE EXCEPTION 'empresa % nao tem tenant vinculado', p_organization_id; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR (v_item->>'codigo') …",
     "raises": [
-     "organization_id obrigatorio"
+     "organization_id obrigatorio",
+     "empresa % nao tem tenant vinculado"
     ],
     "tables": [
      "SET",
@@ -22597,7 +22598,9 @@
      "jsonb_array_elements",
      "produto_personalizacoes",
      "produtos",
-     "v_produto_id"
+     "tenants",
+     "v_produto_id",
+     "v_tenant_id"
     ]
    },
    "ler_segredos_gifts": {
@@ -28600,6 +28603,7 @@
    "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
    "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
    "supabase/migrations/20261211160000_promo_eventos.sql",
+   "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
    "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
@@ -34458,6 +34462,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -35153,11 +35173,6 @@
     "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
    },
    {
-    "function": "aplicar_espelho_gifts_produtos",
-    "msg": "organization_id obrigatorio",
-    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
-   },
-   {
     "function": "guard_pagamento_supply_so_pede",
     "msg": "Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
@@ -35271,6 +35286,16 @@
     "function": "eventos_reenviar_janela",
     "msg": "janela_invalida",
     "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "function": "aplicar_espelho_gifts_produtos",
+    "msg": "organization_id obrigatorio",
+    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
+   },
+   {
+    "function": "aplicar_espelho_gifts_produtos",
+    "msg": "empresa % nao tem tenant vinculado",
+    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -35545,7 +35570,7 @@
    "column:workflow_dlq.status": "pendente = aguardando retry; descartada = alguem decidiu nao reprocessar (fica no historico).",
    "column:produtos.gifts_product_id": "products.id no Promo Gifts V4. Preenchido pela rotina de espelho; NULL = produto avulso criado no Supply.",
    "column:produtos.origem": "gifts = copia mantida pela rotina; manual = produto avulso criado no Supply.",
-   "table:produto_personalizacoes": "Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4.",
+   "table:produto_personalizacoes": "Copia das tecnicas de personalizacao disponiveis por produto. Fonte: print_area_techniques + tabela_preco_gravacao_oficial do Promo Gifts V4.",
    "column:pagamentos.gatilho": "RB-008: quando a parcela pode ser paga. entrada | triagem_aprovada (saldo do fabricado, DD-48) | recebimento_conferido (liso) | coleta_liberada (gravacao externa).",
    "column:pagamentos.idempotency_key": "RB-008: <pedido_id>:<parcela>. Preenchida = parcela ja pedida ao Finance; so o Finance (service_role) altera.",
    "table:fk_tenant_zero_movidas": "Trilha das linhas reatribuidas do tenant zero para o unico tenant real em 20261208200000. Leitura so por service_role; existe para permitir a reversao exata.",
@@ -41104,7 +41129,7 @@
   {
    "module": "supabase/functions",
    "files": 172,
-   "lines": 26021,
+   "lines": 26154,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -41298,8 +41323,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 496,
-   "lines": 52940,
+   "files": 497,
+   "lines": 53156,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51429,6 +51454,14 @@
     "text": "fornecedor sem razao social cai para o nome fantasia: o seletor nao pode"
    },
    {
+    "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "text": "Faixa de quantidade da tabela oficial: define preco unitario e prazo. */"
+   },
+   {
+    "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "text": "Faixas de quantidade (952 linhas): preco/prazo de referencia por tabela. */"
+   },
+   {
     "file": "supabase/functions/spot-proxy/index.ts",
     "text": "SECURITY: Explicit token validation required when verify_jwt=false"
    },
@@ -59588,7 +59621,7 @@
    {
     "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
     "name": "MAX_PAGINAS",
-    "value": "60"
+    "value": "80"
    },
    {
     "file": "supabase/functions/spot-api/index.ts",
@@ -69082,6 +69115,10 @@
    {
     "file": "supabase/migrations/20261211160000_promo_eventos.sql",
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   },
+   {
+    "file": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
+    "line": "AND pp.sincronizado_em < now() - interval '1 minute';"
    },
    {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
@@ -98118,12 +98155,13 @@
     "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_item jsonb; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR (v_item->>'codigo') IS NULL THEN CONTINUE; END IF; v_existia := EXISTS ( SELECT 1 FROM public.produtos WHERE organization_id = p_organization_id AND gifts_product_id = (v_item->>'gifts_product_id')::uuid ); INSERT INTO public.produtos ( organization_id, codigo, nome, desc …",
+    "body": "DECLARE v_item jsonb; v_tenant_id uuid; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; SELECT t.id INTO v_tenant_id FROM public.tenants t WHERE t.organization_id = p_organization_id ORDER BY t.created_at LIMIT 1; IF v_tenant_id IS NULL THEN RAISE EXCEPTION 'empresa % nao tem tenant vinculado', p_organization_id; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR (v_item->>'codigo') …",
     "raises": [
-     "organization_id obrigatorio"
+     "organization_id obrigatorio",
+     "empresa % nao tem tenant vinculado"
     ],
     "tables": [
      "SET",
@@ -98131,7 +98169,9 @@
      "jsonb_array_elements",
      "produto_personalizacoes",
      "produtos",
-     "v_produto_id"
+     "tenants",
+     "v_produto_id",
+     "v_tenant_id"
     ]
    },
    "ler_segredos_gifts": {
@@ -99530,11 +99570,6 @@
     "src": "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql"
    },
    {
-    "function": "aplicar_espelho_gifts_produtos",
-    "msg": "organization_id obrigatorio",
-    "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
-   },
-   {
     "function": "guard_pagamento_supply_so_pede",
     "msg": "Parcela % já pedida ao Financeiro não pode ser excluída pelo Supply.",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
@@ -99648,6 +99683,16 @@
     "function": "eventos_reenviar_janela",
     "msg": "janela_invalida",
     "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "function": "aplicar_espelho_gifts_produtos",
+    "msg": "organization_id obrigatorio",
+    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
+   },
+   {
+    "function": "aplicar_espelho_gifts_produtos",
+    "msg": "empresa % nao tem tenant vinculado",
+    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -110773,6 +110818,22 @@
     "objkind": "sequence",
     "roles": "service_role",
     "src": "supabase/migrations/20261211160000_promo_eventos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
    },
    {
     "kind": "revoke",
@@ -152752,7 +152813,7 @@
   },
   "supabase/functions/sincronizar-produtos-gifts/index.ts": {
    "path": "supabase/functions/sincronizar-produtos-gifts/index.ts",
-   "lines": 361,
+   "lines": 494,
    "tables": [
     {
      "table": "audit_logs",
@@ -152785,8 +152846,12 @@
     },
     {
      "name": "MAX_PAGINAS",
-     "value": "60"
+     "value": "80"
     }
+   ],
+   "rule_comments": [
+    "Faixa de quantidade da tabela oficial: define preco unitario e prazo. */",
+    "Faixas de quantidade (952 linhas): preco/prazo de referencia por tabela. */"
    ],
    "uses_service_role": true
   },
@@ -156226,7 +156291,7 @@
   },
   "supabase/migrations/20261206300000_produtos_espelho_gifts.sql": {
    "path": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
-   "lines": 346,
+   "lines": 348,
    "temporal": [
     "AND pp.sincronizado_em < now() - interval '1 minute';"
    ]
@@ -156429,6 +156494,13 @@
    "temporal": [
     "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,",
     "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   ]
+  },
+  "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql": {
+   "path": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
+   "lines": 214,
+   "temporal": [
+    "AND pp.sincronizado_em < now() - interval '1 minute';"
    ]
   },
   "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql": {
@@ -157209,10 +157281,31 @@
   }
  },
  "git": {
-  "sha": "168d9675749611be5d50dba632f640f4202983ee",
+  "sha": "2688746cd95980ca42e654410bcbdf16c12c84e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "2688746",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(espelho-gifts): grava tenant_id na aplicacao do espelho (#1057)",
+    "files": [
+     "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
+    ]
+   },
+   {
+    "sha": "776f781",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(gifts): sincroniza com as tabelas reais do PIM (#1056)",
+    "files": [
+     "docs/agentes/catalogo-e-fornecedores.md",
+     "supabase/functions/sincronizar-produtos-gifts/index.ts",
+     "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+     "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
+    ]
+   },
    {
     "sha": "168d967",
     "date": "2026-12-11",
@@ -157543,26 +157636,6 @@
     "files": [
      "docs/auditoria-revalidacao-2026-11-29.md"
     ]
-   },
-   {
-    "sha": "d0e20d0",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(security): limpa do baseline secdef as 23 assinaturas orfas e refaz a prova (#1027)",
-    "files": [
-     "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
-     "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
-    ]
-   },
-   {
-    "sha": "44f8e51",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "security(db): poe as 2 funcoes do alerta XBZ no baseline secdef e tira authenticated (#1025)",
-    "files": [
-     "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
-     "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -157595,6 +157668,22 @@
     3
    ],
    [
+    "docs/agentes/catalogo-e-fornecedores.md",
+    2
+   ],
+   [
+    "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    2
+   ],
+   [
+    "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
+    2
+   ],
+   [
+    "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
+    2
+   ],
+   [
     "src/integrations/supabase/types.ts",
     2
    ],
@@ -157619,12 +157708,8 @@
     2
    ],
    [
-    "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
-    2
-   ],
-   [
-    "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
-    2
+    "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
+    1
    ],
    [
     "supabase/migrations/20261211160000_promo_eventos.sql",
@@ -157632,18 +157717,6 @@
    ],
    [
     "AGENTS.md",
-    1
-   ],
-   [
-    "docs/agentes/catalogo-e-fornecedores.md",
-    1
-   ],
-   [
-    "supabase/functions/sincronizar-produtos-gifts/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
     1
    ]
   ]

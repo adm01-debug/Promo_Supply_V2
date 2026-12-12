@@ -1398,7 +1398,7 @@
    "nome": "sincronizar-produtos-gifts",
    "entrada": "supabase/functions/sincronizar-produtos-gifts/index.ts",
    "arquivos": 1,
-   "linhas": 361,
+   "linhas": 494,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

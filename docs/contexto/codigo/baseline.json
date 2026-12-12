@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "168d9675749611be5d50dba632f640f4202983ee",
+  "commit": "2688746cd95980ca42e654410bcbdf16c12c84e3",
   "branch": "main",
-  "data_commit": "2026-12-11T19:21:24-03:00",
+  "data_commit": "2026-12-11T20:16:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "2688746",
+    "data": "2026-12-11",
+    "assunto": "fix(espelho-gifts): grava tenant_id na aplicacao do espelho (#1057)"
+   },
+   {
+    "sha": "776f781",
+    "data": "2026-12-11",
+    "assunto": "fix(gifts): sincroniza com as tabelas reais do PIM (#1056)"
+   },
    {
     "sha": "168d967",
     "data": "2026-12-11",
@@ -121,23 +131,13 @@
     "sha": "400a074",
     "data": "2026-12-11",
     "assunto": "docs(auditoria): fecha 5 itens altos revalidados em producao (lote 2) (#1041)"
-   },
-   {
-    "sha": "15a4b3e",
-    "data": "2026-12-11",
-    "assunto": "docs(auditoria): registra revalidacao em lote e fecha os itens ja implementados na main (#1039)"
-   },
-   {
-    "sha": "0b7d76c",
-    "data": "2026-12-11",
-    "assunto": "feat(auth): registra login e logout em security_logs via edge security-event (#1040)"
    }
   ],
-  "arquivos_mudados_7d": 704,
+  "arquivos_mudados_7d": 705,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 466
+    "mudancas": 464
    },
    {
     "pasta": "src/components/ui",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "pasta": "src/pages/catalogo-xbz",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "pasta": "src/pages/historico",
@@ -188,18 +188,18 @@
     "mudancas": 43
    },
    {
-    "pasta": "src/pages/cotacao",
-    "mudancas": 36
+    "pasta": "src/pages/catalogo-spot",
+    "mudancas": 35
    },
    {
-    "pasta": "src/pages/catalogo-spot",
+    "pasta": "src/pages/cotacao",
     "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
@@ -222,11 +222,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/cotacao/Cotacao.tsx",
-    "mudancas": 12
+    "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "mudancas": 11
    },
    {
-    "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 11
    },
    {
@@ -274,10 +274,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/_shared/xbz_client.ts",
     "mudancas": 8
    },
@@ -296,12 +292,16 @@
    {
     "arquivo": "src/pages/contratos/Contratos.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 305
+    "commits": 303
    },
    {
     "autor": "github-actions[bot]",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2126,
+  "arquivos_total": 2127,
   "arquivos_codigo": 1326,
-  "linhas_codigo": 244124,
+  "linhas_codigo": 244257,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -334,7 +334,7 @@
   "hooks": 109,
   "edge_functions": 47,
   "tabelas": 153,
-  "migrations": 496,
+  "migrations": 497,
   "cron_jobs": 93,
   "testes": 550,
   "workflows": 16,
@@ -504,7 +504,7 @@
   },
   "supabase/functions": {
    "arquivos": 172,
-   "linhas": 26021
+   "linhas": 26154
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `168d967574` · branch `main` · 2026-12-11 22:24 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2688746cd9` · branch `main` · 2026-12-12 00:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -96,7 +96,7 @@
 | `penalty_escalation_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `produto_fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `produto_personalizacoes` | Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4. | 25 colunas | migration |
+| `produto_personalizacoes` | Copia das tecnicas de personalizacao disponiveis por produto. Fonte: print_area_techniques + tabela_preco_gravacao_oficial do Promo Gifts V4. | 25 colunas | migration |
 | `produtos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `punchout_catalogs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |

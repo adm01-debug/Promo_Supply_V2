@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `168d9675749611be5d50dba632f640f4202983ee` (2026-12-11T19:21:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2688746cd95980ca42e654410bcbdf16c12c84e3` (2026-12-11T20:16:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1246), SQL (614), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1246), SQL (615), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2126 |
+| arquivos_total | 2127 |
 | arquivos_codigo | 1326 |
-| linhas_codigo | 244124 |
+| linhas_codigo | 244257 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 109 |
 | edge_functions | 47 |
 | tabelas | 153 |
-| migrations | 496 |
+| migrations | 497 |
 | cron_jobs | 93 |
 | testes | 550 |
 | workflows | 16 |
@@ -354,14 +354,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (59)
+- AGENTS.md (58)
 - docs/auditoria-revalidacao-2026-11-29.md (19)
 - src/pages/admin/alertRunbooks.ts (15)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/pendencias/_indice.md (12)
 - src/integrations/supabase/types.ts (12)
-- src/pages/cotacao/Cotacao.tsx (12)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (11)
+- src/pages/cotacao/Cotacao.tsx (11)
 - bun.lock (10)
 - package.json (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
@@ -441,6 +441,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `2688746` fix(espelho-gifts): grava tenant_id na aplicacao do espelho (#1057)
+- 2026-12-11 `776f781` fix(gifts): sincroniza com as tabelas reais do PIM (#1056)
 - 2026-12-11 `168d967` infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)
 - 2026-12-11 `499c406` feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)
 - 2026-12-11 `71762eb` feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)
@@ -454,8 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `8f4bb6e` chore(deps): bump the producao-minor-patch group across 1 directory with 37 updates (#1045)
 - 2026-12-11 `574f161` feat(devolucoes): fotos do defeito por item (coluna fotos nunca usada) (#1047)
 - 2026-12-11 `886c35b` fix(aud): fecha etapa-092 (concluida ja deixou de prender orcamento, migration anterior) (#1044)
-- 2026-12-11 `9dcb281` fix(aud): fecha etapas 087/090/091 (travas de orcamento e OC ja corrigidas em migrations anteriores) (#1043)
-- 2026-12-11 `5d7cf2a` feat(compras): Disparar RFQ cria o evento de verdade via wizard pre-preenchido (#1032)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
