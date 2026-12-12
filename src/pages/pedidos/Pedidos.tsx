@@ -291,10 +291,11 @@ const Pedidos = () => {
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <div className="md:col-span-2 relative group">
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Busca Global</Label>
+                <Label htmlFor="pedidos-busca" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Busca Global</Label>
                 <div className="relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600 group-focus-within:text-violet-400 transition-colors" />
                   <Input 
+                    id="pedidos-busca"
                     placeholder="Buscar por ID ou fornecedor..." 
                     value={search} 
                     onChange={(e) => setSearch(e.target.value)} 
@@ -304,9 +305,9 @@ const Pedidos = () => {
               </div>
               
               <div>
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Status do Pedido</Label>
+                <Label htmlFor="pedidos-status" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Status do Pedido</Label>
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
-                  <SelectTrigger className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
+                  <SelectTrigger id="pedidos-status" className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
                     <div className="flex items-center gap-2">
                       <Filter className="w-4 h-4 text-violet-400" />
                       <SelectValue placeholder="Todos os Status" />
@@ -322,9 +323,9 @@ const Pedidos = () => {
               </div>
 
               <div>
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Entidade Fornecedora</Label>
+                <Label htmlFor="pedidos-fornecedor" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Entidade Fornecedora</Label>
                 <Select value={fornecedorFilter} onValueChange={setFornecedorFilter}>
-                  <SelectTrigger className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
+                  <SelectTrigger id="pedidos-fornecedor" className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
                     <div className="flex items-center gap-2">
                       <Building2 className="w-4 h-4 text-violet-400" />
                       <SelectValue placeholder="Todos os Fornecedores" />
@@ -376,6 +377,15 @@ const Pedidos = () => {
                             transition={{ delay: index * 0.03 }}
                             className="group border-white/5 hover:bg-white/[0.02] transition-all cursor-pointer relative"
                             onClick={() => handleViewDetails(pedido)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                handleViewDetails(pedido);
+                              }
+                            }}
+                            tabIndex={0}
+                            role="button"
+                            aria-label={`Ver detalhes do pedido ${pedido.numero}`}
                           >
                             <TableCell className="pl-6" onClick={(e) => e.stopPropagation()}>
                               <Checkbox checked={selectedIds.includes(pedido.id)} onCheckedChange={() => handleSelectOne(pedido.id)} className="border-white/20" />
@@ -423,7 +433,7 @@ const Pedidos = () => {
                               </span>
                             </TableCell>
                             <TableCell className="pr-6">
-                              <div className="flex justify-end opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all">
+                              <div className="flex justify-end">
                                 <Button
                                   aria-label={`Ver pedido ${pedido.numero}`}
                                   variant="ghost"

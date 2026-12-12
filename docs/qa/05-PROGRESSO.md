@@ -48,6 +48,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - Gate `jsx-a11y/label-has-associated-control` ligado em `warn` na etapa 239 acusa 171 rotulos sem controle associado em 44 arquivos fora das 3 partes do achado UX-06 (`NovaSolicitacaoModal.tsx`, `FiltrosAvancados.tsx`, `KPITargetsConfig.tsx`, `DigitalSignature.tsx`, `PenaltyEscalationConfigPanel.tsx`, `AdvancedAccessibility.tsx` e mais 38). Sao avisos, nao erro de build - e a lista a zerar antes de promover a regra para `error`.
 
+  Corrigido parcialmente em `copilot/fix-achados-funcionais-261212-0915`: os 3 rotulos de `/pedidos` apontados pelo lint (`Busca Global`, `Status do Pedido`, `Entidade Fornecedora`) agora tem `htmlFor` e os controles tem `id` (`pedidos-busca`, `pedidos-status`, `pedidos-fornecedor`); o arquivo saiu de 3 warnings para 0. Os outros 43 arquivos seguem pendentes.
+
 - `src/components/compras/ContractModal.tsx:301` - o `DialogContent` passa `aria-describedby="dialog-desc"` e nenhum `DialogDescription`/`id="dialog-desc"` existe no arquivo: referencia orfa. Medido no repo inteiro: 39 arquivos com esse `aria-describedby` e o `id` so existe em `src/pages/admin/PunchOutCatalogs.tsx:229` - 38 referencias sem destino.
 
   Corrigido em `copilot/fix-achados-funcionais-261212-0915`: `DialogDescription id="dialog-desc"` (sr-only) no `ContractModal`; o mock de `@/components/ui/dialog` dos testes que montam o modal ganhou `DialogDescription`, senao a renderizacao quebrava.
@@ -70,6 +72,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - `src/pages/pedidos/Pedidos.tsx:330` - o botao de acoes da linha de /pedidos (tres pontos) e decorativo: so aparece no hover (`opacity-0 group-hover:opacity-100`) e nao tem `onClick` nem menu; recebeu nome acessivel na etapa 230, mas clicar nele nao faz nada.
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: o botao de acoes da linha perdeu o `opacity-0 group-hover:opacity-100` e fica sempre visivel (o `group-focus-within` ja existia, entao quem chega por teclado nunca teve o botao escondido - o problema era so o ponteiro). O nome acessivel `Ver pedido <numero>` ja existia.
+
 - `src/components/compras/SolicitacaoCard.tsx:339-362` - quando `actions.primary` nao tem `href`, o `<Button asChild={false}>` renderiza um `<button>` (linha 355) dentro do proprio `<button>`: HTML invalido (button dentro de button) e o interno tambem nao tem handler.
 
 
@@ -83,6 +87,8 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 
 - `src/pages/pedidos/Pedidos.tsx:275-282` - a `motion.tr` segue com `onClick` e sem `role`/`tabIndex`: e o caminho de mouse. Quem usa teclado chega pelo botao da ultima celula (etapa 233), mas o scanner de clicaveis do plano continua contando essa linha - e as demais listadas para as partes 2/4 a 4/4 do mesmo achado.
+
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: a `motion.tr` ganhou `tabIndex={0}`, `role="button"`, `aria-label="Ver detalhes do pedido <numero>"` e `onKeyDown` de Enter/Espaco, o mesmo padrao ja usado no `PedidoMobileCard` (`:147-148`), que era o unico caminho de teclado no fluxo. Prova por mutacao em `pedidosA11y.test.tsx`: com a linha sem `tabIndex`/`role` o teste novo falha (`Unable to find role="button"`); com a correcao, 4 passed.
 
 
 
