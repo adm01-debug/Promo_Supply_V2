@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button';
 import { SwipeableListItem, type SwipeAction } from '@/components/mobile/SwipeableListItem';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
+import { buildZappConversaUrl } from '@/lib/zappWeb';
 
 interface FornecedorCardData {
   id: string;
@@ -78,6 +79,14 @@ export function FornecedorMobileCard({
 }: FornecedorMobileCardProps) {
   const isMobile = useIsMobile();
   const tipoConfig = getTipoConfig(fornecedor.tipo);
+
+  // O WhatsApp do fornecedor abre no Zapp (atendimento da empresa), nao no
+  // WhatsApp pessoal de quem clicou. `null` quando o numero cadastrado nao e um
+  // telefone brasileiro completo: ai o botao nem aparece.
+  const zappUrl = buildZappConversaUrl(fornecedor.whatsapp, { ref: fornecedor.id });
+  const abrirConversaNoZapp = () => {
+    if (zappUrl) window.open(zappUrl, '_blank', 'noopener,noreferrer');
+  };
 
   const leftActions: SwipeAction[] = [];
   const rightActions: SwipeAction[] = [];
@@ -212,12 +221,12 @@ export function FornecedorMobileCard({
                     <Phone className="w-4 h-4 text-muted-foreground" />
                   </Button>
                 )}
-                {fornecedor.whatsapp && (
+                {zappUrl && (
                   <Button 
                     variant="ghost" 
                     size="icon" 
                     className="h-9 w-9 rounded-lg hover:bg-success/10"
-                    onClick={() => window.open(`https://wa.me/55${fornecedor.whatsapp.replace(/\D/g, '')}`)}
+                    onClick={abrirConversaNoZapp}
                   >
                     <MessageCircle className="w-4 h-4 text-success" />
                   </Button>
@@ -253,13 +262,13 @@ export function FornecedorMobileCard({
                   </Button>
                 </motion.div>
               )}
-              {fornecedor.whatsapp && (
+              {zappUrl && (
                 <motion.div className="flex-1" whileTap={{ scale: 0.95 }}>
                   <Button 
                     variant="outline" 
                     size="sm" 
                     className="w-full h-10 font-medium gap-2 border-emerald-500/30 text-success dark:text-success hover:bg-success/10"
-                    onClick={() => window.open(`https://wa.me/55${fornecedor.whatsapp.replace(/\D/g, '')}`)}
+                    onClick={abrirConversaNoZapp}
                   >
                     <MessageCircle className="w-4 h-4" />
                     WhatsApp
