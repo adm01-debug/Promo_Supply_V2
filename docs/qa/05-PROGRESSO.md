@@ -1647,3 +1647,36 @@ associacao `label[for]` -> `id` na arvore de acessibilidade do jsdom.
 `src/pages/pedidos/Pedidos.tsx` ja tinha `sortField` e `sortDirection` (linhas 59-60), o `useMemo` que ordena os dois campos (`data_emissao` e `valor_total`) e o icone `ArrowUpDown` importado — mas **nada na tela chamava `setSortField`/`setSortDirection`**: as colunas eram texto fixo e o usuario so via a ordem padrao (data de emissao decrescente). O codigo de ordenacao estava pronto e sem entrada.
 
 Correcao: os cabecalhos "Referencia" e "Volume Total" viraram botao que alterna a direcao (segundo clique inverte) e mostra o `ChevronDown` girado quando ascendente; a coluna ativa recebe `aria-sort` (`ascending`/`descending`, `none` nas outras) para leitor de tela. Teste novo em `src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx` cobre a ordem inicial, a troca de coluna, a inversao e o `aria-sort`. Verificado com `npm run typecheck` (exit 0), 56 testes de pedidos e `eslint` sem erro novo.
+
+## Historico de compras: filtros e comparacao de periodo (12/12/2026)
+
+O componente carregava quatro estados sem nenhum controle na tela: `statusFilter`, `periodPreset` +
+`applyPeriodPreset` (funcao sem chamador), `comparisonEnabled`/`comparisonPeriod` e `showAdvancedFilters`.
+O filtro de status ja existia no predicado de `filteredPurchaseRecords`, entao era um filtro que nao podia
+ser ligado; os imports `TrendingUp`/`TrendingDown`/`SlidersHorizontal`/`Target`/`CheckCircle2`/`COLORS`
+estavam sem uso desde o mesmo trabalho inacabado.
+
+O que passou a existir na barra de filtros:
+
+- **Status** (`Filtrar por status`): pendente / enviado / entregue / devolvido, ligado ao `statusFilter`.
+- **Periodo** (`Filtrar por periodo`): todo o periodo / 7d / 30d / 90d / este mes / mes passado, chamando
+  `applyPeriodPreset` (que antes nao tinha chamador).
+- **Comparacao** (`Comparar com`): sem comparacao / periodo anterior / mesmo periodo do ano passado.
+  `comparisonRange` monta a janela: periodo anterior = mesmo numero de dias imediatamente antes de
+  `dateRange.from`; ano passado = `subYears` nas duas pontas. Sem data escolhida nao ha janela.
+- KPIs **Pedidos**, **Total Investido** e **Desconto Medio** ganharam a variacao percentual contra a janela
+  (`variacao()` devolve `null` quando a base anterior e zero, para nao mostrar `Infinity%`), com cor de
+  leitura de negocio: gasto para cima em vermelho, desconto para cima em verde.
+- Rodape da barra informa a janela usada e que a comparacao aplica os mesmos filtros de busca, categoria e
+  status.
+
+O predicado de filtro foi extraido para `passaNosFiltros(record, janela?)` (em `useCallback`) e passou a
+servir a lista da tela e a janela de comparacao. Antes, duplicar a regra faria a comparacao divergir do que
+esta na tela. Todos os `useMemo` apontam para o mesmo predicado (sem aviso de `exhaustive-deps`).
+`showAdvancedFilters` foi removido: categoria, status e data ja ficam sempre visiveis na barra, entao o
+estado nao tinha o que revelar.
+
+Verificacao: `npx tsc --noEmit -p tsconfig.app.json` exit 0; `npx eslint` no arquivo -> 0 erros e 0 avisos
+novos; `npx vitest run src/pages/historico` -> 7 arquivos / 26 testes passed, incluindo
+`HistoricoCompras.comparacao.test.tsx` (3 casos: sem comparacao nao mostra variacao, comparacao sem periodo
+nao tem janela, periodo de 30d + periodo anterior mostra `0.0% vs comparacao` e `200.0% vs` no investido).
