@@ -166,7 +166,7 @@
    "nome": "ai-negotiation",
    "entrada": "supabase/functions/ai-negotiation/index.ts",
    "arquivos": 1,
-   "linhas": 156,
+   "linhas": 157,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

@@ -2583,6 +2583,7 @@
     "useSolicitacoesKPIs",
     "useSortable",
     "useState",
+    "useSuppressFloatingFabs",
     "useSwipeGesture",
     "useTransform",
     "useUndoStore",
@@ -2614,6 +2615,7 @@
     "useRealtimeSubscription",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
+    "useSuppressFloatingFabs",
     "useSwipeGesture",
     "useUndoStore",
     "useUnsavedChangesWarning",
@@ -2660,7 +2662,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,

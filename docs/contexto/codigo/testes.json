@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 560,
+ "total": 561,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 539
+  "unit": 540
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 425
+   "arquivos": 426
   },
   {
    "padrao": "outro",
@@ -508,7 +508,7 @@
   {
    "arquivo": "src/components/compras/__tests__/contractFornecedorId.test.tsx",
    "tipo": "contrato",
-   "linhas": 233,
+   "linhas": 243,
    "testa": [
     "src/components/compras/ContractModal.tsx",
     "src/lib/feedbackToast.ts"
@@ -528,7 +528,7 @@
   {
    "arquivo": "src/components/compras/__tests__/contratoCamposRotulos.test.tsx",
    "tipo": "unit",
-   "linhas": 123,
+   "linhas": 124,
    "testa": [
     "src/components/compras/ContractModal.tsx"
    ],
@@ -607,6 +607,13 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/compras/__tests__/dialogDescricaoOrfa.test.ts",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/compras/__tests__/digitalSignatureCrud.test.tsx",
    "tipo": "unit",
    "linhas": 194,
@@ -636,12 +643,12 @@
   {
    "arquivo": "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
    "tipo": "unit",
-   "linhas": 57,
+   "linhas": 88,
    "testa": [
     "src/components/compras/BulkOperationsPreview.tsx",
     "src/components/compras/EnhancedBulkActionsBar.tsx"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/components/compras/__tests__/followUpReal.test.tsx",
@@ -676,12 +683,12 @@
   {
    "arquivo": "src/components/compras/__tests__/fornecedorModalCategorias.test.tsx",
    "tipo": "unit",
-   "linhas": 89,
+   "linhas": 115,
    "testa": [
     "src/components/compras/FornecedorModal.tsx",
     "src/types/legacyTypes.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/components/compras/__tests__/fornecedorModalRamos.test.tsx",
@@ -1218,12 +1225,12 @@
   {
    "arquivo": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
    "tipo": "unit",
-   "linhas": 56,
+   "linhas": 73,
    "testa": [
     "src/components/pedidos/PedidoMobileCard.tsx",
     "src/features/pedidos/index.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
@@ -3959,11 +3966,11 @@
   {
    "arquivo": "src/pages/pedidos/__tests__/pedidosA11y.test.tsx",
    "tipo": "unit",
-   "linhas": 82,
+   "linhas": 92,
    "testa": [
     "src/pages/pedidos/Pedidos.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
@@ -5501,7 +5508,8 @@
    "src/hooks/useSupplierQualification.ts",
    "src/hooks/useSupplierSlaConfig.ts",
    "src/hooks/useTourPreferences.ts",
-   "src/hooks/useUnsavedChangesWarning.ts"
+   "src/hooks/useUnsavedChangesWarning.ts",
+   "src/lib/floating-fab-layer.ts"
   ],
   "edges": [
    "ai-demand-prediction",

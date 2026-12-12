@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d18658a7fa` · branch `main` · 2026-12-12 08:43 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f55a41b9c3` · branch `main` · 2026-12-12 09:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1788,6 +1788,10 @@ _nenhum item encontrado_
   ```
   const { soundEnabled, hapticEnabled, volume } = useFeedbackPreferences.getState(); /* Haptic feedback */ if (hapticEnabled && 'vibrate' in navigator) { navigator.vibrate(hapticPatterns[type]); } /* Sound feedback */ if (soundEnabled) { try { const audioContext = getAudioContext(); if (!audioContext) return; const config = soundConfigs[type]; const oscillator = audioContext.createOscillator(); const gainNode = audioContext.createGain(); oscillator.type = config.type; oscillator.frequency.setValue …
   ```
+- **aplicar()** — `src/lib/floating-fab-layer.ts`
+  ```
+  if (typeof document === "undefined") return; if (supressores > 0) document.body.setAttribute(ATTR, "hidden"); else document.body.removeAttribute(ATTR);
+  ```
 - **calculateDimensions(originalWidth: number, originalHeight: number, maxWidth: number, maxHeight: number)** — `src/lib/imageCompression.ts`
   ```
   width: number; height: number
@@ -2221,6 +2225,7 @@ _nenhum item encontrado_
 | `MAX_FOTOS_POR_ITEM` | `6` | `src/lib/devolucaoFotos.ts` |
 | `TAMANHO_MAXIMO_FOTO_BYTES` | `8 * 1024 * 1024` | `src/lib/devolucaoFotos.ts` |
 | `BOM` | `'\uFEFF'` | `src/lib/exportData.ts` |
+| `ATTR` | `"data-fab-layer"` | `src/lib/floating-fab-layer.ts` |
 | `MENSAGEM_EDGE_PADRAO` | `'Não foi possível concluir a operação.'` | `src/lib/invokeEdge.ts` |
 | `JANELA_ANALITICA_MESES` | `12` | `src/lib/janelaAnalitica.ts` |
 | `HORAS_ATENCAO_POR_IDADE` | `48` | `src/lib/kanbanSla.ts` |
@@ -2958,7 +2963,7 @@ _nenhum item encontrado_
 | Nao foi possivel reprocessar as solicitacoes sem aprovador | `src/components/compras/DynamicApprovalMatrix.tsx` |
 | Preencha todos os campos obrigatórios | `src/components/compras/DynamicApprovalMatrix.tsx` |
 |              data-testid= | `src/components/compras/ExecutiveDashboard.tsx` |
-| Não foi possível salvar o fornecedor. Tente novamente. | `src/components/compras/FornecedorModal.tsx` |
+|  className= | `src/components/compras/FornecedorModal.tsx` |
 | A entrega é registrada na tela de Recebimento, com a conferência da mercadoria. | `src/components/compras/KanbanBoard.tsx` |
 | ; import { Badge } from  | `src/components/compras/KpiSeriesPanel.tsx` |
 | A interpretação do texto não retornou campos preenchíveis | `src/components/compras/NovaSolicitacaoModal.tsx` |
@@ -3149,7 +3154,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 
-## K. Testes como especificação (5474 testes em 488 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5485 testes em 489 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3332,6 +3337,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/digitalSignatureCrud.test.tsx` | 9 | DigitalSignature - cancelar, reenviar e vincular contrato · cancela a solicitacao pendente gravando status rejected so se ainda pendente · avisa quando a solicitacao ja nao esta pendente em vez de dizer que cancelou · reenviar renova o prazo, reabre a expirada e nao afirma envio de e-mail … |
 | `src/components/compras/__tests__/digitalSignaturePersistida.test.tsx` | 9 | DigitalSignature ? persistencia real · nao afirma validade juridica em lugar nenhum da tela · explica que a solicitacao e a assinatura ficam gravadas no sistema · nao exibe contagem de pendencias no botao do header … |
 | `src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts` | 9 | montarSnapshotDeStatus · change-status com destino escolhido guarda o status anterior · change-status sem destino nao gera snapshot (nada mudou) · as cinco acoes de atalho tambem passam a ter desfazer … |
+| `src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx` | 9 | PedidoMobileCard - mesmo vocabulario de prazo da lista do desktop · prazo vencido le ATRASADO, como a coluna Saude do SLA do desktop · prazo de hoje le CRITICO e sem previsao le SEM PRAZO · PedidoMobileCard - cartao acessivel pelo teclado (etapa 235) … |
 | `src/features/auth/__tests__/activeSession.test.ts` | 9 | registerActiveSession (QA 038) · grava o token curto que o trigger sanitize_session_token nao trunca e guarda o id · atualiza a linha existente em vez de criar outra sessao · cria linha nova quando a guardada nao pertence mais ao usuario … |
 | `src/features/auth/__tests__/useAuth.mfa.test.tsx` | 9 | useAuth: segundo fator no login · usuario sem fator entra normalmente (nada de passo extra) · usuario com fator verificado nao conclui o login sem o codigo · codigo errado mantem a sessao retida: revalidar com aal1 nao libera o app … |
 | `src/features/documentos/__tests__/nomeArquivoFiscal.test.ts` | 9 | higienizarNomeArquivoFiscal · troca tudo que a edge recusaria por underscore · nao deixa travessia sobreviver ao nome · nunca devolve nome vazio nem iniciado por ponto … |
@@ -3381,6 +3387,8 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/bonificacaoRevogar.test.tsx` | 7 | SupplierBonificationsPanel — revogar e reativar · bonificacao ativa oferece Revogar · revogar pede confirmacao antes de gravar · confirmar desliga is_active da linha certa, sem apagar o registro … |
 | `src/components/compras/__tests__/cotacaoManualEdicao.test.tsx` | 7 | CotacaoManualModal em modo edicao · sem cotacao o titulo e de cotacao nova e o formulario vem vazio · com cotacao preenche o formulario e devolve os campos editados · condicao de texto livre fora da lista e preservada em vez de virar  … |
 | `src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx` | 7 | CotacaoManualModal trata a quantidade ofertada contra a pedida · oferta parcial nao e erro: salva a quantidade cotada e avisa na tela · acima do pedido sem justificativa nao salva e diz o porque · acima do pedido com justificativa nas observacoes salva a quantidade cotada … |
+| `src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx` | 7 | EnhancedBulkActionsBar - nome acess\u00edvel das a\u00e7\u00f5es · nomeia o gatilho s\u00f3-\u00edcone do menu de a\u00e7\u00f5es da sele\u00e7\u00e3o · nomeia o gatilho s\u00f3-\u00edcone que expande e recolhe a pr\u00e9via · n\u00e3o deixa nenhum bot\u00e3o da barra sem nome acess\u00edvel … |
+| `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 7 | FornecedorModal — categorias atendidas · falha ao salvar expõe mensagem viva e mantém o modal aberto · o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar · sem a prop  … |
 | `src/components/compras/executive/__tests__/KraljicMatrix.test.tsx` | 7 | Matriz de Kraljic sem dados fixos · sem linhas no banco mostra estado vazio e nenhuma categoria inventada · admin ve o CTA de cadastro; quem nao escreve so ve a orientacao · mostra a categoria real no quadrante do banco … |
 | `src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx` | 7 | PagamentoMobileCard — teclado (UX-05 / etapa 233) · com onView, o cartao e um botao focavel e rotulado · Enter abre o pagamento · Espaco abre o pagamento (e nao rola a pagina) … |
 | `src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts` | 7 | QA-084/124 — abatimento por crédito confere linhas afetadas · o UPDATE do credito pede .select( · o UPDATE do pagamento pede .select( · 0 linhas no pagamento cai no MESMO caminho de estorno do credito … |
@@ -3413,7 +3421,6 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/solicitacaoCardBotoesDestino.test.tsx` | 6 | SolicitacaoCard - todo botao de acao leva a um destino · ENTREGUE: View Details e um link para /pedidos com a solicitacao · FORNECEDOR_SELECIONADO: View abre a cotacao da solicitacao · AGUARDANDO_PAGAMENTO: View abre a cotacao da solicitacao … |
 | `src/components/fornecedores/__tests__/CategoriasDialog.test.tsx` | 6 | CategoriasDialog · cria categoria pelo formulario e limpa o campo · renomeia pela linha (Enter grava) · arquivada aparece marcada e o botao oferece reativar; ativa oferece arquivar … |
 | `src/components/molecules/__tests__/EliteFormField.test.tsx` | 6 | EliteFormField · renderiza label associado ao input · mostra a descricao quando nao ha erro · mostra o erro e esconde a descricao … |
-| `src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx` | 6 | PedidoMobileCard - cartao acessivel pelo teclado (etapa 235) · o cartao expoe papel de botao, nome e entra na tabulacao · Enter abre os detalhes · espaco abre os detalhes … |
 | `src/components/ui/indicators/__tests__/ProgressStatus.test.tsx` | 6 | ProgressStatus · mostra a porcentagem inteira de uma fracao normal · total zero nao vira NaN% · total zero com current maior tambem nao vira Infinity% … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx` | 6 | usePedidos - exclusao so em pedido pendente ou cancelado · bulkDelete manda o filtro de status junto com os ids · bulkDelete sem nenhuma linha removida falha e explica o motivo · bulkDelete parcial avisa quantos ficaram de fora e nao comemora … |
 | `src/hooks/__tests__/useCategorias.test.tsx` | 6 | useCategorias · cria categoria com tenant e organizacao e recusa nome repetido · renomeia e arquiva/reativa pelo UPDATE · avisa falta de permissao quando a RLS devolve 0 linhas no UPDATE … |
@@ -3450,10 +3457,8 @@ _nenhum item encontrado_
 | `src/components/auditoria/__tests__/auditIntegrityPanel.test.tsx` | 5 | AuditIntegrityPanel · nao mostra veredito antes de o administrador verificar · mostra cadeia integra com a contagem devolvida pelo banco · aponta o registro divergente quando a cadeia foi adulterada … |
 | `src/components/compras/__tests__/contratoAbasItensDocs.test.tsx` | 5 | ContractDetailsModal - abas Itens e Docs (etapa 292) · todo gatilho de aba tem um conteudo correspondente · lista os itens do contrato e as ordens de compra vinculadas · lista os documentos e expoe o input de anexo … |
 | `src/components/compras/__tests__/contratoCamposRotulos.test.tsx` | 5 | ContractModal - nome acessivel dos campos (etapa 239) · associa os 3 rotulos de select ao gatilho certo · associa as duas janelas de data ao botao que as abre · todo label[for] do modal aponta para um elemento existente … |
-| `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 5 | FornecedorModal — categorias atendidas · sem a prop  · mostra as categorias ja vinculadas marcadas e entrega a selecao editada ao salvar · enquanto os vinculos carregam, as categorias ficam desabilitadas … |
 | `src/components/compras/__tests__/personalizacaoNoCatalogo.test.tsx` | 5 | Step2Specifications - personalizacao vem do PIM · sem produto escolhido nao lista personalizacao · escolher o produto do PIM mostra as opcoes com preco por faixa · editar o nome manualmente depois de escolher no catalogo limpa o vinculo PIM … |
-| `src/components/compras/__tests__/rascunhoSolicitacao.test.ts` | 5 | NovaSolicitacaoModal - rascunho protegido · pede confirmacao antes de fechar com rascunho preenchido · avisa o navegador na navegacao fora com rascunho · oferece descartar o rascunho explicitamente … |
-| … +188 linhas — lista completa em `context.json` | | |
+| … +189 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3517,6 +3522,7 @@ _nenhum item encontrado_
 | Solicitacoes que entraram na fila de aprovacao sem regra (regra criada depois, | `src/components/compras/DynamicApprovalMatrix.tsx` |
 | ou regra gravada por SQL sem `user_id`) ficam sem etapa e ninguem aprova. | `src/components/compras/DynamicApprovalMatrix.tsx` |
 | checagem a regra nascia com aprovador em branco e o insert em | `src/components/compras/DynamicApprovalMatrix.tsx` |
+| O `required` do HTML bloqueia o submit antes do estado; aqui ele marca o | `src/components/compras/FornecedorModal.tsx` |
 | * Status (de UI) cujas colunas apenas exibem cards: arrastar para elas não grava nada. | `src/components/compras/KanbanBoard.tsx` |
 | * A solicitacao ja foi gravada e isso continua verdade: o aviso fala apenas dos | `src/components/compras/NovaSolicitacaoModal.tsx` |
 | Anexo que nao sobe nao pode passar em silencio: antes o erro ia so para o | `src/components/compras/NovaSolicitacaoModal.tsx` |
@@ -3798,5 +3804,4 @@ _nenhum item encontrado_
 | usePedidos.updateStatus). Ate la, o prazo util e data_previsao comparada com | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | hoje. Pedido sem previsao nao tem prazo a exibir. | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | pagina ja' baixada, entao escolher "Entregue" com 3 paginas mostrava apenas | `src/pages/pedidos/Pedidos.tsx` |
-| O pedido aberto por notificação não pode desaparecer por causa de um filtro | `src/pages/pedidos/Pedidos.tsx` |
-| … +163 linhas — lista completa em `context.json` | |
+| … +164 linhas — lista completa em `context.json` | |

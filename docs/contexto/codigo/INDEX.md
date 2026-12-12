@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d18658a7fa4522bfdba2dab28b8c1fe4b1bb1e1e` (2026-12-12T04:47:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f55a41b9c3e9e19b50dad2c8d0c04eb8ee63920b` (2026-12-12T05:38:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1263), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1265), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2148 |
-| arquivos_codigo | 1343 |
-| linhas_codigo | 248764 |
+| arquivos_total | 2150 |
+| arquivos_codigo | 1345 |
+| linhas_codigo | 249027 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 51 |
 | modulos | 91 |
 | componentes | 364 |
-| hooks | 109 |
+| hooks | 110 |
 | edge_functions | 47 |
 | tabelas | 153 |
 | migrations | 500 |
 | cron_jobs | 93 |
-| testes | 560 |
+| testes | 561 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 108 |
@@ -57,13 +57,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (224), src/pages (104), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
-- servicos_logica: src/lib (52), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (425), outro (62), co-localizado (*.test) (60)
+- servicos_logica: src/lib (53), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (426), outro (62), co-localizado (*.test) (60)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
-- nomenclatura: {"componentes":"PascalCase (86%)","hooks":"use + PascalCase","servicos":"camelCase (97%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (86%)"}
+- nomenclatura: {"componentes":"PascalCase (86%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (86%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -71,17 +71,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 2 | 6 |
-| components/compras | 0 | 1 | 114 | 103 | 11 | 66 |
+| components/compras | 0 | 1 | 114 | 104 | 11 | 66 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 8 | 13 | 2 | 9 |
 | components/security | 0 | 0 | 19 | 10 | 4 | 21 |
 | components/ui | 0 | 0 | 60 | 12 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 6 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 2 | 4 |
-| features/layout | 0 | 0 | 33 | 100 | 11 | 63 |
+| features/layout | 0 | 0 | 33 | 101 | 11 | 63 |
 | features/solicitacoes | 0 | 0 | 8 | 14 | 2 | 13 |
 | hooks | 0 | 0 | 79 | 88 | 8 | 72 |
-| lib | 0 | 0 | 52 | 78 | 10 | 59 |
+| lib | 0 | 0 | 53 | 79 | 10 | 59 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 13 | 14 | 33 | 20 | 14 | 37 |
 | pages/admin-telemetria | 1 | 1 | 2 | 3 | 2 | 3 |
@@ -100,9 +100,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/portal-fornecedor | 1 | 1 | 2 | 4 | 2 | 9 |
 | pages/recebimento | 0 | 0 | 6 | 3 | 2 | 7 |
 | pages/seguranca | 0 | 1 | 1 | 13 | 5 | 25 |
-| pages/solicitacoes | 1 | 1 | 2 | 28 | 4 | 17 |
+| pages/solicitacoes | 1 | 1 | 2 | 29 | 4 | 17 |
 | pages/sourcing | 0 | 0 | 5 | 10 | 2 | 19 |
-| routes | 27 | 31 | 2 | 136 | 31 | 120 |
+| routes | 27 | 31 | 2 | 137 | 31 | 120 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
 
 ## Rotas (url → arquivo)
@@ -361,11 +361,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_indice.md (12)
 - src/integrations/supabase/types.ts (12)
 - src/pages/admin/__tests__/alertRunbooks.test.ts (10)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - bun.lock (9)
 - package-lock.json (9)
 - package.json (9)
 - src/pages/cotacao/Cotacao.tsx (9)
-- src/pages/pedidos/PedidoDetailsDialog.tsx (9)
 - src/pages/auth/Auth.tsx (8)
 - src/pages/historico/HistoricoProdutosTab.tsx (8)
 - docs/qa/baseline-orfaos-componentes.json (7)
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `f55a41b` fix(compras): rate limit 429 no ai-negotiation e rótulos pt-BR no ContractModal (#1081)
 - 2026-12-12 `d18658a` feat(fornecedores): ligar pelo telefone abre a central (Hello V3), nao o discador do celular (#1080)
 - 2026-12-12 `03d65d8` chore(kit): sincroniza promo-tarefas 0.3.1 -> 0.14.0 no barramento de eventos (#1078)
 - 2026-12-12 `9442dcb` docs(pendencias): diagnostica os espelhos Singu/Gifts, as PRs presas no guard e a alcada DD-135 (#1076)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `5d77073` chore(deps-dev): bump minimatch from 11.0.9 to 11.0.12 (#1049)
 - 2026-12-11 `10f4956` chore(db): sincronizar types.ts com o banco [auto] (#1046)
 - 2026-12-11 `b186131` docs(catalogo): espelho Gifts roda 06:00 e inativa pelo catalogo inteiro (#1060)
-- 2026-12-11 `16c0143` fix(espelho-gifts): inativar pelo catalogo inteiro e gravar auditoria de verdade (#1059)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

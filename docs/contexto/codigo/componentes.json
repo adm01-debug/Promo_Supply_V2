@@ -533,7 +533,7 @@
     "BuyerDrilldownModal"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 229,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -583,7 +583,7 @@
     "ComparadorCotacoes"
    ],
    "export_default": null,
-   "linhas": 619,
+   "linhas": 620,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -655,7 +655,7 @@
     "ContractDetailsModal"
    ],
    "export_default": null,
-   "linhas": 605,
+   "linhas": 606,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -679,7 +679,7 @@
     "ContractModal"
    ],
    "export_default": null,
-   "linhas": 565,
+   "linhas": 592,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -719,7 +719,7 @@
     "ManualCotacaoData"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 348,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -833,7 +833,7 @@
     "DigitalSignature"
    ],
    "export_default": null,
-   "linhas": 771,
+   "linhas": 772,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -907,9 +907,11 @@
     "EnhancedBulkActionsBar"
    ],
    "export_default": null,
-   "linhas": 255,
+   "linhas": 259,
    "dominio": "components/compras",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useSuppressFloatingFabs"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -997,7 +999,7 @@
     "ExecutiveDrillDownModal"
    ],
    "export_default": null,
-   "linhas": 192,
+   "linhas": 193,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1122,7 +1124,7 @@
     "FilterFavoritesManager"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 241,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1153,7 +1155,7 @@
     "FornecedorModal"
    ],
    "export_default": null,
-   "linhas": 349,
+   "linhas": 386,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1167,7 +1169,7 @@
     "HistoricoComprasModal"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 151,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [
@@ -1228,7 +1230,7 @@
     "KPITargetsConfig"
    ],
    "export_default": null,
-   "linhas": 223,
+   "linhas": 224,
    "dominio": "components/compras",
    "hooks_locais": [
     "useKPITargetsStore",
@@ -1284,7 +1286,7 @@
     "OrderPreviewModal"
    ],
    "export_default": null,
-   "linhas": 166,
+   "linhas": 167,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1402,7 +1404,7 @@
     "PriceHistoryModal"
    ],
    "export_default": null,
-   "linhas": 446,
+   "linhas": 447,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -1516,7 +1518,7 @@
     "SavingsGoalPanel"
    ],
    "export_default": null,
-   "linhas": 351,
+   "linhas": 352,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -1913,7 +1915,7 @@
     "VisualComparadorCotacoes"
    ],
    "export_default": null,
-   "linhas": 487,
+   "linhas": 488,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -2413,7 +2415,7 @@
     "PedidoMobileCard"
    ],
    "export_default": null,
-   "linhas": 271,
+   "linhas": 278,
    "dominio": "components/pedidos",
    "hooks_locais": [],
    "tabelas": [],
@@ -3033,7 +3035,7 @@
     "CommandShortcut"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 134,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -4029,10 +4031,11 @@
     "GuidedBuyingAssistant"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 162,
    "dominio": "features/layout",
    "hooks_locais": [
-    "useGuidedBuying"
+    "useGuidedBuying",
+    "useSuppressFloatingFabs"
    ],
    "tabelas": [],
    "edges": [],
@@ -4059,7 +4062,7 @@
     "KeyboardShortcutsDialog"
    ],
    "export_default": null,
-   "linhas": 77,
+   "linhas": 78,
    "dominio": "features/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -4278,7 +4281,7 @@
     "SupplierChat"
    ],
    "export_default": null,
-   "linhas": 345,
+   "linhas": 346,
    "dominio": "features/layout",
    "hooks_locais": [
     "useAuth",
@@ -4296,7 +4299,7 @@
     "ThemeToggle"
    ],
    "export_default": "ThemeToggle",
-   "linhas": 136,
+   "linhas": 137,
    "dominio": "features/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -5430,7 +5433,7 @@
     "RESOLUCAO_LABELS"
    ],
    "export_default": null,
-   "linhas": 504,
+   "linhas": 505,
    "dominio": "pages/devolucoes",
    "hooks_locais": [
     "useDevolucoes",
@@ -5566,7 +5569,7 @@
     "HistoricoDrilldownModal"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 68,
    "dominio": "pages/historico",
    "hooks_locais": [],
    "tabelas": [],
@@ -5685,7 +5688,7 @@
     "LicitacaoDetailDialog"
    ],
    "export_default": null,
-   "linhas": 288,
+   "linhas": 289,
    "dominio": "pages/licitacoes",
    "hooks_locais": [
     "useLicitacaoPropostas"
@@ -5701,7 +5704,7 @@
     "Licitacoes"
    ],
    "export_default": "Licitacoes",
-   "linhas": 290,
+   "linhas": 291,
    "dominio": "pages/licitacoes",
    "hooks_locais": [
     "useFornecedores",
@@ -5812,7 +5815,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 677,
+   "linhas": 678,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "usePedidos"
@@ -5832,7 +5835,7 @@
     "Pedidos"
    ],
    "export_default": "Pedidos",
-   "linhas": 496,
+   "linhas": 506,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useEmpresaFilter",

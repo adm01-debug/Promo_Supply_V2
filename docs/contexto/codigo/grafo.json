@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 785,
- "arestas": 3489,
+ "nos": 786,
+ "arestas": 3492,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -252,7 +252,7 @@
   {
    "modulo": "pages/pedidos",
    "depende_de": 13,
-   "importado_por": 2
+   "importado_por": 3
   },
   {
    "modulo": "features/solicitacoes",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d18658a7fa4522bfdba2dab28b8c1fe4b1bb1e1e",
+  "sha": "f55a41b9c3e9e19b50dad2c8d0c04eb8ee63920b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 08:43 UTC",
-  "files_total": 2149,
-  "code_files": 1962,
-  "code_lines": 312457,
+  "generated_at": "2026-12-12 09:19 UTC",
+  "files_total": 2151,
+  "code_files": 1964,
+  "code_lines": 312720,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "d61c8f00f8d44a27",
+ "facts_hash": "71abcda79c032b6f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,7 +285,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 670,
+   ".ts": 672,
    ".sql": 618,
    ".tsx": 592,
    ".mjs": 74,
@@ -38726,7 +38726,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 400,
+  "components_count": 401,
   "hooks": [
    {
     "name": "useContacts",
@@ -39251,6 +39251,10 @@
    {
     "name": "useXbzIntegration",
     "file": "src/hooks/useXbzIntegration.ts"
+   },
+   {
+    "name": "useSuppressFloatingFabs",
+    "file": "src/lib/floating-fab-layer.ts"
    },
    {
     "name": "useSpotProducts",
@@ -39949,8 +39953,8 @@
   },
   {
    "module": "src/components",
-   "files": 360,
-   "lines": 63810,
+   "files": 361,
+   "lines": 64011,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -40352,7 +40356,7 @@
   {
    "module": "src/features/layout",
    "files": 49,
-   "lines": 7271,
+   "lines": 7278,
    "tables": [
     "fornecedores"
    ],
@@ -40884,8 +40888,8 @@
   },
   {
    "module": "src/lib",
-   "files": 107,
-   "lines": 10399,
+   "files": 108,
+   "lines": 10428,
    "tables": [
     "profiles"
    ],
@@ -40904,6 +40908,7 @@
     "featureFlags.ts: featureFlags",
     "feedbackToast.ts: toast",
     "filterClearReporter.ts: FilterFieldDescriptor, ClearReport, buildClearReport, formatClearReportDescription",
+    "floating-fab-layer.ts: useSuppressFloatingFabs",
     "haptics.ts: haptics",
     "helloWeb.ts: helloBaseUrl, buildHelloChamadaUrl",
     "hubEvents.ts: HubEvent, emitHubEvent, onHubEvent",
@@ -40928,8 +40933,7 @@
     "safeDisplay.ts: SafeDisplayOptions, safeDisplay",
     "safeTruncate.ts: safeTruncate",
     "secureStorage.ts: secureStorage",
-    "security.ts: security, openExternalUrl",
-    "sourcingAnalytics.ts: SourcingRecordLike, SupplierLike, RepurchasePrediction, CategoryBenchmark, TrendPoint, productKeyOf"
+    "security.ts: security, openExternalUrl"
    ],
    "docs": [
     "categoriasCadastro.ts: Regras puras do cadastro de categorias e do vinculo fornecedor x categoria. Ficam fora do hook para serem testadas sem banco.",
@@ -40950,6 +40954,7 @@
     "jspdf-autotable",
     "node:fs",
     "node:path",
+    "react",
     "sonner",
     "tailwind-merge",
     "vitest"
@@ -40976,6 +40981,7 @@
     "src/lib/featureFlags.ts",
     "src/lib/feedbackToast.ts",
     "src/lib/filterClearReporter.ts",
+    "src/lib/floating-fab-layer.ts",
     "src/lib/haptics.ts",
     "src/lib/helloWeb.ts",
     "src/lib/hubEvents.ts",
@@ -41040,14 +41046,13 @@
     "src/lib/__tests__/logger.test.ts",
     "src/lib/__tests__/negotiationOutreach.test.ts",
     "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
-    "src/lib/__tests__/paginacao.test.ts",
-    "src/lib/__tests__/paginatedFetch.test.ts"
+    "src/lib/__tests__/paginacao.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 275,
-   "lines": 55837,
+   "lines": 55862,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -41471,7 +41476,7 @@
   {
    "module": "supabase/functions",
    "files": 184,
-   "lines": 29481,
+   "lines": 29482,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -47468,7 +47473,7 @@
    },
    {
     "file": "src/components/compras/FornecedorModal.tsx",
-    "msg": "Não foi possível salvar o fornecedor. Tente novamente."
+    "msg": " className="
    },
    {
     "file": "src/components/compras/KanbanBoard.tsx",
@@ -50349,6 +50354,10 @@
    {
     "file": "src/components/compras/DynamicApprovalMatrix.tsx",
     "text": "checagem a regra nascia com aprovador em branco e o insert em"
+   },
+   {
+    "file": "src/components/compras/FornecedorModal.tsx",
+    "text": "O `required` do HTML bloqueia o submit antes do estado; aqui ele marca o"
    },
    {
     "file": "src/components/compras/KanbanBoard.tsx",
@@ -59520,6 +59529,11 @@
     "value": "'\\uFEFF'"
    },
    {
+    "file": "src/lib/floating-fab-layer.ts",
+    "name": "ATTR",
+    "value": "\"data-fab-layer\""
+   },
+   {
     "file": "src/lib/invokeEdge.ts",
     "name": "MENSAGEM_EDGE_PADRAO",
     "value": "'Não foi possível concluir a operação.'"
@@ -62201,18 +62215,6 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
-   },
-   {
-    "file": "src/components/pedidos/PedidoMobileCard.tsx",
-    "field": "status",
-    "value": "entregue",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/pedidos/PedidoMobileCard.tsx",
-    "field": "status",
-    "value": "cancelado",
-    "kind": "compara"
    },
    {
     "file": "src/components/pedidos/PedidoMobileCard.tsx",
@@ -68181,6 +68183,12 @@
     "body": "const { soundEnabled, hapticEnabled, volume } = useFeedbackPreferences.getState(); /* Haptic feedback */ if (hapticEnabled && 'vibrate' in navigator) { navigator.vibrate(hapticPatterns[type]); } /* Sound feedback */ if (soundEnabled) { try { const audioContext = getAudioContext(); if (!audioContext) return; const config = soundConfigs[type]; const oscillator = audioContext.createOscillator(); const gainNode = audioContext.createGain(); oscillator.type = config.type; oscillator.frequency.setValue …"
    },
    {
+    "file": "src/lib/floating-fab-layer.ts",
+    "name": "aplicar",
+    "params": "",
+    "body": "if (typeof document === \"undefined\") return; if (supressores > 0) document.body.setAttribute(ATTR, \"hidden\"); else document.body.removeAttribute(ATTR);"
+   },
+   {
     "file": "src/lib/imageCompression.ts",
     "name": "calculateDimensions",
     "params": "originalWidth: number, originalHeight: number, maxWidth: number, maxHeight: number",
@@ -71517,6 +71525,14 @@
     "name": "calcula o potencial de economia pela meta interna e pela economia atual"
    },
    {
+    "file": "src/components/compras/__tests__/dialogDescricaoOrfa.test.ts",
+    "name": "aria-describedby=dialog-desc aponta para um elemento real"
+   },
+   {
+    "file": "src/components/compras/__tests__/dialogDescricaoOrfa.test.ts",
+    "name": "nenhum DialogContent declara dialog-desc sem o paragrafo correspondente"
+   },
+   {
     "file": "src/components/compras/__tests__/digitalSignatureCrud.test.tsx",
     "name": "DigitalSignature - cancelar, reenviar e vincular contrato"
    },
@@ -71627,6 +71643,18 @@
    {
     "file": "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
     "name": "n\\u00e3o deixa nenhum bot\\u00e3o da barra sem nome acess\\u00edvel"
+   },
+   {
+    "file": "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
+    "name": "EnhancedBulkActionsBar - cede a faixa inferior aos FABs"
+   },
+   {
+    "file": "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
+    "name": "suprime os FABs enquanto ha selecao e devolve ao limpar"
+   },
+   {
+    "file": "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
+    "name": "sem selecao nao toca na camada dos FABs"
    },
    {
     "file": "src/components/compras/__tests__/followUpReal.test.tsx",
@@ -71751,6 +71779,14 @@
    {
     "file": "src/components/compras/__tests__/fornecedorModalCategorias.test.tsx",
     "name": "FornecedorModal — categorias atendidas"
+   },
+   {
+    "file": "src/components/compras/__tests__/fornecedorModalCategorias.test.tsx",
+    "name": "falha ao salvar expõe mensagem viva e mantém o modal aberto"
+   },
+   {
+    "file": "src/components/compras/__tests__/fornecedorModalCategorias.test.tsx",
+    "name": "o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar"
    },
    {
     "file": "src/components/compras/__tests__/fornecedorModalCategorias.test.tsx",
@@ -74275,6 +74311,18 @@
    {
     "file": "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
     "name": "financeiro e leitor veem o comprovante mas nao marcam envio (quem envia e o Compras)"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
+    "name": "PedidoMobileCard - mesmo vocabulario de prazo da lista do desktop"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
+    "name": "prazo vencido le ATRASADO, como a coluna Saude do SLA do desktop"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
+    "name": "prazo de hoje le CRITICO e sem previsao le SEM PRAZO"
    },
    {
     "file": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
@@ -87463,6 +87511,10 @@
    {
     "file": "src/pages/pedidos/__tests__/pedidosA11y.test.tsx",
     "name": "preserva o clique na linha inteira para quem usa mouse"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosA11y.test.tsx",
+    "name": "abre o detalhe pela linha com Enter ou Espa\\u00e7o, sem depender do bot\\u00e3o s\\u00f3-\\u00edcone"
    },
    {
     "file": "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
@@ -119885,7 +119937,7 @@
   },
   "src/components/compras/BuyerDrilldownModal.tsx": {
    "path": "src/components/compras/BuyerDrilldownModal.tsx",
-   "lines": 228,
+   "lines": 229,
    "exports": [
     "const BuyerDrilldownModal"
    ]
@@ -119975,7 +120027,7 @@
   },
   "src/components/compras/ComparadorCotacoes.tsx": {
    "path": "src/components/compras/ComparadorCotacoes.tsx",
-   "lines": 619,
+   "lines": 620,
    "exports": [
     "function ComparadorCotacoes"
    ],
@@ -119990,7 +120042,7 @@
   },
   "src/components/compras/ContractDetailsModal.tsx": {
    "path": "src/components/compras/ContractDetailsModal.tsx",
-   "lines": 605,
+   "lines": 606,
    "exports": [
     "function ContractDetailsModal"
    ],
@@ -120079,7 +120131,7 @@
   },
   "src/components/compras/ContractModal.tsx": {
    "path": "src/components/compras/ContractModal.tsx",
-   "lines": 565,
+   "lines": 592,
    "exports": [
     "function ContractModal"
    ],
@@ -120166,7 +120218,7 @@
   },
   "src/components/compras/CotacaoManualModal.tsx": {
    "path": "src/components/compras/CotacaoManualModal.tsx",
-   "lines": 347,
+   "lines": 348,
    "exports": [
     "const CONDICAO_PAGAMENTO_ROTULOS",
     "interface ManualCotacaoData",
@@ -120389,7 +120441,7 @@
   },
   "src/components/compras/DigitalSignature.tsx": {
    "path": "src/components/compras/DigitalSignature.tsx",
-   "lines": 771,
+   "lines": 772,
    "exports": [
     "interface ContratoParaAssinatura",
     "function DigitalSignature"
@@ -120666,7 +120718,7 @@
   },
   "src/components/compras/EnhancedBulkActionsBar.tsx": {
    "path": "src/components/compras/EnhancedBulkActionsBar.tsx",
-   "lines": 255,
+   "lines": 259,
    "exports": [
     "const defaultBulkActions",
     "function EnhancedBulkActionsBar"
@@ -120853,7 +120905,7 @@
   },
   "src/components/compras/FilterFavoritesManager.tsx": {
    "path": "src/components/compras/FilterFavoritesManager.tsx",
-   "lines": 240,
+   "lines": 241,
    "exports": [
     "const FilterFavoritesManager"
    ]
@@ -120868,23 +120920,26 @@
   },
   "src/components/compras/FornecedorModal.tsx": {
    "path": "src/components/compras/FornecedorModal.tsx",
-   "lines": 349,
+   "lines": 386,
    "exports": [
     "const FornecedorModal"
    ],
    "errors": [
-    "Não foi possível salvar o fornecedor. Tente novamente."
+    " className="
    ],
    "html_constraints": [
     {
      "field": "email",
      "rules": "type=email"
     }
+   ],
+   "rule_comments": [
+    "O `required` do HTML bloqueia o submit antes do estado; aqui ele marca o"
    ]
   },
   "src/components/compras/HistoricoComprasModal.tsx": {
    "path": "src/components/compras/HistoricoComprasModal.tsx",
-   "lines": 150,
+   "lines": 151,
    "exports": [
     "const HistoricoComprasModal"
    ],
@@ -120916,7 +120971,7 @@
   },
   "src/components/compras/KPITargetsConfig.tsx": {
    "path": "src/components/compras/KPITargetsConfig.tsx",
-   "lines": 223,
+   "lines": 224,
    "exports": [
     "const KPITargetsConfig"
    ]
@@ -121065,7 +121120,7 @@
   },
   "src/components/compras/OrderPreviewModal.tsx": {
    "path": "src/components/compras/OrderPreviewModal.tsx",
-   "lines": 166,
+   "lines": 167,
    "exports": [
     "const OrderPreviewModal"
    ],
@@ -121355,7 +121410,7 @@
   },
   "src/components/compras/PriceHistoryModal.tsx": {
    "path": "src/components/compras/PriceHistoryModal.tsx",
-   "lines": 446,
+   "lines": 447,
    "exports": [
     "function PriceHistoryModal"
    ],
@@ -121624,7 +121679,7 @@
   },
   "src/components/compras/SavingsGoalPanel.tsx": {
    "path": "src/components/compras/SavingsGoalPanel.tsx",
-   "lines": 351,
+   "lines": 352,
    "exports": [
     "const SavingsGoalPanel"
    ],
@@ -122265,7 +122320,7 @@
   },
   "src/components/compras/VisualComparadorCotacoes.tsx": {
    "path": "src/components/compras/VisualComparadorCotacoes.tsx",
-   "lines": 487,
+   "lines": 488,
    "exports": [
     "function VisualComparadorCotacoes"
    ],
@@ -122500,7 +122555,7 @@
   },
   "src/components/compras/__tests__/contractFornecedorId.test.tsx": {
    "path": "src/components/compras/__tests__/contractFornecedorId.test.tsx",
-   "lines": 233,
+   "lines": 243,
    "is_test": true,
    "calc_fns": [
     {
@@ -122532,7 +122587,7 @@
   },
   "src/components/compras/__tests__/contratoCamposRotulos.test.tsx": {
    "path": "src/components/compras/__tests__/contratoCamposRotulos.test.tsx",
-   "lines": 123,
+   "lines": 124,
    "is_test": true,
    "tests": [
     "ContractModal - nome acessivel dos campos (etapa 239)",
@@ -122667,6 +122722,15 @@
     "calcula o potencial de economia pela meta interna e pela economia atual"
    ]
   },
+  "src/components/compras/__tests__/dialogDescricaoOrfa.test.ts": {
+   "path": "src/components/compras/__tests__/dialogDescricaoOrfa.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "aria-describedby=dialog-desc aponta para um elemento real",
+    "nenhum DialogContent declara dialog-desc sem o paragrafo correspondente"
+   ]
+  },
   "src/components/compras/__tests__/digitalSignatureCrud.test.tsx": {
    "path": "src/components/compras/__tests__/digitalSignatureCrud.test.tsx",
    "lines": 194,
@@ -122724,13 +122788,16 @@
   },
   "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx": {
    "path": "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
-   "lines": 57,
+   "lines": 88,
    "is_test": true,
    "tests": [
     "EnhancedBulkActionsBar - nome acess\\u00edvel das a\\u00e7\\u00f5es",
     "nomeia o gatilho s\\u00f3-\\u00edcone do menu de a\\u00e7\\u00f5es da sele\\u00e7\\u00e3o",
     "nomeia o gatilho s\\u00f3-\\u00edcone que expande e recolhe a pr\\u00e9via",
-    "n\\u00e3o deixa nenhum bot\\u00e3o da barra sem nome acess\\u00edvel"
+    "n\\u00e3o deixa nenhum bot\\u00e3o da barra sem nome acess\\u00edvel",
+    "EnhancedBulkActionsBar - cede a faixa inferior aos FABs",
+    "suprime os FABs enquanto ha selecao e devolve ao limpar",
+    "sem selecao nao toca na camada dos FABs"
    ]
   },
   "src/components/compras/__tests__/followUpReal.test.tsx": {
@@ -122792,10 +122859,17 @@
   },
   "src/components/compras/__tests__/fornecedorModalCategorias.test.tsx": {
    "path": "src/components/compras/__tests__/fornecedorModalCategorias.test.tsx",
-   "lines": 89,
+   "lines": 115,
    "is_test": true,
+   "errors": [
+    ")).not.toBeInTheDocument();\n    fireEvent.click(screen.getByRole(",
+    ")).toBeInTheDocument());\n    expect(screen.getByRole(",
+    ")).toHaveTextContent(/Não foi possível salvar o fornecedor/);\n    // O modal continua aberto para corrigir e tentar de novo.\n    expect(screen.getByRole("
+   ],
    "tests": [
     "FornecedorModal — categorias atendidas",
+    "falha ao salvar expõe mensagem viva e mantém o modal aberto",
+    "o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar",
     "sem a prop ",
     "mostra as categorias ja vinculadas marcadas e entrega a selecao editada ao salvar",
     "enquanto os vinculos carregam, as categorias ficam desabilitadas",
@@ -124009,7 +124083,7 @@
   },
   "src/components/compras/executive/ExecutiveDrillDownModal.tsx": {
    "path": "src/components/compras/executive/ExecutiveDrillDownModal.tsx",
-   "lines": 192,
+   "lines": 193,
    "exports": [
     "const ExecutiveDrillDownModal"
    ],
@@ -125762,7 +125836,7 @@
   },
   "src/components/pedidos/PedidoMobileCard.tsx": {
    "path": "src/components/pedidos/PedidoMobileCard.tsx",
-   "lines": 271,
+   "lines": 278,
    "exports": [
     "const PedidoMobileCard"
    ],
@@ -125776,16 +125850,6 @@
      "field": "type",
      "value": "spring",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "entregue",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "cancelado",
-     "kind": "compara"
     },
     {
      "field": "status",
@@ -125895,9 +125959,12 @@
   },
   "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx": {
    "path": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
-   "lines": 56,
+   "lines": 73,
    "is_test": true,
    "tests": [
+    "PedidoMobileCard - mesmo vocabulario de prazo da lista do desktop",
+    "prazo vencido le ATRASADO, como a coluna Saude do SLA do desktop",
+    "prazo de hoje le CRITICO e sem previsao le SEM PRAZO",
     "PedidoMobileCard - cartao acessivel pelo teclado (etapa 235)",
     "o cartao expoe papel de botao, nome e entra na tabulacao",
     "Enter abre os detalhes",
@@ -126692,7 +126759,7 @@
   },
   "src/components/ui/command.tsx": {
    "path": "src/components/ui/command.tsx",
-   "lines": 133
+   "lines": 134
   },
   "src/components/ui/contextual-skeletons.tsx": {
    "path": "src/components/ui/contextual-skeletons.tsx",
@@ -128564,7 +128631,7 @@
   },
   "src/features/layout/components/GuidedBuyingAssistant.tsx": {
    "path": "src/features/layout/components/GuidedBuyingAssistant.tsx",
-   "lines": 158,
+   "lines": 162,
    "exports": [
     "function GuidedBuyingAssistant"
    ],
@@ -128593,7 +128660,7 @@
   },
   "src/features/layout/components/KeyboardShortcutsDialog.tsx": {
    "path": "src/features/layout/components/KeyboardShortcutsDialog.tsx",
-   "lines": 77,
+   "lines": 78,
    "exports": [
     "function KeyboardShortcutsDialog"
    ],
@@ -128756,7 +128823,7 @@
   },
   "src/features/layout/components/SupplierChat.tsx": {
    "path": "src/features/layout/components/SupplierChat.tsx",
-   "lines": 345,
+   "lines": 346,
    "exports": [
     "function SupplierChat"
    ],
@@ -128783,7 +128850,7 @@
   },
   "src/features/layout/components/ThemeToggle.tsx": {
    "path": "src/features/layout/components/ThemeToggle.tsx",
-   "lines": 136,
+   "lines": 137,
    "exports": [
     "function ThemeToggle"
    ]
@@ -136072,6 +136139,29 @@
    ],
    "doc": "Formats a snapshot of cleared filters into a human-readable description for toast notifications. Lists what was cleared (filters) and what was removed from local storage."
   },
+  "src/lib/floating-fab-layer.ts": {
+   "path": "src/lib/floating-fab-layer.ts",
+   "lines": 29,
+   "exports": [
+    "function useSuppressFloatingFabs"
+   ],
+   "params": [
+    {
+     "name": "ATTR",
+     "value": "\"data-fab-layer\""
+    }
+   ],
+   "hooks": [
+    "useSuppressFloatingFabs"
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicar",
+     "params": "",
+     "body": "if (typeof document === \"undefined\") return; if (supressores > 0) document.body.setAttribute(ATTR, \"hidden\"); else document.body.removeAttribute(ATTR);"
+    }
+   ]
+  },
   "src/lib/haptics.ts": {
    "path": "src/lib/haptics.ts",
    "lines": 41,
@@ -143331,7 +143421,7 @@
   },
   "src/pages/devolucoes/DevolucoesModals.tsx": {
    "path": "src/pages/devolucoes/DevolucoesModals.tsx",
-   "lines": 504,
+   "lines": 505,
    "exports": [
     "const MOTIVO_LABELS",
     "const RESOLUCAO_LABELS",
@@ -144434,7 +144524,7 @@
   },
   "src/pages/historico/HistoricoDrilldownModal.tsx": {
    "path": "src/pages/historico/HistoricoDrilldownModal.tsx",
-   "lines": 67,
+   "lines": 68,
    "exports": [
     "const HistoricoDrilldownModal"
    ]
@@ -144729,7 +144819,7 @@
   },
   "src/pages/licitacoes/LicitacaoDetailDialog.tsx": {
    "path": "src/pages/licitacoes/LicitacaoDetailDialog.tsx",
-   "lines": 288,
+   "lines": 289,
    "exports": [
     "function LicitacaoDetailDialog"
    ],
@@ -144793,7 +144883,7 @@
   },
   "src/pages/licitacoes/Licitacoes.tsx": {
    "path": "src/pages/licitacoes/Licitacoes.tsx",
-   "lines": 290,
+   "lines": 291,
    "exports": [
     "function Licitacoes"
    ],
@@ -145326,7 +145416,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 677,
+   "lines": 678,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -145418,7 +145508,7 @@
   },
   "src/pages/pedidos/Pedidos.tsx": {
    "path": "src/pages/pedidos/Pedidos.tsx",
-   "lines": 496,
+   "lines": 506,
    "exports": [
     "default Pedidos"
    ],
@@ -145518,13 +145608,14 @@
   },
   "src/pages/pedidos/__tests__/pedidosA11y.test.tsx": {
    "path": "src/pages/pedidos/__tests__/pedidosA11y.test.tsx",
-   "lines": 82,
+   "lines": 92,
    "is_test": true,
    "tests": [
     "Pedidos - a\\u00e7\\u00e3o de linha acess\\u00edvel por teclado",
     "nomeia o bot\\u00e3o s\\u00f3-\\u00edcone da linha com o pedido que ele abre",
     "abre o detalhe do pedido ao clicar no bot\\u00e3o da linha",
-    "preserva o clique na linha inteira para quem usa mouse"
+    "preserva o clique na linha inteira para quem usa mouse",
+    "abre o detalhe pela linha com Enter ou Espa\\u00e7o, sem depender do bot\\u00e3o s\\u00f3-\\u00edcone"
    ]
   },
   "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx": {
@@ -151115,7 +151206,7 @@
   },
   "supabase/functions/ai-negotiation/index.ts": {
    "path": "supabase/functions/ai-negotiation/index.ts",
-   "lines": 156,
+   "lines": 157,
    "env": [
     "OPENROUTER_API_KEY",
     "SUPABASE_ANON_KEY",
@@ -159242,10 +159333,69 @@
   }
  },
  "git": {
-  "sha": "d18658a7fa4522bfdba2dab28b8c1fe4b1bb1e1e",
+  "sha": "f55a41b9c3e9e19b50dad2c8d0c04eb8ee63920b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "f55a41b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(compras): rate limit 429 no ai-negotiation e rótulos pt-BR no ContractModal (#1081)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/compras/BulkOperationsPreview.tsx",
+     "src/components/compras/BuyerDrilldownModal.tsx",
+     "src/components/compras/ComparadorCotacoes.tsx",
+     "src/components/compras/ContractDetailsModal.tsx",
+     "src/components/compras/ContractModal.tsx",
+     "src/components/compras/CotacaoManualModal.tsx",
+     "src/components/compras/DigitalSignature.tsx",
+     "src/components/compras/DynamicApprovalMatrix.tsx",
+     "src/components/compras/EnhancedBulkActionsBar.tsx",
+     "src/components/compras/FilterFavoritesManager.tsx",
+     "src/components/compras/FornecedorModal.tsx",
+     "src/components/compras/HistoricoComprasModal.tsx",
+     "src/components/compras/KPITargetsConfig.tsx",
+     "src/components/compras/OrderPreviewModal.tsx",
+     "src/components/compras/PriceComparator.tsx",
+     "src/components/compras/PriceHistoryModal.tsx",
+     "src/components/compras/SavingsGoalPanel.tsx",
+     "src/components/compras/SupplierRiskAnalysis.tsx",
+     "src/components/compras/VisualComparadorCotacoes.tsx",
+     "src/components/compras/__tests__/contractFornecedorId.test.tsx",
+     "src/components/compras/__tests__/contratoCamposRotulos.test.tsx",
+     "src/components/compras/__tests__/dialogDescricaoOrfa.test.ts",
+     "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
+     "src/components/compras/__tests__/fornecedorModalCategorias.test.tsx",
+     "src/components/compras/approval/ApprovalDelegationModal.tsx",
+     "src/components/compras/approval/ApprovalRuleModal.tsx",
+     "src/components/compras/executive/ExecutiveDrillDownModal.tsx",
+     "src/components/compras/pending-approvals/ApprovalModals.tsx",
+     "src/components/navigation/BackToTop.tsx",
+     "src/components/pagamentos/PagamentoDetailModal.tsx",
+     "src/components/pedidos/PedidoMobileCard.tsx",
+     "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
+     "src/components/ui/command.tsx",
+     "src/features/layout/components/AdvancedSearch.tsx",
+     "src/features/layout/components/GuidedBuyingAssistant.tsx",
+     "src/features/layout/components/KeyboardShortcutsDialog.tsx",
+     "src/features/layout/components/QuickActionsFAB.tsx",
+     "src/features/layout/components/SLASettingsPanel.tsx",
+     "src/features/layout/components/SupplierChat.tsx",
+     "src/features/layout/components/ThemeToggle.tsx",
+     "src/lib/floating-fab-layer.ts",
+     "src/pages/devolucoes/DevolucoesModals.tsx",
+     "src/pages/historico/HistoricoDrilldownModal.tsx",
+     "src/pages/licitacoes/LicitacaoDetailDialog.tsx",
+     "src/pages/licitacoes/Licitacoes.tsx",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
+     "src/pages/pedidos/Pedidos.tsx",
+     "src/pages/pedidos/__tests__/pedidosA11y.test.tsx",
+     "src/styles/utilities.css",
+     "supabase/functions/ai-negotiation/index.ts"
+    ]
+   },
    {
     "sha": "d18658a",
     "date": "2026-12-12",
@@ -159571,18 +159721,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "574f161",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(devolucoes): fotos do defeito por item (coluna fotos nunca usada) (#1047)",
-    "files": [
-     "src/hooks/useDevolucoes.ts",
-     "src/lib/__tests__/devolucaoFotos.test.ts",
-     "src/lib/devolucaoFotos.ts",
-     "src/pages/devolucoes/DevolucoesModals.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -159613,6 +159751,18 @@
    [
     "supabase/functions/sincronizar-produtos-gifts/index.ts",
     3
+   ],
+   [
+    "src/components/compras/BuyerDrilldownModal.tsx",
+    2
+   ],
+   [
+    "src/components/compras/ContractModal.tsx",
+    2
+   ],
+   [
+    "src/components/compras/PriceHistoryModal.tsx",
+    2
    ],
    [
     "src/components/fornecedores/FornecedorMobileCard.tsx",
@@ -159647,23 +159797,11 @@
     2
    ],
    [
-    ".env.example",
+    "docs/qa/05-PROGRESSO.md",
     1
    ],
    [
-    "src/features/layout/components/chat/ChatArea.tsx",
-    1
-   ],
-   [
-    "src/features/layout/components/chat/__tests__/chatAreaLigarHello.test.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/helloWeb.test.ts",
-    1
-   ],
-   [
-    "src/lib/helloWeb.ts",
+    "src/components/compras/BulkOperationsPreview.tsx",
     1
    ]
   ]

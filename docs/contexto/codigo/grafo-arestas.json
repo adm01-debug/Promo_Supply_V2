@@ -430,6 +430,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/lib/floating-fab-layer.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/EnhancedKpiCard.tsx": [
@@ -1356,7 +1357,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/features/pedidos/index.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/pages/pedidos/pedidosHelpers.ts"
   ],
   "src/components/pedidos/SolicitarPagamentoDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -1913,6 +1915,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useGuidedBuying.ts",
+   "src/lib/floating-fab-layer.ts",
    "src/lib/utils.ts"
   ],
   "src/features/layout/components/HeaderActions.tsx": [

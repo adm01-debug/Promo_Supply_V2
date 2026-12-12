@@ -18,12 +18,12 @@
    "src/components (11)"
   ],
   "servicos_logica": [
-   "src/lib (52)",
+   "src/lib (53)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (425)",
+   "co-localizado (__tests__) (426)",
    "outro (62)",
    "co-localizado (*.test) (60)"
   ],
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (86%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (97%)",
+  "servicos": "camelCase (96%)",
   "edge_functions": "kebab-case (98%)",
   "tabelas": "snake_case (86%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(compras): rate limit 429 no ai-negotiation e rótulos pt-BR no ContractModal (#1081)",
    "feat(fornecedores): ligar pelo telefone abre a central (Hello V3), nao o discador do celular (#1080)",
    "chore(kit): sincroniza promo-tarefas 0.3.1 -> 0.14.0 no barramento de eventos (#1078)",
    "docs(pendencias): diagnostica os espelhos Singu/Gifts, as PRs presas no guard e a alcada DD-135 (#1076)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#1077)",
-   "docs(pendencias): registra adoção do kit promo-tarefas e reconcilia o plano de catálogo (#1072)"
+   "chore(db): sincronizar types.ts com o banco [auto] (#1077)"
   ]
  },
  "pr_template": null,

@@ -85,6 +85,7 @@
     "useSourcingEventDetails",
     "useSourcingEvents",
     "useSupplierSlaData",
+    "useSuppressFloatingFabs",
     "useSwipeGesture",
     "useToast",
     "useUndoStore",
@@ -470,8 +471,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 114,
-   "testes": 73,
-   "linhas": 29600,
+   "testes": 74,
+   "linhas": 29681,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -572,6 +573,7 @@
     "useSupplierScorecardData",
     "useSupplierSlaConfig",
     "useSupplierSlaData",
+    "useSuppressFloatingFabs",
     "useSwipeGesture",
     "useToast",
     "useTrackPageView",
@@ -1477,7 +1479,7 @@
    "modulo": "components/pedidos",
    "arquivos": 3,
    "testes": 3,
-   "linhas": 607,
+   "linhas": 614,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1552,7 +1554,8 @@
     "features/pedidos",
     "hooks",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "pages/pedidos"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -1778,7 +1781,7 @@
    "modulo": "components/ui",
    "arquivos": 60,
    "testes": 6,
-   "linhas": 7491,
+   "linhas": 7492,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2250,7 +2253,7 @@
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 16,
-   "linhas": 5528,
+   "linhas": 5535,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2346,6 +2349,7 @@
     "useSourcingEvents",
     "useSupplierSlaConfig",
     "useSupplierSlaData",
+    "useSuppressFloatingFabs",
     "useSwipeGesture",
     "useToast",
     "useTrackPageView",
@@ -3446,9 +3450,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 52,
+   "arquivos": 53,
    "testes": 0,
-   "linhas": 4198,
+   "linhas": 4227,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3525,6 +3529,7 @@
     "useSourcingEventDetails",
     "useSourcingEvents",
     "useSupplierSlaData",
+    "useSuppressFloatingFabs",
     "useSwipeGesture",
     "useToast",
     "useUndoStore",
@@ -3533,7 +3538,9 @@
     "useUpcomingDeliveries",
     "useWorkflowDLQ"
    ],
-   "hooks_definidos": [],
+   "hooks_definidos": [
+    "useSuppressFloatingFabs"
+   ],
    "edges": [
     "ai-demand-prediction",
     "ai-supplier-risk",
@@ -5351,7 +5358,7 @@
    "modulo": "pages/devolucoes",
    "arquivos": 4,
    "testes": 3,
-   "linhas": 871,
+   "linhas": 872,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5770,7 +5777,7 @@
    "modulo": "pages/historico",
    "arquivos": 8,
    "testes": 6,
-   "linhas": 1466,
+   "linhas": 1467,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5958,7 +5965,7 @@
    "modulo": "pages/licitacoes",
    "arquivos": 3,
    "testes": 3,
-   "linhas": 612,
+   "linhas": 614,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6307,7 +6314,7 @@
    "modulo": "pages/pedidos",
    "arquivos": 4,
    "testes": 6,
-   "linhas": 1304,
+   "linhas": 1315,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6334,6 +6341,7 @@
     "usePullToRefresh",
     "useRealtimeSubscription",
     "useSolicitarPagamento",
+    "useSuppressFloatingFabs",
     "useSwipeGesture"
    ],
    "hooks_definidos": [],
@@ -6397,6 +6405,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/pedidos",
     "lib",
     "routes"
    ],
@@ -7108,6 +7117,7 @@
     "useRealtimeSubscription",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
+    "useSuppressFloatingFabs",
     "useSwipeGesture",
     "useUndoStore",
     "useUnsavedChangesWarning",
@@ -7476,6 +7486,7 @@
     "useSupplierScorecardData",
     "useSupplierSlaConfig",
     "useSupplierSlaData",
+    "useSuppressFloatingFabs",
     "useSwipeGesture",
     "useToast",
     "useTrackPageView",
