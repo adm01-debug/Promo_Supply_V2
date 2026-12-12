@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 501,
+ "migrations": 502,
  "seeds": [],
  "avisos": [
   "82 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -945,6 +945,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "produto_fornecedores",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_update_produto_personalizacoes_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "produto_personalizacoes",
    "funcao": "update_updated_at_column"
   },
   {
@@ -14081,7 +14088,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_update_produto_personalizacoes_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },

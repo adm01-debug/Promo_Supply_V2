@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): higiene de chaves estrangeiras e updated_at de produto_personalizacoes (#1064)",
    "fix(database): espelhos do Singu e do Gifts voltam a aplicar lote (#1075)",
    "chore: liga observadores de vitals, estado vazio de contratos e remove residuo de refatoracoes (#1090)",
    "fix(pagamentos): exibe o cartao mobile no celular em vez da tabela de 6 colunas (#1089)",
-   "feat(historico): liga filtros de status/periodo e comparacao de periodo (#1088)",
-   "fix(pedidos): cabecalho ordenavel liga o sortField que ja existia (#1086)"
+   "feat(historico): liga filtros de status/periodo e comparacao de periodo (#1088)"
   ]
  },
  "pr_template": null,

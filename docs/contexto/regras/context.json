@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8a0d62c659c1694f868cb535b551b58a88627974",
+  "sha": "072c11fd7357cf9d1c81360e5d30c14c50328637",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 11:03 UTC",
-  "files_total": 2155,
-  "code_files": 1968,
-  "code_lines": 313434,
+  "generated_at": "2026-12-12 11:04 UTC",
+  "files_total": 2156,
+  "code_files": 1969,
+  "code_lines": 313520,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "007a662031977d39",
+ "facts_hash": "c679b9227fa38fa0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 672,
-   ".sql": 619,
+   ".sql": 620,
    ".tsx": 595,
    ".mjs": 74,
    ".py": 5,
@@ -12979,7 +12979,9 @@
     ],
     "constraints": [
      "primary key (evento_id, destino)",
-     "constraint outbox_entregas_status_check check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))"
+     "constraint outbox_entregas_status_check check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))",
+     "constraint outbox_entregas_evento_id_fkey FOREIGN KEY (evento_id) REFERENCES public.outbox(evento_id) ON UPDATE CASCADE ON DELETE CASCADE",
+     "constraint outbox_entregas_destino_fkey FOREIGN KEY (destino) REFERENCES public.evento_destinos(nome) ON UPDATE CASCADE ON DELETE CASCADE"
     ],
     "src": "supabase/migrations/20261211160000_promo_eventos.sql",
     "comment": "",
@@ -20236,6 +20238,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "name": "trg_update_produto_personalizacoes_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "produto_personalizacoes",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261213001000_higiene_fk_e_updated_at.sql"
    },
    {
     "name": "trg_validate_solicitacao_status",
@@ -28916,6 +28927,7 @@
    "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
    "supabase/migrations/20261212210000_fix_espelhos_lote.sql",
    "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
+   "supabase/migrations/20261213001000_higiene_fk_e_updated_at.sql",
    "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
@@ -41673,8 +41685,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 501,
-   "lines": 54082,
+   "files": 502,
+   "lines": 54168,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -58316,6 +58328,16 @@
     "table": "outbox_entregas",
     "column": "(tabela)",
     "rule": "constraint outbox_entregas_status_check check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "(tabela)",
+    "rule": "constraint outbox_entregas_evento_id_fkey FOREIGN KEY (evento_id) REFERENCES public.outbox(evento_id) ON UPDATE CASCADE ON DELETE CASCADE"
+   },
+   {
+    "table": "outbox_entregas",
+    "column": "(tabela)",
+    "rule": "constraint outbox_entregas_destino_fkey FOREIGN KEY (destino) REFERENCES public.evento_destinos(nome) ON UPDATE CASCADE ON DELETE CASCADE"
    },
    {
     "table": "evento_publicacao_falha",
@@ -97141,6 +97163,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
+   },
+   {
+    "name": "trg_update_produto_personalizacoes_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "produto_personalizacoes",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261213001000_higiene_fk_e_updated_at.sql"
    },
    {
     "name": "trg_validate_solicitacao_status",
@@ -159019,6 +159050,10 @@
    "path": "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
    "lines": 45
   },
+  "supabase/migrations/20261213001000_higiene_fk_e_updated_at.sql": {
+   "path": "supabase/migrations/20261213001000_higiene_fk_e_updated_at.sql",
+   "lines": 86
+  },
   "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql": {
    "path": "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
    "lines": 139
@@ -159797,10 +159832,19 @@
   }
  },
  "git": {
-  "sha": "8a0d62c659c1694f868cb535b551b58a88627974",
+  "sha": "072c11fd7357cf9d1c81360e5d30c14c50328637",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "072c11f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(db): higiene de chaves estrangeiras e updated_at de produto_personalizacoes (#1064)",
+    "files": [
+     "supabase/migrations/20261213001000_higiene_fk_e_updated_at.sql"
+    ]
+   },
    {
     "sha": "8a0d62c",
     "date": "2026-12-12",
@@ -160208,32 +160252,12 @@
      "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
      "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql"
     ]
-   },
-   {
-    "sha": "71762eb",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)",
-    "files": [
-     "deploy_edge_functions_promo_supply.sh",
-     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-     "src/hooks/useFornecedores.ts",
-     "src/integrations/supabase/types.ts",
-     "supabase/config.toml",
-     "supabase/functions/sincronizar-cadastros-singu/index.ts",
-     "supabase/migrations/20261206180000_fornecedores_espelho_singu.sql",
-     "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     7
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    4
    ],
    [
     "docs/agentes/catalogo-e-fornecedores.md",
@@ -160244,7 +160268,7 @@
     3
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "src/integrations/supabase/types.ts",
     3
    ],
    [
@@ -160305,6 +160329,10 @@
    ],
    [
     "src/components/fornecedores/FornecedorMobileCard.tsx",
+    2
+   ],
+   [
+    "docs/pendencias/_indice.md",
     2
    ]
   ]
