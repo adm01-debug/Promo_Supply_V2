@@ -1587,3 +1587,22 @@ Evidencia: Achado UX-09 parte 3/3. Dos quatro itens que sobravam, um virou mudan
 - [x] 300 — Os 12 testes skipped e o único arquivo skipped são a única verificação contra o banco real, e estão presos numa variável que nenhum workflow define — onda 8 — Média — TST-08
 
   - Evidencia (300): branch `claude/chore-testes-banco-versionado-261125-2255`. Confirmado: `INTEGRATION_TESTS` nao aparece em nenhum arquivo de `.github/workflows/` (0 ocorrencias), entao os 13 testes de `src/tests/integration/supabase-db.test.ts` eram skipped em todo CI. O arquivo foi reescrito em duas camadas. (1) ESTATICA, roda sempre e sem rede: le `supabase/migrations/*.sql` (340 arquivos, mesmo padrao de `src/tests/security/rls-tenant-isolation-restrictive.test.ts:86-95`) e afirma que as 10 tabelas do fluxo tem `create table`, que `approval_workflows` declara as 9 colunas e `approval_steps` as 8, que as 3 RPCs (`find_approval_rule`, `get_effective_approver`, `maintain_monthly_partitions`) tem `create or replace function` e que `approval_workflows`/`approval_steps`/`approval_history`/`solicitacoes` tem `enable row level security`. (2) AO VIVO, opt-in pela mesma `INTEGRATION_TESTS`, reduzida ao que so o banco responde: residuo em `approval_history`, anon bloqueado em `solicitacoes`/`approval_workflows`, enums de status e orfaos em `approval_steps`; os placeholders `expect(true).toBe(true); return` viraram `it.skipIf(!ANON_KEY)` e o `return` silencioso dos orfaos passou a ter `expect(erroSteps).toBeNull()` antes. Medido: antes `bunx vitest run src/tests` = 124 passed | 13 skipped; depois = 129 passed | 6 skipped, com os 5 testes estaticos passando em 22ms. `npm run typecheck` exit 0, `npx eslint` no arquivo = 0 erro, `check-test-inventory.mjs` OK. NAO VERIFICADO: a camada ao vivo, porque nao existe `SUPABASE_SERVICE_ROLE_KEY` neste ambiente e definir `INTEGRATION_TESTS` em workflow sem o dono esta fora do escopo — ela segue opt-in e documentada no cabecalho do arquivo.
+
+## Triagem dos avisos do React Compiler (12/12/2026)
+
+Contagem medida com `npx eslint src --format json` no `main` (`f55a41b9c`): 956 avisos no total, sendo
+`react-hooks/set-state-in-effect` = 66 em 55 arquivos, `react-hooks/purity` = 24, `react-hooks/refs` = 12,
+`react-hooks/preserve-manual-memoization` = 12, `react-hooks/exhaustive-deps` = 5.
+
+Amostra lida (9 dos 66): `use-mobile`, `useFormDirty`, `usePageTransition`, `NavigationProgressBar`,
+`useNavigation`, `useOfflineSync`, `ContractModal:160`, `FornecedorModal:59`, `NovaSolicitacaoModal:204`.
+Todas sao o mesmo padrao legitimo: sincronizar uma fonte externa/prop com estado local no efeito (abrir
+modal preenchido com a entidade, ler `matchMedia` ou contagem de fila no primeiro render, semear a empresa
+em foco quando o rascunho nao tem uma). Nao ha loop de render nem estado derivado que pudesse ser calculado
+no render sem perder o "rascunho do usuario vence o prop".
+
+Decisao: **nao** abrir PR de reescrita em massa. A regra fica em `warn`; o caso concreto de cada arquivo
+so deve ser mexido quando o arquivo for tocado por outro motivo. Os 24 `react-hooks/purity` tambem nao
+indicam bug: `Math.random` aparece em constantes de modulo (`celebration-particles`, `TourVisualComponents`,
+avaliadas uma vez no import) e os `Date.now()` ficam em handlers (`DigitalSignature:314`) ou em leitura de
+tela que precisa mudar com o tempo (`AccountLockoutsPanel:43`, `TelemetryCharts:37`).
