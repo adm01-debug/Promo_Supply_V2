@@ -23,6 +23,8 @@ const SELF_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 
 /** Quanto cabe numa chamada ao Singu. `external-data` aceita ate 500. */
 const PAGINA_SINGU = 500;
+/** Quantas paginas do Singu vao em paralelo na leitura; 2 ja corta a leitura pela metade. */
+const CONCORRENCIA_SINGU = 2;
 /** Tamanho do lote entregue a funcao do banco (uma transacao por lote). */
 const LOTE_ESCRITA = 200;
 /** Teto de seguranca: o Singu tem 754 fornecedores hoje; 20 paginas e folga. */
@@ -205,21 +207,57 @@ Deno.serve(async (req) => {
     let totalSingu: number | null = null;
     let descartados = 0;
 
-    for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
-      // `companies` e nao `vw_companies_completo`: a view junta contatos/enderecos
-      // e estoura o statement_timeout do Singu (~53s medidos em 12/12), o que
-      // derrubava a rodada inteira com 500 antes de qualquer escrita.
-      const { data, count } = await consultarSingu(singu, "companies", pagina * PAGINA_SINGU);
-      if (count !== null) totalSingu = count;
-      if (data.length === 0) break;
-
+    const absorver = (data: Record<string, unknown>[]) => {
       for (const bruto of data) {
         const lote = paraLote(bruto);
         if (lote) empresas.set(lote.singu_company_id, lote);
         else descartados++;
       }
+    };
 
-      if (data.length < PAGINA_SINGU) break;
+    // `companies` e nao `vw_companies_completo`: a view junta contatos/enderecos
+    // e estoura o statement_timeout do Singu (~53s medidos em 12/12), o que
+    // derrubava a rodada inteira com 500 antes de qualquer escrita.
+    const primeira = await consultarSingu(singu, "companies", 0);
+    if (primeira.count !== null) totalSingu = primeira.count;
+    absorver(primeira.data);
+
+    if (primeira.data.length === PAGINA_SINGU) {
+      if (totalSingu !== null) {
+        // Uma pagina leva ~15s no Singu (medido em 12/12: 4 paginas = 60s de leitura,
+        // metade do timeout de 120s do cron). Com o total da primeira pagina as demais
+        // vao em paralelo, no maximo CONCORRENCIA_SINGU por vez para nao pressionar um
+        // banco que ja responde devagar.
+        const ultimaPagina = Math.min(Math.ceil(totalSingu / PAGINA_SINGU) - 1, MAX_PAGINAS - 1);
+        for (let inicioBloco = 1; inicioBloco <= ultimaPagina; inicioBloco += CONCORRENCIA_SINGU) {
+          const bloco: number[] = [];
+          for (let p = inicioBloco; p <= ultimaPagina && p < inicioBloco + CONCORRENCIA_SINGU; p++) {
+            bloco.push(p);
+          }
+          const paginas = await Promise.all(
+            bloco.map((p) => consultarSingu(singu, "companies", p * PAGINA_SINGU)),
+          );
+          let fim = false;
+          for (const pagina of paginas) {
+            if (pagina.count !== null) totalSingu = pagina.count;
+            absorver(pagina.data);
+            // Se `count` for da tabela inteira e nao dos fornecedores, o total estimado
+            // passa do fim: a pagina curta encerra a leitura em vez de buscar paginas
+            // vazias.
+            if (pagina.data.length < PAGINA_SINGU) fim = true;
+          }
+          if (fim) break;
+        }
+      } else {
+        // Sem `count` nao ha como saber onde termina: pagina em serie, como antes.
+        for (let pagina = 1; pagina < MAX_PAGINAS; pagina++) {
+          const { data, count } = await consultarSingu(singu, "companies", pagina * PAGINA_SINGU);
+          if (count !== null) totalSingu = count;
+          if (data.length === 0) break;
+          absorver(data);
+          if (data.length < PAGINA_SINGU) break;
+        }
+      }
     }
 
     const lote = [...empresas.values()];
