@@ -141,6 +141,14 @@ Deno.serve(async (req) => {
   const log = new EdgeLogger("sincronizar-cadastros-singu", requestId);
   const inicio = performance.now();
 
+  // Cliente e tenant ficam fora do try porque a trilha de falha tambem precisa
+  // deles: um erro de leitura do Singu nao tem mais o corpo do request em maos.
+  const supabase = createClient(SELF_URL, SELF_KEY, {
+    auth: { persistSession: false },
+  });
+  let tenantId = "";
+  let organizationId = "";
+
   try {
     // ── Autorizacao: service role ou chave de cron no Vault ──
     const authHeader = req.headers.get("Authorization") ?? "";
@@ -155,10 +163,6 @@ Deno.serve(async (req) => {
     }
 
     // ── Credenciais do Singu: env ou Vault ──
-    const supabase = createClient(SELF_URL, SELF_KEY, {
-      auth: { persistSession: false },
-    });
-
     let singuUrl = Deno.env.get("SINGU_SUPABASE_URL") ?? "";
     let singuKey = Deno.env.get("SINGU_SERVICE_KEY") ?? "";
 
@@ -186,8 +190,8 @@ Deno.serve(async (req) => {
     }
 
     const corpo = (await req.json().catch(() => ({}))) as Record<string, unknown>;
-    const organizationId = typeof corpo.organization_id === "string" ? corpo.organization_id : "";
-    const tenantId = typeof corpo.tenant_id === "string" ? corpo.tenant_id : "";
+    organizationId = typeof corpo.organization_id === "string" ? corpo.organization_id : "";
+    tenantId = typeof corpo.tenant_id === "string" ? corpo.tenant_id : "";
     const simular = corpo.dry_run === true;
 
     if (!organizationId || !tenantId) {
@@ -219,6 +223,7 @@ Deno.serve(async (req) => {
     }
 
     const lote = [...empresas.values()];
+    const leituraMs = Math.round(performance.now() - inicio);
     log.info("leitura do Singu concluida", {
       recebidas: lote.length,
       total_singu: totalSingu,
@@ -295,22 +300,54 @@ Deno.serve(async (req) => {
     }
 
     const duracaoMs = Math.round(performance.now() - inicio);
-    log.info("sincronizacao concluida", { ...acumulado, duracao_ms: duracaoMs });
+    log.info("sincronizacao concluida", { ...acumulado, duracao_ms: duracaoMs, leitura_ms: leituraMs });
 
-    await supabase.from("audit_logs").insert({
-      action: "sync",
+    // `audit_logs` foi recriada em 2026-07-12 com `action_type` (enum) e
+    // `tenant_id` NOT NULL; esta rotina ainda gravava `action`/`description`, que
+    // nao existem mais — a trilha de sucesso falhava em silencio (so um warn no
+    // log da edge). Corrigido para o contrato atual.
+    const { error: erroAuditoria } = await supabase.from("audit_logs").insert({
+      tenant_id: tenantId,
+      organization_id: organizationId || null,
+      action_type: "update",
       entity_type: "fornecedor",
-      entity_id: null,
-      description: `Espelho de fornecedores do Singu: ${acumulado.inseridos} novos, ${acumulado.atualizados} atualizados, ${acumulado.inativados} inativados`,
-      metadata: { ...acumulado, lidas: lote.length, total_singu: totalSingu, duracao_ms: duracaoMs },
-    }).then(({ error }) => {
-      if (error) log.warn("nao foi possivel gravar audit_logs", { error: error.message });
+      entity_id: "espelho_singu",
+      entity_description:
+        `Espelho de fornecedores do Singu: ${acumulado.inseridos} novos, ${acumulado.atualizados} atualizados, ${acumulado.inativados} inativados`,
+      metadata: {
+        sucesso: true,
+        ...acumulado,
+        lidas: lote.length,
+        total_singu: totalSingu,
+        duracao_ms: duracaoMs,
+        leitura_ms: leituraMs,
+        request_id: requestId,
+      },
     });
+    if (erroAuditoria) log.warn("nao foi possivel gravar audit_logs", { error: erroAuditoria.message });
 
     return json({ ...acumulado, lidas: lote.length, total_singu: totalSingu, duracao_ms: duracaoMs }, 200, cors);
   } catch (err) {
     const mensagem = err instanceof Error ? err.message : String(err);
     log.error("sincronizacao falhou", { error: mensagem });
+
+    // Falha tambem vira trilha. `net._http_response` guarda poucas horas e
+    // ninguem olha; sem esta linha a rodada 500 deixava o espelho parecendo
+    // fresco. Medido em 2026-12-12: 2 das 4 rodadas do dia voltaram 500 por
+    // `statement_timeout` no Singu e `audit_logs` nao registrou nada.
+    if (tenantId) {
+      const { error: erroAuditoria } = await supabase.from("audit_logs").insert({
+        tenant_id: tenantId,
+        organization_id: organizationId || null,
+        action_type: "update",
+        entity_type: "fornecedor",
+        entity_id: "espelho_singu",
+        entity_description: `Sincronizacao do Singu falhou: ${mensagem}`.slice(0, 1000),
+        metadata: { sucesso: false, erro: mensagem.slice(0, 1000), request_id: requestId },
+      });
+      if (erroAuditoria) log.warn("nao foi possivel gravar a falha em audit_logs", { error: erroAuditoria.message });
+    }
+
     return json({ error: "Sincronizacao falhou", detalhe: mensagem }, 500, cors);
   }
 });

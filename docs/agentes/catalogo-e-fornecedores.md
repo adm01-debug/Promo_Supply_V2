@@ -67,7 +67,10 @@ Consequências para quem mexer em `supabase/functions/sincronizar-cadastros-sing
 - inativação de ausentes só pode receber **o lote inteiro**, numa passada final: o RPC compara a lista
   recebida com todo o espelho, portanto um lote parcial marcaria como ausente tudo que ficou para trás
   (foi o que derrubou 1800 fornecedores numa rodada);
-- cron diário `sincronizar-fornecedores-singu` roda às 05:10 e apenas dispara o `net.http_post`.
+- cron diário `sincronizar-fornecedores-singu` roda às 05:10 e apenas dispara o `net.http_post`;
+- toda rodada grava trilha em `audit_logs` (`entity_id = 'espelho_singu'`, com `metadata.sucesso`
+  separando o que deu certo do que falhou). Sem essa trilha, uma rodada 500 por `statement_timeout` do
+  Singu deixava o espelho parecendo fresco — foi o que aconteceu em 2 das 4 rodadas de 12/12/2026.
 
 ## Vale para todos os fornecedores
 
