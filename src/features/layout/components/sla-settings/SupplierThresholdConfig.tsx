@@ -159,6 +159,7 @@ export const SupplierThresholdConfig = ({
                     <input
                       type="checkbox"
                       id={`custom-${supplier.id}`}
+                      aria-label="Threshold personalizado"
                       checked={customThreshold !== undefined}
                       onChange={(e) =>
                         updateSupplierConfig(supplier.id, supplier.name, {

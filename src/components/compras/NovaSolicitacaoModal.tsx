@@ -560,6 +560,7 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
               </Label>
               <input
                 id="valor-triagem"
+                aria-label="Valor estimado (R$)"
                 inputMode="decimal"
                 value={valorCorrecao}
                 onChange={(e) => setValorCorrecao(e.target.value)}

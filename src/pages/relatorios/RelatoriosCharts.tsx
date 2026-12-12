@@ -261,7 +261,7 @@ export const SupplierPerformanceTable = ({ data }: { data: Stats['fornecedorPerf
             <th className="text-center py-6 px-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">Transações</th>
             <th className="text-right py-6 px-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">Volume Equity</th>
             <th className="text-center py-6 px-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">SLA Score</th>
-            <th className="text-right py-6 px-8"></th>
+            <th className="text-right py-6 px-8"><span className="sr-only">Ações</span></th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border/5">
