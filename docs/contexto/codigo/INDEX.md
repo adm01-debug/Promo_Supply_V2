@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `58908619ea2232cbe8a8f31554a3d00ad777428a` (2026-12-12T10:28:35-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3b3cb1696e273aad795727d2f0a5e3a0e893847f` (2026-12-12T10:33:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -354,7 +354,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (46)
+- AGENTS.md (45)
 - docs/auditoria-revalidacao-2026-11-29.md (18)
 - src/pages/admin/alertRunbooks.ts (14)
 - docs/pendencias/_indice.md (12)
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `3b3cb16` ci(prova-sql): executa a prova SQL do comprovante do fornecedor (RB-013) (#1061)
 - 2026-12-12 `5890861` feat(singu): fornecedor que volta para a origem volta a ficar ativo (#1097)
 - 2026-12-12 `0539414` chore(qa): triagem dos 66 avisos set-state-in-effect (#1099)
 - 2026-12-12 `44df711` fix(a11y): fecha os rotulos sem vinculo com o campo e a regra deixa de acusar falso positivo (#1098)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `d650fa8` chore: liga observadores de vitals, estado vazio de contratos e remove residuo de refatoracoes (#1090)
 - 2026-12-12 `1d1e38f` fix(pagamentos): exibe o cartao mobile no celular em vez da tabela de 6 colunas (#1089)
 - 2026-12-12 `7f97597` feat(historico): liga filtros de status/periodo e comparacao de periodo (#1088)
-- 2026-12-12 `259bdb8` fix(pedidos): cabecalho ordenavel liga o sortField que ja existia (#1086)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

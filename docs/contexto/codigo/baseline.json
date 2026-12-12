@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "58908619ea2232cbe8a8f31554a3d00ad777428a",
+  "commit": "3b3cb1696e273aad795727d2f0a5e3a0e893847f",
   "branch": "main",
-  "data_commit": "2026-12-12T10:28:35-03:00",
+  "data_commit": "2026-12-12T10:33:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3b3cb16",
+    "data": "2026-12-12",
+    "assunto": "ci(prova-sql): executa a prova SQL do comprovante do fornecedor (RB-013) (#1061)"
+   },
    {
     "sha": "5890861",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "9f51354",
     "data": "2026-12-12",
     "assunto": "docs(pendencias): registra adoção do kit promo-tarefas e reconcilia o plano de catálogo (#1072)"
-   },
-   {
-    "sha": "c70e04f",
-    "data": "2026-12-12",
-    "assunto": "docs(mapa): regenera a matriz edge x tabela (#1073)"
    }
   ],
   "arquivos_mudados_7d": 757,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/pages/historico",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
