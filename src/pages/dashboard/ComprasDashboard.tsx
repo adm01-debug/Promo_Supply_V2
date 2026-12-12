@@ -312,7 +312,7 @@ const ComprasDashboard = () => {
       case 'kpi-serie-diaria': return <LazyPanel><KpiSeriesPanel /></LazyPanel>;
       default: return null;
     }
-  }, [loading, kpis, pipeline, urgentItems, t, navigate, currentFilters.period]);
+  }, [loading, kpis, pipeline, urgentItems, t, navigate, currentFilters.period, compradores]);
 
   return (
     <ModuleErrorBoundary module="dashboard">

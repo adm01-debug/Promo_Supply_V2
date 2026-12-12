@@ -98,7 +98,7 @@ recorte").
 | --- | --- |
 | `hooks/useAccountFilters.ts:150` | **Falso positivo.** `filtersJson = JSON.stringify(filters)` esta nas deps; quando o conteudo muda a string muda e o efeito roda com o `filters` daquele render. Documentado no arquivo. |
 | `hooks/useClearFiltersFlow.tsx:90,123,130` | Deliberado: `applySnapshot`, `runClear` e `requestClear` operam por `optsRef`/`scope`, identidade irrelevante. |
-| `pages/dashboard/ComprasDashboard.tsx:315` | `useMemo` de paineis que le `compradores[id]` sem `compradores` nas deps. Nao e bug hoje (o objeto entra antes dos paineis montarem e o valor usado tambem esta em `urgentItems`), mas e uma bomba-relogio: quando o RPC `get_solicitacoes_compradores` responde depois, o painel nao re-renderiza com o comprador. |
+| `pages/dashboard/ComprasDashboard.tsx:315` | `useMemo` de paineis que le `compradores[id]` sem `compradores` nas deps. Nao e bug hoje (o objeto entra antes dos paineis montarem e o valor usado tambem esta em `urgentItems`), mas e uma bomba-relogio: quando o RPC `get_solicitacoes_compradores` responde depois, o painel nao re-renderiza com o comprador. **Corrigido**: `compradores` entrou nas deps. |
 | `pages/pedidos/Pedidos.tsx:78` | `searchParams` e usado como "tick" para reprocessar o deep link quando a URL muda; o valor nao e lido porque o helper le `window.location`. Intencional. |
 
 ## O que NAO foi feito, de proposito
