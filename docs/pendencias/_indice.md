@@ -206,4 +206,56 @@ hoje seria regressão. Registro para nenhum agente repetir a leitura de 21/11 ao
 
 Antes de retomar 5.1b/5.4: elas exigem remover tabela e edge em produção (DDL, regra 8) e só fazem
 sentido depois de o PIM cobrir SPOT no fluxo de compra — hoje o `spot-api` ainda é a fonte de
-`spot_produtos`. Não é trabalho de "limpeza": é mudança de arquitetura.
+`spot_produtos`. Não é trabalho de "limpeza": é mudança de arquitetura.## Espelhos Singu e Gifts: as duas rotinas nunca aplicaram um lote (diagnostico 12/12/2026)
+
+Os alertas HIGH `SYSTEM_ERROR` de 12/12 em `system_alerts` não eram lentidão nem instabilidade do
+fornecedor: eram dois defeitos determinísticos, cada um derrubando 100% dos lotes.
+
+| Item | Estado | Fonte |
+| --- | --- | --- |
+| esp-singu-record | `aplicar_espelho_singu_fornecedores` estourava `record "r" has no field "id"` no **primeiro item de todo lote**: o record `r` é tipado pela lista do `SELECT` do `FOR`, que não trazia `id` nem `inserido`, e o `RETURNING ... INTO r.id, r.inserido` falhava. Produção em 12/12: 0 fornecedores `origem='singu'`, 1 execução do job 169 (05:10 UTC) e 2 alertas HIGH. Corrigido na PR **#1075** (colunas `NULL::uuid AS id` e `false AS inserido` na lista do SELECT) | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql:143` / `20261212210000_fix_espelhos_lote.sql` |
+| esp-gifts-tenant | `aplicar_espelho_gifts_produtos` resolvia tenant só por `tenants.organization_id`. Chamador que manda o id do tenant recebia `empresa 39838251-... nao tem tenant vinculado` (alertas de 04:05 UTC). Corrigido na **#1075**: aceita `organization_id` **ou** `tenant_id` e normaliza `p_organization_id` para o `organization_id` da empresa antes de gravar. Organização inexistente continua levantando exceção | `20261206300000_produtos_espelho_gifts.sql` / `20261212210000_fix_espelhos_lote.sql` |
+| esp-cron-gifts | Job 170 (`sincronizar-produtos-gifts`, `0 6 * * *`) é recente e tem **0 execuções** em `cron.job_run_details`; a falha das 04:05 veio de chamador externo, não do cron. Primeira rodada válida é a de 06:00 UTC depois do merge da #1075 | `cron.job` 170 / `cron.job_run_details` |
+
+Verificação da #1075: Postgres 17 descartável, reproduzindo produção (`ERROR: record "r" has no field "id"`)
+e confirmando o comportamento corrigido (1º lote `inseridos=1`, 2º `atualizados=1`, CNPJ inválido vira NULL,
+Gifts com `tenant_id` grava `organization_id` da empresa). **DDL: aguarda merge do dono (regra 8).**
+
+## Quatro PRs presas por guard herdado (12/12/2026)
+
+`Suites e documentacao gerada` reprovava o `main` desde 12/12 00:41 porque `docs/mapa/MATRIZ_EDGE_TABELA.md`
+estava defasado depois de `sincronizar-produtos-gifts` parar de usar `.from('audit_logs')`. O `main` foi
+corrigido pela **#1073** (12/12 05:13), mas quatro PRs abertas antes disso **herdam o `.md` velho** e
+continuam vermelhas mesmo com código correto — nenhuma delas toca a matriz:
+
+| PR | Branch | O que falta |
+| --- | --- | --- |
+| #1069 | `claude/chore-sync-kit-eventos-261212-0054` | rebase em `main` (kit `promo-tarefas` 0.3.1 → 0.14.0) |
+| #1062 | `automation/types-sync` | rebase em `main` (`types.ts` derivado do banco, gerado por bot) |
+| #1061 | `claude/infra-prova-sql-ci-261211-2340` | rebase em `main` (prova SQL RB-013 no CI, regra 8) |
+| #1064 | `copilot/chore-higiene-fk-updated-at-1212` | **rebase já feito em 12/12 05:3x** (`d66e593e4`); só aguarda merge (DDL, regra 8) |
+
+Regra 6 dos agentes proíbe rebase/push em branch de outro agente: as três primeiras só destravam com o
+agente dono delas (ou o dono do projeto) rodando o rebase. Mergear sem rebase **regride o `main`**, porque
+o squash leva o `.md` velho do branch de volta.
+
+## Alcada DD-135: função pronta, ligação não é código (12/12/2026)
+
+`src/features/aprovacoes/alcadaSolicitacao.ts` (PR #984, 37 casos de teste) implementa a regra de
+12/12 do dono — faixas de valor, escalonamento por tempo, exceções de evento e pedido repetido. **Nenhum
+caminho de produção a importa**: o único importador é o próprio teste.
+
+Não é trabalho abandonado, é dado que falta:
+
+- o mecanismo já existe e é configurável na UI (`ApprovalRuleModal.tsx`, `useApprovalRules.ts`,
+  `DynamicApprovalMatrix.tsx`), com a tabela `approval_rules` (`valor_min`, `valor_max`, `aprovadores`,
+  `tempo_limite_horas`, `escalacao_automatica`, `niveis_aprovacao`);
+- em produção `approval_rules` tem **1 linha** (catch-all 0..999999999, 24 h, 1 aprovador = primeiro admin);
+- `user_roles` só tem `admin` (5) e `buyer` (7): **não existe** `coordenador_compras`, `diretor` nem `socio`.
+
+Ligar o DD-135 exige decidir **quem** ocupa cada papel na empresa — não é inferível do banco. O caminho
+técnico é: estender os valores aceitos em `user_roles.role`, marcar as pessoas na tela de usuários,
+cadastrar as 4 faixas em Aprovações → Regras e, se o papel for usado em `aprovadores`, ensinar
+`src/hooks/approvalAprovadores.ts` a resolver `papel` → usuários da empresa. Enquanto o papel não existir,
+substituir a regra catch-all por faixas **sem aprovador** trava toda compra — por isso a #984 ficou só com a
+função pura.
