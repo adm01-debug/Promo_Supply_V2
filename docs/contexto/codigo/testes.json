@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 550,
+ "total": 551,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 529
+  "unit": 530
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 61
+   "arquivos": 62
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4468,6 +4468,15 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/_shared/webauthn_verify_test.ts",
+   "tipo": "unit",
+   "linhas": 270,
+   "testa": [
+    "supabase/functions/_shared/webauthn_verify.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/_shared/xbz_client_corpo_test.ts",
    "tipo": "unit",
    "linhas": 71,
@@ -5310,6 +5319,7 @@
   "supabase/functions/_shared/security.ts": 2,
   "supabase/functions/_shared/spot_api.ts": 1,
   "supabase/functions/_shared/validation.ts": 2,
+  "supabase/functions/_shared/webauthn_verify.ts": 1,
   "supabase/functions/_shared/xbz_client.ts": 1,
   "supabase/functions/_shared/xbz_pedido_map.ts": 1,
   "supabase/functions/_shared/xbz_portador.ts": 1,

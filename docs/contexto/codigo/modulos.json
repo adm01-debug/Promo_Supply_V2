@@ -3370,7 +3370,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 9635,
+   "linhas": 10438,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4390,7 +4390,7 @@
    "modulo": "pages/auth",
    "arquivos": 3,
    "testes": 5,
-   "linhas": 881,
+   "linhas": 880,
    "itens_menu": [],
    "telas": [
     "/auth",

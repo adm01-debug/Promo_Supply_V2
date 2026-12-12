@@ -2,11 +2,56 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2688746cd95980ca42e654410bcbdf16c12c84e3",
+  "commit": "fa69512c9257003704c27d6c5ed92a8dad80c266",
   "branch": "main",
-  "data_commit": "2026-12-11T20:16:05-03:00",
+  "data_commit": "2026-12-11T21:41:01-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "fa69512",
+    "data": "2026-12-11",
+    "assunto": "fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)"
+   },
+   {
+    "sha": "9a21908",
+    "data": "2026-12-11",
+    "assunto": "docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)"
+   },
+   {
+    "sha": "e3f8dea",
+    "data": "2026-12-11",
+    "assunto": "fix(tenant): trigger de tenant funciona em tabela sem organization_id (#1065)"
+   },
+   {
+    "sha": "b4f0694",
+    "data": "2026-12-11",
+    "assunto": "feat(auth): verifica assinatura da passkey e reativa o login (#1063)"
+   },
+   {
+    "sha": "5d77073",
+    "data": "2026-12-11",
+    "assunto": "chore(deps-dev): bump minimatch from 11.0.9 to 11.0.12 (#1049)"
+   },
+   {
+    "sha": "10f4956",
+    "data": "2026-12-11",
+    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1046)"
+   },
+   {
+    "sha": "b186131",
+    "data": "2026-12-11",
+    "assunto": "docs(catalogo): espelho Gifts roda 06:00 e inativa pelo catalogo inteiro (#1060)"
+   },
+   {
+    "sha": "16c0143",
+    "data": "2026-12-11",
+    "assunto": "fix(espelho-gifts): inativar pelo catalogo inteiro e gravar auditoria de verdade (#1059)"
+   },
+   {
+    "sha": "bef081d",
+    "data": "2026-12-11",
+    "assunto": "fix(db): escrita sem sessao resolve tenant e auditoria volta a gravar (#1058)"
+   },
    {
     "sha": "2688746",
     "data": "2026-12-11",
@@ -86,179 +131,158 @@
     "sha": "9dcb281",
     "data": "2026-12-11",
     "assunto": "fix(aud): fecha etapas 087/090/091 (travas de orcamento e OC ja corrigidas em migrations anteriores) (#1043)"
-   },
-   {
-    "sha": "5d7cf2a",
-    "data": "2026-12-11",
-    "assunto": "feat(compras): Disparar RFQ cria o evento de verdade via wizard pre-preenchido (#1032)"
-   },
-   {
-    "sha": "27e462a",
-    "data": "2026-12-11",
-    "assunto": "feat(pagamentos): Supply recebe pagamento.efetuado e guarda o comprovante da OC uma vez so (RB-013) (#1028)"
-   },
-   {
-    "sha": "74a7fd8",
-    "data": "2026-12-11",
-    "assunto": "fix(devolucoes): leitura sem empresa vinculada falha em vez de consultar tenant zero (#1038)"
-   },
-   {
-    "sha": "efd9dcd",
-    "data": "2026-12-11",
-    "assunto": "fix(kpis): tail spend passa a medir cauda longa e limiar de melhor preco deixa de ser numero solto (#1037)"
-   },
-   {
-    "sha": "4b99a70",
-    "data": "2026-12-11",
-    "assunto": "fix(compras): busca automatica para de marcar fornecedores como encontrados antes da resposta (#1036)"
-   },
-   {
-    "sha": "98ae152",
-    "data": "2026-12-11",
-    "assunto": "feat(pedidos): renderiza EnhancedPedidoTimeline no detalhe do pedido (#1035)"
-   },
-   {
-    "sha": "0e7c203",
-    "data": "2026-12-11",
-    "assunto": "feat(lib): feature flags do .env passam a ser lidas e o logger volta a imprimir em DEV (#1034)"
-   },
-   {
-    "sha": "df51cd6",
-    "data": "2026-12-11",
-    "assunto": "fix(aud): quatro furos de baixo risco da auditoria de 29/11 (#1033)"
-   },
-   {
-    "sha": "400a074",
-    "data": "2026-12-11",
-    "assunto": "docs(auditoria): fecha 5 itens altos revalidados em producao (lote 2) (#1041)"
    }
   ],
-  "arquivos_mudados_7d": 705,
+  "arquivos_mudados_7d": 712,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 464
+    "mudancas": 602
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 137
+    "mudancas": 203
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 136
-   },
-   {
-    "pasta": "src/pages/admin",
-    "mudancas": 122
+    "mudancas": 181
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 119
+    "mudancas": 165
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 112
+    "mudancas": 157
+   },
+   {
+    "pasta": "src/pages/admin",
+    "mudancas": 139
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 100
-   },
-   {
-    "pasta": "AGENTS.md",
-    "mudancas": 58
+    "mudancas": 136
    },
    {
     "pasta": "src/pages/catalogo-xbz",
-    "mudancas": 53
-   },
-   {
-    "pasta": "src/pages/historico",
-    "mudancas": 53
+    "mudancas": 71
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 48
+    "mudancas": 65
    },
    {
     "pasta": "src/features/solicitacoes",
-    "mudancas": 48
+    "mudancas": 65
+   },
+   {
+    "pasta": "src/pages/historico",
+    "mudancas": 64
+   },
+   {
+    "pasta": "AGENTS.md",
+    "mudancas": 57
    },
    {
     "pasta": "src/features/auth",
-    "mudancas": 43
+    "mudancas": 50
    },
    {
     "pasta": "src/pages/catalogo-spot",
-    "mudancas": 35
+    "mudancas": 47
    },
    {
-    "pasta": "src/pages/cotacao",
-    "mudancas": 35
+    "pasta": "src/features/pedidos",
+    "mudancas": 46
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/pages/admin/alertRunbooks.ts",
-    "mudancas": 15
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 9
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/auth/Auth.tsx",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/historico/HistoricoProdutosTab.tsx",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "docs/qa/baseline-orfaos-componentes.json",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/historico/HistoricoFornecedoresTab.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/orcamentos/Orcamentos.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/_shared/xbz_client.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "deploy_edge_functions_promo_supply.sh",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/compras/PriceComparator.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/features/layout/components/AppSidebar.tsx",
     "mudancas": 8
    },
    {
@@ -266,50 +290,26 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/historico/HistoricoFornecedoresTab.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/orcamentos/Orcamentos.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/_shared/xbz_client.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "deploy_edge_functions_promo_supply.sh",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/compras/PriceComparator.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/features/layout/components/AppSidebar.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/contratos/Contratos.tsx",
-    "mudancas": 7
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 7
+    "mudancas": 8
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 303
+    "commits": 291
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 6
+    "commits": 7
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 6
    },
    {
     "autor": "Claude",
@@ -322,9 +322,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2127,
-  "arquivos_codigo": 1326,
-  "linhas_codigo": 244257,
+  "arquivos_total": 2133,
+  "arquivos_codigo": 1328,
+  "linhas_codigo": 245781,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -334,12 +334,12 @@
   "hooks": 109,
   "edge_functions": 47,
   "tabelas": 153,
-  "migrations": 497,
+  "migrations": 500,
   "cron_jobs": 93,
-  "testes": 550,
+  "testes": 551,
   "workflows": 16,
   "scripts": 55,
-  "docs_md": 107
+  "docs_md": 108
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -460,7 +460,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 9674
+   "linhas": 10477
   },
   "src/lib": {
    "arquivos": 102,
@@ -472,7 +472,7 @@
   },
   "src/pages": {
    "arquivos": 275,
-   "linhas": 55838
+   "linhas": 55837
   },
   "src/routes": {
    "arquivos": 2,
@@ -503,8 +503,8 @@
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 172,
-   "linhas": 26154
+   "arquivos": 174,
+   "linhas": 26876
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -570,7 +570,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9615
+   "linhas": 10418
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -675,7 +675,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 8,
-  "arquivos_acima_500_linhas": 54
+  "arquivos_acima_500_linhas": 55
  },
  "todos": [
   {
@@ -781,9 +781,7 @@
    "pagamentos",
    "payment_history",
    "pedido_itens",
-   "pedidos",
    "penalty_escalation_config",
-   "produto_personalizacoes",
    "produtos",
    "profiles",
    "receiving_checklists",
@@ -800,6 +798,7 @@
    "tenants"
   ],
   "rpcs_sem_definicao": [
+   "aplicar_espelho_gifts_produtos",
    "tarefas_api_atualizar",
    "tarefas_api_listar",
    "tarefas_processar_evento"

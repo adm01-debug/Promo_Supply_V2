@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2688746cd9` · branch `main` · 2026-12-12 00:27 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `fa69512c92` · branch `main` · 2026-12-12 02:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -35,6 +35,7 @@
 | `categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `category_strategies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `checkpoint_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `comprovantes_fornecedor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | types.ts |
 | `contact_notes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `contract_documents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contract_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -62,6 +63,7 @@
 | `estoque` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `estoque_movimentacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `exchange_rates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `financial_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -69,7 +71,7 @@
 | `fiscal_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `fk_tenant_zero_movidas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | types.ts |
 | `fornecedor_categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
+| `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `geo_access_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `geo_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `health_scan_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -92,11 +94,11 @@
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `payment_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `pedido_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
-| `pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 26 colunas | migration |
+| `pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `penalty_escalation_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `produto_fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `produto_personalizacoes` | Copia das tecnicas de personalizacao disponiveis por produto. Fonte: print_area_techniques + tabela_preco_gravacao_oficial do Promo Gifts V4. | 25 colunas | migration |
+| `produto_personalizacoes` | Copia das tecnicas de personalizacao disponiveis por produto. Fonte: print_area_techniques + tabela_preco_gravacao_oficial do Promo Gifts V4. | 18 colunas | migration |
 | `produtos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `punchout_catalogs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -401,8 +403,8 @@
 | coluna | coluna `actor_id` usada no código não existe no schema de `audit_logs` |  |
 | coluna | coluna `resource_id` usada no código não existe no schema de `audit_logs` |  |
 | coluna | coluna `resource_type` usada no código não existe no schema de `audit_logs` |  |
-| tabela | tabela `comprovantes_fornecedor` usada no código não existe nas migrations/types do repo | `src/hooks/useComprovantesFornecedor.ts` |
 | rls | `blocked_countries`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/security/BlockedCountriesPanel.tsx` |
+| rls | `comprovantes_fornecedor`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useComprovantesFornecedor.ts` |
 | rls | `exchange_rates`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
 | rls | `exchange_rates`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
 | rls | `geo_access_logs`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/security/GeoAccessLogsPanel.tsx` |
@@ -410,9 +412,6 @@
 | rls | `qualification_requirements`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_documents`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/DashboardInsights.tsx`<br>`src/hooks/useFornecedores.ts`<br>`src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_qualification_scores`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/hooks/useSupplierQualification.ts`<br>`src/pages/portal-fornecedor/portalFornecedorData.ts` |
-| rpc | RPC `anexar_arquivo_comprovante` chamada mas não definida nas migrations/types | `supabase/functions/eventos-inbox/index.ts` |
-| rpc | RPC `registrar_falha_arquivo_comprovante` chamada mas não definida nas migrations/types | `supabase/functions/eventos-inbox/index.ts` |
-| rpc | RPC `registrar_pagamento_efetuado` chamada mas não definida nas migrations/types | `supabase/functions/eventos-inbox/index.ts` |
 | rpc | RPC `tarefas_api_atualizar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
 | rpc | RPC `tarefas_api_listar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
 | rpc | RPC `tarefas_processar_evento` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
@@ -501,11 +500,11 @@
 - `xbz_carrinho_log.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `spot_api_sync_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `xbz_api_cache.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `comprovantes_fornecedor.envio_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 170/175 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
-- Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
+- 172/177 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

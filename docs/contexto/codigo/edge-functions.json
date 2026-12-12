@@ -61,6 +61,8 @@
   "supabase/functions/_shared/validation.error_response.test.ts",
   "supabase/functions/_shared/validation.log_body.test.ts",
   "supabase/functions/_shared/validation.ts",
+  "supabase/functions/_shared/webauthn_verify.ts",
+  "supabase/functions/_shared/webauthn_verify_test.ts",
   "supabase/functions/_shared/xbz_auth.ts",
   "supabase/functions/_shared/xbz_client.ts",
   "supabase/functions/_shared/xbz_client_corpo_test.ts",
@@ -1398,18 +1400,17 @@
    "nome": "sincronizar-produtos-gifts",
    "entrada": "supabase/functions/sincronizar-produtos-gifts/index.ts",
    "arquivos": 1,
-   "linhas": 494,
+   "linhas": 504,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
-   "tabelas": [
-    "audit_logs"
-   ],
+   "tabelas": [],
    "rpcs": [
     "aplicar_espelho_gifts_produtos",
-    "ler_segredos_gifts"
+    "ler_segredos_gifts",
+    "log_audit_event"
    ],
    "env": [
     "GIFTS_SERVICE_KEY",
@@ -1599,7 +1600,7 @@
    "nome": "webauthn-authenticate",
    "entrada": "supabase/functions/webauthn-authenticate/index.ts",
    "arquivos": 1,
-   "linhas": 240,
+   "linhas": 269,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1622,7 +1623,8 @@
    "usa_shared": [
     "http.ts",
     "rate_limit.ts",
-    "security.ts"
+    "security.ts",
+    "webauthn_verify.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useWebAuthn.ts"
@@ -1636,7 +1638,7 @@
    "nome": "webauthn-register",
    "entrada": "supabase/functions/webauthn-register/index.ts",
    "arquivos": 1,
-   "linhas": 228,
+   "linhas": 253,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1658,7 +1660,8 @@
    "usa_shared": [
     "http.ts",
     "rate_limit.ts",
-    "security.ts"
+    "security.ts",
+    "webauthn_verify.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useWebAuthn.ts"

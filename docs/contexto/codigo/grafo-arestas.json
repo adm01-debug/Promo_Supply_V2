@@ -4592,12 +4592,14 @@
   "supabase/functions/webauthn-authenticate/index.ts": [
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/rate_limit.ts",
-   "supabase/functions/_shared/security.ts"
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/webauthn_verify.ts"
   ],
   "supabase/functions/webauthn-register/index.ts": [
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/rate_limit.ts",
-   "supabase/functions/_shared/security.ts"
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/webauthn_verify.ts"
   ],
   "supabase/functions/weekly-report/index.ts": [
    "supabase/functions/_shared/cronHealth.ts",

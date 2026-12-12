@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2688746cd95980ca42e654410bcbdf16c12c84e3",
+  "sha": "fa69512c9257003704c27d6c5ed92a8dad80c266",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 00:27 UTC",
-  "files_total": 2128,
-  "code_files": 1942,
-  "code_lines": 307358,
+  "generated_at": "2026-12-12 02:05 UTC",
+  "files_total": 2134,
+  "code_files": 1947,
+  "code_lines": 309472,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "29e0c1b0a97f10cf",
+ "facts_hash": "f61df96bd822c1ad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,8 +285,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 654,
-   ".sql": 615,
+   ".ts": 656,
+   ".sql": 618,
    ".tsx": 591,
    ".mjs": 74,
    ".py": 5,
@@ -985,6 +985,13 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "origem",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "prazo_medio_entrega",
       "type": "number | null",
       "fk": "",
@@ -1007,6 +1014,20 @@
      },
      {
       "name": "segmento",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "singu_company_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "singu_sincronizado_em",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -2528,6 +2549,20 @@
      },
      {
       "name": "organization_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "producao_inicio_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "producao_inicio_origem",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -12748,55 +12783,6 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
-     },
-     {
-      "name": "area_gravacao_cm2",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "base_price",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "max_colors",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "price_per_color",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "price_per_position",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "price_per_unit",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "production_days",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -14760,6 +14746,281 @@
      {
       "name": "reason",
       "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "comprovantes_fornecedor": {
+    "columns": [
+     {
+      "name": "arquivo_baixado_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "arquivo_bucket",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "arquivo_bytes",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "arquivo_caminho",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "arquivo_erro",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "arquivo_mime",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "arquivo_sha256",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "chave_idempotencia",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "data_pagamento",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "enviado_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "enviado_por",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "envio_canal",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "envio_status",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "evento_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "finance_conta_pagar_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "finance_transferencia_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "fornecedor_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "meio",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "pagamento_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "pago_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "parcela",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "pedido_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tenant_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "total_parcelas",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "valor",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "valor_solicitado",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "evento_inbox": {
+    "columns": [
+     {
+      "name": "dados",
+      "type": "NonNullable<Json> not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "evento_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ids",
+      "type": "NonNullable<Json> not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ocorrido_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "origem",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "processado_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "recebido_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tipo",
+      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -20690,13 +20951,13 @@
     ]
    },
    "log_audit_event": {
-    "args": "p_module TEXT, p_action TEXT, p_entity_id TEXT DEFAULT NULL, p_entity_description TEXT DEFAULT NULL, p_old_data JSONB DEFAULT NULL, p_new_data JSONB DEFAULT NULL, p_metadata JSONB DEFAULT '{}'::jsonb",
-    "returns": "UUID",
+    "args": "p_module text, p_action text, p_entity_id text DEFAULT NULL::text, p_entity_description text DEFAULT NULL::text, p_old_data jsonb DEFAULT NULL::jsonb, p_new_data jsonb DEFAULT NULL::jsonb, p_metadata …",
+    "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260512183840_05bf1a09-db78-43e7-8be3-d3aa452a3b9e.sql",
+    "src": "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_user_id UUID; v_user_email TEXT; v_user_name TEXT; v_audit_id UUID; BEGIN v_user_id := auth.uid(); IF v_user_id IS NOT NULL THEN SELECT email INTO v_user_email FROM auth.users WHERE id = v_user_id; SELECT nome_completo INTO v_user_name FROM public.profiles WHERE id = v_user_id; END IF; INSERT INTO public.audit_logs ( user_id, user_email, user_name, action_type, entity_type, entity_id, entity_description, old_values, new_values, metadata, ip_address, user_agent ) VALUES ( v_user_id, v_user_email, v_user_name, 'update'::public.audit_event_type, 'solicitacao'::public.entity_type, p_entity_id, COALESCE(p_entity_description, p_module || ' - ' || p_action), public.mask_sensitive_data(p_o …",
+    "body": "DECLARE v_user_id UUID; v_user_email TEXT; v_user_name TEXT; v_org UUID; v_action public.audit_action_type; v_entity public.audit_entity_type; v_audit_id UUID; BEGIN v_user_id := auth.uid(); IF v_user_id IS NOT NULL THEN SELECT email INTO v_user_email FROM auth.users WHERE id = v_user_id; SELECT full_name, current_organization_id INTO v_user_name, v_org FROM public.profiles WHERE user_id = v_user_id OR id = v_user_id ORDER BY (user_id = v_user_id) DESC NULLS LAST LIMIT 1; END IF; IF v_org IS NULL THEN v_org := nullif(p_metadata ->> 'organization_id', '')::uuid; END IF; v_action := CASE lower(coalesce(p_action, '')) WHEN 'create' THEN 'create' WHEN 'insert' THEN 'create' WHEN 'update' THEN 'u …",
     "raises": [],
     "tables": [
      "audit_logs",
@@ -21969,10 +22230,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206063000_fill_tenant_id_guarda_organization_id.sql",
+    "src": "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_uid uuid := auth.uid(); v_tenant uuid; v_tem_org boolean := to_jsonb(new) ? 'organization_id'; begin if v_tem_org then if new.organization_id is null then if v_uid is not null then select p.current_organization_id into new.organization_id from public.profiles p where p.user_id = v_uid or p.id = v_uid order by (p.user_id = v_uid) desc nulls last limit 1; end if; if new.organization_id is null then select p.current_organization_id into new.organization_id from public.profiles p where p.tenant_id = new.tenant_id and p.current_organization_id is not null order by p.created_at, p.id limit 1; end if; end if; end if; if v_uid is null then return new; end if; if new.tenant_id is not null a …",
+    "body": "declare v_uid uuid := auth.uid(); v_tenant uuid; v_org uuid; v_tem_org boolean := to_jsonb(new) ? 'organization_id'; begin if v_tem_org then if new.organization_id is null then if v_uid is not null then select p.current_organization_id into new.organization_id from public.profiles p where p.user_id = v_uid or p.id = v_uid order by (p.user_id = v_uid) desc nulls last limit 1; end if; if new.organization_id is null then select p.current_organization_id into new.organization_id from public.profiles p where p.tenant_id = new.tenant_id and p.current_organization_id is not null order by p.created_at, p.id limit 1; end if; end if; end if; if v_uid is null then if new.tenant_id is null and v_tem_org …",
     "raises": [],
     "tables": [
      "profiles",
@@ -22581,13 +22842,13 @@
     ]
    },
    "aplicar_espelho_gifts_produtos": {
-    "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false",
+    "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false, p_ids_catalogo jsonb DEFAULT NULL",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
+    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_item jsonb; v_tenant_id uuid; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; SELECT t.id INTO v_tenant_id FROM public.tenants t WHERE t.organization_id = p_organization_id ORDER BY t.created_at LIMIT 1; IF v_tenant_id IS NULL THEN RAISE EXCEPTION 'empresa % nao tem tenant vinculado', p_organization_id; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR (v_item->>'codigo') …",
+    "body": "DECLARE v_item jsonb; v_tenant_id uuid; v_gifts_ref uuid[]; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; SELECT t.id INTO v_tenant_id FROM public.tenants t WHERE t.organization_id = p_organization_id ORDER BY t.created_at LIMIT 1; IF v_tenant_id IS NULL THEN RAISE EXCEPTION 'empresa % nao tem tenant vinculado', p_organization_id; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR …",
     "raises": [
      "organization_id obrigatorio",
      "empresa % nao tem tenant vinculado"
@@ -22596,9 +22857,11 @@
      "SET",
      "false",
      "jsonb_array_elements",
+     "jsonb_array_elements_text",
      "produto_personalizacoes",
      "produtos",
      "tenants",
+     "v_gifts_ref",
      "v_produto_id",
      "v_tenant_id"
     ]
@@ -23504,6 +23767,17 @@
     "raises": [],
     "tables": []
    },
+   "anexar_arquivo_comprovante": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "aprovador_pode_decidir_etapa": {
     "args": "",
     "returns": "?",
@@ -23603,6 +23877,17 @@
     "raises": [],
     "tables": []
    },
+   "marcar_comprovante_enviado": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "perfil_no_meu_grupo": {
     "args": "",
     "returns": "?",
@@ -23615,6 +23900,28 @@
     "tables": []
    },
    "registrar_alerta_pagamento_xbz": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_falha_arquivo_comprovante": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_pagamento_efetuado": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -28604,7 +28911,10 @@
    "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
    "supabase/migrations/20261211160000_promo_eventos.sql",
    "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
+   "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql",
+   "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
    "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
+   "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -34478,6 +34788,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "log_audit_event",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_audit_event",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -35290,12 +35632,12 @@
    {
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "organization_id obrigatorio",
-    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
+    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
    },
    {
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "empresa % nao tem tenant vinculado",
-    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
+    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -36910,7 +37252,6 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
-     "audit_logs",
      "telemetry_logs",
      "user_tenants"
     ],
@@ -37075,11 +37416,11 @@
      "Autenticação falhou",
      "Authentication challenge expired",
      "Challenge mismatch",
+     "Credencial não pertence ao usuário do challenge",
      "Credential not registered",
      "Email inválido",
      "Failed to create authentication challenge",
-     "Failed to create session",
-     "Invalid action"
+     "Failed to create session"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -40519,7 +40860,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 9674,
+   "lines": 10477,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -40705,7 +41046,7 @@
   {
    "module": "src/pages",
    "files": 275,
-   "lines": 55838,
+   "lines": 55837,
    "tables": [
     "alert_subscriptions",
     "audit_logs",
@@ -41128,8 +41469,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 172,
-   "lines": 26154,
+   "files": 174,
+   "lines": 26876,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -41209,6 +41550,7 @@
     "spot_api.ts: SPOT_DAILY_LIMITS, SPOT_QUOTA_RESERVE, QuotaVerdict, evaluateQuota, SpotErrorInfo, describeSpotError",
     "telemetry.ts: supabaseAdmin, logTelemetry, withTelemetry",
     "validation.ts: validateBody, errorResponse, validateMethod",
+    "webauthn_verify.ts: CborValue, CborDecodeResult, decodeCborItem, base64UrlEncode, base64UrlDecode, asBufferSource",
     "xbz_auth.ts: Role, XbzCaller, serviceClient, authenticate, requireRole, XbzCredentialRow",
     "xbz_client.ts: XBZ_BASE, XBZ_NULL_DATE, toRequestId, XBZ_BODY_CHUNK, XbzError, XbzCircuitOpenError",
     "xbz_crypto.ts: encryptSecret, decryptSecret, maskSecret",
@@ -41223,8 +41565,7 @@
     "inbox.ts: criarHandlerInbox",
     "acoes.ts: BAN_DURATION_DESATIVADO, BAN_DURATION_ATIVO, Acao, estaAtivo, interpretarCorpo, PerfilGrupo",
     "dispatchStatus.ts: MAX_DELIVERY_ATTEMPTS, MAX_UNCONFIGURED_ATTEMPTS, DispatchStatus, DispatchInput, DispatchOutcome, classifyDispatch",
-    "cotacaoFollowUp.ts: FOLLOW_UP_AFTER_HOURS, FOLLOW_UP_DEDUPE_HOURS, StaleCotacaoRow, cutoffIso, dedupeSinceIso, quoteMarker",
-    "contractExpiry.ts: ContractRenewalType, ContractRow, ContractAlert, DEFAULT_NOTICE_DAYS, RELEVANT_CONTRACT_STATUSES, startOfUtcDay"
+    "cotacaoFollowUp.ts: FOLLOW_UP_AFTER_HOURS, FOLLOW_UP_DEDUPE_HOURS, StaleCotacaoRow, cutoffIso, dedupeSinceIso, quoteMarker"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -41278,6 +41619,8 @@
     "supabase/functions/_shared/validation.error_response.test.ts",
     "supabase/functions/_shared/validation.log_body.test.ts",
     "supabase/functions/_shared/validation.ts",
+    "supabase/functions/_shared/webauthn_verify.ts",
+    "supabase/functions/_shared/webauthn_verify_test.ts",
     "supabase/functions/_shared/xbz_auth.ts",
     "supabase/functions/_shared/xbz_client.ts",
     "supabase/functions/_shared/xbz_client_corpo_test.ts",
@@ -41316,15 +41659,13 @@
     "supabase/functions/check-expiry-alerts/destinatarios.ts",
     "supabase/functions/check-expiry-alerts/destinatarios_test.ts",
     "supabase/functions/check-expiry-alerts/index.ts",
-    "supabase/functions/check-sla-alerts/failures.ts",
-    "supabase/functions/check-sla-alerts/failures_test.ts",
-    "supabase/functions/check-sla-alerts/index.ts"
+    "supabase/functions/check-sla-alerts/failures.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 497,
-   "lines": 53156,
+   "files": 500,
+   "lines": 53746,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41739,7 +42080,6 @@
      "supabase/functions/admin-usuarios/index.ts",
      "supabase/functions/dependency-health/audit.ts",
      "supabase/functions/sincronizar-cadastros-singu/index.ts",
-     "supabase/functions/sincronizar-produtos-gifts/index.ts",
      "tests-rls/rls-isolation.test.ts"
     ],
     "select": [
@@ -43295,6 +43635,7 @@
      "supabase/functions/webauthn-register/index.ts"
     ],
     "delete": [
+     "supabase/functions/webauthn-authenticate/index.ts",
      "supabase/functions/webauthn-register/index.ts"
     ]
    },
@@ -43306,6 +43647,9 @@
     ],
     "delete": [
      "src/hooks/useWebAuthn.ts"
+    ],
+    "update": [
+     "supabase/functions/webauthn-authenticate/index.ts"
     ],
     "insert": [
      "supabase/functions/webauthn-register/index.ts"
@@ -45100,6 +45444,9 @@
    "ler_segredos_singu": [
     "supabase/functions/sincronizar-cadastros-singu/index.ts"
    ],
+   "log_audit_event": [
+    "supabase/functions/sincronizar-produtos-gifts/index.ts"
+   ],
    "log_login_attempt": [
     "src/lib/supabaseRpc.ts",
     "src/pages/auth/Auth.tsx"
@@ -45594,7 +45941,6 @@
    "bucket_quebrado",
    "c",
    "comprovantes",
-   "comprovantes_fornecedor",
    "contacts",
    "dashboard_table",
    "emails",
@@ -45653,6 +45999,7 @@
    "entity_versions",
    "erp_field_mappings",
    "evento_destinos",
+   "evento_inbox",
    "evento_publicacao_falha",
    "fk_tenant_zero_movidas",
    "historico_compras",
@@ -48986,6 +49333,138 @@
     "msg": "Method ${req.method} not allowed. Use: ${methods.join("
    },
    {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "Assinatura da passkey inválida"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "CBOR: byte string truncada"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "CBOR: cabeçalho não suportado (info=${info})"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "CBOR: chave de mapa não suportada"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "CBOR: inteiro fora do intervalo suportado"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "CBOR: leitura fora do buffer"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "CBOR: profundidade excessiva"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "CBOR: text string truncada"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "CBOR: tipo maior inválido"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "CBOR: truncado"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "CBOR: valor simples não suportado"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "Challenge mismatch"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "Contador de assinatura regrediu (possível clonagem da credencial)"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "Credencial sem chave pública"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "Origem não permitida"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "Presença do usuário não verificada"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "Tipo de credencial inválido"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "Verificação do usuário exigida"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "algoritmo COSE incompatível com a curva"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "algoritmo RSA não suportado (alg=${alg})"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "assinatura ECDSA inválida"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "attestationObject inválido"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "authData sem chave pública atestada"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "authenticatorData inválido"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "authenticatorData truncado"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "chave COSE EC2 inválida"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "chave COSE OKP inválida"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "chave COSE RSA inválida"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "chave pública COSE inválida"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "clientDataJSON inválido"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "curva EC não suportada (crv=${crvId})"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "rpIdHash não corresponde ao domínio"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "msg": "tipo de chave COSE não suportado (kty=${String(kty)})"
+   },
+   {
     "file": "supabase/functions/_shared/xbz_crypto.ts",
     "msg": "Credencial cifrada corrompida"
    },
@@ -49319,6 +49798,10 @@
    },
    {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
+    "msg": "Credencial não pertence ao usuário do challenge"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/index.ts",
     "msg": "Credential not registered"
    },
    {
@@ -49335,6 +49818,10 @@
    },
    {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
+    "msg": "Falha ao atualizar credencial"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/index.ts",
     "msg": "Invalid action"
    },
    {
@@ -49343,11 +49830,11 @@
    },
    {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
-    "msg": "Login por passkey desabilitado: verificação de assinatura pendente. Use e-mail/senha."
+    "msg": "Nenhuma passkey registrada para este usuário"
    },
    {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
-    "msg": "Nenhuma passkey registrada para este usuário"
+    "msg": "Payload de passkey inválido"
    },
    {
     "file": "supabase/functions/webauthn-register/index.ts",
@@ -49387,7 +49874,19 @@
    },
    {
     "file": "supabase/functions/webauthn-register/index.ts",
+    "msg": "Presença do usuário não verificada"
+   },
+   {
+    "file": "supabase/functions/webauthn-register/index.ts",
     "msg": "Registration challenge expired or not found"
+   },
+   {
+    "file": "supabase/functions/webauthn-register/index.ts",
+    "msg": "attestationObject ausente"
+   },
+   {
+    "file": "supabase/functions/webauthn-register/index.ts",
+    "msg": "rpIdHash não corresponde ao domínio"
    },
    {
     "file": "supabase/functions/workflow-engine/index.ts",
@@ -51146,6 +51645,14 @@
     "text": "Extract validation details if available from Zod error message"
    },
    {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "text": "(CBOR) — dele extraímos a chave pública COSE. Aqui ficam: leitor CBOR mínimo,"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify_test.ts",
+    "text": "--- CBOR mínimo para montar as estruturas de teste ------------------------"
+   },
+   {
     "file": "supabase/functions/_shared/xbz_auth.ts",
     "text": "Garante que a flag de permissão do portal XBZ está habilitada para o cliente. */"
    },
@@ -51494,14 +52001,6 @@
     "text": "Rate limit: mitiga brute-force / enumeração por IP+email"
    },
    {
-    "file": "supabase/functions/webauthn-authenticate/index.ts",
-    "text": "SECURITY: fail-closed. A autenticação por passkey não pode ser"
-   },
-   {
-    "file": "supabase/functions/webauthn-authenticate/index.ts",
-    "text": "posse da chave privada. Reativar apenas quando a verificação de"
-   },
-   {
     "file": "supabase/functions/webauthn-register/index.ts",
     "text": "Rate limit por usuário para evitar registro em massa/enumeração"
    },
@@ -51829,6 +52328,11 @@
    {
     "table": "fornecedores",
     "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedores",
+    "column": "origem",
     "rule": "obrigatório"
    },
    {
@@ -58282,6 +58786,126 @@
     "rule": "obrigatório"
    },
    {
+    "table": "comprovantes_fornecedor",
+    "column": "arquivo_bucket",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "chave_idempotencia",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "data_pagamento",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "envio_status",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "evento_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "finance_conta_pagar_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "finance_transferencia_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "fornecedor_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "meio",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "pago_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "parcela",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "pedido_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "tenant_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "total_parcelas",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "updated_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "valor",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "column": "valor_solicitado",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "dados",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "evento_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "ids",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "recebido_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "tipo",
+    "rule": "obrigatório"
+   },
+   {
     "table": "fk_tenant_zero_movidas",
     "column": "id",
     "rule": "obrigatório"
@@ -59302,6 +59926,11 @@
     "file": "supabase/functions/_shared/spot_api.ts",
     "name": "SPOT_QUOTA_RESERVE",
     "value": "2"
+   },
+   {
+    "file": "supabase/functions/_shared/webauthn_verify.ts",
+    "name": "CBOR_MAX_DEPTH",
+    "value": "16"
    },
    {
     "file": "supabase/functions/_shared/xbz_client.ts",
@@ -69118,6 +69747,10 @@
    },
    {
     "file": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
+    "line": "AND pp.sincronizado_em < now() - interval '1 minute';"
+   },
+   {
+    "file": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
     "line": "AND pp.sincronizado_em < now() - interval '1 minute';"
    },
    {
@@ -96261,13 +96894,13 @@
     ]
    },
    "log_audit_event": {
-    "args": "p_module TEXT, p_action TEXT, p_entity_id TEXT DEFAULT NULL, p_entity_description TEXT DEFAULT NULL, p_old_data JSONB DEFAULT NULL, p_new_data JSONB DEFAULT NULL, p_metadata JSONB DEFAULT '{}'::jsonb",
-    "returns": "UUID",
+    "args": "p_module text, p_action text, p_entity_id text DEFAULT NULL::text, p_entity_description text DEFAULT NULL::text, p_old_data jsonb DEFAULT NULL::jsonb, p_new_data jsonb DEFAULT NULL::jsonb, p_metadata …",
+    "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260512183840_05bf1a09-db78-43e7-8be3-d3aa452a3b9e.sql",
+    "src": "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_user_id UUID; v_user_email TEXT; v_user_name TEXT; v_audit_id UUID; BEGIN v_user_id := auth.uid(); IF v_user_id IS NOT NULL THEN SELECT email INTO v_user_email FROM auth.users WHERE id = v_user_id; SELECT nome_completo INTO v_user_name FROM public.profiles WHERE id = v_user_id; END IF; INSERT INTO public.audit_logs ( user_id, user_email, user_name, action_type, entity_type, entity_id, entity_description, old_values, new_values, metadata, ip_address, user_agent ) VALUES ( v_user_id, v_user_email, v_user_name, 'update'::public.audit_event_type, 'solicitacao'::public.entity_type, p_entity_id, COALESCE(p_entity_description, p_module || ' - ' || p_action), public.mask_sensitive_data(p_o …",
+    "body": "DECLARE v_user_id UUID; v_user_email TEXT; v_user_name TEXT; v_org UUID; v_action public.audit_action_type; v_entity public.audit_entity_type; v_audit_id UUID; BEGIN v_user_id := auth.uid(); IF v_user_id IS NOT NULL THEN SELECT email INTO v_user_email FROM auth.users WHERE id = v_user_id; SELECT full_name, current_organization_id INTO v_user_name, v_org FROM public.profiles WHERE user_id = v_user_id OR id = v_user_id ORDER BY (user_id = v_user_id) DESC NULLS LAST LIMIT 1; END IF; IF v_org IS NULL THEN v_org := nullif(p_metadata ->> 'organization_id', '')::uuid; END IF; v_action := CASE lower(coalesce(p_action, '')) WHEN 'create' THEN 'create' WHEN 'insert' THEN 'create' WHEN 'update' THEN 'u …",
     "raises": [],
     "tables": [
      "audit_logs",
@@ -97540,10 +98173,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206063000_fill_tenant_id_guarda_organization_id.sql",
+    "src": "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_uid uuid := auth.uid(); v_tenant uuid; v_tem_org boolean := to_jsonb(new) ? 'organization_id'; begin if v_tem_org then if new.organization_id is null then if v_uid is not null then select p.current_organization_id into new.organization_id from public.profiles p where p.user_id = v_uid or p.id = v_uid order by (p.user_id = v_uid) desc nulls last limit 1; end if; if new.organization_id is null then select p.current_organization_id into new.organization_id from public.profiles p where p.tenant_id = new.tenant_id and p.current_organization_id is not null order by p.created_at, p.id limit 1; end if; end if; end if; if v_uid is null then return new; end if; if new.tenant_id is not null a …",
+    "body": "declare v_uid uuid := auth.uid(); v_tenant uuid; v_org uuid; v_tem_org boolean := to_jsonb(new) ? 'organization_id'; begin if v_tem_org then if new.organization_id is null then if v_uid is not null then select p.current_organization_id into new.organization_id from public.profiles p where p.user_id = v_uid or p.id = v_uid order by (p.user_id = v_uid) desc nulls last limit 1; end if; if new.organization_id is null then select p.current_organization_id into new.organization_id from public.profiles p where p.tenant_id = new.tenant_id and p.current_organization_id is not null order by p.created_at, p.id limit 1; end if; end if; end if; if v_uid is null then if new.tenant_id is null and v_tem_org …",
     "raises": [],
     "tables": [
      "profiles",
@@ -98152,13 +98785,13 @@
     ]
    },
    "aplicar_espelho_gifts_produtos": {
-    "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false",
+    "args": "p_organization_id uuid, p_lote jsonb, p_tecnicas jsonb DEFAULT '[]'::jsonb, p_inativar_ausentes boolean DEFAULT false, p_ids_catalogo jsonb DEFAULT NULL",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
+    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_item jsonb; v_tenant_id uuid; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; SELECT t.id INTO v_tenant_id FROM public.tenants t WHERE t.organization_id = p_organization_id ORDER BY t.created_at LIMIT 1; IF v_tenant_id IS NULL THEN RAISE EXCEPTION 'empresa % nao tem tenant vinculado', p_organization_id; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR (v_item->>'codigo') …",
+    "body": "DECLARE v_item jsonb; v_tenant_id uuid; v_gifts_ref uuid[]; v_tec jsonb; v_produto_id uuid; v_ids_presentes uuid[] := '{}'; v_existia boolean; v_inseridos int := 0; v_atualizados int := 0; v_inativados int := 0; v_tecnicas_gravadas int := 0; BEGIN IF p_organization_id IS NULL THEN RAISE EXCEPTION 'organization_id obrigatorio'; END IF; SELECT t.id INTO v_tenant_id FROM public.tenants t WHERE t.organization_id = p_organization_id ORDER BY t.created_at LIMIT 1; IF v_tenant_id IS NULL THEN RAISE EXCEPTION 'empresa % nao tem tenant vinculado', p_organization_id; END IF; FOR v_item IN SELECT * FROM jsonb_array_elements(coalesce(p_lote, '[]'::jsonb)) LOOP IF (v_item->>'gifts_product_id') IS NULL OR …",
     "raises": [
      "organization_id obrigatorio",
      "empresa % nao tem tenant vinculado"
@@ -98167,9 +98800,11 @@
      "SET",
      "false",
      "jsonb_array_elements",
+     "jsonb_array_elements_text",
      "produto_personalizacoes",
      "produtos",
      "tenants",
+     "v_gifts_ref",
      "v_produto_id",
      "v_tenant_id"
     ]
@@ -99075,6 +99710,17 @@
     "raises": [],
     "tables": []
    },
+   "anexar_arquivo_comprovante": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "aprovador_pode_decidir_etapa": {
     "args": "",
     "returns": "?",
@@ -99174,6 +99820,17 @@
     "raises": [],
     "tables": []
    },
+   "marcar_comprovante_enviado": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "perfil_no_meu_grupo": {
     "args": "",
     "returns": "?",
@@ -99186,6 +99843,28 @@
     "tables": []
    },
    "registrar_alerta_pagamento_xbz": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_falha_arquivo_comprovante": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_pagamento_efetuado": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -99687,12 +100366,12 @@
    {
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "organization_id obrigatorio",
-    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
+    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
    },
    {
     "function": "aplicar_espelho_gifts_produtos",
     "msg": "empresa % nao tem tenant vinculado",
-    "src": "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql"
+    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
    },
    {
     "function": "validate_pagamento_status_transition",
@@ -100830,6 +101509,14 @@
      ],
      "default": "pending",
      "type": "text NOT NULL DEFAULT 'pending' CHECK (status = ANY (ARRAY['pending','completed','rejected','cancelled']))"
+    },
+    {
+     "table": "comprovantes_fornecedor",
+     "column": "envio_status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "string not null"
     },
     {
      "table": "supplier_documents",
@@ -102815,6 +103502,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "comprovantes_fornecedor": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "contact_notes": {
     "rls": "enabled",
     "SELECT": [
@@ -103244,6 +103938,13 @@
    },
    "evento_destinos": {
     "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "evento_inbox": {
+    "rls": "não encontrado",
     "SELECT": [],
     "INSERT": [],
     "UPDATE": [],
@@ -104876,6 +105577,13 @@
     "issue": "acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
     "files": [
      "src/components/security/BlockedCountriesPanel.tsx"
+    ]
+   },
+   {
+    "table": "comprovantes_fornecedor",
+    "issue": "acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
+    "files": [
+     "src/hooks/useComprovantesFornecedor.ts"
     ]
    },
    {
@@ -110837,6 +111545,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "log_audit_event",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_audit_event",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_espelho_gifts_produtos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -112104,6 +112844,7 @@
    "sourcing_response_answers",
    "spend_forecasts",
    "workflow_tasks",
+   "comprovantes_fornecedor",
    "supplier_documents",
    "supplier_qualification_scores",
    "workflow_dlq"
@@ -112707,6 +113448,11 @@
     "atualizado_em"
    ],
    "blocked_countries": [],
+   "comprovantes_fornecedor": [
+    "created_at",
+    "updated_at"
+   ],
+   "evento_inbox": [],
    "fk_tenant_zero_movidas": [],
    "geo_access_logs": [
     "created_at"
@@ -113187,21 +113933,6 @@
     "numeric(12,2)"
    ],
    [
-    "produto_personalizacoes",
-    "price_per_color",
-    "number"
-   ],
-   [
-    "produto_personalizacoes",
-    "price_per_position",
-    "number"
-   ],
-   [
-    "produto_personalizacoes",
-    "price_per_unit",
-    "number"
-   ],
-   [
     "spot_skus",
     "price_tiers",
     "JSONB"
@@ -113245,6 +113976,21 @@
     "xbz_produto_fiscal",
     "valor_mva",
     "NUMERIC(8,4)"
+   ],
+   [
+    "comprovantes_fornecedor",
+    "total_parcelas",
+    "number"
+   ],
+   [
+    "comprovantes_fornecedor",
+    "valor",
+    "number"
+   ],
+   [
+    "comprovantes_fornecedor",
+    "valor_solicitado",
+    "number"
    ]
   ]
  },
@@ -113978,17 +114724,17 @@
     "where": []
    },
    {
-    "kind": "tabela",
-    "msg": "tabela `comprovantes_fornecedor` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "src/hooks/useComprovantesFornecedor.ts"
-    ]
-   },
-   {
     "kind": "rls",
     "msg": "`blocked_countries`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
     "where": [
      "src/components/security/BlockedCountriesPanel.tsx"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`comprovantes_fornecedor`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
+    "where": [
+     "src/hooks/useComprovantesFornecedor.ts"
     ]
    },
    {
@@ -114043,27 +114789,6 @@
      "src/components/compras/scorecard/supplierScorecardData.ts",
      "src/hooks/useSupplierQualification.ts",
      "src/pages/portal-fornecedor/portalFornecedorData.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `anexar_arquivo_comprovante` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/eventos-inbox/index.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `registrar_falha_arquivo_comprovante` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/eventos-inbox/index.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `registrar_pagamento_efetuado` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/eventos-inbox/index.ts"
     ]
    },
    {
@@ -114459,11 +115184,11 @@
    "`xbz_carrinho_log.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`spot_api_sync_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`xbz_api_cache.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`comprovantes_fornecedor.envio_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "170/175 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …",
-   "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
+   "172/177 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -134370,7 +135095,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9615,
+   "lines": 10418,
    "exports": [
     "type Json",
     "type Database",
@@ -139755,7 +140480,7 @@
   },
   "src/pages/auth/Auth.tsx": {
    "path": "src/pages/auth/Auth.tsx",
-   "lines": 651,
+   "lines": 650,
    "exports": [
     "const NovaSenhaPage",
     "default Auth"
@@ -148575,6 +149300,80 @@
     }
    ]
   },
+  "supabase/functions/_shared/webauthn_verify.ts": {
+   "path": "supabase/functions/_shared/webauthn_verify.ts",
+   "lines": 388,
+   "exports": [
+    "type CborValue",
+    "interface CborDecodeResult",
+    "function decodeCborItem",
+    "function base64UrlEncode",
+    "function base64UrlDecode",
+    "function asBufferSource",
+    "interface AttestationObjectData",
+    "function parseAttestationObject",
+    "interface AuthenticatorDataParsed",
+    "function parseAuthenticatorData",
+    "interface CoseKeyHandle",
+    "function coseToCryptoKey",
+    "function derToP1363",
+    "interface AssertionVerificationInput",
+    "interface AssertionVerificationResult",
+    "function verifyAssertion"
+   ],
+   "errors": [
+    "Assinatura da passkey inválida",
+    "CBOR: byte string truncada",
+    "CBOR: cabeçalho não suportado (info=${info})",
+    "CBOR: chave de mapa não suportada",
+    "CBOR: inteiro fora do intervalo suportado",
+    "CBOR: leitura fora do buffer",
+    "CBOR: profundidade excessiva",
+    "CBOR: text string truncada",
+    "CBOR: tipo maior inválido",
+    "CBOR: truncado",
+    "CBOR: valor simples não suportado",
+    "Challenge mismatch",
+    "Contador de assinatura regrediu (possível clonagem da credencial)",
+    "Credencial sem chave pública",
+    "Origem não permitida",
+    "Presença do usuário não verificada",
+    "Tipo de credencial inválido",
+    "Verificação do usuário exigida",
+    "algoritmo COSE incompatível com a curva",
+    "algoritmo RSA não suportado (alg=${alg})",
+    "assinatura ECDSA inválida",
+    "attestationObject inválido",
+    "authData sem chave pública atestada",
+    "authenticatorData inválido",
+    "authenticatorData truncado",
+    "chave COSE EC2 inválida",
+    "chave COSE OKP inválida",
+    "chave COSE RSA inválida",
+    "chave pública COSE inválida",
+    "clientDataJSON inválido",
+    "curva EC não suportada (crv=${crvId})",
+    "rpIdHash não corresponde ao domínio",
+    "tipo de chave COSE não suportado (kty=${String(kty)})"
+   ],
+   "params": [
+    {
+     "name": "CBOR_MAX_DEPTH",
+     "value": "16"
+    }
+   ],
+   "rule_comments": [
+    "(CBOR) — dele extraímos a chave pública COSE. Aqui ficam: leitor CBOR mínimo,"
+   ],
+   "doc": "Verificação de asserções WebAuthn (passkey) sem dependências externas. No registro, `webauthn_credentials.public_key` guarda o attestationObject cru (CBOR) — dele extraímos a chave pública COSE. Aqui ficam: leitor CBOR mínimo, parser do authenticatorData, conversão COSE -> CryptoKey e a verificação …"
+  },
+  "supabase/functions/_shared/webauthn_verify_test.ts": {
+   "path": "supabase/functions/_shared/webauthn_verify_test.ts",
+   "lines": 270,
+   "rule_comments": [
+    "--- CBOR mínimo para montar as estruturas de teste ------------------------"
+   ]
+  },
   "supabase/functions/_shared/xbz_auth.ts": {
    "path": "supabase/functions/_shared/xbz_auth.ts",
    "lines": 160,
@@ -152813,16 +153612,11 @@
   },
   "supabase/functions/sincronizar-produtos-gifts/index.ts": {
    "path": "supabase/functions/sincronizar-produtos-gifts/index.ts",
-   "lines": 494,
-   "tables": [
-    {
-     "table": "audit_logs",
-     "op": "insert"
-    }
-   ],
+   "lines": 504,
    "rpc": [
     "aplicar_espelho_gifts_produtos",
-    "ler_segredos_gifts"
+    "ler_segredos_gifts",
+    "log_audit_event"
    ],
    "env": [
     "GIFTS_SERVICE_KEY",
@@ -153309,7 +154103,7 @@
   },
   "supabase/functions/webauthn-authenticate/index.ts": {
    "path": "supabase/functions/webauthn-authenticate/index.ts",
-   "lines": 240,
+   "lines": 269,
    "tables": [
     {
      "table": "webauthn_credentials",
@@ -153326,17 +154120,27 @@
     {
      "table": "webauthn_credentials",
      "op": "select"
+    },
+    {
+     "table": "webauthn_credentials",
+     "op": "update"
+    },
+    {
+     "table": "webauthn_challenges",
+     "op": "delete"
     }
    ],
    "table_cols": {
     "webauthn_credentials": [
      "credential_id",
+     "id",
      "transports",
      "user_id"
     ],
     "webauthn_challenges": [
      "email",
      "expires_at",
+     "id",
      "type"
     ]
    },
@@ -153351,14 +154155,16 @@
     "Autenticação falhou",
     "Authentication challenge expired",
     "Challenge mismatch",
+    "Credencial não pertence ao usuário do challenge",
     "Credential not registered",
     "Email inválido",
     "Failed to create authentication challenge",
     "Failed to create session",
+    "Falha ao atualizar credencial",
     "Invalid action",
     "Invalid credential type",
-    "Login por passkey desabilitado: verificação de assinatura pendente. Use e-mail/senha.",
-    "Nenhuma passkey registrada para este usuário"
+    "Nenhuma passkey registrada para este usuário",
+    "Payload de passkey inválido"
    ],
    "status_values": [
     {
@@ -153383,9 +154189,7 @@
     }
    ],
    "rule_comments": [
-    "Rate limit: mitiga brute-force / enumeração por IP+email",
-    "SECURITY: fail-closed. A autenticação por passkey não pode ser",
-    "posse da chave privada. Reativar apenas quando a verificação de"
+    "Rate limit: mitiga brute-force / enumeração por IP+email"
    ],
    "temporal": [
     "expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(),",
@@ -153398,7 +154202,7 @@
   },
   "supabase/functions/webauthn-register/index.ts": {
    "path": "supabase/functions/webauthn-register/index.ts",
-   "lines": 228,
+   "lines": 253,
    "tables": [
     {
      "table": "webauthn_challenges",
@@ -153449,7 +154253,10 @@
     "Não autorizado: token ausente",
     "Não autorizado: token inválido",
     "Não autorizado: userId não corresponde ao usuário autenticado",
-    "Registration challenge expired or not found"
+    "Presença do usuário não verificada",
+    "Registration challenge expired or not found",
+    "attestationObject ausente",
+    "rpIdHash não corresponde ao domínio"
    ],
    "status_values": [
     {
@@ -156503,9 +157310,24 @@
     "AND pp.sincronizado_em < now() - interval '1 minute';"
    ]
   },
+  "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql": {
+   "path": "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql",
+   "lines": 204
+  },
+  "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql": {
+   "path": "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql",
+   "lines": 247,
+   "temporal": [
+    "AND pp.sincronizado_em < now() - interval '1 minute';"
+   ]
+  },
   "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql": {
    "path": "supabase/migrations/20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
    "lines": 45
+  },
+  "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql": {
+   "path": "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
+   "lines": 139
   },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
@@ -157281,10 +158103,97 @@
   }
  },
  "git": {
-  "sha": "2688746cd95980ca42e654410bcbdf16c12c84e3",
+  "sha": "fa69512c9257003704c27d6c5ed92a8dad80c266",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "fa69512",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)",
+    "files": [
+     "DOCS/TRIAGEM_LINT_HOOKS_2026Q4.md",
+     "src/pages/dashboard/ComprasDashboard.tsx"
+    ]
+   },
+   {
+    "sha": "9a21908",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)",
+    "files": [
+     "DOCS/TRIAGEM_LINT_HOOKS_2026Q4.md"
+    ]
+   },
+   {
+    "sha": "e3f8dea",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(tenant): trigger de tenant funciona em tabela sem organization_id (#1065)",
+    "files": [
+     "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql"
+    ]
+   },
+   {
+    "sha": "b4f0694",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(auth): verifica assinatura da passkey e reativa o login (#1063)",
+    "files": [
+     "src/pages/auth/Auth.tsx",
+     "supabase/functions/_shared/webauthn_verify.ts",
+     "supabase/functions/_shared/webauthn_verify_test.ts",
+     "supabase/functions/webauthn-authenticate/index.ts",
+     "supabase/functions/webauthn-register/index.ts"
+    ]
+   },
+   {
+    "sha": "5d77073",
+    "date": "2026-12-11",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump minimatch from 11.0.9 to 11.0.12 (#1049)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
+   {
+    "sha": "10f4956",
+    "date": "2026-12-11",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1046)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
+   {
+    "sha": "b186131",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(catalogo): espelho Gifts roda 06:00 e inativa pelo catalogo inteiro (#1060)",
+    "files": [
+     "docs/agentes/catalogo-e-fornecedores.md"
+    ]
+   },
+   {
+    "sha": "16c0143",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(espelho-gifts): inativar pelo catalogo inteiro e gravar auditoria de verdade (#1059)",
+    "files": [
+     "supabase/functions/sincronizar-produtos-gifts/index.ts",
+     "supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql"
+    ]
+   },
+   {
+    "sha": "bef081d",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(db): escrita sem sessao resolve tenant e auditoria volta a gravar (#1058)",
+    "files": [
+     "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql"
+    ]
+   },
    {
     "sha": "2688746",
     "date": "2026-12-11",
@@ -157535,110 +158444,13 @@
     "files": [
      "src/components/compras/BuscaAutomatica.tsx"
     ]
-   },
-   {
-    "sha": "98ae152",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(pedidos): renderiza EnhancedPedidoTimeline no detalhe do pedido (#1035)",
-    "files": [
-     "src/pages/pedidos/PedidoDetailsDialog.tsx"
-    ]
-   },
-   {
-    "sha": "0e7c203",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(lib): feature flags do .env passam a ser lidas e o logger volta a imprimir em DEV (#1034)",
-    "files": [
-     "src/lib/featureFlags.ts",
-     "src/lib/logger.ts"
-    ]
-   },
-   {
-    "sha": "df51cd6",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(aud): quatro furos de baixo risco da auditoria de 29/11 (#1033)",
-    "files": [
-     "src/components/pwa/PWAInstallPrompt.tsx",
-     "src/features/layout/components/AppSidebar.tsx",
-     "src/features/layout/components/MainLayout.tsx",
-     "src/features/layout/components/QuickActionsFAB.tsx",
-     "src/hooks/useAccountFilters.ts",
-     "src/hooks/useSessionIdleTimeout.ts"
-    ]
-   },
-   {
-    "sha": "400a074",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha 5 itens altos revalidados em producao (lote 2) (#1041)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md"
-    ]
-   },
-   {
-    "sha": "15a4b3e",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): registra revalidacao em lote e fecha os itens ja implementados na main (#1039)",
-    "files": [
-     "DOCS/BACKUP_STRATEGY.md",
-     "DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md",
-     "DOCS/CODEBASE_ATLAS/04_BACKEND_MAP.md",
-     "docs/auditoria-revalidacao-2026-11-29.md",
-     "scripts/backup/backup-db.sh"
-    ]
-   },
-   {
-    "sha": "0b7d76c",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(auth): registra login e logout em security_logs via edge security-event (#1040)",
-    "files": [
-     "src/features/auth/hooks/AuthContext.ts",
-     "src/features/auth/hooks/useAuth.tsx",
-     "src/features/layout/components/UserMenu.tsx",
-     "src/hooks/useSessionIdleTimeout.ts",
-     "src/lib/eventosSeguranca.ts",
-     "src/pages/auth/Auth.tsx",
-     "src/pages/auth/MfaDesafio.tsx",
-     "supabase/functions/security-event/eventos.ts",
-     "supabase/functions/security-event/index.test.ts",
-     "supabase/functions/security-event/index.ts"
-    ]
-   },
-   {
-    "sha": "18f52c2",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(layout): religa o botao Reiniciar tour do header ao sistema real de tours (#1031)",
-    "files": [
-     "src/features/layout/components/MainLayout.tsx"
-    ]
-   },
-   {
-    "sha": "fc8d48d",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(fiscal): resposta do fiscal-orchestrator para de dizer sucesso quando a SEFAZ falha (#1030)",
-    "files": [
-     "supabase/functions/fiscal-orchestrator/index.test.ts",
-     "supabase/functions/fiscal-orchestrator/index.ts"
-    ]
-   },
-   {
-    "sha": "eda4623",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(docs): aud 29/11 marca etapa-032/033 como implementadas (#1029)",
-    "files": [
-     "docs/auditoria-revalidacao-2026-11-29.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "package-lock.json",
+    5
+   ],
    [
     "bun.lock",
     5
@@ -157648,16 +158460,20 @@
     5
    ],
    [
-    "docs/auditoria-revalidacao-2026-11-29.md",
-    5
-   ],
-   [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     4
    ],
    [
-    "package-lock.json",
-    4
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "docs/agentes/catalogo-e-fornecedores.md",
+    3
+   ],
+   [
+    "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    3
    ],
    [
     "deploy_edge_functions_promo_supply.sh",
@@ -157668,11 +158484,7 @@
     3
    ],
    [
-    "docs/agentes/catalogo-e-fornecedores.md",
-    2
-   ],
-   [
-    "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "DOCS/TRIAGEM_LINT_HOOKS_2026Q4.md",
     2
    ],
    [
@@ -157684,10 +158496,6 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
     "eslint.config.js",
     2
    ],
@@ -157696,27 +158504,27 @@
     2
    ],
    [
-    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "docs/auditoria-revalidacao-2026-11-29.md",
     2
    ],
    [
-    "src/features/layout/components/MainLayout.tsx",
-    2
-   ],
-   [
-    "src/hooks/useSessionIdleTimeout.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql",
+    "src/pages/dashboard/ComprasDashboard.tsx",
     1
    ],
    [
-    "supabase/migrations/20261211160000_promo_eventos.sql",
+    "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
     1
    ],
    [
-    "AGENTS.md",
+    "src/pages/auth/Auth.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/webauthn_verify.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/webauthn_verify_test.ts",
     1
    ]
   ]

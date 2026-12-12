@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2688746cd95980ca42e654410bcbdf16c12c84e3` (2026-12-11T20:16:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fa69512c9257003704c27d6c5ed92a8dad80c266` (2026-12-11T21:41:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1246), SQL (615), Markdown (107), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1248), SQL (618), Markdown (108), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2127 |
-| arquivos_codigo | 1326 |
-| linhas_codigo | 244257 |
+| arquivos_total | 2133 |
+| arquivos_codigo | 1328 |
+| linhas_codigo | 245781 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,19 +46,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 109 |
 | edge_functions | 47 |
 | tabelas | 153 |
-| migrations | 497 |
+| migrations | 500 |
 | cron_jobs | 93 |
-| testes | 550 |
+| testes | 551 |
 | workflows | 16 |
 | scripts | 55 |
-| docs_md | 107 |
+| docs_md | 108 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (224), src/pages (104), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
 - servicos_logica: src/lib (50), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (422), outro (61), co-localizado (*.test) (54)
+- testes: co-localizado (__tests__) (422), outro (62), co-localizado (*.test) (54)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -212,7 +212,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `security-event` — tabelas: -; chamada por 1 arquivo(s) do front
 - `send-push-notification` — tabelas: profiles, push_subscriptions, user_roles, user_tenants; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `sincronizar-cadastros-singu` (verify_jwt=false) — tabelas: audit_logs; chamada por 0 arquivo(s) do front, por SQL/cron
-- `sincronizar-produtos-gifts` (verify_jwt=false) — tabelas: audit_logs; chamada por 0 arquivo(s) do front, por SQL/cron
+- `sincronizar-produtos-gifts` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `spot-api` (verify_jwt=false) — tabelas: spot_api_sync_log, spot_pedidos, spot_sessions, tenants, user_roles, user_tenants; chamada por 1 arquivo(s) do front, por SQL/cron
 - `spot-proxy` — tabelas: spot_pedidos, spot_sessions, tenants, user_roles, user_tenants; chamada por 1 arquivo(s) do front
 - `system-simulation` — tabelas: -; chamada por 1 arquivo(s) do front
@@ -340,8 +340,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 1 — ex.: external-data
 - tabelas_sem_rls: 1 — ex.: zz_prova_sem_pk_20261206
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 49 — ex.: active_sessions, approval_delegations, approval_history
-- rpcs_sem_definicao: 3 — ex.: tarefas_api_atualizar, tarefas_api_listar, tarefas_processar_evento
+- tabelas_com_drift_migration_vs_types: 47 — ex.: active_sessions, approval_delegations, approval_history
+- rpcs_sem_definicao: 4 — ex.: aplicar_espelho_gifts_produtos, tarefas_api_atualizar, tarefas_api_listar
 - componentes_orfaos: 10 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/PreloadLink.tsx, src/components/molecules/EliteFormField.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
@@ -354,21 +354,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (58)
-- docs/auditoria-revalidacao-2026-11-29.md (19)
-- src/pages/admin/alertRunbooks.ts (15)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (12)
+- AGENTS.md (57)
+- docs/auditoria-revalidacao-2026-11-29.md (20)
+- src/pages/admin/alertRunbooks.ts (16)
+- src/integrations/supabase/types.ts (14)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (13)
 - docs/pendencias/_indice.md (12)
-- src/integrations/supabase/types.ts (12)
-- src/pages/admin/__tests__/alertRunbooks.test.ts (11)
-- src/pages/cotacao/Cotacao.tsx (11)
-- bun.lock (10)
-- package.json (10)
-- src/pages/pedidos/PedidoDetailsDialog.tsx (10)
-- package-lock.json (9)
-- src/pages/auth/Auth.tsx (9)
-- src/pages/historico/HistoricoProdutosTab.tsx (9)
-- docs/qa/baseline-orfaos-componentes.json (8)
+- src/pages/admin/__tests__/alertRunbooks.test.ts (12)
+- src/pages/cotacao/Cotacao.tsx (12)
+- bun.lock (11)
+- package-lock.json (11)
+- package.json (11)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (11)
+- src/pages/auth/Auth.tsx (10)
+- src/pages/historico/HistoricoProdutosTab.tsx (10)
+- docs/qa/baseline-orfaos-componentes.json (9)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -441,21 +441,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `fa69512` fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)
+- 2026-12-11 `9a21908` docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)
+- 2026-12-11 `e3f8dea` fix(tenant): trigger de tenant funciona em tabela sem organization_id (#1065)
+- 2026-12-11 `b4f0694` feat(auth): verifica assinatura da passkey e reativa o login (#1063)
+- 2026-12-11 `5d77073` chore(deps-dev): bump minimatch from 11.0.9 to 11.0.12 (#1049)
+- 2026-12-11 `10f4956` chore(db): sincronizar types.ts com o banco [auto] (#1046)
+- 2026-12-11 `b186131` docs(catalogo): espelho Gifts roda 06:00 e inativa pelo catalogo inteiro (#1060)
+- 2026-12-11 `16c0143` fix(espelho-gifts): inativar pelo catalogo inteiro e gravar auditoria de verdade (#1059)
+- 2026-12-11 `bef081d` fix(db): escrita sem sessao resolve tenant e auditoria volta a gravar (#1058)
 - 2026-12-11 `2688746` fix(espelho-gifts): grava tenant_id na aplicacao do espelho (#1057)
 - 2026-12-11 `776f781` fix(gifts): sincroniza com as tabelas reais do PIM (#1056)
 - 2026-12-11 `168d967` infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)
 - 2026-12-11 `499c406` feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)
 - 2026-12-11 `71762eb` feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)
 - 2026-12-11 `4813eb0` chore(banco): ledger da remoção do cron de expiração duplicado (no-op em prod)
-- 2026-12-11 `3ec6c44` chore(docs): regenera matriz edge-tabela com security-event (#1051)
-- 2026-12-11 `32fcc90` fix(lint): corrige 11 avisos reais do React Compiler (#1050)
-- 2026-12-11 `163545f` chore(deps-dev): bump eslint from 9.39.5 to 10.16.0 (#969)
-- 2026-12-11 `6985c29` chore(deps): bump sonner from 1.7.4 to 2.0.8 (#968)
-- 2026-12-11 `a576bc2` chore(deps): bump date-fns from 3.6.0 to 4.4.0 (#967)
-- 2026-12-11 `002d1e9` chore(deps-dev): bump the desenvolvimento group with 5 updates (#966)
-- 2026-12-11 `8f4bb6e` chore(deps): bump the producao-minor-patch group across 1 directory with 37 updates (#1045)
-- 2026-12-11 `574f161` feat(devolucoes): fotos do defeito por item (coluna fotos nunca usada) (#1047)
-- 2026-12-11 `886c35b` fix(aud): fecha etapa-092 (concluida ja deixou de prender orcamento, migration anterior) (#1044)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

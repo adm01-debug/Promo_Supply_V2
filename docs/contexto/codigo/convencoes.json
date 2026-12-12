@@ -24,7 +24,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (422)",
-   "outro (61)",
+   "outro (62)",
    "co-localizado (*.test) (54)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(espelho-gifts): grava tenant_id na aplicacao do espelho (#1057)",
-   "fix(gifts): sincroniza com as tabelas reais do PIM (#1056)",
-   "infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)",
-   "feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)",
-   "feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)"
+   "fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)",
+   "docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)",
+   "fix(tenant): trigger de tenant funciona em tabela sem organization_id (#1065)",
+   "feat(auth): verifica assinatura da passkey e reativa o login (#1063)",
+   "chore(deps-dev): bump minimatch from 11.0.9 to 11.0.12 (#1049)"
   ]
  },
  "pr_template": null,

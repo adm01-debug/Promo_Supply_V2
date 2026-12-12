@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2688746cd9` · branch `main` · 2026-12-12 00:27 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `fa69512c92` · branch `main` · 2026-12-12 02:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -423,6 +423,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `fornecedores` | `id` | PK; default gen_random_uuid() |
 | `fornecedores` | `codigo` | obrigatório |
 | `fornecedores` | `created_at` | obrigatório |
+| `fornecedores` | `origem` | obrigatório |
 | `fornecedores` | `razao_social` | obrigatório |
 | `fornecedores` | `status` | obrigatório |
 | `fornecedores` | `tenant_id` | obrigatório |
@@ -666,8 +667,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webauthn_credentials` | `updated_at` | default now() |
 | `webauthn_challenges` | `id` | PK; default gen_random_uuid() |
 | `webauthn_challenges` | `user_id` | FK → users.id ON DELETE CASCADE |
-| `webauthn_challenges` | `challenge` | obrigatório |
-| … +1099 linhas — lista completa em `context.json` | | |
+| … +1124 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -864,8 +864,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `solicitar_pagamento_pedido` | Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `eventos_publicar` | chave_negocio_obrigatoria: % | `supabase/migrations/20261211160000_promo_eventos.sql` |
 | `eventos_reenviar_janela` | janela_invalida | `supabase/migrations/20261211160000_promo_eventos.sql` |
-| `aplicar_espelho_gifts_produtos` | organization_id obrigatorio | `supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql` |
-| `aplicar_espelho_gifts_produtos` | empresa % nao tem tenant vinculado | `supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql` |
+| `aplicar_espelho_gifts_produtos` | organization_id obrigatorio | `supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql` |
+| `aplicar_espelho_gifts_produtos` | empresa % nao tem tenant vinculado | `supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql` |
 | `validate_pagamento_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `validate_pedido_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -955,6 +955,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `outbox_entregas` | `status` | `entregue`, `enviando`, `erro`, `morto`, `pendente` | `pendente` |
 | `sourcing_pipeline` | `status` | `baseline`, `cancelled`, `completed`, `execution`, `identification`, `negotiation`, `strategy` | `identification` |
 | `workflow_tasks` | `status` | `cancelled`, `completed`, `pending`, `rejected` | `pending` |
+| `comprovantes_fornecedor` | `envio_status` | **livre (sem enum/CHECK)** |  |
 | `supplier_documents` | `status` | **livre (sem enum/CHECK)** |  |
 | `supplier_qualification_scores` | `qualification_status` | **livre (sem enum/CHECK)** |  |
 | `workflow_dlq` | `status` | **livre (sem enum/CHECK)** |  |
@@ -2302,6 +2303,7 @@ _nenhum item encontrado_
 | `ENC_VERSION` | `"v1"` | `supabase/functions/_shared/punchout_crypto.ts` |
 | `KDF_ALGO` | `"aesgcm"` | `supabase/functions/_shared/punchout_crypto.ts` |
 | `SPOT_QUOTA_RESERVE` | `2` | `supabase/functions/_shared/spot_api.ts` |
+| `CBOR_MAX_DEPTH` | `16` | `supabase/functions/_shared/webauthn_verify.ts` |
 | `XBZ_BASE` | `"https://api.minhaxbz.com.br:5001"` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_NULL_DATE` | `"2000-01-01T00:00:00"` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_RPC_WAIT_MS` | `100_000` | `supabase/functions/_shared/xbz_client.ts` |
@@ -2682,8 +2684,8 @@ _nenhum item encontrado_
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261211160000_promo_eventos.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261211160000_promo_eventos.sql` |
 | `AND pp.sincronizado_em < now() - interval '1 minute';` | `supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql` |
-| `DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';` | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
-| … +42 linhas — lista completa em `context.json` | |
+| `AND pp.sincronizado_em < now() - interval '1 minute';` | `supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql` |
+| … +43 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -3090,7 +3092,7 @@ _nenhum item encontrado_
 | Não foi possível conferir o uso da categoria. Exclusão cancelada. | `src/hooks/useCategorias.ts` |
 | Não foi possível criar a categoria:  | `src/hooks/useCategorias.ts` |
 | Não foi possível excluir a categoria. Se ela já foi usada, arquive em vez de excluir. | `src/hooks/useCategorias.ts` |
-| … +478 linhas — lista completa em `context.json` | |
+| … +516 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 497,
+ "migrations": 500,
  "seeds": [],
  "avisos": [
   "82 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -175,7 +175,6 @@
   "alerts_noisy_scanners",
   "alerts_severity_timeseries",
   "anexar_arquivo_comprovante",
-  "aplicar_espelho_gifts_produtos",
   "aplicar_espelho_singu_fornecedores",
   "apply_lgpd_retention",
   "apply_penalty_escalation",
@@ -3771,8 +3770,7 @@
     "admin-usuarios",
     "dependency-health",
     "health-dashboard",
-    "sincronizar-cadastros-singu",
-    "sincronizar-produtos-gifts"
+    "sincronizar-cadastros-singu"
    ],
    "triggers": [
     "tr_enforce_audit_integrity",
@@ -4919,6 +4917,41 @@
     "pedido_id->pedidos"
    ],
    "criada_em": "20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+   "colunas_types": {
+    "arquivo_baixado_em": "string | null",
+    "arquivo_bucket": "string",
+    "arquivo_bytes": "number | null",
+    "arquivo_caminho": "string | null",
+    "arquivo_erro": "string | null",
+    "arquivo_mime": "string | null",
+    "arquivo_sha256": "string | null",
+    "chave_idempotencia": "string",
+    "created_at": "string",
+    "data_pagamento": "string",
+    "enviado_em": "string | null",
+    "enviado_por": "string | null",
+    "envio_canal": "string | null",
+    "envio_status": "string",
+    "evento_id": "string",
+    "finance_conta_pagar_id": "string",
+    "finance_transferencia_id": "string",
+    "fornecedor_id": "string",
+    "id": "string",
+    "meio": "string",
+    "pagamento_id": "string | null",
+    "pago_em": "string",
+    "parcela": "number",
+    "pedido_id": "string",
+    "tenant_id": "string",
+    "total_parcelas": "number",
+    "updated_at": "string",
+    "valor": "number",
+    "valor_solicitado": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
@@ -8592,6 +8625,20 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261211160000_promo_eventos.sql",
+   "colunas_types": {
+    "ativo": "boolean",
+    "criado_em": "string",
+    "max_tentativas": "number",
+    "nome": "string",
+    "nome_chave": "string",
+    "segredo_env": "string",
+    "tipos": "string[]",
+    "url": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -8668,6 +8715,20 @@
    ],
    "fks": [],
    "criada_em": "20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+   "colunas_types": {
+    "dados": "NonNullable<Json>",
+    "evento_id": "string",
+    "ids": "NonNullable<Json>",
+    "ocorrido_em": "string | null",
+    "origem": "string | null",
+    "processado_em": "string | null",
+    "recebido_em": "string",
+    "tipo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -8737,6 +8798,19 @@
    ],
    "fks": [],
    "criada_em": "20261211160000_promo_eventos.sql",
+   "colunas_types": {
+    "chave_negocio": "string | null",
+    "criado_em": "string",
+    "evento_id": "string | null",
+    "id": "number",
+    "motivo": "string",
+    "origem": "string | null",
+    "tipo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -9932,10 +10006,13 @@
     "nome_fantasia": "string | null",
     "observacoes": "string | null",
     "organization_id": "string | null",
+    "origem": "string",
     "prazo_medio_entrega": "number | null",
     "razao_social": "string",
     "saldo_comprometido": "number | null",
     "segmento": "string | null",
+    "singu_company_id": "string | null",
+    "singu_sincronizado_em": "string | null",
     "status": "string",
     "telefone": "string | null",
     "tenant_id": "string",
@@ -9947,10 +10024,7 @@
     "so_na_migration": [
      "nome",
      "categoria",
-     "ativo",
-     "singu_company_id",
-     "singu_sincronizado_em",
-     "origem"
+     "ativo"
     ],
     "so_no_types": []
    },
@@ -12135,6 +12209,20 @@
    ],
    "fks": [],
    "criada_em": "20261211160000_promo_eventos.sql",
+   "colunas_types": {
+    "chave_unica": "string",
+    "dados": "NonNullable<Json>",
+    "evento_id": "string",
+    "ids": "NonNullable<Json>",
+    "ocorrido_em": "string",
+    "origem": "string",
+    "tipo": "string",
+    "versao": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -12214,6 +12302,20 @@
     "evento_id->outbox"
    ],
    "criada_em": "20261211160000_promo_eventos.sql",
+   "colunas_types": {
+    "destino": "string",
+    "entregue_em": "string | null",
+    "evento_id": "string",
+    "proxima_tentativa_em": "string",
+    "reservado_em": "string | null",
+    "status": "string",
+    "tentativas": "number",
+    "ultimo_erro": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -13384,6 +13486,8 @@
     "numero": "string",
     "observacoes": "string | null",
     "organization_id": "string | null",
+    "producao_inicio_em": "string | null",
+    "producao_inicio_origem": "string | null",
     "solicitacao_id": "string | null",
     "status": "string",
     "taxa_conversao": "number | null",
@@ -13394,10 +13498,7 @@
     "valor_total": "number"
    },
    "drift": {
-    "so_na_migration": [
-     "producao_inicio_em",
-     "producao_inicio_origem"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 26,
@@ -13954,44 +14055,28 @@
    ],
    "criada_em": "20261206300000_produtos_espelho_gifts.sql",
    "colunas_types": {
-    "area_gravacao_cm2": "number | null",
-    "base_price": "number | null",
     "created_at": "string",
     "gifts_technique_id": "string | null",
     "id": "string",
-    "max_colors": "number | null",
+    "max_area": "Json | null",
+    "max_cores": "number | null",
     "organization_id": "string | null",
-    "posicoes_disponiveis": "string[] | null",
-    "price_per_color": "number | null",
-    "price_per_position": "number | null",
-    "price_per_unit": "number | null",
-    "production_days": "number | null",
+    "posicoes_disponiveis": "Json | null",
+    "prazo_producao_dias": "number | null",
+    "preco_base": "number | null",
+    "preco_por_cor": "number | null",
+    "preco_por_posicao": "number | null",
+    "preco_por_unidade": "number | null",
     "produto_id": "string",
+    "recomendada": "boolean",
+    "sincronizado_em": "string",
     "tecnica_codigo": "string | null",
-    "tecnica_nome": "string | null",
+    "tecnica_nome": "string",
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "preco_base",
-     "preco_por_cor",
-     "preco_por_posicao",
-     "preco_por_unidade",
-     "max_cores",
-     "max_area",
-     "prazo_producao_dias",
-     "recomendada",
-     "sincronizado_em"
-    ],
-    "so_no_types": [
-     "area_gravacao_cm2",
-     "base_price",
-     "max_colors",
-     "price_per_color",
-     "price_per_position",
-     "price_per_unit",
-     "production_days"
-    ]
+    "so_na_migration": [],
+    "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
@@ -14262,12 +14347,15 @@
     "descricao": "string | null",
     "estoque_minimo": "number | null",
     "fornecedor_preferencial_id": "string | null",
+    "gifts_product_id": "string | null",
+    "gifts_sincronizado_em": "string | null",
     "id": "string",
     "imagem_url": "string | null",
     "lead_time_dias": "number | null",
     "localizacao_coleta": "string | null",
     "nome": "string",
     "organization_id": "string | null",
+    "origem": "string",
     "preco_medio": "number | null",
     "preco_referencia": "number | null",
     "tags": "string[] | null",
@@ -14278,11 +14366,7 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "gifts_product_id",
-     "gifts_sincronizado_em",
-     "origem"
-    ],
+    "so_na_migration": [],
     "so_no_types": [
      "tenant_id"
     ]
@@ -23989,7 +24073,7 @@
   },
   {
    "nome": "aplicar_espelho_gifts_produtos",
-   "definida": true,
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -24164,6 +24248,11 @@
   },
   {
    "nome": "ler_segredos_singu",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "log_audit_event",
    "definida": true,
    "usada_em": 1
   },
