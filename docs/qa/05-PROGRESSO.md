@@ -50,9 +50,15 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 - `src/components/compras/ContractModal.tsx:301` - o `DialogContent` passa `aria-describedby="dialog-desc"` e nenhum `DialogDescription`/`id="dialog-desc"` existe no arquivo: referencia orfa. Medido no repo inteiro: 39 arquivos com esse `aria-describedby` e o `id` so existe em `src/pages/admin/PunchOutCatalogs.tsx:229` - 38 referencias sem destino.
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: `DialogDescription id="dialog-desc"` (sr-only) no `ContractModal`; o mock de `@/components/ui/dialog` dos testes que montam o modal ganhou `DialogDescription`, senao a renderizacao quebrava.
+
 - `src/components/compras/ContractModal.tsx:386,405,500` - os 3 selects agora estao rotulados, mas o `SelectValue` de status/renovacao mostra o valor cru do banco (`draft`, `pending_approval`, `automatic`) em vez do rotulo em portugues que esta no `SelectItem`; nos formularios novos o `<Select>` precisa de `SelectValue` com o texto traduzido.
 
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: os 3 `SelectValue` passam a receber children com mapa value->rotulo (`CONTRACT_TYPE_LABELS`, `CONTRACT_STATUS_LABELS`, `RENEWAL_TYPE_LABELS`), porque o Radix exibe o value cru quando nao ha children. Prova por mutacao em `contractFornecedorId.test.tsx`: com children a assercao de rotulo passa; sem o children (stash do componente) o mesmo teste falha em `expect(rotulosAtuais).toContain('Ativo')`.
+
 - `supabase/functions/ai-negotiation/index.ts:117` — o limite de requisicoes responde 400 (mensagem "Validation error: ..."), nao 429; o cliente nao distingue rate limit de payload invalido.
+
+  Corrigido em `copilot/fix-achados-funcionais-261212-0915`: `if (response.status === 429)` devolve `rateLimitedResponse(retryAfter, cors)` (`_shared/rate_limit.ts:48`, com `Retry-After`), igual a `ai-demand-prediction:129` e `ai-supplier-risk:128`; o valor sai de `response.headers.get('retry-after')` com fallback 30. `deno check supabase/functions/ai-negotiation/index.ts` = exit 0. NAO VERIFICADO: chamada real contra o AI Gateway em 429 (sem chave/quota para provocar nesta sessao).
 
 - `supabase/functions/erp-sync/index.ts:44-51` — o `source` da sincronizacao e fixo, nao vem do pedido.
 
