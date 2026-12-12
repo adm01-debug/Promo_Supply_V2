@@ -20,12 +20,12 @@ import { format } from "date-fns/format";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { StrategicQuoteTable } from "@/components/compras/StrategicQuoteTable";
 import {
-  buildWhatsAppUrl,
   buildMailtoUrl,
   buildWhatsAppText,
   buildEmailAssunto,
   buildEmailCorpo,
 } from "@/lib/negotiationOutreach";
+import { buildZappConversaUrl } from "@/lib/zappWeb";
 import { cn, formatCurrency } from "@/lib/utils";
 
 interface NegotiationAnalysis {
@@ -197,18 +197,21 @@ const NegociacaoIA = () => {
   const abrirWhatsApp = (sugestao: NegotiationAnalysis["sugestoes"][number]) => {
     const contato = contatoDoFornecedor(sugestao.fornecedor);
     const texto = buildWhatsAppText(sugestao, contextoDaSolicitacao());
-    const url = buildWhatsAppUrl(contato?.telefone, texto);
+    const url = buildZappConversaUrl(contato?.telefone, {
+      ref: contextoDaSolicitacao().numeroSolicitacao ?? undefined,
+      texto,
+    });
 
     if (!url) {
       navigator.clipboard.writeText(texto).catch(() => undefined);
       toast.warning("Fornecedor sem telefone cadastrado", {
-        description: "O script foi copiado para a área de transferência — cole no WhatsApp.",
+        description: "O script foi copiado para a área de transferência — cole no atendimento.",
       });
       return;
     }
 
     window.open(url, "_blank", "noopener,noreferrer");
-    toast.success(`WhatsApp aberto para ${sugestao.fornecedor}`);
+    toast.success(`Conversa aberta no Zapp para ${sugestao.fornecedor}`);
   };
 
   const abrirEmail = (sugestao: NegotiationAnalysis["sugestoes"][number]) => {

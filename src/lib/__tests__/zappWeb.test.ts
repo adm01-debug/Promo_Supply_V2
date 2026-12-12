@@ -43,4 +43,20 @@ describe("buildZappConversaUrl", () => {
   it("devolve null para numero com digitos demais", () => {
     expect(buildZappConversaUrl("5511987654321999")).toBeNull();
   });
+
+  it("leva o rascunho da mensagem para o campo de texto do Zapp", () => {
+    const url = buildZappConversaUrl("11987654321", { texto: "Olá!\nRevisão da proposta" });
+    expect(url).toContain("texto=Ol%C3%A1%21%0ARevis%C3%A3o+da+proposta");
+  });
+
+  it("omite texto vazio ou so com espacos", () => {
+    expect(buildZappConversaUrl("11987654321", { texto: "   " })).not.toContain("texto=");
+    expect(buildZappConversaUrl("11987654321", { texto: null })).not.toContain("texto=");
+  });
+
+  it("corta o rascunho no limite que o Zapp aceita", () => {
+    const url = buildZappConversaUrl("11987654321", { texto: "a".repeat(2500) }) ?? "";
+    const texto = new URL(url).searchParams.get("texto") ?? "";
+    expect(texto).toHaveLength(2000);
+  });
 });

@@ -25,6 +25,13 @@ export const zappBaseUrl = (): string => {
 };
 
 /**
+ * Limite do rascunho aceito pelo Zapp na rota de entrada
+ * (Zapp_Web_V2, src/lib/deepLinkContato.ts: `TEXTO_MAX`). Acima disso o Zapp
+ * descarta o texto e abre a conversa vazia, entao cortamos aqui.
+ */
+const TEXTO_MAX = 2000;
+
+/**
  * URL que abre no Zapp a conversa do telefone informado, ou `null` quando o
  * numero nao e um telefone brasileiro completo (quem chama mantem o botao
  * desabilitado nesse caso).
@@ -32,14 +39,19 @@ export const zappBaseUrl = (): string => {
  * `ref` identifica a origem no Supply (id do fornecedor, numero da ordem) e o
  * Zapp registra em log; a atribuicao do atendimento a essa origem depende do
  * evento `conversa.aberta` do kit de eventos, que ainda nao existe.
+ *
+ * `texto` entra no campo de mensagem da conversa como rascunho: o Zapp nao
+ * envia nada sozinho, quem atende revisa e manda.
  */
 export const buildZappConversaUrl = (
   telefone: string | null | undefined,
-  opcoes: { ref?: string | null } = {},
+  opcoes: { ref?: string | null; texto?: string | null } = {},
 ): string | null => {
   const numero = normalizarTelefone(telefone);
   if (!numero) return null;
   const params = new URLSearchParams({ view: "inbox", telefone: numero, origem: "supply" });
   if (opcoes.ref) params.set("ref", opcoes.ref);
+  const texto = (opcoes.texto ?? "").trim();
+  if (texto) params.set("texto", texto.slice(0, TEXTO_MAX));
   return `${zappBaseUrl()}/?${params.toString()}`;
 };

@@ -36,6 +36,7 @@ import { buscarProdutoPorIdEstrito, camposFiscaisAusentes } from "@/hooks/useCat
 
 import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, descontoSuperaSubtotal, ocsQueImpedemNovaOrdem, resolverCotacaoVencedora } from './gerarOrdemHelpers';
 import { formatCurrency } from "@/lib/utils";
+import { buildZappConversaUrl } from "@/lib/zappWeb";
 import { generateOrderPDF } from "@/lib/pdfGenerator";
 import { LegacyFornecedor } from "@/types/legacyTypes";
 import { useAuth } from "@/features/auth";
@@ -286,9 +287,21 @@ const GerarOrdem = () => {
   };
 
   const abrirWhatsApp = () => {
-    const telefone = (fornecedor.telefone || '').replace(/\D/g, "");
-    const url = `https://wa.me/55${telefone}?text=${encodeURIComponent(mensagemWhatsApp)}`;
-    window.open(url, "_blank");
+    const url = buildZappConversaUrl(fornecedor.telefone, {
+      ref: solicitacaoData?.id ?? undefined,
+      texto: mensagemWhatsApp,
+    });
+
+    if (!url) {
+      toast({
+        title: "Fornecedor sem telefone válido",
+        description: "Cadastre o telefone do fornecedor para abrir a conversa no Zapp.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const abrirEmail = () => {
