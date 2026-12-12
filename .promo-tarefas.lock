@@ -1,19 +1,29 @@
 {
   "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
-  "versao": "0.3.1",
-  "commit": "60900355f4aba9f38935ae75ae8a21f6bf77d9c7",
+  "versao": "0.14.0",
+  "commit": "293a5b884649a1332bf6abdfd110ba1d3c0e139e",
   "pastas": {
     "edge/_shared/promo-tarefas": {
       "destino": "supabase/functions/_shared/promo-tarefas",
-      "hash": "4560ab7a87c4a4e260fc10f38767d6ec4b8aec0c953dbda3724154161fb08ea6",
+      "hash": "da260693a4faa5379e2698211b42defaa01a4e3acc91b69a8abc994e53e49fb3",
       "arquivos": {
         "api.ts": "ef319e8c56659ea59848a460b3f51b2739db43379a4c0ecaf5a82b10b837048c",
-        "assinatura.ts": "7d6f137b24bdb3f774d93ba8d795fa14da749cb7ada74460592a2c6ec9285a1e",
+        "assinatura.compativel.test.ts": "c8c9b11787eb89cd1a0a6feb87b350ccb90a23fc435779f4de732d221048c3b2",
+        "assinatura.ts": "b83c1e995b5b7e4c4c607013da70661b404e15dca3755db47c4e9acad4a4d1a2",
         "banco.ts": "f148d3a799628a1e8fe6720a4bed3f20cd09e6747cbf86d1bfdcb9797bf65129",
         "bancoSupabase.ts": "8aaa2187cd58f3917ab6c4134851c699c7bff5e2ad26287c474fc1116421a686",
-        "eventos.ts": "1b9b2e285c1646a72da177fd0a454a84cc291f02f9b40dc24518577b52106609",
-        "http.ts": "944827b420e6cf206d53eefd53f222f1499c619b2f42dcb671ecd0e59b7dc835",
-        "inbox.ts": "182a3f940306b3614fe9bae77ab320595381950e4f523a3a3d02485ce1cc9593"
+        "chaveNegocio.test.ts": "39f2655d8dec80d120304ed8c0019fd9ada13f38869d45906227b374c5e66fe4",
+        "chaveNegocio.ts": "51cbfdb6d9f272048891da2561d4645f84dd7704dc732d026043115d01e6dfdf",
+        "contrato.receptor.test.ts": "7d93391eb3fc518a9779ea91e0e274bec13b3dc0a80268521e1c02a6b2b3e45b",
+        "contrato.test.ts": "f814668ddb25ea31c3cffbfd9d7afb804a68f38cf593916d86481ff82ad5ae4e",
+        "contrato.ts": "d0002b666b3a1564a40008b88ca7fb66da78a244e38c911431a2ad327273b3e8",
+        "contratos.gerado.ts": "cd185780a87ec6d0fb2e6bf3e3cc9a64f64f33bda65654d052f3a1770a4d3c42",
+        "envelope.test.ts": "b53629c48dbcc72606cf2a4726680ac5a221a9295394dfc99d5efa59ae76e6f1",
+        "envelope.ts": "fce784aaad9ad7b9750c7ccc251e527cabad47edccaf54bf8190aafc038c3f88",
+        "eventos.ts": "1e3ec5c960df1b12755ac1f64fbc2b4b6c46685d67447040e93cf848d42d13d2",
+        "http.ts": "d485eddebfe21a58196ea3148a927e514a5d5b7df8ff31bddfe5680f64a1ffe0",
+        "inbox.ts": "570e33c3dfb4a11aa7ed03f6fa3c49fde30c053162c67439adb84eff59d726c7",
+        "recebedor.dialeto.test.ts": "76585ee5ace22ebd41ad83440b4d8c2c4279902b34ec7b45dd42742e1b0b0868"
       }
     }
   }
