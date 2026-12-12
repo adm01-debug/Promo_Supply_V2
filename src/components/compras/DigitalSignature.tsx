@@ -591,6 +591,7 @@ export function DigitalSignature({ contratos = [] }: { contratos?: ContratoParaA
                     <div className="border-2 border-dashed rounded-lg p-2 bg-muted/30">
                       <canvas
                         ref={canvasRef}
+                        aria-label="Área para desenhar a assinatura"
                         width={600}
                         height={150}
                         className="w-full bg-background rounded cursor-crosshair"
