@@ -117,12 +117,12 @@ recebem registro quando gerada a decisao (evidencia de que ja funciona / escopo 
 |---|---|---|---|
 | hig-05 | `no-unused-vars` desligado no ESLint escondia fiacao abandonada: abas "Itens"/"Docs" e upload do contrato em branco, `isMobile`/`FornecedorMobileCard` orfaos, `linkedOrders`/`loading` nunca renderizados | CONCLUIDO (PR #494 + PR #495) | `ContractDetailsModal.tsx` (abas `items`/`docs` + upload por input de arquivo), `Fornecedores.tsx` (cartao mobile), `eslint.config.js` (`"@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }]`) |
 
-## Edges orfas restantes (EDG-07) -- decisao pendente do dono
+## Edges orfas restantes (EDG-07) -- decisao pendente do dono (2 itens: edg-07a e edg-07b)
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
 | edg-07a | `workflow-engine` nao e chamada pelo front, por cron, por funcao SQL nem por outra edge. NAO foi apagada: `deploy_edge_functions_promo_supply.sh:111-118` a lista em `CRITICAL_FNS` e ha teste de fuzzing e de carga apontando para ela | PENDENTE (ligar ou remover, so com o dono) | `deploy_edge_functions_promo_supply.sh:111-118` |
-| edg-07b | `fiscal-orchestrator` nao e chamada por nenhuma das quatro vias de invocacao | PENDENTE (ligar ou remover, so com o dono) | `supabase/functions/fiscal-orchestrator/index.ts` |
-| edg-07c | `maintain-partitions` nao e chamada por nenhuma das quatro vias; a manutencao de particoes hoje roda por funcao SQL | PENDENTE (ligar ou remover, so com o dono) | `supabase/functions/maintain-partitions/index.ts` |
+| edg-07b | `fiscal-orchestrator` nao e chamada por nenhuma das quatro vias de invocacao. Conferido em 12/12: unico produtor de `fiscal_events`, mas as 10 linhas da tabela em producao sao seed (`id = aaaaaaaa-30xx-…`, todas de 05-06/08) e nenhum trigger de `public` chama a edge. A emissao fiscal real da Promo e o Bling ERP (skill `bling-erp-integration`), por isso ligar esta edge seria construir um emissor concorrente — decisao de negocio, nao de codigo | PENDENTE (ligar ou remover, so com o dono) | `supabase/functions/fiscal-orchestrator/index.ts`, `src/pages/admin/FiscalDashboard.tsx` |
+| edg-07c | ~~`maintain-partitions` nao e chamada por nenhuma das quatro vias~~ **CORRIGIDO 12/12: a edge ESTA ligada na UI** — `ManutencaoParticoesCard.tsx:33` faz `functions.invoke("maintain-partitions")` e o card e renderizado em `CronHeartbeatsPanel.tsx:181`. Item estava errado no ledger; nao remover a edge nem o card | RESOLVIDO (item nao procedia; nada a fazer) | `src/pages/admin/ManutencaoParticoesCard.tsx:33`, `src/pages/admin/CronHeartbeatsPanel.tsx:181` |
 | edg-07d | `send-push-notification` estava completa e sem chamador: o front gravava `push_subscriptions` e nada enviava | CONCLUIDO (etapa 174: `maybeSendPush` em `_shared/notifications.ts` + canal interno autenticado por `CRON_SECRET` na edge, sem duplicar o in-app) | `supabase/functions/_shared/notifications.ts`, `supabase/functions/send-push-notification/index.ts` |
 
 ## Alçada da solicitação de compra (DD-135) -- parada por decisão do dono
