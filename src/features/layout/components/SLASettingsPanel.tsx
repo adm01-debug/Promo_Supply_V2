@@ -209,10 +209,10 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
             {localSettings.enableSupplierAlerts && (
               <div className="space-y-4 pl-2 border-l-2 border-primary/20">
                 <div className="space-y-2">
-                  <Label className="flex items-center gap-2">
+                  <span className="flex items-center gap-2">
                     <Percent className="h-3 w-3" />
                     Threshold Global de SLA
-                  </Label>
+                  </span>
                   <div className="flex items-center gap-4">
                     <Slider
                       value={[localSettings.supplierSLAThreshold]}

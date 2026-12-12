@@ -433,7 +433,7 @@ const Solicitacoes = () => {
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <div className="md:col-span-2">
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Busca Inteligente Global</Label>
+                <span className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Busca Inteligente Global</span>
                 <EnhancedSearch
                   placeholder="ID, item ou nome da empresa..."
                   onSearch={(q) => setSearchTerm(q)}
@@ -441,9 +441,9 @@ const Solicitacoes = () => {
                 />
               </div>
               <div>
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Filtro de Status</Label>
+                <Label htmlFor="campo-solicitacoes-filtro-de-status" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Filtro de Status</Label>
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
-                  <SelectTrigger className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
+                  <SelectTrigger id="campo-solicitacoes-filtro-de-status" className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
                     <div className="flex items-center gap-2">
                       <Filter className="w-4 h-4 text-violet-400" />
                       <SelectValue placeholder="Todos os Status" />

@@ -140,9 +140,9 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label>Fornecedor *</Label>
+              <Label htmlFor="campo-devolucoesmodals-fornecedor">Fornecedor *</Label>
               <Select value={form.fornecedor_id} onValueChange={v => setForm(f => ({ ...f, fornecedor_id: v }))}>
-                <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+                <SelectTrigger id="campo-devolucoesmodals-fornecedor"><SelectValue placeholder="Selecione" /></SelectTrigger>
                 <SelectContent>
                   {fornecedores.map(f => (
                     <SelectItem key={f.id} value={f.id}>{f.nome_fantasia || f.razao_social}</SelectItem>
@@ -151,9 +151,9 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
               </Select>
             </div>
             <div>
-              <Label>Tipo</Label>
+              <Label htmlFor="campo-devolucoesmodals-tipo">Tipo</Label>
               <Select value={form.tipo} onValueChange={v => setForm(f => ({ ...f, tipo: v as typeof f.tipo }))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="campo-devolucoesmodals-tipo"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="devolucao">Devolução</SelectItem>
                   <SelectItem value="troca">Troca</SelectItem>
@@ -165,9 +165,9 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label>Motivo *</Label>
+              <Label htmlFor="campo-devolucoesmodals-motivo">Motivo *</Label>
               <Select value={form.motivo} onValueChange={v => setForm(f => ({ ...f, motivo: v }))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="campo-devolucoesmodals-motivo"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {Object.entries(MOTIVO_LABELS).map(([k, v]) => (
                     <SelectItem key={k} value={k}>{v}</SelectItem>
@@ -176,9 +176,9 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
               </Select>
             </div>
             <div>
-              <Label>Resolução Desejada</Label>
+              <Label htmlFor="campo-devolucoesmodals-resolucao-desejada">Resolução Desejada</Label>
               <Select value={form.resolucao} onValueChange={v => setForm(f => ({ ...f, resolucao: v }))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="campo-devolucoesmodals-resolucao-desejada"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {Object.entries(RESOLUCAO_LABELS).map(([k, v]) => (
                     <SelectItem key={k} value={k}>{v}</SelectItem>
@@ -187,12 +187,12 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
               </Select>
             </div>
             <div>
-              <Label>CD de retorno</Label>
+              <Label htmlFor="campo-devolucoesmodals-cd-de-retorno">CD de retorno</Label>
               <Select
                 value={form.localizacao_estoque || "__sem__"}
                 onValueChange={v => setForm(f => ({ ...f, localizacao_estoque: v === "__sem__" ? "" : v }))}
               >
-                <SelectTrigger><SelectValue placeholder="Onde a mercadoria volta" /></SelectTrigger>
+                <SelectTrigger id="campo-devolucoesmodals-cd-de-retorno"><SelectValue placeholder="Onde a mercadoria volta" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="__sem__">Não repor estoque</SelectItem>
                   {localizacoesEstoque.map((loc) => (
@@ -204,20 +204,20 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
           </div>
 
           <div>
-            <Label>Detalhes do Motivo</Label>
-            <Textarea value={form.motivo_detalhe} onChange={e => setForm(f => ({ ...f, motivo_detalhe: e.target.value }))} placeholder="Descreva o problema em detalhe..." rows={2} />
+            <Label htmlFor="campo-devolucoesmodals-detalhes-do-motivo">Detalhes do Motivo</Label>
+            <Textarea id="campo-devolucoesmodals-detalhes-do-motivo" value={form.motivo_detalhe} onChange={e => setForm(f => ({ ...f, motivo_detalhe: e.target.value }))} placeholder="Descreva o problema em detalhe..." rows={2} />
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <Label className="text-sm font-semibold">Itens para Devolução</Label>
+              <span className="text-sm font-semibold">Itens para Devolução</span>
               <Button variant="outline" size="sm" onClick={addItem}><Plus className="w-3 h-3 mr-1" />Item</Button>
             </div>
             <div className="space-y-2">
               {form.itens.map((item, idx) => (
                 <div key={item._uid} className="grid grid-cols-12 gap-2 items-end">
                   <div className="col-span-5">
-                    {idx === 0 && <Label className="text-xs">Descrição</Label>}
+                    {idx === 0 && <span className="text-xs">Descrição</span>}
                     {itensDoPedido.length > 0 ? (
                       <Select
                         value={item.pedido_item_id || "__livre__"}
@@ -243,11 +243,11 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
                     )}
                   </div>
                   <div className="col-span-2">
-                    {idx === 0 && <Label className="text-xs">Qtd</Label>}
+                    {idx === 0 && <span className="text-xs">Qtd</span>}
                     <Input type="number" min={1} value={item.quantidade} onChange={e => updateItem(item._uid, 'quantidade', parseInt(e.target.value, 10) || 1)} />
                   </div>
                   <div className="col-span-3">
-                    {idx === 0 && <Label className="text-xs">Valor Unit.</Label>}
+                    {idx === 0 && <span className="text-xs">Valor Unit.</span>}
                     <Input type="number" min={0} step={0.01} value={item.valor_unitario} onChange={e => updateItem(item._uid, 'valor_unitario', parseFloat(e.target.value) || 0)} />
                   </div>
                   <div className="col-span-2 flex justify-end">
@@ -293,8 +293,8 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
           </div>
 
           <div>
-            <Label>Observações</Label>
-            <Textarea value={form.observacoes} onChange={e => setForm(f => ({ ...f, observacoes: e.target.value }))} placeholder="Observações adicionais..." rows={2} />
+            <Label htmlFor="campo-devolucoesmodals-observacoes">Observações</Label>
+            <Textarea id="campo-devolucoesmodals-observacoes" value={form.observacoes} onChange={e => setForm(f => ({ ...f, observacoes: e.target.value }))} placeholder="Observações adicionais..." rows={2} />
           </div>
         </div>
 

@@ -444,9 +444,9 @@ const RFxCreate = () => {
               </div>
               
               <div className="space-y-2">
-                <Label>Tipo de Evento</Label>
+                <Label htmlFor="campo-rfxcreate-tipo-de-evento">Tipo de Evento</Label>
                 <Select value={formData.type} onValueChange={v => setFormData({...formData, type: v as RFxUiType})}>
-                  <SelectTrigger>
+                  <SelectTrigger id="campo-rfxcreate-tipo-de-evento">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -459,9 +459,9 @@ const RFxCreate = () => {
               </div>
 
               <div className="space-y-2">
-                <Label>Categoria</Label>
+                <Label htmlFor="campo-rfxcreate-categoria">Categoria</Label>
                 <Select value={formData.category_id} onValueChange={v => setFormData({...formData, category_id: v})}>
-                  <SelectTrigger>
+                  <SelectTrigger id="campo-rfxcreate-categoria">
                     <SelectValue placeholder="Selecione..." />
                   </SelectTrigger>
                   <SelectContent>
@@ -473,8 +473,8 @@ const RFxCreate = () => {
               </div>
 
               <div className="space-y-2">
-                <Label>Estimativa de Budget</Label>
-                <Input 
+                <Label htmlFor="campo-rfxcreate-estimativa-de-budget">Estimativa de Budget</Label>
+                <Input id="campo-rfxcreate-estimativa-de-budget" 
                   type="number" 
                   placeholder="0,00" 
                   value={formData.budget_estimate}
@@ -483,8 +483,8 @@ const RFxCreate = () => {
               </div>
 
               <div className="space-y-2">
-                <Label>Data de Fechamento</Label>
-                <Input 
+                <Label htmlFor="campo-rfxcreate-data-de-fechamento">Data de Fechamento</Label>
+                <Input id="campo-rfxcreate-data-de-fechamento" 
                   type="datetime-local" 
                   value={formData.closes_at}
                   onChange={e => setFormData({...formData, closes_at: e.target.value})}
@@ -492,8 +492,8 @@ const RFxCreate = () => {
               </div>
 
               <div className="space-y-2 md:col-span-2">
-                <Label>Descrição / Instruções</Label>
-                <Textarea 
+                <Label htmlFor="campo-rfxcreate-descricao-instrucoes">Descrição / Instruções</Label>
+                <Textarea id="campo-rfxcreate-descricao-instrucoes" 
                   placeholder="Detalhes sobre o que está sendo comprado e regras do evento..." 
                   className="min-h-[100px]"
                   value={formData.description}
@@ -507,7 +507,7 @@ const RFxCreate = () => {
         {step === 2 && (
           <Card className="p-6 space-y-6">
             <div className="flex items-center justify-between">
-              <Label className="text-lg font-semibold">Rubrica de Avaliação</Label>
+              <span className="text-lg font-semibold">Rubrica de Avaliação</span>
               <Button variant="outline" size="sm" onClick={() => setFormData({
                 ...formData,
                 criteria: [...formData.criteria, { id: newId(), label: "", weight: 0, type: "numeric" }]
@@ -520,8 +520,8 @@ const RFxCreate = () => {
               {formData.criteria.map((c, i) => (
                 <div key={c.id ?? i} className="flex items-end gap-4 p-4 border rounded-lg bg-muted/30">
                   <div className="flex-1 space-y-2">
-                    <Label>Nome do Critério</Label>
-                    <Input
+                    <Label htmlFor={`campo-rfxcreate-nome-do-criterio-${i}`}>Nome do Critério</Label>
+                    <Input id={`campo-rfxcreate-nome-do-criterio-${i}`}
                       value={c.label}
                       onChange={e => {
                         const newCriteria = [...formData.criteria];
@@ -531,8 +531,8 @@ const RFxCreate = () => {
                     />
                   </div>
                   <div className="w-24 space-y-2">
-                    <Label>Peso (%)</Label>
-                    <Input
+                    <Label htmlFor={`campo-rfxcreate-peso-${i}`}>Peso (%)</Label>
+                    <Input id={`campo-rfxcreate-peso-${i}`}
                       type="number"
                       value={c.weight}
                       onChange={e => {
@@ -543,7 +543,7 @@ const RFxCreate = () => {
                     />
                   </div>
                   <div className="w-40 space-y-2">
-                    <Label>Tipo de Resposta</Label>
+                    <Label htmlFor={`campo-rfxcreate-tipo-de-resposta-${i}`}>Tipo de Resposta</Label>
                     <Select
                       value={c.type}
                       onValueChange={v => {
@@ -552,7 +552,7 @@ const RFxCreate = () => {
                         setFormData({...formData, criteria: newCriteria});
                       }}
                     >
-                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectTrigger id={`campo-rfxcreate-tipo-de-resposta-${i}`}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="numeric">Numérico</SelectItem>
                         <SelectItem value="scale_1_5">Escala 1-5</SelectItem>
@@ -581,7 +581,7 @@ const RFxCreate = () => {
         {step === 3 && (
           <Card className="p-6 space-y-6">
             <div className="flex items-center justify-between">
-              <Label className="text-lg font-semibold">Lotes / Itens da Cotação</Label>
+              <span className="text-lg font-semibold">Lotes / Itens da Cotação</span>
               <Button variant="outline" size="sm" onClick={() => setFormData({
                 ...formData,
                 lots: [...formData.lots, { id: newId(), title: "", description: "", target_price: "" }]
@@ -599,8 +599,8 @@ const RFxCreate = () => {
                 <div key={lot.id ?? i} className="p-4 border rounded-lg space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label>Nome do Lote/Item</Label>
-                      <Input
+                      <Label htmlFor={`campo-rfxcreate-nome-do-lote-item-${i}`}>Nome do Lote/Item</Label>
+                      <Input id={`campo-rfxcreate-nome-do-lote-item-${i}`}
                         value={lot.title}
                         onChange={e => {
                           const newLots = [...formData.lots];
@@ -610,8 +610,8 @@ const RFxCreate = () => {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Preço Alvo (Opcional)</Label>
-                      <Input
+                      <Label htmlFor={`campo-rfxcreate-preco-alvo-opcional-${i}`}>Preço Alvo (Opcional)</Label>
+                      <Input id={`campo-rfxcreate-preco-alvo-opcional-${i}`}
                         type="number"
                         value={lot.target_price}
                         onChange={e => {
@@ -622,8 +622,8 @@ const RFxCreate = () => {
                       />
                     </div>
                     <div className="md:col-span-2 space-y-2">
-                      <Label>Especificações Técnicas</Label>
-                      <Textarea
+                      <Label htmlFor={`campo-rfxcreate-especificacoes-tecnicas-${i}`}>Especificações Técnicas</Label>
+                      <Textarea id={`campo-rfxcreate-especificacoes-tecnicas-${i}`}
                         value={lot.description}
                         onChange={e => {
                           const newLots = [...formData.lots];
@@ -647,10 +647,10 @@ const RFxCreate = () => {
         {step === 4 && (
           <Card className="p-6 space-y-6">
             <div className="space-y-4">
-              <Label className="text-lg font-semibold">Convidar Fornecedores</Label>
+              <Label htmlFor="campo-rfxcreate-convidar-fornecedores" className="text-lg font-semibold">Convidar Fornecedores</Label>
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input
+                <Input id="campo-rfxcreate-convidar-fornecedores"
                   className="pl-9"
                   placeholder="Buscar fornecedores na base..."
                   value={supplierSearch}

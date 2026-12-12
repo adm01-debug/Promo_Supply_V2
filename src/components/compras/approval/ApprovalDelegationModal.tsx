@@ -59,9 +59,9 @@ export const ApprovalDelegationModal = ({ open, onOpenChange, editingDelegation,
       {editingDelegation && (
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Delegante (Quem delega) *</Label>
+            <Label htmlFor="campo-approvaldelegationmodal-delegante-quem-delega">Delegante (Quem delega) *</Label>
             <Select value={editingDelegation.delegante_id || ''} onValueChange={(v) => setEditingDelegation({ ...editingDelegation, delegante_id: v, delegado_id: editingDelegation.delegado_id === v ? '' : editingDelegation.delegado_id })}>
-              <SelectTrigger><SelectValue placeholder="Selecione quem está delegando" /></SelectTrigger>
+              <SelectTrigger id="campo-approvaldelegationmodal-delegante-quem-delega"><SelectValue placeholder="Selecione quem está delegando" /></SelectTrigger>
               <SelectContent>
                 {pessoas.map(user => <SelectItem key={user.id} value={user.id}>{user.nome}</SelectItem>)}
               </SelectContent>
@@ -69,9 +69,9 @@ export const ApprovalDelegationModal = ({ open, onOpenChange, editingDelegation,
             {pessoas.length === 0 && <p className="text-xs text-muted-foreground">Nenhum usuário visível para o seu perfil.</p>}
           </div>
           <div className="space-y-2">
-            <Label>Delegado (Quem recebe) *</Label>
+            <Label htmlFor="campo-approvaldelegationmodal-delegado-quem-recebe">Delegado (Quem recebe) *</Label>
             <Select value={editingDelegation.delegado_id || ''} onValueChange={(v) => setEditingDelegation({ ...editingDelegation, delegado_id: v })}>
-              <SelectTrigger><SelectValue placeholder="Selecione quem irá aprovar" /></SelectTrigger>
+              <SelectTrigger id="campo-approvaldelegationmodal-delegado-quem-recebe"><SelectValue placeholder="Selecione quem irá aprovar" /></SelectTrigger>
               <SelectContent>
                 {pessoas.filter(u => u.id !== editingDelegation.delegante_id).map(user => <SelectItem key={user.id} value={user.id}>{user.nome}</SelectItem>)}
               </SelectContent>
@@ -79,32 +79,32 @@ export const ApprovalDelegationModal = ({ open, onOpenChange, editingDelegation,
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Data Início *</Label>
-              <Input type="date" value={dataInicio} onChange={(e) => setEditingDelegation({ ...editingDelegation, data_inicio: e.target.value })} />
+              <Label htmlFor="campo-approvaldelegationmodal-data-inicio">Data Início *</Label>
+              <Input id="campo-approvaldelegationmodal-data-inicio" type="date" value={dataInicio} onChange={(e) => setEditingDelegation({ ...editingDelegation, data_inicio: e.target.value })} />
             </div>
             <div className="space-y-2">
-              <Label>Data Fim *</Label>
-              <Input type="date" value={dataFim} onChange={(e) => setEditingDelegation({ ...editingDelegation, data_fim: e.target.value })} />
+              <Label htmlFor="campo-approvaldelegationmodal-data-fim">Data Fim *</Label>
+              <Input id="campo-approvaldelegationmodal-data-fim" type="date" value={dataFim} onChange={(e) => setEditingDelegation({ ...editingDelegation, data_fim: e.target.value })} />
             </div>
           </div>
           {datasInvalidas && (
             <p className="text-xs text-destructive">A data final precisa ser depois da data inicial.</p>
           )}
           <div className="space-y-2">
-            <Label>Valor Máximo (opcional)</Label>
-            <Input type="number" value={editingDelegation.valor_maximo || ''} onChange={(e) => setEditingDelegation({ ...editingDelegation, valor_maximo: Number(e.target.value) || undefined })} placeholder="Sem limite" />
+            <Label htmlFor="campo-approvaldelegationmodal-valor-maximo-opcional">Valor Máximo (opcional)</Label>
+            <Input id="campo-approvaldelegationmodal-valor-maximo-opcional" type="number" value={editingDelegation.valor_maximo || ''} onChange={(e) => setEditingDelegation({ ...editingDelegation, valor_maximo: Number(e.target.value) || undefined })} placeholder="Sem limite" />
             <p className="text-xs text-muted-foreground">Limite o valor máximo que o delegado pode aprovar</p>
           </div>
           <div className="space-y-2">
-            <Label>Motivo</Label>
-            <Textarea value={editingDelegation.motivo || ''} onChange={(e) => setEditingDelegation({ ...editingDelegation, motivo: e.target.value })} placeholder="Ex: Férias, viagem a trabalho..." rows={2} />
+            <Label htmlFor="campo-approvaldelegationmodal-motivo">Motivo</Label>
+            <Textarea id="campo-approvaldelegationmodal-motivo" value={editingDelegation.motivo || ''} onChange={(e) => setEditingDelegation({ ...editingDelegation, motivo: e.target.value })} placeholder="Ex: Férias, viagem a trabalho..." rows={2} />
           </div>
           <div className="flex items-center justify-between pt-2 border-t">
             <div className="space-y-0.5">
-              <Label>Delegação Ativa</Label>
+              <Label htmlFor="campo-approvaldelegationmodal-delegacao-ativa">Delegação Ativa</Label>
               <p className="text-xs text-muted-foreground">Delegações inativas não serão consideradas</p>
             </div>
-            <Switch checked={editingDelegation.ativo ?? true} onCheckedChange={(checked) => setEditingDelegation({ ...editingDelegation, ativo: checked })} />
+            <Switch id="campo-approvaldelegationmodal-delegacao-ativa" checked={editingDelegation.ativo ?? true} onCheckedChange={(checked) => setEditingDelegation({ ...editingDelegation, ativo: checked })} />
           </div>
         </div>
       )}

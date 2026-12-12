@@ -254,33 +254,33 @@ const ConfiguracoesCentroCusto = () => {
               </DialogHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label>Nome</Label>
-                  <Input value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} placeholder="Ex: Marketing" />
+                  <Label htmlFor="campo-configuracoescentrocusto-nome">Nome</Label>
+                  <Input id="campo-configuracoescentrocusto-nome" value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} placeholder="Ex: Marketing" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Código</Label>
-                    <Input value={form.code} onChange={e => setForm(p => ({ ...p, code: e.target.value }))} placeholder="Ex: CC-001" />
+                    <Label htmlFor="campo-configuracoescentrocusto-codigo">Código</Label>
+                    <Input id="campo-configuracoescentrocusto-codigo" value={form.code} onChange={e => setForm(p => ({ ...p, code: e.target.value }))} placeholder="Ex: CC-001" />
                   </div>
                   <div className="space-y-2">
-                    <Label>Departamento</Label>
-                    <Input value={form.department} onChange={e => setForm(p => ({ ...p, department: e.target.value }))} placeholder="Ex: Financeiro" />
+                    <Label htmlFor="campo-configuracoescentrocusto-departamento">Departamento</Label>
+                    <Input id="campo-configuracoescentrocusto-departamento" value={form.department} onChange={e => setForm(p => ({ ...p, department: e.target.value }))} placeholder="Ex: Financeiro" />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Orçamento Total (R$)</Label>
-                    <Input type="number" value={form.total_budget} onChange={e => setForm(p => ({ ...p, total_budget: e.target.value }))} placeholder="0.00" />
+                    <Label htmlFor="campo-configuracoescentrocusto-orcamento-total-r">Orçamento Total (R$)</Label>
+                    <Input id="campo-configuracoescentrocusto-orcamento-total-r" type="number" value={form.total_budget} onChange={e => setForm(p => ({ ...p, total_budget: e.target.value }))} placeholder="0.00" />
                   </div>
                   <div className="space-y-2">
-                    <Label>Alçada de Aprovação (R$)</Label>
-                    <Input type="number" value={form.approval_threshold} onChange={e => setForm(p => ({ ...p, approval_threshold: e.target.value }))} placeholder="0.00" />
+                    <Label htmlFor="campo-configuracoescentrocusto-alcada-de-aprovacao-r">Alçada de Aprovação (R$)</Label>
+                    <Input id="campo-configuracoescentrocusto-alcada-de-aprovacao-r" type="number" value={form.approval_threshold} onChange={e => setForm(p => ({ ...p, approval_threshold: e.target.value }))} placeholder="0.00" />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>Gestor Responsável</Label>
+                  <Label htmlFor="campo-configuracoescentrocusto-gestor-responsavel">Gestor Responsável</Label>
                   <Select value={form.manager_id} onValueChange={v => setForm(p => ({ ...p, manager_id: v }))}>
-                    <SelectTrigger>
+                    <SelectTrigger id="campo-configuracoescentrocusto-gestor-responsavel">
                       <SelectValue placeholder="Selecione um gestor" />
                     </SelectTrigger>
                     <SelectContent>
@@ -293,12 +293,12 @@ const ConfiguracoesCentroCusto = () => {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Centro de Custo Pai (Opcional)</Label>
+                  <Label htmlFor="campo-configuracoescentrocusto-centro-de-custo-pai-opcional">Centro de Custo Pai (Opcional)</Label>
                   <Select
                     value={form.parent_id}
                     onValueChange={v => setForm(p => ({ ...p, parent_id: v === NON_PARENT ? '' : v }))}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="campo-configuracoescentrocusto-centro-de-custo-pai-opcional">
                       <SelectValue placeholder="Nenhum" />
                     </SelectTrigger>
                     <SelectContent>
@@ -313,7 +313,7 @@ const ConfiguracoesCentroCusto = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Switch checked={form.is_active} onCheckedChange={v => setForm(p => ({ ...p, is_active: v }))} />
-                  <Label>Ativo</Label>
+                  <span>Ativo</span>
                 </div>
                 <Button className="w-full" onClick={handleSave} disabled={isSaving}>
                   {isSaving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}

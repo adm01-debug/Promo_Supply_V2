@@ -79,25 +79,25 @@ export const ApprovalRuleModal = ({ open, onOpenChange, editingRule, setEditingR
           <div className="space-y-4 py-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2 col-span-2">
-                <Label>Nome da Regra *</Label>
-                <Input value={editingRule.nome || ''} onChange={(e) => setEditingRule({ ...editingRule, nome: e.target.value })} placeholder="Ex: Aprovação Gerencial" />
+                <Label htmlFor="campo-approvalrulemodal-nome-da-regra">Nome da Regra *</Label>
+                <Input id="campo-approvalrulemodal-nome-da-regra" value={editingRule.nome || ''} onChange={(e) => setEditingRule({ ...editingRule, nome: e.target.value })} placeholder="Ex: Aprovação Gerencial" />
               </div>
               <div className="space-y-2 col-span-2">
-                <Label>Descrição</Label>
-                <Textarea value={editingRule.descricao || ''} onChange={(e) => setEditingRule({ ...editingRule, descricao: e.target.value })} placeholder="Descreva quando esta regra se aplica..." rows={2} />
+                <Label htmlFor="campo-approvalrulemodal-descricao">Descrição</Label>
+                <Textarea id="campo-approvalrulemodal-descricao" value={editingRule.descricao || ''} onChange={(e) => setEditingRule({ ...editingRule, descricao: e.target.value })} placeholder="Descreva quando esta regra se aplica..." rows={2} />
               </div>
               <div className="space-y-2">
-                <Label>Valor Mínimo (R$)</Label>
-                <Input type="number" value={editingRule.valor_min || 0} onChange={(e) => setEditingRule({ ...editingRule, valor_min: Number(e.target.value) })} />
+                <Label htmlFor="campo-approvalrulemodal-valor-minimo-r">Valor Mínimo (R$)</Label>
+                <Input id="campo-approvalrulemodal-valor-minimo-r" type="number" value={editingRule.valor_min || 0} onChange={(e) => setEditingRule({ ...editingRule, valor_min: Number(e.target.value) })} />
               </div>
               <div className="space-y-2">
-                <Label>Valor Máximo (R$)</Label>
-                <Input type="number" value={editingRule.valor_max === 999999999 ? '' : editingRule.valor_max || ''} onChange={(e) => setEditingRule({ ...editingRule, valor_max: Number(e.target.value) || 999999999 })} placeholder="Sem limite" />
+                <Label htmlFor="campo-approvalrulemodal-valor-maximo-r">Valor Máximo (R$)</Label>
+                <Input id="campo-approvalrulemodal-valor-maximo-r" type="number" value={editingRule.valor_max === 999999999 ? '' : editingRule.valor_max || ''} onChange={(e) => setEditingRule({ ...editingRule, valor_max: Number(e.target.value) || 999999999 })} placeholder="Sem limite" />
               </div>
               <div className="space-y-2">
-                <Label>Categoria (opcional)</Label>
+                <Label htmlFor="campo-approvalrulemodal-categoria-opcional">Categoria (opcional)</Label>
                 <Select value={editingRule.categoria_id || 'all'} onValueChange={(v) => setEditingRule({ ...editingRule, categoria_id: v === 'all' ? undefined : v })}>
-                  <SelectTrigger><SelectValue placeholder="Todas as categorias" /></SelectTrigger>
+                  <SelectTrigger id="campo-approvalrulemodal-categoria-opcional"><SelectValue placeholder="Todas as categorias" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Todas as categorias</SelectItem>
                     {categorias.map(cat => <SelectItem key={cat.id} value={cat.id}>{cat.nome}</SelectItem>)}
@@ -105,9 +105,9 @@ export const ApprovalRuleModal = ({ open, onOpenChange, editingRule, setEditingR
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Centro de Custo (opcional)</Label>
+                <Label htmlFor="campo-approvalrulemodal-centro-de-custo-opcional">Centro de Custo (opcional)</Label>
                 <Select value={editingRule.cost_center_id || 'all'} onValueChange={(v) => setEditingRule({ ...editingRule, cost_center_id: v === 'all' ? undefined : v })}>
-                  <SelectTrigger><SelectValue placeholder="Qualquer Centro de Custo" /></SelectTrigger>
+                  <SelectTrigger id="campo-approvalrulemodal-centro-de-custo-opcional"><SelectValue placeholder="Qualquer Centro de Custo" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Qualquer Centro de Custo</SelectItem>
                     {costCenters.map(cc => <SelectItem key={cc.id} value={cc.id}>{cc.name} ({cc.code})</SelectItem>)}
@@ -115,14 +115,14 @@ export const ApprovalRuleModal = ({ open, onOpenChange, editingRule, setEditingR
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Tempo Limite (horas)</Label>
-                <Input type="number" value={editingRule.tempo_limite_horas || 24} onChange={(e) => setEditingRule({ ...editingRule, tempo_limite_horas: Number(e.target.value) })} />
+                <Label htmlFor="campo-approvalrulemodal-tempo-limite-horas">Tempo Limite (horas)</Label>
+                <Input id="campo-approvalrulemodal-tempo-limite-horas" type="number" value={editingRule.tempo_limite_horas || 24} onChange={(e) => setEditingRule({ ...editingRule, tempo_limite_horas: Number(e.target.value) })} />
               </div>
             </div>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <Label>Aprovadores *</Label>
+                <span>Aprovadores *</span>
                 <Button type="button" size="sm" variant="outline" onClick={addApprover}><Plus className="w-3 h-3 mr-1" />Adicionar</Button>
               </div>
               <div className="space-y-2">
@@ -149,16 +149,16 @@ export const ApprovalRuleModal = ({ open, onOpenChange, editingRule, setEditingR
             <div className="space-y-3 pt-2 border-t">
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <Label>Escalação Automática</Label>
+                  <Label htmlFor="campo-approvalrulemodal-escalacao-automatica">Escalação Automática</Label>
                   <p className="text-xs text-muted-foreground">Escalar para outro aprovador se o prazo expirar</p>
                 </div>
-                <Switch checked={editingRule.escalacao_automatica || false} onCheckedChange={(checked) => setEditingRule({ ...editingRule, escalacao_automatica: checked })} />
+                <Switch id="campo-approvalrulemodal-escalacao-automatica" checked={editingRule.escalacao_automatica || false} onCheckedChange={(checked) => setEditingRule({ ...editingRule, escalacao_automatica: checked })} />
               </div>
               {editingRule.escalacao_automatica && (
                 <div className="space-y-2">
-                  <Label>Escalar para</Label>
+                  <Label htmlFor="campo-approvalrulemodal-escalar-para">Escalar para</Label>
                   <Select value={editingRule.escalacao_para || ''} onValueChange={(v) => setEditingRule({ ...editingRule, escalacao_para: v })}>
-                    <SelectTrigger><SelectValue placeholder="Selecione o aprovador de escalação" /></SelectTrigger>
+                    <SelectTrigger id="campo-approvalrulemodal-escalar-para"><SelectValue placeholder="Selecione o aprovador de escalação" /></SelectTrigger>
                     <SelectContent>
                       {pessoas.map(user => <SelectItem key={user.id} value={user.id}>{user.nome}</SelectItem>)}
                     </SelectContent>
@@ -170,19 +170,19 @@ export const ApprovalRuleModal = ({ open, onOpenChange, editingRule, setEditingR
             <div className="space-y-3 pt-2 border-t">
               <div className="flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <Label>Requer Unanimidade</Label>
+                  <Label htmlFor="campo-approvalrulemodal-requer-unanimidade">Requer Unanimidade</Label>
                   <p className="text-xs text-muted-foreground">Todos os aprovadores devem aprovar para seguir</p>
                 </div>
-                <Switch checked={requerUnanimidade || false} onCheckedChange={onToggleUnanimidade} />
+                <Switch id="campo-approvalrulemodal-requer-unanimidade" checked={requerUnanimidade || false} onCheckedChange={onToggleUnanimidade} />
               </div>
             </div>
 
             <div className="flex items-center justify-between pt-2 border-t">
               <div className="space-y-0.5">
-                <Label>Regra Ativa</Label>
+                <Label htmlFor="campo-approvalrulemodal-regra-ativa">Regra Ativa</Label>
                 <p className="text-xs text-muted-foreground">Regras inativas não serão aplicadas</p>
               </div>
-              <Switch checked={editingRule.ativo ?? true} onCheckedChange={(checked) => setEditingRule({ ...editingRule, ativo: checked })} />
+              <Switch id="campo-approvalrulemodal-regra-ativa" checked={editingRule.ativo ?? true} onCheckedChange={(checked) => setEditingRule({ ...editingRule, ativo: checked })} />
             </div>
           </div>
         )}

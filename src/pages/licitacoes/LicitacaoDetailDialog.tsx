@@ -225,9 +225,9 @@ export function LicitacaoDetailDialog({
                 <h4 className="font-medium text-sm">Nova Proposta</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <Label className="text-xs">Fornecedor *</Label>
+                    <Label htmlFor="campo-licitacaodetaildialog-fornecedor" className="text-xs">Fornecedor *</Label>
                     <Select value={propostaForm.fornecedor_id} onValueChange={v => setPropostaForm(f => ({ ...f, fornecedor_id: v }))}>
-                      <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+                      <SelectTrigger id="campo-licitacaodetaildialog-fornecedor"><SelectValue placeholder="Selecione" /></SelectTrigger>
                       <SelectContent>
                         {fornecedores.filter((f) => f.status === 'ativo').map((f) => (
                           <SelectItem key={f.id} value={f.id}>{f.razao_social}</SelectItem>
@@ -236,22 +236,22 @@ export function LicitacaoDetailDialog({
                     </Select>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs">Valor (R$) *</Label>
-                    <Input type="number" value={propostaForm.valor_proposta} onChange={e => setPropostaForm(f => ({ ...f, valor_proposta: e.target.value }))} />
+                    <Label htmlFor="campo-licitacaodetaildialog-valor-r" className="text-xs">Valor (R$) *</Label>
+                    <Input id="campo-licitacaodetaildialog-valor-r" type="number" value={propostaForm.valor_proposta} onChange={e => setPropostaForm(f => ({ ...f, valor_proposta: e.target.value }))} />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-xs">Prazo Entrega (dias)</Label>
-                    <Input type="number" value={propostaForm.prazo_entrega} onChange={e => setPropostaForm(f => ({ ...f, prazo_entrega: e.target.value }))} />
+                    <Label htmlFor="campo-licitacaodetaildialog-prazo-entrega-dias" className="text-xs">Prazo Entrega (dias)</Label>
+                    <Input id="campo-licitacaodetaildialog-prazo-entrega-dias" type="number" value={propostaForm.prazo_entrega} onChange={e => setPropostaForm(f => ({ ...f, prazo_entrega: e.target.value }))} />
                   </div>
                   {comNotaTecnica && (
                     <div className="space-y-1">
-                      <Label className="text-xs">Nota técnica (0–100)</Label>
-                      <Input type="number" min={0} max={100} value={propostaForm.score_tecnico} onChange={e => setPropostaForm(f => ({ ...f, score_tecnico: e.target.value }))} />
+                      <Label htmlFor="campo-licitacaodetaildialog-nota-tecnica-0-100" className="text-xs">Nota técnica (0–100)</Label>
+                      <Input id="campo-licitacaodetaildialog-nota-tecnica-0-100" type="number" min={0} max={100} value={propostaForm.score_tecnico} onChange={e => setPropostaForm(f => ({ ...f, score_tecnico: e.target.value }))} />
                     </div>
                   )}
                   <div className="space-y-1">
-                    <Label className="text-xs">Observações</Label>
-                    <Input value={propostaForm.observacoes} onChange={e => setPropostaForm(f => ({ ...f, observacoes: e.target.value }))} />
+                    <Label htmlFor="campo-licitacaodetaildialog-observacoes" className="text-xs">Observações</Label>
+                    <Input id="campo-licitacaodetaildialog-observacoes" value={propostaForm.observacoes} onChange={e => setPropostaForm(f => ({ ...f, observacoes: e.target.value }))} />
                   </div>
                 </div>
                 <div className="flex gap-2 justify-end">

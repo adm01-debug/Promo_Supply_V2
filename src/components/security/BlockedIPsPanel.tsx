@@ -214,12 +214,12 @@ export const BlockedIPsPanel = () => {
 
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Bloqueio Permanente</Label>
+                <Label htmlFor="campo-blockedipspanel-bloqueio-permanente">Bloqueio Permanente</Label>
                 <p className="text-xs text-muted-foreground">
                   O IP ficará bloqueado indefinidamente
                 </p>
               </div>
-              <Switch
+              <Switch id="campo-blockedipspanel-bloqueio-permanente"
                 checked={permanent}
                 onCheckedChange={setPermanent}
               />

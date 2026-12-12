@@ -243,10 +243,10 @@ const Fornecedores = () => {
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <div className="md:col-span-2 relative group">
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Descoberta de Parceiros</Label>
+                <Label htmlFor="campo-fornecedores-descoberta-de-parceiros" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Descoberta de Parceiros</Label>
                 <div className="relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600 group-focus-within:text-emerald-400 transition-colors" />
-                  <Input 
+                  <Input id="campo-fornecedores-descoberta-de-parceiros" 
                     placeholder="Buscar por nome, CNPJ ou segmento..." 
                     value={search} 
                     onChange={(e) => setSearch(e.target.value)} 
@@ -256,9 +256,9 @@ const Fornecedores = () => {
               </div>
               
               <div>
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Categoria de Suprimentos</Label>
+                <Label htmlFor="campo-fornecedores-categoria-de-suprimentos" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Categoria de Suprimentos</Label>
                 <Select value={tipoFilter} onValueChange={setTipoFilter}>
-                  <SelectTrigger className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
+                  <SelectTrigger id="campo-fornecedores-categoria-de-suprimentos" className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
                     <div className="flex items-center gap-2">
                       <Filter className="w-4 h-4 text-emerald-400" />
                       <SelectValue placeholder="Tipo de Empresa" />

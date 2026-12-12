@@ -127,9 +127,9 @@ export const PagamentoAdvancedFilters = ({ pagamentos, filters, onFiltersChange 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t">
           {/* Status */}
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Status</label>
+            <label htmlFor="campo-pagamentoadvancedfilters-status" className="text-xs text-muted-foreground mb-1 block">Status</label>
             <Select value={filters.status} onValueChange={(v) => updateFilter("status", v)}>
-              <SelectTrigger>
+              <SelectTrigger id="campo-pagamentoadvancedfilters-status">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -146,9 +146,9 @@ export const PagamentoAdvancedFilters = ({ pagamentos, filters, onFiltersChange 
 
           {/* Forma Pagamento */}
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Forma Pagamento</label>
+            <label htmlFor="campo-pagamentoadvancedfilters-forma-pagamento" className="text-xs text-muted-foreground mb-1 block">Forma Pagamento</label>
             <Select value={filters.formaPagamento} onValueChange={(v) => updateFilter("formaPagamento", v)}>
-              <SelectTrigger>
+              <SelectTrigger id="campo-pagamentoadvancedfilters-forma-pagamento">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -163,9 +163,9 @@ export const PagamentoAdvancedFilters = ({ pagamentos, filters, onFiltersChange 
 
           {/* Fornecedor */}
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Fornecedor</label>
+            <label htmlFor="campo-pagamentoadvancedfilters-fornecedor" className="text-xs text-muted-foreground mb-1 block">Fornecedor</label>
             <Select value={filters.fornecedorId} onValueChange={(v) => updateFilter("fornecedorId", v)}>
-              <SelectTrigger>
+              <SelectTrigger id="campo-pagamentoadvancedfilters-fornecedor">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -179,7 +179,7 @@ export const PagamentoAdvancedFilters = ({ pagamentos, filters, onFiltersChange 
 
           {/* Date Range */}
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Vencimento De</label>
+            <span className="text-xs text-muted-foreground mb-1 block">Vencimento De</span>
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !filters.dateFrom && "text-muted-foreground")}>

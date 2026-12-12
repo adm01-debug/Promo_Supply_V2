@@ -98,7 +98,7 @@ export function ReceivingFormView({
 
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2 flex-1">
-                    <Label className="text-xs whitespace-nowrap">Qty Recebida:</Label>
+                    <span className="text-xs whitespace-nowrap">Qty Recebida:</span>
                     <div className="flex items-center gap-1">
                       <Button
                         size="icon"
@@ -170,8 +170,8 @@ export function ReceivingFormView({
       />
 
       <div className="space-y-2">
-        <Label className="text-sm">Observações Gerais</Label>
-        <Textarea
+        <Label htmlFor="campo-receivingformview-observacoes-gerais" className="text-sm">Observações Gerais</Label>
+        <Textarea id="campo-receivingformview-observacoes-gerais"
           value={generalNote}
           onChange={e => onSetGeneralNote(e.target.value)}
           placeholder="Notas sobre a entrega, condição da embalagem, etc."

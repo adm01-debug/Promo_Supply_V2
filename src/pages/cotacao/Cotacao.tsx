@@ -338,17 +338,17 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                 </div>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
                   <div className="space-y-1">
-                    <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Quantity</Label>
+                    <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Quantity</span>
                     <p className="text-lg font-bold text-zinc-100">{solicitacao.quantidade} {solicitacao.unidade}</p>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Target Price</Label>
+                    <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Target Price</span>
                     <p className="text-lg font-black text-violet-400">
                       {solicitacao.valor_estimado ? formatCurrency(solicitacao.valor_estimado) : 'TBD'}
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Priority</Label>
+                    <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Priority</span>
                     <div>
                        <Badge className={cn(
                          "font-black uppercase text-[9px] tracking-widest border-none px-3 py-1",
@@ -357,7 +357,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Department</Label>
+                    <span className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Department</span>
                     <p className="text-sm font-bold text-zinc-300">{solicitacao.departamento || 'OPERATIONAL'}</p>
                   </div>
                 </div>

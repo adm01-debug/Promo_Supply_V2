@@ -620,10 +620,10 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
           {step === 1 && (
             <div className="mb-8 bg-violet-500/5 border border-violet-500/20 rounded-3xl overflow-hidden animate-in fade-in zoom-in duration-700">
               <div className="bg-violet-500/10 px-6 py-2 border-b border-violet-500/20 flex items-center justify-between">
-                <Label className="text-[10px] font-black uppercase text-violet-300 tracking-widest flex items-center gap-2">
+                <span className="text-[10px] font-black uppercase text-violet-300 tracking-widest flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-violet-400" />
                   Preencher pelo texto
-                </Label>
+                </span>
                 <Badge variant="outline" className="text-[8px] border-violet-500/20 text-violet-400 bg-violet-500/5">Autopreenche</Badge>
               </div>
               <div className="p-6">

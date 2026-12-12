@@ -29,16 +29,16 @@ export const ContractSLASection = ({ data, onChange }: ContractSLASectionProps) 
 
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div className="space-y-2">
-        <Label>Prazo Entrega Máximo (dias)</Label>
-        <Input
+        <Label htmlFor="campo-contractslasection-prazo-entrega-maximo-dias">Prazo Entrega Máximo (dias)</Label>
+        <Input id="campo-contractslasection-prazo-entrega-maximo-dias"
           type="number"
           value={data.sla_delivery_days}
           onChange={(e) => onChange({ sla_delivery_days: parseInt(e.target.value, 10) || 30 })}
         />
       </div>
       <div className="space-y-2">
-        <Label>Multa por Atraso (%/dia)</Label>
-        <Input
+        <Label htmlFor="campo-contractslasection-multa-por-atraso-dia">Multa por Atraso (%/dia)</Label>
+        <Input id="campo-contractslasection-multa-por-atraso-dia"
           type="number"
           step="0.1"
           value={data.penalty_rate_per_day}
@@ -46,8 +46,8 @@ export const ContractSLASection = ({ data, onChange }: ContractSLASectionProps) 
         />
       </div>
       <div className="space-y-2">
-        <Label>Teto da Multa (%)</Label>
-        <Input
+        <Label htmlFor="campo-contractslasection-teto-da-multa">Teto da Multa (%)</Label>
+        <Input id="campo-contractslasection-teto-da-multa"
           type="number"
           value={data.penalty_cap_percent}
           onChange={(e) => onChange({ penalty_cap_percent: parseInt(e.target.value, 10) || 0 })}
@@ -57,8 +57,8 @@ export const ContractSLASection = ({ data, onChange }: ContractSLASectionProps) 
 
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div className="space-y-2">
-        <Label>Nota Mínima de Qualidade</Label>
-        <Input
+        <Label htmlFor="campo-contractslasection-nota-minima-de-qualidade">Nota Mínima de Qualidade</Label>
+        <Input id="campo-contractslasection-nota-minima-de-qualidade"
           type="number"
           step="0.5"
           min="0"
@@ -68,16 +68,16 @@ export const ContractSLASection = ({ data, onChange }: ContractSLASectionProps) 
         />
       </div>
       <div className="space-y-2">
-        <Label>Penalidade Qualidade (%)</Label>
-        <Input
+        <Label htmlFor="campo-contractslasection-penalidade-qualidade">Penalidade Qualidade (%)</Label>
+        <Input id="campo-contractslasection-penalidade-qualidade"
           type="number"
           value={data.quality_penalty_percent}
           onChange={(e) => onChange({ quality_penalty_percent: parseInt(e.target.value, 10) || 0 })}
         />
       </div>
       <div className="space-y-2">
-        <Label>Nota Mínima do Fornecedor</Label>
-        <Input
+        <Label htmlFor="campo-contractslasection-nota-minima-do-fornecedor">Nota Mínima do Fornecedor</Label>
+        <Input id="campo-contractslasection-nota-minima-do-fornecedor"
           type="number"
           step="0.5"
           min="0"
@@ -89,8 +89,8 @@ export const ContractSLASection = ({ data, onChange }: ContractSLASectionProps) 
     </div>
 
     <div className="space-y-2">
-      <Label>Política de Devolução</Label>
-      <Textarea
+      <Label htmlFor="campo-contractslasection-politica-de-devolucao">Política de Devolução</Label>
+      <Textarea id="campo-contractslasection-politica-de-devolucao"
         value={data.return_policy}
         onChange={(e) => onChange({ return_policy: e.target.value })}
         rows={2}

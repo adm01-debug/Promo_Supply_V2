@@ -187,9 +187,9 @@ export function SupplierRiskAnalysis() {
           {!analysis ? (
             <div className="space-y-4">
               <div>
-                <label className="text-sm font-medium mb-2 block">Selecione o Fornecedor</label>
+                <label htmlFor="campo-supplierriskanalysis-selecione-o-fornecedor" className="text-sm font-medium mb-2 block">Selecione o Fornecedor</label>
                 <Select value={selectedSupplier} onValueChange={setSelectedSupplier}>
-                  <SelectTrigger>
+                  <SelectTrigger id="campo-supplierriskanalysis-selecione-o-fornecedor">
                     <SelectValue placeholder="Escolha um fornecedor" />
                   </SelectTrigger>
                   <SelectContent>

@@ -131,11 +131,11 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
           <Card className="p-4 border-border/40 bg-muted/20">
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex flex-col gap-1.5 flex-1 min-w-[200px]">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+                <label htmlFor="campo-pricehistorymodal-item-2" className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
                   <Target className="w-3 h-3" /> Filtrar por Solicitação (Item)
                 </label>
                 <Select value={selectedSolicitacao} onValueChange={setSelectedSolicitacao}>
-                  <SelectTrigger className="h-10 bg-background border-border/50">
+                  <SelectTrigger id="campo-pricehistorymodal-item-2" className="h-10 bg-background border-border/50">
                     <SelectValue placeholder="Selecione o produto/demanda" />
                   </SelectTrigger>
                   <SelectContent>
@@ -150,11 +150,11 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
               </div>
 
               <div className="flex flex-col gap-1.5 flex-1 min-w-[200px]">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+                <label htmlFor="campo-pricehistorymodal-item" className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3" /> Filtrar por Fornecedor
                 </label>
                 <Select value={selectedFornecedor} onValueChange={setSelectedFornecedor}>
-                  <SelectTrigger className="h-10 bg-background border-border/50">
+                  <SelectTrigger id="campo-pricehistorymodal-item" className="h-10 bg-background border-border/50">
                     <SelectValue placeholder="Selecione o parceiro" />
                   </SelectTrigger>
                   <SelectContent>

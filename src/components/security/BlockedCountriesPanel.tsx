@@ -183,9 +183,9 @@ export const BlockedCountriesPanel = () => {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>País</Label>
+              <Label htmlFor="campo-blockedcountriespanel-pais">País</Label>
               <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-                <SelectTrigger><SelectValue placeholder="Selecione um país" /></SelectTrigger>
+                <SelectTrigger id="campo-blockedcountriespanel-pais"><SelectValue placeholder="Selecione um país" /></SelectTrigger>
                 <SelectContent>
                   {availableCountries.map((c) => (
                     <SelectItem key={c.code} value={c.code}>{c.name} ({c.code})</SelectItem>
@@ -194,8 +194,8 @@ export const BlockedCountriesPanel = () => {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Motivo (opcional)</Label>
-              <Textarea value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Ex: Tentativas de acesso suspeitas" rows={2} />
+              <Label htmlFor="campo-blockedcountriespanel-motivo-opcional">Motivo (opcional)</Label>
+              <Textarea id="campo-blockedcountriespanel-motivo-opcional" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Ex: Tentativas de acesso suspeitas" rows={2} />
             </div>
           </div>
           <DialogFooter>

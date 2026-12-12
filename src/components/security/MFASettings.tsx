@@ -74,7 +74,7 @@ const MFAEnroll = ({ onSuccess, onCancel }: { onSuccess: () => void; onCancel: (
               <div className="flex flex-col items-center gap-4">
                 <img src={qrCode} alt="QR Code MFA" className="w-48 h-48 rounded-lg border" loading="lazy" />
                 <div className="text-center">
-                  <Label className="text-xs text-muted-foreground">Chave manual:</Label>
+                  <span className="text-xs text-muted-foreground">Chave manual:</span>
                   <code className="block text-xs bg-muted px-3 py-1.5 rounded mt-1 select-all">{secret}</code>
                 </div>
                 <Button onClick={() => setStep('verify')}>Próximo</Button>

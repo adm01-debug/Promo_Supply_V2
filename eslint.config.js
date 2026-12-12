@@ -30,7 +30,7 @@ export default tseslint.config(
         { controlComponents: ["Button"] },
       ],
             "jsx-a11y/label-has-associated-control": [
-              "warn",
+              "error",
               {
                 labelComponents: ["Label"],
                 controlComponents: ["Input", "Textarea", "Button", "SelectTrigger"],
