@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "040b28f654d218cc956d3a536b0e8f5265ac385c",
+  "sha": "7cda5276359c878cace6f28cb19fd9495eb289f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 15:12 UTC",
+  "generated_at": "2026-12-12 16:06 UTC",
   "files_total": 2158,
   "code_files": 1970,
-  "code_lines": 313796,
+  "code_lines": 313833,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7ff9fb840f73a336",
+ "facts_hash": "f2cd6f37b8f1f7b4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41492,7 +41492,7 @@
   {
    "module": "supabase/functions",
    "files": 184,
-   "lines": 29514,
+   "lines": 29551,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -155359,8 +155359,12 @@
   },
   "supabase/functions/sincronizar-cadastros-singu/index.ts": {
    "path": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-   "lines": 317,
+   "lines": 354,
    "tables": [
+    {
+     "table": "audit_logs",
+     "op": "insert"
+    },
     {
      "table": "audit_logs",
      "op": "insert"
@@ -159918,10 +159922,20 @@
   }
  },
  "git": {
-  "sha": "040b28f654d218cc956d3a536b0e8f5265ac385c",
+  "sha": "7cda5276359c878cace6f28cb19fd9495eb289f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "7cda527",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(singu): sincronizacao grava trilha no contrato atual de audit_logs (#1102)",
+    "files": [
+     "docs/agentes/catalogo-e-fornecedores.md",
+     "supabase/functions/sincronizar-cadastros-singu/index.ts"
+    ]
+   },
    {
     "sha": "040b28f",
     "date": "2026-12-12",
@@ -160329,15 +160343,6 @@
      "DOCS/TRIAGEM_LINT_HOOKS_2026Q4.md",
      "src/pages/dashboard/ComprasDashboard.tsx"
     ]
-   },
-   {
-    "sha": "9a21908",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)",
-    "files": [
-     "DOCS/TRIAGEM_LINT_HOOKS_2026Q4.md"
-    ]
    }
   ],
   "hot_files": [
@@ -160347,6 +160352,10 @@
    ],
    [
     "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    4
+   ],
+   [
+    "docs/agentes/catalogo-e-fornecedores.md",
     3
    ],
    [
@@ -160360,10 +160369,6 @@
    [
     "src/pages/dashboard/ComprasDashboard.tsx",
     3
-   ],
-   [
-    "docs/agentes/catalogo-e-fornecedores.md",
-    2
    ],
    [
     "eslint.config.js",

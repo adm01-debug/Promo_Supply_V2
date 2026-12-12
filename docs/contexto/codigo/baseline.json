@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "040b28f654d218cc956d3a536b0e8f5265ac385c",
+  "commit": "7cda5276359c878cace6f28cb19fd9495eb289f0",
   "branch": "main",
-  "data_commit": "2026-12-12T12:07:46-03:00",
+  "data_commit": "2026-12-12T12:08:44-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "7cda527",
+    "data": "2026-12-12",
+    "assunto": "fix(singu): sincronizacao grava trilha no contrato atual de audit_logs (#1102)"
+   },
    {
     "sha": "040b28f",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "9442dcb",
     "data": "2026-12-12",
     "assunto": "docs(pendencias): diagnostica os espelhos Singu/Gifts, as PRs presas no guard e a alcada DD-135 (#1076)"
-   },
-   {
-    "sha": "c8a574d",
-    "data": "2026-12-12",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1077)"
    }
   ],
   "arquivos_mudados_7d": 752,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/pages/admin/alertRunbooks.ts",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -254,6 +254,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/qa/baseline-orfaos-componentes.json",
     "mudancas": 7
    },
@@ -290,10 +294,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "eslint.config.js",
     "mudancas": 6
    }
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2157,
   "arquivos_codigo": 1348,
-  "linhas_codigo": 249557,
+  "linhas_codigo": 249594,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -496,7 +496,7 @@
   },
   "supabase/functions": {
    "arquivos": 184,
-   "linhas": 29514
+   "linhas": 29551
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -714,7 +714,7 @@
   },
   {
    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-   "linha": 243,
+   "linha": 248,
    "tipo": "TODO",
    "texto": "o Singu ja esta gravado: se rodar"
   },
